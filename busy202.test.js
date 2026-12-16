@@ -52,7 +52,7 @@ test('three concurrent jobs survive a regional reload and finish once in order',
 
 test('a pending result never displaces the next job or the stopped engine order',()=>{
   const {state:s}=decodeBattle(busyJournal)
-  assert.equal(resumeBrief(s).status,'Report in 12s · Workshop 45s · Repair 60s · Stay stopped')
+  assert.equal(resumeBrief(s).status,'East exit selected · Report in 12s · Workshop 45s · Repair 60s · Stay stopped')
   // Presentation stress case. The history and unreported details stay private.
   s.battle.wake.run={card:1}
   s.battle.support.progress[0]=43
@@ -60,8 +60,8 @@ test('a pending result never displaces the next job or the stopped engine order'
   const before=structuredClone(s)
   const brief=resumeBrief(s)
   assert.match(brief.orders,/Result pending$/)
-  assert.equal(brief.status,'Workshop 2s · Report in 12s · Repair 60s · 16 kn queued')
+  assert.equal(brief.status,'East exit selected · Workshop 2s · Report in 12s · Repair 60s · 16 kn queued')
   assert.deepEqual(s,before)
   s.battle.own.rooms[0]=100
-  assert.equal(resumeBrief(s).status,'Report in 12s · Repair 60s · 16 kn queued · Workshop blocked')
+  assert.equal(resumeBrief(s).status,'East exit selected · Report in 12s · Repair 60s · 16 kn queued · Workshop blocked')
 })

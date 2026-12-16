@@ -1,0 +1,85 @@
+{
+  "before": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "8b8b70cb5698eb822a58f3e89f58e7aed665b4ee3406499add2618c157508226",
+  "runs": [
+    {
+      "name": "east",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"]],847703655]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "East exit · 6.39 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored"
+    },
+    {
+      "name": "west",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"selectExit\",null]],2513453530]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nWest exit selected · Assignment due 22:00\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "West exit · 7.81 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored"
+    },
+    {
+      "name": "east-report",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"survey\",\"Visual\"]],3546512655]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nEast exit selected · Report in 12s\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Report in 12s East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "East exit · 6.39 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    },
+    {
+      "name": "west-report",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"selectExit\",null],[0,\"survey\",\"Visual\"]],2940901174]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nWest exit selected · Report in 12s\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Report in 12s East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "West exit · 7.81 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    },
+    {
+      "name": "large-east",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"]],847703655]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "East exit · 6.39 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored"
+    },
+    {
+      "name": "large-west",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"selectExit\",null]],2513453530]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nWest exit selected · Assignment due 22:00\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "West exit · 7.81 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored"
+    },
+    {
+      "name": "large-east-report",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"survey\",\"Visual\"]],3546512655]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nEast exit selected · Report in 12s\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Report in 12s East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "East exit · 6.39 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    },
+    {
+      "name": "large-west-report",
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"selectExit\",null],[0,\"survey\",\"Visual\"]],2940901174]",
+      "title": "PROJECT\nABYSS\nOpen ocean\nScenario setup\n\nSable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 9 kn · Depth 38 m\n\nWest exit selected · Report in 12s\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nSINGLE BATTLES\nContinue battle · 00:00\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Report in 12s East closes in 13:30 · Chart paused · Space to resume",
+      "named": true,
+      "restored": "West exit · 7.81 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    }
+  ],
+  "errors": [],
+  "stress": "Sable · Norwegian Sea · 06:15 elapsed · 15:45 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s · Workshop 45s · Repair 60s · Stay stopped East closes in 06:43 · Chart paused · Space to resume"
+}
