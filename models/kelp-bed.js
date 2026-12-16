@@ -118,12 +118,13 @@ function stand(uniforms,common){
         // Leaf cover reduces diffuse skylight near the roots, leaving the
         // directional light and exposed blade tips free to catch highlights.
         ambient=1.-(.07+.47*cover)*(1.-smoothstep(.0,.7,h));
-        blade+=h*vec3(.134*sin(phase),-.041*sin(phase),-.059*cos(phase));
-        float range=distance(root,cameraPosition);
-        // Lower the canopy into the sediment outside useful viewing range.
-        // Compress under the keel during a grounding.
+        // Only the free blade can surge or lean in the shared current.
         float keelGap=length(vec3(root.x,min(0.,root.y+5.),max(0.,abs(root.z)-43.)));
-        blade.y*=mix(.09,1.,smoothstep(.4,2.6,keelGap));
+        float freeBlade=smoothstep(.4,2.6,keelGap);
+        h*=freeBlade;
+        blade+=h*vec3(.134*sin(phase),-.041*sin(phase),-.059*cos(phase));
+        blade.y*=mix(.09,1.,freeBlade);
+        float range=distance(root,cameraPosition);
         // Sink the pale bases into the shelf. Keep the stalks connected.
         blade.y-=.034*smoothstep(12.,20.,dist)*(1.-smoothstep(.2,.38,blade.y));
         blade.y-=.077+.014*fract(habit*32.)+1.45*smoothstep(54.,84.,range);
@@ -210,16 +211,19 @@ function rootShadows(uniforms,sites,u,v){
     tile.minFilter=tile.magFilter=T.LinearFilter
     map.value=tile
   }
-  const pixels=map.value.image.data
+  const {data:pixels,width}=map.value.image
+  const texelsPerMetre=width/250,centre=(width-1)/2
   pixels.fill(0)
   for(const {x,z,scale,angle} of sites){
-    const cx=(x-u)*512/250+255.5,cy=(z-v)*512/250+255.5
-    const radius=2.55*scale,c=Math.cos(angle),s=Math.sin(angle)
-    for(let j=Math.max(0,Math.ceil(cy-radius));j<=Math.min(511,cy+radius);j++){
-      for(let i=Math.max(0,Math.ceil(cx-radius));i<=Math.min(511,cx+radius);i++){
+    const cx=(x-u)*texelsPerMetre+centre,cy=(z-v)*texelsPerMetre+centre
+    const radius=2.55*scale*texelsPerMetre,c=Math.cos(angle),s=Math.sin(angle)
+    for(let j=Math.max(0,Math.ceil(cy-radius));j<=Math.min(width-1,cy+radius);j++){
+      for(let i=Math.max(0,Math.ceil(cx-radius));i<=Math.min(width-1,cx+radius);i++){
         const dx=(i-cx)/radius,dz=(j-cy)/radius
         const falloff=Math.max(0,1-(dx*c-dz*s)**2-1.65*(dx*s+dz*c)**2)
-        pixels[j*512+i]=Math.max(pixels[j*512+i],136*falloff**2)
+        // Keep a dark core under the holdfast and a faint canopy penumbra.
+        const skirt=falloff*falloff,core=skirt*skirt*skirt
+        pixels[j*width+i]=Math.max(pixels[j*width+i],112*core*core+24*skirt)
       }
     }
   }

@@ -190,3 +190,38 @@ OUT=results/holdfast/switch-after node tools/kelp-switch.mjs
 OUT=results/holdfast/play node tools/kelp219.mjs
 DIR=results/holdfast node tools/kelp-render-cost219.mjs
 ```
+
+## Holdfast shadows and grounding · [#52](https://github.com/bpuryear/abyss-hunters/pull/52)
+
+At 512 texels per 250 m the old 2.55 texel major radius covered 1.245 m for a unit plant. Converting the radius to 2.55 m alone produced overlapping black pools. A tighter center and a faint outer edge retain the same peak and rotated shape. The mask stays in the existing floor draw. At the Norwegian anchor (−11125, 27687.5) with 322 sites, the number of mask texels over 60/255 went from 1,661 to 5,569 with the simple conversion, then back to 1,707 with the revised falloff.
+
+![Three shadow versions and a compressed spire with a patrol view](evidence/kelp-contact/review.jpg)
+
+Two independent reviewers compared anonymous 1440 × 900 details, three close patrol views and two 1280 × 720 orbits against 001b0ab. Both rejected the broad shadow. One tied the other versions throughout. The other narrowly preferred the new contact under the low fan and upright spire, especially across the gravel bank, and preferred the old, brighter separation on the original swept blades. Both tied the five patrol views. The fan center and folded spire still look waxy, some stones look like mounting plates and some stems appear detached in dark sediment. This is an internal comparison using [the visual study](COLD_VISUALS.md).
+
+The old shader flattened the blade but left its lateral drift unchanged. The free fraction now scales surge linearly and shared lean quadratically, preserving the authored spread. [Before](evidence/kelp-contact/before.json) and [after](evidence/kelp-contact/after.json) sample the actual near vertex shader over five seconds at 16 equally spaced phases for one unit-scale seed per form. Numbers below are maximum horizontal cycle-mean offset from the spread rest shape and maximum sampled excursion about that mean, in cm.
+
+| Form | Old at all three gaps and new upright | New midpoint | New fully compressed |
+| --- | ---: | ---: | ---: |
+| Fan | 9.70 / 7.32 | 2.42 / 3.66 | <0.001 / 0 |
+| Original | 24.09 / 11.78 | 6.02 / 5.89 | <0.001 / 0 |
+| Spire | 32.08 / 13.13 | 8.02 / 6.56 | <0.001 / 0 |
+
+The close diagnostic hides the hull and places the 1.49× Norwegian spire at shader gaps of 3, 1.5 and 0 m. These are local offsets, distinct from the helm clearance display. At 0 m sediment hides the target in both versions. The small tuft behind it is another plant. The gameplay camera cannot resolve the buried motion. The hull view uses the production exterior with the boat centered over that site at zero sampled clearance. The visual compression envelope, collision law and simulation are unchanged.
+
+Mask painting costs more on a patch change. Node 24 on Linux measured 0.064 → 0.225 ms median and 0.094 → 0.317 ms p95 for the paint loop alone. Cycle through 8 × 4 precomputed patches from that anchor at 62.5 m spacing, x first, alternating candidates for 256 warmups then 2,048 paints each. No extra texture, draw or per-frame paint. Native GPU pacing remains unmeasured.
+
+Run from the repository root with Chromium and WebGL2. Use separate output folders for matched captures.
+
+```sh
+export BASE=001b0abf8b36a650a04af2f2afb6e9c264f03b88
+node --test kelp-cover.test.js kelp-render.test.js kelp-forms.test.js
+node tools/kelp-grounding.mjs --before
+node tools/kelp-grounding.mjs
+OUT=results/contact/old node tools/holdfast-views.mjs --before
+OUT=results/contact/new node tools/holdfast-views.mjs
+CLOSE=1 OUT=results/contact/old-close node tools/kelp219.mjs --before
+CLOSE=1 OUT=results/contact/new-close node tools/kelp219.mjs
+OUT=results/contact/old-play node tools/kelp219.mjs --before
+OUT=results/contact/new-play node tools/kelp219.mjs
+```
