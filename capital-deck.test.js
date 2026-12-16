@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Raycaster,Vector3} from 'three'
+import {Raycaster,Triangle,Vector3} from 'three'
 import {historical} from './historical.js'
 import {vesselFor} from './regions.js'
 import {weatherHull} from './weathering.js'
@@ -73,6 +73,30 @@ test('all nine painted ends face outwards in both ranges',()=>{
       const side=Math.sign(z),origin=new Vector3(x+.07,y+.03,z+side)
       const [hit]=new Raycaster(origin,new Vector3(0,0,-side)).intersectObject(model)
       assert.ok(hit&&Math.abs(hit.distance-1)<.001&&side*hit.face.normal.z>.99)
+    }
+  }
+})
+
+test('both bridge tiers show recessed panes, separate posts and a lit sill from outside',()=>{
+  const model=build()
+  const glass=(x,y)=>{
+    const [hit]=new Raycaster(new Vector3(x,y,-42),new Vector3(0,0,1)).intersectObject(model)
+    assert.ok(hit&&hit.face.normal.z<-.65)
+    const colors=hit.object.geometry.attributes.color
+    const {a,b,c}=hit.face
+    const color=Triangle.getInterpolatedAttribute(colors,a,b,c,hit.barycoord,new Vector3())
+    return {z:hit.point.z,up:hit.face.normal.y,blue:color.z}
+  }
+  // Front wall stations at the sill and brow, in ship coordinates.
+  for(const [count,y,z,width,rise,flare] of [[11,23.4,-39.08,13.36,1.25,.27],[7,26.2,-38.4,7,1.32,.34]]){
+    const at=(n,t)=>glass(n*(width+2*t*flare)/count,y+t*rise)
+    const pane=at(0,.6)
+    assert.ok(Math.abs(pane.z-(z-.6*flare)-.12)<.001)
+    assert.ok(at(0,.04).up>.5&&at(0,.95).up<-.5)
+    for(let n=-(count-1)/2;n<=(count-1)/2;n++){
+      const upper=at(n,.6),middle=at(n,.45),lower=at(n,.22)
+      assert.ok(Math.abs(upper.z-pane.z)<.001&&lower.blue>middle.blue&&middle.blue>upper.blue)
+      if(n<(count-1)/2)assert.ok(at(n+.5,.6).blue>upper.blue)
     }
   }
 })

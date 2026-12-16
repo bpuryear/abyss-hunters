@@ -69,7 +69,15 @@ export function historical(unit,year,playerHull=false,flexible=false){
   let sailBase
   const smooth=[]
   if(capital){
-    capitalRig=capitalDeck({block,pole,quad,tri},()=>p.length/3)
+    // The lower corners catch more sky than the ones under the brow.
+    function glazing(low,high,a,b,d,e){
+      p.push(...a,...b,...d,...a,...d,...e)
+      for(const paint of [low,high,high,low,high,low]){
+        tint.setHex(paint)
+        c.push(tint.r,tint.g,tint.b)
+      }
+    }
+    capitalRig=capitalDeck({block,pole,quad,tri,glazing},()=>p.length/3)
   }else if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'

@@ -1,3 +1,5 @@
+// BRIDGE=1 BEFORE_DECK=5aa6350 OUT=/tmp/glass-old node tools/capital-study.mjs
+// BRIDGE=1 PAIR=/tmp/glass-old OUT=/tmp/glass-new node tools/capital-study.mjs
 // POSE=1 OUT=/tmp/cloth-pose node tools/capital-study.mjs
 // BASE=6e6fa74 OUT=/tmp/capital-old node tools/capital-study.mjs --before
 // PAIR=/tmp/capital-old OUT=/tmp/capital-shots node tools/capital-study.mjs
@@ -13,12 +15,15 @@ import assert from 'node:assert/strict'
 const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
 const deckViews=process.env.DECK==='1'
+const bridgeViews=process.env.BRIDGE==='1'
 const beforeDeck=process.env.BEFORE_DECK
 const revision=beforeDeck||(process.argv.includes('--before')?(process.env.BASE||'6e6fa74'):null)
 const base=revision?execFileSync('git',['rev-parse','--verify','--end-of-options',revision+'^{commit}'],{encoding:'utf8'}).trim():null
 const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
 const deckFile='models/capital-deck.js'
 const deck=beforeDeck?execFileSync('git',['show',base+':'+deckFile]):await readFile(deckFile)
+const bridgeFile='models/capital-bridge.js'
+const bridge=beforeDeck?execFileSync('git',['show',base+':'+bridgeFile]):await readFile(bridgeFile)
 const mesh=base?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const probe=`
@@ -101,13 +106,14 @@ const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:
   plugins:[{name:'capital-source',setup(b){
     b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))
     b.onLoad({filter:/\/models\/capital-deck\.js$/},()=>({contents:deck}))
+    b.onLoad({filter:/\/models\/capital-bridge\.js$/},()=>({contents:bridge}))
   }}]})
 const viewport={width:1440,height:900}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
   await mkdir(out,{recursive:true})
-  const report={viewport,base,browser:browser.version(),historical:hash(mesh),deck:hash(deck),frames:[]},errors=[]
+  const report={viewport,base,browser:browser.version(),historical:hash(mesh),deck:hash(deck),bridge:hash(bridge),frames:[]},errors=[]
   const id='P6'
   const page=await browser.newPage({viewport})
   page.on('pageerror',e=>errors.push(e.message))
@@ -122,7 +128,10 @@ try{
     assert.notEqual(hash(JSON.stringify(held)),hash(JSON.stringify(moving)),'cloth stuck after resume')
     console.log('Held pose matches across live fractions. Cloth resumes with the displayed pose.')
   }
-  const views=process.env.POSE?[]:deckViews?[
+  const views=process.env.POSE?[]:bridgeViews?[
+    ['ordinary'],['front',179.9,1,36,[0,25,-38]],['corner',128,7,34,[4,25,-35]],
+    ['bridge',-132,16,65,[0,25,-31]],['quarter',132,11],['distant',90,6,935]
+  ]:deckViews?[
     ['fore',132,26,74,[0,13,-80]],['aft',-54,25,68,[0,12,66]],
     ['low-bow',153,4,178,[0,12,-48]],['low-beam',90,3,234,[0,11,0]],
     ['head-on',-172,10,152,[0,14,-66]],['astern',9,11,162,[0,14,61]],
@@ -152,6 +161,10 @@ try{
       const previous=pair.frames.find(f=>f.file===file)
       assert.ok(previous,'Missing paired frame '+file)
       assert.deepEqual(pair.viewport,viewport)
+      if(bridgeViews){
+        assert.equal(frame.calls,previous.calls)
+        assert.ok(frame.triangles-previous.triangles<142)
+      }
       const camera={yaw,pitch,t,detail,eye,rotation:frame.rotation,distance,fov:frame.fov,heading:frame.heading,
         speed:frame.speed,depth:frame.depth,length,beam:frame.beam}
       for(const [key,value] of Object.entries(camera))assert.deepEqual(value,previous[key],file+' '+key)

@@ -1,7 +1,7 @@
 // Forecastle house and pennant rig. Heights are relative to the weather deck.
-export function capitalBridge({block,pole,quad,tri},y){
+export function capitalBridge({block,pole,quad,tri,glazing},y){
   const steel=0x77858d,edge=0xaab5b8,shadow=0x303d46,slate=0x485961
-  const chalk=0x93a1a6,glass=[0x1d323f,0x203c4a,0x294653,0x1c3544]
+  const chalk=0x93a1a6,glass=[0x1d323f,0x203c4a]
   const sides=[-1,1]
   // Trace a continuous shell up the tower, stepping out for the balconies.
   // The same corners define the sill, flared lights and projecting brow.
@@ -14,11 +14,38 @@ export function capitalBridge({block,pole,quad,tri},y){
       const at=(r,t)=>r[i].map((v,d)=>v+(r[j][d]-v)*t)
       const count=windows?.[i]
       if(!count)quad(col,last[i],ring[i],ring[j],last[j])
-      else for(let n=0;n<count;n++){
-        const l=n/count,r=(n+1)/count,p=l+.065/count,q=r-.065/count
-        quad(col,at(last,l),at(ring,l),at(ring,p),at(last,p))
-        quad(glass[(i+3*n)%4],at(last,p),at(ring,p),at(ring,q),at(last,q))
-        quad(col,at(last,q),at(ring,q),at(ring,r),at(last,r))
+      else {
+        // Fold both rails into the wall. Keep the end posts flush so each
+        // angled facet meets its neighbour at the original tower corners.
+        const dx=ring[j][0]-ring[i][0],dz=ring[j][2]-ring[i][2]
+        const length=Math.hypot(dx,dz)
+        const inset=(t,v)=>{
+          const low=at(last,t),high=at(ring,t)
+          const [x,h,z]=low.map((a,d)=>a+(high[d]-a)*v)
+          return [x-.12*dz/length,h,z+.12*dx/length]
+        }
+        const margin=.08/count,end=1-margin
+        const left=at(last,margin),right=at(last,end)
+        const topLeft=at(ring,margin),topRight=at(ring,end)
+        quad(col,last[i],ring[i],topLeft,left)
+        quad(col,right,topRight,ring[j],last[j])
+        quad(0x79888f,left,inset(margin,.09),inset(end,.09),right)
+        quad(0x202e37,inset(margin,.87),topLeft,topRight,inset(end,.87))
+        quad(slate,left,topLeft,inset(margin,.87),inset(margin,.09))
+        quad(slate,inset(end,.09),inset(end,.87),topRight,right)
+
+        // Fade the sky tint up into the shade. Side panes catch less light.
+        const reflection=dz===0?0x486d7e:dx===0?0x335562:0x406170
+        const shade=dz===0?0x192e39:dx===0?0x142631:0x172a34
+        const post=col===shadow?0x697d86:0x82929a
+        for(let n=0;n<count;n++){
+          const p=n/count+margin,q=(n+1)/count-margin
+          glazing(reflection,shade,inset(p,.09),inset(p,.87),inset(q,.87),inset(q,.09))
+          if(n+1<count){
+            const r=(n+1)/count+margin
+            quad(post,inset(q,.09),inset(q,.87),inset(r,.87),inset(r,.09))
+          }
+        }
       }
     }
     last=ring
@@ -44,6 +71,7 @@ export function capitalBridge({block,pole,quad,tri},y){
   tier(slate,13.32,10.4,-40.2,-24.2,2.8)
   tier(edge,13.62,10.4,-40.2,-24.2,2.8)
   tier(slate,13.62,9.2,-39,-25.7,2.6)
+  tier(0x63737d,13.78,9.2,-39,-25.7,2.6)
   tier(chalk,14.86,9.2,-39,-25.7,2.6)
   tier(shadow,15,9.28,-39.08,-25.62,2.6)
   tier(chalk,16.25,9.55,-39.35,-25.35,2.6,[3,6,2,0,2,6,3,11])

@@ -2,6 +2,44 @@
 
 Art handoff for [surface scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) and [the 1987 theatre #7](https://github.com/bpuryear/abyss-hunters/issues/7). The art team owns the ship. Build owns the orbit, HUD and state. The observation and performance questions in #3 remain open.
 
+## Bridge glazing
+
+The upper windows looked like a solid dark strip in the original 1987 exterior. The revised bridge has 56 recessed panes around two levels, including 11 lower and seven upper front panes. The sill, shaded top edge and posts follow the flared walls. A cool tint fades up into the shade of the overhang. This baked color remains fixed as the camera moves. The game and Blender use the same vertex colors. The 270 × 33 m hull, camera, motion and gameplay state stay unchanged.
+
+![Front and corner crops with the original, first revision and final treatment in each row](evidence/capital-deck/glazing/window-study.jpg)
+
+### Two blind reviews
+
+The first reviewer preferred the recessed design over the previous paint in four of six shuffled pairs. The ordinary and distant views tied. The reviewer pointed out a bright sill and the same hard blue stripe across every pane. Replacing each split pane with a single gradient cut 112 triangles from that trial. The final pass also darkened the sill and lifted the upper posts.
+
+A second reviewer ranked all three treatments in a different random order per view. Both reviews used full 1440 × 900 game renderer frames and the [Cold Waters composition study](COLD_VISUALS.md). The second reviewer also had the [earlier playable comparison](evidence/capital-deck/patrol.jpg). These are internal judgments. There was no matched competitor render.
+
+| View | Preference | What the reviewer saw |
+| --- | --- | --- |
+| Port quarter, 65 m | Final over stripe over original | Two glazed floors and more natural shade |
+| Front, 36 m | Final over stripe over original | Smooth shading replaces the repeated stripe |
+| Corner, 34 m | Final over stripe over original | Less distracting sill and clearer change of plane |
+| Ordinary, 276 m | Slight edge to original | Stronger dark bands at broadside |
+| Quarter, 281 m | Slight edge to original | More contrast with the tower |
+| Beam, 935 m | Tie | Haze hides individual panes |
+
+[Wider views, prior left and final right](evidence/capital-deck/glazing/distance.jpg). At ordinary zoom this is a small change. The lights remain muted and the glass does not reflect the moving sky.
+
+### Reproduction
+
+[Baseline](evidence/capital-deck/glazing/before.json) · [First trial](evidence/capital-deck/glazing/stripe.json) · [Final](evidence/capital-deck/glazing/final.json) · [Blender 4.3.2](evidence/capital-deck/glazing/export.json)
+
+All six camera and clock pairs matched and retained the same scene draw counts. Iowa uses one hull draw, 19,882 near and 15,566 distant triangles. Both ranges gained 24 triangles over 5aa6350. Resident attributes increased by 2,592 bytes. The export preserved paint and positions exactly, with maximum normal component error under 0.00039 and 49 pennant samples checked. SwiftShader captures do not establish native frame timing.
+
+The comparison loads the historical hull builder, deck and bridge from the chosen revision. The front and corner views use a local observation point for inspection. The ray test checks recess depth, sight of both sills, overhang normals, post contrast and the color gradient across every front pane.
+
+```sh
+BRIDGE=1 BEFORE_DECK=5aa6350 OUT=/tmp/glass-old node tools/capital-study.mjs
+BRIDGE=1 PAIR=/tmp/glass-old OUT=/tmp/glass-new node tools/capital-study.mjs
+node --test capital-deck.test.js
+node tools/deck-export.mjs /tmp/iowa P6
+```
+
 ## Revision · Turret silhouettes
 
 The first pass omitted the nine barrels, a defining part of the battleship silhouette. **da65465** replaces the three blank covers with two forward and one aft triple silhouettes. The tips use a dark painted spiral. The art branch alone provides static exteriors and named light positions. Standard scheduled traffic still follows its original route.
