@@ -1,6 +1,6 @@
 # Open risks
 
-**0.220 · [Depth forecast cursor](PROFILE220.md)** · Close timestamps can still be mistaken for the warning time. At crossings hover favors the first equally close sample. Use the graph at coarse scales.
+**0.220 · [Depth forecast cursor](PROFILE220.md)** · At the chart edge a long cursor label can be hidden. The graph retains the time. At crossings hover favors the first equally close sample. Use the graph at coarse scales.
 
 - [0.219](KELP219.md) Some [mixed kelp stands](KELP_FORMS.md#breaking-up-the-planting-grid) still line up at a distance and the coast can leave a thin seam in the top 3 m. Adaptive resolution may hide kelp during motion.
 

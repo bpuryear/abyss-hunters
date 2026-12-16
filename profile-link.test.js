@@ -220,3 +220,17 @@ test('the wider ring fits the inset and its leader never crosses a nearby warnin
   assert.equal(marker.hidden,false)
   assert.equal(marker.textContent,'')
 })
+
+test('only a nearby warning at a different second qualifies the cursor time',()=>{
+  const {link,marker,view}=overlay()
+  link.select(points,2)
+  for(const [warning,expected] of [
+    [points[2],'+1:30'],[points[4],'Cursor +1:30'],[points[1],'+1:30'],[null,'+1:30']
+  ]){
+    link.frame({...view,warning})
+    assert.equal(marker.textContent,expected)
+  }
+  link.frame({...view,w:230,warning:points[4]})
+  assert.ok(!marker.hidden)
+  assert.equal(marker.textContent,'')
+})

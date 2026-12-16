@@ -103,7 +103,7 @@ try{
   assert.equal(manual.tracking,'false')
   assert.equal(manual.ahead,focused.ahead+1)
   assert.equal(manual.elapsed,focused.elapsed)
-  assert.equal(manual.marker.label,'+1:02')
+  assert.equal(manual.marker.label,'Cursor +1:02')
   await key('Space')
   for(let i=0;i<5;i++)await tick(1000)
   await key('Space')
