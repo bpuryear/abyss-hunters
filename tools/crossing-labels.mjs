@@ -153,11 +153,13 @@ try{
         summary.slotJumps+=row.jumps.length
         for(const key of ['overlaps','inkOverlaps','hitOverlaps'])summary[key]+=row[key]
         summary.frames.push(row)
+        if(frame===57&&messages&&scale===1.25)summary.late=canvas.toDataURL()
         if(frame===30)summary.crossing=canvas.toDataURL()
       }
       return summary
     },{scale,messages,drift})
-    const {crossing,frames,widths,...totals}=run
+    const {crossing,late,frames,widths,...totals}=run
+    if(late)await writeFile(out+'/messages-125-late.png',Buffer.from(late.split(',')[1],'base64'))
     await writeFile(out+'/'+(messages?'messages':'control')+'-'+scale*100+'.png',Buffer.from(crossing.split(',')[1],'base64'))
     report.runs.push({...totals,widths,frames})
     console.log(totals)
@@ -166,9 +168,16 @@ try{
   if(!process.argv.includes('--baseline')){
     const reference=drift?'leader-edges/moving-before.json':'chart-caption-hits/report.json'
     const previous=JSON.parse(await readFile('docs/evidence/'+reference,'utf8'))
+    const comparison=JSON.parse(await readFile('docs/evidence/leader-pairs/comparison.json','utf8'))
+    const limits=comparison.after[drift?'drift':'fixed'].runs
     for(const run of report.runs){
       const old=previous.runs.find(r=>r.scale===run.scale&&r.messages===run.messages)
       assert.equal(run.leaderFrames,0)
+      const limit=limits.find(r=>r.scale===run.scale&&r.messages===run.messages)
+      // Repeated small shifts never reach the 20px jump counter.
+      for(const key of ['leaderPairs','westStarPairs','moves','sideFlips','slotJumps'])
+        assert.ok(run[key]<=limit[key],key+' increased at '+run.scale+' messages='+run.messages)
+      assert.ok(run.travel<=limit.travel+1,'total caption travel increased')
       if(drift){
         assert.ok(run.leaderPairs<=old.leaderPairs&&run.westStarPairs<=old.westStarPairs)
         assert.ok(!run.frames.some(f=>f.flips.includes('WEST STAR')))

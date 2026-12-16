@@ -1,0 +1,1368 @@
+{
+  "before": {
+    "fixed": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Fixed at (282,236)",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "d4d6243e220597d8c9b56c4701718b9fd2e1890951a14b198939c7c4889242d8",
+      "runs": [
+        {
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 24,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 2
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 24,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 2
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 750.1479525428564,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 24,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 2
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1241.1818991535135,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 24,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 4,
+            "GREY TERN × MARSH LIGHT": 12,
+            "KITE 7 × NORTH SOUND": 6,
+            "JUNIPER × KITE 7": 1
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 10,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1252.6066129175276,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 24,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 4,
+            "GREY TERN × MARSH LIGHT": 12,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 3
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1386.2142566221632,
+          "moves": 61,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 20,
+          "leaderPairFrames": 17,
+          "westStarPairs": 1,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 4,
+            "GREY TERN × MARSH LIGHT": 9,
+            "KITE 7 × NORTH SOUND": 2,
+            "JUNIPER × KITE 7": 3,
+            "GREY TERN × WEST STAR": 1
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "drift": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Moves from (282,236) to (302,246) over 60 intervals in CSS pixels",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "d4d6243e220597d8c9b56c4701718b9fd2e1890951a14b198939c7c4889242d8",
+      "runs": [
+        {
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 29,
+          "leaderPairFrames": 28,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 15,
+            "GREY TERN × MARSH LIGHT": 11
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 29,
+          "leaderPairFrames": 28,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 15,
+            "GREY TERN × MARSH LIGHT": 11
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1304.0497477308627,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 33,
+          "leaderPairFrames": 28,
+          "westStarPairs": 4,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 15,
+            "GREY TERN × MARSH LIGHT": 10,
+            "GREY TERN × WEST STAR": 4,
+            "KITE 7 × SKYLARK": 1
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 5,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "KITE 7",
+                  "SKYLARK"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1561.70116084028,
+          "moves": 74,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 25,
+          "leaderPairFrames": 21,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 8,
+            "JUNIPER × SKYLARK": 11,
+            "JUNIPER × KITE 7": 3
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 11,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "JUNIPER",
+                  "SKYLARK"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ],
+                [
+                  "JUNIPER",
+                  "SKYLARK"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 960.3003975307898,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 21,
+          "leaderPairFrames": 20,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 6,
+            "GREY TERN × MARSH LIGHT": 12
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1240.9028576259125,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 23,
+          "leaderPairFrames": 20,
+          "westStarPairs": 5,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 6,
+            "GREY TERN × MARSH LIGHT": 9,
+            "GREY TERN × WEST STAR": 5
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "fixed": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Fixed at (282,236)",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "38f959decf3b79c69a396cbd6c1aef1f8e62402bf53e88a405fa7809228f8fa9",
+      "runs": [
+        {
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 24,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 2
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 24,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 2
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 750.1479525428564,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 24,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 2
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "KITE 7"
+                ],
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1241.1818991535135,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 22,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 4,
+            "GREY TERN × MARSH LIGHT": 10,
+            "KITE 7 × NORTH SOUND": 6,
+            "JUNIPER × KITE 7": 1
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 10,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1252.6066129175276,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 22,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 4,
+            "GREY TERN × MARSH LIGHT": 10,
+            "KITE 7 × NORTH SOUND": 4,
+            "JUNIPER × KITE 7": 3
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "KITE 7",
+                  "NORTH SOUND"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1386.2142566221632,
+          "moves": 61,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 20,
+          "leaderPairFrames": 17,
+          "westStarPairs": 1,
+          "leaderPairCounts": {
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 4,
+            "GREY TERN × MARSH LIGHT": 9,
+            "KITE 7 × NORTH SOUND": 2,
+            "JUNIPER × KITE 7": 3,
+            "GREY TERN × WEST STAR": 1
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "drift": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Moves from (282,236) to (302,246) over 60 intervals in CSS pixels",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "38f959decf3b79c69a396cbd6c1aef1f8e62402bf53e88a405fa7809228f8fa9",
+      "runs": [
+        {
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 29,
+          "leaderPairFrames": 28,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 15,
+            "GREY TERN × MARSH LIGHT": 11
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 29,
+          "leaderPairFrames": 28,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 15,
+            "GREY TERN × MARSH LIGHT": 11
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1304.0497477308627,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 33,
+          "leaderPairFrames": 28,
+          "westStarPairs": 4,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 15,
+            "GREY TERN × MARSH LIGHT": 10,
+            "GREY TERN × WEST STAR": 4,
+            "KITE 7 × SKYLARK": 1
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 5,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "KITE 7",
+                  "SKYLARK"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 1561.70116084028,
+          "moves": 74,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 25,
+          "leaderPairFrames": 21,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 8,
+            "JUNIPER × SKYLARK": 11,
+            "JUNIPER × KITE 7": 3
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 11,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "JUNIPER",
+                  "SKYLARK"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "JUNIPER",
+                  "KITE 7"
+                ],
+                [
+                  "JUNIPER",
+                  "SKYLARK"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "travel": 960.3003975307898,
+          "moves": 68,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 19,
+          "leaderPairFrames": 18,
+          "westStarPairs": 0,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 6,
+            "GREY TERN × MARSH LIGHT": 10
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": []
+            },
+            {
+              "frame": 60,
+              "leaderPairs": []
+            }
+          ]
+        },
+        {
+          "travel": 1240.9028576259125,
+          "moves": 64,
+          "leaderFrames": 0,
+          "crossings": {},
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 23,
+          "leaderPairFrames": 20,
+          "westStarPairs": 5,
+          "leaderPairCounts": {
+            "ELDER × KITE 7": 2,
+            "GREY TERN × NORTH SOUND": 1,
+            "GREY TERN × KITE 7": 6,
+            "GREY TERN × MARSH LIGHT": 9,
+            "GREY TERN × WEST STAR": 5
+          },
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "late": [
+            {
+              "frame": 57,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ],
+                [
+                  "GREY TERN",
+                  "MARSH LIGHT"
+                ]
+              ]
+            },
+            {
+              "frame": 60,
+              "leaderPairs": [
+                [
+                  "GREY TERN",
+                  "WEST STAR"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

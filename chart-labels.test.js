@@ -159,3 +159,19 @@ test('a moving pair groups only during overlap and retains both original click l
     }
   }
 })
+
+test('avoid a visible crossing but ignore the gap under a symbol',()=>{
+  function place(x,start=12,slot){
+    const marks=[{x:300,y:180,vertical:80,width:46},{x,y:220,gap:51,width:46,start,slot}]
+    return placeLabels(marks,[],620,460)[1]
+  }
+  assert.equal(place(289).left,340)
+  assert.equal(place(288).right,237) // touching the first visible pixel
+  assert.equal(place(287).right,236)
+  assert.equal(place(287,14).left,338)
+  const slot={}
+  for(const x of [289,288,287,288,289]){
+    place(x,12,slot)
+    assert.deepEqual(slot,{dx:51,dy:0})
+  }
+})
