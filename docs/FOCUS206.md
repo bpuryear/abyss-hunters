@@ -21,3 +21,11 @@ OUT=/tmp/patrol-after node tools/patrol204.mjs
 ```
 
 This addresses the first keyboard issue in the study. The full chart layout, comparison footer, text density and independent player comprehension still need work.
+
+## Follow-up on keyboard focus after booking
+
+[Patrol interface #2](https://github.com/bpuryear/abyss-hunters/issues/2) · At 2d7712d, opening Port waits during repair from the chart button, moving to Book with Tab and pressing Enter left focus on the document body. The opener had become disabled. An ordinary comparison returned focus to the opener.
+
+The repaired flow focuses the booked return when the opener is disabled or the document has no active control. The receipt can receive programmatic focus without adding a Tab stop. Keeping focus in the return row makes the changed wait visible without moving to a different command.
+
+Run `OUT=/tmp/booking-focus node tools/compare208.mjs` after the offline build. [Four Chromium cases](evidence/booking-focus/report.json) check repeated Q, explicit keyboard activation, unchanged pause time and helm orders at 1152 × 720 and 1440 × 900. Compare [ordinary focus](evidence/booking-focus/regular-1152-booked.jpg) with the [repair receipt](evidence/booking-focus/repair-1152-booked.jpg). Independent review found both waits legible. Screen reader output and native Mac behavior remain unverified.
