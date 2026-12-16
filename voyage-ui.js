@@ -6,7 +6,7 @@ import {fleets,regions} from './regions.js'
 import {roster,patrolWindow} from './breakwater.js'
 
 // The passage clock only runs while the chart is open and visible.
-export function openVoyage(c,panel,save,enter,cancel,leave,signal){
+export function openVoyage(c,panel,save,enter,cancel,leave,signal,conflict){
   const v=c.voyage
   const {dispatch,weather,knots,adjustment,directAt,tenderAt}=voyageInfo(c,v)
   const base=patrolWindow(c,v.job)
@@ -30,8 +30,11 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal){
     <footer>${button('back','Cancel passage')}<span id="saved"></span>${button('leave','Return to title')}</footer>
   </section>`
   function store(){
-    get('#saved').textContent=save()?'Saved in Historical theatres':'Save unavailable · keep this window open'
+    const saved=save()
+    get('#saved').textContent=saved===null?'Campaign changed in another tab · Esc to review':
+      saved?'Saved in Historical theatres':'Save unavailable · keep this window open'
     checkpoint=v.elapsed
+    return saved
   }
   function draw(){
     const info=voyageInfo(c,v)
@@ -91,22 +94,23 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal){
     }
   }
   function hide(){if(document.hidden)setRate(0)}
-  function close(){
+  function close(next){
     clearInterval(handle)
     document.removeEventListener('visibilitychange',hide)
     window.removeEventListener('pagehide',store)
     panel.removeEventListener('cancel',escape)
     panel.removeEventListener('click',click)
-    store()
+    if(store()===null)conflict()
+    else next()
   }
-  function escape(e){e.preventDefault();close();leave()}
+  function escape(e){e.preventDefault();close(leave)}
   function click(e){
     const action=e.target.closest('[data-sail]')?.dataset.sail
     if(!action)return
     e.stopPropagation()
-    if(action==='leave'){close();leave()}
-    else if(action==='back'){close();cancel()}
-    else if(action==='enter'&&arrived(c)){close();enter(v.job)}
+    if(action==='leave')close(leave)
+    else if(action==='back')close(cancel)
+    else if(action==='enter'&&arrived(c))close(()=>enter(v.job))
     else if(['direct','tender'].includes(action)&&v.elapsed===dispatch&&!v.route){
       v.route=action
       store()
@@ -118,5 +122,6 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal){
   document.addEventListener('visibilitychange',hide)
   window.addEventListener('pagehide',store)
   setRate(0)
+  get('#voyageKeys button')?.focus()
   handle=setInterval(tick,100)
 }

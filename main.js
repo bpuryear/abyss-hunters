@@ -82,11 +82,11 @@ import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
 import {openingOrders,renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
-import {readFront,writeFront} from './checkpoint.js'
+import {campaignSlot} from './checkpoint.js'
 import {diagram} from './diagram.js'
 import {chartFaults,waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
-import {validFront,hullState,command,doctrine} from './campaign.js'
+import {hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
 import {sortie} from './sim.js'
 import '@fontsource/libre-baskerville/latin-400.css'
@@ -121,22 +121,24 @@ const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return n
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
 const dockKey='abyss.dock.1'
 const theatreKey=c=>'abyss.breakwater.1'+(c.region===undefined?'':'.'+c.region)
+const line=campaignSlot(newFront)
 const boards=new Map()
-function board(region){
-  if(!boards.has(region)){
-    const saved=read(theatreKey({region}))
-    boards.set(region,validFront(saved)&&validFleet(saved)&&saved.region===region?saved:newTheatre(regions[region]?.year??1987,region))
-  }
+function fleetSlot(region){
+  if(!boards.has(region))boards.set(region,campaignSlot(
+    ()=>newTheatre(regions[region]?.year??1987,region),
+    {key:theatreKey({region}),accepts:c=>c.region===region&&validFleet(c)}
+  ))
   return boards.get(region)
 }
+const board=region=>fleetSlot(region).load()
 let theatre=board(),period=Math.max(0,regions.findIndex((_,i)=>board(i).voyage)),slot=3,cleanupModel
-const olderThanBoard=b=>JSON.stringify(b.c)!==JSON.stringify(b.assigned?board(b.c.region):front)
-function recordBoard(){
-  boards.set(theatre.region,theatre)
-  return write(theatreKey(theatre),theatre)
+function reviewBoard(b){
+  if(!b)return null
+  const review=(b.assigned?fleetSlot(b.c.region):line).preview()
+  return {...review,older:JSON.stringify(b.c)!==JSON.stringify(review.turn)}
 }
-const checkpoint=readFront()
-let front=checkpoint.front??newFront()
+const recordBoard=()=>fleetSlot(theatre.region).save(theatre)
+let front=line.load()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,...read('options')}
@@ -245,7 +247,7 @@ menu.addEventListener('click',e=>{
   if(target?.dataset.open)titleChoices(target.dataset.open,true)
   if(target===$('titleBack'))titleBack()
 })
-const olderThanTitle=()=>patrolSlot?.battle&&olderThanBoard(patrolSlot.battle)
+const olderThanTitle=()=>reviewBoard(patrolSlot?.battle)?.older
 function resumeButtons(){
   const labels=resumeLabels(titleSlot,tabSlot?.replay.state)
   act('continueBattle').textContent=labels.manual
@@ -1728,17 +1730,17 @@ function summary(){
       const saved=recordBoard()
       const after=b.c.voyage&&theatre.hull?
         '<div class="dispatch-line"><span>'+(b.c.voyage.route==='tender'?'After service':'On return')+' · '+hullState(theatre)+'</span><span>'+watchReport(theatre)+'</span></div>':''
-      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b>'+(b.c.voyage?'<span>Approach · '+b.c.voyage.route+'</span><b>'+clock(b.c.voyage.elapsed)+'</b>':'')+'<span>Sable at exit</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+(b.drive?'<span>Drive cooldowns</span><b>'+b.drive.trips+'</b>':'')+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div>'+after+'<p>'+theatre.report+'</p>'+(saved?'':'<p>Storage unavailable.</p>')+button('theatre','Campaign chart'),'')
+      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b>'+(b.c.voyage?'<span>Approach · '+b.c.voyage.route+'</span><b>'+clock(b.c.voyage.elapsed)+'</b>':'')+'<span>Sable at exit</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+(b.drive?'<span>Drive cooldowns</span><b>'+b.drive.trips+'</b>':'')+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div>'+after+'<p>'+theatre.report+'</p>'+(saved===null?boardWarning:saved?'':'<p>Storage unavailable.</p>')+button('theatre',saved===null?'Reload board':'Campaign chart'),'')
       $('reason').textContent=s.reason
       return
     }
     front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs,systems:b.own})
-    const ok=writeFront(front)
+    const ok=line.save(front)
     show(won?'Patrol successful':'Patrol failed',
       '<label>North Line · '+sectors[b.index]+'<span>Turn '+b.c.turn+'</span></label><p id="reason"></p>'+
       timeSheet(b)+'<p>'+front.report+'</p><div class="summary"><span>'+b.rival+'</span><b>'+(b.sunk?'Sunk':'Survived')+
       '</b><span>Hull</span><b>'+hullState(s)+'</b><span>Torpedoes left</span><b>'+b.ammo+
-      '</b></div>'+(ok?'':'<p>Progress is temporary. Storage unavailable.</p>')+button('returnLine',front.result?'Campaign result':'Next deployment'),'')
+      '</b></div>'+(ok===null?boardWarning:ok?'':'<p>Progress is temporary. Storage unavailable.</p>')+button('returnLine',ok===null?'Reload board':front.result?'Campaign result':'Next deployment'),'')
     $('reason').textContent=s.reason
     return
   }
@@ -1793,29 +1795,69 @@ async function inspectHull(){
     act('inspectHull').textContent='Return to profile'
   }catch(err){console.error(err);host.textContent='3D inspection requires WebGL2.'}
 }
+const boardWarning='<p>The campaign changed in another tab. This result was not saved.</p>'
+function boardConflict(slot){
+  const name=slot===line?'North Line':'Breakwater'
+  show(name+' save changed','<p>Another tab changed this campaign. Reload the saved board to review the latest turn. Your action was not applied.</p>'+
+    button('reloadBoard','Reload board')+button('home','Title screen'),'')
+  const reload=panel.querySelector('[data-act=reloadBoard]')
+  reload.onclick=e=>{
+    e.stopPropagation()
+    if(slot===line)campaign()
+    else showTheatre()
+  }
+  reload.focus()
+}
+function staleBoard(slot){
+  if(!slot.changed())return false
+  boardConflict(slot)
+  return true
+}
+function updateTheatre(next){
+  const slot=fleetSlot(theatre.region)
+  if(slot.save(next)===null)return boardConflict(slot)
+  showTheatre()
+}
+function updateLine(next){
+  if(line.save(next)===null)return boardConflict(line)
+  campaign()
+}
 function showTheatre(){
   if(s)home()
   else releaseModel()
+  const {turn,saved}=fleetSlot(theatre.region).open()
+  theatre=turn
   if(theatre.voyage){
     showPage('breakwater','','')
     return openVoyage(theatre,panel,recordBoard,job=>{
+      if(staleBoard(fleetSlot(theatre.region)))return
       sound??=createSound()
       start(sortie(theatre,job))
-    },()=>{delete theatre.voyage;showTheatre()},home,()=>{
+    },()=>{
+      const {voyage,...remaining}=theatre
+      updateTheatre(remaining)
+    },home,()=>{
       sound??=createSound()
       if(!prefs.muted&&prefs.volume)sound.cue('dispatch')
-    })
+    },()=>boardConflict(fleetSlot(theatre.region)))
   }
-  const ok=recordBoard()
-  showPage('breakwater',theatreSheet(theatre)+(ok?'':'<p>Storage unavailable.</p>'),'')
+  showPage('breakwater',theatreSheet(theatre)+(saved?'':'<p>Storage unavailable.</p>'),'')
+  focusBoard()
 }
 function campaign(){
   if(s)home()
-  showPage('northLine',command(front,writeFront(front),checkpoint.recovered),'')
-  checkpoint.recovered=false
+  const {turn,saved,recovered}=line.open()
+  front=turn
+  showPage('northLine',command(front,saved,recovered),'')
+  focusBoard()
 }
-// Cancel returns to the board the player was reading. Reopening it via
-// campaign() or showTheatre() would also save a potentially stale turn.
+function focusBoard(){
+  const heading=$('panelTitle')
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
+}
+// Cancel restores the board the player was reading without touching storage.
+// A subsequent edit must still match the stored turn.
 function boardPrompt(screen,opener,keep,html){
   const board=panel.dataset.screen
   const nodes=[...panel.children]
@@ -2122,8 +2164,9 @@ function patrolDecision(action){
   const load=action==='load'
   if(slot.unavailable)return pausePage('Storage unavailable','<p>The patrol is still open.</p>','Back')
   if(load&&(!slot.state||slot.state.result))return saveDesk()
+  const review=load&&reviewBoard(slot.state.battle)
   const apply=()=>{
-    if(!unchangedPatrol(slot))return checkpointChanged()
+    if(!unchangedPatrol(slot)||(review&&!review.adopt()))return checkpointChanged()
     if(load)return start(slot.state)
     if(!savePatrol(s))return pausePage('Patrol not saved','<p>The patrol is still open.</p>','Back')
     sound.cue('save')
@@ -2132,7 +2175,7 @@ function patrolDecision(action){
   }
   if(slot.current===null&&slot.prior===null)return apply()
   const label=slot.state?patrolDetail(slot.state):'Unreadable patrol save'
-  const warning=load?'Unsaved progress will be lost.'+(slot.state.battle&&olderThanBoard(slot.state.battle)?
+  const warning=load?'Unsaved progress will be lost.'+(review?.older?
     ' Finishing this older patrol will replace the current campaign.':''):'Replace the manual patrol save?'
   pausePage(load?'Load patrol?':'Replace patrol save?','<div class="checkpointPair"><p><strong>'+(slot.recovered?'Backup':'Manual save')+'</strong><br>'+label+
     '</p><p><strong>Current patrol</strong><br>'+patrolDetail(s)+'</p></div><p>'+warning+'</p>'+
@@ -2364,17 +2407,15 @@ const actions={
   refitTheatre:()=>{
     const after=nextDay(theatre,null)
     if(after.result==='loss')return show('Refit ends operation','<p>'+after.reason+'</p>'+button('theatre','Return to orders')+button('endTheatre','Refit and accept defeat'),'')
-    theatre=after
-    showTheatre()
+    updateTheatre(after)
   },
-  endTheatre:()=>{theatre=nextDay(theatre,null);showTheatre()},
+  endTheatre:()=>updateTheatre(nextDay(theatre,null)),
   resetTheatre:()=>boardPrompt('newOperation','resetTheatre','theatre','<p>Replace Breakwater progress? North Line and the manual patrol save are separate.</p>'+button('replaceTheatre','Begin new operation')+button('theatre','Keep current operation')),
-  replaceTheatre:()=>{theatre=newTheatre(crypto.getRandomValues(new Uint32Array(1))[0],theatre.region);showTheatre()},
-  restoreWar:()=>{const {state}=loadPatrol();if(state?.battle)start(state);else home()},
-  refit:()=>{front=advance(front,0,null);campaign()},
-  cover:()=>{if(!front.reserveUsed){front=advance(front,null,null,true);campaign()}},
+  replaceTheatre:()=>updateTheatre(newTheatre(crypto.getRandomValues(new Uint32Array(1))[0],theatre.region)),
+  refit:()=>updateLine(advance(front,0,null)),
+  cover:()=>{if(!front.reserveUsed)updateLine(advance(front,null,null,true))},
   newWar:()=>boardPrompt('campaignSeed','newWar','returnLine','<p>Replace the current campaign with a new front. The manual patrol save is separate.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" required min="0" max="4294967295" value="'+crypto.getRandomValues(new Uint32Array(1))[0]+'">'+button('shuffle','Randomize')+'</div>'+button('replace','Begin campaign')+button('returnLine','Keep current campaign')),
-  replace:()=>{if($('series').reportValidity()){front=newFront($('series').valueAsNumber);campaign()}},
+  replace:()=>{if($('series').reportValidity())updateLine(newFront($('series').valueAsNumber))},
   dock,debriefDock:dock,replay,
   rush:()=>start(nextPatrol(pending,'rush')),
   yard:()=>start(nextPatrol(pending,'yard')),
@@ -2447,10 +2488,19 @@ const actions={
   },
   inset:()=>{inset=!inset;view(true);refresh()},
   start:()=>start(create()),resume:()=>{
-    const {state,recovered}=loadPatrol()
-    if(state?.battle&&olderThanBoard(state.battle)){
-      return show('Older campaign','Finishing this saved patrol will replace the current '+(state.battle.assigned?'Breakwater':'North Line')+' campaign.'+button('restoreWar','Resume older campaign'),cancelBack)
+    const slot=patrolSnapshot()
+    const {state,recovered}=slot
+    const review=reviewBoard(state?.battle)
+    if(review?.older){
+      show('Older campaign','Finishing this saved patrol will replace the current '+(state.battle.assigned?'Breakwater':'North Line')+' campaign.'+button('restoreWar','Resume older campaign'),cancelBack)
+      panel.querySelector('[data-act=restoreWar]').onclick=e=>{
+        e.stopPropagation()
+        if(!unchangedPatrol(slot)||!review.adopt())return show('Save changed','<p>Review the campaign again before resuming.</p>')
+        start(state)
+      }
+      return
     }
+    if(review&&!review.adopt())return show('Save changed','<p>Review the campaign again before resuming.</p>')
     if(!state||state.result)return show('Save unavailable','A playable snapshot could not be found.')
     start(state)
     if(recovered)show('Previous save restored','The newest save could not be read. Resuming from '+clock(s.time)+'.','Continue')
@@ -3046,15 +3096,16 @@ document.onclick=e=>{
   if(target?.dataset.slot!==undefined){slot=+target.dataset.slot;periods('[data-slot="'+slot+'"]');return}
   if(target?.dataset.unit){selectTrack(target.dataset.unit);return}
   if(target?.dataset.voyage!==undefined){
-    theatre.voyage={job:+target.dataset.voyage,route:null,elapsed:0}
-    return showTheatre()
+    return updateTheatre({...theatre,voyage:{job:+target.dataset.voyage,route:null,elapsed:0}})
   }
   if(target?.dataset.job!==undefined){
+    if(staleBoard(fleetSlot(theatre.region)))return
     sound??=createSound()
     start(sortie(theatre,+target.dataset.job))
     return
   }
   if(target?.dataset.sector!==undefined){
+    if(staleBoard(line))return
     sound??=createSound()
     start(sortie(front,+target.dataset.sector))
     return
