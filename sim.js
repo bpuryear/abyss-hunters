@@ -554,7 +554,7 @@ function damage(s) {
     cost=stormCost
   }
   if(s.battle){
-    if(pressure||impact)s.battle.hullDamage=pressure&&impact&&s.hull?pressure+' and '+impact.toLowerCase():pressure||impact
+    if(pressure||impact)s.battle.hullDamage=pressure&&impact?pressure+' and '+impact.toLowerCase():pressure||impact
     else if(s.battle.hullDamage)delete s.battle.hullDamage
   }
   if (warning!==s.damage) report(s,warning || hazardEnded(s.damage))

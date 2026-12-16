@@ -59,3 +59,23 @@ test('a grounding that breaks the hull is distinct from a flooded boat',()=>{
   assert.equal(final.water,70)
   for(const text of reasons)assert.match(text,/ground|seabed|scrap|bottom/i)
 })
+
+test('a grounding that consumes the remaining hull still reports simultaneous storm damage',()=>{
+  const {state:s}=decodeBattle('[103,2,422,[[0,"ocean207-2",0,"manual"],[0,"depth",0],[0,"speed",0]],2815630171]')
+  // Put a shallow bank under the boat for the final storm tick.
+  delete s.battle.relief164
+  s.depth=s.targetDepth=12
+  s.hazards=[{x:s.x,y:s.y,radius:200,limit:5}]
+  step(s)
+  assert.equal(s.depth,5)
+  assert.equal(s.result,'loss')
+  assert.match(s.reason,/Grounding and storm damage/)
+})
+
+test('an incident on the last flooding tick retains the interrupted repair time',()=>{
+  const frames=[{time:41,water:99},{time:42,incident:'Trim breach',water:100,repair:17}]
+  const line=outcomeLine({battle:{},hull:0,result:'loss'},frames)
+  assert.match(line,/Trim breach/)
+  assert.match(line,/99%/)
+  assert.match(line,/Repairs had 17 s left/)
+})

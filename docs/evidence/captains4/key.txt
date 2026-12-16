@@ -1,0 +1,10 @@
+Matched departures, seed 5. Same regional route in both maps. Controlled priority and closure only at initialization. Reload at 90 s under same experimental conditions. Compared every second through 800 s with absent scheduled-traffic simulation, idle (zero speed order, drift) and moving. Same conditions required on replay because journal stores seed, not interventions. A is native stock seed 5. B–D are experimental. UI samples from Norwegian Sea idle runs.
+SHA256 stock HTML 71a6df829c653ab44572cea62eeb9b5d71ddb4b6f270e9e21959700e23da7f37
+{"mode":"ocean207-1","label":"A","priority":"company","closed":true,"wait":120,"arrival":664,"initial":[210,12],"final":[210,12],"idleM":312,"movingM":3932}
+{"mode":"ocean207-1","label":"B","priority":"schedule","closed":true,"split":120,"arrival":574,"initial":[210,12],"final":[12,210],"idleM":312,"movingM":3932}
+{"mode":"ocean207-1","label":"C","priority":"schedule","closed":false,"arrival":574,"initial":[210,12],"final":[210,12],"idleM":312,"movingM":3932}
+{"mode":"ocean207-1","label":"D","priority":"company","closed":false,"arrival":574,"initial":[210,12],"final":[210,12],"idleM":312,"movingM":3932}
+{"mode":"ocean207-2","label":"A","priority":"company","closed":true,"wait":120,"arrival":664,"initial":[210,12],"final":[210,12],"idleM":312,"movingM":3932}
+{"mode":"ocean207-2","label":"B","priority":"schedule","closed":true,"split":120,"arrival":574,"initial":[210,12],"final":[12,210],"idleM":312,"movingM":3932}
+{"mode":"ocean207-2","label":"C","priority":"schedule","closed":false,"arrival":574,"initial":[210,12],"final":[210,12],"idleM":312,"movingM":3932}
+{"mode":"ocean207-2","label":"D","priority":"company","closed":false,"arrival":574,"initial":[210,12],"final":[210,12],"idleM":312,"movingM":3932}

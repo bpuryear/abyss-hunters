@@ -12,6 +12,22 @@ export function nearestTime(points,x,y,scale){
       best=i
     }
   }
+  // At close zoom the one-second positions can be more than two hit
+  // radii apart. Bridge consecutive samples only, with the same tolerance.
+  if(best>=0)return best
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i]
+    if(b.t!==a.t+1)continue
+    const dx=b.x-a.x,dy=b.y-a.y
+    const along=(x-a.x)*dx+(y-a.y)*dy,length=dx*dx+dy*dy
+    if(along<=0||along>=length)continue
+    const f=along/length
+    const d=(x-a.x-f*dx)**2+(y-a.y-f*dy)**2
+    if(d<distance||best<0&&d===distance){
+      distance=d
+      best=i===1||f>.5?i:i-1
+    }
+  }
   return best
 }
 

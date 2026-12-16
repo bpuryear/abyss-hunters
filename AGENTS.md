@@ -4,7 +4,9 @@
 
 The dedicated art asset thread owns all 3D asset creation and edits, including procedural models embedded in game code, materials, textures and animation assets. Leave asset changes and their pull requests to that thread. Gameplay agents should record visual issues, reference views and integration needs here and focus their changes on simulation, controls, UI and testing.
 
-Art handoff · The 1944 Gato bridge shipped in #63. The 1943 T class still uses the shared tower on main. Check the two silhouettes at the same camera distance in beam and quarter views, including a turn and a low view beneath the bridge. Preserve the simulation footprint.
+Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Check the shadow footprint at 512 texels per 250 m against the intended world radius. Compare fully compressed blades with upright ones during grounding for sideways motion away from the anchor. Please address both on the art branch.
+Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge in #69. Keep the same camera distance for future silhouette comparisons and preserve the simulation footprint.
+
 
 ## Standing priority · Sandbox systems first
 

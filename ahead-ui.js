@@ -65,14 +65,23 @@ export function mountAhead(panel,toggle,refresh,link){
     open=!open
     refresh()
   }
+  let lastX,lastY
   graph.onpointermove=e=>{
+    // Replacing the SVG can dispatch a move beneath a stationary pointer.
+    // Only a new pointer position takes control from hazard tracking.
+    if(tracking&&e.clientX===lastX&&e.clientY===lastY)return
+    lastX=e.clientX
+    lastY=e.clientY
     const rect=graph.getBoundingClientRect()
     const i=aheadIndex((e.clientX-rect.left)/rect.width,points)
     prior=null
     track(false)
     if(i!==index)select(i)
   }
-  graph.onpointerleave=()=>{if(!tracking&&document.activeElement!==graph)select(least)}
+  graph.onpointerleave=()=>{
+    lastX=lastY=undefined
+    if(!tracking&&document.activeElement!==graph)select(least)
+  }
   graph.onkeydown=e=>{
     const to={ArrowRight:index+1,ArrowLeft:index-1,Home:0,End:points.length-1}[e.key]
     if(to===undefined)return

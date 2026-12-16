@@ -159,7 +159,7 @@ export function outcomeLine(s,frames){
   if(s.result==='win')return (last.watchAt!=null?'Kelda’s arrival recorded at '+clock(last.secure)+'. ':last.filedAt?'Diversion filed at '+clock(last.filedAt)+'. ':'Mission complete. ')+'Sable cleared '+last.gate+' after '+last.hold+' consecutive seconds.'
   if(!s.hull){
     if(s.battle.hullFailed)return s.reason
-    if(last.incident&&last.water===100&&frames.length>1)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'
+    if(last.incident&&last.water===100&&frames.length>1)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'+(last.repair?' Repairs had '+last.repair+' s left.':'')
     return s.reason
   }
   if(last.dispatch&&!last.secure)return last.dispatch+' Distance '+last.stationRange+' m.'

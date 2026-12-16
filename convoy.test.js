@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {newConvoy,moveConvoy,convoyEvent} from './convoy.js'
+import {newConvoy,moveConvoy,convoyEvent,convoyIncident} from './convoy.js'
 import {startEncounter} from './planner.js'
 import {step} from './sim.js'
 import {encodeBattle,decodeBattle} from './single-check.js'
@@ -130,6 +130,32 @@ test('convoy notices follow each seed schedule and are silent outside its bounda
     for(const offset of [-1,0,1]){
       assert.equal(convoyEvent(g,g.delay+offset),offset?'':'Bergen reports engine trouble.')
       assert.equal(convoyEvent(g,g.delay+g.service+offset),offset?'':'Bergen reports engine trouble cleared.')
+    }
+  }
+})
+
+test('incident inspection follows the announced ship on coincident schedules',()=>{
+  const g=newConvoy(7),time=g.delay
+  g.arrivedAt=time
+  assert.deepEqual(convoyIncident(g,time),{id:'G2',message:'Bergen reports engine trouble.'})
+  g.port197=true
+  assert.deepEqual(convoyIncident(g,time),{id:'G1',message:'Fjord reached the pilot station.'})
+  g.shuttle207=true
+  g.shuttle={stamp:time,message:'Puffin · Southbound.'}
+  assert.deepEqual(convoyIncident(g,time),{id:'G3',message:convoyEvent(g,time)})
+  assert.equal(convoyIncident(g,time+1),null)
+})
+
+test('a traffic yield at the cargo cutoff masks only the label of a closed berth',()=>{
+  for(const held of [true,false]){
+    const g=startEncounter(7,false,0,true,'ocean207-2','manual').battle.convoy
+    g.berthHold=held
+    const bergen=g.members[1]
+    for(let t=1;t<149;t++)moveConvoy(g,t)
+    for(const t of [149,150]){
+      moveConvoy(g,t,[obstacle(bergen,100)])
+      assert.equal(bergen.job,'Yielding')
+      assert.equal(!!g.cargoPending,held&&t===150)
     }
   }
 })
