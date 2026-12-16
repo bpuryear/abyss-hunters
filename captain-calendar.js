@@ -42,10 +42,31 @@ export const surveySite={x:1000,y:2500,radius:500,due:1200}
 export const surveySeconds=60
 export const volunteerFrom=180
 export const volunteerUntil=surveySite.due-surveySeconds
-export function canVolunteer(s){
+export function surveyWindowOpen(s){
   const c=s.battle?.career
   return !!(c?.morrowWindow&&s.battle.c.seed===8&&c.mission==='explore'&&!c.survey&&!s.result&&
     s.time>=volunteerFrom&&s.time<=volunteerUntil)
+}
+
+// Estimate distance optimistically, then check braking separately. Even at the latest
+// start the first slow sample can be taken on the next tick. All current
+// profiles add at most 1.69 kn along the layer plus 0.47 kn across it.
+export function canVolunteer(s){
+  return surveyWindowOpen(s)&&!surveyBlocker(s)
+}
+export function surveyBlocker(s){
+  const travel=volunteerUntil-s.time
+  const accelerating=Math.min(travel,Math.floor((28-s.speed)/.5))
+  const speedSum=accelerating*(s.speed+.25*(accelerating+1))+(travel-accelerating)*28
+  const reach=(speedSum+4+(travel+1)*2.16)*.514444
+  const distance=Math.hypot(s.x-surveySite.x,s.y-surveySite.y)
+  if(distance>surveySite.radius+reach)
+    return 'Linden Roads · '+Math.ceil(distance)+' m · too far away to spend a full minute on site by 06:20 UTC.'
+  // Immediate stopping order, using the same active cooling limit as step().
+  let speed=s.speed
+  for(let tick=0;speed>4&&tick<=travel;tick++)
+    speed-=tick<s.battle.drive?.cooldown&&speed>8?1.5:.5
+  return speed>4?'Too fast to slow to 4 kn and complete a full minute by 06:20 UTC.':''
 }
 export const surveyOffered=({portReport:r,seed})=>seed===8&&r?.responder==='none'&&!r.reliefAvailable
 

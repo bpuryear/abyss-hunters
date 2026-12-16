@@ -10,7 +10,7 @@ import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
-import {canVolunteer,surveySite} from './captain-calendar.js'
+import {canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
@@ -111,13 +111,17 @@ function offerRescue(s) {
   report(s,'Wren reports six survivors from Runa. Diversion possible.')
 }
 
+// Existing journals could accept a distant offer right up to the cutoff.
+// Replay that choice without relaxing the original time or mission checks.
+export function replaySurveyOrder(s){
+  if(!surveyWindowOpen(s))return false
+  s.battle.career.survey={...surveySite,seconds:0,volunteeredAt:s.time}
+  report(s,'Volunteered for Morrow’s weather survey. Send by 06:20 UTC. Helm and exit unchanged.')
+  return true
+}
+
 export function order(s,key,value) {
-  if(key==='volunteerSurvey'){
-    if(value!=null||!canVolunteer(s))return false
-    s.battle.career.survey={...surveySite,seconds:0,volunteeredAt:s.time}
-    report(s,'Volunteered for Morrow’s weather survey. Send by 06:20 UTC. Helm and exit unchanged.')
-    return true
-  }
+  if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
   if(key==='survey')return beginSurvey(s,value)
   if(key==='bookExit'){
     if(value!=null||!bookExit(s))return false
