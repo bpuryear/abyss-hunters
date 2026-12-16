@@ -2212,8 +2212,11 @@ function battleBriefLabel(state){
 }
 function singleOrders(){
   if(s.battle.career){
-    const f=s.battle.career.ferry
-    const task=f.responder==='Sable'?'Passengers aboard.':f.responder==='Lark'?'Lark covered the ferry.':f.responder?'No relief available.':'Morrow needs help at Linden Roads. Enter the marked 400 m circle within the first 15 minutes, by 06:15 UTC. Lark may respond if you miss the transfer.'
+    const {ferry:f,pickup:p}=s.battle.career
+    const task=!f?(!p?'Explore West Sound. North Haven remains closed by the storm.':
+      p.at?p.cargo+' aboard. Return to port for delivery.':s.time>=p.due?'Transfer missed. Continue at sea or return to port.':
+      (p.name==='Lark'?'Lark sailed on time. Meet her moving east for island mail by 06:15 UTC.':'Collect supplies at West Pier by 06:20 UTC.')+' Enter the marked 400 m circle.'):
+      f.responder==='Sable'?'Passengers aboard.':f.responder==='Lark'?'Lark covered the ferry.':f.responder?'No relief available.':'Morrow needs help at Linden Roads. Enter the marked 400 m circle within the first 15 minutes, by 06:15 UTC. Lark may respond if you miss the transfer.'
     return career.record(s)+'<p>'+task+'</p><p>Continue exploring or return by holding inside the gold circle at '+s.goal.name+' for '+s.goal.hold+' uninterrupted seconds. Traffic resets the hold.</p>'
   }
   if(s.battle.reports166){

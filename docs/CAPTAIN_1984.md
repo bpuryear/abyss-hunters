@@ -1,4 +1,4 @@
-# A first departure in 1984
+# Two departures in 1984
 
 [Campaign #223](https://github.com/bpuryear/abyss-hunters/issues/223) · [Chart and port #5](https://github.com/bpuryear/abyss-hunters/issues/5) · [Continuity #6](https://github.com/bpuryear/abyss-hunters/issues/6)
 
@@ -16,6 +16,21 @@ Previewing orders leaves the campaign untouched. Sailing saves the departure and
 
 Run `npm test`, `npm run build`, `npm run offline`, `node tools/captain-first.mjs` and `node tools/captain-transfer.mjs`. The browser tests used software Chromium on Linux with controlled time.
 
+## Returning to Faslane
+
+A safe return replaces the at-sea replay with a dated port report in the same campaign slot. **Continue campaign** opens that report. **Service record** identifies the responder. **Review orders** previews the 19 June departure. Only sailing changes the save. After the second return, Continue opens the final report and service record.
+
+| 18 June | 19 June at 06:00 UTC | Result at port |
+| --- | --- | --- |
+| [Sable brings the passengers home](evidence/captain-1984/ferry-port.jpg) | [Island mail](evidence/captain-1984/ferry-preview.jpg) opens. [Lark moves east](evidence/captain-1984/ferry-second.jpg) until 06:15. | [Mail delivered](evidence/captain-1984/ferry-history.jpg) |
+| [Lark covers the ferry](evidence/captain-1984/free-port.jpg) | [Pier supplies](evidence/captain-1984/free-preview.jpg) replaces the crossing. [West Pier](evidence/captain-1984/free-second.jpg) has a 06:20 deadline. | [Supplies delivered](evidence/captain-1984/free-history.jpg) |
+
+The [browser replay](evidence/captain-1984/returns.json) uses the offline build at 1440×900 in Linux Chromium with controlled time. Run `node tools/captain-return.mjs` after building the offline file. Both runs start with the same appointment and seed. Each reloads before the first arrival, in port, five seconds after departing again, before delivery and after settlement. The first returns occur at different times. Compare both second departures at the same UTC. The second service record must list each patrol once.
+
+The automated tests also cross the choices. Free patrol can rescue Morrow. Accepting the ferry request and sailing elsewhere leaves the transfer to Lark if available. The unavailable-vessel comparison uses a simulation fixture. A second Free patrol can observe Lark's scheduled crossing without collecting anything. A stale tab with an older checkpoint cannot overwrite an already committed return in the sequential write test.
+
+An independent agent reviewing the replacement report and preview identified the cargo and next steps. The reviewer questioned which sailing was cancelled and whether the patrol estimate was travel time to the pier. The revised screens name Lark and label total patrol time. Human comprehension remains untested.
+
 ## Remaining campaign work
 
-This increment covers departure and at-sea recovery only. After return the title restores the last at-sea save. Port settlement, a changed sailing, a playable second departure, additional navies, career progression and conflict resolution remain open. The present storm is a public report with no port access change yet. Morrow is a chart rendezvous with no separate 3D vessel. The replay loader currently supports the first 24 simulated hours of a patrol. Long replay cost, cross-tab concurrency and a backup slot need further verification.
+The playable sequence ends at the second port report. The next departure uses a fixed overnight interval and resets the boat. North Haven is marked closed on the chart but has no selectable route to block. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, war endings and loss handling remain open. A failed voyage still offers the last checkpoint. Each patrol supports saves for less than 24 simulated hours. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.

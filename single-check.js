@@ -101,7 +101,7 @@ function checksum(text){
   return n>>>0
 }
 
-export function decodeBattle(raw,mission){
+export function decodeBattle(raw,mission,larkSailing=false){
   if(typeof raw!=='string'||raw.length>maxBytes)return null
   try{
     const packet=JSON.parse(raw)
@@ -129,11 +129,11 @@ export function decodeBattle(raw,mission){
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
     if(mission!==undefined){
-      if(!['ferry','free'].includes(mission)||storedVersion!==103||seed!==7||code!==0||helm!=='manual'||time>=86400)return null
+      if(!['ferry','free','onward','replacement','explore'].includes(mission)||storedVersion!==103||seed!==7||code!==0||helm!=='manual'||time>=86400)return null
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=mission?startCareerPatrol(mission):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission,larkSailing):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(patrol&&state.battle.patrol204!==true)return null
     if(version>=51&&state.battle.convoy?.shuttle207!==true)return null
     if(automatic){
@@ -260,7 +260,7 @@ function checkpoint(raw,summary){
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=s.battle.career?decodeBattle(raw,s.battle.career.mission):verified?.raw===raw?verified:decodeBattle(raw)
+  const replay=s.battle.career?decodeBattle(raw,s.battle.career.mission,s.battle.career.larkSailing):verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
