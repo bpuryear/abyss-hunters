@@ -266,14 +266,15 @@ function titleConditions({battle,speed,depth}){
 // Focus can arrive before the visible preview changes. Each choice needs its
 // own description, including the source when the button just says Continue.
 function describeSaves(){
-  for(const [id,button,state,source] of [
-    ['manualSummary',act('continueBattle'),titleSlot.state,titleSlot.recovered?'Backup':'Manual save'],
-    ['tabSummary',act('resumeTab'),tabSlot?.replay.state,'This tab']
+  const saved=titleSlot.state,tab=tabSlot?.replay.state
+  for(const [id,button,state,peer,source] of [
+    ['manualSummary',act('continueBattle'),saved,tab,titleSlot.recovered?'Backup':'Manual save'],
+    ['tabSummary',act('resumeTab'),tab,saved,'This tab']
   ]){
-    const recap=state&&resumeBrief(state,keys.pause)
+    const recap=state&&resumeBrief(state,keys.pause,peer)
     const single=button.textContent==='Continue'
     const text=state?[
-      single&&source,boatLocation(state),single&&clock(state.time)+' elapsed',
+      single&&source,recap?.lead,boatLocation(state),single&&clock(state.time)+' elapsed',
       clock(Math.max(0,state.deadline-state.time))+' left',recap?.status,
       recap?.window.replace(keys.pause+' to resume','After loading, '+keys.pause+' to resume'),
       recap?.orders||titleConditions(state),!recap&&button.dataset.hint.replace('{pause}',keys.pause)
