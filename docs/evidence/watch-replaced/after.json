@@ -1,0 +1,291 @@
+{
+  "baseline": false,
+  "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]",
+  "browser": "156.0.8078.79",
+  "sha256": "bb121e1b85829b6c70844f62847fe6e2eb26d9a1f2d7ef774d2c9e4127405a24",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "depth": 40,
+      "held": {
+        "clock": "08:54",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          40
+        ]
+      },
+      "before": {
+        "focus": "end",
+        "next": "end",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 533,
+        "reading": "Review 08:53\nActual 39 m\nOrdered 59 m",
+        "marks": "First sample 08:53\nReplaced 08:54",
+        "jumps": [
+          "First sample 08:53",
+          "Replaced 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": false
+      },
+      "after": {
+        "focus": "first",
+        "next": "prev-crew",
+        "onNext": false,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 40 m",
+        "marks": "Reached at first sample · 08:54",
+        "jumps": [
+          "Reached at first sample · 08:54"
+        ],
+        "endHidden": true,
+        "endDisabled": false
+      },
+      "tab": {
+        "focus": "prev-crew",
+        "next": "prev-crew",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 40 m",
+        "marks": "Reached at first sample · 08:54",
+        "jumps": [
+          "Reached at first sample · 08:54"
+        ],
+        "endHidden": true,
+        "endDisabled": false
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "depth": 50,
+      "held": {
+        "clock": "08:54",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          50
+        ]
+      },
+      "before": {
+        "focus": "end",
+        "next": "end",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 533,
+        "reading": "Review 08:53\nActual 39 m\nOrdered 59 m",
+        "marks": "First sample 08:53\nReplaced 08:54",
+        "jumps": [
+          "First sample 08:53",
+          "Replaced 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": false
+      },
+      "after": {
+        "focus": "first",
+        "next": "prev-crew",
+        "onNext": false,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 50 m",
+        "marks": "First sample 08:54\nNot yet reached",
+        "jumps": [
+          "First sample 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": true
+      },
+      "tab": {
+        "focus": "prev-crew",
+        "next": "prev-crew",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 50 m",
+        "marks": "First sample 08:54\nNot yet reached",
+        "jumps": [
+          "First sample 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "depth": 40,
+      "held": {
+        "clock": "08:54",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          40
+        ]
+      },
+      "before": {
+        "focus": "end",
+        "next": "end",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 533,
+        "reading": "Review 08:53\nActual 39 m\nOrdered 59 m",
+        "marks": "First sample 08:53\nReplaced 08:54",
+        "jumps": [
+          "First sample 08:53",
+          "Replaced 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": false
+      },
+      "after": {
+        "focus": "first",
+        "next": "prev-crew",
+        "onNext": false,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 40 m",
+        "marks": "Reached at first sample · 08:54",
+        "jumps": [
+          "Reached at first sample · 08:54"
+        ],
+        "endHidden": true,
+        "endDisabled": false
+      },
+      "tab": {
+        "focus": "prev-crew",
+        "next": "prev-crew",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 40 m",
+        "marks": "Reached at first sample · 08:54",
+        "jumps": [
+          "Reached at first sample · 08:54"
+        ],
+        "endHidden": true,
+        "endDisabled": false
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "depth": 50,
+      "held": {
+        "clock": "08:54",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          50
+        ]
+      },
+      "before": {
+        "focus": "end",
+        "next": "end",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 533,
+        "reading": "Review 08:53\nActual 39 m\nOrdered 59 m",
+        "marks": "First sample 08:53\nReplaced 08:54",
+        "jumps": [
+          "First sample 08:53",
+          "Replaced 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": false
+      },
+      "after": {
+        "focus": "first",
+        "next": "prev-crew",
+        "onNext": false,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 50 m",
+        "marks": "First sample 08:54\nNot yet reached",
+        "jumps": [
+          "First sample 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": true
+      },
+      "tab": {
+        "focus": "prev-crew",
+        "next": "prev-crew",
+        "onNext": true,
+        "tag": "BUTTON",
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "focusVisible": true,
+        "ring": true,
+        "slider": 534,
+        "reading": "Now 08:54\nActual 40 m\nOrdered 50 m",
+        "marks": "First sample 08:54\nNot yet reached",
+        "jumps": [
+          "First sample 08:54"
+        ],
+        "endHidden": false,
+        "endDisabled": true
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

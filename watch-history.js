@@ -167,10 +167,13 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     const same=reached===start
     const sampled=pending?Number(f.orderedDepth.toFixed(1))+' m · ':''
     first.textContent=sampled+(same?'Reached at first sample · ':'First sample ')+clock(start)
+    // A replacement can collapse both jumps or leave the new order in progress.
+    const unavailable=reached==null&&changed==null
+    if((same||unavailable)&&document.activeElement===end)first.focus()
     end.hidden=same
     first.onclick=()=>select(start)
     end.textContent=reached!=null?'Reached '+clock(reached):changed!=null?'Replaced '+clock(changed):'Not yet reached'
-    end.disabled=reached==null&&changed==null
+    end.disabled=unavailable
     end.onclick=()=>select(reached??changed)
     markReports(time)
   }
