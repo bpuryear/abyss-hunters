@@ -204,3 +204,20 @@ BUILD=/path/to/582d01f.html OUT=results/depth-before node tools/watch-depth.mjs 
 node tools/watch-held-clock.mjs
 node tools/watch-depth.mjs
 ```
+
+## Reports before crew
+
+[#214](https://github.com/bpuryear/abyss-hunters/issues/214) · [Original](evidence/report-priority/before.jpg) · [Rejected columns](evidence/report-priority/grid.jpg) · [Revised](evidence/report-priority/open.jpg) · [07:30](evidence/report-priority/past.jpg)
+
+At 08:52 with crew history available, Watch now opens with reports above the depth graph. The selected second, flooding and crew changes remain on the same screen. A wider two-column trial exposed six complete reports at 1280×720 with 120% text, but the reviewer lost both exits, Sable and part of the water warning. The same Astra reviewer confirmed the revised stack kept 07:13 readable. The shorter graph makes small changes harder to see and scrolling for older reports may be easy to miss.
+
+| Viewport | Text | Complete rows on 4c877be | Revised |
+| --- | --- | --- | --- |
+| 1280×720 | 100% | 2 | 4 |
+| 1280×720 | 120% | 1 | 3 |
+| 1440×900 | 120% | 5 | 5 |
+| 1920×1080 | 100% | 7 | 7 |
+
+The keyboard path from the slider to search grew from three to seven forward Tabs in this save. The slash shortcut still takes one key. Keeping the timeline next to crew controls lets players reach previous and next changes without crossing a potentially long report list.
+
+[Baseline data](evidence/report-priority/before.json) · [Revised data](evidence/report-priority/after.json). Build with `npm run build && npm run offline`, then run `node tools/report-priority.mjs`. For comparison use `BUILD=/path/to/4c877be.html OUT=results/before node tools/report-priority.mjs --baseline`. The script loads the same saved patrol in Linux Chromium and checks report rows at both edges by hit testing. Search 08:41 Bergen, clear with Escape, pick 07:30 (5% water versus 19% now), return to Latest and check both crew directions. The 1440×900 run also shrinks to 1280×720 and restores while filtered. These are scripted results and agent critique. Human timings and Mac testing remain open.

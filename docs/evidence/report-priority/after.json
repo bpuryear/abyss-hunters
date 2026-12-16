@@ -1,0 +1,1043 @@
+{
+  "baseline": false,
+  "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]",
+  "browser": "156.0.8078.79",
+  "sha256": "481abda066fd7f2b7c144e0806142395cd309496862e1ea7c3132bbf57a40ec3",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "stage": "open",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 19%",
+          "reading": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:52 · 60 s left",
+          "focus": "logClock",
+          "selected": 532,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 24.453125,
+            "width": 476,
+            "height": 671.09375,
+            "top": 24.453125,
+            "right": 1270,
+            "bottom": 695.546875,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 608,
+            "width": 400,
+            "height": 96,
+            "top": 608,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.546875,
+          "searchY": 115.046875,
+          "sliderY": 384.546875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "bergen",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 17%",
+          "reading": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:41 · 60 s left",
+          "focus": "Review 08:41 Traffic · Bergen near West exit",
+          "selected": 521,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 24.453125,
+            "width": 476,
+            "height": 671.09375,
+            "top": 24.453125,
+            "right": 1270,
+            "bottom": 695.546875,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 608,
+            "width": 400,
+            "height": 96,
+            "top": 608,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.546875,
+          "searchY": 115.046875,
+          "sliderY": 384.546875,
+          "visible": [
+            "521"
+          ],
+          "highlight": [
+            "521"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "past",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 5%",
+          "reading": "Review 07:30\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 07:30 · 60 s left",
+          "focus": "Review 07:30 Heavy seas building. Stay at least 15 m below.",
+          "selected": 450,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 24.453125,
+            "width": 476,
+            "height": 671.09375,
+            "top": 24.453125,
+            "right": 1270,
+            "bottom": 695.546875,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 608,
+            "width": 400,
+            "height": 96,
+            "top": 608,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.546875,
+          "searchY": 115.046875,
+          "sliderY": 384.546875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415"
+          ],
+          "highlight": [
+            "450"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "prev",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "Previous crew change at 06:55",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 24.453125,
+            "width": 476,
+            "height": 671.09375,
+            "top": 24.453125,
+            "right": 1270,
+            "bottom": 695.546875,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 608,
+            "width": 400,
+            "height": 96,
+            "top": 608,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.546875,
+          "searchY": 115.046875,
+          "sliderY": 384.546875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "next",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "logClock",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 24.453125,
+            "width": 476,
+            "height": 671.09375,
+            "top": 24.453125,
+            "right": 1270,
+            "bottom": 695.546875,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 608,
+            "width": 400,
+            "height": 96,
+            "top": 608,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.546875,
+          "searchY": 115.046875,
+          "sliderY": 384.546875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        }
+      ],
+      "tabs": 7
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "steps": [
+        {
+          "stage": "open",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 19%",
+          "reading": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:52 · 60 s left",
+          "focus": "logClock",
+          "selected": 532,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 21.140625,
+            "width": 476,
+            "height": 677.703125,
+            "top": 21.140625,
+            "right": 1270,
+            "bottom": 698.84375,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 594,
+            "width": 400,
+            "height": 110,
+            "top": 594,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.84375,
+          "searchY": 111.734375,
+          "sliderY": 384.84375,
+          "visible": [
+            "521",
+            "450",
+            "433"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "bergen",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 17%",
+          "reading": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:41 · 60 s left",
+          "focus": "Review 08:41 Traffic · Bergen near West exit",
+          "selected": 521,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 21.140625,
+            "width": 476,
+            "height": 677.703125,
+            "top": 21.140625,
+            "right": 1270,
+            "bottom": 698.84375,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 594,
+            "width": 400,
+            "height": 110,
+            "top": 594,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.84375,
+          "searchY": 111.734375,
+          "sliderY": 384.84375,
+          "visible": [
+            "521"
+          ],
+          "highlight": [
+            "521"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "past",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 5%",
+          "reading": "Review 07:30\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 07:30 · 60 s left",
+          "focus": "Review 07:30 Heavy seas building. Stay at least 15 m below.",
+          "selected": 450,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 21.140625,
+            "width": 476,
+            "height": 677.703125,
+            "top": 21.140625,
+            "right": 1270,
+            "bottom": 698.84375,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 594,
+            "width": 400,
+            "height": 110,
+            "top": 594,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.84375,
+          "searchY": 111.734375,
+          "sliderY": 384.84375,
+          "visible": [
+            "521",
+            "450",
+            "433"
+          ],
+          "highlight": [
+            "450"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "prev",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "Previous crew change at 06:55",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 21.140625,
+            "width": 476,
+            "height": 677.703125,
+            "top": 21.140625,
+            "right": 1270,
+            "bottom": 698.84375,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 594,
+            "width": 400,
+            "height": 110,
+            "top": 594,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.84375,
+          "searchY": 111.734375,
+          "sliderY": 384.84375,
+          "visible": [
+            "521",
+            "450",
+            "433"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "next",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "logClock",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 794,
+            "y": 21.140625,
+            "width": 476,
+            "height": 677.703125,
+            "top": 21.140625,
+            "right": 1270,
+            "bottom": 698.84375,
+            "left": 794
+          },
+          "helm": {
+            "x": 16,
+            "y": 594,
+            "width": 400,
+            "height": 110,
+            "top": 594,
+            "right": 416,
+            "bottom": 704,
+            "left": 16
+          },
+          "crewY": 532.84375,
+          "searchY": 111.734375,
+          "sliderY": 384.84375,
+          "visible": [
+            "521",
+            "450",
+            "433"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        }
+      ],
+      "tabs": 7
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [
+        {
+          "stage": "open",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 19%",
+          "reading": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:52 · 60 s left",
+          "focus": "logClock",
+          "selected": 532,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 954,
+            "y": 18.21875,
+            "width": 476,
+            "height": 863.5625,
+            "top": 18.21875,
+            "right": 1430,
+            "bottom": 881.78125,
+            "left": 954
+          },
+          "helm": {
+            "x": 16,
+            "y": 774,
+            "width": 400,
+            "height": 110,
+            "top": 774,
+            "right": 416,
+            "bottom": 884,
+            "left": 16
+          },
+          "crewY": 707.78125,
+          "searchY": 108.8125,
+          "sliderY": 547.78125,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "bergen",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 17%",
+          "reading": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:41 · 60 s left",
+          "focus": "Review 08:41 Traffic · Bergen near West exit",
+          "selected": 521,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 954,
+            "y": 18.21875,
+            "width": 476,
+            "height": 863.5625,
+            "top": 18.21875,
+            "right": 1430,
+            "bottom": 881.78125,
+            "left": 954
+          },
+          "helm": {
+            "x": 16,
+            "y": 774,
+            "width": 400,
+            "height": 110,
+            "top": 774,
+            "right": 416,
+            "bottom": 884,
+            "left": 16
+          },
+          "crewY": 707.78125,
+          "searchY": 108.8125,
+          "sliderY": 547.78125,
+          "visible": [
+            "521"
+          ],
+          "highlight": [
+            "521"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "restored",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 17%",
+          "reading": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:41 · 60 s left",
+          "focus": "Review 08:41 Traffic · Bergen near West exit",
+          "selected": 521,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 954,
+            "y": 18.21875,
+            "width": 476,
+            "height": 863.5625,
+            "top": 18.21875,
+            "right": 1430,
+            "bottom": 881.78125,
+            "left": 954
+          },
+          "helm": {
+            "x": 16,
+            "y": 774,
+            "width": 400,
+            "height": 110,
+            "top": 774,
+            "right": 416,
+            "bottom": 884,
+            "left": 16
+          },
+          "crewY": 707.78125,
+          "searchY": 108.8125,
+          "sliderY": 547.78125,
+          "visible": [
+            "521"
+          ],
+          "highlight": [
+            "521"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "past",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 5%",
+          "reading": "Review 07:30\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 07:30 · 60 s left",
+          "focus": "Review 07:30 Heavy seas building. Stay at least 15 m below.",
+          "selected": 450,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 954,
+            "y": 18.21875,
+            "width": 476,
+            "height": 863.5625,
+            "top": 18.21875,
+            "right": 1430,
+            "bottom": 881.78125,
+            "left": 954
+          },
+          "helm": {
+            "x": 16,
+            "y": 774,
+            "width": 400,
+            "height": 110,
+            "top": 774,
+            "right": 416,
+            "bottom": 884,
+            "left": 16
+          },
+          "crewY": 707.78125,
+          "searchY": 108.8125,
+          "sliderY": 547.78125,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181"
+          ],
+          "highlight": [
+            "450"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "prev",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "Previous crew change at 06:55",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 954,
+            "y": 18.21875,
+            "width": 476,
+            "height": 863.5625,
+            "top": 18.21875,
+            "right": 1430,
+            "bottom": 881.78125,
+            "left": 954
+          },
+          "helm": {
+            "x": 16,
+            "y": 774,
+            "width": 400,
+            "height": 110,
+            "top": 774,
+            "right": 416,
+            "bottom": 884,
+            "left": 16
+          },
+          "crewY": 707.78125,
+          "searchY": 108.8125,
+          "sliderY": 547.78125,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "next",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "logClock",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 954,
+            "y": 18.21875,
+            "width": 476,
+            "height": 863.5625,
+            "top": 18.21875,
+            "right": 1430,
+            "bottom": 881.78125,
+            "left": 954
+          },
+          "helm": {
+            "x": 16,
+            "y": 774,
+            "width": 400,
+            "height": 110,
+            "top": 774,
+            "right": 416,
+            "bottom": 884,
+            "left": 16
+          },
+          "crewY": 707.78125,
+          "searchY": 108.8125,
+          "sliderY": 547.78125,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        }
+      ],
+      "tabs": 7
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "steps": [
+        {
+          "stage": "open",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 19%",
+          "reading": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:52 · 60 s left",
+          "focus": "logClock",
+          "selected": 532,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 1434,
+            "y": 64.515625,
+            "width": 476,
+            "height": 950.953125,
+            "top": 64.515625,
+            "right": 1910,
+            "bottom": 1015.46875,
+            "left": 1434
+          },
+          "helm": {
+            "x": 16,
+            "y": 968,
+            "width": 400,
+            "height": 96,
+            "top": 968,
+            "right": 416,
+            "bottom": 1064,
+            "left": 16
+          },
+          "crewY": 844.46875,
+          "searchY": 155.109375,
+          "sliderY": 684.46875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181",
+            "60",
+            "0"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "bergen",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 17%",
+          "reading": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:41 · 60 s left",
+          "focus": "Review 08:41 Traffic · Bergen near West exit",
+          "selected": 521,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 1434,
+            "y": 64.515625,
+            "width": 476,
+            "height": 950.953125,
+            "top": 64.515625,
+            "right": 1910,
+            "bottom": 1015.46875,
+            "left": 1434
+          },
+          "helm": {
+            "x": 16,
+            "y": 968,
+            "width": 400,
+            "height": 96,
+            "top": 968,
+            "right": 416,
+            "bottom": 1064,
+            "left": 16
+          },
+          "crewY": 844.46875,
+          "searchY": 155.109375,
+          "sliderY": 684.46875,
+          "visible": [
+            "521"
+          ],
+          "highlight": [
+            "521"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "past",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 5%",
+          "reading": "Review 07:30\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 07:30 · 60 s left",
+          "focus": "Review 07:30 Heavy seas building. Stay at least 15 m below.",
+          "selected": 450,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 1434,
+            "y": 64.515625,
+            "width": 476,
+            "height": 950.953125,
+            "top": 64.515625,
+            "right": 1910,
+            "bottom": 1015.46875,
+            "left": 1434
+          },
+          "helm": {
+            "x": 16,
+            "y": 968,
+            "width": 400,
+            "height": 96,
+            "top": 968,
+            "right": 416,
+            "bottom": 1064,
+            "left": 16
+          },
+          "crewY": 844.46875,
+          "searchY": 155.109375,
+          "sliderY": 684.46875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181",
+            "60",
+            "0"
+          ],
+          "highlight": [
+            "450"
+          ],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "prev",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "Previous crew change at 06:55",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 1434,
+            "y": 64.515625,
+            "width": 476,
+            "height": 950.953125,
+            "top": 64.515625,
+            "right": 1910,
+            "bottom": 1015.46875,
+            "left": 1434
+          },
+          "helm": {
+            "x": 16,
+            "y": 968,
+            "width": 400,
+            "height": 96,
+            "top": 968,
+            "right": 416,
+            "bottom": 1064,
+            "left": 16
+          },
+          "crewY": 844.46875,
+          "searchY": 155.109375,
+          "sliderY": 684.46875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181",
+            "60",
+            "0"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        },
+        {
+          "stage": "next",
+          "time": "08:52",
+          "paused": true,
+          "water": "5.0 kn　·　036°　·　Water 16%",
+          "reading": "Review 08:35\nActual 38 m\nOrdered 38 m",
+          "crew": "Crew 08:35 · 60 s left",
+          "focus": "logClock",
+          "selected": 515,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "panel": {
+            "x": 1434,
+            "y": 64.515625,
+            "width": 476,
+            "height": 950.953125,
+            "top": 64.515625,
+            "right": 1910,
+            "bottom": 1015.46875,
+            "left": 1434
+          },
+          "helm": {
+            "x": 16,
+            "y": 968,
+            "width": 400,
+            "height": 96,
+            "top": 968,
+            "right": 416,
+            "bottom": 1064,
+            "left": 16
+          },
+          "crewY": 844.46875,
+          "searchY": 155.109375,
+          "sliderY": 684.46875,
+          "visible": [
+            "521",
+            "450",
+            "433",
+            "415",
+            "181",
+            "60",
+            "0"
+          ],
+          "highlight": [],
+          "missed": [],
+          "overflow": 0
+        }
+      ],
+      "tabs": 7
+    }
+  ],
+  "errors": []
+}

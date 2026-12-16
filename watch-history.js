@@ -89,7 +89,11 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const range=root.querySelector('#logClock')
   const age=root.querySelector('#watchAge')
   const graph=root.querySelector('#depthRecord')
-  const short=matchMedia('(max-height:579px)')
+  const crewPanel=root.querySelector('#crewRecord')
+  // Start with reports in crew histories. The timeline and its crew jumps
+  // remain adjacent in Tab order even when a voyage has hundreds of rows.
+  if(crewPanel)graph.before(root.querySelector('.reportPane'))
+  const short=matchMedia(crewPanel?'(max-height:800px)':'(max-height:579px)')
   const plot=()=>{graph.innerHTML=depthStrip(frames,Number(range.value),compact,short.matches)}
   short.addEventListener('change',plot)
   root.closest('dialog').addEventListener('close',()=>short.removeEventListener('change',plot),{once:true})
@@ -111,7 +115,6 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const reports=Array.from(list.children)
   const revisions=[]
   const reportRows=()=>list.querySelectorAll('[data-time]')
-  const crewPanel=root.querySelector('#crewRecord')
   function showCrew(f){
     crewPanel.querySelector("small").textContent=crewCaption(f,state)
     const c=f.crew
@@ -211,7 +214,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     const match=reportFilter(query)
     // Hold the original list height so filtering cannot move the input.
     if(!query)list.style.height=''
-    else if(!list.style.height)list.style.height=list.getBoundingClientRect().height+'px'
+    else if(!crewPanel&&!list.style.height)list.style.height=list.getBoundingClientRect().height+'px'
     for(const {hit} of revisions)hit.remove()
     let visible=0
     for(const row of reports){
@@ -232,10 +235,6 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       'No matching reports. Press Esc to show all '+reports.length+'.'
     markReports(Number(range.value))
     list.scrollTop=0
-  }
-  // When the crew table fills the panel, bring the matches into view too.
-  if(crewPanel)search.onfocus=()=>{
-    if(getComputedStyle(root).display!=='grid')root.scrollTop=root.scrollHeight
   }
   search.oninput=filter
   // Back and the title sit outside the history section. Handle the whole
