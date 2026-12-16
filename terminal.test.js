@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {newConvoy} from './convoy.js'
-import {shuttleOrder} from './shuttle-schedule.js'
+import {cargoNotice,shuttleOrder} from './shuttle-schedule.js'
 import {berthCall,extendCall,terminalNotice} from './terminal.js'
 
 function arrive(v){
@@ -50,6 +50,9 @@ test('late cargo waits through a round trip then loads on an idle crew immediate
   assert.equal(g.terminal.calls.length,3)
   assert.equal(g.terminal.calls[2].end,4300)
   assert.equal(g.shuttle.departure,4380)
+  assert.match(cargoNotice(g,4299),/Loading 66:40/)
+  assert.match(cargoNotice(g,4300),/Loaded 71:40/)
+  assert.doesNotMatch(cargoNotice(g,4300),/departure/)
 })
 
 test('extra work shifts later calls only until the next open interval',()=>{

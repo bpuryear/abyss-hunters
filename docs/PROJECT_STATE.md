@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Convoy reports](TERMINAL212.md) · Bergen and Puffin now share cargo status through delivery. All three ships report braking before stopping.
 [Live forecast cursor](PROFILE220.md) · Tracking a hazard now updates its chart and depth readouts until manual inspection.
 [Chart damage](CHART_HULL.md) · Inspect hull lists module penalties. Water readings stay at the helm.
 [Water and recovery](FLOOD_RECOVERY.md) · Flooding now affects speed after the crew seals the leak.

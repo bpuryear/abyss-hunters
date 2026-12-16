@@ -25,7 +25,7 @@ import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {terminalNotice} from './terminal.js'
-import {shuttleNotice} from './shuttle-schedule.js'
+import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {mountRecent,helmEvent} from './recent-watch.js'
@@ -379,8 +379,11 @@ function inspectGroup(id){
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
     const details=$('memberReport')
     const service=terminalNotice(group,key,s.time)
-    const notice=[service,key==='G3'?shuttleNotice(group):''].filter(Boolean).join('\n')
-    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+(notice?'\n'+notice:'')+(key==='G1'||!notice?pilotReport(group):'')
+    const cargo=key==='G2'||key==='G3'?cargoNotice(group,s.time):''
+    const notice=[service,key==='G3'?shuttleNotice(group):'',cargo].filter(Boolean).join('\n')
+    const showPilot=key==='G1'||(key==='G2'?!service:!notice)
+    const vessel=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)
+    details.firstElementChild.textContent=[vessel,report.range,notice].filter(Boolean).join('\n')+(showPilot?pilotReport(group):'')
     showMotion(details.lastElementChild,report)
     const log=$('memberHistory').querySelector('ol')
     const entries=recentActivity(s,key)

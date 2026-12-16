@@ -155,7 +155,7 @@ export function moveConvoy(group,time,traffic=[]){
     // A late obstruction can appear inside the normal slowdown distance.
     // Cap this tick's travel and displayed speed together in that case.
     v.speed=Math.min(v.speed+clamp(speed-v.speed,-.18,.09),Math.max(0,clearance-165)/.514444)
-    if(shuttle&&reached&&v.speed>0)v.job='Braking'
+    if(v.job==='At anchor'&&v.speed>0)v.job='Braking'
     // Record only the final public job after all overrides for this tick.
     const history=group.history?.[v.id]
     if(history&&history.at(-1).job!==v.job){
