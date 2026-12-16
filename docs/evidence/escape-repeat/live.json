@@ -1,0 +1,272 @@
+{
+  "errors": [],
+  "live": {
+    "focus": "chart",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "",
+    "play": true
+  },
+  "pause-down": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "pause-hold": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "pause-up": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "settings": {
+    "focus": "settings-display-title",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Settings",
+    "play": true
+  },
+  "settings-down": {
+    "focus": "settings",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "settings-hold": {
+    "focus": "settings",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "settings-up": {
+    "focus": "settings",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "save": {
+    "focus": "menu",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Save / Load",
+    "play": true
+  },
+  "save-down": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "save-hold": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "save-up": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "quit": {
+    "focus": "menu",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Leave battle?",
+    "play": true
+  },
+  "quit-down": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "quit-hold": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "quit-up": {
+    "focus": "close",
+    "ring": true,
+    "time": "00:04",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "Single battle paused",
+    "play": true
+  },
+  "resume": {
+    "focus": "chart",
+    "ring": true,
+    "time": "00:05",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "",
+    "play": true
+  },
+  "later": {
+    "focus": "chart",
+    "ring": true,
+    "time": "00:06",
+    "paused": false,
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "modal": "",
+    "play": true
+  },
+  "keys": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    {
+      "cancelable": true,
+      "title": "Single battle paused"
+    }
+  ]
+}

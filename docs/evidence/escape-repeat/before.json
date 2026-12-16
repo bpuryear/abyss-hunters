@@ -1,0 +1,160 @@
+{
+  "baseline": true,
+  "losses": [
+    "title lost Settings",
+    "patrol lost Settings",
+    "patrol time advanced"
+  ],
+  "browser": "156.0.8078.79",
+  "sha256": "140ba23f7e411758fad61322e64d95e49777545d330047912a7af435014b9d75",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "runs": [
+    {
+      "titleConflict": {
+        "focus": "bind-view",
+        "ring": true,
+        "settings": true,
+        "menu": false,
+        "pending": true,
+        "clock": "",
+        "orders": [
+          "180",
+          "14",
+          "110"
+        ],
+        "view": "KeyK"
+      },
+      "titleCancel": {
+        "focus": "bind-view",
+        "ring": true,
+        "settings": true,
+        "menu": false,
+        "pending": false,
+        "clock": "",
+        "orders": [
+          "180",
+          "14",
+          "110"
+        ],
+        "view": "KeyV"
+      },
+      "titleHeld": {
+        "focus": "settings",
+        "ring": true,
+        "settings": false,
+        "menu": false,
+        "pending": false,
+        "clock": "",
+        "orders": [
+          "180",
+          "14",
+          "110"
+        ],
+        "view": "KeyV"
+      },
+      "titleBack": {
+        "focus": "settings",
+        "ring": true,
+        "settings": false,
+        "menu": false,
+        "pending": false,
+        "clock": "",
+        "orders": [
+          "180",
+          "14",
+          "110"
+        ],
+        "view": "KeyV"
+      },
+      "cancels": [
+        {
+          "cancelable": true,
+          "prevented": true
+        },
+        {
+          "cancelable": true,
+          "prevented": false
+        },
+        {
+          "cancelable": true,
+          "prevented": true
+        },
+        {
+          "cancelable": false,
+          "prevented": false
+        }
+      ],
+      "paused": {
+        "focus": "close",
+        "ring": true,
+        "settings": false,
+        "menu": true,
+        "pending": false,
+        "clock": "03:25",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "patrolConflict": {
+        "focus": "bind-view",
+        "ring": true,
+        "settings": true,
+        "menu": false,
+        "pending": true,
+        "clock": "03:25",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "view": "KeyK"
+      },
+      "patrolCancel": {
+        "focus": "bind-view",
+        "ring": true,
+        "settings": true,
+        "menu": false,
+        "pending": false,
+        "clock": "03:25",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "view": "KeyV"
+      },
+      "patrolHeld": {
+        "focus": "external",
+        "ring": true,
+        "settings": false,
+        "menu": false,
+        "pending": false,
+        "clock": "03:27",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "patrolBack": {
+        "focus": "external",
+        "ring": true,
+        "settings": false,
+        "menu": false,
+        "pending": false,
+        "clock": "03:27",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}
