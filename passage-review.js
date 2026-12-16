@@ -112,8 +112,11 @@ function crewTable(s,crew){
 
 export function passageMarkup(s,{statement,deadline,current,alternate,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
   if(statement)s={...s,deadline}
-  const horizon=statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
-  const cutoff=statement?'before the statement':'by '+clock(s.deadline)
+  // Before the radio notice the journal bound is not a public deadline.
+  const career=s.battle.career
+  const provisional=career&&!career.ferry&&!career.legacy&&!statement
+  const horizon=provisional?' · Current conditions':statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
+  const cutoff=provisional?'':statement?' before the statement':' by '+clock(s.deadline)
   const exits=manualOrders(s)
   const pending=!unlocked(s.battle)
   const offer=exitOffer(s)
@@ -175,7 +178,8 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
       else if(!pending){
         const margin=s.deadline-finish
-        if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
+        if(provisional)notes.push('◆ Estimated finish '+utc(finish,true)+' UTC')
+        else if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
         else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+utc(finish,true)+' UTC':''))
       }
     }
@@ -194,7 +198,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${!neither&&entry==='No entry'?'<p class="late">No entry '+cutoff+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':' if switched.')+'</p>':''}
+    ${!neither&&entry==='No entry'?'<p class="late">No entry'+cutoff+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
     ${route.revised&&!neither?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s'+' · '+afterTransfer(route)+'</p>':''}
@@ -216,12 +220,12 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
   const change=`<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
-    <header>${reviewTime(s)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
+    <header>${reviewTime(s,provisional)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${outcome?'<p class="holdNote">'+outcome+'</p>':''}
     ${offer?portTerms(s):''}
-    ${neither?'<p class="late">Current orders reach neither exit '+cutoff+'.</p>':''}
+    ${neither?'<p class="late">Current orders reach neither exit'+cutoff+'.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
     ${row(alternate,exits?'Other exit':'Proposed course')}
     ${neither&&current.revised?'<p>Unbooked waits swap if Fjord arrives alone before your wait begins.</p>':''}
@@ -238,8 +242,8 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
   </section>`
 }
 
-export function reviewTime(s){
-  return s.battle.career?'Paused · '+campaignStamp(s)+'<br>Elapsed mm:ss · '+clock(s.time):'Paused '+clock(s.time)
+export function reviewTime(s,provisional=false){
+  return s.battle.career?'Paused · '+campaignStamp(s)+(provisional?'<br>Elapsed ':'<br>Elapsed mm:ss · ')+clock(s.time):'Paused '+clock(s.time)
 }
 
 export function portTerms(s){

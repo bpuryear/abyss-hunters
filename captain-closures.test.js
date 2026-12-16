@@ -1,5 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {loadCaptain,nextCaptain,saveCaptain} from './captain-save.js'
+import {record} from './single-check.js'
+import {respond} from './combat-watch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {startEncounter} from './planner.js'
 import {order,step} from './sim.js'
@@ -102,4 +106,57 @@ test('No North Haven forecast on 18 June, archived patrols or standalone operati
     s.time=1800
     review(s,false)
   }
+})
+
+const {port}=JSON.parse(readFileSync(new URL('./docs/evidence/morrow-history/report.json',import.meta.url)))
+for(const depart of [1800,1850])test('West survey return across the statement bulletin · guide at '+depart,()=>{
+  let raw=port
+  const store={getItem:()=>raw,setItem:(_,value)=>{raw=value}}
+  const career=nextCaptain(loadCaptain(store).career,'survey')
+  const s=startCareerPatrol('survey',false,8,true)
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  function helm(key,value){
+    order(s,key,value)
+    record(inputs,s,key,value)
+  }
+  function advance(state,to){
+    while(!state.result&&state.time<to){step(state);respond(state)}
+    assert.equal(state.time,to)
+  }
+  helm('heading',22)
+  advance(s,480)
+  helm('speed',0)
+  advance(s,depart)
+  helm('selectExit')
+  helm('guide')
+  advance(s,2399)
+  assert.equal(s.goal.name,'West exit')
+  assert.ok(saveCaptain(career,s,inputs,port,store).ok)
+  const restored=loadCaptain(store).replay.state
+  function checkAt(time){
+    advance(s,time)
+    advance(restored,time)
+    assert.deepEqual(restored,s)
+    const comparison=review(restored,false)
+    assert.deepEqual(comparison,review(s,false))
+    return comparison
+  }
+  const early=depart===1800
+  const before=checkAt(2399)
+  assert.match(before.html,/Elapsed 39:59 · Current conditions/)
+  assert.doesNotMatch(before.html,/statement|ceasefire|Reykjavík|1440:00|06:45 UTC|spare|s late\b|44:59/i)
+  assert.equal(before.west.finish,early?2677:2725)
+  assert.match(before.html,early?/Estimated finish 06:44:37 UTC/:/Estimated finish 06:45:25 UTC/)
+
+  const after=checkAt(2400)
+  assert.match(after.html,/Reykjavík statement expected 06:45 UTC · 05:00/)
+  assert.doesNotMatch(after.html,/Estimated finish|Current conditions|1440:00|ceasefire/i)
+  assert.equal(after.west.finish,early?2677:undefined)
+  assert.match(after.html,early?/Hold ends 44:37 · 22 s spare/:/Hold at least 26 s late/)
+
+  for(const state of [s,restored]){
+    advance(state,early?2677:2700)
+    assert.equal(state.result,early?'win':'ceasefire')
+  }
+  assert.deepEqual(restored,s)
 })

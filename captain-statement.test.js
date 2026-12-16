@@ -54,7 +54,7 @@ for(const exit of ['East','West'])test(exit+' hold must finish before the statem
 test('Other patrol clocks keep their existing limits',()=>{
   const second=startCareerPatrol('explore')
   second.time=2399
-  assert.match(review(second).html,/Limit 1440:00/)
+  assert.match(review(second).html,/Elapsed 39:59 · Current conditions/)
   second.time=2400
   second.battle.career.legacy=true
   assert.match(review(second).html,/Limit 1440:00/)

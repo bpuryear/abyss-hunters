@@ -833,3 +833,16 @@ Rebuild with `npm run build && npm run offline`, then run `node tools/posted-clo
 Run `node --test captain-estimates.test.js` for the simulation comparison. Turn toward the exit from departure, near the Linden center at second 528 (52 m away), or after taking supplies at second 512. The ranges model straight legs and exit holds, not every helm choice. Continuing on 022° through second 575 (242 m from Linden) before turning for West took 33:22, 22 seconds above the displayed range.
 
 [Offline play](evidence/free-route/report.json) · Run `npm run build && npm run offline && node tools/free-pier.mjs`. At 1440×900/120% and 1920×1080/100%, changing areas preserved the port save. Both West runs returned at 06:29:25 after a save and reload. Passing earned zero assists and delivering earned one. One independent Astra reader recognized the optional pickup and overlapping estimates, but asked whether a delay into the East closure would interrupt a hold. Human discovery remains untested.
+
+### Forecasts before the radio bulletin
+
+[#223 · Roadmap comparison](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7788941714) · Restore the seed 8 survey at 06:39:59 UTC. Q shows the finish under current conditions. A full day is the journal bound, never an announced return deadline. One tick later the radio reports the expected 06:45 statement. The last eligible tick is 06:44:59.
+
+| West guide ordered | [Previous](evidence/bulletin-estimates/before.json) elapsed forecast | [Revised](evidence/bulletin-estimates/after.json) UTC forecast | After notice | Observed |
+|---|---|---|---|---|
+| 06:30:00 | 44:37 | 06:44:37 | 22 s spare | Returned 06:44:37 |
+| 06:30:50 | 45:25 | 06:45:25 | At least 26 s late | At sea at 06:45:00 |
+
+Two independent Astra readers each saw one initial view, [previous](evidence/bulletin-estimates/previous.jpg) or [revised](evidence/bulletin-estimates/1440-1850-before.jpg), then the [same bulletin](evidence/bulletin-estimates/1440-1850-after.jpg). Both distinguished the predicted finish from the expected statement and identified the shortfall. The revised reader explicitly reported no visible deadline before notice. Neither reported a guaranteed day. This small comparison established no comprehension advantage. Human interpretation remains open.
+
+Run `node --test captain-closures.test.js captain-statement.test.js` for restore equality, both results and clock controls. Rebuild with `npm run build && npm run offline`, then run `OUT=/tmp/current node tools/posted-closures.mjs`. Repeat with `BUILD=/path/to/b232eb8.html OUT=/tmp/previous node tools/posted-closures.mjs --previous`. Both sets include the Morrow restart at 06:36:59 and during closure, paused Escape checks and final saved results at 1440×900/120% and 1920×1080/100%.
