@@ -4,7 +4,7 @@ import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
 import {liveForecast} from './live-forecast.js'
 import {arrivalStatus,exitDistance} from './arrival-status.js'
 import {depthNotice} from './depth-notice.js'
-import {reportEvent} from './report-events.js'
+import {archivedReportDue,reportEvent} from './report-events.js'
 import {watchView} from './watch-view.js'
 import {mountReports} from './report-desk166.js'
 import {mountOwnership} from './ownership.js'
@@ -1106,7 +1106,11 @@ document.addEventListener('openReports',()=>{
   mountReports($('reportDesk'),s)
 })
 document.addEventListener('surveyStation',e=>{
-  if(s?.battle?.survey164&&!panel.open&&order(s,'survey',e.detail))refresh()
+  if(!s?.battle?.survey164||panel.open||!order(s,'survey',e.detail))return
+  // The request disables all station choices. Keep keyboard focus in Contacts.
+  const stations=$('surveyStations')
+  if($('deskBody').contains(stations)&&stations.contains(document.activeElement))$('deskClose').focus()
+  refresh()
 })
 function canObserve(id){
   return !id||!s?.battle?.survey164||watchView(s).contacts.some(v=>v.id===id)||s.battle.convoy?.members.some(v=>v.id===id)
@@ -3399,6 +3403,7 @@ document.onvisibilitychange=()=>{
 }
 function tick(){
   if(bookingDue(s))return offerPilot()
+  const archivedDue=seeking&&archivedReportDue(s)
   const heatBefore=s.battle?.drive?.heat
   const coasting=seeking&&s.battle?.bluewater&&!s.battle.guided&&!s.repairing&&!s.targetSpeed&&s.speed>0
   const brakeMark=seeking&&s.battle?.waypoint?.stop&&s.battle.waypoint
@@ -3446,7 +3451,7 @@ function tick(){
     const margin=budgetBefore!==undefined&&(s.battle.support.left<budgetBefore||s.deadline-s.time<=budgetBefore)&&
       s.battle.support.active===priorJob?crewMargin(s,priorJob):null
     const lastChance=margin?.spare===0
-    const crewReport=seeking&&reportEvent(s)
+    const crewReport=seeking&&reportEvent(s,archivedDue)
     if(seeking&&(lastChance||braking||rested||reopened||entry!==report||arrived||approach||resumed||crewReport)){
       cancelSeek()
       if(braking){

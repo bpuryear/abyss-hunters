@@ -178,6 +178,9 @@
    handoff room without pushing both lane forecasts below the fold. */
 #game.single.patrolShell.waypointPatrol.folded:not(.photo) #patrolDesk[data-page=Orders]{
   width:min(432px,46vw);
+  /* Let both exit rows use the space above the view controls. A live
+     message still reserves its measured height through --desk-bottom. */
+  @media(max-height:620px){--desk-min:80px}
   & #deskBody{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
   & #deskBody :is([data-act=guide],#orderDetails){grid-column:1/-1}
   & #deskBody #orderDetails{font-size:.94rem;line-height:1.34}
