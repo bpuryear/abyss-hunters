@@ -15,6 +15,10 @@ export function mountDesk(game,$,act,onOrders){
     Camera:['#cameras','resetView','common','inset','wide','pinCamera','holdView','lockFrame','shipLabels','backFrame','cuts','photo'],
     Time:['.rates','nextEvent']
   }
+  // These stations use the same live controls and opener in both views.
+  function followsView(){
+    return !desk.hidden&&(desk.dataset.page==='Orders'||desk.dataset.page==='Systems')
+  }
   function close(focus=true){
     if(desk.hidden)return
     if(filter){
@@ -143,6 +147,7 @@ export function mountDesk(game,$,act,onOrders){
   game.addEventListener('click',e=>{
     if(!game.classList.contains('patrolShell'))return
     const button=e.target.closest('button')
+    if(button?.matches('[data-act=chart],[data-act=external]')&&followsView())return
     // A group opens on pointer release. Ignore its following canvas click.
     if(filter&&e.target===$('map'))return
     if(!desk.hidden&&desk.dataset.page==='Names'&&body.contains(button)){
@@ -157,5 +162,5 @@ export function mountDesk(game,$,act,onOrders){
       close()
     }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task)close(false)
   })
-  return {close,names,filterNames}
+  return {close,names,filterNames,followsView}
 }

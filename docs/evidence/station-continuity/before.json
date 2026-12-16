@@ -1,0 +1,880 @@
+{
+  "baseline": true,
+  "sha256": "456969c38aa9c7315a6f3e6c66fa4d5bcc17e14e7cc3b2e02adf543cb3ecf0ea",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "station": "Orders",
+      "pointer": false,
+      "opener": "stationsToggle",
+      "before": {
+        "controls": [
+          [
+            "changeLane",
+            true,
+            "Compare exits"
+          ],
+          [
+            "brief",
+            false,
+            "Briefing"
+          ]
+        ],
+        "station": "Orders",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "08eb2f3ca90d5a83f580f9ac9b3ed224b91410c853fdf0b824f3890958683cdf"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "08eb2f3ca90d5a83f580f9ac9b3ed224b91410c853fdf0b824f3890958683cdf"
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "station": "Systems",
+      "pointer": false,
+      "opener": "stationsToggle",
+      "before": {
+        "controls": [
+          [
+            "pump",
+            true,
+            "Pump · 4 kn"
+          ],
+          [
+            "repair",
+            true,
+            "Repairing 60 s"
+          ],
+          [
+            null,
+            true,
+            "Set 16 kn"
+          ]
+        ],
+        "station": "Systems",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "08eb2f3ca90d5a83f580f9ac9b3ed224b91410c853fdf0b824f3890958683cdf"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "08eb2f3ca90d5a83f580f9ac9b3ed224b91410c853fdf0b824f3890958683cdf"
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "station": "Orders",
+      "pointer": true,
+      "opener": "patrolTaskNow",
+      "before": {
+        "controls": [
+          [
+            "changeLane",
+            true,
+            "Compare exits"
+          ],
+          [
+            "brief",
+            false,
+            "Briefing"
+          ]
+        ],
+        "station": "Orders",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "08eb2f3ca90d5a83f580f9ac9b3ed224b91410c853fdf0b824f3890958683cdf"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": false,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": false,
+        "helm": [
+          16,
+          608,
+          400,
+          96
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "08eb2f3ca90d5a83f580f9ac9b3ed224b91410c853fdf0b824f3890958683cdf"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "station": "Orders",
+      "pointer": false,
+      "opener": "stationsToggle",
+      "before": {
+        "controls": [
+          [
+            "changeLane",
+            true,
+            "Compare exits"
+          ],
+          [
+            "brief",
+            false,
+            "Briefing"
+          ]
+        ],
+        "station": "Orders",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "29c1b02c9e880852b8cd9edbc754c15d1c81299181014275d562b8bd44952955"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "29c1b02c9e880852b8cd9edbc754c15d1c81299181014275d562b8bd44952955"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "station": "Systems",
+      "pointer": false,
+      "opener": "stationsToggle",
+      "before": {
+        "controls": [
+          [
+            "pump",
+            true,
+            "Pump · 4 kn"
+          ],
+          [
+            "repair",
+            true,
+            "Repairing 60 s"
+          ],
+          [
+            null,
+            true,
+            "Set 16 kn"
+          ]
+        ],
+        "station": "Systems",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "29c1b02c9e880852b8cd9edbc754c15d1c81299181014275d562b8bd44952955"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "29c1b02c9e880852b8cd9edbc754c15d1c81299181014275d562b8bd44952955"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "station": "Orders",
+      "pointer": true,
+      "opener": "patrolTaskNow",
+      "before": {
+        "controls": [
+          [
+            "changeLane",
+            true,
+            "Compare exits"
+          ],
+          [
+            "brief",
+            false,
+            "Briefing"
+          ]
+        ],
+        "station": "Orders",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "29c1b02c9e880852b8cd9edbc754c15d1c81299181014275d562b8bd44952955"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": false,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": false,
+        "helm": [
+          16,
+          774,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "29c1b02c9e880852b8cd9edbc754c15d1c81299181014275d562b8bd44952955"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "station": "Orders",
+      "pointer": false,
+      "opener": "stationsToggle",
+      "before": {
+        "controls": [
+          [
+            "changeLane",
+            true,
+            "Compare exits"
+          ],
+          [
+            "brief",
+            false,
+            "Briefing"
+          ]
+        ],
+        "station": "Orders",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "199ca02e51334c9f43df1207e369732e4ac246c39c925e01ac2a76c6dc444115"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "false",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "199ca02e51334c9f43df1207e369732e4ac246c39c925e01ac2a76c6dc444115"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "station": "Systems",
+      "pointer": false,
+      "opener": "stationsToggle",
+      "before": {
+        "controls": [
+          [
+            "pump",
+            true,
+            "Pump · 4 kn"
+          ],
+          [
+            "repair",
+            true,
+            "Repairing 60 s"
+          ],
+          [
+            null,
+            true,
+            "Set 16 kn"
+          ]
+        ],
+        "station": "Systems",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "199ca02e51334c9f43df1207e369732e4ac246c39c925e01ac2a76c6dc444115"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "199ca02e51334c9f43df1207e369732e4ac246c39c925e01ac2a76c6dc444115"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "station": "Orders",
+      "pointer": true,
+      "opener": "patrolTaskNow",
+      "before": {
+        "controls": [
+          [
+            "changeLane",
+            true,
+            "Compare exits"
+          ],
+          [
+            "brief",
+            false,
+            "Briefing"
+          ]
+        ],
+        "station": "Orders",
+        "scroll": 0,
+        "focus": "deskClose",
+        "ring": true,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "199ca02e51334c9f43df1207e369732e4ac246c39c925e01ac2a76c6dc444115"
+      },
+      "outside": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "chart",
+        "ring": false,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": null
+      },
+      "back": {
+        "controls": [],
+        "station": null,
+        "scroll": 0,
+        "focus": "external",
+        "ring": false,
+        "helm": [
+          16,
+          954,
+          400,
+          110
+        ],
+        "hold": "true",
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "map": "199ca02e51334c9f43df1207e369732e4ac246c39c925e01ac2a76c6dc444115"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    [
+      1280,
+      "Orders",
+      "outside"
+    ],
+    [
+      1280,
+      "Orders",
+      "back"
+    ],
+    [
+      1280,
+      "Systems",
+      "outside"
+    ],
+    [
+      1280,
+      "Systems",
+      "back"
+    ],
+    [
+      1280,
+      "Orders",
+      "outside"
+    ],
+    [
+      1280,
+      "Orders",
+      "back"
+    ],
+    [
+      1440,
+      "Orders",
+      "outside"
+    ],
+    [
+      1440,
+      "Orders",
+      "back"
+    ],
+    [
+      1440,
+      "Systems",
+      "outside"
+    ],
+    [
+      1440,
+      "Systems",
+      "back"
+    ],
+    [
+      1440,
+      "Orders",
+      "outside"
+    ],
+    [
+      1440,
+      "Orders",
+      "back"
+    ],
+    [
+      1920,
+      "Orders",
+      "outside"
+    ],
+    [
+      1920,
+      "Orders",
+      "back"
+    ],
+    [
+      1920,
+      "Systems",
+      "outside"
+    ],
+    [
+      1920,
+      "Systems",
+      "back"
+    ],
+    [
+      1920,
+      "Orders",
+      "outside"
+    ],
+    [
+      1920,
+      "Orders",
+      "back"
+    ]
+  ]
+}

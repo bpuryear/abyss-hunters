@@ -1,6 +1,12 @@
 # Four-corner patrol HUD
 
-For the current 960 px breakpoint, keyboard changes and remaining older layouts, see [Patrol controls](PATROL_DOM.md) and [Open ocean](LIVE_HELM.md). The measurements below describe the first release.
+## Keeping a station open across views
+
+Open Systems from Stations and press V. The same controls stay in place while the chart gives way to the exterior. Press V again to return. Orders works the same way whether opened from Stations or the task. Escape returns focus to the original opener. Clicking the view switch instead of pressing V keeps focus on the button for the return trip.
+
+[Desktop replay and matched captures](#desktop-replay) cover the damaged patrol at 06:55. See [Patrol controls](PATROL_DOM.md) and [Open ocean](LIVE_HELM.md) for earlier changes.
+
+## First release
 
 Build owns the first playable slice of [#102](https://github.com/bpuryear/abyss-hunters/issues/102) on `build/hud-shell`. The comparison uses [the roadmap study](examples/hud-rebuild/README.md), [#2](https://github.com/bpuryear/abyss-hunters/issues/2) and the [#8](https://github.com/bpuryear/abyss-hunters/issues/8) scene measurements. The new default covers desktop regional single patrols from 1100 CSS pixels. The original journal format and simulation are unchanged.
 
@@ -70,3 +76,26 @@ do
   OUT=results/$name node tools/$name.mjs || exit 1
 done
 ```
+
+## Desktop replay
+
+Continue the 06:55 journal with a booked return and repair underway. Zoom and pan the chart. Open Stations → Orders, then press V twice, including the first load of the exterior. Escape should focus Stations. Hold the camera with Shift+G outside, return to the chart, open Systems and repeat. Finally open Orders from the task and use the two view buttons. The return switch should have focus after each click, with Escape taking focus back to the task.
+
+| 1440×900 at 120% | [Main at 94d9dea](evidence/station-continuity/before.json) | [With continuity](evidence/station-continuity/after.json) |
+| --- | --- | --- |
+| Systems after V | [Closed](evidence/station-continuity/systems-before.jpg) | [Held exterior](evidence/station-continuity/systems-after.jpg) |
+| Orders after clicking Exterior and Chart | [Closed](evidence/station-continuity/orders-before.jpg) | [Back on chart](evidence/station-continuity/orders-after.jpg) |
+
+The same three routes ran at 1280×720 with 100% text and 1920×1080 with 120% text. The revised build kept the station on all 18 switches. Keyboard focus stayed on Close. All nine return charts matched their starting canvas hashes. The test compares the helm rectangle, orders, paused clock, hold state and stored journal. It checks station button text and availability while open. Both panels fit without scrolling, so these runs do not demonstrate preservation of a nonzero scroll offset.
+
+Independent review found that a pointer switch dismissed the station before the view handler ran. Both dismissal paths now use the same check for an open Orders or Systems station. The desktop replay runs on Linux Chromium with software graphics. It does not measure Mac frame time or human task speed.
+
+```sh
+BUILD=/tmp/94d9dea.html OUT=results/stations-before node tools/station-continuity.mjs --baseline
+npm run build && npm run offline
+OUT=results/stations-after node tools/station-continuity.mjs
+node tools/patrol-shell.mjs
+npm test
+```
+
+An [independent fresh patrol](evidence/station-continuity/fresh.json) at 1440×900 started outside. Tab to the lane button in Orders and press V. The button kept keyboard focus on the chart. Clicking Exterior left Orders open. Escape returned to the task. Systems survived V both ways, then Escape returned to Stations. Camera and Chart tools each closed on V. The focused element passed a center hit test in all 13 samples.

@@ -1,0 +1,265 @@
+{
+  "logs": [
+    {
+      "stage": "start",
+      "page": null,
+      "text": "",
+      "focus": "chart",
+      "hit": true,
+      "ring": true,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "false"
+      ]
+    },
+    {
+      "stage": "orders",
+      "page": "Orders",
+      "text": "Orders\nClose\nNow · Hunt Petrel\nPatrol 21:56 left\nSelected · East exit · Hold 12 s · Traffic 12:58–14:32\nAlternate · West exit · Hold 12 s · No traffic\nCompare exits [Q]\nBriefing",
+      "focus": "changeLane",
+      "hit": true,
+      "ring": true,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "stage": "ordersV",
+      "page": "Orders",
+      "text": "Orders\nClose\nNow · Hunt Petrel\nPatrol 21:56 left\nSelected · East exit · Hold 12 s · Traffic 12:58–14:32\nAlternate · West exit · Hold 12 s · No traffic\nCompare exits [Q]\nBriefing",
+      "focus": "changeLane",
+      "hit": true,
+      "ring": true,
+      "view": "chart",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "stage": "ordersClick",
+      "page": "Orders",
+      "text": "Orders\nClose\nNow · Hunt Petrel\nPatrol 21:56 left\nSelected · East exit · Hold 12 s · Traffic 12:58–14:32\nAlternate · West exit · Hold 12 s · No traffic\nCompare exits [Q]\nBriefing",
+      "focus": "chart",
+      "hit": true,
+      "ring": false,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "stage": "ordersEsc",
+      "page": null,
+      "text": "",
+      "focus": "patrolTaskNow",
+      "hit": true,
+      "ring": true,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "false"
+      ]
+    },
+    {
+      "stage": "Systems",
+      "page": "Systems",
+      "text": "Systems\nClose\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left\nHeat 0% · Cool ≤16 kn16 kn cruise\nUnder keel 63 m\nLimit 165 m\nStress 0%\nCurrent → 341° · 1.2 kn\nGround 030° · 9.7 kn\nGale",
+      "focus": "deskClose",
+      "hit": true,
+      "ring": false,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "stage": "SystemsV",
+      "page": "Systems",
+      "text": "Systems\nClose\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left\nHeat 0% · Cool ≤16 kn16 kn cruise\nUnder keel 63 m\nLimit 165 m\nStress 0%\nCurrent → 341° · 1.2 kn\nGround 030° · 9.7 kn\nGale",
+      "focus": "deskClose",
+      "hit": true,
+      "ring": true,
+      "view": "chart",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "stage": "systemsBack",
+      "page": "Systems",
+      "text": "Systems\nClose\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left\nHeat 0% · Cool ≤16 kn16 kn cruise\nUnder keel 63 m\nLimit 165 m\nStress 0%\nCurrent → 341° · 1.2 kn\nGround 030° · 9.7 kn\nGale",
+      "focus": "deskClose",
+      "hit": true,
+      "ring": true,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "stage": "systemsEsc",
+      "page": null,
+      "text": "",
+      "focus": "stationsToggle",
+      "hit": true,
+      "ring": true,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "false"
+      ]
+    },
+    {
+      "stage": "Camera",
+      "page": "Camera",
+      "text": "Camera\nClose\nSable\nContact\nConvoy\nReset view\nMatch scale\nShow chart\nFix camera\nHold view\nAuto camera · On\nPhoto mode",
+      "focus": "deskClose",
+      "hit": true,
+      "ring": false,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "stage": "CameraV",
+      "page": null,
+      "text": "",
+      "focus": "external",
+      "hit": true,
+      "ring": true,
+      "view": "chart",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "false"
+      ]
+    },
+    {
+      "stage": "Chart tools",
+      "page": "Tools",
+      "text": "Tools\nClose\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nMeasure\nProfile · Y\nConvoy [I]",
+      "focus": "deskClose",
+      "hit": true,
+      "ring": false,
+      "view": "chart",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "stage": "Chart toolsV",
+      "page": null,
+      "text": "",
+      "focus": "chart",
+      "hit": true,
+      "ring": true,
+      "view": "sea",
+      "clock": "00:04",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "expanded": [
+        "false",
+        "false"
+      ]
+    }
+  ],
+  "errors": []
+}
