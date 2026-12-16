@@ -81,7 +81,12 @@ export const atlanticStudies=[
   hull('bogue','Bogue','US',151,21.2,'ship',1943,'Carrier'),
   hull('u175','U-175','Germany',76.76,6.76,'sub',1943)
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies]
+export const pacificStudies=[
+  hull('fletcher','Fletcher','US',114.76,12.09,'ship',1944,'Destroyer'),
+  hull('enterprise','Enterprise','US',251.4,33.4,'ship',1944,'Carrier'),
+  hull('yamato','Yamato','Japan',263,38.9,'ship',1944,'Battleship')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
