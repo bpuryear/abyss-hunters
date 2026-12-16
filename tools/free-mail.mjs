@@ -1,4 +1,5 @@
 // npm run build && npm run offline && OUT=/tmp/free-mail node tools/free-mail.mjs
+// OUT=/tmp/lark-focus node tools/free-mail.mjs --focus
 // BUILD=/tmp/ebd07b8.html OUT=/tmp/free-mail-before node tools/free-mail.mjs --baseline
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -15,10 +16,11 @@ const first=decode(port).career
 assert.equal(first.name,'Mackenzie')
 assert.equal(first.portReport.responder,'Sable')
 await mkdir(out,{recursive:true})
+const focus=process.argv.includes('--focus')
 const baseline=process.argv.includes('--baseline'),url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
-const report={baseline,sha256:hash(body),errors:[],runs:[],passed:false}
+const report={focus,baseline,sha256:hash(body),errors:[],runs:[],passed:false}
 let browser
 
 async function play(width,height,scale,take,speed){
@@ -107,6 +109,69 @@ async function play(width,height,scale,take,speed){
     console.log(id,samples,arrival)
     return run
   }
+  async function focusedOffer(){
+    const departure=await slot()
+    run.departure=hash(departure)
+    async function check(time){
+      const state=await read()
+      assert.deepEqual(state,{time,paused:false,rate:32,helm:[22,9,38],task:state.task})
+      assert.equal(await slot(),departure)
+      return state
+    }
+    async function status(stage,time,expected){
+      run[stage]=await check(time)
+      const desk=p.locator('#patrolDesk[data-page=Orders]:visible')
+      assert.ok(await desk.isVisible())
+      assert.equal(await desk.locator(button).count(),0)
+      assert.equal(await desk.locator('[role=status]:focus').innerText({timeout:1500}),expected)
+      run[stage].orders=await desk.innerText()
+      await shot(stage)
+    }
+    for(let i=0;i<6&&(await read()).rate!==32;i++)await press('t')
+    await press('Space')
+    for(let t=32;t<=608;t+=32){
+      await p.clock.fastForward(1000)
+      run.approach=await check(t)
+    }
+    await orders('offer',true)
+    await press('Tab')
+    assert.equal(await p.locator(button+':focus').innerText({timeout:1500}),'Take island mail')
+    await shot('focused')
+    assert.match(run.offer,/400 m of Lark by 06:15 UTC/)
+    const range=text=>Number(text.match(/Lark · (\d+) m away/)?.[1])
+    if(baseline)assert.doesNotMatch(run.offer,/Lark · [0-9]+ m away/)
+    else assert.ok(range(run.offer)<=400,run.offer)
+    if(take){
+      await press('Enter')
+      assert.ok(!await p.isVisible('#patrolDesk'))
+      run.accepted=await check(608)
+      assert.match(run.accepted.task,/mail aboard/i)
+      await shot('accepted')
+    }else{
+      await p.clock.fastForward(32)
+      const outside=baseline?'Outside transfer circle · Free patrol continues':'Outside 400 m · Return within range before mail closes'
+      await status('separated',609,outside)
+      if(baseline)assert.doesNotMatch(run.separated.orders,/Lark · [0-9]+ m away/)
+      else assert.ok(range(run.separated.orders)>400,run.separated.orders)
+      await press('Enter')
+      await status('stale',609,outside)
+      assert.match(run.stale.orders,/400 m of Lark by 06:15 UTC/)
+      assert.match(run.stale.task,/Free patrol/)
+      for(let t=641;t<=897;t+=32){
+        await p.clock.fastForward(1000)
+        await check(t)
+      }
+      await p.clock.fastForward(125)
+      await status('expired',901,'Mail closed · Free patrol continues')
+      assert.doesNotMatch(run.expired.orders,/Take mail within|Lark · \d+ m away/)
+      await press('Escape')
+    }
+    for(let t=take?640:933;t<1267;t+=32){
+      await p.clock.fastForward(1000)
+      await check(t)
+    }
+    await p.clock.fastForward(1000)
+  }
   async function checkpoint(){
     const before=await read()
     await press('Escape')
@@ -142,32 +207,35 @@ async function play(width,height,scale,take,speed){
     await p.clock.fastForward(50)
     assert.deepEqual((await read()).helm,[22,9,38])
     if(speed)return await pass()
-    await advance(512)
-    const {state:s}=await checkpoint()
-    run.distance=Math.hypot(s.x-(500+s.time),s.y-2500)
-    assert.ok(s.time===512&&run.distance<=400&&!s.battle.career.pickup?.at)
-    run.approach=await read()
-    await orders('offer',true)
-    assert.match(run.offer,/400 m of Lark by 06:15 UTC/)
-    assert.doesNotMatch(run.offer,/Open Orders/)
-    assert.match(run.offer,/one assist/)
-    if(take)await p.click(button)
-    else await press('Escape')
-    assert.ok(!await p.isVisible('#patrolDesk'))
-    run.decision=await read()
-    assert.deepEqual({...run.decision,task:run.approach.task},run.approach)
-    assert.equal(/mail aboard/i.test(run.decision.task),take)
-    const {state,inputs}=await checkpoint()
-    run.inputs=inputs
-    assert.deepEqual(inputs.filter(row=>row[1]==='takeMail'),take?[[512,'takeMail',null]]:[])
-    assert.equal(state.battle.career.pickup?.at??null,take?512:null)
-    await shot('resumed')
-    await orders('restored',!take)
-    await press('Escape')
-    await advance(928)
-    await orders('closed',false)
-    await press('Escape')
-    await advance('port')
+    if(focus)await focusedOffer()
+    else{
+      await advance(512)
+      const {state:s}=await checkpoint()
+      run.distance=Math.hypot(s.x-(500+s.time),s.y-2500)
+      assert.ok(s.time===512&&run.distance<=400&&!s.battle.career.pickup?.at)
+      run.approach=await read()
+      await orders('offer',true)
+      assert.match(run.offer,/400 m of Lark by 06:15 UTC/)
+      assert.doesNotMatch(run.offer,/Open Orders/)
+      assert.match(run.offer,/one assist/)
+      if(take)await p.click(button)
+      else await press('Escape')
+      assert.ok(!await p.isVisible('#patrolDesk'))
+      run.decision=await read()
+      assert.deepEqual({...run.decision,task:run.approach.task},run.approach)
+      assert.equal(/mail aboard/i.test(run.decision.task),take)
+      const {state,inputs}=await checkpoint()
+      run.inputs=inputs
+      assert.deepEqual(inputs.filter(row=>row[1]==='takeMail'),take?[[512,'takeMail',null]]:[])
+      assert.equal(state.battle.career.pickup?.at??null,take?512:null)
+      await shot('resumed')
+      await orders('restored',!take)
+      await press('Escape')
+      await advance(928)
+      await orders('closed',false)
+      await press('Escape')
+      await advance('port')
+    }
     run.returned=await p.innerText('#panel[open]')
     await shot('return')
     assert.match(run.returned,take?/Island mail delivered/:/Linden Roads patrol complete/)
@@ -177,7 +245,7 @@ async function play(width,height,scale,take,speed){
     assert.deepEqual(saved.career.portReport,first.portReport)
     run.result=saved.career.secondReport
     run.ledger=serviceLedger(saved.career)
-    assert.equal(run.result.collectedAt,take?512:null)
+    assert.equal(run.result.collectedAt,take?(focus?608:512):null)
     assert.equal(run.result.time,1267)
     assert.equal(run.ledger.assigned,0)
     assert.equal(run.ledger.assisted,take?2:1)
@@ -193,8 +261,8 @@ try{
     args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
   report.browser=browser.version()
   for(const size of [[1440,900,120],[1920,1080,100]]){
-    await Promise.all([play(...size,false,9),play(...size,false,16)])
-    if(baseline)continue
+    if(!focus)await Promise.all([play(...size,false,9),play(...size,false,16)])
+    if(baseline&&!focus)continue
     const [skipped,taken]=await Promise.all([play(...size,false),play(...size,true)])
     assert.deepEqual(skipped.approach,taken.approach)
     assert.equal(skipped.offer,taken.offer)

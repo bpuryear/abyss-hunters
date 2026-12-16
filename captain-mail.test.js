@@ -64,11 +64,26 @@ test('Lark moves out of range after one tick and a stale mail order fails before
   const s=mackenzie(true)
   Object.assign(s,{time:899,x:1399,y:2900})
   checkCue(s,true)
+  assert.match(patrolTask(s).orders,/Lark · 400 m away\nTake mail within 400 m of Lark by 06:15 UTC/)
   s.time++
   checkCue(s,false)
+  // Even a fraction of a metre outside must read higher than the transfer radius.
+  assert.match(patrolTask(s).orders,/Lark · 401 m away\nTake mail within 400 m of Lark by 06:15 UTC/)
   const before=structuredClone(s)
   assert.equal(order(s,'takeMail'),false)
   assert.deepEqual(s,before)
+  s.time++
+  assert.doesNotMatch(patrolTask(s).orders,/Lark ·|Take mail/)
+})
+
+test('Orders retire Lark’s range after accepting at the inclusive deadline',()=>{
+  const s=mackenzie(true)
+  Object.assign(s,{time:900,x:1400,y:2900})
+  assert.match(patrolTask(s).orders,/Lark · 400 m away/)
+  assert.equal(order(s,'takeMail'),true)
+  const {orders}=patrolTask(s)
+  assert.match(orders,/Island mail aboard/)
+  assert.doesNotMatch(orders,/Lark ·|Take mail/)
 })
 
 for(const choice of ['pass','deliver','keep'])test('Mackenzie · replay voluntary mail · '+choice,()=>{
@@ -108,4 +123,20 @@ for(const choice of ['pass','deliver','keep'])test('Mackenzie · replay voluntar
   const final=loadCaptain(store).career
   assert.equal(final.ending.collectedAt,choice==='pass'?null:at)
   assert.equal(serviceLedger(final).assisted,choice==='deliver'?2:1)
+})
+
+test('Mackenzie can return to Lark after separation without an automatic pickup',()=>{
+  const s=mackenzie(true)
+  advance(s,609)
+  checkCue(s,false)
+  assert.equal(order(s,'takeMail'),false)
+  order(s,'heading',180)
+  advance(s,730)
+  checkCue(s,false)
+  advance(s,731)
+  checkCue(s,true)
+  assert.ok(!s.battle.career.pickup)
+  assert.equal(order(s,'takeMail'),true)
+  assert.equal(s.battle.career.pickup.at,731)
+  assert.equal(order(s,'takeMail'),false)
 })

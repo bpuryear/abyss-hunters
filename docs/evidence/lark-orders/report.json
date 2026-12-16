@@ -1,0 +1,284 @@
+{
+  "focus": true,
+  "baseline": false,
+  "sha256": "7639b76e2e959f88c45c5f8169768d38cdab73ba381f6e8cef7b1006f19c5032",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": false,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "approach": {
+        "time": 608,
+        "paused": false,
+        "rate": 32,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:10:08 UTC\nLark alongside · Optional mail\nLark · 397 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "separated": {
+        "time": 609,
+        "paused": false,
+        "rate": 32,
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ],
+        "orders": "Orders\nClose\n19 June · 06:10:09 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark · 402 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nOutside 400 m · Return within range before mail closes\nCompare exits [Q]\nBriefing"
+      },
+      "stale": {
+        "time": 609,
+        "paused": false,
+        "rate": 32,
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ],
+        "orders": "Orders\nClose\n19 June · 06:10:09 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark · 402 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nOutside 400 m · Return within range before mail closes\nCompare exits [Q]\nBriefing"
+      },
+      "expired": {
+        "time": 901,
+        "paused": false,
+        "rate": 32,
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ],
+        "orders": "Orders\nClose\n19 June · 06:15:01 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:03 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nMail closed · Free patrol continues\nCompare exits [Q]\nBriefing"
+      },
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nLinden Roads patrol complete.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": null
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": true,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "approach": {
+        "time": 608,
+        "paused": false,
+        "rate": 32,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:10:08 UTC\nLark alongside · Optional mail\nLark · 397 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "accepted": {
+        "time": 608,
+        "paused": false,
+        "rate": 32,
+        "task": "Island mail aboard\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nIsland mail delivered.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": 608
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 2
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": false,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "approach": {
+        "time": 608,
+        "paused": false,
+        "rate": 32,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:10:08 UTC\nLark alongside · Optional mail\nLark · 397 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "separated": {
+        "time": 609,
+        "paused": false,
+        "rate": 32,
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ],
+        "orders": "Orders\nClose\n19 June · 06:10:09 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark · 402 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nOutside 400 m · Return within range before mail closes\nCompare exits [Q]\nBriefing"
+      },
+      "stale": {
+        "time": 609,
+        "paused": false,
+        "rate": 32,
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ],
+        "orders": "Orders\nClose\n19 June · 06:10:09 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark · 402 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nOutside 400 m · Return within range before mail closes\nCompare exits [Q]\nBriefing"
+      },
+      "expired": {
+        "time": 901,
+        "paused": false,
+        "rate": 32,
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ],
+        "orders": "Orders\nClose\n19 June · 06:15:01 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:03 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nMail closed · Free patrol continues\nCompare exits [Q]\nBriefing"
+      },
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nLinden Roads patrol complete.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": null
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": true,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "approach": {
+        "time": 608,
+        "paused": false,
+        "rate": 32,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:10:08 UTC\nLark alongside · Optional mail\nLark · 397 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 210 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "accepted": {
+        "time": 608,
+        "paused": false,
+        "rate": 32,
+        "task": "Island mail aboard\nReturn via East exit · 12 s",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nIsland mail delivered.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": 608
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 2
+      }
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
