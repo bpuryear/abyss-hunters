@@ -65,6 +65,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
       <small></small>
     </section>`:''}
+    <div class="reportPane">
     <div class="reportTools">
       <h3>Reports<small id="reportCount"></small></h3>
       <span id="searchCount" role="status"></span>
@@ -72,6 +73,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     </div>
     <div id="allLog" role="group" aria-label="Reports, newest first"></div>
     <footer>Select a report to review depth. Orders appear one second later.</footer>
+    </div>
     </section>`,'Back to '+clock(last)+' · '+resume)
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('#logClock')
@@ -187,7 +189,9 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     list.scrollTop=0
   }
   // When the crew table fills the panel, bring the matches into view too.
-  if(crewPanel)search.onfocus=()=>{root.scrollTop=root.scrollHeight}
+  if(crewPanel)search.onfocus=()=>{
+    if(getComputedStyle(root).display!=='grid')root.scrollTop=root.scrollHeight
+  }
   search.oninput=filter
   // Back and the title sit outside the history section. Handle the whole
   // dialog, including focus on its background. show() resets this handler.

@@ -1,0 +1,23 @@
+{
+  "sha256": "b56efacd647f674be9894f8b916bceefa19a65af765a43c71c51b4416eaf518f",
+  "runs": [
+    {
+      "version": 1,
+      "raw": "[1,42,0,[[0,\"ocean\",0],[0,\"waypoint\",[200,350,\"stop\"]]],2775980155]",
+      "start": "Auto · W1 brake",
+      "direct": "Auto · East exit",
+      "release": "Manual helm",
+      "west": "Auto · West exit"
+    },
+    {
+      "version": 2,
+      "raw": "[2,42,0,[[0,\"ocean\",0],[0,\"waypoint\",[200,350,\"stop\"]]],869721146]",
+      "start": "Auto · W1 brake",
+      "direct": "Auto · East exit",
+      "release": "Manual helm",
+      "west": "Auto · West exit"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

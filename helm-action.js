@@ -13,5 +13,6 @@ export function manualOrders(s){
 export function waypointPatrol(s){
   const b=s?.battle
   if(!s?.single||!b?.traffic||b.duty)return false
-  return !!(b.kelda145||!b.bluewater||b.civilianCrossing&&!b.ocean110)
+  // The original Open ocean charts predate the civilian crossing rules.
+  return !!b.kelda145||!b.ocean110
 }

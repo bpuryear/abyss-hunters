@@ -22,9 +22,9 @@ Continue at 01:07. Press K, /, type 00:36 and press Enter. Tab to the second res
 
 Both builds and 1,384 automated tests passed. The [two desktop sizes](evidence/watch-short/desktop.json) and [1280×720 crew replay](evidence/watch-short/crew-desktop.json) passed.
 
-**Open defect.** A separate crew replay at 960×540 still fails the clipping check [before](evidence/watch-short/crew-before.json) and [after](evidence/watch-short/crew-after.json). The older Open ocean checkpoint still uses the legacy toolbar. The test also flags the scrollable crew record. The 05:55 sample and 06:02 return match, but this does not pass the full #102 layout requirement. Linux Chromium only. Player recognition, screen-reader speech and M2 performance remain unmeasured.
+**At #179, resolved in the [Open ocean replay](ARCHIVE_OCEAN.md).** A separate crew replay at 960×540 still fails the clipping check [before](evidence/watch-short/crew-before.json) and [after](evidence/watch-short/crew-after.json). The older Open ocean checkpoint still uses the legacy toolbar. The test also flags the scrollable crew record. The 05:55 sample and 06:02 return match, but this does not pass the full #102 layout requirement. Linux Chromium only. Player recognition, screen-reader speech and M2 performance remain unmeasured.
 
-Build 66b92a2 separately and keep the standalone HTML at /tmp/watch178.html. Run these commands from the new checkout. The 960 crew command reproduces the outstanding failure.
+Build 66b92a2 separately and keep the standalone HTML at /tmp/watch178.html. Run these commands from the new checkout. The 960 crew command reproduces the failure on 01c9e81.
 
 ```sh
 npm run build

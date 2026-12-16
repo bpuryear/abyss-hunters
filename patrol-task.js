@@ -112,6 +112,7 @@ export function patrolTask(s,objective='',command,projection){
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)
   ].filter(Boolean).join('\n')
   const forecast=sealed&&!station?command?.text:''
-  const next=convoy?.offer||work[0]?.text||forecast||leg
+  const held=waypoints&&b.bluewater&&!b.civilianCrossing&&support?.blocked&&workrooms[i]+' · Water hold'
+  const next=convoy?.offer||work[0]?.text||held||forecast||leg
   return {task,deadline,next,exception:join(restrictions.slice(0,2))||convoy?.waiting||'',orders}
 }
