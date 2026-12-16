@@ -1,0 +1,102 @@
+// Run node tools/outfit-anchors.mjs after repacking the ships.
+// All positions are metres in the local coordinates of the packed hull.
+import {writeFileSync} from 'node:fs'
+import {Box3,Triangle,Vector3} from 'three'
+import {navalRegister} from '../naval-register.js'
+import {navalModel} from '../models/naval.js'
+
+// Reserve the swept bounds of each original deck part over one full loop.
+function movingBounds(root){
+  const mesh=root.getObjectByName('Working deck')
+  const bones=mesh.skeleton.bones
+  const local=bones.map(()=>new Box3())
+  const swept=bones.map(()=>new Box3())
+  const {position,skinIndex}=mesh.geometry.attributes
+  const p=new Vector3()
+  for(let i=0;i<position.count;i++){
+    local[skinIndex.getX(i)].expandByPoint(p.fromBufferAttribute(position,i))
+  }
+  for(let frame=0;frame<96;frame++){
+    root.userData.animate(frame/8)
+    bones.forEach((bone,i)=>{
+      bone.updateMatrix()
+      swept[i].union(local[i].clone().applyMatrix4(bone.matrix))
+    })
+  }
+  return swept.map(box=>box.expandByScalar(.2))
+}
+
+function locate(unit){
+  const root=navalModel(unit)
+  const moving=movingBounds(root)
+  const hull=root.children[0].geometry
+  hull.computeBoundingBox()
+  const height=hull.boundingBox.max.y
+  const point=i=>new Vector3().fromBufferAttribute(hull.attributes.position,hull.index.getX(i))
+  const floors=new Map(),solids=[]
+  for(let i=0;i<hull.index.count;i+=3){
+    const t=new Triangle(point(i),point(i+1),point(i+2))
+    const box=new Box3().setFromPoints([t.a,t.b,t.c])
+    if(box.max.y<1)continue
+    solids.push({box,t})
+    if(box.min.y!==box.max.y)continue
+    const y=box.max.y
+    if(!floors.has(y))floors.set(y,{area:0,faces:[]})
+    const floor=floors.get(y)
+    floor.area+=t.getArea()
+    floor.faces.push(t)
+  }
+  // Largest horizontal plane on carriers is the flight deck.
+  const flight=unit.role==='Carrier'?[...floors].sort((a,b)=>b[1].area-a[1].area)[0][0]:0
+  const sites=[]
+  for(const [y,{faces,area}] of floors){
+    if(y<flight+1||y>height*.68||area<Math.min(21,unit.beam*.65))continue
+    for(const face of faces){
+      if(face.getArea()<.6)continue
+      const box=new Box3().setFromPoints([face.a,face.b,face.c])
+      for(let x=Math.ceil(box.min.x*2)/2;x<=box.max.x;x+=.5){
+        for(let z=Math.ceil(box.min.z*2)/2;z<=box.max.z;z+=.5){
+          if(!face.containsPoint(new Vector3(x,y,z)))continue
+          const score=y+Math.abs(x)*.8-Math.abs(z)*.06+Math.min(area,80)*.05
+          sites.push({x,y,z,score,faces})
+        }
+      }
+    }
+  }
+  sites.sort((a,b)=>b.score-a.score)
+  function find(radius,foot,lamp){
+    const p=new Vector3()
+    for(const {x,y,z,faces} of sites){
+      if(lamp&&(y<height*.29||Math.hypot(x-lamp[0],z-lamp[2])<4))continue
+      if(!lamp&&Math.abs(x)<unit.beam*.14)continue
+      const clear=new Box3(new Vector3(x-radius,y+.001,z-radius),new Vector3(x+radius,height+1,z+radius))
+      if(!lamp){
+        // Keep the space immediately in front of the lamp unobstructed.
+        if(x>0)clear.max.x+=2
+        else clear.min.x-=2
+      }
+      if(moving.some(box=>clear.intersectsBox(box)))continue
+      // Require a clear column to the sky, even above the top of the prop.
+      if(solids.some(({box,t})=>clear.intersectsBox(box)&&clear.intersectsTriangle(t)))continue
+      let supported=true
+      for(let i=0;i<24;i++){
+        const angle=i*Math.PI/12
+        p.set(x+foot*Math.cos(angle),y,z+foot*Math.sin(angle))
+        if(!faces.some(t=>t.containsPoint(p))){supported=false;break}
+      }
+      if(supported)return [x,+y.toFixed(5),z]
+    }
+  }
+  const lamp=find(1.05,.38)
+  if(!lamp)throw Error('No lamp site on '+unit.model)
+  const mount=['Carrier','Escort','Destroyer','Cruiser','Frigate'].includes(unit.role)
+    ?find(1.65,1.55,lamp):undefined
+  return {lamp,mount}
+}
+
+const anchors={}
+for(const unit of navalRegister){
+  if(unit.kind==='ship')anchors[unit.model]=locate(unit)
+}
+writeFileSync('models/anchors.json','{\n'+Object.entries(anchors).map(([id,sites])=>
+  '  '+JSON.stringify(id)+': '+JSON.stringify(sites)).join(',\n')+'\n}\n')

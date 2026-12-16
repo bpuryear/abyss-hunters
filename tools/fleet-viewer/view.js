@@ -1,0 +1,294 @@
+import {installLamps} from '../../models/lamps.js'
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+const $=s=>document.querySelector(s), stage=$('#stage'),canvas=$('canvas'),nav=$('nav')
+const closeUp=()=>['mount','lamp','detail','pennant'].includes(pose)
+const orientations={mount:[1000,365,-245],lamp:[630,460,-860],quarter:[900,390,-390],pennant:[940,190,-285],detail:[850,590,-360],side:[1000,0,0],top:[.001,1000,0]}
+// Frame the close-up past foreground lamps and flagpoles, and above railings.
+const mountYaw={nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
+const raisedMountView=new Set(['longbeach','leander','type21','type42','casablanca'])
+let primary=0,secondary=1,pair=false,pose='quarter',renderer,controls,w,h,token=0
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,5000),loader=new GLTFLoader()
+scene.add(new T.HemisphereLight(0xf6fcff,0x829baa,1.75))
+for(const [p,c,v] of [[[5,7,-4],0xffe2bb,2.35],[[-3,3,4],0xcce9ff,2.05],[[1,-2,-1],0xa2c3db,.6]]){
+ const light=new T.DirectionalLight(c,v)
+ light.position.set(...p)
+ scene.add(light)
+}
+const studio=scene.children.map(light=>({light,color:light.color.clone(),power:light.intensity}))
+const dusk=$('#dusk')
+dusk.onclick=()=>{
+ const night=document.body.classList.toggle('dusk')
+ pressed(dusk,night)
+ studio.forEach(({light,color,power},i)=>{
+   if(night)light.color.set([0xb9ccff,0xffb686,0x90bfff,0x749fd1][i])
+   else light.color.copy(color)
+   light.intensity=power*(night?[.42,.28,.72,.28][i]:1)
+ })
+ render()
+}
+async function load(v){
+ const stream=new Blob([Uint8Array.from(atob(v.data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const {scene:m,animations}=await loader.parseAsync(await new Response(stream).arrayBuffer(),'')
+ const box=new T.Box3().setFromObject(m,true)
+ const lamps=installLamps(m,v.model)
+ const root=new T.Group()
+ root.add(m)
+ m.position.sub(box.getCenter(new T.Vector3()))
+ root.scale.setScalar(v.length/(box.max.z-box.min.z))
+ const clip=animations.find(c=>c.name==='Under way')||animations[0]
+ if(!clip||Math.abs(clip.duration-12)>.01)throw Error('Missing loop on '+v.name)
+ const mixer=new T.AnimationMixer(m)
+ mixer.clipAction(clip).play()
+ root.updateMatrixWorld()
+ const size=v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53)
+ const center=m.localToWorld(new T.Vector3(...v.focus))
+ root.userData={mixer,lamps,detail:{size,center}}
+ if(lamps){
+   const center=m.localToWorld(new T.Vector3(...lamps.focus))
+   center.x+=Math.sign(center.x)*1.8
+   root.userData.lamp={size:18/3.5,center}
+   if(lamps.mountFocus)root.userData.mount={size:12/3.5,center:m.localToWorld(new T.Vector3(...lamps.mountFocus))}
+ }
+ if(v.pennant){
+   let flag
+   m.traverse(o=>{if(o.morphTargetInfluences)flag=o})
+   const pivot=flag.getWorldPosition(new T.Vector3())
+   const scale=flag.getWorldScale(new T.Vector3()).x
+   root.userData.pennant={size:scale,center:pivot.addScaledVector(new T.Vector3(0,-.26,.46),scale)}
+ }
+ return root
+}
+const selected=()=>pair?[primary,secondary]:[primary]
+const pressed=(el,yes)=>el.setAttribute('aria-pressed',yes)
+fleet.forEach((v,i)=>{
+ if(v.year!==fleet[i-1]?.year)nav.insertAdjacentHTML('beforeend','<small data-period="'+v.year+'">'+v.year+' &nbsp; / &nbsp; '+fleet.filter(x=>x.year===v.year).length+' vessels</small>')
+ const b=v.button=document.createElement('button')
+ b.dataset.period=v.year
+ b.innerHTML='<img alt="" src="data:image/webp;base64,'+v.thumb+'">'+v.name
+ nav.append(b)
+ b.onclick=()=>{
+  if(!pair)primary=i
+  else if(i===primary)[primary,secondary]=[secondary,primary]
+  else secondary=i
+  refresh()
+ }
+})
+const years=$('#years')
+const narrow=matchMedia('(max-width:950px) and (min-height:521px)')
+function positionYears(){if(narrow.matches)nav.before(years);else nav.prepend(years)}
+narrow.addEventListener('change',positionYears)
+positionYears()
+let year=0
+const search=$('#search')
+const empty=document.createElement('div')
+empty.id='empty'
+empty.hidden=true
+empty.textContent='No matching vessels'
+nav.append(empty)
+function filter(){
+ const query=search.value.trim().toLowerCase()
+ const matches=new Set()
+ for(const v of fleet){
+   v.button.hidden=!!year&&v.year!==year||![v.name,v.role,v.nation].join(' ').toLowerCase().includes(query)
+   if(!v.button.hidden)matches.add(v.year)
+ }
+ empty.hidden=matches.size>0
+ for(const row of nav.querySelectorAll('small'))row.hidden=!matches.has(+row.dataset.period)
+ nav.scrollTop=nav.scrollLeft=0
+}
+search.oninput=filter
+for(const b of years.querySelectorAll('button')){
+ b.onclick=()=>{
+  year=+b.dataset.year
+  for(const other of years.querySelectorAll('button'))pressed(other,b===other)
+  search.value=''
+  filter()
+  if(year&&fleet[pair?secondary:primary].year!==year){
+    const id=fleet.findIndex((x,i)=>x.year===year&&(!pair||i!==primary))
+    if(pair)secondary=id
+    else primary=id
+    refresh()
+  }
+ }
+}
+const turn=$('#turn'),auto=$('#auto'),preview=$('#preview')
+let manual
+function setTurn(value){
+ manual=value===undefined?undefined:{turn:value}
+ pressed(auto,!manual)
+ if(!manual)turn.value=0
+}
+turn.oninput=()=>{setTurn(Number(turn.value));render()}
+auto.onclick=()=>{setTurn(manual?undefined:Number(turn.value));render()}
+function syncPreview(){
+ preview.hidden=pose!=='mount'
+ if(preview.hidden)setTurn()
+}
+function refresh(){
+ if(primary===secondary||year&&fleet[secondary].year!==year)secondary=fleet.findIndex((x,i)=>i!==primary&&(!year||x.year===year))
+ const ids=selected()
+ $('#lamp').hidden=!ids.every(i=>fleet[i].kind==='ship')
+ if($('#lamp').hidden&&pose==='lamp')pose='detail'
+ $('#pennant').hidden=!ids.every(i=>fleet[i].pennant)
+ if($('#pennant').hidden&&pose==='pennant')pose='detail'
+ fleet.forEach((v,i)=>pressed(v.button,ids.includes(i)))
+ $('#plates').classList.toggle('pair',pair)
+ $('#plates').innerHTML=ids.map((i,n)=>{
+ const v=fleet[i]
+ return '<article><div><div class="label">'+(pair?(n?'B · ':'A · '):'')+v.year+' / '+v.nation+' / '+v.role+'</div><h1>'+v.name+'</h1></div><aside><small>Approx. length</small>'+v.length+' m</aside><img alt="" src="'+v.button.firstChild.src+'"></article>'
+ }).join('')
+ pressed($('#compare'),pair)
+ $('#compare').textContent=pair?'Exit comparison':'Compare'
+ $('#mode').textContent=pair?'Equal scale':'Single view'
+ if(pair)$('#plates article .label').append(' · Pinned')
+ if(pair)$('#plates article+article .label').append(' · Equal scale')
+ if(!renderer)return
+ $('#mount').hidden=true
+ delete stage.dataset.loaded
+ const t=++token
+ Promise.all(ids.map(i=>fleet[i].promise??=load(fleet[i]))).then(models=>{
+  if(t!==token)return
+  $('#mount').hidden=!models.every(model=>model.userData.mount)
+  if($('#mount').hidden&&pose==='mount')pose='detail'
+  syncPreview()
+  models.forEach((model,i)=>fleet[ids[i]].mesh=model)
+  for(const v of fleet){
+   if(!v.mesh||models.includes(v.mesh))continue
+   v.mesh.traverse(o=>{
+    o.geometry?.dispose()
+    o.material?.dispose()
+   })
+   v.mesh=v.promise=null
+  }
+  resize()
+  stage.dataset.loaded=ids.join(',')
+ }).catch(fallback)
+}
+let paused=false,last=0,elapsed=0
+function playback(){
+ pressed($('#pause'),paused)
+ $('#pause').innerHTML=(paused?'Play':'Pause')+'<span>animation</span>'
+}
+playback()
+$('#pause').onclick=()=>{paused=!paused;playback()}
+const timeline=$('#time')
+function clock(){
+ timeline.value=elapsed
+ $('output').textContent=elapsed.toFixed(1)+' / 12 s'
+}
+timeline.oninput=()=>{
+ paused=true
+ playback()
+ elapsed=Number(timeline.value)
+ clock()
+ render()
+}
+function animate(now){
+ if(!renderer)return
+ requestAnimationFrame(animate)
+ if(paused||document.hidden||$('#pause').hidden){last=now;return}
+ if(now-last<1000/32)return
+ elapsed=(elapsed+Math.min(.25,(now-last)/1000))%12
+ clock()
+ last=now
+ if(stage.dataset.loaded)render()
+}
+function render(){
+ if(!renderer||!w||selected().some(i=>!fleet[i].mesh))return
+ $('#zoom').textContent=Math.round(cam.zoom*100)+'%'
+ for(const [i,id] of selected().entries()){
+ const model=fleet[id].mesh
+ if(!model)continue
+ const y=stage.clientHeight-(i+1)*h
+ renderer.setViewport(0,y,w,h)
+ renderer.setScissor(0,y,w,h)
+ model.userData.mixer?.setTime(elapsed)
+ model.userData.lamps?.sample(elapsed,pose==='mount'?manual:undefined)
+ if(closeUp()){
+   const {center}=model.userData[pose]
+   model.rotation.y=center.x<0?Math.PI:0
+   if(pose==='mount')model.rotation.y+=mountYaw[fleet[id].model]??0
+   model.position.copy(center).negate().applyEuler(model.rotation)
+ }else{
+   model.rotation.y=0
+   model.position.set(0,0,0)
+ }
+ scene.add(model)
+ renderer.render(scene,cam)
+ scene.remove(model)
+ }
+}
+function fit(){
+ cam.zoom=1
+ controls.target.set(0,0,0)
+ cam.position.set(...orientations[pose])
+ if(pose==='mount'&&selected().some(i=>raisedMountView.has(fleet[i].model)))cam.position.y=1375
+ controls.update()
+ cam.updateMatrixWorld()
+ let span=0
+ const point=new T.Vector3()
+ for(const i of selected()){
+ const model=fleet[i].mesh
+ if(!model)return
+ if(closeUp()){
+   span=Math.max(span,model.userData[pose].size*Math.max(3.5/w,1.9/h))
+   continue
+ }
+ model.position.set(0,0,0)
+ model.rotation.y=0
+ model.updateMatrixWorld()
+ model.userData.lamps?.detail(false)
+ model.traverseVisible(obj=>{
+ if(!obj.isMesh)return
+ const a=obj.geometry.attributes.position
+ const m=new T.Matrix4().multiplyMatrices(cam.matrixWorldInverse,obj.matrixWorld)
+ for(let j=0;j<a.count;j++){
+ point.fromBufferAttribute(a,j).applyMatrix4(m)
+ span=Math.max(span,Math.abs(point.x)/(.45*w),Math.abs(point.y)/(.37*h))
+ }
+ })
+ model.userData.lamps?.detail(true)
+ }
+ cam.left=-w*span/2;cam.right=-cam.left
+ cam.top=h*span/2;cam.bottom=-cam.top
+ cam.setViewOffset(w,h,0,closeUp()?0:-Math.min(pair?24:38,h*.1),w,h)
+ cam.updateProjectionMatrix()
+ for(const p of Object.keys(orientations))pressed($('#'+p),pose===p)
+ render()
+}
+function resize(){
+ if(!renderer)return
+ w=stage.clientWidth;h=Math.floor(stage.clientHeight/selected().length)
+ renderer.setSize(w,stage.clientHeight,false)
+ if(w&&h)fit()
+}
+function fallback(e){
+ console.warn(e)
+ renderer=null
+ document.body.classList.add('fallback')
+ $('#timeline').style.display=$('#pause').style.display=$('footer').style.display=canvas.style.display='none'
+ preview.hidden=true
+ $('.note').textContent='Still previews · 3D requires WebGL 2 and a modern browser'
+}
+$('#compare').onclick=()=>{pair=!pair;if(!pair&&year&&fleet[primary].year!==year)[primary,secondary]=[secondary,primary];refresh()}
+try{
+ renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ renderer.setScissorTest(true)
+ controls=new OrbitControls(cam,canvas)
+ controls.minZoom=.35;controls.maxZoom=12
+ controls.addEventListener('change',render)
+ controls.addEventListener('change',()=>{
+ if(Math.abs(cam.position.clone().sub(controls.target).normalize().dot(new T.Vector3(...orientations[pose]).normalize())-1)>.0001)pressed($('#'+pose),false)
+ })
+ for(const p of [...Object.keys(orientations),'reset'])$('#'+p).onclick=()=>{pose=p==='reset'?'quarter':p;syncPreview();resize()}
+ for(const p of ['in','out'])$('#'+p).onclick=()=>{
+ cam.zoom=T.MathUtils.clamp(cam.zoom*(p==='in'?1.25:.8),.35,12)
+ cam.updateProjectionMatrix();render()
+ }
+ requestAnimationFrame(animate)
+ new ResizeObserver(resize).observe(stage)
+}catch(e){fallback(e)}
+refresh()

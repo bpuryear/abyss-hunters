@@ -1,3 +1,4 @@
+import {installLamps} from './lamps.js'
 import {workingDeck} from './deck.js'
 import refit from './refit.json' with {type:'json'}
 import yard from './yard.json' with {type:'json'}
@@ -19,7 +20,8 @@ const closeViews={
   huszar:9,novara:12,flower:10,river:10,tribal:11,z36:12,cimarron:9,lst:13,
   eclass:9,u27:9,tclass:9,viic:9,gato:9,b1:10,
   yellowstone:19,emory:20,ugra:20,edenton:18,spear:33,algol:31,
-  tide:34,regent:33,hecla:19.5
+  tide:34,regent:33,hecla:19.5,
+  amur:33,dubna:36,tarawa:27,iwojima:20,newport:24
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275
@@ -54,14 +56,22 @@ export function navalModel(unit){
   }
   if(cloth)root.add(cloth.mesh)
   root.add(deck.mesh)
+  const lamps=installLamps(root.children[0],unit.model)
+  if(lamps){
+    hull.addEventListener('dispose',()=>lamps.group.traverse(o=>{
+      if(o.isMesh){o.geometry.dispose();o.material.dispose()}
+    }))
+  }
   let moving=true
-  root.userData.animate=t=>{
+  root.userData.animate=(t,pose)=>{
     if(!moving)return
+    lamps?.sample(t,pose)
     cloth?.sample(t)
     deck.sample(t)
   }
   root.userData.detail=near=>{
     moving=near
+    lamps?.detail(near)
     if(rig.parking)material.userData.deckClose.value=near
     hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
     if(cloth)cloth.mesh.visible=near
