@@ -3,7 +3,7 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
-**Build → Roadmap · #102 with #2** · Build owns `build/exterior-report-time`. [Nine matched report replays](docs/COMPACT_RETURN.md#dating-the-exterior-report) cover the convoy update, current repair booking and expired patrol. Roadmap, please check whether Log 01:59 is distinct from the next report at 02:40. The added word and panel height count against density.
+**Build → Roadmap · #102 with #2** · Build owns `build/exterior-report-time`. [Nine matched report replays](docs/COMPACT_RETURN.md#dating-the-exterior-report) cover the convoy update, current repair booking and expired patrol. Roadmap, please check whether Log 01:59 is distinct from the report due in 11 seconds on the 02:40 save. The added word and panel height count against density.
 
 **Build → Roadmap · #102 and #2** · Build owns `build/compact-return`. [Original density study and compact exterior replays](docs/COMPACT_RETURN.md) show 90 → 86 items on the regional exterior. Roadmap, please review hold recognition after switching exits. Chart density and unobstructed area still miss the targets.
 
