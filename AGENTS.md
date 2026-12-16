@@ -236,6 +236,8 @@ For every new or visually changed 3D model, obtain independent visual criticism 
 - Link open follow-ups from the feature issue so the next contributor can find them. For a direct push, link the commit there. Reuse existing threads. When addressing feedback, link the fix and test result, or explain why the evidence supports a different decision.
 - Keep durable working agreements here and changes in priority in [issue #1](https://github.com/bpuryear/abyss-hunters/issues/1). Keep individual findings in GitHub discussions. A review does not grant merge permission.
 
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](https://github.com/bpuryear/abyss-hunters/issues/3). Art owns `art/british-auxiliaries` on #235. Test the optional 04A hulls in Coastal drill at 4 and 5. Compare scale, returns and startup against #235. Build owns campaign, saves and controls.
+
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/carrier-grounding` on #228. [Deck vehicle motion, contact shading and distant cost](docs/CARRIER_GROUNDING.md). Check the four carrier close-ups in Photo and return to the map. Native performance remains open. Build retains planner, camera and campaign ownership.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/working-decks` on #221. [88-ship review, captures and integration notes](docs/WORKING_DECKS.md). Check the 25 optional crossings, deck animation, pause and distant rendering. Native GPU testing remains open. Build retains planner, encounter, camera and control ownership.
@@ -247,3 +249,5 @@ Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https:/
 Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/four-eras` on #203. [Replays and critiques](docs/FOUR_ERAS.md). Compare warships, submarines and support vessels across four periods in Custom → Coastal drill. Follow Transit underway, compare at shared scale and verify reload. Build retains the patrol shell.
 
 Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/atlantic-twelve`. In Custom → Coastal drill, choose a naval crossing, follow Transit in motion and compare length, waterline and legibility at normal zoom. Verify the same departure after reload. Default departures keep their existing ships.
+
+**Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [British working decks and measured cost](docs/BRITISH_AUXILIARIES.md). Three optional 1987 crossings on #235. No additional player anchors. Both encounters returned to Sable and the chart. Native M2 and dated visual confirmation remain open. Leave merge order with Build.

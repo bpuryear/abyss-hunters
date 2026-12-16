@@ -1,0 +1,4 @@
+model,selection,name,nation,role,year,region,length_m,beam_m,source_PR,edition,owner,scheduled_actor,scheduled_name,crossing,pin,before_hull,hull,distant_hull,near_draws,distant_draws,hull_buffer_bytes,hull_gzip_bytes,before_side_IoU,side_IoU,top_IoU,fittings,distant_fittings,fittings_gzip_bytes,independent_motions,near_total,distant_total
+tide,transit-tide,Tide (Tidespring),UK,Oiler,1987,Norwegian Sea,177.7,21.6,04A,new,Art,-,-,Coastal drill,-,-,19742,11334,2,2,1033380,213308,-,0.9979609,1,5784,4776,75728,8,25526,16110
+regent,transit-regent,Regent,UK,Support,1987,Norwegian Sea,195.1,23.5,04A,new,Art,-,-,Coastal drill,-,-,18530,14178,2,2,974988,200855,-,0.9993107,1,2516,2516,23309,4,21046,16694
+hecla,transit-hecla,Hecla,UK,Survey,1987,Norwegian Sea,79,15.4,04A,new,Art,-,-,Coastal drill,-,-,14334,7278,2,2,744036,166363,-,0.9963834,1,4252,4108,47895,4,18586,11386
