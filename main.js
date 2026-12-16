@@ -1241,7 +1241,7 @@ function refresh(){
     if((stopReason==='Battle restored'||stopReason==='Recovered earlier battle save')&&s.battle?.observation){
       $('hintText').textContent+=' · Report in '+(s.battle.observation.until-s.time)+'s · Space to resume'
     }
-    if(stopReason==='Battle restored'&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
+    if((stopReason==='Battle restored'||stopReason==='Recovered earlier battle save')&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
   }
