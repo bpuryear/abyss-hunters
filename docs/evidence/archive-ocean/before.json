@@ -1,0 +1,638 @@
+{
+  "baseline": true,
+  "sha256": "c4f773e55a629d2c603395e0574bf4923e6ed238209d758d75c47544adfed3eb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "chart": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "chart",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": true,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "support": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "close",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          }
+        }
+      },
+      "watch": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "logClock",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": false,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 52%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "search": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "reportSearch",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 52%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "report": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "DIV",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 52%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "past": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:55 · 58 s left\n‹ Prev 05:53\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 50%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "BUTTON",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 50%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "exterior": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": true,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "\n      Crew 05:55 · 58 s left‹ Prev 05:53Next ›\n      SupportFloodingSpentLeftState\n      WorkshopDrive 50%\n      2s43sHeld\n      QuartersHelm 0%\n      0s15sReady\n      StoresTrim 0%\n      0s30sReady\n      50% water holds work. Switching keeps time spent.\n    ",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "external",
+        "ring": true,
+        "controls": {
+          "[data-act=guide]": {
+            "text": "Head early to East exit · 16 kn",
+            "visible": true,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "return": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "\n      Crew 05:55 · 58 s left‹ Prev 05:53Next ›\n      SupportFloodingSpentLeftState\n      WorkshopDrive 50%\n      2s43sHeld\n      QuartersHelm 0%\n      0s15sReady\n      StoresTrim 0%\n      0s30sReady\n      50% water holds work. Switching keeps time spent.\n    ",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "chart",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": true,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "chart": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "chart",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": true,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "support": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "close",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          }
+        }
+      },
+      "watch": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "logClock",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 52%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "search": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "reportSearch",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 52%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "report": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "DIV",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 52%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "past": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "Crew 05:55 · 58 s left\n‹ Prev 05:53\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 50%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "BUTTON",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": false,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": false,
+            "enabled": true
+          },
+          "#allLog [data-time]": {
+            "text": "Pumps running. Limited to 4 kn. Leaks remain.",
+            "visible": true,
+            "enabled": true
+          },
+          "#reportSearch": {
+            "text": "",
+            "visible": true,
+            "enabled": true
+          },
+          "#crewRecord tbody tr": {
+            "text": "Workshop\tDrive 50%\t2s\t43s\tHeld",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "exterior": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": true,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "\n      Crew 05:55 · 58 s left‹ Prev 05:53Next ›\n      SupportFloodingSpentLeftState\n      WorkshopDrive 50%\n      2s43sHeld\n      QuartersHelm 0%\n      0s15sReady\n      StoresTrim 0%\n      0s30sReady\n      50% water holds work. Switching keeps time spent.\n    ",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "external",
+        "ring": true,
+        "controls": {
+          "[data-act=guide]": {
+            "text": "Head early to East exit · 16 kn",
+            "visible": true,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "return": {
+        "shell": false,
+        "compact": false,
+        "time": "05:59 / 22:00",
+        "paused": true,
+        "sea": false,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "crew": "\n      Crew 05:55 · 58 s left‹ Prev 05:53Next ›\n      SupportFloodingSpentLeftState\n      WorkshopDrive 50%\n      2s43sHeld\n      QuartersHelm 0%\n      0s15sReady\n      StoresTrim 0%\n      0s30sReady\n      50% water holds work. Switching keeps time spent.\n    ",
+        "support": "Workshop · Water hold",
+        "desk": "",
+        "orders": "",
+        "focus": "chart",
+        "ring": true,
+        "controls": {
+          "[data-act=waypoint]": {
+            "text": "Add waypoint",
+            "visible": true,
+            "enabled": true
+          },
+          "[data-act=supportDeck]": {
+            "text": "Workshop · Water hold\nHeld 43s · Crew 58s",
+            "visible": true,
+            "enabled": true
+          }
+        }
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960 no compact shell",
+    "960  unavailable #allLog [data-time]",
+    "1280 no compact shell"
+  ],
+  "passed": false
+}

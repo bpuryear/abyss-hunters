@@ -207,3 +207,39 @@ test('Crew drill prioritizes the fatal breach warning over a repeated speed limi
   assert.equal(view.exception,'Water 25% rising · Breach fatal')
   assert.match(view.orders,/Drive max 5 kn/)
 })
+
+test('original Open ocean keeps each chart version through W1, switching exits and Direct',()=>{
+  for(const [mode,version] of [['ocean41',1],['ocean',2]]){
+    const s=startEncounter(42,false,0,true,mode)
+    const inputs=[[0,'ocean',0]]
+    for(const [key,value] of [['waypoint',[200,350,'stop']],['divert',null],['waypoint',[200,350]],['waypoint',null]]){
+      assert.ok(order(s,key,value))
+      inputs.push([0,key,value])
+      const raw=encodeBattle(s,inputs)
+      assert.equal(JSON.parse(raw)[0],version)
+      const restored=decodeBattle(raw)
+      assert.deepEqual(restored.state,s)
+      assert.equal(encodeBattle(restored.state,restored.inputs),raw)
+      assert.equal(waypointPatrol(restored.state),true)
+      assert.equal(manualOrders(restored.state),false)
+      assert.equal(s.battle.guided,true)
+      assert.equal(s.battle.waypoint?.stop,value?.[2]==='stop'?true:undefined)
+      if(!value)assert.equal(s.battle.waypoint,undefined)
+    }
+    assert.equal(s.goal.name,'West exit')
+  }
+  for(const mode of ['ocean110','ocean111','ocean112','ocean158','ocean160','ocean199-2'])
+    assert.equal(waypointPatrol(startEncounter(145,false,0,true,mode)),false,mode)
+})
+
+test('original Open ocean reports the Workshop hold before work resumes',()=>{
+  const raw='[2,0,359,[[0,"ocean",0],[352,"support",0],[359,"pump",null]],4097739365]'
+  const {state:s,inputs}=decodeBattle(raw)
+  const view=()=>patrolTask(s,'',undefined,forecast(s))
+  assert.equal(view().next,'Workshop · Water hold')
+  assert.match(view().orders,/Workshop blocked/)
+  assert.equal(encodeBattle(s,inputs),raw)
+  for(let i=0;i<3;i++)step(s)
+  assert.equal(view().next,'Workshop in 42 s')
+  assert.equal(s.time,362)
+})
