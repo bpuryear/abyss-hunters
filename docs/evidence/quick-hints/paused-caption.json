@@ -1,0 +1,86 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "9653cecb401fe076bca8a2f4f3b695488550c4709244f6e324172832c93fea70",
+  "method": "Resume during a crew acknowledgment, then wait for the Pause prompt.",
+  "stages": {
+    "first": {
+      "message": "",
+      "focus": "chart",
+      "ring": true,
+      "tip": "Space to pause",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:05",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "caption": {
+      "message": "Crew · Order acknowledged",
+      "focus": "pause",
+      "ring": false,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": false,
+        "chart": false,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:09",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          102,
+          9,
+          38
+        ]
+      }
+    },
+    "caption-clear": {
+      "message": "",
+      "focus": "pause",
+      "ring": false,
+      "tip": "Space to pause",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": false,
+        "chart": false,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:13",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          102,
+          9,
+          38
+        ]
+      }
+    }
+  },
+  "losses": [],
+  "errors": [],
+  "writes": [],
+  "passed": true
+}
