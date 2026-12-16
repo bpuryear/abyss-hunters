@@ -184,7 +184,7 @@ columns=[
  (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis emory spear yellowstone olna ugra mars kilauea rover whidbey newport fearless edenton hecla dubna amur')]),
  (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tromp wielingen')]),
  (184,[('1987    /    ESCORTS','perry knox adams garcia brooke type22 type42 type21 leander skram juel iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
- (145,[('1987    /    SUBMARINES','yankee resolution franklin lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo zwaardvis type206 kobben')])]
+ (145,[('1987    /    SUBMARINES','yankee resolution redoutable franklin lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo rubis zwaardvis agosta daphne type206 kobben')])]
 left=-744.5
 placed=set()
 for width,sections in columns:

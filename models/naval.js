@@ -29,11 +29,13 @@ const closeViews={
   kortenaer:20,bremen:18,tromp:14.8,suffren:16,fearless:21,
   kobben:6.55,type206:9.8,zwaardvis:13.5,
   iroquois:18,annapolis:19,stlaurent:14,restigouche:11.5,protecteur:15.8,
-  skram:11.7,juel:10.4,wielingen:10,hamburg:16,zuiderkruis:21.3
+  skram:11.7,juel:10.4,wielingen:10,hamburg:16,zuiderkruis:21.3,
+  daphne:8.1,agosta:6.9,rubis:4.95,redoutable:9.5
 }
 // Relative to the deck preset. Face the workshop doors from astern and
 // look past the foreground upright on the replenishment ship.
-const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.19,hamburg:-.42,zuiderkruis:-.48}
+const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.19,hamburg:-.42,zuiderkruis:-.48,
+  daphne:.08,agosta:.3,rubis:-.43,redoutable:-1.12}
 export function deckYaw(unit,mode){
   return mode==='detail'?(detailYaw[unit.model]??0):0
 }
@@ -57,7 +59,8 @@ export function navalModel(unit){
   const rig=asset.deck??refit[unit.model]
   const deck=workingDeck(rig)
   material.defines={...material.defines,ABYSS_GALLERY:1}
-  if(rig.tracks.some(t=>t.radius)){
+  // The small rail trolley has a narrower contact patch than deck trucks.
+  if(unit.model!=='agosta'&&rig.tracks.some(t=>t.radius)){
     // Bind directly to the animated chassis. Parked positions are exported
     // from the same stations that place the static Blender vehicles.
     const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius&&rig.tracks[i+1]?.radius)

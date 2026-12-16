@@ -11,8 +11,9 @@ import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies,northern
 
 const yard=process.argv.includes('--yard')
 const entries={}
-// Whole-component cutoffs from the Northern escorts profile comparisons.
-const profileLimits={skram:1.5,wielingen:1.65,hamburg:1.35,zuiderkruis:2}
+// Whole-component cutoffs from the Northern escort and French submarine profile comparisons.
+const profileLimits={skram:1.5,wielingen:1.65,hamburg:1.35,zuiderkruis:2,
+  daphne:.98,agosta:1.15,rubis:1.5,redoutable:2}
 for(const unit of navalRegister){
   if(yardShips.includes(unit)!==yard)continue
   const path=join(process.argv[2],unit.model+'.glb')

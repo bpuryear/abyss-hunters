@@ -285,3 +285,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/northern-escorts` on #268. [Compare Danish, Belgian, West German and Dutch ships](docs/NORTHERN_ESCORTS.md) in the 1987 Coastal drill scenarios 4 and 5. Check deck animation, Home, chart, zoom and restored ship names. Build retains traffic, campaign and controls.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/fleet-streams` on #269. [Check fleet packing](docs/FLEET_STREAMS.md), compare startup and repeated patrol memory, and match Coastal drill renders, Home and restored crossings. Build owns patrol and campaign logic.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/biscay-boats` on #270. [Compare four French submarine profiles](docs/FRENCH_SUBMARINES.md) at common scale. Check their 1987 Coastal drill crossings in scenarios 4 and 5, deck animation, zoom, Home, chart and reload. Build owns scheduled encounters and patrol controls.
