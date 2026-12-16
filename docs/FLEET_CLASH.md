@@ -47,6 +47,6 @@ The branch at de2706f passed 1,322 tests, the production and offline builds and 
 
 The displayed ship can hold its pose while the live accumulator advances after an alignment. The first renderer check at 042b79e showed the animated light positions moving between two samples of the same pose. The deck motion and burst now read the same fractional time as the pennant. A fully aligned stop samples the end of the tick. An exact stop on the event can therefore show the smoke after the short initial glow. Normal running keeps the original start time.
 
-Run `POSE=1 OUT=/tmp/clash-pose node tools/capital-study.mjs` to vary the live accumulator from 0.10 to 0.72 with the displayed fraction at 1. The two samples must agree for cloth, deck lights and particle matrices. Moving the displayed fraction must change each. The combined renderer passed this check.
+Run `node tools/clash-pose.mjs` to vary the live accumulator from 0.10 to 0.72 with the displayed fraction at 1. The two samples must agree for cloth, deck lights and particle matrices. Moving the displayed fraction must change each. The combined renderer passed this check.
 
 A separate replay issue let an older smoke cloud survive a second load at the same damage timestamp. Resetting the scene now discards its cached age and keeps the existing mesh. The regression in ship-effects.test.js compares an old cloud with a fresh event in both load orders. The branch passed 1,323 tests.
