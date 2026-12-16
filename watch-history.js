@@ -185,16 +185,21 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   // When the crew table fills the panel, bring the matches into view too.
   if(crewPanel)search.onfocus=()=>{root.scrollTop=root.scrollHeight}
   search.oninput=filter
-  root.onkeydown=e=>{
+  // Back and the title sit outside the history section. Handle the whole
+  // dialog, including focus on its background. show() resets this handler.
+  root.closest('dialog').onkeydown=e=>{
     if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return
     if(e.key==='/'&&e.target!==search){
       e.preventDefault()
       search.focus()
       search.select()
+    }else if(e.key==='Escape'&&e.repeat){
+      e.preventDefault()
     }else if(e.key==='Escape'&&search.value){
       e.preventDefault()
       search.value=''
       filter()
+      list.querySelector('.reviewTime')?.scrollIntoView({block:'nearest'})
       search.focus()
     }else if(e.target===search&&e.key==='Enter'){
       e.preventDefault()

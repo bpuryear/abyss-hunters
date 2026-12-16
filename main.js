@@ -931,6 +931,7 @@ function showPage(screen,html,back){
   show(pageTitles[screen],html,back,paper,screen)
 }
 function show(title,html,back='Close',paper=false,screen='message'){
+  panel.onkeydown=null
   stylePanel(screen,paper)
   const patrolOrders=screen==='battleOrders'&&$('game').classList.contains('patrolShell')
   if(screen==='battleOrders'){

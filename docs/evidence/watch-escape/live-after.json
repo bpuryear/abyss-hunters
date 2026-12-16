@@ -1,0 +1,174 @@
+{
+  "baseline": false,
+  "losses": [],
+  "browser": "156.0.8078.79",
+  "sha256": "961c851db149933668297ab713d3c78837dacd1e6cad82ee928bc3f091c90ee7",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "runs": [
+    {
+      "id": "4x",
+      "opening": {
+        "clock": "03:24",
+        "rate": "1",
+        "seek": false,
+        "paused": true,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "external",
+        "ring": false,
+        "rows": 0
+      },
+      "before": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "pause",
+        "ring": false,
+        "rows": 0
+      },
+      "watch": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "logClock",
+        "ring": true,
+        "query": "",
+        "rows": 10,
+        "review": "Now 03:26\nActual 38 m\nOrdered 38 m\n0.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume at 4×",
+        "header": "SABLE　/　CURRENT DEPTH\nPAUSED 03:26 · 38 M"
+      },
+      "review": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "12",
+        "ring": true,
+        "query": "00:12",
+        "rows": 1,
+        "review": "Review 00:12\nActual 38 m\nOrdered 38 m\n3.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume at 4×",
+        "header": "SABLE　/　03:14 EARLIER\nPAUSED 03:26 · 38 M"
+      },
+      "tabs": 1,
+      "back": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "query": "00:12",
+        "rows": 1,
+        "review": "Review 00:12\nActual 38 m\nOrdered 38 m\n3.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume at 4×",
+        "header": "SABLE　/　03:14 EARLIER\nPAUSED 03:26 · 38 M"
+      },
+      "firstEscape": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "reportSearch",
+        "ring": true,
+        "query": "",
+        "rows": 10,
+        "review": "Review 00:12\nActual 38 m\nOrdered 38 m\n3.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume at 4×",
+        "header": "SABLE　/　03:14 EARLIER\nPAUSED 03:26 · 38 M"
+      },
+      "elapsed": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "reportSearch",
+        "ring": true,
+        "query": "",
+        "rows": 10,
+        "review": "Review 00:12\nActual 38 m\nOrdered 38 m\n3.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume at 4×",
+        "header": "SABLE　/　03:14 EARLIER\nPAUSED 03:26 · 38 M"
+      },
+      "return": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "pause",
+        "ring": true,
+        "rows": 0
+      },
+      "after": {
+        "clock": "03:28",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "focus": "pause",
+        "ring": true,
+        "rows": 0
+      },
+      "journalUnchanged": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
