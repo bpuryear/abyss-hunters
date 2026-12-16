@@ -1,3 +1,4 @@
+import {deckShading} from './deck-shading.js'
 import {installLamps} from './lamps.js'
 import {workingDeck} from './deck.js'
 import refit from './refit.json' with {type:'json'}
@@ -71,6 +72,7 @@ export function navalModel(unit){
   }
   root.userData.detail=near=>{
     moving=near
+    root.userData.shade?.(near)
     lamps?.detail(near)
     if(rig.parking)material.userData.deckClose.value=near
     hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
@@ -132,4 +134,5 @@ export function skySheen(root){
       #include <opaque_fragment>
     `)
   }
+  if(!root.userData.subFinish)root.userData.shade=deckShading(root.children[0])
 }

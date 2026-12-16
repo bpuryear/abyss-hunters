@@ -5,12 +5,14 @@ import {navalRegister,waveTwo} from '../naval-register.js'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const seed=process.env.SEED||'5'
+// Compare art revisions at rest, before any time advances in patrol.
+const still=process.env.FIXED_POSE==='1'
 const out=process.env.OUT||'results/sea-trials'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
  args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
-  const viewport=process.env.COMPACT==='1'?{width:960,height:600}:{width:1440,height:900}
+  const viewport=still?{width:1024,height:640}:process.env.COMPACT==='1'?{width:960,height:600}:{width:1440,height:900}
   const page=await browser.newPage({viewport,offline:true})
   page.setDefaultTimeout(90000)
   const errors=[]
@@ -37,7 +39,7 @@ try{
     const shot=async tag=>{
      await page.mouse.move(2,2)
      await page.clock.fastForward(1200)
-     await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:90})
+     await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:still?95:90})
     }
     if(id==='losangeles'||id==='gaa')await shot('setup')
     await page.click('[data-act=launchPlan]')
@@ -53,33 +55,41 @@ try{
     await shot('start')
     console.log(id,await page.textContent('#watch'))
     assert.ok((await page.textContent('#watch')).includes('Length '+ship.length+' m'))
-    await page.locator('[data-act=pause]:visible').click()
-    await page.clock.fastForward(1000)
-    await shot('moving')
-    assert.doesNotMatch(await page.innerText('#clock'),/^00:00/)
-    await page.locator('[data-act=pause]:visible').click()
-    await page.keyboard.press('p')
-    await page.selectOption('#orbit','beam')
-    await shot('beam')
-    await page.selectOption('#orbit','quarter')
-    await shot('quarter')
-    if(waveTwo.includes(ship)){
-      await page.selectOption('#orbit','pennant')
-      await shot('pennant')
+    if(still){
+      await page.keyboard.press('p')
+      for(const view of ['beam','detail','quarter']){
+        await page.selectOption('#orbit',view)
+        await shot(view)
+      }
+    }else{
+      await page.locator('[data-act=pause]:visible').click()
+      await page.clock.fastForward(1000)
+      await shot('moving')
+      assert.doesNotMatch(await page.innerText('#clock'),/^00:00/)
+      await page.locator('[data-act=pause]:visible').click()
+      await page.keyboard.press('p')
+      await page.selectOption('#orbit','beam')
+      await shot('beam')
+      await page.selectOption('#orbit','quarter')
+      await shot('quarter')
+      if(waveTwo.includes(ship)){
+        await page.selectOption('#orbit','pennant')
+        await shot('pennant')
+      }
+      assert.equal(await page.locator('#detailAngle').evaluate(o=>o.hidden),false)
+      await page.selectOption('#orbit','detail')
+      await shot('detail')
+      await page.click('[data-act=keepPhoto]')
+      await page.locator('[data-act=pause]:visible').click()
+      await page.clock.fastForward(1200)
+      await page.locator('[data-act=pause]:visible').click()
+      await page.keyboard.press('p')
+      await page.selectOption('#orbit','detail')
+      await shot('flutter')
+      assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+'-flutter.jpg'))
     }
-    assert.equal(await page.locator('#detailAngle').evaluate(o=>o.hidden),false)
-    await page.selectOption('#orbit','detail')
-    await shot('detail')
-    await page.click('[data-act=keepPhoto]')
-    await page.locator('[data-act=pause]:visible').click()
-    await page.clock.fastForward(1200)
-    await page.locator('[data-act=pause]:visible').click()
-    await page.keyboard.press('p')
-    await page.selectOption('#orbit','detail')
-    await shot('flutter')
-    assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+'-flutter.jpg'))
     await page.keyboard.press('Escape')
-    if(process.env.HOME_CHECK==='1'){
+    if(still||process.env.HOME_CHECK==='1'){
       await page.keyboard.press('Home')
       await shot('home')
       assert.doesNotMatch(await page.textContent('#watch'),/Observing AI/)

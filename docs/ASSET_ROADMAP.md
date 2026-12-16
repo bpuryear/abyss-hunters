@@ -4,7 +4,9 @@ The immediate goal is to let the player judge size, distance and the condition o
 
 ## Fleet production
 
-[Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. All 63 exteriors now have a selectable crossing on this branch. [Fleet review](FLEET_REFIT.md) records the 63 decisions, with six revised hulls, 25 finish updates and a common-scale plate. Keep #215's integration order. Next test the similar Knox and Garcia profiles at the same distance and get dated reference photos before revising their shared shapes.
+The [latest studio build](SUPPORT_DECKS.md) includes **96 optional crossings** with 63 surface hulls and 33 submarines. [Deck shading](DECK_SHADING.md) addresses the previous review’s weak contact shadows. [The next twelve studies](FLEET_STUDIES.md) start with the Norwegian Sea and list the reference gaps for each era. Build owns integration into main.
+
+[Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. That milestone brought selectable crossings to 63. [Fleet review](FLEET_REFIT.md) records the 63 decisions, with six revised hulls, 25 finish updates and a common-scale plate. Keep #215's integration order. Next test the similar Knox and Garcia profiles at the same distance and get dated reference photos before revising their shared shapes.
 
 [Four eras](FOUR_ERAS.md) brings 26 further models from the [proposed register](https://github.com/bpuryear/abyss-hunters/pull/199) into the public crossing. This makes 38 Blender exteriors including the first 12. Ten existing AI slots also use the new art. Track the distant coast seam separately.
 

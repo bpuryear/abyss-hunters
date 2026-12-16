@@ -259,3 +259,7 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215). Art owns `a
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](https://github.com/bpuryear/abyss-hunters/issues/3). Art owns `art/auxiliary-decks` from #239. Compare the next support and transport hulls at a common scale, verify animation, distance detail and return from each Coastal drill crossing at encounters 4 and 5. Build owns campaign, schedules and save compatibility.
 
 **Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [Five optional crossings, deck lighting and visual turn input](docs/SUPPORT_DECKS.md). Based on #239. Build keeps the simulation, native performance check and merge. No new orders, schedules or save fields.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](https://github.com/bpuryear/abyss-hunters/issues/3). Art owns `art/deck-shading` on #243. Test local shading on the optional fleet, compare close and distant views and update the historical register priorities. Keep simulation, planner and player controls with Build.
+
+**Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [Contact shade, blind reviews and runtime costs](docs/DECK_SHADING.md) on #243. The [twelve proposed studies](docs/FLEET_STUDIES.md) add no encounters or player anchors. Native frame pacing and merge remain with Build.
