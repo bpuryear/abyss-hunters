@@ -82,3 +82,11 @@ test('a new caption moves off a retained vertical leader',()=>{
   assert.equal(a.endY,270)
   assert.ok(b.right<a.endX||b.left>a.endX||b.bottom<first.y||b.top>a.endY)
 })
+
+test('a new caption can use the gap above a wide panel on its first frame',()=>{
+  const panel={left:140,right:600,top:120,bottom:400}
+  const item={x:380,y:300,width:128,slot:{},hit:{}}
+  const [placed]=placeLabels([item],[panel],600,400)
+  assert.ok(placed.bottom<panel.top)
+  assert.equal(placeLabels([item],[panel],600,400)[0].cy,placed.cy)
+})

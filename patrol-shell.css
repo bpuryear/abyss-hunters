@@ -26,7 +26,9 @@
   & #top .timer{top:16px;display:grid;grid-template-columns:auto auto auto}
   & #top .timer #clock{
     background:none;box-shadow:none;color:#fff5e5;
-    font:600 1.25rem/1.2 var(--display);font-variant-numeric:tabular-nums;padding:0 8px;margin:0
+    font:600 1.25rem/1.2 var(--display);font-variant-numeric:tabular-nums;padding:0 8px;margin:0;
+    /* Keep proportional digits from resizing the timer on every tick. */
+    min-width:calc(3em + 16px);text-align:center
   }
   & #clock::before{display:none}
   & #top .timer [data-act=pause]{display:flex;align-items:center;gap:6px;color:var(--mint)}
