@@ -180,4 +180,4 @@
 #returnEstimate caption{font-weight:700;margin-bottom:.25rem}
 #returnEstimate thead{color:#a6efca}
 #returnEstimate tbody th{font-weight:400}
-#patrolBoard[data-preview=recovery] .departureChart{max-width:61vh}
+#patrolBoard:is([data-preview=recovery],[data-preview=survey]) .departureChart{max-width:61vh}

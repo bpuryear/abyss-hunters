@@ -891,3 +891,16 @@ One blind Astra reader distinguished the [West Sound miss](evidence/pickup-appro
 The first detour cost 8 min 36 s. Its 270° leg at 9 kn starting at second 549 had only ten eligible seconds. On the wider approach, 255° at 9 kn from second 550, eligibility lasted from 908 through 1082. The browser test starts from a paused save at second 960. Taking supplies leaves the helm, clock and selected exit unchanged. Both branches save again, reload and use the same manual return. No claim of unprompted discovery at speed.
 
 Run `node --test captain-survey-pier*.test.js`, then `npm run build && npm run offline`. Run `node tools/survey-pier.mjs` for the [paired returns](evidence/survey-pier/returns.json) and `node tools/captain-headlines.mjs --survey-pier` for [ending reviews](evidence/survey-pier/news.json) at 1440×900/120% and 1920×1080/100%. The latter simulates delivery or waiting at sea before opening each ending in Chromium. All five headlines link to dated events. An independent Astra reader distinguished [delivery](evidence/survey-pier/1440-delivered-review.jpg) from [supplies still aboard](evidence/survey-pier/1440-aboard-review.jpg) and suggested showing an explicit zero for an unearned pier assist.
+
+### Survey departure comparison
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · The [earlier board](evidence/survey-estimates/before.jpg) estimated only the survey return. The [revised board](evidence/survey-estimates/1440-board.jpg) marks West Pier west of Linden Roads and compares both choices. Allow about eight minutes from the survey site to the pier at 9 kn plus time for turning and acceleration. The 06:20 cutoff applies to pickup, not arrival in Faslane.
+
+| 9 kn route | East estimate | East observed | West estimate | West observed |
+|---|---|---|---|---|
+| Survey only | 23–28 min | 06:24:00 | 30–34 min | 06:33:18 |
+| Survey and pier | 35–39 min | 06:35:11 | 34–43 min | 06:42:29 |
+
+Run `node --test captain-estimates.test.js`. All four simulations sent the report at 06:09:09. The detour picked up supplies at 06:16. Holding 9 kn on the return brought Sable into the East diversion or cost 206 seconds of West hold progress when Morrow crossed. These straight-leg estimates include holds and scheduled closures. They exclude slowing. In a separate run, stopping to start the survey at second 575 instead of 480 put the direct West return at 06:34:07, seven seconds outside the estimate.
+
+Run `npm run build && npm run offline` and `node tools/recovery-estimates.mjs --survey`. Compare [before](evidence/survey-estimates/before.json) and [after](evidence/survey-estimates/report.json) at 1440×900/120% and [1920×1080/100%](evidence/survey-estimates/1920-board.jpg). Switching patrols and cancelling a port stay preserved the save and selected opening course. Sailing restored the chosen 022° order at 9 kn and 38 m. Separate blinded Astra readers understood the main task and identified both closures. Only the revised board let its reader quote both detour ranges. This was a reading check, not a human playtest.

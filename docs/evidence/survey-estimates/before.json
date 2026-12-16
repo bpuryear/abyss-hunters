@@ -1,0 +1,110 @@
+{
+  "mission": "survey",
+  "baseline": true,
+  "sha256": "791c7d0286de1e0cc06438b501a6f8ce6de562d28aa8d91fc2cfa5fba4e3f8de",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "036°",
+        "height": 785,
+        "buttons": 8,
+        "problems": []
+      },
+      "approach": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "022°",
+        "height": 785,
+        "buttons": 8,
+        "problems": []
+      },
+      "free": {
+        "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 22–27 min\nWest · 25–30 min",
+        "rows": [],
+        "height": 785,
+        "buttons": 8,
+        "problems": []
+      },
+      "restored": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "022°",
+        "height": 785,
+        "buttons": 8,
+        "problems": []
+      },
+      "cancelled": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "022°",
+        "height": 785,
+        "buttons": 8,
+        "problems": []
+      },
+      "saveUnchanged": true,
+      "helm": [
+        22,
+        9,
+        38
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "initial": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "036°",
+        "height": 656,
+        "buttons": 8,
+        "problems": []
+      },
+      "approach": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "022°",
+        "height": 656,
+        "buttons": 8,
+        "problems": []
+      },
+      "free": {
+        "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 22–27 min\nWest · 25–30 min",
+        "rows": [],
+        "height": 656,
+        "buttons": 8,
+        "problems": []
+      },
+      "restored": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "022°",
+        "height": 656,
+        "buttons": 8,
+        "problems": []
+      },
+      "cancelled": {
+        "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+        "rows": [],
+        "heading": "022°",
+        "height": 656,
+        "buttons": 8,
+        "problems": []
+      },
+      "saveUnchanged": true,
+      "helm": [
+        22,
+        9,
+        38
+      ]
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
