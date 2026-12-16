@@ -40,8 +40,9 @@ const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const out=process.env.OUT||'results/tab-watch-deadline'
 await mkdir(out,{recursive:true})
 const url='http://localhost/play',key='abyss.single.1',viewport={width:1152,height:720}
-const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
-  args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
+const speech=process.argv.includes('--speech')
+const browser=await chromium.launch({headless:!speech,executablePath:process.env.CHROME||'/usr/bin/chromium',
+  args:[...(speech?['--force-renderer-accessibility=complete']:[]),'--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={viewport,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),expected,errors:[]}
 try{
   const page=await browser.newPage({viewport,storageState:{cookies:[],origins:[
@@ -100,13 +101,23 @@ try{
   assert.match(await page.innerText('#clock'),/^22:00/)
   await capture('review')
   await page.reload()
-  if(await page.isVisible('#chooseSave'))await page.click('#chooseSave')
+  if(speech){
+    // Let Orca finish its automatic page read before measuring focus speech.
+    await page.waitForTimeout(9000)
+    await page.locator('#chooseSave').focus()
+    await page.waitForTimeout(1500)
+    await page.keyboard.press('Enter')
+  }else if(await page.isVisible('#chooseSave'))await page.click('#chooseSave')
   await unchanged()
   for(const [name,time,left,seconds,outcome] of [
     ['continueBattle','21:59','98:01',8,'Assignment due 22:00'],
     ['resumeTab','22:00','98:00',7,'Assignment expired']
   ]){
-    await action(name).hover()
+    if(speech){
+      if(name==='resumeTab')await page.keyboard.press('Tab')
+      await page.waitForTimeout(3000)
+      assert.ok(await action(name).evaluate(el=>document.activeElement===el))
+    }else await action(name).hover()
     const text=await page.innerText('.menuBrief')
     report[name]=text
     await capture(name)
@@ -114,7 +125,16 @@ try{
       assert.ok(text.includes(part),text)
     }
   }
-  await action('resumeTab').click()
+  if(speech){
+    await page.keyboard.press('Shift+Tab')
+    await page.waitForTimeout(3000)
+    assert.equal(await page.innerText('.menuBrief'),report.continueBattle)
+    await page.keyboard.press('Tab')
+    await page.waitForTimeout(3000)
+    assert.equal(await page.innerText('.menuBrief'),report.resumeTab)
+    await unchanged()
+    await page.keyboard.press('Enter')
+  }else await action('resumeTab').click()
   await paused('22:00')
   await unchanged()
   await capture('restored')

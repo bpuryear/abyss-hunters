@@ -58,7 +58,12 @@ async function inspect([clock,left,seconds,assignment,journal],width,large){
       await page.locator('[data-act=pause].active').waitFor()
       assert.equal(await speed.inputValue(),String(kn))
       assert.equal((await page.innerText('#clock')).split(' ')[0],clock)
-      assert.match(await page.locator('.dist').evaluate(visibleText),/East exit/)
+      if(await page.isVisible('#patrolTaskNow')){
+        await page.click('#patrolTaskNow')
+        assert.match(await page.locator('#orderDetails').evaluate(visibleText),/Selected · East/)
+        await page.keyboard.press('Escape')
+        assert.equal(await page.innerText('#clock'),clock)
+      }else assert.match(await page.locator('.dist').evaluate(visibleText),/East exit/)
       await unchanged()
     }
     await page.goto(url)
@@ -74,6 +79,19 @@ async function inspect([clock,left,seconds,assignment,journal],width,large){
     if(large)await page.locator('#home nav').evaluate(el=>{
       el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*1.2+'px'
     })
+    if(!baseline){
+      // The currently unfocused checkpoint must have its own description too.
+      const ax=await context.newCDPSession(page)
+      const {nodes}=await ax.send('Accessibility.getFullAXTree')
+      for(const [button,kn] of [[manual,0],[tab,1]]){
+        const name=await button.textContent()
+        const desc=nodes.find(n=>n.role.value==='button'&&n.name?.value===name)?.description?.value
+        assert.ok(desc?.includes(assignment)&&desc.includes('Report in '+seconds+' seconds'),desc)
+        assert.ok(desc.includes('Speed '+kn+(kn?' knot ·':' knots ·')),desc)
+        assert.equal(desc.includes('Manual save unchanged'),!!kn)
+        assert.equal(desc.includes('Checkpoint data is damaged'),backup&&!kn)
+      }
+    }
     await unchanged()
     async function preview(button,kn,method){
       const brief=await page.locator('.menuBrief').evaluate(visibleText)

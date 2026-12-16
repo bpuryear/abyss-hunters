@@ -66,8 +66,19 @@ try{
       const press=k=>p.keyboard.press(k)
       const nav=p.locator('#home nav')
       const resume=nav.locator('[data-act=continueBattle]')
+      const ax=await context.newCDPSession(p)
       async function capture(stage){
         const s=run.stages[stage]=await p.evaluate(measure)
+        if(!baseline&&s.actions.some(a=>a.id==='continueBattle'&&a.label==='Continue')){
+          const {nodes}=await ax.send('Accessibility.getFullAXTree')
+          const button=nodes.find(n=>n.role.value==='button'&&n.name?.value==='Continue')
+          const description=s.description=button.description?.value
+          assert.ok(description?.startsWith(s.brief.startsWith('Backup')?'Backup.':'Manual save.'),description)
+          assert.match(description,/03:24 elapsed.*Assignment due 22:00/)
+          const notice=await p.innerText('#backupNotice')
+          if(notice)assert.ok(description.includes(notice))
+          else assert.doesNotMatch(description,/damaged|Unsupported|integrity check failed|No checkpoint/)
+        }
         await p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:88})
         for(const issue of s.issues)report.losses.push({width,stage,issue})
         return s
