@@ -17,6 +17,15 @@ The first three steps have working code. The remainder is a proposed sequence, w
 | Air and regional life | Kittiwake helicopter, Puffin floatplane, orca, cod, seal, skate, dogfish, wolffish and smaller seabed life | Add overhead movement, depth cues and region-specific life without cluttering the chart. | Review motion in flight and near water. Check that aircraft shadows, rotors and floats agree with height and movement. Keep ambient species tied to suitable waters. |
 | Ice margin | Berg, Rime, Fjell, Floe and Snowcap | Add moving ice and submerged ice profiles to suitable waters, with visible clearance and a reason to change course. | Test grounding, drift, underwater visibility and chart consistency in the shared sandbox before proposing a dedicated ice patrol. |
 
+## Fleet priority · Norwegian Sea
+
+Pause new wildlife production. The current [fleet review](ATLANTIC_FLEET.md) covers four replacements in patrol and one original repair tender in the studio. Give existing contacts priority over new background traffic. Keep every change independently reviewable.
+
+1. Finish the four ship reviews at desktop and normal patrol zoom. Test the two submarine stern silhouettes in dark water and at the surface. Check bright bridge roofs and cable flicker on the auxiliaries.
+2. Coordinate the playable boats’ moving mast art and camera attachment with [the gameplay team](https://github.com/bpuryear/abyss-hunters/issues/73). Separately, test the Haldor tender alongside a smaller boat. Check the outboard launch, fenders and crane clearances before assigning any simulation footprint. The gameplay team owns the job, roster, save and chart changes.
+3. Give the 1987 escort, carrier and capital ship slots separate exterior passes. Start with hull sheer and deck silhouettes, then bridge levels, deck traffic, weathering and animated fabric. Check each at the same lens, sea state, sun angle and distance as its predecessor.
+4. Expand the visual effects library below with fictional game props and animation studies. Compare spray, trails, smoke and debris at several camera distances. Keep readable silhouettes through effects and verify pause and replay. Review the merchant liner and transport variants next.
+
 ## Parallel effects work
 
 The [art team’s 1987 effects plan](https://github.com/bpuryear/abyss-hunters/blob/2d0280671433d94ad9002315fd8f6b542f0b1c56/docs/FX_ROADMAP.md) sits outside the 48-model inventory. First come two fictional torpedo exteriors and underwater trails. Next come a standalone vertical-launch visual study, smoke, mist and spray. The third batch covers splashes, disturbed sediment, wet and scorched surfaces, debris, steam and sound. These are proposed art assets. Their existence does not establish playable mechanics. Review motion across camera cuts, reduced effects, time changes and saves.
