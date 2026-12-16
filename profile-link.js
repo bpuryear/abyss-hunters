@@ -59,9 +59,12 @@ export function profileLink(canvas,marker){
     // cover the symbol. At the edge the graph still carries the time.
     const below=near||((dx>=-2&&dx<=66&&Math.abs(dy)<36)?dy<0:mini)
     marker.classList.toggle('below',below)
-    const fits=near?a+100<=w&&!(dx>=-4&&dx<=58&&Math.abs(dy)<=11)&&!(dx>36&&dx<110&&Math.abs(dy)<21)
-      :a+(close?68:64)<=w&&(below?b+30<=h:b>=26)
-    marker.textContent=!pick.t||!fits?'':'+'+Math.floor(pick.t/60)+':'+String(pick.t%60).padStart(2,'0')
+    // Near a different warning second, a bare time reads as the warning's ETA.
+    const separate=close&&Number.isInteger(warning.t)&&pick.t!==warning.t
+    const extra=separate?54:0
+    const fits=near?a+100+extra<=w&&!(dx>=-4&&dx<=58&&Math.abs(dy)<=11)&&!(dx>36&&dx<110&&Math.abs(dy)<21)
+      :a+(close?68:64)+extra<=w&&(below?b+30<=h:b>=26)
+    marker.textContent=!pick.t||!fits?'':(separate?'Cursor +':'+')+Math.floor(pick.t/60)+':'+String(pick.t%60).padStart(2,'0')
   }
   return {
     get active(){return !!pick},

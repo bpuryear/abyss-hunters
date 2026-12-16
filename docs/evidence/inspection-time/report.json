@@ -1,0 +1,249 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "266846eb06e900e197c94d68bb6f9b0ea9dc35356c7972ff420b31c8429912b5",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "start",
+      "elapsed": 0,
+      "depth": "38 m",
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "hazard": "",
+      "tracking": "false",
+      "ahead": 0,
+      "selected": "Now · Depth 38 m",
+      "clearance": "62 m",
+      "aroundWarning": false,
+      "marker": {
+        "label": "",
+        "risk": false,
+        "x": 488,
+        "y": 236
+      }
+    },
+    {
+      "name": "ordered",
+      "elapsed": 0,
+      "depth": "38 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +1:13",
+      "tracking": "true",
+      "ahead": 73,
+      "selected": "+1:13 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+1:13",
+        "risk": true,
+        "x": 534,
+        "y": 165
+      }
+    },
+    {
+      "name": "focused",
+      "elapsed": 12,
+      "depth": "50 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +1:01",
+      "tracking": "true",
+      "ahead": 61,
+      "selected": "+1:01 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+1:01",
+        "risk": true,
+        "x": 526,
+        "y": 177
+      }
+    },
+    {
+      "name": "manual",
+      "elapsed": 12,
+      "depth": "50 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +1:01",
+      "tracking": "false",
+      "ahead": 62,
+      "selected": "+1:02 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "Cursor +1:02",
+        "risk": true,
+        "x": 527,
+        "y": 177
+      }
+    },
+    {
+      "name": "offset",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +0:56",
+      "tracking": "false",
+      "ahead": 62,
+      "selected": "+1:02 · Depth 112 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "Cursor +1:02",
+        "risk": true,
+        "x": 527,
+        "y": 178
+      }
+    },
+    {
+      "name": "later",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +0:56",
+      "tracking": "true",
+      "ahead": 56,
+      "selected": "+0:56 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+0:56",
+        "risk": true,
+        "x": 523,
+        "y": 183
+      }
+    },
+    {
+      "name": "zoomed",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +0:56",
+      "tracking": "true",
+      "ahead": 56,
+      "selected": "+0:56 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+0:56",
+        "risk": true,
+        "x": 534,
+        "y": 167
+      }
+    },
+    {
+      "name": "panned",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +0:56",
+      "tracking": "true",
+      "ahead": 56,
+      "selected": "+0:56 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+0:56",
+        "risk": true,
+        "x": 614,
+        "y": 207
+      }
+    },
+    {
+      "name": "measure",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +0:56",
+      "tracking": "true",
+      "ahead": 56,
+      "selected": "+0:56 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": null
+    },
+    {
+      "name": "restored",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        220
+      ],
+      "hazard": "Grounding · +0:56",
+      "tracking": "true",
+      "ahead": 56,
+      "selected": "+0:56 · Depth 111 m",
+      "clearance": "0 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+0:56",
+        "risk": true,
+        "x": 614,
+        "y": 207
+      }
+    },
+    {
+      "name": "storm",
+      "elapsed": 17,
+      "depth": "55 m",
+      "orders": [
+        36,
+        9,
+        0
+      ],
+      "hazard": "Storm damage · +0:41",
+      "tracking": "true",
+      "ahead": 41,
+      "selected": "+0:41 · Depth 14 m",
+      "clearance": "95 m",
+      "aroundWarning": true,
+      "marker": {
+        "label": "+0:41",
+        "risk": true,
+        "x": 601,
+        "y": 218
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

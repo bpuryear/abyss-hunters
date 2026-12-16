@@ -42,3 +42,11 @@ Run `node tools/profile-live220.mjs` against the offline build. Compare the warn
 [Surfacing during the gale](evidence/patrol-check/storm.jpg) replaces grounding with storm damage. The ring previously showed a safe colour. The [browser test](evidence/patrol-check/report.json) now checks storm tracking at +0:41 and releases it after ordering 38 m. The previous test incorrectly expected surfacing to clear all hazards.
 
 The chart and ruler now include the same final surviving second as the depth graph. In the gale replay the old ruler stopped at +40 s. The forecast now includes +42 s, verified against actual movement before the loss at +43 s. Run `node --test ruler-track.test.js profile-link.test.js` to check the endpoint and cursor geometry.
+
+## Distinguishing two nearby times
+
+[Patrol UI #2](https://github.com/bpuryear/abyss-hunters/issues/2) · At 00:17, the first grounding lies 56 seconds ahead and the player is inspecting 62 seconds ahead. [The old chart](evidence/patrol-check/offset.jpg) could make the warning appear six seconds later. [The revised chart](evidence/inspection-time/offset.jpg) says “Cursor +1:02” only when the ring overlaps a chart warning for a different second. Tracking the warning itself keeps the short time. At the right edge the longer label can disappear sooner. The ring and graph retain the selection.
+
+Two independent AI readers saw 245 × 125 crops in opposite orders. Both attributed the longer label to the selected position and found the bare time ambiguous. One could not tell from the crop what starts the clock. The crops cannot establish human comprehension during play.
+
+[Live run](evidence/inspection-time/report.json) · [Chart and inset](evidence/inspection-time/inset.json). Reproduce with `OUT=results/inspection node tools/profile-live220.mjs` and `OUT=results/inset node tools/linked220.mjs`. Compare the chart symbol's own time, since coast stops and the current second can also appear in the depth graph.
