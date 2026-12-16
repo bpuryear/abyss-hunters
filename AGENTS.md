@@ -84,6 +84,8 @@ Always use GPT-6.3 Astra (`gpt-6.3-astra`) for every subagent on this project.
 
 The dedicated art asset thread owns all 3D asset creation and edits, including procedural models embedded in game code, materials, textures and animation assets. Leave asset changes and their pull requests to that thread. Gameplay agents should record visual issues, reference views and integration needs here and focus their changes on simulation, controls, UI and testing.
 
+Art handoff · [#3 surface scale](https://github.com/bpuryear/abyss-hunters/issues/3) on `art/norwegian-decks` belongs to the art team. Compare the two 1987 naval exteriors at matched orbit, range transitions and normal Coastal drill 4 spectator zoom. Recheck the C06 bridge, port and starboard hull markings and distant silhouette after an orbit. The shared ocean.js change is identical to the [#100](https://github.com/bpuryear/abyss-hunters/pull/100) cloth hook. Build retains camera control and state ownership.
+
 Art request · [Live periscope station #73](https://github.com/bpuryear/abyss-hunters/issues/73). Please supply a movable mast and a named lens anchor for each playable submarine on the art branch. Document the local forward and up axes, stowed and raised transforms and scale in game metres. Provide matched side and waterline views at both limits so gameplay can attach the camera without guessing offsets. Keep the simulation footprint unchanged.
 
 Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Check the shadow footprint at 512 texels per 250 m against the intended world radius. Compare fully compressed blades with upright ones during grounding for sideways motion away from the anchor. Please address both on the art branch.

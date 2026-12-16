@@ -1,0 +1,315 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base": null,
+  "browser": "156.0.8078.79",
+  "historical": "d6875077cc97466d0997c31bbd4c7c4cbb9e401b9a39bab4c1f9ba986aff4633",
+  "frames": [
+    {
+      "file": "P5-apron.jpg",
+      "sha256": "a23ccbfe492531b9e11344b07fd3360339c0938b7d7cf463ae3a5c001b3c99bc",
+      "id": "P5",
+      "pose": "apron",
+      "yaw": 94,
+      "pitch": 21,
+      "t": 3,
+      "detail": [
+        8.7,
+        16.1,
+        40
+      ],
+      "eye": [
+        20.488737972996578,
+        7.884094889996604,
+        -1.4327121271976466
+      ],
+      "distance": 22.00000000000004,
+      "rotation": [
+        -0.12428432953077176,
+        0.7191071162821143,
+        0.13327862613519662,
+        0.6705782344820197
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 195945,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-rescue.jpg",
+      "sha256": "6d050e2e7be88140a0aff7c9d27057f79b68ff0baccd37911100926b692e1158",
+      "id": "P5",
+      "pose": "rescue",
+      "yaw": 128,
+      "pitch": 16,
+      "t": 3,
+      "detail": [
+        8.7,
+        16.8,
+        45
+      ],
+      "eye": [
+        11.362268301444498,
+        4.134560337254989,
+        -8.877176908431466
+      ],
+      "distance": 15.000000000000046,
+      "rotation": [
+        -0.06100947187005581,
+        0.8900470444250975,
+        0.12508795454789928,
+        0.43410494892284746
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 195945,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-portside.jpg",
+      "sha256": "63a7086ec7f68222f83dc6bd18ddaa3508aae271b242c6e59f6a427e3735788d",
+      "id": "P5",
+      "pose": "portside",
+      "yaw": -112,
+      "pitch": 11,
+      "t": 3,
+      "detail": [
+        8.7,
+        16.8,
+        45
+      ],
+      "eye": [
+        -13.652233135448116,
+        2.8621349306481676,
+        -5.5158602279367415
+      ],
+      "distance": 14.999999999999941,
+      "rotation": [
+        -0.0535962646371229,
+        -0.8252208480248422,
+        -0.0794597300090779,
+        0.5566184902686869
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 212787,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-tractor.jpg",
+      "sha256": "c9b19d947897e2b712d6b6690116ea7fdc1299255f4d02dd2043e05c355b741f",
+      "id": "P5",
+      "pose": "tractor",
+      "yaw": 120,
+      "pitch": 23,
+      "t": 3,
+      "detail": [
+        8.7,
+        15.3,
+        32.9
+      ],
+      "eye": [
+        5.580264111776836,
+        2.735117899424914,
+        -3.2217669870835834
+      ],
+      "distance": 7.000000000000051,
+      "rotation": [
+        -0.09968396720859753,
+        0.8486396879976017,
+        0.17265769590532132,
+        0.4899623523104139
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 195945,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-bumper-front.jpg",
+      "sha256": "faa405cd1e21b4dc636e7a8ba5f9015784c8bf3244985495c2f5ea1fccc6ea17",
+      "id": "P5",
+      "pose": "bumper-front",
+      "yaw": 155,
+      "pitch": 15,
+      "t": 3,
+      "detail": [
+        8.7,
+        15.09,
+        30.3
+      ],
+      "eye": [
+        1.1430101022949,
+        0.7246933262870598,
+        -2.4511930745836708
+      ],
+      "distance": 2.800000000000027,
+      "rotation": [
+        -0.02825103865291918,
+        0.9679436594388257,
+        0.12743220028900418,
+        0.21458794303666962
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 204267,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-bumper-rear.jpg",
+      "sha256": "ab7d1c23d2a4e0fb97b5fe32d390f5c034bbef87d0961f596530d0ab2c977ff6",
+      "id": "P5",
+      "pose": "bumper-rear",
+      "yaw": -38,
+      "pitch": 16,
+      "t": 3,
+      "detail": [
+        8.7,
+        15.09,
+        33.53
+      ],
+      "eye": [
+        -1.657073022907161,
+        0.7717845962875955,
+        2.1209567496030104
+      ],
+      "distance": 2.800000000000009,
+      "rotation": [
+        -0.1315907521815007,
+        -0.3223997475580352,
+        -0.04531032962964627,
+        0.9363168538180197
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 212787,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-stowed.jpg",
+      "sha256": "325d892eac0cdd7d0a6a02c82bf956930284c6f514dc74cb0a2520d526f8d87c",
+      "id": "P5",
+      "pose": "stowed",
+      "yaw": 52,
+      "pitch": 35,
+      "t": 4,
+      "detail": [
+        8.7,
+        16.8,
+        44
+      ],
+      "eye": [
+        10.973510535557226,
+        9.750799417967784,
+        8.573446053750786
+      ],
+      "distance": 17.000000000000036,
+      "rotation": [
+        -0.27027258228207063,
+        0.41808199341168495,
+        0.1318207461748151,
+        0.8571951171871012
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 195945,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P5-gallery.jpg",
+      "sha256": "e77db9d23e0fc55c77759bc39e73be5a0fb0c132ad3a2b0f3c96f63544a8cc4a",
+      "id": "P5",
+      "pose": "gallery",
+      "yaw": 54,
+      "pitch": 12,
+      "t": 3,
+      "detail": [
+        9.8,
+        21.5,
+        15
+      ],
+      "eye": [
+        13.452746544012449,
+        3.5344987439019135,
+        9.77399248270217
+      ],
+      "distance": 17.000000000000046,
+      "rotation": [
+        -0.09313554273486326,
+        0.451503492280164,
+        0.047454929275888826,
+        0.8861254972213128
+      ],
+      "fov": 46,
+      "calls": 25,
+      "triangles": 197835,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "P5-close.png": {
+    "pixels": 0,
+    "max": 0,
+    "gt16": 0,
+    "gt32": 0,
+    "bounds": null
+  },
+  "P5-deck.png": {
+    "pixels": 0,
+    "max": 0,
+    "gt16": 0,
+    "gt32": 0,
+    "bounds": null
+  },
+  "P5-distant.png": {
+    "pixels": 200,
+    "max": 57,
+    "gt16": 31,
+    "gt32": 6,
+    "bounds": [
+      604,
+      432,
+      813,
+      443
+    ]
+  },
+  "P5-observer.png": {
+    "pixels": 0,
+    "max": 0,
+    "gt16": 0,
+    "gt32": 0,
+    "bounds": null
+  },
+  "P5-port.png": {
+    "pixels": 86,
+    "max": 48,
+    "gt16": 5,
+    "gt32": 2,
+    "bounds": [
+      649,
+      436,
+      779,
+      444
+    ]
+  },
+  "P5-quarter.png": {
+    "pixels": 223,
+    "max": 64,
+    "gt16": 30,
+    "gt32": 4,
+    "bounds": [
+      638,
+      424,
+      800,
+      449
+    ]
+  },
+  "P5-raised.png": {
+    "pixels": 224,
+    "max": 95,
+    "gt16": 37,
+    "gt32": 9,
+    "bounds": [
+      622,
+      401,
+      795,
+      480
+    ]
+  },
+  "P5-return.png": {
+    "pixels": 0,
+    "max": 0,
+    "gt16": 0,
+    "gt32": 0,
+    "bounds": null
+  }
+}
