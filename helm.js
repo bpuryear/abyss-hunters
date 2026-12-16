@@ -31,6 +31,16 @@ const instruments = [
   {key:'depth', title:'Depth', unit:' m', max:220, interval:5, marks:{0:'0',50:'50',100:'100',150:'150',200:'200'}}
 ]
 
+export function spokenReading(key,value){
+  const unit=key==='heading'?'degree':key==='speed'?'knot':'meter'
+  return value+' '+unit+(value===1?'':'s')
+}
+
+export function spokenAlert(text){
+  return text.replace(/<1 m\b/g,'less than one meter')
+    .replace(/(\d+) (kn|m)\b/g,(_,value,unit)=>spokenReading(unit==='kn'?'speed':'depth',Number(value)))
+}
+
 function display(d,value) {
   if(d.key==='heading')return String(Math.round(value)%360).padStart(3,'0')+'°'
   return value+d.unit
@@ -82,7 +92,7 @@ function panel(d) {
       ${d.key==='speed'?'<span id="helmDrift" hidden title="Speed over ground with propulsion stopped"></span>':''}
       <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span><span class="edgeOrder"></span></span>
       <span class="edgeNotice"></span>
-      <button type="button" data-helm-edit="${d.key}" aria-expanded="false" aria-controls="${d.key}Controls"></button></div>
+      <button type="button" id="${d.key}Edit" data-helm-edit="${d.key}" aria-expanded="false" aria-controls="${d.key}Controls"></button></div>
     <div class="control-line" id="${d.key}Controls">
       <button aria-label="Decrease ${d.key}">−</button>
       <div class="tape">
@@ -137,7 +147,19 @@ export function mountHelm(container,command){
     delete container.dataset.editor
     trigger.setAttribute('aria-expanded','false')
     // Space resumes patrol shortcuts here. Tab goes to this reading's edit button.
-    if(restore)trigger.closest('.dial-head').focus({preventScroll:true})
+    if(restore){
+      // Name the return target from the same actual and ordered readings.
+      // Avoid repeating the abbreviated display text as group contents.
+      const group=trigger.closest('.dial-head')
+      const copies=group.querySelectorAll('label,.actual,.ordered,.edgeNotice')
+      for(const copy of copies)copy.setAttribute('aria-hidden','true')
+      group.setAttribute('aria-labelledby',trigger.id)
+      group.addEventListener('blur',()=>{
+        group.removeAttribute('aria-labelledby')
+        for(const copy of copies)copy.removeAttribute('aria-hidden')
+      },{once:true})
+      group.focus({preventScroll:true})
+    }
   }
   const panels=instruments.map(d=>{
     const {key,max}=d, target='target'+d.title
@@ -188,7 +210,8 @@ export function mountHelm(container,command){
       input.disabled=blocked
       down.disabled=blocked||(key!=='heading'&&value<=0)
       up.disabled=blocked||(key!=='heading'&&value>=max)
-      actual.textContent=display(d,key==='depth'?Math.round(s.depth):s[key])
+      const reading=key==='heading'?Math.round(s.heading)%360:key==='depth'?Math.round(s.depth):s.speed
+      actual.textContent=display(d,reading)
       trigger.disabled=blocked
       if(blocked&&editor===trigger)closeEditor()
       const order=display(d,value)
@@ -209,11 +232,15 @@ export function mountHelm(container,command){
         }
       }
       notice.textContent=alert
-      trigger.setAttribute('aria-label',[d.title,actual.textContent,edgeOrder.textContent,alert,key==='speed'&&blocked&&'Locked during repair'].filter(Boolean).join(' '))
+      const spokenOrder=spokenReading(key,value)+' ordered'
+      const status=[d.title+' actual '+spokenReading(key,reading),edgeOrder.textContent&&spokenOrder,
+        spokenAlert(alert),key==='speed'&&blocked&&'Locked during repair'].filter(Boolean).join(', ')
+      trigger.setAttribute('aria-label',status)
+      if(key!=='speed')input.setAttribute('aria-valuetext',spokenOrder)
       if(key==='speed'){
         root.classList.toggle('limited',!!limit.cause)
         root.style.setProperty('--speed-limit',100*limit.max/max+'%')
-        input.setAttribute('aria-valuetext',s.battle?.repairResume?'Engines locked. 16 knots queued at '+clock(s.time+s.repairing):blocked?'Engines locked until '+clock(s.time+s.repairing):value+(value===1?' knot ordered':' knots ordered')+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
+        input.setAttribute('aria-valuetext',s.battle?.repairResume?'Engines locked. 16 knots queued at '+clock(s.time+s.repairing):blocked?'Engines locked until '+clock(s.time+s.repairing):spokenOrder+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
       }
       const locked=key!=='speed'?'Locked':s.battle?.repairResume?'16 kn queued':
         s.battle?.reports166?'Set '+display(d,value)+'\nRepair '+s.repairing+'s':'Locked'

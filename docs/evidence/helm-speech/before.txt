@@ -1,0 +1,28 @@
+Heading helm panel
+Heading 036° Order 037° collapsed button.
+Focus mode
+leaving panel.
+Heading horizontal slider 37 10 percent.
+38
+Heading helm Heading036° Order 038° clickable.
+Browse mode
+Heading 036° Order 038° collapsed button.
+Focus mode
+leaving panel.
+Speed helm panel
+Speed 9 kn Order 10 kn collapsed button.
+leaving panel.
+Speed horizontal slider 10 knots ordered 35 percent.
+11 knots ordered
+Speed helm Speed9 kn Order 11 kn clickable.
+Browse mode
+Speed 9 kn Order 11 kn collapsed button.
+Focus mode
+leaving panel.
+Depth helm panel
+Depth 38 m Order 39 m collapsed button.
+leaving panel.
+Depth horizontal slider 39 17 percent.
+Current → 006° · 0.9 kn Under keel 62 m Limit 165 m Stress 0%
+40
+Depth helm Depth38 m Order 40 m clickable.

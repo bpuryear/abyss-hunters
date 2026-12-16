@@ -1,0 +1,17 @@
+{
+  "sha256": "6e91b742e472c94354a7fba7ea2c03ec7f60905be8041b7c50e090695c37d532",
+  "errors": [],
+  "queued": {
+    "time": "04:59",
+    "label": "Speed actual 0 knots, 16 knots queued, Locked during repair",
+    "value": "Engines locked. 16 knots queued at 05:00",
+    "disabled": true
+  },
+  "limited": {
+    "time": "12:15",
+    "label": "Speed actual 6 knots, 23 knots ordered, Water max 6 knots",
+    "value": "23 knots ordered, Water maximum 6 knots",
+    "disabled": false
+  },
+  "passed": true
+}
