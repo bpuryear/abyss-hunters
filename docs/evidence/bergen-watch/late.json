@@ -1,0 +1,135 @@
+{
+  "baseline": false,
+  "sha256": "1b34c4539e2531e79c7dd8386812c5ee88375c59c6aa21912b9e44f39612b964",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "initial": "0f2b8a41e4e9477470338ce8468564028b26a1dccf949acb47dff8f24dbab2d5",
+      "before": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      },
+      "panned": "3d23aa076f194a7aae34d979a7aba5019ab0784ed6852e6b20f369f5bf25a6f3",
+      "match": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "Review 27:15 Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "count": "1 of 34",
+        "review": "Review 27:15",
+        "visible": "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15."
+      },
+      "puffin": [
+        6961,
+        5460,
+        5082,
+        3840,
+        3436,
+        1935,
+        1635
+      ],
+      "delivery": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "Review 57:16 Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "count": "1 of 34",
+        "review": "Review 57:16",
+        "visible": "Puffin · Cargo delivered at south berth. Northbound 64:00.\nEarlier change"
+      },
+      "returned": "3d23aa076f194a7aae34d979a7aba5019ab0784ed6852e6b20f369f5bf25a6f3",
+      "after": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "e9f73060b35acbfdd45406f1e9d031ee199fb1825bd49dd9d9c67a5c376dd9c0",
+      "before": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      },
+      "panned": "620c3e3fb6204f8d788887ab50e30354bcf4b10fe6425e9c1803471cb35978f1",
+      "match": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "Review 27:15 Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "count": "1 of 34",
+        "review": "Review 27:15",
+        "visible": "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15."
+      },
+      "puffin": [
+        6961,
+        5460,
+        5082,
+        3840,
+        3436,
+        1935,
+        1635
+      ],
+      "delivery": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "Review 57:16 Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "count": "1 of 34",
+        "review": "Review 57:16",
+        "visible": "Puffin · Cargo delivered at south berth. Northbound 64:00.\nEarlier change"
+      },
+      "returned": "620c3e3fb6204f8d788887ab50e30354bcf4b10fe6425e9c1803471cb35978f1",
+      "after": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": []
+}

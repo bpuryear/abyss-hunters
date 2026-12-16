@@ -12,7 +12,7 @@ import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
 import {clock,hullPercent,resultSheet} from './operations.js'
 import {waterReadout} from './integrity.js'
-import {blocked,convoyAtOuter} from './traffic.js'
+import {bergenNear,blocked,convoyAtOuter} from './traffic.js'
 import {escortAt} from './crossing.js'
 import {coursePlot} from './course-plot.js'
 
@@ -77,6 +77,7 @@ export function reviewFrame(s,patchExpiry){
     depth:Math.round(s.depth),orderedDepth:s.targetDepth,
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
+    ...(b.civilianCrossing?{bergenNear:bergenNear(s)}:{}),
     ...(b.transfer?.time===s.time?{pilotChange:pilotChange(b.traffic)}:{}),
     convoy,
     ...(announced&&trip.cargoAt===s.time?{shuttleChange:true}:{}),

@@ -14,7 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height,scale] of [[1280,720,100],[960,540,120]]){
+  for(const [width,height,scale] of [[1280,720,100],[1440,900,120]]){
     const run={width,height,scale}
     report.runs.push(run)
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
@@ -64,9 +64,16 @@ try{
     await shot('search')
     await press('Escape')
     assert.equal(await search.inputValue(),'')
-    assert.equal(await p.locator('#allLog [data-time]').count(),32)
+    assert.equal(await p.locator('#allLog [data-time]').count(),baseline?32:33)
     if(!baseline){
-      assert.equal(run.match.count,'1 of 33')
+      // 32 retained reports plus one public approach and one linked revision.
+      assert.equal(run.match.count,'1 of 34')
+      await search.fill('07:56 Bergen')
+      const approach=p.locator('#allLog [data-time]:visible')
+      assert.equal(await approach.count(),1)
+      assert.equal(await approach.getAttribute('data-time'),'476')
+      assert.equal(await approach.innerText(),'Traffic · Bergen near West exit')
+      await search.fill('27:15 Puffin')
       assert.match(run.match.focus,/^Review 27:15 Puffin/)
       await search.fill('27:15 delivered')
       assert.equal(await p.innerText('#searchCount'),'No matches')
@@ -75,7 +82,7 @@ try{
       assert.equal(await p.inputValue('#logClock'),'1635')
       await p.locator('#watchReading button').click()
       assert.equal(await p.inputValue('#logClock'),'7199')
-      assert.equal(await p.locator('#allLog [data-time]').count(),32)
+      assert.equal(await p.locator('#allLog [data-time]').count(),33)
       await search.fill('Puffin')
       const times=await p.locator('#allLog [data-time]:visible').evaluateAll(rows=>rows.map(row=>+row.dataset.time))
       assert.deepEqual(times,[...times].sort((a,b)=>b-a))
