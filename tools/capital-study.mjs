@@ -1,10 +1,10 @@
-// BRIDGE=1 BEFORE_DECK=5aa6350 OUT=/tmp/glass-old node tools/capital-study.mjs
-// BRIDGE=1 PAIR=/tmp/glass-old OUT=/tmp/glass-new node tools/capital-study.mjs
 // POSE=1 OUT=/tmp/cloth-pose node tools/capital-study.mjs
 // BASE=6e6fa74 OUT=/tmp/capital-old node tools/capital-study.mjs --before
 // PAIR=/tmp/capital-old OUT=/tmp/capital-shots node tools/capital-study.mjs
 // DECK=1 BEFORE_DECK=fab9a14 OUT=/tmp/p6-former node tools/capital-study.mjs
 // DECK=1 PAIR=/tmp/p6-former OUT=/tmp/p6-current node tools/capital-study.mjs
+// BRIDGE=1 BEFORE_DECK=5aa6350 OUT=/tmp/glass-old node tools/capital-study.mjs
+// BRIDGE=1 PAIR=/tmp/glass-old OUT=/tmp/glass-new node tools/capital-study.mjs
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
@@ -128,14 +128,14 @@ try{
     assert.notEqual(hash(JSON.stringify(held)),hash(JSON.stringify(moving)),'cloth stuck after resume')
     console.log('Held pose matches across live fractions. Cloth resumes with the displayed pose.')
   }
-  const views=process.env.POSE?[]:bridgeViews?[
-    ['ordinary'],['front',179.9,1,36,[0,25,-38]],['corner',128,7,34,[4,25,-35]],
-    ['bridge',-132,16,65,[0,25,-31]],['quarter',132,11],['distant',90,6,935]
-  ]:deckViews?[
+  const views=process.env.POSE?[]:deckViews?[
     ['fore',132,26,74,[0,13,-80]],['aft',-54,25,68,[0,12,66]],
     ['low-bow',153,4,178,[0,12,-48]],['low-beam',90,3,234,[0,11,0]],
     ['head-on',-172,10,152,[0,14,-66]],['astern',9,11,162,[0,14,61]],
     ['orbit',-114,30,246,[0,10,0]],['quarter-aft',54,14,275,[0,10,0]]
+  ]:bridgeViews?[
+    ['ordinary'],['front',179.9,1,36,[0,25,-38]],['corner',128,7,34,[4,25,-35]],
+    ['bridge',-132,16,65,[0,25,-31]],['quarter',132,11],['distant',90,6,935]
   ]:[
     ['ordinary'],['beam',90,6],['quarter',132,11],['above',55,43],['port',-82,14],
     ['bridge',-132,16,65,[0,25,-31]],['launches',82,27,59,[6,17,10]],
