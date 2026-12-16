@@ -2216,7 +2216,7 @@ function singleOrders(){
     const task=!f?(!p?'Explore West Sound. North Haven remains closed by the storm.':
       p.at?p.cargo+' aboard. Return to port for delivery.':s.time>=p.due?'Transfer missed. Continue at sea or return to port.':
       (p.name==='Lark'?'Lark sailed on time. Meet her moving east for island mail by 06:15 UTC.':'Collect supplies at West Pier by 06:20 UTC.')+' Enter the marked 400 m circle.'):
-      f.responder==='Sable'?'Passengers aboard.':f.responder==='Lark'?'Lark covered the ferry.':f.responder?'No relief available.':(s.battle.career.mission==='free'?'Optional · ':'')+'Morrow needs help at Linden Roads. Enter the marked 400 m circle by 06:15 UTC. Otherwise Lark may cover the ferry.'
+      f.responder==='Sable'?'Passengers aboard.':f.responder==='Lark'?'Lark covered the ferry.':f.responder?'No relief available.':(s.battle.career.mission==='free'?'Optional · ':'')+'Morrow needs help at Linden Roads. Enter the marked 400 m circle by 06:15 UTC. '+(s.battle.career.reliefAvailable?'Otherwise Lark may cover the ferry.':'Lark is unavailable. No relief vessel can take over.')
     return career.record(s)+'<p>'+task+'</p><p>Continue exploring or return by holding inside the circle at '+s.goal.name+' for '+s.goal.hold+' uninterrupted seconds. Traffic resets the hold.</p>'+(exitShortcut()?'<p>Press Q to compare exits. Changing exits leaves the helm orders unchanged.</p>':'')
   }
   if(s.battle.reports166){

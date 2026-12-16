@@ -131,3 +131,8 @@
 .eventControls{grid-template-columns:12rem 1fr 12rem;margin:1rem 0}
 #eventSeek{width:100%;margin:0;accent-color:var(--hot);cursor:pointer}
 .eventControls button:disabled{opacity:.5;cursor:default}
+#campaignAdvanced{margin:0 0 1rem;border-top:1px solid var(--rule)}
+#campaignAdvanced summary{padding:.65rem 0;color:#b2cbc2;cursor:pointer}
+#campaignAdvanced label{display:flex;gap:.8rem;align-items:center;margin:0}
+#scenarioSeed{flex:1;font:inherit;background:#101a1a;color:var(--paper);padding:.45rem;border:1px solid #71857c}
+#campaignAdvanced p{font-size:.9rem;color:#b2cbc2;margin:.5rem 0}

@@ -8,3 +8,7 @@ export function eastReserved(s){
   const c=s.battle?.career
   return !!c&&!c.ferry&&!c.legacy&&s.time>=diversionAt&&s.time<reopenAt
 }
+
+// Only departures verified for this campaign. Other ocean seeds may load a training watch.
+export const campaignSeeds=[7,8,10]
+export const reliefScheduled=seed=>seed!==8

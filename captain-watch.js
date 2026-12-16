@@ -25,7 +25,7 @@ export function advanceCareer(s){
   if(!f.responder&&s.time<=f.due&&Math.hypot(s.x-f.x,s.y-f.y)<=f.radius){
     f.responder='Sable'
     f.at=s.time
-    return 'Morrow passengers transferred to Sable. Lark keeps her sailing.'
+    return 'Morrow passengers transferred to Sable. '+(c.reliefAvailable?'Lark keeps her sailing.':'Lark remains unavailable.')
   }
   if(!f.responder&&s.time===f.due){
     f.responder=c.reliefAvailable?'Lark':'none'

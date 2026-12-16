@@ -1,5 +1,5 @@
 import {ceasefireAt,diversionAt,reopenAt} from './captain-calendar.js'
-import {chartCoast} from './captain-ui.js'
+import {campaignExits,chartCoast} from './captain-ui.js'
 
 const tomorrow=86400
 const storm=1200
@@ -54,7 +54,7 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
   return history.sort((a,b)=>a.second-b.second)
 }
 
-function chart({haven,east,place}){
+function chart({haven,east,place},exits){
   const closed=east==='closed',stormy=haven==='closed'
   const pickup={Morrow:291,Lark:280.5,'West Pier':249,'West Sound':144}[place]
   const highlight=place==='East'?'East exit':place
@@ -63,12 +63,12 @@ function chart({haven,east,place}){
     ${chartCoast}
     <g text-anchor="middle">
       <text x="285" y="28" fill="${stormy?'#ffb095':ink('North Haven')}">North Haven${stormy?' closed':''}</text>
-      <circle cx="207" cy="65" r="7" fill="none" stroke="#c3e4d6" stroke-width="2"/>
-      <text x="222" y="71" text-anchor="start">West exit</text>
+      <circle cx="${exits.west.x}" cy="${exits.west.y}" r="7" fill="none" stroke="#c3e4d6" stroke-width="2"/>
+      <text x="${exits.west.x+15}" y="${exits.west.y+6}" text-anchor="start">West exit</text>
       <g fill="${closed?'#ffb095':ink('East')}">
-        <circle cx="320.4" cy="91.2" r="8" fill="none" stroke="currentColor" color="${closed?'#ffb095':ink('East')}" stroke-width="2"/>
-        ${closed?'<path d="M314 85l13 13m0 -13l-13 13" stroke="#ffb095" stroke-width="2"/>':''}
-        <text x="305" y="98" text-anchor="end">East · ${closed?'Closed':'Normal'}</text>
+        <circle cx="${exits.east.x}" cy="${exits.east.y}" r="8" fill="none" stroke="currentColor" color="${closed?'#ffb095':ink('East')}" stroke-width="2"/>
+        ${closed?`<path d="M${exits.east.x-6.5} ${exits.east.y-6.5}l13 13m0 -13l-13 13" stroke="#ffb095" stroke-width="2"/>`:''}
+        <text x="${exits.east.x-15}" y="${exits.east.y+6}" text-anchor="end">East · ${closed?'Closed':'Normal'}</text>
       </g>
       ${pickup?`<g fill="#ffce77"><circle cx="${pickup}" cy="170.5" r="6"/>
         <circle cx="${pickup}" cy="170.5" r="13" fill="none" stroke="#ffce77"/>
@@ -80,6 +80,7 @@ function chart({haven,east,place}){
 }
 
 export function showTimeline(show,career,back){
+  const exits=campaignExits(career.seed)
   const history=campaignHistory(career)
   const last=history.length-1
   show('Campaign timeline',`<div id="campaignTimeline">
@@ -99,7 +100,7 @@ export function showTimeline(show,career,back){
     const date=new Date(Date.UTC(1984,5,18,6,0,second))
     const stamp=date.getUTCDate()+' June · '+date.toISOString().slice(11,19)+' UTC'
     Object.assign(frame.dataset,{second,east,haven})
-    frame.innerHTML=chart(event)+`<section>
+    frame.innerHTML=chart(event,exits)+`<section>
       <div class="captainStamp">${index+1} / ${history.length} · ${source}</div>
       <div class="captainDate">${stamp}</div>
       <h3>${title}</h3><p>${detail}</p>

@@ -16,6 +16,24 @@ Previewing orders leaves the campaign untouched. Sailing saves the departure and
 
 Run `npm test`, `npm run build`, `npm run offline`, `node tools/captain-first.mjs` and `node tools/captain-transfer.mjs`. The browser tests used software Chromium on Linux with controlled time.
 
+## Scenario seeds and relief availability
+
+Choose **New campaign → [Advanced](evidence/campaign-seeds/1440-8-ferry-advanced.jpg) → Scenario seed** before selecting a patrol. Seed 7 remains the default. These three tested starts vary local conditions and the availability of the relief vessel. The departure board and the retrospective project the exit positions from the selected world. The selected exit’s hold time can change from 12 to 210 seconds.
+
+| Seed | East / West distance | When Sable brings the passengers home | When Sable stays away |
+| --- | --- | --- | --- |
+| 7 | 6.7 / 8.1 km | [Lark carries mail](evidence/campaign-seeds/1440-7-ferry-port.jpg) | Lark takes passengers |
+| 8 | 7.4 / 8.3 km | [Lark unavailable](evidence/campaign-seeds/1440-8-ferry-port.jpg), [West Pier needs supplies moved](evidence/campaign-seeds/1440-8-ferry-orders.jpg) | [Request stays open](evidence/campaign-seeds/1440-8-free-port.jpg) |
+| 10 | 7.4 / 8.5 km | Lark carries mail | Lark takes passengers |
+
+The second offer follows the actual responder and relief schedule. Across nine simulated careers (assigned transfer, voluntary transfer and free patrol elsewhere in each world), four offered island mail and five offered pier supplies. All nine also offered free patrol. All assigned pickups in these runs were feasible. Changing who helped changed the next job on seeds 7 and 10. Seed 8 kept the same job while the passenger outcome changed. The campaign still has only two second-day assignment families and a fixed storm and ceasefire.
+
+An independent Astra reader predicted both assignments but was unsure whether a second request had been accepted. The report now labels the original duty at departure. A second reader distinguished Lark’s prior unavailability from the player freeing her for mail, but could not tell what West Pier needed. The final report names supplies and the collection date. Both readings used port screenshots.
+
+- `node --test captain-seeds.test.js captain-save.test.js` checks both departures through the accord, replay before and after the ferry deadline and continuity from 7,199 through 7,201 simulated seconds in all three worlds.
+- After `npm run build` and `npm run offline`, run `node tools/captain-seeds.mjs`. The [matrix](evidence/campaign-seeds/report.json) compares five starts each at 1440×900 with 120% UI and 1920×1080 with 100% UI. Chromium selects and launches both departures. Node drives the first return from the actual launch packet. The runner compares preview distances, selected holds and both chart markers with the live departure and reloads the saved patrols.
+- `SCENARIO_SEED=8 node tools/captain-transfer.mjs` uses the [browser helm and watch log](evidence/campaign-seeds/transfer.json) with controlled time. The boat was 405 m away at 06:07:26 UTC. One second later the transfer succeeded. [After reload](evidence/campaign-seeds/restored-watch.jpg), a single watch entry recorded the transfer and Lark’s unavailability.
+
 ## Pickup and return
 
 The dashed gold line shows the current destination. It does not change heading or predict where a moving ship will be. The solid line shows the boat’s projected movement. Select **Compare exits** with Q to change the return independently of the pickup.
@@ -76,7 +94,7 @@ A safe return replaces the at-sea replay with a dated port report in the same ca
 
 The [browser replay](evidence/captain-1984/returns.json) uses the offline build at 1440×900 in Linux Chromium with controlled time. Run `node tools/captain-return.mjs` after building the offline file. Both runs start with the same appointment and seed. Each reloads before the first arrival, in port, five seconds after departing again, before delivery and after settlement. The first returns occur at different times. Compare both second departures at the same UTC. The second service record must list each patrol once.
 
-The automated tests also cross the choices. Free patrol can rescue Morrow. Accepting the ferry request and sailing elsewhere leaves the transfer to Lark if available. The unavailable-vessel comparison uses a simulation fixture. A second Free patrol can observe Lark's scheduled crossing without collecting anything. A stale tab with an older checkpoint cannot overwrite an already committed return in the sequential write test.
+The automated tests also cross the choices. Free patrol can rescue Morrow. Accepting the ferry request and sailing elsewhere leaves the transfer to Lark if available. The original unavailable-vessel comparison used a simulation fixture. Seed 8 now exercises that case from the appointment screen. A second Free patrol can observe Lark's scheduled crossing without collecting anything. A stale tab with an older checkpoint cannot overwrite an already committed return in the sequential write test.
 
 An independent agent reviewing the replacement report and preview identified the cargo and next steps. The reviewer questioned which sailing was cancelled and whether the patrol estimate was travel time to the pier. The revised screens name Lark and label total patrol time. Human comprehension remains untested.
 

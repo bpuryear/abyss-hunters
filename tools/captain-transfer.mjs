@@ -5,12 +5,15 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {loadCaptain,captainKey} from '../captain-save.js'
 
+const seed=Number(process.env.SCENARIO_SEED??7)
+const at=new Map([[7,451],[8,447],[10,457]]).get(seed)
+assert.ok(at)
 const out=process.env.OUT||'results/captain-transfer',body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const viewport={width:1440,height:900},url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const report={viewport,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+const report={seed,viewport,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   steps:[],errors:[],passed:false}
 try{
   const p=await browser.newPage({viewport,offline:true})
@@ -52,7 +55,7 @@ try{
     await shot(stage)
     await press('Escape')
     await press('Escape')
-    assert.equal(rows.filter(r=>r.time===451&&/passengers transferred to Sable/i.test(r.line)).length,1)
+    assert.equal(rows.filter(r=>r.time===at&&/passengers transferred to Sable/i.test(r.line)).length,1)
     return rows
   }
   await p.clock.install({time:start})
@@ -60,6 +63,10 @@ try{
   await p.clock.pauseAt(new Date(+start+60000))
   await enter('#newCareer')
   await p.fill('#captainName','Sam Reid')
+  if(seed!==7){
+    await enter('#campaignAdvanced summary')
+    await p.selectOption('#scenarioSeed',String(seed))
+  }
   await enter('#choosePatrol')
   await enter('[data-patrol=ferry]')
   await enter('#sailPatrol')
@@ -88,10 +95,10 @@ try{
     }
     throw Error('Patrol stalled at '+await p.innerText('#clock'))
   }
-  await advanceTo(450)
+  await advanceTo(at-1)
   const near=await inspect('approach')
   assert.match(near.orders,/Reach Morrow/i)
-  await advanceTo(451)
+  await advanceTo(at)
   const aboard=await inspect('transfer')
   assert.match(aboard.orders,/Passengers aboard/i)
   const rows=await history('watch')
@@ -105,10 +112,13 @@ try{
   report.career=career
   report.ferry=replay.state.battle.career.ferry
   assert.equal(career.name,'Sam Reid')
-  assert.equal(career.calendar,'1984-06-18T06:07:31Z')
+  assert.equal(career.seed,seed)
+  assert.equal(career.calendar,new Date(Date.UTC(1984,5,18,6,0,at)).toISOString().replace('.000Z','Z'))
+  assert.equal(rows.some(r=>/Lark keeps her sailing/.test(r.line)),seed!==8)
+  assert.equal(rows.some(r=>/Lark remains unavailable/.test(r.line)),seed===8)
   assert.equal(career.mission,'ferry')
   assert.equal(report.ferry.responder,'Sable')
-  assert.equal(report.ferry.at,451)
+  assert.equal(report.ferry.at,at)
   await p.reload()
   await tick(100)
   await enter('#continueCareer')

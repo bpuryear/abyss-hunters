@@ -1,10 +1,11 @@
-import {diversionAt,reopenAt} from './captain-calendar.js'
+import {startCareerPatrol} from './captain-patrol.js'
+import {campaignSeeds,diversionAt,reliefScheduled,reopenAt} from './captain-calendar.js'
 
 const utc=seconds=>new Date((21600+seconds)*1000).toISOString().slice(11,16)
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
 
-export function captainForm(show,onName,name=''){
+export function captainForm(show,onName,name='',seed=7){
   show('New campaign',`
     <form id="captainForm">
       <div class="commission">
@@ -19,6 +20,15 @@ export function captainForm(show,onName,name=''){
         <span>Commander</span>
         <input id="captainName" autofocus required maxlength="40" autocomplete="off" spellcheck="false">
       </div>
+      <details id="campaignAdvanced">
+        <summary>Advanced</summary>
+        <label>Scenario seed
+          <select id="scenarioSeed">
+            ${campaignSeeds.map(n=>`<option value="${n}" ${n===seed?'selected':''}>${n} · Lark ${reliefScheduled(n)?'available':'unavailable'}</option>`).join('')}
+          </select>
+        </label>
+        <p>The seed sets local conditions and the relief schedule for both patrols.</p>
+      </details>
       <button id="choosePatrol" class="sail">Choose first patrol</button>
     </form>`,'Back',false,'captain')
   const input=document.getElementById('captainName')
@@ -32,13 +42,23 @@ export function captainForm(show,onName,name=''){
       input.reportValidity()
       return
     }
-    onName(trimmed)
+    onName(trimmed,Number(document.getElementById('scenarioSeed').value))
   }
   input.focus()
 }
 
 // Schematic coastal inset. Exit distances are measured from Sable at departure.
-function chart(mission,choice){
+export function campaignExits(seed){
+  // Use the same weather and traffic setup as the actual departure.
+  const {main,alternate}=startCareerPatrol('ferry',false,seed).battle.traffic
+  function project({x,y,hold}){
+    return {x:270+x*.021,y:Math.round((223-y*.021)*10)/10,
+      km:(Math.hypot(x,y)/1000).toFixed(1),hold}
+  }
+  return {east:project(main),west:project(alternate)}
+}
+
+function chart(mission,choice,exits){
   const first=mission==='ferry',pier=mission==='replacement'
   const free=choice==='free'||choice==='explore'
   const west=free||pier
@@ -59,9 +79,9 @@ function chart(mission,choice){
   return `
 <svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea. ${description} ${west?'West':'East'} exit selected for return. ${first?'':'North Haven closed.'}">
 ${chartCoast}
-  <path d="M270 223L${pending?x:207} ${pending?y:65}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
-  ${exit('West',207,65,west,1)}
-  ${exit('East',320.4,91.2,!west,-1)}
+  <path d="M270 223L${pending?x:exits.west.x} ${pending?y:exits.west.y}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
+  ${exit('West',exits.west.x,exits.west.y,west,1)}
+  ${exit('East',exits.east.x,exits.east.y,!west,-1)}
   ${visible?`<g fill="currentColor" color="${pending?'#ffce77':'#a6efca'}">
     <circle cx="${x}" cy="${y}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
     <circle cx="${x}" cy="${y}" r="4"/>
@@ -79,9 +99,9 @@ ${chartCoast}
 </svg>`
 }
 
-export function patrolBoard(show,name,onSail,onBack){
+export function patrolBoard(show,name,onSail,onBack,seed=7){
   departureBoard(show,name,onSail,onBack,'ferry',
-    '<p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p><p><b>06:20</b> · Storm forecast for North Haven.</p>')
+    '<p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p><p><b>06:20</b> · Storm forecast for North Haven.</p>',undefined,'ferry',seed)
 }
 
 export function secondBoard(show,career,sail,back,stay,selection){
@@ -107,7 +127,7 @@ export function secondBoard(show,career,sail,back,stay,selection){
     document.getElementById('confirmStay').onclick=stay
   }
   departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`,confirm,selection)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`,confirm,selection,career.seed)
 }
 
 const previews={
@@ -118,8 +138,9 @@ const previews={
   explore:['Free patrol','West Sound · No deadline','Explore at your discretion. No pickup. West exit selected.']
 }
 
-function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission){
+function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7){
   const first=mission==='ferry',free=first?'free':'explore'
+  const exits=campaignExits(seed)
   show(first?'First patrol':'Second patrol',`
     <div id="patrolBoard">
       <div class="captainIdentity">
@@ -142,7 +163,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
           <p id="patrolContext"></p>
-          <p><b>Total patrol · 15–35 min</b> · East exit 6.7 km, West 8 km. Start paused. Q compares exits. Esc to save.</p>
+          <p><b>Total patrol · 15–35 min</b> · East exit ${exits.east.km} km, West ${exits.west.km} km. Start paused. Q compares exits. Esc to save.</p>
           ${first?'':`<p id="eastWindow"><b>East exit closed · ${utc(diversionAt)}–${utc(reopenAt)} UTC</b><br>North Haven traffic diverts through East. Wait or use West.</p>`}
           <div class="sailingChoices">
             <button id="sailPatrol" class="sail"></button>
@@ -158,15 +179,17 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   const sail=document.getElementById('sailPatrol')
   function preview(choice){
     board.dataset.preview=choice
-    document.getElementById('patrolMap').innerHTML=chart(mission,choice)
+    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
     document.getElementById('patrolContext').textContent=first?
-      'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
+      (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
+        'Lark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.'):
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
     const [label,heading,detail]=previews[choice]
-    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail}`
+    const exit=choice===free||choice==='replacement'?exits.west:exits.east
+    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit.`
     sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
     sail.onclick=()=>onSail(choice)
   }
