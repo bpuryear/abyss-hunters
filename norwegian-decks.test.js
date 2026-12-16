@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {Raycaster,Vector3} from 'three'
 import {historical} from './historical.js'
 import {vesselFor} from './regions.js'
 import {weatherHull} from './weathering.js'
@@ -59,3 +60,14 @@ for(const [id,limit,span] of [['P5',15000,31],['C06',10500,14.24]]){
     assert.deepEqual(position.array,pose)
   })
 }
+
+test('both steel chips on the parked tractor are visible from outside the bumper',()=>{
+  const model=historical(vesselFor({region:2},'P5'),1987)
+  for(const side of [-1,1]){
+    // Aim at the triangle centre. A reversed face hits the paint behind it.
+    const origin=new Vector3(8.7-side*.947,14.6+.396,31.9+side*1.775)
+    const ray=new Raycaster(origin,new Vector3(0,0,-side))
+    const [hit]=ray.intersectObject(model)
+    assert.ok(hit&&Math.abs(hit.distance-.1)<1e-5,'outward chip at '+side)
+  }
+})

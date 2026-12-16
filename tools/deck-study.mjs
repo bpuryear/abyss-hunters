@@ -34,7 +34,7 @@ s.storm=.3
 const pivot=new T.Vector3()
 let focus
 // Move the inspection camera to an actual local point on the rolled deck.
-// Only the two detail views use this translation.
+// Only the detail views use this translation.
 T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){
   if(!focus||!camera.isPerspectiveCamera)return
   const model=scene.children.find(c=>c.visible&&c.userData.flyPennant)
@@ -101,6 +101,8 @@ try{
       views.length=0
       views.push(['apron',94,21,3,22,[8.7,16.1,40]],
         ['rescue',128,16,3,15,[8.7,16.8,45]],['tractor',120,23,3,7,[8.7,15.3,32.9]],
+        ['bumper-front',155,15,3,2.8,[8.7,15.09,30.3]],
+        ['bumper-rear',-38,16,3,2.8,[8.7,15.09,33.53]],
         ['stowed',52,35,4,17,[8.7,16.8,44]],['gallery',54,12,3,17,[9.8,21.5,15]])
     }
     if(process.env.RANGE){

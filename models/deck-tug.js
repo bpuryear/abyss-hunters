@@ -47,7 +47,7 @@ export function deckTug({block,pole,quad,tri},x,y,z){
       const u=i*.31-.93
       quad(coal,face(u,.331),face(u+.15,.331),face(u+.31,.649),face(u+.16,.649))
     }
-    tri(steel,face(-.99,.35),face(-.99,.487),face(-.86,.351))
+    tri(steel,face(-.99,.35),face(-.86,.351),face(-.99,.487))
   }
   for(const [u,v,w] of [[-.74,-1.27,.31],[.46,-.48,.22],[-.68,-1.18,.12]]){
     tri(ochre,p(u,1.114,v),p(u+.04,1.114,v+.058),p(u+w,1.114,v))
