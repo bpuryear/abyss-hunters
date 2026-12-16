@@ -81,3 +81,7 @@
   content:'⌄';position:absolute;top:6px;right:8px;color:#92e9cf;font-size:16px
 }
 #game.patrolShell #helm button[data-helm-edit]:disabled::after{content:''}
+
+#game.single.regionalOrders.exterior:not(.patrolShell) #watch[data-mode=own][data-camera]::after{
+  content:attr(data-camera);color:#92e9cf;font-weight:600
+}

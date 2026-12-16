@@ -49,7 +49,7 @@ export function subjectName(s,id){
   if(s.battle?.reports166&&contact?.role==='Traffic')return vesselFor(s.battle.c,id)?.name??'Traffic'
   return contact?.name.split(' · ').at(-1)||(s.battle?.survey164&&id&&id!=='Sable'?'Unknown contact':'Sable')
 }
-export function renderUnits(s,focusId,$,act){
+export function renderUnits(s,focusId,$,act,showSidebar=true){
   s=watchView(s)
   const b=s.battle,selected=s.contacts.find(v=>v.id===b.selected)
   const assignment=roster[b.index]
@@ -92,11 +92,18 @@ export function renderUnits(s,focusId,$,act){
   if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
   const keldaClock=b.kelda145&&holdClock(s)
   if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare exits'
-  // The chart already shows both exits in the strip. Keep the full
-  // assignment for the exterior view, including the return terms.
-  $('objective').textContent=b.reports166&&!b.waypoint?task.split('\n')[0]:task
-  $('phase').textContent=b.expiredAt?'Free patrol':s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
-  $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty&&(!b.reports166||b.expiredAt)?$('phase').textContent+' · ':'')+task
+  const objective=b.reports166&&!b.waypoint?task.split('\n')[0]:task
+  if(showSidebar){
+    $('objective').textContent=objective
+    const phase=b.expiredAt?'Free patrol':s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
+    $('phase').textContent=phase
+    $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty&&(!b.reports166||b.expiredAt)?phase+' · ':'')+task
+  }
+  updateUnitList(s,focusId,$,act,selected)
+  return objective
+}
+function updateUnitList(s,focusId,$,act,selected){
+  const b=s.battle
   $('progress').hidden=true
   $('count').textContent=b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')

@@ -31,7 +31,7 @@ try{
       return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
     })
     if(!await hit()){
-      const box=await p.locator('#orderRoll').boundingBox()
+      const box=await p.locator('aside').boundingBox()
       assert.ok(box,'Unreachable '+name)
       await p.mouse.move(box.x+box.width/2,box.y+box.height/2)
       for(let n=0;n<12&&!await hit();n++){
@@ -55,7 +55,7 @@ try{
         const {x,y,width,height}=el.getBoundingClientRect()
         return {x,y,width,height,scrollTop:el.scrollTop,scrollHeight:el.scrollHeight}
       }
-      return {map:box('#map'),sidebar:box('#game aside'),roll:box('#orderRoll'),helm:box('#helm'),panel:box('#panel[open]'),
+      return {map:box('#map'),sidebar:box('#game aside'),roll:box('aside'),helm:box('#helm'),panel:box('#panel[open]'),
         order:box('#helmOrder'),log:box('[data-act=log]'),hull:box('#hullDock'),
         mode:document.querySelector('#helmMode').innerText,speed:document.querySelector('#speed').value,clock:document.querySelector('#clock').innerText}
     })

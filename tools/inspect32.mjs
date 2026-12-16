@@ -52,7 +52,7 @@ try{
   await click('chart')
   await advance('01:15')
   await p.evaluate(()=>document.fonts.ready.then(()=>true))
-  const dock=p.locator('#hullDock'),roll=p.locator('#orderRoll')
+  const dock=p.locator('#hullDock'),roll=p.locator('aside')
   const diagram=p.locator('#cutaway svg')
   const original=await p.locator('#cutaway').elementHandle()
   async function checkDock(){
