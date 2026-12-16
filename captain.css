@@ -174,3 +174,10 @@
 #openingCourse:not([hidden]){display:flex;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.94rem}
 #openingCourse span{color:#b2cbc2;margin-right:auto}
 #panel #openingCourse button{width:auto;padding:.4rem .65rem}
+
+#returnEstimate table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#returnEstimate :is(th,td,caption){text-align:left;padding:0}
+#returnEstimate caption{font-weight:700;margin-bottom:.25rem}
+#returnEstimate thead{color:#a6efca}
+#returnEstimate tbody th{font-weight:400}
+#patrolBoard[data-preview=recovery] .departureChart{max-width:61vh}

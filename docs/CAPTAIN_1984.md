@@ -775,3 +775,18 @@ Both routes use the same forecast period. The chart hint also follows that perio
 - Run `npm run build && npm run offline && node tools/statement-window.mjs` for the [offline replay](evidence/statement-window/after.json). Use `BUILD=/path/to/304.html node tools/statement-window.mjs --baseline` with the build from a5d646c for the [earlier result](evidence/statement-window/before.json).
 
 The browser replay restores the saved Reid patrol at 06:44:59, opens Q, dismisses it with Escape and resumes at 1×. Both 1440×900 at 120% UI and 1920×1080 at 100% UI preserve the paused time, helm and saved bytes during comparison. Advancing one second records a single ceasefire at sea.
+
+### Comparing the West Pier detour before sailing
+
+[#1](https://github.com/bpuryear/abyss-hunters/issues/1) · [#223](https://github.com/bpuryear/abyss-hunters/issues/223) · [#5](https://github.com/bpuryear/abyss-hunters/issues/5). Reid can now compare the [two return routes](evidence/recovery-estimates/after.jpg) before accepting recorder recovery. The [earlier preview](evidence/recovery-estimates/before.jpg) priced only the direct return. West Pier stays optional at sea. The board estimates time away from departure, with the current at departure depth, straight legs at 9 kn and the possible exit holds. Turning, slowing and acceleration can change those times.
+
+| Route | West estimate | Actual West | East estimate | Actual East |
+| --- | --- | --- | --- | --- |
+| Recorder only | 27–31 min | 06:27:58 | 29–39 min | 06:38:29 |
+| Recorder and West Pier | 30–34 min | 06:31:07 | 35–39 min | 06:38:29 |
+
+Run `node --test captain-estimates.test.js`. These are simulated arrivals from the same 06:00 departure. Take 323°, stop at 06:09:36, recover at 06:09:50 and branch at 06:10:08. For the extra stop take 108° at 9 kn and load at 06:12:48. Use guided return at 9 kn from each branch. The detour cost 189 seconds via West. Both East routes had to wait for the 06:35 reopening and complete the 210-second hold. Other courses may produce different results.
+
+Two independent Astra readers understood the return estimates but could not judge whether the stop was feasible by 06:20. A revised map locates the pier 600 m east of the recorder. Allow three minutes at departure speed plus time to turn and accelerate. A fresh reader recognized the tight pickup window but assumed both holds lasted 12 seconds. The briefing now specifies the current East hold too. Live discovery by human players remains untested.
+
+Run `npm run build && npm run offline && OUT=/tmp/reid-board node tools/recovery-estimates.mjs`. For the [baseline](evidence/recovery-estimates/before.json), set BUILD to an offline copy of cf176db and pass `--baseline`. The [revised replay](evidence/recovery-estimates/after.json) checks both 1440×900 with 120% UI and 1920×1080 with 100% UI. Switch to free patrol and back, cancel Stay in port, then sail. The original save stays intact until departure and the chosen 323° opening order survives the preview changes.

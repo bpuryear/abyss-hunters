@@ -1,0 +1,109 @@
+{
+  "baseline": true,
+  "sha256": "e098519f4020a9598e14a2a6e626b2842ad00b9b833d3093ae3e0c7d26f6619d",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "036°",
+        "height": 809,
+        "buttons": 8,
+        "problems": []
+      },
+      "approach": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "323°",
+        "height": 809,
+        "buttons": 8,
+        "problems": []
+      },
+      "free": {
+        "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 23–27 min\nWest · 27–31 min",
+        "rows": [],
+        "height": 809,
+        "buttons": 8,
+        "problems": []
+      },
+      "restored": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "323°",
+        "height": 809,
+        "buttons": 8,
+        "problems": []
+      },
+      "cancelled": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "323°",
+        "height": 809,
+        "buttons": 8,
+        "problems": []
+      },
+      "saveUnchanged": true,
+      "helm": [
+        323,
+        9,
+        38
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "initial": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "036°",
+        "height": 676,
+        "buttons": 8,
+        "problems": []
+      },
+      "approach": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "323°",
+        "height": 676,
+        "buttons": 8,
+        "problems": []
+      },
+      "free": {
+        "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 23–27 min\nWest · 27–31 min",
+        "rows": [],
+        "height": 676,
+        "buttons": 8,
+        "problems": []
+      },
+      "restored": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "323°",
+        "height": 676,
+        "buttons": 8,
+        "problems": []
+      },
+      "cancelled": {
+        "estimate": "Via recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min",
+        "rows": [],
+        "heading": "323°",
+        "height": 676,
+        "buttons": 8,
+        "problems": []
+      },
+      "saveUnchanged": true,
+      "helm": [
+        323,
+        9,
+        38
+      ]
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
