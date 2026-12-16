@@ -64,6 +64,18 @@
     position:absolute;bottom:132px;right:16px;z-index:5;width:340px;max-height:calc(100% - 244px);
     overflow:auto;overscroll-behavior:contain;background:var(--hud);border:1px solid var(--edge);padding:12px
   }
+  /* Keep Camera and Close visible. Let the whole desk scroll on screens
+     too short for a header and a usable row. */
+  @media (min-height:420px){
+    & #patrolDesk[data-page=Camera]{
+      display:grid;grid-template-rows:auto minmax(0,1fr);overflow:clip;
+      & #deskBody{
+        overflow:auto;overscroll-behavior:contain;
+        /* Reserve the focus outline inside the scrolling area. */
+        margin:-5px;padding:5px
+      }
+    }
+  }
   & #patrolDesk[data-page=Time]{bottom:auto;top:112px}
   & #patrolDesk header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
   & #deskBody{display:grid;gap:6px}

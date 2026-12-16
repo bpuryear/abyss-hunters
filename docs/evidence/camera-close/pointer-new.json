@@ -1,0 +1,216 @@
+{
+  "baseline": false,
+  "start": {
+    "width": 1280,
+    "height": 900
+  },
+  "small": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "7cf85d26103552f4daba22d28bae8666d1b65940024bb3bdd015692b6781b812",
+  "method": "Pointer travel in CSS px from Return through any wheel target to Close. One wheel action = 120 CSS px. Scripted path, not human search time.",
+  "errors": [],
+  "losses": [],
+  "path": [
+    {
+      "name": "Return",
+      "x": 770.546875,
+      "y": 553.40625
+    },
+    {
+      "name": "Close",
+      "x": 892.2578125,
+      "y": 145
+    }
+  ],
+  "wheelActions": 0,
+  "travel": 426.15632970330427,
+  "before": {
+    "heading": {
+      "left": 937,
+      "top": 337.34375,
+      "right": 1008.640625,
+      "bottom": 361.34375,
+      "x": 972.8203125,
+      "y": 349.34375,
+      "hit": true,
+      "visible": true
+    },
+    "close": {
+      "left": 1173.515625,
+      "top": 329.34375,
+      "right": 1251,
+      "bottom": 369.34375,
+      "x": 1212.2578125,
+      "y": 349.34375,
+      "hit": true,
+      "visible": true
+    },
+    "desk": {
+      "left": 924,
+      "top": 316.34375,
+      "right": 1264,
+      "bottom": 768,
+      "x": 1094,
+      "y": 542.171875,
+      "hit": true,
+      "visible": true
+    },
+    "title": "Camera",
+    "scrollTop": 0,
+    "bodyScroll": 0,
+    "held": "true",
+    "bearing": "View 273° W",
+    "inset": true,
+    "clock": "00:00",
+    "paused": true,
+    "rate": "1",
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ]
+  },
+  "returned": {
+    "heading": {
+      "left": 617,
+      "top": 133,
+      "right": 688.640625,
+      "bottom": 157,
+      "x": 652.8203125,
+      "y": 145,
+      "hit": true,
+      "visible": true
+    },
+    "close": {
+      "left": 853.515625,
+      "top": 125,
+      "right": 931,
+      "bottom": 165,
+      "x": 892.2578125,
+      "y": 145,
+      "hit": true,
+      "visible": true
+    },
+    "desk": {
+      "left": 604,
+      "top": 112,
+      "right": 944,
+      "bottom": 468,
+      "x": 774,
+      "y": 290,
+      "hit": true,
+      "visible": true
+    },
+    "title": "Camera",
+    "scrollTop": 0,
+    "bodyScroll": 96,
+    "held": "true",
+    "bearing": "View 273° W",
+    "inset": true,
+    "clock": "00:00",
+    "paused": true,
+    "rate": "1",
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ]
+  },
+  "ready": {
+    "heading": {
+      "left": 617,
+      "top": 133,
+      "right": 688.640625,
+      "bottom": 157,
+      "x": 652.8203125,
+      "y": 145,
+      "hit": true,
+      "visible": true
+    },
+    "close": {
+      "left": 853.515625,
+      "top": 125,
+      "right": 931,
+      "bottom": 165,
+      "x": 892.2578125,
+      "y": 145,
+      "hit": true,
+      "visible": true
+    },
+    "desk": {
+      "left": 604,
+      "top": 112,
+      "right": 944,
+      "bottom": 468,
+      "x": 774,
+      "y": 290,
+      "hit": true,
+      "visible": true
+    },
+    "title": "Camera",
+    "scrollTop": 0,
+    "bodyScroll": 96,
+    "held": "true",
+    "bearing": "View 273° W",
+    "inset": true,
+    "clock": "00:00",
+    "paused": true,
+    "rate": "1",
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ]
+  },
+  "closed": {
+    "heading": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "x": 0,
+      "y": 0,
+      "hit": false,
+      "visible": false
+    },
+    "close": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "x": 0,
+      "y": 0,
+      "hit": false,
+      "visible": false
+    },
+    "desk": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "x": 0,
+      "y": 0,
+      "hit": false,
+      "visible": false
+    },
+    "title": "Camera",
+    "scrollTop": 0,
+    "bodyScroll": 0,
+    "held": "true",
+    "bearing": "View 273° W",
+    "inset": true,
+    "clock": "00:00",
+    "paused": true,
+    "rate": "1",
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ]
+  },
+  "passed": true
+}
