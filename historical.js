@@ -1,3 +1,4 @@
+import {norwegianSurface} from './models/norwegian-surface.js'
 import * as T from 'three'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
@@ -55,6 +56,15 @@ export function historical(unit,year,playerHull=false,flexible=false){
     for(const s of [-1,1])pole(iron,[x+2*s,y,z],point,.035)
     block(cream,x,y+h,z+.6,.25,.42,.25)
   }
+  // Vary the deck contact shade across a face without an extra material.
+  function gradient(a,b,d){
+    for(const [point,paint] of [a,b,d]){
+      p.push(...point)
+      tint.setHex(paint)
+      c.push(tint.r,tint.g,tint.b)
+    }
+  }
+  const rig=year===1987&&norwegianSurface(unit,{block,pole,quad,tri,gradient},()=>p.length/3)
   // The skin is unindexed for panel colours. Store smooth normals only for
   // its lathed surface so fittings and plate edges keep their sharp creases.
   let sailBase
@@ -353,7 +363,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
         for(let j=0;j<8;j++)block(skinColor,sign*.142*B,y+.091,L*(-.32+j*.071),.126,.066,.054*L)
       }
     }
-  }else{
+  }else if(!rig){
     const y=Math.max(3.2,B*(carrier?.36:trade?.33:.28)),beam=carrier?B*.73:B
     const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
     const outline=[...stations,...stations.slice().reverse().map(([z,r,h])=>[z,-r,h])]
@@ -540,6 +550,10 @@ export function historical(unit,year,playerHull=false,flexible=false){
   geo.setAttribute('color',new T.Float32BufferAttribute(c,3))
   geo.computeVertexNormals()
   const root=new T.Group()
+  if(rig){
+    root.userData.flyPennant=rig(geo)
+    root.userData.deckFinish=true
+  }
   for(const [i,v] of smooth.entries())geo.attributes.normal.setXYZ(i,v.x,v.y,v.z)
   if(sailBase)root.userData.sailBase=sailBase
   root.userData.subFinish=shape==='sub'

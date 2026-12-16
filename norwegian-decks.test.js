@@ -1,0 +1,61 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {historical} from './historical.js'
+import {vesselFor} from './regions.js'
+import {weatherHull} from './weathering.js'
+
+for(const [id,limit,span] of [['P5',15000,31],['C06',10500,14.24]]){
+  const unit=vesselFor({region:2},id)
+  test(unit.name+' keeps a single detailed mesh and its registered length',()=>{
+    const root=historical(unit,1987)
+    assert.equal(root.children.length,1)
+    const {geometry,material}=root.children[0]
+    const {position,normal,color}=geometry.attributes
+    assert.ok(position.count/3<limit)
+    for(const a of [position,normal,color]){
+      assert.equal(a.count,position.count)
+      assert.ok(a.array.every(Number.isFinite))
+    }
+    geometry.computeBoundingBox()
+    const {min,max}=geometry.boundingBox
+    assert.ok(Math.abs(min.z+unit.length/2)<.05)
+    assert.ok(Math.abs(max.z-unit.length/2)<.05)
+    assert.ok(max.x-min.x<=span)
+    assert.ok(max.x-min.x>=unit.beam)
+    const faces=new Set()
+    const point=i=>position.getX(i)+','+position.getY(i)+','+position.getZ(i)
+    // The cloth alone has two intentional windings. Welding duplicate
+    // hard-surface faces otherwise changes the Blender round trip.
+    for(let i=0;i<position.count-144;i+=3){
+      const k=[point(i),point(i+1),point(i+2)].sort().join('/')
+      assert.ok(!faces.has(k),'repeated surface at '+i)
+      faces.add(k)
+      assert.ok(Math.abs(Math.hypot(normal.getX(i),normal.getY(i),normal.getZ(i))-1)<1e-5)
+    }
+    weatherHull(root)
+    assert.equal(material.defines.DECK_FINISH,1)
+    for(const damage of [1,2,0])root.userData.setDamage(damage)
+    assert.equal(historical(unit,1944).userData.deckFinish,undefined)
+  })
+  test(unit.name+' restores rigging without advancing time or shifting the hoist',()=>{
+    const root=historical(unit,1987),fly=root.userData.flyPennant
+    const geometry=root.children[0].geometry,{position,normal}=geometry.attributes
+    const first=position.count-144
+    fly(0,11,.3,3)
+    const pose=position.array.slice()
+    fly(.23,11,.3,3)
+    assert.deepEqual(pose.subarray(0,first*3+6),position.array.subarray(0,first*3+6))
+    assert.notDeepEqual(pose.subarray(first*3),position.array.subarray(first*3))
+    for(const a of [position,normal])assert.deepEqual(a.updateRanges,[{start:first*3,count:432}])
+    const revision=position.version
+    fly(0,11,.3,1.14)
+    assert.equal(position.version,revision)
+    assert.ok(geometry.drawRange.count>0&&geometry.drawRange.count<.75*position.count)
+    assert.equal(geometry.drawRange.count%3,0)
+    fly(0,11,.3,1.16)
+    assert.equal(geometry.drawRange.count,Infinity)
+    assert.deepEqual(position.array,pose)
+    fly(2,11,.3,3)
+    assert.deepEqual(position.array,pose)
+  })
+}
