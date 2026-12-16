@@ -33,6 +33,8 @@
   & .ordered:has(.edgeOrder:empty){display:none}
   & .edgeOrder:not(:empty),& .edgeNotice:not(:empty){display:block}
   & .edgeNotice{color:#ffcb79}
+  & .instrument:has(#speed) .dial-head{padding-inline:8px}
+  & .instrument:has(#speed) .edgeNotice{font-size:clamp(14px,.875rem,14.5px)}
   & .instrument:has(#depth) .edgeNotice{color:#ff998c}
   & #helmDrift:not([hidden]){display:block;order:1;margin:0;padding:0;color:#abdfe6}
   & button[data-helm-edit]{

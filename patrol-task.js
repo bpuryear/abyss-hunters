@@ -106,15 +106,19 @@ export function patrolTask(s,objective='',command,projection){
   const patch=b.patch?.remaining
   const limit=speedLimit(s)
   const water=waterReadout(b.own,s.repairing,b.pumping)
+  const draining=b.strain&&!water.leak&&water.trend==='Falling'
+  const progress=draining&&'Water '+water.level+' · Draining'
+  const limitLine=limit.cause&&join([limit.cause+' max '+limit.max+' kn',patch&&patch+' s'])
   const restrictions=[
     b.pressure?.grounded?'Grounded':s.damage,
-    water.urgent&&(water.trend==='Holding'?'Leak contained':'Water '+water.level+' '+water.trend.toLowerCase()),
+    water.urgent&&(progress||(water.trend==='Holding'?'Leak contained':'Water '+water.level+' '+water.trend.toLowerCase())),
     waypoints&&!b.bluewater&&breachRisk(b.own)&&'Breach fatal',
     b.own.trim&&'Depth locked', b.own.helm&&'Slow turns',
     s.repairing?join([b.own.drive&&'Drive limited','Repair '+s.repairing+' s']):
-      limit.cause&&join([limit.cause+' max '+limit.max+' kn',patch&&patch+' s']),
+      limitLine,
     short&&'Too little time to exit',
-    expired&&'Assignment expired · Patrol continues'
+    expired&&'Assignment expired · Patrol continues',
+    !water.urgent&&progress
   ].filter(Boolean)
   const offer=exitOffer(s)
   const showBoth=!pilot||choosing
@@ -144,5 +148,10 @@ export function patrolTask(s,objective='',command,projection){
   const pilotNext=choosing?'':review?'East review at 02:00':
     pilot&&open&&!s.targetSpeed&&!hold&&!inside(s)&&!s.repairing?'Set speed to depart':''
   const next=pilotNext||dispatch?.next||convoy?.offer||work[0]?.text||held||forecast||(dispatch||choosing?'':leg)
-  return {task,deadline,next,exception:join(restrictions.slice(0,2))||convoy?.waiting||'',orders}
+  // The helm already shows the changing water cap. Keep it in full Orders.
+  const alerts=restrictions.filter(line=>{
+    if(draining&&limit.cause==='Water'&&line===limitLine)return false
+    return water.urgent||line!==progress||!convoy?.waiting
+  })
+  return {task,deadline,next,exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
 }
