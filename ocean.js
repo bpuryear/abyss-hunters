@@ -1,3 +1,4 @@
+import {shingleBed} from './models/shingle-bed.js'
 import {kelpBed} from './models/kelp-bed.js'
 import {showAtlanticLife} from './models/patrol-life.js'
 import {pod} from './models/pod.js'
@@ -864,6 +865,7 @@ export function createOcean(canvas){
  const backdrop=waterBackdrop(scene,underwater)
  const floor=floorMesh(scene,uniforms,common)
  const kelp=kelpBed(uniforms,common)
+ const gravel=shingleBed(uniforms,common)
  const disturb=sediment(scene,uniforms,common)
  const sky=environment(dome,vertex,common+`
  void main(){
@@ -1423,6 +1425,7 @@ export function createOcean(canvas){
      }
    }
    kelp(patch,bed,camera,s.time+fraction,light)
+   gravel(patch,bed,camera,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?wakeLift(s,boat.userData.bottom,clearance):undefined)
