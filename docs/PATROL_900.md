@@ -1,6 +1,6 @@
 # #102 · One patrol HUD from 900 px
 
-Open ocean starts in exterior view. Press Space to pause, V for chart and Enter on Stations. Escape returns focus to Stations. In manual and waypoint patrols the same HUD now stays in place between 900 and 959 px. The older layout remains below 900 px.
+Open ocean starts in exterior view. Press Space to pause, V for chart and Enter on Stations. Escape returns focus to Stations. In manual and waypoint patrols the same HUD now stays in place between 900 and 959 px. The [800 px follow-up](#keeping-controls-on-screen-at-800-px) extends this range.
 
 | 900×600 · 120% text | 45e77d0 | Revised |
 | --- | --- | --- |
@@ -35,4 +35,41 @@ node tools/patrol-dom.mjs
 node tools/photo-return.mjs
 node tools/convoy-orders.mjs
 npm test
+```
+
+## Keeping controls on screen at 800 px
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) · [Original runs on 0f8e0b3](evidence/patrol-800/before.json) · [Revised runs](evidence/patrol-800/after.json)
+
+Start Open ocean, press Space, then V. At 800×600 with 120% text the previous exterior put Pause, Next event and rate beyond the window edge. Chart also lost Next event and rate. The main patrol layout now stays in place at widths from 800 through 899 CSS pixels. Next event is available from the rate control. Below 800 the legacy layout still applies.
+
+| 800×600 at 120% | Previous | Revised |
+| --- | --- | --- |
+| Exterior | [Time controls off-screen](evidence/patrol-800/before-sea.jpg) | [Pause and rate](evidence/patrol-800/sea.jpg) |
+| Chart | [Old dashboard](evidence/patrol-800/before-chart.jpg) | [Stations open](evidence/patrol-800/stations.jpg) |
+| Orders | [First pass](evidence/patrol-800/orders-first.jpg) | [Narrower panel](evidence/patrol-800/orders.jpg) |
+| Broken convoy | [First preview](evidence/patrol-800/course-first.jpg) | [Track key above helm](evidence/patrol-800/course.jpg) |
+
+The first two rows use separate live starts, so elapsed seconds can differ. An independent playthrough found Orders partly obscured the initial East exit. The check now reserves 60 px right of center at launch. It does not guarantee marker visibility after panning. The first Broken convoy preview passed the box overlap check but text extended under the review dialog. The test now checks for overflow too. The [waypoint replay](evidence/patrol-800/waypoint.json) cancels and confirms a course, returns to Direct, switches between Manual and Auto and reaches the result at 10:56.
+
+The [helm test](evidence/patrol-800/helm.json) covered six live keyboard paths plus 16 restored combinations at 800 and 899 px, 100% and 120% text, both views, 00:00 and 06:55. The [camera test](evidence/patrol-800/camera.json) checked hold continuity from 1100 down to 799 and back. The [compact replay](evidence/patrol-800/replay.json) used Settings to change scale and checked controls in both views. These are scripted Chromium checks on Linux. Open panels can still hide chart details. Human recognition and M2 performance remain unverified.
+
+The [crew resize replay](evidence/patrol-800/crew.json) keeps Skip focused at 899 and 800 px. Space saves the patch and leaves the clock paused at 03:03. Stations receives focus. At 799 px Pause receives focus instead.
+
+### Reproduction
+
+Use an offline build of 0f8e0b3 for the baseline and a fresh copy of the current build for the other commands.
+
+```sh
+BUILD=/tmp/0f8e0b3.html OUT=results/old-800 node tools/patrol-compact.mjs --small --baseline
+npm run build && npm run offline
+OUT=results/new-800 node tools/patrol-compact.mjs --small
+WIDTH=800 node tools/convoy-waypoint.mjs
+WIDTHS=800,899 LIVE_WIDTH=800 node tools/shell-input.mjs
+node tools/patrol-dom.mjs
+node tools/convoy-orders.mjs
+node tools/crew-resize.mjs
+node tools/crew-expiry.mjs --resize-only
+node tools/photo-return.mjs
+node tools/watch-pair-scale.mjs --short
 ```

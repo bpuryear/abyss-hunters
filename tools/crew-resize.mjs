@@ -25,8 +25,8 @@ function inspect(){
     hint:q('#hintText').innerText}
 }
 try{
-  for(const [name,width,target] of [['resize',1280,959],['fresh',900,900],['expiry',900,900],['fallback',900,899]]){
-    const expiry=name==='expiry',expected=target>=900?'stationsToggle':'pause'
+  for(const [name,width,target] of [['resize',1280,959],['fresh',900,900],['expiry',900,900],['prior',900,899],['small',899,800],['fallback',800,799]]){
+    const expiry=name==='expiry',expected=target>=800?'stationsToggle':'pause'
     const p=await browser.newPage({viewport:{width,height:720},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale:100})}]}
     ]}})
@@ -73,7 +73,7 @@ try{
     assert.equal(narrow.width,target)
     assert.equal(narrow.focus,'declinePatch')
     assert.deepEqual(narrow.orders,focused.orders)
-    if(narrow.shell!==(target>=900))report.losses.push(name+' wrong layout at '+target)
+    if(narrow.shell!==(target>=800))report.losses.push(name+' wrong layout at '+target)
     if(!narrow.ring)report.losses.push(name+' Skip focus not visible')
     assert.deepEqual(narrow.buttons,['patch','declinePatch'])
     if(expiry){

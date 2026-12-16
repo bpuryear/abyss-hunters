@@ -1,0 +1,308 @@
+{
+  "baseline": false,
+  "sha256": "140ba23f7e411758fad61322e64d95e49777545d330047912a7af435014b9d75",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "800-exterior-play",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true
+    },
+    {
+      "name": "800-exterior-stations",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "800-exterior-back",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "800-chart-play",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Orders"
+    },
+    {
+      "name": "800-chart-stations",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "800-chart-back",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "899-exterior-play",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:03",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true
+    },
+    {
+      "name": "899-exterior-stations",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:03",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "899-exterior-back",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:03",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "899-chart-play",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:03",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Orders"
+    },
+    {
+      "name": "899-chart-stations",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:03",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    },
+    {
+      "name": "899-chart-back",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": true,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:03",
+      "paused": true,
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [
+        "heading",
+        "speed",
+        "depth"
+      ],
+      "stations": true,
+      "desk": "Stations"
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

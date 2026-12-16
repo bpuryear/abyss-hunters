@@ -160,10 +160,10 @@ try{
       await press('v')
       await p.waitForSelector('#game:not(.exterior)')
       if(book){
-        for(const width of [1280,959,900,899,960]){
+        for(const width of [1280,959,900,899,800,799,960]){
           await p.setViewportSize({width,height:width===1280?720:600})
-          await p.waitForSelector('#game'+(width<900?':not(.patrolShell)':'.patrolShell'))
-          if(width>=900)await chart('resize'+width)
+          await p.waitForSelector('#game'+(width<800?':not(.patrolShell)':'.patrolShell'))
+          if(width>=800)await chart('resize'+width)
         }
       }
       assert.deepEqual(await storage(),saved)

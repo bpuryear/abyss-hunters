@@ -178,10 +178,14 @@
 
 /* Review course already shows the paused time. Keep the track key on
    the chart side of the dialog and clear of the three helm readings. */
-@media(min-width:900px) and (max-width:1151px){
+@media(min-width:800px) and (max-width:1151px){
   #game.single.patrolShell.waypointPatrol:has(~ #panel[open] .speedReview){
     & #top .timer{display:none}
     & #stage #hint{right:306px;bottom:72px;max-width:min(226px,calc(100vw - 734px));font-size:.875rem}
+    /* Below 900px the gap beside the helm is too narrow for the key. */
+    @media(max-width:899px){
+      & #stage #hint{left:16px;right:auto;bottom:136px;max-width:226px}
+    }
   }
 }
 
@@ -200,6 +204,7 @@
 @media(max-width:959px){
   #game.single.patrolShell.folded:not(.photo){
     /* Leave the starting exit marker clear of the open station list. */
-    & #patrolDesk[data-page=Stations]{max-width:calc(50vw - 84px)}
+    & #patrolDesk[data-page=Stations],
+    &.manualOrders #patrolDesk[data-page=Orders]{max-width:calc(50vw - 84px)}
   }
 }

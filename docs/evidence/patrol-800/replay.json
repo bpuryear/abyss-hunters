@@ -1,0 +1,523 @@
+{
+  "errors": [],
+  "start": {
+    "focus": "chart",
+    "time": "00:03",
+    "paused": false,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "Space to pause",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "dismissTips",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "pause": {
+    "focus": "chart",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "V to open Chart",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "dismissTips",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "chart": {
+    "focus": "external",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "Select Hunt Petrel for Orders",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "dismissTips",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "orders": {
+    "focus": "deskClose",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "deskClose",
+      "changeLane",
+      "brief",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map": {
+    "focus": "patrolTaskNow",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map-stations": {
+    "focus": "deskClose",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "deskClose",
+      "Orders",
+      "Contacts",
+      "Chart tools",
+      "Systems",
+      "damage",
+      "listen",
+      "combat",
+      "loadout",
+      "brief",
+      "menu",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map-end": {
+    "focus": "menu",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "deskClose",
+      "Orders",
+      "Contacts",
+      "Chart tools",
+      "Systems",
+      "damage",
+      "listen",
+      "combat",
+      "loadout",
+      "brief",
+      "menu",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map-speed": {
+    "focus": "speed",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "headingEdit",
+      "speedEdit",
+      "−",
+      "+",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map-watch": {
+    "focus": "logClock",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "Move left",
+      "Expand",
+      "logClock",
+      "Latest",
+      "First sample 00:00",
+      "Reached 00:00",
+      "reportSearch",
+      "close"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map-search": {
+    "focus": "reportSearch",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "Move left",
+      "Expand",
+      "logClock",
+      "Latest",
+      "First sample 00:00",
+      "Reached 00:00",
+      "reportSearch",
+      "close"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "map-return": {
+    "focus": "Speed\n9 kn",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior": {
+    "focus": "Speed\n9 kn",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior-stations": {
+    "focus": "deskClose",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "deskClose",
+      "Orders",
+      "Contacts",
+      "Chart tools",
+      "Camera",
+      "Systems",
+      "damage",
+      "listen",
+      "combat",
+      "loadout",
+      "brief",
+      "menu",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior-end": {
+    "focus": "menu",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "deskClose",
+      "Orders",
+      "Contacts",
+      "Chart tools",
+      "Camera",
+      "Systems",
+      "damage",
+      "listen",
+      "combat",
+      "loadout",
+      "brief",
+      "menu",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior-speed": {
+    "focus": "speed",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "headingEdit",
+      "speedEdit",
+      "−",
+      "+",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior-watch": {
+    "focus": "logClock",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "Move left",
+      "Expand",
+      "logClock",
+      "Latest",
+      "First sample 00:00",
+      "Reached 00:00",
+      "reportSearch",
+      "close"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior-search": {
+    "focus": "reportSearch",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "Move left",
+      "Expand",
+      "logClock",
+      "Latest",
+      "First sample 00:00",
+      "Reached 00:00",
+      "reportSearch",
+      "close"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  },
+  "exterior-return": {
+    "focus": "Speed\n9 kn",
+    "time": "00:04",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "tip": "",
+    "hit": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "headingEdit",
+      "speedEdit",
+      "depthEdit"
+    ],
+    "blocked": [],
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "badSize": [],
+    "overflow": 0
+  }
+}

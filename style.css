@@ -1332,7 +1332,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
     & footer{grid-area:1/5/3}
   }
 }
-@media(min-width:900px) and (max-width:1151px){
+@media(min-width:800px) and (max-width:1151px){
   #panel:has(.speedReview)::backdrop{background:transparent;backdrop-filter:none}
   #panel:has(.speedReview){
     inset:46px 0 auto auto;margin:0;width:290px;max-height:calc(100dvh - 46px);
