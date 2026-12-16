@@ -1,3 +1,5 @@
+import {clock} from './operations.js'
+import {finishWake} from './resonance.js'
 import {breach,condition} from './integrity.js'
 
 // A three-way arcade round. Use public game tokens and the simulation
@@ -31,7 +33,7 @@ export function advanceClash(s,log,report,finish,random){
     round.poseAt=s.time
     round.side=round.opponent==='Sable'?1:-1
     round.next+=4
-    log(s,report,'Iowa challenges '+round.opponent+' · 4 s.','click')
+    log(s,report,'Iowa challenges '+round.opponent+' · Fire at '+clock(round.next)+'.','click')
     return
   }
   const target=round.opponent
@@ -58,7 +60,17 @@ export function advanceClash(s,log,report,finish,random){
     rival.hit=s.time
     rival.loss++
     rival.speed=rival.loss===2?0:rival.speed*.5
-    log(s,report,'Iowa hit Tern · '+(rival.loss===2?'Lost.':'Damaged.'),'impact')
+    // A pending player action cannot give a lost ship a second impact
+    // timestamp. End its camera sequence without rewinding the sinking pose.
+    const cancel=rival.loss===2&&b.committed===rival.id
+    if(cancel){
+      finishWake(s)
+      b.wake.missed=true
+      b.committed=null
+      b.pending=0
+    }
+    log(s,report,'Iowa hit Tern · '+(rival.loss===2?'Lost.':'Damaged.')+
+      (cancel?' Outstanding action ended.':''),'impact')
   }
   round.inFlight=false
   round.turn++

@@ -44,6 +44,8 @@ test('warning, flash and impact occur once, including a resume between them',()=
   until(s,8)
   assert.equal(s.battle.clash.opponent,'Sable')
   assert.equal(s.battle.lastOwn,-100)
+  until(s,11)
+  assert.match(s.battle.report,/Fire at 00:12/)
   until(s,12)
   assert.equal(s.battle.clash.flash,12)
   assert.equal(s.battle.cue,'clash')
@@ -124,4 +126,27 @@ test('authored poses retain nine lights and exactly restore the resting mesh',()
     assert.ok(Buffer.from(normal.array.buffer).equals(Buffer.from(facing.buffer)))
     assert.deepEqual(deckLights,lights)
   }
+})
+
+test('a rival loss ends the pending player action once across save and reload',()=>{
+  const s=drill()
+  s.battle.selected='C06'
+  assert.ok(order(s,'fire'))
+  until(s,40)
+  assert.ok(order(s,'fire'))
+  assert.equal(s.battle.pending,58)
+  until(s,51)
+  assert.equal(ship(s,'C06').hit,50)
+  assert.equal(s.battle.pending,0)
+  assert.equal(s.battle.committed,null)
+  assert.equal(s.battle.wake.run,null)
+  const inputs=[[0,'fleetClash',0],[0,'select','C06'],[0,'fire',null],[40,'fire',null]]
+  const replay=decodeBattle(encodeBattle(s,inputs)).state
+  for(const state of [s,replay]){
+    until(state,60)
+    assert.equal(ship(state,'C06').hit,50)
+    assert.equal(ship(state,'C06').loss,2)
+    assert.ok(!state.log.includes('Tern · Lost.'))
+  }
+  assert.deepEqual(replay,s)
 })
