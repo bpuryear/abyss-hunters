@@ -144,13 +144,25 @@ const timely=at=>at>0&&at<=surveySite.due
 export function morrowSchedule(reportedAt){
   return timely(reportedAt)?sailing:waiting
 }
+const morrowSails=c=>c?.morrowWindow&&timely(c.survey?.at)
 export function westReserved(s){
+  return !!(morrowSails(s.battle?.career)&&s.time>=westStart&&s.time<westEnd)
+}
+
+// Q works in elapsed patrol seconds. Both notices refer to 19 June UTC,
+// including for boats still at sea from the previous morning.
+export function campaignClosure(s,outer){
   const c=s.battle?.career
-  return !!(c?.morrowWindow&&timely(c.survey?.at)&&s.time>=westStart&&s.time<westEnd)
+  if(!c||c.legacy||morningTime(s)<0||outer&&!morrowSails(c))return
+  const offset=c.ferry?nextMorning:0
+  const start=offset+(outer?westStart:diversionAt)
+  const end=offset+(outer?westEnd:reopenAt)
+  if(end<=s.time||start>s.deadline)return
+  return {start,end,source:outer?'Morrow':'North Haven',campaign:true}
 }
 export function morrowPosition(s){
   const c=s.battle?.career
-  if(!c?.morrowWindow||s.time<morrowDeparture||s.time>=westEnd||!timely(c.survey?.at))return null
+  if(!morrowSails(c)||s.time<morrowDeparture||s.time>=westEnd)return null
   const west=s.battle.traffic.alternate
   const fraction=(s.time-morrowDeparture)/((westStart+westEnd)/2-morrowDeparture)
   return {x:surveySite.x+(west.x-surveySite.x)*fraction,y:surveySite.y+(west.y-surveySite.y)*fraction}

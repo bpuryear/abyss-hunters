@@ -153,6 +153,10 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     // interval when the live strip already reports an earlier closure.
     const posted=windows.filter(w=>w.source!=='Convoy').sort((a,b)=>a.start-b.start)
     for(const w of posted){
+      if(w.campaign){
+        notes.push(w.source+' · '+utc(w.start)+'–'+utc(w.end)+' UTC · Holds reset')
+        continue
+      }
       const span=clock(w.start)+'–'+clock(w.end)
       if(!lane.text.includes(span)||posted.length>1&&lane.text.includes('Tern + transit'))
         notes.push(w.source+' · '+span)
@@ -172,7 +176,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
       else if(!pending){
         const margin=s.deadline-finish
         if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
-        else notes.push('◆ Possible finish '+clock(finish))
+        else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+utc(finish,true)+' UTC':''))
       }
     }
     return (offer&&!bars&&!pin?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
@@ -201,7 +205,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
   const outcome=pilotOutcome(s.battle)
   const held=s.battle.plan.seconds
   const remaining=s.goal.hold-held
-  const stay=statement&&remaining>s.deadline-s.time?'':' '+remaining+' s left if you stay inside while open.'
+  const resetBy=current.schedule.windows.find(w=>w.campaign&&s.time<w.start&&w.start<=s.time+remaining)
+  const stay=resetBy?' '+resetBy.source+' closes the exit in '+(resetBy.start-s.time)+' s. Stay inside to restart automatically when clear.':
+    statement&&remaining>s.deadline-s.time?'':' '+remaining+' s left if you stay inside while open.'
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held.'+stay+'</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'

@@ -806,3 +806,16 @@ The new opportunity is limited to the replacement morning without a competing su
 The [four offline Chromium runs](evidence/free-pier/report.json) use the same first return from case A of the captain credit comparison. Start at West Sound on 338° at 9 kn. Run at 32× to second 512, pause, take or pass, then save and reload. Set 333°, stop at second 1568 and complete the West hold. Opening the service record again after reload preserves the save and credit. Both choices used 1440×900 at 120% UI and 1920×1080 at 100% UI. The at-sea branch is a simulation test.
 
 Run `npm run build && npm run offline && OUT=/tmp/free-pier node tools/free-pier.mjs` and `node --test captain-free-pier*.test.js captain-save.test.js`. On the uninterrupted approach, seconds 470 through 605 were eligible. An independent Astra reader identified the actual ferry responder and delivery credit from the board, Orders and service record. The separate assignment button initially raised a question about whether the pickup was required. The reader resolved it in Orders. Human discovery at speed remains untested.
+
+### Forecasting posted exit closures
+
+[#310](https://github.com/bpuryear/abyss-hunters/issues/310) · Seed 8, second departure, survey sent. Restore inside West with 177 of 210 seconds held. Open Q, escape, run at 32× through the reset, compare again and continue without changing orders.
+
+| 19 June UTC | [59921d0](evidence/posted-closures/before.json) predicted | [Revised](evidence/posted-closures/after.json) predicted | Actual in both |
+|---|---|---|---|
+| 06:36:59 | 06:37:32 | 06:42:29 | 06:42:29 |
+| 06:37:15 | 06:40:45 | 06:42:29 | 06:42:29 |
+
+Offline Chromium at 1440×900 (120%) and 1920×1080 (100%). Both runs preserved pause, orders and slot through Q and Escape. Compare [previous](evidence/posted-closures/previous.jpg) and [revised](evidence/posted-closures/1440-before.jpg) warnings, [crossing](evidence/posted-closures/1920-during.jpg) and [return](evidence/posted-closures/1920-arrival.jpg). One blinded Astra reader understood the reset in the initial revision but questioned automatic restart and mixed clocks. The final text explains restart and pairs elapsed finish with UTC. Human comprehension remains untested.
+
+Rebuild with `npm run build && npm run offline`, then run `node tools/posted-closures.mjs`. For comparison pass the earlier offline file via BUILD and add `--baseline`. Run `node --test captain-closures.test.js captain-passage.test.js` for exact ticks. North Haven tests position a stopped boat on station. The extended first patrol advances the clock by one day to test date conversion. East can finish at 06:29:59, loses 11 seconds on closure, earns its first second at 06:35:00 and finishes at 06:35:11.
