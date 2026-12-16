@@ -1,5 +1,6 @@
+import {currentAt} from './current.js'
 import {startCareerPatrol} from './captain-patrol.js'
-import {campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveyOffered} from './captain-calendar.js'
+import {campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const utc=seconds=>new Date((21600+seconds)*1000).toISOString().slice(11,16)
 const date='18 June 1984 · 06:00 UTC'
@@ -56,6 +57,39 @@ export function campaignExits(seed){
       km:(Math.hypot(x,y)/1000).toFixed(1),hold}
   }
   return {east:project(main),west:project(alternate)}
+}
+
+// Straight legs at departure speed, via the initial task position. The exit
+// hold begins at the near edge. A closure interrupts and resets that hold.
+export function patrolEstimate(choice,seed){
+  const s=startCareerPatrol(choice,false,seed),{traffic,career}=s.battle
+  const task=career.survey??career.pickup??(choice==='ferry'?career.ferry:s)
+  const first=choice==='free'||choice==='ferry'
+  const flow=currentAt(s.battle.current,s.depth)
+  function leg(from,to,radius=0){
+    const x=to.x-from.x,y=to.y-from.y,d=Math.hypot(x,y)
+    if(!d)return 0
+    const along=(x*flow.x+y*flow.y)/d,cross=(x*flow.y-y*flow.x)/d
+    return (d-radius)/(Math.sqrt((s.speed*.514444)**2-cross**2)+along)
+  }
+  function route(exit,close,open){
+    const arrival=Math.ceil(leg(s,task)+leg(task,exit,exit.radius))+(career.survey?surveySeconds:0)
+    // Fjord can move the pilot between exits after departure.
+    const short=Math.min(traffic.main.hold,traffic.alternate.hold)
+    const long=Math.max(traffic.main.hold,traffic.alternate.hold)
+    const waits=hold=>arrival<open&&arrival+hold>close
+    const minutes=hold=>((waits(hold)?open:arrival)+hold)/60
+    return {low:Math.floor(minutes(short)),high:Math.ceil(minutes(long)),delayed:waits(long),selected:exit.name===s.goal.name}
+  }
+  return {speed:s.speed,east:route(traffic.main,first?Infinity:diversionAt,reopenAt),
+    west:route(traffic.alternate,career.survey?westStart:Infinity,westEnd)}
+}
+
+function estimateText(choice,seed){
+  const {east,west,speed}=patrolEstimate(choice,seed)
+  const line=(label,r)=>`<span${r.selected?' class="chosenExit"':''}>${label} · ${r.low}–${r.high} min${r.delayed?' · May wait':''}</span>`
+  const via=choice==='free'||choice==='explore'?'Direct return':choice==='survey'?'Via survey':'Via pickup'
+  return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
 function chart(mission,choice,exits){
@@ -158,6 +192,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
           <div id="patrolMap"></div>
           <div class="captainDate">${first?date:'19 June 1984 · 06:00 UTC'}</div>
           ${reports}
+          <section id="returnEstimate" aria-live="polite" aria-atomic="true"></section>
         </section>
         <section class="patrolOptions">
           <div class="captainStamp">Preview orders</div>
@@ -168,7 +203,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
           <p id="patrolContext"></p>
-          <p><b>Total patrol · 15–35 min</b> · East exit ${exits.east.km} km, West ${exits.west.km} km. Start paused. Q compares exits. Esc to save.</p>
+          <p>East exit ${exits.east.km} km, West ${exits.west.km} km. Start paused. Esc to save.</p>
           ${first?'':`<p id="eastWindow"><b>East exit closed · ${utc(diversionAt)}–${utc(reopenAt)} UTC</b><br>North Haven traffic diverts through East. Wait or use West.</p>`}
           <div class="sailingChoices">
             <button id="sailPatrol" class="sail"></button>
@@ -184,6 +219,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   const sail=document.getElementById('sailPatrol')
   function preview(choice){
     board.dataset.preview=choice
+    document.getElementById('returnEstimate').innerHTML=estimateText(choice,seed)
     document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
     document.getElementById('patrolContext').textContent=first?
@@ -197,7 +233,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
     const [label,heading,detail]=previews[choice]
     const exit=choice===free||choice==='replacement'?exits.west:exits.east
-    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit.`
+    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit. Q shows updated holds if the port pilot switches exits.`
     sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
     sail.onclick=()=>onSail(choice)
   }

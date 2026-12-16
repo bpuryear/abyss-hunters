@@ -1,0 +1,188 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "438a2e5365b161fb419be7b5d4c96f3af27ce607086882135d54b820b08fb6b4",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "first",
+      "choice": "free",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "first",
+      "choice": "ferry",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 29–33 min",
+      "selected": "East · 21–25 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "pier",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "pier",
+      "choice": "replacement",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "mail",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "mail",
+      "choice": "onward",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–32 min",
+      "selected": "East · 21–25 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "morrow",
+      "choice": "replacement",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "morrow",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 22–27 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "morrow",
+      "choice": "survey",
+      "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+      "selected": "East · 23–28 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "first",
+      "choice": "free",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "first",
+      "choice": "ferry",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 29–33 min",
+      "selected": "East · 21–25 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "pier",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "pier",
+      "choice": "replacement",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "mail",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "mail",
+      "choice": "onward",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–32 min",
+      "selected": "East · 21–25 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "morrow",
+      "choice": "replacement",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "morrow",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 22–27 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "morrow",
+      "choice": "survey",
+      "estimate": "Via survey at 9 kn · Est. time away incl. holds\nEast · 23–28 min\nWest · 30–34 min",
+      "selected": "East · 23–28 min",
+      "fit": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

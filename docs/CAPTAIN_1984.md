@@ -247,3 +247,18 @@ The test restores the full simulation at 86,399, 86,400 and 86,401 seconds. A si
 ## Remaining campaign work
 
 The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. At-sea journal replay is bounded to less than 48 simulated hours on the first patrol and 24 on the second. A first return commits without replay, including after the journal limit. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
+
+## Comparing time away
+
+The departure board estimates the time from sailing to a completed return. Pick another assignment to recalculate both exits before committing. Gold marks the selected exit. The local deadline is for the task, not the return.
+
+| Controlled patrol at 9 kn | First estimate without current | Revised preview | Actual return |
+| --- | --- | --- | --- |
+| [8 · Weather survey via East](evidence/patrol-estimates/1440-morrow-survey.jpg) | 27 min | 23–28 min | 23:59 |
+| [7 · Pier supplies via West](evidence/patrol-estimates/1920-pier-replacement.jpg) | 29 min | 25–30 min | 29:25 |
+
+An independent Astra simulation run found that West changed from a 12 s hold to 210 s on the pier voyage. Both revised ranges allow for the pilot to move. The estimate uses the current at departure depth, straight legs through the initial task position, the survey minute when applicable and the hold from the edge of each exit. On seed 10 the longer East hold after West Pier overlaps the diversion. The estimate includes restarting that hold after reopening, giving 26–39 minutes via East against 27–31 via West.
+
+These are planning estimates. A moving pickup, time spent turning, a different depth or speed, unscheduled traffic and side trips can change the result. [Free patrol](evidence/patrol-estimates/1440-morrow-explore.jpg) shows a direct return before optional diversions. Guide sets a higher speed, so the comparison resets it to 9 kn.
+
+Run `node --test captain-estimates.test.js` for both voyages and the seed comparisons. Run `npm run build && npm run offline && node tools/captain-estimates.mjs` for the [browser checks](evidence/patrol-estimates/report.json). Across 18 previews the campaign save stayed byte-identical, the estimates and sail action were visible together, and all eight launches opened the selected mission at 00:00. The browser checks cover selection and departure. The timed returns use the simulation.
