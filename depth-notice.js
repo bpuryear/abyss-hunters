@@ -8,6 +8,7 @@ export function depthNotice(s,warning,clock){
     return s.damage
   }
   if(!warning)return ''
+  if(warning.name==='Storm damage')return 'Storm damage in '+clock(warning.t)+(s.battle?.own?.trim?' · Depth control locked':' · Minimum depth '+warning.limit+' m')
   const name=pressure&&warning.name==='Seabed'?'Grounding':warning.name
   if(pressure&&warning.name==='Seabed')return name+' in '+clock(warning.t)+' · Order a shallower depth'
   const action=s.battle?.strain?'Max depth '+warning.limit+' m':'Rise to '+warning.limit+' m or shallower'

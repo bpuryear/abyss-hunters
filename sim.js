@@ -495,6 +495,15 @@ function hazardEnded(warning=''){
   return 'Hazard cleared.'
 }
 
+const stormDepth=15,stormCost=.25
+function stormAt(region,state,time,operation){
+  if(regions[region]?.weather!==undefined)return weatherAt({region},state,time)
+  return operation ? .8+.16*Math.sin(time/155):.35+.6*Math.sin(time/570)**2
+}
+function exposed(depth,storm){
+  return depth<stormDepth&&storm>.7
+}
+
 function damage(s) {
   const previous=s.hull
   const rock=!s.battle?.pressure&&s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
@@ -506,9 +515,9 @@ function damage(s) {
   } else if (traffic) {
     warning='Surface collision. Descend to 15 m or deeper.'
     cost=3
-  } else if (s.depth<15 && s.storm>.7) {
-    warning='Storm damage. Descend to 15 m or deeper.'
-    cost=.25
+  } else if (exposed(s.depth,s.storm)) {
+    if(!warning)warning=s.battle?.own.trim?'Storm damage. Depth control locked.':'Storm damage. Descend to 15 m or deeper.'
+    cost=stormCost
   }
   if (warning!==s.damage) report(s,warning || hazardEnded(s.damage))
   s.damage=warning
@@ -564,8 +573,7 @@ export function step(s) {
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
   if(s.battle?.survey164)tickSurvey(s)
-  const weather=regions[s.battle?.c.region]?.weather
-  s.storm=weather!==undefined?weatherAt(s.battle.c,s.battle.weather,s.time):s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
+  s.storm=stormAt(s.battle?.c.region,s.battle?.weather,s.time,s.operation)
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
   const working=!!s.repairing
   helm(s)
@@ -615,6 +623,7 @@ export function projectedBoat(s){
   if(b?.footprint172)boat.battle.footprint172=true
   if(b?.coast165)Object.assign(boat.battle,{coast165:true,coastStop:b.coastStop})
   if(b?.strain){
+    boat.sea={region:b.c?.region,state:b.weather,operation:!!s.operation}
     Object.assign(boat,{single:s.single,repairs:s.repairs,deadline:s.deadline,time:s.time,logTimes:[]})
     Object.assign(boat.battle,{strain:b.strain,support:b.support,pumpFocus:b.pumpFocus,watchJob:b.watchJob})
   }
@@ -623,7 +632,16 @@ export function projectedBoat(s){
 
 export function moveProjection(boat){
   helm(boat)
-  if(boat.battle?.pressure)return applyPressure(boat)
+  if(!boat.battle?.pressure)return
+  const risk=applyPressure(boat)
+  // Both preview clocks advance before this tick. Only public weather is
+  // projected. A scrape takes display priority even when both costs apply.
+  const sea=boat.sea
+  if(sea&&boat.depth<stormDepth&&exposed(boat.depth,stormAt(sea.region,sea.state,boat.time,sea.operation))){
+    boat.hull=Math.max(0,boat.hull-stormCost)
+    return risk||'Storm damage'
+  }
+  return risk
 }
 
 export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt,sampleBoat,maxSeconds=Infinity){
@@ -643,7 +661,8 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     if(boat.battle?.pressure){
       if(risk&&!warning){
         const grounded=boat.battle.pressure.grounded
-        warning={x:boat.x,y:boat.y,t,name:grounded?'Seabed':'Hull stress',
+        warning=risk==='Storm damage'?{x:boat.x,y:boat.y,t,name:risk,limit:stormDepth}:
+          {x:boat.x,y:boat.y,t,name:grounded?'Seabed':'Hull stress',
           limit:grounded?Math.floor(boat.depth):waterColumn(boat).limit}
       }
       if(!boat.hull){interruption='Hull failure';break}

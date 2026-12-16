@@ -36,7 +36,7 @@ export function aheadIndex(xFraction,points){
 }
 
 export function firstHazard(points){
-  return points.findIndex(p=>p.grounded||p.coastStop||p.depth>p.limit)
+  return points.findIndex(p=>p.grounded||p.coastStop||p.storm||p.depth>p.limit)
 }
 
 export function aheadGraph(points,cursor=0,risk=firstHazard(points)){

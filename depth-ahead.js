@@ -16,6 +16,8 @@ export function depthAhead(s){
       grounded:!!battle.pressure?.grounded,coastStop:!!battle.coastStop,x,y})
   }
   sampleBoat(0,s)
-  forecast(s,false,undefined,undefined,undefined,sampleBoat,360)
+  const {warning}=forecast(s,false,undefined,undefined,undefined,sampleBoat,360)
+  if(s.damage?.startsWith('Storm damage'))samples[0].storm=true
+  else if(warning?.name==='Storm damage'&&samples[warning.t])samples[warning.t].storm=true
   return samples
 }

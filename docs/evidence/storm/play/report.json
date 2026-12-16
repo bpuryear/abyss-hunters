@@ -1,0 +1,26 @@
+{
+  "sha256": "f6ef389e5bc80b0ea0fcc78988821a19370af89abb716dada81a2a77f7a8f0e9",
+  "errors": [],
+  "steps": [
+    {
+      "name": "restored",
+      "clock": "06:20 / 120:00",
+      "text": "SABLE\nChart\nExterior\nSidebar\nCombat [C]\nDamage [D]\nListen [U]\nBriefing\nGale\n06:20 / 120:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nMeasure\nConvoy [I]\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nStorm damage. Descend to 15 m or deeper.\nPAUSED · Battle restored\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel by 22:00\n\nEast exit · 8.66 km\nStorm damage\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nTraffic\nRoyal Viking Star\n7.50 km\nBergen reports engine trouble cleared.\nHull critical. Limited to 14 kn until repaired.\nBergen reports engine trouble.\nStorm damage. Descend to 15 m or deeper.\nPatrol started.\nWATCH LOG\n＋\nINSPECT HULL\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nAuto camera · On\n◆ RETURN · EAST · 210 S\nTraffic 14:55–16:29\nWEST · 12 S\nAlternate exit\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 356° · 1.4 kn\nCompact · H\nSPEED\n0 kn\nSet 0 kn\nHull Max 14\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0%\nSet 16 kn\nDEPTH\n0 m\nSet 0 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nCurrent → 356° · 1.4 kn\nUnder keel 104 m\nLimit 129 m\nStress 0%\nSABLE · HULL\nCritical\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left"
+    },
+    {
+      "name": "preview",
+      "clock": "06:20 / 120:00",
+      "text": "Damage control\nSable · 06:20\nCrew ready\n2 kits left\nHull 10% · Boat water 0% · dry\nDRIVE\nSound\nHELM\nSound\nTRIM\nSound\nDrive\nSealed · strain 0%\nHelm\nSealed · strain 0%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nNEXT BREACH\nManual\nPumps\nPatch\nManual · No order queued\nEast exit hold · locked until assignment complete\n210s needed · 6820s left\n6610s before travel or delays\nRepair would end 07:20\nNo credit before unlock. Repairs can overlap the hold.\nCREW ORDERS\nCOST\nFORECAST AT 07:20\nCurrent orders\nMain · Crew ready\nHull failure at +00:43\nRepair hull\n60s · engines off · 1 kit\nHull failure at +00:43\n\nPaused. Forecasts exclude external incidents.\n\nBack to helm"
+    },
+    {
+      "name": "ordered",
+      "clock": "06:20 / 120:00",
+      "text": "SABLE\nChart\nExterior\nSidebar\nCombat [C]\nDamage [D]\nListen [U]\nBriefing\nGale\n06:20 / 120:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nMeasure\nConvoy [I]\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nStorm damage. Descend to 15 m or deeper.\nPAUSED · Battle restored\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel by 22:00\n\nEast exit · 8.66 km\nStorm damage\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nTraffic\nRoyal Viking Star\n7.50 km\nRepair detail out. Engines locked for 60 s.\nBergen reports engine trouble cleared.\nHull critical. Limited to 14 kn until repaired.\nBergen reports engine trouble.\nStorm damage. Descend to 15 m or deeper.\nPatrol started.\nWATCH LOG\n＋\nINSPECT HULL\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nAuto camera · On\n◆ RETURN · EAST · 210 S\nTraffic 14:55–16:29\nWEST · 12 S\nAlternate exit\nPort waits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 356° · 1.4 kn\nCompact · H\nSPEED\n0 kn\nSet 0 kn\nRepair 60s\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0%\nSet 16 kn\nDEPTH\n0 m\nSet 0 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nCurrent → 356° · 1.4 kn\nUnder keel 104 m\nLimit 129 m\nStress 0%\nSABLE · HULL\nCritical\nWater 0% · Dry\nPump · 4 kn\nRepairing 60 s"
+    },
+    {
+      "name": "outcome",
+      "clock": "07:03 / 120:00",
+      "text": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   2 · LONG PATROL · EAST EXIT\n07:03 OF 120:00\n\nFINAL · 07:03 Sable lost. Storm damage. Descend to 15 m or deeper.\n\nN\nStart\nEnd\nSelected\nReturn\n2 km\nMISSION RECORD\n01   Petrel\nIncomplete\n02   East exit\nUnavailable\nRepair kits left\n1\nWATCH LOG\n00:00   Under way\n02:20   Bergen reports engine trouble.\n05:38   Bergen reports engine trouble cleared.\n07:03   Lost\nSelected · 07:03\n0 m\nWater 0%\nLost\nEast exit · Objective incomplete\n‹ Previous event\nNext event ›\n\nNew battle keeps your original exit, helm and crew settings.\n\nRestart from 00:00\nRetry from log\nNew long patrol\nBroken convoy\nSealed watch\nTitle screen"
+    }
+  ]
+}

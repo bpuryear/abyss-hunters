@@ -22,3 +22,7 @@ test('other live damage takes precedence over the next predicted event',()=>{
   assert.equal(depthNotice({damage:s.damage},forecast,clock),'')
   assert.equal(depthNotice({}, {...forecast,name:'Ridge'},clock),'Ridge in 01:13 · Rise to 110 m or shallower')
 })
+test('storm warning gives the minimum depth instead of the hull limit',()=>{
+  assert.equal(depthNotice(boat(),{name:'Storm damage',limit:15,t:24},clock),
+    'Storm damage in 00:24 · Minimum depth 15 m')
+})
