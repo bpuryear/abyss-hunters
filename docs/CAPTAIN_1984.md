@@ -861,3 +861,17 @@ Rebuild with `npm run build && npm run offline`. Run `node tools/free-mail.mjs` 
 For the [at-sea endings](evidence/optional-history/news.json), run `node tools/captain-headlines.mjs --optional`. Simulate from the two Reid port saves, stop at 512 seconds and let the accord arrive without collecting cargo. Restore each ending in Chromium and open all four headlines, then reload and check the earlier port save. See the [service record](evidence/optional-history/1440-mail-review.jpg), [headlines](evidence/optional-history/1920-pier-headlines.jpg) and [dated event](evidence/optional-history/1920-pier-outcome.jpg).
 
 A blind Astra reader interpreted the first pier draft correctly but flagged “left the supplies” as a possible delivery. Both accounts now say “did not collect”. A different reader identified the first patrol assist and zero failed assignments in the revised mail ending. These readings do not establish human comprehension or whether another vessel later delivered the mail.
+
+### Predicting optional pickup range
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) and [#5](https://github.com/bpuryear/abyss-hunters/issues/5#issuecomment-7787666480) · On the second free patrol, changing the area previews the first interval within 400 m on the opening heading at 9 kn. The forecast follows Lark’s movement and Sable’s initial turn. A course can miss completely while the offer remains open. Changing orders at sea changes the encounter. Use the live range in Orders.
+
+| Offer | Opening course | Predicted and observed UTC | Other area | Deadline |
+|---|---|---|---|---|
+| Lark · seed 7 | Linden Roads | 06:07:27–06:10:08 | West Sound misses | 06:15 |
+| Lark · seed 10 | Linden Roads | 06:07:32–06:10:08 | West Sound misses | 06:15 |
+| West Pier · seed 7 | West Sound | 06:07:50–06:10:05 | Linden Roads misses | 06:20 |
+
+Run `node --test captain-approach.test.js`. Each pair starts from a simulated first return. Compare every eligible second through the cutoff. For the seed 7 browser checks run `npm run build && npm run offline`, then `node tools/free-mail.mjs` and `node tools/free-pier.mjs`. [Mail](evidence/pickup-approach/mail.json) and [pier](evidence/pickup-approach/pier.json) compare both areas, save preservation, collection and passing at 1440×900/120% and 1920×1080/100%.
+
+One blind Astra reader distinguished the [West Sound miss](evidence/pickup-approach/west.jpg) from the [Linden Roads opportunity](evidence/pickup-approach/linden.jpg) and planned to act at the start of the window. The first draft left the delivery port unclear. The final wording names Faslane. This was a still reading. Human discovery at 32× remains open.

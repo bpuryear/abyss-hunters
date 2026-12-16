@@ -3,7 +3,7 @@ import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {careerTask,statementNotice} from './captain-watch.js'
-import {startCareerPatrol,approachCourses} from './captain-patrol.js'
+import {startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
 
 const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',recovery:'Recorder recovery',survey:'Weather survey'})[c.mission]??'Free patrol'
 const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
@@ -20,7 +20,7 @@ export function prepareDeparture(c,approach=false){
   const inputs=[[0,'ocean207-2',0,'manual']]
   const free=mission==='free'||mission==='explore'
   if(free||approach){
-    state.targetHeading=free?(atLinden(c)?22:338):approachCourses[mission].heading
+    state.targetHeading=free?freeHeading(atLinden(c)):approachCourses[mission].heading
     inputs.push([0,'heading',state.targetHeading])
   }
   return {state,inputs}

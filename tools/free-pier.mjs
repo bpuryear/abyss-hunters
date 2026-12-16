@@ -15,9 +15,9 @@ assert.equal(first.seed,7)
 assert.equal(serviceLedger(first).assisted,0)
 assert.equal(first.portReport.responder,'Lark')
 await mkdir(out,{recursive:true})
-const url='http://localhost/play'
+const baseline=process.argv.includes('--baseline'),url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
+const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
 let browser
 
 async function play(width,height,scale,route){
@@ -105,6 +105,15 @@ async function play(width,height,scale,route){
       assert.equal(await p.innerText('#returnEstimate thead .chosenExit'),area==='West'?'West exit':'East exit')
       assert.equal(await slot(),port)
       await shot(area==='West'?'board':'linden')
+      const context=run[area+'Context']=await p.innerText('#patrolContext')
+      assert.match(context,/400 m/)
+      assert.match(context,/06:20 UTC/)
+      if(!baseline){
+        assert.ok(context.includes('Deliver to Faslane for one assist.'),context)
+        assert.ok(context.includes(area==='West'
+          ?'At 9 kn · In range 06:07:50–06:10:05 UTC'
+          :'At 9 kn · This course misses West Pier'),context)
+      }
       assert.ok(await p.evaluate(()=>['#returnEstimate','#sailPatrol','#patrolContext'].every(selector=>{
         const el=document.querySelector(selector),r=el.getBoundingClientRect()
         return el.scrollWidth<=el.clientWidth+1&&[r.top+2,r.bottom-2].every(y=>el.contains(document.elementFromPoint(r.x+r.width/2,y)))
