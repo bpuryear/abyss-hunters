@@ -1,0 +1,267 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "df9b884f57e790d0772d195486c98d0114d6df6361e0fdf556404fab6f0043b7",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "states": {
+        "open": {
+          "focus": "logClock",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "heading": "REPORTS\nNEWEST FIRST · PATROL AND CONTACTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "oldest": {
+          "focus": "Review 00:12 Visual · Skeld reported",
+          "time": 12,
+          "height": 224,
+          "scroll": 134,
+          "heading": "REPORTS\nNEWEST FIRST · PATROL AND CONTACTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        }
+      },
+      "tabs": 11
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "states": {
+        "open": {
+          "focus": "logClock",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "heading": "REPORTS\nNEWEST FIRST · PATROL AND CONTACTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "oldest": {
+          "focus": "Review 00:12 Visual · Skeld reported",
+          "time": 12,
+          "height": 350,
+          "scroll": 0,
+          "heading": "REPORTS\nNEWEST FIRST · PATROL AND CONTACTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        }
+      },
+      "tabs": 11
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

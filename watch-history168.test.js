@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {watchEntries} from './watch-history.js'
+import {watchEntries,reportFilter} from './watch-history.js'
 
 test('Regional watch log shows awarded reports and only elapsed expirations',()=>{
   const state={log:['Crew ready','Started'],logTimes:[20,0],battle:{reports166:[
@@ -33,4 +33,12 @@ test('Older journals keep original log and timestamp arrays',()=>{
   const {lines,times}=watchEntries(state,0)
   assert.equal(lines,state.log)
   assert.equal(times,state.logTimes)
+})
+
+test('Watch search combines public report words and timestamps in any order',()=>{
+  const entries=['00:36 Tern inbound · West exit.','00:36 Petrel · Damaged.','00:12 Visual · Petrel reported']
+  assert.deepEqual(entries.filter(reportFilter(' 00:36 ')),entries.slice(0,2))
+  assert.deepEqual(entries.filter(reportFilter('pETrel  visual 00:12')),entries.slice(2))
+  assert.deepEqual(entries.filter(reportFilter('  ')),entries)
+  assert.deepEqual(entries.filter(reportFilter('.*')),[])
 })

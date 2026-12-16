@@ -78,6 +78,17 @@ try{
     await read('tern',36,tern)
     await petrel.press('Space')
     await read('petrel',36,petrel)
+    if(!baseline){
+      const search=p.locator('#reportSearch')
+      await search.fill('00:36')
+      assert.equal(await p.locator('#allLog [data-time]:visible').count(),2)
+      assert.match(await p.innerText('#watchHistory h3'),heading)
+      await search.fill('Tern 00:36')
+      assert.equal(await p.locator('#allLog [data-time]:visible').count(),1)
+      assert.equal(await p.innerText('#reportCount'),'')
+      await search.press('Enter')
+      assert.ok(await tern.evaluate(row=>row===document.activeElement))
+    }
     await p.getByRole('button',{name:'Latest',exact:true}).press('Enter')
     await read('latest',67)
     await p.reload()

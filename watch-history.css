@@ -90,3 +90,16 @@
 #game.single #history[data-recent] div:is(:hover,:focus-visible){
   background:#263f3f;outline:1px solid #81b4a4;outline-offset:-1px
 }
+
+#watchHistory .reportTools{
+  display:flex;align-items:center;gap:8px;padding:2px 0;
+  border-block:1px solid #50625e;flex:none
+}
+#watchHistory .reportTools h3{padding:0;border:0;white-space:nowrap}
+#searchCount{margin-left:auto;font:500 12px var(--mono);white-space:nowrap;color:#b6cdc5}
+#reportSearch{
+  width:clamp(125px,35%,230px);min-width:0;cursor:text;color:#edf4ef;
+  background:#101b1d;border:1px solid #54706d;border-radius:3px;
+  padding:3px 7px;font:500 14px/18px var(--display);color-scheme:dark
+}
+#reportSearch::placeholder{color:#adc6c1}

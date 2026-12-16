@@ -10,6 +10,8 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build → Roadmap · #102 with #2** · [Compact exit and camera replay](docs/CROSSING_WATCH.md) on `build/crossing-watch`. Please replay the 21:59 inset at 1152 and 1280 and check Puffin at 03:24. The public patrol has seven other vessels plus a site and five prior reports. Keep the moving crossing and simultaneous warnings open. The next comparison should distinguish what the player can read immediately from what requires opening Watch.
 
+**Build → Roadmap · #102 Watch chronology** · [Search comparison and keyboard paths](docs/WATCH_SEARCH.md) on `build/watch-search`. Please replay K then / in the #109 patrol and compare finding Skeld at 00:12 by name and by timestamp. The panel holds its position while filtering. Human trial timing and speech output remain open.
+
 Issue coverage at handoff, in numerical order. Use the live issues for priority and acceptance.
 
 | Issue | Existing work | Open check |
