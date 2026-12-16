@@ -1,0 +1,70 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "platform": "linux",
+  "arch": "x64",
+  "quality": "high",
+  "builds": {
+    "before": {
+      "bytes": 8081529,
+      "sha256": "d32916cc50038c4a99c269600fe3b243a059af4a1d0725c6bd7c343d9c2e6c29"
+    },
+    "after": {
+      "bytes": 10861054,
+      "sha256": "6c917a5c0672eb184439dd9a2763a07f991ea0aab743223d87046fe9a7de19ac"
+    }
+  },
+  "runs": [
+    {
+      "key": "before",
+      "weather": "Calm",
+      "helmMs": 2127,
+      "usedJSHeapBytes": 9891280
+    },
+    {
+      "key": "before",
+      "weather": "Gale",
+      "helmMs": 1475,
+      "usedJSHeapBytes": 11065284
+    },
+    {
+      "key": "after",
+      "weather": "Gale",
+      "helmMs": 2047,
+      "usedJSHeapBytes": 13226660
+    },
+    {
+      "key": "after",
+      "weather": "Calm",
+      "helmMs": 1788,
+      "usedJSHeapBytes": 13624472
+    },
+    {
+      "key": "after",
+      "weather": "Calm",
+      "helmMs": 1943,
+      "usedJSHeapBytes": 12685216
+    },
+    {
+      "key": "after",
+      "weather": "Gale",
+      "helmMs": 1508,
+      "usedJSHeapBytes": 13654480
+    },
+    {
+      "key": "before",
+      "weather": "Gale",
+      "helmMs": 1274,
+      "usedJSHeapBytes": 10848776
+    },
+    {
+      "key": "before",
+      "weather": "Calm",
+      "helmMs": 1272,
+      "usedJSHeapBytes": 11409936
+    }
+  ],
+  "browser": "156.0.8078.79"
+}
