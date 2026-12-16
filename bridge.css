@@ -15,8 +15,8 @@
     box-shadow:none;background:none;border:0;padding:0;gap:4px;pointer-events:none;
   }
   & #top :is(button,#clock){pointer-events:auto;font-size:13px}
-  & #top :is(.nameplate,.rates,#weather), & #top .stations button:not([data-act=chart],[data-act=brief],[data-act=pinCamera]){display:none}
-  & #top [data-act=pinCamera][aria-pressed=true]{color:#ffe6ad;border-color:#bc9858;background:#342c21}
+  & #top :is(.nameplate,.rates,#weather), & #top .stations button:not([data-act=chart],[data-act=brief],[data-act=pinCamera],[data-act=holdView]){display:none}
+  & #top :is([data-act=pinCamera],[data-act=holdView])[aria-pressed=true]{color:#ffe6ad;border-color:#bc9858;background:#342c21}
   & #top .timer{margin-left:auto}
   & #top .timer [data-act=rate]{display:block;min-width:42px}
   & #top button,& #viewTools button,& #watchLine button,& #stage #battle button{
@@ -63,6 +63,10 @@
 #viewRibbon b::before{
   content:"VIEW";position:absolute;right:calc(50% + 25px);
   color:#d4eef9;font:600 11px/16px var(--display);letter-spacing:.08em;
+}
+
+#game:has([data-act=holdView][aria-pressed=true]) #viewRibbon b::before{
+  content:"HELD";color:#ffcb78
 }
 
 /* Keep the chart, helm and camera stationary while comparing depth orders. */

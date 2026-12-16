@@ -955,6 +955,14 @@ $('moreDetails').onclick=()=>{
 $('seaTab').onclick=()=>{conditions=true;refresh()}
 $('ordersTab').onclick=()=>{conditions=false;refresh()}
 $('bridgeDamage').onclick=()=>act('damage').click()
+function holdView(on){
+  const button=act('holdView')
+  if((button.getAttribute('aria-pressed')==='true')===on)return
+  render.holdView(on)
+  button.setAttribute('aria-pressed',String(on))
+  button.textContent=on?'Release view':'Hold view'
+  button.title=on?'Turn with Sable again (Shift+G)':'Follow Sable without turning the view. Drag to change direction (Shift+G)'
+}
 function bridgeLayout(){
   const game=$('game')
   const available=external&&s.single&&s.battle?.reports166&&bridgeSize.matches&&
@@ -969,7 +977,11 @@ function bridgeLayout(){
   $('bridgeTabs').hidden=!available
   const pin=active&&!shot&&!inWake()
   act('pinCamera').hidden=!pin
-  if(!pin)render?.releasePin()
+  act('holdView').hidden=!pin
+  if(!pin){
+    holdView(false)
+    render?.releasePin()
+  }
   $('moreDetails').textContent=active?'Full HUD':'Corner HUD'
   $('moreDetails').setAttribute('aria-expanded',String(!active))
   $('conditions').hidden=!active||!conditions
@@ -1641,6 +1653,7 @@ function campaign(){
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
+  if(on)holdView(false)
   if(on&&shot)render.adoptMotion()
   if(!on&&station&&director)shot=null
   if(keep)manualCamera()
@@ -1836,7 +1849,7 @@ ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera switches the exterior view and slows time to 1×. Turn it off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. In the corner HUD, Hold view (Shift+G) follows Sable without rotating through a turn. Drag to change the held direction. Fix camera (G) stays in one place. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -2218,7 +2231,11 @@ const actions={
   },
   incidentReport:()=>inspectGroup(incidentMember()),
   inspectConvoy:()=>observeMember(incidentMember()),
+  holdView:()=>{
+    if(!act('holdView').hidden)holdView(act('holdView').getAttribute('aria-pressed')!=='true')
+  },
   pinCamera:()=>{
+    holdView(false)
     if(!act('pinCamera').hidden)render.togglePin()
   },
   lockFrame:()=>{
@@ -2821,9 +2838,11 @@ document.onkeydown=e=>{
     else actions.pair()
     return
   }
+  if(e.shiftKey&&e.code==='KeyG'&&act('holdView').hidden)return
   if(e.code==='KeyG'&&!act('pinCamera').hidden){
     e.preventDefault()
-    if(!e.repeat)actions.pinCamera()
+    if(e.shiftKey)actions.holdView()
+    else actions.pinCamera()
     return
   }
   if((external&&formation&&(e.code==='KeyL'||e.code==='KeyG'))||(e.code==='KeyG'&&canFixShip())){

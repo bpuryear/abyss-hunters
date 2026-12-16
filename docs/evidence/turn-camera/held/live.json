@@ -1,0 +1,440 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "sha": "b2a1e511006c0669bc05867775151ade5ebcf020a91dbd69f97545a151bcb966",
+  "errors": [],
+  "shots": [
+    {
+      "name": "initial",
+      "time": 0,
+      "paused": true,
+      "view": 274,
+      "heading": 36,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "name": "mid",
+      "time": 7,
+      "paused": false,
+      "view": 274,
+      "heading": 44.30000000000007,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "name": "end",
+      "time": 22,
+      "paused": true,
+      "view": 274,
+      "heading": 66.42500000000041,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "name": "released",
+      "time": 22,
+      "paused": true,
+      "view": 274,
+      "heading": 66.42500000000041,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "false"
+    },
+    {
+      "name": "pinned",
+      "time": 36,
+      "paused": true,
+      "view": 274,
+      "heading": 87.07500000000073,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "false"
+    },
+    {
+      "name": "rejoined",
+      "time": 36,
+      "paused": true,
+      "view": 274,
+      "heading": 87.07500000000073,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "name": "back",
+      "time": 36,
+      "paused": true,
+      "view": 274,
+      "heading": 87.07500000000073,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "false"
+    }
+  ],
+  "samples": [
+    {
+      "time": 0,
+      "paused": true,
+      "view": 274,
+      "heading": 36,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 0,
+      "paused": false,
+      "view": 274,
+      "heading": 36,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 1,
+      "paused": false,
+      "view": 274,
+      "heading": 36.39999999999998,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 2,
+      "paused": false,
+      "view": 274,
+      "heading": 37.19999999999999,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 3,
+      "paused": false,
+      "view": 274,
+      "heading": 38.39999999999998,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 4,
+      "paused": false,
+      "view": 274,
+      "heading": 39.875,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 5,
+      "paused": false,
+      "view": 274,
+      "heading": 41.35000000000002,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 6,
+      "paused": false,
+      "view": 274,
+      "heading": 42.825000000000045,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 7,
+      "paused": false,
+      "view": 274,
+      "heading": 44.30000000000007,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 8,
+      "paused": false,
+      "view": 274,
+      "heading": 45.77500000000009,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 9,
+      "paused": false,
+      "view": 274,
+      "heading": 47.250000000000114,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 10,
+      "paused": false,
+      "view": 274,
+      "heading": 48.725000000000136,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 11,
+      "paused": false,
+      "view": 274,
+      "heading": 50.20000000000016,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 12,
+      "paused": false,
+      "view": 274,
+      "heading": 51.67500000000018,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 13,
+      "paused": false,
+      "view": 274,
+      "heading": 53.150000000000205,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 14,
+      "paused": false,
+      "view": 274,
+      "heading": 54.62500000000023,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 15,
+      "paused": false,
+      "view": 274,
+      "heading": 56.10000000000025,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 16,
+      "paused": false,
+      "view": 274,
+      "heading": 57.57500000000027,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 17,
+      "paused": false,
+      "view": 274,
+      "heading": 59.050000000000296,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 18,
+      "paused": false,
+      "view": 274,
+      "heading": 60.52500000000032,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 19,
+      "paused": false,
+      "view": 274,
+      "heading": 62.00000000000034,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 20,
+      "paused": false,
+      "view": 274,
+      "heading": 63.475000000000364,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 21,
+      "paused": false,
+      "view": 274,
+      "heading": 64.95000000000039,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 22,
+      "paused": false,
+      "view": 274,
+      "heading": 66.42500000000041,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    },
+    {
+      "time": 22,
+      "paused": true,
+      "view": 274,
+      "heading": 66.42500000000041,
+      "orders": [
+        "108",
+        "9",
+        "38"
+      ],
+      "rate": "1×",
+      "hold": "true"
+    }
+  ],
+  "turn": 30.42500000000041,
+  "range": 0,
+  "passed": true
+}
