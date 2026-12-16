@@ -45,7 +45,13 @@
   }
   & #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){display:none}
   & #stage #watch{top:96px;left:16px}
-  &.exterior #stage #map{left:16px;bottom:170px}
+  & #stage #watch[data-mode=own]>:not(#lookDirection){display:none}
+  &.exterior #stage #watch[data-mode=own]:not([hidden]):has(#lookDirection:not(:empty)):is(.orbiting,[data-camera]){
+    display:block;background:var(--hud);border:0;text-shadow:none;
+    & #lookDirection{margin:0;padding:0;border:0;font:600 1rem/1.2 var(--display)}
+    &[data-camera]::after{content:attr(data-camera);margin-left:.6rem;color:var(--mint);font:600 .875rem var(--display)}
+  }
+  &.exterior #stage #map{left:16px;bottom:204px;max-height:calc(100% - 364px)}
   & #watchLine:has(#crewCall:not([hidden])){
     position:absolute;top:106px;right:16px;z-index:3;width:350px;
     grid-template-columns:1fr;grid-template-rows:auto;padding:0

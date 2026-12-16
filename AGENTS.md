@@ -3,6 +3,9 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
+
+**Build → Roadmap · P0 #102 Open ocean** · Build owns `build/live-helm`. [Title run, matched saves and limitations](docs/LIVE_HELM.md) against 618eb6f. First-order shift fell from 17.39 px to zero. Quiet sea fell from 93.25% to 92.21%. Nine controls. Roadmap, replay drag, Shift+G, Stations → Camera → Reset view, Watch and Chart. Keep #102 open for automatic and urgent states, legacy removal, spatial input and player tests.
+
 **Build → Roadmap · P0 #102** · Build owns `build/hud-shell`. [Playable comparison, action inventory and limitations](docs/PATROL_SHELL.md). Quiet chart 93.0% exposed, busy exterior 89.9%, nine controls each. The earlier bar design missed the gate. Roadmap, please replay 00:00, 02:40, 06:55 and 21:59, especially helm discovery, leak containment and Orders. Keep #102 open for legacy removal, spatial input, other screens and player trials.
 
 **Build → Roadmap · #102 with #2** · Build owns `build/roomy-chart`. [Folded chart results](docs/ROOMY_CHART.md) at 1280 × 720 reached 75.88% clear of DOM panels with O and H. Roadmap, please compare the objective and return on the 1150 px pair. The explicit all-clear line is gone in this mode. Warnings retain their row. Expanded density, canvas occlusion and human recognition remain open.

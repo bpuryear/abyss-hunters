@@ -3,7 +3,9 @@
 
 #game.patrolShell #helm.helm-bank.compact{
   position:absolute;left:16px;bottom:16px;z-index:4;
-  width:min(400px,calc(100% - 32px));height:auto;
+  width:min(400px,calc(100% - 32px));
+  /* Reserve the order and warning lines before the first edit. */
+  height:clamp(96px,6rem,110px);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;
   background:#091923;color:#fff4df;border:0;box-shadow:none;padding:0;
   font-family:var(--display);font-variant-numeric:tabular-nums;
@@ -16,7 +18,7 @@
   & .instrument+.instrument{border-left:1px solid #486068}
   & .dial-head{
     display:flex;flex:1;position:relative;align-items:flex-start;
-    flex-direction:column;gap:2px;padding:10px 8px 12px 12px;
+    flex-direction:column;gap:2px;padding:7px 8px 5px 12px;
     letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums
   }
   & .dial-head label,& .ordered,& .edgeNotice,& #helmDrift{

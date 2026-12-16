@@ -1,0 +1,450 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "results": [
+    {
+      "name": "quiet",
+      "view": "chart",
+      "clock": "00:00",
+      "counts": {
+        "top": 8,
+        "helm": 5
+      },
+      "total": 13,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Hunt",
+          "Petrel",
+          "Assignment",
+          "due",
+          "Stations",
+          "Exterior",
+          "Watch",
+          "[K]"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 13238,
+      "target": "map",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "map": 13238,
+        "patrolTaskNow": 59,
+        "DIV": 108,
+        "BUTTON": 811,
+        "STRONG": 57,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 38,
+        "stationsToggle": 55
+      }
+    },
+    {
+      "name": "quiet",
+      "view": "exterior",
+      "clock": "00:00",
+      "counts": {
+        "top": 8,
+        "helm": 5
+      },
+      "total": 13,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Hunt",
+          "Petrel",
+          "Assignment",
+          "due",
+          "Stations",
+          "Chart",
+          "Watch",
+          "[K]"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 13250,
+      "target": "sea",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "sea": 13250,
+        "patrolTaskNow": 59,
+        "DIV": 106,
+        "BUTTON": 801,
+        "STRONG": 57,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 38,
+        "stationsToggle": 55
+      }
+    },
+    {
+      "name": "regional",
+      "view": "chart",
+      "clock": "02:40",
+      "counts": {
+        "top": 11,
+        "helm": 5
+      },
+      "total": 16,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Hunt",
+          "Petrel",
+          "Patrol",
+          "ends",
+          "Stations",
+          "Exterior",
+          "Watch",
+          "[K]",
+          "Report",
+          "in",
+          "s"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 13182,
+      "target": "map",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "map": 13182,
+        "patrolTaskNow": 51,
+        "DIV": 105,
+        "BUTTON": 811,
+        "STRONG": 45,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 30,
+        "nextChange": 87,
+        "stationsToggle": 55
+      }
+    },
+    {
+      "name": "regional",
+      "view": "exterior",
+      "clock": "02:40",
+      "counts": {
+        "top": 11,
+        "helm": 5
+      },
+      "total": 16,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Hunt",
+          "Petrel",
+          "Patrol",
+          "ends",
+          "Stations",
+          "Chart",
+          "Watch",
+          "[K]",
+          "Report",
+          "in",
+          "s"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 13194,
+      "target": "sea",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "sea": 13194,
+        "patrolTaskNow": 51,
+        "DIV": 103,
+        "BUTTON": 801,
+        "STRONG": 45,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 30,
+        "nextChange": 87,
+        "stationsToggle": 55
+      }
+    },
+    {
+      "name": "busy",
+      "view": "chart",
+      "clock": "06:55",
+      "counts": {
+        "top": 14,
+        "stage": 6,
+        "helm": 7
+      },
+      "total": 27,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Hunt",
+          "Petrel",
+          "Patrol",
+          "ends",
+          "East",
+          "booked",
+          "s",
+          "Stations",
+          "Exterior",
+          "Watch",
+          "[K]",
+          "Report",
+          "in",
+          "s"
+        ],
+        "stage": [
+          "Leak",
+          "contained",
+          "Drive",
+          "limited",
+          "Repair",
+          "s"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "kn",
+          "Order",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 12885,
+      "target": "map",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "map": 12885,
+        "patrolTaskNow": 83,
+        "DIV": 100,
+        "BUTTON": 796,
+        "STRONG": 93,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 62,
+        "nextChange": 87,
+        "hint": 95,
+        "hintText": 120,
+        "stationsToggle": 45
+      }
+    },
+    {
+      "name": "busy",
+      "view": "exterior",
+      "clock": "06:55",
+      "counts": {
+        "top": 14,
+        "stage": 6,
+        "helm": 7
+      },
+      "total": 27,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Hunt",
+          "Petrel",
+          "Patrol",
+          "ends",
+          "East",
+          "booked",
+          "s",
+          "Stations",
+          "Chart",
+          "Watch",
+          "[K]",
+          "Report",
+          "in",
+          "s"
+        ],
+        "stage": [
+          "Leak",
+          "contained",
+          "Drive",
+          "limited",
+          "Repair",
+          "s"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "kn",
+          "Order",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 12897,
+      "target": "sea",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "sea": 12897,
+        "patrolTaskNow": 83,
+        "DIV": 99,
+        "BUTTON": 785,
+        "STRONG": 93,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 62,
+        "nextChange": 87,
+        "hint": 95,
+        "hintText": 120,
+        "stationsToggle": 45
+      }
+    },
+    {
+      "name": "expired",
+      "view": "chart",
+      "clock": "22:03",
+      "counts": {
+        "top": 10,
+        "stage": 4,
+        "helm": 7
+      },
+      "total": 21,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Free",
+          "patrol",
+          "Optional",
+          "return",
+          "East",
+          "exit",
+          "Stations",
+          "Exterior",
+          "Watch",
+          "[K]"
+        ],
+        "stage": [
+          "Assignment",
+          "expired",
+          "Patrol",
+          "continues"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "Drift",
+          "kn",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 13035,
+      "target": "map",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "map": 13035,
+        "patrolTaskNow": 63,
+        "DIV": 102,
+        "BUTTON": 811,
+        "STRONG": 63,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 42,
+        "hint": 87,
+        "hintText": 108,
+        "stationsToggle": 55
+      }
+    },
+    {
+      "name": "expired",
+      "view": "exterior",
+      "clock": "22:03",
+      "counts": {
+        "top": 10,
+        "stage": 4,
+        "helm": 7
+      },
+      "total": 21,
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "top": [
+          "Free",
+          "patrol",
+          "Optional",
+          "return",
+          "East",
+          "exit",
+          "Stations",
+          "Chart",
+          "Watch",
+          "[K]"
+        ],
+        "stage": [
+          "Assignment",
+          "expired",
+          "Patrol",
+          "continues"
+        ],
+        "helm": [
+          "Heading",
+          "Speed",
+          "Drift",
+          "kn",
+          "kn",
+          "Depth",
+          "m"
+        ]
+      },
+      "canvas": 13047,
+      "target": "sea",
+      "count": 14400,
+      "buttons": 9,
+      "hits": {
+        "sea": 13047,
+        "patrolTaskNow": 63,
+        "DIV": 100,
+        "BUTTON": 801,
+        "STRONG": 63,
+        "clock": 30,
+        "svg": 4,
+        "SPAN": 42,
+        "hint": 87,
+        "hintText": 108,
+        "stationsToggle": 55
+      }
+    }
+  ]
+}
