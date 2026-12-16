@@ -79,7 +79,7 @@ import {regionalDeparture,regionBrief} from './weather-board.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
-import {newTheatre,validFleet,nextDay,roster} from './breakwater.js'
+import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
 import {openingOrders,renderUnits,theatreSheet,operationBrief,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
@@ -1741,7 +1741,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.survey164?regionalMode(s.battle):s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.c.transit??(s.battle.survey164?regionalMode(s.battle):s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore),planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -2516,7 +2516,7 @@ const actions={
   },
   nextWatch:()=>newDeparture(true),
   newKelda:()=>newDeparture(false,'kelda155'),
-  shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
+  shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':s.battle.c.transit||true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     if(/^ocean(?:166|172|197|199|204|207)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
@@ -2524,7 +2524,8 @@ const actions={
     if(state.battle.wake)state.battle.wake.automatic=true
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.survey164?regionalMode(state.battle):state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(state.battle.c.transit)inputs.push([0,state.battle.c.transit,watch*2+Number(outer)])
+    else if(offshore)inputs.push([0,state.battle.survey164?regionalMode(state.battle):state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){

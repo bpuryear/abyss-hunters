@@ -1,0 +1,3 @@
+models/
+scene/*.blend*
+scene/verification.json

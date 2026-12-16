@@ -1,3 +1,4 @@
+import {crossingHull} from './naval-register.js'
 import {bookingDue} from './permit104.js'
 // Single battle uses a bounded, deterministic clock. Store player inputs only.
 // Reconstruct through the simulation so saved strings never become UI markup.
@@ -117,7 +118,7 @@ export function decodeBattle(raw){
     if(version<6&&departureVersion.has(key))return null
     if((version>=3&&version<=5)!==(key==='crossing'))return null
     if(version===2&&key!=='ocean')return null
-    const offshore=brief??(key==='ocean'?(version===1?'ocean41':'ocean'):key==='offshore')
+    const offshore=brief??(version===1&&crossingHull(key)?key:key==='ocean'?(version===1?'ocean41':'ocean'):key==='offshore')
     const planned=offshore||first?.[1]==='plan'
     const code=planned?first[2]:0
     // Only the opening row can include the planner's explicit helm mode.
@@ -186,7 +187,7 @@ function packetFor(s,time,inputs){
 export function retryAt(s,inputs,frame){
   if(!s.single||!s.result||!frame||frame.time>=s.time)return null
   const prior=inputs.filter(([time,key],i)=>time<frame.time||
-    (i===0&&time===0&&(departureVersion.has(key)||['plan','offshore','ocean','crossing'].includes(key))))
+    (i===0&&time===0&&(departureVersion.has(key)||crossingHull(key)||['plan','offshore','ocean','crossing'].includes(key))))
   const restored=decodeBattle(packetFor(s,frame.time,prior))
   if(!restored||JSON.stringify(restored.review.at(-1))!==JSON.stringify(frame))return null
   return restored

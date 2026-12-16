@@ -1,3 +1,4 @@
+import {navalRegister} from './naval-register.js'
 import {regions} from './regions.js'
 import {depthPractice} from './shelf-ui.js'
 import {regionalChart} from './regional-chart.js'
@@ -40,6 +41,7 @@ export function chooseEncounter(show,launch){
     ?{slot:true,outer:false,helm:'auto'}
     :{slot:false,outer:chosenOuter,helm:manualOnly()?'manual':chosenHelm}
   function mode(){
+    if(mission==='drill'&&transit.value)return transit.value
     if(regional())return (mission==='long'?'ocean207-':'ocean199-')+region
     if(mission==='watch')return 'ocean112'
     if(mission==='kelda')return 'kelda155'
@@ -65,6 +67,13 @@ export function chooseEncounter(show,launch){
           <div id="planFacts">Sable · 1987</div>
           <h4 id="missionName"></h4>
           <p id="missionOrder"></p>
+          <label id="crossingChoice" hidden>Transit vessel
+            <select id="transitHull">
+              <option value="">Scheduled traffic</option>
+              ${['sub','ship'].map(kind=>'<optgroup label="'+(kind==='sub'?'Surfaced submarines':'Escorts')+'">'+
+                navalRegister.filter(v=>v.kind===kind).map(v=>'<option value="transit-'+v.model+'">'+v.name+' · '+v.nation+'</option>').join('')+'</optgroup>').join('')}
+            </select>
+          </label>
           <dl>
             <dt>Difficulty</dt><dd id="planDifficulty"></dd>
             <dt>Duration</dt><dd id="planDuration"></dd>
@@ -113,6 +122,8 @@ export function chooseEncounter(show,launch){
   </div>`,'',true)
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)
+  const transit=get('#transitHull')
+  transit.onchange=()=>update()
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   const map=get('#areaMap'),sheet=get('#areaSheet')
   const practice=get('#practiceDepth')
@@ -221,6 +232,7 @@ export function chooseEncounter(show,launch){
     if(!advanced.hidden)title.textContent='Advanced · '+name
     get('#missionName').textContent=name
     get('#missionOrder').textContent=order
+    get('#crossingChoice').hidden=mission!=='drill'
     get('#planDifficulty').textContent=difficulty
     get('#planStart').textContent=paused?'Paused chart':'Live exterior'
     if(sheet.hidden)map.textContent=location()
@@ -325,7 +337,7 @@ export function chooseEncounter(show,launch){
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
     // The original coastal journal uses the boolean offshore flag.
-    if(seed!==null)launch(seed,outer,watch,true,mission==='drill'?true:mode(),helm)
+    if(seed!==null)launch(seed,outer,watch,true,mission==='drill'&&!transit.value?true:mode(),helm)
   }
   update()
   selected().focus()
