@@ -2,6 +2,8 @@
 
 A shallow patrol had few near-field references for camera motion. Compare the bare shelf with two revisions of the same sugar kelp model from the [art studio](https://github.com/bpuryear/abyss-hunters/pull/44). The chart supplies the depth. Vegetation distribution is fictional and has no effect on clearance, navigation or collision.
 
+See the [three growth forms](KELP_FORMS.md) for the subsequent Blender models and matched patrol comparisons.
+
 ## What changed
 
 The original Blender source produced a 1.26 m tall stand with nine blades and a mooring stone. We sampled its ribbon grids for two sets of indices sharing the same vertex attributes. Through 25 m each stand uses 2,082 triangles. Beyond that it uses 210. The canopy sinks into the sediment between 54 and 84 m. Economy and the lowest adaptive motion resolution omit the stand.
