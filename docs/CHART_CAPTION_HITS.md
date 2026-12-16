@@ -177,3 +177,30 @@ OUT=/tmp/resize-normal node tools/chart-groups.mjs
 OUT=/tmp/resize-expiry node tools/roster-focus.mjs --group
 OUT=/tmp/resize-status node tools/chart-groups.mjs --status
 ```
+
+## Crossings between visible lines
+
+At frame 57, follow Grey Tern from the lower left marker. In [1deaf46](evidence/leader-pairs/before.png) its line crosses the one from Marsh Light. In the [new frame](evidence/leader-pairs/after.png) Marsh Light moves slightly down and right. The two strokes still come very close. Placement now checks the same trimmed segments the chart draws. A fresh caption can take the other side. A moving caption gets a smaller penalty to avoid switching sides repeatedly.
+
+[Chromium measurements](evidence/leader-pairs/comparison.json) count each intersecting pair once per frame, including endpoint contact. Each row covers six synthetic runs of 61 frames at 100%, 125% and 150% canvas text with and without five accumulating messages.
+
+| West Star | Pairs before → after | Frames affected | Moves | Travel in px | Jumps ≥20 px |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 161 → 157 | 126 → 126 | 375 → 375 | 6058 → 6058 | 40 → 40 |
+| Drifting | 160 → 158 | 145 → 143 | 410 → 410 | 6634 → 6634 | 36 → 36 |
+
+Ten crossings involving West Star remain. No caption disappeared, overlapped another click target or moved a marker. The independent reviewer suggested reversing motion at the symbol gap and checking small repeated movements. The unit test uses that reversal. The replay now checks move count and total travel. A stronger penalty added three large jumps in each fixed control run and was discarded.
+
+In a separate paused game at 03:24, click a civilian, use V, K, select 00:12, Escape, V, follow the same name, then inspect with I and return with Home. [Before](evidence/leader-pairs/play-before.json) and [after](evidence/leader-pairs/play-after.json) at 1440×900 and 1280×720 preserved the clock, orders and save. [Keyboard replay](evidence/leader-pairs/keyboard.json) used Tab, Enter, ArrowDown, Enter and Escape at 1280×720 and 1152×720. These checks establish interaction continuity. They cannot establish recognition in motion or Mac frame time.
+
+```sh
+git show 1deaf46:chart-labels.js >/tmp/labels-before.js
+SOURCE=/tmp/labels-before.js OUT=results/previous node tools/crossing-labels.mjs --baseline
+SOURCE=/tmp/labels-before.js OUT=results/previous-drift node tools/crossing-labels.mjs --baseline --drift
+node tools/crossing-labels.mjs
+OUT=results/moving node tools/crossing-labels.mjs --drift
+npm run build && npm run offline
+node tools/crossing-watch.mjs
+node tools/chart-names.mjs
+npm test
+```

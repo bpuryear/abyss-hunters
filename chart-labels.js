@@ -14,6 +14,25 @@ function crosses(x,y,dx,dy,left,top,right,bottom){
   return lo<=hi
 }
 
+// Only score the visible stroke, excluding the gap at each endpoint.
+function leader({x,y,start=12},dx,dy){
+  const length=Math.hypot(dx,dy)
+  if(length<=start+5)return
+  const u=dx/length,v=dy/length
+  return {x:x+u*start,y:y+v*start,endX:x+dx-u*3,endY:y+dy-v*3,outlined:length-start-3>=20}
+}
+
+function straddles(a,b){
+  const dx=a.endX-a.x,dy=a.endY-a.y
+  return (dx*(b.y-a.y)-dy*(b.x-a.x))*(dx*(b.endY-a.y)-dy*(b.endX-a.x))<=0
+}
+
+function intersect(a,b){
+  return Math.max(a.x,a.endX)>=Math.min(b.x,b.endX)&&Math.max(b.x,b.endX)>=Math.min(a.x,a.endX)&&
+    Math.max(a.y,a.endY)>=Math.min(b.y,b.endY)&&Math.max(b.y,b.endY)>=Math.min(a.y,a.endY)&&
+    straddles(a,b)&&straddles(b,a)
+}
+
 // Work entirely in CSS pixels. Each chart frame starts with symbols and
 // furniture reserved, then allocates captions in priority order.
 export function placeLabels(items,blocks,w,h){
@@ -42,11 +61,15 @@ export function placeLabels(items,blocks,w,h){
       }
       const endX=Math.max(left,Math.min(right,x)),endY=Math.max(top,Math.min(bottom,y))
       const dx=endX-x,dy=endY-y
+      const line=leader(item,dx,dy)
       // Protect both directions, including an earlier line behind this new text.
       // A blocked slot must lose its reuse bonus, but keep it as a last resort.
       for(const b of placements){
         if(crosses(x,y,dx,dy,b.left-2,b.top-3,b.right+2,b.bottom+3)||
            crosses(b.item.x,b.item.y,b.endX-b.item.x,b.endY-b.item.y,left-2,top-3,right+2,bottom+3))cost+=2000
+        // A new name can switch sides. For a moving one prefer a small
+        // correction over losing its slot or paying the 16px side change.
+        if(line&&b.line&&intersect(line,b.line))cost+=item.slot?.dx==null?48:12
       }
       // Keep the lighter penalty for crossing a symbol.
       for(const b of blocks){
@@ -58,7 +81,7 @@ export function placeLabels(items,blocks,w,h){
       }
       if(cost>=score)return
       score=cost
-      best={item,left,right,top,bottom,cy,endX,endY}
+      best={item,line,left,right,top,bottom,cy,endX,endY}
     }
     if(item.slot?.dx!=null){
       const left=x+item.slot.dx,cy=y+item.slot.dy
@@ -149,16 +172,13 @@ export function paintLabels(c,items,blocks,w,h){
     if(item.count){item.width+=16;item.height+=12}
   }
   const placed=placeLabels(items,blocks,w,h)
-  for(const {item,endX,endY} of placed){
-    const {x,y,color,start=12}=item
-    const distance=Math.hypot(endX-x,endY-y)
-    if(distance<=start+5)continue
-    const dx=(endX-x)/distance,dy=(endY-y)/distance
-    const outlined=item.outlineLeader||distance-start-3>=20
+  for(const {item,line} of placed){
+    if(!line)continue
+    const {color}=item
+    const outlined=item.outlineLeader||line.outlined
     c.beginPath()
-    c.moveTo(x+dx*start,y+dy*start)
-    c.lineTo(endX-dx*3,endY-dy*3)
-    // Separate long runs from chart contours without outlining short ticks.
+    c.moveTo(line.x,line.y)
+    c.lineTo(line.endX,line.endY)
     if(outlined){
       c.lineWidth=3.5
       c.strokeStyle='#081619'
