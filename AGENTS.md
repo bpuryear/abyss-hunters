@@ -269,3 +269,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/mediterranean-1917` on #257. [Review Conte di Cavour, Courbet and Tegetthoff](docs/MEDITERRANEAN.md) in Coastal drill. Check the three silhouettes in motion, deck view, zoom and save restoration at common scale. Build retains schedule, campaign and controls.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #37. Art owns `art/deck-power` on #260. [At Dusk in the fleet viewer](docs/DECK_POWER.md) inspect Lamp and Mount at all three damage levels, scrub and reset. Verify the exterior fittings with the existing hull weathering input. Build retains ocean, simulation and save ownership.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/north-sea-113` on #261. [Review Fearless, Kortenaer, Tromp, Bremen and Suffren](docs/EUROPEAN_SHIPS.md) at equal scale, compare deck motion, run Coastal drill scenarios 4 and 5, zoom away and back, save and reload. Build retains scheduled traffic and the campaign.

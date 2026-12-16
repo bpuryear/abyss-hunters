@@ -24,7 +24,8 @@ const closeViews={
   tide:34,regent:33,hecla:19.5,
   amur:33,dubna:36,tarawa:27,iwojima:20,newport:24,
   narvik:16,nordkapp:20,whidbey:25,blackswan:14,bogue:23,u175:11,fletcher:16,enterprise:24,yamato:27,
-  cavour:18,courbet:16,tegetthoff:20
+  cavour:18,courbet:16,tegetthoff:20,
+  kortenaer:20,bremen:18,tromp:14.8,suffren:16,fearless:21
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275
@@ -46,13 +47,13 @@ export function navalModel(unit){
   const rig=asset.deck??refit[unit.model]
   const deck=workingDeck(rig)
   material.defines={...material.defines,ABYSS_GALLERY:1}
-  if(rig.parking){
+  if(rig.tracks.some(t=>t.radius)){
     // Bind directly to the animated chassis. Parked positions are exported
     // from the same stations that place the static Blender vehicles.
-    const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius)
+    const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius&&rig.tracks[i+1]?.radius)
       .map(bone=>bone.position)
     const height=vehicles[0].y
-    for(const [x,z] of rig.parking)vehicles.push(new T.Vector3(x,height,z))
+    for(const [x,z] of rig.parking??[])vehicles.push(new T.Vector3(x,height,z))
     material.defines.DECK_VEHICLES=vehicles.length
     material.userData.vehicles=vehicles
     material.userData.deckClose={value:true}
@@ -79,7 +80,7 @@ export function navalModel(unit){
     moving=near
     smoke?.detail(near)
     lamps?.detail(near)
-    if(rig.parking)material.userData.deckClose.value=near
+    if(material.userData.deckClose)material.userData.deckClose.value=near
     hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
     if(cloth)cloth.mesh.visible=near
     deck.mesh.visible=near||rig.distant>0

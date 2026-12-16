@@ -22,6 +22,19 @@ export async function packDeck(dir,id){
     assert.equal(tracks.filter(t=>t.radius).length,4)
     for(const t of tracks)assert.ok(t.slide&&t.axis[2]===-1&&(!t.radius||t.radius>0))
   }
+  // The renderer locates each moving contact shadow by track order.
+  // Reject a missing chassis, missing axle or drift between them at export.
+  for(let i=0;i<tracks.length;i++){
+    const body=tracks[i]
+    assert.equal(body.radius,undefined,id+' unpaired axle')
+    if(!tracks[i+1]?.radius)continue
+    assert.ok(body.slide&&body.axis[2]===-1,id+' vehicle translation')
+    for(const wheel of [tracks[i+1],tracks[i+2]]){
+      assert.ok(wheel?.radius>0&&wheel.slide&&wheel.axis[2]===-1,id+' missing axle')
+      for(const key of ['amplitude','period','delay'])assert.equal(wheel[key],body[key],id+' mismatched '+key)
+    }
+    i+=2
+  }
   const parts=tracks.map(t=>{
     const item=scene.getObjectByName(t.name)
     assert.ok(item?.isMesh&&item.userData.fitting===t.label,id+' '+t.name)
@@ -35,11 +48,13 @@ export async function packDeck(dir,id){
   const geometry=mergeGeometries(parts)
   const large=[],small=[]
   let first=0
-  for(const part of parts){
+  for(const [i,part] of parts.entries()){
     part.computeBoundingBox()
     const {max,min}=part.boundingBox
-    // Cull both chassis and wheels together on the four flight decks.
-    const list=!parking&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>3?large:small
+    // A chassis is immediately followed by its two rolling axle tracks.
+    // Keep shutters, elevators and rotors independent of vehicle culling.
+    const vehicle=tracks[i].radius||tracks[i+1]?.radius
+    const list=!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>3?large:small
     for(let i=0;i<part.index.count;i++)list.push(geometry.index.getX(first++))
   }
   geometry.setIndex(large.concat(small))

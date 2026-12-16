@@ -223,6 +223,7 @@ function render(){
  if(closeUp()){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
+   if(pose==='detail'&&fleet[id].model==='kortenaer')model.rotation.y+=1.43
    if(pose==='mount')model.rotation.y+=mountYaw[fleet[id].model]??0
    model.position.copy(center).negate().applyEuler(model.rotation)
  }else{
