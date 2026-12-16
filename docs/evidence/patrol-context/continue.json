@@ -1,0 +1,277 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "fde52fc4f70e8444573438c6f3ad60b300cd70834865d22067790cd06a5482cc",
+  "runs": [
+    {
+      "i": 0,
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"]],847703655]",
+      "exit": "East exit",
+      "pending": false,
+      "variants": {
+        "A": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+          "gap": 23.6875,
+          "sha256": "f185c68b93a65af8f9b52684a07c3264301699a5e074c069f71a6cd9f5b8b367"
+        },
+        "B": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+          "gap": 23.6875,
+          "sha256": "6489c89334b8d61b7fafc0ea7b8975636b731b9722500d76e93c87a1c6b593c8"
+        }
+      },
+      "restored": "East exit · 6.39 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored"
+    },
+    {
+      "i": 1,
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"selectExit\",null]],2513453530]",
+      "exit": "West exit",
+      "pending": false,
+      "variants": {
+        "A": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+          "gap": 23.6875,
+          "sha256": "f8a9ce6819d99ced4451f53b013ecdbb50ecce220b88ff7740060f74f1140f15"
+        },
+        "B": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Assignment due 22:00 East closes in 13:30 · Chart paused · Space to resume",
+          "gap": 23.6875,
+          "sha256": "2e98b7820e704fec5eb18e42a866e438173872f0946ecb54326cfe12ac7feeb7"
+        }
+      },
+      "restored": "West exit · 7.81 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored"
+    },
+    {
+      "i": 2,
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"survey\",\"Visual\"]],3546512655]",
+      "exit": "East exit",
+      "pending": true,
+      "variants": {
+        "A": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Report in 12s East closes in 13:30 · Chart paused · Assignment due 22:00 · Space to resume",
+          "gap": 23.6875,
+          "sha256": "8bbda7ea125f508721945806110b143b5da964cc460ccd1657b2287b748cfaec"
+        },
+        "B": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m East exit selected · Report in 12s East closes in 13:30 · Chart paused · Assignment due 22:00 · Space to resume",
+          "gap": 23.6875,
+          "sha256": "70f53103cc1de41efa44c5bd58f183653b02a7eacc47c9c68db8d9005b1ecf6b"
+        }
+      },
+      "restored": "East exit · 6.39 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    },
+    {
+      "i": 3,
+      "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"selectExit\",null],[0,\"survey\",\"Visual\"]],2940901174]",
+      "exit": "West exit",
+      "pending": true,
+      "variants": {
+        "A": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Report in 12s East closes in 13:30 · Chart paused · Assignment due 22:00 · Space to resume",
+          "gap": 23.6875,
+          "sha256": "bbab3d05ac2947738e685a61850e97eb22aee35b11f1eff01d043c3fc0888ee3"
+        },
+        "B": {
+          "preview": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left Orders · 036° · Speed 9 kn · Depth 38 m West exit selected · Report in 12s East closes in 13:30 · Chart paused · Assignment due 22:00 · Space to resume",
+          "gap": 23.6875,
+          "sha256": "ba41f3bad91ffdbed32bc7622f9e717d157c146c3b8955f0e6784b8d891670f6"
+        }
+      },
+      "restored": "West exit · 7.81 km No entry in 10 min",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    },
+    {
+      "i": 4,
+      "journal": "[95,1987,375,[[0,\"ocean199-2\",0,\"manual\"],[375,\"support\",0],[375,\"repair\",null],[375,\"survey\",\"Visual\"]],1590627075]",
+      "exit": "East exit",
+      "pending": true,
+      "variants": {
+        "A": {
+          "preview": "Sable · Norwegian Sea · 06:15 elapsed · 15:45 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s · Workshop 45s · Repair 60s · Stay stopped East closes in 06:43 · Chart paused · Space to resume",
+          "gap": 28.390625,
+          "sha256": "ac43e1f1aaa473d61ee2a39a376cb399c35dda1c7be74f574a316fc13b03ff6c"
+        },
+        "B": {
+          "preview": "Sable · Norwegian Sea · 06:15 elapsed · 15:45 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s · Workshop 45s · Repair 60s · Stay stopped East closes in 06:43 · Chart paused · Space to resume",
+          "gap": 28.390625,
+          "sha256": "54bcd99a5ddea5d8fb2c5f705c54a39e909e0a10adf9cdfb15994090bb43fac4"
+        }
+      },
+      "restored": "East exit · 5.95 km Slowing",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    },
+    {
+      "i": 5,
+      "journal": "[103,1987,660,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",220],[87,\"depth\",38],[87,\"speed\",0],[660,\"support\",0],[660,\"repair\",null],[660,\"survey\",\"Visual\"]],2938393607]",
+      "exit": "East exit",
+      "pending": true,
+      "variants": {
+        "A": {
+          "preview": "Sable · Norwegian Sea · 11:00 elapsed · 109:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s · Repair 60s · Stay stopped East closes in 01:58 · Chart paused · Assignment due 22:00 · Space to resume",
+          "gap": 28.390625,
+          "sha256": "e8fa21de51a6b7f1c3989f36210774ae4028ad088652e1e3518808be93b6c8b0"
+        },
+        "B": {
+          "preview": "Sable · Norwegian Sea · 11:00 elapsed · 109:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s · Repair 60s · Stay stopped East closes in 01:58 · Chart paused · Assignment due 22:00 · Space to resume",
+          "gap": 28.390625,
+          "sha256": "8470b5008387feab39d7f337801e257acc71068c6f93947bf37dc6b7bdab03cf"
+        }
+      },
+      "restored": "East exit · 7.08 km Drifting",
+      "pause": "PAUSED · Battle restored · Report in 12s · Space to resume"
+    }
+  ],
+  "errors": [],
+  "key": [
+    [
+      {
+        "i": 0,
+        "arm": "A"
+      },
+      {
+        "i": 1,
+        "arm": "B"
+      },
+      {
+        "i": 3,
+        "arm": "B"
+      },
+      {
+        "i": 2,
+        "arm": "A"
+      }
+    ],
+    [
+      {
+        "i": 0,
+        "arm": "B"
+      },
+      {
+        "i": 1,
+        "arm": "A"
+      },
+      {
+        "i": 3,
+        "arm": "A"
+      },
+      {
+        "i": 2,
+        "arm": "B"
+      }
+    ],
+    [
+      {
+        "i": 1,
+        "arm": "A"
+      },
+      {
+        "i": 2,
+        "arm": "B"
+      },
+      {
+        "i": 0,
+        "arm": "B"
+      },
+      {
+        "i": 3,
+        "arm": "A"
+      }
+    ],
+    [
+      {
+        "i": 1,
+        "arm": "B"
+      },
+      {
+        "i": 2,
+        "arm": "A"
+      },
+      {
+        "i": 0,
+        "arm": "A"
+      },
+      {
+        "i": 3,
+        "arm": "B"
+      }
+    ],
+    [
+      {
+        "i": 2,
+        "arm": "A"
+      },
+      {
+        "i": 3,
+        "arm": "B"
+      },
+      {
+        "i": 1,
+        "arm": "B"
+      },
+      {
+        "i": 0,
+        "arm": "A"
+      }
+    ],
+    [
+      {
+        "i": 2,
+        "arm": "B"
+      },
+      {
+        "i": 3,
+        "arm": "A"
+      },
+      {
+        "i": 1,
+        "arm": "A"
+      },
+      {
+        "i": 0,
+        "arm": "B"
+      }
+    ],
+    [
+      {
+        "i": 3,
+        "arm": "A"
+      },
+      {
+        "i": 0,
+        "arm": "B"
+      },
+      {
+        "i": 2,
+        "arm": "B"
+      },
+      {
+        "i": 1,
+        "arm": "A"
+      }
+    ],
+    [
+      {
+        "i": 3,
+        "arm": "B"
+      },
+      {
+        "i": 0,
+        "arm": "A"
+      },
+      {
+        "i": 2,
+        "arm": "A"
+      },
+      {
+        "i": 1,
+        "arm": "B"
+      }
+    ]
+  ]
+}

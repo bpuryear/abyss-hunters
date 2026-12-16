@@ -1,3 +1,5 @@
+import {patrolOrders} from './theatre-ui.js'
+import {decodeBattle} from './single-check.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
@@ -23,4 +25,21 @@ test('the future return label follows the selected exit and clears when return b
     s.battle.secured=true
     assert.doesNotMatch(headings(s).join(' '),/Return ·|Step 2/)
   }
+})
+
+test('entering early preserves the assignment clock and distinguishes position from hold progress',()=>{
+  // Manual passage into East at 12:45, before traffic and the 22:00 deadline.
+  const {state:s}=decodeBattle('[99,7,765,[[0,"ocean204-2",0,"manual"],[0,"heading",24],[0,"speed",16]],1926983023]')
+  assert.equal(patrolOrders(s),'Hunt Petrel by 22:00 · Hold locked')
+  assert.equal(headings(s)[0],'◆ East · Inside · Hold 12 s')
+  assert.equal(s.battle.plan.seconds,0)
+  assert.ok(order(s,'selectExit'))
+  assert.match(patrolOrders(s),/by 22:00\nThen · West exit/)
+  assert.doesNotMatch(headings(s).join(' '),/Inside/)
+  assert.deepEqual([s.targetHeading,s.targetSpeed,s.targetDepth],[24,16,38])
+  assert.ok(order(s,'selectExit'))
+  s.battle.secured=s.time
+  assert.match(patrolOrders(s),/^Now · East exit · stay inside/)
+  s.battle.plan.seconds=1
+  assert.equal(headings(s)[0],'◆ East · 1/12 s')
 })

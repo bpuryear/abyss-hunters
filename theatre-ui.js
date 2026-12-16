@@ -1,3 +1,4 @@
+import {inside as insideExit} from './battle.js'
 import {watchView} from './watch-view.js'
 import {holdClock} from './hold-clock.js'
 import {unlocked} from './withdrawal.js'
@@ -68,8 +69,8 @@ export function renderUnits(s,focusId,$,act){
   if(s.single){
     const passage=returnState(s)
     task=b.reports166?patrolOrders(s):b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
-    const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
-    if(!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
+    const inside=insideExit(s)
+    if(!b.patrol204&&!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
     if(['Locked','Closed'].includes(passage)&&inside)
       $('eta').textContent=b.reports166?(passage==='Closed'?'Exit closed':'Step 1 active'):'Hold '+passage.toLowerCase()
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
@@ -175,7 +176,10 @@ export function openingOrders(s){
 // A deadline warning or a locked exit takes precedence over routine text.
 export function patrolOrders(s){
   if(s.battle.expiredAt)return 'Optional return · '+withdrawal(s)
-  if(s.battle.patrol204&&!unlocked(s.battle))return roster[s.battle.index].task+' by '+clock(s.battle.assignmentDue)+'\nThen · '+s.goal.name+' · Hold '+s.goal.hold+' s'
+  if(s.battle.patrol204&&!unlocked(s.battle)){
+    const task=roster[s.battle.index].task+' by '+clock(s.battle.assignmentDue)
+    return insideExit(s)?task+' · Hold locked':task+'\nThen · '+s.goal.name+' · Hold '+s.goal.hold+' s'
+  }
   if(unlocked(s.battle))return 'Now · '+withdrawal(s)
   return 'Now · '+roster[s.battle.index].task+'\nReturn · '+s.goal.name+' · Hold '+s.goal.hold+' s'
 }

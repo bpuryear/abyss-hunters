@@ -1,3 +1,4 @@
+import {resumeBrief} from './resume-brief.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
@@ -61,12 +62,18 @@ test('local expiry leaves one continuous journal through two restarts',()=>{
   advance(s,1319)
   assert.ok(!s.battle.expiredAt)
   const first=decodeBattle(encodeBattle(s,inputs))
+  const firstBrief=resumeBrief(first.state)
+  assert.match(firstBrief.status,/Report in 8s/)
+  assert.match(firstBrief.window,/East exit booked · East open · Assignment due 22:00 · Space to resume/)
   assert.deepEqual(first.state,s)
   for(const boat of [s,first.state])advance(boat,1320)
   assert.deepEqual(first.state,s)
   assert.equal(s.battle.expiredAt,1320)
   assert.equal(s.battle.observation.until,1327)
   const second=decodeBattle(encodeBattle(first.state,first.inputs))
+  const secondBrief=resumeBrief(second.state)
+  assert.match(secondBrief.status,/Report in 7s/)
+  assert.match(secondBrief.window,/East exit booked · East open · Assignment expired · Space to resume/)
   assert.deepEqual(second.state,s)
   for(const boat of [s,second.state])advance(boat,1800)
   assert.deepEqual(second.state,s)

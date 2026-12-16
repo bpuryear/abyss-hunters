@@ -63,8 +63,9 @@ export function recentActivity(s,id){
   if(!Array.isArray(entries))return []
   return entries.filter(entry=>entry.time<=s.time).reverse()
     .map(({time,job},i,rows)=>{
-      if(job!=='Yielding')return {time,job:activity(job,true)}
+      if(!['Yielding','Port hold','Engine trouble'].includes(job))return {time,job:activity(job,true)}
       const until=i===0?s.time:rows[i-1].time
-      return {time,job:i===0?'Yielding to traffic':'Yielded to traffic',duration:until-time}
+      const label=job==='Yielding'&&i>0?'Yielded to traffic':activity(job,true)
+      return {time,job:label,duration:until-time}
     })
 }

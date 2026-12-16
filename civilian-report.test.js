@@ -95,3 +95,29 @@ test('a second ship yielding takes priority over an earlier release and future j
   assert.equal(trafficNotice(group,5).end,5)
   assert.deepEqual(trafficNotice(group,6),{...members[1],start:6,end:null})
 })
+
+for(const [mode,seed,job,start,end] of [
+  ['ocean197-0',5,'Port hold',60,181],
+  ['ocean',1987,'Engine trouble',132,333]
+])test(job+' elapsed time survives reload and stops growing on release',()=>{
+  const manual=mode!=='ocean'?['manual']:[]
+  const live=startEncounter(seed,false,0,true,mode,...manual)
+  for(let i=0;i<start+10;i++)step(live)
+  const restored=decodeBattle(encodeBattle(live,[[0,mode,0,...manual]])).state
+  for(const s of [live,restored]){
+    assert.deepEqual(recentActivity(s,'G2')[0],{time:start,job,duration:10})
+    for(let i=start+10;i<end+5;i++)step(s)
+    assert.deepEqual(recentActivity(s,'G2')[1],{time:start,job,duration:end-start})
+  }
+})
+
+test('separate public engine trouble intervals exclude time yielding to traffic',()=>{
+  const G2=[{time:1,job:'Engine trouble'},{time:6,job:'Yielding'},{time:9,job:'Engine trouble'},
+    {time:18,get job(){assert.fail('future job')}}]
+  const s={time:10,battle:{convoy:{history:{G2}}}}
+  assert.deepEqual(recentActivity(s,'G2'),[
+    {time:9,job:'Engine trouble',duration:1},
+    {time:6,job:'Yielded to traffic',duration:3},
+    {time:1,job:'Engine trouble',duration:5}
+  ])
+})
