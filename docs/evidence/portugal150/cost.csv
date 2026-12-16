@@ -127,10 +127,10 @@ slava,transit-slava,Slava,USSR,Cruiser,1987,Norwegian Sea,186.4,20.8,314,new,Art
 ouragan,transit-ouragan,Ouragan,France,Landing ship,1987,Norwegian Sea,149,21.5,314,new,Art,-,-,Coastal drill,-,-,15782,4510,4,2,834660,61318,-,0.995478,1,3524,3524,6552,8,20520,8034,1214,-,0
 estienne,transit-estienne,D’Estienne d’Orves,France,Escort,1987,Norwegian Sea,80.5,10.3,314,new,Art,-,-,Coastal drill,-,-,15098,8165,4,2,773340,74575,-,0.9963277,1,1204,1204,3735,6,18636,9369,2334,yes,0
 descubierta,transit-descubierta,Descubierta,Spain,Corvette,1987,Norwegian Sea,88.9,10.4,314,new,Art,-,-,Coastal drill,-,-,9760,4652,4,2,515856,51003,-,0.994185,1,1320,1320,6749,5,14028,5972,2948,yes,0
-belo,transit-belo,João Belo,Portugal,Frigate,1987,Norwegian Sea,102.7,11.8,pending,new,Art,-,-,Coastal drill,-,-,14660,6968,4,2,753000,65924,-,0.9946732,1,2004,2004,10243,6,19612,8972,2948,yes,0
-coutinho,transit-coutinho,João Coutinho,Portugal,Corvette,1987,Norwegian Sea,81,10.3,pending,new,Art,-,-,Coastal drill,-,-,11442,5907,4,2,594636,60041,-,0.9941672,0.9997578,464,464,3257,6,14240,6371,2334,yes,0
-cacine,transit-cacine,Cacine,Portugal,Patrol,1987,Norwegian Sea,44,7.7,pending,new,Art,-,-,Coastal drill,-,-,9692,2872,4,2,497112,45058,-,0.994302,1,808,808,5973,4,11430,3680,930,-,0
-gabriel,transit-gabriel,São Gabriel,Portugal,Oiler,1987,Norwegian Sea,146,18.3,pending,new,Art,-,-,Coastal drill,-,-,13396,6940,4,2,676680,57327,-,0.9950256,1,1284,1284,5131,4,15894,8224,1214,-,0
+belo,transit-belo,João Belo,Portugal,Frigate,1987,Norwegian Sea,102.7,11.8,320,new,Art,-,-,Coastal drill,-,-,14660,6968,4,2,753000,65924,-,0.9946732,1,2004,2004,10243,6,19612,8972,2948,yes,0
+coutinho,transit-coutinho,João Coutinho,Portugal,Corvette,1987,Norwegian Sea,81,10.3,320,new,Art,-,-,Coastal drill,-,-,11442,5907,4,2,594636,60041,-,0.9941672,0.9997578,464,464,3257,6,14240,6371,2334,yes,0
+cacine,transit-cacine,Cacine,Portugal,Patrol,1987,Norwegian Sea,44,7.7,320,new,Art,-,-,Coastal drill,-,-,9692,2872,4,2,497112,45058,-,0.994302,1,808,808,5973,4,11430,3680,930,-,0
+gabriel,transit-gabriel,São Gabriel,Portugal,Oiler,1987,Norwegian Sea,146,18.3,320,new,Art,-,-,Coastal drill,-,-,13396,6940,4,2,676680,57327,-,0.9950256,1,1284,1284,5131,4,15894,8224,1214,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0
