@@ -1,0 +1,125 @@
+{
+  "pixelsPerMetre": 2.4,
+  "motion": [
+    {
+      "id": "iroquois",
+      "tracks": [
+        "Boarding door -1",
+        "Boarding door 1",
+        "Tail rotor",
+        "Main rotor"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.0072666611601206e-06,
+      "sha256": "2d1cd7b932fe25e0c88f1fb37b92b4117a0b0035e455203ee580bd616d2b86f9"
+    },
+    {
+      "id": "annapolis",
+      "tracks": [
+        "Port forward fold",
+        "Port aft fold",
+        "Starboard aft fold",
+        "Starboard forward fold",
+        "Harbour scanner",
+        "Maple colours"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.721717678046084e-06,
+      "sha256": "8ceaa58aa196e8bae9c766a5eacf8a44e11da8e41050ac9944635b23731bc2fe"
+    },
+    {
+      "id": "stlaurent",
+      "tracks": [
+        "Port leaf 1",
+        "Port leaf 2",
+        "Port leaf 3",
+        "Starboard leaf 1",
+        "Starboard leaf 2",
+        "Starboard leaf 3",
+        "Canvas stores cart",
+        "Cart axle 0",
+        "Cart axle 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.091581481206311e-06,
+      "sha256": "2f9c105bea3ef8380b80b1ecca6be21acdfee3816cb3047671cc56159ea04b19"
+    },
+    {
+      "id": "restigouche",
+      "tracks": [
+        "Masthead colours",
+        "Launch port",
+        "Survey lamp -1",
+        "Launch starboard",
+        "Survey lamp 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.2263845692164013e-07,
+      "sha256": "a731ff3b6d7f1868935fa68d90301359d7b62807d304782847e8af66ff87bdb8"
+    },
+    {
+      "id": "protecteur",
+      "tracks": [
+        "Cable reel -1 -17",
+        "Cable reel -1 3",
+        "Cable reel -1 21",
+        "Cable reel 1 -17",
+        "Cable reel 1 3",
+        "Cable reel 1 21",
+        "Forward travelling stores",
+        "Waist travelling stores",
+        "After travelling stores"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.846334956712242e-07,
+      "sha256": "b6bc019dabc8c714c368c5ab1f38737099ffb33401a10a9d78ec090d39d85d7d"
+    }
+  ],
+  "hulls": [
+    {
+      "id": "iroquois",
+      "triangles": 17102,
+      "distant": 9071,
+      "reductionPct": 46.95942,
+      "side": 0.9983907,
+      "top": 1,
+      "sha256": "efe759ba2748c6d43a3bd80502e2d7ca84766e7cab19108fbc762e676b671875"
+    },
+    {
+      "id": "annapolis",
+      "triangles": 13522,
+      "distant": 7773,
+      "reductionPct": 42.5159,
+      "side": 0.996119,
+      "top": 1,
+      "sha256": "bcc3b18a42c398947012b58737ed5fb6a1298ac53b8d34009abb49872a3e2a0d"
+    },
+    {
+      "id": "stlaurent",
+      "triangles": 16454,
+      "distant": 9296,
+      "reductionPct": 43.5030996,
+      "side": 0.9982156,
+      "top": 0.9995772,
+      "sha256": "e0616911b31f15cf93706ef90f532698cbe7a58040ca1f3488c262b384ed83b6"
+    },
+    {
+      "id": "restigouche",
+      "triangles": 14690,
+      "distant": 7208,
+      "reductionPct": 50.9326072,
+      "side": 0.9960159,
+      "top": 0.9995705,
+      "sha256": "213149d0332caa4d6b38dbd68158757995b73d0db5f4a9a3bda7eec62829b1a1"
+    },
+    {
+      "id": "protecteur",
+      "triangles": 25952,
+      "distant": 12736,
+      "reductionPct": 50.9247842,
+      "side": 0.9964735,
+      "top": 1,
+      "sha256": "9a05c86971a0e9a4a88e4558f7b0ca57144456552ceb13f77cbe53d4b4c26321"
+    }
+  ]
+}

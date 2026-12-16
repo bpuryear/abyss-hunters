@@ -27,7 +27,14 @@ const closeViews={
   narvik:16,nordkapp:20,whidbey:25,blackswan:14,bogue:23,u175:11,fletcher:16,enterprise:24,yamato:27,
   cavour:18,courbet:16,tegetthoff:20,
   kortenaer:20,bremen:18,tromp:14.8,suffren:16,fearless:21,
-  kobben:6.55,type206:9.8,zwaardvis:13.5
+  kobben:6.55,type206:9.8,zwaardvis:13.5,
+  iroquois:18,annapolis:19,stlaurent:14,restigouche:11.5,protecteur:15.8
+}
+// Relative to the deck preset. Face the workshop doors from astern and
+// look past the foreground upright on the replenishment ship.
+const detailYaw={stlaurent:-1.64,protecteur:.33}
+export function deckYaw(unit,mode){
+  return mode==='detail'?(detailYaw[unit.model]??0):0
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275

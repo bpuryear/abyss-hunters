@@ -66,7 +66,7 @@ test('Exterior fittings follow the art clock, cull together and release with the
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
     assert.equal(releases,group?4:0)
   }
-  assert.deepEqual([lights,mounts],[79,40])
+  assert.deepEqual([lights,mounts],[84,44])
 })
 
 
@@ -143,5 +143,5 @@ test('deck light spill follows the lens on the correct receiver through power ch
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
   assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
-  assert.deepEqual(covers,new Set(['canvas_pod','enamel','pod']))
+  assert.deepEqual(covers,new Set(['canvas_pod','enamel','pod','maple']))
 })

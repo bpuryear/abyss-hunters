@@ -31,7 +31,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,deckFocus,deckDistance} from './models/naval.js'
+import {navalModel,skySheen,deckFocus,deckDistance,deckYaw} from './models/naval.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1184,7 +1184,7 @@ export function createOcean(canvas){
    const yaw=savedOrbit?normalYaw:compass.update(s.heading,normalYaw,az,viewRadius*Math.sin(inclination))
    // Look in from the same side as the halyard, outside an offset island.
    const side=pin&&pin[0]<0?-1:1
-   camera.position.setFromSphericalCoords(viewRadius,inclination,side*az+yaw+focusAngle+motion.azimuth)
+   camera.position.setFromSphericalCoords(viewRadius,inclination,side*az+yaw+focusAngle+motion.azimuth+(pin?deckYaw(unit,deckDetail):0))
    camera.position.add(origin)
    if(pin){
      const cloth=pin[3]??0

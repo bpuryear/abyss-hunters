@@ -55,7 +55,9 @@ export async function packDeck(dir,id,cutoff=0){
     // A chassis is immediately followed by its two rolling axle tracks.
     // Keep shutters, elevators and rotors independent of vehicle culling.
     const vehicle=tracks[i].radius||tracks[i+1]?.radius
-    const keep=!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>3
+    // Drop the six small cable reels together on the support ship.
+    const spanLimit=id==='protecteur'?4:3
+    const keep=!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>spanLimit
     const span=keep&&cutoff>0?componentSpan(part):null
     for(let j=0;j<part.index.count;j+=3){
       const list=keep&&(!span||span(part.index.getX(j))>cutoff)?large:small
