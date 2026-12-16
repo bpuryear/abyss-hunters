@@ -180,22 +180,31 @@ for name,v in register.items():
 sc.frame_set(0)
 columns=[
  (181,[('1917','cavour courbet tegetthoff novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst fletcher b1 gato'),('1987    /    UK PATROL','castle island hunt')]),
- (338,[('1944','essex enterprise yamato'),('1987    /    AVIATION','nimitz forrestal kittyhawk kiev tarawa iwojima jeanne'),('1987    /    SUPPORT','algol regent tide')]),
- (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis durance emory spear yellowstone olna ugra mars kilauea rover whidbey newport fearless edenton hecla dubna amur')]),
- (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tourville tromp wielingen')]),
- (184,[('1987    /    ESCORTS','leygues perry knox adams garcia brooke type22 type42 type21 leander skram juel iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
+ (338,[('1944','essex enterprise yamato'),('1987    /    AVIATION','nimitz forrestal kittyhawk kiev clemenceau tarawa iwojima jeanne'),('1987    /    SUPPORT','algol regent tide')]),
+ (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis durance emory spear yellowstone olna ugra mars kilauea rover whidbey newport ouragan fearless edenton hecla dubna amur')]),
+ (264,[('1987    /    CRUISERS','kirov longbeach slava california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tourville tromp wielingen')]),
+ (184,[('1987    /    ESCORTS','leygues perry knox adams garcia brooke type22 type42 type21 leander skram juel iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha estienne descubierta narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
  (145,[('1987    /    SUBMARINES','yankee resolution redoutable franklin lafayette madison echo2 losangeles akula sierra november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo rubis zwaardvis agosta daphne type206 kobben'),('1987    /    DENMARK','hvid agdlek')])]
+# Fit the tallest column without scaling the ships relative to one another.
+# Each row needs room below its projected hull for the two text labels.
+def column_metrics(sections):
+    rows = [n for _, names in sections for n in names.split()]
+    height = 32*len(sections) + 15
+    for name in rows:
+        _, _, bottom, top = bounds(pair(name))
+        height += top-bottom
+    return height, len(rows)-1
+
+metrics = [column_metrics(sections) for _, sections in columns]
+span = max(1307, max(h + 13.4*intervals for h,intervals in metrics))
+rise = (span-1307)/2
+camera.data.ortho_scale += 2*rise*sc.render.resolution_x/sc.render.resolution_y
 left=-744.5
 placed=set()
-for width,sections in columns:
-    rows=[n for _,s in sections for n in s.split()]
-    def height(n):
-        l,r,d,u=bounds(pair(n))
-        return u-d
-    # Leave room for descenders between labels and the following silhouette.
-    gap=max(13.4,(1307-sum(height(n) for n in rows)-32*len(sections)-15)/(len(rows)-1))
+for (width,sections),(height,intervals) in zip(columns,metrics):
+    gap=(span-height)/max(1,intervals)
     print('gap',gap,flush=True)
-    y=622
+    y=622+rise
     for section_index,(header,names) in enumerate(sections):
         if section_index: y-=6
         label(header,left,y-6,11,mint)
@@ -213,12 +222,12 @@ for width,sections in columns:
             y-=gap
     left+=25.8+width
 assert placed==set(register)
-label('F L E E T    /    1 9 1 7   -   1 9 8 7',-744.5,668,24)
-label(f'{len(register)}  CLASSES     /     COMMON  SCALE',-312,667,13,mint)
-stroke(644.5,664,100,0)
+label('F L E E T    /    1 9 1 7   -   1 9 8 7',-744.5,668+rise,24)
+label(f'{len(register)}  CLASSES     /     COMMON  SCALE',-312,667+rise,13,mint)
+stroke(644.5,664+rise,100,0)
 for i in range(11):
-    stroke(644.5+i*10,664,0,9 if i%5==0 else 4)
-label('100 m',631.5,668,12,mint,True)
+    stroke(644.5+i*10,664+rise,0,9 if i%5==0 else 4)
+label('100 m',631.5,668+rise,12,mint,True)
 sc.render.filepath='//Scale.png'
 sc.frame_set(0)
 # Bake the guide lettering so solid shading shows the same inks as the camera.
@@ -242,7 +251,7 @@ for screen in b.data.screens:
         view = space.region_3d
         view.view_rotation = orientation
         view.view_location = (0,0,0)
-        view.view_distance = 1490
+        view.view_distance = 1490 + rise
         view.view_perspective = 'ORTHO'
 b.context.preferences.filepaths.save_version = 0
 b.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
@@ -254,7 +263,7 @@ assert sc.camera and sc.unit_settings.scale_length==1
 boxes={}
 def check(name,box):
     l,r,d,u=box
-    assert -790<l<r<790 and -725<d<u<725,(name,box)
+    assert -790<l<r<790 and -725-rise<d<u<725+rise,(name,box)
     for other,(a,c,e,f) in boxes.items():
         assert l>c or r<a or d>f or u<e,(name,other,box,boxes[other])
     boxes[name]=box

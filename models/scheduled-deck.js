@@ -37,13 +37,17 @@ const angles={
   suffren:0.51,iroquois:0.86,annapolis:-0.51,stlaurent:-1.25,restigouche:-0.86,
   skram:0.51,juel:-1.25,wielingen:-1.25,hamburg:-2.6,
   jeanne:1.25,tourville:1.59,leygues:-1.25,hvid:-1.25,
+  clemenceau:.86,slava:0,estienne:-.86,descubierta:-1.25,
 }
 const portraits=new Map()
 function frame(site,yaw){
   const [x,y,z]=site.mount
   portraits.set(site,{focus:[x,y+1.04,z],yaw})
 }
-for(const [id,yaw] of Object.entries(angles))frame(anchors[id],yaw)
+// The anchor generator imports this module before new sites exist.
+for(const [id,yaw] of Object.entries(angles)){
+  if(anchors[id]?.mount)frame(anchors[id],yaw)
+}
 frame(sites.get(norway[5]),.86)
 frame(sites.get(norway[6]),1.25)
 frame(sites.get(norway[2]),-1.25)
