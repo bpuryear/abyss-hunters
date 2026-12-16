@@ -1,0 +1,3679 @@
+{
+  "hash": "94f7462ed616a19ce94e797e233f1f739d4d351c814def7790b13d2ef5ad2e88",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "opening-100-chart-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "external",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-chart-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-chart-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-chart-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-chart-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-chart-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-exterior-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-exterior-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-exterior-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-exterior-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-exterior-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-100-exterior-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-chart-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "external",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-chart-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-chart-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-chart-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-chart-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-chart-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-exterior-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-exterior-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-exterior-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-exterior-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-exterior-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-100-exterior-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-chart-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "external",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-chart-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-chart-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-chart-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-chart-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-chart-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-exterior-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-exterior-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-exterior-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-exterior-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-exterior-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "opening-120-exterior-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "task": "Hunt Petrel\nAssignment due 22:00"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            9,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "speed",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "speed"
+            ]
+          },
+          "changed": [
+            36,
+            10,
+            38
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            9,
+            39
+          ],
+          "restored": [
+            36,
+            9,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-chart-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "external",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-chart-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-chart-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-chart-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-chart-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-chart-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-exterior-1150",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-exterior-1151",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-exterior-1152",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-exterior-1280",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-exterior-1440",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "repair-120-exterior-1920",
+      "state": {
+        "classes": "folded single manualOrders regionalOrders patrolShell exterior",
+        "missing": [],
+        "blocked": [],
+        "overflow": [],
+        "clip": [],
+        "focus": "Depth 38 m",
+        "focusVisible": true,
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s"
+      },
+      "issues": [],
+      "edits": [
+        {
+          "key": "heading",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "heading"
+            ]
+          },
+          "changed": [
+            37,
+            0,
+            38
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        },
+        {
+          "key": "depth",
+          "editor": {
+            "focus": true,
+            "hit": true,
+            "open": [
+              "depth"
+            ]
+          },
+          "changed": [
+            36,
+            0,
+            39
+          ],
+          "restored": [
+            36,
+            0,
+            38
+          ],
+          "returned": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

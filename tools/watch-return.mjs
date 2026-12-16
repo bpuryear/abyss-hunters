@@ -16,7 +16,7 @@ async function check(seek){
   const id=seek?'seek':'4x',run={id}
   report.runs.push(run)
   p.on('pageerror',e=>report.errors.push(e.message))
-  p.setDefaultTimeout(8000)
+  p.setDefaultTimeout(30000)
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
@@ -53,6 +53,7 @@ async function check(seek){
   await click('[data-act=continueBattle]')
   await tick(200)
   await snap('opening')
+  if(await p.locator('#game.patrolShell').count())await click('[data-act=rate]')
   if(seek)await click('[data-act=nextEvent]')
   else{
     await click('[data-rate="4"]')

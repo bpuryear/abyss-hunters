@@ -133,7 +133,7 @@
     height:72px;grid-template-columns:1fr 1.12fr 1fr minmax(355px,1.45fr);
     background:linear-gradient(#263430,#16211f)
   }
-  #game.single #helm.compact :is(.control-line,.compass,.integrity,#bilge .level){display:none}
+  #game.single #helm.compact :is(.control-line,.compass,.integrity),#game.single #helm.compact #bilge .level{display:none}
   #game.single #helm.compact .instrument{gap:3px;padding:0 12px;align-content:center}
   #game.single #helm.compact .instrument:nth-child(4){align-content:start;padding-top:7px}
   #game.single #helm.compact .dial-head{gap:7px;font-size:12px}
@@ -189,7 +189,7 @@
 /* Pair the objective with the watch only when the hull is all clear.
    Keep the full dispatch row for faults, crew calls and guide actions. */
 @media(min-width:1150px){
-  #game.single.folded.regionalOrders.manualOrders:not(.photo,.exterior,.combat,.sealedHelm,.patrolSummary):has(>#helm.compact):has(#crewCall[hidden]):has(#dispatch [data-act=foldGuide][hidden]):has(#faults.sound){
+  #game.single.folded.regionalOrders.manualOrders:not(.patrolShell,.photo,.exterior,.combat,.sealedHelm,.patrolSummary):has(>#helm.compact):has(#crewCall[hidden]):has(#dispatch [data-act=foldGuide][hidden]):has(#faults.sound){
     grid-template-rows:42px minmax(var(--stageMin,310px),1fr) minmax(46px,max-content) auto;
     grid-template-columns:clamp(200px,19vw,320px) minmax(0,1fr);
     & #stage{grid-column:1/-1}

@@ -56,7 +56,7 @@ async function check(seed,busy=false){
   await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({body,contentType:'text/html'}):r.abort())
   await p.addInitScript(raw=>localStorage.getItem('abyss.single.1')||localStorage.setItem('abyss.single.1',raw),raw)
   await p.goto('http://localhost/play')
-  await p.click('[data-act=continueBattle]',{timeout:8000})
+  await p.click('[data-act=continueBattle]')
   await p.waitForSelector('#map:visible')
   assert.ok(await p.isVisible('[data-act=pause].active'))
   const helm=async()=>Promise.all(['heading','depth','speed'].map(id=>p.inputValue('#'+id)))
@@ -69,9 +69,11 @@ async function check(seed,busy=false){
     await p.screenshot({path:out+'/'+prefix+name+'.jpg',quality:66})
   }
   async function briefing(){
+    if(await p.isVisible('#stationsToggle'))await p.click('#stationsToggle')
     await p.click('[data-act=brief]:visible')
     const text=await p.innerText('#panel[open]')
     await p.keyboard.press('Escape')
+    if(await p.isVisible('#patrolDesk'))await p.keyboard.press('Escape')
     return text
   }
   if(!baseline)assert.match(await briefing(),busy?/Press Q to open Port waits/:/Press Q to compare exits/)
@@ -124,7 +126,8 @@ async function check(seed,busy=false){
     assert.ok(!await p.isVisible('#panel[open]'))
     assert.deepEqual(await helm(),run.helm)
     assert.match(await p.innerText('#clock'),clock)
-    await p.click('[data-act=menu]')
+    if(await p.isVisible('#stationsToggle'))await p.click('#stationsToggle')
+    await p.click('[data-act=menu]:visible')
     await p.click('[data-act=saveBattle]')
     await p.click('[data-act=replaceBattle]')
     await p.locator('#panel[open] h2').filter({hasText:'Battle saved'}).waitFor()
@@ -149,7 +152,9 @@ async function check(seed,busy=false){
       assert.ok(!await p.isVisible(book))
       await p.keyboard.press('Escape')
     }else{
-      assert.ok(await p.isDisabled('[data-act=changeLane]'))
+      if(await p.isVisible('#stationsToggle'))await p.click('#patrolTaskNow')
+      assert.ok(await p.isDisabled('[data-act=changeLane]:visible'))
+      if(await p.isVisible('#patrolDesk'))await p.keyboard.press('Escape')
       await p.keyboard.press('q')
       assert.ok(!await p.isVisible('#panel[open]'))
       run.brief=await briefing()

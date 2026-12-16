@@ -61,7 +61,10 @@ export function mountAhead(panel,toggle,refresh,link){
   const close=panel.querySelector('#closeAhead')
   close.onclick=()=>toggle.click()
   toggle.onclick=()=>{
-    if(open&&panel.contains(document.activeElement))toggle.focus({preventScroll:true})
+    if(open&&panel.contains(document.activeElement)){
+      const target=toggle.getClientRects().length?toggle:document.getElementById('stationsToggle')
+      target.focus({preventScroll:true})
+    }
     open=!open
     refresh()
   }

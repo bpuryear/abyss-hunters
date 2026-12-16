@@ -28,6 +28,14 @@ try{
     p.on('pageerror',e=>report.errors.push(e.message))
     await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
     const act=name=>p.locator('[data-act='+name+']:visible')
+    async function checkHold(expected){
+      if(edge){
+        await p.click('#stationsToggle')
+        await p.getByRole('button',{name:'Camera',exact:true}).click()
+      }
+      assert.equal(await act('holdView').getAttribute('aria-pressed'),expected)
+      if(edge)await p.click('#deskClose')
+    }
     const paused=()=>p.waitForSelector('[data-act=pause].active:visible')
     const chart=()=>p.waitForSelector('#game:not(.exterior) #map:visible')
     const sea=()=>p.waitForSelector('#game.exterior #sea:visible')
@@ -41,7 +49,7 @@ try{
           text:root.innerText}
         if(step!=='resume'){
           snapshot.clock=q('#clock').innerText
-          snapshot.rate=q('[data-rate].active').innerText
+          snapshot.rate=q(q('#stationsToggle')?.getClientRects().length?'[data-act=rate]':'[data-rate].active').innerText
           snapshot.paused=!!q('[data-act=pause].active')
           snapshot.orders=['heading','speed','depth'].map(id=>q('#'+id).value)
           snapshot.actual=['heading','speed','depth'].map(id=>q('#'+id+'Val').innerText)
@@ -72,6 +80,8 @@ try{
     await chart()
     await paused()
     assert.equal(await p.inputValue('#speed'),String(speed))
+    const edge=await p.isVisible('#stationsToggle')
+    if(edge)await p.click('[data-helm-edit=speed]')
     await p.locator('#speed').press('ArrowRight')
     await p.reload()
     await p.mouse.move(1,1)
@@ -93,7 +103,7 @@ try{
     await sea()
     const exterior=await capture('exterior')
     if(!baseline){
-      assert.equal(initial.focus,'chart')
+      assert.equal(initial.focus,edge?'external':'chart')
       assert.equal(exterior.focus,'chart')
       assert.ok(initial.focusRing&&exterior.focusRing)
       await act('watchHistory').click({trial:true,timeout:3000})
@@ -115,12 +125,11 @@ try{
     const back=await capture('back')
     if(back.text!==initial.text)report.losses.push(name+' chart text changed on return')
     if(!baseline){
-      assert.equal(back.focus,'chart')
+      assert.equal(back.focus,edge?'external':'chart')
       await p.keyboard.press('v')
       await sea()
       await p.keyboard.press('Shift+g')
-      const hold=act('holdView')
-      assert.equal(await hold.getAttribute('aria-pressed'),'true')
+      await checkHold('true')
       await act('watchHistory').click()
       await p.waitForSelector('#watchHistory:visible')
       await p.keyboard.press('Escape')
@@ -129,7 +138,7 @@ try{
       await chart()
       await p.keyboard.press('v')
       await sea()
-      assert.equal(await hold.getAttribute('aria-pressed'),'true')
+      await checkHold('true')
       await paused()
     }
     // A second reload checks the full replay journal for stray commands.
@@ -147,7 +156,7 @@ try{
       await paused()
       await p.keyboard.press('v')
       await sea()
-      assert.equal(await act('holdView').getAttribute('aria-pressed'),'false')
+      await checkHold('false')
     }
     await p.close()
   }

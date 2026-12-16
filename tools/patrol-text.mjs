@@ -21,7 +21,8 @@ try{
     await p.click('[data-act=continueBattle]')
     await p.waitForSelector('#map:visible')
     const clock=await p.innerText('#clock')
-    for(const view of ['chart','exterior','chartFolded']){
+    const shell=await p.locator('#game.patrolShell').count()>0
+    for(const view of shell?['chart','exterior']:['chart','exterior','chartFolded']){
       if(view==='exterior')await p.keyboard.press('v')
       if(view==='chartFolded'){await p.keyboard.press('v');await p.keyboard.press('o')}
       await p.waitForSelector(view==='exterior'?'#sea:visible':'#map:visible')
@@ -50,14 +51,14 @@ try{
             if(!r.width||!r.height)continue
             // Count a token when the element under its center belongs to it.
             const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
-            if(hit&&(el.contains(hit)||hit.contains(el))) (regions[area]??=[]).push(match[0])
+            if(hit&&(el.contains(hit)||hit.contains(el)||hit.matches('[data-helm-edit]')&&hit.parentElement.contains(el))) (regions[area]??=[]).push(match[0])
           }
         }
         const {width,height}=document.querySelector('#stage').getBoundingClientRect()
         rule.remove()
         return {width,height,regions}
       })
-      assert.equal(await p.isVisible('aside'),view==='chart')
+      assert.equal(await p.isVisible('aside'),!shell&&view==='chart')
       const counts=Object.fromEntries(Object.entries(measure.regions).map(([k,v])=>[k,v.length]))
       const total=Object.values(counts).reduce((a,b)=>a+b,0)
       assert.ok(total>0)

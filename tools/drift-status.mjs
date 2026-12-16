@@ -21,37 +21,71 @@ async function check(viewport,time,checksum){
   await p.click('[data-act=continueBattle]')
   await p.waitForSelector('#map:visible')
   await p.evaluate(()=>document.fonts.ready.then(()=>true))
-  const inspect=()=>p.evaluate(()=>{
+  const edge=await p.isVisible('#stationsToggle')
+  const inspect=()=>p.evaluate(edge=>{
     const q=selector=>document.querySelector(selector)
-    const clear=el=>{
+    const clear=(el,owner=el)=>{
+      // The warning passes pointers to the map. A dial passes them to its editor.
       const r=el.getBoundingClientRect()
-      return r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&
-        el.scrollWidth<=el.clientWidth+1&&[.1,.5,.9].every(f=>el.contains(document.elementFromPoint(r.left+f*r.width,r.top+r.height/2)))
+      return el.checkVisibility()&&r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&
+        el.scrollWidth<=el.clientWidth+1&&[.1,.5,.9].every(f=>owner.contains(document.elementFromPoint(r.left+f*r.width,r.top+r.height/2)))
     }
-    const controls=['#heading','#speed','#depth','#toggleAhead','[data-act=pause]','button[aria-label="Decrease depth"]']
+    const eta=q(edge?'#clearance':'#eta')
+    const clearance=q(edge?'.instrument:has(#depth) .edgeNotice':'#helmColumn span')
+    const controls=edge?
+      ['[data-helm-edit=heading]','[data-helm-edit=speed]','[data-helm-edit=depth]','#stationsToggle','[data-act=pause]']:
+      ['#heading','#speed','#depth','#toggleAhead','[data-act=pause]','button[aria-label="Decrease depth"]']
     return {clock:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
       orders:['#heading','#speed','#depth'].map(id=>Number(q(id).value)),
       speed:q('#speedVal').innerText,depth:q('#depthVal').innerText,
-      eta:q('#eta').innerText,etaVisible:clear(q('#eta')),
-      clearance:q('#helmColumn span').innerText,clearanceVisible:clear(q('#helmColumn span')),
+      eta:eta.innerText,etaVisible:clear(eta,edge?q('#map'):eta),
+      clearance:clearance.innerText,clearanceVisible:clear(clearance,edge?q('[data-helm-edit=depth]'):clearance),
       blocked:controls.filter(id=>q(id).disabled||!clear(q(id)))}
-  })
+  },edge)
+  async function toggleProfile(){
+    if(edge){
+      await p.click('#stationsToggle')
+      await p.getByRole('button',{name:'Chart tools'}).click()
+    }
+    await p.click('#toggleAhead')
+  }
   const state=await inspect()
   const shot=viewport.width+'-'+time+'.jpg'
   report.runs.push({viewport,fixture,shot,...state})
   console.log(viewport.width,time,state)
   await p.screenshot({path:out+'/'+shot,quality:84})
-  assert.equal(state.clock,(time===18?'00:18':'01:04')+' / 120:00')
+  assert.equal(state.clock,(time===18?'00:18':'01:04')+(edge?'':' / 120:00'))
   assert.ok(state.paused)
   assert.deepEqual(state.orders,[36,0,220])
   assert.equal(state.speed,'0 kn')
-  assert.equal(state.clearance,time===18?'Under keel 46 m':'Grounded')
-  assert.equal(state.eta,before?'Drifting':time===18?'Grounding risk':'Grounded')
+  if(edge){
+    assert.match(state.eta,time===18?/Grounding in 00:46/:/Grounded/)
+    assert.match(state.clearance,time===18?/Limit 165 m/:/Grounded/)
+    await p.click('#patrolTaskNow')
+    assert.match(await p.innerText('#orderDetails'),time===18?/119:42 left/:/118:56 left/)
+    await p.click('#deskClose')
+    for(const key of ['heading','speed','depth']){
+      await p.click('[data-helm-edit='+key+']')
+      await p.locator('#'+key).click({trial:true})
+      if(key==='depth')await p.locator('button[aria-label="Decrease depth"]').click({trial:true})
+      await p.keyboard.press('Escape')
+    }
+  }else{
+    assert.equal(state.clearance,time===18?'Under keel 46 m':'Grounded')
+    assert.equal(state.eta,before?'Drifting':time===18?'Grounding risk':'Grounded')
+  }
   assert.ok(state.etaVisible&&state.clearanceVisible)
   assert.deepEqual(state.blocked,[])
-  await p.click('#toggleAhead')
+  await toggleProfile()
   await p.waitForSelector('#aheadGraph:visible')
-  await p.click('#toggleAhead')
+  if(edge){
+    // The profile opens on least clearance. Home inspects the current keel.
+    await p.locator('#aheadGraph').press('Home')
+    const now=p.locator('#depthAhead output').nth(2)
+    assert.ok(await now.isVisible())
+    assert.equal(await now.innerText(),time===18?'46 m':'0 m')
+  }
+  await toggleProfile()
   assert.ok(await p.isHidden('#aheadGraph'))
   assert.deepEqual(await inspect(),state)
   await p.context().close()

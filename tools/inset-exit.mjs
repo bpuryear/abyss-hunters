@@ -75,6 +75,8 @@ try{
     await p.goto(url)
     await p.click('[data-act=continueBattle]')
     await p.waitForSelector('[data-act=pause].active')
+    const edge=await p.isVisible('#stationsToggle')
+    if(edge)await p.click('[data-helm-edit=speed]')
     await p.locator('#speed').press('ArrowRight')
     const start=await helm()
     assert.ok(start.paused&&start.clock.startsWith(clock))
@@ -87,6 +89,12 @@ try{
     await p.mouse.move(1,1)
     await p.keyboard.press('v')
     await p.waitForSelector('#game.exterior #sea:visible')
+    if(edge){
+      await p.click('#stationsToggle')
+      await p.getByRole('button',{name:'Camera',exact:true}).click()
+      await p.click('#deskBody [data-act=inset]')
+      await p.click('#deskClose')
+    }
     const map=p.locator('#map:visible')
     await map.waitFor()
     await p.screenshot({path:out+'/'+id+'.jpg',quality:88})
