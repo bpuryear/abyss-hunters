@@ -1,0 +1,1128 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "ea6064bc7bb4b6bdff3742797163fcec39e0dc6d605402f3a0481f70764ff320",
+  "fixture": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+  "names": [
+    "PETREL",
+    "KELDA",
+    "SKELD",
+    "TERN",
+    "ROYAL VIKING STAR",
+    "FJORD",
+    "BERGEN",
+    "PUFFIN"
+  ],
+  "limits": "Paused 03:24 chart with seven other vessels and Skeld site. CSS pixel union of visible DOM panel rectangles over map including pointer-transparent elements. Counts gaps inside panels. Excludes symbols and HUD drawn on canvas. Center hits do not prove complete label legibility or player comprehension.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1150,
+        "height": 720
+      },
+      "scale": 100,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1150,
+          "height": 522,
+          "top": 48,
+          "right": 1150,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1150,
+          "height": 522,
+          "top": 48,
+          "right": 1150,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 600300,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 737.515625,
+            "right": 1134,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 491.4921875,
+            "right": 658.5078125,
+            "top": 492.375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 577685.693359375,
+        "percent": 3.767167523009329,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.76880354581823
+      }
+    },
+    {
+      "viewport": {
+        "width": 1150,
+        "height": 720
+      },
+      "scale": 120,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1150,
+          "height": 522,
+          "top": 48,
+          "right": 1150,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1150,
+          "height": 522,
+          "top": 48,
+          "right": 1150,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 600300,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 737.515625,
+            "right": 1134,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 474.7578125,
+            "right": 675.2421875,
+            "top": 485.84375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 24848.29443359375,
+        "uncovered": 575451.7055664062,
+        "percent": 4.139312749224346,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.49899825681234
+      }
+    },
+    {
+      "viewport": {
+        "width": 1151,
+        "height": 720
+      },
+      "scale": 100,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1151,
+          "height": 522,
+          "top": 48,
+          "right": 1151,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1151,
+          "height": 522,
+          "top": 48,
+          "right": 1151,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 600822,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 738.515625,
+            "right": 1135,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 491.9921875,
+            "right": 659.0078125,
+            "top": 492.375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 578207.693359375,
+        "percent": 3.763894571208278,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.771176435874
+      }
+    },
+    {
+      "viewport": {
+        "width": 1151,
+        "height": 720
+      },
+      "scale": 120,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1151,
+          "height": 522,
+          "top": 48,
+          "right": 1151,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1151,
+          "height": 522,
+          "top": 48,
+          "right": 1151,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 600822,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 738.515625,
+            "right": 1135,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 475.2578125,
+            "right": 675.7421875,
+            "top": 485.84375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 24848.29443359375,
+        "uncovered": 575973.7055664062,
+        "percent": 4.135716474029538,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.50160555632858
+      }
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "scale": 100,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1152,
+          "height": 522,
+          "top": 48,
+          "right": 1152,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1152,
+          "height": 522,
+          "top": 48,
+          "right": 1152,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 601344,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 739.515625,
+            "right": 1136,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 492.4921875,
+            "right": 659.5078125,
+            "top": 492.375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 578729.693359375,
+        "percent": 3.7606273016152154,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.77354520632898
+      }
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "scale": 120,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1152,
+          "height": 522,
+          "top": 48,
+          "right": 1152,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1152,
+          "height": 522,
+          "top": 48,
+          "right": 1152,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 601344,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 739.515625,
+            "right": 1136,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 475.7578125,
+            "right": 676.2421875,
+            "top": 485.84375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 24848.29443359375,
+        "uncovered": 576495.7055664062,
+        "percent": 4.132126442368054,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.50420832928316
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1280,
+          "height": 522,
+          "top": 48,
+          "right": 1280,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1280,
+          "height": 522,
+          "top": 48,
+          "right": 1280,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 668160,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 867.515625,
+            "right": 1264,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 556.4921875,
+            "right": 723.5078125,
+            "top": 492.375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 645545.693359375,
+        "percent": 3.384564571453694,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 70.04619068569608
+      },
+      "camera": [
+        "YOUR BOAT · SABLEVIEW 274° W",
+        ""
+      ],
+      "afterWatch": [
+        "YOUR BOAT · SABLEVIEW 274° W",
+        ""
+      ],
+      "returned": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1280,
+          "height": 522,
+          "top": 48,
+          "right": 1280,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1280,
+          "height": 522,
+          "top": 48,
+          "right": 1280,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 668160,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 867.515625,
+            "right": 1264,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 556.4921875,
+            "right": 723.5078125,
+            "top": 492.375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 645545.693359375,
+        "percent": 3.384564571453694,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 70.04619068569608
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 120,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1280,
+          "height": 522,
+          "top": 48,
+          "right": 1280,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1280,
+          "height": 522,
+          "top": 48,
+          "right": 1280,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 668160,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 867.515625,
+            "right": 1264,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 539.7578125,
+            "right": 740.2421875,
+            "top": 485.84375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 24848.29443359375,
+        "uncovered": 643311.7055664062,
+        "percent": 3.7189137981312483,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 69.80378749635484
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 720
+      },
+      "scale": 100,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1440,
+          "height": 522,
+          "top": 48,
+          "right": 1440,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1440,
+          "height": 522,
+          "top": 48,
+          "right": 1440,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 751680,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 1027.515625,
+            "right": 1424,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 636.4921875,
+            "right": 803.5078125,
+            "top": 492.375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 729065.693359375,
+        "percent": 3.0085018412921722,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 70.31883616506317
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 720
+      },
+      "scale": 120,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1440,
+          "height": 522,
+          "top": 48,
+          "right": 1440,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1440,
+          "height": 522,
+          "top": 48,
+          "right": 1440,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 751680,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 1027.515625,
+            "right": 1424,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 619.7578125,
+            "right": 820.2421875,
+            "top": 485.84375,
+            "bottom": 520,
+            "pointer": "none"
+          }
+        ],
+        "union": 24848.29443359375,
+        "uncovered": 726831.7055664062,
+        "percent": 3.305701153894443,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 70.10336666342653
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 720
+      },
+      "scale": 100,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1920,
+          "height": 522,
+          "top": 48,
+          "right": 1920,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1920,
+          "height": 522,
+          "top": 48,
+          "right": 1920,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 1002240,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 1507.515625,
+            "right": 1904,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 876.4921875,
+            "right": 1043.5078125,
+            "top": 490.375,
+            "bottom": 518,
+            "pointer": "none"
+          }
+        ],
+        "union": 22614.306640625,
+        "uncovered": 979625.693359375,
+        "percent": 2.256376380969129,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 70.86412712379739
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 720
+      },
+      "scale": 120,
+      "roomy": {
+        "stage": {
+          "x": 0,
+          "y": 48,
+          "width": 1920,
+          "height": 522,
+          "top": 48,
+          "right": 1920,
+          "bottom": 570,
+          "left": 0
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 1920,
+          "height": 522,
+          "top": 48,
+          "right": 1920,
+          "bottom": 570,
+          "left": 0
+        },
+        "area": 1002240,
+        "panels": [
+          {
+            "id": "plotTools",
+            "left": 14,
+            "right": 180.03125,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "zoom",
+            "left": 1507.515625,
+            "right": 1904,
+            "top": 526,
+            "bottom": 558,
+            "pointer": "auto"
+          },
+          {
+            "id": "hint",
+            "left": 859.7578125,
+            "right": 1060.2421875,
+            "top": 483.84375,
+            "bottom": 518,
+            "pointer": "none"
+          }
+        ],
+        "union": 24848.29443359375,
+        "uncovered": 977391.7055664062,
+        "percent": 2.4792758654208322,
+        "labels": [
+          "SABLE",
+          "FJORD",
+          "BERGEN",
+          "PUFFIN",
+          "PETREL",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "scale": [
+          "5 km · SYMBOLS ENLARGED"
+        ],
+        "controls": 31,
+        "helm": {
+          "clock": "03:24 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "viewportPercent": 70.7025249975699
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

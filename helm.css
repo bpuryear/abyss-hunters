@@ -185,3 +185,25 @@
 /* The arrow follows actual rotation through a reversal of the order. */
 #helmTurn{color:var(--mint);line-height:0;flex:0 1 18px;min-width:0}
 #helmTurn svg{display:block;width:100%}
+
+/* Pair the objective with the watch only when the hull is all clear.
+   Keep the full dispatch row for faults, crew calls and guide actions. */
+@media(min-width:1150px){
+  #game.single.folded.regionalOrders.manualOrders:not(.photo,.exterior,.combat,.sealedHelm,.patrolSummary):has(>#helm.compact):has(#crewCall[hidden]):has(#dispatch [data-act=foldGuide][hidden]):has(#faults.sound){
+    grid-template-rows:42px minmax(var(--stageMin,310px),1fr) minmax(46px,max-content) auto;
+    grid-template-columns:clamp(200px,19vw,320px) minmax(0,1fr);
+    & #stage{grid-column:1/-1}
+    & #top{padding-block:4px}
+    & #helm.compact{
+      height:68px;
+      grid-template-columns:1fr 1.12fr 1.12fr minmax(355px,1.28fr)
+    }
+    & #helm.compact .instrument:nth-child(4){padding-top:5px}
+    & #watchLine{grid-column:2;grid-row:3;gap:6px;padding-inline:6px}
+    & #watchLine>div{padding-left:6px}
+    & #dispatch{grid-column:1;grid-row:3;flex-direction:column;justify-content:center;align-items:flex-start;padding:3px 10px;gap:2px;border-left:3px solid #98dad6;background:#163136}
+    & #dispatch span{white-space:normal;font-weight:600;color:#bef1ee}
+    & #dispatch strong{font-size:11px}
+    & #dispatch b{display:none}
+  }
+}
