@@ -1,0 +1,280 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "45288148305520ce4c6f3fe209994bfbb7925ab6006718e40405622ff0a4c564",
+  "method": "Offline campaign boards. Mouse then keyboard opening, Escape then Enter on Keep. Compare all stored values against first board opening.",
+  "runs": [
+    {
+      "screen": "northLine",
+      "stages": {
+        "board": {
+          "open": true,
+          "screen": null,
+          "title": "North Line",
+          "labelledby": null,
+          "focus": "BUTTON",
+          "focusVisible": false,
+          "hit": true,
+          "named": false
+        },
+        "prompt": {
+          "open": true,
+          "screen": null,
+          "title": "Campaign seed",
+          "labelledby": null,
+          "focus": "BODY",
+          "focusVisible": false,
+          "hit": true,
+          "named": false
+        },
+        "escape": {
+          "open": false,
+          "screen": null,
+          "title": null,
+          "labelledby": null,
+          "focus": "continueBattle",
+          "focusVisible": true,
+          "hit": true,
+          "named": false
+        },
+        "prompt-keyboard": {
+          "open": true,
+          "screen": null,
+          "title": "Campaign seed",
+          "labelledby": null,
+          "focus": "BODY",
+          "focusVisible": false,
+          "hit": true,
+          "named": false
+        },
+        "keep": {
+          "open": true,
+          "screen": null,
+          "title": "North Line",
+          "labelledby": null,
+          "focus": "BUTTON",
+          "focusVisible": true,
+          "hit": true,
+          "named": false
+        }
+      },
+      "storageKeys": [
+        [
+          "abyss.line.1",
+          "abyss.single.1",
+          "options"
+        ],
+        []
+      ],
+      "storageHash": "e5c1d61a9b12b48853acb2d429f76be6489e55047a8304370b73f93255b8d2e0"
+    },
+    {
+      "screen": "breakwater",
+      "stages": {
+        "board": {
+          "open": true,
+          "screen": null,
+          "title": "Breakwater",
+          "labelledby": null,
+          "focus": "BUTTON",
+          "focusVisible": false,
+          "hit": true,
+          "named": false
+        },
+        "prompt": {
+          "open": true,
+          "screen": null,
+          "title": "New operation",
+          "labelledby": null,
+          "focus": "BODY",
+          "focusVisible": false,
+          "hit": true,
+          "named": false
+        },
+        "escape": {
+          "open": false,
+          "screen": null,
+          "title": null,
+          "labelledby": null,
+          "focus": "continueBattle",
+          "focusVisible": true,
+          "hit": true,
+          "named": false
+        },
+        "prompt-keyboard": {
+          "open": true,
+          "screen": null,
+          "title": "New operation",
+          "labelledby": null,
+          "focus": "BODY",
+          "focusVisible": false,
+          "hit": true,
+          "named": false
+        },
+        "keep": {
+          "open": true,
+          "screen": null,
+          "title": "Breakwater",
+          "labelledby": null,
+          "focus": "BUTTON",
+          "focusVisible": true,
+          "hit": true,
+          "named": false
+        }
+      },
+      "storageKeys": [
+        [
+          "abyss.breakwater.1",
+          "abyss.single.1",
+          "options"
+        ],
+        []
+      ],
+      "storageHash": "a74590083527e0dec0e96a03b086c92dc45dc4110426e83314c66d068d4280b2"
+    }
+  ],
+  "losses": [
+    {
+      "screen": "northLine",
+      "stage": "board",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "northLine",
+      "stage": "board",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "northLine",
+      "stage": "prompt",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "northLine",
+      "stage": "prompt",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "northLine",
+      "stage": "prompt",
+      "issue": "expected focus on returnLine"
+    },
+    {
+      "screen": "northLine",
+      "stage": "escape",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "northLine",
+      "stage": "escape",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "northLine",
+      "stage": "escape",
+      "issue": "expected focus on newWar"
+    },
+    {
+      "screen": "northLine",
+      "stage": "prompt-keyboard",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "northLine",
+      "stage": "prompt-keyboard",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "northLine",
+      "stage": "prompt-keyboard",
+      "issue": "expected focus on returnLine"
+    },
+    {
+      "screen": "northLine",
+      "stage": "keep",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "northLine",
+      "stage": "keep",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "northLine",
+      "stage": "keep",
+      "issue": "expected focus on newWar"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "board",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "board",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "prompt",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "prompt",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "prompt",
+      "issue": "expected focus on theatre"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "escape",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "escape",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "escape",
+      "issue": "expected focus on resetTheatre"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "prompt-keyboard",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "prompt-keyboard",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "prompt-keyboard",
+      "issue": "expected focus on theatre"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "keep",
+      "issue": "screen identity"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "keep",
+      "issue": "accessible name"
+    },
+    {
+      "screen": "breakwater",
+      "stage": "keep",
+      "issue": "expected focus on resetTheatre"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

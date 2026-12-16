@@ -1,0 +1,181 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "b7afc3e6de61b03b03a936fa2685af85271588dca6feb5a31cf4058111504770",
+  "method": "Offline campaign boards. Mouse then keyboard opening, Escape then Enter on Keep. Compare all stored values against first board opening.",
+  "runs": [
+    {
+      "screen": "northLine",
+      "stages": {
+        "board": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "BUTTON",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "prompt": {
+          "open": true,
+          "screen": "campaignSeed",
+          "title": "Campaign seed",
+          "labelledby": "panelTitle",
+          "focus": "returnLine",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "escape": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "newWar",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "prompt-keyboard": {
+          "open": true,
+          "screen": "campaignSeed",
+          "title": "Campaign seed",
+          "labelledby": "panelTitle",
+          "focus": "returnLine",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "keep": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "newWar",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "other-escape": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "newWar",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "other-keep": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "newWar",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        }
+      },
+      "storageKeys": [
+        [
+          "abyss.line.1",
+          "abyss.single.1",
+          "options"
+        ],
+        []
+      ],
+      "storageHash": "e5c1d61a9b12b48853acb2d429f76be6489e55047a8304370b73f93255b8d2e0",
+      "updatedStorageHash": "582dadb481d651d24e87aed42ccb07ec9c5ddcf2d789d1d561575a0a148b2e51"
+    },
+    {
+      "screen": "breakwater",
+      "stages": {
+        "board": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "BUTTON",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "prompt": {
+          "open": true,
+          "screen": "newOperation",
+          "title": "New operation",
+          "labelledby": "panelTitle",
+          "focus": "theatre",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "escape": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "resetTheatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "prompt-keyboard": {
+          "open": true,
+          "screen": "newOperation",
+          "title": "New operation",
+          "labelledby": "panelTitle",
+          "focus": "theatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "keep": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "resetTheatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "other-escape": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "resetTheatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "other-keep": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "resetTheatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        }
+      },
+      "storageKeys": [
+        [
+          "abyss.breakwater.1",
+          "abyss.single.1",
+          "options"
+        ],
+        []
+      ],
+      "storageHash": "a74590083527e0dec0e96a03b086c92dc45dc4110426e83314c66d068d4280b2",
+      "updatedStorageHash": "0f3f9e7beb8ba2805d8d38b9898d3f6e496f31c65cf2aabae163a284e4c96138"
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}
