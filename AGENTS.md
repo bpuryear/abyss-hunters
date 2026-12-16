@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · [#102 spoken helm orders](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/helm-speech`. Compare keyboard focus and spoken actual versus ordered values for heading, speed and depth. Verify Escape and held clock in a restored patrol. Separate reader output from browser accessibility data.
+
 **Build → Roadmap · [#102 archived Open ocean crossings](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/ocean-history`. [Crossing evidence](docs/OCEAN_HISTORY.md) · Versions 13–15 and 20–30 now restore in the patrol shell. Roadmap, compare v22 hold lengths with Q, then check the v30 report stops at 00:12 and 03:12. The three archived station choices must preserve keyboard focus. #102 stays open.
 
 **Build → Roadmap · [#102 archived pilot bookings](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/pilot-history`. [Pilot replay evidence](docs/PILOT_HISTORY.md) · Versions 11–12 share the patrol shell. Roadmap, compare West at 01:00 with switching West at 02:00. Check the restart instruction, permit labels and focus after reopening through Orders at 900 px. Older crossing journals still need review. #102 remains open.
