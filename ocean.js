@@ -7,7 +7,7 @@ import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
 import {regionalBed} from './regional-bed.js'
 import {waterColumn} from './pressure.js'
-import {surfaceLine,submergedLift,waveFreedom} from './hull-water.js'
+import {surfaceLine,submergedLift,waveFreedom,wakeLift} from './hull-water.js'
 import {oceanLight} from './ocean-light.js'
 export {submergedLift} from './hull-water.js'
 import {floorMesh} from './floor-mesh.js'
@@ -1011,7 +1011,6 @@ export function createOcean(canvas){
  let spar
  const foam=departureFoam(scene)
  const trail=wakeTrail(scene,uniforms.front)
- const hullLift=depth=>submergedLift(depth,boat.userData.bottom)
  const contacts=new Map()
  const eyePoint=new T.Vector3(),look=new T.Vector3()
  const zero=new T.Vector2()
@@ -1389,7 +1388,7 @@ export function createOcean(canvas){
    kelp(patch,bed,camera,s.time+fraction,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
-   trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?hullLift:undefined)
+   trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?wakeLift(s,boat.userData.bottom,clearance):undefined)
    trail.draw(s,t,light,camera.position.y>depth)
    const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
    if(wildlife){

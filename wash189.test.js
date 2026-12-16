@@ -1,3 +1,5 @@
+import {wakeLift,submergedLift} from './hull-water.js'
+import {waterColumn} from './pressure.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Scene} from 'three'
@@ -110,4 +112,22 @@ test('each release uses the rendered hull height at its own depth',()=>{
   const [live,old]=path(scene.getObjectByName('Sable submerged wash'))
   near(live,0,3,42.5)
   near(old,0,4.5,50.5)
+})
+
+test('wash follows a shallow keel while older releases keep their local floor after restore',()=>{
+  const scene=new Scene(),trail=wakeTrail(scene)
+  const battle={c:{region:2},relief164:2,index:0,footprint172:true}
+  const now=pose(1,{x:1790,y:-15040,depth:8,battle})
+  const old={...now,time:0,y:now.y-20}
+  const gap=waterColumn(now).clearance,prior=waterColumn(old).clearance
+  assert.ok(gap>0&&gap<.25)
+  const bottom=-5
+  const lift=d=>submergedLift(8,bottom,d)
+  assert.ok(Math.abs(lift(gap)-lift(prior))>1e-5)
+  for(const {time,x,y,heading,depth,speed} of [old,now])
+    trail.sample({time,x,y,heading,depth,speed})
+  trail.underwater(now,1,true,900,wakeLift(now,bottom,gap))
+  const [live,previous]=path(scene.getObjectByName('Sable submerged wash'))
+  near(live,0,lift(gap),42.5)
+  near(previous,0,lift(prior),62.5)
 })

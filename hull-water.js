@@ -1,3 +1,4 @@
+import {waterColumn} from './pressure.js'
 import {keel} from './seabed.js'
 
 // One vertical datum for the surface, boat and terrain. Depth is positive
@@ -20,4 +21,18 @@ export function waveFreedom(clearance=Infinity){
 export function submergedLift(depth,bottom,clearance=Infinity){
   const correction=surfaceLine-keel-bottom
   return correction*(1-(1-ease(depth/16))*waveFreedom(clearance))
+}
+
+// Restored wake samples contain only the course. Recover the local floor
+// from each release pose once, so crossing a bank never lifts the whole trail.
+export function wakeLift(s,bottom,clearance){
+  return (depth,release)=>{
+    if(!release)return submergedLift(depth,bottom,clearance)
+    if(depth>=16||clearance===Infinity)return submergedLift(depth,bottom)
+    release.clearance??=waterColumn({
+      battle:s.battle,hazards:s.hazards,hull:s.hull,
+      x:release.x,y:release.y,heading:release.angle*180/Math.PI,depth
+    }).clearance
+    return submergedLift(depth,bottom,release.clearance)
+  }
 }
