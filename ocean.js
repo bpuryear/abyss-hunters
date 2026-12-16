@@ -1,3 +1,4 @@
+import {compassHold} from './compass-hold.js'
 import {followTurn} from './follow-turn.js'
 import {shingleBed} from './models/shingle-bed.js'
 import {kelpBed} from './models/kelp-bed.js'
@@ -1036,6 +1037,15 @@ export function createOcean(canvas){
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
  const turn=followTurn()
+ const compass=compassHold()
+ render.holdView=on=>{
+   if(on)releasePin()
+   const bias=compass.set(on,on&&displayed.heading!=null?{
+     heading:displayed.heading,orbit:az,direction:camera.getWorldDirection(look)
+   }:null)
+   az+=bias;a+=bias
+   cached=''
+ }
  let turnYaw=0,keepPhotoYaw=false
  // Keep the pose associated with the last displayed camera, even between ticks.
  const displayed={}
@@ -1149,7 +1159,9 @@ export function createOcean(canvas){
    const pitch=ownLow&&render.followBoat&&!transit?
      followPitch(elevation,viewRadius,depth-origin.y-liftCamera):elevation
    followElevation=pitch!==elevation?pitch:undefined
-   camera.position.setFromSphericalCoords(viewRadius,Math.PI/2-pitch-motion.elevation,az+turnYaw+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
+   const inclination=Math.PI/2-pitch-motion.elevation
+   const yaw=compass.update(s.heading,turnYaw+.025*Math.sin(t*.24),az,viewRadius*Math.sin(inclination))
+   camera.position.setFromSphericalCoords(viewRadius,inclination,az+yaw+focusAngle+motion.azimuth)
    camera.position.add(origin)
    camera.position.y+=liftCamera
    const clearance=region&&(bed||b.current)?waterColumn(s).clearance:Infinity
@@ -1527,6 +1539,7 @@ export function createOcean(canvas){
    followElevation=undefined
    sharedOrbit=false
    turn.reset()
+   compass.reset()
    turnYaw=0;keepPhotoYaw=false
    trail.reset()
    breaker.begin()

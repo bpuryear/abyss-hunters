@@ -8,6 +8,7 @@ const {build}=require('esbuild'),{chromium}=require('playwright-core')
 const out=process.env.OUT||'results/scale87',viewport={width:960,height:540}
 const hash=b=>createHash('sha256').update(b).digest('hex')
 await mkdir(out,{recursive:true})
+const hold=process.argv.includes('--hold')
 const probe=`
 import * as T from 'three'
 import {startEncounter} from './planner.js'
@@ -32,6 +33,7 @@ window.begin=depth=>{
  Object.assign(s,{depth,targetDepth:depth,speed:16,targetSpeed:16})
  order(s,'heading',126)
  draw.reset()
+ if(${hold})draw.holdView(true)
  draw.followBoat=true
  draw.preset('quarter',true)
  draw.sample(s)
@@ -39,6 +41,7 @@ window.begin=depth=>{
 window.photoCheck=()=>{
  const yaw=()=>Math.atan2(camera.x,camera.z)
  const follow=yaw()
+ draw.holdView(false)
  draw.photo(true)
  draw.followBoat=false
  window.take(s.time)
@@ -57,12 +60,12 @@ window.take=t=>{
  draw(watchView(s),s.time,false,null,0,s.time,true,false,0,undefined,0,undefined,false,1)
  const {floor,clearance}=waterColumn(s)
  const {x,y,depth,heading,speed,targetHeading}=s
- return {t:s.time,x,y,depth,heading,speed,targetHeading,floor,clearance,camera,glError:canvas.getContext('webgl2').getError()}
+ return {view:draw.viewAngle,t:s.time,x,y,depth,heading,speed,targetHeading,floor,clearance,camera,glError:canvas.getContext('webgl2').getError()}
 }
 `
 const {outputFiles:[bundle]}=await build({stdin:{contents:probe,resolveDir:process.cwd()},bundle:true,write:false,minify:true,format:'iife'})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
-const report={viewport,browser:browser.version(),bundle:hash(bundle.contents),seed:1987,mode:'ocean207-2',preset:'quarter submerged',method:'Identical synthetic initial positions and 16 kn speeds, depths 24 and 80 m. Manual heading 036 to 126. One-second simulation ticks and trail samples, 2 s captures. Camera local metres relative to boat origin. Renderer fixture only, no HUD or FPS measurement.',runs:[],errors:[]}
+const report={hold,viewport,browser:browser.version(),bundle:hash(bundle.contents),seed:1987,mode:'ocean207-2',preset:'quarter submerged',method:'Identical synthetic initial positions and 16 kn speeds, depths 24 and 80 m. Manual heading 036 to 126. One-second simulation ticks and trail samples, 2 s captures. Camera local metres relative to boat origin. Renderer fixture only, no HUD or FPS measurement.',runs:[],errors:[]}
 try{
  const p=await browser.newPage({viewport})
  p.on('pageerror',e=>report.errors.push(e.message))
@@ -100,7 +103,8 @@ try{
    // Submerged quarter starts at 2.34 radians. A rigid follow would
    // preserve this angle apart from bob, even during the 20° turn.
    const lag=(angles.follow-2.34-bob)*180/Math.PI
-   assert.ok(lag>10&&lag<=14.001,'Unexpected turn offset '+lag)
+   if(hold)assert.ok(frames.every(f=>f.view===frames[0].view),'Compass drift')
+   else assert.ok(lag>10&&lag<=14.001,'Unexpected turn offset '+lag)
    assert.ok(Math.abs(angles.follow-angles.free)<1e-6)
    assert.ok(Math.abs(angles.beam-Math.PI/2-bob)<1e-6)
    assert.ok(Math.abs(angles.kept-angles.beam)<1e-6)

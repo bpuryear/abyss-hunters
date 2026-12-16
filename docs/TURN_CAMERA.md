@@ -24,3 +24,28 @@ Run `npm run build && npm run offline && node tools/turn-exterior.mjs` for a sep
 ## Formation exit follow-up
 
 A late review of #89 found a missing caption when the preview moved from a group to a vessel outside it. Resolve the group view first. A Node VM check of the opening of refresh on 73874a4 and the reordered version reproduced the loss and confirmed the caption now remains only for the new exterior subject. Group, Photo, station, wake and chart views still clear it. The separate 1× exterior check passed again.
+
+## Hold the view through a turn
+
+[Scale and movement #3](https://github.com/bpuryear/abyss-hunters/issues/3) · The default camera catches up during longer turns. The fixed camera lets Sable sail out of frame. To watch the entire turn while retaining helm control, select **Hold view** in the exterior corner HUD or press **Shift+G**. The amber **HELD** marker identifies the direction on the compass. Drag to choose another direction or scroll to zoom. Release with the same shortcut. Changing to another station, Photo or the full HUD releases the hold. A fixed pass with **G** ends when you select **Hold view**. The camera recentres on the boat while retaining the current compass direction.
+
+The camera rotates around the boat but looks six metres forward of the centre of rotation. The hold accounts for that offset as the horizontal orbit radius changes. It has no simulation state or saved orders. The standard follow remains the default because it shows more of the hull in this comparison.
+
+### Matched turn at 16 kn
+
+Run `OUT=results/held node tools/scale87.mjs --hold` and repeat without the flag in another directory. The [held frames](evidence/turn-camera/held/report.json) start from the same quarter view as the [follow comparison](evidence/turn-camera/new/report.json). At 24 m and 80 m depth the boat turns from 036° to 056° while the held compass stays at 264°. Both pairs start with identical JPEG hashes.
+
+| Depth | Follow at 12 s | Held at 12 s |
+| --- | --- | --- |
+| 24 m | [A](evidence/turn-camera/new/depth-24-12.jpg) | [B](evidence/turn-camera/held/depth-24-12.jpg) |
+| 80 m | [D](evidence/turn-camera/new/depth-80-12.jpg) | [C](evidence/turn-camera/held/depth-80-12.jpg) |
+
+One independent AI reader saw anonymous frames at 0, 6 and 12 seconds. They preferred B and C for reading the turn, A and D for seeing the hull. They found little separation through six seconds, a faint wake compatible with camera motion, and poor contrast between the underside and the deep seabed. These are internal fixture comparisons. Human preference and comparative performance against other games remain open.
+
+### Live corner HUD at 1×
+
+Run `npm run build && npm run offline`, then `OUT=results/compass node tools/hold-view.mjs`. Use `--baseline` and BUILD pointing at the offline build of 1f694e6 to compare the old controls. Both tests start paused at 1152 × 720 and use the helm to order 108°. The [baseline](evidence/turn-camera/held/baseline.json) compass ranged from 273° to 285° through 15 simulated seconds. The [held run](evidence/turn-camera/held/live.json) stayed at 274° over the same interval and until pause at 22 seconds. Capture and input latency changed the pause tick. The boat turned from 036° to 066° with the same speed and depth orders.
+
+[Start](evidence/turn-camera/held/initial.jpg) · [Paused during the turn](evidence/turn-camera/held/end.jpg) · [Following again after a fixed pass](evidence/turn-camera/held/rejoined.jpg)
+
+Review identified a potential jump on switching from a fixed pass to a moving view. The hold now starts from the displayed camera direction. The test checks release, a further turn under the fixed camera, rejoining at the same 274° and a chart round trip. Shift+G is reserved for the corner HUD so it cannot trigger a formation lock. Run `node --test compass-hold.test.js` for north crossings, manual rotation, zoom and release. The browser report measures sampled compass labels. It does not establish frame pacing or M2 performance.

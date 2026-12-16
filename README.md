@@ -1,5 +1,7 @@
 # Project Abyss
 
+**[Hold view](docs/TURN_CAMERA.md#hold-the-view-through-a-turn)** · In Open ocean’s exterior corner HUD, press Shift+G to follow Sable while holding the compass direction. Drag to adjust. Press Shift+G again to turn with the boat. G alone fixes the camera in place.
+
 **[Long patrol recovery](docs/TAB_RECOVERY.md)** · After reloading an interrupted Long patrol in the same browser tab, choose Resume tab for the paused boat. Continue battle opens the manual save. When regional clocks match, compare Manual save or Backup with Resume tab for a differing order. Use Save battle before closing the tab.
 
 **0.220 · [Depth forecast cursor](docs/PROFILE220.md)** · Press Y and hover over the profile or projected chart path to see the same moment in both views. Chart clicks still control the helm.
