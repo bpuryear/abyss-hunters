@@ -138,6 +138,27 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
     }
   }
+  // Pointer displacement and keyboard steps use CSS pixels at the current
+  // chart scale. Neither changes the helm or adds to the order journal.
+  function pan(start,dx,dy){
+    follow=false
+    focus={x:start.x-dx/scale,y:start.y+dy/scale}
+  }
+  function navigate(key){
+    if(!repaint||!(scale>0)||savedChart||canvas.hidden)return false
+    const dx=key==='ArrowLeft'?80:key==='ArrowRight'?-80:0
+    const dy=key==='ArrowUp'?80:key==='ArrowDown'?-80:0
+    if(dx||dy){
+      cancelDrag()
+      pan(focus,dx,dy)
+    }else if(key==='+'||key==='=')adjust('in')
+    else if(key==='-')adjust('out')
+    else return false
+    profile?.hover(null)
+    hover=rulerCursor=null
+    repaint()
+    return true
+  }
   const blocked=e=>covered(readBlocks(),e.offsetX,e.offsetY)
   canvas.onwheel=e=>{
     e.preventDefault()
@@ -184,8 +205,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y
     if(Math.hypot(dx,dy)>5||drag.moved){
       rulerCursor=null
-      drag.moved=true;follow=false
-      focus={x:drag.start.x-dx/scale,y:drag.start.y+dy/scale}
+      drag.moved=true
+      pan(drag.start,dx,dy)
       repaint?.()
     }
   }
@@ -1259,5 +1280,5 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
   }
-  return {draw,adjust,setInset,bookmark,subject,repaint:()=>repaint?.()}
+  return {draw,adjust,navigate,setInset,bookmark,subject,repaint:()=>repaint?.()}
 }

@@ -1,0 +1,973 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "bea193d4782bb294f1d59d76e5a51ccc97b6e83d527b544fbf66cddc50e298f4",
+  "browser": "156.0.8078.79",
+  "method": "Standing text counts whitespace-separated tokens with a letter or digit in visible game DOM text nodes. Includes ticks and pointer-transparent captions. Excludes canvas, CSS-generated content and modal text. Bounds account for scrolling and clipping, not occlusion by other elements.",
+  "runs": [
+    {
+      "name": "opening",
+      "clock": "00:00",
+      "chart": {
+        "blocked": [],
+        "shell": true,
+        "focus": "external",
+        "focusRing": false,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 19,
+        "text": "Hunt Petrel Assignment due 22:00 Stations Exterior Watch [K] 00:00 1× Heading 036° Speed 9 kn Depth 38 m"
+      },
+      "orders": "Hunt Petrel by 22:00\nAssignment due 22:00 · Patrol 120:00 left\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+      "exterior": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 19,
+        "text": "Hunt Petrel Assignment due 22:00 Stations Chart Watch [K] 00:00 1× Heading 036° Speed 9 kn Depth 38 m"
+      },
+      "watch": {
+        "blocked": [
+          "patrolTaskNow",
+          "stationsToggle",
+          "chart",
+          "watchHistory",
+          "pause",
+          "rate",
+          "Heading 036°",
+          "Speed 9 kn",
+          "Depth 38 m"
+        ],
+        "shell": true,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 19,
+        "text": "Hunt Petrel Assignment due 22:00 Stations Chart Watch [K] 00:00 1× Heading 036° Speed 9 kn Depth 38 m"
+      },
+      "focusAfterWatch": "stationsToggle",
+      "returned": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 19,
+        "text": "Hunt Petrel Assignment due 22:00 Stations Exterior Watch [K] 00:00 1× Heading 036° Speed 9 kn Depth 38 m"
+      }
+    },
+    {
+      "name": "regional",
+      "clock": "02:40",
+      "chart": {
+        "blocked": [],
+        "shell": true,
+        "focus": "external",
+        "focusRing": false,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00",
+        "controls": {
+          "clock": "02:40",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 23,
+        "text": "Hunt Petrel Patrol ends 22:00 Stations Exterior Watch [K] 02:40 Report in 11 s 1× Heading 036° Speed 9 kn Depth 38 m"
+      },
+      "orders": "Now · Hunt Petrel\nPatrol 19:20 left\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00\nReport in 11 s",
+      "exterior": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00",
+        "controls": {
+          "clock": "02:40",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 23,
+        "text": "Hunt Petrel Patrol ends 22:00 Stations Chart Watch [K] 02:40 Report in 11 s 1× Heading 036° Speed 9 kn Depth 38 m"
+      },
+      "watch": {
+        "blocked": [
+          "patrolTaskNow",
+          "stationsToggle",
+          "chart",
+          "watchHistory",
+          "pause",
+          "rate",
+          "Heading 036°",
+          "Speed 9 kn",
+          "Depth 38 m"
+        ],
+        "shell": true,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00",
+        "controls": {
+          "clock": "02:40",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 23,
+        "text": "Hunt Petrel Patrol ends 22:00 Stations Chart Watch [K] 02:40 Report in 11 s 1× Heading 036° Speed 9 kn Depth 38 m"
+      },
+      "focusAfterWatch": "stationsToggle",
+      "returned": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00",
+        "controls": {
+          "clock": "02:40",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 23,
+        "text": "Hunt Petrel Patrol ends 22:00 Stations Exterior Watch [K] 02:40 Report in 11 s 1× Heading 036° Speed 9 kn Depth 38 m"
+      }
+    },
+    {
+      "name": "repair",
+      "clock": "06:55",
+      "chart": {
+        "blocked": [],
+        "shell": true,
+        "focus": "external",
+        "focusRing": false,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 37,
+        "text": "Hunt Petrel Patrol ends 22:00 East booked 90 s Stations Exterior Watch [K] 06:55 Report in 12 s 1× Leak contained Drive limited Repair 60 s Heading 036° Speed 9 kn Order 0 kn Depth 38 m"
+      },
+      "orders": "Now · Hunt Petrel\nPatrol 15:05 left\nLeak contained\nDrive limited · Repair 60 s\nSelected · East exit · Booked · Hold 90 s · Traffic 12:59–14:11\nAlternate · West exit · Hold 210 s · No traffic\nStay stopped after repair\nReport in 12 s\nWorkshop in 45 s",
+      "exterior": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 37,
+        "text": "Hunt Petrel Patrol ends 22:00 East booked 90 s Stations Chart Watch [K] 06:55 Report in 12 s 1× Leak contained Drive limited Repair 60 s Heading 036° Speed 9 kn Order 0 kn Depth 38 m"
+      },
+      "watch": {
+        "blocked": [
+          "patrolTaskNow",
+          "stationsToggle",
+          "chart",
+          "watchHistory",
+          "pause",
+          "rate",
+          "Heading 036°",
+          "Depth 38 m"
+        ],
+        "shell": true,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 37,
+        "text": "Hunt Petrel Patrol ends 22:00 East booked 90 s Stations Chart Watch [K] 06:55 Report in 12 s 1× Leak contained Drive limited Repair 60 s Heading 036° Speed 9 kn Order 0 kn Depth 38 m"
+      },
+      "focusAfterWatch": "stationsToggle",
+      "returned": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 37,
+        "text": "Hunt Petrel Patrol ends 22:00 East booked 90 s Stations Exterior Watch [K] 06:55 Report in 12 s 1× Leak contained Drive limited Repair 60 s Heading 036° Speed 9 kn Order 0 kn Depth 38 m"
+      }
+    },
+    {
+      "name": "deadline",
+      "clock": "21:59",
+      "chart": {
+        "blocked": [],
+        "shell": true,
+        "focus": "external",
+        "focusRing": false,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment 0:01",
+        "controls": {
+          "clock": "21:59",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 25,
+        "text": "Hunt Petrel Assignment 0:01 Stations Exterior Watch [K] 21:59 Report in 12 s 1× Heading 036° Speed Drift 0.9 kn 0 kn Depth 38 m"
+      },
+      "orders": "Hunt Petrel by 22:00\nAssignment 0:01 · Patrol 98:01 left\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nReport in 12 s",
+      "exterior": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment 0:01",
+        "controls": {
+          "clock": "21:59",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 25,
+        "text": "Hunt Petrel Assignment 0:01 Stations Chart Watch [K] 21:59 Report in 12 s 1× Heading 036° Speed Drift 0.9 kn 0 kn Depth 38 m"
+      },
+      "watch": {
+        "blocked": [
+          "patrolTaskNow",
+          "stationsToggle",
+          "chart",
+          "watchHistory",
+          "pause",
+          "rate",
+          "Heading 036°",
+          "Speed 0 kn",
+          "Depth 38 m"
+        ],
+        "shell": true,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment 0:01",
+        "controls": {
+          "clock": "21:59",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 25,
+        "text": "Hunt Petrel Assignment 0:01 Stations Chart Watch [K] 21:59 Report in 12 s 1× Heading 036° Speed Drift 0.9 kn 0 kn Depth 38 m"
+      },
+      "focusAfterWatch": "stationsToggle",
+      "returned": {
+        "blocked": [],
+        "shell": true,
+        "focus": "stationsToggle",
+        "focusRing": true,
+        "top": true,
+        "clockVisible": true,
+        "task": "Hunt Petrel\nAssignment 0:01",
+        "controls": {
+          "clock": "21:59",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 25,
+        "text": "Hunt Petrel Assignment 0:01 Stations Exterior Watch [K] 21:59 Report in 12 s 1× Heading 036° Speed Drift 0.9 kn 0 kn Depth 38 m"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

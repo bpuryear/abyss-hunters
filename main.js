@@ -665,6 +665,7 @@ const scene=observeScene($('game'),()=>{if(s)map.repaint()})
 const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
 },$('chartReading'),$('listening'),chartMeasure,link,()=>scene.read().blocks)
+let restoreChartFocus=false
 function view(useSea,keepPlot=false){
   const prior=document.activeElement
   const switching=external!==useSea
@@ -679,6 +680,9 @@ function view(useSea,keepPlot=false){
   external=useSea
   scene.invalidate()
   map.setInset(useSea)
+  const canvas=$('map')
+  if(useSea)canvas.removeAttribute('tabindex')
+  else canvas.tabIndex=0
   pairButton.hidden=true
   // Only an expanded legacy chart needs a sidebar. The folded patrol
   // keeps its controls in place across chart, exterior and inset changes.
@@ -719,7 +723,13 @@ function view(useSea,keepPlot=false){
   act('external').classList.toggle('active',external)
   act('chart').setAttribute('aria-pressed',String(!external))
   act('external').setAttribute('aria-pressed',String(external))
-  if(switching&&prior?.matches('button,[role=button],select,input')&&!panel.open){
+  // Borrow the Chart switch while the full canvas is hidden. If the
+  // player moved to another control, leave focus on that control.
+  if(switching&&useSea)restoreChartFocus=prior===canvas
+  if(switching&&!panel.open&&restoreChartFocus&&(prior===canvas||prior===act('chart'))){
+    const target=useSea?act('chart'):canvas
+    target.focus({preventScroll:true})
+  }else if(switching&&prior?.matches('button,[role=button],select,input')&&!panel.open){
     if(prior===act(external?'chart':'external')||!prior.getClientRects().length)act($('game').classList.contains('patrolShell')?(external?'chart':'external'):(external?'external':'chart')).focus({preventScroll:true})
     else if(document.activeElement!==prior)prior.focus()
   }
@@ -733,6 +743,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[],pilotCase=null
 function start(state,restored=null){
+  restoreChartFocus=false
   endMeasure()
   ruler.restore(restored?.chartPoints)
   listening=false;listenFocus='mix'
@@ -807,7 +818,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders'){
     const controls=$('game').classList.contains('patrolShell')
-      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
+      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
     html='<div class="briefBody">'+controls+html+'</div>'
   }
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
@@ -2858,7 +2869,12 @@ document.onkeydown=e=>{
     }
     return
   }
-  if(!s||panel.open||e.repeat||s.result)return
+  if(!s||panel.open||s.result)return
+  if(e.target===$('map')&&!external&&!seaRequest&&map.navigate(e.key)){
+    e.preventDefault()
+    return
+  }
+  if(e.repeat)return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
