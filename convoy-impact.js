@@ -8,8 +8,20 @@ export function pilotReservation(b){
   return lane?'Pilot fixed at '+b.traffic[lane].name:''
 }
 
+// An appointment is a deadline on watch duty only. Use public events
+// instead of predicting the outcome from the scheduled arrival time.
+export function pilotOutcome(b){
+  if(!b.ocean111||b.exitBooking||b.cargo?.reservedLane||b.traffic.main.hold===b.traffic.alternate.hold)return ''
+  if(b.transfer)return clock(b.transfer.time)+' · Fjord arrived alone. Exit waits swapped.'
+  if(b.missedPilot)return clock(b.missedPilot.time)+' · Fjord missed the deadline. Exit waits unchanged.'
+  const g=b.convoy
+  if(g?.arrivedAt&&g.splitAt)return clock(g.arrivedAt)+' · Fjord arrived alone. Exit waits unchanged.'
+  if(g?.arrivedAt&&g.waitAt)return clock(g.arrivedAt)+' · Fjord stayed with Bergen. Exit waits unchanged.'
+  return ''
+}
+
 // Describe posted terms. A delay is neither a closure nor a predicted arrival.
-export function convoyImpact(s){
+export function convoyImpact(s,outcome=''){
   const b=s.battle
   if(!b?.civilianCrossing)return ''
   const g=b.convoy,t=b.traffic
@@ -19,6 +31,7 @@ export function convoyImpact(s){
     const alert=occupant?occupant.name+' in '+exit+(t.diverted?' · Exit closed.':'.'):
       b.plan.seconds&&t.diverted?'A convoy entering '+exit+' restarts the timer.':''
     if(b.exitBooking)return [alert,pilotReservation(b),'Current waits · '+pilotTimes(t)].filter(Boolean).join('\n')
+    if(outcome)return [alert,outcome,pilotTimes(t)].filter(Boolean).join('\n')
     if(alert)return alert
     if(g?.waitAt<=s.time)return 'Current waits · '+pilotTimes(t)
     if(g?.port197&&g.splitAt&&t.main.hold!==t.alternate.hold){
@@ -35,6 +48,7 @@ export function convoyImpact(s){
     const terms=pilotReservation(b)+'.\n'+pilotTimes(t)
     return blocked?blocked+'\n'+terms:terms
   }
+  if(outcome)return [blocked,outcome,pilotTimes(t)].filter(Boolean).join('\n')
   if(blocked)return blocked
   if(!b.ocean111||t.main.hold===t.alternate.hold){
     const pace=g.splitAt?'Bergen now sets the pace. ':''

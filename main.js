@@ -23,7 +23,7 @@ import {sealedHelm,manualOrders} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
-import {convoyImpact} from './convoy-impact.js'
+import {convoyImpact,pilotOutcome} from './convoy-impact.js'
 import {terminalNotice} from './terminal.js'
 import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
@@ -352,10 +352,12 @@ function incidentMember(){
 }
 function pilotReport(group){
   if(!group.pilotAt)return ''
-  const plan='Fjord’s pilot · '+clock(group.pilotAt)
+  const outcome=pilotOutcome(s.battle)
+  const due=clock(group.pilotAt)
+  const plan=s.battle.ocean112&&s.battle.duty?'Pilot deadline · '+due:'Pilot · '+due+' (no cutoff)'
   const choice=group.splitAt?'Left group at '+clock(group.splitAt):group.waitAt<=s.time?'Stayed with Bergen at '+clock(group.waitAt):'With convoy'
-  const result=group.arrivedAt?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
-  const impact=convoyImpact(s)
+  const result=group.arrivedAt&&(!outcome||s.battle.missedPilot)?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
+  const impact=convoyImpact(s,outcome)
   return '\n'+plan+' · '+choice+result+(impact?'\n'+impact:'')
 }
 function inspectGroup(id){

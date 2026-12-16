@@ -1,7 +1,7 @@
 import {exitDistance} from './arrival-status.js'
 import {manualOrders} from './helm-action.js'
 import {exitOffer} from './return-pilot.js'
-import {pilotReservation} from './convoy-impact.js'
+import {pilotReservation,pilotOutcome} from './convoy-impact.js'
 import {unlocked} from './withdrawal.js'
 import {speedLimit} from './speed-limit.js'
 import {order} from './sim.js'
@@ -188,6 +188,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   </section>`
   }
   const reservation=pilotReservation(s.battle)
+  const outcome=pilotOutcome(s.battle)
   const held=s.battle.plan.seconds
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
@@ -200,6 +201,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
+    ${outcome?'<p class="holdNote">'+outcome+'</p>':''}
     ${offer?portTerms(s):''}
     ${neither?'<p class="late">Current orders reach neither exit by '+clock(s.deadline)+'.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
