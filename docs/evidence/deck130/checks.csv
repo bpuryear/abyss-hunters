@@ -1,0 +1,138 @@
+id,name,fitting,changed,distinct_dusk_states,full_restored,repeat_matches
+kortenaer,Kortenaer,lamp,0,3,yes,4
+kortenaer,Kortenaer,mount,0,3,yes,4
+bremen,Bremen,lamp,0,3,yes,4
+bremen,Bremen,mount,0,3,yes,4
+skram,Peder Skram,lamp,0,3,yes,4
+skram,Peder Skram,mount,4,3,yes,4
+juel,Niels Juel,lamp,0,3,yes,4
+juel,Niels Juel,mount,0,3,yes,4
+wielingen,Wielingen,lamp,0,3,yes,4
+wielingen,Wielingen,mount,0,3,yes,4
+hamburg,Hamburg,lamp,0,3,yes,4
+hamburg,Hamburg,mount,4,3,yes,4
+zuiderkruis,Zuiderkruis,lamp,0,3,yes,4
+iroquois,Iroquois,lamp,0,3,yes,4
+iroquois,Iroquois,mount,0,3,yes,4
+annapolis,Annapolis,lamp,0,3,yes,4
+annapolis,Annapolis,mount,4,3,yes,4
+stlaurent,St. Laurent,lamp,0,3,yes,4
+stlaurent,St. Laurent,mount,4,3,yes,4
+restigouche,Restigouche,lamp,0,3,yes,4
+restigouche,Restigouche,mount,0,3,yes,4
+protecteur,Protecteur,lamp,0,3,yes,4
+tromp,Tromp,lamp,0,3,yes,4
+tromp,Tromp,mount,0,3,yes,4
+suffren,Suffren,lamp,4,3,yes,4
+suffren,Suffren,mount,0,3,yes,4
+fearless,Fearless,lamp,0,3,yes,4
+whidbey,Whidbey Island,lamp,4,3,yes,4
+newport,Newport,lamp,4,3,yes,4
+narvik,Narvik,lamp,0,3,yes,4
+narvik,Narvik,mount,0,3,yes,4
+nordkapp,Nordkapp,lamp,0,3,yes,4
+perry,Oliver Hazard Perry,lamp,0,3,yes,4
+perry,Oliver Hazard Perry,mount,0,3,yes,4
+spruance,Spruance,lamp,4,3,yes,4
+spruance,Spruance,mount,4,3,yes,4
+type42,Type 42,lamp,0,3,yes,4
+type42,Type 42,mount,0,3,yes,4
+type22,Type 22,lamp,0,3,yes,4
+type22,Type 22,mount,0,3,yes,4
+udaloy,Udaloy I,lamp,0,3,yes,4
+udaloy,Udaloy I,mount,0,3,yes,4
+sovremenny,Sovremenny,lamp,4,3,yes,4
+sovremenny,Sovremenny,mount,0,3,yes,4
+emory,Emory S. Land,lamp,0,3,yes,4
+yellowstone,Yellowstone,lamp,0,3,yes,4
+ugra,Ugra,lamp,0,3,yes,4
+edenton,Edenton,lamp,0,3,yes,4
+nimitz,Nimitz,lamp,4,3,yes,4
+nimitz,Nimitz,mount,0,3,yes,4
+forrestal,Forrestal,lamp,0,3,yes,4
+forrestal,Forrestal,mount,0,3,yes,4
+kittyhawk,Kitty Hawk,lamp,0,3,yes,4
+kittyhawk,Kitty Hawk,mount,0,3,yes,4
+kiev,Kiev,lamp,0,3,yes,4
+kiev,Kiev,mount,0,3,yes,4
+kirov,Kirov,lamp,0,3,yes,4
+kirov,Kirov,mount,0,3,yes,4
+kresta1,Kresta I,lamp,4,3,yes,4
+kresta1,Kresta I,mount,4,3,yes,4
+kresta2,Kresta II,lamp,4,3,yes,4
+kresta2,Kresta II,mount,0,3,yes,4
+kynda,Kynda,lamp,0,3,yes,4
+kynda,Kynda,mount,0,3,yes,4
+ticonderoga,Ticonderoga,lamp,0,3,yes,4
+ticonderoga,Ticonderoga,mount,0,3,yes,4
+longbeach,Long Beach,lamp,0,3,yes,4
+longbeach,Long Beach,mount,0,3,yes,4
+belknap,Belknap,lamp,0,3,yes,4
+belknap,Belknap,mount,0,3,yes,4
+leahy,Leahy,lamp,0,3,yes,4
+leahy,Leahy,mount,0,3,yes,4
+virginia,Virginia,lamp,0,3,yes,4
+virginia,Virginia,mount,0,3,yes,4
+california,California,lamp,0,3,yes,4
+california,California,mount,0,3,yes,4
+leander,Leander,lamp,0,3,yes,4
+leander,Leander,mount,0,3,yes,4
+type21,Type 21,lamp,4,3,yes,4
+type21,Type 21,mount,0,3,yes,4
+bristol,Bristol,lamp,0,3,yes,4
+bristol,Bristol,mount,0,3,yes,4
+kashin,Kashin,lamp,0,3,yes,4
+kashin,Kashin,mount,0,3,yes,4
+grisha,Grisha III,lamp,0,3,yes,4
+petya,Petya,lamp,0,3,yes,4
+kidd,Kidd,lamp,0,3,yes,4
+kidd,Kidd,mount,0,3,yes,4
+knox,Knox,lamp,0,3,yes,4
+knox,Knox,mount,4,3,yes,4
+garcia,Garcia,lamp,4,3,yes,4
+garcia,Garcia,mount,0,3,yes,4
+brooke,Brooke,lamp,4,3,yes,4
+brooke,Brooke,mount,4,3,yes,4
+adams,Charles F. Adams,lamp,0,3,yes,4
+adams,Charles F. Adams,mount,0,3,yes,4
+sacramento,Sacramento,lamp,0,3,yes,4
+wichita,Wichita,lamp,0,3,yes,4
+mars,Mars,lamp,0,3,yes,4
+kilauea,Kilauea,lamp,0,3,yes,4
+spear,L. Y. Spear,lamp,0,3,yes,4
+algol,Algol,lamp,0,3,yes,4
+rover,Rover,lamp,0,3,yes,4
+olna,Ol (Olna),lamp,0,3,yes,4
+tide,Tide (Tidespring),lamp,0,3,yes,4
+regent,Regent,lamp,0,3,yes,4
+hecla,Hecla,lamp,0,3,yes,4
+amur,Amur,lamp,0,3,yes,4
+dubna,Dubna,lamp,0,3,yes,4
+tarawa,Tarawa,lamp,0,3,yes,4
+tarawa,Tarawa,mount,0,3,yes,4
+iwojima,Iwo Jima,lamp,0,3,yes,4
+iwojima,Iwo Jima,mount,0,3,yes,4
+cavour,Conte di Cavour,lamp,0,3,yes,4
+courbet,Courbet,lamp,0,3,yes,4
+tegetthoff,Tegetthoff,lamp,0,3,yes,4
+huszar,Huszár,lamp,0,3,yes,4
+sloop,Flower sloop,lamp,0,3,yes,4
+novara,Novara,lamp,0,3,yes,4
+novara,Novara,mount,0,3,yes,4
+gaa,Gäa,lamp,0,3,yes,4
+enterprise,Enterprise,lamp,0,3,yes,4
+enterprise,Enterprise,mount,4,3,yes,4
+essex,Essex,lamp,0,3,yes,4
+essex,Essex,mount,0,3,yes,4
+yamato,Yamato,lamp,4,3,yes,4
+fletcher,Fletcher,lamp,0,3,yes,4
+casablanca,Casablanca,lamp,4,3,yes,4
+casablanca,Casablanca,mount,0,3,yes,4
+cimarron,Cimarron,lamp,0,3,yes,4
+lst,LST-1,lamp,0,3,yes,4
+blackswan,Black Swan,lamp,0,3,yes,4
+river,River,lamp,0,3,yes,4
+bogue,Bogue,lamp,0,3,yes,4
+z36,Type 1936A,lamp,0,3,yes,4
+flower,Flower corvette,lamp,0,3,yes,4
+tribal,Tribal,lamp,0,3,yes,4
