@@ -8,12 +8,22 @@ const $=s=>document.querySelector(s), stage=$('#stage'),canvas=$('canvas'),nav=$
 const closeUp=()=>['mount','lamp','detail','pennant'].includes(pose)
 const orientations={mount:[1000,365,-245],lamp:[630,460,-860],quarter:[900,390,-390],pennant:[940,190,-285],detail:[850,590,-360],side:[1000,0,0],top:[.001,1000,0]}
 // Frame the close-up past foreground lamps and flagpoles, and above railings.
-const lampYaw={bremen:-.35,fletcher:1.24,adams:1.9,nordkapp:-.35,suffren:-1.12}
-const mountYaw={skram:2.69,hamburg:2.48,juel:2.54,iroquois:2.08,annapolis:-1.06,stlaurent:-1.37,restigouche:-2.66,enterprise:.35,suffren:1.24,kortenaer:1.24,nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
+const lampYaw={
+ bremen:-.35,fletcher:1.24,adams:1.9,nordkapp:-.35,suffren:1.04,newport:2.6,
+ spruance:1.56,kresta1:.52,kresta2:2.08,brooke:2.08,garcia:.52,
+ casablanca:1.04,whidbey:1.04,sovremenny:2.08,nimitz:.52,
+ type21:1.56,yamato:2.08
+}
+const mountYaw={
+ skram:-2.08,hamburg:1.56,juel:2.54,iroquois:2.08,annapolis:-1.56,
+ restigouche:-2.66,enterprise:-2.6,suffren:1.24,kortenaer:1.24,nimitz:-1.22,
+ forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22,spruance:1.56,brooke:-1.04,
+ knox:-2.6,kresta1:-1.04
+}
 const detailSize={daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
  restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
  skram:5.1,juel:4.55,wielingen:4.05,hamburg:6.4,zuiderkruis:8.25}
-const raisedMountView=new Set(['longbeach','leander','type21','type42','casablanca'])
+const mountHeight={longbeach:1375,leander:1375,type21:1375,type42:1375,casablanca:1375,hamburg:990}
 let primary=0,secondary=1,pair=false,pose='quarter',renderer,controls,w,h,token=0
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,5000),loader=new GLTFLoader()
 scene.add(new T.HemisphereLight(0xf6fcff,0x829baa,1.75))
@@ -256,7 +266,7 @@ function fit(){
  cam.position.set(...orientations[pose])
  // Look beneath the projecting wing so the painted number stays visible.
  if(pose==='detail'&&selected().some(i=>fleet[i].model==='zwaardvis'))cam.position.y=255
- if(pose==='mount'&&selected().some(i=>raisedMountView.has(fleet[i].model)))cam.position.y=1375
+ if(pose==='mount')for(const i of selected())cam.position.y=Math.max(cam.position.y,mountHeight[fleet[i].model]??0)
  controls.update()
  cam.updateMatrixWorld()
  let span=0
