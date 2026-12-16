@@ -674,3 +674,20 @@ Run `node --test captain-course.test.js` for the simulation. After `npm run buil
 The two browser branches follow the same route past West Pier to isolate the effect of accepting. Equal return times do not measure the cost of a detour. A separate simulation stays at sea through the ceasefire and receives no delivery credit. Older Reid reports retain their original single pickup. An independent Astra reader noted that enlarged symbols can overlap outside transfer range. Orders now names the distance or says “In range”. The symbols can still overlap.
 
 Run `node --test captain-followup*.test.js` for the pickup limits, duplicated input, save validation, chronology and credit. Run `npm run build && npm run offline && OUT=/tmp/pier node tools/recovery-followup.mjs` for the [controlled-clock browser runs](evidence/recovery-followup/report.json) at 1440×900 (120%) and 1920×1080 (100%). Each run saves and reloads before and after the decision.
+
+### Lark at 32× on free patrol
+
+[Roadmap’s #5 comparison](https://github.com/bpuryear/abyss-hunters/issues/5#issuecomment-7787666480) · #102 · #223. The two-line task now says “Orders while within 400 m”. [Orders](evidence/lark-proximity/orders.jpg) keeps both the distance and 06:15 UTC cutoff. No time control changes.
+
+From Mackenzie’s existing port save, start Free patrol at Linden Roads. The browser clock advances in one-second steps at 32×. No interaction from unpausing until port. The [baseline](evidence/lark-proximity/before.json) and [revision](evidence/lark-proximity/after.json) each cover 1440×900 at 120% and 1920×1080 at 100%.
+
+| Initial speed | Eligible simulation seconds | Browser samples showing the offer | First sample after separation | Return |
+| --- | --- | --- | --- | --- |
+| 9 kn | 447–608 | 448, 480, 512, 544, 576, 608 | 640 | 1267 |
+| [16 kn](evidence/lark-proximity/fast.jpg) | 263–350 | 288, 320 | 352 | 750 |
+
+Both West Sound controls had no eligible ticks. A constructed one-tick offer at 899 disappeared at 900 as Lark moved away. An attempted transfer then failed without changing state. Unattended passages kept their departure save until arrival, added no assist and returned identical port saves across builds. Separate runs accepted or declined at 512 with reloads. Only delivery added an assist.
+
+Two independent Astra readers compared [75](evidence/lark-proximity/75.jpg) and [92](evidence/lark-proximity/92.jpg) in opposite orders, unaware of build identity. Both preferred 75 and understood the 400 m limit. Neither could judge UTC time remaining from the elapsed clock in 92. Static readings do not measure discovery in motion. Roadmap should test whether fresh players can deliberately take or pass and name both limits before considering slowdown.
+
+Run `node --test captain-mail.test.js`. Preserve the ebd07b8 offline build as `/tmp/lark-before.html`. Run `BUILD=/tmp/lark-before.html OUT=/tmp/lark-old node tools/free-mail.mjs --baseline`, then `npm run build && npm run offline && OUT=/tmp/lark-new node tools/free-mail.mjs`.

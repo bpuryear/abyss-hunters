@@ -1,8 +1,9 @@
-// OUT=/tmp/free-mail node tools/free-mail.mjs
+// npm run build && npm run offline && OUT=/tmp/free-mail node tools/free-mail.mjs
+// BUILD=/tmp/ebd07b8.html OUT=/tmp/free-mail-before node tools/free-mail.mjs --baseline
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {createServer} from 'vite'
+import {createHash} from 'node:crypto'
 import {captainKey,loadCaptain} from '../captain-save.js'
 import {serviceLedger} from '../captain-review.js'
 
@@ -14,18 +15,19 @@ const first=decode(port).career
 assert.equal(first.name,'Mackenzie')
 assert.equal(first.portReport.responder,'Sable')
 await mkdir(out,{recursive:true})
-const server=await createServer({server:{host:'127.0.0.1',watch:null,hmr:false}})
-await server.listen()
-const url=server.resolvedUrls.local[0]
-const report={errors:[],runs:[],passed:false}
+const baseline=process.argv.includes('--baseline'),url='http://localhost/play'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const hash=data=>createHash('sha256').update(data).digest('hex')
+const report={baseline,sha256:hash(body),errors:[],runs:[],passed:false}
 let browser
 
-async function play(width,height,scale,take){
-  const id=width+'-'+(take?'take':'decline'),run={width,height,scale,take}
+async function play(width,height,scale,take,speed){
+  const id=width+'-'+(speed?'pass-'+speed:take?'take':'decline'),run={width,height,scale,take,speed}
   report.runs.push(run)
-  const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})},{name:captainKey,value:port}]}
   ]}})
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   p.on('pageerror',e=>report.errors.push(e.message))
   const slot=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
   const press=k=>p.keyboard.press(k),enter=s=>p.locator(s+':visible').press('Enter')
@@ -59,6 +61,51 @@ async function play(width,height,scale,take){
     run[stage]=await p.innerText('#patrolDesk[data-page=Orders]')
     await shot(stage)
     assert.equal(await p.isVisible(button),available,run[stage])
+  }
+  // The normal take/decline pair pauses to inspect Orders. This pair never
+  // touches the controls from departure until the game returns to port.
+  async function pass(){
+    const departure=await slot()
+    run.departure=hash(departure)
+    if(speed===16){
+      await enter('#speedEdit')
+      for(let i=9;i<16;i++)await press('ArrowRight')
+      await press('Escape')
+    }
+    for(let i=0;i<6&&(await read()).rate!==32;i++)await press('t')
+    assert.equal((await read()).rate,32)
+    await press('Space')
+    const samples=run.samples=[],changes=run.changes=[]
+    const arrival=speed===9?1267:750
+    for(let time=32;time<arrival;time+=32){
+      await p.clock.fastForward(1000)
+      const state=await read()
+      assert.equal(state.time,time)
+      assert.equal(state.paused,false)
+      assert.equal(state.rate,32)
+      assert.deepEqual(state.helm,[22,speed,38])
+      assert.equal(await slot(),departure)
+      assert.ok(await p.isVisible('#map')&&!await p.isVisible('#patrolDesk')&&!await p.isVisible('#panel[open]'))
+      if(changes.at(-1)?.task!==state.task){
+        changes.push({time,task:state.task})
+        await shot(String(time))
+      }
+      if(state.task.includes('Lark')){
+        assert.equal(state.task,'Lark alongside · Optional mail\n'+(baseline?'Open Orders · By 06:15 UTC':'Orders while within 400 m'))
+        samples.push(time)
+      }
+    }
+    assert.deepEqual(samples,speed===9?[448,480,512,544,576,608]:[288,320])
+    assert.match(changes.find(c=>c.time===samples.at(-1)+32).task,/Free patrol/)
+    await p.clock.fastForward(1000)
+    const raw=await slot(),saved=decode(raw)
+    assert.ok(saved.inPort)
+    assert.deepEqual(saved.career.secondReport,{time:arrival,collectedAt:null})
+    run.port=hash(raw)
+    run.assisted=serviceLedger(saved.career).assisted
+    assert.equal(run.assisted,serviceLedger(first).assisted)
+    console.log(id,samples,arrival)
+    return run
   }
   async function checkpoint(){
     const before=await read()
@@ -94,6 +141,7 @@ async function play(width,height,scale,take){
     await p.waitForSelector('#game.patrolShell #map:visible')
     await p.clock.fastForward(50)
     assert.deepEqual((await read()).helm,[22,9,38])
+    if(speed)return await pass()
     await advance(512)
     const {state:s}=await checkpoint()
     run.distance=Math.hypot(s.x-(500+s.time),s.y-2500)
@@ -145,6 +193,8 @@ try{
     args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
   report.browser=browser.version()
   for(const size of [[1440,900,120],[1920,1080,100]]){
+    await Promise.all([play(...size,false,9),play(...size,false,16)])
+    if(baseline)continue
     const [skipped,taken]=await Promise.all([play(...size,false),play(...size,true)])
     assert.deepEqual(skipped.approach,taken.approach)
     assert.equal(skipped.offer,taken.offer)
@@ -153,6 +203,5 @@ try{
   report.passed=true
 }finally{
   await browser?.close()
-  await server.close()
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
 }

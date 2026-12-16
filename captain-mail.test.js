@@ -9,6 +9,7 @@ import {serviceLedger} from './captain-review.js'
 import {record,decodeBattle} from './single-check.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
+import {patrolTask} from './patrol-task.js'
 
 test('Only a free captain alongside a sailing Lark can accept mail through 06:15 inclusive',()=>{
   for(const [mission,sailing,time,offset,allowed] of [
@@ -30,6 +31,46 @@ const m=JSON.parse(readFileSync(new URL('./docs/evidence/second-patrol/m.json',i
 function advance(s,time){
   while(!s.result&&s.time<time){step(s);respond(s)}
 }
+function mackenzie(linden){
+  const {career}=loadCaptain({getItem:()=>m.slots[m.startSlot]})
+  return prepareDeparture(nextCaptain(career,'explore',linden)).state
+}
+function checkCue(s,eligible){
+  const {task,deadline}=patrolTask(s)
+  assert.equal(canTakeMail(s),eligible,'eligibility at '+s.time)
+  const hold=s.battle.plan.seconds
+  const area=s.goal.name==='East exit'?'Linden Roads':'West Sound'
+  assert.deepEqual([task,deadline],eligible?
+    ['Lark alongside · Optional mail','Orders while within 400 m']:hold?
+    ['Returning via '+s.goal.name,'Hold '+hold+' / '+s.goal.hold+' s']:
+    ['Free patrol · '+area,'Return via '+s.goal.name+' · '+s.goal.hold+' s'],'task at '+s.time)
+}
+for(const [speed,first,last] of [[9,447,608],[16,263,350]]){
+  for(const linden of [true,false])test('Mackenzie · mail cue at '+speed+' kn · '+(linden?'Linden':'West'),()=>{
+    const s=mackenzie(linden)
+    if(speed!==9)order(s,'speed',speed)
+    assert.equal(s.targetSpeed,speed)
+    for(let time=0;time<=901&&!s.result;time++){
+      advance(s,time)
+      assert.equal(s.time,time)
+      checkCue(s,linden&&time>=first&&time<=last)
+    }
+    assert.equal(s.time,linden&&speed===16?750:901)
+    assert.ok(!s.battle.career.pickup)
+  })
+}
+
+test('Lark moves out of range after one tick and a stale mail order fails before expiry',()=>{
+  const s=mackenzie(true)
+  Object.assign(s,{time:899,x:1399,y:2900})
+  checkCue(s,true)
+  s.time++
+  checkCue(s,false)
+  const before=structuredClone(s)
+  assert.equal(order(s,'takeMail'),false)
+  assert.deepEqual(s,before)
+})
+
 for(const choice of ['pass','deliver','keep'])test('Mackenzie · replay voluntary mail · '+choice,()=>{
   let raw=m.slots[m.startSlot]
   const store={getItem:()=>raw,setItem:(_,v)=>{raw=v}}
