@@ -90,3 +90,25 @@ test('both depth limits are inclusive and invalid patch coordinates are ignored'
   }
   assert.deepEqual(kelpSites(null,0,0),[])
 })
+
+test('shelf clumps break up the cell grid while keeping distinct roots and open water',()=>{
+  // Sample full periods on both axes. The disk extends 41 m beyond even
+  // the tile corners, so neighbours across a tile boundary still count.
+  const phase=[[0,0],[0,0]]
+  let roots=0
+  for(let x=-462;x<528;x+=132)for(let y=-462;y<528;y+=132){
+    const sites=kelpSites(flat(-16),x,y)
+    for(const p of sites){
+      if(p.x<x-66||p.x>=x+66||-p.z<y-66||-p.z>=y+66)continue
+      roots++
+      for(const q of sites)if(p!==q)assert.ok((p.x-q.x)**2+(p.z-q.z)**2>=.5**2)
+      for(const [axis,c] of [p.x,p.z].entries()){
+        phase[axis][0]+=Math.cos(c*2*Math.PI/22)
+        phase[axis][1]+=Math.sin(c*2*Math.PI/22)
+      }
+    }
+  }
+  const density=roots*1e4/1056**2
+  assert.ok(density>50&&density<70,'plants per hectare '+density)
+  for(const v of phase)assert.ok(Math.hypot(...v)/roots<.45,'visible 22 m grid')
+})

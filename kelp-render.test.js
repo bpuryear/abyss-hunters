@@ -79,12 +79,19 @@ function norway(){
   }
 }
 
+test('first draw with only distant kelp leaves the unused near mesh hidden',()=>{
+  const {poses,meshes}=norway()({offset:110})
+  assert.equal(poses[0],null)
+  assert.equal(meshes[0].visible,false)
+  assert.ok(poses[1])
+})
+
 test('Norway instanced kelp stays chart aligned across turns and floor snaps',()=>{
   const frame=norway()
-  const start=frame()
-  const turned=frame({heading:1.13})
+  const start=frame({offset:105})
+  const turned=frame({offset:105,heading:1.13})
   assert.deepEqual(turned.poses,start.poses)
-  const shifted=frame({heading:1.13,offset:80})
+  const shifted=frame({heading:1.13,offset:70})
   assert.ok(start.poses.every(Boolean))
   assert.equal(shifted.poses[0],null)
   assert.ok(shifted.poses[1])
@@ -101,7 +108,7 @@ test('Norway instanced kelp stays chart aligned across turns and floor snaps',()
     if(start.shade[index])shaded++
   }
   assert.ok(shaded>0)
-  const restored=frame()
+  const restored=frame({offset:105})
   assert.deepEqual(restored.poses,start.poses)
   assert.deepEqual(restored.shade,start.shade)
 })

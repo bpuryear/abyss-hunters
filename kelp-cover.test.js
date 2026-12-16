@@ -11,8 +11,9 @@ test('kelp ambient cover matches local canopy density and survives LOD and floor
   ground.material={uniforms:{anchor:{value:anchor},hasKelp:{value:false},rootShade:{value:null}}}
   const sites=kelpSites(bed,0,0)
   // Use an independent all-pairs reference around a denser site.
-  const p=sites.find(s=>s.x>30&&s.x<40&&s.z<0&&s.z>-24&&sites.some(
-    q=>q!==s&&Math.hypot(q.x-s.x,q.z-s.z)<2))
+  const p=sites.find(s=>Math.hypot(s.x,s.z)<45&&Math.hypot(s.x-62.5,s.z)<45&&
+    sites.some(q=>q!==s&&Math.hypot(q.x-s.x,q.z-s.z)<2))
+  assert.ok(p,'dense stand within both floor patches')
   let area=0
   for(const q of sites){
     if(q===p)continue

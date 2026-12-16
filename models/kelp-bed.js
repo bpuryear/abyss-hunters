@@ -140,6 +140,7 @@ function stand(uniforms,common){
   // fits five cells per axis, the complete patch fits fifteen.
   return [geometry,distant].map((g,i)=>{
     const mesh=new T.InstancedMesh(g,material,(i?15:5)**2*8)
+    mesh.visible=false
     g.setAttribute('habit',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count),1)
       .setUsage(T.DynamicDrawUsage))
     g.setAttribute('cover',new T.InstancedBufferAttribute(new Uint8Array(mesh.instanceMatrix.count),1,true)

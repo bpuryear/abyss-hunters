@@ -121,3 +121,37 @@ CLOSE=1 FILM=1 PULLBACK=1 OUT=results/kelp/pullback node tools/kelp219.mjs
 ```
 
 All 1,130 branch tests and the standalone check passed. The local combination with [the stone branch](https://github.com/bpuryear/abyss-hunters/pull/62) passed 1,139 tests.
+
+## Breaking up the planting grid
+
+The three forms still appeared in rows. For [#3](https://github.com/bpuryear/abyss-hunters/issues/3) we kept the 22 m cells for lookup, shifted each row sideways and bent the rows along a common regional curve. Patches now contain two to eight plants and have different spreads. Revisiting a site, changing patrol origin and snapping the floor preserve roots. Existing saves can show different decorative plants after the update. The depth limits, collision model, meshes and materials are unchanged.
+
+![Left, f8e2a18. Right, new spacing. Matched crops from canopy, roots and stern.](evidence/kelp-spacing/compare.jpg)
+
+Two internal reviewers independently compared three unnamed variants in different orders. Both preferred the 48 m bend over the old layout and the wider 72 m bend. The wider bend hid the grid better but left little foreground scale in three views. Both narrowly preferred the final adjustment to patch size and spread over the 48 m bend alone. The roots view shows tighter groups, stern has a small outlier and beam is nearly tied. Quarter still has evenly spaced gaps. A blade clips the lower edge in canopy. These comparisons cover the same three models as above, at unchanged scale and lighting.
+
+The [spacing probe](evidence/kelp-spacing/spacing.json) samples six flat, 16 m deep shelves in 384 non-overlapping squares of 132 m. For each axis it maps positions modulo 22 m to angles and measures the length of the mean unit vector. One means perfect alignment. A low score can still hide other patterns.
+
+| Measurement | Original placement | Revision |
+| --- | ---: | ---: |
+| Mean alignment across charts and axes | 0.621 | 0.143 |
+| Median stronger axis in a single square | 0.671 | 0.475 |
+| Worst square | 0.821 | 0.837 |
+| Plants per hectare | 59.44 | 58.59 |
+| Nearest root in sample | 0.770 m | 0.605 m |
+| Median placement time per patch | 21.6 µs | 25.2 µs |
+
+The one-off placement benchmark excludes real terrain sampling, canopy cover and rendering. Within each row the minimum clump spacing is 11.88 m. Across rows the minimum 13.2 m vertical separation before bending and maximum slope of 22/48 leave at least 12 m between centres. The maximum clump radius is 2.07√7 m. Even with the 11 m shifts the outermost roots can only extend 10.55 m past their cell. The existing 5 × 5 near and 15 × 15 total cell budgets still fit. The newly exposed first draw with only distant plants also revealed an unused near mesh flagged visible. The mesh now starts hidden until it has instances.
+
+The [isolated draw](evidence/kelp-spacing/draw.json) compared with the [previous geometry counts](evidence/kelp-switch/timings.json) changed quarter from 17,358 to 17,778 triangles, beam from 10,272 to 8,820 and stern from 10,674 to 8,172. Beam now uses only the distant draw. Both other views still use two draws. Pausing and returning at five seconds changed zero pixels. Native frame timing is open.
+
+A third reviewer saw no visible pop or drift in the five frames around the [moving detail switch](evidence/kelp-spacing/pullback.json). The harness follows the same spire by its seed after it moved. It crossed 25 m between frames 38 and 39, counted from zero. The 80 frames use the renderer and a scripted camera wheel with a stationary hull. See also [normal orbits](evidence/kelp-spacing/play.json) and the [live deep patrol](evidence/kelp-spacing/helm.json). All 1,132 tests, production, offline and standalone checks passed.
+
+```sh
+node tools/kelp-spacing.mjs
+BASE=f8e2a18 CLOSE=1 OUT=results/spacing/before node tools/kelp219.mjs --before
+CLOSE=1 FILM=1 PULLBACK=1 OUT=results/spacing/close node tools/kelp219.mjs
+OUT=results/spacing/play node tools/kelp219.mjs
+DIR=results/spacing node tools/kelp-render-cost219.mjs
+OUT=results/spacing/helm BEFORE=docs/evidence/core219/patrol/report.json node tools/shelf217.mjs
+```

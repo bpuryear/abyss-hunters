@@ -13,6 +13,7 @@ const baseline=process.env.BASE||'5039d7ebac81a21a01ae69ea77b5db1e0384a3b1'
 const before=process.argv.includes('--before')
 const close=process.env.CLOSE==='1'
 const film=process.env.FILM==='1'
+const pullback=film&&process.env.PULLBACK==='1'
 if(film)assert.ok(close,'FILM=1 requires CLOSE=1')
 const out=process.env.OUT||(close?'results/kelp/close':'docs/evidence/core219/'+(before?'before':'play'))
 const viewport=close?{width:1440,height:900}:{width:1280,height:720}
@@ -32,7 +33,13 @@ Object.assign(s,pose,{targetDepth:9,targetHeading:0,speed:0})
 const hullFloor=sampleHull(bed,s.x,s.y,0).floor
 if(!(hullFloor>=s.depth+keel&&hullFloor<=25&&hullFloor>=15&&bed.id==='gebco26-2-0'))throw Error('Invalid fixture')
 window.fixture={pose,hullFloor,bed:bed.id}
-window.rootDepth=(x,y)=>-bed.elevation(x,y)
+${pullback?`
+import {kelpSites} from './kelp.js'
+// The form seed follows the same foreground spire across planting revisions.
+const spire=kelpSites(bed,s.x,s.y).find(p=>p.form===.458095335168764)
+if(!spire)throw Error('Missing foreground spire')
+window.spire={x:spire.x,y:-spire.z,depth:-spire.y}
+`:''}
 const canvas=document.createElement('canvas')
 document.body.style.margin='0'
 canvas.style.cssText='width:${viewport.width}px;height:${viewport.height}px;display:block'
@@ -84,13 +91,8 @@ try{
  assert.equal(new Set(log.frames.map(f=>f.sha256)).size,views.length)
  if(film){
    const fps=16,seconds=5,frames=[]
-   const pullback=process.env.PULLBACK==='1'
    log.film={view:'roots',fps,seconds,quality:94,pullback,frames}
-   if(pullback){
-     // Largest foreground spire in this fixed camera, in chart coordinates.
-     log.film.root={x:-11034.44,y:-27660.81}
-     log.film.root.depth=await page.evaluate(({x,y})=>window.rootDepth(x,y),log.film.root)
-   }
+   if(pullback)log.film.root=await page.evaluate(()=>window.spire)
    for(let i=0;i<fps*seconds;i++){
      if(pullback&&i)await page.mouse.wheel(0,1.8)
      const result=await page.evaluate(t=>{
