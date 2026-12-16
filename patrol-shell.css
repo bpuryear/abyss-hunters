@@ -250,3 +250,11 @@
     & #stage #hint{max-width:calc(100vw - 440px);text-wrap:balance}
   }
 }
+
+/* Watch holds play without changing the selected rate or stored pause state.
+   Keep elapsed time and the live danger line, hide unavailable input prompts. */
+#game.patrolShell:has(+ #panel[open] #watchHistory){
+  & #top .timer [data-act=pause],
+  & #stage #hint:has(#quickHint:not([hidden]), #hintText[data-clock-prompt]),
+  & #stage .hintDetail{display:none}
+}

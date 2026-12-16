@@ -50,11 +50,15 @@ export function reportFilter(query){
   }
 }
 
+export function watchBack(time,paused,rate,seeking){
+  const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
+  return 'Back to '+clock(time)+' · '+resume
+}
+
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last,frames)
   const changes=crewChanges(frames)
-  const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
   let compact=true,right=true
   show('Watch log',`<section id="watchHistory" data-side="right">
     <div class="logTools"><button data-log-edge>Move left</button><button data-log-size>Expand</button></div>
@@ -78,9 +82,9 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       <input id="reportSearch" type="search" placeholder="Find report  /" aria-label="Find reports by time, source or name" aria-keyshortcuts="/" aria-controls="allLog" autocomplete="off" spellcheck="false">
     </div>
     <div id="allLog" role="group" aria-label="Reports, newest first"></div>
-    <footer>Select a report to review depth. Orders appear one second later.</footer>
+    <footer>Select a report to review depth.</footer>
     </div>
-    </section>`,'Back to '+clock(last)+' · '+resume)
+    </section>`,watchBack(last,paused,rate,seeking))
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('#logClock')
   const age=root.querySelector('#watchAge')
@@ -133,15 +137,23 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     const past=time!==last
     root.toggleAttribute('data-past',past)
     age.textContent=past?clock(last-time)+' earlier':'Current depth'
-    range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current'))
+    // The last frame predates commands accepted at this same second.
+    // Never rewrite the sampled trace or project an order onto an earlier report.
+    const pending=!past&&state.targetDepth!==f.orderedDepth
+    const order=(pending?'Pending ':'Ordered ')+Number((pending?state.targetDepth:f.orderedDepth).toFixed(1))+' m'
+    range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current')+
+      (pending?', '+order:''))
     if(crewPanel)showCrew(f)
     plot()
     position.textContent=(past?'Review ':'Now ')+clock(time)
     actual.textContent='Actual '+f.depth+' m'
-    ordered.textContent='Ordered '+Number(f.orderedDepth.toFixed(1))+' m'
+    ordered.textContent=order
     details.textContent=[f.speed.toFixed(1)+' kn',String(f.heading).padStart(3,'0')+'°','Water '+f.water+'%'].join('　·　')
     const {start,reached,changed}=depthInterval(frames,time)
-    first.textContent='First sample '+clock(start)
+    const same=reached===start
+    const sampled=pending?Number(f.orderedDepth.toFixed(1))+' m · ':''
+    first.textContent=sampled+(same?'Reached at first sample · ':'First sample ')+clock(start)
+    end.hidden=same
     first.onclick=()=>select(start)
     end.textContent=reached!=null?'Reached '+clock(reached):changed!=null?'Replaced '+clock(changed):'Not yet reached'
     end.disabled=reached==null&&changed==null
@@ -252,7 +264,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   function layout(){
     root.dataset.side=compact?(right?'right':'left'):'wide'
     edge.textContent=right?'Move left':'Move right'
-    edge.disabled=!compact
+    edge.hidden=edge.disabled=!compact
     size.textContent=compact?'Expand':'Compact'
     select(Number(range.value))
   }

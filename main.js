@@ -30,7 +30,7 @@ import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {mountRecent,helmEvent} from './recent-watch.js'
-import {watchHistory} from './watch-history.js'
+import {watchBack,watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
@@ -1228,6 +1228,8 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('nextChange'),values.next)
   const hint=$('hintText')
   hint.toggleAttribute('data-danger',values.floodDanger)
+  hint.toggleAttribute('data-clock-prompt',!values.floodWarning&&
+    (seeking||paused&&stopReason&&stopReason!=='Battle restored'&&!plotting&&!measuring))
   // Keep the current water state above transient instructions. The clock
   // already carries the pause state and rate.
   if(values.floodWarning){
@@ -3504,6 +3506,8 @@ document.onvisibilitychange=()=>{
     cancelSeek()
     if(photo)wasPaused=true
     paused=true
+    // Hiding the tab changes the exit mode even during a historical review.
+    if(panel.open&&$('watchHistory'))panel.querySelector('[data-act=close]').textContent=watchBack(s.time,paused,rate,seeking)
     refresh()
   }
 }
