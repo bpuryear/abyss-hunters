@@ -643,7 +643,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry,marker})
     }
     function note(priority,x,y,text,font,color,options){
-      notes.push({priority,x,y,color,lines:[[text,font]],...options})
+      const item={priority,x,y,color,lines:[[text,font]],...options}
+      notes.push(item)
+      return item
     }
     function finishLabels(){
       if(layout){
@@ -918,7 +920,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         reserve(u,v,Math.min(62,r)+4)
         const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
         const caption=pier?'WEST PIER · OPTIONAL':mail?'LARK · OPTIONAL MAIL':optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
-        note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
+        const tag=note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
+        // The enlarged Sable glyph can cover the transfer point. Keep both
+        // positions true and put the missing spatial cue in its existing label.
+        if((mail||pier)&&Math.hypot(u-x,v-y)<=(physical?own.length*scale/2:15)+11){
+          const dx=transfer.x-s.x,dy=transfer.y-s.y,d=Math.hypot(dx,dy)
+          const point=['N','NE','E','SE','S','SW','W','NW'][(8+Math.round(Math.atan2(dx,dy)*4/Math.PI))%8]
+          const range=Math.ceil(d)+' m'+(d?' '+point:'')
+          tag.lines.push([range+(d<=transfer.radius?' · IN RANGE':' · OUTSIDE'),small,cream])
+        }
       }
     }
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
