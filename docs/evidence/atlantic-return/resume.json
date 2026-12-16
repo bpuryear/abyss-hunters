@@ -1,0 +1,408 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "b75ee31ad96ee237fa339169f36bfbe06452ca87b2a93e00669e54c3b299d082",
+  "runs": [
+    {
+      "model": "P7",
+      "scenario": 1,
+      "unit": "P7",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 185 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 185 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 185 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Scheduled traffic",
+      "startRow": "Transit\nFort Grange\nObservation only\n1.50 km",
+      "restoredRow": "Transit\nFort Grange\nObservation only\n1.49 km"
+    },
+    {
+      "model": "C05",
+      "scenario": 1,
+      "unit": "C05",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Kelda",
+          "status": "Under way · Length 162 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Kelda",
+          "status": "Under way · Length 162 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Kelda",
+          "status": "Under way · Length 162 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Scheduled traffic",
+      "startRow": "Kelda\nBoris Chilikin\n4.38 km",
+      "restoredRow": "Kelda\nBoris Chilikin\n4.38 km"
+    },
+    {
+      "model": "C04",
+      "scenario": 1,
+      "unit": "C04",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Petrel",
+          "status": "Under way · Length 106 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Petrel",
+          "status": "Under way · Length 106 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Petrel",
+          "status": "Under way · Length 106 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Scheduled traffic",
+      "startRow": "◆ Petrel\nVictor III\n3.32 km",
+      "restoredRow": "◆ Petrel\nVictor III\n3.31 km"
+    },
+    {
+      "model": "P9",
+      "scenario": 53,
+      "unit": "P9",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 90 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 90 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 90 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Scheduled traffic",
+      "startRow": "Transit\nOberon\nObservation only\n1.88 km",
+      "restoredRow": "Transit\nOberon\nObservation only\n1.87 km"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

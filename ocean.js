@@ -31,6 +31,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
+import {scheduledSite} from './models/scheduled-deck.js'
 import {navalModel,skySheen,deckFocus,deckDistance,deckYaw} from './models/naval.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
@@ -936,14 +937,14 @@ export function createOcean(canvas){
        float crown=smoothstep(-.3,3.6,localHull.y);
        diffuseColor.rgb*=1.+light*(.15+.85*crown)*(1.25*band+1.6*network);
      `).replace('#include <normal_fragment_begin>',`
-       #ifdef ABYSS_SABLE_FINISH
+       #if defined(ABYSS_SABLE_FINISH) || defined(ABYSS_ATLANTIC_SUB)
          float immersed=smoothstep(0.,8.,surfaceLevel-cameraPosition.y)*light*(1.-charred);
          float patina=(mottling-.5)*.64+nearPlates*((coating-.5)*.3+(runoff-.5)*.22);
          roughnessFactor=clamp(roughnessFactor-immersed*(.19+.25*patina),.28,1.);
        #endif
        #include <normal_fragment_begin>
      `).replace('#include <opaque_fragment>',`
-       #ifdef ABYSS_SABLE_FINISH
+       #if defined(ABYSS_SABLE_FINISH) || defined(ABYSS_ATLANTIC_SUB)
          // Broad reflection of the brighter water overhead, before fog and tone mapping.
          vec3 eyeDir=normalize(vViewPosition);
          vec3 reflected=inverseTransformDirection(reflect(-eyeDir,normal),viewMatrix);
@@ -956,6 +957,8 @@ export function createOcean(canvas){
          outgoingLight+=vec3(.056,.166,.237)*immersed*sheen*(.69+.57*network+.32*band)
            *((.18+.32*shoulder)*overhead+grazing*(.16+.68*overhead));
 
+       #endif
+       #ifdef ABYSS_SABLE_FINISH
          // Approximate local sky occlusion in model metres. Use distance
          // from the tapered footing, rather than a painted circular spot.
          vec2 foot=abs(yardPos.xz-vec2(0.,sailBase.z))-sailBase.xw;
@@ -989,12 +992,13 @@ export function createOcean(canvas){
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
+     if(m.userData.setHullDetail)m.children[0].material.defines.ABYSS_ATLANTIC_SUB=1
      if(unit.kind==='sub'){
        m.userData.level=id==='Sable'?uniforms.water:{value:0}
        filteredLight(m,m.userData.level)
      }
      weatherHull(m)
-     if(unit.model)skySheen(m)
+     if(unit.model||m.userData.setHullDetail)skySheen(m)
      if(id==='Sable')m.userData.setGrounding=installGrounding(m,unit)
      scene.add(m)
      models.set(key,m)
@@ -1163,7 +1167,8 @@ export function createOcean(canvas){
    const unit=convoy??vesselFor(b?.c,focus?.id??'Sable')
    // Bring the opening camera closer to Sable without resizing the hull.
    // Match scale still uses one shared orbit for every subject.
-   displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
+   const fleetView=!!unit?.model||(unit?.kind==='sub'&&!!scheduledSite(unit))
+   displayed.surfacedTransit=!!(fleetView&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
    const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
@@ -1174,7 +1179,7 @@ export function createOcean(canvas){
    const pin=deckDetail&&focus&&!group&&!inWake&&!sharedOrbit&&!focus.loss&&deckFocus(unit,deckDetail)
    const detailRange=pin?deckDistance(unit,deckDetail):0
    const framed=pin?rad/105*detailRange:
-     focus&&unit?.model&&!bluewater&&!sharedOrbit?transitOrbit(unit.length,rad):orbit
+     focus&&fleetView&&!bluewater&&!sharedOrbit?transitOrbit(unit.length,rad):orbit
    baseElevation=elevation+(pin&&detailRange<11?.13:0)
    lastMotion=motion
    const viewRadius=framed*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth))
@@ -1315,12 +1320,13 @@ export function createOcean(canvas){
        m.userData.detail(pin&&focus===c||!eco&&m.position.distanceTo(camera.position)<650)
        m.userData.animate?.(s.time+(naval?fraction:poseFraction))
      }
-     if(m.userData.flyPennant){
+     if(m.userData.flyPennant||m.userData.setHullDetail){
        const distance=camera.position.distanceTo(m.position)
        const ppm=.5*height*camera.projectionMatrix.elements[5]/Math.max(1,distance)
-       m.userData.flyPennant(s.time+poseFraction,c.speed??0,localStorm(c.y),ppm)
+       m.userData.setHullDetail?.(ppm)
+       m.userData.flyPennant?.(s.time+poseFraction,c.speed??0,localStorm(c.y),ppm)
      }
-     if(kind==='ship'||naval&&kind==='sub'&&!c.depth){
+     if(kind==='ship'||(naval||m.userData.setHullDetail)&&kind==='sub'&&!c.depth){
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
