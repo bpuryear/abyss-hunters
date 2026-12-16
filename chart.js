@@ -706,7 +706,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const text=outer?outerClosure:northClosure
       const lane=outer?'alternate':'main'
       if(savedChart||s.battle?.reports166){
-        const marker=!savedChart&&s.battle?.exitBooking?.lane===lane?' · BOOKED':''
+        const marker=!savedChart&&!canvas.closest?.('.patrolShell')&&s.battle?.exitBooking?.lane===lane?' · BOOKED':''
         return marker+(text===' · CLEAR NOW'?'':text)
       }
       return s.battle?.cargo?.reservedLane===lane?' · PILOT'+text:text
@@ -1192,7 +1192,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     function ruler(){
       c.textAlign='left'
-      const baseline=h-48-(overview?0:lift)
+      const edge=canvas.closest?.('.patrolShell:not(.exterior)')
+      const baseline=h-(edge?157:48)-(overview?0:lift)
       const span=w/scale
       const across=(span<1000?Math.round(span)+' m':Number((span/1000).toFixed(1))+' km')+' wide'
       c.save()
@@ -1204,8 +1205,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const bar=metres*scale
       const distance=metres<1000?metres+' m':metres/1000+' km'
       c.fillStyle='#071618de'
-      const key=layout&&!draft&&points.length>0
-      const soundings=contours&&!overview
+      const key=!edge&&layout&&!draft&&points.length>0
+      const soundings=!edge&&contours&&!overview
       const extra=(key?20:0)+(soundings?20:0)
       c.fillRect(14,baseline-38-extra,211,42+extra)
       if(soundings)label((bed?'Regional contours · ':'Depth contours · ')+contours+' m',22,baseline-22-extra,ink,small)

@@ -51,13 +51,13 @@ async function check(viewport){
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     await p.screenshot({path:out+'/'+viewport.width+'-'+stage+'.jpg',quality:88})
     const controls=await p.evaluate(()=>({
-      clock:document.querySelector('#clock').innerText,
+      clock:document.querySelector('#clock').innerText.split(' ')[0],
       paused:!!document.querySelector('[data-act=pause].active'),
       rate:document.querySelector('[data-rate].active')?.dataset.rate,
       orders:['heading','speed','depth'].map(id=>Number(document.getElementById(id).value))
     }))
     run.states[stage]=controls
-    assert.deepEqual(controls,{clock:'03:24 / 120:00',paused:true,rate:'1',orders:[36,0,38]},stage)
+    assert.deepEqual(controls,{clock:'03:24',paused:true,rate:'1',orders:[36,0,38]},stage)
   }
   async function measure(stage){
     await p.waitForSelector('#game:not(.exterior) #map:visible')
@@ -82,6 +82,11 @@ async function check(viewport){
   await p.goto(url)
   await p.click('[data-act=continueBattle]')
   await p.waitForSelector('[data-act=pause].active')
+    if(await p.locator('#game.patrolShell').count()){
+      await p.click('#patrolTaskNow')
+      assert.match(await p.innerText('#orderDetails'),/Patrol 116:36 left/)
+      await p.keyboard.press('Escape')
+    }else assert.equal(await p.innerText('#clock'),'03:24 / 120:00')
   const labels=await measure('chart')
   const civilian=['PUFFIN','BERGEN','FJORD'].map(name=>labels.find(l=>l.name===name&&l.hit)).find(Boolean)
   assert.ok(civilian,'No civilian caption to inspect')

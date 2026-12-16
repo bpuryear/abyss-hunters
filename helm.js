@@ -79,7 +79,9 @@ function panel(d) {
     <div class="dial-head"><label for="${d.key}">${d.title}</label>
       ${d.key==='heading'?'<span id="helmTurn" role="img" hidden><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 14V10Q2 5 7 5H15M11 1L15 5L11 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>':''}
       ${d.key==='speed'?'<span id="helmDrift" hidden title="Speed over ground with propulsion stopped"></span>':''}
-      <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span></span></div>
+      <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span><span class="edgeOrder"></span></span>
+      <span class="edgeNotice"></span>
+      <button type="button" data-helm-edit="${d.key}" aria-expanded="false" aria-controls="${d.key}Controls"></button></div>
     <div class="control-line" id="${d.key}Controls">
       <button aria-label="Decrease ${d.key}">−</button>
       <div class="tape">
@@ -112,7 +114,7 @@ export function mountHelm(container,command){
   const find=q=>container.querySelector(q)
   const mode=find('#helmMode'),ground=find('#groundTrack'),diamond=find('.gyro-course')
   const current=find('#helmCurrent'),driftSpeed=find('#helmDrift')
-  const column=find('#helmColumn'),depthPanel=column.closest('section')
+  const column=find('#helmColumn'),depthPanel=column.closest('section'),depthInfo=current.parentElement
   const [gap,rating,stress]=column.children
   const depthInput=find('#depth')
   let lastProfile,lastDepth
@@ -124,16 +126,60 @@ export function mountHelm(container,command){
   }
   compass.onpointerdown=e=>{compass.setPointerCapture(e.pointerId);steer(e)}
   compass.onpointermove=e=>{if(compass.hasPointerCapture(e.pointerId))steer(e)}
+  // Keep the original range, label, step buttons and command path. The
+  // edge layout exposes one control line at a time above the readings.
+  let editor
+  function closeEditor(restore=false){
+    if(!editor)return
+    const trigger=editor
+    editor=null
+    delete container.dataset.editor
+    trigger.setAttribute('aria-expanded','false')
+    if(restore)trigger.focus({preventScroll:true})
+  }
   const panels=instruments.map(d=>{
     const {key,max}=d, target='target'+d.title
     const input=find('#'+key), root=input.closest('section')
     const turn=key==='heading'&&find('#helmTurn')
-    const [down,up]=root.querySelectorAll('button')
+    const [down,up]=root.querySelectorAll('.control-line button')
+    const trigger=root.querySelector('[data-helm-edit]')
+    const edgeOrder=root.querySelector('.edgeOrder'),notice=root.querySelector('.edgeNotice')
+    trigger.onclick=()=>{
+      if(editor===trigger)return closeEditor(true)
+      closeEditor()
+      editor=trigger
+      container.dataset.editor=key
+      trigger.setAttribute('aria-expanded','true')
+      input.focus({preventScroll:true})
+    }
+    trigger.onkeydown=e=>{
+      if(editor===trigger&&e.key==='Escape'){
+        e.preventDefault()
+        e.stopPropagation()
+        return closeEditor(true)
+      }
+      if(e.key===' '||e.key==='Enter'){
+        e.stopPropagation()
+        if(e.repeat)e.preventDefault()
+      }
+    }
+    const line=input.closest('.control-line')
+    line.onkeydown=e=>{
+      if(editor!==trigger)return
+      e.stopPropagation()
+      if(e.key==='Escape'||(e.key==='Enter'&&e.target===input)){
+        e.preventDefault()
+        closeEditor(true)
+      }
+    }
+    root.onfocusout=e=>{
+      if(editor===trigger&&!root.contains(e.relatedTarget))closeEditor()
+    }
     const actual=find('#'+key+'Val'), requested=root.querySelector('.ordered span')
     input.oninput=()=>command(key,+input.value)
     down.onclick=()=>command(key,+input.value-1)
     up.onclick=()=>command(key,+input.value+1)
-    return (s,limit)=>{
+    return (s,limit,water)=>{
       const value=key==='heading'?Math.round(s[target])%360:s[target]
       input.value=value
       const blocked=key==='speed'&&!!s.repairing||key==='depth'&&!!s.battle?.own.trim
@@ -141,6 +187,27 @@ export function mountHelm(container,command){
       down.disabled=blocked||(key!=='heading'&&value<=0)
       up.disabled=blocked||(key!=='heading'&&value>=max)
       actual.textContent=display(d,key==='depth'?Math.round(s.depth):s[key])
+      trigger.disabled=blocked
+      if(blocked&&editor===trigger)closeEditor()
+      const order=display(d,value)
+      edgeOrder.textContent=order===actual.textContent?'':'Order '+order
+      let alert=''
+      if(key==='heading'&&s.battle?.guided)alert='Auto helm'
+      if(key==='speed'){
+        if(blocked)alert=s.battle?.repairResume?'16 kn queued':''
+        else if(limit.cause)alert=limit.cause+' max '+limit.max+' kn'
+      }
+      if(key==='depth'){
+        if(blocked)alert='Trim locked'
+        else if(water){
+          if(s.battle.pressure.grounded)alert='! Grounded'
+          else if(water.clearance<10)alert='! Keel '+(water.clearance<1?'<1':Math.floor(water.clearance))+' m'
+          else if(Math.max(s.depth,value)>water.limit)alert='! Limit '+Math.floor(water.limit)+' m'
+          else if(water.load>=.75)alert='! Stress '+Math.floor(water.load*100)+'%'
+        }
+      }
+      notice.textContent=alert
+      trigger.setAttribute('aria-label',[d.title,actual.textContent,edgeOrder.textContent,alert,key==='speed'&&blocked&&'Locked during repair'].filter(Boolean).join(' '))
       if(key==='speed'){
         root.classList.toggle('limited',!!limit.cause)
         root.style.setProperty('--speed-limit',100*limit.max/max+'%')
@@ -184,7 +251,8 @@ export function mountHelm(container,command){
         'Heat '+Math.floor(d.heat)+'%'+(projection.trip?' · Limit in '+projection.trip+'s':d.heat===0&&!limit.cause?' · Cool ≤16 kn':'')
       thermal.classList.toggle('alert',!!d.cooldown||!!projection.trip||d.heat>=55)
     }
-    panels.forEach(update=>update(s,limit))
+    const columnState=s.battle?.pressure?waterColumn(s):null
+    panels.forEach(update=>update(s,limit,columnState))
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
     const b=s.battle
@@ -214,10 +282,10 @@ export function mountHelm(container,command){
       const flow=drift(profile,s.depth)
       current.textContent='Current '+(b?.relief164===undefined?flow:flow.replace(/^to [NSEW]+ /,'→ '))
     }
-    current.parentElement.hidden=!profile&&!b?.pressure
+    depthInfo.hidden=!profile&&!b?.pressure
     column.hidden=!b?.pressure
     if(b?.pressure){
-      const {floor,clearance,limit,load}=waterColumn(s)
+      const {floor,clearance,limit,load}=columnState
       const bottom=s.depth+clearance
       const toTape=m=>Math.min(100,100*m/depthInput.max)+'%'
       depthPanel.style.setProperty('--rated',toTape(limit))

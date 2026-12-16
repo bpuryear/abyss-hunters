@@ -34,13 +34,13 @@ try{
     const history=()=>rows.evaluateAll(list=>list.map(row=>[Number(row.dataset.time),row.innerText]))
     async function checkHelm(){
       const state=await p.evaluate(()=>({
-        clock:document.querySelector('#clock').innerText,
+        clock:document.querySelector('#clock').innerText.split(' ')[0],
         paused:!!document.querySelector('[data-act=pause].active'),
         rate:document.querySelector('[data-rate].active')?.dataset.rate,
         orders:['heading','speed','depth'].map(id=>Number(document.getElementById(id).value)),
         exterior:document.querySelector('#game').classList.contains('exterior')
       }))
-      assert.deepEqual(state,{clock:'03:24 / 120:00',paused:true,rate:'1',orders:[36,0,38],exterior:false})
+      assert.deepEqual(state,{clock:'03:24',paused:true,rate:'1',orders:[36,0,38],exterior:false})
       return state
     }
     async function capture(stage,time,expected){
@@ -97,6 +97,11 @@ try{
     await press('Escape')
     await p.click('[data-act=continueBattle]')
     await p.waitForSelector('[data-act=pause].active')
+    if(await p.locator('#game.patrolShell').count()){
+      await p.click('#patrolTaskNow')
+      assert.match(await p.innerText('#orderDetails'),/Patrol 116:36 left/)
+      await p.keyboard.press('Escape')
+    }else assert.equal(await p.innerText('#clock'),'03:24 / 120:00')
     await p.mouse.move(1,1)
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     await press('k')

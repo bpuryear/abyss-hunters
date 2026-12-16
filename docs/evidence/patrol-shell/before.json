@@ -1,0 +1,1034 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "165096824fad2710923c6370b21fb87e74c47812bc9d20fbf933b4d36afe0619",
+  "browser": "156.0.8078.79",
+  "method": "Standing text counts whitespace-separated tokens with a letter or digit in visible game DOM text nodes. Includes ticks and pointer-transparent captions. Excludes canvas, CSS-generated content and modal text. Bounds account for scrolling and clipping, not occlusion by other elements.",
+  "runs": [
+    {
+      "name": "opening",
+      "clock": "00:00",
+      "chart": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": false,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 173,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Listen [U] Briefing Calm 00:00 120:00 Next event 1× 2× 4× 8× 16× 32× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Step 1 of 2 Norwegian Sea Hunt Petrel by 22:00 East exit 6.39 km No entry in 10 min Watch 12 s/report Contact log Sonar Periscope Visual Radar Traffic Royal Viking Star 7.25 km Patrol started. Watch log Inspect hull Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 13:30–15:04 West 12 s Alternate exit Compare exits [Q] Heading 036° Set 036° N E S W N Sable Manual helm Ground 033° 9.8 kn Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 006° 0.9 kn Under keel 62 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "exterior": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 114,
+        "text": "Chart Briefing Fix camera Hold view Watch [K] 00:00 120:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Sable Manual helm Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Hunt Petrel by 22:00 Return East Hold 210 s Traffic 13:30–15:04 Compare exits [Q] Heading 036° Set 036° N E S W N Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 62 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "watch": {
+        "blocked": [
+          "menu",
+          "chart",
+          "brief",
+          "pinCamera",
+          "holdView",
+          "watchHistory",
+          "pause",
+          "nextEvent",
+          "rate",
+          "wide",
+          "inset",
+          "photo",
+          "ordersTab",
+          "seaTab",
+          "bridgeDamage",
+          "moreDetails",
+          "changeLane",
+          "Decrease heading",
+          "Increase heading",
+          "helmSize",
+          "Decrease speed",
+          "Increase speed",
+          "16 kn cruise",
+          "Decrease depth",
+          "Increase depth",
+          "toggleAhead"
+        ],
+        "shell": false,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 114,
+        "text": "Chart Briefing Fix camera Hold view Watch [K] 00:00 120:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Sable Manual helm Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Hunt Petrel by 22:00 Return East Hold 210 s Traffic 13:30–15:04 Compare exits [Q] Heading 036° Set 036° N E S W N Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 62 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "focusAfterWatch": "chart",
+      "returned": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 173,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Listen [U] Briefing Calm 00:00 120:00 Next event 1× 2× 4× 8× 16× 32× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Step 1 of 2 Norwegian Sea Hunt Petrel by 22:00 East exit 6.39 km No entry in 10 min Watch 12 s/report Contact log Sonar Periscope Visual Radar Traffic Royal Viking Star 7.25 km Patrol started. Watch log Inspect hull Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 13:30–15:04 West 12 s Alternate exit Compare exits [Q] Heading 036° Set 036° N E S W N Sable Manual helm Ground 033° 9.8 kn Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 006° 0.9 kn Under keel 62 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      }
+    },
+    {
+      "name": "regional",
+      "clock": "02:40",
+      "chart": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": false,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "02:40 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 186,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Listen [U] Briefing Calm 02:40 22:00 Next event 1× 2× 4× 8× 16× 32× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Report in 11s Space to resume Step 1 of 2 Norwegian Sea Now Hunt Petrel East exit 5.60 km Won’t reach exit Watch 11 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Royal Viking Star 6.33 km Fjord leaves for pilot Puffin stays with Bergen. Watch log Inspect hull Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 13:30–15:04 West 12 s Alternate exit Compare exits [Q] Heading 036° Set 036° N E S W N Sable Manual helm Ground 033° 9.8 kn Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 006° 0.9 kn Under keel 86 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "exterior": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "02:40 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 127,
+        "text": "Chart Briefing Fix camera Hold view Watch [K] 02:40 22:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Report in 11s Space to resume Sable Manual helm Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel Fjord leaves for pilot Puffin stays with Bergen. Return East Hold 210 s Traffic 13:30–15:04 Compare exits [Q] Heading 036° Set 036° N E S W N Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 86 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "watch": {
+        "blocked": [
+          "menu",
+          "chart",
+          "brief",
+          "pinCamera",
+          "holdView",
+          "watchHistory",
+          "pause",
+          "nextEvent",
+          "rate",
+          "wide",
+          "inset",
+          "photo",
+          "ordersTab",
+          "seaTab",
+          "bridgeDamage",
+          "moreDetails",
+          "changeLane",
+          "Decrease heading",
+          "Increase heading",
+          "helmSize",
+          "Decrease speed",
+          "Increase speed",
+          "16 kn cruise",
+          "Decrease depth",
+          "Increase depth",
+          "toggleAhead"
+        ],
+        "shell": false,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "02:40 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 127,
+        "text": "Chart Briefing Fix camera Hold view Watch [K] 02:40 22:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Report in 11s Space to resume Sable Manual helm Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel Fjord leaves for pilot Puffin stays with Bergen. Return East Hold 210 s Traffic 13:30–15:04 Compare exits [Q] Heading 036° Set 036° N E S W N Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 86 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "focusAfterWatch": "chart",
+      "returned": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "02:40 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 186,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Listen [U] Briefing Calm 02:40 22:00 Next event 1× 2× 4× 8× 16× 32× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Report in 11s Space to resume Step 1 of 2 Norwegian Sea Now Hunt Petrel East exit 5.60 km Won’t reach exit Watch 11 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Royal Viking Star 6.33 km Fjord leaves for pilot Puffin stays with Bergen. Watch log Inspect hull Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 13:30–15:04 West 12 s Alternate exit Compare exits [Q] Heading 036° Set 036° N E S W N Sable Manual helm Ground 033° 9.8 kn Compact H Speed 9 kn Set 9 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 006° 0.9 kn Under keel 86 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      }
+    },
+    {
+      "name": "repair",
+      "clock": "06:55",
+      "chart": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": false,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "06:55 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 189,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing 06:55 22:00 Next event 1× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Report in 12s Space to resume Step 1 of 2 Norwegian Sea Now Hunt Petrel East exit 6.27 km Slowing Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km East exit booked East 90 s West 210 s. Watch log Inspect hull Drive damaged speed limited Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East Booked 90 s Traffic 12:59–14:11 West 210 s Alternate exit Compare exits Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Contained Water 0% Holding Pump 4 kn Repairing 60 s"
+      },
+      "exterior": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "06:55 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 139,
+        "text": "Chart Support Workshop 45s left Crew 60s Briefing Fix camera Hold view Watch [K] 06:55 22:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Report in 12s Space to resume Sable Manual helm Drive leak contained Sealing 60s speed limited Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel East exit booked East 90 s West 210 s. Return East Booked 90 s Traffic 12:59–14:11 Compare exits Heading 036° Set 036° N E S W N Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 115 m Limit 165 m Stress 0% Sable Hull Contained Water 0% Holding Pump 4 kn Repairing 60 s"
+      },
+      "watch": {
+        "blocked": [
+          "menu",
+          "chart",
+          "supportDeck",
+          "brief",
+          "pinCamera",
+          "holdView",
+          "watchHistory",
+          "pause",
+          "nextEvent",
+          "rate",
+          "wide",
+          "inset",
+          "photo",
+          "ordersTab",
+          "seaTab",
+          "bridgeDamage",
+          "moreDetails",
+          "Decrease heading",
+          "Increase heading",
+          "helmSize",
+          "Decrease depth",
+          "Increase depth",
+          "toggleAhead"
+        ],
+        "shell": false,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "06:55 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 139,
+        "text": "Chart Support Workshop 45s left Crew 60s Briefing Fix camera Hold view Watch [K] 06:55 22:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Report in 12s Space to resume Sable Manual helm Drive leak contained Sealing 60s speed limited Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel East exit booked East 90 s West 210 s. Return East Booked 90 s Traffic 12:59–14:11 Compare exits Heading 036° Set 036° N E S W N Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 115 m Limit 165 m Stress 0% Sable Hull Contained Water 0% Holding Pump 4 kn Repairing 60 s"
+      },
+      "focusAfterWatch": "chart",
+      "returned": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "06:55 / 22:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": false,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 189,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing 06:55 22:00 Next event 1× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Report in 12s Space to resume Step 1 of 2 Norwegian Sea Now Hunt Petrel East exit 6.27 km Slowing Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km East exit booked East 90 s West 210 s. Watch log Inspect hull Drive damaged speed limited Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East Booked 90 s Traffic 12:59–14:11 West 210 s Alternate exit Compare exits Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Contained Water 0% Holding Pump 4 kn Repairing 60 s"
+      }
+    },
+    {
+      "name": "deadline",
+      "clock": "21:59",
+      "chart": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": false,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 186,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Listen [U] Briefing Calm 21:59 120:00 Next event 1× 2× 4× 8× 16× 32× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Report in 12s Space to resume Step 1 of 2 Norwegian Sea Hunt Petrel by 22:00 East exit 5.74 km Drifting Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Royal Viking Star 7.90 km Convoy traffic clear of West exit. Watch log Inspect hull Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 12 s Finish objective first West 210 s Clear now Bergen nearby Compare exits [Q] Heading 036° Set 036° N E S W N Sable Manual helm Ground 006° 0.9 kn Compact H Speed 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 006° 0.9 kn Under keel 73 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "exterior": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 130,
+        "text": "Chart Briefing Fix camera Hold view Watch [K] 21:59 120:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Report in 12s Space to resume Sable Manual helm Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Hunt Petrel by 22:00 Convoy traffic clear of West exit. Return East Hold 12 s Finish objective first Compare exits [Q] Heading 036° Set 036° N E S W N Compact H Speed Drift 0.9 kn 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 73 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "watch": {
+        "blocked": [
+          "menu",
+          "chart",
+          "brief",
+          "pinCamera",
+          "holdView",
+          "watchHistory",
+          "pause",
+          "nextEvent",
+          "rate",
+          "wide",
+          "inset",
+          "photo",
+          "ordersTab",
+          "seaTab",
+          "bridgeDamage",
+          "moreDetails",
+          "changeLane",
+          "Decrease heading",
+          "Increase heading",
+          "helmSize",
+          "Increase speed",
+          "16 kn cruise",
+          "Decrease depth",
+          "Increase depth",
+          "toggleAhead"
+        ],
+        "shell": false,
+        "focus": "logClock",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": false
+          }
+        ],
+        "stage": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "map": {
+          "width": 268.796875,
+          "height": 214,
+          "area": 57522.53125
+        },
+        "sea": {
+          "width": 1280,
+          "height": 720,
+          "area": 921600
+        },
+        "standingWords": 130,
+        "text": "Chart Briefing Fix camera Hold view Watch [K] 21:59 120:00 Next event 1× 240 270 300 330 274° PAUSED Battle restored Report in 12s Space to resume Sable Manual helm Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Hunt Petrel by 22:00 Convoy traffic clear of West exit. Return East Hold 12 s Finish objective first Compare exits [Q] Heading 036° Set 036° N E S W N Compact H Speed Drift 0.9 kn 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 73 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      },
+      "focusAfterWatch": "chart",
+      "returned": {
+        "blocked": [],
+        "shell": false,
+        "focus": "chart",
+        "focusRing": true,
+        "top": false,
+        "clockVisible": true,
+        "task": null,
+        "controls": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "helm": [
+            "36",
+            "0",
+            "38"
+          ],
+          "rate": "1"
+        },
+        "ranges": [
+          {
+            "id": "heading",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "id": "depth",
+            "visible": true,
+            "enabled": true,
+            "hit": true
+          }
+        ],
+        "stage": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "map": {
+          "width": 976,
+          "height": 509.609375,
+          "area": 497378.75
+        },
+        "sea": {
+          "width": 0,
+          "height": 0,
+          "area": 0
+        },
+        "standingWords": 186,
+        "text": "Chart Exterior Sidebar Combat [C] Damage [D] Listen [U] Briefing Calm 21:59 120:00 Next event 1× 2× 4× 8× 16× 32× Measure Convoy [I] Coast Patrol Close-up Center on Sable PAUSED Battle restored Report in 12s Space to resume Step 1 of 2 Norwegian Sea Hunt Petrel by 22:00 East exit 5.74 km Drifting Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Royal Viking Star 7.90 km Convoy traffic clear of West exit. Watch log Inspect hull Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 12 s Finish objective first West 210 s Clear now Bergen nearby Compare exits [Q] Heading 036° Set 036° N E S W N Sable Manual helm Ground 006° 0.9 kn Compact H Speed 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 006° 0.9 kn Under keel 73 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

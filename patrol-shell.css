@@ -1,0 +1,77 @@
+#stationsToggle,#patrolTaskNow,#nextChange,#orderDetails{display:none}
+#game.single.patrolShell.folded:not(.photo){
+  --hud:#091923;--edge:#60828b;--key:#132c37;--mint:#92e9cf;
+  position:relative;display:block;color:#fff5e5;font-variant-numeric:tabular-nums;
+  & #stage{width:100%;height:100%}
+  & #top{display:contents}
+  & #top :is(.nameplate,#weather,.rates,[data-act=menu],[data-act=nextEvent]),
+  & #top .stations button:not(#stationsToggle,[data-act=watchHistory],[data-act=chart],[data-act=external]),
+  & #top .stations .active,& #dispatch,& #stage :is(#zoom,#plotTools,#viewTools,#battle),
+  & #stage #watch[data-mode=own],& #watchLine:has(#crewCall[hidden]),& #watchLine>:not(#crewCall){display:none}
+  & #top button,& #patrolDesk button{
+    background:var(--key);border:1px solid var(--edge);box-shadow:none;
+    font:600 1rem/1.2 var(--display);height:auto;min-height:40px;padding:6px 12px;color:#fff5e5
+  }
+  & #top button:hover,& #patrolDesk button:hover{background:#204451}
+  & #top #patrolTaskNow{
+    position:absolute;left:128px;top:16px;z-index:4;display:grid;gap:4px;
+    text-align:left;background:var(--hud);border:0;border-left:3px solid var(--mint);padding:10px 14px
+  }
+  &.exterior #top #patrolTaskNow{left:16px}
+  & #patrolTaskNow strong::after{content:' ›';color:var(--mint)}
+  & #patrolTaskNow span,& #nextChange{font:500 .875rem/1.2 var(--display);color:#ffcf88}
+  & #top .timer,& #top .stations{
+    position:absolute;z-index:4;right:16px;margin:0;padding:4px;gap:4px;background:var(--hud);display:flex
+  }
+  & #top .timer{top:16px;display:grid;grid-template-columns:auto auto auto}
+  & #top .timer #clock{
+    background:none;box-shadow:none;color:#fff5e5;
+    font:600 1.25rem/1.2 var(--display);font-variant-numeric:tabular-nums;padding:0 8px;margin:0
+  }
+  & #clock::before{display:none}
+  & #top .timer [data-act=pause]{display:flex;align-items:center;gap:6px;color:var(--mint)}
+  & #top .timer [data-act=pause]::after{content:'Running'}
+  & #top .timer [data-act=pause].active{color:#ffcf88}
+  & #top .timer [data-act=pause].active::after{content:'Paused'}
+  & #top .timer [data-act=rate],& #top #stationsToggle{display:block}
+  & #nextChange:not(:empty){display:block;grid-column:1/-1;grid-row:2;padding:3px 8px;text-align:right}
+  & #top .stations{bottom:16px}
+  & #top #stationsToggle{order:4}
+  & #top .stations button[aria-expanded=true]{border-bottom:3px solid var(--mint)}
+  & #stage #hint{
+    position:absolute;right:16px;left:auto;bottom:72px;top:auto;transform:none;
+    width:auto;max-width:360px;white-space:normal;background:var(--hud);color:#ffcf88;
+    font:600 1rem/1.3 var(--display);padding:8px 12px;box-shadow:none
+  }
+  & #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){display:none}
+  & #stage #watch{top:96px;left:16px}
+  &.exterior #stage #map{left:16px;bottom:170px}
+  & #watchLine:has(#crewCall:not([hidden])){
+    position:absolute;top:106px;right:16px;z-index:3;width:350px;
+    grid-template-columns:1fr;grid-template-rows:auto;padding:0
+  }
+  & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
+  & #patrolDesk{
+    position:absolute;bottom:132px;right:16px;z-index:5;width:340px;max-height:calc(100% - 244px);
+    overflow:auto;overscroll-behavior:contain;background:var(--hud);border:1px solid var(--edge);padding:12px
+  }
+  & #patrolDesk[data-page=Time]{bottom:auto;top:112px}
+  & #patrolDesk header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  & #deskBody{display:grid;gap:6px}
+  & #deskBody :is(#orderDetails,#mainLane,#alternateLane){display:block;white-space:pre-line;line-height:1.45}
+  & #deskBody small,& #deskBody strong{display:block}
+  & #deskBody #surveyStations>div,& #deskBody :is(#cameras,.rates){display:flex;flex-wrap:wrap}
+  & #deskBody button{width:auto;min-height:36px;height:auto;font-size:.94rem;white-space:normal}
+  & #deskBody button.active{color:var(--mint);border-bottom:3px solid var(--mint)}
+  & #depthAhead:not([hidden]){position:absolute;bottom:160px;left:16px;width:calc(100% - 32px);z-index:3}
+}
+#patrolDesk [data-act=menu]::after{content:'Patrol menu'}
+#patrolDesk #weather{display:block;margin-left:0}
+#patrolDesk #groupWatch:not([hidden]){display:grid;gap:4px}
+#patrolDesk #helmColumn:not([hidden]){display:grid;gap:4px}
+#patrolDesk #unitList button{height:auto;display:grid;grid-template-columns:1fr auto}
+#game.patrolShell #closeAhead{display:block;min-height:32px;padding:4px 8px}
+#game.patrolShell #helm button[data-helm-edit]::after{
+  content:'⌄';position:absolute;top:6px;right:8px;color:#92e9cf;font-size:16px
+}
+#game.patrolShell #helm button[data-helm-edit]:disabled::after{content:''}
