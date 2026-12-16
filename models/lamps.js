@@ -34,13 +34,14 @@ function shaft(){
       void main(){
         param=position;
         vec3 axis=mat3(modelViewMatrix)*vec3(0.,-.173648,-.984808);
-        vec3 eye=(modelViewMatrix*vec4(0.,1.55,-.66,1.)).xyz;
-        float head=dot(normalize(-eye),normalize(axis));
+        vec3 eye=(modelViewMatrix*vec4(0.,1.55,-.64,1.)).xyz;
+        vec3 view=isOrthographic?vec3(0.,0.,1.):normalize(-eye);
+        float head=dot(view,normalize(axis));
         float away=isOrthographic?1.:1.-smoothstep(170.,410.,length(eye));
         if(position.z<.5){
-          vec3 right=cross(axis,normalize(-eye));
+          vec3 right=cross(axis,view);
           float size=length(right);
-          eye+=axis*(position.y*37.)+right/max(size,.001)*position.x*(.34+2.4*position.y);
+          eye+=axis*(.02+position.y*37.)+right/max(size,.001)*position.x*(.38+3.1*position.y);
           strength=away*smoothstep(.015,.16,size);
         }else{
           eye.z+=.42;
@@ -57,15 +58,19 @@ function shaft(){
         float w;
         if(param.z<.5){
           float u=param.y;
-          w=(1.-smoothstep(.32,1.,abs(param.x)))*(.28+.42*exp(-u*22.))*pow(max(0.,1.-u),2.);
+          float x2=param.x*param.x;
+          float halo=.22*exp(-3.9*x2);
+          float centre=(.17+.35*exp(-u*19.))*exp(-11.*x2);
+          w=(halo+centre)*(1.-u)*(1.-u);
         }else{
           vec2 d=vec2(param.x,param.y*2.-1.);
-          w=.32*exp(-dot(d,d)*5.5)+1.18*exp(-dot(d,d)*28.);
+          w=.21*exp(-dot(d,d)*5.5)+.48*exp(-dot(d,d)*36.);
         }
         // Preserve a short warm core in side views where the lens is hidden.
         float core=(1.-smoothstep(0.,.22,param.y))*(1.-param.z);
         float level=mix(lampPower,sqrt(lampPower),core);
         vec3 tint=mix(vec3(1.,.68,.36),vec3(1.,.895,.68),lampPower);
+        tint=mix(tint,vec3(.76,.84,1.),(1.-param.z)*smoothstep(.02,.62,param.y));
         gl_FragColor=vec4(tint,w*strength*level);
       }`
   })
@@ -76,6 +81,7 @@ function shaft(){
 // glow at the rail. No light, depth pass or geometry is added to the scene.
 function deckBounce(material,site,power){
   const anchor=new T.Vector3(...site.lamp)
+  const base=site.mount?new T.Vector4(...site.mount,1):new T.Vector4(0,0,0,0)
   const sweep=new T.Vector3(0,0,1)
   const previous=material.onBeforeCompile
   const key=material.customProgramCacheKey()
@@ -83,22 +89,29 @@ function deckBounce(material,site,power){
   material.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer)
     shader.uniforms.lampSite={value:anchor}
+    shader.uniforms.deckBase={value:base}
     shader.uniforms.lampSweep={value:sweep}
     shader.uniforms.lampPower=power
     const header='varying vec4 deckSurface;\n'
     shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\ndeckSurface=vec4(position,normal.y);')
-    shader.fragmentShader=header+'uniform vec3 lampSite,lampSweep;uniform float lampPower;\n'+
+    shader.fragmentShader=header+'uniform vec3 lampSite,lampSweep;uniform vec4 deckBase;uniform float lampPower;\n'+
       shader.fragmentShader.replace('#include <opaque_fragment>',`
-        if(lampSweep.z>0. && deckSurface.w>.95 && abs(deckSurface.y-lampSite.y)<.09){
-          vec2 delta=deckSurface.xz-lampSite.xz;
-          float r2=dot(delta,delta);
-          if(r2<14.){
-            float along=dot(delta,lampSweep.xy);
-            vec2 spot=delta-lampSweep.xy*1.26;
-            float glow=1.-smoothstep(.04,2.95,dot(spot,spot)-.48*(along-1.26)*(along-1.26));
-            outgoingLight*=.5+.5*smoothstep(.05,.51,r2);
-            outgoingLight+=vec3(.146,.09,.043)*lampPower*glow*glow*smoothstep(.12,.97,along);
+        if(lampSweep.z>0. && deckSurface.w>.95){
+          if(deckBase.w>0. && abs(deckSurface.y-deckBase.y)<.09){
+            vec2 p=deckSurface.xz-deckBase.xz;
+            outgoingLight*=.55+.45*smoothstep(1.71,3.43,dot(p,p));
+          }
+          if(abs(deckSurface.y-lampSite.y)<.09){
+            vec2 delta=deckSurface.xz-lampSite.xz;
+            float r2=dot(delta,delta);
+            if(r2<14.){
+              float along=dot(delta,lampSweep.xy);
+              float across2=max(0.,r2-along*along);
+              float glow=exp(-1.45*across2-.37*(along-.72)*(along-.72));
+              outgoingLight*=.46+.54*smoothstep(.09,.61,r2);
+              outgoingLight+=vec3(.12,.078,.04)*lampPower*glow*smoothstep(-.22,.68,along);
+            }
           }
         }
         #include <opaque_fragment>
@@ -173,10 +186,23 @@ export function installLamps(root,id,hull=root){
   }
   material.onBeforeCompile=shader=>{
     shader.uniforms.lampPower=power
-    shader.fragmentShader='uniform float lampPower;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    // All four designs share a 32 cm glass radius. Use the rest position
+    // before skinning so the glass follows both standalone and rigged heads.
+    const glass='varying vec2 glassUV;\n'
+    shader.vertexShader=glass+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      glassUV=vec2(position.x,(position.y-1.55)/.984808)/.32;
+    `)
+    shader.fragmentShader=glass+'uniform float lampPower;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
       if(vColor.r>.96 && vColor.g>.78 && vColor.b<.64){
-        vec3 glass=outgoingLight*vec3(.034,.083,.16);
-        outgoingLight=mix(glass,outgoingLight+vec3(2.8,2.28,1.42),lampPower);
+        float r2=dot(glassUV,glassUV);
+        float rim=1.-smoothstep(.61,.99,r2);
+        float band=glassUV.y+.34*glassUV.x-.33;
+        vec3 reflected=vec3(.085,.17,.25)*exp(-14.*band*band);
+        vec3 glass=(outgoingLight*vec3(.034,.083,.16)+reflected)*rim;
+        vec3 bulb=vec3(2.6,2.22,1.72)*exp(-3.6*r2);
+        vec3 reflector=vec3(.92,.53,.19)*rim;
+        outgoingLight=glass+(bulb+reflector)*lampPower;
       }
       #include <opaque_fragment>
     `)
@@ -188,7 +214,11 @@ export function installLamps(root,id,hull=root){
   function sample(t,pose){
     if(!group.visible)return
     const a=phase+Math.PI*(t%12)/6
-    head.rotation.y=yaw+power.value*(.56*Math.sin(a)+.06*Math.sin(2*a))
+    // Optional art poses are independent. Omitting a channel restores its loop.
+    const swing=Number.isFinite(pose?.lampTurn)
+      ? .56*T.MathUtils.clamp(pose.lampTurn,-1,1)
+      :.56*Math.sin(a)+.06*Math.sin(2*a)
+    head.rotation.y=yaw+power.value*swing
     sweep.set(-Math.sin(head.rotation.y),-Math.cos(head.rotation.y),1)
     if(pod){
       const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(a+1.4)

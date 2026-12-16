@@ -1,0 +1,330 @@
+{
+  "zoom": [
+    {
+      "id": "cavour",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 979,
+      "length": 176.17529296875,
+      "deckTriangles": 1968,
+      "distance": 489.07736249516273,
+      "start": 0,
+      "count": 74004,
+      "total": 74004
+    },
+    {
+      "id": "cavour",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 979,
+      "length": 176.17529296875,
+      "deckTriangles": 1248,
+      "distance": 897.839608803864,
+      "start": 0,
+      "count": 52098,
+      "total": 74004
+    },
+    {
+      "id": "cavour",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 979,
+      "length": 176.17529296875,
+      "deckTriangles": 1968,
+      "distance": 489.07736249516273,
+      "start": 0,
+      "count": 74004,
+      "total": 74004
+    },
+    {
+      "id": "fletcher",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 973,
+      "length": 114.83528900146484,
+      "deckTriangles": 2924,
+      "distance": 477.7613291884459,
+      "start": 0,
+      "count": 68124,
+      "total": 68124
+    },
+    {
+      "id": "fletcher",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 973,
+      "length": 114.83528900146484,
+      "deckTriangles": 2652,
+      "distance": 877.0869261538716,
+      "start": 0,
+      "count": 34275,
+      "total": 68124
+    },
+    {
+      "id": "fletcher",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 973,
+      "length": 114.83528900146484,
+      "deckTriangles": 2924,
+      "distance": 477.7613291884457,
+      "start": 0,
+      "count": 68124,
+      "total": 68124
+    },
+    {
+      "id": "bremen",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 975,
+      "length": 130.57058715820312,
+      "deckTriangles": 1144,
+      "distance": 477.7758636166163,
+      "start": 0,
+      "count": 82998,
+      "total": 82998
+    },
+    {
+      "id": "bremen",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 975,
+      "length": 130.57058715820312,
+      "deckTriangles": 732,
+      "distance": 877.1005132510344,
+      "start": 0,
+      "count": 42678,
+      "total": 82998
+    },
+    {
+      "id": "bremen",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 975,
+      "length": 130.57058715820312,
+      "deckTriangles": 1144,
+      "distance": 477.7758636166163,
+      "start": 0,
+      "count": 82998,
+      "total": 82998
+    },
+    {
+      "id": "tromp",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 975,
+      "length": 138.17422485351562,
+      "deckTriangles": 3512,
+      "distance": 477.77981934791705,
+      "start": 0,
+      "count": 73962,
+      "total": 73962
+    },
+    {
+      "id": "tromp",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 975,
+      "length": 138.17422485351562,
+      "deckTriangles": 2920,
+      "distance": 877.1041976262179,
+      "start": 0,
+      "count": 34941,
+      "total": 73962
+    },
+    {
+      "id": "tromp",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 975,
+      "length": 138.17422485351562,
+      "deckTriangles": 3512,
+      "distance": 477.779819347917,
+      "start": 0,
+      "count": 73962,
+      "total": 73962
+    }
+  ],
+  "deck": [
+    {
+      "id": "iroquois",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 975,
+      "length": 129.8651580810547,
+      "deckTriangles": 648,
+      "distance": 477.77560739025387,
+      "start": 0,
+      "count": 51306,
+      "total": 51306
+    },
+    {
+      "id": "iroquois",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 975,
+      "length": 129.8651580810547,
+      "deckTriangles": 240,
+      "distance": 877.1002744044529,
+      "start": 0,
+      "count": 27213,
+      "total": 51306
+    },
+    {
+      "id": "iroquois",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 975,
+      "length": 129.8651580810547,
+      "deckTriangles": 648,
+      "distance": 477.7756073902538,
+      "start": 0,
+      "count": 51306,
+      "total": 51306
+    },
+    {
+      "id": "iroquois",
+      "tag": "full",
+      "shown": true,
+      "level": 1,
+      "beam": true,
+      "head": 0.9986188925034257,
+      "pod": -1.0881124948304084
+    },
+    {
+      "id": "iroquois",
+      "tag": "dim",
+      "shown": true,
+      "level": 0.24,
+      "beam": true,
+      "head": 1.4334737425649435,
+      "pod": -1.097146998759298
+    },
+    {
+      "id": "iroquois",
+      "tag": "off",
+      "shown": true,
+      "level": 0,
+      "beam": false,
+      "head": 1.5707963267948966,
+      "pod": -1.1
+    },
+    {
+      "id": "iroquois",
+      "tag": "restored",
+      "shown": true,
+      "level": 1,
+      "beam": true,
+      "head": 0.9986188925034257,
+      "pod": -1.0881124948304084
+    },
+    {
+      "id": "iroquois",
+      "tag": "poses",
+      "poses": [
+        {
+          "head": 1.0107963267948965,
+          "pod": -0.4800000000000001
+        },
+        {
+          "head": 2.1307963267948966,
+          "pod": -0.4800000000000001
+        },
+        {
+          "head": 2.1307963267948966,
+          "pod": -1.7200000000000002
+        },
+        {
+          "head": 0.9986188925034257,
+          "pod": -1.0881124948304084
+        }
+      ]
+    },
+    {
+      "id": "cavour",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 979,
+      "length": 176.17529296875,
+      "deckTriangles": 1968,
+      "distance": 489.07736249516273,
+      "start": 0,
+      "count": 74004,
+      "total": 74004
+    },
+    {
+      "id": "cavour",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 979,
+      "length": 176.17529296875,
+      "deckTriangles": 1248,
+      "distance": 897.839608803864,
+      "start": 0,
+      "count": 52098,
+      "total": 74004
+    },
+    {
+      "id": "cavour",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 979,
+      "length": 176.17529296875,
+      "deckTriangles": 1968,
+      "distance": 489.07736249516273,
+      "start": 0,
+      "count": 74004,
+      "total": 74004
+    },
+    {
+      "id": "cavour",
+      "tag": "full",
+      "shown": true,
+      "level": 1,
+      "beam": true,
+      "head": -1.508128033965219
+    },
+    {
+      "id": "cavour",
+      "tag": "dim",
+      "shown": true,
+      "level": 0.24,
+      "beam": true,
+      "head": -1.5557559365157738
+    },
+    {
+      "id": "cavour",
+      "tag": "off",
+      "shown": true,
+      "level": 0,
+      "beam": false,
+      "head": -1.5707963267948966
+    },
+    {
+      "id": "cavour",
+      "tag": "restored",
+      "shown": true,
+      "level": 1,
+      "beam": true,
+      "head": -1.508128033965219
+    },
+    {
+      "id": "cavour",
+      "tag": "poses",
+      "poses": [
+        {
+          "head": -2.1307963267948966
+        },
+        {
+          "head": -1.0107963267948965
+        },
+        {
+          "head": -1.0107963267948965
+        },
+        {
+          "head": -1.508128033965219
+        }
+      ]
+    }
+  ]
+}

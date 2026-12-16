@@ -106,6 +106,8 @@ try{
       const u=window.drawnHull.userData
       const present=u.setDamage
       u.setDamage=(loss,marks)=>present(window.artLoss??loss,marks)
+      const animate=u.animate
+      u.animate=t=>animate(t,window.artPose)
     })
     const readings=[]
     for(const [tag,loss] of [['full',0],['dim',1],['off',2],['restored',0]]){
@@ -129,6 +131,28 @@ try{
       await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:92})
     }
     assert.deepEqual(readings[0],readings[3])
+    // Replay the same paused frame with independent artist pose inputs.
+    // The shipping game leaves both on their clock-driven animations.
+    const poses=[]
+    for(const cue of [{lampTurn:-1,turn:1},{lampTurn:1,turn:1},{lampTurn:1,turn:-1},null]){
+      await page.evaluate(value=>{window.artPose=value},cue)
+      await page.selectOption('#orbit','quarter')
+      await page.clock.fastForward(1200)
+      await page.selectOption('#orbit','beam')
+      await page.clock.fastForward(1200)
+      const pose=await page.evaluate(()=>{
+        const group=window.drawnHull.getObjectByName('Deck lighting')
+        return {head:group.getObjectByName('lamp').rotation.y,pod:group.getObjectByName('pod')?.rotation.y}
+      })
+      poses.push(pose)
+    }
+    assert.ok(poses[0].head<poses[1].head)
+    assert.equal(poses[0].pod,poses[1].pod)
+    assert.equal(poses[1].head,poses[2].head)
+    if(readings[0].pod!==undefined)assert.ok(poses[1].pod>poses[2].pod)
+    assert.equal(poses[3].head,readings[0].head)
+    assert.equal(poses[3].pod,readings[0].pod)
+    console.log(JSON.stringify({id,tag:'poses',poses}))
     assert.deepEqual(errors,[])
   }
   await page.close()
