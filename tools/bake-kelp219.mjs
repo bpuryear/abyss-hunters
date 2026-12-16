@@ -39,36 +39,68 @@ function source(name,triangles){
   function copy(first,count){
     for(let k=first*3;k<(first+count)*3;k++)indices.push(vertex(g.index.getX(k)))
   }
-  return {vertex,copy,uv:g.attributes.uv,ids}
+  return {vertex,copy,uv:g.attributes.uv,index:g.index,ids,attributes:g.attributes}
 }
 
-// Retain the main mooring stone. Omit the scattered gravel.
-const stone=source('Mooring_stone',1152)
-stone.copy(0,624)
-const stoneVertices=values.position.length/3,stoneTriangles=indices.length/3
-ranges.push({name:'Stone',vertices:stoneVertices,triangles:stoneTriangles})
-// Beyond 25 m, reuse three octagonal cross sections and both poles.
-// Sample via the original growth UVs because sharp edges split vertices.
-const rock=new Map()
-for(let k=0;k<stoneVertices;k++){
+// Reuse the same 624 triangles for a low central ledge and nine chips.
+// The first 624 source faces are the core. UV rings survive sharp splits.
+const stone=source('Mooring_stone',1584),rock=new Map()
+for(let i=0;i<624*3;i++){
+  const k=stone.index.getX(i)
   const row=Math.round((1-stone.uv.getY(k))*13)
   const col=Math.round(stone.uv.getX(k)*26)
-  rock.set(row*27+(row===0||row===13?0:col),stone.vertex(k))
+  rock.set(row*27+(row===0||row===13?0:col),k)
 }
-// Collapse neighbouring rings and angular sectors onto retained points.
-for(const [k,i] of stone.ids){
-  const row=nearest((1-stone.uv.getY(k))*13,[0,3,7,10,13])
-  const side=Math.round(stone.uv.getX(k)*8)%8
-  target[i]=rock.get(row*27+(row===0||row===13?0:Math.round(side*26/8)))
+const rowsFar=[0,3,7,10,13]
+function core(row,side){
+  const col=row===0||row===13?0:Math.round((side%16)*26/16)
+  return stone.vertex(rock.get(row*27+col))
 }
-for(let j=0;j<8;j++){
-  const side=row=>rock.get(row*27+Math.round(j*26/8))
-  const next=row=>rock.get(row*27+Math.round(((j+1)%8)*26/8))
-  distant.push(rock.get(0),next(3),side(3))
-  strip(side(3),next(3),next(7),side(7))
-  strip(side(7),next(7),next(10),side(10))
-  distant.push(side(10),next(10),rock.get(13*27))
+function shell(out,rows,step){
+  for(let j=0;j<16;j+=step){
+    const side=row=>core(row,j),next=row=>core(row,j+step)
+    out.push(side(0),next(rows[1]),side(rows[1]))
+    for(let r=1;r<rows.length-2;r++){
+      const a=rows[r],b=rows[r+1]
+      out.push(side(a),next(a),next(b),side(a),next(b),side(b))
+    }
+    out.push(side(rows.at(-2)),next(rows.at(-2)),side(13))
+    for(const row of rows)target[side(row)]=core(nearest(row,rowsFar),Math.round(j/2)*2)
+  }
 }
+shell(indices,[0,1,3,5,7,10,12,13],1)
+shell(distant,rowsFar,2)
+const chipStart=values.position.length/3
+// Expose a few centimetres of the core. Correct the normals for the stretch.
+for(let i=0;i<chipStart;i++){
+  const k=i*3
+  values.position[k+1]*=1.16
+  values.normal[k+1]/=1.16
+  const n=new T.Vector3().fromArray(values.normal,k).normalize()
+  n.toArray(values.normal,k)
+}
+// Skip the tiny source grit under the sediment. Each surrounding chip
+// collapses into one buried point, contributing no far faces.
+for(let chip=0;chip<9;chip++){
+  const start=values.position.length/3
+  // Weld the sharp splits on each small, water-worn stone. Preserve
+  // the original pigments and average the incident face normals.
+  const corners=new Map(),{position,normal}=stone.attributes
+  const first=3*(1152+chip*48)
+  for(let k=first;k<first+3*48;k++){
+    const id=stone.index.getX(k)
+    const key=new T.Vector3().fromBufferAttribute(position,id).toArray().join(',')
+    if(!corners.has(key))corners.set(key,{i:stone.vertex(id),n:new T.Vector3()})
+    const {i,n}=corners.get(key)
+    n.add(new T.Vector3().fromBufferAttribute(normal,id))
+    indices.push(i)
+  }
+  assert.equal(corners.size,26)
+  for(const {i,n} of corners.values())n.normalize().toArray(values.normal,3*i)
+  for(let i=start;i<values.position.length/3;i++)target[i]=chip===8?core(0,0):core(3,chip*2)
+}
+const stoneVertices=values.position.length/3,stoneTriangles=indices.length/3
+ranges.push({name:'Stone',vertices:stoneVertices,triangles:stoneTriangles,chipStart})
 // Each plant has six hair roots (16 triangles each) and one 60-triangle stipe.
 const stalks=source('Holdfast_and_stipes',1404)
 for(let i=0;i<9;i++){
