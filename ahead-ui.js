@@ -102,7 +102,7 @@ export function mountAhead(panel,toggle,refresh,link){
     const last=points.at(-1).t
     const early=last<Math.min(360,s.deadline-s.time)
     panel.querySelector('#aheadEnd').textContent=early?'Loss risk '+time(last+1):'Current orders'
-    alert.textContent=risk?(risk.coastStop?'Shore stop':risk.grounded?'Grounding':'Hull stress')+' · '+time(risk.t):''
+    alert.textContent=risk?(risk.coastStop?'Shore stop':risk.grounded?'Grounding':risk.storm?'Storm damage':'Hull stress')+' · '+time(risk.t):''
     // Chart hover temporarily previews another second. Explicit graph
     // input releases tracking and keeps the chosen offset instead.
     index=tracking&&prior===null?riskIndex:inspecting?Math.min(index,points.length-1):least

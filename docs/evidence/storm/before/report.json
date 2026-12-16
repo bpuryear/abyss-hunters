@@ -1,0 +1,54 @@
+{
+  "before": true,
+  "browser": "156.0.8078.79",
+  "sha256": "d69e58d64b246bf3448d4dc77e63deb682aa1bc313f6f4ee37c696713ff6ffdf",
+  "fixture": "[103,2,380,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",0],[0,\"speed\",0]],3456697376]",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": {
+        "clock": "06:20 / 120:00",
+        "paused": true,
+        "orders": [
+          36,
+          0,
+          0
+        ]
+      },
+      "row": {
+        "label": "Repair hull",
+        "cost": "60s · engines off · 1 kit",
+        "forecast": "Hull 35% · sealed",
+        "visible": true
+      },
+      "shot": "1152-damage.jpg"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": {
+        "clock": "06:20 / 120:00",
+        "paused": true,
+        "orders": [
+          36,
+          0,
+          0
+        ]
+      },
+      "row": {
+        "label": "Repair hull",
+        "cost": "60s · engines off · 1 kit",
+        "forecast": "Hull 35% · sealed",
+        "visible": true
+      },
+      "shot": "1440-damage.jpg"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
