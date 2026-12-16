@@ -1,0 +1,114 @@
+{
+  "baseline": true,
+  "sha256": "1b34c4539e2531e79c7dd8386812c5ee88375c59c6aa21912b9e44f39612b964",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "id": "C05",
+      "start": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "chart",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "selected": {
+        "clock": "03:24 / 120:00",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "P8",
+      "start": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "chart",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "selected": {
+        "clock": "03:24 / 120:00",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "P8",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "id": "C05",
+      "start": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "chart",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "selected": {
+        "clock": "03:24 / 120:00",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [
+    "status is not a function",
+    "status is not a function",
+    "status is not a function"
+  ]
+}
