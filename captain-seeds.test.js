@@ -23,7 +23,7 @@ for(const seed of campaignSeeds){
       let raw=null
       const store={getItem:()=>raw,setItem:(k,v)=>{raw=v}}
       function voyage(c,course){
-        const state=startCareerPatrol(c.mission,c.events.includes('lark-sailing'),seed)
+        const state=startCareerPatrol(c.mission,c.events.includes('lark-sailing'),seed,c.events.includes('morrow-window'))
         const inputs=[[0,'ocean207-2',0,'manual']]
         const exits=campaignExits(seed)
         const gate=exits[state.goal.name==='East exit'?'east':'west']

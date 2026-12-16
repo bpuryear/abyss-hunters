@@ -1,4 +1,4 @@
-import {ceasefireAt,surveyOffered} from './captain-calendar.js'
+import {ceasefireAt,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
 import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -79,7 +79,7 @@ export function captainFlow(show,launch,button,home){
   function sailAgain(mission){
     const next=nextCaptain(captain,mission)
     if(!next)return port()
-    const state=startCareerPatrol(mission,next.events.includes('lark-sailing'),next.seed),inputs=[[0,'ocean207-2',0,'manual']]
+    const state=startCareerPatrol(mission,next.events.includes('lark-sailing'),next.seed,next.events.includes(morrowWindow)),inputs=[[0,'ocean207-2',0,'manual']]
     const saved=saveCaptain(next,state,inputs,expected)
     if(!saved.ok)return portError(saved.reason)
     captain=next
@@ -102,6 +102,7 @@ export function captainFlow(show,launch,button,home){
     const elapsed=(Date.parse(captain.calendar)-start)/1000
     show('Faslane · Radio watch','<p>19 June 1984 · <span id="radioTime"></span> UTC</p>'+
       (captain.stayed?'<p>HMS Sable remained in port. '+portUpdate(captain)+'</p>':'')+
+      (ferryUpdate(captain)?'<p>'+ferryUpdate(captain)+'</p>':'')+
       '<p>North Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.</p>'+
       '<button id="waitNormal">Listen at 1×</button><button id="waitFast">Listen at 32×</button>'+button('home','Title screen'),'')
     const clock=document.getElementById('radioTime')
@@ -142,6 +143,7 @@ export function captainFlow(show,launch,button,home){
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),
       '<p>'+(second?assignment(captain):'At departure · '+firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
+      (ferryUpdate(captain)?ferryUpdate(captain)+'</p><p>':'')+
       (second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
       (second?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')

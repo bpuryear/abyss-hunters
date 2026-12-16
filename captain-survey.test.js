@@ -65,7 +65,7 @@ test('Survey needs continuous time on station. Exactly 4 kn and the deadline cou
 for(const returned of [false,true])for(const sent of [false,true]){
   test('Survey '+(sent?'sent':'missed')+' at ceasefire '+(returned?'in port':'at sea'),()=>{
     const {career,store,raw}=port(),c=nextCaptain(career,'survey')
-    const s=startCareerPatrol('survey',false,8),inputs=[[0,'ocean207-2',0,'manual']]
+    const s=startCareerPatrol('survey',false,8,true),inputs=[[0,'ocean207-2',0,'manual']]
     function helm(key,n){order(s,key,n);record(inputs,s,key,n)}
     helm('heading',22)
     if(sent)advance(s,530)

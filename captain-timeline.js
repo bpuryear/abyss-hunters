@@ -1,4 +1,4 @@
-import {ceasefireAt,diversionAt,reopenAt} from './captain-calendar.js'
+import {ceasefireAt,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const tomorrow=86400
@@ -8,9 +8,11 @@ const storm=1200
 export function campaignHistory({ending,portReport:first,secondReport:second,mission,events,stayed}){
   if(!ending)return []
   const history=[]
+  const service=events.includes(morrowWindow)
   function add(second,source,title,detail,place){
     history.push({second,source,title,detail,place,
       haven:second>=storm?'closed':'normal',
+      west:service&&ending.reportedAt&&second>=tomorrow+westStart&&second<tomorrow+westEnd?'closed':'normal',
       east:second>=tomorrow+diversionAt&&second<tomorrow+reopenAt?'closed':'normal'})
   }
   const ship='HMS Sable',world='Elsewhere'
@@ -55,6 +57,7 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',free?'Free patrol ended in port.':
       second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane')
   }
+  if(service)for(const e of morrowSchedule(ending.reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
   const atClosure=stayed||second?.time<=diversionAt?'Sable was in Faslane.':'Sable was at sea.'
   add(tomorrow+diversionAt,world,'East exit closed',
     'Diverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. '+atClosure,'East')
@@ -64,17 +67,17 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
   return history.sort((a,b)=>a.second-b.second)
 }
 
-function chart({haven,east,place},exits){
+function chart({haven,east,west,place},exits){
   const closed=east==='closed',stormy=haven==='closed'
   const pickup={'Linden Roads':291,Morrow:291,Lark:280.5,'West Pier':249,'West Sound':144}[place]
   const highlight=place==='East'?'East exit':place
   const ink=site=>site===place?'#ffce77':'#c3e4d6'
-  return `<svg viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea schematic. North Haven ${haven}. East exit ${east}. ${highlight??'Regional event'}.">
+  return `<svg viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea schematic. North Haven ${haven}. East exit ${east}. West exit ${west}. ${highlight??'Regional event'}.">
     ${chartCoast}
     <g text-anchor="middle">
       <text x="285" y="28" fill="${stormy?'#ffb095':ink('North Haven')}">North Haven${stormy?' closed':''}</text>
-      <circle cx="${exits.west.x}" cy="${exits.west.y}" r="7" fill="none" stroke="#c3e4d6" stroke-width="2"/>
-      <text x="${exits.west.x+15}" y="${exits.west.y+6}" text-anchor="start">West exit</text>
+      <circle cx="${exits.west.x}" cy="${exits.west.y}" r="7" fill="none" stroke="${west==='closed'?'#ffb095':ink('West')}" stroke-width="2"/>
+      <text x="${exits.west.x+15}" y="${exits.west.y+6}" fill="${west==='closed'?'#ffb095':ink('West')}" text-anchor="start">${west==='closed'?'West closed':'West exit'}</text>
       <g fill="${closed?'#ffb095':ink('East')}">
         <circle cx="${exits.east.x}" cy="${exits.east.y}" r="8" fill="none" stroke="currentColor" color="${closed?'#ffb095':ink('East')}" stroke-width="2"/>
         ${closed?`<path d="M${exits.east.x-6.5} ${exits.east.y-6.5}l13 13m0 -13l-13 13" stroke="#ffb095" stroke-width="2"/>`:''}
@@ -109,7 +112,7 @@ export function showTimeline(show,career,back){
     const {second,east,haven,title,source,detail}=event
     const date=new Date(Date.UTC(1984,5,18,6,0,second))
     const stamp=date.getUTCDate()+' June · '+date.toISOString().slice(11,19)+' UTC'
-    Object.assign(frame.dataset,{second,east,haven})
+    Object.assign(frame.dataset,{second,east,haven,west:event.west})
     frame.innerHTML=chart(event,exits)+`<section>
       <div class="captainStamp">${index+1} / ${history.length} · ${source}</div>
       <div class="captainDate">${stamp}</div>

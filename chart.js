@@ -1,4 +1,4 @@
-import {eastReserved} from './captain-calendar.js'
+import {eastReserved,westReserved,morrowPosition} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -788,7 +788,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // Do not infer its position from a route line or gate decorations.
     const ship=s.battle?.sweep&&s.contacts.find(v=>v.id==='C06')
     const northClosed=traffic&&(eastReserved(s)||occupied(traffic,s.time)||ship&&escortAt(s,'main'))
-    const outerClosed=outerShip||ship&&escortAt(s,'alternate')
+    const outerClosed=westReserved(s)||outerShip||ship&&escortAt(s,'alternate')
     const northClosure=!s.battle?.civilianCrossing?'':northClosed?' · CLOSED':' · CLEAR NOW'
     const outerClosure=!s.battle?.civilianCrossing?'':outerClosed?' · CLOSED':' · CLEAR NOW'
     // The watch strip already reports both passages. Prioritize their names
@@ -891,6 +891,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     c.lineWidth=1
     circle(gx,gy,2,gateInk,gateInk)
+    const ferry=morrowPosition(s)
+    if(ferry){
+      const fx=X(ferry.x),fy=Y(ferry.y)
+      circle(fx,fy,6,mint,'#10242b')
+      line(fx+3,fy+4,fx-5,fy-6,mint)
+      if(layout)note(0,fx,fy,'MORROW',small,mint,{gap:12,start:6,required:true})
+    }
     // The crossing continues after collection and on an unassigned patrol.
     if((career?.larkSailing||career?.mission==='onward')&&s.time<900){
       const lx=X(500+s.time),ly=Y(2500)

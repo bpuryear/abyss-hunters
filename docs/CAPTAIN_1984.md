@@ -57,7 +57,26 @@ The [offline run](evidence/morrow-survey/report.json) starts from a simulated fi
 
 A fresh Astra reader understood the survey and the remaining second but confused a port booking with the deadline. Orders now gives elapsed times from 06:00 UTC, labels the exit booking optional and explains how traffic interrupts a hold. A second reader identified the report time, the East closure and the optional booking from Orders. These were screen readings.
 
-Run `node --test captain-survey.test.js` for offer eligibility, speed, position, deadline, save recovery and sent or missed reports at sea and in port. After `npm run build` and `npm run offline`, run `node tools/captain-survey.mjs`. This assignment adds one conditional choice in the existing two-day conflict. The report does not simulate a subsequent ferry voyage. The [offer comparison](evidence/morrow-survey/offers.json) uses `node tools/captain-seeds.mjs` to verify all three seeds and sail the original alternative on both displays.
+Run `node --test captain-survey.test.js` for offer eligibility, speed, position, deadline, save recovery and sent or missed reports at sea and in port. After `npm run build` and `npm run offline`, run `node tools/captain-survey.mjs`. This assignment adds one conditional choice in the existing two-day conflict. The [offer comparison](evidence/morrow-survey/offers.json) uses `node tools/captain-seeds.mjs` to verify all three seeds and sail the original alternative on both displays.
+
+## Morrow’s sailing on 19 June
+
+A timely survey lets Morrow’s crew sail with the waiting passengers at 06:25 UTC. The [chart shows the ferry moving toward West](evidence/morrow-passage/1440-midway.jpg). East reopens at 06:35 after the North Haven diversion. [West closes for Morrow](evidence/morrow-passage/1440-west-reserved.jpg) from 06:37 until 06:39. An unfinished hold resets. Either head east or start a new hold when West reopens. The service clock keeps running if Sable returns early.
+
+| Second morning from the same seed 8 return | Morrow | Sable’s credit |
+| --- | --- | --- |
+| [Report sent at 06:09:09](evidence/morrow-passage/1440-sent.jpg) | Sails and clears West | Weather survey only |
+| [Survey missed](evidence/morrow-passage/1440-missed.jpg) | Stays at Linden Roads | No assignment completed |
+| Pier supplies, free patrol or [stay in port](evidence/morrow-passage/1440-stay.jpg) | Stays at Linden Roads | No passenger assist. A pier delivery still earns its own credit. |
+
+Run `node --test captain-passage.test.js` for a return via West. The recorded helm reaches 177 of 210 seconds at 06:36:59, resets to zero at 06:37 and finishes at 06:42:29. Seven checkpoints replay identically through the return. A journal from before this change keeps its original rules and finishes at 06:37:32. A new decision from an existing first return receives the new schedule.
+
+After `npm run build` and `npm run offline`, run both browser checks at 1440×900 with 120% UI and 1920×1080 with 100% UI.
+
+- `node tools/captain-survey.mjs` drives the [live helm run](evidence/morrow-passage/report.json) from a simulated first return using a controlled clock. Watch has no departure one second before sailing and [one after reload](evidence/morrow-passage/1440-sailing-restored.jpg). The [timeline](evidence/morrow-passage/1440-timeline-reserved.jpg) preserves the departure, reservation and reopening through another reload.
+- `node tools/captain-passage.mjs` opens [five simulated endings on each display](evidence/morrow-passage/comparison.json), checks credit and counts the 06:25 event. These cases exercise restored screens. Only the survey success above used the live helm.
+
+One Astra reader found the initial summary ambiguous about the date and why Morrow sailed. After revision, two fresh readers each saw one ending and identified the sailing or delay and the credit correctly. One still questioned the status of the earlier request. After the first patrol summary was put in past tense, a fourth reader separated the two days and credited the ferry crew. The crossing ends at West. It does not establish arrival at a destination or simulate further service after the accord. Human comprehension and Mac performance remain unverified.
 
 ## Pickup and return
 

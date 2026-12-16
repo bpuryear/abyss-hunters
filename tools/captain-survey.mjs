@@ -34,6 +34,7 @@ function checkpoint(raw){
   assert.equal(career.mission,'survey')
   assert.equal(s.time,0)
   assert.equal(s.goal.name,'East exit')
+  assert.equal(s.battle.career.morrowWindow,true)
   order(s,'heading',22)
   let qualifying=0
   while(!s.result&&s.time<1200){
@@ -61,6 +62,18 @@ async function play(width,height,scale){
   p.on('pageerror',e=>report.errors.push(e.message))
   p.setDefaultTimeout(40000)
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  // Capture only the ferry caption actually drawn on the public chart.
+  await p.addInitScript(()=>{
+    const proto=CanvasRenderingContext2D.prototype,{fillText,setTransform}=proto
+    proto.setTransform=function(...args){
+      if(this.canvas.id==='map')window.morrowCaption=null
+      return setTransform.apply(this,args)
+    }
+    proto.fillText=function(text,x,y,...args){
+      if(this.canvas.id==='map'&&/^MORROW\b/.test(text))window.morrowCaption={text,x,y}
+      return fillText.call(this,text,x,y,...args)
+    }
+  })
   const slot=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
   const press=k=>p.keyboard.press(k),enter=s=>p.locator(s+':visible').press('Enter')
   const shot=stage=>p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:90})
@@ -70,7 +83,7 @@ async function play(width,height,scale){
       task:q('#patrolTaskNow').innerText,helm:['heading','speed','depth'].map(k=>+q('#'+k).value)}
   })
   async function advance(target){
-    for(let i=0;i<90;i++){
+    for(let i=0;i<150;i++){
       const state=await read()
       assert.ok(state.time<=target,'Overshot '+target+' at '+state.time)
       if(state.time===target){
@@ -103,6 +116,7 @@ async function play(width,height,scale){
     assert.equal(career.seed,8)
     assert.equal(career.mission,'survey')
     assert.deepEqual(career.portReport,decode(port).career.portReport)
+    assert.equal(replay.state.battle.career.morrowWindow,true)
     run[stage]={raw,inputs:replay.inputs,time:replay.state.time,survey:replay.state.battle.career.survey}
     return run[stage]
   }
@@ -113,11 +127,11 @@ async function play(width,height,scale){
     await p.waitForSelector('#game.patrolShell #map:visible')
     assert.equal(await slot(),raw)
   }
-  async function watch(stage){
+  async function watch(stage,query='Weather report sent'){
     await press('k')
     await p.waitForSelector('#watchHistory:visible')
     await press('/')
-    await p.locator('#reportSearch').fill('Weather report sent')
+    await p.locator('#reportSearch').fill(query)
     const rows=run[stage]=await p.locator('#allLog [data-time]:visible').evaluateAll(nodes=>
       nodes.map(el=>({time:Number(el.dataset.time),line:el.innerText})))
     await shot(stage)
@@ -133,11 +147,16 @@ async function play(width,height,scale){
       if(i)await enter('#nextEvent')
       const frame=p.locator('#eventFrame')
       const text=await frame.innerText(),second=Number(await frame.getAttribute('data-second'))
-      events.push({second,text,haven:await frame.getAttribute('data-haven')})
+      const title=await frame.locator('h3').innerText()
+      const source=(await frame.locator('.captainStamp').innerText()).split(' · ').at(-1)
+      events.push({second,text,title,source,haven:await frame.getAttribute('data-haven')})
       assert.doesNotMatch(text,/cargo aboard|undelivered cargo|transfer missed|assignment incomplete/i)
       if(second===900)await shot('no-relief'+suffix)
       if(second===1200)await shot('storm'+suffix)
       if(text.includes('Weather report sent'))await shot('timeline'+suffix)
+      if(second===87900)await shot('timeline-sailed'+suffix)
+      if(second===88620)await shot('timeline-reserved'+suffix)
+      if(second===88740)await shot('timeline-cleared'+suffix)
     }
     await enter('#backToReview')
     return events
@@ -158,6 +177,14 @@ async function play(width,height,scale){
     assert.equal(storm.haven,'closed')
     assert.match(storm.text,/18 June · 06:20:00 UTC/)
     const weather=unique('Weather report sent',86400+reportedAt)
+    for(const [title,second] of [['Morrow sailed',87900],['Morrow cleared West',88740]]){
+      const matches=events.filter(e=>e.title===title)
+      assert.equal(matches.length,1,title)
+      assert.equal(matches[0].second,second)
+      assert.match(matches[0].source,/^Morrow$/i)
+      assert.ok(events.indexOf(matches[0])>events.indexOf(weather))
+    }
+    assert.equal(events.filter(e=>e.title==='West reserved for Morrow'&&e.second===88620).length,1)
     assert.equal(events.indexOf(relief)+1,events.indexOf(storm))
     assert.ok(events.indexOf(storm)<events.indexOf(weather))
     assert.equal(events.filter(e=>e.second===900).length,1)
@@ -184,7 +211,7 @@ async function play(width,height,scale){
     assert.equal(await slot(),port)
     await enter('#sailPatrol')
     await p.waitForSelector('#game.patrolShell #map:visible')
-    const launch=await slot(),near=checkpoint(launch)
+    const launch=run.launch=await slot(),near=checkpoint(launch)
     assert.deepEqual((await read()).helm,[36,9,38])
     await enter('#headingEdit')
     for(let i=36;i>22;i--)await press('ArrowLeft')
@@ -226,6 +253,42 @@ async function play(width,height,scale){
     await advance(near+3)
     assert.deepEqual(await watch('watchAgain'),rows)
     assert.equal(await slot(),complete.raw)
+    // Cross the departure boundary from the last saved second, then replay
+    // the new checkpoint to catch a second announcement on reconstruction.
+    await advance(1499)
+    const waiting=await inspect('waiting')
+    assert.deepEqual(waiting.helm,sent.helm)
+    const pending=await save('pending')
+    assert.equal(pending.time,1499)
+    await resume(pending.raw)
+    assert.deepEqual(await inspect('waiting-restored'),waiting)
+    assert.deepEqual(await watch('before-sailing','Morrow sailed'),[])
+    await advance(1500)
+    const sailing=await watch('sailing','Morrow sailed')
+    assert.equal(sailing.length,1)
+    assert.equal(sailing[0].time,1500)
+    assert.match(sailing[0].line,/Morrow sailed/i)
+    assert.equal(await slot(),pending.raw)
+    const departure=await save('sailed')
+    assert.equal(departure.time,1500)
+    await resume(departure.raw)
+    assert.deepEqual(await watch('sailing-restored','Morrow sailed'),sailing)
+    await advance(1890)
+    run.midway=await read()
+    assert.deepEqual(run.midway.helm,sent.helm)
+    await shot('midway')
+    run.midway.caption=await p.evaluate(()=>window.morrowCaption)
+    assert.match(run.midway.caption?.text??'',/^MORROW\b/)
+    await advance(2220)
+    await shot('west-chart')
+    const reserved=await inspect('west-reserved')
+    assert.match(reserved.orders,/West.*Closed · Morrow/)
+    await advance(2340)
+    const clear=await inspect('west-clear')
+    assert.match(clear.orders,/West/)
+    assert.doesNotMatch(clear.orders,/Closed · Morrow/)
+    assert.deepEqual(clear.helm,sent.helm)
+    assert.equal(await slot(),departure.raw)
     // Let the same boat remain at sea through the actual ceasefire.
     await advance(2699)
     await press('Space')
@@ -240,6 +303,7 @@ async function play(width,height,scale){
     assert.equal(await p.getAttribute('#reviewTotals','data-completed'),'1')
     assert.equal(await p.getAttribute('#reviewTotals','data-assisted'),'0')
     assert.equal(await p.getAttribute('#reviewTotals','data-assigned'),'1')
+    assert.equal(await p.locator('.reviewLedger section').count(),2)
     assert.match(await p.locator('.reviewLedger section').first().innerText(),/Free patrol/)
     assert.doesNotMatch(run.ending,/transfer missed|assignment incomplete|missed assignment/i)
     await shot('ending')

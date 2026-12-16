@@ -116,7 +116,7 @@ export function secondBoard(show,career,sail,back,stay,selection){
     reliefAvailable?'Supplies await pickup at West Pier.':'Lark unavailable from departure · Supplies at West Pier.'
   const request=survey?'<p>Passengers still waiting · Weather report requested.</p>':''
   function confirm(choice){
-    const cost=survey?'The weather survey and West Pier pickup windows will close while Sable is in port.':onlyFree?'Free patrol will no longer be available.':onward?
+    const cost=survey?'Both windows will close. Morrow will stay at Linden Roads without a report.':onlyFree?'Free patrol will no longer be available.':onward?
       'Lark will sail without meeting Sable. The island mail pickup will expire.':
       'The West Pier pickup window will close while Sable is in port.'
     show('Stay in Faslane?',`
@@ -189,7 +189,8 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
     document.getElementById('patrolContext').textContent=first?
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
         'Lark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.'):
-      choice==='survey'?'Morrow needs local weather to plan a crossing. The passengers will still need transport.':
+      choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC.':
+      survey?'Without a weather report, Morrow will stay at Linden Roads.':
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
