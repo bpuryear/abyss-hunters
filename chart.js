@@ -148,7 +148,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   canvas.onfocus=()=>{
     if(measure?.active&&canvas.matches(':focus-visible'))preview(null,null,true)
   }
-  canvas.onblur=()=>{if(centerRuler)preview()}
+  canvas.onblur=()=>{
+    cancelDrag()
+    if(centerRuler)preview()
+  }
   function navigate(key,fine=false){
     if(!repaint||!(scale>0)||savedChart||canvas.hidden)return false
     if(key==='Enter'&&measure?.active&&!overview){

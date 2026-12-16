@@ -146,3 +146,33 @@ OUT=results/profile-new node tools/profile-keys.mjs
 OUT=results/profile-drift node tools/drift-status.mjs
 OUT=results/profile-chart node tools/chart-keys.mjs
 ```
+
+## Releasing a chart press after a shortcut
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) requires pointer cancellation and no accidental orders. At 00:18 on 555aae0, pressing on open water while paused, pressing Space and then releasing the mouse ordered 086° immediately. An independent run at a different chart point ordered 093°. In both runs, pressing Space alone kept the original 036° order until release.
+
+The chart now drops the pending press when it loses focus, a dialog opens, the document becomes hidden or a release would mean a different action. A normal redraw leaves the press intact. A new press is required to steer after resuming.
+
+| While holding on the chart | Earlier release | Revised release |
+| --- | --- | --- |
+| Space | [086° ordered](evidence/chart-capture/before-resume.jpg) | [Still 036°, running](evidence/chart-capture/after-resume.jpg) |
+| K | [Watch replaced by heading review](evidence/chart-capture/before-watch.jpg) | [Watch stays open](evidence/chart-capture/after-watch.jpg) |
+| K, Escape | Heading review | Chart stays focused |
+| Y | [Heading review covers the profile](evidence/chart-capture/before-forecast.jpg) | [Profile stays focused](evidence/chart-capture/after-forecast.jpg) |
+| Y with forecast already open | Heading review | Forecast closes and chart stays focused |
+| Escape while plotting W1 on the archived patrol | Heading review | Plotting ends with orders unchanged |
+
+[Previous run](evidence/chart-capture/before.json) · [Revised run](evidence/chart-capture/after.json) · [Independent checks on the first revision](evidence/chart-capture/independent.json) · [First revision losses](evidence/chart-capture/first.json)
+
+Independent review found that closing a forecast could leave focus on the chart. That bypassed the original focus-loss fix. The first revision still opened heading review on both widths in that direction. Y now releases capture explicitly. Changes to pause state are checked independently of the active tool.
+
+The [replay](../tools/chart-capture.mjs) uses real Chromium pointer events at 78% across and 56% down the viewport. It checks capture before and after the shortcut, the resulting screen, heading, speed, depth, pause state, elapsed time, position of Sable's drawn ring and original save. The archived version 22 journal starts at 00:01. The independent run at (700, 330) on the 960 × 540 chart also checks an ordinary click and a fresh paused click after each interruption. A controlled clock isolates the release from subsequent boat movement. Touch and native Mac input remain untested.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/before.html OUT=results/held-old node tools/chart-capture.mjs --baseline
+OUT=results/held-new node tools/chart-capture.mjs
+node --test scene-bounds.test.js pointer152.test.js
+node tools/chart-keys.mjs
+node tools/ruler-keys.mjs
+```
