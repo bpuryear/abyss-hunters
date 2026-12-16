@@ -1,0 +1,203 @@
+{
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "radius": 80,
+  "browser": "156.0.8078.79",
+  "historical": "c4345d23d3711c56b420300f46bb3089662f3730938ef3629618e93d81b0d1c1",
+  "frames": [
+    {
+      "file": "1943-beam.jpg",
+      "sha256": "857e80aef26579873869186e0a6704379785f6c75ba0fafb865fc6b771945767",
+      "frame": {
+        "pose": "beam",
+        "seconds": 0,
+        "heading": 36,
+        "depth": 38,
+        "eye": [
+          79.69558,
+          6.97246,
+          0
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1943-quarter.jpg",
+      "sha256": "af2bde7095de8e327e0c502fb8f0d5a870f7c17c8d9ba2db016895c27e9c4ef0",
+      "frame": {
+        "pose": "quarter",
+        "seconds": 0,
+        "heading": 36,
+        "depth": 38,
+        "eye": [
+          55.52922,
+          15.26472,
+          -55.52922
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1943-low.jpg",
+      "sha256": "0d2b1cfdfb25db8eb8cf09c03d19659a1a058829c74386ea919f53c28063888d",
+      "frame": {
+        "pose": "low",
+        "seconds": 0,
+        "heading": 36,
+        "depth": 38,
+        "eye": [
+          72.55381,
+          -16.63294,
+          -29.31364
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1943-turn-1.jpg",
+      "sha256": "a3542ae709cb9e04ae5df0be2402209b53cfd9811a5a3ce3194a99998ebfd724",
+      "frame": {
+        "pose": "turn-1",
+        "seconds": 7,
+        "heading": 50,
+        "depth": 38,
+        "eye": [
+          77.32828,
+          6.97246,
+          -19.2801
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1943-turn-2.jpg",
+      "sha256": "10feaee1293632498562207eb43cef4ac1f39db492583fece2656916dd232a1e",
+      "frame": {
+        "pose": "turn-2",
+        "seconds": 14,
+        "heading": 64,
+        "depth": 38,
+        "eye": [
+          70.36702,
+          6.97246,
+          -37.41481
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1943-turn-3.jpg",
+      "sha256": "bf84eaa350379bff79625ed6b9aede37e30fa51b416b4e31c6d22955cb9bdb87",
+      "frame": {
+        "pose": "turn-3",
+        "seconds": 21,
+        "heading": 78,
+        "depth": 38,
+        "eye": [
+          59.22535,
+          6.97246,
+          -53.32675
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1944-beam.jpg",
+      "sha256": "a73995f8b98ba069a3cb05f37363addda85af8263765cc46040bf80231cee58e",
+      "frame": {
+        "pose": "beam",
+        "seconds": 0,
+        "heading": 36,
+        "depth": 38,
+        "eye": [
+          79.69558,
+          6.97246,
+          0
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1944-quarter.jpg",
+      "sha256": "36cd9e42fc61233990e46e4dd5c1bb4877d47d0ad4fb8ca5d9d11f264af17577",
+      "frame": {
+        "pose": "quarter",
+        "seconds": 0,
+        "heading": 36,
+        "depth": 38,
+        "eye": [
+          55.52922,
+          15.26472,
+          -55.52922
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1944-low.jpg",
+      "sha256": "c159b272899fb8637b683a3ad0a926f23f0a461388219393a5d3f92e6824c39c",
+      "frame": {
+        "pose": "low",
+        "seconds": 0,
+        "heading": 36,
+        "depth": 38,
+        "eye": [
+          72.55381,
+          -16.63294,
+          -29.31364
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1944-turn-1.jpg",
+      "sha256": "d47e4fba6144b071d61d3c560d2ee95a20c7ec791493e5c1d39abfff6d829ed8",
+      "frame": {
+        "pose": "turn-1",
+        "seconds": 7,
+        "heading": 50,
+        "depth": 38,
+        "eye": [
+          77.32828,
+          6.97246,
+          -19.2801
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1944-turn-2.jpg",
+      "sha256": "1860c4fdeea5660ea21789a4f354fc9a57bf94dffbc6b8b9a357cabf92e0c3e8",
+      "frame": {
+        "pose": "turn-2",
+        "seconds": 14,
+        "heading": 64,
+        "depth": 38,
+        "eye": [
+          70.36702,
+          6.97246,
+          -37.41481
+        ],
+        "distance": 80
+      }
+    },
+    {
+      "file": "1944-turn-3.jpg",
+      "sha256": "1e7a7594f96e6f1460eb0436d7e2bd57b419130c61e73b4ccde5edc4724bf430",
+      "frame": {
+        "pose": "turn-3",
+        "seconds": 21,
+        "heading": 78,
+        "depth": 38,
+        "eye": [
+          59.22535,
+          6.97246,
+          -53.32675
+        ],
+        "distance": 80
+      }
+    }
+  ]
+}
