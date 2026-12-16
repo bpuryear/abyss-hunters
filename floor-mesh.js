@@ -29,7 +29,7 @@ export function floorMesh(scene,uniforms,common){
       uniform sampler2D joints,rootShade,gravelShade;
       uniform vec2 anchor;
       uniform bool hasKelp,hasGravel;
-      uniform bool fastWater;
+      uniform bool fastWater,adaptiveShelf;
       void main(){
         vec3 ray=p-cameraPosition;
         float range=length(ray);
@@ -42,12 +42,13 @@ export function floorMesh(scene,uniforms,common){
         float grit=fb(q*.59);
         // Smooth the slope between grains. Bilinear height alone leaves
         // rectangular highlights where loose shingle meets the sand.
-        float grain=fastWater?texture2D(noiseField,q*.023).r:n(q*11.776+vec2(2.3,-1.2)*(grit-.5)-.5);
+        bool economy=fastWater&&!adaptiveShelf;
+        float grain=economy?texture2D(noiseField,q*.023).r:n(q*11.776+vec2(2.3,-1.2)*(grit-.5)-.5);
         // Fine sediment loses contrast sooner than the underlying slopes.
         float detail=1.-.38*smoothstep(115.,265.,range);
         float height;
         vec3 sand;
-        if(fastWater){
+        if(economy){
           float phase=q.x*8.+23.*ridge+17.*drift+2.*grit;
           float stripe=sin(phase)*(1.-smoothstep(.5,3.,fwidth(phase)));
           float stone=smoothstep(.51,.69,ridge+detail*(.41*(grit-.5)+.12*(grain-.5)));
@@ -59,13 +60,15 @@ export function floorMesh(scene,uniforms,common){
           float footprint=length(fwidth(q));
           vec2 bend=vec2(drift-.5,ridge-.5);
           vec2 slab=texture2D(joints,(q+4.5*bend+.74*(grit-.5))/vec2(22.,9.)).rg;
-          vec2 chips=texture2D(joints,(bed+.81*bend)/4.6).rg;
+          // Keep the same sediment boundary at low Adaptive resolutions.
+          // Omit the loose chips before they become smaller than a pixel.
+          vec2 chips=adaptiveShelf?vec2(.0,.5):texture2D(joints,(bed+.81*bend)/4.6).rg;
           float nearRock=1.-smoothstep(.10,.37,footprint);
           float gravel=1.-smoothstep(.04,.25,footprint);
           float slope=smoothstep(.006,.055,length(rock.xz));
           float exposure=ridge+.055*slope+detail*(.31*(grit-.5)+.045*(grain-.5));
           float stone=smoothstep(.53,.66,exposure+.09*nearRock*(slab.g-.5));
-          float margin=gravel*smoothstep(.46,.59,exposure)*(1.-.45*stone);
+          float margin=adaptiveShelf?0.:gravel*smoothstep(.46,.59,exposure)*(1.-.45*stone);
           // Sediment fills most cracks. Leave occasional chipped edges where
           // larger slabs break through, with loose stones across their faces.
           float seam=nearRock*stone*smoothstep(.43,.73,grit+.24*(chips.g-.5));
@@ -105,8 +108,9 @@ export function floorMesh(scene,uniforms,common){
         float gap=max(0.,-p.y-2.7);
         float core=exp(-dot(offset,offset)/31.-gap*.48);
         colour*=(1.-.72*shade)*(1.-.82*core);
-        if(hasGravel&&range<32.){
-          colour*=1.-texture2D(gravelShade,(bed-anchor)/160.+.5).r*(1.-smoothstep(20.,32.,range));
+        if(hasGravel&&range<(adaptiveShelf?17.:32.)){
+          float fade=adaptiveShelf?smoothstep(12.,17.,range):smoothstep(20.,32.,range);
+          colour*=1.-texture2D(gravelShade,(bed-anchor)/160.+.5).r*(1.-fade);
         }
         if(hasKelp){
           float roots=texture2D(rootShade,(bed-anchor)/250.+.5).r;

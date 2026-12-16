@@ -21,7 +21,7 @@ The vertex shader samples the actual triangle under each vertex, using the same 
 | Plates | 380 | 357 | 196 |
 | Cobbles | 400 | 330 | 165 |
 
-The groups sink 10 cm in local space over 14–23 m. The distant draw omits faces whose highest point is at most 6 cm. The remaining geometry sinks out of sight by 34 m. Economy and the lowest adaptive resolution skip both groups. The offline file increased by 28,578 bytes. The height and contact maps retain 299,780 bytes before driver overhead.
+The groups sink 10 cm in local space over 14–23 m. The distant draw omits faces whose highest point is at most 6 cm. The remaining geometry sinks out of sight by 34 m. Economy skips both groups. [Low Adaptive widths](ADAPTIVE_SHELF.md) keep nearby stones to 17 m. The offline file increased by 28,578 bytes. The height and contact maps retain 299,780 bytes before driver overhead.
 
 ## Visual review and losses
 
