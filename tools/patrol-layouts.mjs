@@ -106,6 +106,7 @@ async function replay(layout,[name,clock,left,speed,seconds,journal]){
     await capture('backup')
     await p.locator('#speed').press('ArrowRight')
     await p.reload()
+    if(await p.isVisible('#chooseSave'))await p.click('#chooseSave')
     await act('resumeTab').click()
     await chart()
     await capture('tab',false,speed+1)

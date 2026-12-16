@@ -30,6 +30,7 @@ async function check(viewport){
     await p.mouse.move(1,1)
     await tick(150)
   }
+  if(await p.isVisible('#newPatrol'))await click('#newPatrol')
   await click('[data-act=ocean]')
   await p.waitForSelector('#sea:visible')
   if(!await p.isVisible('[data-act=pause].active'))await p.keyboard.press('Space')

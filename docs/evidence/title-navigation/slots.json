@@ -1,0 +1,179 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "chromium": "156.0.8078.79",
+  "sha256": "8d99a92f0f85fc32b2e06f1d291f7536aafbc2b9e193a6b9987ce8218c88c3cb",
+  "errors": [],
+  "unavailable": {
+    "dialogs": [
+      "Battle save unavailable"
+    ],
+    "layout": {
+      "gap": 21.59375,
+      "buttons": [
+        {
+          "act": "continueBattle",
+          "label": "Battle save unavailable",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "resume",
+          "label": "Earlier patrol checkpoint",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "label": "Back",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "mute",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "full",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        }
+      ],
+      "overlaps": []
+    },
+    "title": "Project Abyss — Rime Sound",
+    "clock": "00:01 / 04:15",
+    "paused": false
+  },
+  "recovered": {
+    "dialogs": [
+      "Sound Passage",
+      "Older campaign"
+    ],
+    "layout": {
+      "gap": 21.59375,
+      "buttons": [
+        {
+          "act": "continueBattle",
+          "label": "Backup · 04:00",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "resume",
+          "label": "Earlier patrol checkpoint",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "label": "Back",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "mute",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "full",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        }
+      ],
+      "overlaps": []
+    },
+    "title": "Project Abyss — Single battle · Norwegian Sea",
+    "clock": "04:00 / 22:00",
+    "paused": true
+  },
+  "current": {
+    "dialogs": [],
+    "layout": {
+      "gap": 21.59375,
+      "buttons": [
+        {
+          "act": "continueBattle",
+          "label": "Manual save · 04:00",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "resume",
+          "label": "Continue patrol",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "label": "Back",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "mute",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "full",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        }
+      ],
+      "overlaps": []
+    },
+    "title": "Project Abyss — Glass Tide",
+    "clock": "00:01 / 45:00",
+    "paused": false
+  },
+  "battle": {
+    "dialogs": [],
+    "layout": {
+      "gap": 21.59375,
+      "buttons": [
+        {
+          "act": "continueBattle",
+          "label": "Manual save · 04:00",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "resume",
+          "label": "Continue patrol",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "label": "Back",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "mute",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        },
+        {
+          "act": "full",
+          "label": "",
+          "clipped": false,
+          "clear": true
+        }
+      ],
+      "overlaps": []
+    },
+    "title": "Project Abyss — Single battle · Norwegian Sea",
+    "clock": "04:00 / 22:00",
+    "paused": true
+  },
+  "passed": true
+}

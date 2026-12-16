@@ -1,0 +1,24 @@
+{
+  "sha256": "8d99a92f0f85fc32b2e06f1d291f7536aafbc2b9e193a6b9987ce8218c88c3cb",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "backup": false,
+  "rotate": false,
+  "original": {
+    "clock": "00:00",
+    "speed": "9"
+  },
+  "ordered": {
+    "clock": "00:00",
+    "speed": "10"
+  },
+  "restored": {
+    "clock": "00:00",
+    "speed": "10"
+  },
+  "errors": [],
+  "passed": true
+}

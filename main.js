@@ -48,7 +48,7 @@ import {exitOffer,pilotTimes} from './return-pilot.js'
 import {convoyEvent,convoyIncident} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,rejectedJournal,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null,manualJournal
 function order(state,key,value){
   const accepted=key==='fire'&&state?.single
@@ -185,13 +185,44 @@ function regionalMode(b){
 }
 const opening=startEncounter(...quickStart)
 let titleSlot,titleExpected
-let tabSlot=readTab()
+let tabSlot=readTab(),patrolSlot
+let titlePage='mainChoices'
+const titleItems=()=>[...menu.querySelectorAll('.titleChoices button')].filter(b=>!b.closest('[hidden]'))
+function titleChoices(page,focus){
+  const saves=[...$('saveChoices').querySelectorAll('button:not([hidden])')]
+  const multiple=saves.length>1
+  if(page==='saveChoices'&&!multiple)page='mainChoices'
+  titlePage=page
+  for(const group of menu.querySelectorAll('.titleChoices > div'))group.hidden=group.id!==page
+  $('chooseSave').hidden=!multiple
+  if(page==='mainChoices'&&saves.length===1){
+    $('saveChoices').hidden=false
+    if(saves[0]!==act('continueBattle')||titleSlot.state)saves[0].textContent='Continue'
+  }
+  $('titleBack').hidden=page==='mainChoices'
+  const first=titleItems()[0]
+  if(focus===true)first.focus()
+  else if(focus)focus.focus()
+  restoreHint()
+}
+function titleBack(){
+  const opener=menu.querySelector('[data-open="'+titlePage+'"]')
+  if(opener)titleChoices(opener.parentElement.id,opener)
+}
+menu.addEventListener('click',e=>{
+  const target=e.target.closest('button')
+  if(target?.dataset.open)titleChoices(target.dataset.open,true)
+  if(target===$('titleBack'))titleBack()
+})
+const olderThanTitle=()=>patrolSlot?.battle&&olderThanBoard(patrolSlot.battle)
 function resumeButtons(){
   const labels=resumeLabels(titleSlot,tabSlot?.replay.state)
   act('continueBattle').textContent=labels.manual
   const button=act('resumeTab')
   button.hidden=!tabSlot
   button.textContent=labels.interrupted
+  if(patrolSlot)act('resume').textContent=olderThanTitle()?'Earlier patrol checkpoint':'Continue patrol'
+  titleChoices(titlePage,false)
 }
 const boatLocation=state=>'Sable · '+regions[state.battle.relief164??2].name
 function describeMode(button){
@@ -200,13 +231,16 @@ function describeMode(button){
   button.classList.add('preferred')
   const state=button===act('ocean')?opening:button===act('continueBattle')?titleSlot.state:
     button===act('resumeTab')?tabSlot?.replay.state:null
-  $('menuLocation').textContent=state?boatLocation(state):button.textContent
+  const source=button===act('resumeTab')?'This tab':button===act('continueBattle')?
+    (titleSlot.recovered?'Backup':'Manual save'):''
+  $('menuLocation').textContent=state?(source?source+' · ':'')+boatLocation(state):button.textContent
+  if(button===act('resume')&&patrolSlot)$('menuLocation').textContent='Patrol save · Sable · '+clock(patrolSlot.time)+' elapsed'
   $('menuConditions').hidden=!state
   const recap=state&&state!==opening&&resumeBrief(state)
   $('menuRecap').hidden=!recap
   $('menuOrders').hidden=!state||!!recap
   if(recap){
-    $('menuLocation').textContent+=' · '+clock(state.time)+' elapsed · '+clock(state.deadline-state.time)+' left'
+    $('menuLocation').textContent+=' · Patrol '+clock(state.time)+' elapsed · '+clock(state.deadline-state.time)+' left'
     $('menuRecap').textContent=recap.orders
     $('menuConditions').textContent=recap.status
     $('menuHint').textContent=recap.window
@@ -222,28 +256,27 @@ function describeMode(button){
   $('menuHint').textContent=button.dataset.hint
 }
 menu.addEventListener('focusin',e=>describeMode(e.target))
-menu.addEventListener('pointerover',e=>{
+// Replacing a submenu under a stationary pointer also fires pointerover.
+menu.addEventListener('pointermove',e=>{
   if(!e.target.dataset.hint)return
   if(menu.contains(document.activeElement))e.target.focus({preventScroll:true})
   else describeMode(e.target)
 })
 function restoreHint(){
-  describeMode(menu.contains(document.activeElement)?document.activeElement:act('ocean'))
+  describeMode(menu.contains(document.activeElement)&&!document.activeElement.closest('[hidden]')?document.activeElement:titleItems()[0])
 }
 menu.addEventListener('pointerleave',restoreHint)
-menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describeMode(act('ocean'))})
+menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describeMode(titleItems()[0])})
 function refreshBattleSlot({slot,expected}=battleSnapshot()){
   titleExpected=expected
   titleSlot=slot
   const resume=act('continueBattle')
-  const selected=resume.classList.contains('preferred')
+  const focused=menu.contains(document.activeElement)?document.activeElement:null
   resume.hidden=!slot.state&&!slot.invalid
+  resume.dataset.hint=slot.state?'Opens on the paused chart. Space resumes play.':
+    rejectedJournal(expected?.current??expected?.prior)+' Review recovery details.'
   resumeButtons()
-  resume.dataset.hint=slot.state?'Opens on the paused chart. Space resumes play.':'Review the problem with your saved battle.'
-  if(selected){
-    if(resume.hidden)act('ocean').focus()
-    else describeMode(resume)
-  }
+  if(focused&&focused.closest('[hidden]'))titleItems()[0].focus()
 }
 window.addEventListener('storage',e=>{
   if(!$('home').hidden&&(e.key===null||e.key==='abyss.single.1'||e.key==='abyss.single.1.backup'))refreshBattleSlot()
@@ -252,16 +285,12 @@ function home(){
   seaRequest=null
   releaseModel()
   s=null;listening=false;listenFocus='mix';panel.close();$('game').hidden=true;$('home').hidden=false
-  refreshBattleSlot()
-  const saved=loadPatrol().state
-  act('resume').hidden=!saved
-  const older=saved?.battle&&olderThanBoard(saved.battle)
-  act('resume').dataset.hint=older?'Review the earlier save before resuming.':'Resume on the chart with the clock running.'
-  act('resume').textContent=older?'Earlier patrol checkpoint':'Continue patrol'
-  if(older)act('campaign').after(act('resume'))
-  else act('campaign').before(act('resume'))
+  titlePage='mainChoices'
+  patrolSlot=loadPatrol().state
+  act('resume').hidden=!patrolSlot
+  act('resume').dataset.hint=olderThanTitle()?'Review the earlier save before resuming.':'Resume on the chart with the clock running.'
   act('dock').hidden=!port
-  restoreHint()
+  refreshBattleSlot()
   document.title='Project Abyss'
 }
 options();home()
@@ -2071,7 +2100,11 @@ const actions={
       refreshBattleSlot(snapshot)
       return show('Battle save changed','<p>Review the updated title screen before continuing.</p>')
     }
-    if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
+    if(!slot.state){
+      const files=titleExpected
+      return show('Battle save unavailable','<p>Manual save · '+rejectedJournal(files?.current)+
+        '</p><p>Backup · '+rejectedJournal(files?.prior)+'</p><p>Both slots remain unchanged.</p>')
+    }
     inset=true
     titleExpected=null
     const {id:member,points}=restoredChart(slot,inspectionSnapshot())
@@ -2857,32 +2890,18 @@ document.onkeydown=e=>{
     }
     if(e.shiftKey&&!panel.open&&!s.result&&!photo){e.preventDefault();actions.supportDeck();return}
   }
-  if(!s&&!panel.open&&['ArrowRight','ArrowLeft'].includes(e.code)){
-    const pair=[act('ocean'),act('planner')]
-    const selected=document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement
-    const i=pair.indexOf(selected)
-    if(selected?.closest('.menuColumns')){
-      e.preventDefault()
-      const column=menu.querySelector('.menuColumns').children[e.code==='ArrowRight'?1:0]
-      const distance=b=>Math.abs(b.getBoundingClientRect().top-selected.getBoundingClientRect().top)
-      const nearest=[...column.querySelectorAll('button:not([hidden])')].sort((a,b)=>distance(a)-distance(b))[0]
-      nearest.focus()
-    }
-    if(i>=0){e.preventDefault();pair[1-i].focus()}
-    return
-  }
-  if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
+  if(!s&&!panel.open){
     const current=document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement
-    const columns=menu.querySelector('.menuColumns').children
-    const right=current===act('planner')||columns[1].contains(current)
-    const column=columns[right?1:0]
-    const items=[act(right?'planner':'ocean'),...column.querySelectorAll('button:not([hidden])')]
-    const i=items.indexOf(current)
-    if(e.code==='Enter'){
-      if(document.activeElement===document.body){e.preventDefault();current.click()}
-    }else{
+    if(e.code==='ArrowDown'||e.code==='ArrowUp'){
       e.preventDefault()
-      items[(i<0?0:(i+(e.code==='ArrowDown'?1:-1)+items.length)%items.length)].focus()
+      const items=titleItems(),i=items.indexOf(current)
+      items[i<0?0:(i+(e.code==='ArrowDown'?1:-1)+items.length)%items.length].focus()
+    }else if(['Escape','ArrowLeft'].includes(e.code)&&titlePage!=='mainChoices'){
+      e.preventDefault()
+      if(!e.repeat)titleBack()
+    }else if((e.code==='ArrowRight'&&current?.dataset.open)||(e.code==='Enter'&&document.activeElement===document.body)){
+      e.preventDefault()
+      if(!e.repeat)current?.click()
     }
     return
   }

@@ -1,0 +1,1344 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "3c25c0d4f259d6c2ddfbf39d6c1129181845fd47902d63e7c74c04835f92683a",
+  "method": "Offline title. Count visible nav buttons and measure brief and button bounds in CSS pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "stages": {
+        "fresh": {
+          "count": 11,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 102.390625,
+              "right": 340.53125,
+              "top": 204.65625,
+              "bottom": 248.34375
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 375.796875,
+              "right": 613.9375,
+              "top": 204.65625,
+              "bottom": 248.34375
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 102.390625,
+              "right": 236.84375,
+              "top": 423.15625,
+              "bottom": 456.171875
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 102.390625,
+              "right": 198.140625,
+              "top": 456.171875,
+              "bottom": 489.1875
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 102.390625,
+              "right": 188.796875,
+              "top": 533.46875,
+              "bottom": 566.484375
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 102.390625,
+              "right": 196.875,
+              "top": 566.484375,
+              "bottom": 599.5
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 375.796875,
+              "right": 460.46875,
+              "top": 423.15625,
+              "bottom": 456.171875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 375.796875,
+              "right": 517.46875,
+              "top": 456.171875,
+              "bottom": 489.1875
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 375.796875,
+              "right": 530.03125,
+              "top": 533.46875,
+              "bottom": 566.484375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 375.796875,
+              "right": 494.59375,
+              "top": 566.484375,
+              "bottom": 599.5
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 375.796875,
+              "right": 444.3125,
+              "top": 599.5,
+              "bottom": 632.515625
+            }
+          ],
+          "focus": "BODY",
+          "brief": "Sable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nStarts live in exterior view. Space pauses. V opens the chart.",
+          "rect": {
+            "left": 102.390625,
+            "right": 613.9375,
+            "top": 265.96875,
+            "bottom": 388.5625
+          },
+          "issues": []
+        },
+        "manual": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 102.390625,
+              "right": 340.53125,
+              "top": 215.359375,
+              "bottom": 259.046875
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 375.796875,
+              "right": 613.9375,
+              "top": 215.359375,
+              "bottom": 259.046875
+            },
+            {
+              "id": "continueBattle",
+              "label": "Continue battle · 03:24",
+              "left": 102.390625,
+              "right": 288.546875,
+              "top": 433.859375,
+              "bottom": 462.59375
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 102.390625,
+              "right": 236.84375,
+              "top": 462.59375,
+              "bottom": 491.328125
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 102.390625,
+              "right": 198.140625,
+              "top": 491.328125,
+              "bottom": 520.0625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 102.390625,
+              "right": 188.796875,
+              "top": 564.34375,
+              "bottom": 593.078125
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 102.390625,
+              "right": 196.875,
+              "top": 593.078125,
+              "bottom": 621.8125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 375.796875,
+              "right": 460.46875,
+              "top": 433.859375,
+              "bottom": 462.59375
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 375.796875,
+              "right": 517.46875,
+              "top": 462.59375,
+              "bottom": 491.328125
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 375.796875,
+              "right": 530.03125,
+              "top": 535.609375,
+              "bottom": 564.34375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 375.796875,
+              "right": 494.59375,
+              "top": 564.34375,
+              "bottom": 593.078125
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 375.796875,
+              "right": 444.3125,
+              "top": 593.078125,
+              "bottom": 621.8125
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Sable · Norwegian Sea · 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 102.390625,
+            "right": 790.34375,
+            "top": 276.671875,
+            "bottom": 399.265625
+          },
+          "issues": []
+        },
+        "backup": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 102.390625,
+              "right": 340.53125,
+              "top": 215.359375,
+              "bottom": 259.046875
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 375.796875,
+              "right": 613.9375,
+              "top": 215.359375,
+              "bottom": 259.046875
+            },
+            {
+              "id": "continueBattle",
+              "label": "Recover battle · 03:24",
+              "left": 102.390625,
+              "right": 281.265625,
+              "top": 433.859375,
+              "bottom": 462.59375
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 102.390625,
+              "right": 236.84375,
+              "top": 462.59375,
+              "bottom": 491.328125
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 102.390625,
+              "right": 198.140625,
+              "top": 491.328125,
+              "bottom": 520.0625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 102.390625,
+              "right": 188.796875,
+              "top": 564.34375,
+              "bottom": 593.078125
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 102.390625,
+              "right": 196.875,
+              "top": 593.078125,
+              "bottom": 621.8125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 375.796875,
+              "right": 460.46875,
+              "top": 433.859375,
+              "bottom": 462.59375
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 375.796875,
+              "right": 517.46875,
+              "top": 462.59375,
+              "bottom": 491.328125
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 375.796875,
+              "right": 530.03125,
+              "top": 535.609375,
+              "bottom": 564.34375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 375.796875,
+              "right": 494.59375,
+              "top": 564.34375,
+              "bottom": 593.078125
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 375.796875,
+              "right": 444.3125,
+              "top": 593.078125,
+              "bottom": 621.8125
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Sable · Norwegian Sea · 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 102.390625,
+            "right": 790.34375,
+            "top": 276.671875,
+            "bottom": 399.265625
+          },
+          "issues": []
+        },
+        "corrupt": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 102.390625,
+              "right": 340.53125,
+              "top": 215.359375,
+              "bottom": 259.046875
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 375.796875,
+              "right": 613.9375,
+              "top": 215.359375,
+              "bottom": 259.046875
+            },
+            {
+              "id": "continueBattle",
+              "label": "Battle save unavailable",
+              "left": 102.390625,
+              "right": 289,
+              "top": 433.859375,
+              "bottom": 462.59375
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 102.390625,
+              "right": 236.84375,
+              "top": 462.59375,
+              "bottom": 491.328125
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 102.390625,
+              "right": 198.140625,
+              "top": 491.328125,
+              "bottom": 520.0625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 102.390625,
+              "right": 188.796875,
+              "top": 564.34375,
+              "bottom": 593.078125
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 102.390625,
+              "right": 196.875,
+              "top": 593.078125,
+              "bottom": 621.8125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 375.796875,
+              "right": 460.46875,
+              "top": 433.859375,
+              "bottom": 462.59375
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 375.796875,
+              "right": 517.46875,
+              "top": 462.59375,
+              "bottom": 491.328125
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 375.796875,
+              "right": 530.03125,
+              "top": 535.609375,
+              "bottom": 564.34375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 375.796875,
+              "right": 494.59375,
+              "top": 564.34375,
+              "bottom": 593.078125
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 375.796875,
+              "right": 444.3125,
+              "top": 593.078125,
+              "bottom": 621.8125
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Battle save unavailable\n\nReview the problem with your saved battle.",
+          "rect": {
+            "left": 102.390625,
+            "right": 613.9375,
+            "top": 276.671875,
+            "bottom": 399.265625
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "stages": {
+        "fresh": {
+          "count": 11,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 76.796875,
+              "right": 279.296875,
+              "top": 155.1875,
+              "bottom": 192.5
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 309.296875,
+              "right": 511.796875,
+              "top": 155.1875,
+              "bottom": 192.5
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 76.796875,
+              "right": 191.109375,
+              "top": 343.6875,
+              "bottom": 371.75
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 76.796875,
+              "right": 158.203125,
+              "top": 371.75,
+              "bottom": 399.8125
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 76.796875,
+              "right": 150.265625,
+              "top": 440,
+              "bottom": 468.0625
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 76.796875,
+              "right": 157.125,
+              "top": 468.0625,
+              "bottom": 496.125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 309.296875,
+              "right": 381.28125,
+              "top": 343.6875,
+              "bottom": 371.75
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 309.296875,
+              "right": 429.75,
+              "top": 371.75,
+              "bottom": 399.8125
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 309.296875,
+              "right": 440.4375,
+              "top": 440,
+              "bottom": 468.0625
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 309.296875,
+              "right": 410.296875,
+              "top": 468.0625,
+              "bottom": 496.125
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 309.296875,
+              "right": 367.546875,
+              "top": 496.125,
+              "bottom": 524.1875
+            }
+          ],
+          "focus": "BODY",
+          "brief": "Sable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nStarts live in exterior view. Space pauses. V opens the chart.",
+          "rect": {
+            "left": 76.796875,
+            "right": 511.796875,
+            "top": 207.5,
+            "bottom": 311.75
+          },
+          "issues": []
+        },
+        "manual": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 76.796875,
+              "right": 279.296875,
+              "top": 164.25,
+              "bottom": 201.5625
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 309.296875,
+              "right": 511.796875,
+              "top": 164.25,
+              "bottom": 201.5625
+            },
+            {
+              "id": "continueBattle",
+              "label": "Continue battle · 03:24",
+              "left": 76.796875,
+              "right": 235.078125,
+              "top": 352.75,
+              "bottom": 377.1875
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 76.796875,
+              "right": 191.109375,
+              "top": 377.1875,
+              "bottom": 401.625
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 76.796875,
+              "right": 158.203125,
+              "top": 401.625,
+              "bottom": 426.0625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 76.796875,
+              "right": 150.265625,
+              "top": 466.25,
+              "bottom": 490.6875
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 76.796875,
+              "right": 157.125,
+              "top": 490.6875,
+              "bottom": 515.125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 309.296875,
+              "right": 381.28125,
+              "top": 352.75,
+              "bottom": 377.1875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 309.296875,
+              "right": 429.75,
+              "top": 377.1875,
+              "bottom": 401.625
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 309.296875,
+              "right": 440.4375,
+              "top": 441.8125,
+              "bottom": 466.25
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 309.296875,
+              "right": 410.296875,
+              "top": 466.25,
+              "bottom": 490.6875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 309.296875,
+              "right": 367.546875,
+              "top": 490.6875,
+              "bottom": 515.125
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Sable · Norwegian Sea · 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 76.796875,
+            "right": 661.796875,
+            "top": 216.5625,
+            "bottom": 320.8125
+          },
+          "issues": []
+        },
+        "backup": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 76.796875,
+              "right": 279.296875,
+              "top": 164.25,
+              "bottom": 201.5625
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 309.296875,
+              "right": 511.796875,
+              "top": 164.25,
+              "bottom": 201.5625
+            },
+            {
+              "id": "continueBattle",
+              "label": "Recover battle · 03:24",
+              "left": 76.796875,
+              "right": 228.875,
+              "top": 352.75,
+              "bottom": 377.1875
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 76.796875,
+              "right": 191.109375,
+              "top": 377.1875,
+              "bottom": 401.625
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 76.796875,
+              "right": 158.203125,
+              "top": 401.625,
+              "bottom": 426.0625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 76.796875,
+              "right": 150.265625,
+              "top": 466.25,
+              "bottom": 490.6875
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 76.796875,
+              "right": 157.125,
+              "top": 490.6875,
+              "bottom": 515.125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 309.296875,
+              "right": 381.28125,
+              "top": 352.75,
+              "bottom": 377.1875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 309.296875,
+              "right": 429.75,
+              "top": 377.1875,
+              "bottom": 401.625
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 309.296875,
+              "right": 440.4375,
+              "top": 441.8125,
+              "bottom": 466.25
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 309.296875,
+              "right": 410.296875,
+              "top": 466.25,
+              "bottom": 490.6875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 309.296875,
+              "right": 367.546875,
+              "top": 490.6875,
+              "bottom": 515.125
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Sable · Norwegian Sea · 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 76.796875,
+            "right": 661.796875,
+            "top": 216.5625,
+            "bottom": 320.8125
+          },
+          "issues": []
+        },
+        "corrupt": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 76.796875,
+              "right": 279.296875,
+              "top": 164.25,
+              "bottom": 201.5625
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 309.296875,
+              "right": 511.796875,
+              "top": 164.25,
+              "bottom": 201.5625
+            },
+            {
+              "id": "continueBattle",
+              "label": "Battle save unavailable",
+              "left": 76.796875,
+              "right": 235.453125,
+              "top": 352.75,
+              "bottom": 377.1875
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 76.796875,
+              "right": 191.109375,
+              "top": 377.1875,
+              "bottom": 401.625
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 76.796875,
+              "right": 158.203125,
+              "top": 401.625,
+              "bottom": 426.0625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 76.796875,
+              "right": 150.265625,
+              "top": 466.25,
+              "bottom": 490.6875
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 76.796875,
+              "right": 157.125,
+              "top": 490.6875,
+              "bottom": 515.125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 309.296875,
+              "right": 381.28125,
+              "top": 352.75,
+              "bottom": 377.1875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 309.296875,
+              "right": 429.75,
+              "top": 377.1875,
+              "bottom": 401.625
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 309.296875,
+              "right": 440.4375,
+              "top": 441.8125,
+              "bottom": 466.25
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 309.296875,
+              "right": 410.296875,
+              "top": 466.25,
+              "bottom": 490.6875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 309.296875,
+              "right": 367.546875,
+              "top": 490.6875,
+              "bottom": 515.125
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Battle save unavailable\n\nReview the problem with your saved battle.",
+          "rect": {
+            "left": 76.796875,
+            "right": 511.796875,
+            "top": 216.5625,
+            "bottom": 320.8125
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "stages": {
+        "fresh": {
+          "count": 11,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 92.15625,
+              "right": 325.4375,
+              "top": 204.65625,
+              "bottom": 247.46875
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 359.984375,
+              "right": 593.265625,
+              "top": 204.65625,
+              "bottom": 247.46875
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 92.15625,
+              "right": 223.78125,
+              "top": 418.6875,
+              "bottom": 451.03125
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 92.15625,
+              "right": 185.90625,
+              "top": 451.03125,
+              "bottom": 483.375
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 92.15625,
+              "right": 176.75,
+              "top": 526.734375,
+              "bottom": 559.078125
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 92.15625,
+              "right": 184.65625,
+              "top": 559.078125,
+              "bottom": 591.421875
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 359.984375,
+              "right": 442.875,
+              "top": 418.6875,
+              "bottom": 451.03125
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 359.984375,
+              "right": 498.6875,
+              "top": 451.03125,
+              "bottom": 483.375
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 359.984375,
+              "right": 510.984375,
+              "top": 526.734375,
+              "bottom": 559.078125
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 359.984375,
+              "right": 476.296875,
+              "top": 559.078125,
+              "bottom": 591.421875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 359.984375,
+              "right": 427.0625,
+              "top": 591.421875,
+              "bottom": 623.765625
+            }
+          ],
+          "focus": "BODY",
+          "brief": "Sable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nStarts live in exterior view. Space pauses. V opens the chart.",
+          "rect": {
+            "left": 92.15625,
+            "right": 593.265625,
+            "top": 264.734375,
+            "bottom": 384.828125
+          },
+          "issues": []
+        },
+        "manual": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 92.15625,
+              "right": 325.4375,
+              "top": 215.125,
+              "bottom": 257.9375
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 359.984375,
+              "right": 593.265625,
+              "top": 215.125,
+              "bottom": 257.9375
+            },
+            {
+              "id": "continueBattle",
+              "label": "Continue battle · 03:24",
+              "left": 92.15625,
+              "right": 274.40625,
+              "top": 429.15625,
+              "bottom": 457.3125
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 92.15625,
+              "right": 223.78125,
+              "top": 457.3125,
+              "bottom": 485.46875
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 92.15625,
+              "right": 185.90625,
+              "top": 485.46875,
+              "bottom": 513.625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 92.15625,
+              "right": 176.75,
+              "top": 556.984375,
+              "bottom": 585.140625
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 92.15625,
+              "right": 184.65625,
+              "top": 585.140625,
+              "bottom": 613.296875
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 359.984375,
+              "right": 442.875,
+              "top": 429.15625,
+              "bottom": 457.3125
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 359.984375,
+              "right": 498.6875,
+              "top": 457.3125,
+              "bottom": 485.46875
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 359.984375,
+              "right": 510.984375,
+              "top": 528.828125,
+              "bottom": 556.984375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 359.984375,
+              "right": 476.296875,
+              "top": 556.984375,
+              "bottom": 585.140625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 359.984375,
+              "right": 427.0625,
+              "top": 585.140625,
+              "bottom": 613.296875
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Sable · Norwegian Sea · 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 92.15625,
+            "right": 766.0625,
+            "top": 275.203125,
+            "bottom": 395.296875
+          },
+          "issues": []
+        },
+        "backup": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 92.15625,
+              "right": 325.4375,
+              "top": 215.125,
+              "bottom": 257.9375
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 359.984375,
+              "right": 593.265625,
+              "top": 215.125,
+              "bottom": 257.9375
+            },
+            {
+              "id": "continueBattle",
+              "label": "Recover battle · 03:24",
+              "left": 92.15625,
+              "right": 267.265625,
+              "top": 429.15625,
+              "bottom": 457.3125
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 92.15625,
+              "right": 223.78125,
+              "top": 457.3125,
+              "bottom": 485.46875
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 92.15625,
+              "right": 185.90625,
+              "top": 485.46875,
+              "bottom": 513.625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 92.15625,
+              "right": 176.75,
+              "top": 556.984375,
+              "bottom": 585.140625
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 92.15625,
+              "right": 184.65625,
+              "top": 585.140625,
+              "bottom": 613.296875
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 359.984375,
+              "right": 442.875,
+              "top": 429.15625,
+              "bottom": 457.3125
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 359.984375,
+              "right": 498.6875,
+              "top": 457.3125,
+              "bottom": 485.46875
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 359.984375,
+              "right": 510.984375,
+              "top": 528.828125,
+              "bottom": 556.984375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 359.984375,
+              "right": 476.296875,
+              "top": 556.984375,
+              "bottom": 585.140625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 359.984375,
+              "right": 427.0625,
+              "top": 585.140625,
+              "bottom": 613.296875
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Sable · Norwegian Sea · 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 92.15625,
+            "right": 766.0625,
+            "top": 275.203125,
+            "bottom": 395.296875
+          },
+          "issues": []
+        },
+        "corrupt": {
+          "count": 12,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Open ocean",
+              "left": 92.15625,
+              "right": 325.4375,
+              "top": 215.125,
+              "bottom": 257.9375
+            },
+            {
+              "id": "planner",
+              "label": "Scenario setup",
+              "left": 359.984375,
+              "right": 593.265625,
+              "top": 215.125,
+              "bottom": 257.9375
+            },
+            {
+              "id": "continueBattle",
+              "label": "Battle save unavailable",
+              "left": 92.15625,
+              "right": 274.84375,
+              "top": 429.15625,
+              "bottom": 457.3125
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 92.15625,
+              "right": 223.78125,
+              "top": 457.3125,
+              "bottom": 485.46875
+            },
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 92.15625,
+              "right": 185.90625,
+              "top": 485.46875,
+              "bottom": 513.625
+            },
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 92.15625,
+              "right": 176.75,
+              "top": 556.984375,
+              "bottom": 585.140625
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 92.15625,
+              "right": 184.65625,
+              "top": 585.140625,
+              "bottom": 613.296875
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 359.984375,
+              "right": 442.875,
+              "top": 429.15625,
+              "bottom": 457.3125
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 359.984375,
+              "right": 498.6875,
+              "top": 457.3125,
+              "bottom": 485.46875
+            },
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 359.984375,
+              "right": 510.984375,
+              "top": 528.828125,
+              "bottom": 556.984375
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 359.984375,
+              "right": 476.296875,
+              "top": 556.984375,
+              "bottom": 585.140625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 359.984375,
+              "right": 427.0625,
+              "top": 585.140625,
+              "bottom": 613.296875
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Battle save unavailable\n\nReview the problem with your saved battle.",
+          "rect": {
+            "left": 92.15625,
+            "right": 593.265625,
+            "top": 275.203125,
+            "bottom": 395.296875
+          },
+          "issues": []
+        }
+      }
+    }
+  ],
+  "losses": [
+    {
+      "width": 1280,
+      "stage": "fresh",
+      "issue": "11 visible actions"
+    },
+    {
+      "width": 960,
+      "stage": "fresh",
+      "issue": "11 visible actions"
+    },
+    {
+      "width": 1152,
+      "stage": "fresh",
+      "issue": "11 visible actions"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

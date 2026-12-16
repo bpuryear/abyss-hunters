@@ -82,6 +82,7 @@ try{
     assert.ok(start.paused&&start.clock.startsWith(clock))
     assert.equal(start.orders[1],String(speed+1))
     await p.reload()
+    if(await p.isVisible('#chooseSave'))await p.click('#chooseSave')
     await p.click('[data-act=resumeTab]')
     await p.waitForSelector('#map:visible')
     await p.evaluate(()=>document.fonts.ready.then(()=>true))

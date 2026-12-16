@@ -10,35 +10,46 @@
 <section class="title">
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
-<div class="singleRow"><button data-act="ocean" data-hint="Starts live in exterior view. Space pauses. V opens the chart.">Open ocean</button><button data-act="planner" data-hint="Choose a scenario, starting speed, exit and repair crew.">Scenario setup</button></div>
-<div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuRecap" hidden></p><p id="menuConditions"></p><p id="menuHint"></p><p id="tabNotice">This tab only · Manual save unchanged</p></div>
-<div class="menuColumns">
-<div>
-<div class="menuGroup"><h2>Single battles</h2>
-<button data-act="continueBattle" data-hint="Return to your saved battle on the paused chart." hidden>Continue battle</button>
-<button data-act="resumeTab" aria-describedby="tabNotice" data-hint="Latest interruption in this tab only · Manual save unchanged" hidden>Resume tab</button>
-<button data-act="quickCrossing" data-hint="Start on the paused chart. Press Space to begin. Traffic can reset the West exit timer.">Convoy crossing</button>
-<button data-act="single" data-hint="Start a live coastal exercise. Press Space to pause.">Coastal drill</button>
+<div class="titleChoices">
+<div id="saveChoices" hidden>
+<button data-act="continueBattle" hidden></button>
+<button data-act="resumeTab" aria-describedby="tabNotice" data-hint="Resume the latest interruption on the paused chart." hidden></button>
+<button data-act="resume" hidden></button>
 </div>
-<div class="menuGroup"><h2>Campaigns</h2>
+<div id="mainChoices">
+<button id="chooseSave" data-open="saveChoices" data-hint="Compare available checkpoints before returning to sea." hidden>Continue</button>
+<button id="newPatrol" data-open="patrolChoices" data-hint="Choose open ocean, scenario setup or training.">New patrol</button>
+<button id="campaignMenu" data-open="campaignChoices" data-hint="North Line, Breakwater and the Glass Tide patrols.">Campaign</button>
+<button id="referenceMenu" data-open="referenceChoices" data-hint="Browse ships and theatres or review your service record.">Reference</button>
+<button data-act="settings" data-hint="Adjust sound, graphics, display and controls.">Settings</button>
+</div>
+<div id="patrolChoices" hidden>
+<button data-act="ocean" data-hint="Open ocean starts live in exterior view. Space pauses. V opens the chart.">Quick</button>
+<button data-act="planner" data-hint="Choose an assignment, starting speed, exit and repair crew.">Custom</button>
+<button id="training" data-open="trainingChoices" data-hint="Practice coastal navigation, crossings and damage control.">Training</button>
+</div>
+<div id="trainingChoices" hidden>
+<button data-act="single" data-hint="Practice steering toward the East exit. Starts live. Space pauses.">Coastal drill</button>
+<button data-act="quickCrossing" data-hint="Begin on the paused chart. Traffic can reset the West exit timer.">Convoy crossing</button>
+<button data-act="dispatchDrill" data-hint="Compare repair timing under two different orders.">Dispatch</button>
+<button data-act="crewDrill" data-hint="03:03 · Workshop flooded. Resume work or reassign the crew.">Crew drill</button>
+<button data-act="stormDrill" data-hint="04:00 · Head east in a gale. Compare repair time with speed regained.">Gale</button>
+<button data-act="holdDrill" data-hint="15:43 · Storm damage on approach to East. Choose when to stop for repairs.">Repair run</button>
+</div>
+<div id="campaignChoices" hidden>
 <button data-act="campaign" data-hint="Choose a sector and compete for control of the North Line.">North Line</button>
-<button data-act="resume" data-hint="Resume on the chart with the clock running." hidden>Continue patrol</button>
 <button data-act="theatre" data-hint="Review the operations board and choose your next deployment.">Breakwater</button>
-</div>
-</div>
-<div>
-<div class="menuGroup"><h2>Patrols</h2>
+<button data-act="dock" data-hint="Review the next patrol in Sound Passage." hidden>Sound Passage</button>
 <button data-act="start" data-hint="Begin the Glass Tide patrol immediately. Space pauses the clock.">Glass Tide</button>
 <button data-act="brief" data-hint="Read the Glass Tide objectives and controls before leaving port.">Glass Tide orders</button>
-<button data-act="dock" data-hint="Review the next patrol in Sound Passage." hidden>Sound Passage</button>
 </div>
-<div class="menuGroup"><h2>Reference &amp; settings</h2>
+<div id="referenceChoices" hidden>
 <button data-act="periods" data-hint="Browse historical settings and inspect the ships of each era.">Theatres and ships</button>
 <button data-act="records" data-hint="Review completed patrols and previous results.">Service record</button>
-<button data-act="settings" data-hint="Adjust sound, graphics and display preferences.">Settings</button>
 </div>
+<button id="titleBack" data-hint="Return to the previous menu." hidden>Back</button>
 </div>
-</div>
+<div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuRecap" hidden></p><p id="menuConditions"></p><p id="menuHint"></p><p id="tabNotice">This tab only · Manual save unchanged</p></div>
 </nav></section>
 <footer><span>1917 – 1987 &nbsp; / &nbsp; Atlantic · Pacific · Mediterranean</span><span class="tools"><button data-act="mute" title="Toggle audio" aria-label="Toggle audio"></button><button data-act="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button></span></footer>
 </main>

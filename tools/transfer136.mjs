@@ -53,7 +53,10 @@ try{
     await p.screenshot({quality:88,path:resolve(out,name+'.jpg')})
     return capture
   }
-  await click('[data-act=planner]')
+  if(await p.isVisible('#newPatrol')){
+    await click('#newPatrol')
+    await click('#training')
+  }else await click('[data-act=planner]')
   await click('[data-act=dispatchDrill]')
   await shot('desk')
   if(!process.env.BASELINE){

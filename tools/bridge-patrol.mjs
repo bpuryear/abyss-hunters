@@ -42,6 +42,7 @@ try{
   const tick=ms=>p.clock.fastForward(ms)
   const click=q=>p.locator(q+':visible').last().evaluate(b=>b.click())
   const action=k=>click('[data-act="'+k+'"]')
+  if(await p.isVisible('#referenceMenu'))await click('#referenceMenu')
   await action('periods')
   if(process.env.YEAR)await click('[data-region="'+years.indexOf(year)+'"]')
   await action('enterPeriod')

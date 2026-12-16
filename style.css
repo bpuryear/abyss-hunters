@@ -27,7 +27,6 @@ nav button{font:400 1em/2.05 var(--display);letter-spacing:.035em;color:#c9d0d5}
 nav button:before{content:'';position:absolute;width:.47em;height:.47em;left:-1.24em;top:50%;transform:translateY(-50%) rotate(45deg);background:currentColor;visibility:hidden}
 nav .preferred{color:#f5d496}
 nav .preferred:before{visibility:visible}
-#home nav button:focus-visible{outline:none}
 #home footer{position:absolute;bottom:5%;left:var(--edge);right:4vw;display:flex;align-items:center;justify-content:space-between;color:#bdc5c9;text-shadow:0 1px 5px #000;font:400 clamp(12px,1.02vw,19px) var(--book)}
 .tools{display:flex;gap:1.5rem}
 .tools button{font-size:1rem}
@@ -1087,29 +1086,42 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 }
 #panel #passageReview button[data-act=reviewCrew]:is(:hover,:focus-visible){background:#1a413a;color:#fff}
 
-#home h1{font-size:min(7.6vw,13vh,170px)}
-#home nav{font-size:clamp(15px,min(1.5vw,2.45vh),29px);margin-top:3vh;width:29em;gap:0;justify-items:stretch}
-.singleRow,.menuColumns{display:grid;grid-template-columns:1fr 1fr;gap:2em}
-#home .singleRow button{text-align:left;font-weight:600;font-size:1.21em;line-height:2;border-bottom:1px solid #d6e2e660}
-#home .singleRow .preferred{border-color:currentColor}
-.menuBrief{margin:1em 0 .45em;height:6.95em}
-/* Keep the enlarged recovery menu clear of the footer on short screens. */
-@media(max-height:760px){
-  #home .title:has([data-act=resumeTab]:not([hidden])) h1{font-size:min(7.6vw,9vh)}
-  #home nav:has([data-act=resumeTab]:not([hidden])){margin-top:1vh}
+#home{
+  display:flex;flex-direction:column;justify-content:space-between;min-height:0;
+  padding:clamp(24px,9vh,110px) 5vw 4vh var(--edge);gap:24px
 }
-/* Keep the four-line recap stable when the pointer moves between buttons. */
-.menuBrief:has(#menuRecap:not([hidden])){width:max(100%,min(39em,78vw))}
-#menuLocation{font:400 1.02em/1.5 var(--book);color:#f2ebda}
-#menuRecap,#menuOrders{font:500 .98em/1.55 var(--display);color:#fff}
-#menuConditions,#menuHint{margin-top:.3em;font:400 max(14px,.86em)/1.45 var(--display);color:#cbd6de;text-shadow:0 1px 4px #000}
-#tabNotice{visibility:hidden;font:500 max(14px,.82em)/1.4 var(--display);color:#ffe1a6}
-#home nav:has([data-act=resumeTab].preferred) #tabNotice{visibility:visible}
-.menuGroup{display:grid;justify-items:start}
-.menuGroup+.menuGroup{margin-top:1em}
-.menuGroup h2{font:500 max(12px,.72em)/1.8 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:#c2bca9;margin-bottom:.3em}
-#home .menuGroup button{font-size:.97em;line-height:1.93;letter-spacing:.012em;text-align:left}
-#home nav:has(.menuGroup button[data-act=continueBattle]:not([hidden]),[data-act=resumeTab]:not([hidden]),[data-act=resume]:not([hidden]),[data-act=dock]:not([hidden])) .menuGroup button{line-height:1.68}
+#home::before{background:linear-gradient(90deg,#030c16e6,#04111e99 38%,transparent 69%),linear-gradient(0deg,#030c16da,transparent 50%)}
+#home .title,#home footer{position:relative;inset:auto;transform:none}
+#home h1{font-size:min(12vw,13vh,170px)}
+#home nav{
+  font-size:clamp(17px,min(1.65vw,3.1vh),30px);
+  margin-top:clamp(16px,4vh,68px);gap:clamp(14px,3vh,36px);
+  width:min(40em,85vw);justify-items:stretch
+}
+.titleChoices{min-height:clamp(164px,30vh,380px)}
+.titleChoices>div{display:grid;justify-items:start}
+#home nav button{
+  display:block;text-align:left;line-height:1.35;letter-spacing:.018em;
+  min-height:clamp(35px,6vh,76px);padding-right:1em
+}
+#home #saveChoices button{line-height:clamp(35px,6vh,76px)}
+#home #trainingChoices button,#home #campaignChoices button,#home #titleBack{min-height:clamp(34px,5.1vh,60px)}
+#home #titleBack{font-size:.86em;border-top:1px solid #acbfd55e;margin-top:.45em}
+#home nav button:focus-visible{outline:2px solid #f5d496;outline-offset:3px}
+.menuBrief{
+  font-size:clamp(15px,.8em,23px);line-height:1.4;text-shadow:0 2px 4px #000;
+  border-left:2px solid #d8b778;padding-left:1em;color:#d4dfe6
+}
+#menuLocation{font:500 1em/1.5 var(--mono);color:#ffe1a6}
+#menuRecap,#menuOrders{font-weight:500;color:white}
+#menuConditions,#menuHint{margin-top:.2em}
+#tabNotice{display:none;color:#ffe1a6}
+#home nav:has([data-act=resumeTab].preferred) #tabNotice{display:block}
+@media(max-height:680px){
+  #home{padding-block:4vh 3vh;gap:14px}
+  #home nav{margin-top:2vh;gap:2vh}
+  #home h1{font-size:11vh}
+}
 #holdLoss:not([hidden]){
   display:flex;align-items:center;gap:14px;margin-top:10px;padding:6px 8px 6px 12px;
   border-left:3px solid #903d2b;background:#d6d0bc;color:#273c39;font:14px var(--display)

@@ -100,6 +100,6 @@ test('tied clocks distinguish one visible order on both choices and retain the s
     })
   }
   assert.equal(resumeLabels({...slot,recovered:true},state).manual,'Backup · 00:00')
-  assert.equal(resumeLabels(slot,{...state,time:1}).manual,'Continue battle · 00:00')
+  assert.equal(resumeLabels(slot,{...state,time:1}).manual,'Manual save · 00:00')
   assert.equal(resumeLabels({},state).interrupted,'Resume tab · 00:00')
 })

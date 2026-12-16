@@ -35,6 +35,7 @@ try{
   }
   async function readPaused(){
     await page.locator('[data-act=pause].active').waitFor()
+    if(!await speed.isVisible()&&await page.isVisible("[data-helm-edit=speed]"))await page.click("[data-helm-edit=speed]")
     await speed.waitFor()
     await checkPrimary()
     return {clock:await page.innerText('#clock'),speed:await speed.inputValue()}
@@ -50,6 +51,7 @@ try{
   console.log({original,ordered})
 
   await page.reload()
+  if(await page.isVisible('#chooseSave'))await page.click('#chooseSave')
   await action('continueBattle').waitFor()
   await checkPrimary()
   for(const [name,label,order] of [['continueBattle',backup?'Backup':'Manual save',original],['resumeTab','Resume tab',ordered]]){
@@ -69,6 +71,7 @@ try{
   await page.screenshot({path:out+'/recovered.png'})
 
   await page.reload()
+  if(await page.isVisible('#chooseSave'))await page.click('#chooseSave')
   await action('continueBattle').click()
   assert.deepEqual(await readPaused(),original)
   if(rotate){
@@ -85,6 +88,7 @@ try{
   }
   // Reopening the original without changes must preserve the interrupted order.
   await page.reload()
+  if(await page.isVisible('#chooseSave'))await page.click('#chooseSave')
   await action('resumeTab').click()
   const restored=await readPaused()
   assert.deepEqual(restored,ordered)
