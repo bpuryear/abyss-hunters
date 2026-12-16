@@ -25,7 +25,7 @@ try{
   await p.goto('http://localhost/')
   const report={description:'Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.',
     westStar:drift?'Moves from (282,236) to (302,246) over 60 intervals in CSS pixels':'Fixed at (282,236)',
-    leaderMethod:'Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Ignores stroke thickness.',
+    leaderMethod:'Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.',
     viewport,browser:browser.version(),sha256:createHash('sha256').update(source).digest('hex'),runs:[]}
   for(const messages of [false,true])for(const scale of [1,1.25,1.5]){
     const run=await p.evaluate(async({scale,messages,drift})=>{
@@ -37,7 +37,7 @@ try{
       const faces=await document.fonts.load(font,'KITE')
       if(!faces.length)throw Error('IBM Plex Mono unavailable')
       const names=['KITE 7','GREY TERN','ELDER','NORTH SOUND','WEST STAR','JUNIPER','MARSH LIGHT','SKYLARK']
-      const summary={geometry:[],endTravel:0,endJump:0,rerouted:0,extraLength:0,maxExtra:0,travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
+      const summary={nearPairs:0,excursions:0,geometry:[],endTravel:0,endJump:0,rerouted:0,extraLength:0,maxExtra:0,travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
         leaderPairs:0,leaderPairFrames:0,westStarPairs:0,leaderPairCounts:{},
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
@@ -63,7 +63,12 @@ try{
           return draw(...args)
         }
       }
-      const ends=new Map()
+      function distance([x,y],{a:[u,v],b:[s,t]}){
+        const dx=s-u,dy=t-v
+        const f=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy||1)))
+        return Math.hypot(x-u-f*dx,y-v-f*dy)
+      }
+      const ends=new Map(),priorEnds=new Map()
       const slots=names.map(()=>({}))
       let previous=new Map()
       for(let frame=0;frame<=60;frame++){
@@ -136,6 +141,10 @@ try{
           const last=ends.get(id)
           if(last){
             const jump=Math.hypot(b[0]-last[0],b[1]-last[1])
+            const prior=priorEnds.get(id)
+            if(prior&&jump>=50&&Math.hypot(last[0]-prior[0],last[1]-prior[1])>=50&&
+              Math.hypot(b[0]-prior[0],b[1]-prior[1])<=10)summary.excursions++
+            priorEnds.set(id,last)
             summary.endTravel+=jump
             summary.endJump=Math.max(summary.endJump,jump)
           }
@@ -149,8 +158,21 @@ try{
           }
           const leader={id,a,b}
           for(const previous of leaders){
-            if(!intersects(previous,leader))continue
             const pair=[names[previous.id],names[id]].sort()
+            const gap=intersects(previous,leader)?0:Math.min(distance(a,previous),distance(b,previous),
+              distance(previous.a,leader),distance(previous.b,leader))
+            if(pair[0]==='GREY TERN'&&pair[1]==='MARSH LIGHT'){
+              row.marshGap=gap
+              if(frame>=45&&scale===1.25&&messages)row.trace={previous,leader}
+            }
+            if(gap>0){
+              if(gap<1){
+                summary.nearPairs++
+                row.near??=[]
+                row.near.push({pair,gap})
+              }
+              continue
+            }
             row.leaderPairs.push(pair)
             const key=pair.join(' × ')
             summary.leaderPairCounts[key]=(summary.leaderPairCounts[key]||0)+1
