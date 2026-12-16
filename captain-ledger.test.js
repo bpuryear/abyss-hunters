@@ -17,7 +17,7 @@ for(const [id,assigned,completed,assisted,seaSeconds] of [
     const first=serviceLedger(firstReturn(run))
     const end=serviceLedger(run.final)
     assert.deepEqual(end,{entries:[...first.entries,{assigned:true,helped:true,seconds:run.final.secondReport.time}],
-      assigned,completed,assisted,seaSeconds,commandSeconds:89100,returns:2})
+      assigned,completed,assisted,followupAssists:0,seaSeconds,commandSeconds:89100,returns:2})
     assert.equal(first.returns,1)
     assert.equal(first.commandSeconds,first.seaSeconds)
     assert.equal(first.assigned,assigned-1)

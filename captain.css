@@ -120,6 +120,7 @@
   padding:.6rem 0;
 
 }
+#reviewTotals[data-followups="1"]{grid-template-columns:repeat(4,1fr)}
 #reviewTotals div{padding:0 1rem}
 #reviewTotals div+div{border-left:1px solid var(--rule)}
 #reviewTotals dt{color:#b2cbc2;font-size:.92rem}

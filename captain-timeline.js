@@ -130,7 +130,7 @@ export function serviceHistory(career){
     if(suppliesAt!=null)add(tomorrow+suppliesAt,ship,'Pier supplies aboard',
       'After recovering the recorder, you stopped at West Pier for supplies. Both needed a return to port.',sites.replacement)
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',
-      suppliesAt!=null?'You delivered the weather recorder and West Pier supplies. One assignment completed.':
+      suppliesAt!=null?'You delivered the weather recorder and West Pier supplies. One assignment and one West Pier assist credited.':
       freeMail?'You delivered the island mail. One free patrol assist credited.':
       free?'Free patrol ended in port.':second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.',
       'Faslane',departureLink||missed?undefined:2)
@@ -217,7 +217,7 @@ export function finalHeadlines(career){
       if(job==='replacement'&&career.mission==='recovery'&&career.ending.suppliesAt!=null){
         story(e=>e.source==='HMS Sable'&&e.place===site&&e.second===tomorrow+career.ending.suppliesAt,
           'Sable collects pier supplies',career.secondReport?
-            'You delivered West Pier supplies with the recorder. One assignment credited.':
+            'You delivered West Pier supplies with the recorder. One West Pier assist credited.':
             'West Pier supplies remained aboard at the ceasefire. No delivery was credited.')
       }else if(freeMail||career.mission===job&&career.ending.collectedAt!=null){
         if(career.secondReport)story(e=>e.patrol===2,'Sable delivers '+cargo,

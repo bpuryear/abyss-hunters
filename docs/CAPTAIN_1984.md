@@ -691,3 +691,21 @@ Both West Sound controls had no eligible ticks. A constructed one-tick offer at 
 Two independent Astra readers compared [75](evidence/lark-proximity/75.jpg) and [92](evidence/lark-proximity/92.jpg) in opposite orders, unaware of build identity. Both preferred 75 and understood the 400 m limit. Neither could judge UTC time remaining from the elapsed clock in 92. Static readings do not measure discovery in motion. Roadmap should test whether fresh players can deliberately take or pass and name both limits before considering slowdown.
 
 Run `node --test captain-mail.test.js`. Preserve the ebd07b8 offline build as `/tmp/lark-before.html`. Run `BUILD=/tmp/lark-before.html OUT=/tmp/lark-old node tools/free-mail.mjs --baseline`, then `npm run build && npm run offline && OUT=/tmp/lark-new node tools/free-mail.mjs`.
+
+### What the extra stop earns
+
+[#1 recovery comparison](https://github.com/bpuryear/abyss-hunters/issues/1) · #223 · #5 · #9. The captain now earns a West Pier assist when the supplies reach Faslane with the recorder. The record derives the assist from the settled return, so no award counter or save migration is needed. An earlier checkpoint with both cargoes delivered shows the assist. Reopening a checkpoint from before pickup removes it. Free patrol credit and command eligibility are unchanged.
+
+The earlier experiment compared two boats that both visited West Pier. This comparison adds a direct return. Each route reloads the same checkpoint at 06:10:08 UTC, with the recorder aboard and Sable stopped. The captain orders 9 kn, keeps West selected and makes these choices.
+
+| Route | Return UTC | Recovery assignments completed | West Pier assists |
+| --- | --- | ---: | ---: |
+| [Direct at 344°](evidence/pier-credit/direct.jpg) | 06:27:57 | 1 | 0 |
+| Pass West Pier without loading | 06:31:08 | 1 | 0 |
+| [Load at 06:12:48 and deliver](evidence/pier-credit/delivered.jpg) | 06:31:08 | 1 | 1 |
+
+The two pier runs used 108° then 334°. The 3 min 11 s difference measures the extra travel on these courses in Reid’s weather and traffic. The transfer itself took no extra simulated time. A different route or exit hold can change that tradeoff. Staying at sea through the ceasefire earns neither delivery credit.
+
+An independent Astra reader correctly identified the delivery condition and all three credit categories but had to consult the service record to identify the destination and assist category. [Revised Orders](evidence/pier-credit/orders.jpg) names both. A human discovery test remains open.
+
+Run `node --test captain-followup*.test.js captain-ledger.test.js` for chronology, repeated review, at-sea endings and older records. For the [six offline journeys](evidence/pier-credit/report.json), run `npm run build && npm run offline && OUT=/tmp/pier-credit node tools/recovery-followup.mjs`. Chromium uses a controlled clock at 1440×900 with 120% UI and 1920×1080 with 100% UI. The harness compares checkpoint hashes and checks that reopening the service record after reload leaves the port save unchanged.

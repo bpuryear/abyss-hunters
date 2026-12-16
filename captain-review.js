@@ -42,6 +42,7 @@ export function serviceLedger(career){
     seaSeconds:entries.reduce((sum,entry)=>sum+entry.seconds,0),
     returns:entries.length-Number(away),
     assigned:entries.filter(e=>e.assigned).length,
+    followupAssists:Number(mission==='recovery'&&delivered&&second.suppliesAt!=null),
     completed:entries.filter(e=>e.assigned&&e.helped).length,
     assisted:entries.filter(e=>!e.assigned&&e.helped).length
   }
@@ -104,7 +105,7 @@ function secondPatrol(career,entry,interactive=true){
       const {suppliesAt}=secondReport??ending
       outcome=stamp(collected)+' · Weather recorder aboard. '
       if(suppliesAt!=null)outcome+=stamp(suppliesAt)+' · West Pier supplies aboard. '+
-        (returned?'Both delivered to Faslane. One assignment credited.':'Both still aboard at ceasefire. No delivery credited.')
+        (returned?'Both delivered to Faslane. One assignment and one West Pier assist credited.':'Both still aboard at ceasefire. No delivery credited.')
       else outcome+=returned?'Delivered to Faslane on return.':'Still aboard at ceasefire. No delivery credited.'
     }else if(missedPickup(career)){
       event='deadline'
@@ -178,7 +179,7 @@ export function commandReview(career){
 
 function recordBody(career){
   const ferry=ferryUpdate(career)
-  const {entries,commandSeconds,seaSeconds,returns,assigned,completed,assisted}=serviceLedger(career)
+  const {entries,commandSeconds,seaSeconds,returns,assigned,completed,assisted,followupAssists}=serviceLedger(career)
   const location=career.ending?
     career.ending.location==='sea'||career.portReport.time>nextMorning+ceasefireAt?
       'At sea at ceasefire':'In Faslane at ceasefire':'In port at Faslane'
@@ -195,9 +196,10 @@ function recordBody(career){
       </div>
     </section>
     <div class="reviewSummary">
-    <dl id="reviewTotals" data-assigned="${assigned}" data-completed="${completed}" data-assisted="${assisted}">
+    <dl id="reviewTotals" data-assigned="${assigned}" data-completed="${completed}" data-assisted="${assisted}" data-followups="${followupAssists}">
       <div><dt>Assignments completed</dt><dd>${assignments}</dd></div>
       <div><dt>Free patrol assists</dt><dd>${assisted}</dd></div>
+      ${followupAssists?'<div><dt>West Pier assists</dt><dd>'+followupAssists+'</dd></div>':''}
       <div><dt>Time at sea</dt><dd>${duration(seaSeconds)}</dd></div>
     </dl>
     <button id="commandReview">Command review</button>

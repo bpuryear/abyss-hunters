@@ -19,8 +19,9 @@ const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const report={sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
 let browser
 
-async function play(width,height,scale,take){
-  const id=width+'-'+(take?'take':'bypass'),run={width,height,scale,take}
+async function play(width,height,scale,route){
+  const take=route==='take',direct=route==='direct'
+  const id=width+'-'+route,run={width,height,scale,route,take}
   report.runs.push(run)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})},{name:captainKey,value:port}]}
@@ -109,36 +110,43 @@ async function play(width,height,scale,take){
     run.recovered=await read()
     await orders('followup',false)
     assert.match(run.followup,/West Pier · 523 m away/)
-    assert.match(run.followup,/400 m of West Pier by 06:20 UTC/)
+    assert.match(run.followup,/400\sm of West Pier by 06:20 UTC/)
     await press('Escape')
-    await setHelm('heading',108)
-    await setHelm('speed',9)
-    await advance(768)
-    const {state:s}=await checkpoint()
-    run.distance=Math.hypot(s.x+1000,s.y-2500)
-    assert.ok(run.distance<=400)
-    assert.equal(s.battle.career.pickup.at,590)
-    run.approach=await read()
-    await orders('offer',true)
-    assert.match(run.offer,/West Pier · In range/)
-    assert.match(run.offer,/One assignment credit/)
-    assert.doesNotMatch(run.approach.task,/Open Orders/)
-    assert.match(run.offer,/Take pier supplies/i)
-    if(take)await p.click(button)
-    else await press('Escape')
-    assert.ok(!await p.isVisible('#patrolDesk'))
-    run.decision=await read()
-    assert.deepEqual({...run.decision,task:run.approach.task},run.approach)
-    assert.equal(/Recorder \+ supplies aboard/i.test(run.decision.task),take)
-    const {state,inputs}=await checkpoint()
-    run.inputs=inputs
-    assert.deepEqual(inputs.filter(row=>row[1]==='takeSupplies'),take?[[768,'takeSupplies',null]]:[])
-    assert.equal(state.battle.career.pickup.at,590)
-    assert.equal(state.battle.career.suppliesAt,take?768:undefined)
-    await shot('resumed')
-    await orders('restored',!take)
-    await press('Escape')
-    await setHelm('heading',334)
+    await checkpoint()
+    run.fork=createHash('sha256').update(await slot()).digest('hex')
+    if(direct){
+      await setHelm('heading',344)
+      await setHelm('speed',9)
+    }else{
+      await setHelm('heading',108)
+      await setHelm('speed',9)
+      await advance(768)
+      const {state:s}=await checkpoint()
+      run.distance=Math.hypot(s.x+1000,s.y-2500)
+      assert.ok(run.distance<=400)
+      assert.equal(s.battle.career.pickup.at,590)
+      run.approach=await read()
+      await orders('offer',true)
+      assert.match(run.offer,/West Pier · In range/)
+      assert.match(run.offer,/Deliver to Faslane for one West Pier assist/)
+      assert.doesNotMatch(run.approach.task,/Open Orders/)
+      assert.match(run.offer,/Take pier supplies/i)
+      if(take)await p.click(button)
+      else await press('Escape')
+      assert.ok(!await p.isVisible('#patrolDesk'))
+      run.decision=await read()
+      assert.deepEqual({...run.decision,task:run.approach.task},run.approach)
+      assert.equal(/Recorder \+ supplies aboard/i.test(run.decision.task),take)
+      const {state,inputs}=await checkpoint()
+      run.inputs=inputs
+      assert.deepEqual(inputs.filter(row=>row[1]==='takeSupplies'),take?[[768,'takeSupplies',null]]:[])
+      assert.equal(state.battle.career.pickup.at,590)
+      assert.equal(state.battle.career.suppliesAt,take?768:undefined)
+      await shot('resumed')
+      await orders('restored',!take)
+      await press('Escape')
+      await setHelm('heading',334)
+    }
     await advance(1216)
     await orders('closed',false)
     await press('Escape')
@@ -153,10 +161,29 @@ async function play(width,height,scale,take){
     run.ledger=serviceLedger(saved.career)
     assert.equal(run.result.collectedAt,590)
     assert.equal(run.result.suppliesAt,take?768:undefined)
-    assert.equal(run.result.time,1868)
+    assert.equal(run.result.time,direct?1677:1868)
     assert.equal(run.ledger.assigned,1)
     assert.equal(run.ledger.completed,1)
-    console.log(id,run.result,run.ledger.assisted)
+    assert.equal(run.ledger.assisted,0)
+    assert.equal(run.ledger.followupAssists,Number(take))
+    assert.equal(run.returned.includes('West Pier assist'),take)
+    const settled=await slot()
+    for(let visit=0;visit<2;visit++){
+      if(visit){
+        await p.reload()
+        await p.clock.fastForward(100)
+        await enter('#continueCareer')
+      }
+      await enter('#serviceRecord')
+      const record=await p.innerText('#captainReview')
+      if(!visit)run.record=record
+      else assert.equal(record,run.record)
+      assert.equal(await p.getAttribute('#reviewTotals','data-followups'),String(Number(take)))
+      assert.equal(record.includes('West Pier assists'),take)
+      assert.equal(await slot(),settled)
+      if(visit)await shot('record')
+    }
+    console.log(id,run.result,run.ledger.followupAssists)
     return run
   }catch(e){
     await shot('failure')
@@ -168,7 +195,12 @@ try{
     args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
   report.browser=browser.version()
   for(const size of [[1440,900,120],[1920,1080,100]]){
-    const [skipped,taken]=await Promise.all([play(...size,false),play(...size,true)])
+    const [skipped,taken]=await Promise.all([play(...size,'bypass'),play(...size,'take')])
+    const direct=await play(...size,'direct')
+    assert.equal(skipped.fork,taken.fork)
+    assert.equal(direct.fork,taken.fork)
+    assert.deepEqual(direct.recovered,taken.recovered)
+    assert.equal(taken.result.time-direct.result.time,191)
     assert.deepEqual(skipped.approach,taken.approach)
     assert.equal(skipped.offer,taken.offer)
   }

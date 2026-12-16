@@ -2270,7 +2270,7 @@ function singleOrders(){
     const task=survey?(survey.at?'Weather report sent to Morrow.':s.time>=survey.due?'Survey expired. No weather report sent.':
       'Linden Roads · Stay within 500 m at 4 kn or less for 60 continuous seconds by 06:20 UTC. Leaving or speeding up resets the count. The report goes to Morrow automatically.'):
       s.battle.career.suppliesAt?'Weather recorder and pier supplies aboard. Return to port to deliver both.':
-      optionalSupplies(s)?'Weather recorder aboard. West Pier requests a pickup. Take supplies in Orders within 400 m by 06:20 UTC or return directly.':
+      optionalSupplies(s)?'Weather recorder aboard. West Pier requests a pickup. Take supplies in Orders within 400 m by 06:20 UTC or return directly. Delivery to Faslane earns one West Pier assist.':
       optionalMail(s)?'Optional · Within 400 m of Lark, take island mail in Orders by 06:15 UTC and deliver in port, or sail on.':
       canVolunteer(s)?'Morrow needs weather at Linden Roads. Volunteer in Orders or continue free patrol. Start by 06:19 UTC. Remain within 500 m at 4 kn or less for 60 continuous seconds. The report goes out automatically and earns one assist. Morrow then sails at 06:25 and West closes 06:37–06:39 UTC.':
       surveyWindowOpen(s)?surveyBlocker(s)+' Continue free patrol or return to port.':
