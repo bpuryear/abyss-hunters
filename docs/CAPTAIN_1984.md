@@ -488,3 +488,25 @@ for id in l m n; do
   REPLAY="docs/evidence/captain-first-use/$id.json" OUT="/tmp/exit-$id" node tools/captain-first-use.mjs --compare || exit 1
 done
 ```
+
+## Compare exits from a helm slider
+
+[#214 acceptance checks](https://github.com/bpuryear/abyss-hunters/pull/284#issuecomment-7786595666) · The helm editor intercepted Q before it reached the chart. The chart also excluded every input. The editor now lets the chart handle the key, and stays open while Compare exits borrows focus. The existing availability check still prevents an immediate diversion or booking.
+
+| Recorded patrol | Elapsed | Ranges tested | Exit kept |
+| --- | --- | --- | --- |
+| [Loch 014](evidence/helm-exit-key/heading.jpg) | 16:04 | Heading, Depth | West |
+| [Nash 014](evidence/helm-exit-key/speed.jpg) | 26:13 | Speed, Depth | West |
+| [Mackenzie 009](evidence/helm-exit-key/depth.jpg) | 04:22 | Speed, Depth | East with booking still available |
+
+[Paired checks](evidence/helm-exit-key/results.json) · The first range for Loch and Nash reproduces the players' original input. The Depth checks and Mackenzie's focused controls are additional scripted probes. Each starts paused. The harness sends Shift+Q as a negative control, then Q once. It checks the dialog heading has focus, reads the selected exit from the Keep button, checks for a booking action, advances one browser second and presses Escape. The original range, open editor, displayed task, elapsed time, pause state, three orders and saved bytes must match. An arrow-key round trip on Depth and a temporary editable text input exercise native editing. At East the original booking still has to work. The harness then continues the original patrol through the next orders and checks each recorded save hash.
+
+Use the harness from this change with the offline bundle from d37c62a for the baseline and the revised bundle for the second pass. Use fresh output directories. The extra key checks are part of `--helm`. Plain replay of the older inputs leaves the newly opened comparison on screen at 014.
+
+```sh
+for id in l n m; do
+  trace="docs/evidence/captain-first-use/$id.json"
+  REPLAY="$trace" BUILD=/tmp/key-before.html OUT="/tmp/before-$id" node tools/captain-first-use.mjs --helm --baseline || exit 1
+  REPLAY="$trace" OUT="/tmp/after-$id" node tools/captain-first-use.mjs --helm || exit 1
+done
+```

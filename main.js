@@ -394,8 +394,8 @@ let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()}, {
-  navigation:code=>code===prefs.keys.view||code===prefs.keys.log,
-  inWatch:()=>panel.open&&!!$('watchHistory')
+  navigation:code=>code===prefs.keys.view||code===prefs.keys.log||code==='KeyQ',
+  inWatch:()=>panel.open&&!!($('watchHistory')||$('passageReview'))
 })
 const link=profileLink($('map'),$('profileMark'))
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
@@ -3532,7 +3532,9 @@ document.onkeydown=e=>{
     return
   }
   // Never let a read-only shortcut fall through to an immediate divert or booking.
-  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&exitShortcut()&&!e.target.closest('select,textarea,input,[contenteditable]')){
+  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&exitShortcut()){
+    if(e.target.closest('select,textarea,input,[contenteditable],#helm[data-editor] .control-line')&&
+       !e.target.matches('#helm input[type=range]'))return
     e.preventDefault()
     actions.switchLane()
     return
