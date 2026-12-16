@@ -23,7 +23,7 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal){
   const get=q=>panel.querySelector(q)
   const button=(key,label)=>'<button data-sail="'+key+'">'+label+'</button>'
   panel.innerHTML=`<section class="crossingSheet">
-    <header><h2>${roster[v.job].title}</h2><span>${regions[c.region].coast} · DAY ${c.turn}</span></header>
+    <header><h2 id="panelTitle">${roster[v.job].title}</h2><span>${regions[c.region].coast} · DAY ${c.turn}</span></header>
     <div class="coursePlot"></div>
     <div class="sailStats"><span>${weather} · ${knots} kn</span><span id="miles"></span><span id="elapsed"></span></div>
     <div class="wire"></div><section id="message"></section><div id="voyageKeys"></div>

@@ -583,7 +583,7 @@ function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoic
     return `<button type="button" data-kn="${o.speed}" aria-label="${o.speed} kn, hold finish ${finish}, next cooling ${cooling}">
       <span>${o.speed} kn</span><span>${finish}</span><span>${cooling}</span></button>`
   }).join('')
-  show('Review course',`<section id="detourPreview" class="speedReview">
+  showPage('reviewCourse',`<section id="detourPreview" class="speedReview">
     <div>${s.goal.name} · Paused at ${clock(s.time)}</div>
     <dl><dt>Now · ${s.targetSpeed} kn</dt><dd>${inside(s)?'On station':entryText(s,choice.current)}</dd>
     <dt>${brake?'Brake at':point?'After W1':'Direct entry'}</dt><dd id="routeEntry"></dd></dl>
@@ -656,7 +656,7 @@ function reviewHeading(point){
   const warning=draft.proposed.warning
   const horizon=b.patrol204&&warning?.t>600?'Live chart shows the next 10 min.':''
   const notes=[cost,warning?warning.name+' in '+clock(warning.t)+'.':'',horizon].filter(Boolean)
-  show('Review heading',`<section id="detourPreview">
+  showPage('reviewHeading',`<section id="detourPreview">
     <div>Paused · ${clock(s.time)} · Sable</div>
     <dl><dt>Current order</dt><dd>${degrees(s.targetHeading)}</dd>
       <dt>Proposed heading</dt><dd>${next}</dd></dl>
@@ -892,22 +892,47 @@ function start(state,restored=null){
   })
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
-function show(title,html,back='Close',paper=false){
-  panel.classList.toggle('battleBrief',title==='Battle orders')
-  const folio=title==='Theatres and ships'
-  panel.classList.toggle('folioPage',folio)
-  panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
-  const passage=title==='Sound Passage'
-  panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
-  if(title==='Battle orders'){
+// Screen identity stays stable when the heading changes or is translated.
+const cancelBack={label:'Cancel',focus:true},resumeBack={label:'Resume',focus:true}
+const pageTitles={
+  battleOrders:'Battle orders',
+  theatres:'Theatres and ships',
+  northLine:'North Line',
+  breakwater:'Breakwater',
+  soundPassage:'Sound Passage',
+  reviewHeading:'Review heading',
+  reviewCourse:'Review course',
+  compareExits:'Compare exits',
+  portWaits:'Port waits',
+  campaignSeed:'Campaign seed',
+  newOperation:'New operation',
+  glassTide:'Operation Glass Tide',
+  records:'Service record',
+  settings:'Settings',
+}
+function stylePanel(screen,paper){
+  panel.dataset.screen=screen
+  panel.classList.toggle('battleBrief',screen==='battleOrders')
+  panel.classList.toggle('folioPage',screen==='theatres')
+  panel.classList.toggle('war',screen==='northLine'||screen==='breakwater')
+  panel.classList.toggle('dispatch-book',screen==='soundPassage')
+  panel.classList.toggle('paper',paper||!!s?.result)
+}
+function showPage(screen,html,back){
+  const paper=screen!=='settings'&&screen!=='newOperation'
+  show(pageTitles[screen],html,back,paper,screen)
+}
+function show(title,html,back='Close',paper=false,screen='message'){
+  stylePanel(screen,paper)
+  if(screen==='battleOrders'){
     const controls=$('game').classList.contains('patrolShell')
       ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
     html='<div class="briefBody">'+controls+html+'</div>'
   }
-  panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
+  panel.innerHTML='<h2 id="panelTitle"></h2>'+html+(back?button('close',back.label??back):'')
+  $('panelTitle').textContent=title
   // Neither route comparison may default to a binding reservation.
-  const heading=panel.querySelector('#passageReview')&&panel.querySelector('h2')
+  const heading=panel.querySelector('#passageReview')&&$('panelTitle')
   if(heading){
     heading.tabIndex=-1
     heading.autofocus=true
@@ -918,8 +943,9 @@ function show(title,html,back='Close',paper=false){
     observeForecasts(panel)
     return heading.focus({preventScroll:true})
   }
-  const neutral=back==='Cancel'||back==='Resume'||panel.querySelector('#seaBrief')?'close':'keepOrders'
-  panel.querySelector('[data-act='+neutral+']')?.focus({preventScroll:true})
+  const neutral=back?.focus||panel.querySelector('#seaBrief')?'close':'keepOrders'
+  panel.querySelector('[data-act='+neutral+']')?.focus()
+  if(screen==='glassTide')panel.querySelector('#series')?.focus()
 }
 const distance=()=>Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
 function rescueOrders(){
@@ -1590,7 +1616,7 @@ function updateContacts(){
 }
 function records(){
   const history=read('history')
-  show('Service record','<label>Sable · Last ten patrols</label><div id="entries"></div>')
+  showPage('records','<label>Sable · Last ten patrols</label><div id="entries"></div>')
   if(!Array.isArray(history)||!history.length){
     $('entries').textContent='No completed patrols. Your first report will appear here after you return or lose contact.'
     return
@@ -1647,7 +1673,7 @@ function dock(){
   pending=s?.operation?{...s.operation.prior,result:'win'}:port
   if(!pending)return home()
   const body=dockOrders(nextPatrol(pending,'rush'),nextPatrol(pending,'yard'))
-  show('Sound Passage',body+(s?.result?button('home','Title screen'):''),s?.result?'':'Close')
+  showPage('soundPassage',body+(s?.result?button('home','Title screen'):''),s?.result?'':'Close')
 }
 function timeSheet(b){
   if(!b.times)return ''
@@ -1748,14 +1774,16 @@ panel.addEventListener('close',()=>{
     if(s)refresh()
   }
 })
-function periods(){
-  home()
-  show('Theatres and ships',registerSheet(period,slot,board(period),regions.map((_,i)=>!!board(i).voyage)),'')
+function periods(restore){
+  if(s)home()
+  else releaseModel()
+  showPage('theatres',registerSheet(period,slot,board(period),regions.map((_,i)=>!!board(i).voyage)),'')
+  if(typeof restore==='string')panel.querySelector(restore)?.focus()
 }
 async function inspectHull(){
   const host=$('plateView')
   if(!host)return
-  if(cleanupModel)return periods()
+  if(cleanupModel)return periods('[data-act=inspectHull]')
   try{
     const {drydock}=await import('./viewer.js')
     if(!host.isConnected||cleanupModel)return
@@ -1766,9 +1794,10 @@ async function inspectHull(){
   }catch(err){console.error(err);host.textContent='3D inspection requires WebGL2.'}
 }
 function showTheatre(){
-  home()
+  if(s)home()
+  else releaseModel()
   if(theatre.voyage){
-    show('Breakwater','','')
+    showPage('breakwater','','')
     return openVoyage(theatre,panel,recordBoard,job=>{
       sound??=createSound()
       start(sortie(theatre,job))
@@ -1778,12 +1807,30 @@ function showTheatre(){
     })
   }
   const ok=recordBoard()
-  show('Breakwater',theatreSheet(theatre)+(ok?'':'<p>Storage unavailable.</p>'),'')
+  showPage('breakwater',theatreSheet(theatre)+(ok?'':'<p>Storage unavailable.</p>'),'')
 }
 function campaign(){
-  home()
-  show('North Line',command(front,writeFront(front),checkpoint.recovered),'')
+  if(s)home()
+  showPage('northLine',command(front,writeFront(front),checkpoint.recovered),'')
   checkpoint.recovered=false
+}
+// Cancel returns to the board the player was reading. Reopening it via
+// campaign() or showTheatre() would also save a potentially stale turn.
+function boardPrompt(screen,opener,keep,html){
+  const board=panel.dataset.screen
+  const nodes=[...panel.children]
+  const scroll=panel.scrollTop
+  showPage(screen,html,'')
+  const cancel=panel.querySelector('[data-act='+keep+']')
+  cancel.dataset.keepBoard=''
+  cancel.onclick=e=>{
+    e.stopPropagation()
+    stylePanel(board,true)
+    panel.replaceChildren(...nodes)
+    panel.scrollTop=scroll
+    panel.querySelector('[data-act='+opener+']').focus()
+  }
+  cancel.focus()
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
@@ -2081,7 +2128,7 @@ function patrolDecision(action){
     if(!savePatrol(s))return pausePage('Patrol not saved','<p>The patrol is still open.</p>','Back')
     sound.cue('save')
     if(action==='leave')return home()
-    show('Patrol saved','<p>Continue from the title screen or load from the pause menu.</p>','Resume')
+    show('Patrol saved','<p>Continue from the title screen or load from the pause menu.</p>',resumeBack)
   }
   if(slot.current===null&&slot.prior===null)return apply()
   const label=slot.state?patrolDetail(slot.state):'Unreadable patrol save'
@@ -2098,13 +2145,13 @@ function patrolDecision(action){
 function requestBattleSave(leave){
   if(!s?.single||s.result)return
   const {slot:current,expected}=battleSnapshot(undefined,true)
-  if(current.unavailable)return show('Battle not saved','<p>Browser storage is unavailable. Your battle is still open.</p>','Resume')
+  if(current.unavailable)return show('Battle not saved','<p>Browser storage is unavailable. Your battle is still open.</p>',resumeBack)
   expected.inspection=inspectionSnapshot()
   if(!current.state&&!current.invalid)return finishBattleSave(leave,expected)
   replacement={leave,expected}
   const {label,live}=battleComparison(current,expected.inspection,expected.current??expected.prior)
   const source=current.recovered?'Backup':'Saved battle'
-  show('Replace battle save?','<div class="checkpointPair"><p><strong>'+source+'</strong><br>'+label+'</p><p><strong>Current battle</strong><br>'+live+'</p></div>'+button('replaceBattle','Replace save'),'Cancel')
+  show('Replace battle save?','<div class="checkpointPair"><p><strong>'+source+'</strong><br>'+label+'</p><p><strong>Current battle</strong><br>'+live+'</p></div>'+button('replaceBattle','Replace save'),cancelBack)
   panel.querySelector('[data-act=close]').focus()
 }
 let saving=false
@@ -2126,10 +2173,10 @@ async function finishBattleSave(leave,expected){
   sound.cue('save')
   if(!chartSaved){
     const exit=leave?button('home','Leave without chart changes'):''
-    return show('Battle saved','<p>Chart changes could not be saved. Continuing later may show an older line or no line.</p>'+exit,'Resume')
+    return show('Battle saved','<p>Chart changes could not be saved. Continuing later may show an older line or no line.</p>'+exit,resumeBack)
   }
   if(leave)return home()
-  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Load from the pause menu or title screen to return to the paused chart.</p>','Resume')
+  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Load from the pause menu or title screen to return to the paused chart.</p>',resumeBack)
 }
 // The patrol uses the three reading bank. Other modes still offer the
 // wider optional compact helm from helm.css.
@@ -2321,12 +2368,12 @@ const actions={
     showTheatre()
   },
   endTheatre:()=>{theatre=nextDay(theatre,null);showTheatre()},
-  resetTheatre:()=>show('New operation','<p>Replace Breakwater progress? North Line and the manual patrol save are separate.</p>'+button('replaceTheatre','Begin new operation')+button('theatre','Keep current operation'),''),
+  resetTheatre:()=>boardPrompt('newOperation','resetTheatre','theatre','<p>Replace Breakwater progress? North Line and the manual patrol save are separate.</p>'+button('replaceTheatre','Begin new operation')+button('theatre','Keep current operation')),
   replaceTheatre:()=>{theatre=newTheatre(crypto.getRandomValues(new Uint32Array(1))[0],theatre.region);showTheatre()},
   restoreWar:()=>{const {state}=loadPatrol();if(state?.battle)start(state);else home()},
   refit:()=>{front=advance(front,0,null);campaign()},
   cover:()=>{if(!front.reserveUsed){front=advance(front,null,null,true);campaign()}},
-  newWar:()=>show('Campaign seed','<p>Replace the current campaign with a new front. The manual patrol save is separate.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" required min="0" max="4294967295" value="'+crypto.getRandomValues(new Uint32Array(1))[0]+'">'+button('shuffle','Randomize')+'</div>'+button('replace','Begin campaign')+button('returnLine','Keep current campaign'),''),
+  newWar:()=>boardPrompt('campaignSeed','newWar','returnLine','<p>Replace the current campaign with a new front. The manual patrol save is separate.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" required min="0" max="4294967295" value="'+crypto.getRandomValues(new Uint32Array(1))[0]+'">'+button('shuffle','Randomize')+'</div>'+button('replace','Begin campaign')+button('returnLine','Keep current campaign')),
   replace:()=>{if($('series').reportValidity()){front=newFront($('series').valueAsNumber);campaign()}},
   dock,debriefDock:dock,replay,
   rush:()=>start(nextPatrol(pending,'rush')),
@@ -2402,7 +2449,7 @@ const actions={
   start:()=>start(create()),resume:()=>{
     const {state,recovered}=loadPatrol()
     if(state?.battle&&olderThanBoard(state.battle)){
-      return show('Older campaign','Finishing this saved patrol will replace the current '+(state.battle.assigned?'Breakwater':'North Line')+' campaign.'+button('restoreWar','Resume older campaign'),'Cancel')
+      return show('Older campaign','Finishing this saved patrol will replace the current '+(state.battle.assigned?'Breakwater':'North Line')+' campaign.'+button('restoreWar','Resume older campaign'),cancelBack)
     }
     if(!state||state.result)return show('Save unavailable','A playable snapshot could not be found.')
     start(state)
@@ -2414,7 +2461,7 @@ const actions={
     options()
   },
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.battle?show('Battle orders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine(keys),s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?showPage('battleOrders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine(keys),s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?showPage('soundPassage',passageBrief(s)):showPage('glassTide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
@@ -2422,7 +2469,7 @@ const actions={
   <p><strong>Controls.</strong> ${keys.pause} pauses for orders. ${keys.rate} cycles time speed up to 32×. ${keys.view} switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
   settings:()=>{
     const fromPause=panel.open&&panel.querySelector('[data-act=saveLoad]')
-    show('Settings',settingsPage(),fromPause?'Back to pause':'Close')
+    showPage('settings',settingsPage(),fromPause?'Back to pause':'Close')
     if(fromPause)panel.querySelector('[data-act=close]').dataset.act='menu'
     bindSettings(panel,prefs,options,()=>adaptive.reset(),()=>{
       displayKeys()
@@ -2448,8 +2495,8 @@ const actions={
   saveLoad:saveDesk,loadBattle:previewLoad,
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>patrolDecision('save'),
-  newBattle:()=>s.battle.ocean112?show('Leave this battle?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting exit, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
-  restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
+  newBattle:()=>s.battle.ocean112?show('Leave this battle?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting exit, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),cancelBack):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),cancelBack),
+  restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),cancelBack),
   quit:()=>pausePage(s.single?'Leave battle?':'Leave patrol?',
     '<p>Leaving without saving discards unsaved progress.</p>'+button(s.single?'leaveBattle':'saveHome','Save and leave')+
     button('home','Leave without saving')+button('restart',s.single?'Restart battle…':'Restart patrol…')+
@@ -2614,7 +2661,7 @@ const actions={
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
     if(s.battle&&floodRisk(s)){
-      return show('Flooding warning','<p>The crew must leave the pumps for one minute. At the current leak rate, Sable will flood before repairs finish.</p>'+button('acceptRepair','Start repairs anyway'),'Cancel')
+      return show('Flooding warning','<p>The crew must leave the pumps for one minute. At the current leak rate, Sable will flood before repairs finish.</p>'+button('acceptRepair','Start repairs anyway'),cancelBack)
     }
     actions.acceptRepair()
   },
@@ -2711,7 +2758,7 @@ const actions={
   },
   askWithdraw:()=>{
     if(!canWithdraw(s))return
-    const origin=panel.classList.contains('battleBrief')?'brief':'menu'
+    const origin=panel.dataset.screen==='battleOrders'?'brief':'menu'
     show('Abandon the Kelda assignment?',returnCheck(s)+button('confirmWithdraw','Abandon assignment'),'Keep assignment')
     panel.querySelector('[data-act=confirmWithdraw]').backToOrders=()=>{
       actions[origin]()
@@ -2763,7 +2810,7 @@ const actions={
   switchLane:()=>{
     if(bookingDue(s))return offerPilot()
     if(s.repairing&&exitOffer(s)){
-      show('Port waits',`<section id="passageReview">
+      showPage('portWaits',`<section id="passageReview">
         <div class="routeReadings">
           <header>Paused ${clock(s.time)} · Repair ${s.repairing} s</header>
           ${portTerms(s)}
@@ -2776,7 +2823,7 @@ const actions={
     if(!needsPassageReview(s)){order(s,manualOrders(s)?'selectExit':'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
-    show('Compare exits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
+    showPage('compareExits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
     $('passageReview').draft={sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const confirm=act('confirmPassage')
@@ -2971,7 +3018,7 @@ document.onclick=e=>{
       if(floodRisk(plan)){
         const back=$('damageSheet').backToRoutes
         const support=paired?' data-job-id="'+job+'"':''
-        show('Flooding warning','<p>The crew will be overwhelmed before this repair finishes.</p><button data-confirm-bay="'+priority+'"'+support+'>Start repairs anyway</button>','Cancel')
+        show('Flooding warning','<p>The crew will be overwhelmed before this repair finishes.</p><button data-confirm-bay="'+priority+'"'+support+'>Start repairs anyway</button>',cancelBack)
         if(back){
           panel.querySelector('[data-confirm-bay]').backToCrew=()=>{
             actions.damage('main',back)
@@ -2995,8 +3042,8 @@ document.onclick=e=>{
     actions.acceptRepair()
     return
   }
-  if(target?.dataset.region!==undefined){period=+target.dataset.region;slot=3;periods();return}
-  if(target?.dataset.slot!==undefined){slot=+target.dataset.slot;periods();return}
+  if(target?.dataset.region!==undefined){period=+target.dataset.region;slot=3;periods('[data-region="'+period+'"]');return}
+  if(target?.dataset.slot!==undefined){slot=+target.dataset.slot;periods('[data-slot="'+slot+'"]');return}
   if(target?.dataset.unit){selectTrack(target.dataset.unit);return}
   if(target?.dataset.voyage!==undefined){
     theatre.voyage={job:+target.dataset.voyage,route:null,elapsed:0}
@@ -3020,6 +3067,8 @@ document.onclick=e=>{
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
 panel.oncancel=e=>{
+  const keep=panel.querySelector('[data-keep-board]')
+  if(keep){e.preventDefault();keep.click();return}
   if(saving){e.preventDefault();return}
   if($('keyConflict')&&!$('keyConflict').hidden){
     e.preventDefault()

@@ -1,0 +1,163 @@
+{
+  "baseline": true,
+  "translated": false,
+  "browser": "156.0.8078.79",
+  "sha256": "45288148305520ce4c6f3fe209994bfbb7925ab6006718e40405622ff0a4c564",
+  "method": "Keyboard opening and Escape at 1280×720. Read Chromium accessibility nodes for the modal, then compare local and session storage.",
+  "runs": [
+    {
+      "action": "periods",
+      "name": "Theatres and ships",
+      "focus": {
+        "id": "0",
+        "ring": true,
+        "visible": true
+      },
+      "role": "dialog",
+      "accessibleName": "",
+      "labelledBy": null,
+      "screen": null,
+      "classes": [
+        "folioPage",
+        "paper"
+      ],
+      "selection": [
+        {
+          "id": "0",
+          "ring": true,
+          "visible": true
+        },
+        {
+          "id": "0",
+          "ring": true,
+          "visible": true
+        }
+      ],
+      "returned": {
+        "id": "continueBattle",
+        "ring": true,
+        "visible": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "action": "records",
+      "name": "Service record",
+      "focus": {
+        "id": "close",
+        "ring": true,
+        "visible": true
+      },
+      "role": "dialog",
+      "accessibleName": "",
+      "labelledBy": null,
+      "screen": null,
+      "classes": [
+        "paper"
+      ],
+      "returned": {
+        "id": "records",
+        "ring": true,
+        "visible": true
+      },
+      "parent": {
+        "id": "referenceMenu",
+        "ring": true,
+        "visible": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "action": "brief",
+      "name": "Operation Glass Tide",
+      "focus": {
+        "id": "series",
+        "ring": true,
+        "visible": true
+      },
+      "role": "dialog",
+      "accessibleName": "",
+      "labelledBy": null,
+      "screen": null,
+      "classes": [
+        "paper"
+      ],
+      "returned": {
+        "id": "brief",
+        "ring": true,
+        "visible": true
+      },
+      "parent": {
+        "id": "campaignMenu",
+        "ring": true,
+        "visible": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "action": "settings",
+      "name": "Settings",
+      "focus": {
+        "id": "controls",
+        "ring": true,
+        "visible": true
+      },
+      "role": "dialog",
+      "accessibleName": "",
+      "labelledBy": null,
+      "screen": null,
+      "classes": [],
+      "returned": {
+        "id": "settings",
+        "ring": true,
+        "visible": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "action": "planner",
+      "name": "Custom patrol",
+      "focus": {
+        "id": "timedPatrol",
+        "ring": true,
+        "visible": true
+      },
+      "role": "dialog",
+      "accessibleName": "",
+      "labelledBy": null,
+      "screen": null,
+      "classes": [
+        "paper"
+      ],
+      "returned": {
+        "id": "planner",
+        "ring": true,
+        "visible": true
+      },
+      "parent": {
+        "id": "newPatrol",
+        "ring": true,
+        "visible": true
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "losses": [
+    "periods accessible name",
+    "periods heading association",
+    "[data-region=\"1\"] selection focus",
+    "[data-slot=\"2\"] selection focus",
+    "periods return focus",
+    "records accessible name",
+    "records heading association",
+    "brief accessible name",
+    "brief heading association",
+    "settings accessible name",
+    "settings heading association",
+    "planner accessible name",
+    "planner heading association"
+  ],
+  "errors": [],
+  "storageHash": "5adb68554a6c08aed54281d2615619cc9517342ce8ecb2e3efecb5828d3c26ff",
+  "passed": false
+}
