@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {chart} from './chart.js'
 import {chartCanvas} from './test-support/chart-canvas.js'
 import {startCareerPatrol} from './captain-patrol.js'
+import {mailSite,pierSite} from './captain-calendar.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
 
@@ -66,4 +67,75 @@ test('a lapsed pickup releases its route without giving a new helm order',t=>{
   advance(s,1200)
   assert.equal(s.targetHeading,before)
   draw(s.goal,false)
+})
+
+function transferLabels(t,width=1440,height=900){
+  const canvas=chartCanvas(t)
+  Object.assign(canvas,{clientWidth:width,clientHeight:height})
+  const map=chart(canvas),labels=[]
+  canvas.getContext('2d').fillText=(text,x,y)=>labels.push({text,x,y})
+  return (s,caption,detail)=>{
+    labels.length=0
+    const before=structuredClone(s)
+    map.adjust('reset',s)
+    map.draw(s,null)
+    assert.deepEqual(s,before)
+    const titles=labels.filter(l=>l.text.includes('OPTIONAL'))
+    const ranges=labels.filter(l=>/ · (IN RANGE|OUTSIDE)$/.test(l.text))
+    assert.deepEqual(titles.map(l=>l.text),caption?[caption]:[])
+    assert.deepEqual(ranges.map(l=>l.text),detail?[detail]:[])
+    if(detail)assert.ok(ranges[0].y>titles[0].y)
+    return labels.map(l=>l.text)
+  }
+}
+
+const lark='LARK · OPTIONAL MAIL',pier='WEST PIER · OPTIONAL'
+for(const [mission,caption,action,due] of [
+  ['explore',lark,'takeMail',900],['recovery',pier,'takeSupplies',1200]
+]){
+  test(caption+' shows the inclusive range and deadline until taken or expired',t=>{
+    const draw=transferLabels(t,1920,1080)
+    const s=startCareerPatrol(mission,mission==='explore',mission==='explore'?7:10)
+    if(mission==='recovery')s.battle.career.pickup.at=590
+    const site=mission==='explore'?mailSite(due):pierSite
+    Object.assign(s,{time:due,x:site.x,y:site.y+400.01})
+    draw(s,caption,'401 m S · OUTSIDE')
+    s.y=site.y+400
+    draw(s,caption,'400 m S · IN RANGE')
+    const late=structuredClone(s)
+    late.time++
+    draw(late)
+    assert.ok(order(s,action))
+    draw(s)
+  })
+}
+
+test('Lark direction points from Sable to the current mail position',t=>{
+  const draw=transferLabels(t),s=startCareerPatrol('explore',true)
+  s.time=600
+  const site=mailSite(s.time)
+  for(const [dx,dy,bearing] of [
+    [0,200,'N'],[200,200,'NE'],[200,0,'E'],[200,-200,'SE'],
+    [0,-200,'S'],[-200,-200,'SW'],[-200,0,'W'],[-200,200,'NW']
+  ]){
+    Object.assign(s,{x:site.x-dx,y:site.y-dy})
+    draw(s,lark,(dx&&dy?283:200)+' m '+bearing+' · IN RANGE')
+  }
+  Object.assign(s,{x:site.x,y:site.y})
+  draw(s,lark,'0 m · IN RANGE')
+  // At reset the 26 km frame spans 800 px. Straddle 26 px of separation.
+  s.x-=844
+  draw(s,lark,'844 m E · OUTSIDE')
+  s.x-=2
+  draw(s,lark)
+})
+
+test('assigned pickups keep their regular captions even at zero separation',t=>{
+  const draw=transferLabels(t)
+  for(const mission of ['onward','replacement']){
+    const s=startCareerPatrol(mission)
+    const {x,y,name}=s.battle.career.pickup
+    Object.assign(s,{x,y})
+    assert.ok(draw(s).some(line=>line.startsWith(name.toUpperCase()+' · PICKUP · ')))
+  }
 })

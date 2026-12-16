@@ -742,3 +742,25 @@ On Mackenzie’s 9 kn Linden Roads patrol, Tab focused **Take island mail** whil
 Two independent Astra readers saw the separation on the [prior build](evidence/lark-orders/before.json) and the first distance revision respectively. Both were uncertain whether they could return. The focused message now explicitly invites a return while the offer is open. A fresh reader proposed turning back but was unsure how to collect once alongside. The overlapping chart markers and unprompted human discovery remain open with Roadmap.
 
 The four recorded runs matched #301 after removing the two text changes. To compare, use the offline build from 8db2c83 with `BUILD=/path/to/Abyss.html OUT=/tmp/lark-prior node tools/free-mail.mjs --focus --baseline`. In a separate simulation test, a 180° turn at 06:10:09 brought Mackenzie back into range at 06:12:11. The mail stayed aboard Lark until explicitly accepted. Run `node --test captain-mail.test.js` to repeat the turn and check the inclusive deadline.
+
+### Optional stops under Sable’s chart symbol
+
+When Sable’s enlarged symbol crowds an optional transfer, the existing label adds distance, compass direction from Sable and whether the stop is within 400 m. Positions and the plotted return route stay fixed to their actual coordinates. The extra line disappears with separation, acceptance or expiry. Assigned pickups retain their usual labels.
+
+| Matched chart | Earlier view | Revised view |
+| --- | --- | --- |
+| Mackenzie at 06:10:08 | [Lark](evidence/lark-orders/1440-decline-focused.jpg) | [397 m south, in range](evidence/transfer-chart/mail.jpg) |
+| Mackenzie at 06:10:09 | [Lark after separation](evidence/lark-orders/1440-decline-stale.jpg) | [402 m south, outside](evidence/transfer-chart/outside.jpg) |
+| Reid at 06:12:48 | [West Pier](evidence/pier-credit/orders.jpg) | [240 m south, in range](evidence/transfer-chart/pier.jpg) |
+
+Two independent Astra readers compared anonymized 1440×900 captures, one per stop, with opposite presentation orders. Both preferred the extra line and read the correct direction. Label placement alone suggested southeast or east. The symbols still overlap, and the Lark reader was unsure what an assist does. These are static readings. Roadmap’s live discovery test remains open.
+
+Run `node --test captain-chart.test.js` for the eight directions, coincident positions, visibility threshold, collection and inclusive deadlines. For offline Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI, run `npm run build && npm run offline` followed by the following checks.
+
+| Command | Record |
+| --- | --- |
+| `OUT=/tmp/lc-focus node tools/free-mail.mjs --focus` | [Keyboard acceptance and separation](evidence/transfer-chart/keyboard.json) |
+| `OUT=/tmp/lc-uninterrupted node tools/free-mail.mjs` | [Uninterrupted 32×, collection, bypass and reload](evidence/transfer-chart/mail.json) |
+| `OUT=/tmp/lc-pier node tools/recovery-followup.mjs` | [Direct return, detour, delivery and reload](evidence/transfer-chart/pier.json) |
+
+All 18 runs passed on the same build. The four keyboard records matched #303 and the four uninterrupted passages matched #298, including departure and port hashes. The six Reid journeys matched #299 except for the added Faslane delivery reminder from #301.
