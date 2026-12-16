@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {freePierWindow,offersFreePier,recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -91,7 +91,8 @@ function validOutcome({mission,events},time,result,scheduled){
     volunteeredAt<volunteerFrom||volunteeredAt>Math.min(time,volunteerUntil)))return false
   if(mission==='survey'||voluntary)return reportedAt===null||Number.isInteger(reportedAt)&&
     reportedAt>=(volunteeredAt??0)+surveySeconds&&reportedAt<=Math.min(time,surveySite.due)
-  const due=pickupDue(mission==='explore'&&events.includes('lark-sailing')?'onward':mission)
+  const due=pickupDue(events.includes(freePierWindow)?'replacement':
+    mission==='explore'&&events.includes('lark-sailing')?'onward':mission)
   return collectedAt===null||returnTime(collectedAt)&&collectedAt<=Math.min(time,due)
 }
 const inPort=c=>c.departure===departure?!!c.portReport:!!c.secondReport
@@ -132,6 +133,9 @@ function validCareer(c){
       canonical.departure=secondDeparture
       canonical.events=secondEvents(canonical,{scheduled,resolve,recorder})
       if(c.mission==='explore'&&c.events.includes(lindenSecond))canonical.events.push(lindenSecond)
+      if(c.events.includes(freePierWindow)&&c.mission==='explore'&&
+        offersFreePier(c.seed,canonical.events.includes('west-pier-replacement')))
+        canonical.events.push(freePierWindow)
       if(second){
         const {time}=second
         if(!returnTime(time)||time>nextMorning||!validOutcome(canonical,time,second,scheduled))return false
@@ -169,12 +173,16 @@ function validCareer(c){
 export function nextCaptain(career,mission,linden=false){
   if(linden&&mission!=='explore')return null
   if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||inYardAtDeparture(career.portReport)||!available(afterFerryDeadline(career.portReport),mission,career.seed))return null
+  const events=secondEvents(career)
+  if(linden)events.push(lindenSecond)
+  if(mission==='explore'&&offersFreePier(career.seed,events.includes('west-pier-replacement')))events.push(freePierWindow)
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
-    portReport:{...career.portReport},events:[...secondEvents(career),...(linden?[lindenSecond]:[])]}
+    portReport:{...career.portReport},events}
 }
 
 function samePatrol(c,state){
   return state.battle.career?.mission===c.mission&&
+    !!state.battle.career.freePier===c.events.includes(freePierWindow)&&
     !!state.battle.career.linden===atLinden(c)&&
     !!state.battle.career.morrowWindow===c.events.includes(morrowWindow)&&
     (c.mission!=='explore'||state.battle.career.larkSailing===c.events.includes('lark-sailing'))&&state.battle.c.seed===c.seed&&
@@ -325,7 +333,7 @@ export function loadCaptain(storage){
     if(career.ending)return journal===null?{raw,career,ended:true}:{raw,error:true}
     if(inPort(career))return journal===null?{raw,career,inPort:true}:{raw,error:true}
     if(typeof journal!=='string')return {raw,error:true}
-    const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow),atLinden(career))
+    const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow),atLinden(career),career.events.includes(freePierWindow))
     if(!replay||!matches(career,replay.state,replay.inputs)||career.calendar!==calendar(career.departure,replay.state.time))
       return {raw,error:true}
     return loss?{career,loss,raw}:{career,replay,raw}

@@ -790,3 +790,19 @@ Run `node --test captain-estimates.test.js`. These are simulated arrivals from t
 Two independent Astra readers understood the return estimates but could not judge whether the stop was feasible by 06:20. A revised map locates the pier 600 m east of the recorder. Allow three minutes at departure speed plus time to turn and accelerate. A fresh reader recognized the tight pickup window but assumed both holds lasted 12 seconds. The briefing now specifies the current East hold too. Live discovery by human players remains untested.
 
 Run `npm run build && npm run offline && OUT=/tmp/reid-board node tools/recovery-estimates.mjs`. For the [baseline](evidence/recovery-estimates/before.json), set BUILD to an offline copy of cf176db and pass `--baseline`. The [revised replay](evidence/recovery-estimates/after.json) checks both 1440×900 with 120% UI and 1920×1080 with 100% UI. Switch to free patrol and back, cancel Stay in port, then sail. The original save stays intact until departure and the chosen 323° opening order survives the preview changes.
+
+### West Pier on free patrol
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · [#5](https://github.com/bpuryear/abyss-hunters/issues/5) · [#9](https://github.com/bpuryear/abyss-hunters/issues/9). When Lark covers Morrow and cancels the supply run on the seed 7 morning, a free captain can help at West Pier. The [departure chart](evidence/free-pier/1440-take-board.jpg) shows the optional stop. Within 400 m through 06:20 UTC, open [Orders](evidence/free-pier/1440-take-offer.jpg) to take supplies or continue sailing. Taking the Pier supplies assignment still commits the captain before departure and collects automatically on arrival.
+
+The new opportunity is limited to the replacement morning without a competing survey or recorder request. Lark sailing still offers mail. Seed 8 keeps its weather decision. Seed 10 keeps its separate recorder follow-up. A dated departure event enables the voluntary pickup so older journals retain their original choices.
+
+| Seed 7 · 19 June | Collected | Return | Free patrol assists | Assignments |
+| --- | --- | --- | --- | --- |
+| [Pass](evidence/free-pier/1440-bypass-record.jpg) | — | 06:29:25 | 0 | 0 |
+| [Deliver](evidence/free-pier/1920-take-record.jpg) | 06:08:32 | 06:29:25 | 1 | 0 |
+| Hold supplies at sea | 06:08:32 | Ceasefire at 06:45 | 0 | 0 |
+
+The [four offline Chromium runs](evidence/free-pier/report.json) use the same first return from case A of the captain credit comparison. Start at West Sound on 338° at 9 kn. Run at 32× to second 512, pause, take or pass, then save and reload. Set 333°, stop at second 1568 and complete the West hold. Opening the service record again after reload preserves the save and credit. Both choices used 1440×900 at 120% UI and 1920×1080 at 100% UI. The at-sea branch is a simulation test.
+
+Run `npm run build && npm run offline && OUT=/tmp/free-pier node tools/free-pier.mjs` and `node --test captain-free-pier*.test.js captain-save.test.js`. On the uninterrupted approach, seconds 470 through 605 were eligible. An independent Astra reader identified the actual ferry responder and delivery credit from the board, Orders and service record. The separate assignment button initially raised a question about whether the pickup was required. The reader resolved it in Orders. Human discovery at speed remains untested.

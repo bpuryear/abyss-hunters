@@ -1,4 +1,4 @@
-import {reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {collectedFreePier,freePierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -16,7 +16,7 @@ function escapeName(name){
 // carry an explicit manual heading order that can be edited before unpausing.
 export function prepareDeparture(c,approach=false){
   const {mission,events,seed}=c
-  const state=startCareerPatrol(mission,events.includes('lark-sailing'),seed,events.includes(morrowWindow),atLinden(c))
+  const state=startCareerPatrol(mission,events.includes('lark-sailing'),seed,events.includes(morrowWindow),atLinden(c),events.includes(freePierWindow))
   const inputs=[[0,'ocean207-2',0,'manual']]
   const free=mission==='free'||mission==='explore'
   if(free||approach){
@@ -193,6 +193,7 @@ export function captainFlow(show,launch,button,home){
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
+      collectedFreePier(captain)?'Pier supplies delivered. One free patrol assist credited.':
       second.suppliesAt?'Weather recorder and pier supplies delivered. One assignment and one West Pier assist credited.':
       captain.mission==='recovery'?(second.collectedAt?'Weather recorder delivered.':'Returned without the weather recorder.'):
       second.collectedAt?(captain.mission==='explore'?'Island mail':assignment(captain))+' delivered.':captain.mission==='explore'?(captain.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' patrol complete.':'Returned without cargo.')

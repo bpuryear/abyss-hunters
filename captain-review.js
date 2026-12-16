@@ -1,5 +1,5 @@
 import {utc,recorderWindow,reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
-import {collectedFreeMail,showTimeline,showHeadlines} from './captain-timeline.js'
+import {freePickupJob,showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
 function stamp(seconds,day=18){
@@ -31,7 +31,7 @@ export function serviceLedger(career){
   const entries=[{assigned:first.mission==='ferry',helped:first.responder==='Sable',seconds:first.time}]
   const away=ending?.location==='sea'
   const commandSeconds=(Date.parse(career.calendar)-Date.parse('1984-06-18T06:00:00Z'))/1000
-  const delivered=second?.collectedAt!=null&&(pickupDue(mission)>0||collectedFreeMail(career))
+  const delivered=second?.collectedAt!=null&&(pickupDue(mission)>0||!!freePickupJob(career))
   if(second||away)entries.push({
     assigned:mission==='survey'||pickupDue(mission)>0,
     helped:delivered||(mission==='survey'||mission==='explore')&&(second??ending).reportedAt!=null,
@@ -88,14 +88,16 @@ function secondPatrol(career,entry,interactive=true){
   const collected=returned?secondReport.collectedAt:ending.collectedAt
   const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':mission==='recovery'?'Recorder recovery':'Free patrol'
   let outcome,event
+  const freeJob=freePickupJob(career)
   const voluntary=(secondReport??ending).volunteeredAt
   if(mission==='survey'||voluntary){
     const sent=(secondReport??ending).reportedAt
     event=sent?'report':returned&&secondReport.time<1200?'return':'deadline'
     outcome=voluntary?(sent?stamp(sent)+' · Sable sent the weather report. Assist credited on transmission.':stamp(voluntary)+' · Volunteered for the survey. No report sent.'):
       sent?stamp(sent)+' · Sable sent Morrow the weather report. Survey credited on transmission.':'No weather report sent to Morrow.'
-  }else if(collectedFreeMail(career)){
-    outcome=stamp(collected)+' · Sable took island mail from Lark on free patrol. '+
+  }else if(freeJob){
+    const cargo=freeJob==='replacement'?'supplies from West Pier':'island mail from Lark'
+    outcome=stamp(collected)+' · Sable took '+cargo+' on free patrol. '+
       (returned?'Delivered to Faslane on return. One assist credited.':'Still aboard at ceasefire. No delivery credited.')
   }else if(mission==='explore'){
     event='departure'

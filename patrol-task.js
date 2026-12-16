@@ -149,7 +149,7 @@ export function patrolTask(s,objective='',command,projection){
     optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer||career.pierOffer?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
     career?.pierOffer&&'West Pier · '+career.pierOffer,
-    optionalSupplies(s)&&'Optional · Take supplies within '+pierSite.radius+' m of West Pier by '+utc(pierSite.due)+' UTC. Deliver to Faslane for one West Pier assist.',
+    optionalSupplies(s)&&'Optional · Take supplies within '+pierSite.radius+' m of West Pier by '+utc(pierSite.due)+' UTC. Deliver to Faslane for one '+(b.career.freePier?'free patrol':'West Pier')+' assist.',
     mail&&'Lark · '+Math.ceil(Math.hypot(s.x-mail.x,s.y-mail.y))+' m away',
     mail&&'Take mail within '+mail.radius+' m of Lark by '+utc(mail.due)+' UTC. Deliver in port for one assist or sail on without it.',
     !optional&&surveyWindowOpen(s)&&surveyBlocker(s),

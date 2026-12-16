@@ -60,9 +60,18 @@ export const recorderSite={name:'Recorder',cargo:'Weather recorder',x:-1600,y:25
 // Seconds after the second departure. Collection on the final tick counts.
 export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1200:mission==='recovery'?recorderSite.due:0
 export const pierSite={name:'West Pier',x:-1000,y:2500,radius:400,cargo:'Supplies',due:pickupDue('replacement')}
+// Only the replacement morning without a survey or recorder request has
+// a spare pier pickup for a free captain. Preserve already-sailed journals.
+export const freePierWindow='west-pier-volunteer'
+export const offersFreePier=(seed,replacement)=>seed===7&&replacement
+export const collectedFreePier=c=>c.mission==='explore'&&c.events.includes(freePierWindow)&&
+  Number.isInteger((c.secondReport??c.ending)?.collectedAt)
+
 export function optionalSupplies(s){
   const c=s.battle?.career
-  if(c?.mission==='recovery'&&c.pickup.at&&!c.suppliesAt&&!s.result&&s.time<=pierSite.due)return pierSite
+  if(s.result||s.time>pierSite.due)return
+  if(c?.freePier&&!c.pickup)return pierSite
+  if(c?.mission==='recovery'&&c.pickup.at&&!c.suppliesAt)return pierSite
 }
 export function canTakeSupplies(s){
   const p=optionalSupplies(s)
