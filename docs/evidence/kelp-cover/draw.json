@@ -1,0 +1,193 @@
+{
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "bed": "gebco26-2-0",
+  "width": 640,
+  "height": 360,
+  "warmup": 3,
+  "samples": 12,
+  "rows": [
+    {
+      "name": "quarter",
+      "sites": 363,
+      "beyond84m": 233,
+      "frustumCulled": 83,
+      "calls": 2,
+      "submitted": 47,
+      "triangles": 17358,
+      "tiers": {
+        "near": {
+          "instances": 4,
+          "triangles": 8328
+        },
+        "distant": {
+          "instances": 43,
+          "triangles": 9030
+        }
+      },
+      "loop": {
+        "pause": 0,
+        "moving": 2546,
+        "return": 0
+      },
+      "hidden": {
+        "median": 0.2,
+        "max": 0.6,
+        "ms": [
+          0.3,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.3,
+          0.2,
+          0.1,
+          0.3
+        ]
+      },
+      "kelp": {
+        "median": 5.55,
+        "max": 12.3,
+        "ms": [
+          6.9,
+          6.3,
+          6.2,
+          12.3,
+          5.6,
+          5.5,
+          5.3,
+          4.9,
+          5.5,
+          5.2,
+          5.6,
+          5
+        ]
+      }
+    },
+    {
+      "name": "beam",
+      "sites": 341,
+      "beyond84m": 210,
+      "frustumCulled": 91,
+      "calls": 2,
+      "submitted": 40,
+      "triangles": 10272,
+      "tiers": {
+        "near": {
+          "instances": 1,
+          "triangles": 2082
+        },
+        "distant": {
+          "instances": 39,
+          "triangles": 8190
+        }
+      },
+      "loop": {
+        "pause": 0,
+        "moving": 1692,
+        "return": 0
+      },
+      "hidden": {
+        "median": 0.25,
+        "max": 0.5,
+        "ms": [
+          0.3,
+          0.2,
+          0.1,
+          0.3,
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.2,
+          0.3,
+          0.1,
+          0.4
+        ]
+      },
+      "kelp": {
+        "median": 4.85,
+        "max": 8.6,
+        "ms": [
+          5.9,
+          5.2,
+          5.1,
+          4.7,
+          4.7,
+          5,
+          4.6,
+          8.6,
+          5,
+          4.2,
+          4.2,
+          4.4
+        ]
+      }
+    },
+    {
+      "name": "stern",
+      "sites": 361,
+      "beyond84m": 182,
+      "frustumCulled": 146,
+      "calls": 2,
+      "submitted": 33,
+      "triangles": 10674,
+      "tiers": {
+        "near": {
+          "instances": 2,
+          "triangles": 4164
+        },
+        "distant": {
+          "instances": 31,
+          "triangles": 6510
+        }
+      },
+      "loop": {
+        "pause": 0,
+        "moving": 1552,
+        "return": 0
+      },
+      "hidden": {
+        "median": 0.3,
+        "max": 0.4,
+        "ms": [
+          0.3,
+          0.3,
+          0.2,
+          0.4,
+          0.1,
+          0.3,
+          0.2,
+          0.4,
+          0.1,
+          0.3,
+          0.2,
+          0.3
+        ]
+      },
+      "kelp": {
+        "median": 5.1,
+        "max": 15,
+        "ms": [
+          5.1,
+          5.6,
+          5.1,
+          5.4,
+          5,
+          4.7,
+          4.7,
+          5.3,
+          4.8,
+          4.6,
+          15,
+          5.6
+        ]
+      }
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "bundle": "62f25ed513229b86effac5a51c0ef4daa5c4fac2641c325730230d8f50a35428",
+  "method": "Recorded Norway eye positions from play/report.json, fixed aim and water lighting. Camera layer excludes floor surface and all other models. Near (through 25 m) and distant instanced draws vs hidden, alternating order at 60 Hz virtual time. Wall ms include update, renderer, clear, synchronous one-pixel readback and scheduling. Loop counts changed RGB pixels between 0 and 0, 1.25, 5 s with only swell time changing. Excludes cold start, root shadow setup, grid moves, terrain occlusion and GPU FPS."
+}

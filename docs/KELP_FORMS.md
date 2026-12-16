@@ -1,6 +1,6 @@
 # Three growth forms on the northern shelf
 
-A low orbit in the Norwegian Sea showed repeated fans on pale oval stones. Size and heading variation left the same silhouette. We kept the original sugar kelp, authored two more shapes in Blender and lowered the bases another 5.8 cm before instance scaling. All three use the existing chart placements, light, fog and animation clock. They are artistic variations of one plant.
+A low orbit in the Norwegian Sea showed repeated fans on pale oval stones. Size and heading variation left the same silhouette. We kept the original sugar kelp, authored two more shapes in Blender and initially lowered the bases another 5.8 cm before instance scaling. All three use the existing chart placements, light, fog and animation clock. They are artistic variations of one plant.
 
 ![Matched gameplay crops of the roots and blades before and after mixing the canopy](evidence/kelp-forms/compare.jpg)
 
@@ -61,3 +61,23 @@ DIR=results/kelp/after node tools/kelp-render-cost219.mjs
 CLOSE=1 FILM=1 OUT=results/kelp/after/close node tools/kelp219.mjs
 BEFORE=docs/evidence/core219/patrol/report.json OUT=results/kelp/after/patrol node tools/shelf217.mjs
 ```
+
+## Follow-up · Canopy and attachment
+
+A repeating silhouette remained visible within groups of the same form. Each plant now gets a small, stable change in crown width, phase and lean. The lower stalk still follows its root. A 4 m neighbourhood estimates how much skylight neighbouring crowns block. Cover darkens ambient light around the stems while leaving blade tips and directional lighting separate. The game light follows a fixed world direction. This is an approximation of canopy occlusion.
+
+The estimate costs one normalized byte per allocated instance, 2,000 bytes total. Near and distant meshes use the same value. A new test compares a dense site to an independent all-pairs estimate as the eye crosses 25 m and the floor anchor shifts. The existing reduction from 2,082 to 210 triangles keeps the animated silhouettes in two draws.
+
+![Native frond crops from the initial forms, exposed base experiment and final burial](evidence/kelp-cover/contact.jpg)
+
+Two independent reviewers rated three rounds of shuffled internal pairs against e1c34ac, the first three-form revision. Each row counts individual preferences.
+
+| Candidate | Preferred candidate | Preferred e1c34ac | Ties |
+| --- | ---: | ---: | ---: |
+| Stronger phase changes and narrower crowns | 1 | 7 | 4 |
+| Broader crowns and more exposed roots | 2 | 6 | 2 |
+| Restrained motion and deeper bases | 6 | 0 | 6 |
+
+The first approach lost the shared sweep of the blades. Lifting the base then exposed a dark oval despite a softer shadow. Lowering it another 7.7–9.1 cm from the original 0.219 position before scaling gave the best result. Both reviewers preferred the [final close](evidence/kelp-cover/close.json) frond and root views. At [ordinary distance](evidence/kelp-cover/play.json) beam and quarter views tied. Several stems still end in a straight line and smooth tips can look waxy.
+
+The [isolated draw](evidence/kelp-cover/draw.json) reproduced the paused frame and five-second return exactly. Median times were 5.55, 4.85 and 5.10 ms for quarter, beam and stern using the procedure above. Scheduling noise was substantial during parallel rendering. The offline build grew another 1,097 bytes to 7,869,644. All 1,129 tests, production and offline builds, standalone Chromium and [the 105 m helm run](evidence/kelp-cover/helm.json) passed. Native frame pacing remains open.
