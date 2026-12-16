@@ -1,11 +1,10 @@
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {gzipSync} from 'node:zlib'
+import {packFleetMesh} from '../pack-fleet.mjs'
 import assert from 'node:assert/strict'
 import {Mesh} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {packMesh} from '../pack-mesh.mjs'
 
 // Keep the fitting vertices in their local spaces. The Y-up pivot and the
 // number of consecutive vertices in each group are enough to bind the deck.
@@ -45,6 +44,6 @@ export async function packDeck(dir,id){
   }
   geometry.setIndex(large.concat(small))
   const mesh=new Mesh(geometry)
-  const {binary,...stats}=packMesh(mesh)
-  return {focus,tracks,parking,distant:large.length/3,...stats,data:gzipSync(binary,{level:9}).toString('base64')}
+  const packed=packFleetMesh(mesh)
+  return {focus,tracks,parking,distant:large.length/3,...packed}
 }

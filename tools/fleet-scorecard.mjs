@@ -31,7 +31,7 @@ for(const unit of navalRegister){
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)
   assert.ok(now.sha256&&(yardShips.includes(unit)||old?.sha256),'Run check-naval.mjs with the path to the Blender exports')
-  const source=waveFour.includes(unit)?'04A':yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
+  const source=waveFour.includes(unit)?237:yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
   const edition=old?'refit':'new'
   assert.equal(regions[region].year,unit.year)
   assert.equal(now.triangles,record.triangles)
