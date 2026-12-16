@@ -79,7 +79,7 @@ import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
-import {openingOrders,renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
+import {openingOrders,renderUnits,theatreSheet,operationBrief,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {campaignSlot} from './checkpoint.js'
@@ -908,6 +908,7 @@ const pageTitles={
   portWaits:'Port waits',
   campaignSeed:'Campaign seed',
   newOperation:'New operation',
+  refitLoss:'Refit ends operation',
   glassTide:'Operation Glass Tide',
   records:'Service record',
   settings:'Settings',
@@ -1841,7 +1842,7 @@ function showTheatre(){
       if(!prefs.muted&&prefs.volume)sound.cue('dispatch')
     },()=>boardConflict(fleetSlot(theatre.region)))
   }
-  showPage('breakwater',theatreSheet(theatre)+(saved?'':'<p>Storage unavailable.</p>'),'')
+  showPage('breakwater',theatreSheet(theatre,saved),'')
   focusBoard()
 }
 function campaign(){
@@ -1851,12 +1852,13 @@ function campaign(){
   showPage('northLine',command(front,saved,recovered),'')
   focusBoard()
 }
-function selectSector(button){
+function selectAssignment(button){
   for(const marker of panel.querySelectorAll('[data-pick]')){
     marker.tabIndex=marker===button?0:-1
     marker.setAttribute('aria-pressed',String(marker===button))
   }
-  $('lineBrief').innerHTML=lineBrief(front,+button.dataset.pick)
+  const i=+button.dataset.pick
+  $('lineBrief').innerHTML=panel.dataset.screen==='northLine'?lineBrief(front,i):operationBrief(theatre,i)
   button.focus()
 }
 function focusBoard(){
@@ -2414,8 +2416,14 @@ const actions={
   theatre:()=>{theatre=s?.battle?.assigned?board(s.battle.c.region):!s&&!panel.open?board():theatre;period=theatre.region??period;showTheatre()},
   refitTheatre:()=>{
     const after=nextDay(theatre,null)
-    if(after.result==='loss')return show('Refit ends operation','<p>'+after.reason+'</p>'+button('theatre','Return to orders')+button('endTheatre','Refit and accept defeat'),'')
+    if(after.result==='loss')return boardPrompt('refitLoss','refitTheatre','theatre',
+      '<p>'+after.reason+'</p>'+button('theatre','Return to orders')+button('endTheatre','Refit and accept defeat'))
+    const selected=panel.querySelector('[data-pick][aria-pressed=true]')?.dataset.pick
     updateTheatre(after)
+    if(selected!==undefined){
+      const marker=panel.querySelector('[data-pick="'+selected+'"]:enabled')
+      if(marker)selectAssignment(marker)
+    }
   },
   endTheatre:()=>updateTheatre(nextDay(theatre,null)),
   resetTheatre:()=>boardPrompt('newOperation','resetTheatre','theatre','<p>Replace Breakwater progress? North Line and the manual patrol save are separate.</p>'+button('replaceTheatre','Begin new operation')+button('theatre','Keep current operation')),
@@ -3112,7 +3120,7 @@ document.onclick=e=>{
     start(sortie(theatre,+target.dataset.job))
     return
   }
-  if(target?.dataset.pick!==undefined)return selectSector(target)
+  if(target?.dataset.pick!==undefined)return selectAssignment(target)
   if(target?.dataset.sector!==undefined){
     if(staleBoard(line))return
     sound??=createSound()
@@ -3151,10 +3159,10 @@ document.onkeydown=e=>{
   }
   if(e.target.dataset?.pick!==undefined&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key)){
     e.preventDefault()
-    const choices=panel.querySelectorAll('[data-pick]')
+    const choices=[...panel.querySelectorAll('[data-pick]:enabled')]
     const step=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1
-    const index=e.key==='Home'?0:e.key==='End'?choices.length-1:(+e.target.dataset.pick+step+choices.length)%choices.length
-    return selectSector(choices[index])
+    const index=e.key==='Home'?0:e.key==='End'?choices.length-1:(choices.indexOf(e.target)+step+choices.length)%choices.length
+    return selectAssignment(choices[index])
   }
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
   if((e.target===$('priority')||e.target===$('readShip'))&&e.code!=='Escape')return

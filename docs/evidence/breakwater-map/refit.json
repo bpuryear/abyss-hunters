@@ -1,0 +1,60 @@
+{
+  "sha256": "4d143d3bcabd56121dcdf4b3e5c8a977ae8d4c70e0d886b643a5266a94f38fde",
+  "errors": [],
+  "stages": {
+    "hover": {
+      "heading": "Breakwater",
+      "focus": "panelTitle",
+      "selection": "0",
+      "sail": "Sail · Silent passage",
+      "refit": "Refit · 1 day\nDay 2 / 5",
+      "reason": "Hold the marked exit for 12 seconds."
+    },
+    "day2": {
+      "heading": "Breakwater",
+      "focus": "2",
+      "selection": "2",
+      "sail": "Sail · Dark coast",
+      "refit": "Refit · 1 day\nDay 3 / 5",
+      "reason": "Hold the marked exit for 12 seconds."
+    },
+    "day3": {
+      "heading": "Breakwater",
+      "focus": "2",
+      "selection": "2",
+      "sail": "Sail · Dark coast",
+      "refit": "Refit · Defeat\nToo few days left",
+      "reason": "Hold the marked exit for 12 seconds."
+    },
+    "warningEscape": {
+      "heading": "Refit ends operation",
+      "focus": "theatre"
+    },
+    "cancelEscape": {
+      "heading": "Breakwater",
+      "focus": "refitTheatre",
+      "selection": "2",
+      "sail": "Sail · Dark coast",
+      "refit": "Refit · Defeat\nToo few days left",
+      "reason": "Hold the marked exit for 12 seconds."
+    },
+    "warningEnter": {
+      "heading": "Refit ends operation",
+      "focus": "theatre"
+    },
+    "cancelEnter": {
+      "heading": "Breakwater",
+      "focus": "refitTheatre",
+      "selection": "2",
+      "sail": "Sail · Dark coast",
+      "refit": "Refit · Defeat\nToo few days left",
+      "reason": "Hold the marked exit for 12 seconds."
+    },
+    "loss": {
+      "heading": "Breakwater",
+      "focus": "panelTitle",
+      "reason": "Too few days remain for the outstanding assignments."
+    }
+  },
+  "passed": true
+}

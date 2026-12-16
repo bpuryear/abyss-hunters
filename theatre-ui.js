@@ -6,9 +6,10 @@ import {dutyText} from './patrol-duty.js'
 import {returnState} from './review.js'
 import {laneReadout} from './watch-line.js'
 import {sailingBoard} from './weather-board.js'
-import {schedule,blocked} from './traffic.js'
+import {operationMap} from './warMap.js'
+import {blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
-import {roster,status,available} from './breakwater.js'
+import {roster,status,available,patrolWindow} from './breakwater.js'
 import {clock} from './operations.js'
 import {hullState} from './campaign.js'
 
@@ -19,27 +20,71 @@ export const theatreOrders=`<p>Breakwater lasts five days. Complete three assign
 <p>In historical theatres a ship marked Transit has right of way. Its crossing interrupts the 12-second hold on the main exit. Wait for it to clear or choose the dashed alternate. Calm seas bring both return circles 375 m closer. Gales move both 400 m farther out. Changing routes starts helm assistance and resets the hold. Transit is for observation only.</p>
 <p>Units left damaged return damaged. A refit restores Sable, but Kelda also restores enemy survivors while afloat. If the return window closes, the assignment must be repeated.</p>`
 
-function sailing(c,i){
-  const t=schedule(c,i)
-  if(!t||c.result||c.fleet[i]===2)return ''
-  return '<small class="crossing">'+vesselFor(c,'P'+t.slot).name+' · exit closed '+clock(t.closes)+'–'+clock(t.opens)+'</small>'
+function daybook(c){
+  if(!c.journal.length)return ''
+  return `<details class="daybook" ${c.result?'open':''}><summary>Patrol log · ${c.journal.length} ${c.journal.length===1?'day':'days'} recorded</summary>
+    ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')+(e.approach?' · '+e.approach+' passage '+clock(e.sailing):'')}</div>`).join('')}</details>`
 }
-export function theatreSheet(c){
+
+export function operationBrief(c,i){
+  const job=roster[i]
+  return `<div class="lineDuty">
+    <span>Assignment ${i+1} · ${job.name}</span><h3>${job.title}</h3>
+    <div>${job.task}</div>
+  </div>
+  <div class="lineForecast">
+    <div>Patrol limit <b>${clock(patrolWindow(c,i))}</b></div>
+    <p>Hold the marked exit for 12 seconds.</p>
+    <strong>On completion</strong><p>${job.effect}</p>
+  </div>
+  <button data-job="${i}">Sail · ${job.title}</button>`
+}
+function operationSheet(c,complete,spare,saved){
+  const first=c.result?-1:c.fleet.slice(0,3).findIndex(loss=>loss!==2)
+  const tern=['Patrolling','Damaged','Lost'][c.fleet[3]]
+  return `<div class="lineMeta">${complete} of 3 complete <b>DAY ${c.turn} / 5</b></div>
+    <div class="lineLayout">
+      <section class="lineChart">
+        ${operationMap(c,roster,first)}
+        <div class="lineScore"><span>Tern · ${tern}${c.fleet[3]===2?'':' (optional)'}</span>${c.result?'':`<b>${spare} spare ${spare===1?'day':'days'}</b>`}</div>
+        ${c.result?'':'<p class="linePush"><b>One day per patrol or refit</b> Select an assignment · ← →</p>'}
+      </section>
+      <section id="lineBrief" aria-live="polite" aria-atomic="true">
+        ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p><p>Sable · ${hullState(c)}</p>`:operationBrief(c,first)}
+      </section>
+    </div>
+    <div class="lineFoot">
+      <p class="lineReport">${saved?'':'<strong>Storage unavailable. Progress is temporary.</strong> '}${c.result==='loss'?'':c.report}</p>
+      ${c.result?'':`<section class="linePort operationPort" aria-label="Port">
+        <div><strong>Sable · ${hullState(c)}</strong>
+          <span>${c.ammo} ${c.ammo===1?'torpedo':'torpedoes'} · ${c.repairs} ${c.repairs===1?'kit':'kits'}</span></div>
+        <div>Refit restores hull and stores. ${c.fleet[1]===2?'Only Sable benefits.':'Kelda also repairs damaged enemy units.'}</div>
+        <button data-act="refitTheatre">Refit · ${spare?'1 day':'Defeat'}<small>${spare?'Day '+(c.turn+1)+' / 5':'Too few days left'}</small></button>
+      </section>`}
+      <div class="ports">${daybook(c)}<details><summary>Operation rules</summary>
+        <p>Complete three assignments in five days. Losing Sable ends the operation. A missed return costs a day and leaves the assignment open.
+        ${c.fleet[3]===2?'Tern is out of the operation.':'Tern is optional. Removing the escort reduces pressure on later patrols.'}</p></details>
+        <button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button>
+      </div>
+    </div>`
+}
+export function theatreSheet(c,saved=true){
   const area=regions[c.region]
   const complete=c.fleet.slice(0,3).filter(v=>v===2).length
   const spare=6-c.turn-(3-complete)
+  if(!area)return operationSheet(c,complete,spare,saved)
   return `<div class="dispatch-line"><span>DAY ${c.turn} / 5  ·  ${complete} OF 3 COMPLETE</span><span>SABLE · ${hullState(c).toUpperCase()} · ${c.ammo} TORPEDOES · ${c.repairs} KITS</span></div>
-  <p>${area?`<strong>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</strong> &nbsp; `:''}${c.report}</p>
-  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:area?'<p>Quick start opens the patrol. Sail 8+ km for a choice of extra time or service. Each patrol or refit costs a day.</p>':'<p>Choose one assignment. Bring Sable back through the marked exit. Each patrol or refit costs a day.</p>'}
-  ${c.journal.length?`<details class="daybook" ${c.result?'open':''}><summary>Patrol log · ${c.journal.length} ${c.journal.length===1?'day':'days'} recorded</summary>
-    ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')+(e.approach?' · '+e.approach+' passage '+clock(e.sailing):'')}</div>`).join('')}</details>`:''}
-  ${area&&!c.result?sailingBoard(c,roster):`<section class="assignments">${roster.slice(0,3).map((v,i)=>`<button data-job="${i}" ${c.fleet[i]===2||c.result?'disabled':''}>
-  <span>${area?i+1+' · ':''}${v.title}<small>${area?vesselFor(c,v.id).name:v.role} · ${v.name}</small></span>
-  <span>${v.task}<small>${v.effect}</small>${sailing(c,i)}</span>
+  <p><strong>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</strong> &nbsp; ${c.report}</p>
+  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:'<p>Quick start opens the patrol. Sail 8+ km for a choice of extra time or service. Each patrol or refit costs a day.</p>'}
+  ${daybook(c)}
+  ${!c.result?sailingBoard(c,roster):`<section class="assignments">${roster.slice(0,3).map((v,i)=>`<button data-job="${i}" ${c.fleet[i]===2||c.result?'disabled':''}>
+  <span>${i+1} · ${v.title}<small>${vesselFor(c,v.id).name} · ${v.name}</small></span>
+  <span>${v.task}<small>${v.effect}</small></span>
   <b>${c.fleet[i]===2?'Clear':c.fleet[i]?'Damaged':'Sail'}</b></button>`).join('')}</section>`}
   <p><strong>Tern · ${['Patrolling','Damaged','Lost'][c.fleet[3]]}</strong> · ${c.fleet[3]===2?'The escort is out of the operation.':'The escort is an optional objective. Removing it reduces pressure on later patrols.'}</p>
-  ${c.result?'':`<p>${area?'<strong>'+spare+' spare '+(spare===1?'day':'days')+'</strong> · ':''}${c.fleet[1]===2?'Only Sable benefits from refitting.':'Refitting also lets Kelda restore damaged enemy ships.'}</p>`}
-  <div class="ports">${area?'<button data-act="periods">Theatre chart</button>':''}${c.result?'':'<button data-act="refitTheatre">Refit · '+(spare?'1 day':'Defeat')+'</button>'}<button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button></div>`
+  ${c.result?'':`<p><strong>${spare} spare ${spare===1?'day':'days'}</strong> · ${c.fleet[1]===2?'Only Sable benefits from refitting.':'Refitting also lets Kelda restore damaged enemy ships.'}</p>`}
+  ${saved?'':'<p>Storage unavailable.</p>'}
+  <div class="ports"><button data-act="periods">Theatre chart</button>${c.result?'':'<button data-act="refitTheatre">Refit · '+(spare?'1 day':'Defeat')+'</button>'}<button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button></div>`
 }
 export const currentUnit=s=>watchView(s).contacts.find(v=>v.id===s.battle.selected)
 export function subjectName(s,id){

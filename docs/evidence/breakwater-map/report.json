@@ -1,0 +1,283 @@
+{
+  "baseline": false,
+  "sha256": "4d143d3bcabd56121dcdf4b3e5c8a977ae8d4c70e0d886b643a5266a94f38fde",
+  "browser": "156.0.8078.79",
+  "stages": {
+    "board": {
+      "reachable": true,
+      "states": [
+        "true",
+        "false",
+        "false"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "ring": false,
+      "brief": "ASSIGNMENT 1 · PETREL Silent passage Hunt Petrel Patrol limit 05:30 Hold the marked exit for 12 seconds. ON COMPLETION Petrel leaves the theatre. Later patrols face fewer incidents. Sail · Silent passage"
+    },
+    "pointer-0": {
+      "reachable": true,
+      "states": [
+        "true",
+        "false",
+        "false"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "focus": "0",
+      "ring": false,
+      "brief": "ASSIGNMENT 1 · PETREL Silent passage Hunt Petrel Patrol limit 05:30 Hold the marked exit for 12 seconds. ON COMPLETION Petrel leaves the theatre. Later patrols face fewer incidents. Sail · Silent passage"
+    },
+    "pointer-1": {
+      "reachable": true,
+      "states": [
+        "false",
+        "true",
+        "false"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        1
+      ],
+      "sail": [
+        1
+      ],
+      "focus": "1",
+      "ring": false,
+      "brief": "ASSIGNMENT 2 · KELDA Broken convoy Stop the naval supply ship Patrol limit 04:40 Hold the marked exit for 12 seconds. ON COMPLETION Supply trips end. Damage to other units persists through refits. Sail · Broken convoy"
+    },
+    "pointer-2": {
+      "reachable": true,
+      "states": [
+        "false",
+        "false",
+        "true"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        2
+      ],
+      "sail": [
+        2
+      ],
+      "focus": "2",
+      "ring": false,
+      "brief": "ASSIGNMENT 3 · SKELD Dark coast Disable Skeld station Patrol limit 06:15 Hold the marked exit for 12 seconds. ON COMPLETION The island goes dark. Later withdrawals gain a minute. Sail · Dark coast"
+    },
+    "arrow-Left1": {
+      "reachable": true,
+      "states": [
+        "false",
+        "true",
+        "false"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        1
+      ],
+      "sail": [
+        1
+      ],
+      "focus": "1",
+      "ring": true,
+      "brief": "ASSIGNMENT 2 · KELDA Broken convoy Stop the naval supply ship Patrol limit 04:40 Hold the marked exit for 12 seconds. ON COMPLETION Supply trips end. Damage to other units persists through refits. Sail · Broken convoy"
+    },
+    "arrow-Left0": {
+      "reachable": true,
+      "states": [
+        "true",
+        "false",
+        "false"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "focus": "0",
+      "ring": true,
+      "brief": "ASSIGNMENT 1 · PETREL Silent passage Hunt Petrel Patrol limit 05:30 Hold the marked exit for 12 seconds. ON COMPLETION Petrel leaves the theatre. Later patrols face fewer incidents. Sail · Silent passage"
+    },
+    "arrow-Right1": {
+      "reachable": true,
+      "states": [
+        "false",
+        "true",
+        "false"
+      ],
+      "disabled": [],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        1
+      ],
+      "sail": [
+        1
+      ],
+      "focus": "1",
+      "ring": true,
+      "brief": "ASSIGNMENT 2 · KELDA Broken convoy Stop the naval supply ship Patrol limit 04:40 Hold the marked exit for 12 seconds. ON COMPLETION Supply trips end. Damage to other units persists through refits. Sail · Broken convoy"
+    },
+    "cleared": {
+      "reachable": true,
+      "states": [
+        "true",
+        "false",
+        "false"
+      ],
+      "disabled": [
+        1
+      ],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "focus": "0",
+      "ring": false,
+      "brief": "ASSIGNMENT 1 · PETREL Silent passage Hunt Petrel Patrol limit 05:30 Hold the marked exit for 12 seconds. ON COMPLETION Petrel leaves the theatre. Later patrols face fewer incidents. Sail · Silent passage"
+    },
+    "cleared-arrow-right": {
+      "reachable": true,
+      "states": [
+        "false",
+        "false",
+        "true"
+      ],
+      "disabled": [
+        1
+      ],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        2
+      ],
+      "sail": [
+        2
+      ],
+      "focus": "2",
+      "ring": true,
+      "brief": "ASSIGNMENT 3 · SKELD Dark coast Disable Skeld station Patrol limit 06:15 Hold the marked exit for 12 seconds. ON COMPLETION The island goes dark. Later withdrawals gain a minute. Sail · Dark coast"
+    },
+    "cleared-arrow-left": {
+      "reachable": true,
+      "states": [
+        "true",
+        "false",
+        "false"
+      ],
+      "disabled": [
+        1
+      ],
+      "explicit": true,
+      "markers": [
+        0,
+        1,
+        2
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "focus": "0",
+      "ring": true,
+      "brief": "ASSIGNMENT 1 · PETREL Silent passage Hunt Petrel Patrol limit 05:30 Hold the marked exit for 12 seconds. ON COMPLETION Petrel leaves the theatre. Later patrols face fewer incidents. Sail · Silent passage"
+    }
+  },
+  "errors": [],
+  "losses": [],
+  "expected": [
+    {
+      "title": "Silent passage",
+      "task": "Hunt Petrel",
+      "effect": "Petrel leaves the theatre. Later patrols face fewer incidents.",
+      "deadline": "05:30"
+    },
+    {
+      "title": "Broken convoy",
+      "task": "Stop the naval supply ship",
+      "effect": "Supply trips end. Damage to other units persists through refits.",
+      "deadline": "04:40"
+    },
+    {
+      "title": "Dark coast",
+      "task": "Disable Skeld station",
+      "effect": "The island goes dark. Later withdrawals gain a minute.",
+      "deadline": "06:15"
+    }
+  ],
+  "launch": {
+    "index": 1,
+    "timer": "00:00 / 04:40"
+  },
+  "stale": {
+    "focus": "reloadBoard",
+    "home": true
+  },
+  "passed": true
+}

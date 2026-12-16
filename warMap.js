@@ -102,3 +102,43 @@ export function warMap(c,push=-1) {
     <g text-anchor="middle">${stations.map((s,i)=>marker(s,c.front[i],i===push,push>=0)).join('')}</g>
   </svg>${buttons}</div>`
 }
+
+// Breakwater is a schematic of the operation. These symbols identify
+// assignments, not the locations of vessels during an individual patrol.
+const shoals='M6 6H220L202 14 175 16 161 27 136 26 124 36 98 36 87 51 90 68 78 76 59 79 36 98 17 100 6 109Z M644 6H550L546 14 528 27 511 25 481 34 476 44 452 54 467 62 492 58 514 74 547 61 548 78 570 102 601 83 610 91 600 116 614 141 605 165 615 183 594 194 588 211 555 212 534 229H644Z M6 229V189L27 180 52 201 87 202 107 214 140 213 153 229Z M409 78L421 65 443 73 435 81 442 86 429 95 408 91 417 87Z M382 104L401 85 397 103Z M166 37L181 27 211 25 194 36 171 44Z M457 211L483 193 503 198 490 209 466 204Z'
+const posts=[[176,128],[316,67],[510,127]]
+export function operationMap(c,assignments,selected){
+  const markers=posts.map(([x,y],i)=>{
+    const done=c.fleet[i]===2
+    const active=selected===i
+    const label=done?'Complete':c.fleet[i]?'Damaged':assignments[i].role
+    return `<button data-pick="${i}" tabindex="${active?0:-1}" aria-pressed="${active}" aria-controls="lineBrief"
+      ${done||c.result?'disabled':''} style="left:${100*x/650}%;top:${100*y/235}%">
+      <strong>${assignments[i].name}</strong><span>${label}</span></button>`
+  })
+  return `<div class="lineMap operationMap" role="group" aria-label="Breakwater assignments">
+    <svg viewBox="0 0 650 235" width="650" height="235" style="display:block;width:100%;height:auto" aria-hidden="true" fill="${navy}">
+      <defs>
+        <pattern id="seaGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="${navy}" stroke-opacity=".28"/>
+        </pattern>
+        <pattern id="landHatch" width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 5L5 0" stroke="#616652" stroke-width=".65"/>
+        </pattern>
+        <clipPath id="boardCoast"><rect x="6" y="6" width="638" height="223"/></clipPath>
+      </defs>
+      <g clip-path="url(#boardCoast)" stroke-linejoin="round">
+        <rect width="650" height="235" fill="url(#seaGrid)"/>
+        ${[84,52,24].map(width=>`<path d="${shoals}" fill="none" stroke="#376e78" stroke-width="${width}" opacity=".08"/>`).join('')}
+        <path d="${shoals}" fill="#c2bea2" stroke="#344941" stroke-width="1.2"/>
+        <path d="${shoals}" fill="url(#landHatch)" opacity=".6"/>
+        <path d="M38 173 Q236 33 406 123 T650 118" stroke="${navy}" fill="none" stroke-dasharray="2 5" opacity=".54"/>
+      </g>
+      <rect x="1" y="1" width="648" height="233" fill="none" stroke="${navy}" stroke-width="2"/>
+      <rect x="5" y="5" width="640" height="225" fill="none" stroke="${navy}" stroke-dasharray="8 5"/>
+      ${compass()}
+      ${posts.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="14" fill="${paper}" stroke="${navy}" stroke-width="1.7"/>
+        <text text-anchor="middle" y="5" font-family="var(--mono)" font-size="15" font-weight="600">${c.fleet[i]===2?'✓':i+1}</text></g>`).join('')}
+      <text x="325" y="213" text-anchor="middle" letter-spacing="2" font-family="var(--mono)" font-size="12">NOT TO SCALE</text>
+    </svg>${markers.join('')}</div>`
+}

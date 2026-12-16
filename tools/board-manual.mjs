@@ -29,7 +29,10 @@ try{
     if(action==='campaign'){
       await a.click('button[data-pick="0"]')
       await a.click('button[data-sector="0"]')
-    }else await a.click('[data-job="0"]')
+    }else{
+      await a.click('[data-pick="0"]')
+      await a.click('[data-job="0"]')
+    }
     await a.waitForSelector('#game:visible')
     await a.keyboard.press('Escape')
     await press('saveLoad')
