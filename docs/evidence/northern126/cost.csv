@@ -102,11 +102,11 @@ annapolis,transit-annapolis,Annapolis,Canada,Escort,1987,Norwegian Sea,113.1,12.
 stlaurent,transit-stlaurent,St. Laurent,Canada,Escort,1987,Norwegian Sea,112.8,12.8,267,new,Art,-,-,Coastal drill,-,-,16454,9296,4,2,855780,118538,-,0.9982156,0.9995772,1632,648,5705,11,20720,9944,2634,yes,0
 restigouche,transit-restigouche,Restigouche,Canada,Escort,1987,Norwegian Sea,112.8,12.8,267,new,Art,-,-,Coastal drill,-,-,14690,7208,4,2,762588,112356,-,0.9960159,0.9995705,2080,1360,10650,7,19404,8568,2634,yes,0
 protecteur,transit-protecteur,Protecteur,Canada,Oiler,1987,Norwegian Sea,171.9,23.2,267,new,Art,-,-,Coastal drill,-,-,25952,12736,4,2,1356912,174597,-,0.9964735,1,5016,1272,15954,10,31898,14008,930,-,0
-skram,transit-skram,Peder Skram,Denmark,Escort,1987,Norwegian Sea,112.65,12,northern,new,Art,-,-,Coastal drill,-,-,21748,9534,4,2,1131000,171104,-,0.9941176,0.9987915,2280,896,11997,6,26738,10430,2710,yes,0
-juel,transit-juel,Niels Juel,Denmark,Escort,1987,Norwegian Sea,84,10.3,northern,new,Art,-,-,Coastal drill,-,-,16984,9056,4,2,866544,128726,-,0.9945897,1,1392,1192,8154,6,20528,10248,2152,yes,0
-wielingen,transit-wielingen,Wielingen,Belgium,Escort,1987,Norwegian Sea,106.38,12.3,northern,new,Art,-,-,Coastal drill,-,-,18306,7614,4,2,937596,134335,-,0.9970137,1,2580,60,11765,5,23038,7674,2152,yes,0
-hamburg,transit-hamburg,Hamburg,West Germany,Destroyer,1987,Norwegian Sea,133.7,13.4,northern,new,Art,-,-,Coastal drill,-,-,23184,12122,4,2,1184880,177827,-,0.9938417,1,1960,192,14497,9,27854,12314,2710,yes,0
-zuiderkruis,transit-zuiderkruis,Zuiderkruis,Netherlands,Oiler,1987,Norwegian Sea,170.5,20.2,northern,new,Art,-,-,Coastal drill,-,-,24950,12046,4,2,1298292,166943,-,0.9952275,1,3216,2976,10313,9,29096,15022,930,-,0
+skram,transit-skram,Peder Skram,Denmark,Escort,1987,Norwegian Sea,112.65,12,269,new,Art,-,-,Coastal drill,-,-,21748,9534,4,2,1131000,171104,-,0.9941176,0.9987915,2280,896,11997,6,26738,10430,2710,yes,0
+juel,transit-juel,Niels Juel,Denmark,Escort,1987,Norwegian Sea,84,10.3,269,new,Art,-,-,Coastal drill,-,-,16984,9056,4,2,866544,128726,-,0.9945897,1,1392,1192,8154,6,20528,10248,2152,yes,0
+wielingen,transit-wielingen,Wielingen,Belgium,Escort,1987,Norwegian Sea,106.38,12.3,269,new,Art,-,-,Coastal drill,-,-,18306,7614,4,2,937596,134335,-,0.9970137,1,2580,60,11765,5,23038,7674,2152,yes,0
+hamburg,transit-hamburg,Hamburg,West Germany,Destroyer,1987,Norwegian Sea,133.7,13.4,269,new,Art,-,-,Coastal drill,-,-,23184,12122,4,2,1184880,177827,-,0.9938417,1,1960,192,14497,9,27854,12314,2710,yes,0
+zuiderkruis,transit-zuiderkruis,Zuiderkruis,Netherlands,Oiler,1987,Norwegian Sea,170.5,20.2,269,new,Art,-,-,Coastal drill,-,-,24950,12046,4,2,1298292,166943,-,0.9952275,1,3216,2976,10313,9,29096,15022,930,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,87024,0.9947753,0.9947753,1,284,0,1093,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,105309,0.9993548,0.9993548,1,936,0,4024,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,58055,0.9917907,0.9917907,0.9994874,804,804,3294,3,10232,6802,1214,-,0
