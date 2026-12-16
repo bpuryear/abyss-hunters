@@ -1,7 +1,7 @@
 // Verify the Blender round trip and measure the production mesh, in Node.
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {AnimationMixer,Vector3} from 'three'
+import {AnimationMixer,Box3,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
@@ -35,8 +35,9 @@ for(const id of ['C04','C05','P7','P9','Haldor']){
       let k=o.morphTargetInfluences?attr.position.count-144+i:i
       if(unit===tender){
         // Round trip places the separated hoist after the fixed hull.
-        if(hoist)k=far*3-76*3+i
-        else if(!o.morphTargetInfluences&&k>=far*3-76*3)k+=76*3
+        const {start,end}=model.userData.hoist
+        if(hoist)k=start+i
+        else if(!o.morphTargetInfluences&&k>=start)k+=end-start
       }
       for(const key of ['position','color','normal']){
         v.fromBufferAttribute(mesh.attributes[key],j)
@@ -57,7 +58,34 @@ for(const id of ['C04','C05','P7','P9','Haldor']){
       flag.getVertexPosition(j,v)
       for(let c=0;c<3;c++)assert.ok(Math.abs(v.getComponent(c)-attr.position.getComponent(corners-144+k,c))<.0001,id+' cloth at '+i)
     }
-    if(unit===tender)assert.ok(Math.abs(scene.getObjectByName('Hoist').rotation.x-.055*Math.sin(Math.PI*2*i/144))<1e-5)
+    if(unit===tender)checkHoist(scene.getObjectByName('Hoist'),i)
   }
   console.log(JSON.stringify({id,triangles,far,bytes,error,samples:frames?frames+1:0}))
+}
+
+// Measure the exported line rings and block face independently of batching order.
+function checkHoist(hoist,frame){
+  const angle=.055*Math.sin(Math.PI*2*frame/144)
+  assert.ok(Math.abs(hoist.rotation.x-angle)<1e-5)
+  hoist.updateWorldMatrix(true,false)
+  const pos=hoist.geometry.attributes.position,v=new Vector3()
+  const deck=tender.beam*.33
+  function center(height,side=0){
+    const bounds=new Box3()
+    for(let j=0;j<pos.count;j++){
+      v.fromBufferAttribute(pos,j)
+      if(Math.abs(v.y+22.6-height)<.001&&(!side||v.x*side>0))
+        bounds.expandByPoint(v.applyMatrix4(hoist.matrixWorld))
+    }
+    assert.ok(!bounds.isEmpty(),'missing hoist ring or block face')
+    return bounds.getCenter(new Vector3())
+  }
+  const face=center(10.71+1.37)
+  for(const side of [-1,1]){
+    const pivot=new Vector3(2+side*.4,deck+22.6,56)
+    assert.ok(center(22.6,side).distanceTo(pivot)<.001,'line head moved at '+frame)
+    // The line ends 8 cm inside the block along the rotated vertical.
+    const seat=face.clone().add(new Vector3(side*.4,-.08*Math.cos(angle),-.08*Math.sin(angle)))
+    assert.ok(center(12,side).distanceTo(seat)<.001,'line missed block at '+frame)
+  }
 }

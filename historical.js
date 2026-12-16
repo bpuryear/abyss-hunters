@@ -12,7 +12,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const oiler=year===1987&&unit.name==='Boris Chilikin'
   const auxiliary=stores?fortStores:oiler?fleetOiler:unit.studio?.outfit
   const rigging=[]
-  let tie,solidCount
+  let tie,solidCount,hoist
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
   function tri(col,a,b,d){
@@ -443,7 +443,13 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
     }
     if(auxiliary){
-      tie=auxiliary({block,pole,quad,tri},L,B,y)
+      tie=auxiliary({block,pole,quad,tri,
+        hanging(pivot,build){
+          const start=p.length/3
+          build()
+          hoist={start,end:p.length/3,pivot}
+        }
+      },L,B,y)
       solidCount=p.length/3
       for(const args of rigging)rod(...args)
       pennant(quad,tie,stores)
@@ -548,6 +554,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   geo.computeVertexNormals()
   const root=new T.Group()
   for(const [i,v] of smooth.entries())geo.attributes.normal.setXYZ(i,v.x,v.y,v.z)
+  if(hoist)root.userData.hoist=hoist
   if(sailBase)root.userData.sailBase=sailBase
   if(tie){
     root.userData.flyPennant=pennantMotion(geo,tie,solidCount)

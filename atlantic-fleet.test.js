@@ -56,3 +56,24 @@ test('tender stays in the studio and other periods do not inherit pennants',()=>
   assert.ok(!fleets.flat().some(u=>u.name===tender.name||u.studio))
   for(const unit of units.slice(2,4))assert.equal(historical(unit,1944).userData.flyPennant,undefined)
 })
+
+test('Haldor exports the entire hanging assembly including both lines',()=>{
+  const root=historical(tender,1987)
+  const {start,end,pivot}=root.userData.hoist
+  const g=root.children[0].geometry,p=g.attributes.position
+  root.userData.flyPennant(0,0,0,0)
+  assert.equal(end,g.drawRange.count)
+  assert.equal(start%3,0)
+  for(const sign of [-1,1]){
+    const x=pivot[0]+sign*.4
+    for(const y of [pivot[1],pivot[1]-10.6]){
+      const ring=new Set()
+      for(let i=start;i<end;i++){
+        const radius=Math.hypot(p.getX(i)-x,p.getZ(i)-pivot[2])
+        if(Math.abs(radius-.108)<.001&&Math.abs(p.getY(i)-y)<.001)
+          ring.add(p.getX(i)+','+p.getZ(i))
+      }
+      assert.equal(ring.size,6,'complete end ring on each line')
+    }
+  }
+})

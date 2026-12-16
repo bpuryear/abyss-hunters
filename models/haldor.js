@@ -1,5 +1,5 @@
 // Haldor, North Atlantic repair tender. Metres above the main deck, bow at -Z.
-export function haldor({block,pole,quad},L,B,y){
+export function haldor({block,pole,quad,hanging},L,B,y){
   const cream=0xdadac9, grey=0x99aba9, shadow=0x475d61, black=0x212d32
   const teal=0x226368, glass=0x173540, red=0xca5032, amber=0xe4a139
   const ochre=0xaa6127, timber=0x846c54, white=0xf1ead7, sides=[-1,1]
@@ -194,9 +194,11 @@ export function haldor({block,pole,quad},L,B,y){
   box(red,2,21.6,56,1.55,1.58,1.66,.3)
   // Last contiguous group before fine rigging. Keep lines with the
   // hanging block at any distance and pivot the group in the studio rig.
-  for(const s of sides)bar(black,2+s*.4,22.6,56,2+s*.4,12,56,.108)
-  box(amber,2,10.71,56,1.38,1.37,1.03,.23)
-  bar(black,2,10.71,56,2,9.92,56,.19)
-  bar(black,2,9.92,56,2.56,10.16,56,.14)
+  hanging(p(2,22.6,56),()=>{
+    for(const s of sides)bar(black,2+s*.4,22.6,56,2+s*.4,12,56,.108)
+    box(amber,2,10.71,56,1.38,1.37,1.03,.23)
+    bar(black,2,10.71,56,2,9.92,56,.19)
+    bar(black,2,9.92,56,2.56,10.16,56,.14)
+  })
   return p(0,31,-37)
 }

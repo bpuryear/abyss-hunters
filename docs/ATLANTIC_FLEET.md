@@ -67,3 +67,9 @@ node tools/atlantic-cost.mjs
 ```
 
 The [before](evidence/atlantic-fleet/prior/report.json), [after](evidence/atlantic-fleet/final/report.json) and [studio](evidence/atlantic-fleet/tender/report.json) reports cover one synthetic public track per page under the production renderer. The baseline substitutes only the earlier historical mesh source. Pairing verifies the same lens, pose, distance of 1.04 hull lengths, speed, depth and time. The reports describe original JPEG captures. The checked-in images have a second compression pass. All 18 final stills matched the pre-camera-update capture hashes. The [round trip](evidence/atlantic-fleet/geometry.jsonl) checks geometry, colors, normals, UV finiteness and every 24 Hz clip sample in Three.js.
+
+## Review correction · Haldor hoist
+
+The first export selected 76 triangles for the moving assembly. That estimate omitted the rod caps, leaving part of the suspension fixed. The earlier cloth and hook rotation checks missed this defect. The generator now records the actual group boundaries as the mesh is built. All 108 triangles move together. The GLB check measures both upper rings relative to the pivot and both lower rings relative to the block at every one of the 145 samples. The old file fails the new check. The four patrol GLBs are unchanged.
+
+An independent reviewer checked the [two swing limits and midpoint](evidence/atlantic-fleet/hoist.jpg) in the updated viewer. Both lines stay attached. The added regression also checks the four six-point rings before export. The branch passed 1,307 tests, the production and offline builds, and the standalone smoke test.

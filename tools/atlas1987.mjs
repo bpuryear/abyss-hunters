@@ -43,12 +43,14 @@ try{
     if(unit===tender){
       // Two lines, a chamfered block and two segments of hook.
       root.userData.flyPennant(0,0,0,0)
-      const end=geometry.drawRange.count,start=end-(4*12+28)*3
+      const {start,end}=root.userData.hoist
+      assert.equal(end,geometry.drawRange.count)
+      assert.ok(start<end)
       for(let i=start;i<end;i++){
         assert.ok(Math.abs(position.getZ(i)-56)<.6)
         assert.ok(Math.abs(position.getX(i)-2)<.8)
       }
-      data.hook={start,end,pivot:[2,unit.beam*.33+22.6,56]}
+      data.hook=root.userData.hoist
     }
     writeFileSync(join(scratch,id+'.json'),JSON.stringify(data))
   }
