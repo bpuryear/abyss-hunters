@@ -1,16 +1,30 @@
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
-export function startCareerPatrol(mission){
-  if(!['ferry','free'].includes(mission))throw Error('Unknown patrol')
+export function startCareerPatrol(mission,larkSailing=false){
+  if(!['ferry','free','onward','replacement','explore'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(7,false,0,true,'ocean207-2','manual')
   const b=s.battle
   b.wake.automatic=true
   b.assigned='patrol'
+  s.deadline=86400
+  if(['free','replacement','explore'].includes(mission))switchRoute(s)
+  if(mission==='explore'){
+    b.rival='West Sound'
+    b.career={mission,larkSailing}
+    b.assignmentDue=s.deadline
+    return s
+  }
+  if(mission==='onward'||mission==='replacement'){
+    const moving=mission==='onward'
+    b.rival=moving?'Lark':'West Pier'
+    b.career={mission,pickup:{name:b.rival,x:moving?500:-1000,y:2500,radius:400,
+      cargo:moving?'Island mail':'Supplies',due:moving?900:1200}}
+    b.assignmentDue=b.career.pickup.due
+    return s
+  }
   b.rival='Morrow'
   b.career={mission,ferry:{x:1000,y:2500,radius:400,due:900},reliefAvailable:true}
   b.assignmentDue=b.career.ferry.due
-  s.deadline=86400
-  if(mission==='free')switchRoute(s)
   return s
 }

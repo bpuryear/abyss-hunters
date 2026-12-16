@@ -142,7 +142,7 @@ export function patrolTask(s,objective='',command,projection){
     summary,
     command&&join([command.title,command.text]),
     career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
-    career&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
+    b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
     career&&'Route times · elapsed from departure',
     ...routes, offer&&'Booking closes '+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),

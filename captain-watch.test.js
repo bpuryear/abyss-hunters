@@ -45,3 +45,18 @@ test('a campaign cannot write its embedded replay into the standalone slot',()=>
   const storage={getItem:()=>null,setItem:()=>assert.fail('standalone slot touched')}
   assert.equal(saveBattle(s,[[0,'ocean207-2',0,'manual']],null,storage),false)
 })
+
+test('the mail crossing moves while pier supplies stay put and both windows can lapse',()=>{
+  for(const mission of ['onward','replacement']){
+    const s=startCareerPatrol(mission),p=s.battle.career.pickup
+    order(s,'heading',mission==='onward'?335:22)
+    while(s.time<450){step(s);respond(s)}
+    assert.equal(p.x,mission==='onward'?950:-1000)
+    assert.ok(careerTask(s).task.includes(p.name))
+    while(s.time<=p.due){step(s);respond(s)}
+    assert.equal(s.result,null)
+    assert.equal(p.at,undefined)
+    assert.equal(careerTask(s).task,'Transfer missed')
+    assert.equal(s.log.filter(line=>line.includes('transfer window closed')).length,1)
+  }
+})

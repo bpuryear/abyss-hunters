@@ -885,14 +885,23 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
-    const ferry=s.battle?.career?.ferry
+    const career=s.battle?.career,pickup=career?.pickup
+    // The crossing continues after collection and on an unassigned patrol.
+    if((career?.larkSailing||career?.mission==='onward')&&s.time<900){
+      const lx=X(500+s.time),ly=Y(2500)
+      line(lx,ly,lx+10,ly,mint)
+      line(lx+6,ly-3,lx+10,ly,mint)
+      line(lx+6,ly+3,lx+10,ly,mint)
+      if(layout&&(!pickup||pickup.at))note(0,lx,ly,'LARK',small,mint,{gap:14,start:4})
+    }
+    const ferry=s.battle?.career?.ferry??(pickup&&!pickup.at&&s.time<pickup.due?pickup:null)
     if(ferry&&!ferry.responder){
       const u=X(ferry.x),v=Y(ferry.y),r=ferry.radius*scale
       circle(u,v,r,mint,'#82dfcf19')
       circle(u,v,3,mint,mint)
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
-        note(0,u,v,'MORROW · 06:15 UTC',small,mint,{gap:r+10,start:r})
+        note(0,u,v,pickup?(pickup.name==='Lark'?'LARK · 06:15 UTC':'WEST PIER · 06:20 UTC'):'MORROW · 06:15 UTC',small,mint,{gap:r+10,start:r})
       }
     }
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13

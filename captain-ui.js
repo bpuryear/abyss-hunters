@@ -35,8 +35,13 @@ export function captainForm(show,onName,name=''){
 }
 
 // Schematic coastal inset. Exit distances are measured from Sable at departure.
-const chart=`
-<svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea, schematic. Linden Roads lies 1 km east and 2.5 km north of Sable. West Sound lies west. North Haven lies north.">
+function chart(mission){
+  const first=mission==='ferry',pier=mission==='replacement'
+  const waypoint=first?'Linden Roads':pier?'West Pier':'Lark'
+  const x=pier?259:first?321:306,y=104
+  const description=mission==='explore'?'North Haven closed.':first?'Linden Roads lies 1 km east and 2.5 km north of Sable.':waypoint+' pickup. North Haven closed.'
+  return `
+<svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea, schematic. ${description} West Sound lies west. North Haven lies north.">
   <defs>
     <pattern id="seaSquares" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M52 0H0V52" fill="none" stroke="#668b89" opacity=".42"/>
@@ -50,12 +55,13 @@ const chart=`
     <path d="M188 45l23 -11 2 10 -12 11ZM163 247l22 -20 9 6 -10 15ZM371 69l18 -4 -14 18 -18 -2ZM404 83l17 9 -15 11 -12 -9Z"/>
   </g>
   <path d="M45 182H498" stroke="#98b9b2" stroke-dasharray="5 6"/>
-  <g class="ferryTrack">
-    <path d="M290 182L321 104" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
-    <circle cx="321" cy="104" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
-    <circle cx="321" cy="104" r="4"/>
-    <text x="333" y="136">Linden Roads</text>
-  </g>
+  ${mission==='explore'?'':`<g class="missionTrack">
+    <path d="M290 182L${x} ${y}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle cx="${x}" cy="${y}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="${x}" cy="${y}" r="4"/>
+    ${mission==='onward'?'<path d="M316 104h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
+    <text x="${pier?x-98:x+23}" y="${y+22}">${waypoint}</text>
+  </g>`}
   <g class="freeTrack">
     <path d="M290 182H45" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
     <text x="100" y="159">West Sound</text>
@@ -65,56 +71,83 @@ const chart=`
   <text x="290" y="213" text-anchor="middle" font-weight="700">HMS Sable</text>
   <text x="28" y="161">West</text><text x="468" y="161">East</text>
   <text x="237" y="42">North Haven</text>
+  ${first?'':'<text x="247" y="66" fill="#ffb095">CLOSED</text>'}
   <path d="M29 42l-8 19 8 -5 8 5Z" fill="#fff"/>
   <text x="29" y="33" text-anchor="middle">N</text>
   <text x="290" y="268" text-anchor="middle" class="chartNote">SCHEMATIC · NOT TO SCALE</text>
 </svg>`
+}
 
 export function patrolBoard(show,name,onSail,onBack){
-  show('First patrol',`
+  departureBoard(show,name,onSail,onBack,'ferry',
+    '<p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p><p><b>06:20</b> · Storm forecast for North Haven.</p>')
+}
+
+export function secondBoard(show,career,sail,back){
+  const {responder,reliefAvailable}=career.portReport
+  const onward=responder==='Sable'&&reliefAvailable
+  const onlyFree=responder==='none'&&reliefAvailable
+  const relief=onlyFree?'Morrow’s request went unanswered. No pickup is assigned.':onward?'Sable helped Morrow. Lark is due to sail with the island mail.':
+    responder==='Lark'?'Lark covered Morrow instead of sailing. Supplies remain at West Pier.':
+    'Lark is unavailable. Supplies remain at West Pier.'
+  departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
+    `<p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${relief}</p>`)
+}
+
+const previews={
+  ferry:['Ferry request','Arrive by 06:15 UTC','Come within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.'],
+  free:['Free patrol','West Sound · No deadline','Explore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.'],
+  onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Deliver it to port via the East exit.'],
+  replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Deliver them to port via the West exit.'],
+  explore:['Free patrol','West Sound · No deadline','Explore at your discretion. No pickup. West exit selected.']
+}
+
+function departureBoard(show,name,onSail,onBack,mission,reports){
+  const first=mission==='ferry',free=first?'free':'explore'
+  show(first?'First patrol':'Second patrol',`
     <div id="patrolBoard">
       <div class="captainIdentity">
         <strong>Commander <bdi id="captainDisplay"></bdi></strong>
         <span>Royal Navy · HMS Sable</span>
-        <button id="editCaptain">Edit name</button>
+        ${first?'<button id="editCaptain">Edit name</button>':'<button id="backToPort">Back to port</button>'}
       </div>
       <div class="departureLayout">
         <section>
           <div class="captainStamp">${theatre}</div>
-          ${chart}
-          <div class="captainDate">${date}</div>
-          <p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p>
-          <p><b>06:20</b> · Storm forecast for North Haven.</p>
+          ${chart(mission)}
+          <div class="captainDate">${first?date:'19 June 1984 · 06:00 UTC'}</div>
+          ${reports}
         </section>
         <section class="patrolOptions">
           <div class="captainStamp">Preview orders</div>
           <div class="patrolPair">
-            <button data-patrol="ferry">Ferry request</button>
-            <button data-patrol="free">Free patrol</button>
+            ${mission===free?'':`<button data-patrol="${mission}">${previews[mission][0]}</button>`}
+            <button data-patrol="${free}">Free patrol</button>
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
-          <p>If you miss the transfer, relief vessel Lark may cover it and miss its next sailing.</p>
-          <p><b>15–35 min away</b> · East exit 6.7 km, West 8 km. Start paused at sea. Press Esc to save.</p>
+          <p>${first?'If you miss the transfer, relief vessel Lark may cover it and miss its next sailing.':
+            mission==='onward'?'Lark’s route runs 2.5 km north of departure, from 0.5 km to 1.4 km east.':
+            mission==='replacement'?'West Pier lies 1 km west and 2.5 km north of departure.':
+            'No scheduled pickup is available today.'}</p>
+          <p><b>Total patrol · 15–35 min</b> · East exit 6.7 km, West 8 km. Start paused at sea. Press Esc to save.</p>
           <button id="sailPatrol" class="sail"></button>
         </section>
       </div>
-    </div>`,'Back',false,'captain')
+    </div>`,first?'Back':'',false,'captain')
   const board=document.getElementById('patrolBoard')
   document.getElementById('captainDisplay').textContent=name
-  document.getElementById('editCaptain').onclick=()=>onBack()
+  document.getElementById(first?'editCaptain':'backToPort').onclick=()=>onBack()
   const options=board.querySelectorAll('[data-patrol]')
   const sail=document.getElementById('sailPatrol')
   function preview(choice){
     board.dataset.preview=choice
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
-    const ferry=choice==='ferry'
-    document.getElementById('patrolBrief').innerHTML=ferry?
-      '<strong>Arrive by 06:15 UTC</strong>Come within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.':
-      '<strong>West Sound · No deadline</strong>Explore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.'
-    sail.textContent=ferry?'Accept ferry request and sail':'Sail on free patrol'
+    const [label,heading,detail]=previews[choice]
+    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail}`
+    sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
     sail.onclick=()=>onSail(choice)
   }
   for(const option of options)option.onclick=()=>preview(option.dataset.patrol)
-  preview('ferry')
+  preview(mission)
   options[0].focus()
 }

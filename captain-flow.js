@@ -1,8 +1,8 @@
-import {newCaptain,loadCaptain,saveCaptain,captainKey} from './captain-save.js'
-import {captainForm,patrolBoard} from './captain-ui.js'
+import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain} from './captain-save.js'
+import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
-const assignment=c=>c.mission==='ferry'?'Ferry request':'Free patrol'
+const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies'})[c.mission]??'Free patrol'
 const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
   hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}).format(Date.parse(c.departure)+1000*elapsed).replace(',',' ·')+' UTC'
 function escapeName(name){
@@ -12,10 +12,10 @@ function escapeName(name){
 export function captainFlow(show,launch,button,home){
   let captain,expected
   function refresh(){
-    const {career,replay,raw,error}=loadCaptain()
+    const {career,replay,raw,error,inPort}=loadCaptain()
     const resume=document.getElementById('continueCareer')
     resume.hidden=!career&&!(error&&raw)
-    resume.dataset.hint=career?'Commander '+career.name+' · '+career.boat+' · '+assignment(career)+' · '+date(career,replay.state.time):'Campaign checkpoint unreadable.'
+    resume.dataset.hint=career?'Commander '+career.name+' · '+career.boat+' · '+(inPort?'In port · Faslane':assignment(career))+' · '+date(career,inPort?(career.secondReport??career.portReport).time:replay.state.time):'Campaign checkpoint unreadable.'
   }
   window.addEventListener('storage',e=>{
     if(!document.getElementById('home').hidden&&(!e.key||e.key===captainKey))refresh()
@@ -52,6 +52,7 @@ export function captainFlow(show,launch,button,home){
     if(!slot.career)return show('Campaign unavailable','<p>The saved patrol is missing or unreadable. No checkpoint has been changed.</p>')
     captain=slot.career
     expected=slot.raw
+    if(slot.inPort)return port()
     launch(slot.replay.state,slot.replay.inputs,slot.replay)
   }
   function record(s){
@@ -71,12 +72,50 @@ export function captainFlow(show,launch,button,home){
     if(leave)return home()
     show('Patrol saved',record(s)+button('close','Resume')+button('home','Title screen'),'')
   }
+  function sailAgain(mission){
+    const next=nextCaptain(captain,mission)
+    if(!next)return port()
+    const state=startCareerPatrol(mission,next.events.includes('lark-sailing')),inputs=[[0,'ocean207-2',0,'manual']]
+    const saved=saveCaptain(next,state,inputs,expected)
+    if(!saved.ok)return portError(saved.reason)
+    captain=next
+    expected=saved.raw
+    launch(state,inputs)
+  }
+  function portError(reason){
+    const message=reason==='changed'?'Another tab changed the campaign. Its save was kept.':'Could not save this return or departure. Continue campaign opens the last saved checkpoint.'
+    show('Campaign not saved','<p>'+message+'</p>'+button('home','Title screen'),'')
+  }
+  function port(){
+    const first=captain.portReport,second=captain.secondReport
+    const passengers=first.responder==='Sable'?'Sable brought Morrow’s passengers safely to port.':
+      first.responder==='Lark'?'Lark took Morrow’s passengers when Sable missed the transfer.':'Morrow’s request remains open.'
+    const sailing=!first.reliefAvailable?'Lark unavailable. West Pier needs transport.':
+      first.responder==='Sable'?'Lark can sail with the mail on 19 June at 06:00 UTC.':
+      first.responder==='Lark'?'Lark’s 19 June sailing is cancelled. Supplies await collection at West Pier.':'No island assignment confirmed.'
+    const delivery=second&&(second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
+    const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
+    show('Patrol '+(second?2:1)+' · Returned to port',
+      '<p>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
+      (second?'This build ends after two patrols. Your service record is saved.':sailing)+'</p><p>'+storm+'</p>'+
+      (second?'':'<button id="reviewOrders">Review orders</button>')+
+      '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
+    if(!second)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port)
+    document.getElementById('serviceRecord').onclick=()=>{
+      show('Service record','<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane</p>'+
+        '<p>Patrol 1 · 18 June 1984 · '+assignment(first)+'<br>'+passengers+'</p>'+
+        (second?'<p>Patrol 2 · 19 June 1984 · '+assignment(captain)+'<br>'+delivery+'</p>':'')+
+        '<button id="portBack">Back to port</button>','')
+      document.getElementById('portBack').onclick=port
+    }
+  }
   function result(s){
-    const {ferry,stormAt}=s.battle.career
-    const outcome=ferry.responder==='Sable'?'Sable collected Morrow’s passengers.':ferry.responder==='Lark'?'Lark covered the ferry and missed her sailing.':'Morrow’s request is unresolved.'
-    show(s.result==='win'?'Patrol 1 · Returned to port':'Patrol 1 · '+s.reason,
-      record(s)+'<p>'+outcome+'</p>'+(stormAt?'<p>06:20 UTC · Storm closed North Haven.</p>':'')+
-      '<p>Continue campaign restores the last at-sea checkpoint.</p>'+button('home','Title screen'),'',true)
+    if(s.result!=='win')return show(s.reason,record(s)+'<p>Continue campaign restores the last at-sea checkpoint.</p>'+button('home','Title screen'),'')
+    const saved=settleCaptain(captain,s,expected)
+    if(!saved.ok)return portError(saved.reason)
+    captain=saved.career
+    expected=saved.raw
+    port()
   }
   return {create,resume,refresh,pause,save,result,record}
 }

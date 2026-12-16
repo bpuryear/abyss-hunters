@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {captainKey,newCaptain,saveCaptain,loadCaptain} from './captain-save.js'
+import {captainKey,newCaptain,saveCaptain,loadCaptain,settleCaptain,nextCaptain} from './captain-save.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {record,decodeBattle,checkpointTab} from './single-check.js'
 import {order,step} from './sim.js'
@@ -129,4 +129,85 @@ test('the same ferry patrol can save and resume across the standalone two-hour l
   assert.equal(after.replay.state.log.filter(text=>text.includes('Storm closes North Haven')).length,1)
   // The envelope supplies the extended clock. A plain standalone journal cannot.
   assert.equal(decodeBattle(JSON.parse(second.raw).journal),null)
+})
+
+function returnToPort(s){
+  order(s,'guide')
+  while(!s.result&&s.time<3600){step(s);respond(s)}
+  assert.equal(s.result,'win')
+}
+function firstReturn(storage,mission,heading,reliefAvailable=true){
+  const c=newCaptain('Reid',mission),s=startCareerPatrol(mission)
+  const start=saveCaptain(c,s,journal(),null,storage)
+  assert.ok(start.ok,start.reason)
+  assert.equal(nextCaptain(c,'explore'),null)
+  assert.equal(settleCaptain(c,s,start.raw,storage).ok,false)
+  // An unavailable responder is a simulation control, not a player order.
+  s.battle.career.reliefAvailable=reliefAvailable
+  order(s,'heading',heading)
+  advance(s,1200)
+  returnToPort(s)
+  const result=settleCaptain(c,s,start.raw,storage)
+  assert.ok(result.ok,result.reason)
+  assert.deepEqual(settleCaptain(c,s,start.raw,storage),{ok:false,reason:'changed'})
+  assert.equal(settleCaptain(result.career,s,result.raw,storage).ok,false)
+  assert.equal(saveCaptain(result.career,startCareerPatrol(mission),journal(),result.raw,storage).ok,false)
+  const loaded=loadCaptain(storage)
+  assert.deepEqual(loaded,{career:result.career,raw:result.raw,inPort:true})
+  assert.deepEqual(loaded.career.portReport,{mission,responder:s.battle.career.ferry.responder,
+    at:s.battle.career.ferry.at,time:s.time,reliefAvailable})
+  assert.equal(loaded.career.calendar,new Date(Date.parse(c.departure)+s.time*1000).toISOString().replace('.000Z','Z'))
+  return loaded
+}
+
+for(const [first,heading,responder,mission,nextHeading,at] of [
+  ['free',22,'Sable','onward',22,447],
+  ['ferry',36,'Lark','replacement',338,470],
+  ['ferry',22,'Sable','explore',36,null],
+  ['free',36,'Lark','explore',36,null]
+])test(first+' · '+responder+' leads to '+mission+' and one second return',()=>{
+  const storage=memory(),port=firstReturn(storage,first,heading)
+  assert.equal(port.career.portReport.responder,responder)
+  assert.equal(nextCaptain(port.career,responder==='Sable'?'replacement':'onward'),null)
+  assert.equal(nextCaptain(port.career,'ferry'),null)
+  const c=nextCaptain(port.career,mission)
+  assert.equal(c.name,'Reid')
+  assert.equal(c.departure,'1984-06-19T06:00:00Z')
+  assert.equal(c.calendar,c.departure)
+  assert.deepEqual(c.portReport,port.career.portReport)
+  assert.deepEqual(c.events,[...port.career.events,responder==='Sable'?'lark-sailing':'west-pier-replacement','north-haven-closed'])
+  const s=startCareerPatrol(mission,c.events.includes('lark-sailing')),inputs=journal()
+  if(mission==='explore')assert.equal(s.battle.career.larkSailing,responder==='Sable')
+  const launched=saveCaptain(c,s,inputs,port.raw,storage)
+  assert.ok(launched.ok,launched.reason)
+  assert.deepEqual(saveCaptain(c,s,inputs,port.raw,storage),{ok:false,reason:'changed'})
+  helm(s,inputs,'heading',nextHeading)
+  advance(s,1200)
+  const saved=saveCaptain(c,s,inputs,launched.raw,storage)
+  assert.ok(saved.ok,saved.reason)
+  const loaded=loadCaptain(storage)
+  assert.deepEqual(loaded.replay.state,s)
+  assert.deepEqual(loaded.career,{...c,calendar:'1984-06-19T06:20:00Z'})
+  const live=loaded.replay.state
+  returnToPort(live)
+  assert.deepEqual(settleCaptain(c,live,launched.raw,storage),{ok:false,reason:'changed'})
+  const returned=settleCaptain(loaded.career,live,saved.raw,storage)
+  assert.ok(returned.ok,returned.reason)
+  const final=loadCaptain(storage)
+  assert.deepEqual(final,{career:returned.career,raw:returned.raw,inPort:true})
+  assert.deepEqual(final.career.portReport,c.portReport)
+  assert.deepEqual(final.career.secondReport,{time:live.time,collectedAt:at})
+  assert.equal(nextCaptain(final.career,'explore'),null)
+  assert.deepEqual(settleCaptain(c,live,saved.raw,storage),{ok:false,reason:'changed'})
+  assert.equal(storage.getItem(captainKey),returned.raw)
+  storage.setItem(captainKey,returned.raw.replace('"collectedAt":','"lost":'))
+  assert.equal(loadCaptain(storage).error,true)
+})
+
+test('no relief vessel makes a replacement available without a passenger transfer',()=>{
+  const port=firstReturn(memory(),'ferry',36,false)
+  assert.equal(port.career.portReport.responder,'none')
+  assert.equal(nextCaptain(port.career,'onward'),null)
+  assert.ok(nextCaptain(port.career,'replacement'))
+  assert.ok(nextCaptain(port.career,'explore'))
 })
