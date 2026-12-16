@@ -62,6 +62,19 @@ The automated tests also cross the choices. Free patrol can rescue Morrow. Accep
 
 An independent agent reviewing the replacement report and preview identified the cargo and next steps. The reviewer questioned which sailing was cancelled and whether the patrol estimate was travel time to the pier. The revised screens name Lark and label total patrol time. Human comprehension remains untested.
 
+## Sail or stay at Faslane
+
+Review the [19 June restrictions](evidence/faslane/1440-Sable-orders.jpg) before committing. North Haven traffic closes East from 06:30 to 06:35 UTC. The pickup comes first. Either exit can deliver the cargo. West retains its own local traffic rules.
+
+**Stay in port** opens a [confirmation](evidence/faslane/1440-Sable-confirm.jpg). **Back to orders** preserves the selected preview, focus and saved checkpoint. **Stay and advance time** skips the second departure and saves at the [radio watch](evidence/faslane/1920-Lark-waiting.jpg) at 06:44:55 UTC. This is a fixed time jump. Sable cannot sail again that morning.
+
+- If Sable handled the ferry and Lark is available, [Lark sails with the mail](evidence/faslane/1440-Sable-ending.jpg).
+- If Lark covered the ferry, [the West Pier pickup window closes](evidence/faslane/1920-Lark-restored.jpg). Sable accepted no pickup. The record shows one patrol and one return.
+
+[Four desktop replays](evidence/faslane/report.json) used the offline game with simulated first returns at 1440×900 with 120% text and 1920×1080 with 100% text. Each responder was checked at 1× and 32×. The first build threw a browser error when restoring keyboard focus. The revised runs checked focus, unchanged storage on cancellation, radio watch recovery, the final record after reload, clipping and browser exceptions. Reproduce with `node tools/captain-stay.mjs` after the offline build. The simulation tests also cover unavailable relief, stale tabs and delivery of both cargoes via the alternate exit.
+
+A fresh Astra reader understood the deadline, both exits and the cost of staying from two stills. The reader remained unsure how to change exits and noticed the westbound line competing with the selected East exit. This remains part of the separate chart comparison under #5 and #102.
+
 ## Diversion and ceasefire
 
 On 19 June North Haven’s storm diverts traffic through East. Watch gives two minutes of warning. From 06:30 until 06:35 UTC the exit cannot accrue a return hold. West keeps its ordinary traffic rules. A restored boat [inside East at 06:34:59](evidence/captain-1984/diversion-1x-closed.jpg) has zero progress. [One second later](evidence/captain-1984/diversion-1x-open.jpg) the hold begins. The simulation test completes it at 06:35:11. The same time window on 18 June stays open.
@@ -72,4 +85,4 @@ The fictional Reykjavík accord takes effect at 06:45 UTC on 19 June. Both deleg
 
 ## Remaining campaign work
 
-The current conflict has two patrols and one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. Each patrol supports saves for less than 24 simulated hours. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
+The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. Each patrol supports saves for less than 24 simulated hours. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.

@@ -69,7 +69,13 @@
 #patrolBrief{margin:.8rem 0 .2rem;padding:.8rem;background:#101a1a}
 #patrolBrief strong{display:block;color:var(--hot);margin-bottom:.35rem;font-size:1.08rem}
 #patrolBoard .patrolOptions p:last-of-type{margin-bottom:.9rem}
-#patrolBoard #sailPatrol{margin-top:auto}
+#patrolBoard .sailingChoices{margin-top:auto;display:flex;gap:.5rem}
+#patrolBoard #sailPatrol{flex:1}
+#patrolBoard #stayPort{width:auto;padding-inline:1rem}
+#patrolBoard #eastWindow{border-left:3px solid var(--hot);padding-left:.7rem;margin:.6rem 0}
+#patrolBoard #eastWindow b{color:var(--hot)}
+#captainReview .reviewLedger section:only-child{grid-column:1/-1}
+#captainReview .portStay{padding:.75rem 0}
 @media(max-height:790px){
   #panel[data-screen=captain]{padding:.85rem 1.25rem}
   #panel[data-screen=captain]>[data-act=close]{top:.6rem;right:1.25rem}

@@ -1,3 +1,6 @@
+import {diversionAt,reopenAt} from './captain-calendar.js'
+
+const utc=seconds=>new Date((21600+seconds)*1000).toISOString().slice(11,16)
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
 
@@ -83,34 +86,48 @@ export function patrolBoard(show,name,onSail,onBack){
     '<p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p><p><b>06:20</b> · Storm forecast for North Haven.</p>')
 }
 
-export function secondBoard(show,career,sail,back){
+export function secondBoard(show,career,sail,back,stay,selection){
   const {responder,reliefAvailable}=career.portReport
   const onward=responder==='Sable'&&reliefAvailable
   const onlyFree=responder==='none'&&reliefAvailable
   const yesterday=responder==='Lark'?'Lark covered the ferry, cancelling its supply run.':
     responder==='Sable'?'Sable brought Morrow’s passengers home.':'Morrow’s request remains open.'
-  const today=onlyFree?'No pickup assigned.':onward?'Meet Lark for the island mail.':
-    (reliefAvailable?'':'Lark unavailable. ')+'Collect supplies at West Pier.'
+  const today=onlyFree?'No pickup assigned.':onward?'Lark sails with the island mail.':
+    (reliefAvailable?'':'Lark unavailable. ')+'Supplies await pickup at West Pier.'
+  function confirm(choice){
+    const cost=onlyFree?'Free patrol will no longer be available.':onward?
+      'Lark will sail without meeting Sable. The island mail pickup will expire.':
+      'The West Pier pickup window will close while Sable is in port.'
+    show('Stay in Faslane?',`
+      <p>${cost}</p>
+      <p>Skip this departure and save at the 19 June radio watch just before 06:45 UTC. You cannot sail again this morning.</p>
+      <button id="keepOrdersAtPort" data-keep-board>Back to orders</button>
+      <button id="confirmStay">Stay and advance time</button>`,'')
+    const cancel=document.getElementById('keepOrdersAtPort')
+    cancel.onclick=()=>secondBoard(show,career,sail,back,stay,choice)
+    cancel.focus()
+    document.getElementById('confirmStay').onclick=stay
+  }
   departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`,confirm,selection)
 }
 
 const previews={
   ferry:['Ferry request','Arrive by 06:15 UTC','Come within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.'],
   free:['Free patrol','West Sound · No deadline','Explore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.'],
-  onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Deliver it to port via the East exit.'],
-  replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Deliver them to port via the West exit.'],
+  onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected.'],
+  replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected.'],
   explore:['Free patrol','West Sound · No deadline','Explore at your discretion. No pickup. West exit selected.']
 }
 
-function departureBoard(show,name,onSail,onBack,mission,reports){
+function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission){
   const first=mission==='ferry',free=first?'free':'explore'
   show(first?'First patrol':'Second patrol',`
     <div id="patrolBoard">
       <div class="captainIdentity">
         <strong>Commander <bdi id="captainDisplay"></bdi></strong>
         <span>Royal Navy · HMS Sable</span>
-        ${first?'<button id="editCaptain">Edit name</button>':'<button id="backToPort">Back to port</button>'}
+        ${first?'<button id="editCaptain">Edit name</button>':'<button id="backToPort">Return to report</button>'}
       </div>
       <div class="departureLayout">
         <section>
@@ -127,11 +144,15 @@ function departureBoard(show,name,onSail,onBack,mission,reports){
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
           <p>${first?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
-            mission==='onward'?'Lark’s route runs 2.5 km north of departure, from 0.5 km to 1.4 km east.':
-            mission==='replacement'?'West Pier lies 1 km west and 2.5 km north of departure.':
+            mission==='onward'?'Lark sails east, 2.5 km north of your starting point.':
+            mission==='replacement'?'West Pier lies 1 km west and 2.5 km north of your starting point.':
             'No scheduled pickup is available today.'}</p>
           <p><b>Total patrol · 15–35 min</b> · East exit 6.7 km, West 8 km. Start paused at sea. Press Esc to save.</p>
-          <button id="sailPatrol" class="sail"></button>
+          ${first?'':`<p id="eastWindow"><b>East exit closed · ${utc(diversionAt)}–${utc(reopenAt)} UTC</b><br>North Haven traffic diverts through East. Wait or use West.</p>`}
+          <div class="sailingChoices">
+            <button id="sailPatrol" class="sail"></button>
+            ${first?'':'<button id="stayPort">Stay in port</button>'}
+          </div>
         </section>
       </div>
     </div>`,first?'Back':'',false,'captain')
@@ -149,6 +170,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports){
     sail.onclick=()=>onSail(choice)
   }
   for(const option of options)option.onclick=()=>preview(option.dataset.patrol)
-  preview(mission)
-  options[0].focus()
+  if(!first)document.getElementById('stayPort').onclick=()=>confirm(board.dataset.preview)
+  preview(selection)
+  board.querySelector('[data-patrol][aria-pressed=true]').focus()
 }
