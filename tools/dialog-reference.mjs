@@ -10,17 +10,17 @@ const out=process.env.OUT||'results/dialog-reference'
 const translated=process.argv.includes('--translated')
 const original=await readFile(process.env.BUILD||'dist/Abyss.html','utf8')
 // Use identical headings on distinct pages to expose logic keyed by visible copy.
-const body=translated?original.replace(/"(Theatres and ships|Operation Glass Tide|Service record|Settings)"/g,'"Página"'):original
+const body=translated?original.replace(/"(Theatres and ships|Operation Glass Tide|Standalone results|Settings)"/g,'"Página"'):original
 
 const url='http://localhost/play'
 const fixture='[99,7,0,[[0,"ocean204-2",0,"manual"]],847703655]'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
 const report={baseline,translated,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
-  method:'Keyboard opening and Escape at 1280×720. Read Chromium accessibility nodes for the modal, then compare local and session storage.',
+  method:'Keyboard opening and Escape at 1440×900. Read Chromium accessibility nodes for the modal, then compare local and session storage.',
   runs:[],losses:[],errors:[]}
 try{
-  const p=await browser.newPage({viewport:{width:1280,height:720},storageState:{cookies:[],origins:[
+  const p=await browser.newPage({viewport:{width:1440,height:900},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'abyss.single.1',value:fixture}]}
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -44,7 +44,7 @@ try{
   const check=(ok,msg)=>{if(!ok)report.losses.push(msg)}
   for(const [menu,action,label,classes,initial] of [
     ['referenceMenu','periods','Theatres and ships',['folioPage','paper'],'[data-region]'],
-    ['referenceMenu','records','Service record',['paper'],'[data-act=close]'],
+    ['referenceMenu','records','Standalone results',['paper'],'[data-act=close]'],
     ['campaignMenu','brief','Operation Glass Tide',['paper'],'#series'],
     [null,'settings','Settings',[],'[data-section=controls]'],
     ['newPatrol','planner','Custom patrol',['paper'],'#timedPatrol']

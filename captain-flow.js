@@ -1,5 +1,5 @@
 import {atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
-import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
+import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -190,13 +190,18 @@ export function captainFlow(show,launch,button,home){
       <p>Commander ${escapeName(c.name)} · HMS Sable<br>Patrol ${c.portReport?2:1} · ${assignment(c)}</p>
       <p id="lossReason"></p>
       <p>This command has ended. Continue campaign reopens this report.</p>
+      <button class="sail" id="lossRecord">Service record</button>
       <div class="captainStamp">Earlier save</div>
       <p>${checkpoint} · At sea<br>Loading rewinds this patrol and clears the loss.</p>
-      <button class="sail" id="loadEarlier">Load earlier save</button>
+      <button id="loadEarlier">Load earlier save</button>
       <p>A new campaign replaces this report and the earlier save only when you confirm departure.</p>
       <button id="lossNew">New campaign</button>
       ${button('home','Title screen')}`,'',false,'captain')
     document.getElementById('lossReason').textContent=loss.reason
+    document.getElementById('lossRecord').onclick=()=>lossRecord(show,c,date(c,loss.time),assignment(c),()=>{
+      lost(slot)
+      document.getElementById('lossRecord').focus()
+    })
     document.getElementById('loadEarlier').onclick=()=>{
       const restored=restoreEarlier(raw)
       if(!restored.ok)return show('Earlier save unavailable','<p>'+

@@ -982,7 +982,7 @@ const pageTitles={
   newOperation:'New operation',
   refitLoss:'Refit ends operation',
   glassTide:'Operation Glass Tide',
-  records:'Service record',
+  records:'Standalone results',
   settings:'Settings',
 }
 function stylePanel(screen,paper){
@@ -1773,9 +1773,9 @@ function updateContacts(){
 }
 function records(){
   const history=read('history')
-  showPage('records','<label>Sable · Last ten patrols</label><div id="entries"></div>')
+  showPage('records','<label>Last ten standalone operations</label><div id="entries"></div>')
   if(!Array.isArray(history)||!history.length){
-    $('entries').textContent='No completed patrols. Your first report will appear here after you return or lose contact.'
+    $('entries').textContent='No standalone results yet. Finish a standalone operation to see its report here.'
     return
   }
   for(const entry of history){
@@ -3369,6 +3369,8 @@ panel.addEventListener('keydown',e=>{
 // Chromium can make successive native dialog cancels non-cancelable.
 // Handle nested screens before that default action can resume the patrol.
 function backWithinPause(e){
+  const lossBack=panel.querySelector('#lossBack')
+  if(lossBack){e.preventDefault();lossBack.click();return true}
   if(saving){e.preventDefault();return true}
   if($('keyConflict')&&!$('keyConflict').hidden){
     e.preventDefault()
