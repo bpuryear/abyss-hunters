@@ -236,3 +236,44 @@ node tools/crossing-watch.mjs
 node tools/chart-names.mjs
 npm test
 ```
+
+## Marsh Light and Grey Tern
+
+[Roadmap follow-up for #102 and #2](https://github.com/bpuryear/abyss-hunters/issues/2) · [Measured pairs and frame traces](evidence/marsh-light/metrics.json) · [Chart replay](evidence/marsh-light/play.json) · [Keyboard replay](evidence/marsh-light/keys.json)
+
+At frame 57 with five messages and 125% synthetic text, the line to Marsh Light visually joined Grey Tern’s even though their centerlines missed by 0.0048 CSS px. The painter now leaves up to two more pixels at the marker and six at the caption, retaining at least 75% of each stroke. This leaves 5.44 px between those centerlines in both runs. Compare [fixed before](evidence/marsh-light/fixed-before.png) and [fixed after](evidence/marsh-light/fixed-after.png), then [drifting before](evidence/marsh-light/drift-before.png) and [drifting after](evidence/marsh-light/drift-after.png).
+
+Across 732 synthetic frames the instrument counts each unordered pair once per frame. For disjoint lines it takes the shortest of four distances from an endpoint to the opposite segment. The subpixel column excludes intersections. Outlines and antialiasing can still touch at larger distances.
+
+| Version | Intersections | Additional pairs under 1 px | West Star intersections | Endpoint travel in px | Caption jumps ≥20 px |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| b59b1b6 (prev) | 315 | 25 | 10 | 14,450 | 76 |
+| 5c7239f (old) | 268 | 26 | 0 | 17,198 | 76 |
+| Shorter strokes (final) | 190 | 15 | 0 | 16,403 | 76 |
+
+All twelve geometry hashes matched main. No run added intersections, endpoint travel or caption jumps. No endpoint traveled ≥50 px out and back within 10 px of its original position on consecutive steps. Three individual runs added subpixel pairs. The initial four-pixel caption trim alone increased the total to 34 and was rejected.
+
+A masked agent read frames 45–60 in order for each shuffled build and identified Marsh Light at (329, 295) and Grey Tern at (272, 274) in both frame 57 captures. The reader slightly preferred A, the shorter strokes. Frame 46 and frames 52–55 remained ambiguous. These observations do not establish human recognition or timing. In the separate 03:24 game replay, select a civilian, press V and K, inspect 00:12, Escape, V and follow the same name. Tab, Enter, ArrowDown and Enter select from Names. The journal and orders stayed intact.
+
+### Player pointing study
+
+Generate the offline study from the repository root. Use the same browser and fonts for both builds.
+
+```sh
+mkdir -p results
+git show 5c7239f:chart-labels.js > results/main-labels.js
+SOURCE=results/main-labels.js OUT=results/old-fixed node tools/crossing-labels.mjs --baseline
+SOURCE=results/main-labels.js OUT=results/old-drift node tools/crossing-labels.mjs --baseline --drift
+OUT=results/new-fixed node tools/crossing-labels.mjs
+OUT=results/new-drift node tools/crossing-labels.mjs --drift
+node tools/trace-study.mjs results/old-fixed results/old-drift results/new-fixed results/new-drift > results/trace.html
+node tools/trace-study-check.mjs
+npm run build && npm run offline
+node tools/crossing-watch.mjs
+node tools/chart-names.mjs
+npm test
+```
+
+Open results/trace.html at 100% with a pointer and at least 760 px of space. Reload for each player. Build order is randomized. Each build presents fixed then drifting clips, Marsh Light then Grey Tern. Keep the pointer outside the chart until prompted. Point to the dot, hold briefly and click once. Save results after eight trials. No results leave the device.
+
+Frames 45–60 run in order at 200 ms each. The cue starts at frame 57. The first point is the start of a 150 ms dwell within 3 px. A click without a dwell is flagged with held=false. The nearest dot within 12 px counts, with first-point and click errors and elapsed milliseconds recorded separately. The scripted check deliberately misses then corrects all eight clicks. **No human trials have been recorded.** Roadmap should compare matched first-point errors and times by target, motion and order, flag trials without a dwell, and reject the adjustment if errors persist or tracing slows.

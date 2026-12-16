@@ -1,0 +1,564 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "bd0573c8a32a71a32947eb16255d17275fc3dfe2dcd02f3ee5bc8900df2ba69b",
+  "fixture": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+  "names": [
+    "PETREL",
+    "KELDA",
+    "SKELD",
+    "TERN",
+    "ROYAL VIKING STAR",
+    "FJORD",
+    "BERGEN",
+    "PUFFIN"
+  ],
+  "limits": "Paused chart, seven other vessels and Skeld site. Five historical Visual reports, not simultaneous alerts. Canvas draw and center hit checks cannot establish full text legibility.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "states": {
+        "chart": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "inspection": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "exterior": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "watch": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "review": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "returned": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "following": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "home": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        }
+      },
+      "chart": {
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "x": 721.034213345997,
+            "y": 568.8391243383497,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 182.87787759631524,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 538.6728336814967,
+            "y": 324.6384615384615,
+            "hit": true
+          }
+        ],
+        "missing": [],
+        "blocked": []
+      },
+      "clicked": "PUFFIN",
+      "inspection": "Puffin · Tug\n5.56 km from Sable\nBergen cargo waiting since 02:30\nThrough water\n038°\n2.0 kn\nOver ground\n028°\n2.9 kn\nCurrent to\n006°\n0.9 kn",
+      "history": [
+        [
+          204,
+          "Visual · Skeld reported"
+        ],
+        [
+          192,
+          "Skeld · report expired"
+        ],
+        [
+          181,
+          "Bergen · Berth reopened. Under way."
+        ],
+        [
+          120,
+          "Visual · Tern reported"
+        ],
+        [
+          119,
+          "Fjord leaves for pilot · Puffin stays with Bergen."
+        ],
+        [
+          96,
+          "Visual · Kelda reported"
+        ],
+        [
+          72,
+          "Visual · Petrel reported"
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          12,
+          "Visual · Skeld reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "returned": {
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "x": 721.034213345997,
+            "y": 568.8391243383497,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 182.87787759631524,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 538.6728336814967,
+            "y": 324.6384615384615,
+            "hit": true
+          }
+        ],
+        "missing": [],
+        "blocked": []
+      },
+      "followed": "Camera · Puffin",
+      "returnedCamera": "Camera · Sable"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "states": {
+        "chart": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "inspection": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "exterior": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "watch": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "review": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "returned": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "following": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "home": {
+          "clock": "03:24",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        }
+      },
+      "chart": {
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "x": 640.7981439137044,
+            "y": 458.962821362221,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 496.5076490936335,
+            "y": 290.59704452797155,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 438.36594457445597,
+            "y": 324.414634405153,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 667.7844657898454,
+            "y": 324.7399234862522,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1004.8247524964863,
+            "y": 457.9417028759968,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 309.1101967509139,
+            "y": 560.6796418170546,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1039.1968498347355,
+            "y": 528.8076923076924,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 894.6600778281032,
+            "y": 172.11182724922907,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 473.79902026087484,
+            "y": 257.3323076923077,
+            "hit": true
+          }
+        ],
+        "missing": [],
+        "blocked": []
+      },
+      "clicked": "PUFFIN",
+      "inspection": "Puffin · Tug\n5.56 km from Sable\nBergen cargo waiting since 02:30\nThrough water\n038°\n2.0 kn\nOver ground\n028°\n2.9 kn\nCurrent to\n006°\n0.9 kn",
+      "history": [
+        [
+          204,
+          "Visual · Skeld reported"
+        ],
+        [
+          192,
+          "Skeld · report expired"
+        ],
+        [
+          181,
+          "Bergen · Berth reopened. Under way."
+        ],
+        [
+          120,
+          "Visual · Tern reported"
+        ],
+        [
+          119,
+          "Fjord leaves for pilot · Puffin stays with Bergen."
+        ],
+        [
+          96,
+          "Visual · Kelda reported"
+        ],
+        [
+          72,
+          "Visual · Petrel reported"
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          12,
+          "Visual · Skeld reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "returned": {
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "x": 640.7981439137044,
+            "y": 458.962821362221,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 496.5076490936335,
+            "y": 290.59704452797155,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 438.36594457445597,
+            "y": 324.414634405153,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 667.7844657898454,
+            "y": 324.7399234862522,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1004.8247524964863,
+            "y": 457.9417028759968,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 309.1101967509139,
+            "y": 560.6796418170546,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1039.1968498347355,
+            "y": 528.8076923076924,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 894.6600778281032,
+            "y": 172.11182724922907,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 473.79902026087484,
+            "y": 257.3323076923077,
+            "hit": true
+          }
+        ],
+        "missing": [],
+        "blocked": []
+      },
+      "followed": "Camera · Puffin",
+      "returnedCamera": "Camera · Sable"
+    }
+  ],
+  "errors": [],
+  "interactionPassed": true
+}

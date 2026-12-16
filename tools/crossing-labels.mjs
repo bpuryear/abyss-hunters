@@ -37,7 +37,7 @@ try{
       const faces=await document.fonts.load(font,'KITE')
       if(!faces.length)throw Error('IBM Plex Mono unavailable')
       const names=['KITE 7','GREY TERN','ELDER','NORTH SOUND','WEST STAR','JUNIPER','MARSH LIGHT','SKYLARK']
-      const summary={nearPairs:0,excursions:0,geometry:[],endTravel:0,endJump:0,rerouted:0,extraLength:0,maxExtra:0,travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
+      const summary={clip:[],nearPairs:0,excursions:0,geometry:[],endTravel:0,endJump:0,rerouted:0,extraLength:0,maxExtra:0,travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
         leaderPairs:0,leaderPairFrames:0,westStarPairs:0,leaderPairCounts:{},
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
@@ -137,7 +137,8 @@ try{
           if(direct<=2)continue
           const {a,b}=segments[leaders.length]
           const [x,y]=a,dx=b[0]-x,dy=b[1]-y,length=Math.hypot(dx,dy)
-          if(Math.abs(Math.hypot(x-mx,y-my)-12)>.01)throw Error('Unexpected leader origin')
+          const offset=Math.hypot(x-mx,y-my)-12
+          if(offset<-.01||offset>2.01||Math.abs((x-mx)*dy-(y-my)*dx)>.01)throw Error('Unexpected leader origin')
           const last=ends.get(id)
           if(last){
             const jump=Math.hypot(b[0]-last[0],b[1]-last[1])
@@ -149,12 +150,18 @@ try{
             summary.endJump=Math.max(summary.endJump,jump)
           }
           ends.set(id,b)
-          if(Math.abs(length-direct)>.01){
+          // Compare the same routed lengths as before the paint-only trim.
+          // The new painter keeps 85% or removes six px at the caption.
+          const trimmed=offset>.01
+          const original=trimmed?Math.min(length+offset+6,(length+offset)/.85):length
+
+          if(trimmed&&Math.abs(offset-Math.min(2,original*.1))>.01)throw Error('Unexpected marker gap')
+          if(Math.abs(original-direct)>.01){
             summary.rerouted++
-            summary.extraLength+=length-direct
-            summary.maxExtra=Math.max(summary.maxExtra,length-direct)
+            summary.extraLength+=original-direct
+            summary.maxExtra=Math.max(summary.maxExtra,original-direct)
             row.routes??=[]
-            row.routes.push({name:names[id],a,b,extra:length-direct})
+            row.routes.push({name:names[id],a,b,extra:original-direct})
           }
           const leader={id,a,b}
           for(const previous of leaders){
@@ -205,13 +212,15 @@ try{
         summary.slotJumps+=row.jumps.length
         for(const key of ['overlaps','inkOverlaps','hitOverlaps'])summary[key]+=row[key]
         summary.frames.push(row)
+        if(frame>=45&&messages&&scale===1.25)summary.clip.push({frame,marks,png:canvas.toDataURL()})
         if(frame===57&&messages&&scale===1.25)summary.late=canvas.toDataURL()
         if(frame===58&&messages&&scale===1.5)summary.west=canvas.toDataURL()
         if(frame===30)summary.crossing=canvas.toDataURL()
       }
       return summary
     },{scale,messages,drift})
-    const {crossing,late,west,frames,widths,geometry,...totals}=run
+    const {crossing,late,west,clip,frames,widths,geometry,...totals}=run
+    if(clip.length)await writeFile(out+'/clip.json',JSON.stringify({sha256:report.sha256,drift,clip}))
     totals.geometryHash=createHash('sha256').update(JSON.stringify(geometry)).digest('hex')
     if(west)await writeFile(out+'/west.png',Buffer.from(west.split(',')[1],'base64'))
     if(late)await writeFile(out+'/messages-125-late.png',Buffer.from(late.split(',')[1],'base64'))
@@ -225,10 +234,17 @@ try{
     const previous=JSON.parse(await readFile('docs/evidence/'+reference,'utf8'))
     const comparison=JSON.parse(await readFile('docs/evidence/leader-pairs/comparison.json','utf8'))
     const limits=comparison.after[drift?'drift':'fixed'].runs
+    const current=JSON.parse(await readFile('docs/evidence/west-star/metrics.json','utf8')).new.runs
+    assert.ok(report.runs.reduce((sum,r)=>sum+r.nearPairs,0)<=(drift?10:16),'subpixel pairs increased')
     for(const run of report.runs){
       const old=previous.runs.find(r=>r.scale===run.scale&&r.messages===run.messages)
       assert.equal(run.leaderFrames,0)
       assert.equal(run.westStarPairs,0)
+      assert.equal(run.excursions,0)
+      const main=current.find(r=>r.drift===drift&&r.messages===run.messages&&r.scale===run.scale)
+      assert.equal(run.geometryHash,main.geometryHash)
+      for(const key of ['leaderPairs','endTravel','slotJumps'])assert.ok(run[key]<=main[key]+1e-6,key)
+      if(run.messages&&run.scale===1.25)assert.ok(run.frames[57].marshGap>=2)
       assert.ok(run.maxExtra<=125)
       const limit=limits.find(r=>r.scale===run.scale&&r.messages===run.messages)
       // Repeated small shifts never reach the 20px jump counter.
