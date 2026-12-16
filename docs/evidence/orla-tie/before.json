@@ -1,0 +1,46 @@
+{
+  "baseline": true,
+  "sha256": "d57f5c16ecdade1fcc557f379e3d2069c96ab8ac8da08e11127f9ff961196422",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "wait": 246,
+      "checkpoint": "11:19",
+      "arrival": "12:19",
+      "margin": 1,
+      "clock": "11:19 / 35:00",
+      "text": "Orla arrives in 01:00",
+      "late": false,
+      "fits": true,
+      "storageUnchanged": true
+    },
+    {
+      "wait": 247,
+      "checkpoint": "11:20",
+      "arrival": "12:19",
+      "margin": 0,
+      "clock": "11:20 / 35:00",
+      "text": "Orla arrives in 00:59",
+      "late": false,
+      "fits": true,
+      "storageUnchanged": true
+    },
+    {
+      "wait": 248,
+      "checkpoint": "11:21",
+      "arrival": "12:19",
+      "margin": -1,
+      "clock": "11:21 / 35:00",
+      "text": "Orla arrives in 00:58",
+      "late": true,
+      "fits": true,
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "247 s wait: Orla arrives in 00:59 (late=false)",
+    "248 s wait: Orla arrives in 00:58 (late=true)"
+  ],
+  "passed": false
+}
