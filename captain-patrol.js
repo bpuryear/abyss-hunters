@@ -2,6 +2,14 @@ import {mailSite,recorderSite,ferryDue,campaignSeeds,patrolArea,pickupDue,relief
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
+// Optional opening orders for the three fictional mornings at departure speed.
+// Allow for the turn out of port and Lark's motion. No later course corrections.
+export const approachCourses={
+  ferry:{heading:22,place:'Morrow'},onward:{heading:22,place:'Lark'},
+  survey:{heading:22,place:'Linden Roads'},replacement:{heading:334,place:'West Pier'},
+  recovery:{heading:323,place:'Recorder'}
+}
+
 export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')

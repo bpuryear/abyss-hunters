@@ -169,3 +169,7 @@
 #finalNews button span{display:block;color:#495852;font:600 .82rem var(--mono)}
 #finalNews button strong{display:block;font:700 1.42rem/1.15 var(--book);margin:.4rem 0}
 #panel #finalNews button[data-story]:is(:hover,:focus-visible){outline:2px solid #34514d;outline-offset:-2px;background:#fff4d6}
+
+#openingCourse:not([hidden]){display:flex;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.94rem}
+#openingCourse span{color:#b2cbc2;margin-right:auto}
+#panel #openingCourse button{width:auto;padding:.4rem .65rem}

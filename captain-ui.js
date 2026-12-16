@@ -1,5 +1,5 @@
 import {currentAt} from './current.js'
-import {startCareerPatrol} from './captain-patrol.js'
+import {startCareerPatrol,approachCourses} from './captain-patrol.js'
 import {afterFerryDeadline,utc,campaignSeeds,diversionAt,recorderSite,recoveryOffered,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const date='18 June 1984 · 06:00 UTC'
@@ -115,7 +115,11 @@ function chart(mission,choice,exits,linden){
   return `
 <svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea. ${description} ${west?'West':'East'} exit selected for return. ${first?'':'North Haven closed.'}">
 ${chartCoast}
-  <path d="M270 223L${pending?x:linden?exits.east.x:exits.west.x} ${pending?y:linden?exits.east.y:exits.west.y}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M270 223L${pending?x:linden?exits.east.x:exits.west.x} ${pending?y:linden?exits.east.y:exits.west.y}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5" opacity="${pending?'.45':'1'}"/>
+  ${pending?`<g id="courseArrow" fill="#fff">
+    <path d="M-1.6 0V-26H-7L0 -39L7 -26H1.6V0Z"/>
+    <text y="-8" font-weight="700"></text>
+  </g>`:''}
   ${exit('West',exits.west.x,exits.west.y,west,1)}
   ${exit('East',exits.east.x,exits.east.y,!west,-1)}
   ${visible?`<g fill="currentColor" color="${pending?'#ffce77':'#a6efca'}">
@@ -141,7 +145,7 @@ export function patrolBoard(show,name,onSail,onBack,seed=7){
     '<p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p><p><b>06:20</b> · Storm forecast for North Haven.</p>',undefined,'ferry',seed)
 }
 
-export function secondBoard(show,career,sail,back,stay,selection,linden=false){
+export function secondBoard(show,career,sail,back,stay,selection,linden=false,orders=new Set()){
   const {responder,reliefAvailable}=afterFerryDeadline(career.portReport)
   const onward=responder==='Sable'&&reliefAvailable
   const yesterday=career.portReport.at===null&&reliefAvailable?'06:15 UTC · Lark will cover the ferry and cancel its supply run.':
@@ -166,12 +170,12 @@ export function secondBoard(show,career,sail,back,stay,selection,linden=false){
       <button id="keepOrdersAtPort" data-keep-board>Back to orders</button>
       <button id="confirmStay">Stay and advance time</button>`,'')
     const cancel=document.getElementById('keepOrdersAtPort')
-    cancel.onclick=()=>secondBoard(show,career,sail,back,stay,choice,area)
+    cancel.onclick=()=>secondBoard(show,career,sail,back,stay,choice,area,orders)
     cancel.focus()
     document.getElementById('confirmStay').onclick=stay
   }
   departureBoard(show,career.name,sail,back,onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · ${storm}</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey?'survey':recovery?'recovery':null,linden)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · ${storm}</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey?'survey':recovery?'recovery':null,linden,orders)
 }
 
 const previews={
@@ -185,7 +189,7 @@ const previews={
   explore:['Free patrol','West Sound · No deadline for patrol','Manual helm · 338° ordered. No pickup assigned. West exit selected.']
 }
 
-function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,extra,linden=false){
+function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,extra,linden=false,orders=new Set()){
   const first=mission==='ferry',free=first?'free':'explore'
   const survey=extra==='survey',recovery=extra==='recovery'
   const exits=campaignExits(seed)
@@ -216,6 +220,11 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
             <button id="areaLinden">Linden Roads</button>
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
+          <div id="openingCourse" role="group" aria-label="Manual starting heading">
+            <span>Initial heading</span>
+            <button id="keepCourse">036° · Current</button>
+            <button id="approachCourse"></button>
+          </div>
           <p id="patrolContext"></p>
           <p>East exit ${exits.east.km} km, West ${exits.west.km} km. Start paused. Esc to save.</p>
           ${first?'':`<p id="eastWindow"><b>East exit closed · ${utc(diversionAt)}–${utc(reopenAt)} UTC</b><br>North Haven traffic diverts through East. Wait or use West.</p>`}
@@ -235,14 +244,38 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   const west=document.getElementById('areaWest'),east=document.getElementById('areaLinden')
   west.onclick=()=>{linden=false;preview(free)}
   east.onclick=()=>{linden=true;preview(free)}
+  const course=document.getElementById('openingCourse')
+  const keep=document.getElementById('keepCourse'),toward=document.getElementById('approachCourse')
+  function selectHeading(choice,approach){
+    const angle=approach?approachCourses[choice].heading:36
+    const arrow=board.querySelector('#courseArrow')
+    arrow.setAttribute('transform','translate(270 223)')
+    arrow.firstElementChild.setAttribute('transform','rotate('+angle+')')
+    const label=arrow.lastElementChild
+    label.setAttribute('x',angle>180?-30:30)
+    label.setAttribute('text-anchor',angle>180?'end':'start')
+    label.textContent=String(angle).padStart(3,'0')+'°'
+    if(approach)orders.add(choice)
+    else orders.delete(choice)
+    keep.setAttribute('aria-pressed',!approach)
+    toward.setAttribute('aria-pressed',approach)
+  }
   function preview(choice){
     const visiting=choice===free&&linden
+    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits,visiting)
     areas.hidden=choice!==free
+    course.hidden=choice===free
+    if(!course.hidden){
+      const {heading,place}=approachCourses[choice]
+      toward.textContent=String(heading).padStart(3,'0')+'° · '+place
+      keep.onclick=()=>selectHeading(choice,false)
+      toward.onclick=()=>selectHeading(choice,true)
+      selectHeading(choice,orders.has(choice))
+    }
     west.setAttribute('aria-pressed',!linden)
     east.setAttribute('aria-pressed',linden)
     board.dataset.preview=choice
     document.getElementById('returnEstimate').innerHTML=estimateText(choice,seed,visiting)
-    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits,visiting)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
     document.getElementById('patrolContext').textContent=first?
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
@@ -262,9 +295,9 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       'Passing within 400 m of Morrow by 06:15 UTC takes passengers aboard. Turn away to skip.':
       'No pickup assigned.')]:previews[choice]
     const exit=(choice===free&&!visiting)||choice==='replacement'||choice==='recovery'?exits.west:exits.east
-    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit. ${choice===free?'No auto-stop. Q to compare or switch exits.':'Q shows updated holds if the port pilot switches exits.'}`
+    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit. ${choice===free?'No auto-stop. Q to compare or switch exits.':'Manual helm. No auto-stop. Q compares exits at sea.'}`
     sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
-    sail.onclick=()=>onSail(choice,visiting)
+    sail.onclick=()=>onSail(choice,visiting,orders.has(choice))
   }
   for(const option of options)option.onclick=()=>preview(option.dataset.patrol)
   if(!first)document.getElementById('stayPort').onclick=()=>confirm(board.dataset.preview,linden)
