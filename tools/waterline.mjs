@@ -9,11 +9,12 @@ import assert from 'node:assert/strict'
 const require=createRequire(process.cwd()+'/package.json')
 const {build}=require('esbuild')
 const {chromium}=require('playwright-core')
-const baseline='36b2369c908e9ee305b84dc6be4d44a4f79f9519'
-const before=process.argv.includes('--before')
+const edgeBefore=process.argv.includes('--edge-before')
+const baseline=edgeBefore?'30c1b76403e8d0b40eab2edca3c11afddfc2df93':'36b2369c908e9ee305b84dc6be4d44a4f79f9519'
+const before=edgeBefore||process.argv.includes('--before')
 const economy=process.env.ECO==='1'
 const film=process.env.FILM==='1'
-const out=process.env.OUT||'results/waterline/'+(before?'before':'after')+(economy?'-eco':'')+(film?'-film':'')
+const out=process.env.OUT||'results/waterline/'+(edgeBefore?'edge-before':before?'before':'after')+(economy?'-eco':'')+(film?'-film':'')
 const viewport={width:1280,height:720}
 const hash=b=>createHash('sha256').update(b).digest('hex')
 await mkdir(out,{recursive:true})
@@ -82,12 +83,15 @@ try{
  }
  await page.mouse.move(400,320)
  await page.mouse.down()
+ // The 24 fps sequence skips the final millimetres of the crossing.
+ // Bracket the switch on either side, down to submillimetre gaps.
+ const edge=economy?[.840,.8414,.8416,.842]:[1.176,1.1773,1.1775,1.178]
  for(const dy of film?[44]:[37,38,41,42,43,44,45,46,60]){
    await page.mouse.move(400,320+dy)
    // Include the last covered frame and first uncovered frame at 24 fps.
    const crossing=economy?21:29
    const times=film?Array.from({length:46},(_,i)=>i/24):
-     dy===44?[0,(crossing-1)/24,crossing/24,2,4]:dy===41?[0,2]:[0]
+     dy===44?[0,(crossing-1)/24,...edge,crossing/24,2,4]:dy===41?[0,2]:[0]
    for(const t of times){
      const result=await draw(t)
      assert.equal(result.glError,0)
@@ -102,13 +106,17 @@ try{
  assert.ok(Math.abs(crest.depth+1.373)<.01)
  if(!film)assert.ok(log.frames[0].depth>3&&log.frames.at(-1).depth<0)
  const band=crest.buffer[0]*30
- assert.ok(before?crest.tanPixels>.8*band:crest.tanPixels<.05*band,'Check sky fill below the crest at rise-44')
+ assert.ok(before&&!edgeBefore?crest.tanPixels>.8*band:crest.tanPixels<.05*band,'Check sky fill below the crest at rise-44')
+ if(edgeBefore&&!film){
+   const leak=log.frames.find(f=>f.t===edge[2])
+   assert.ok(!leak.wet&&leak.tanPixels>.5*band,'Expected a visible hole on the first dry sample')
+ }
  if(!before){
    for(const f of log.frames){
      // At 2 s a trough uncovers the eye even below mean sea level.
      // At 45 px only the more coarsely sampled crest still covers it.
      const dy=film?44:parseInt(f.file.slice(5))
-     const lastWet=dy===44?(economy?20:28)/24:0
+     const lastWet=dy===44?edge[1]:0
      assert.equal(f.wet,f.t<=lastWet&&dy<=(economy?45:44),f.file)
      assert.ok(f.tanPixels<.05*band,f.file)
    }

@@ -883,7 +883,7 @@ export function createOcean(canvas){
  if(rim)x+=step(vec2(.999),abs(v))*v*74000.;
  // In formation the vertex spacing can exceed a wavelength. Resolve
  // these waves in fragment shading instead of aliasing the hull waterline.
- p=vec3(x.x,water+(aerial>1.||rim?0.:sea(x).x),x.y);
+ p=vec3(x.x,water+(aerial>1.||rim?0.:sea(x).x)+modelMatrix[3].y,x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
  waterMesh.renderOrder=1
@@ -1167,7 +1167,7 @@ export function createOcean(canvas){
    const held=anchor&&pinnedView(anchor,s)
    if(held)camera.position.copy(held.eye)
    sky.position.copy(origin)
-   waterMesh.position.copy(origin)
+   waterMesh.position.set(origin.x,0,origin.z)
    const heading=(s.heading??0)*Math.PI/180
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
@@ -1295,7 +1295,14 @@ export function createOcean(canvas){
    spar?.(b?.plan?s.goal:null,locate,camera,surface-camera.position.y,t,localStorm(s.goal?.y),heading)
    // Near a crest the normal 25 cm near plane can cut a hole in the
    // water. Limit the shorter clip distance to the crossing itself.
-   const near=Math.abs(camera.position.y-surface)<.45?.0125:.25
+   // At millimetre gaps even 12.5 mm can expose the sky through a
+   // clipped wave. Shrink further only in the last 3.5 cm. The 1 mm
+   // floor limits the loss of distant depth precision during a crossing.
+   const gap=Math.abs(camera.position.y-surface)
+   const near=gap<.45?Math.min(.0125,Math.max(.001,gap*.36)):.25
+   // Within 3 mm hold the drawn sheet outside the near plane on the
+   // correct side of the lens. The real eye and water datum stay fixed.
+   waterMesh.position.y=(submerged?1:-1)*Math.max(0,.003-gap)
    if(camera.near!==near){
      camera.near=near
      camera.updateProjectionMatrix()

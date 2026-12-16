@@ -50,3 +50,26 @@ OUT=results/waterline/ships node tools/convoy216.mjs
 ```
 
 All 1,126 tests and the production and offline builds passed. The standalone run reported no external requests or script errors. In separate normal UI runs the three deep patrol views matched the baseline exactly. Fjord, Bergen and Puffin completed the photo, resume and pause checks with unchanged orders. A temporary build including the open bow foam, submerged wash and kelp changes passed 26 focused tests and the Fjord camera run. No branches were merged.
+
+## The final millimetres
+
+The original 24 fps check missed a gap between two frames. At the instant of emergence the lens is in air but the near plane can cut past the wave face. The tan sky and even parts of the hull then appear beneath a diagonal strip of water. The same problem clips detail just before the lens leaves the water.
+
+![Left, the 12.5 mm near plane. Right, revised clipping at the same instant. Full above and Economy below.](evidence/waterline/edge.jpg)
+
+The near plane now shortens again within the last 3.5 cm. The first trial capped it at 1 mm. An independent blind reviewer preferred that version at both quality settings and on both sides of the crossing. One ripple highlight softened. The edge still looks very straight at close range. A finer test exposed another hole only 0.42 mm into the air. The final change holds the rendered sheet at least 3 mm from the eye on the correct side. The camera, water datum, hull and medium decision stay in place. A 1 mm near plane can reduce distant depth precision. Objects at similar distances may flicker during the crossing.
+
+| Norwegian crest at 44 px | Original sky pixels | Revised |
+| --- | ---: | ---: |
+| Full at 1.1775 s | 24,994 / 38,400 | 0 |
+| Full at 1.178 s | 17,818 / 38,400 | 0 |
+| Economy at 0.8416 s | 11,450 / 14,400 | 0 |
+| Economy at 0.842 s | 9,413 / 14,400 | 0 |
+
+The 36 samples matched camera pose, time and medium. All revised frames had zero tan pixels in the test strip and zero GL errors. Of the original 28 images, 27 retained identical hashes. Only the Economy frame at 20/24 s changed. Compare [full before](evidence/waterline/edge-before.json) and [after](evidence/waterline/edge-after.json), [Economy before](evidence/waterline/edge-before-eco.json) and [after](evidence/waterline/edge-after-eco.json).
+
+Use `node tools/waterline.mjs --edge-before` to reproduce 30c1b76, then repeat without the flag. Set `ECO=1` for the second pair. The 1,126 branch tests, build, offline export, standalone check, 2,400 wave samples, 105 m patrol and three convoy inspections passed.
+
+### Integration with the new wave response
+
+[The new camera in #74](https://github.com/bpuryear/abyss-hunters/pull/74) deliberately keeps the eye underwater on the original follow path. In an isolated combination with cf4082c we used free orbit and 43 px instead. Preserve the latest per-release wake lift, the local crest decision after shake and the new lighting there. Both quality settings passed 16 samples each, including 1.1674 and 1.1678 s at full detail and 0.7514 and 0.7518 s in Economy. All 1,163 tests passed. The 15 normal gameplay poses retained their orders, times and headings. JPEG changes from the earlier #74 captures were confined to the left instrument area. The deeper views still lose some keel contrast.
