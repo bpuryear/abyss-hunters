@@ -51,6 +51,12 @@ function secondPatrol({mission,ending,secondReport}){
   </section>`
 }
 
+export function portUpdate(career){
+  if(career.events.includes('lark-sailing'))return 'Lark sailed at 06:00 with the island mail.'
+  if(career.events.includes('west-pier-replacement'))return 'The West Pier pickup window closed at 06:20.'
+  return 'No pickup was scheduled.'
+}
+
 export function retrospective(show,career,home){
   const returned=career.ending.location==='port'
   show('Ceasefire',`
@@ -66,13 +72,14 @@ export function retrospective(show,career,home){
         </div>
         <div>
           <strong>24 h 45 min in command</strong>
-          <p>2 patrols · ${returned?'2 returns':'1 return'}</p>
+          <p>${career.stayed?'1 patrol · 1 return':returned?'2 patrols · 2 returns':'2 patrols · 1 return'}</p>
         </div>
       </section>
       <div class="reviewLedger">
         ${firstPatrol(career.portReport)}
-        ${secondPatrol(career)}
+        ${career.stayed?'':secondPatrol(career)}
       </div>
+      ${career.stayed?`<p class="portStay"><b>19 June · Faslane</b> · Sable remained in port. ${portUpdate(career)}</p>`:''}
       <section class="reviewStorm">
         <h3>Elsewhere · North Haven</h3>
         <p>The storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.</p>

@@ -37,7 +37,12 @@ function secondEvents(events,report){
     available(report,'replacement')?['west-pier-replacement']:[]
   return [...events,...extra,'north-haven-closed']
 }
-const waitStart=report=>Math.max(ceasefireAt-5,report.time)
+const waitStart=report=>Math.max(ceasefireAt-5,report?.time??0)
+function stayedAtFaslane(career){
+  // Advance the world clock without inventing another departure or assignment.
+  return {...career,stayed:true,waiting:true,calendar:calendar(secondDeparture,waitStart()),
+    events:secondEvents(career.events,career.portReport)}
+}
 const endingEvents=['north-haven-diversion','ceasefire']
 function validCollection(mission,time,collectedAt){
   const due=mission==='onward'?900:mission==='replacement'?1200:0
@@ -54,7 +59,15 @@ function validCareer(c){
   if(first){
     if(!validReport(first))return false
     canonical.portReport=first
-    if(c.departure===secondDeparture){
+    if(c.stayed===true){
+      Object.assign(canonical,stayedAtFaslane(canonical))
+      if(c.ending){
+        if(c.ending.location!=='port'||c.ending.collectedAt!==null||Object.keys(c.ending).length!==2)return false
+        delete canonical.waiting
+        canonical.ending=c.ending
+        canonical.events.push(...endingEvents)
+      }
+    }else if(c.departure===secondDeparture){
       if(!available(first,c.mission))return false
       canonical.mission=c.mission
       canonical.departure=secondDeparture
@@ -79,20 +92,21 @@ function validCareer(c){
     }
   }
   if(Object.keys(c).length!==Object.keys(canonical).length)return false
-  const elapsed=(Date.parse(c.calendar)-Date.parse(canonical.departure))/1000
+  const clockStart=canonical.stayed?secondDeparture:canonical.departure
+  const elapsed=(Date.parse(c.calendar)-Date.parse(clockStart))/1000
   if(!Number.isInteger(elapsed)||elapsed<0)return false
   if(canonical.ending){
     if(elapsed!==ceasefireAt)return false
   }else if(canonical.waiting){
     if(elapsed!==waitStart(second))return false
   }else if(inPort(c)?elapsed!==(second??first).time:elapsed>=86400)return false
-  canonical.calendar=calendar(canonical.departure,elapsed)
+  canonical.calendar=calendar(clockStart,elapsed)
   return Object.keys(canonical).every(k=>k==='events'?
     JSON.stringify(c.events)===JSON.stringify(canonical.events):c[k]===canonical[k])
 }
 
 export function nextCaptain(career,mission){
-  if(!validCareer(career)||!inPort(career)||career.secondReport||!available(career.portReport,mission))return null
+  if(!validCareer(career)||!inPort(career)||career.stayed||career.secondReport||!available(career.portReport,mission))return null
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
     portReport:{...career.portReport},events:secondEvents(career.events,career.portReport)}
 }
@@ -156,6 +170,13 @@ export function settleCaptain(career,state,expected,storage){
   }catch{return invalid()}
 }
 
+export function stayCaptain(career,expected,storage){
+  if(!validCareer(career)||!inPort(career)||career.departure!==departure||career.stayed)return invalid()
+  const saved=stayedAtFaslane(career)
+  const result=write(saved,null,expected,storage)
+  return result.ok?{...result,career:saved}:result
+}
+
 export function waitCaptain(career,expected,storage){
   try{
     if(!validCareer(career)||!career.secondReport||career.waiting||career.ending||
@@ -170,11 +191,11 @@ export function waitCaptain(career,expected,storage){
 // from the last port report. The terminal record never needs a replay.
 export function endCaptain(career,state,expected,storage){
   try{
-    if(!validCareer(career)||career.departure!==secondDeparture||career.ending)return invalid()
+    if(!validCareer(career)||(!career.stayed&&career.departure!==secondDeparture)||career.ending)return invalid()
     let ending
     if(state===null){
-      if(!career.secondReport)return invalid()
-      ending={location:'port',collectedAt:career.secondReport.collectedAt}
+      if(!career.secondReport&&!career.stayed)return invalid()
+      ending={location:'port',collectedAt:career.secondReport?.collectedAt??null}
     }else{
       if(inPort(career)||state.battle.career.legacy||state.result!=='ceasefire'||state.time!==ceasefireAt||!samePatrol(career,state))
         return invalid()

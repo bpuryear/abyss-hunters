@@ -1,6 +1,6 @@
 import {ceasefireAt} from './captain-calendar.js'
-import {ferryCredit,firstDuty,retrospective} from './captain-review.js'
-import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,waitCaptain} from './captain-save.js'
+import {ferryCredit,firstDuty,portUpdate,retrospective} from './captain-review.js'
+import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
@@ -98,12 +98,14 @@ export function captainFlow(show,launch,button,home){
     retrospective(show,captain,home)
   }
   function awaitNews(){
-    const elapsed=(Date.parse(captain.calendar)-Date.parse(captain.departure))/1000
+    const start=Date.parse(captain.calendar.slice(0,10)+'T06:00:00Z')
+    const elapsed=(Date.parse(captain.calendar)-start)/1000
     show('Faslane · Radio watch','<p>19 June 1984 · <span id="radioTime"></span> UTC</p>'+
+      (captain.stayed?'<p>HMS Sable remained in port. '+portUpdate(captain)+'</p>':'')+
       '<p>North Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.</p>'+
       '<button id="waitNormal">Listen at 1×</button><button id="waitFast">Listen at 32×</button>'+button('home','Title screen'),'')
     const clock=document.getElementById('radioTime')
-    const stamp=t=>clock.textContent=new Date(Date.parse(captain.departure)+t*1000).toISOString().slice(11,19)
+    const stamp=t=>clock.textContent=new Date(start+t*1000).toISOString().slice(11,19)
     stamp(elapsed)
     const normal=document.getElementById('waitNormal'),fast=document.getElementById('waitFast')
     function listen(rate){
@@ -121,7 +123,7 @@ export function captainFlow(show,launch,button,home){
     fast.onclick=()=>listen(32)
   }
   function wait(){
-    const saved=waitCaptain(captain,expected)
+    const saved=captain.secondReport?waitCaptain(captain,expected):stayCaptain(captain,expected)
     if(!saved.ok)return portError(saved.reason)
     captain=saved.career
     expected=saved.raw
@@ -142,7 +144,7 @@ export function captainFlow(show,launch,button,home){
       (second?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
     if(second&&!archived)document.getElementById('waitAccord').onclick=wait
-    if(!second)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port)
+    if(!second)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
     document.getElementById('serviceRecord').onclick=()=>{
       show('Service record','<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane</p>'+
         '<p>Patrol 1 · 18 June 1984 · '+firstDuty(first)+'<br>'+passengers+'</p>'+
