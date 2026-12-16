@@ -444,3 +444,32 @@ Reproduce with `BUILD=dist/Abyss.html OUT=results/focus node tools/captain-clock
 Three independent Astra readers each saw one capture immediately after Enter. The [baseline reader](evidence/survey-focus/control.jpg) could not tell if volunteering had worked. The [running reader](evidence/survey-focus/1440-running-Enter-activation.jpg) identified a missed survey and continuing free patrol. The [paused reader](evidence/survey-focus/1440-paused-Enter-activation.jpg) identified a survey at 0/60 and the need to resume. These observations cover the visible result. Screen reader behavior and human recognition remain untested.
 
 [Eight revised runs](evidence/survey-focus/revised.json) compared Enter and Space while paused or running. Unintended dismissals fell from four of four to zero of four. In all four paused runs, the first 59 samples were followed by a [report at 06:20](evidence/survey-focus/1920-paused-Space-sent.jpg). The two-line task, helm orders and saved bytes survived the comparison. [Six additional runs](evidence/survey-focus/edges.json) checked a held key, focus on Compare exits and the [distance restriction](evidence/survey-focus/1920-running-distance-activation.jpg) at elapsed 16:50. The distance case uses a separate departure stopped immediately.
+
+## Independent free patrol runs
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Three separate Astra 6.3 players used screenshots and browser inputs only on build 76c7f4c. Each started at the title, named a captain in 1984, sailed free in an assigned area, saved underway, reloaded, continued and returned. They were asked who helped, what changed independently and what they would do next. No control hints, full log or access to the game source. The area and seed were constrained, so this measures understanding after a free patrol, not spontaneous choice of patrol.
+
+| Inputs and checkpoints | Saved elapsed | Port outcome checked against save | Player's next choice from Review orders |
+| --- | --- | --- | --- |
+| [Loch](evidence/captain-first-use/l.json) · West Sound 7 | 00:04 | [06:31:39](evidence/captain-first-use/l-017.jpg) · Lark responded at 06:15, cancelling its supply run | [Pier supplies](evidence/captain-first-use/l-018.jpg) · collect at West Pier by 06:20 |
+| [Mackenzie](evidence/captain-first-use/m.json) · Linden Roads 7 | 04:22 | [06:22:25](evidence/captain-first-use/m-012.jpg) · Sable responded at 06:07:31, freeing Lark | [Island mail](evidence/captain-first-use/m-013.jpg) · meet Lark before 06:15 |
+| [Nash](evidence/captain-first-use/n.json) · West Sound 8 | 00:05 | [06:39:13](evidence/captain-first-use/n-020.jpg) · no response by 06:15, Lark unavailable | [Weather survey](evidence/captain-first-use/n-022.jpg) · complete a continuous minute by 06:20. Also identified Pier supplies |
+
+All three correctly identified the responder or lack of one, distinguished the North Haven storm from their own actions and named a playable departure without Service record. They stopped at orders. No second voyage, human usability estimate, genre comparison or hardware performance result follows from these runs.
+
+- Loch expected 1× then Play to accelerate. After Continue, selected 32× and used Q to discover the original course would miss West. Changed heading and slowed to 3 kn for the hold. Reported conflicting pause cues in [exit comparison](evidence/captain-first-use/l-011.jpg) and uncertainty about why Fjord changed the waits.
+- Mackenzie reported no wrong action. [Book before 06:00](evidence/captain-first-use/m-009.jpg) looked expired at 06:04:22 UTC. The deadline is six minutes elapsed. Booking East worked and the original course sufficed with the shorter wait.
+- Nash also expected 1× to accelerate directly, then found 32× after Continue. Overshot West by 37 m, turned back and increased to 4 kn to enter. Both West players reported Q did nothing from a focused helm slider (frame 014 in each run). They reached comparison again after clicking elsewhere. Focus and player interpretations are reports, not assertions in the replay.
+
+Loch and Nash used 1440×900 at 120% and Mackenzie used 1920×1080 at 100%. Node 24.22.3 and Linux Chromium 156.0.8078.79. Offline build SHA-256 and raw save bytes are in each trace. All three reproduced byte-identical JSON reports across 56 captures, including the saved slots before and after reload and at return. The harness checks slot hashes and page errors. It does not compare pixels. Time advances in explicit one-second browser clock steps at the selected game rate between decisions.
+
+Run from the recorded game revision with the harness and evidence present. Each output directory must be new. Set CHROME for a different Chromium executable.
+
+```sh
+npm run build && npm run offline
+for id in l m n; do
+  trace=docs/evidence/captain-first-use/$id.json
+  REPLAY="$trace" OUT="/tmp/first-use-$id" node tools/captain-first-use.mjs || exit 1
+  cmp "$trace" "/tmp/first-use-$id/report.json" || exit 1
+done
+```
