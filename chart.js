@@ -1,3 +1,4 @@
+import {eastReserved} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -786,7 +787,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A filtered chart may have a sweep event but no published escort.
     // Do not infer its position from a route line or gate decorations.
     const ship=s.battle?.sweep&&s.contacts.find(v=>v.id==='C06')
-    const northClosed=traffic&&(occupied(traffic,s.time)||ship&&escortAt(s,'main'))
+    const northClosed=traffic&&(eastReserved(s)||occupied(traffic,s.time)||ship&&escortAt(s,'main'))
     const outerClosed=outerShip||ship&&escortAt(s,'alternate')
     const northClosure=!s.battle?.civilianCrossing?'':northClosed?' · CLOSED':' · CLEAR NOW'
     const outerClosure=!s.battle?.civilianCrossing?'':outerClosed?' · CLOSED':' · CLEAR NOW'

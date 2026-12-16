@@ -1,3 +1,4 @@
+import {eastReserved,reopenAt} from './captain-calendar.js'
 import {watchView} from './watch-view.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue} from './cargo.js'
 import {unlocked} from './withdrawal.js'
@@ -45,6 +46,7 @@ export function laneReadout(s,lane){
   const held=escortAt(s,lane)
   const inbound=sweep?.lane===lane&&!sweep.done&&!held
   const title=t[lane].name
+  if(lane==='main'&&eastReserved(s))return {title,closed:true,text:'Closed · North Haven traffic · '+clock(reopenAt-s.time)+' left'}
   if(lane==='alternate'&&s.battle.civilianCrossing){
     const member=convoyAtOuter(s)
     // A scheduled departure for Tern says nothing about when civilians clear.

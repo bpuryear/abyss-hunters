@@ -1,3 +1,4 @@
+import {eastReserved} from './captain-calendar.js'
 import {unlocked} from './withdrawal.js'
 import {voyageInfo} from './voyage.js'
 import {pilotGate} from './weather.js'
@@ -55,7 +56,7 @@ export function convoyAtOuter(s){
 }
 export function blocked(s){
   const t=s.battle?.traffic
-  return t?.diverted?!!convoyAtOuter(s):occupied(t,s.time)
+  return t?.diverted?!!convoyAtOuter(s):eastReserved(s)||occupied(t,s.time)
 }
 export function switchRoute(s){
   const b=s.battle,t=b.traffic

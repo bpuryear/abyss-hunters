@@ -1,3 +1,4 @@
+import {diversionAt,reopenAt,eastReserved} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -5,6 +6,12 @@ import {clock} from './operations.js'
 export function advanceCareer(s){
   const c=s.battle.career,f=c.ferry
   if(!f){
+    if(!c.legacy){
+      if(s.time===diversionAt-120)return 'North Haven diversion. East exit closes 06:30–06:35 UTC. West remains available.'
+      if(s.time===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
+      if(s.time===reopenAt)return 'North Haven traffic clear. East exit reopened.'
+      if(s.time===2400)return 'Reykjavík talks resume. Joint statement expected at 06:45 UTC.'
+    }
     const p=c.pickup
     if(!p||p.at||s.time>p.due)return
     if(c.mission==='onward')p.x=500+s.time
@@ -33,6 +40,7 @@ export function advanceCareer(s){
 
 export function careerTask(s){
   const b=s.battle,c=b.career,f=c.ferry
+  if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-s.time)}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){
     const p=c.pickup
