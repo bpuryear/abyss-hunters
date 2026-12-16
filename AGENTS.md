@@ -107,6 +107,8 @@ Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge i
 
 Art · [#73](https://github.com/bpuryear/abyss-hunters/issues/73) on `art/sable-mast` owns the playable boat mast geometry and lens transform, starting with 1987 Trafalgar. See [local transforms and paired side and waterline views](docs/MAST_ART.md) at both limits. Build owns station input and state.
 
+Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) on `art/capital-deck` owns the 1987 Iowa exterior. Compare the 270 m ship and its covered and open launches in Coastal drill and matched orbit. Recheck all three turret silhouettes from the bow, beam and stern against the blank covers in fab9a14. Reuse the cloth hook from [#107](https://github.com/bpuryear/abyss-hunters/pull/107) and [#100](https://github.com/bpuryear/abyss-hunters/pull/100). Build owns the camera and simulation state.
+
 ## Standing priority · Sandbox systems first
 
 Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.

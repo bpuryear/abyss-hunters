@@ -1,0 +1,197 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base": "0aa94357f1ee85fd6bc0b810949aab9c8edfe170",
+  "browser": "156.0.8078.79",
+  "historical": "27d649b2fe2162a61d47720eb07897df37f873852e7b41ea5b9aa09bcf3986c2",
+  "deck": "7297c2b45b8a7d1a4e6748403fc2a806f39bc7e6653e7308ad4df613b29ac9cb",
+  "bridge": "aebe9a1e4e4102de7ed2002fdb1507874c865645abe10ce600d350893eaa1ca0",
+  "frames": [
+    {
+      "file": "P6-fore-starboard.jpg",
+      "sha256": "b7e4e3e9e2de8cfe6cab3239344d64a1bd5d8d2cfb5e5dff1e59517a9aaa1c06",
+      "id": "P6",
+      "pose": "fore-starboard",
+      "yaw": 85,
+      "pitch": 35,
+      "t": 3,
+      "detail": [
+        10.84,
+        14,
+        8
+      ],
+      "eye": [
+        9.792419081420537,
+        6.882917236212549,
+        0.8567256581192169
+      ],
+      "distance": 12.000000000000027,
+      "rotation": [
+        -0.2217035710218687,
+        0.64432183276257,
+        0.2031538935183246,
+        0.7031538935183245
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 201354,
+      "points": 0,
+      "lines": 0,
+      "ppm": 88.34446371839053,
+      "name": "Iowa",
+      "length": 270,
+      "beam": 33,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P6-aft-port.jpg",
+      "sha256": "89273f4bfaf4831c4523d1fd6d4daf4b5e448ea819279ba2fc3e399a5ddbb555",
+      "id": "P6",
+      "pose": "aft-port",
+      "yaw": -105,
+      "pitch": 35,
+      "t": 3,
+      "detail": [
+        -10.84,
+        14,
+        35
+      ],
+      "eye": [
+        -9.494881382834642,
+        6.882917236212549,
+        -2.544145798759814
+      ],
+      "distance": 11.999999999999954,
+      "rotation": [
+        -0.18305809221743213,
+        -0.756634528568476,
+        -0.2385659504816621,
+        0.5805860938073312
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 218196,
+      "points": 0,
+      "lines": 0,
+      "ppm": 88.34446371839107,
+      "name": "Iowa",
+      "length": 270,
+      "beam": 33,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P6-both-bays.jpg",
+      "sha256": "897643f31cc8ce3eff0594e5ae1dafb7817f56d41633e863ffe10b49e94df08c",
+      "id": "P6",
+      "pose": "both-bays",
+      "yaw": 64,
+      "pitch": 31,
+      "t": 3,
+      "detail": [
+        10.84,
+        14,
+        21.5
+      ],
+      "eye": [
+        26.964590329368566,
+        18.026332621851907,
+        13.151509440960922
+      ],
+      "distance": 35.00000000000004,
+      "rotation": [
+        -0.22663099605310053,
+        0.5106463407570234,
+        0.14161476362626632,
+        0.8172049712419267
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 201354,
+      "points": 0,
+      "lines": 0,
+      "ppm": 30.28953041773393,
+      "name": "Iowa",
+      "length": 270,
+      "beam": 33,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P6-ordinary.jpg",
+      "sha256": "1971b93f875c1de49e5572fa05778f40c51f0fdcd335b85fafaf821477bfb315",
+      "id": "P6",
+      "pose": "ordinary",
+      "t": 3,
+      "eye": [
+        276.084510238573,
+        14.267586481038002,
+        -4.551559647174827
+      ],
+      "distance": 276.49039316563676,
+      "rotation": [
+        -0.014457828823465569,
+        0.705102833745138,
+        0.014382176733552169,
+        0.7088117648732225
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 201354,
+      "points": 0,
+      "lines": 0,
+      "ppm": 3.834250993254568,
+      "name": "Iowa",
+      "length": 270,
+      "beam": 33,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "P6-distant.jpg",
+      "sha256": "830e172acaa1a1df74452c4a9a49d8016072e439525bfc4f47c40b975e3638ff",
+      "id": "P6",
+      "pose": "distant",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        929.8779721693354,
+        97.73411315525614,
+        1.1368683772161603e-13
+      ],
+      "distance": 934.9999999999998,
+      "rotation": [
+        -0.03599487855593582,
+        0.7039139283905035,
+        0.03576337235992158,
+        0.7084705578448819
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 205450,
+      "points": 0,
+      "lines": 0,
+      "ppm": 1.133832689433892,
+      "name": "Iowa",
+      "length": 270,
+      "beam": 33,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    }
+  ],
+  "stacks": "d42edda2540b1e45f927809f0b7ecb9a1292b68d620fd1cdc315bf0799126de8"
+}
