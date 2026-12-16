@@ -20,42 +20,58 @@ function cloudField(){
 }
 
 export function deckFlash(scene){
-  const quad=new T.PlaneGeometry()
+  // A shallow four-sided cap lets the centre of the light occupy space.
+  // A flat sprite left dark pinholes where it intersected the deck artwork.
+  // The rim stays on the original plane and the hull still occludes the back.
+  const cap=new T.BufferGeometry()
+  cap.setAttribute('position',new T.Float32BufferAttribute([
+    -.5,-.5,0, .5,-.5,0, .5,.5,0, -.5,.5,0, 0,0,.085
+  ],3))
+  cap.setIndex([0,1,4, 1,2,4, 2,3,4, 3,0,4])
   const material=new T.ShaderMaterial({
     transparent:true,depthWrite:false,
     uniforms:{field:{value:cloudField()}},
     vertexShader:`
       varying vec2 st,coord;
-      varying vec2 style;
+      varying vec3 style;
       void main(){
         vec4 eye=modelViewMatrix*instanceMatrix[3];
         eye.xy+=position.xy*instanceMatrix[0].xy;
+        eye.z+=position.z*instanceMatrix[0].y*instanceMatrix[1].x;
         gl_Position=projectionMatrix*eye;
         float angle=instanceMatrix[0].z;
         float c=cos(angle),s=sin(angle);
         st=position.xy*2.;
         coord=.5+.35*mat2(c,s,-s,c)*st;
-        style=instanceMatrix[1].xy;
+        style=instanceMatrix[1].xyz;
       }`,
     fragmentShader:`
       uniform sampler2D field;
       varying vec2 st,coord;
-      varying vec2 style;
+      varying vec3 style;
       void main(){
         float d=length(st);
-        float noise=texture2D(field,coord).r-.5;
-        float r=max(0.,d+noise*.75);
-        float fade=1.-smoothstep(.68,1.,d);
+        // Shared coarse folds break up the outlines. A finer pass picks
+        // up the ridges without cutting dark holes into the bright centre.
+        float folds=texture2D(field,coord).r-.5;
+        float detail=texture2D(field,1.-abs(1.-coord.yx*1.94)).r-.5;
+        float noise=folds+.26*detail;
+        float r=max(0.,d+noise*.63);
+        float fade=1.-smoothstep(.65,1.,d);
         vec3 rgb;
         float alpha;
         if(style.x>0.){
-          float core=1.-smoothstep(.04,.38,r);
-          rgb=mix(vec3(1.,.082,.003),vec3(1.,.96,.55),core*core);
-          alpha=(1.-smoothstep(.19,.56,r))+.55*pow(max(0.,1.-d),2.);
+          float heat=1.-smoothstep(.06,.48,mix(r,d,.24));
+          float flare=1.-smoothstep(.04,.31,r);
+          rgb=mix(vec3(1.,.138,.019),vec3(1.,.66,.21),heat);
+          rgb=mix(rgb,vec3(1.,.99,.89),flare);
+          alpha=(1.-smoothstep(.12,.53,r))+.32*(1.-smoothstep(.08,.92,d));
         }else{
-          float shade=.26+.13*st.y+noise*.57;
-          rgb=vec3(.97,1.,1.04)*max(.045,shade);
-          alpha=1.-smoothstep(.22,.9,r);
+          float edge=smoothstep(.08,.82,r);
+          float light=clamp(.37+.35*st.y+.25*edge+noise,0.,1.);
+          rgb=mix(vec3(.078,.096,.117),vec3(.69,.60,.49),light*light);
+          rgb=mix(rgb,vec3(1.,.34,.08),style.z*(.6+.4*light));
+          alpha=1.-smoothstep(.18,.88,r);
         }
         gl_FragColor=vec4(rgb,min(1.,alpha)*fade*style.y);
         #include <colorspace_fragment>
@@ -64,21 +80,22 @@ export function deckFlash(scene){
   // Reuse batches even when scrubbing a replay or changing the selected model.
   const batches=[],origin=new T.Vector3(),batchSize=16
   function batch(){
-    const mesh=new T.InstancedMesh(quad,material,batchSize*5)
+    const mesh=new T.InstancedMesh(cap,material,batchSize*5)
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
     mesh.frustumCulled=false
     scene.add(mesh)
     batches.push(mesh)
     return mesh
   }
-  // Instance columns store billboard dimensions, spin, colour mode and opacity.
-  function layer(mesh,x,y,z,width,height,spin,hot,opacity){
+  // Instance columns store billboard dimensions, spin, colour mode, opacity and warmth.
+  function layer(mesh,x,y,z,width,height,spin,hot,opacity,warmth=0){
     const data=mesh.instanceMatrix.array,i=mesh.count++*16
     data[i]=width
     data[i+1]=height
     data[i+2]=spin
     data[i+4]=hot
     data[i+5]=opacity
+    data[i+6]=warmth
     data[i+12]=x
     data[i+13]=y
     data[i+14]=z
@@ -95,16 +112,19 @@ export function deckFlash(scene){
       mesh.count=0
       for(let i=start;i<Math.min(points.length,start+batchSize);i++){
         const {x,y,z}=origin.fromArray(points[i]).applyMatrix4(model.matrixWorld)
+        // Fixed phase per emitter keeps the silhouettes distinct on a seek.
+        const phase=2.17*i
+        const lift=1+.32*Math.sin(i*1.37)
         for(let j=0;j<4;j++){
-          const spin=i*1.73+j*2.4+age*.52
-          const size=6+spread*(8+j)
-          const drift=age*(2+j*1.45)
-          layer(mesh,x+drift+Math.cos(spin)*spread*3,y+spread*(1+1.65*j),
-            z+drift*.43+Math.sin(spin)*spread*3,size*1.15,size,spin,0,smoke)
+          const spin=phase+j*2.4+age*.52
+          const size=(6+spread*(7+j))*(1+.19*Math.sin(phase+3.7*j))
+          const drift=age*(1+j*2.5)
+          layer(mesh,x+drift+Math.cos(spin)*spread*4,y+spread*(1+2.55*j)*lift,
+            z+drift*.58+Math.sin(spin)*spread*5,size*1.18,size,spin,0,smoke*(.86-j*.1),glow*.68)
         }
         if(glow>0){
-          const size=22+spread*14
-          layer(mesh,x,y,z,size*1.2,size,i*2.4+age*4,1,glow)
+          const size=(21+spread*14)*(1+.1*Math.cos(phase))
+          layer(mesh,x,y+spread*3.4,z,size*1.17,size*1.08,phase+age*4,1,glow)
         }
       }
       mesh.instanceMatrix.needsUpdate=true

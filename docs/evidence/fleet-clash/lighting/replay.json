@@ -1,0 +1,58 @@
+{
+  "priorMain": "f245b19",
+  "main": "41c4fe3",
+  "viewport": [
+    1440,
+    900
+  ],
+  "frames": [
+    {
+      "frame": "08-warning.jpg",
+      "prior": "2148bc4f4c403c200ad5ecd44d3b09aea65827d54fd38dd82b7ba35da71cf8e7",
+      "final": "2148bc4f4c403c200ad5ecd44d3b09aea65827d54fd38dd82b7ba35da71cf8e7",
+      "equal": true
+    },
+    {
+      "frame": "11-before.jpg",
+      "prior": "9c9ebbb894618efb8d222bdbc639288dc7945777d2a499265a93d23ab1bf0eb5",
+      "final": "9c9ebbb894618efb8d222bdbc639288dc7945777d2a499265a93d23ab1bf0eb5",
+      "equal": true
+    },
+    {
+      "frame": "12-burst.jpg",
+      "prior": "958ee04968d3ce3b7b7386eb5e1804bc2aee60d7cace8b43ccab98a929d39196",
+      "final": "4915c883a0f07b8a5a0050ba2ba7771db67a247f002ce12b1059656edc8fe0c7",
+      "equal": false
+    },
+    {
+      "frame": "13-smoke.jpg",
+      "prior": "9d5fce7be0893c7dc1dc39d6b2f690c6e67e34c3d88681612cfceab30e7deca1",
+      "final": "31631b1f0c505aa49aadfc5bb6891bccc5570d5a5a50139c92ff8bbf2d9ba767",
+      "equal": false
+    },
+    {
+      "frame": "15-report.jpg",
+      "prior": "6ba3423b596fd9fdbb1abf41908d4ccb5310bb1a4f8d268876922a4d9ed34693",
+      "final": "6ba3423b596fd9fdbb1abf41908d4ccb5310bb1a4f8d268876922a4d9ed34693",
+      "equal": true
+    },
+    {
+      "frame": "43-tern.jpg",
+      "prior": "4a32af474e50ea69f08a7de8a8ebcfe6ab3cc1b6ef1f6bd6cd35fef4cf8148ed",
+      "final": "4a32af474e50ea69f08a7de8a8ebcfe6ab3cc1b6ef1f6bd6cd35fef4cf8148ed",
+      "equal": true
+    },
+    {
+      "frame": "47-return.jpg",
+      "prior": "ad1cce24547e0b5bc1e82de91d24f23faf81163d81a422c8b58d24a472d7c291",
+      "final": "b26f408d0a1812958d0ecb9625ef43ccddab8c46a60ce2c659096b704adb467a",
+      "equal": false
+    },
+    {
+      "frame": "50-tern.jpg",
+      "prior": "9f16c34e5c8d5e27a0f2c6e0344469aa3670bb751dc1bbb274099129fabbe0ca",
+      "final": "9f16c34e5c8d5e27a0f2c6e0344469aa3670bb751dc1bbb274099129fabbe0ca",
+      "equal": true
+    }
+  ]
+}
