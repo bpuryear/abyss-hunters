@@ -7,11 +7,16 @@ import {chromium} from 'playwright-core'
 
 const baseline=process.argv.includes('--baseline'),out=process.env.OUT||'results/crew-choice'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html'),url='http://localhost/play'
-const viewport={width:960,height:600}
+const layouts=[
+  {mode:'fresh',width:959,height:720,scale:100},
+  {mode:'resize',width:960,height:720,scale:100},
+  {mode:'chart',width:960,height:600,scale:120},
+  {mode:'sea',width:960,height:600,scale:120}
+]
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const report={baseline,viewport,scale:120,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   runs:[],errors:[],losses:[]}
 function read(){
   const q=sel=>document.querySelector(sel),f=document.activeElement,r=f.getBoundingClientRect(),css=getComputedStyle(f)
@@ -24,12 +29,13 @@ function read(){
     hint:q('#hintText').innerText}
 }
 try{
-  for(const exterior of [false,true])for(const key of ['Space','Enter'])for(const action of ['patch','declinePatch']){
-    // Each key/action pair gets both views, once with the desk open and once closed.
-    const open=(exterior!==(key==='Space'))!==(action==='patch')
-    const name=[exterior?'sea':'chart',key,action,open?'open':'closed'].join('-')
-    const p=await browser.newPage({viewport,storageState:{cookies:[],origins:[
-      {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale:120})}]}
+  for(const {mode,width,height,scale} of layouts)for(const key of ['Space','Enter'])for(const action of ['patch','declinePatch']){
+    const exterior=mode==='sea',narrow=mode==='fresh'||mode==='resize'
+    if(!narrow&&process.argv.includes('--narrow'))continue
+    const open=!narrow&&((exterior!==(key==='Space'))!==(action==='patch'))
+    const name=[mode,key,action,open?'open':'closed'].join('-')
+    const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
+      {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
     ]}})
     p.on('pageerror',e=>report.errors.push(e.message))
     await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -47,16 +53,29 @@ try{
       await press('v')
       await p.waitForSelector('#game.exterior #sea:visible')
     }
-    await p.locator('#stationsToggle').press('Enter')
-    if(!open)await press('Escape')
-    const run={name,key,action,open,nav:open?'Shift+Tab':'Tab',tabs:0}
+    if(!narrow){
+      await p.locator('#stationsToggle').press('Enter')
+      if(!open)await press('Escape')
+    }
+    const run={name,width,height,scale,key,action,open,nav:open?'Shift+Tab':'Tab',tabs:0}
     report.runs.push(run)
     while(!await p.evaluate(id=>document.activeElement.dataset.act===id,action)){
       assert.ok(run.tabs++<32,'Unreachable crew choice '+name)
       await press(run.nav)
     }
+    if(mode==='resize'){
+      assert.ok((await p.evaluate(read)).ring)
+      await p.setViewportSize({width:959,height})
+      await p.waitForSelector('#game:not(.patrolShell)')
+    }
+    const clicks=await p.evaluateHandle(()=>{
+      const actions=[]
+      document.querySelector('#crewCall').addEventListener('click',e=>actions.push(e.target.closest('button')?.dataset.act))
+      return actions
+    })
     const before=run.before=await p.evaluate(read)
-    assert.ok(before.paused&&before.clock==='03:03'&&before.desk===open&&before.exterior===exterior)
+    assert.ok(before.paused&&before.clock===(narrow?'03:03 / 05:30':'03:03')&&before.desk===open&&before.exterior===exterior)
+    assert.equal(before.focus,action)
     assert.ok(before.ring,name+' missing focus')
     assert.deepEqual(before.actions,['patch','declinePatch'])
     await shot('before')
@@ -71,7 +90,18 @@ try{
       !after.choice&&/Patch saved for a later breach/i.test(after.hint)
     if(!effect||after.actions.length)report.losses.push(name+' action not applied')
     if(!after.paused||after.clock!==before.clock)report.losses.push(name+' pause changed')
-    if(!after.ring||after.focus!=='stationsToggle'||after.desk)report.losses.push(name+' focus not restored to Stations')
+    run.activations=await clicks.jsonValue()
+    if(run.activations.length!==1||run.activations[0]!==action)report.losses.push(name+' activation count')
+    const destination=narrow?'pause':'stationsToggle'
+    if(!after.ring||after.focus!==destination||after.desk)report.losses.push(name+' focus not restored to '+destination)
+    if(narrow&&after.paused&&!after.actions.length){
+      await p.evaluate(()=>document.activeElement.blur())
+      await press('Space')
+      assert.equal((await p.evaluate(read)).paused,false)
+      await press('Space')
+      assert.equal((await p.evaluate(read)).paused,true)
+      run.pauseShortcut=true
+    }
     console.log(name,run.tabs,after.focus,after.paused,after.desk,after.choice.split('\n')[0],after.hint)
     await p.close()
   }

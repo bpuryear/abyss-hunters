@@ -1,0 +1,455 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "2e219df4f51859a53b1436151929fc86e35e39d0aacd376eb2e1f76ed437f92e",
+  "runs": [
+    {
+      "name": "fresh-Space-patch-closed",
+      "width": 959,
+      "height": 720,
+      "scale": 100,
+      "key": "Space",
+      "action": "patch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 28,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "storageUnchanged": true,
+      "activations": []
+    },
+    {
+      "name": "fresh-Space-declinePatch-closed",
+      "width": 959,
+      "height": 720,
+      "scale": 100,
+      "key": "Space",
+      "action": "declinePatch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 29,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "storageUnchanged": true,
+      "activations": []
+    },
+    {
+      "name": "fresh-Enter-patch-closed",
+      "width": 959,
+      "height": 720,
+      "scale": 100,
+      "key": "Enter",
+      "action": "patch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 28,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "BODY",
+        "outline": "rgb(228, 229, 219) none 3px",
+        "ring": false,
+        "choice": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "actions": [],
+        "hint": "Paused · Click to preview heading · Space to resume"
+      },
+      "storageUnchanged": true,
+      "activations": [
+        "patch"
+      ],
+      "pauseShortcut": true
+    },
+    {
+      "name": "fresh-Enter-declinePatch-closed",
+      "width": 959,
+      "height": 720,
+      "scale": 100,
+      "key": "Enter",
+      "action": "declinePatch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 29,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "BODY",
+        "outline": "rgb(228, 229, 219) none 3px",
+        "ring": false,
+        "choice": "",
+        "actions": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true,
+      "activations": [
+        "declinePatch"
+      ],
+      "pauseShortcut": true
+    },
+    {
+      "name": "resize-Space-patch-closed",
+      "width": 960,
+      "height": 720,
+      "scale": 100,
+      "key": "Space",
+      "action": "patch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 5,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "storageUnchanged": true,
+      "activations": []
+    },
+    {
+      "name": "resize-Space-declinePatch-closed",
+      "width": 960,
+      "height": 720,
+      "scale": 100,
+      "key": "Space",
+      "action": "declinePatch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 6,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "storageUnchanged": true,
+      "activations": []
+    },
+    {
+      "name": "resize-Enter-patch-closed",
+      "width": 960,
+      "height": 720,
+      "scale": 100,
+      "key": "Enter",
+      "action": "patch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 5,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "BODY",
+        "outline": "rgb(228, 229, 219) none 3px",
+        "ring": false,
+        "choice": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "actions": [],
+        "hint": "Paused · Click to preview heading · Space to resume"
+      },
+      "storageUnchanged": true,
+      "activations": [
+        "patch"
+      ],
+      "pauseShortcut": true
+    },
+    {
+      "name": "resize-Enter-declinePatch-closed",
+      "width": 960,
+      "height": 720,
+      "scale": 100,
+      "key": "Enter",
+      "action": "declinePatch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 6,
+      "before": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03 / 05:30",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "BODY",
+        "outline": "rgb(228, 229, 219) none 3px",
+        "ring": false,
+        "choice": "",
+        "actions": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true,
+      "activations": [
+        "declinePatch"
+      ],
+      "pauseShortcut": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "fresh-Space-patch-closed action not applied",
+    "fresh-Space-patch-closed pause changed",
+    "fresh-Space-patch-closed activation count",
+    "fresh-Space-patch-closed focus not restored to pause",
+    "fresh-Space-declinePatch-closed action not applied",
+    "fresh-Space-declinePatch-closed pause changed",
+    "fresh-Space-declinePatch-closed activation count",
+    "fresh-Space-declinePatch-closed focus not restored to pause",
+    "fresh-Enter-patch-closed focus not restored to pause",
+    "fresh-Enter-declinePatch-closed focus not restored to pause",
+    "resize-Space-patch-closed action not applied",
+    "resize-Space-patch-closed pause changed",
+    "resize-Space-patch-closed activation count",
+    "resize-Space-patch-closed focus not restored to pause",
+    "resize-Space-declinePatch-closed action not applied",
+    "resize-Space-declinePatch-closed pause changed",
+    "resize-Space-declinePatch-closed activation count",
+    "resize-Space-declinePatch-closed focus not restored to pause",
+    "resize-Enter-patch-closed focus not restored to pause",
+    "resize-Enter-declinePatch-closed focus not restored to pause"
+  ],
+  "passed": false
+}

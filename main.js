@@ -1365,13 +1365,13 @@ function refresh(){
     const nextRepair=repairPlan(b.own,b.priority)
     // Expiry can hide both decisions during a live tick. Capture focus
     // before the browser drops it, without interrupting another station.
-    const choice=shell&&$('crewCall').contains(document.activeElement)?document.activeElement:null
+    const choice=$('crewCall').contains(document.activeElement)?document.activeElement:null
     // A newer incident owns this line, even if it arrived in the same frame.
     if(crewNotice&&(!shell||crewNotice.incident!==b.lastOwn))crewNotice=undefined
     const expiry=s.single&&shell&&(crewNotice?.text||recentPatchExpiry(s,review))
     const prompt=s.single?updateCrew(s,projection,$,act,expiry):null
     if(choice&&(!prompt||choice.disabled)){
-      const fallback=$('patrolDesk').hidden?$('stationsToggle'):$('deskClose')
+      const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('stationsToggle'):$('deskClose')
       fallback.focus()
     }
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
@@ -3300,6 +3300,7 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
+  if(e.code==='Space'&&e.target.closest('#crewCall button'))return
   if($('game').classList.contains('patrolShell')){
     if(e.target===$('map')&&e.key==='Enter'&&!external&&!seaRequest&&!measuring&&!plotting&&$('patrolDesk').hidden){
       e.preventDefault()
@@ -3315,7 +3316,7 @@ document.onkeydown=e=>{
     }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #crewCall button, #helm button, #helm input'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #helm button, #helm input'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
