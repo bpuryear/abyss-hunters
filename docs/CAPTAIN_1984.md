@@ -117,6 +117,16 @@ Run `node --test captain-ledger.test.js` for six recorded returns and the undeli
 
 An initial Astra reader could not distinguish two possible mail sailings. After dating the run, two fresh Astra readers each saw one ending (B or C). Both identified Commander Reid, the effect on Lark, the correct credit and the independent accord. They asked how the transfer freed Lark and where delivery counted. The final copy links the transfer to Lark’s availability and explains the return via either exit. These were screen readings. Human comprehension, longer careers and command changes remain untested.
 
+## Campaign timeline
+
+From **Ceasefire**, select **Campaign timeline**. Use Previous event and Next event or move the slider. With the slider focused, Home and End jump to departure and the accord. Steps are events, so two events can share the same time. Back to ceasefire returns focus to the timeline button.
+
+Compare the [return before the diversion](evidence/campaign-timeline/1440-A-88200.jpg) with [Sable still at sea](evidence/campaign-timeline/1440-B-88200.jpg). North Haven closed independently on 18 June at 06:20. East closes the following day at 06:30 and [reopens at 06:35](evidence/campaign-timeline/1440-B-88500.jpg). The harbor stays closed. In the [Faslane case](evidence/campaign-timeline/1440-C-86400.jpg), Lark sails at 06:00 on 19 June while Sable remains in port.
+
+The schematic reuses the departure coastline. Gold marks the subject of the event. The save records no continuous track or actual return exit, so the map cannot show Sable’s route or say a diversion caused a missed delivery. A first Astra reader identified the five-minute closure but found the gold marker ambiguous. The revised chart names the focus and the closure report gives Sable’s status. A second independent Astra reader distinguished the two locations, correctly read the reopening and saw no evidence that the diversion caused Sable’s different whereabouts.
+
+Run `node --test captain-timeline.test.js`, then `npm run build`, `npm run offline` and `node tools/captain-timeline.mjs`. The [browser report](evidence/campaign-timeline/report.json) uses five saved outcomes at 1440×900 with 120% UI and 1920×1080 with 100% UI. It checks event times against the campaign packets, checks the visible and accessible dates, steps backward, seeks by keyboard, restores the review and loads the earlier return. The test uses offline Chromium with simulated saves. It does not measure human comprehension or target hardware performance.
+
 ## Remaining campaign work
 
 The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. Each patrol supports saves for less than 24 simulated hours. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.

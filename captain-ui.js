@@ -58,18 +58,7 @@ function chart(mission,choice){
   }
   return `
 <svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea. ${description} ${west?'West':'East'} exit selected for return. ${first?'':'North Haven closed.'}">
-  <defs>
-    <pattern id="seaSquares" width="52" height="52" patternUnits="userSpaceOnUse">
-      <path d="M52 0H0V52" fill="none" stroke="#668b89" opacity=".42"/>
-    </pattern>
-  </defs>
-  <rect width="540" height="288" fill="url(#seaSquares)"/>
-  <g fill="#62796a" stroke="#a4b8a0" stroke-width="1.4">
-    <path d="M0 0H194L178 20 148 15 130 26 154 29 166 47 133 55 141 72 94 53 102 42 85 32 60 51 91 66 101 89 85 95 44 78 63 105 50 112 19 88 0 100Z"/>
-    <path d="M540 0H400L410 21 381 40 393 57 430 45 412 70 429 85 479 58 481 71 457 83 445 106 462 107 475 97 517 83 496 105 507 122 540 118Z"/>
-    <path d="M0 288V236L31 220 47 231 28 251 70 234 81 250 142 215 163 220 123 252 136 262 91 288ZM540 288V232L495 229 482 251 453 248 421 277 426 288Z"/>
-    <path d="M188 45l23 -11 2 10 -12 11ZM163 247l22 -20 9 6 -10 15ZM371 69l18 -4 -14 18 -18 -2ZM404 83l17 9 -15 11 -12 -9Z"/>
-  </g>
+${chartCoast}
   <path d="M270 223L${pending?x:207} ${pending?y:65}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
   ${exit('West',207,65,west,1)}
   ${exit('East',320.4,91.2,!west,-1)}
@@ -186,3 +175,16 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   preview(selection)
   board.querySelector('[data-patrol][aria-pressed=true]').focus()
 }
+
+export const chartCoast=`  <defs>
+    <pattern id="seaSquares" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0V52" fill="none" stroke="#668b89" opacity=".42"/>
+    </pattern>
+  </defs>
+  <rect width="540" height="288" fill="url(#seaSquares)"/>
+  <g fill="#62796a" stroke="#a4b8a0" stroke-width="1.4">
+    <path d="M0 0H194L178 20 148 15 130 26 154 29 166 47 133 55 141 72 94 53 102 42 85 32 60 51 91 66 101 89 85 95 44 78 63 105 50 112 19 88 0 100Z"/>
+    <path d="M540 0H400L410 21 381 40 393 57 430 45 412 70 429 85 479 58 481 71 457 83 445 106 462 107 475 97 517 83 496 105 507 122 540 118Z"/>
+    <path d="M0 288V236L31 220 47 231 28 251 70 234 81 250 142 215 163 220 123 252 136 262 91 288ZM540 288V232L495 229 482 251 453 248 421 277 426 288Z"/>
+    <path d="M188 45l23 -11 2 10 -12 11ZM163 247l22 -20 9 6 -10 15ZM371 69l18 -4 -14 18 -18 -2ZM404 83l17 9 -15 11 -12 -9Z"/>
+  </g>`

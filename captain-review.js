@@ -1,3 +1,5 @@
+import {showTimeline} from './captain-timeline.js'
+
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
 function stamp(seconds,day=18){
   const elapsed=21600+seconds
@@ -138,9 +140,16 @@ export function retrospective(show,career,home){
         <h3>Elsewhere · North Haven</h3>
         <p>The storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.</p>
       </section>
-      <button class="sail" id="reviewHome">Title screen</button>
+      <div class="reviewActions">
+        <button id="openTimeline">Campaign timeline</button>
+        <button class="sail" id="reviewHome">Title screen</button>
+      </div>
     </div>`,'',false,'captain')
   document.getElementById('reviewName').textContent=career.name
+  document.getElementById('openTimeline').onclick=()=>showTimeline(show,career,()=>{
+    retrospective(show,career,home)
+    document.getElementById('openTimeline').focus()
+  })
   const button=document.getElementById('reviewHome')
   button.onclick=()=>home()
   button.focus()

@@ -1,0 +1,119 @@
+import {ceasefireAt,diversionAt,reopenAt} from './captain-calendar.js'
+import {chartCoast} from './captain-ui.js'
+
+const tomorrow=86400
+const storm=1200
+
+// Seconds since 18 June at 06:00. Reports preserve outcomes but no track or return exit.
+export function campaignHistory({ending,portReport:first,secondReport:second,mission,events,stayed}){
+  if(!ending)return []
+  const history=[]
+  function add(second,source,title,detail,place){
+    history.push({second,source,title,detail,place,
+      haven:second>=storm?'closed':'normal',
+      east:second>=tomorrow+diversionAt&&second<tomorrow+reopenAt?'closed':'normal'})
+  }
+  const ship='HMS Sable',world='Elsewhere'
+  add(0,ship,'First departure',first.mission==='ferry'?
+    'You accepted Morrow’s request to take passengers home.':
+    'You chose free patrol. Taking Morrow’s passengers was optional.','Morrow')
+  if(first.responder==='Sable'){
+    add(first.at,ship,'Passengers aboard',first.reliefAvailable?
+      'You took Morrow’s passengers, freeing Lark for the mail run.':
+      'You took Morrow’s passengers. Lark was unavailable.','Morrow')
+  }else if(first.responder==='Lark'){
+    add(first.at,'Lark','Lark covered the ferry','Lark took Morrow’s passengers and cancelled her supply run.','Morrow')
+  }
+  add(storm,world,'Storm at North Haven','The storm closed the harbor. Traffic would have to divert.','North Haven')
+  add(first.time,ship,'Return to Faslane',first.responder==='Sable'?
+    'Morrow’s passengers reached port.':first.responder==='Lark'?
+    'Sable returned without passengers. Lark handled the transfer.':'Morrow’s request remained open.','Faslane')
+
+  const mail=events.includes('lark-sailing'),pier=events.includes('west-pier-replacement')
+  if(mail)add(tomorrow,'Lark','Island mail sailed','Lark left with the island mail.','Lark')
+  if(pier)add(tomorrow,'West Pier','Supplies ready','The pier offered a replacement pickup until 06:20 UTC.','West Pier')
+  if(stayed){
+    add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
+  }else{
+    const onward=mission==='onward',free=mission==='explore'
+    const cargo=onward?'island mail':'pier supplies'
+    const place=onward?'Lark':'West Pier'
+    add(tomorrow,ship,'Second departure',free?'You chose free patrol in West Sound.':
+      'You accepted the '+cargo+' assignment.',free?'West Sound':place)
+    if(ending.collectedAt!==null)
+      add(tomorrow+ending.collectedAt,ship,'Cargo aboard','You collected the '+cargo+'. Delivery required a return to port.',place)
+    if(second)add(tomorrow+second.time,ship,'Return to Faslane',free?'Free patrol ended in port.':
+      second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane')
+  }
+  const atClosure=stayed||second?.time<=diversionAt?'Sable was in Faslane.':'Sable was at sea.'
+  add(tomorrow+diversionAt,world,'East exit closed',
+    'Diverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. '+atClosure,'East')
+  add(tomorrow+reopenAt,world,'East exit reopened','The diversion ended. Normal traffic rules resumed at East.','East')
+  add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+(ending.location==='port'?
+    'Sable was in Faslane.':ending.collectedAt!==null?'Sable was at sea with undelivered cargo.':'Sable was still at sea.'))
+  return history.sort((a,b)=>a.second-b.second)
+}
+
+function chart({haven,east,place}){
+  const closed=east==='closed',stormy=haven==='closed'
+  const pickup={Morrow:291,Lark:280.5,'West Pier':249,'West Sound':144}[place]
+  const highlight=place==='East'?'East exit':place
+  const ink=site=>site===place?'#ffce77':'#c3e4d6'
+  return `<svg viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea schematic. North Haven ${haven}. East exit ${east}. ${highlight??'Regional event'}.">
+    ${chartCoast}
+    <g text-anchor="middle">
+      <text x="285" y="28" fill="${stormy?'#ffb095':ink('North Haven')}">North Haven${stormy?' closed':''}</text>
+      <circle cx="207" cy="65" r="7" fill="none" stroke="#c3e4d6" stroke-width="2"/>
+      <text x="222" y="71" text-anchor="start">West exit</text>
+      <g fill="${closed?'#ffb095':ink('East')}">
+        <circle cx="320.4" cy="91.2" r="8" fill="none" stroke="currentColor" color="${closed?'#ffb095':ink('East')}" stroke-width="2"/>
+        ${closed?'<path d="M314 85l13 13m0 -13l-13 13" stroke="#ffb095" stroke-width="2"/>':''}
+        <text x="305" y="98" text-anchor="end">East · ${closed?'Closed':'Normal'}</text>
+      </g>
+      ${pickup?`<g fill="#ffce77"><circle cx="${pickup}" cy="170.5" r="6"/>
+        <circle cx="${pickup}" cy="170.5" r="13" fill="none" stroke="#ffce77"/>
+        <text x="${pickup}" y="146">${place}</text></g>`:''}
+      <text x="270" y="242" fill="${ink('Faslane')}">↓ Faslane</text>
+      <text x="270" y="274" fill="#acc6bf" font-size="14">SCHEMATIC${place?` · FOCUS <tspan fill="#ffce77">${highlight}</tspan>`:' · REGIONAL EVENT'}</text>
+    </g>
+  </svg>`
+}
+
+export function showTimeline(show,career,back){
+  const history=campaignHistory(career)
+  const last=history.length-1
+  show('Campaign timeline',`<div id="campaignTimeline">
+    <div id="eventFrame" aria-live="polite"></div>
+    <div class="eventControls">
+      <button id="previousEvent">Previous event</button>
+      <input id="eventSeek" type="range" min="0" max="${last}" value="0" aria-label="Campaign event">
+      <button id="nextEvent" class="sail">Next event</button>
+    </div>
+    <button id="backToReview">Back to ceasefire</button>
+  </div>`,'',false,'captain')
+  const frame=document.getElementById('eventFrame'),seek=document.getElementById('eventSeek')
+  const prev=document.getElementById('previousEvent'),next=document.getElementById('nextEvent')
+  function render(index){
+    const event=history[index]
+    const {second,east,haven,title,source,detail}=event
+    const date=new Date(Date.UTC(1984,5,18,6,0,second))
+    const stamp=date.getUTCDate()+' June · '+date.toISOString().slice(11,19)+' UTC'
+    Object.assign(frame.dataset,{second,east,haven})
+    frame.innerHTML=chart(event)+`<section>
+      <div class="captainStamp">${index+1} / ${history.length} · ${source}</div>
+      <div class="captainDate">${stamp}</div>
+      <h3>${title}</h3><p>${detail}</p>
+    </section>`
+    seek.value=index
+    seek.setAttribute('aria-valuetext',stamp+' · '+title)
+    if((index===last&&next.matches(':focus'))||(index===0&&prev.matches(':focus')))seek.focus()
+    prev.disabled=index===0
+    next.disabled=index===last
+  }
+  prev.onclick=()=>render(seek.valueAsNumber-1)
+  next.onclick=()=>render(seek.valueAsNumber+1)
+  seek.oninput=()=>render(seek.valueAsNumber)
+  document.getElementById('backToReview').onclick=back
+  render(0)
+  next.focus()
+}
