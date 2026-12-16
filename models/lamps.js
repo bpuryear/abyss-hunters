@@ -60,7 +60,7 @@ function shaft(){
           w=(1.-smoothstep(.32,1.,abs(param.x)))*(.28+.42*exp(-u*22.))*pow(max(0.,1.-u),2.);
         }else{
           vec2 d=vec2(param.x,param.y*2.-1.);
-          w=.58*exp(-dot(d,d)*4.5)+1.5*exp(-dot(d,d)*23.);
+          w=.32*exp(-dot(d,d)*5.5)+1.18*exp(-dot(d,d)*28.);
         }
         // Preserve a short warm core in side views where the lens is hidden.
         float core=(1.-smoothstep(0.,.22,param.y))*(1.-param.z);
@@ -72,7 +72,42 @@ function shaft(){
   return new T.Mesh(g,m)
 }
 
-export function installLamps(root,id){
+// Local warm bounce on the deck under the head. The surface test clips the
+// glow at the rail. No light, depth pass or geometry is added to the scene.
+function deckBounce(material,site,power){
+  const anchor=new T.Vector3(...site.lamp)
+  const sweep=new T.Vector3(0,0,1)
+  const previous=material.onBeforeCompile
+  const key=material.customProgramCacheKey()
+  material.customProgramCacheKey=()=>key+'|deck-bounce'
+  material.onBeforeCompile=function(shader,renderer){
+    previous.call(this,shader,renderer)
+    shader.uniforms.lampSite={value:anchor}
+    shader.uniforms.lampSweep={value:sweep}
+    shader.uniforms.lampPower=power
+    const header='varying vec4 deckSurface;\n'
+    shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\ndeckSurface=vec4(position,normal.y);')
+    shader.fragmentShader=header+'uniform vec3 lampSite,lampSweep;uniform float lampPower;\n'+
+      shader.fragmentShader.replace('#include <opaque_fragment>',`
+        if(lampSweep.z>0. && deckSurface.w>.95 && abs(deckSurface.y-lampSite.y)<.09){
+          vec2 delta=deckSurface.xz-lampSite.xz;
+          float r2=dot(delta,delta);
+          if(r2<14.){
+            float along=dot(delta,lampSweep.xy);
+            vec2 spot=delta-lampSweep.xy*1.26;
+            float glow=1.-smoothstep(.04,2.95,dot(spot,spot)-.48*(along-1.26)*(along-1.26));
+            outgoingLight*=.5+.5*smoothstep(.05,.51,r2);
+            outgoingLight+=vec3(.146,.09,.043)*lampPower*glow*glow*smoothstep(.12,.97,along);
+          }
+        }
+        #include <opaque_fragment>
+      `)
+  }
+  return sweep
+}
+
+export function installLamps(root,id,hull=root){
   const site=anchors[id]
   if(!site)return null
   const group=new T.Group()
@@ -82,10 +117,12 @@ export function installLamps(root,id){
     const asset=outfit[key]
     return unpack(asset,gunzipSync(decode(asset.data)).buffer)
   }
+  const lamp=site.lightMesh??'lamp'
+  const cover=site.coverMesh??'pod'
   let head,pod,home,mountFocus
   if(site.mount){
     // The fittings share one opaque draw. Each part has a rigid pivot.
-    const parts=['lamp','plinth','pod']
+    const parts=[lamp,'plinth',cover]
     const g=mergeGeometries(parts.map(geometry))
     const mesh=new T.SkinnedMesh(g,material)
     const indices=new Uint8Array(g.attributes.position.count*4)
@@ -93,7 +130,7 @@ export function installLamps(root,id){
     let at=0
     const bones=parts.map((key,i)=>{
       const bone=new T.Bone()
-      bone.name=key
+      bone.name=['lamp','plinth','pod'][i]
       for(let j=0;j<outfit[key].vertices;j++,at+=4){
         indices[at]=i
         weights[at]=255
@@ -118,7 +155,7 @@ export function installLamps(root,id){
     mesh.userData.fitting=true
     group.add(mesh)
   }else{
-    head=new T.Mesh(geometry('lamp'),material)
+    head=new T.Mesh(geometry(lamp),material)
     head.name='lamp'
     head.userData.fitting=true
     group.add(head)
@@ -129,6 +166,7 @@ export function installLamps(root,id){
   // Share the same dimmer across the glass, bloom and shaft. Keep a
   // blue-black reflection in unlit glass instead of a white painted disc.
   const power=beam.material.uniforms.lampPower
+  const sweep=deckBounce(hull.material,site,power)
   function setDamage(loss){
     power.value=loss===2 ? 0 : loss===1 ? .24 : 1
     beam.visible=power.value>0
@@ -151,6 +189,7 @@ export function installLamps(root,id){
     if(!group.visible)return
     const a=phase+Math.PI*(t%12)/6
     head.rotation.y=yaw+power.value*(.56*Math.sin(a)+.06*Math.sin(2*a))
+    sweep.set(-Math.sin(head.rotation.y),-Math.cos(head.rotation.y),1)
     if(pod){
       const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(a+1.4)
       pod.rotation.y=home+.62*turn*power.value
@@ -158,5 +197,5 @@ export function installLamps(root,id){
   }
   sample(0)
   root.add(group)
-  return {focus:[x,y+1.55,z],mountFocus,sample,setDamage,detail(near){group.visible=near},group}
+  return {focus:[x,y+1.55,z],mountFocus,sample,setDamage,detail(near){group.visible=near;sweep.z=near?1:0},group}
 }

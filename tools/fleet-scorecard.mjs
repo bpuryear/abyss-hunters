@@ -31,7 +31,7 @@ for(const unit of navalRegister){
   const actor=slots[slot]
   const record=packed[id]??yard[id],now=get(rows,id)
   const site=anchors[id],smoke=plumeTriangles(id)
-  const extra=site?outfit.lamp.triangles+34+(site.mount?outfit.plinth.triangles+outfit.pod.triangles:0):0
+  const extra=site?outfit[site.lightMesh??'lamp'].triangles+34+(site.mount?outfit.plinth.triangles+outfit[site.coverMesh??'pod'].triangles:0):0
   const gear=record.deck??refit[id]
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)

@@ -91,7 +91,14 @@ function locate(unit){
   if(!lamp)throw Error('No lamp site on '+unit.model)
   const mount=['Carrier','Escort','Destroyer','Cruiser','Frigate'].includes(unit.role)
     ?find(1.65,1.55,lamp):undefined
-  return {lamp,mount}
+  // Art direction for the fictional deck scenes. Leave legacy paint on
+  // older 1987 subjects and give the squarer superstructures a pale case.
+  const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
+    'kiev','kirov','ticonderoga','virginia','california','kidd','tarawa','whidbey',
+    'narvik','nordkapp','kortenaer','bremen','suffren'].includes(unit.model)
+  const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
+  const coverMesh=mount&&(unit.year<1950?'canvas_pod':modern?'enamel':undefined)
+  return {lamp,mount,lightMesh,coverMesh}
 }
 
 const anchors={}

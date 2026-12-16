@@ -1,0 +1,9 @@
+{
+  "os": "linux",
+  "browser": "156.0.8078.79",
+  "requested": "hardware",
+  "views": [],
+  "adapter": null,
+  "hardware": false,
+  "result": "No confirmed native WebGL 2 adapter"
+}
