@@ -609,3 +609,19 @@ Use the 4dd7fb4 offline bundle for the baseline, then the rebuilt bundle for the
 BUILD=/tmp/heading-before.html OUT=/tmp/heading-old node tools/heading-review.mjs --baseline
 OUT=/tmp/heading-new node tools/heading-review.mjs
 ```
+
+## Distinguishing heading tracks
+
+[#102 chart forecasts](https://github.com/bpuryear/abyss-hunters/issues/102) and [#223](https://github.com/bpuryear/abyss-hunters/issues/223) · The dashed line to the destination could extend the solid gold proposal visually past the end of the forecast. Heading review now shows just the two motion forecasts, retaining the destination circle, name and deadline. The direct guide returns on confirmation or cancellation. Waypoint legs are unchanged.
+
+Two independent Astra readers compared numbered screenshots without being told which build was newer. Each saw one pair, in opposite build order. Both preferred the revised tracks for endpoint clarity. Both noted the loss of the direct visual connection to Linden during review. They correctly identified the heading and 06:20 UTC deadline on both builds. This small comparison measures legibility only.
+
+| Proposed turn | Earlier | Revised | Reader observation |
+| --- | --- | --- | --- |
+| Toward Linden, 021° | [41](evidence/heading-tracks/1440-120-survey-old.jpg) | [27](evidence/heading-tracks/1440-120-survey-new.jpg) | In 41 the proposal appeared to reach the task. |
+| Away from Linden, 065° | [52](evidence/heading-tracks/survey-away-old.jpg) | [16](evidence/heading-tracks/survey-away-new.jpg) | In 52 the guide resembled a third path. |
+| Toward recorder | [Desktop](evidence/heading-tracks/1920-100-recovery-old.jpg) | [Desktop](evidence/heading-tracks/1920-100-recovery-new.jpg) | Automated comparison only. |
+
+[Six paired browser runs and ten capture pairs](evidence/heading-tracks/comparison.json) used the same inputs as the preceding checks. All six keyboard and order results matched across builds. The eight preview images changed and both 1440×900 post-cancel images matched byte for byte. Three canvas tests failed on c14905c and passed on the revised renderer, including a 000° proposal. They inspect the dot and solid strokes, destination captions and restored guide after cancel and commit.
+
+Run `node --test chart-heading.test.js` and `OUT=/tmp/track-new node tools/heading-review.mjs` after rebuilding offline. For comparison run the same harness with `BUILD=/tmp/track-base.html OUT=/tmp/track-old` using c14905c. Both builds include the earlier keyboard fix.

@@ -880,7 +880,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
       if(!brake)routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
-    }else if(!draft?.goal&&!later){
+    }else if(!draft?.goal&&!later&&draft?.heading===undefined){
+      // During heading review the gold line represents only the proposed
+      // motion. A straight link to the marker can look like extra range.
       routeLeg(x,y,collecting?X(transfer.x):gx,collecting?Y(transfer.y):gy,[7,5],gold)
     }
     c.lineWidth=1.6

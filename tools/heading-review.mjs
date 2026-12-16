@@ -76,8 +76,15 @@ async function play(width,height,scale,mission,trace,x){
   assert.deepEqual(after,{...initial,orders:[baseline?initial.orders[0]:String(+layout.proposed),...initial.orders.slice(1)]})
   await p.mouse.click(width*.65,height*.49)
   assert.ok(await open())
+  if(width===1440){
+    await p.screenshot({path:out+'/'+mission+'-away.jpg',quality:90})
+  }
   await press('Escape')
   assert.ok(!await open())
+  if(width===1440){
+    await p.clock.fastForward(50)
+    await p.screenshot({path:out+'/'+mission+'-cancel.jpg',quality:90})
+  }
   assert.deepEqual(await state(),after)
   await p.mouse.click(width*.65,height*.49)
   await press('Shift+Tab')
