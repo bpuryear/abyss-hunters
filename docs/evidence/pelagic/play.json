@@ -1,0 +1,98 @@
+{
+  "browser": "156.0.8078.79",
+  "passed": true,
+  "builds": {
+    "Survey.html": "40a93040a17b465d8ed53c2b9f2e5d45cce8010cf3744509db2a8acb7ebbb192",
+    "Abyss-Survey.html": "4c1956f8b0b6c31b04c2759241098a4038a8f7f6eae2f953c901d4bf43972852"
+  },
+  "steps": [
+    {
+      "file": "paused.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "c622e8fee32e5a904d9246262c07eb221e4b5329b4b78167efdbdd5670500859"
+    },
+    {
+      "file": "overzoom.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "db271641f089a836f7f63bfe2d8ec7ce228d37143e95c9a463465b40d70dca05"
+    },
+    {
+      "file": "logbook.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "eb684b3bb4e7e23957b26cf446ca710d5fd288c20f0a70e9a82cfb214afec727"
+    },
+    {
+      "file": "new-roll.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "9ed471cd906f20511f28f7fac51e480897181d08fa1e13eb198c83075047d48f"
+    },
+    {
+      "file": "field-marks.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "b5d8a98ea1c5d7a6a48e2ac4d2ca1fcd340386b3e56c901d0afaa91752f401b5"
+    },
+    {
+      "file": "desktop-home.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "f1f5600b63e0e5f9fb0fd7ac3368676418a91f94d72132fbea84b54255a43f86"
+    },
+    {
+      "file": "desktop-survey.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "c4c68bffe2cafc8f36ba66f75a41b1677628e7e67b7a32bf273b92653d3e32bd"
+    },
+    {
+      "file": "phone-home.jpg",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "f1e20c0b76fac07c447362245a703ba2de318fdb90b6f604a15c35e0cb6b9cd2"
+    },
+    {
+      "file": "phone-survey.jpg",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "3d4408e06d29075c6aacecfa619e43b95b911fff5fceace057a42979479a2045"
+    }
+  ],
+  "errors": [],
+  "download": {
+    "file": "contact-sheet.jpg",
+    "bytes": 608970,
+    "sha256": "e09c609074a8632b54fe6b1fef621e858f96b1f4d321e66276bedec17d10be5f",
+    "size": [
+      2400,
+      1760
+    ],
+    "pictures": [
+      "Minke whale",
+      "Basking shark",
+      "Ocean sunfish",
+      "Atlantic bluefin"
+    ]
+  }
+}

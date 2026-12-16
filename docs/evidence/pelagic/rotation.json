@@ -1,0 +1,229 @@
+{
+  "browser": "156.0.8078.79",
+  "passed": true,
+  "builds": {
+    "Survey.html": "14b339fccf1e08303b725629befee42a78413c591f1d5be3c92441f1f3b81428",
+    "Abyss-Survey.html": "a3973fcc12c6cfcd0d89d21281431a111e0eb6f71bf27847b0231e3e7d4bb9c8"
+  },
+  "steps": [
+    {
+      "file": "paused.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "2ca8c140f0a30b26e2d7cd324926be3d4c61626c49aaec24efc94c123da9300d"
+    },
+    {
+      "file": "overzoom.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "56ff2db6d601af492efc4f62e656874c03b57ccd3730afed2c9c0ee4e5dea665"
+    },
+    {
+      "file": "logbook.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "924314ce9f8ce73ec64d1d2dea7750d31246903df704d709933ca6e950fb651c"
+    },
+    {
+      "file": "new-roll.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "e5865744990232155d98e8dfba630194794133971a76f048b9e7b2ad9f34b1ed"
+    },
+    {
+      "file": "field-marks.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "32e84d51afa1b2780945447148555cb9b66584ff73084ac34174bb51f83ee3fc"
+    },
+    {
+      "file": "desktop-home.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "f1f5600b63e0e5f9fb0fd7ac3368676418a91f94d72132fbea84b54255a43f86"
+    },
+    {
+      "file": "desktop-survey.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "89c8e9cf9a490580554f051f5e98ace8c5b7d3a434afb17fe521ee4b4162501c"
+    },
+    {
+      "file": "phone-home.jpg",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "f1e20c0b76fac07c447362245a703ba2de318fdb90b6f604a15c35e0cb6b9cd2"
+    },
+    {
+      "file": "phone-survey.jpg",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "7336930b5d3fe89b066f0b9ccb8ea3102961328807cef40e2391d0554ce7be7e"
+    }
+  ],
+  "errors": [],
+  "portrait": {
+    "file": "portrait.jpg",
+    "bytes": 108735,
+    "sha256": "a169eec373f4083f4e3def4ffe4ba687df3da1740af71eab3184588bd1102e15",
+    "size": [
+      2400,
+      1760
+    ],
+    "draws": [
+      {
+        "source": [
+          390,
+          844
+        ],
+        "destination": [
+          477.5118483412322,
+          144,
+          304.97630331753555,
+          660
+        ]
+      }
+    ]
+  },
+  "rotated": {
+    "file": "rotated.jpg",
+    "bytes": 108735,
+    "sha256": "a169eec373f4083f4e3def4ffe4ba687df3da1740af71eab3184588bd1102e15",
+    "size": [
+      2400,
+      1760
+    ],
+    "draws": [
+      {
+        "source": [
+          390,
+          844
+        ],
+        "destination": [
+          477.5118483412322,
+          144,
+          304.97630331753555,
+          660
+        ]
+      }
+    ]
+  },
+  "mixed": {
+    "file": "mixed.jpg",
+    "bytes": 226900,
+    "sha256": "db4cc1aaa50e1702c424da4463cb8cd03704bb687d92eed8eaf18edb12885d0b",
+    "size": [
+      2400,
+      1760
+    ],
+    "draws": [
+      {
+        "source": [
+          390,
+          844
+        ],
+        "destination": [
+          477.5118483412322,
+          144,
+          304.97630331753555,
+          660
+        ]
+      },
+      {
+        "source": [
+          844,
+          390
+        ],
+        "destination": [
+          1220,
+          219.85308056872037,
+          1100,
+          508.29383886255926
+        ]
+      }
+    ]
+  },
+  "download": {
+    "file": "contact-sheet.jpg",
+    "bytes": 672942,
+    "sha256": "f4f08e102fb4754467edfd31f0ed3957071a1691dc43bd1f30d28837e8bc780f",
+    "size": [
+      2400,
+      1760
+    ],
+    "draws": [
+      {
+        "source": [
+          1440,
+          900
+        ],
+        "destination": [
+          102,
+          144,
+          1056,
+          660
+        ]
+      },
+      {
+        "source": [
+          1440,
+          900
+        ],
+        "destination": [
+          1242,
+          144,
+          1056,
+          660
+        ]
+      },
+      {
+        "source": [
+          1440,
+          900
+        ],
+        "destination": [
+          102,
+          924,
+          1056,
+          660
+        ]
+      },
+      {
+        "source": [
+          1440,
+          900
+        ],
+        "destination": [
+          1242,
+          924,
+          1056,
+          660
+        ]
+      }
+    ],
+    "pictures": [
+      "Minke whale",
+      "Basking shark",
+      "Ocean sunfish",
+      "Atlantic bluefin"
+    ]
+  }
+}
