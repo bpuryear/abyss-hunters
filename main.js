@@ -826,7 +826,7 @@ function cancelSeek(){
   stopReason=''
 }
 const recentCourse=[]
-let review=[],pilotCase=null
+let review=[],pilotCase=null,crewNotice
 function start(state,restored=null){
   quickPatrol=false
   clearCaption()
@@ -848,6 +848,7 @@ function start(state,restored=null){
   act('common').setAttribute('aria-pressed','false')
   cancelSeek()
   recentCourse.length=0
+  crewNotice=undefined
   review=restored?.review??(state.single?[reviewFrame(state)]:[])
   holdView(false)
   visual.reset();poses.align();render?.reset()
@@ -1365,7 +1366,10 @@ function refresh(){
     // Expiry can hide both decisions during a live tick. Capture focus
     // before the browser drops it, without interrupting another station.
     const choice=shell&&$('crewCall').contains(document.activeElement)?document.activeElement:null
-    const prompt=s.single?updateCrew(s,projection,$,act,shell&&recentPatchExpiry(s,review)):null
+    // A newer incident owns this line, even if it arrived in the same frame.
+    if(crewNotice&&(!shell||crewNotice.incident!==b.lastOwn))crewNotice=undefined
+    const expiry=s.single&&shell&&(crewNotice?.text||recentPatchExpiry(s,review))
+    const prompt=s.single?updateCrew(s,projection,$,act,expiry):null
     if(choice&&(!prompt||choice.disabled)){
       const fallback=$('patrolDesk').hidden?$('stationsToggle'):$('deskClose')
       fallback.focus()
@@ -3415,6 +3419,8 @@ function tick(){
     if(recentCourse.length>38)recentCourse.shift()
   }
   const patchExpiry=closingPatch(s)
+  // Capture live events before a batch of ticks can pass the Watch display window.
+  if(patchExpiry&&!panel.open)crewNotice={text:patchExpiry,incident:s.battle.lastOwn,left:2000}
   step(s)
   processCrew()
   if(s.single)review.push(reviewFrame(s,patchExpiry))
@@ -3545,6 +3551,11 @@ function frame(now){
   const held=panel.open&&!live
   sound?.update(watchView(s),!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix')
   if(s){
+    // Charge only time after presentation. Pause and modal views hold the notice.
+    if(crewNotice&&!paused&&!panel.open&&!document.hidden&&!seaRequest?.opening){
+      crewNotice.left-=dt
+      if(crewNotice.left<=0)crewNotice=undefined
+    }
     if(!paused&&!held&&advanceClock(dt,live)){
       refresh()
       if(live&&!s.result)refreshSheet(sheet,s,!paused)
