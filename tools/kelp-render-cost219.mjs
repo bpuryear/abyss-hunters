@@ -6,6 +6,8 @@ import {chromium} from 'playwright-core'
 import {build} from 'esbuild'
 
 const dir=process.env.DIR||'docs/evidence/core219'
+// REDUCED=1 measures all visible plants with the Adaptive strip geometry.
+const reduced=process.env.REDUCED==='1'
 const input=JSON.parse(await readFile(dir+'/play/report.json','utf8'))
 const ocean=await readFile('ocean.js','utf8')
 function section(a,b){
@@ -32,7 +34,7 @@ try{
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await p.addScriptTag({content:bundle.text})
-  const report=await p.evaluate(({width,height,warmup,samples,fixture,views})=>{
+  const report=await p.evaluate(({width,height,warmup,samples,fixture,views,reduced})=>{
     const {T,regionalBed,floorMesh,kelpSites,kelpBed,common,uniforms}=window.api
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(46,width/height,.25,6000)
     const renderer=new T.WebGLRenderer({antialias:true})
@@ -67,7 +69,7 @@ try{
       }
       function draw(seconds,hidden){
         const start=performance.now()
-        update(patch,bed,camera,seconds,hidden)
+        update(patch,bed,camera,seconds,hidden,reduced)
         renderer.render(scene,camera)
         gl.readPixels(width/2,height/2,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
         const elapsed=performance.now()-start
@@ -108,7 +110,7 @@ try{
         calls,submitted,triangles,tiers:{near,distant},loop,hidden,kelp})
     }
     return {device,bed:bed.id,width,height,warmup,samples,rows}
-  },{width,height,warmup,samples,fixture:input.fixture,views:input.frames.filter(f=>f.t===0)})
+  },{width,height,warmup,samples,reduced,fixture:input.fixture,views:input.frames.filter(f=>f.t===0)})
   assert.deepEqual(errors,[])
   assert.equal(report.rows.length,3)
   for(const r of report.rows){
@@ -116,10 +118,18 @@ try{
     assert.equal(r.loop.return,0)
     assert.ok(r.loop.moving>0&&r.triangles>0&&r.frustumCulled>=0)
   }
+  if(reduced){
+    report.reduced=true
+    for(const row of report.rows){
+      assert.equal(row.calls,1)
+      assert.equal(row.tiers.near.instances,0)
+      assert.equal(row.triangles,row.submitted*210)
+    }
+  }
   report.browser=browser.version()
   report.bundle=createHash('sha256').update(bundle.contents).digest('hex')
-  report.method='Recorded Norway eye positions from play/report.json, fixed aim and water lighting. Camera layer excludes floor surface and all other models. Near (through 25 m) and distant instanced draws vs hidden, alternating order at 60 Hz virtual time. Wall ms include update, renderer, clear, synchronous one-pixel readback and scheduling. Loop counts changed RGB pixels between 0 and 0, 1.25, 5 s with only swell time changing. Excludes cold start, root shadow setup, grid moves, terrain occlusion and GPU FPS.'
-  await writeFile(dir+'/draw.json',JSON.stringify(report,null,2)+'\n')
+  report.method='Recorded Norway eye positions from play/report.json, fixed aim and water lighting. Camera layer excludes floor surface and all other models. Visible instanced draws vs hidden, alternating order at 60 Hz virtual time. Wall ms include update, renderer, clear, synchronous one-pixel readback and scheduling. Loop counts changed RGB pixels between 0 and 0, 1.25, 5 s with only swell time changing. Excludes cold start, root shadow setup, grid moves, terrain occlusion and GPU FPS.'
+  await writeFile(dir+(reduced?'/reduced.json':'/draw.json'),JSON.stringify(report,null,2)+'\n')
   console.log(report.rows)
 }finally{
   await browser.close()
