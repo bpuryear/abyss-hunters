@@ -2,7 +2,21 @@
 
 The immediate goal is to let the player judge size, distance and the condition of the boat from the normal patrol camera. The [art studio](https://github.com/bpuryear/abyss-hunters/pull/44) supplies 48 subjects, including six already in patrol. Its [inventory](https://github.com/bpuryear/abyss-hunters/blob/6fa9bdc13de0f4eaacd01834369e946583732ddc/docs/evidence/art-studio/art-manifest.json) lists the source set, geometry counts and clips. Twenty-four have animation clips. Some are studies that may stay in the studio.
 
-## Delivery order
+## Naval exterior priorities
+
+Keep new civilian and wildlife work on hold. The earlier scenery sequence below records the original plan. This pass prioritizes military ships already in the Norwegian Sea roster. Review status applies to individual branches. A local combined build also exercised all seven replacements together.
+
+| Naval work | Current evidence | Next art check |
+| --- | --- | --- |
+| 1987 capital ship | [Iowa review and paired captures](CAPITAL_DECK.md) | Test warmer grazing highlights and deeper window reveals in both dusk and overcast light. Preserve readability at ordinary zoom and one hull draw. |
+| Aviation ship and escort | [Invincible and Krivak I, #107](https://github.com/bpuryear/abyss-hunters/pull/107) | Compare gallery shadows, deck traffic and wake contact at equal speed. Verify the small deck silhouettes during a continuous orbit. |
+| Naval auxiliaries | [Fort Grange and Boris Chilikin, #100](https://github.com/bpuryear/abyss-hunters/pull/100) | Check cable shimmer through the distance transition. Compare the two working decks in low light. |
+| Repair tender | [Haldor study, #100](https://github.com/bpuryear/abyss-hunters/pull/100) | Exercise the six-second hoist loop alongside a smaller hull. Review fenders, boat overhang and line attachment. Keep the tender in the studio until its footprint and role are agreed. |
+| Submarine hulls | [Oberon and Victor III, #100](https://github.com/bpuryear/abyss-hunters/pull/100), [Trafalgar mast, #110](https://github.com/bpuryear/abyss-hunters/pull/110), [keel wear, #112](https://github.com/bpuryear/abyss-hunters/pull/112) | Compare in dark water and at the surface. Track mast pose and the legibility of persistent wear after a save and camera return. |
+
+Before adding another hull family, measure a moving formation on native hardware and review silhouette, deck shadows and foam at the same sea state. For subsequent military batches, prioritize the 1943 North Atlantic escort pair and the 1944 carrier and capital ships at their own register dimensions. Keep each period's distinct architecture and deck finish. The gameplay team owns contact slots, jobs and state.
+
+## Earlier delivery order
 
 The first three steps have working code. The remainder is a proposed sequence, with no delivery dates or promise to ship every study. Player boat and water work can proceed alongside scenery.
 
