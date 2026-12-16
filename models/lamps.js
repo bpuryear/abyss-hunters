@@ -4,12 +4,13 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
 import anchors from './anchors.json' with {type:'json'}
+import figures from './deck-pair.json' with {type:'json'}
 import outfit from './outfit.json' with {type:'json'}
 
 // One translucent draw for the shaft and lens bloom. The strip rotates about
 // the optical axis to face the camera. It neither casts light nor queries the
 // scene. Depth testing hides it behind the ship.
-function shaft(){
+function shaft(soft){
   const points=[],faces=[]
   function strip(n,mode){
     const first=points.length/3
@@ -26,7 +27,7 @@ function shaft(){
   g.setIndex(faces)
   g.boundingSphere=new T.Sphere(new T.Vector3(0,-3,-19),21)
   const m=new T.ShaderMaterial({
-    uniforms:{lampPower:{value:1}},
+    uniforms:{lampPower:{value:1},intensity:{value:soft ? .64 : 1}},
     transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
     blending:T.AdditiveBlending,
     vertexShader:`
@@ -54,7 +55,7 @@ function shaft(){
     fragmentShader:`
       varying vec3 param;
       varying float strength;
-      uniform float lampPower;
+      uniform float lampPower,intensity;
       void main(){
         float w;
         if(param.z<.5){
@@ -72,7 +73,7 @@ function shaft(){
         float level=mix(lampPower,sqrt(lampPower),core);
         vec3 tint=mix(vec3(1.,.68,.36),vec3(1.,.895,.68),lampPower);
         tint=mix(tint,vec3(.76,.84,1.),(1.-param.z)*smoothstep(.02,.62,param.y));
-        gl_FragColor=vec4(tint,w*strength*level);
+        gl_FragColor=vec4(tint,w*strength*level*intensity);
       }`
   })
   return new T.Mesh(g,m)
@@ -82,7 +83,7 @@ function shaft(){
 // glow at the rail. No light, depth pass or geometry is added to the scene.
 function deckBounce(material,site,power){
   const anchor=new T.Vector3(...site.lamp)
-  const base=site.mount?new T.Vector4(...site.mount,1):new T.Vector4(0,0,0,0)
+  const base=site.mount?new T.Vector4(...site.mount,site.figure?2:1):new T.Vector4(0,0,0,0)
   const sweep=new T.Vector3(0,0,1)
   const previous=material.onBeforeCompile
   const key=material.customProgramCacheKey()
@@ -106,6 +107,15 @@ function deckBounce(material,site,power){
               float radius=length(p);
               float line=yardLine(abs(radius-1.68),.036,pixel)*nearSpecks;
               outgoingLight=mix(outgoingLight,vec3(.57,.39,.135),line*(.025+.17*coating)*(1.-pit));
+              if(deckBase.w>1.5){
+                // Broken paint around the foot and a broader soft contact shadow.
+                float wear=nearSpecks*(1.-pit)*(.18+.53*coating);
+                vec2 stripe=abs(fract(p*1.9+.5)-.5);
+                float worn=yardLine(min(stripe.x,stripe.y),.09,pixel*1.9);
+                float edge=yardLine(abs(radius-1.83),.052,pixel);
+                outgoingLight=mix(outgoingLight,vec3(.65,.47,.19),wear*edge*worn);
+                outgoingLight*=1.-.26*nearPlates*(1.-smoothstep(1.,2.5,radius));
+              }
               outgoingLight*=.28+.72*smoothstep(1.19,1.94,radius+.09*(coating-.5));
             #else
               outgoingLight*=.55+.45*smoothstep(1.71,3.43,dot(p,p));
@@ -119,6 +129,15 @@ function deckBounce(material,site,power){
               float across2=max(0.,r2-along*along);
               float glow=exp(-1.45*across2-.37*(along-.72)*(along-.72));
               #ifdef DECK_FINISH
+                if(deckBase.w>1.5){
+                  // A rough non-slip patch and painted perimeter under the lamp.
+                  vec2 d=abs(delta)-vec2(.54,.64);
+                  float edge=length(max(d,0.))+min(max(d.x,d.y),0.);
+                  float tread=yardLine(edge,.07,pixel);
+                  outgoingLight*=1.-nearPlates*tread*(.45+.16*(flecks-.5));
+                  float trim=yardLine(abs(edge-.1),.029,pixel)*nearSpecks;
+                  outgoingLight=mix(outgoingLight,vec3(.67,.63,.51),trim*(.15+.38*coating)*(1.-pit));
+                }
                 outgoingLight*=.25+.75*smoothstep(.06,.8,r2);
               #else
                 outgoingLight*=.46+.54*smoothstep(.09,.61,r2);
@@ -139,15 +158,16 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
   group.name='Deck lighting'
   const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72})
   function geometry(key){
-    const asset=outfit[key]
+    const asset=outfit[key]??figures[key]
     return unpack(asset,gunzipSync(decode(asset.data)).buffer)
   }
   const lamp=site.lightMesh??'lamp'
-  const cover=site.coverMesh??'pod'
-  let head,pod,home,mountFocus
+  const cover=site.figure??site.coverMesh??'pod'
+  let head,pod,crest,home,mountFocus
   if(site.mount){
     // The fittings share one opaque draw. Each part has a rigid pivot.
     const parts=[lamp,'plinth',cover]
+    if(site.figure)parts.push(site.figure+'_top')
     const g=mergeGeometries(parts.map(geometry))
     const mesh=new T.SkinnedMesh(g,material)
     const indices=new Uint8Array(g.attributes.position.count*4)
@@ -155,8 +175,8 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     let at=0
     const bones=parts.map((key,i)=>{
       const bone=new T.Bone()
-      bone.name=['lamp','plinth','pod'][i]
-      for(let j=0;j<outfit[key].vertices;j++,at+=4){
+      bone.name=['lamp','plinth','pod','crest'][i]
+      for(let j=0;j<(outfit[key]??figures[key]).vertices;j++,at+=4){
         indices[at]=i
         weights[at]=255
       }
@@ -173,10 +193,17 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     bones[1].position.fromArray(site.mount)
     pod=bones[2]
     pod.position.set(a,b+.46,c)
+    // Keep the four objects in one draw. The upper piece is authored
+    // around its own origin, so parent it after the identity bind.
+    if(site.figure){
+      crest=bones[3]
+      pod.add(crest)
+      crest.position.y=1.05
+    }
     home=a<0?1.1:-1.1
     mountFocus=[a,b+1,c]
     mesh.boundingSphere=new T.Sphere(new T.Vector3(...site.lamp),3)
-    mesh.boundingSphere.union(new T.Sphere(new T.Vector3(...site.mount),3))
+    mesh.boundingSphere.union(new T.Sphere(new T.Vector3(...site.mount),crest?3.3:3))
     mesh.userData.fitting=true
     group.add(mesh)
   }else{
@@ -186,7 +213,7 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     group.add(head)
   }
   head.position.fromArray(site.lamp)
-  const beam=shaft()
+  const beam=shaft(!!crest)
   beam.userData.fitting=true
   // Share the same dimmer across the glass, bloom and shaft. Keep a
   // blue-black reflection in unlit glass instead of a white painted disc.
@@ -196,6 +223,7 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     power.value=loss===2 ? 0 : loss===1 ? .24 : 1
     beam.visible=power.value>0
   }
+  if(crest)material.defines={...material.defines,DECK_PAIR:1}
   if(site.weathered)material.defines={...material.defines,DECK_WEAR:1}
   material.onBeforeCompile=shader=>{
     shader.uniforms.lampPower=power
@@ -228,7 +256,13 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
         vec3 glass=(outgoingLight*vec3(.034,.083,.16)+reflected)*rim;
         vec3 bulb=vec3(2.6,2.22,1.72)*exp(-3.6*r2);
         vec3 reflector=vec3(.92,.53,.19)*rim;
-        outgoingLight=glass+(bulb+reflector)*lampPower;
+        #ifdef DECK_PAIR
+          // Keep the bright centre but retain a bronze rim and reflector grooves.
+          float rings=.78+.19*cos(r2*38.);
+          outgoingLight=glass+(bulb*.59+reflector*rings)*lampPower;
+        #else
+          outgoingLight=glass+(bulb+reflector)*lampPower;
+        #endif
       }
       #include <opaque_fragment>
     `)
@@ -247,8 +281,16 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     head.rotation.y=yaw+power.value*swing
     sweep.set(-Math.sin(head.rotation.y),-Math.cos(head.rotation.y),1)
     if(pod){
-      const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(a+1.4)
+      const motion=a+(site.offset??0)
+      const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(motion+1.4)
       pod.rotation.y=home+.62*turn*power.value
+      if(crest){
+        // Normalized art channels share the preview clock and power fade.
+        // Each class has its own rhythm over the twelve-second loop.
+        const lift=Number.isFinite(pose?.lift)?T.MathUtils.clamp(pose.lift,-1,1):
+          Math.sin(motion*site.beats-.8)
+        crest.rotation.x=.015+(.14+.165*lift)*power.value
+      }
     }
   }
   sample(0)
