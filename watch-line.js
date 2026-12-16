@@ -110,6 +110,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
   act('cuts').textContent=follow?'Auto camera · On':'Auto camera · Off'
   act('cuts').setAttribute('aria-pressed',follow)
   const budget=holdClock(s)
+  let compactReturn
   for(const lane of ['main','alternate']){
     const info=laneReadout(s,lane)
     const chosen=s.battle.traffic.diverted===(lane==='alternate')
@@ -179,8 +180,14 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
       heading.textContent=heading.textContent.replace(name,name+marker)
     }
     if(booked)heading.title=('Pilot reserved at '+info.title+'. '+heading.title).trim()
+    // A plain future exit can carry the full return instruction in the
+    // corner HUD. Never overwrite a booking, waypoint, warning or ETA.
+    if(future&&!s.battle.waypoint&&!short&&!lost&&!booked&&!bothLocked&&!holding&&!eta){
+      compactReturn={heading,text:'◆ Return · '+name+' · Hold '+s.battle.traffic[lane].hold+' s'}
+    }
     el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
     el.classList.toggle('inbound',!info.closed&&(!!info.inbound||!!conflict))
   }
+  return compactReturn
 }

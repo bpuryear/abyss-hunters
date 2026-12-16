@@ -1005,7 +1005,7 @@ function patrolLayout(){
   $('patrolRate').classList.toggle('running',!paused)
 }
 
-function bridgeLayout(){
+function bridgeLayout(compactReturn){
   const game=$('game')
   const available=external&&s.single&&s.battle?.reports166&&bridgeSize.matches&&
     !photo&&!station&&!focusId&&!formation&&!s.result&&!listening&&!s.battle.pending&&
@@ -1034,11 +1034,13 @@ function bridgeLayout(){
     game.style.setProperty('--insetWidth',inset?'clamp(238px,21vw,320px)':'0px')
     $('conditions').textContent=[s.battle.weather,$('helmCurrent').textContent,$('groundTrack').textContent].filter(Boolean).join('  ·  ')
     if(!focusId)$('watch').firstElementChild.textContent=helmMode(s)
+    const leg=$('liveLeg').querySelector('p')
+    if((compactReturn||s.repairing)&&leg.textContent.includes('\n')){
+      leg.textContent=$('objective').textContent
+      if(compactReturn)compactReturn.heading.textContent=compactReturn.text
+    }
     if(s.repairing){
-      // The selected lane already carries the future return terms. Keep
-      // incident history in the log and the current leak in the watch.
-      const leg=$('liveLeg').querySelector('p')
-      if(leg.textContent.includes('\n'))leg.textContent=$('objective').textContent
+      // Keep incident history in the log and the current leak in the watch.
       if(repairNotice($('report').textContent))$('report').hidden=true
       if(s.battle.repairResume&&!condition(s.battle.own).flooding)$('watch').firstElementChild.textContent+=' · Repair '+s.repairing+'s'
     }
@@ -1340,6 +1342,7 @@ function refresh(){
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
     (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
   $('hint').classList.toggle('alarm',!!inlineDamage||paused&&!!stopReason)
+  let compactReturn
   if(s.single){
     const via=!!s.battle.waypoint
     act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
@@ -1354,7 +1357,7 @@ function refresh(){
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
-    updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
+    compactReturn=updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare exits':'Compare exits [Q]'):'Switch exit'
@@ -1396,7 +1399,7 @@ function refresh(){
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
-  bridgeLayout()
+  bridgeLayout(compactReturn)
   patrolLayout()
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
