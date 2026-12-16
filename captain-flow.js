@@ -139,7 +139,9 @@ export function captainFlow(show,launch,button,home){
       (surveyOffered(captain)?'<br>Passengers still waiting. Morrow requests a weather report.':''):
       first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'No island assignment confirmed.'
-    const delivery=second&&(captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
+    const delivery=second&&(second.volunteeredAt?
+      (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
+      captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
       second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),

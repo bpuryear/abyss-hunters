@@ -59,6 +59,24 @@ A fresh Astra reader understood the survey and the remaining second but confused
 
 Run `node --test captain-survey.test.js` for offer eligibility, speed, position, deadline, save recovery and sent or missed reports at sea and in port. After `npm run build` and `npm run offline`, run `node tools/captain-survey.mjs`. This assignment adds one conditional choice in the existing two-day conflict. The [offer comparison](evidence/morrow-survey/offers.json) uses `node tools/captain-seeds.mjs` to verify all three seeds and sail the original alternative on both displays.
 
+## Volunteering from West Sound
+
+On 19 June choose **Free patrol** after returning with Morrow’s passengers still waiting and Lark unavailable. At 06:03 UTC the ferry calls again. Open [Orders](evidence/volunteer-survey/1440-accepted-offer.jpg) to see Linden Roads, its distance and the time left to start. The mint circle is an invitation. The gold route still leads to the selected exit.
+
+**Volunteer for weather survey** changes the [chart destination](evidence/volunteer-survey/1440-accepted-decision.jpg). The boat keeps its heading, speed, depth and return exit. The existing survey requires a full minute inside 500 m at 4 kn or less, so the last possible start is 06:19 UTC. The offer expires a second later even if Orders is open. Time left to start does not guarantee the site is reachable from every position.
+
+| Same course and stop, different decision | Morrow at 06:25 | Free patrol credit |
+| --- | --- | --- |
+| [Volunteer and send at 06:09:09](evidence/volunteer-survey/1440-accepted-ending.jpg) | Sails and reserves West | One assist at transmission |
+| [Continue without volunteering](evidence/volunteer-survey/1440-ignored-ending.jpg) | Waits at Linden Roads | None |
+| Volunteer but miss the window | Waits at Linden Roads | None |
+
+The first two rows use the [same saved decision](evidence/volunteer-survey/report.json) in Chromium. In each run the player takes heading 022 at 9 kn and stops at 08:00 elapsed. The second run restores the checkpoint from before volunteering. The third row is a simulation test with a different stop. None creates a new assigned mission or a passenger transfer. The [service record](evidence/volunteer-survey/1440-accepted-event.jpg) opens at transmission and the previous event shows when Sable volunteered.
+
+Run `node --test captain-volunteer.test.js` to compare returning to Faslane and remaining at sea, the last qualifying minute, duplicate orders and invalid credit. Run `npm run build && npm run offline && node tools/captain-volunteer.mjs` to repeat both browser paths with a controlled clock at 1440×900 with 120% UI and 1920×1080 with 100% UI.
+
+An Astra reader could not find the site before accepting. A second identified the assist but questioned when credit took effect. After adding the preview, a fresh reader located the site and explained the automatic report. The mixed clock formats still needed interpretation, so Orders now counts down to the last start and explains which controls stay unchanged. These were screen readings. The choice currently applies only to Morrow’s unresolved seed 8 request on the second free patrol.
+
 ## Morrow’s sailing on 19 June
 
 A timely survey lets Morrow’s crew sail with the waiting passengers at 06:25 UTC. The [chart shows the ferry moving toward West](evidence/morrow-passage/1440-midway.jpg). East reopens at 06:35 after the North Haven diversion. [West closes for Morrow](evidence/morrow-passage/1440-west-reserved.jpg) from 06:37 until 06:39. An unfinished hold resets. Either head east or start a new hold when West reopens. The service clock keeps running if Sable returns early.
@@ -67,7 +85,7 @@ A timely survey lets Morrow’s crew sail with the waiting passengers at 06:25 U
 | --- | --- | --- |
 | [Report sent at 06:09:09](evidence/morrow-passage/1440-sent.jpg) | Sails and clears West | Weather survey only |
 | [Survey missed](evidence/morrow-passage/1440-missed.jpg) | Stays at Linden Roads | No assignment completed |
-| Pier supplies, free patrol or [stay in port](evidence/morrow-passage/1440-stay.jpg) | Stays at Linden Roads | No passenger assist. A pier delivery still earns its own credit. |
+| Pier supplies, free patrol without a report or [stay in port](evidence/morrow-passage/1440-stay.jpg) | Stays at Linden Roads | No passenger assist. A pier delivery still earns its own credit. |
 
 Run `node --test captain-passage.test.js` for a return via West. The recorded helm reaches 177 of 210 seconds at 06:36:59, resets to zero at 06:37 and finishes at 06:42:29. Seven checkpoints replay identically through the return. A journal from before this change keeps its original rules and finishes at 06:37:32. A new decision from an existing first return receives the new schedule.
 
@@ -188,7 +206,7 @@ From **Service record** in Faslane or the [ceasefire review](evidence/patrol-evi
 | First patrol | The actual transfer by Sable or Lark, the no-relief notice or a return before the deadline |
 | Weather survey | The [transmission](evidence/patrol-evidence/1440-sent-event2.jpg) that earned credit, the expired window or an early return without a report |
 | Pier supplies or island mail | The [return](evidence/patrol-evidence/1440-interim-event2.jpg) that decides delivery, or the [accord at sea](evidence/patrol-evidence/1440-aboard-event2.jpg) if the patrol ended before delivery |
-| Second free patrol | Sable’s departure decision, including when another vessel sailed that same second |
+| Second free patrol | The voluntary report or expired survey if you volunteered. Otherwise the link opens Sable’s departure decision, including when another vessel sailed that same second. |
 | Stay in port or miss the sailing | Only the first patrol has a link |
 
 An [earlier return](evidence/patrol-evidence/1440-earlier-end1.jpg) limits the slider to what had already happened. The view reads the loaded record without saving. A scheduled job can be known before sailing. Its outcome cannot.

@@ -265,3 +265,7 @@
   & #stage #hint:has(#quickHint:not([hidden]), #hintText[data-clock-prompt]),
   & #stage .hintDetail{display:none}
 }
+
+#game #patrolDesk #orderDetails [data-act=volunteerSurvey]{
+  display:block;width:100%;margin-top:.6rem;color:var(--hot);border-color:currentColor
+}

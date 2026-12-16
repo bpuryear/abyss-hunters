@@ -1,4 +1,4 @@
-import {diversionAt,reopenAt,morningTime,ceasefireAt,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -15,6 +15,8 @@ export function advanceCareer(s){
     if(t===2400)return 'Reykjavík talks resume. Joint statement expected at 06:45 UTC.'
   }
   if(!f){
+    if(s.time===volunteerFrom&&canVolunteer(s))
+      return '06:03 UTC · Morrow requests local weather. Volunteer in Orders or continue free patrol.'
     if(c.morrowWindow){
       const event=morrowSchedule(c.survey?.at).find(e=>e.second===s.time)
       if(event)return event.title+'. '+event.detail
@@ -65,6 +67,7 @@ export function careerTask(s){
   if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-morningTime(s))}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){
+    if(canVolunteer(s))return {task:'Free patrol · West Sound',deadline:'Optional survey · Open Orders'}
     if(c.survey){
       const {x,y,radius,due,seconds,at}=c.survey
       if(at||s.time>=due)return {task:at?'Weather report sent':'Survey expired',

@@ -1,4 +1,4 @@
-import {eastReserved,westReserved,morrowPosition} from './captain-calendar.js'
+import {eastReserved,westReserved,morrowPosition,canVolunteer,surveySite} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -872,9 +872,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A future return is a landmark until the player orders a route.
     const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
     const career=s.battle?.career,pickup=career?.pickup
-    const transfer=career?.ferry??career?.survey??pickup
+    const optional=canVolunteer(s)
+    const transfer=optional?surveySite:career?.ferry??career?.survey??pickup
     const pending=transfer&&!transfer.responder&&!transfer.at&&s.time<transfer.due
-    const collecting=pending&&career.mission!=='free'&&!s.battle.plan.seconds
+    const collecting=pending&&!optional&&career.mission!=='free'&&!s.battle.plan.seconds
     const stationInk=later||collecting?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
@@ -914,8 +915,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
         const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
-        const caption=name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+(transfer.due===900?' · 06:15 UTC':' · 06:20 UTC')
-        note(0,u,v,caption,small,color,{gap:r+10,start:r,required:!!collecting})
+        const caption=optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+(transfer.due===900?' · 06:15 UTC':' · 06:20 UTC')
+        note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
       }
     }
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13

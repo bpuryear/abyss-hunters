@@ -52,9 +52,14 @@ export function serviceHistory({ending,portReport:first,secondReport:second,miss
     add(tomorrow,ship,'Still on first patrol','Sable was still at sea. The 06:00 departure passed.','West Sound')
   }else if(stayed){
     add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
-  }else if(mission==='survey'){
-    add(tomorrow,ship,'Second departure','Morrow needed local weather after the storm. You accepted the Linden survey.','Linden Roads')
+  }else if(mission==='survey'||outcome.volunteeredAt){
+    if(outcome.volunteeredAt){
+      add(tomorrow,ship,'Second departure','You chose free patrol in West Sound.','West Sound')
+      add(tomorrow+outcome.volunteeredAt,ship,'Volunteered for the survey',
+        'You answered Morrow’s request while on free patrol. Sending a report would count as assistance.','Linden Roads')
+    }else add(tomorrow,ship,'Second departure','Morrow needed local weather after the storm. You accepted the Linden survey.','Linden Roads')
     if(reportedAt)add(tomorrow+reportedAt,ship,'Weather report sent',
+      outcome.volunteeredAt?'You sent Morrow the weather report on free patrol. One assist credited.':
       'You completed the survey and sent the report to Morrow. The passengers still needed transport.','Linden Roads',2)
     else if(!second||second.time>=1200)add(tomorrow+1200,world,'Survey window closed','Morrow received no report.','Linden Roads',2)
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',reportedAt?
