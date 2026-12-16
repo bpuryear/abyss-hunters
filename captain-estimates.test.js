@@ -3,7 +3,7 @@ import {respond} from './combat-watch.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {patrolEstimate} from './captain-ui.js'
-import {campaignSeeds} from './captain-calendar.js'
+import {campaignSeeds,reliefScheduled} from './captain-calendar.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
 for(const seed of campaignSeeds)test('Route selection and direct travel match sailing conditions · '+seed,()=>{
@@ -177,3 +177,61 @@ for(const linden of [false,true])test('West Pier is an alternative to '+(linden?
     }
   }
 })
+
+for(const seed of campaignSeeds.filter(reliefScheduled))for(const linden of [false,true]){
+  test('Free patrol via Lark or '+(linden?'Linden':'a direct return')+' at 9 kn · '+seed,()=>{
+    const plan=patrolEstimate('explore',seed,linden,false,true)
+    const usual=patrolEstimate('explore',seed,linden)
+    assert.equal(usual.mail,undefined)
+    assert.equal(plan.pier,undefined)
+    assert.equal(plan.speed,9)
+    for(const exit of ['east','west']){
+      assert.deepEqual(plan[exit],usual[exit])
+      assert.equal(plan.mail[exit].selected,usual[exit].selected)
+      for(const pickup of [false,true]){
+        const s=startCareerPatrol('explore',true,seed,false,linden)
+        function advance(until){
+          while(!s.result&&s.time<until){step(s);respond(s)}
+        }
+        if(pickup||linden){
+          order(s,'heading',22)
+          advance(pickup?512:528)
+          if(pickup)assert.ok(order(s,'takeMail'))
+        }
+        if(!plan[exit].selected)order(s,'selectExit')
+        order(s,'guide')
+        order(s,'speed',plan.speed)
+        advance(2700)
+        assert.equal(s.result,'win')
+        assert.equal(s.goal.name.toLowerCase(),exit+' exit')
+        assert.equal(s.battle.career.pickup?.at,pickup?512:undefined)
+        const estimate=(pickup?plan.mail:plan)[exit]
+        assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,exit+' at '+s.time+' s, pickup='+pickup)
+      }
+    }
+  })
+}
+
+for(const [seed,first,last] of [[7,447,608],[10,452,608]]){
+  test('Lark return time includes automatic transfer and both voluntary pickup boundaries · '+seed,()=>{
+    for(const assigned of [true,false]){
+      const mission=assigned?'onward':'explore'
+      const plan=patrolEstimate(mission,seed,!assigned,false,!assigned)
+      for(const tick of assigned?[first]:[first,last])for(const exit of ['east','west']){
+        const s=startCareerPatrol(mission,true,seed,false,!assigned)
+        order(s,'heading',22)
+        while(!s.result&&s.time<tick){step(s);respond(s)}
+        if(!assigned)assert.ok(order(s,'takeMail'))
+        assert.equal(s.battle.career.pickup.at,tick)
+        if(exit==='west')order(s,'selectExit')
+        order(s,'guide')
+        order(s,'speed',9)
+        while(!s.result&&s.time<2700){step(s);respond(s)}
+        assert.equal(s.result,'win')
+        assert.equal(s.goal.name.toLowerCase(),exit+' exit')
+        const estimate=(assigned?plan:plan.mail)[exit]
+        assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,mission+' at '+tick+' via '+exit+' returned at '+s.time)
+      }
+    }
+  })
+}

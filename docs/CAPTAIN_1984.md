@@ -912,3 +912,20 @@ Run `node --test captain-survey-pier*.test.js`, then `npm run build && npm run o
 Run `node --test captain-estimates.test.js`. All four simulations sent the report at 06:09:09. The detour picked up supplies at 06:16. Holding 9 kn on the return brought Sable into the East diversion or cost 206 seconds of West hold progress when Morrow crossed. These straight-leg estimates include holds and scheduled closures. They exclude slowing. In a separate run, stopping to start the survey at second 575 instead of 480 put the direct West return at 06:34:07, seven seconds outside the estimate.
 
 Run `npm run build && npm run offline` and `node tools/recovery-estimates.mjs --survey`. Compare [before](evidence/survey-estimates/before.json) and [after](evidence/survey-estimates/report.json) at 1440×900/120% and [1920×1080/100%](evidence/survey-estimates/1920-board.jpg). Switching patrols and cancelling a port stay preserved the save and selected opening course. Sailing restored the chosen 022° order at 9 kn and 38 m. Separate blinded Astra readers understood the main task and identified both closures. Only the revised board let its reader quote both detour ranges. This was a reading check, not a human playtest.
+
+### Compare time away via Lark
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #5 · #102. From [West Sound](evidence/mail-estimates/1440-pass-9-west.jpg), compare the direct return with a change to 022° for Lark. [Linden Roads](evidence/mail-estimates/1920-pass-9-board.jpg) already starts on that course. The optional route covers the projected position of Sable at each eligible second. [Assigned mail](evidence/mail-estimates/1440-mail-onward.jpg) uses the first eligible second because the crew collects automatically.
+
+Run `node --test captain-estimates.test.js`. The 28 mail comparisons use 9 kn and immediate guidance home after the turn or transfer. Times below are UTC on 19 June. Voluntary pickup at either boundary is tested in addition to 06:08:32.
+
+| Morning | West via Lark, estimated | First transfer and West return | Last transfer and West return | West direct | East with mail |
+|---|---|---|---|---|---|
+| 7 | 28–34 min | 06:07:27 → 06:32:14 | 06:10:08 → 06:33:42 | 06:29:25 | 06:21:07 |
+| 10 | 29–35 min | 06:07:32 → 06:29:38 | 06:10:08 → 06:30:54 | 06:27:06 | 06:26:48–49 |
+
+Using Lark’s starting position put the first assigned West return 14 seconds beyond the seed 7 range. Using only the middle of the window put the earliest seed 10 West return 22 seconds before the range. Both cases are covered. Slowing, delaying the turn or taking a different course can change the result.
+
+An independent Astra reader given the West Sound screen correctly identified the missed pickup, delivery requirement, both return ranges and risk of the East closure. They were unsure what Island mail requires before selecting it. Human understanding remains open.
+
+Build with `npm run build && npm run offline`. Run `node tools/free-mail.mjs` for [eight browser runs](evidence/mail-estimates/report.json) and `node tools/captain-estimates.mjs --course` for [24 previews](evidence/mail-estimates/courses.json) at 1440×900/120% and 1920×1080/100%. Both decisions at 06:08:32 led to the same East return at 06:21:07. Only delivery added an assist. Previewing kept the port save unchanged.
