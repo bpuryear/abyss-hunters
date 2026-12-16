@@ -1,0 +1,96 @@
+[
+  {
+    "id": "hamburg",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 133.77528381347656,
+    "deckTriangles": 1960,
+    "distance": 477.77692791754896,
+    "start": 0,
+    "count": 69552,
+    "total": 69552
+  },
+  {
+    "id": "hamburg",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 133.77528381347656,
+    "deckTriangles": 192,
+    "distance": 877.101505103547,
+    "start": 0,
+    "count": 36366,
+    "total": 69552
+  },
+  {
+    "id": "hamburg",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 133.77528381347656,
+    "deckTriangles": 1960,
+    "distance": 477.77692791754896,
+    "start": 0,
+    "count": 69552,
+    "total": 69552
+  },
+  {
+    "id": "hamburg",
+    "tag": "full",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -2.0085005291819624,
+    "pod": 1.4797280273187563
+  },
+  {
+    "id": "hamburg",
+    "tag": "dim",
+    "shown": true,
+    "level": 0.24,
+    "beam": true,
+    "head": -1.6758453353677922,
+    "pod": 1.1911347265565015
+  },
+  {
+    "id": "hamburg",
+    "tag": "off",
+    "shown": true,
+    "level": 0,
+    "beam": false,
+    "head": -1.5707963267948966,
+    "pod": 1.1
+  },
+  {
+    "id": "hamburg",
+    "tag": "restored",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -2.0085005291819624,
+    "pod": 1.4797280273187563
+  },
+  {
+    "id": "hamburg",
+    "tag": "poses",
+    "poses": [
+      {
+        "head": -2.1307963267948966,
+        "pod": 1.7200000000000002
+      },
+      {
+        "head": -1.0107963267948965,
+        "pod": 1.7200000000000002
+      },
+      {
+        "head": -1.0107963267948965,
+        "pod": 0.4800000000000001
+      },
+      {
+        "head": -2.0085005291819624,
+        "pod": 1.4797280273187563
+      }
+    ]
+  }
+]

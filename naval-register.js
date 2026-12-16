@@ -110,7 +110,14 @@ export const canadianStudies=[
   hull('restigouche','Restigouche','Canada',112.8,12.8),
   hull('protecteur','Protecteur','Canada',171.9,23.2,'ship',1987,'Oiler')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies]
+export const northernStudies=[
+  hull('skram','Peder Skram','Denmark',112.65,12),
+  hull('juel','Niels Juel','Denmark',84,10.3),
+  hull('wielingen','Wielingen','Belgium',106.38,12.3),
+  hull('hamburg','Hamburg','West Germany',133.7,13.4,'ship',1987,'Destroyer'),
+  hull('zuiderkruis','Zuiderkruis','Netherlands',170.5,20.2,'ship',1987,'Oiler')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

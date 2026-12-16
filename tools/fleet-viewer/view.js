@@ -9,7 +9,9 @@ const closeUp=()=>['mount','lamp','detail','pennant'].includes(pose)
 const orientations={mount:[1000,365,-245],lamp:[630,460,-860],quarter:[900,390,-390],pennant:[940,190,-285],detail:[850,590,-360],side:[1000,0,0],top:[.001,1000,0]}
 // Frame the close-up past foreground lamps and flagpoles, and above railings.
 const lampYaw={bremen:-.35,fletcher:1.24,adams:1.9,nordkapp:-.35,suffren:-1.12}
-const mountYaw={iroquois:2.08,annapolis:-1.06,stlaurent:-1.37,restigouche:-2.66,enterprise:.35,suffren:1.24,kortenaer:1.24,nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
+const mountYaw={skram:2.69,hamburg:2.48,juel:2.54,iroquois:2.08,annapolis:-1.06,stlaurent:-1.37,restigouche:-2.66,enterprise:.35,suffren:1.24,kortenaer:1.24,nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
+const detailSize={restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
+ skram:5.1,juel:4.55,wielingen:4.05,hamburg:6.4,zuiderkruis:8.25}
 const raisedMountView=new Set(['longbeach','leander','type21','type42','casablanca'])
 let primary=0,secondary=1,pair=false,pose='quarter',renderer,controls,w,h,token=0
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,5000),loader=new GLTFLoader()
@@ -50,7 +52,7 @@ async function load(v){
  const mixer=new T.AnimationMixer(m)
  mixer.clipAction(clip).play()
  root.updateMatrixWorld()
- const size=v.model==='restigouche'?3.9:v.model==='protecteur'?6.4:v.model==='zwaardvis'?6.35:v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53)
+ const size=detailSize[v.model]??(v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53))
  const center=m.localToWorld(new T.Vector3(...v.focus))
  root.userData={mixer,lamps,smoke,shadow,detail:{size,center}}
  if(lamps){
