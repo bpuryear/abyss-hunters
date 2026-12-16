@@ -1,0 +1,26 @@
+# Seven Photo comparisons
+
+Internal, unblinded still review. I compared the same filenames under ../wave/replay and replay at native pixel scale, using subject crops of the 1440 × 900 beam, quarter, detail and flutter frames. Widths below approximate the broadside projection. Each hull keeps its previous span. Framing varies by ship, so the widths cannot verify relative dimensions across classes. The two detail frames show changes in outline and shading. They cannot establish smooth motion.
+
+I used the Cold Waters port inset for silhouette against a bright backdrop, the Sea Power surface still for paint and water contact, and the carriers, cruisers, escorts and inshore sheets for proportions. These are visual comparisons only. The deck expanses and the uniform dark strips under both carrier deck edges still look sparse beside the photographs. Both ships retain virtually identical ends and wakes. The island is the best cue when numbers are hidden.
+
+- **Forrestal** (~784 px). Against the sun the taller, broader stack and separated rounded shapes hold together well. Three short light trusses break up the dark flank. The quieter paint keeps attention on these openings at quarter angle. Small loss in Deck detail in both phases. The dark cap now backs the whole fork of the red flag where there was a gap of water. The notch loses contrast, though it remains readable. The yellow stripe bends and a shadow moves across the cloth. Check whether a small camera offset restores water behind the tip.
+- **Kitty Hawk** (~786 px). The extended rear lattice and low swept stack open a bright gap in profile. At quarter the finer lines recede into the sea, but the two peaks still separate. Quieter seams let the different spacing of the side openings show. The flag now clears the dark roof. Its red field shades across the bend as the tip lifts. That is a clearer close view than before.
+- **Virginia** (~775 px). The two tall tapered uprights still bracket a low open middle. Dark tops separate better against reflected light and remain distinct in quarter view. The old brick pattern is much less evident, leaving the streaks and bow number legible. The long side is a little even in tone. The bright flag curves up through the stripe and darkens toward its moving point.
+- **Petya** (~588 px). Two distinct raked stacks replace the large triangular outline. The open gap between them helps the compact profile read against the glare. The warm deck and small dark openings now carry the quarter view with less competition from the seams. The small flag dips relative to its fixed end and shows a soft fold, though red against dark waves is still subdued.
+- **Kidd** (~774 px). The paired stacks and central gap hold up in silhouette. Pale lattice faces separate the structure from dark water in quarter view, although the braces stand out quite brightly. The softer grid leaves the weathering and 993 clear. The flag tip draws in and the dark band shifts toward the stripe.
+- **Brooke** (~688 px). The single tall column remains clear above the stepped deck. Its pale upper tip and fine diagonal edges have weaker contrast against the peach sky at quarter angle. This is a small loss, most obvious above the horizon. The softer paint reads well under the side openings. The flag shortens slightly and bows at the stripe against busy reflected light.
+- **Adams** (~724 px). The lower continuous middle and twin slopes still read, though the family resemblance to Kidd persists. The bright facing braces stand out well against the waves in quarter view. The line between the towers fades into the sea at that angle. Subdued joints make the long side look less tiled. A soft fold shifts across the red as the outer corners dip.
+
+## Second pass
+
+I compared the four views in second with replay after learning both had lost a blind comparison. My first-pass judgments above preceded that information.
+
+- **Virginia**. The lighter upper structure restores the original color continuity and the paired columns remain distinct in beam. At quarter the lit centers are clearer but the edges of both upper platforms blend more into the wave highlights than in the first pass. A mixed result. Scale, softer paint, flag curl and moving shade look unchanged from the first pass.
+- **Petya**. The single stack and open triangle return. This is more distinctive alongside the two-stack profiles in this set. The diagonal is easy to follow against the sky and still weak over dark water, where the first pass had a stronger solid shape. The low warm deck, softened joints, scale and dipping flag read as before.
+
+No major loss in whole-ship readability in the final frames. The clearest local loss is still the reduced contrast at the end of Forrestal’s flag. Continuous motion and unaided recognition remain untested here.
+
+## Virginia release decision
+
+Keep the #218 geometry, which won both blinded comparisons. In all four release frames against ../wave/replay, the original scale and silhouette hold. The rounded forms on the forward roof are back and remain distinct in quarter view. Softer panel joints leave the bow number and weathering clear. The flag keeps its outline through both phases and gains a moving band of shade. No new readability loss observed.

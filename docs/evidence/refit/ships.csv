@@ -1,0 +1,64 @@
+model,selection,name,nation,role,year,region,length_m,beam_m,source_PR,edition,owner,scheduled_actor,scheduled_name,crossing,pin,before_near,near,distant,near_draws,distant_draws,hull_buffer_bytes,hull_gzip_bytes,before_side_IoU,side_IoU,top_IoU
+losangeles,transit-losangeles,Los Angeles,US,Submarine,1987,Norwegian Sea,110,10,203,retained,Art,-,-,Coastal drill,-,15168,15168,11628,1,1,654072,166928,0.9969895,0.9969895,1
+sturgeon,transit-sturgeon,Sturgeon,US,Submarine,1987,Norwegian Sea,89,9.7,203,retained,Art,-,-,Coastal drill,-,16632,16632,12444,1,1,727464,187862,0.9993758,0.9993758,1
+swiftsure,transit-swiftsure,Swiftsure,UK,Submarine,1987,Norwegian Sea,82.9,9.8,203,retained,Art,-,-,Coastal drill,-,15604,15604,12160,1,1,651264,172442,0.9993458,0.9993458,1
+foxtrot,transit-foxtrot,Foxtrot,USSR,Submarine,1987,Norwegian Sea,91.3,7.5,203,retained,Art,-,-,Coastal drill,-,12716,12716,6696,1,1,573000,132351,0.9935196,0.9935196,0.9968088
+tango,transit-tango,Tango,USSR,Submarine,1987,Norwegian Sea,90.2,9.1,203,retained,Art,-,-,Coastal drill,-,11064,11064,5972,1,1,502296,114971,0.994168,0.994168,0.997364
+oscar,transit-oscar,Oscar I,USSR,Submarine,1987,Norwegian Sea,143,18.2,203,retained,Art,-,-,Coastal drill,-,12232,12232,8364,1,1,547176,127101,0.9980575,0.9980575,0.9998489
+perry,transit-perry,Oliver Hazard Perry,US,Escort,1987,Norwegian Sea,135.6,13.7,203,retained,Art,-,-,Coastal drill,-,14716,14716,9236,1,1,780456,170794,0.9971182,0.9971182,0.9987645
+spruance,transit-spruance,Spruance,US,Escort,1987,Norwegian Sea,171.6,16.8,203,retained,Art,-,-,Coastal drill,-,19572,19572,12596,1,1,1033944,229406,0.9983737,0.9983737,0.9993879
+type42,transit-type42,Type 42,UK,Escort,1987,Norwegian Sea,125,14.3,203,retained,Art,-,-,Coastal drill,-,18672,18672,10995,1,1,959616,202395,0.9965072,0.9965072,1
+type22,transit-type22,Type 22,UK,Escort,1987,Norwegian Sea,131,14.8,203,retained,Art,-,-,Coastal drill,-,18932,18932,11555,1,1,974808,203386,0.9968847,0.9968847,0.9997943
+udaloy,transit-udaloy,Udaloy I,USSR,Escort,1987,Norwegian Sea,163,19.3,203,retained,Art,-,-,Coastal drill,-,14312,14312,10017,1,1,727080,190469,0.99864,0.99864,0.9999325
+sovremenny,transit-sovremenny,Sovremenny,USSR,Escort,1987,Norwegian Sea,156,17.3,203,retained,Art,-,-,Coastal drill,-,13744,13744,9309,1,1,696528,183872,0.9991667,0.9991667,0.9999309
+alfa,transit-alfa,Alfa,USSR,Submarine,1987,Norwegian Sea,81.4,9.5,207,retained,Art,-,-,Coastal drill,-,5748,5748,4604,1,1,178896,64600,0.9985004,0.9985004,1
+kilo,transit-kilo,Kilo,USSR,Submarine,1987,Norwegian Sea,72.6,9.9,207,retained,Art,-,-,Coastal drill,-,6510,6510,4998,1,1,220884,72437,0.9989746,0.9989746,1
+typhoon,transit-typhoon,Typhoon,USSR,Submarine,1987,Norwegian Sea,175,23,207,retained,Art,-,-,Coastal drill,-,9866,9866,8326,1,1,368028,105973,0.999465,0.999465,1
+resolution,transit-resolution,Resolution,UK,Submarine,1987,Norwegian Sea,129.5,10.1,207,retained,Art,-,-,Coastal drill,-,7702,7702,5842,1,1,267972,83709,0.9993748,0.9993748,1
+emory,transit-emory,Emory S. Land,US,Tender,1987,Norwegian Sea,196.3,25.9,207,retained,Art,-,-,Coastal drill,-,22514,22514,14426,1,1,1197468,247872,0.9989317,0.9989317,1
+yellowstone,transit-yellowstone,Yellowstone,US,Tender,1987,Norwegian Sea,196.3,25.9,207,retained,Art,-,-,Coastal drill,-,20814,20814,13470,1,1,1105956,229394,0.9990264,0.9990264,1
+ugra,transit-ugra,Ugra,USSR,Tender,1987,Norwegian Sea,188.6,24.8,207,retained,Art,-,-,Coastal drill,-,19432,19432,11396,1,1,1031808,210323,0.998865,0.998865,0.9998734
+edenton,transit-edenton,Edenton,US,Tug,1987,Norwegian Sea,86,15.2,207,retained,Art,-,-,Coastal drill,-,12908,12908,7004,1,1,651720,145028,0.9960225,0.9960225,0.9977263
+nimitz,transit-nimitz,Nimitz,US,Carrier,1987,Norwegian Sea,333,40.8,218,finish,Art,-,-,Coastal drill,pennant,17152,17152,14468,2,1,898752,202297,0.9999019,0.9999019,1
+forrestal,transit-forrestal,Forrestal,US,Carrier,1987,Norwegian Sea,325,39.4,218,mesh + finish,Art,-,-,Coastal drill,pennant,17018,17162,14542,2,1,899388,196422,0.9995101,0.9995136,1
+kittyhawk,transit-kittyhawk,Kitty Hawk,US,Carrier,1987,Norwegian Sea,323.8,39.6,218,mesh + finish,Art,-,-,Coastal drill,pennant,17680,17592,15004,2,1,921408,203199,0.9998353,0.9998515,1
+kiev,transit-kiev,Kiev,USSR,Carrier,1987,Norwegian Sea,273,31,218,finish,Art,-,-,Coastal drill,pennant,18182,18182,17138,2,1,948324,202108,0.9996809,0.9996809,1
+kirov,transit-kirov,Kirov,USSR,Cruiser,1987,Norwegian Sea,252,28.5,218,finish,Art,-,-,Coastal drill,pennant,24322,24322,15270,2,1,1291452,271369,0.9993507,0.9993507,1
+kresta1,transit-kresta1,Kresta I,USSR,Cruiser,1987,Norwegian Sea,156.5,17,218,finish,Art,-,-,Coastal drill,pennant,18590,18590,11942,2,1,987684,214057,0.9992026,0.9992026,0.9999249
+kresta2,transit-kresta2,Kresta II,USSR,Cruiser,1987,Norwegian Sea,158.5,16.9,218,finish,Art,-,-,Coastal drill,pennant,18462,18462,11846,2,1,978516,212596,0.9977443,0.9977443,1
+kynda,transit-kynda,Kynda,USSR,Cruiser,1987,Norwegian Sea,142.7,15.8,218,finish,Art,-,-,Coastal drill,pennant,13662,13662,9426,2,1,720612,164169,0.9990845,0.9990845,1
+ticonderoga,transit-ticonderoga,Ticonderoga,US,Cruiser,1987,Norwegian Sea,173,16.8,218,finish,Art,-,-,Coastal drill,pennant,16866,16866,11418,2,1,849180,198050,0.9976976,0.9976976,1
+longbeach,transit-longbeach,Long Beach,US,Cruiser,1987,Norwegian Sea,219.8,22.3,218,finish,Art,-,-,Coastal drill,pennant,17122,17122,10644,2,1,900300,203306,0.9982439,0.9982439,1
+belknap,transit-belknap,Belknap,US,Cruiser,1987,Norwegian Sea,166.7,16.8,218,finish,Art,-,-,Coastal drill,pennant,13694,13694,8250,2,1,719220,164714,0.9976517,0.9976517,0.9998573
+leahy,transit-leahy,Leahy,US,Cruiser,1987,Norwegian Sea,162.5,16.2,218,finish,Art,-,-,Coastal drill,pennant,13130,13130,8340,2,1,687564,157455,0.997445,0.997445,1
+virginia,transit-virginia,Virginia,US,Cruiser,1987,Norwegian Sea,178,19.2,218,finish,Art,-,-,Coastal drill,pennant,14570,14570,8654,2,1,756396,172144,0.9983023,0.9983023,1
+california,transit-california,California,US,Cruiser,1987,Norwegian Sea,181.7,18.6,218,finish,Art,-,-,Coastal drill,pennant,15312,15312,9270,2,1,796848,180257,0.9984912,0.9984912,1
+leander,transit-leander,Leander,UK,Escort,1987,Norwegian Sea,113.4,13.1,218,finish,Art,-,-,Coastal drill,pennant,16446,16446,8374,2,1,850164,188614,0.9952255,0.9952255,0.9998689
+type21,transit-type21,Type 21,UK,Escort,1987,Norwegian Sea,117,12.7,218,finish,Art,-,-,Coastal drill,pennant,15518,15518,7366,2,1,804420,177328,0.9977928,0.9977928,1
+bristol,transit-bristol,Bristol,UK,Escort,1987,Norwegian Sea,154.5,16.8,218,finish,Art,-,-,Coastal drill,pennant,20766,20766,10874,2,1,1045092,230723,0.9976516,0.9976516,1
+kashin,transit-kashin,Kashin,USSR,Escort,1987,Norwegian Sea,144,15.8,218,finish,Art,-,-,Coastal drill,pennant,19284,19284,10312,2,1,1000728,223219,0.9969703,0.9969703,1
+grisha,transit-grisha,Grisha III,USSR,Escort,1987,Norwegian Sea,71.2,10.15,218,finish,Art,-,-,Coastal drill,pennant,12742,12742,8006,2,1,661524,152146,0.9979183,0.9979183,1
+petya,transit-petya,Petya,USSR,Escort,1987,Norwegian Sea,81.8,9.2,218,mesh + finish,Art,-,-,Coastal drill,pennant,12710,12830,6678,2,1,664740,153769,0.9920797,0.9915902,1
+kidd,transit-kidd,Kidd,US,Escort,1987,Norwegian Sea,171.6,16.8,218,mesh + finish,Art,-,-,Coastal drill,pennant,16088,16648,11236,2,1,873936,198771,0.9980255,0.9979653,1
+knox,transit-knox,Knox,US,Escort,1987,Norwegian Sea,133.5,14.25,218,finish,Art,-,-,Coastal drill,pennant,12088,12088,8018,2,1,632352,149126,0.9975841,0.9975841,0.9989673
+garcia,transit-garcia,Garcia,US,Escort,1987,Norwegian Sea,126.3,13.5,218,finish,Art,-,-,Coastal drill,pennant,11724,11724,7684,2,1,613080,145225,0.9970808,0.9970808,0.9986188
+brooke,transit-brooke,Brooke,US,Escort,1987,Norwegian Sea,126.3,13.5,218,mesh + finish,Art,-,-,Coastal drill,pennant,10740,11428,7184,2,1,591672,135673,0.9976531,0.9974457,0.9986175
+adams,transit-adams,Charles F. Adams,US,Escort,1987,Norwegian Sea,133.2,14.3,218,mesh + finish,Art,-,-,Coastal drill,pennant,12664,13224,8624,2,1,692736,164246,0.9975026,0.9973123,1
+u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,retained,Art,C04,U-27,Coastal drill,-,10990,10990,9110,1,1,570612,144542,0.9947753,0.9947753,1
+eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,retained,Art,-,-,Coastal drill,-,13188,13188,11362,1,1,688248,173933,0.9993548,0.9993548,1
+huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,retained,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,1,1,398100,99817,0.9917907,0.9917907,0.9994874
+sloop,transit-sloop,Flower sloop,UK,Sloop,1917,Mediterranean,81,10,207,retained,Art,P7,Flower,Coastal drill,-,9084,9084,6320,1,1,446904,108906,0.9965897,0.9965897,1
+novara,transit-novara,Novara,Austria-Hungary,Cruiser,1917,Mediterranean,130.64,12.79,207,retained,Art,-,-,Coastal drill,-,14080,14080,9108,1,1,690816,164978,0.9971248,0.9971248,1
+gaa,transit-gaa,Gäa,Austria-Hungary,Tender,1917,Mediterranean,120,16,207,retained,Art,C05,Gäa,Coastal drill,-,13960,13960,8436,1,1,692832,158815,0.9985667,0.9985667,1
+viic,transit-viic,Type VIIC,Germany,Submarine,1943,North Atlantic,67.1,6.2,207,retained,Art,C04,Type VIIC,Coastal drill,-,15554,15554,11946,1,1,809964,209543,0.9953429,0.9953429,1
+tclass,transit-tclass,T class,UK,Submarine,1943,North Atlantic,84,7.8,207,retained,Art,-,-,Coastal drill,-,14466,14466,10940,1,1,753228,188569,0.9966997,0.9966997,1
+z36,transit-z36,Type 1936A,Germany,Destroyer,1943,North Atlantic,127,12,207,retained,Art,C06,Type 1936A,Coastal drill,-,15142,15142,6560,1,1,774660,171877,0.9957612,0.9957612,0.9997366
+flower,transit-flower,Flower corvette,Canada,Corvette,1943,North Atlantic,62.5,10.1,207,retained,Art,P6,Flower class,Coastal drill,-,9437,9437,6924,1,1,489318,111615,0.9963186,0.9963186,1
+river,transit-river,River,UK,Frigate,1943,North Atlantic,91.8,11.2,207,retained,Art,-,-,Coastal drill,-,11399,11399,5472,1,1,587682,134314,0.9925389,0.9925389,1
+tribal,transit-tribal,Tribal,UK,Destroyer,1943,North Atlantic,115,11.13,207,retained,Art,-,-,Coastal drill,-,13389,13389,6180,1,1,686214,154552,0.9936889,0.9936889,1
+b1,transit-b1,Type B1,Japan,Submarine,1944,Western Pacific,108.7,9.3,207,retained,Art,C04,Type B1,Coastal drill,-,12212,12212,8774,1,1,633816,163386,0.9968685,0.9968685,1
+gato,transit-gato,Gato,US,Submarine,1944,Western Pacific,95,8.3,207,retained,Art,-,-,Coastal drill,-,12432,12432,8638,1,1,647040,167660,0.9958082,0.9958082,1
+essex,transit-essex,Essex,US,Carrier,1944,Western Pacific,266,28.4,207,retained,Art,P5,Essex class,Coastal drill,-,15404,15404,9916,1,1,807384,171999,0.9997878,0.9997878,1
+casablanca,transit-casablanca,Casablanca,US,Carrier,1944,Western Pacific,156.1,19.9,207,retained,Art,-,-,Coastal drill,-,11710,11710,7878,1,1,607188,130162,0.99975,0.99975,0.9999161
+cimarron,transit-cimarron,Cimarron,US,Oiler,1944,Western Pacific,169,22.9,207,retained,Art,P8,Cimarron class,Coastal drill,-,16868,16868,12916,1,1,854760,181460,0.9971365,0.9971365,1
+lst,transit-lst,LST-1,US,Landing ship,1944,Western Pacific,100,15.2,207,retained,Art,-,-,Coastal drill,-,8236,8236,6228,1,1,433224,91394,0.9983137,0.9983137,1

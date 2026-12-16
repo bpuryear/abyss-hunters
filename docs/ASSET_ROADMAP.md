@@ -4,7 +4,7 @@ The immediate goal is to let the player judge size, distance and the condition o
 
 ## Fleet production
 
-[Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. All 63 exteriors now have a selectable crossing on this branch. Next focus on existing ships. Start with the five [blind comparison losses](evidence/wave2/blind.md), then compare Forrestal and Kitty Hawk at a common distance with markings obscured. For each family check a moving close view, low and high light, water contact, distant silhouette overlap, unpack time and memory. Preserve earlier revisions and report inconclusive results. Look for dated evidence for Garcia and the four tender families before making individual paint claims.
+[Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. All 63 exteriors now have a selectable crossing on this branch. [Fleet review](FLEET_REFIT.md) records the 63 decisions, with six revised hulls, 25 finish updates and a common-scale plate. Keep #215's integration order. Next test the similar Knox and Garcia profiles at the same distance and get dated reference photos before revising their shared shapes.
 
 [Four eras](FOUR_ERAS.md) brings 26 further models from the [proposed register](https://github.com/bpuryear/abyss-hunters/pull/199) into the public crossing. This makes 38 Blender exteriors including the first 12. Ten existing AI slots also use the new art. Track the distant coast seam separately.
 

@@ -1,0 +1,256 @@
+{
+ "base": [
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.395236,
+    "p95": 3.771664
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.008825,
+    "p95": 0.012985
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.3e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.394905,
+    "p95": 4.05327
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.008994,
+    "p95": 0.014656
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 7e-06,
+    "p95": 1.1e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.495327,
+    "p95": 3.33161
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.00881,
+    "p95": 0.01671
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 7e-06,
+    "p95": 1.1e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.484381,
+    "p95": 3.587336
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.00916,
+    "p95": 0.014326
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.314444,
+    "p95": 3.540566
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.00842,
+    "p95": 0.01
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 5e-06,
+    "p95": 1.1e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.1e-05
+   }
+  }
+ ],
+ "game": [
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.441035,
+    "p95": 7.099148
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.000675,
+    "p95": 0.001057
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.5e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 7e-06,
+    "p95": 1.4e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.552974,
+    "p95": 6.154241
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.000667,
+    "p95": 0.001042
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.3e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 7e-06,
+    "p95": 1.1e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.368085,
+    "p95": 3.586655
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.000658,
+    "p95": 0.001168
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 7e-06,
+    "p95": 2e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.338901,
+    "p95": 3.698043
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.00067,
+    "p95": 0.001154
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 7e-06,
+    "p95": 1.5e-05
+   }
+  },
+  {
+   "node": "v24.22.3",
+   "os": "linux",
+   "arch": "x64",
+   "unpackMs": {
+    "samples": 100,
+    "median": 2.31277,
+    "p95": 3.532432
+   },
+   "movingMs": {
+    "samples": 100,
+    "median": 0.000667,
+    "p95": 0.000856
+   },
+   "pausedMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.2e-05
+   },
+   "distantMs": {
+    "samples": 100,
+    "median": 6e-06,
+    "p95": 1.7e-05
+   }
+  }
+ ]
+}
