@@ -26,3 +26,20 @@ npm run build && npm run offline
 OUT=results/help-after node tools/orders-help.mjs
 OUT=results/help-decisions node tools/convoy-orders.mjs
 ```
+
+## Repeat click and tap · [roadmap follow-up](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7765406219)
+
+The first replay found the summary by selector after it moved. The new replay records its initial center, opens help, waits two animation frames and clicks the original point again. It repeats this with emulated touch. Before the fix, the [second input missed 28 times](evidence/orders-help/moving.json). After the fix, [all 28 closed help](evidence/orders-help/fixed.json). Movement was at most 0.55 CSS pixels. Both inputs retained focus on the summary. Both fixtures had zero initial overflow across all seven sizes.
+
+| Save at 960×600, 120% | Previous movement | Current movement | Closed and open views |
+| --- | ---: | ---: | --- |
+| Broken convoy 08:00 | 195.67 px | 0.02 px | [Closed](evidence/orders-help/convoy-fixed-initial.jpg) · [Open](evidence/orders-help/convoy-fixed-expanded.jpg) |
+| Open ocean 02:40 | 216.44 px | 0.55 px | [Closed](evidence/orders-help/ocean-fixed-initial.jpg) · [Open](evidence/orders-help/ocean-fixed-expanded.jpg) |
+
+The dialog grows up from its bottom edge. The explanation and toggle share a shaded background and a left rule. The toggle reads Hide while open. Browsers without support for the details content pseudo-element keep the native disclosure and may still move the toggle. The game’s existing keyboard reveal logic is unchanged.
+
+Enter on the heading leaves the briefing open. Tab to Helm and chart controls, press Enter, Space and Enter again, then Escape. The test checks the expanded bounds, footer hit areas, focus returning to the briefing opener, held clock and unchanged storage. The [03:30 and 05:30 decisions](evidence/orders-help/fixed-decisions.json) separately exercise both choices and their saved journals.
+
+An independent compact replay repeated a tap away from center and retained focus without invoking Withdraw. The explanation can still appear associated with Saving and returning above it. The green keyboard focus outline can blend into the open row. The top of Routes and timing scrolls partly out of view on expansion. For the next human study, ask “How do you pan the chart?” Record unaided discovery and which heading players associate with the explanation. Physical touch, Safari and human comprehension remain open.
+
+To compare, use the replay commands above with the 2ee6b31 standalone as the baseline.
