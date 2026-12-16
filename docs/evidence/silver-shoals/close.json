@@ -1,0 +1,338 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "310b447fa5e6b461a86926164434c2367c70ea146c7522edcc81047593644ca5",
+  "samples": [
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring--422.jpg",
+      "sha256": "a13221fb45e2b3b860d2f49433ea3eb97520fb670ce9e8692e814d1cf5c8a118"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 50,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-1.jpg",
+      "sha256": "237a5cf6edc3023b98825531e8ec781cab032f545a5f1b47bd754af48cdfb465"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 100,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-2.jpg",
+      "sha256": "9a10c40f97e4cd41dc6f66cc10b9a5cc0670cace82ac93a72a3253e3f2ca5156"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 150,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-3.jpg",
+      "sha256": "5d762d24f9cb925ea3ba3bb07e25d352f8a518df836fdbe9dcaa0dfce1cc8c81"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 200,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-4.jpg",
+      "sha256": "217fb5fc4a71b32fc7dbcf7632d2efe2b651ad97a4c74a9512d9fefaf4a79cde"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 250,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-5.jpg",
+      "sha256": "6c2d77e52efd7ab4f335be5554efc07d20cc5e518d7cc8d28d701f5aa3ff3d66"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 300,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-6.jpg",
+      "sha256": "4d7a1581458951b1b69497be607ac5590c277f59406173fede5b6f295991c0b4"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 350,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-7.jpg",
+      "sha256": "ef4f59a61a2ff4c7fbf1b9eb401ff17bf7228fd975a409a002d3c6c9c558fe4c"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 400,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-8.jpg",
+      "sha256": "9c47b3870ca46628f1f75f51286b1085b5b5a96303fc9feee5cacc08fd71473e"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 450,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-9.jpg",
+      "sha256": "78f3b83fe7175b47c0128cf36f732ab0395415711f663f78059bdfd10046acdd"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 500,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-10.jpg",
+      "sha256": "ff89f8102d547364095e4b44955d085d74b68df574ee5861a8da451cd20722b7"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 550,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-11.jpg",
+      "sha256": "63d20cd325291721c14a0cda793896b1923a84a9a2b690663a35dd906e9639e5"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 600,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-12.jpg",
+      "sha256": "190703bd68a0b781f3ea4a54b1f07f9ed28049f4260ccc454ae70aa38af1f5c1"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 650,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-13.jpg",
+      "sha256": "b40410940e6f10ebc217d2ecb4069027398dac5599c520eacaed2a2bbff94995"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 700,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-14.jpg",
+      "sha256": "846468281b7d2c1959ee6b94bb1b761c2773001f08b73dce93e819b1459311bb"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 750,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-15.jpg",
+      "sha256": "91ea02edf062a6ed775da76ac11163b57b5e7cc8f66d0bd7b824770d1ce5977d"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 800,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-16.jpg",
+      "sha256": "4fd886d754f268dee8e732b5488f5023496b02f8c7473b92b387d8642d8f0704"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 850,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-17.jpg",
+      "sha256": "4cd11c45a7d7be4362ded5d7e91d51bdc59fee6d86ec63eba477800a1f173ef1"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 900,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-18.jpg",
+      "sha256": "8c2df102f90eb987fb73b4826edaacf7cfecbe346264932b83cfef8b729dab61"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 950,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-19.jpg",
+      "sha256": "5ff8b5411d006d5b43ee4c0012543161330f5e572614c560a1c3a6f7d361faa3"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1000,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-20.jpg",
+      "sha256": "302de6e0a78657c35ff39fa1e25c00ecb05797dba8d155a97afcb2f8f39ac1a3"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1050,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-21.jpg",
+      "sha256": "5d872f286f442576e8e6c7ad2a37d540f400c68a9521e521890ee49049c93782"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1100,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-22.jpg",
+      "sha256": "cb944bdaf5d6569bb2b33160e4e6fa7c7c2504633c5ceba520e19c5f0698bd09"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1150,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-23.jpg",
+      "sha256": "a490cdccdc66826c296ae7da900cceee1971a3a1bbcd1fbe244158be2ddac31d"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1200,
+      "clock": "00:01 / 22:00",
+      "angle": "122°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-24.jpg",
+      "sha256": "87610232d32feae695b44e54201c90eac98a7840499e0a646a5e9a6127646dad"
+    }
+  ],
+  "errors": [],
+  "method": "Open Ocean paused orbit, then 1.2 seconds in controlled steps at 1×.",
+  "passed": true
+}

@@ -1,0 +1,153 @@
+{
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "platform": "linux",
+  "sha256": {
+    "models/shoal.js": "909ef3fa60ac8f4dc0236171316d19817781fbaf119f92d1b4d666251e75009d",
+    "models/pod.js": "408f6b36bfdb95bc5780d3edfca67740c47b24303b5b4dc125270c8c162fa83c"
+  },
+  "bed": "gebco26-2-0",
+  "frames": 7200,
+  "rate": 60,
+  "repeatTime": 90,
+  "scope": "Node wall ms per direct update, 1200 warmup calls per actor. Norwegian Sea regional grid, synthetic straight course at 9 kn heading 036° depth 38 m, low orbit, 46° vertical 16:9 camera. Travel lasts 120 seconds at 60 Hz. Identical calls reuse the 90-second view. Frozen settled ocean renders normally skip both updates. Excludes GPU, frame rate, rendering and pacing.",
+  "setup": "One construction per actor after module loading, excludes JSON import.",
+  "geometry": "One draw per visible nonempty mesh. Count indexed triangles per instance before clipping. Means include empty frames. Batches in scene order, fewest triangles per instance for the far mesh.",
+  "setupMs": {
+    "shoal": 1.259802,
+    "pod": 3.633044
+  },
+  "results": [
+    {
+      "mode": "travel",
+      "sumMs": {
+        "p50": 0.015974,
+        "p95": 0.040952,
+        "p99": 0.069084,
+        "max": 1.060291
+      },
+      "actors": [
+        {
+          "name": "shoal",
+          "capacity": 240,
+          "ms": {
+            "p50": 0.014953,
+            "p95": 0.03983,
+            "p99": 0.065189,
+            "max": 1.058107
+          },
+          "visibleFrames": 7200,
+          "peak": 133,
+          "meanInstances": 74.214167,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 7200,
+          "meanDraws": 1,
+          "peakDraws": 1,
+          "meanTriangles": 25678.101667,
+          "peakTriangles": 46018,
+          "batches": [
+            {
+              "triangles": 346,
+              "instances": 534342,
+              "visibleFrames": 7200
+            }
+          ]
+        },
+        {
+          "name": "pod",
+          "capacity": 12,
+          "ms": {
+            "p50": 0.000811,
+            "p95": 0.001673,
+            "p99": 0.00652,
+            "max": 0.079039
+          },
+          "visibleFrames": 806,
+          "peak": 2,
+          "meanInstances": 0.198611,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 806,
+          "meanDraws": 0.111944,
+          "peakDraws": 1,
+          "meanTriangles": 1126.522222,
+          "peakTriangles": 11344,
+          "batches": [
+            {
+              "triangles": 5672,
+              "instances": 1430,
+              "visibleFrames": 806
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "identical",
+      "sumMs": {
+        "p50": 0.017887,
+        "p95": 0.02002,
+        "p99": 0.062594,
+        "max": 0.587537
+      },
+      "actors": [
+        {
+          "name": "shoal",
+          "capacity": 240,
+          "ms": {
+            "p50": 0.016635,
+            "p95": 0.018258,
+            "p99": 0.06014,
+            "max": 0.585023
+          },
+          "visibleFrames": 7200,
+          "peak": 93,
+          "meanInstances": 93,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 7200,
+          "meanDraws": 1,
+          "peakDraws": 1,
+          "meanTriangles": 32178,
+          "peakTriangles": 32178,
+          "batches": [
+            {
+              "triangles": 346,
+              "instances": 669600,
+              "visibleFrames": 7200
+            }
+          ]
+        },
+        {
+          "name": "pod",
+          "capacity": 12,
+          "ms": {
+            "p50": 0.001242,
+            "p95": 0.001302,
+            "p99": 0.001782,
+            "max": 0.323098
+          },
+          "visibleFrames": 7200,
+          "peak": 2,
+          "meanInstances": 2,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 7200,
+          "meanDraws": 1,
+          "peakDraws": 1,
+          "meanTriangles": 11344,
+          "peakTriangles": 11344,
+          "batches": [
+            {
+              "triangles": 5672,
+              "instances": 14400,
+              "visibleFrames": 7200
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "continuityMethod": "Separate travel pass. Count shoal instances with opacity ≥0.5 in the central 90% of the frustum without a next-frame neighbour within 0.5 m per axis. Proxy only, no occlusion or on-screen visibility test.",
+  "continuity": {
+    "missing": 0,
+    "missingAfterCap": 0
+  }
+}

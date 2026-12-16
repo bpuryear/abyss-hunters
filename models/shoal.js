@@ -1,10 +1,12 @@
 import * as T from 'three'
 import {floorAt} from '../seabed.js'
 import {decode,unpack} from './packed.js'
+import {distantHerring} from './herring-lod.js'
 import baked from './shoal.json' with {type:'json'}
 
 const {sin,cos,hypot,round}=Math
 const fade=T.MathUtils.smoothstep
+const capacity=240
 const wrap=d=>d-120*round(d/120)
 
 // Like marine snow, wrap in chart space beyond the visible radius. Each
@@ -18,32 +20,70 @@ export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
       uniform float sink;
       uniform vec3 sunPosition;
       varying vec4 paint;
+      varying vec2 flankPoint;
+      varying float sheen;
       void main(){
-        float aft=smoothstep(-.11,.155,position.z);
+        flankPoint=position.zy;
+        float t=clamp((position.z+.11)/.265,0.,1.);
+        float aft=t*t*(3.-2.*t);
+        float stroke=instanceColor.x-10.*position.z;
         vec3 body=position;
-        body.x+=.023*aft*aft*sin(instanceColor.x-10.*position.z);
+        body.x+=.023*aft*aft*sin(stroke);
+        // Shear the normal with the stroke so the tail catches the light.
+        float slope=.023*aft*(12.*t*(1.-t)/.265*sin(stroke)-10.*aft*cos(stroke));
+        vec3 bent=normal-vec3(0.,0.,slope*normal.x);
         vec4 p=instanceMatrix*vec4(body,1.);
-        vec3 n=normalize(mat3(instanceMatrix)*normal);
+        vec3 n=normalize(mat3(instanceMatrix)*bent);
         vec3 sun=normalize(sunPosition);
         vec3 view=normalize(cameraPosition-p.xyz);
-        float glint=pow(max(0.,dot(n,normalize(view+sun))),18.);
+        float glint=pow(max(0.,dot(n,normalize(view+sun))),14.);
+        float range=distance(cameraPosition,p.xyz);
+        glint*=1.-.32*smoothstep(9.,26.,range);
+        sheen=.24+.76*smoothstep(.05,.92,dot(n,normalize(view+sun)));
         float silver=.48+.38*max(0.,dot(n,sun))+.09*sin(instanceColor.z);
         vec3 flank=color*vec3(.51,.85,.94)*silver+vec3(.06,.14,.17)*glint;
-        float haze=1.-exp(-.017*distance(cameraPosition,p.xyz));
+        float haze=1.-exp(-.017*range);
         paint=vec4(mix(flank,vec3(.004,.085,.118),haze)*sink,instanceColor.y);
         gl_Position=projectionMatrix*viewMatrix*p;
       }`,
     fragmentShader:`
       varying vec4 paint;
+      varying vec2 flankPoint;
+      varying float sheen;
       void main(){
-        gl_FragColor=paint;
+        // Features in bind-pose metres, filtered out before they can flicker.
+        vec2 q=flankPoint;
+        float px=max(.0001,max(fwidth(q.x),fwidth(q.y)));
+        float detail=1.-smoothstep(.007,.017,px);
+        float eye=length(q-vec2(-.127,.005));
+        float pupil=1.-smoothstep(.004-.42*px,.004+.42*px,eye);
+        float iris=1.-smoothstep(.008-.42*px,.008+.42*px,eye);
+        float gill=abs(q.x+.097+22.*q.y*q.y);
+        float edge=(1.-smoothstep(.001,.003+.35*px,gill))*(1.-smoothstep(.013,.022,abs(q.y)));
+        float band=q.y-.004+1.1*q.x*q.x;
+        float line=1.-smoothstep(.001,.005+.32*px,abs(band));
+        line*=smoothstep(-.095,-.047,q.x)*(1.-smoothstep(.006,.090,q.x));
+        vec3 tint=paint.rgb*(1.+detail*(.64*line*sheen-.33*edge+.66*iris));
+        gl_FragColor=vec4(tint*(1.-.96*detail*pupil),paint.a);
         #include <colorspace_fragment>
       }`
   })
-  const fish=new T.InstancedMesh(geometry,material,240)
-  fish.frustumCulled=false
-  fish.instanceMatrix.setUsage(T.DynamicDrawUsage)
-  scene.add(fish)
+  function batch(g){
+    const mesh=new T.InstancedMesh(g,material,capacity)
+    mesh.frustumCulled=false
+    // Equal sorting centres keep the translucent distant pass first.
+    mesh.boundingSphere=new T.Sphere(new T.Vector3(),Infinity)
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+    scene.add(mesh)
+    return mesh
+  }
+  const far=batch(distantHerring(geometry)),near=batch(geometry)
+  const batches=[far,near]
+  function upload(attribute,count){
+    attribute.clearUpdateRanges()
+    attribute.addUpdateRange(0,count*attribute.itemSize)
+    attribute.needsUpdate=true
+  }
   const pose=new T.Object3D(),params=new T.Color()
   const frustum=new T.Frustum(),matrix=new T.Matrix4(),school=new T.Sphere(new T.Vector3(),4)
   let seed=431
@@ -57,12 +97,18 @@ export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
     }))
   }))
   function update(x,y,heading,water,camera,time,bed,banks,sink,hullY=0){
-    fish.count=0
-    fish.visible=false
+    for(const mesh of batches){
+      mesh.count=0
+      mesh.visible=false
+    }
     const eye=camera.position,below=water-eye.y
     if(below<=0)return
     camera.updateMatrixWorld()
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+    // A broadside herring spans 16 logical pixels at this view depth.
+    // Use the orbit viewport so adaptive resolution never flips detail.
+    const cut=.306*.5*(camera.view?.enabled?camera.view.height:900)*camera.projectionMatrix.elements[5]/16
+    const m=camera.matrixWorldInverse.elements
     material.uniforms.sink.value=sink
     const c=cos(heading),s=sin(heading)
     const east=x+c*eye.x-s*eye.z,north=y-s*eye.x-c*eye.z
@@ -92,20 +138,24 @@ export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
         const floor=floorAt(x+c*p.x-s*p.z,y-s*p.x-c*p.z,banks,bed)
         const opacity=alpha*fade(floor-(water-p.y),5,10)*fade(dist,2,6)*(1-fade(dist,28,52))
         if(!opacity)continue
-        pose.rotation.set(.12*cos(beat),yaw-.16*cos(beat),.13*sin(beat),'YXZ')
+        const stroke=f.phase+time*14/f.size
+        pose.rotation.set(.12*cos(beat),yaw-.16*cos(beat)+.037*sin(stroke),.13*sin(beat),'YXZ')
         pose.scale.setScalar(f.size)
         pose.updateMatrix()
+        const depthAlongView=-(m[2]*p.x+m[6]*p.y+m[10]*p.z+m[14])
+        const fish=depthAlongView<cut*f.size?near:far
         fish.setMatrixAt(fish.count,pose.matrix)
-        fish.setColorAt(fish.count++,params.setRGB(f.phase+time*14/f.size,opacity,beat))
-        if(fish.count===fish.instanceMatrix.count)break
+        fish.setColorAt(fish.count++,params.setRGB(stroke,opacity,beat))
+        if(near.count+far.count===capacity)break
       }
-      if(fish.count===fish.instanceMatrix.count)break
+      if(near.count+far.count===capacity)break
     }
-    if(fish.count){
+    for(const fish of batches)if(fish.count){
       fish.visible=true
-      fish.instanceMatrix.needsUpdate=fish.instanceColor.needsUpdate=true
+      upload(fish.instanceMatrix,fish.count)
+      upload(fish.instanceColor,fish.count)
     }
   }
-  update.hide=()=>{fish.visible=false}
+  update.hide=()=>{near.visible=far.visible=false}
   return update
 }
