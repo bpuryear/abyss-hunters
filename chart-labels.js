@@ -33,6 +33,43 @@ function intersect(a,b){
     straddles(a,b)&&straddles(b,a)
 }
 
+// The 19px label reservation surrounds a smaller glyph and a heading tick.
+function nearMarker({x,y,heading},a,b,dx,dy){
+  const t=Math.min(1,Math.max(0,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)))
+  if((x-a-t*dx)**2+(y-b-t*dy)**2<14**2)return true
+  if(heading==null)return false
+  const angle=heading*Math.PI/180
+  return intersect({x:a,y:b,endX:a+dx,endY:b+dy},{x,y,endX:x+24*Math.sin(angle),endY:y-24*Math.cos(angle)})
+}
+
+// A line can reach a different point on the same edge without moving a name.
+function separateLeaders(placed,blocks){
+  for(const p of placed){
+    if(!p.line||!placed.some(q=>q!==p&&q.line&&intersect(p.line,q.line)))continue
+    const {x,y}=p.item,dy=p.endY-y
+    if(Math.abs(dy)<32)continue
+    // Try either direction at one row pitch, keeping a visible approach angle.
+    for(let n=1;n<=16;n++){
+      const shift=Math.ceil(n/2)*24*(n%2?1:-1)
+      const end=p.endX+shift,dx=end-x
+      if(end<p.left||end>p.right||Math.abs(dx)>3*Math.abs(dy))continue
+      const line=leader(p.item,dx,dy)
+      if(!line||placed.some(q=>q!==p&&(
+        q.line&&intersect(line,q.line)||crosses(x,y,dx,dy,q.left-4,q.top-5,q.right+4,q.bottom+5))))continue
+      if(blocks.some(b=>{
+        if(b.marker)return (b.marker.x!==x||b.marker.y!==y)&&nearMarker(b.marker,x,y,dx,dy)
+        if(!b.opaque&&x===(b.left+b.right)/2&&y===(b.top+b.bottom)/2)return false
+        return crosses(x,y,dx,dy,b.left,b.top,b.right,b.bottom)
+      }))continue
+      // Leave space for the text outline even on a diagonal approach.
+      line.endX=end-4*dx/Math.abs(dy)
+      line.endY=p.endY-4*Math.sign(dy)
+      p.line=line
+      break
+    }
+  }
+}
+
 // Work entirely in CSS pixels. Each chart frame starts with symbols and
 // furniture reserved, then allocates captions in priority order.
 export function placeLabels(items,blocks,w,h){
@@ -172,6 +209,7 @@ export function paintLabels(c,items,blocks,w,h){
     if(item.count){item.width+=16;item.height+=12}
   }
   const placed=placeLabels(items,blocks,w,h)
+  separateLeaders(placed,blocks)
   for(const {item,line} of placed){
     if(!line)continue
     const {color}=item

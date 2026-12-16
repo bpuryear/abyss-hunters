@@ -204,3 +204,35 @@ node tools/crossing-watch.mjs
 node tools/chart-names.mjs
 npm test
 ```
+
+## West Star and Grey Tern
+
+Trace the two lines above the West Star distance at frame 58 in the drifting replay with five messages and synthetic 150% text. [Before on b59b1b6](evidence/west-star/before.png) · [After](evidence/west-star/after.png). An independent reader found the old junction looked like one forked marker and could follow both new lines. Grey Tern still passes close to the distance. Recognition during motion needs a player test.
+
+After placing the names, the painter can move a crossing line's endpoint along its own caption edge. It checks intervening markers, heading ticks, other lines, captions and reserved areas. It keeps the original route if it cannot find a clear alternative. A heading tick or opaque panel blocks the change in the unit test.
+
+[Paired metrics](evidence/west-star/metrics.json) cover 732 frames in twelve runs. Each geometry hash covers all marker centers, text boxes and click targets for one run. All twelve matched. The replay now records actual canvas strokes, counting the colored centerline once and excluding its thicker outline. The new instrument reproduced all baseline intersection counts.
+
+| Metric | b59b1b6 | Candidate |
+| --- | ---: | ---: |
+| Pairs crossing, summed over frames | 315 | 268 |
+| Frames with crossings | 269 | 240 |
+| Crossings involving West Star | 10 | 0 |
+| Lines entering another caption's ink bounds | 0 | 0 |
+| Caption moves | 785 | 785 |
+| Caption offset travel in px | 12,692 | 12,692 |
+| Line endpoint travel in px | 14,450 | 17,198 |
+
+**Cost.** The 45 rerouted strokes added 68.5 px on average and up to 122.1 px. Endpoint travel rose 19%. This could distract players as the scene changes. The synthetic markers have no heading ticks. In the actual game those ticks can prevent a reroute. The [paused game replay](evidence/west-star/play.json) and [keyboard checks](evidence/west-star/keyboard.json) repeat the 03:24 steps above. They verify interaction separately from the synthetic motion test.
+
+```sh
+git show b59b1b6:chart-labels.js >/tmp/west-before.js
+SOURCE=/tmp/west-before.js OUT=results/west-before node tools/crossing-labels.mjs --baseline
+SOURCE=/tmp/west-before.js OUT=results/west-before-moving node tools/crossing-labels.mjs --baseline --drift
+OUT=results/west node tools/crossing-labels.mjs
+OUT=results/west-moving node tools/crossing-labels.mjs --drift
+npm run build && npm run offline
+node tools/crossing-watch.mjs
+node tools/chart-names.mjs
+npm test
+```
