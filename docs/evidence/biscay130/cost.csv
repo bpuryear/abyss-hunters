@@ -107,10 +107,10 @@ juel,transit-juel,Niels Juel,Denmark,Escort,1987,Norwegian Sea,84,10.3,269,new,A
 wielingen,transit-wielingen,Wielingen,Belgium,Escort,1987,Norwegian Sea,106.38,12.3,269,new,Art,-,-,Coastal drill,-,-,18306,7614,4,2,937596,77356,-,0.9970137,1,2580,60,4380,5,23038,7674,2152,yes,0
 hamburg,transit-hamburg,Hamburg,West Germany,Destroyer,1987,Norwegian Sea,133.7,13.4,269,new,Art,-,-,Coastal drill,-,-,23184,12122,4,2,1184880,103663,-,0.9938417,1,1960,192,10735,9,27854,12314,2710,yes,0
 zuiderkruis,transit-zuiderkruis,Zuiderkruis,Netherlands,Oiler,1987,Norwegian Sea,170.5,20.2,269,new,Art,-,-,Coastal drill,-,-,24950,12046,4,2,1298292,86950,-,0.9952275,1,3216,2976,4589,9,29096,15022,930,-,0
-daphne,transit-daphne,Daphné,France,Submarine,1987,Norwegian Sea,57.8,6.74,biscay,new,Art,-,-,Coastal drill,-,-,27792,12680,2,1,1154208,101484,-,0.9926867,1,2448,0,7851,4,30240,12680,0,-,0
-agosta,transit-agosta,Agosta,France,Submarine,1987,Norwegian Sea,67.6,6.8,biscay,new,Art,-,-,Coastal drill,-,-,22464,11080,2,1,922464,73100,-,0.996095,1,4224,0,10160,5,26688,11080,0,-,0
-rubis,transit-rubis,Rubis,France,Submarine,1987,Norwegian Sea,72.1,7.6,biscay,new,Art,-,-,Coastal drill,-,-,27352,12036,2,1,1118664,90973,-,0.9944954,0.9992801,2120,0,9990,4,29472,12036,0,-,0
-redoutable,transit-redoutable,Le Redoutable,France,Submarine,1987,Norwegian Sea,128.7,10.6,biscay,new,Art,-,-,Coastal drill,-,-,28867,15300,2,2,1124514,84272,-,0.9972927,0.9994576,736,620,3443,3,29603,15920,0,-,0
+daphne,transit-daphne,Daphné,France,Submarine,1987,Norwegian Sea,57.8,6.74,272,new,Art,-,-,Coastal drill,-,-,27792,12680,2,1,1154208,101484,-,0.9926867,1,2448,0,7851,4,30240,12680,0,-,0
+agosta,transit-agosta,Agosta,France,Submarine,1987,Norwegian Sea,67.6,6.8,272,new,Art,-,-,Coastal drill,-,-,22464,11080,2,1,922464,73100,-,0.996095,1,4224,0,10160,5,26688,11080,0,-,0
+rubis,transit-rubis,Rubis,France,Submarine,1987,Norwegian Sea,72.1,7.6,272,new,Art,-,-,Coastal drill,-,-,27352,12036,2,1,1118664,90973,-,0.9944954,0.9992801,2120,0,9990,4,29472,12036,0,-,0
+redoutable,transit-redoutable,Le Redoutable,France,Submarine,1987,Norwegian Sea,128.7,10.6,272,new,Art,-,-,Coastal drill,-,-,28867,15300,2,2,1124514,84272,-,0.9972927,0.9994576,736,620,3443,3,29603,15920,0,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0
