@@ -25,7 +25,7 @@ test('Seabed mesh follows chart depths through rotation, grid reuse and changing
     mesh.updateMatrixWorld()
     const gap=p=>{
       p.applyAxisAngle(up,-heading)
-      return p.y-s.depth+floorAt(p.x+s.x,s.y-p.z,s.hazards)
+      return p.y-(s.depth+2.3)+floorAt(p.x+s.x,s.y-p.z,s.hazards)
     }
     for(let j=0;j<vertices.count;j+=19){
       const point=new T.Vector3().fromBufferAttribute(vertices,j).applyMatrix4(mesh.matrixWorld)

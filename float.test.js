@@ -10,7 +10,7 @@ const waves=[...shader.matchAll(/wave\(v,vec2\(([-.\d]+),([-.\d]+)\),([.\d]+),([
   .map(m=>m.slice(1).map(Number))
 
 test('heave follows sea height and both hull axes incline with their sampled water',()=>{
-  assert.equal(waves.length,8)
+  assert.equal(waves.length,9)
   for(const [yaw,length,beam] of [[0,37,11],[Math.PI/2,110,18],[-.72,126,21],[1.81,37,11]]){
     const x=174,z=-92,t=6.5,storm=.92
     const pose=floatPose(x,z,yaw,length,beam,t,storm)

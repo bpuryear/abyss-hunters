@@ -86,7 +86,7 @@ export function submergedWash(scene,history){
       const x=-Math.sin(h.angle-heading),z=Math.cos(h.angle-heading)
       count++
       axis[count].set(x,z)
-      path[count].set(dx*c+dz*d+stern*x,s.depth-h.depth+(lift?.(h.depth)??0),dz*c-dx*d+stern*z,strength(h))
+      path[count].set(dx*c+dz*d+stern*x,s.depth-h.depth+(lift?.(h.depth,h)??0),dz*c-dx*d+stern*z,strength(h))
       active||=path[count].w>0
       uniforms.duration.value=age
     }

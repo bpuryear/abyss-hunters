@@ -61,7 +61,12 @@ test('low follow orbit keeps a submerged subject in view across zoom and aspect 
   }
   assert.equal(followPitch(.105,89,36.84),.105)
   assert.equal(followPitch(-.3,105,30),-.3)
-  assert.equal(followPitch(1,105,8),1)
+  assert.equal(followPitch(1,105,2),1)
+  for(const radius of [70,105,220,420]){
+    for(const water of [8,9,10,11,12,13]){
+      assert.ok(water-radius*Math.sin(followPitch(1, radius, water))>=.75*water)
+    }
+  }
   assert.equal(followPitch(.8,89,112),.8)
 })
 

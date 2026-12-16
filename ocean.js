@@ -6,7 +6,10 @@ import {pinView,pinnedView} from './stationary-view.js'
 import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
 import {regionalBed} from './regional-bed.js'
-import {keel} from './seabed.js'
+import {waterColumn} from './pressure.js'
+import {surfaceLine,submergedLift,waveFreedom,wakeLift} from './hull-water.js'
+import {oceanLight} from './ocean-light.js'
+export {submergedLift} from './hull-water.js'
 import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
 import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
@@ -813,13 +816,6 @@ function surveySpar(scene){
  }
 }
 
-// Surface models use a fixed waterline. Once submerged, align the lowest
-// fitting with the same keel datum as waterColumn, regardless of hull era.
-const surfaceLine=2.3
-export function submergedLift(depth,bottom){
- return (surfaceLine-keel-bottom)*T.MathUtils.smoothstep(depth,0,16)
-}
-
 export function createOcean(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(46,1,.25,6000)
@@ -1015,7 +1011,6 @@ export function createOcean(canvas){
  let spar
  const foam=departureFoam(scene)
  const trail=wakeTrail(scene,uniforms.front)
- const hullLift=depth=>submergedLift(depth,boat.userData.bottom)
  const contacts=new Map()
  const eyePoint=new T.Vector3(),look=new T.Vector3()
  const zero=new T.Vector2()
@@ -1131,11 +1126,12 @@ export function createOcean(canvas){
    camera.position.setFromSphericalCoords(viewRadius,Math.PI/2-pitch-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=liftCamera
+   const clearance=region&&(bed||b.current)?waterColumn(s).clearance:Infinity
+   const lift=region?submergedLift(s.depth,boat.userData.bottom,clearance):0
    // The same animated artwork is visible in free orbit and the event camera.
    const run=b?.wake?.run
    if(run){
      const seconds=s.time-run.start+fraction
-     const lift=bed&&region?submergedLift(s.depth,boat.userData.bottom):0
      const frame=departureFilm(seconds,(vesselFor(b.c,'Sable')?.length??85)/2,s.depth,lift)
      insert.position.set(0,frame.y,frame.z)
      drawTrail(seconds/(3*run.span),seconds,run.card)
@@ -1170,7 +1166,8 @@ export function createOcean(canvas){
    const heading=(s.heading??0)*Math.PI/180
    const patch=floor(s,camera.position,heading,depth,bed)
    const below=depth-camera.position.y,submerged=below>0
-   const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
+   const optics=oceanLight(below,depth-origin.y,s.storm??0)
+   const sink=submerged?optics.scatter:1
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
    uniforms.sink.value=sink
@@ -1236,21 +1233,27 @@ export function createOcean(canvas){
    uniforms.lightAxis.value.set(-.8,.6).rotateAround(zero,-heading)
    if(submerged)sun.position.set(8*uniforms.lightAxis.value.x,12,8*uniforms.lightAxis.value.y)
    else sun.position.set(-8,10,-5)
+   // Attenuate incident light at the subject. Orbiting changes the
+   // observer's water column without dimming the scene lights with it.
    sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
-   sun.intensity=(submerged?4:3)*sink
-   rim.intensity=(submerged?1.25:1.05)*sink
-   // Keep reflected water light and the distant haze in the same water mass.
-   const twilight=1-T.MathUtils.smoothstep(sink,.40,.98)
-   // Depth is constant across a frame. Precompute the diffuse and direct factors.
-   uniforms.waterTint.value.set(1-.41*twilight,1-.07*twilight,1+.13*twilight,1.26-1.16*twilight).multiplyScalar(sink)
+   sun.intensity=submerged?4*optics.direct:3
+   rim.intensity=submerged?1.25*optics.diffuse:1.05
+   uniforms.waterTint.value.set(optics.red,optics.green,optics.blue,optics.shafts)
    ambient.groundColor.setHex(0x123248)
-   ambient.groundColor.b+=twilight*.08
    ambient.color.setHex(0xbcfaff)
-   ambient.color.g*=1-.22*twilight
-   ambient.intensity=2.5*sink
-   scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
-   scene.fog.color.g*=1-.32*twilight
-   scene.fog.color.b*=1+.23*twilight
+   if(submerged){
+     sun.color.r*=1-.7*optics.filtered
+     ambient.groundColor.b+=optics.filtered*.08
+     ambient.color.r*=1-.65*optics.filtered
+     ambient.color.g*=1-.22*optics.filtered
+   }
+   ambient.intensity=submerged?2.5*optics.diffuse:2.5
+   scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd)
+   if(submerged){
+     scene.fog.color.r*=optics.red
+     scene.fog.color.g*=optics.green
+     scene.fog.color.b*=optics.blue
+   }
    // The surface shader reaches complete horizon haze at 1900 metres.
    // Use the same storm palette for ships before they leave the water grid.
    if(bluewater&&!submerged){
@@ -1258,14 +1261,13 @@ export function createOcean(canvas){
      scene.fog.color.setRGB(.98*haze,.78*haze,.65*haze,T.SRGBColorSpace)
    }
    // Maintain foreground contrast on the longer underwater orbit.
-   scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
+   scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?optics.haze:Math.max(.0036,optics.haze)):bluewater?.00115:.00072
    const own=vesselFor(b?.c,'Sable')
-   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y))
-   const buoyancy=Math.exp(-s.depth*.1)
+   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y),s.depth)
+   const buoyancy=waveFreedom(clearance)
    boat.rotation.z=float.roll*buoyancy
    boat.rotation.x=float.pitch*buoyancy
-   boat.position.y=float.heave*buoyancy
-   if(bed&&region)boat.position.y+=submergedLift(s.depth,boat.userData.bottom)
+   boat.position.y=lift+float.heave*buoyancy
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
@@ -1386,7 +1388,7 @@ export function createOcean(canvas){
    kelp(patch,bed,camera,s.time+fraction,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
-   trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)
+   trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?wakeLift(s,boat.userData.bottom,clearance):undefined)
    trail.draw(s,t,light,camera.position.y>depth)
    const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
    if(wildlife){

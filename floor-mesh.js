@@ -122,7 +122,7 @@ export function floorMesh(scene,uniforms,common){
       const land=bed?.elevation(x,y)
       return Number.isFinite(land)&&land>=0?land:-floorAt(x,y,s.hazards,bed)
     }
-    const base=bed?water:s.depth
+    const base=water
     eye.y=Math.max(eye.y,base+heightAt(x,y)+3)
     if(!mesh.visible||bed&&eye.y>=water){mesh.visible=false;return}
     // Regional grid breaks lie at 250 + 500k metres. Place vertices on

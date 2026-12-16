@@ -40,14 +40,17 @@ export function submergedOrbit(radius,depth){
 // Ease the upper part of the low orbit under the wave surface. Compress
 // the displayed pitch only, so a reverse drag returns to the original pose.
 export function followPitch(angle,radius,waterAbovePivot){
-  if(angle<=0||waterAbovePivot<=8||waterAbovePivot>=radius+10.5)return angle
-  const ceiling=Math.asin(Math.max(0,waterAbovePivot-10.5)/radius)
+  if(angle<=0||waterAbovePivot<=2||waterAbovePivot>=radius+10.5)return angle
+  // Follow a shallow dive through the surface before the hull disappears
+  // under the opaque sea. Leave negative angles and free camera alone.
+  const cover=Math.min(10.5,.75*waterAbovePivot)
+  const ceiling=Math.asin((waterAbovePivot-cover)/radius)
   const bend=Math.min(.15,ceiling*.5)
   const start=ceiling-bend
   if(angle<=start)return angle
   const rise=angle-start
   const limited=start+rise*bend/(rise+bend)
-  const t=Math.min(1,(waterAbovePivot-8)/6)
+  const t=Math.min(1,(waterAbovePivot-2)/6)
   return angle+(limited-angle)*t*t*(3-2*t)
 }
 
