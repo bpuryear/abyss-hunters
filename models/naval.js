@@ -22,7 +22,7 @@ const closeViews={
   yellowstone:19,emory:20,ugra:20,edenton:18,spear:33,algol:31,
   tide:34,regent:33,hecla:19.5,
   amur:33,dubna:36,tarawa:27,iwojima:20,newport:24,
-  narvik:16,nordkapp:20
+  narvik:16,nordkapp:20,whidbey:25,blackswan:14,bogue:23,u175:11
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275

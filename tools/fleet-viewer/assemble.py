@@ -173,9 +173,9 @@ for name,v in register.items():
         stats[name]['parts'][prop.name]=geometry(prop.data)
 sc.frame_set(0)
 columns=[
- (171,[('1917','novara gaa sloop huszar eclass u27'),('1943','z36 tribal river flower tclass viic'),('1944','cimarron casablanca lst b1 gato')]),
+ (171,[('1917','novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst b1 gato')]),
  (344,[('1944','essex'),('1987    /    CARRIERS','nimitz forrestal kittyhawk kiev tarawa iwojima'),('1987    /    SUPPORT','algol regent tide')]),
- (252,[('1987    /    SUPPORT','sacramento wichita emory spear yellowstone olna ugra mars kilauea rover newport edenton hecla dubna amur')]),
+ (252,[('1987    /    SUPPORT','sacramento wichita emory spear yellowstone olna ugra mars kilauea rover whidbey newport edenton hecla dubna amur')]),
  (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin')]),
  (184,[('1987    /    ESCORTS','perry knox adams garcia brooke type22 type42 type21 leander petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar yankee resolution franklin')]),
  (145,[('1987    /    SUBMARINES','lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo')])]
