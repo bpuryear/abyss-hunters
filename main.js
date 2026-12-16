@@ -2429,7 +2429,17 @@ const actions={
   bookExit:()=>{
     if(!panel.open||!$('passageReview')||!order(s,'bookExit'))return
     panel.close()
+    // A reservation disables Port waits during repair. Keep keyboard focus
+    // on the receipt when the opener can no longer receive it.
+    const opener=document.activeElement
     refresh()
+    if(opener.disabled||document.activeElement===document.body){
+      const receipt=document.querySelector('#watchLine .booked')
+      if(receipt){
+        receipt.tabIndex=-1
+        receipt.focus({preventScroll:true})
+      }
+    }
   },
   switchLane:()=>{
     if(bookingDue(s))return offerPilot()

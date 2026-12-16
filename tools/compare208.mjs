@@ -70,6 +70,25 @@ async function check(raw,viewport){
     assert.deepEqual(await readings(),run.before)
   }
   run.neutral=true
+  if(!baseline){
+    const opener=p.locator('[data-act=changeLane]')
+    await opener.focus()
+    await p.keyboard.press('Enter')
+    await p.keyboard.press('q')
+    assert.ok(await p.isVisible('#panel[open] h2:focus'))
+    assert.equal(await p.innerText('#panel[open]'),run.layout.text)
+    for(let i=0;i<8&&!await p.isVisible('[data-act=bookExit]:focus');i++)await p.keyboard.press('Tab')
+    assert.ok(await p.isVisible('[data-act=bookExit]:focus'))
+    await p.keyboard.press('Enter')
+    assert.ok(!await p.isVisible('#panel[open]'))
+    assert.ok(await p.isVisible('[data-act=pause].active'))
+    assert.deepEqual(await readings(),run.before)
+    const receipt=p.locator('#watchLine .booked')
+    assert.match(await receipt.innerText(),/Booked/i)
+    run.focus=await p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.act||document.activeElement.tagName)
+    assert.ok(await (busy?receipt:opener).evaluate(el=>document.activeElement===el),run.focus)
+    await p.screenshot({path:out+'/'+name+'-booked.jpg',quality:80})
+  }
   await p.context().close()
 }
 try{

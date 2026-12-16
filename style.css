@@ -1480,3 +1480,5 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   padding-top:5px;border-top:1px solid #415454;font-size:12px
 }
 #game.regionalOrders #watchLine .selectedExit:not(.holdReset,.via) small:not(#holdClock){color:#b5ead9;letter-spacing:.035em}
+
+#watchLine .booked:focus-visible{outline:2px solid #f5d28a;outline-offset:-2px}
