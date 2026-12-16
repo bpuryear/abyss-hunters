@@ -194,11 +194,17 @@ delete prefs.patrolLayout
 delete prefs.fullExterior
 const meter=frameMeter(),adaptive=adaptiveScale()
 let wakeCamera=false,filmDetails=false,captionTimer
+// Director preference belongs to a patrol. Only the open station can use it.
+let station=false,director=false,shot,previousFold=false
 const autoCamera=()=>prefs.followHits&&!prefs.reduceMotion
 function options(){
   document.documentElement.classList.toggle('highContrast',!!prefs.highContrast)
   document.documentElement.classList.toggle('reduceMotion',!!prefs.reduceMotion)
-  if(prefs.reduceMotion)wakeCamera=false
+  if(prefs.reduceMotion){
+    wakeCamera=false
+    stopDirector()
+  }
+  if(station&&!photo&&s)renderWatch(watchView(s),$,act,director,focusId,prefs.reduceMotion)
   if(!prefs.captions)clearCaption()
   if(listening)updateListening()
   meter.reset()
@@ -395,18 +401,17 @@ const link=profileLink($('map'),$('profileMark'))
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
-const inWake=()=>!!(external&&!photo&&wakeCamera&&s?.battle?.wake?.run&&s.battle.pending-s.time>2)
-let station=false,director=false,shot,previousFold=false
+const inWake=()=>!!(external&&!photo&&(!station||director)&&wakeCamera&&s?.battle?.wake?.run&&s.battle.pending-s.time>2)
 function leaveStation(){
   if(!station)return
   if(shot)render.adoptMotion()
-  station=director=false
+  station=false
   shot=null
   $('game').classList.remove('combat')
   $('game').classList.toggle('folded',previousFold)
 }
 function direct(){
-  const next=station&&director?shotAt(watchView(s)):null
+  const next=station&&director&&!prefs.reduceMotion?shotAt(watchView(s)):null
   if(next&&(next.stamp!==shot?.stamp||next.title!==shot?.title)){
     if(!seeking&&rate>1){rate=1;acc=0}
     focusId=next.id
@@ -419,14 +424,18 @@ function direct(){
 function canFixShip(){
   return external&&!formation&&!station&&!photo&&!inWake()&&s.battle?.convoy?.members.some(v=>v.id===focusId)
 }
+function stopDirector(){
+  if(shot)render.adoptMotion()
+  director=false
+  shot=null
+}
 function manualCamera(){
   const release=wakeCamera||formation||closeFrame
   closeFrame=undefined
   formation=false
   wakeCamera=false
   if(!station||!director){if(release)refresh();return}
-  if(shot)render.adoptMotion()
-  director=false;shot=null
+  stopDirector()
   refresh()
 }
 // Keep one status region in the active surface. The modal backdrop blurs the HUD.
@@ -921,6 +930,7 @@ function start(state,restored=null){
   wakeCamera=autoCamera()&&!!state.battle?.wake?.run
   replacement=null
   leaveStation()
+  director=!prefs.reduceMotion
   act('common').setAttribute('aria-pressed','false')
   cancelSeek()
   recentCourse.length=0
@@ -1343,7 +1353,7 @@ function refresh(){
   act('combat').textContent=job&&job!=='hold'?'Combat · '+job:'Combat [C]'
   if(station&&!photo){
     direct()
-    renderWatch(watchView(s),$,act,director,focusId)
+    renderWatch(watchView(s),$,act,director,focusId,prefs.reduceMotion)
   }
   updateListening()
   act('watchHistory').hidden=!s.single||!(external||$('game').classList.contains('folded'))
@@ -2694,7 +2704,7 @@ const actions={
     if(!external)await actions.external()
     if(!external||!s?.single)return
     if(act('common').getAttribute('aria-pressed')==='true')actions.common()
-    station=director=true
+    station=true
     previousFold=$('game').classList.contains('folded')
     $('game').classList.remove('folded')
     $('game').classList.add('combat')
@@ -2704,6 +2714,7 @@ const actions={
   standpump:()=>stand('pump'),
   standpatch:()=>stand('patch'),
   director:()=>{
+    if(!station||prefs.reduceMotion)return
     if(director)return manualCamera()
     if(act('common').getAttribute('aria-pressed')==='true')actions.common()
     director=true;refresh()
@@ -2875,7 +2886,7 @@ const actions={
     if(order(s,'fire')){
       sound.cue('departure')
       if(s.battle.wake?.run){
-        wakeCamera=autoCamera()||director
+        wakeCamera=autoCamera()||(station&&director)
         cancelSeek()
       }
     }

@@ -1,0 +1,59 @@
+{
+  "pass": true,
+  "baseline": true,
+  "sha256": "6ba1f53b96f7a19d43fa8b290e0d410b915bab1f39194b3867e2273905fb3f46",
+  "runs": [
+    {
+      "id": "1440-reduced-first",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · On",
+      "moves": [
+        "beam"
+      ],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth."
+    },
+    {
+      "id": "1440-reduced-return",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · On",
+      "moves": [
+        "beam"
+      ],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth."
+    },
+    {
+      "id": "1440-normal-first",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · On",
+      "moves": [
+        "beam"
+      ],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth."
+    },
+    {
+      "id": "1440-normal-return",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · On",
+      "moves": [
+        "beam"
+      ],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth."
+    }
+  ]
+}

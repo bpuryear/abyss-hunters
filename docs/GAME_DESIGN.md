@@ -98,6 +98,14 @@ C opens the dedicated exterior desk. An unattended crew waits for a manual decis
 
 Cinematic mode starts at Sable, cuts to the public event subject and follows the aftermath before returning home. Sable taking damage temporarily has priority. Clock, crew readiness and camera subject remain on the desk. Manual selection in the roster and the filmed subject can differ. Dragging, zooming, switching scale or choosing a camera transfers control to the player. Camera animation uses interpolated game time. The event itself remains abstract.
 
+### Station camera and reduced motion
+
+[Accessibility check #102](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7784516528) · The station keeps the incident and clock visible when automatic framing is off. Turn off Cinematic or drag to take over. Leaving and reopening the station preserves that choice for this patrol. Enabling Reduce camera motion during a shot stops automatic framing. Clearing the preference makes Cinematic available again. Select it explicitly to follow events. Cancelling a Photo preview returns to the prior camera mode. Keeping the composition selects manual control.
+
+After `npm run build && npm run offline`, run `node tools/station.js`. The browser harness instruments the station’s paired preset and cut request in its own copy of the offline page. The shipped file has no test hooks. Use `BUILD=/path/to/previous/Abyss.html OUT=results/station-before node tools/station.js --baseline` for the earlier behavior.
+
+[Before](evidence/station-motion/before.json) · [After](evidence/station-motion/after.json) · [Reduced motion at 01:15](evidence/station-motion/reduced.png). A blind Astra reader identified the incident, clock and disabled camera toggle from a muted still. The reader also found the speed and crew labels ambiguous. The comparison measures requests and the displayed report. It cannot measure player comfort.
+
 ## Single battle · support crew
 
 The second deck shares the main deck's three water levels. Workshop depends on Drive, Quarters on Helm and Stores on Trim. A support room closes at 50% in its linked section and reopens below that level. An assigned job resumes automatically. Work already completed survives reassignment. All three jobs share 60 seconds of effort per battle. Suspended time costs nothing.
