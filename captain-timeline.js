@@ -34,6 +34,13 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
   if(pier)add(tomorrow,'West Pier','Supplies ready','The pier offered a replacement pickup until 06:20 UTC.','West Pier')
   if(stayed){
     add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
+  }else if(mission==='survey'){
+    add(tomorrow,ship,'Second departure','Morrow needed local weather after the storm. You accepted the Linden survey.','Linden Roads')
+    if(ending.reportedAt)add(tomorrow+ending.reportedAt,ship,'Weather report sent',
+      'You completed the survey and sent the report to Morrow. The passengers still needed transport.','Linden Roads')
+    else if(!second||second.time>=1200)add(tomorrow+1200,world,'Survey window closed','Morrow received no report.','Linden Roads')
+    if(second)add(tomorrow+second.time,ship,'Return to Faslane',ending.reportedAt?
+      'The report had already reached Morrow.':'Sable returned without sending a report.','Faslane')
   }else{
     const onward=mission==='onward',free=mission==='explore'
     const cargo=onward?'island mail':'pier supplies'
@@ -50,13 +57,13 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
     'Diverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. '+atClosure,'East')
   add(tomorrow+reopenAt,world,'East exit reopened','The diversion ended. Normal traffic rules resumed at East.','East')
   add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+(ending.location==='port'?
-    'Sable was in Faslane.':ending.collectedAt!==null?'Sable was at sea with undelivered cargo.':'Sable was still at sea.'))
+    'Sable was in Faslane.':ending.collectedAt!=null?'Sable was at sea with undelivered cargo.':'Sable was still at sea.'))
   return history.sort((a,b)=>a.second-b.second)
 }
 
 function chart({haven,east,place},exits){
   const closed=east==='closed',stormy=haven==='closed'
-  const pickup={Morrow:291,Lark:280.5,'West Pier':249,'West Sound':144}[place]
+  const pickup={'Linden Roads':291,Morrow:291,Lark:280.5,'West Pier':249,'West Sound':144}[place]
   const highlight=place==='East'?'East exit':place
   const ink=site=>site===place?'#ffce77':'#c3e4d6'
   return `<svg viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea schematic. North Haven ${haven}. East exit ${east}. ${highlight??'Regional event'}.">

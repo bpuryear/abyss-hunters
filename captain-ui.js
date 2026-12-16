@@ -1,5 +1,5 @@
 import {startCareerPatrol} from './captain-patrol.js'
-import {campaignSeeds,diversionAt,reliefScheduled,reopenAt} from './captain-calendar.js'
+import {campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveyOffered} from './captain-calendar.js'
 
 const utc=seconds=>new Date((21600+seconds)*1000).toISOString().slice(11,16)
 const date='18 June 1984 · 06:00 UTC'
@@ -59,15 +59,16 @@ export function campaignExits(seed){
 }
 
 function chart(mission,choice,exits){
-  const first=mission==='ferry',pier=mission==='replacement'
+  const survey=choice==='survey'
+  const first=mission==='ferry',pier=mission==='replacement'&&!survey
   const free=choice==='free'||choice==='explore'
   const west=free||pier
   // Same north-up offsets as the departure chart, 21 SVG units per km.
-  const x=pier?249:first?291:280.5,y=170.5
-  const waypoint=first?'Morrow':pier?'West Pier':'Lark'
+  const x=pier?249:first||survey?291:280.5,y=170.5
+  const waypoint=survey?'Linden Roads':first?'Morrow':pier?'West Pier':'Lark'
   const pending=!free
   const visible=pending||first||mission==='onward'
-  const description=pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
+  const description=survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
   const exit=(name,x,y,selected,side)=>{
     const ink=selected?(pending?'#f3ebd3':'#ffce77'):'#a6efca'
     return `<g fill="${ink}">
@@ -86,7 +87,7 @@ ${chartCoast}
     <circle cx="${x}" cy="${y}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
     <circle cx="${x}" cy="${y}" r="4"/>
     ${mission==='onward'?'<path d="M292 170h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
-    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${pending?' · Pickup':''}</text>
+    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${survey?' · Survey':pending?' · Pickup':''}</text>
   </g>`:''}
   ${free?'<text x="104" y="158" fill="#ffce77">West Sound</text>':''}
   <circle cx="270" cy="223" r="7" fill="#fff"/>
@@ -112,8 +113,9 @@ export function secondBoard(show,career,sail,back,stay,selection){
     responder==='Sable'?'Sable brought Morrow’s passengers home.':'Morrow’s request remains open.'
   const today=onlyFree?'No pickup assigned.':onward?'Lark sails with the island mail.':
     (reliefAvailable?'':'Lark unavailable. ')+'Supplies await pickup at West Pier.'
+  const survey=surveyOffered(career)
   function confirm(choice){
-    const cost=onlyFree?'Free patrol will no longer be available.':onward?
+    const cost=survey?'The weather survey and West Pier pickup windows will close while Sable is in port.':onlyFree?'Free patrol will no longer be available.':onward?
       'Lark will sail without meeting Sable. The island mail pickup will expire.':
       'The West Pier pickup window will close while Sable is in port.'
     show('Stay in Faslane?',`
@@ -127,7 +129,7 @@ export function secondBoard(show,career,sail,back,stay,selection){
     document.getElementById('confirmStay').onclick=stay
   }
   departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`,confirm,selection,career.seed)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`,confirm,selection,career.seed,survey)
 }
 
 const previews={
@@ -135,10 +137,11 @@ const previews={
   free:['Free patrol','West Sound · No deadline','Explore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.'],
   onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected.'],
   replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected.'],
+  survey:['Weather survey','Send by 06:20 UTC','Stay within 500 m of Linden Roads at 4 kn or less for 60 continuous seconds. The report goes out automatically. East selected.'],
   explore:['Free patrol','West Sound · No deadline','Explore at your discretion. No pickup. West exit selected.']
 }
 
-function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7){
+function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,survey=false){
   const first=mission==='ferry',free=first?'free':'explore'
   const exits=campaignExits(seed)
   show(first?'First patrol':'Second patrol',`
@@ -159,6 +162,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
           <div class="captainStamp">Preview orders</div>
           <div class="patrolPair">
             ${mission===free?'':`<button data-patrol="${mission}">${previews[mission][0]}</button>`}
+            ${survey?'<button data-patrol="survey">Weather survey</button>':''}
             <button data-patrol="${free}">Free patrol</button>
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
@@ -184,6 +188,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
     document.getElementById('patrolContext').textContent=first?
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
         'Lark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.'):
+      choice==='survey'?'Morrow needs local weather to plan a crossing. The passengers will still need transport.':
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'

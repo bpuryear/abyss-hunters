@@ -31,8 +31,8 @@ export function serviceLedger(career){
   const away=ending?.location==='sea'
   const commandSeconds=(Date.parse(career.calendar)-Date.parse('1984-06-18T06:00:00Z'))/1000
   if(second||away)entries.push({
-    assigned:mission==='onward'||mission==='replacement',
-    helped:!!second&&second.collectedAt!=null,
+    assigned:mission==='survey'||mission==='onward'||mission==='replacement',
+    helped:mission==='survey'?(second??ending).reportedAt!=null:!!second&&second.collectedAt!=null,
     seconds:second?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000
   })
   return {
@@ -69,9 +69,12 @@ function firstPatrol(report,entry){
 function secondPatrol({mission,ending,secondReport},entry){
   const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
-  const title=mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
+  const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
   let outcome
-  if(mission==='explore'){
+  if(mission==='survey'){
+    const sent=(secondReport??ending).reportedAt
+    outcome=sent?stamp(sent)+' · Sable sent Morrow the weather report.':'No weather report sent to Morrow.'
+  }else if(mission==='explore'){
     outcome='West Sound · No pickup assigned.'
   }else if(collected===null){
     outcome=mission==='onward'?'Sable missed the mail pickup from Lark.':'Sable missed the supply pickup at West Pier.'

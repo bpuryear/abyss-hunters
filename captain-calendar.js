@@ -12,3 +12,7 @@ export function eastReserved(s){
 // Only departures verified for this campaign. Other ocean seeds may load a training watch.
 export const campaignSeeds=[7,8,10]
 export const reliefScheduled=seed=>seed!==8
+
+export const surveySite={x:1000,y:2500,radius:500,due:1200}
+export const surveySeconds=60
+export const surveyOffered=({portReport:r,seed})=>seed===8&&r?.responder==='none'&&!r.reliefAvailable

@@ -1,10 +1,10 @@
-import {ceasefireAt} from './captain-calendar.js'
+import {ceasefireAt,surveyOffered} from './captain-calendar.js'
 import {ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
 import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
-const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies'})[c.mission]??'Free patrol'
+const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',survey:'Weather survey'})[c.mission]??'Free patrol'
 const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
   hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}).format(Date.parse(c.departure)+1000*elapsed).replace(',',' ·')+' UTC'
 function escapeName(name){
@@ -133,10 +133,12 @@ export function captainFlow(show,launch,button,home){
     const first=captain.portReport,second=captain.secondReport
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
-    const sailing=!first.reliefAvailable?'Lark unavailable since departure. West Pier needs supplies moved on 19 June at 06:00 UTC.':
+    const sailing=surveyOffered(captain)?'Lark unavailable. On 19 June, Morrow needs a weather report and West Pier needs supplies moved.':
+      !first.reliefAvailable?'Lark unavailable since departure. West Pier needs supplies moved on 19 June at 06:00 UTC.':
       first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'No island assignment confirmed.'
-    const delivery=second&&(second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
+    const delivery=second&&(captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
+      second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),
       '<p>'+(second?assignment(captain):'At departure · '+firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+

@@ -1,0 +1,238 @@
+// BUILD=dist/Abyss.html OUT=results/captain-survey node tools/captain-survey.mjs
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {captainKey,newCaptain,loadCaptain,settleCaptain} from '../captain-save.js'
+import {startCareerPatrol} from '../captain-patrol.js'
+import {order,step} from '../sim.js'
+import {respond} from '../combat-watch.js'
+
+const out=process.env.OUT||'results/captain-survey',body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const url='http://localhost/play',stop=480
+const decode=raw=>loadCaptain({getItem:k=>k===captainKey?raw:null})
+function firstReturn(){
+  const s=startCareerPatrol('free',false,8)
+  order(s,'heading',36)
+  while(!s.result&&s.time<3600){
+    if(s.time===1200)order(s,'guide')
+    step(s)
+    respond(s)
+  }
+  assert.equal(s.result,'win')
+  let raw=null
+  const store={getItem:()=>raw,setItem:(k,v)=>{assert.equal(k,captainKey);raw=v}}
+  assert.ok(settleCaptain(newCaptain('Sam Reid','free',8),s,null,store).ok)
+  assert.equal(decode(raw).career.portReport.responder,'none')
+  return raw
+}
+// Predict the 59th qualifying second from a separate copy of the launch.
+// Never inject this calculation into Chromium. Drive the entire survey with the live helm.
+function checkpoint(raw){
+  const {career,replay}=decode(raw),s=replay.state
+  assert.equal(career.seed,8)
+  assert.equal(career.mission,'survey')
+  assert.equal(s.time,0)
+  assert.equal(s.goal.name,'East exit')
+  order(s,'heading',22)
+  let qualifying=0
+  while(!s.result&&s.time<1200){
+    if(s.time===stop)order(s,'speed',0)
+    step(s)
+    respond(s)
+    qualifying=s.speed<=4&&Math.hypot(s.x-1000,s.y-2500)<=500?qualifying+1:0
+    if(qualifying===59)return s.time
+  }
+  throw Error('Did not reach 59 continuous seconds')
+}
+
+const port=firstReturn()
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+  args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
+const report={browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+  port,stop,runs:[],errors:[],passed:false}
+async function play(width,height,scale){
+  const run={width,height,scale}
+  report.runs.push(run)
+  const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})},{name:captainKey,value:port}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  p.setDefaultTimeout(40000)
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const slot=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  const press=k=>p.keyboard.press(k),enter=s=>p.locator(s+':visible').press('Enter')
+  const shot=stage=>p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:90})
+  const read=()=>p.evaluate(()=>{
+    const q=s=>document.querySelector(s),[m,s]=q('#clock').innerText.split(':').map(Number)
+    return {time:m*60+s,paused:!!q('[data-act=pause].active'),rate:+q('[data-rate].active').dataset.rate,
+      task:q('#patrolTaskNow').innerText,helm:['heading','speed','depth'].map(k=>+q('#'+k).value)}
+  })
+  async function advance(target){
+    for(let i=0;i<90;i++){
+      const state=await read()
+      assert.ok(state.time<=target,'Overshot '+target+' at '+state.time)
+      if(state.time===target){
+        if(!state.paused)await press('Space')
+        assert.ok((await read()).paused)
+        return
+      }
+      const wanted=target-state.time>=32?32:1
+      for(let j=0;j<6&&(await read()).rate!==wanted;j++)await press('t')
+      if((await read()).paused)await press('Space')
+      await p.clock.fastForward(1000)
+    }
+    throw Error('Stalled at '+await p.innerText('#clock'))
+  }
+  async function inspect(stage){
+    const data=run[stage]=await read()
+    assert.ok(data.paused)
+    await enter('#patrolTaskNow')
+    data.orders=await p.innerText('#orderDetails')
+    await shot(stage)
+    await press('Escape')
+    console.log(width,stage,data.time,data.task)
+    return data
+  }
+  async function save(stage){
+    await press('Escape')
+    await enter('[data-act=saveCaptain]')
+    await p.getByText('Patrol saved',{exact:true}).waitFor()
+    const raw=await slot(),{career,replay}=decode(raw)
+    assert.equal(career.seed,8)
+    assert.equal(career.mission,'survey')
+    assert.deepEqual(career.portReport,decode(port).career.portReport)
+    run[stage]={raw,inputs:replay.inputs,time:replay.state.time,survey:replay.state.battle.career.survey}
+    return run[stage]
+  }
+  async function resume(raw){
+    await p.reload()
+    await p.clock.fastForward(100)
+    await enter('#continueCareer')
+    await p.waitForSelector('#game.patrolShell #map:visible')
+    assert.equal(await slot(),raw)
+  }
+  async function watch(stage){
+    await press('k')
+    await p.waitForSelector('#watchHistory:visible')
+    await press('/')
+    await p.locator('#reportSearch').fill('Weather report sent')
+    const rows=run[stage]=await p.locator('#allLog [data-time]:visible').evaluateAll(nodes=>
+      nodes.map(el=>({time:Number(el.dataset.time),line:el.innerText})))
+    await shot(stage)
+    await press('Escape')
+    await press('Escape')
+    return rows
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await enter('#continueCareer')
+    await enter('#reviewOrders')
+    const choice='[data-patrol=survey]'
+    await enter(choice)
+    run.orders=await p.innerText('#patrolBoard')
+    await shot('orders')
+    await enter('#stayPort')
+    assert.equal(await slot(),port)
+    await enter('#keepOrdersAtPort')
+    assert.ok(await p.isVisible(choice+'[aria-pressed=true]:focus'))
+    assert.equal(await p.innerText('#patrolBoard'),run.orders)
+    assert.equal(await slot(),port)
+    await enter('#sailPatrol')
+    await p.waitForSelector('#game.patrolShell #map:visible')
+    const launch=await slot(),near=checkpoint(launch)
+    assert.deepEqual((await read()).helm,[36,9,38])
+    await enter('#headingEdit')
+    for(let i=36;i>22;i--)await press('ArrowLeft')
+    await press('Escape')
+    assert.deepEqual((await inspect('departure')).helm,[22,9,38])
+    await advance(stop)
+    await enter('#speedEdit')
+    await press('Home')
+    await press('Escape')
+    assert.deepEqual((await read()).helm,[22,0,38])
+    await advance(near)
+    const before=await inspect('before')
+    assert.equal(await slot(),launch)
+    assert.match(before.orders,/Elapsed from 06:00 UTC/)
+    assert.match(before.orders,/East closed 30:00–35:00/)
+    assert.match(before.orders,/Traffic resets exit holds/)
+    assert.match(before.orders,/Optional 90 s exit booking by 12:00/)
+    assert.match(before.task,/Survey · 59 \/ 60 s/)
+    const partial=await save('partial')
+    assert.equal(partial.time,near)
+    assert.equal(partial.survey.seconds,59)
+    assert.ok(!partial.survey.at)
+    await resume(partial.raw)
+    assert.deepEqual(await inspect('restored'),before)
+    await advance(near+1)
+    const sent=await inspect('sent')
+    assert.deepEqual(sent.helm,before.helm)
+    assert.match(sent.task,/Weather report sent/)
+    const rows=await watch('watch')
+    assert.equal(rows.length,1)
+    assert.equal(rows[0].time,near+1)
+    assert.ok(rows[0].line.includes('Weather report sent to Morrow. Survey complete.'))
+    assert.equal(await slot(),partial.raw)
+    const complete=await save('complete')
+    assert.equal(complete.survey.at,near+1)
+    assert.equal(complete.survey.seconds,60)
+    await resume(complete.raw)
+    assert.deepEqual(await inspect('final'),sent)
+    await advance(near+3)
+    assert.deepEqual(await watch('watchAgain'),rows)
+    assert.equal(await slot(),complete.raw)
+    // Let the same boat remain at sea through the actual ceasefire.
+    await advance(2699)
+    await press('Space')
+    await p.clock.fastForward(1000)
+    await p.waitForSelector('#captainReview:visible')
+    const end=decode(await slot())
+    assert.ok(end.ended)
+    assert.deepEqual(end.career.ending,{location:'sea',reportedAt:near+1})
+    run.ending=await p.innerText('#captainReview')
+    assert.match(run.ending,/06:09:09 · Sable sent Morrow the weather report/)
+    assert.doesNotMatch(run.ending,/cargo|delivered|passengers home/i)
+    assert.equal(await p.getAttribute('#reviewTotals','data-completed'),'1')
+    assert.equal(await p.getAttribute('#reviewTotals','data-assisted'),'0')
+    await shot('ending')
+    await enter('#openTimeline')
+    const seek=p.locator('#eventSeek')
+    const last=Number(await seek.getAttribute('max'))
+    let reports=0
+    for(let i=0;i<=last;i++){
+      if(i)await enter('#nextEvent')
+      const text=await p.innerText('#eventFrame')
+      assert.doesNotMatch(text,/cargo aboard|undelivered cargo/i)
+      if(text.includes('Weather report sent')){
+        reports++
+        assert.equal(await p.getAttribute('#eventFrame','data-second'),String(86400+near+1))
+        await shot('timeline')
+      }
+    }
+    assert.equal(reports,1)
+    await enter('#backToReview')
+    await p.reload()
+    await p.clock.fastForward(100)
+    await enter('#continueCareer')
+    assert.equal(await p.innerText('#captainReview'),run.ending)
+    assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),null)
+  }catch(e){
+    await shot('failure')
+    console.error(await p.innerText('#panel'),run.watch)
+    throw e
+  }finally{await p.close()}
+}
+try{
+  await play(1440,900,120)
+  await play(1920,1080,100)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+  await browser.close()
+}
