@@ -29,8 +29,10 @@ try{
      await p.check('#followHits')
      await click('close')
    }
+   await p.click('#campaignMenu')
    await click('campaign')
-   await p.click('[data-sector="0"]')
+   await p.click('button[data-pick="0"]')
+   await p.click('button[data-sector="0"]')
    assert(await p.isHidden(".damage-panel .integrity"))
    assert.match(await p.innerText(".damage-panel"),/SABLE · HULL/i)
    await click('pause')

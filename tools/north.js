@@ -10,12 +10,13 @@ try{
   p.setDefaultTimeout(45000)
   const shot=name=>p.screenshot({path:'results/route-'+name+'.png'})
   const click=a=>p.locator('[data-act='+a+']:visible').first().click()
+  const openCampaign=async()=>{await p.click('#campaignMenu');await click('campaign')}
   const rate=n=>p.click('[data-rate="'+n+'"]')
   const front=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('abyss.line.1')))
   const wait=selector=>p.waitForSelector(selector)
   await p.goto(process.env.URL||'http://localhost:3000',{waitUntil:'networkidle'})
   await shot('title')
-  await click('campaign')
+  await openCampaign()
   await shot('orders')
   let saved=false
   for(let turn=1;turn<=12;turn++){
@@ -23,10 +24,11 @@ try{
     if(c.result)break
     const idx=c.front.findIndex(v=>v===0)
     if(c.ammo<3||c.systems?.water>0){await click('refit');continue}
-    await p.click(idx<0?'button.threat':'button[data-sector="'+idx+'"]')
+    await p.click(idx<0?'[data-pick].threat':'button[data-pick="'+idx+'"]')
+    await p.click(idx<0?'button[data-sector]':'button[data-sector="'+idx+'"]')
     await click('fire')
     if(!saved){
-      await click('menu');await click('save')
+      await click('menu');await click('saveLoad');await click('save')
       assert.match(await p.innerText('#panel'),/Patrol saved/)
       await p.reload()
       await click('resume')
@@ -112,12 +114,12 @@ try{
     assert.ok((await front()).result)
     console.log(await front())
     await p.reload()
-    await click('campaign')
+    await openCampaign()
     assert.match(await p.innerText('#panel'),/Campaign (won|lost)/)
     assert.deepEqual(errors,[])
     await p.evaluate(()=>localStorage.setItem('abyss.line.1','{bad'))
     await p.reload()
-    await click('campaign')
+    await openCampaign()
     assert.match(await p.innerText('#panel'),/Previous campaign checkpoint restored/)
     await shot('recovered')
   }

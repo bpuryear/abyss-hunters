@@ -86,7 +86,7 @@ import {campaignSlot} from './checkpoint.js'
 import {diagram} from './diagram.js'
 import {chartFaults,waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
-import {hullState,command,doctrine} from './campaign.js'
+import {hullState,command,lineBrief,doctrine} from './campaign.js'
 import {inside} from './battle.js'
 import {sortie} from './sim.js'
 import '@fontsource/libre-baskerville/latin-400.css'
@@ -1851,6 +1851,14 @@ function campaign(){
   showPage('northLine',command(front,saved,recovered),'')
   focusBoard()
 }
+function selectSector(button){
+  for(const marker of panel.querySelectorAll('[data-pick]')){
+    marker.tabIndex=marker===button?0:-1
+    marker.setAttribute('aria-pressed',String(marker===button))
+  }
+  $('lineBrief').innerHTML=lineBrief(front,+button.dataset.pick)
+  button.focus()
+}
 function focusBoard(){
   const heading=$('panelTitle')
   heading.tabIndex=-1
@@ -3104,6 +3112,7 @@ document.onclick=e=>{
     start(sortie(theatre,+target.dataset.job))
     return
   }
+  if(target?.dataset.pick!==undefined)return selectSector(target)
   if(target?.dataset.sector!==undefined){
     if(staleBoard(line))return
     sound??=createSound()
@@ -3139,6 +3148,13 @@ document.onkeydown=e=>{
      (e.target===document.body||e.target===$('map')||e.target.closest('button'))){
     e.preventDefault()
     return
+  }
+  if(e.target.dataset?.pick!==undefined&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key)){
+    e.preventDefault()
+    const choices=panel.querySelectorAll('[data-pick]')
+    const step=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1
+    const index=e.key==='Home'?0:e.key==='End'?choices.length-1:(+e.target.dataset.pick+step+choices.length)%choices.length
+    return selectSector(choices[index])
   }
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
   if((e.target===$('priority')||e.target===$('readShip'))&&e.code!=='Escape')return

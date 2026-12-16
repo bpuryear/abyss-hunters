@@ -17,8 +17,9 @@ try{
  await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({path:resolve('dist/Abyss.html'),contentType:'text/html'}):r.abort())
  await p.goto('http://localhost/play')
  const click=a=>p.click('[data-act='+a+']:visible')
+ const openCampaign=async()=>{await p.click('#campaignMenu');await click('campaign')}
  const shot=name=>p.screenshot({path:'results/cover-'+name+'.png',fullPage:true})
- await click('campaign')
+ await openCampaign()
  await p.evaluate(()=>document.fonts.ready)
  await shot('start')
  for(const width of [1280,1366,1440,1920]){
@@ -33,7 +34,7 @@ try{
  for(const choice of ['refit','cover']){
    await p.evaluate(c=>localStorage.setItem('abyss.line.1',JSON.stringify(c)),front)
    await p.reload()
-   await click('campaign')
+   await openCampaign()
    await shot('decision')
    assert.match(await p.innerText('[data-act=refit]'),/Defeat/)
    await click(choice)
@@ -43,11 +44,13 @@ try{
    if(choice==='refit')assert.match(await p.innerText('#panel'),/Campaign lost/)
    else {
      await p.reload()
-     await click('campaign')
+     await openCampaign()
      assert(await p.isDisabled('[data-act=cover]'))
      await shot('spent')
-     await p.click('button.threat .sail')
+     await p.click('[data-pick].threat')
+     await p.click('button[data-sector]')
      await click('menu')
+     await click('saveLoad')
      await click('save')
      await p.reload()
      await click('resume')

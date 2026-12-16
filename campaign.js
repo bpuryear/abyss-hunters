@@ -11,42 +11,59 @@ export function validFront(c){
     int(c.ammo,0,6)&&[null,'win','loss'].includes(c.result)&&[c.report,c.reason].every(t=>typeof t==='string'&&t.length<=200&&!/[<>&]/.test(t))
 }
 const signed=n=>n>0?'+'+n:String(n)
-function forecastText(after){
-  return after.result==='loss'?'Defeat':after.result==='win'?'Victory':signed(after.balance)
+const verdict=after=>after.result==='loss'?'Defeat':after.result==='win'?'Victory':''
+function projection(after){
+  return verdict(after)||'Balance '+signed(after.balance)
 }
-function deployments(c,next){
-  const loss=outlook(c,'refit').success
+export function lineBrief(c,i){
+  const route=plan(c,i),{success,failure}=outlook(c,i)
+  const push=threat(c)
+  const consequence=push===i?'Blocks the push at '+sectors[push]+'.':sectors[push]+' still loses one step.'
+  return `<div class="lineDuty">
+    <span>Patrol orders</span><h3>${sectors[i]}</h3>
+    <div>${route.title} <time>Relief ${clock(route.deadline)}</time></div>
+  </div>
+  <div class="lineForecast">
+    <strong>On victory</strong>
+    <div>Control <b>${signed(c.front[i])} → ${signed(success.front[i])}</b></div>
+    <div>Balance <b>${signed(standing(c).balance)} → ${signed(success.balance)}</b></div>
+    <p>${consequence} ${verdict(success)?'Campaign '+(success.result==='win'?'won.':'lost.'):''}</p>
+    <p>Return without a win · ${projection(failure)}</p>
+  </div>
+  <button data-sector="${i}">Sail to ${sectors[i]}</button>`
+}
+function port(c,next){
+  const refit=outlook(c,'refit').success
   const cover=!c.reserveUsed&&outlook(c,'cover').success
-  const exposed=sectors[next]+' '+signed(c.front[next])+' → '+signed(loss.front[next])
-  return `<section class="deployments">
-    <h3>Deploy Sable</h3>
-    <div class="manifest"><span>Sector</span><span>Duty</span><span>Relief</span><span>Control</span><span>Balance</span><span></span></div>
-    ${sectors.map((name,i)=>{
-      const route=plan(c,i),after=outlook(c,i).success
-      const duty=route.type==='crossing'?'Gates':route.type==='relay'?'Relays':'Hold'
-      return `<button class="manifest${i===next?' threat':''}" data-sector="${i}">
-        <strong>${name}</strong><span>${duty}</span><time>${clock(route.deadline)}</time>
-        <span>${signed(c.front[i])} → ${signed(after.front[i])}</span><b>${forecastText(after)}</b><span class="sail">Sail</span></button>`
-    }).join('')}
-    <p>Control and projected balance assume a patrol win. If Sable returns without winning, ${sectors[next]} loses one step.${loss.result?' <strong>That ends the campaign in '+(loss.result==='win'?'victory':'defeat')+'.</strong>':''}</p>
-    <h3>Refit · one turn</h3>
-    <button class="dockOption" data-act="refit"><strong>Refit</strong><span>${exposed}</span><b>${forecastText(loss)}</b></button>
-    <button class="dockOption" data-act="cover" ${c.reserveUsed?'disabled':''}><strong>Covered refit</strong><span>${c.reserveUsed?'Reserve spent':sectors[next]+' holds'}</span><b>${cover?forecastText(cover):'—'}</b></button>
-    <p>Both restore Sable and all stores. The reserve can cover one refit per campaign.</p>
+  return `<section class="linePort" aria-label="Port">
+    <div><strong>Sable · ${hullState(c)}</strong>
+      <span>${c.ammo} ${c.ammo===1?'torpedo':'torpedoes'} · ${c.repairs} ${c.repairs===1?'kit':'kits'}</span>
+      <span>Refit restores hull and stores in one turn.</span></div>
+    <button data-act="refit">Refit <small>${sectors[next]} ${signed(c.front[next])} → ${signed(refit.front[next])} · ${projection(refit)}</small></button>
+    <button data-act="cover" ${cover?'':'disabled'}>Covered refit${cover?' · 1 left':''} <small>${cover?sectors[next]+' holds · '+projection(cover):'Reserve spent'}</small></button>
   </section>`
 }
 export function command(c,saved,recovered){
-  const next=threat(c),score=standing(c)
-  return `<div class="dispatch-line"><span>SABLE · ${hullState(c).toUpperCase()} · ${c.ammo} ${c.ammo===1?'TORPEDO':'TORPEDOES'} · ${c.repairs} ${c.repairs===1?'KIT':'KITS'}</span><span>Series ${c.seed} · Turn ${c.turn}/12</span></div>
-  <div class="warDesk"><section>
-    ${warMap(c,c.result?-1:next)}
-    <div class="lineScore"><span>Ours <b>${score.ours}/3</b></span><span>Enemy <b>${score.theirs}/3</b></span><span>Balance <b>${signed(score.balance)}</b></span></div>
-    <p>${recovered?'<strong>Previous campaign checkpoint restored.</strong> ':''}${c.report} ${saved?'':'Storage unavailable. Progress is temporary.'}</p>
-    ${c.result?`<p><strong>Campaign ${c.result==='win'?'won':'lost'}.</strong> ${c.reason}</p>`:`
-    <p class="push"><strong>Enemy push · ${sectors[next]}</strong><br>Win at ${sectors[next]} to block the push. Sail elsewhere and ${sectors[next]} loses one step.</p>
-    <p>Hold three sectors at +2 before the enemy holds three at −2. At the end of turn 12, the sum of all five sectors must be positive.</p>`}
-  </section>${c.result?'':deployments(c,next)}</div>
-  <div class="ports"><button data-act="newWar">New campaign</button><button data-act="home">Title screen</button></div>`
+  const next=c.result?-1:threat(c),score=standing(c)
+  return `<div class="lineMeta">Series ${c.seed} <b>Turn ${c.turn}/12</b></div>
+  <div class="lineLayout">
+    <section class="lineChart">
+      ${warMap(c,next)}
+      <div class="lineScore"><span>Ours <b>${score.ours}/3</b></span><span>Enemy <b>${score.theirs}/3</b></span><span>Balance <b>${signed(score.balance)}</b></span></div>
+      ${c.result?'':`<p class="linePush"><b>Enemy push · ${sectors[next]}</b> Select a sector · ← →</p>`}
+    </section>
+    <section id="lineBrief" aria-live="polite" aria-atomic="true">
+      ${c.result?`<h3>Campaign ${c.result==='win'?'won':'lost'}</h3><p>${c.reason}</p><p>Sable · ${hullState(c)}</p>`:lineBrief(c,next)}
+    </section>
+  </div>
+  <div class="lineFoot">
+    <p class="lineReport">${recovered?'<strong>Previous campaign checkpoint restored.</strong> ':''}${saved?'':'<strong>Storage unavailable. Progress is temporary.</strong> '}${c.report}</p>
+    ${c.result?'':port(c,next)}
+    <div class="ports">
+      <details><summary>Campaign rules</summary><p>Secure three sectors at +2 before the enemy holds three at −2. At the end of turn 12 you need a positive balance across all five sectors. Only winning in the threatened sector or using covered refit prevents a one-step loss there. Losing Sable ends the campaign. The reserve covers one refit per campaign.</p></details>
+      <button data-act="newWar">New campaign</button><button data-act="home">Title screen</button>
+    </div>
+  </div>`
 }
 export function hullState(s){
   const m=s.systems||s.battle?.own

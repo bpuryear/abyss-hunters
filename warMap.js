@@ -57,7 +57,7 @@ function compass() {
     <text y="-28" font-size="13" text-anchor="middle">N</text></g>`
 }
 
-function marker([name,x,y],value,push) {
+function marker([name,x,y],value,push,interactive) {
   const ink=value<0?rust:value>0?navy:'#414239'
   const shape=value<0?'M0 -10L10 0 0 10 -10 0Z':'M-8 -8H8V8H-8Z'
   const symbol=value===0?'<circle r="7"/>':`<path d="${shape}" fill="${Math.abs(value)===2?ink:paper}"/>`
@@ -65,8 +65,8 @@ function marker([name,x,y],value,push) {
     ${push?`<path d="M-5 -51L0 -46L5 -51V-32L10 -35L0 -18L-10 -35L-5 -32Z" fill="${rust}" stroke="${paper}" stroke-width="1.6"/>`:''}
     <g stroke="${ink}" stroke-width="1.7" fill="${paper}"><circle r="14"/>${symbol}</g>
     <circle r="2" fill="${Math.abs(value)===2?paper:ink}"/>
-    <text y="37" font-size="19" font-weight="bold" fill="${navy}">${name}</text>
-    <text y="55" font-size="13" font-family="var(--mono,monospace)" font-weight="500">${legend[value+2].toUpperCase()}</text>
+    ${interactive?'':`<text y="37" font-size="19" font-weight="bold" fill="${navy}">${name}</text>
+    <text y="55" font-size="13" font-family="var(--mono,monospace)" font-weight="500">${legend[value+2].toUpperCase()}</text>`}
   </g>`
 }
 
@@ -75,7 +75,13 @@ export function warMap(c,push=-1) {
   const turn=Number.isSafeInteger(c.turn)?c.turn:1
   const grid=Array.from({length:16},(_,i)=>`M${25+i*40} 6v223${i<5?`M6 ${37+i*40}h638`:''}`).join('')
   const coast=shore+islands
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 235" width="650" height="235" style="display:block;width:100%;height:auto" fill="${navy}" font-family="Georgia,serif" role="img">
+  const buttons=push<0?'':stations.map(([name,x,y],i)=>{
+    const selected=i===push
+    return `<button data-pick="${i}" class="${selected?'threat':''}" tabindex="${selected?0:-1}" aria-pressed="${selected}" aria-controls="lineBrief"
+      style="left:${100*x/650}%;top:${100*y/235}%">
+      <strong>${name}</strong><span>${legend[c.front[i]+2]}</span>${selected?'<span class="lineAlert">Enemy push</span>':''}</button>`
+  }).join('')
+  return `<div class="lineMap" role="group" aria-label="North Line sectors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 235" width="650" height="235" style="display:block;width:100%;height:auto" fill="${navy}" font-family="Georgia,serif" role="img">
     <title>North Line, turn ${turn}. ${stations.map(([name],i)=>name+' • '+legend[c.front[i]+2]).join('. ')}</title>
     <rect x="6" y="6" width="638" height="223" fill="#6c9a9b" opacity=".1"/>
     <path d="${grid}" stroke="${navy}" opacity=".17" stroke-width=".75"/>
@@ -90,9 +96,9 @@ export function warMap(c,push=-1) {
     <path d="M1 1H649V234H1Z M6 6H644V229H6Z" fill="none" stroke="${navy}"/>
     <path d="M6 3.5H644M6 231.5H644M3.5 6V229M646.5 6V229" stroke="${navy}" stroke-dasharray="10 10" stroke-width="2.6"/>
     ${compass()}
-    <text x="84" y="41" letter-spacing="2" font-size="16" font-weight="bold">NORTH LINE</text>
-    <text x="85" y="60" font-size="13" letter-spacing="1" font-family="var(--mono,monospace)">TURN ${String(turn).padStart(2,'0')}</text>
+    <text x="84" y="41" letter-spacing="2" font-size="16" font-weight="bold">CONTROL</text>
+    <text x="85" y="60" font-size="13" letter-spacing="1" font-family="var(--mono,monospace)">−2  TO  +2</text>
     <polyline points="${stations.map(([,x,y])=>[x,y]).join(' ')}" fill="none" stroke="${navy}" stroke-width="2" stroke-dasharray="7 4"/>
-    <g text-anchor="middle">${stations.map((s,i)=>marker(s,c.front[i],i===push)).join('')}</g>
-  </svg>`
+    <g text-anchor="middle">${stations.map((s,i)=>marker(s,c.front[i],i===push,push>=0)).join('')}</g>
+  </svg>${buttons}</div>`
 }
