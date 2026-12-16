@@ -1,0 +1,105 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "280951bba4cd4439df98b9ddc1c6aa6ebeb0940063849fd9950aeabacff81cd1",
+  "steps": [
+    {
+      "stage": "outbound",
+      "clock": "00:00",
+      "time": 0,
+      "paused": true,
+      "rate": 1,
+      "helm": [
+        22,
+        9,
+        38
+      ],
+      "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+      "orders": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00"
+    },
+    {
+      "stage": "approach",
+      "clock": "07:30",
+      "time": 450,
+      "paused": true,
+      "rate": 1,
+      "helm": [
+        22,
+        9,
+        38
+      ],
+      "task": "Reach Morrow · 405 m\nWithin 400 m · 07:30 left",
+      "orders": "Reach Morrow · 405 m\nWithin 400 m · 07:30 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic"
+    },
+    {
+      "stage": "transfer",
+      "clock": "07:31",
+      "time": 451,
+      "paused": true,
+      "rate": 1,
+      "helm": [
+        22,
+        9,
+        38
+      ],
+      "task": "Passengers aboard\nReturn via East exit · 210 s",
+      "orders": "Passengers aboard\nReturn via East exit · 210 s\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic"
+    },
+    {
+      "stage": "restored",
+      "clock": "07:31",
+      "time": 451,
+      "paused": true,
+      "rate": 1,
+      "helm": [
+        22,
+        9,
+        38
+      ],
+      "task": "Passengers aboard\nReturn via East exit · 210 s",
+      "orders": "Passengers aboard\nReturn via East exit · 210 s\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "watch": [
+    {
+      "time": 451,
+      "line": "Morrow passengers transferred to Sable. Lark keeps her sailing."
+    }
+  ],
+  "career": {
+    "version": 1,
+    "name": "Sam Reid",
+    "mission": "ferry",
+    "service": "Royal Navy",
+    "rank": "Commander",
+    "boat": "HMS Sable",
+    "port": "Faslane",
+    "departure": "1984-06-18T06:00:00Z",
+    "calendar": "1984-06-18T06:07:31Z",
+    "seed": 7,
+    "events": [
+      "ferry-request",
+      "relief-sailing",
+      "north-haven-forecast"
+    ]
+  },
+  "ferry": {
+    "x": 1000,
+    "y": 2500,
+    "radius": 400,
+    "due": 900,
+    "responder": "Sable",
+    "at": 451
+  },
+  "restored-watch": [
+    {
+      "time": 451,
+      "line": "Morrow passengers transferred to Sable. Lark keeps her sailing."
+    }
+  ]
+}

@@ -871,22 +871,26 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     // A future return is a landmark until the player orders a route.
     const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
-    const stationInk=later?cream:gold
+    const career=s.battle?.career,pickup=career?.pickup
+    const transfer=career?.ferry??pickup
+    const pending=transfer&&!transfer.responder&&!transfer.at&&s.time<transfer.due
+    const collecting=pending&&career.mission!=='free'&&!s.battle.plan.seconds
+    const stationInk=later||collecting?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
       if(!brake)routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
     }else if(!draft?.goal&&!later){
-      routeLeg(x,y,gx,gy,[7,5],gold)
+      routeLeg(x,y,collecting?X(transfer.x):gx,collecting?Y(transfer.y):gy,[7,5],gold)
     }
     c.lineWidth=1.6
-    circle(gx,gy,radius,gold,'#efad2c19')
+    const gateInk=collecting?cream:gold
+    circle(gx,gy,radius,gateInk,collecting?'#f3ebd311':'#efad2c19')
     for(let i=-1;i<=1;i+=2){
-      line(gx+i*(radius-5),gy,gx+i*(radius+5),gy,gold)
-      line(gx,gy+i*(radius-5),gx,gy+i*(radius+5),gold)
+      line(gx+i*(radius-5),gy,gx+i*(radius+5),gy,gateInk)
+      line(gx,gy+i*(radius-5),gx,gy+i*(radius+5),gateInk)
     }
     c.lineWidth=1
-    circle(gx,gy,2,gold,gold)
-    const career=s.battle?.career,pickup=career?.pickup
+    circle(gx,gy,2,gateInk,gateInk)
     // The crossing continues after collection and on an unassigned patrol.
     if((career?.larkSailing||career?.mission==='onward')&&s.time<900){
       const lx=X(500+s.time),ly=Y(2500)
@@ -895,20 +899,22 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       line(lx+6,ly+3,lx+10,ly,mint)
       if(layout&&(!pickup||pickup.at))note(0,lx,ly,'LARK',small,mint,{gap:14,start:4})
     }
-    const ferry=s.battle?.career?.ferry??(pickup&&!pickup.at&&s.time<pickup.due?pickup:null)
-    if(ferry&&!ferry.responder){
-      const u=X(ferry.x),v=Y(ferry.y),r=ferry.radius*scale
-      circle(u,v,r,mint,'#82dfcf19')
-      circle(u,v,3,mint,mint)
+    if(pending){
+      const u=X(transfer.x),v=Y(transfer.y),r=transfer.radius*scale
+      const color=collecting?gold:mint
+      circle(u,v,r,color,collecting?'#ffce772b':'#82dfcf19')
+      circle(u,v,3,color,color)
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
-        note(0,u,v,pickup?(pickup.name==='Lark'?'LARK · 06:15 UTC':'WEST PIER · 06:20 UTC'):'MORROW · 06:15 UTC',small,mint,{gap:r+10,start:r})
+        const name=pickup?pickup.name.toUpperCase():'MORROW'
+        const caption=name+(collecting?' · PICKUP':'')+(transfer.due===900?' · 06:15 UTC':' · 06:20 UTC')
+        note(0,u,v,caption,small,color,{gap:r+10,start:r,required:!!collecting})
       }
     }
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,stationLabel(g)+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,stationLabel(g)+(collecting?' · RETURN':'')+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)

@@ -60,8 +60,6 @@
   fill:#e3f4e9;
 }
 #patrolBoard .chartNote{font:14px var(--mono);fill:#acc6bf}
-#patrolBoard .freeTrack,#patrolBoard .missionTrack{color:#9cbeb9;fill:currentColor}
-#patrolBoard:is([data-preview=ferry],[data-preview=onward],[data-preview=replacement]) .missionTrack,#patrolBoard:is([data-preview=free],[data-preview=explore]) .freeTrack{color:#ffce7d;font-weight:700}
 #patrolBoard p{font-size:.93rem;line-height:1.35;margin:.44rem 0 0}
 #patrolBoard .patrolOptions{display:flex;flex-direction:column}
 #patrolBoard .patrolPair{display:flex;gap:.5rem}

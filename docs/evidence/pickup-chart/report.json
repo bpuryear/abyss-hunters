@@ -1,0 +1,368 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "280951bba4cd4439df98b9ddc1c6aa6ebeb0940063849fd9950aeabacff81cd1",
+  "runs": [
+    {
+      "source": "A",
+      "mission": "replacement",
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Lark covered the ferry, cancelling its supply run.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8 km. Start paused. Q compares exits. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+      "schematic": {
+        "paths": [
+          "M270 223L249 170.5"
+        ],
+        "label": "Norwegian Sea. Pickup at West Pier first. West exit selected for return. North Haven closed.",
+        "labels": [
+          "West exit",
+          "East exit",
+          "West Pier · Pickup",
+          "HMS Sable",
+          "North Haven",
+          "CLOSED",
+          "N",
+          "SCHEMATIC · NOT TO SCALE"
+        ],
+        "route": [
+          249,
+          170.5
+        ]
+      },
+      "chart": {
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "ink": {
+          "route": [
+            720,
+            542.3076923076923,
+            689.2307692307693,
+            465.38461538461536
+          ],
+          "WEST PIER": {
+            "text": "WEST PIER · PICKUP · 06:20 UTC",
+            "x": 829,
+            "y": 466,
+            "color": "#ffce77"
+          },
+          "WEST EXIT": {
+            "text": "WEST EXIT · RETURN",
+            "x": 627,
+            "y": 284,
+            "color": "#f3ebd3"
+          },
+          "SABLE": {
+            "text": "SABLE",
+            "x": 720,
+            "y": 573,
+            "color": "#a6efca"
+          },
+          "EAST EXIT": {
+            "text": "EAST EXIT",
+            "x": 794,
+            "y": 323,
+            "color": "#a6efca"
+          }
+        }
+      },
+      "compare": "Paused 00:00 → Limit 1440:00\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 1440:00.\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep West exit\nSelect East exit\nBook West exit · 90 s"
+    },
+    {
+      "source": "B",
+      "mission": "onward",
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nLark · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Sable brought Morrow’s passengers home.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark sails with the island mail.\n\nPREVIEW ORDERS\nIsland mail\nFree patrol\nMeet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected.\n\nLark sails east, 2.5 km north of your starting point.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8 km. Start paused. Q compares exits. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept island mail and sail\nStay in port",
+      "schematic": {
+        "paths": [
+          "M270 223L280.5 170.5"
+        ],
+        "label": "Norwegian Sea. Pickup at Lark first. East exit selected for return. North Haven closed.",
+        "labels": [
+          "West exit",
+          "East exit",
+          "Lark · Pickup",
+          "HMS Sable",
+          "North Haven",
+          "CLOSED",
+          "N",
+          "SCHEMATIC · NOT TO SCALE"
+        ],
+        "route": [
+          280.5,
+          170.5
+        ]
+      },
+      "chart": {
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "ink": {
+          "route": [
+            720,
+            542.3076923076923,
+            735.3846153846154,
+            465.38461538461536
+          ],
+          "LARK": {
+            "text": "LARK · PICKUP · 06:15 UTC",
+            "x": 856,
+            "y": 466,
+            "color": "#ffce77"
+          },
+          "EAST EXIT": {
+            "text": "EAST EXIT · RETURN",
+            "x": 794,
+            "y": 320,
+            "color": "#f3ebd3"
+          },
+          "SABLE": {
+            "text": "SABLE",
+            "x": 720,
+            "y": 573,
+            "color": "#a6efca"
+          },
+          "WEST EXIT": {
+            "text": "WEST EXIT",
+            "x": 628,
+            "y": 287,
+            "color": "#a6efca"
+          }
+        }
+      },
+      "compare": "Paused 00:00 → Limit 1440:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 1440:00.\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "reopened": "Paused 00:00 → Limit 1440:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 1440:00.\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "switched": {
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "ink": {
+          "route": [
+            720,
+            542.3076923076923,
+            735.3846153846154,
+            465.38461538461536
+          ],
+          "LARK": {
+            "text": "LARK · PICKUP · 06:15 UTC",
+            "x": 856,
+            "y": 466,
+            "color": "#ffce77"
+          },
+          "WEST EXIT": {
+            "text": "WEST EXIT · RETURN",
+            "x": 627,
+            "y": 284,
+            "color": "#f3ebd3"
+          },
+          "SABLE": {
+            "text": "SABLE",
+            "x": 720,
+            "y": 573,
+            "color": "#a6efca"
+          },
+          "EAST EXIT": {
+            "text": "EAST EXIT",
+            "x": 794,
+            "y": 323,
+            "color": "#a6efca"
+          }
+        }
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "selectExit",
+          null
+        ]
+      ],
+      "exit": "West exit",
+      "restored": {
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "ink": {
+          "route": [
+            720,
+            542.3076923076923,
+            735.3846153846154,
+            465.38461538461536
+          ],
+          "LARK": {
+            "text": "LARK · PICKUP · 06:15 UTC",
+            "x": 856,
+            "y": 466,
+            "color": "#ffce77"
+          },
+          "WEST EXIT": {
+            "text": "WEST EXIT · RETURN",
+            "x": 627,
+            "y": 284,
+            "color": "#f3ebd3"
+          },
+          "SABLE": {
+            "text": "SABLE",
+            "x": 720,
+            "y": 573,
+            "color": "#a6efca"
+          },
+          "EAST EXIT": {
+            "text": "EAST EXIT",
+            "x": 794,
+            "y": 323,
+            "color": "#a6efca"
+          }
+        }
+      },
+      "restoredCompare": "Paused 00:00 → Limit 1440:00\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 1440:00.\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep West exit\nSelect East exit\nBook West exit · 90 s"
+    },
+    {
+      "source": "A",
+      "mission": "explore",
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Sound\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Lark covered the ferry, cancelling its supply run.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nPREVIEW ORDERS\nPier supplies\nFree patrol\nWest Sound · No deadline\nExplore at your discretion. No pickup. West exit selected.\n\nYou choose where to go. The gold line marks the selected return exit.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8 km. Start paused. Q compares exits. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nSail on free patrol\nStay in port",
+      "schematic": {
+        "paths": [
+          "M270 223L207 65"
+        ],
+        "label": "Norwegian Sea. Free patrol. West exit selected for return. North Haven closed.",
+        "labels": [
+          "West exit",
+          "East exit",
+          "West Sound",
+          "HMS Sable",
+          "North Haven",
+          "CLOSED",
+          "N",
+          "SCHEMATIC · NOT TO SCALE"
+        ],
+        "route": [
+          207,
+          65
+        ]
+      },
+      "chart": {
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "ink": {
+          "route": [
+            720,
+            542.3076923076923,
+            627.6923076923077,
+            310.9230769230769
+          ],
+          "WEST EXIT": {
+            "text": "WEST EXIT",
+            "x": 628,
+            "y": 284,
+            "color": "#ffce77"
+          },
+          "SABLE": {
+            "text": "SABLE",
+            "x": 720,
+            "y": 573,
+            "color": "#a6efca"
+          },
+          "EAST EXIT": {
+            "text": "EAST EXIT",
+            "x": 794,
+            "y": 323,
+            "color": "#a6efca"
+          }
+        }
+      },
+      "compare": "Paused 00:00 → Limit 1440:00\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 1440:00.\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep West exit\nSelect East exit\nBook West exit · 90 s"
+    },
+    {
+      "source": "B",
+      "mission": "explore",
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nLark\nWest Sound\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Sable brought Morrow’s passengers home.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark sails with the island mail.\n\nPREVIEW ORDERS\nIsland mail\nFree patrol\nWest Sound · No deadline\nExplore at your discretion. No pickup. West exit selected.\n\nYou choose where to go. The gold line marks the selected return exit.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8 km. Start paused. Q compares exits. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nSail on free patrol\nStay in port",
+      "schematic": {
+        "paths": [
+          "M270 223L207 65"
+        ],
+        "label": "Norwegian Sea. Free patrol. West exit selected for return. North Haven closed.",
+        "labels": [
+          "West exit",
+          "East exit",
+          "Lark",
+          "West Sound",
+          "HMS Sable",
+          "North Haven",
+          "CLOSED",
+          "N",
+          "SCHEMATIC · NOT TO SCALE"
+        ],
+        "route": [
+          207,
+          65
+        ]
+      },
+      "chart": {
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "ink": {
+          "route": [
+            720,
+            542.3076923076923,
+            627.6923076923077,
+            310.9230769230769
+          ],
+          "LARK": {
+            "text": "LARK",
+            "x": 766,
+            "y": 466,
+            "color": "#a6efca"
+          },
+          "WEST EXIT": {
+            "text": "WEST EXIT",
+            "x": 628,
+            "y": 284,
+            "color": "#ffce77"
+          },
+          "SABLE": {
+            "text": "SABLE",
+            "x": 720,
+            "y": 573,
+            "color": "#a6efca"
+          },
+          "EAST EXIT": {
+            "text": "EAST EXIT",
+            "x": 794,
+            "y": 323,
+            "color": "#a6efca"
+          }
+        }
+      },
+      "compare": "Paused 00:00 → Limit 1440:00\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 1440:00.\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep West exit\nSelect East exit\nBook West exit · 90 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
