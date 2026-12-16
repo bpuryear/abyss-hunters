@@ -44,3 +44,28 @@ In Watch, Latest returns the cursor to **Now**. Selecting a past report gives it
 Run `node tools/watch-search.mjs` after building the offline file. For the comparison use `BUILD=/path/to/570e651.html OUT=results/old-watch node tools/watch-search.mjs --before-return`. Run `node tools/watch-return.mjs` for the two accelerated paths. These checks verify visible and accessible labels, focus and clock behavior. Speech output and time to recognize the historical view remain open.
 
 The [exterior review](evidence/watch-return/exterior.jpg) and [camera return](evidence/watch-return/exterior.json) used `node tools/crossing-watch.mjs`. At both widths the historical cursor left all eight public label centres unobstructed when the chart returned. Puffin retained its screen position. Only the explicit follow control changed the camera subject.
+
+## Escape from Back and the dialog background · #102
+
+At d3ed6c0, searching 00:12 at 4× and pressing Escape with Back focused immediately resumed play. Clicking the heading before Escape also dismissed the filtered history. Both focus targets were outside the section handling search shortcuts.
+
+Reproduce from the 03:24 checkpoint with K, /, 00:12, Enter and Tab. The Back button has focus. Press / to edit the existing query or Escape to clear it. Keep the selected sample at 00:12 and the patrol at its original time. A separate Escape returns to play. Enter on Back is still a direct exit.
+
+[Before](evidence/watch-escape/before.jpg) · [After](evidence/watch-escape/after.jpg) · [Cleared at 120%](evidence/watch-escape/cleared.jpg)
+
+An independent replay at 1280×720 used a controlled clock. In the [previous build](evidence/watch-escape/live-before.json) the patrol advanced from 03:26 to 03:28 in 500 ms after the first Escape. The first revision held the clock but scrolled the selected report out of view. The [revised replay](evidence/watch-escape/live-after.json) checks the held time, result count and return to 4×. The paused comparison checks the selected row stays under the pointer hit test after clearing, plus repeated Escape keydown, explicit Back, restored focus, the next Orders screen and unchanged helm and journal. [Before](evidence/watch-escape/search-before.json) · [After](evidence/watch-escape/search-after.json)
+
+Build the older standalone HTML at d3ed6c0 separately. Copy it to /tmp/watch177.html and run from the updated checkout.
+
+```sh
+npm run build
+npm run offline
+BUILD=/tmp/watch177.html OUT=results/back-before node tools/watch-search.mjs --before-back-keys
+BUILD=/tmp/watch177.html OUT=results/live-before node tools/watch-back-live.mjs --baseline
+node tools/watch-search.mjs
+node tools/watch-back-live.mjs
+node tools/watch-return.mjs
+npm test
+```
+
+Both builds and 1,383 tests passed. All four paused cases (1152×720 and 1440×900 at 100% and 120%) kept the selected row visible. [4× and Next event](evidence/watch-escape/return.json) both returned at the held clock and advanced to 03:28. The baseline mode for watch-search asserts the old behavior. The live baseline records an expected loss. Linux Chromium only. No measurements of human recognition time, speech output or Mac performance.

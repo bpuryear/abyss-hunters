@@ -1,0 +1,144 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "961c851db149933668297ab713d3c78837dacd1e6cad82ee928bc3f091c90ee7",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "runs": [
+    {
+      "id": "4x",
+      "opening": {
+        "clock": "03:24",
+        "rate": "1",
+        "seek": false,
+        "paused": true,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "before": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "held": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "review": "Review 00:12\nActual 38 m\nOrdered 38 m\n3.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume at 4×",
+        "header": "SABLE　/　03:14 EARLIER\nPAUSED 03:26 · 38 M"
+      },
+      "return": {
+        "clock": "03:26",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "after": {
+        "clock": "03:28",
+        "rate": "4",
+        "seek": false,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "seek",
+      "opening": {
+        "clock": "03:24",
+        "rate": "1",
+        "seek": false,
+        "paused": true,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "before": {
+        "clock": "03:26",
+        "rate": "32",
+        "seek": true,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "held": {
+        "clock": "03:26",
+        "rate": "32",
+        "seek": true,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "review": "Review 00:12\nActual 38 m\nOrdered 38 m\n3.0 kn　·　036°　·　Water 0%\nLatest",
+        "close": "Back to 03:26 · Resume to next event",
+        "header": "SABLE　/　03:14 EARLIER\nPAUSED 03:26 · 38 M"
+      },
+      "return": {
+        "clock": "03:26",
+        "rate": "32",
+        "seek": true,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "after": {
+        "clock": "03:28",
+        "rate": "32",
+        "seek": true,
+        "paused": false,
+        "exterior": false,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

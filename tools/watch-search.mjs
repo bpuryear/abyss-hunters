@@ -8,6 +8,7 @@ import {chromium} from 'playwright-core'
 // Same 03:24 journal as crossing-watch.mjs. Only inspect the visible history.
 const fixture='[103,7,204,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[0,"survey","Visual"],[60,"survey","Visual"],[84,"survey","Visual"],[108,"survey","Visual"],[192,"survey","Visual"]],232933716]'
 const baseline=process.argv.includes('--baseline')
+const backBaseline=process.argv.includes('--before-back-keys')
 const fixed=process.argv.includes('--fixed-type')
 const prior=baseline||fixed||process.argv.includes('--before-return')
 const out=process.env.OUT||'results/watch-search'
@@ -16,7 +17,7 @@ const url='http://localhost/play',key='abyss.single.1'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
+const report={baseline,backBaseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
 try{
   for(const viewport of [{width:1152,height:720},{width:1440,height:900}])for(const scale of baseline?[100]:[100,120]){
     const p=await browser.newPage({viewport,storageState:{cookies:[],origins:[
@@ -178,6 +179,72 @@ try{
     await p.waitForSelector('#panel[open]',{state:'hidden'})
     await p.waitForSelector('#map:visible')
     await checkHelm()
+    if(!prior){
+      const opener=p.locator('#patrolTaskNow')
+      const back=p.locator('#panel>[data-act=close]')
+      const fromBack=async()=>{
+        await opener.focus()
+        await press('k')
+        await press('/')
+        await p.keyboard.type('00:12')
+        await press('Enter')
+        assert.ok(await focused(target))
+        await press('Tab')
+        assert.ok(await focused(back))
+      }
+      await fromBack()
+      await capture('back',12,all.filter(([t])=>t===12))
+      await press('/')
+      run.slashFromBack=await focused(search)
+      if(run.slashFromBack){
+        assert.equal(await search.inputValue(),'00:12')
+        await press('Enter')
+        await press('Tab')
+        assert.ok(await focused(back))
+      }
+      await p.keyboard.down('Escape')
+      if(!backBaseline)await p.keyboard.down('Escape')
+      await p.keyboard.up('Escape')
+      run.openAfterEscape=await p.isVisible('#panel[open]')
+      assert.equal(run.slashFromBack,!backBaseline)
+      assert.equal(run.openAfterEscape,!backBaseline)
+      if(!backBaseline){
+        assert.ok(await focused(search))
+        assert.equal(await search.inputValue(),'')
+        await capture('backCleared',12,all)
+        assert.ok(await target.evaluate(el=>{
+          const r=el.getBoundingClientRect()
+          return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        }))
+        await press('Escape')
+      }
+      await p.waitForSelector('#panel[open]',{state:'hidden'})
+      await checkHelm()
+      assert.ok(await focused(opener))
+      await fromBack()
+      await p.click('#panelTitle')
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'panel')
+      await press('Escape')
+      run.openAfterTitleEscape=await p.isVisible('#panel[open]')
+      assert.equal(run.openAfterTitleEscape,!backBaseline)
+      if(!backBaseline){
+        assert.ok(await focused(search))
+        assert.equal(await search.inputValue(),'')
+        assert.equal(await slider.inputValue(),'12')
+        await press('Escape')
+      }
+      await p.waitForSelector('#panel[open]',{state:'hidden'})
+      await fromBack()
+      await press('Enter')
+      await p.waitForSelector('#panel[open]',{state:'hidden'})
+      assert.ok(await focused(opener))
+      await checkHelm()
+      await press('Enter')
+      await p.waitForSelector('#orderDetails:visible')
+      await press('Escape')
+      await p.waitForSelector('#orderDetails:visible',{state:'hidden'})
+      await checkHelm()
+    }
     assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),fixture)
     console.log(viewport.width,{reports:all.length,oldest,tabs:run.tabs,listHeight:run.states.open.height})
     await p.close()
