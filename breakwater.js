@@ -1,3 +1,4 @@
+import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer} from './captain-watch.js'
 import {moveCargo} from './cargo.js'
 import {advanceFerry} from './ferry.js'
@@ -209,6 +210,7 @@ export function runTheatre(s,report,finish,random){
   }
   // Honor a result on the last second. Expiry does not issue helm orders.
   if(b.career){
+    if(!b.career.ferry&&!b.career.legacy&&s.time===ceasefireAt)return finish(s,'ceasefire',accord)
     const notice=advanceCareer(s)
     if(notice)log(s,report,notice)
   }else if(b.patrol204&&s.time===b.assignmentDue&&!unlocked(b)){

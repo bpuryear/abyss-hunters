@@ -1,4 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
+import {ceasefireAt} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -36,6 +37,12 @@ function secondEvents(events,report){
     available(report,'replacement')?['west-pier-replacement']:[]
   return [...events,...extra,'north-haven-closed']
 }
+const waitStart=report=>Math.max(ceasefireAt-5,report.time)
+const endingEvents=['north-haven-diversion','ceasefire']
+function validCollection(mission,time,collectedAt){
+  const due=mission==='onward'?900:mission==='replacement'?1200:0
+  return collectedAt===null||returnTime(collectedAt)&&collectedAt<=Math.min(time,due)
+}
 const inPort=c=>c.departure===departure?!!c.portReport:!!c.secondReport
 
 // Rebuild the supported appointment and verify both its day and its outcome.
@@ -54,17 +61,31 @@ function validCareer(c){
       canonical.events=secondEvents(canonical.events,first)
       if(second){
         const {time,collectedAt}=second
-        const due=c.mission==='onward'?900:c.mission==='replacement'?1200:0
-        if(Object.keys(second).length!==2||!returnTime(time)||
-           collectedAt!==null&&(!returnTime(collectedAt)||collectedAt>Math.min(time,due)))return false
+        if(Object.keys(second).length!==2||!returnTime(time)||!validCollection(c.mission,time,collectedAt))return false
         canonical.secondReport=second
+      }
+      if(c.waiting===true){
+        if(!second||second.time>=ceasefireAt||c.ending)return false
+        canonical.waiting=true
+      }
+      if(c.ending){
+        const {location,collectedAt}=c.ending
+        if(Object.keys(c.ending).length!==2||location!==(second?'port':'sea')||
+           !validCollection(c.mission,ceasefireAt,collectedAt))return false
+        if(second&&(second.time>=ceasefireAt||collectedAt!==second.collectedAt))return false
+        canonical.ending=c.ending
+        canonical.events.push(...endingEvents)
       }
     }
   }
   if(Object.keys(c).length!==Object.keys(canonical).length)return false
   const elapsed=(Date.parse(c.calendar)-Date.parse(canonical.departure))/1000
   if(!Number.isInteger(elapsed)||elapsed<0)return false
-  if(inPort(c)?elapsed!==(second??first).time:elapsed>=86400)return false
+  if(canonical.ending){
+    if(elapsed!==ceasefireAt)return false
+  }else if(canonical.waiting){
+    if(elapsed!==waitStart(second))return false
+  }else if(inPort(c)?elapsed!==(second??first).time:elapsed>=86400)return false
   canonical.calendar=calendar(canonical.departure,elapsed)
   return Object.keys(canonical).every(k=>k==='events'?
     JSON.stringify(c.events)===JSON.stringify(canonical.events):c[k]===canonical[k])
@@ -76,10 +97,13 @@ export function nextCaptain(career,mission){
     portReport:{...career.portReport},events:secondEvents(career.events,career.portReport)}
 }
 
-function matches(c,state,inputs){
+function samePatrol(c,state){
   return state.battle.career?.mission===c.mission&&
     (c.mission!=='explore'||state.battle.career.larkSailing===c.events.includes('lark-sailing'))&&state.battle.c.seed===c.seed&&
-    state.battle.wake?.automatic===true&&JSON.stringify(inputs[0])===JSON.stringify(opening)
+    state.battle.wake?.automatic===true
+}
+function matches(c,state,inputs){
+  return samePatrol(c,state)&&JSON.stringify(inputs[0])===JSON.stringify(opening)
 }
 
 // Detect accidental corruption of the appointment and journal together.
@@ -107,7 +131,7 @@ function write(career,journal,expected,storage){
 
 export function saveCaptain(career,state,inputs,expected,storage){
   try{
-    if(!validCareer(career)||inPort(career)||!matches(career,state,inputs))return invalid()
+    if(!validCareer(career)||career.ending||inPort(career)||!matches(career,state,inputs))return invalid()
     const journal=encodeBattle(state,inputs)
     const saved={...career,calendar:calendar(career.departure,state.time)}
     return write(saved,journal,expected,storage)
@@ -117,7 +141,7 @@ export function saveCaptain(career,state,inputs,expected,storage){
 export function settleCaptain(career,state,expected,storage){
   try{
     const b=state.battle,c=b.career,time=state.time
-    if(!validCareer(career)||inPort(career)||state.result!=='win'||c.mission!==career.mission||
+    if(!validCareer(career)||career.ending||inPort(career)||state.result!=='win'||c.mission!==career.mission||
        b.c.seed!==career.seed||!returnTime(time))return invalid()
     const saved={...career,calendar:calendar(career.departure,time)}
     if(career.portReport){
@@ -126,6 +150,39 @@ export function settleCaptain(career,state,expected,storage){
       const {mission,reliefAvailable,ferry}=c
       saved.portReport={mission,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
     }
+    if(!validCareer(saved))return invalid()
+    const result=write(saved,null,expected,storage)
+    return result.ok?{...result,career:saved}:result
+  }catch{return invalid()}
+}
+
+export function waitCaptain(career,expected,storage){
+  try{
+    if(!validCareer(career)||!career.secondReport||career.waiting||career.ending||
+       career.secondReport.time>=ceasefireAt)return invalid()
+    const saved={...career,waiting:true,calendar:calendar(secondDeparture,waitStart(career.secondReport))}
+    const result=write(saved,null,expected,storage)
+    return result.ok?{...result,career:saved}:result
+  }catch{return invalid()}
+}
+
+// A ceasefire closes the same appointment either from a live patrol or
+// from the last port report. The terminal record never needs a replay.
+export function endCaptain(career,state,expected,storage){
+  try{
+    if(!validCareer(career)||career.departure!==secondDeparture||career.ending)return invalid()
+    let ending
+    if(state===null){
+      if(!career.secondReport)return invalid()
+      ending={location:'port',collectedAt:career.secondReport.collectedAt}
+    }else{
+      if(inPort(career)||state.battle.career.legacy||state.result!=='ceasefire'||state.time!==ceasefireAt||!samePatrol(career,state))
+        return invalid()
+      ending={location:'sea',collectedAt:state.battle.career.pickup?.at??null}
+    }
+    const saved={...career,calendar:calendar(secondDeparture,ceasefireAt),
+      events:[...career.events,...endingEvents],ending}
+    delete saved.waiting
     if(!validCareer(saved))return invalid()
     const result=write(saved,null,expected,storage)
     return result.ok?{...result,career:saved}:result
@@ -143,6 +200,7 @@ export function loadCaptain(storage){
     const {career,journal,check}=packet
     if(Object.keys(packet).length!==3||!validCareer(career)||check!==checksum(career,journal))
       return {raw,error:true}
+    if(career.ending)return journal===null?{raw,career,ended:true}:{raw,error:true}
     if(inPort(career))return journal===null?{raw,career,inPort:true}:{raw,error:true}
     if(typeof journal!=='string')return {raw,error:true}
     const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'))

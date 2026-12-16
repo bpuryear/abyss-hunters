@@ -1,0 +1,195 @@
+// BUILD=dist/Abyss.html OUT=results/captain-ending node tools/captain-ending.mjs
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {startCareerPatrol} from '../captain-patrol.js'
+import {newCaptain,nextCaptain,settleCaptain,loadCaptain,saveCaptain,captainKey} from '../captain-save.js'
+import {order,step} from '../sim.js'
+import {respond} from '../combat-watch.js'
+
+const out=process.env.OUT||'results/captain-ending',body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const viewport={width:1440,height:900},url='http://localhost/play'
+const decode=raw=>loadCaptain({getItem:k=>k===captainKey?raw:null})
+
+// Generate both checkpoint packets via completed simulation turns and the real save API.
+function fixtures(){
+  let raw=null
+  const store={getItem:()=>raw,setItem:(k,value)=>{assert.equal(k,captainKey);raw=value}}
+  function sail(career,home){
+    const s=startCareerPatrol(career.mission,career.events.includes('lark-sailing'))
+    if(home)order(s,'heading',22)
+    while(!s.result&&s.time<2699){step(s);respond(s)}
+    if(home){
+      assert.equal(s.result,'win')
+      assert.equal(s.time,1267)
+      assert.ok(settleCaptain(career,s,raw,store).ok)
+      assert.ok(decode(raw).inPort)
+    }else{
+      assert.ok(!s.result)
+      assert.equal(s.time,2699)
+      assert.ok(saveCaptain(career,s,[[0,'ocean207-2',0,'manual']],raw,store).ok)
+      assert.equal(decode(raw).replay.state.time,2699)
+    }
+    return raw
+  }
+  const first=decode(sail(newCaptain('Sam Reid','ferry'),true)).career
+  assert.equal(first.portReport.responder,'Sable')
+  const next=nextCaptain(first,'onward')
+  const sea=sail(next,false)
+  const port=sail(next,true)
+  assert.equal(decode(port).career.secondReport.collectedAt,447)
+  const s=startCareerPatrol('onward')
+  const inputs=[[0,'ocean207-2',0,'manual'],[0,'heading',22],[0,'speed',6],[1870,'speed',0]]
+  order(s,'heading',22)
+  order(s,'speed',6)
+  while(!s.result&&s.time<2099){
+    if(s.time===1870)order(s,'speed',0)
+    step(s)
+    respond(s)
+  }
+  assert.equal(s.time,2099)
+  // Branch the comparison from a clean slot without overwriting the return.
+  raw=null
+  const diversion=saveCaptain(next,s,inputs,null,store)
+  assert.ok(diversion.ok)
+  return {sea,port,diversion:diversion.raw}
+}
+
+const checkpoints=fixtures()
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+  args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+const report={viewport,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+  checkpoints,runs:[],errors:[],passed:false}
+async function play(location,rate){
+  const id=location+'-'+rate+'x',raw=checkpoints[location],run={id,location,rate}
+  report.runs.push(run)
+  const p=await browser.newPage({viewport,offline:true,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const start=new Date('2026-01-01'),press=k=>p.keyboard.press(k)
+  const enter=s=>p.locator(s+':visible').press('Enter')
+  const slot=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  const shot=stage=>p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:88})
+  async function resume(expected){
+    await p.reload()
+    await p.clock.fastForward(100)
+    assert.equal(await slot(),expected)
+    await enter('#continueCareer')
+    assert.equal(await slot(),expected)
+  }
+  async function finish(stage){
+    assert.equal(await p.innerText('#panelTitle'),'Ceasefire')
+    const text=run[stage]=await p.innerText('#panel[open]')
+    console.log(id,stage,text)
+    await shot(stage)
+    assert.match(text,/Sam Reid/)
+    assert.match(text,/HMS Sable/)
+    assert.match(text,/06:45/)
+    assert.match(text,/Reykjavík/i)
+    const entries=await p.locator('#captainReview .reviewLedger section').allInnerTexts()
+    assert.equal(entries.length,2)
+    assert.match(entries[0],/18 June · Ferry request[\s\S]*06:07:31/)
+    assert.match(entries[1],/19 June · Island mail/)
+    assert.match(entries[1],location==='port'?/06:07:27[\s\S]*delivered/i:/missed the mail/i)
+    assert.match(text,location==='port'?/2 patrols · 2 returns/:/2 patrols · 1 return/)
+    assert.ok(await p.isVisible('#reviewHome:focus'))
+    return text
+  }
+  try{
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await enter('#continueCareer')
+    assert.equal(await slot(),raw)
+    if(location==='diversion'){
+      await p.waitForSelector('#game.patrolShell #map:visible')
+      await p.clock.fastForward(100)
+      run.closed=await p.innerText('#patrolTaskNow')
+      assert.match(run.closed,/East exit closed/)
+      assert.match(run.closed,/00:01/)
+      await shot('closed')
+      await press('Space')
+      await p.clock.fastForward(500)
+      await p.clock.fastForward(500)
+      assert.equal(await p.innerText('#clock'),'35:00')
+      run.open=await p.innerText('#patrolTaskNow')
+      assert.match(run.open,/Hold 1 \/ 12/)
+      await shot('open')
+      assert.equal(await slot(),raw)
+      return
+    }
+    if(location==='port'){
+      assert.match(await p.innerText('#panelTitle'),/Patrol 2 · Returned to port/)
+      await shot('port')
+      await enter('#waitAccord')
+      const waiting=await slot()
+      assert.notEqual(waiting,raw)
+      assert.equal(decode(waiting).career.waiting,true)
+      assert.equal(decode(waiting).career.calendar,'1984-06-19T06:44:55Z')
+      run.waiting=await p.innerText('#panel[open]')
+      await resume(waiting)
+      assert.equal(await p.innerText('#panel[open]'),run.waiting)
+      assert.equal(await p.innerText('#radioTime'),'06:44:55')
+      await shot('waiting')
+      await enter(rate===1?'#waitNormal':'#waitFast')
+      await p.clock.runFor(rate===1?4000:125)
+      assert.equal(await p.innerText('#radioTime'),'06:44:59')
+      assert.equal(await slot(),waiting)
+      await p.clock.runFor(rate===1?1050:100)
+    }else{
+      await p.waitForSelector('#game.patrolShell #map:visible')
+      assert.equal(await p.innerText('#clock'),'44:59')
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+      if(rate===32)for(let i=0;i<5;i++)await press('t')
+      assert.equal(await p.innerText('[data-act=rate]'),rate+'×')
+      await shot('at-sea')
+      await press('Space')
+      await p.clock.fastForward(rate===1?500:16)
+      assert.equal(await p.innerText('#clock'),'44:59')
+      await p.clock.fastForward(rate===1?500:32)
+    }
+    const text=await finish('ending')
+    const settled=await slot(),saved=decode(settled)
+    assert.ok(saved.ended)
+    const c=run.career=saved.career
+    assert.equal(c.calendar,'1984-06-19T06:45:00Z')
+    assert.equal(c.ending.location,location)
+    assert.equal(c.events.filter(e=>e==='ceasefire').length,1)
+    assert.equal(c.events.filter(e=>e==='north-haven-diversion').length,1)
+    assert.equal(c.ending.collectedAt,location==='port'?447:null)
+    const earlier=decode(raw).career
+    assert.deepEqual(c.portReport,earlier.portReport)
+    assert.deepEqual(c.secondReport,earlier.secondReport)
+    await p.clock.fastForward(2000)
+    assert.equal(await slot(),settled)
+    await resume(settled)
+    assert.equal(await finish('restored'),text)
+    await enter('#reviewHome')
+    await enter('#continueCareer')
+    assert.equal(await p.innerText('#panel[open]'),text)
+    assert.equal(await slot(),settled)
+    assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),null)
+  }catch(e){
+    console.log(await p.locator('#panel').textContent())
+    await shot('failure')
+    throw e
+  }finally{await p.close()}
+}
+try{
+  await play('diversion',1)
+  for(const location of ['sea','port']){
+    for(const rate of [1,32])await play(location,rate)
+    const [slow,fast]=report.runs.slice(-2)
+    assert.deepEqual(slow.career,fast.career)
+    assert.equal(slow.ending,fast.ending)
+  }
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+  await browser.close()
+}

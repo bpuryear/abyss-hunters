@@ -1,3 +1,4 @@
+import {diversionAt,reopenAt} from './captain-calendar.js'
 import {careerTask} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -143,6 +144,7 @@ export function patrolTask(s,objective='',command,projection){
     command&&join([command.title,command.text]),
     career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
+    career&&!b.career.ferry&&!b.career.legacy&&s.time>=diversionAt-120&&s.time<reopenAt&&'North Haven diversion · East closed 06:30–06:35 UTC',
     career&&'Route times · elapsed from departure',
     ...routes, offer&&'Booking closes '+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),

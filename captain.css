@@ -81,3 +81,22 @@
   #patrolBoard .departureLayout{grid-template-columns:1fr}
   #patrolBoard .captainIdentity{flex-wrap:wrap}
 }
+
+#panel[data-screen=captain]:has(#captainReview){width:min(94vw,60rem)}
+#captainReview h3{font-size:1.03rem;margin:0}
+#captainReview p{margin:.24rem 0 0;font-size:.94rem;line-height:1.35}
+#captainReview .reviewAccord{background:var(--stock);color:#1b3433;padding:.8rem 1rem;border-block:4px double #5b736b}
+#captainReview .reviewCommand{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0}
+#captainReview .reviewCommand>div:last-child{flex:none;text-align:right}
+#reviewName{overflow-wrap:anywhere}
+#captainReview .reviewCommand strong,#captainReview .reviewLedger h3{color:var(--hot)}
+#captainReview .reviewLedger{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+#captainReview .reviewLedger section{background:#101a1a;padding:.9rem 1rem}
+#captainReview .reviewTimes{margin:.4rem 0;color:#b2cbc2;font:.83rem var(--mono)}
+#captainReview .reviewStorm{margin:.9rem 0}
+#captainReview .reviewStorm h3{color:#b2cbc2}
+@media(max-width:50rem){
+  #captainReview .reviewLedger{grid-template-columns:1fr}
+  #captainReview .reviewCommand{display:block}
+  #captainReview .reviewCommand>div:last-child{text-align:left;margin-top:.5rem}
+}
