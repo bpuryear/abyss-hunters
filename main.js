@@ -1,4 +1,5 @@
 import './captain.css'
+import {captainKey} from './captain-save.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
@@ -356,7 +357,14 @@ function refreshBattleSlot({slot,expected}=battleSnapshot()){
   if(focused&&focused.closest('[hidden]'))titleItems()[0].focus()
 }
 window.addEventListener('storage',e=>{
-  if(!$('home').hidden&&(e.key===null||e.key==='abyss.single.1'||e.key==='abyss.single.1.backup'))refreshBattleSlot()
+  if($('home').hidden)return
+  if(e.key===null||e.key===captainKey){
+    const resume=$('continueCareer'),focused=resume===document.activeElement
+    career.refresh()
+    if(resume.hidden&&focused)titleItems()[0].focus()
+    else if(resume.classList.contains('preferred'))describeMode(resume.hidden?titleItems()[0]:resume)
+  }
+  if(e.key===null||e.key==='abyss.single.1'||e.key==='abyss.single.1.backup')refreshBattleSlot()
 })
 function home(){
   seaRequest=null

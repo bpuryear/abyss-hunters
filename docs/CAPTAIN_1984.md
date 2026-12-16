@@ -348,3 +348,15 @@ Compare the two right-hand stories across these endings.
 A blind Astra reader of the first version identified Lark’s cancellation and the independent ceasefire, but could not identify the player decision or the replacement pickup outcome. After the revision, a fresh reader identified the optional transfer, Lark’s diversion, the delivery and the independent ceasefire. These were separate readings of still images.
 
 Run `node --test captain-headlines.test.js` for the dated links, discarded futures and late returns. After `npm run build && npm run offline`, run `node tools/captain-headlines.mjs` for the [headline comparisons](evidence/accord-headlines/report.json) and `node tools/captain-late.mjs` for [returns around the morning departure and after the accord](evidence/accord-headlines/late.json). The browser comparisons start from recorded saves. Both use 1440×900 at 120% and 1920×1080 at 100%.
+
+## Continue campaign at sea
+
+[#6 resume](https://github.com/bpuryear/abyss-hunters/issues/6) · [#223 captain](https://github.com/bpuryear/abyss-hunters/issues/223)
+
+Focus **Continue campaign** before loading a saved watch. The first line identifies the captain, boat, assignment and campaign date. The second names the selected exit and says the chart opens paused. Active tasks use the same distance, countdown or work in progress as the watch. The selected exit is a return choice. It does not steer the boat.
+
+Compare [West](evidence/captain-preview/1440-free-West-title.jpg) with [East](evidence/captain-preview/1440-free-East-title.jpg), then check the [restored East chart](evidence/captain-preview/1440-free-East-chart.jpg). The captain chose West Sound and kept a heading order of 338° in both saves. Only the selected exit changed at 00:05. The [second departure](evidence/captain-preview/1920-explore-East-title.jpg) uses the next day's date.
+
+[Baseline](evidence/captain-preview/before.json) · [Revised comparisons](evidence/captain-preview/report.json). The original East and West hints were identical. The first revision repeated Free patrol. After that was fixed a blind Astra reader identified West Sound, East exit and the paused clock, but flagged a split phrase. The final layout starts the route on its own line.
+
+Run `node --test captain-preview.test.js` to cover the ferry handover, missed mail, traffic closure, exit change, port, loss and ceasefire. After `npm run build && npm run offline`, run `node tools/captain-preview.mjs`. For the original comparison set BUILD to the offline file from 3277c8c and pass `--baseline`. The browser checks save and restore both choices on both days at 1440×900 with 120% UI and 1920×1080 with 100% UI. A second tab writes each of the paired saves in turn while the title remains focused. This checks sequential changes only.
