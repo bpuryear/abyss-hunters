@@ -786,7 +786,7 @@ function view(useSea,keepPlot=false){
   const active=document.activeElement
   const prior=active?.closest('#patrolDesk[data-page=Names]')?$('map'):active
   const switching=external!==useSea
-  if(switching)desk.close(false)
+  if(switching&&!desk.followsView())desk.close(false)
   if(!keepPlot)plotting=false
   if(!useSea){
     if(seaRequest?.opening)last=performance.now()
