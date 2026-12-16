@@ -18,7 +18,7 @@ blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave2/animate.py
 cp "$out/animated/pennant.json" models/pennant.json
 node tools/pack-naval.mjs "$out"
 node tools/wave2/check.mjs "$out/animated"
-for script in american coastal north supply service tide regent hecla amur dubna tarawa iwojima newport
+for script in american coastal north supply service tide regent hecla amur dubna tarawa iwojima newport narvik nordkapp
 do
   blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out"
 done
