@@ -49,7 +49,7 @@ import {exitOffer,pilotTimes} from './return-pilot.js'
 import {convoyEvent,convoyIncident} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,rejectedJournal,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,rejectedJournal,battleSnapshot,retryAt,pilotDrill,pilotWatchSeed,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null,manualJournal
 function order(state,key,value){
   const accepted=key==='fire'&&state?.single
@@ -834,12 +834,12 @@ function start(state,restored=null){
   endMeasure()
   ruler.restore(restored?.chartPoints)
   listening=false;listenFocus='mix'
-  pilotCase=null
   formation=false
   chartOrigin=formationOrigin=null
   closeFrame=priorCloseFrame=priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
+  pilotCase=pilotWatchSeed(state,inputs)
   manualJournal=restored?.raw
   filmDetails=false
   wakeCamera=autoCamera()&&!!state.battle?.wake?.run
@@ -1693,7 +1693,6 @@ function takePilotWatch(seed){
   if(!lesson)return show('Watch unavailable','<p>The pilot transfer could not be reconstructed.</p>')
   inset=true
   start(lesson.state,lesson)
-  pilotCase=seed
   $('readShip').value='G1'
   stopReason='Pilot moved to West · Compare exits [Q]'
   refresh()

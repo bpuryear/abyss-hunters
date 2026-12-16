@@ -9,7 +9,7 @@ On 5175b6d picking a seed-labelled button immediately began that watch. The new 
 ## Standalone Chromium replay
 
 - Keyboard at 900×600 and 960×540 with 120% UI, and 1280×720 at 100%. All three passed selection, switching, cancellation, focus and launch. See [baseline](evidence/pilot-setup/before.json) and [final](evidence/pilot-setup/cancel.json).
-- Pointer saves for both watches at 960×600 and 1280×720 matched all four [previous journals](evidence/pilot-setup/save-before.json). [Reload](evidence/pilot-setup/pilot-save.json) restored the 10:43 state. Watch-specific result labels and retry after reload remain unverified. The watch selection lives in memory.
+- Pointer saves for both watches at 960×600 and 1280×720 matched all four [previous journals](evidence/pilot-setup/save-before.json). [Reload](evidence/pilot-setup/pilot-save.json) restored the 10:43 state. A [subsequent reload test](PILOT_RESUME.md) found and fixed missing watch controls at the result.
 - [Six patrol checks](evidence/pilot-setup/pilot-shell.json) covered the paused handoff and route controls. [Dispatch](evidence/pilot-setup/dispatch-setup.json) passed both layout checks.
 - Both [A first](evidence/pilot-setup/transfer136.json) and [B first](evidence/pilot-setup/review.json) exercised retry and switching with a controlled clock. The second run also opened Review and checked the seed under Mission record. Both runs agreed.
 
