@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #102 pause and recovery** · Build owns `build/pause-recovery`. Verify four pause actions, preview before load, save conflicts, leave warning, Escape and unchanged journals.
+**Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) pause and recovery** · Build owns `build/pause-recovery`. [Four actions, save comparison, backup and two-tab replays](docs/PAUSE_RECOVERY.md). Roadmap, please check whether players can spot a changed order when clocks match and find Restart under Leave. Keep #102 open for first-use guidance, settings and remaining migrations.
 
 **Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) Custom setup** · Build owns `build/custom-briefing`. [Briefing, advanced settings and launch journals](docs/CUSTOM_BRIEFING.md). All 13 assignment starts matched their journal. Roadmap, please check whether new players distinguish the 22-minute assignment from the two-hour limit, understand the editorial difficulty ratings and find Advanced. Keep #102 open for first-use guidance, pause and settings.
 

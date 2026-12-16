@@ -102,7 +102,7 @@ import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
 import {mountHelm,helmMode,helmMotion} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
-import {savePatrol,loadPatrol,decodeDock} from './save.js'
+import {savePatrol,loadPatrol,patrolSnapshot,unchangedPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
 import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance,waypointRadius} from './sim.js'
 import {observeScene} from './scene-bounds.js'
@@ -1595,7 +1595,7 @@ function departure(state=s,journal=inputs){
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
-  if(state.battle.reports166)return 'Open ocean · '+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  if(state.battle.reports166)return (state.battle.patrol204?'Long patrol · ':'Open ocean · ')+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
   if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name
   return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
@@ -1934,6 +1934,100 @@ ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between
 </details>
 `
 }
+function restoreManual(slot,inspection){
+  inset=true
+  titleExpected=null
+  const {id:member,points}=restoredChart(slot,inspection)
+  start(slot.state,{...slot,chartPoints:points})
+  if(member){
+    manualCamera()
+    focusId=member
+    refresh()
+  }
+}
+function pausePage(title,html,back='Cancel'){
+  show(title,html+button('menu',back),'')
+  panel.querySelector('[data-act=menu]').focus({preventScroll:true})
+}
+function patrolDetail(state){
+  return 'Sable · '+missionName(state)+' · '+clock(state.time)+' elapsed<br>Orders · '+
+    Math.round(state.targetHeading)%360+'° · Speed '+state.targetSpeed+' kn · Depth '+state.targetDepth+' m'
+}
+function battleComparison(current,inspection,failed){
+  const old=current.state
+  function battleDetail(state,journal){
+    const heading=boatLocation(state)+' · '+clock(state.time)+' elapsed<br>Scenario ID '+state.battle.c.seed+' · '
+    const brief=replacementBrief(state)
+    if(!brief)return heading+departure(state,journal)
+    const crew=watches[Math.floor(journal[0][2]/2)].name
+    return heading+brief.mode+' · '+crew+'<br>'+brief.status+'<br>'+brief.orders.replace(/ (kn|m)\b/g,'&nbsp;$1')
+  }
+  const mark=(state,label)=>state.battle.reports166?' · '+(label?'Ruler '+label:'No ruler line'):''
+  const completed=measureTool()
+  completed.restore(ruler.completed)
+  const label=old?battleDetail(old,current.inputs)+mark(old,restoredChart(current,inspection).label):'Unreadable battle save · '+rejectedJournal(failed)
+  return {label,live:battleDetail(s,inputs)+mark(s,completed.label)}
+}
+function saveDesk(){
+  const snapshot=s.single?battleSnapshot(undefined,true):null
+  const slot=snapshot?.slot??patrolSnapshot()
+  const source=slot.recovered?'Backup':'Manual save'
+  let note='No checkpoint yet.'
+  if(slot.unavailable)note='Browser storage unavailable.'
+  else if(slot.state)note=source+' · '+clock(slot.state.time)+' elapsed'+(slot.state.result?' · Finished':'')
+  else if(slot.current!=null||slot.prior!=null)note='No readable patrol checkpoint.'
+  if(slot.invalid||slot.recovered&&s.single){
+    const {current,prior}=snapshot.expected
+    note='Manual save · '+rejectedJournal(current)+'<br>'+(slot.invalid?'Backup · '+rejectedJournal(prior):note)
+  }
+  const load=slot.state&&!slot.state.result?button('loadBattle','Load '+source.toLowerCase()):''
+  pausePage('Save / Load','<p>'+note+'</p>'+button(s.single?'saveBattle':'save',s.single?'Save battle':'Save patrol')+load,'Back')
+}
+function checkpointChanged(){
+  pausePage('Save changed','<p>Review the checkpoint again. Your current patrol is still open.</p>','Back')
+}
+function previewLoad(){
+  if(!s.single)return patrolDecision('load')
+  const {slot,expected}=battleSnapshot()
+  if(!slot.state)return saveDesk()
+  const inspection=inspectionSnapshot()
+  const {label,live}=battleComparison(slot,inspection)
+  const source=slot.recovered?'Backup':'Manual save'
+  const reason=slot.recovered?'<p>Manual save · '+rejectedJournal(expected.current)+'</p>':''
+  pausePage('Load '+source.toLowerCase()+'?',reason+'<div class="checkpointPair"><p><strong>'+source+'</strong><br>'+label+
+    '</p><p><strong>Current battle</strong><br>'+live+'</p></div><p>Unsaved progress will be lost.</p>'+button('confirmLoad','Load and replace current battle'))
+  panel.querySelector('[data-act=confirmLoad]').onclick=e=>{
+    e.stopPropagation()
+    if(!panel.open)return
+    if(!unchangedBattle(expected)||inspectionSnapshot()!==inspection)return checkpointChanged()
+    restoreManual(slot,inspection)
+  }
+}
+function patrolDecision(action){
+  const slot=patrolSnapshot()
+  const load=action==='load'
+  if(slot.unavailable)return pausePage('Storage unavailable','<p>The patrol is still open.</p>','Back')
+  if(load&&(!slot.state||slot.state.result))return saveDesk()
+  const apply=()=>{
+    if(!unchangedPatrol(slot))return checkpointChanged()
+    if(load)return start(slot.state)
+    if(!savePatrol(s))return pausePage('Patrol not saved','<p>The patrol is still open.</p>','Back')
+    sound.cue('save')
+    if(action==='leave')return home()
+    show('Patrol saved','<p>Continue from the title screen or load from the pause menu.</p>','Resume')
+  }
+  if(slot.current===null&&slot.prior===null)return apply()
+  const label=slot.state?patrolDetail(slot.state):'Unreadable patrol save'
+  const warning=load?'Unsaved progress will be lost.'+(slot.state.battle&&olderThanBoard(slot.state.battle)?
+    ' Finishing this older patrol will replace the current campaign.':''):'Replace the manual patrol save?'
+  pausePage(load?'Load patrol?':'Replace patrol save?','<div class="checkpointPair"><p><strong>'+(slot.recovered?'Backup':'Manual save')+'</strong><br>'+label+
+    '</p><p><strong>Current patrol</strong><br>'+patrolDetail(s)+'</p></div><p>'+warning+'</p>'+
+    button(load?'confirmLoad':'confirmPatrol',load?'Load patrol':'Replace save'+(action==='leave'?' and leave':'')))
+  panel.querySelector('[data-act^=confirm]').onclick=e=>{
+    e.stopPropagation()
+    if(panel.open)apply()
+  }
+}
 function requestBattleSave(leave){
   if(!s?.single||s.result)return
   const {slot:current,expected}=battleSnapshot(undefined,true)
@@ -1941,19 +2035,9 @@ function requestBattleSave(leave){
   expected.inspection=inspectionSnapshot()
   if(!current.state&&!current.invalid)return finishBattleSave(leave,expected)
   replacement={leave,expected}
-  const old=current.state
-  const summary=(state,journal)=>{
-    const heading=boatLocation(state)+' · '+clock(state.time)+' elapsed<br>Scenario ID '+state.battle.c.seed+' · '
-    const brief=replacementBrief(state)
-    if(!brief)return heading+departure(state,journal)
-    const crew=watches[Math.floor(journal[0][2]/2)].name
-    return heading+brief.mode+' · '+crew+'<br>'+brief.status+'<br>'+brief.orders
-  }
-  const mark=(state,label)=>state.battle.reports166?' · '+(label?'Ruler '+label:'No ruler line'):''
-  const completed=measureTool()
-  completed.restore(ruler.completed)
-  const label=old?summary(old,current.inputs)+mark(old,restoredChart(current,expected.inspection).label):'Unreadable battle save'
-  show('Replace battle save?','<p><strong>Saved battle</strong><br>'+label+'</p><p><strong>Current battle</strong><br>'+summary(s,inputs)+mark(s,completed.label)+'</p>'+button('replaceBattle','Replace save'),'Cancel')
+  const {label,live}=battleComparison(current,expected.inspection,expected.current??expected.prior)
+  const source=current.recovered?'Backup':'Saved battle'
+  show('Replace battle save?','<div class="checkpointPair"><p><strong>'+source+'</strong><br>'+label+'</p><p><strong>Current battle</strong><br>'+live+'</p></div>'+button('replaceBattle','Replace save'),'Cancel')
   panel.querySelector('[data-act=close]').focus()
 }
 let saving=false
@@ -1971,14 +2055,14 @@ async function finishBattleSave(leave,expected){
     return true
   })
   saving=false
-  if(!ok)return show('Battle not saved','<p>Keep this tab open. Another tab may be saving, the checkpoint may have changed, or storage could not be verified. Check the existing save before trying again.</p>','Resume')
+  if(!ok)return pausePage('Battle not saved','<p>Keep this tab open. Another tab may be saving, the checkpoint may have changed, or storage could not be verified. Check the existing save before trying again.</p>'+button('close','Resume'),'Back to pause')
   sound.cue('save')
   if(!chartSaved){
     const exit=leave?button('home','Leave without chart changes'):''
     return show('Battle saved','<p>Chart changes could not be saved. Continuing later may show an older line or no line.</p>'+exit,'Resume')
   }
   if(leave)return home()
-  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Open the saved battle from the title screen to return to the paused chart.</p>','Resume')
+  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Load from the pause menu or title screen to return to the paused chart.</p>','Resume')
 }
 // The patrol uses the three reading bank. Other modes still offer the
 // wider optional compact helm from helm.css.
@@ -2105,15 +2189,7 @@ const actions={
       return show('Battle save unavailable','<p>Manual save · '+rejectedJournal(files?.current)+
         '</p><p>Backup · '+rejectedJournal(files?.prior)+'</p><p>Both slots remain unchanged.</p>')
     }
-    inset=true
-    titleExpected=null
-    const {id:member,points}=restoredChart(slot,inspectionSnapshot())
-    start(slot.state,{...slot,chartPoints:points})
-    if(member){
-      manualCamera()
-      focusId=member
-      refresh()
-    }
+    restoreManual(slot,inspectionSnapshot())
   },
   saveBattle:()=>requestBattleSave(false),
   leaveBattle:()=>requestBattleSave(true),
@@ -2273,6 +2349,7 @@ const actions={
   <p><strong>Navigation.</strong> The green line projects six minutes of current orders. Dots mark one minute each. The chart marks maximum safe depths. In heavy seas stay at least 15 m down. Repairs lock propulsion for 60 seconds. Wider contact circles mean lower confidence.</p>
   <p><strong>Controls.</strong> Space pauses for orders. T cycles time speed up to 32×. V switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
   settings:()=>{
+    const fromPause=panel.open&&panel.querySelector('[data-act=saveLoad]')
     show('Settings',`<label>Volume<input id="volume" type="range" min="0" max="100" value="${prefs.volume*100}"></label>
     <label>Mute<input id="muted" type="checkbox"></label>
     <label>Exterior · Auto camera at 1×<input id="followHits" type="checkbox"></label>
@@ -2285,6 +2362,12 @@ const actions={
     </select></label>
     <p id="qualityNote"></p>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
+    if(fromPause){
+      const back=panel.querySelector('[data-act=close]')
+      back.dataset.act='menu'
+      back.textContent='Back to pause'
+      $('volume').focus()
+    }
     for(const k of ['muted','assist','convoyStops','followHits','stats']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
     }
@@ -2300,13 +2383,23 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>'+boatLocation(s)+' · '+clock(s.time)+' elapsed<br>Scenario ID '+s.battle.c.seed+' · '+departure()+'</p>'+button('saveBattle','Save battle')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):'')+button('newBattle','New battle…'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>{
+    const fromSettings=panel.open&&panel.querySelector('#volume')
+    const detail=s.single?boatLocation(s)+' · '+clock(s.time)+' elapsed<br>Scenario ID '+s.battle.c.seed+' · '+departure():patrolDetail(s)
+    show(s.single?'Single battle paused':'Patrol paused','<p>'+detail+'</p>'+button('close','Resume')+
+      button('saveLoad','Save / Load')+button('settings','Settings')+button('quit','Leave'),'')
+    panel.querySelector(fromSettings?'[data-act=settings]':'[data-act=close]').focus()
+  },
+  saveLoad:saveDesk,loadBattle:previewLoad,
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
-  save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
+  save:()=>patrolDecision('save'),
   newBattle:()=>s.battle.ocean112?show('Leave this battle?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting exit, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
-  quit:()=>show(s.single?'Leave battle?':'Leave patrol?',button('home','Leave without saving')+(s.single?button('leaveBattle','Save and leave'):button('saveHome','Save and leave')),'Cancel'),
-  home,saveHome:()=>savePatrol(s)?home():actions.save(),
+  quit:()=>pausePage(s.single?'Leave battle?':'Leave patrol?',
+    '<p>Leaving without saving discards unsaved progress.</p>'+button(s.single?'leaveBattle':'saveHome','Save and leave')+
+    button('home','Leave without saving')+button('restart',s.single?'Restart battle…':'Restart patrol…')+
+    (s.single?button('newBattle','New battle…')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):''):'')),
+  home,saveHome:()=>patrolDecision('leave'),
   nextEvent:()=>{
     if(!s.battle?.assigned)return
     if(seeking){cancelSeek();paused=true}
@@ -2864,6 +2957,11 @@ document.onclick=e=>{
 }
 panel.oncancel=e=>{
   if(saving){e.preventDefault();return}
+  if(s&&!s.result&&panel.querySelector('[data-act=menu]')){
+    e.preventDefault()
+    actions.menu()
+    return
+  }
   if(s?.result||!settleSheet()||returnFromCrew())e.preventDefault()
 }
 document.onkeydown=e=>{
