@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) dialog identity** · Build owns `build/dialog-identity`. Remove routing by visible titles and button labels. Verify accessible names, keyboard focus, safe cancellation and independent North Line and Breakwater saves.
+
 **Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) Quick guidance** · Build owns `build/quick-hints`. [First use, replay and keyboard checks](docs/QUICK_HINTS.md). Roadmap, please check whether first-time players can find Orders from the named task and replay tips from Help. Scope is Quick on the responsive shell, 960 px and up. Keep #102 open for remaining interface migrations and accessibility checks.
 
 **Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) patrol shortcuts** · Build owns `build/patrol-shortcuts`. [Swap, cancel, reload and reset replays](docs/PATROL_SHORTCUTS.md). Roadmap, please check changing Pause from Space to a busy key, then using Watch search with reassigned letters. Four shortcuts use US physical key labels. Keep #102 open for station bindings, first-use help and remaining migrations.
