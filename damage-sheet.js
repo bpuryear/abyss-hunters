@@ -77,7 +77,7 @@ export function waterPreview(s,action,assignment,seconds=60,access){
     if(own.water>peak){peak=own.water;peakAt=i}
   }
   const kits=copy.repairs-Number(repair||action==='patch')
-  return {...(b.strain?{hull:copy.hull}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
+  return {...(b.strain?{hull:copy.hull,limit:speedLimit(copy)}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
 // Both columns assume an immediate order. The pump action toggles in
 // waterPreview, so leave a running pump alone to model continued pumping.
@@ -138,11 +138,15 @@ function pairing(s,plan){
   <div class="detailRow standaloneJob"><button data-detail="only" ${changed?'':'disabled'}>${!changed?'Support only':active<0?'Pause support only':'Assign '+workrooms[active]+' only'}</button><span>Keep main orders</span><span>${changed?outcome(plan,undefined,true):'Same as current orders'}</span></div>`
 }
 function outcome(s,action,paired=false){
-  const {own,lost,hullLost,hull,level,trend,kits,kitAt,drained,support,peak,peakAt}=waterPreview(s,action)
+  const {own,lost,hullLost,hull,limit,level,trend,kits,kitAt,drained,support,peak,peakAt}=waterPreview(s,action)
   if(lost)return '<b>'+(hullLost?'Hull failure':'Flooded')+' at +'+clock(lost)+'</b>'
   const left=bays(own).map(b=>b.name)
-  if(action===-1)return 'Hull '+Math.floor(hull)+'% · '+(left.length?left.join(' + ')+' leaking':'sealed')
-  const water=htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')
+  // The limit after both crews finish this tick is the next helm ceiling.
+  // It says nothing about actual speed or a restart after repairs.
+  const cap=limit&&(limit.cause||speedLimit(s).cause)?
+    ' · '+(limit.cause?limit.cause+' max ':'Max ')+limit.max+' kn':''
+  if(action===-1)return 'Hull '+Math.floor(hull)+'% · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
+  const water=htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
   const high=peak>own.water&&peakAt>0?
     '<small class="peak">Peak '+htmlLevel(waterReadout({...own,water:peak}).level)+' at '+clock(s.time+peakAt)+'</small>':''
   if(!paired&&!(s.battle.support?.active>=0))return water+high

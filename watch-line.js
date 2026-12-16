@@ -133,7 +133,8 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
       const name=info.title.split(' ')[0]
       const duration=s.battle.traffic[lane].hold
       const tail=holding?' · '+s.battle.plan.seconds+'/'+duration+' s':duration+' s'+(projected&&eta?' · '+clock(s.time+eta):locked&&!future?' · Step 2':'')
-      if(!via)el.firstElementChild.textContent=(future?'◆ Return · ':chosen?'◆ ':'')+name+(holding?'':' · ')+tail
+      const location=arrived&&s.battle.patrol204&&!unlocked(s.battle)?' · Inside':''
+      if(!via)el.firstElementChild.textContent=(future?'◆ Return · ':chosen?'◆ ':'')+name+location+(holding?'':location?' · Hold ':' · ')+tail
     }
     const short=chosen&&budget&&budget.margin<0
     el.firstElementChild.id=short?'holdClock':''

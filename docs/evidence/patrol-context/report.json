@@ -1,0 +1,88 @@
+{
+  "sha256": "fde52fc4f70e8444573438c6f3ad60b300cd70834865d22067790cd06a5482cc",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "runs": [
+    {
+      "name": "inside",
+      "view": "chart",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "start": [
+        "24",
+        "16",
+        "38",
+        "12:45 / 120:00",
+        true
+      ],
+      "text": "◆ EAST · INSIDE · HOLD 12 S"
+    },
+    {
+      "name": "inside",
+      "view": "folded",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "start": [
+        "24",
+        "16",
+        "38",
+        "12:45 / 120:00",
+        true
+      ],
+      "text": "◆ EAST · INSIDE · HOLD 12 S"
+    },
+    {
+      "name": "inside",
+      "view": "exterior",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "start": [
+        "24",
+        "16",
+        "38",
+        "12:45 / 120:00",
+        true
+      ],
+      "text": "◆ EAST · INSIDE · HOLD 12 S"
+    },
+    {
+      "name": "repair",
+      "view": "damage",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": [
+        "36",
+        "0",
+        "38",
+        "11:00 / 120:00",
+        true
+      ],
+      "text": "East exit hold · locked until assignment complete\n12s needed · 6540s left\n6528s before travel or delays\nRepair would end 12:00\nNo credit before unlock. Repairs can overlap the hold.\nRepair stop · 7053 m outside circle\nCREW ORDERS\nCOST\nFORECAST AT 12:00\nCurrent orders\nMain · Crew ready\nFlooded at +00:26\nStart pumps\n4 kn max · no kit\n75% falling · Drive leaking · Pump max 4 kn\nRepair Drive\n60s stopped · 1 kit\n55% falling · sealed · Water max 6 kn\n\nPaused. Forecasts exclude external incidents."
+    },
+    {
+      "name": "history",
+      "view": "history",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "start": [
+        "36",
+        "9",
+        "38",
+        "03:06 / 22:00",
+        true
+      ],
+      "text": "Recent activity\n03:01\nUnder way\n01:00\nPort hold · 02:01\n00:00\nUnder way"
+    }
+  ],
+  "passed": true
+}

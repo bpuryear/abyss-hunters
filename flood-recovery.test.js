@@ -21,6 +21,12 @@ for(const [region,bay] of [[0,'trim'],[2,'drive']]){
     s.hull=75
     Object.assign(own,{[bay]:1,water:500,rooms:[200,150,150]})
     const {targetHeading,targetDepth}=s
+    const untouched=structuredClone(s)
+    const sheet=damageSheet(s)
+    const outcome=key=>sheet.split('data-detail="'+key+'"')[1].split('</div>')[0]
+    assert.match(outcome('pump'),/leaking · Pump max 4 kn/)
+    assert.match(outcome(bay==='drive'?0:2),/sealed · Water max 7 kn/)
+    assert.deepEqual(s,untouched)
     order(s,'repair')
     for(let i=0;i<59;i++)step(s)
     assert.deepEqual([s.repairing,own.work,own.water],[1,59,441])
