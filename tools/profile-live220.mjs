@@ -44,6 +44,7 @@ try{
       depth:byId('depthVal').innerText,
       orders:['heading','speed','depth'].map(k=>Number(byId(k).value)),
       hazard:byId('aheadAlert').textContent,
+      tracking:byId('aheadJump').getAttribute('aria-pressed'),
       ahead:Number(byId('aheadGraph').getAttribute('aria-valuenow')),
       selected:document.querySelector('#depthAhead div:last-child strong').innerText,
       clearance:document.querySelectorAll('#depthAhead output')[2].innerText,
@@ -76,6 +77,7 @@ try{
   await click('#aheadJump')
   const hazard=async name=>{
     const state=await record(name)
+    assert.equal(state.tracking,'true')
     assert.ok(state.marker?.risk)
     assert.equal(state.clearance,'0 m')
     assert.equal(state.hazard,'Grounding · '+state.marker.label)
@@ -84,19 +86,35 @@ try{
     return state
   }
   const ordered=await hazard('ordered')
+  assert.equal(ordered.ahead,73)
   assert.notDeepEqual(ordered.marker,start.marker)
   await key('Space')
   for(let i=0;i<12;i++)await tick(1000)
   assert.equal(await p.isVisible('[data-act=pause].active'),false)
   await key('Space')
-  // Keyboard focus preserves a relative offset while the first hazard draws nearer.
-  const focused=await record('focused')
-  assert.equal(focused.ahead,ordered.ahead)
+  const focused=await hazard('focused')
+  assert.equal(focused.ahead,61)
   assert.notEqual(focused.hazard,ordered.hazard)
-  assert.equal(focused.marker.label,ordered.marker.label)
-  assert.notEqual(focused.marker.y,ordered.marker.y)
+  // One explicit slider step returns to relative time inspection.
+  await graph.press('ArrowRight')
+  const manual=await record('manual')
+  assert.equal(manual.tracking,'false')
+  assert.equal(manual.ahead,focused.ahead+1)
+  assert.equal(manual.elapsed,focused.elapsed)
+  assert.equal(manual.marker.label,'+1:02')
+  await key('Space')
+  for(let i=0;i<5;i++)await tick(1000)
+  await key('Space')
+  const offset=await record('offset')
+  assert.equal(offset.tracking,'false')
+  assert.equal(offset.elapsed,manual.elapsed+5)
+  assert.equal(offset.ahead,manual.ahead)
+  assert.equal(offset.marker.label,manual.marker.label)
+  assert.notEqual(offset.hazard,manual.hazard)
   await click('#aheadJump')
   const later=await hazard('later')
+  assert.equal(later.elapsed,offset.elapsed)
+  assert.equal(later.hazard,offset.hazard)
   assert.ok(later.elapsed>=12&&later.depth!==ordered.depth)
   assert.notEqual(later.marker.y,ordered.marker.y)
   await act('in')
@@ -113,8 +131,30 @@ try{
   assert.equal((await record('measure')).marker,null)
   await act('measure')
   assert.deepEqual((await hazard('restored')).marker,panned.marker)
+  // A second activation releases the cursor. Reopening the panel and
+  // clearing the risk must both require a fresh opt-in.
+  await click('#aheadJump')
+  assert.equal((await read()).tracking,'false')
+  await click('#aheadJump')
+  assert.equal((await read()).tracking,'true')
   await key('y')
   assert.equal((await read()).marker,null)
+  await key('y')
+  assert.equal((await read()).tracking,'false')
+  await click('#aheadJump')
+  const rect=await graph.boundingBox()
+  await p.mouse.move(rect.x+rect.width*.6,rect.y+rect.height/2)
+  assert.equal((await read()).tracking,'false')
+  await click('#aheadJump')
+  assert.equal((await read()).tracking,'true')
+  await depth.press('Home')
+  await tick(200)
+  assert.equal((await read()).hazard,'')
+  assert.equal((await read()).tracking,'false')
+  await depth.press('End')
+  await tick(200)
+  assert.match((await read()).hazard,/^Grounding/)
+  assert.equal((await read()).tracking,'false')
   assert.deepEqual(log.errors,[])
   log.passed=true
 }finally{

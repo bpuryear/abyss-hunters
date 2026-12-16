@@ -29,6 +29,9 @@
 #depthAhead #aheadJump:hover{background:#593727}
 #depthAhead #aheadJump::before{content:"◇ ";font-size:15px}
 #depthAhead #aheadJump::after{content:" ↗"}
+#depthAhead #aheadJump[aria-pressed=true]{background:#ffbd94;color:#231912;border-color:#ffd6ac}
+#depthAhead #aheadJump[aria-pressed=true]::before{content:"◆ "}
+#depthAhead #aheadJump[aria-pressed=true]::after{content:""}
 #depthAhead #aheadAlert{color:inherit}
 
 /* Chart coordinates are relative to the canvas content box in #stage. */
