@@ -112,3 +112,20 @@
 #watchAge{color:#a4e1d0;font-weight:500}
 #watchHistory[data-past] :is(#watchAge,#watchReading output b){color:#ffce81}
 #watchHistory[data-past] header{background-image:linear-gradient(90deg,#42311d,transparent);border-left:3px solid #edb863;padding-left:7px}
+
+/* Leave room for two reports at the same second. On even shorter screens
+   the record can scroll without sliding underneath the return button. */
+@media(max-height:579px){
+  #panel:has(#watchHistory){padding-block:8px}
+  #panel:has(#watchHistory)>h2{margin-bottom:4px}
+  #watchHistory{overflow:auto;overscroll-behavior:contain;padding-inline:6px;margin-inline:-6px}
+  #watchHistory .logTools{top:9px}
+  #watchHistory header{padding-block:4px}
+  #watchReading{padding-top:3px}
+  #watchHistory .logDetails{padding-block:3px}
+  #watchHistory .logMarks{margin-bottom:5px}
+  #watchHistory #allLog{min-height:calc(2.4rem + 24px)}
+  #watchHistory #allLog div{padding-block:5px}
+  #watchHistory footer{margin-top:4px}
+  #panel:has(#watchHistory)>button{margin-top:6px}
+}

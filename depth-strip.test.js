@@ -61,3 +61,17 @@ test('compact depth chart ticks stay clear at every duration',()=>{
     for(let i=1;i<ticks.length;i++)assert.ok(ticks[i]-ticks[i-1]>=63)
   }
 })
+
+test('short Watch keeps the time axis and leaves four distinct depth labels',()=>{
+  const frames=Array.from({length:68},()=>({depth:38,orderedDepth:38}))
+  for(const compact of [false,true]){
+    const normal=depthStrip(frames,36,compact)
+    const short=depthStrip(frames,36,compact,true)
+    const x=svg=>svg.match(/<circle cx="([\d.]+)"/)[1]
+    assert.equal(x(short),x(normal))
+    assert.match(short,/viewBox="0 0 \d+ 94"/)
+    const labels=[...short.matchAll(/<text x="46" y="([\d.]+)" text-anchor="end"/g)].map(m=>Number(m[1]))
+    assert.equal(labels.length,4)
+    for(let i=1;i<labels.length;i++)assert.ok(labels[i]-labels[i-1]>=17)
+  }
+})

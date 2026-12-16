@@ -2,9 +2,9 @@ import {clock} from './operations.js'
 
 // Whole-second review samples run from the departure to the paused clock.
 // Keep the scale stable as the reader inspects different reports.
-export function depthStrip(frames,selectedTime,compact=false){
+export function depthStrip(frames,selectedTime,compact=false,short=false){
   if(!frames.length)return ''
-  const width=compact?440:720,height=compact?126:130
+  const width=compact?440:720,height=short?94:compact?126:130
   const left=56,right=width-28,top=12,bottom=height-29,last=frames.length-1
   const pick=Math.min(last,Math.max(0,Math.round(selectedTime??last)))
   const deepest=frames.reduce((max,f)=>Math.max(max,f.depth,Number.isFinite(f.orderedDepth)?f.orderedDepth:0),0)
