@@ -35,7 +35,7 @@ try{
         const q=sel=>document.querySelector(sel),f=document.activeElement,desk=q('#patrolDesk')
         const style=getComputedStyle(f),{x,y,width,height}=f.getBoundingClientRect()
         const margin=parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset)
-        const clip=(f.closest('#deskBody')&&desk.dataset.page==='Names'?q('#deskBody'):desk).getBoundingClientRect()
+        const clip=(f.closest('#deskBody')&&getComputedStyle(q('#deskBody')).overflowY==='auto'?q('#deskBody'):desk).getBoundingClientRect()
         const name=el=>el.querySelector('strong').innerText.toUpperCase().replace(/^◆\s*/,'')
         return {clock:q('#clock').innerText.split(' ')[0],desk:desk.hidden?null:desk.dataset.page,
           focus:f.matches('[data-unit]')?name(f):f.id||f.tagName,

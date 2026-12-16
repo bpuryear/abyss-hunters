@@ -1,0 +1,835 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "598b3e0d55479874e80d442865fc0c4230b40e0084c661a4840a1978bd7f1a54",
+  "method": "Tab through Contacts. CSS pixel gaps between vertically overlapping cells, outline within scroll viewport, Close checked at four inset corners.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "rows": [
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "PETREL",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "◆ Petrel",
+              "top": 327.59375,
+              "left": 950,
+              "right": 1008.109375,
+              "bottom": 345.640625,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Victor III",
+              "top": 329.609375,
+              "left": 1008.109375,
+              "right": 1056.8125,
+              "bottom": 343.609375,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "00:48",
+              "top": 345.640625,
+              "left": 950,
+              "right": 1008.109375,
+              "bottom": 363.6875,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "12.75 km",
+              "top": 347.9375,
+              "left": 1008.109375,
+              "right": 1056.8125,
+              "bottom": 361.375,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 132.8125,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "KELDA",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Kelda",
+              "top": 377.6875,
+              "left": 950,
+              "right": 990.34375,
+              "bottom": 395.734375,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Boris Chilikin",
+              "top": 379.703125,
+              "left": 990.34375,
+              "right": 1059.921875,
+              "bottom": 393.703125,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "01:12",
+              "top": 395.734375,
+              "left": 950,
+              "right": 990.34375,
+              "bottom": 413.78125,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "16.90 km",
+              "top": 398.03125,
+              "left": 990.34375,
+              "right": 1059.921875,
+              "bottom": 411.46875,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 135.921875,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "SKELD",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Skeld",
+              "top": 427.78125,
+              "left": 950,
+              "right": 995.078125,
+              "bottom": 445.828125,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Kola wharf",
+              "top": 429.796875,
+              "left": 995.078125,
+              "right": 1051.984375,
+              "bottom": 443.796875,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "03:00",
+              "top": 445.828125,
+              "left": 950,
+              "right": 995.078125,
+              "bottom": 463.875,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "15.30 km",
+              "top": 448.125,
+              "left": 995.078125,
+              "right": 1051.984375,
+              "bottom": 461.5625,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 127.984375,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "TERN",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Tern",
+              "top": 477.875,
+              "left": 950,
+              "right": 991.59375,
+              "bottom": 495.921875,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Krivak I",
+              "top": 479.890625,
+              "left": 991.59375,
+              "right": 1041.4375,
+              "bottom": 493.890625,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "01:36",
+              "top": 495.921875,
+              "left": 950,
+              "right": 991.59375,
+              "bottom": 513.96875,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "13.89 km",
+              "top": 498.21875,
+              "left": 991.59375,
+              "right": 1041.4375,
+              "bottom": 511.65625,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 117.4375,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "TRAFFIC",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Traffic",
+              "top": 527.96875,
+              "left": 950,
+              "right": 997.109375,
+              "bottom": 546.015625,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Royal Viking Star",
+              "top": 529.984375,
+              "left": 997.109375,
+              "right": 1087.328125,
+              "bottom": 543.984375,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "6.54 km",
+              "top": 546.015625,
+              "left": 950,
+              "right": 997.109375,
+              "bottom": 559.453125,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0
+          ],
+          "width": 163.328125,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        }
+      ],
+      "top": {
+        "close": true,
+        "deskScroll": 0,
+        "bodyScroll": 0,
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false,
+          "page": "Contacts"
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "rows": [
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "PETREL",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "◆ Petrel",
+              "top": 332.515625,
+              "left": 822,
+              "right": 891.703125,
+              "bottom": 354.171875,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Victor III",
+              "top": 335.34375,
+              "left": 891.703125,
+              "right": 950.203125,
+              "bottom": 351.34375,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "00:48",
+              "top": 354.171875,
+              "left": 822,
+              "right": 891.703125,
+              "bottom": 375.828125,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "12.75 km",
+              "top": 356.9375,
+              "left": 891.703125,
+              "right": 950.203125,
+              "bottom": 373.0625,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 154.203125,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "KELDA",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Kelda",
+              "top": 389.828125,
+              "left": 822,
+              "right": 870.40625,
+              "bottom": 411.484375,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Boris Chilikin",
+              "top": 392.65625,
+              "left": 870.40625,
+              "right": 953.859375,
+              "bottom": 408.65625,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "01:12",
+              "top": 411.484375,
+              "left": 822,
+              "right": 870.40625,
+              "bottom": 433.140625,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "16.90 km",
+              "top": 414.25,
+              "left": 870.40625,
+              "right": 953.859375,
+              "bottom": 430.375,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 157.859375,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "SKELD",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Skeld",
+              "top": 447.140625,
+              "left": 822,
+              "right": 876.0625,
+              "bottom": 468.796875,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Kola wharf",
+              "top": 449.96875,
+              "left": 876.0625,
+              "right": 944.3125,
+              "bottom": 465.96875,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "03:00",
+              "top": 468.796875,
+              "left": 822,
+              "right": 876.0625,
+              "bottom": 490.453125,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "15.30 km",
+              "top": 471.5625,
+              "left": 876.0625,
+              "right": 944.3125,
+              "bottom": 487.6875,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 148.3125,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": true,
+          "deskScroll": 0,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "TERN",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Tern",
+              "top": 504.453125,
+              "left": 822,
+              "right": 871.90625,
+              "bottom": 526.109375,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Krivak I",
+              "top": 507.28125,
+              "left": 871.90625,
+              "right": 931.78125,
+              "bottom": 523.28125,
+              "overflow": false
+            },
+            {
+              "tag": "TIME",
+              "text": "01:36",
+              "top": 526.109375,
+              "left": 822,
+              "right": 871.90625,
+              "bottom": 547.765625,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "13.89 km",
+              "top": 528.875,
+              "left": 871.90625,
+              "right": 931.78125,
+              "bottom": 545,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0,
+            0
+          ],
+          "width": 135.78125,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        },
+        {
+          "close": false,
+          "deskScroll": 25,
+          "bodyScroll": 0,
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "page": "Contacts"
+          },
+          "name": "TRAFFIC",
+          "cells": [
+            {
+              "tag": "STRONG",
+              "text": "Traffic",
+              "top": 536.765625,
+              "left": 822,
+              "right": 878.515625,
+              "bottom": 558.421875,
+              "overflow": false
+            },
+            {
+              "tag": "SPAN",
+              "text": "Royal Viking Star",
+              "top": 539.59375,
+              "left": 878.515625,
+              "right": 986.734375,
+              "bottom": 555.59375,
+              "overflow": false
+            },
+            {
+              "tag": "SMALL",
+              "text": "6.54 km",
+              "top": 558.421875,
+              "left": 822,
+              "right": 878.515625,
+              "bottom": 574.546875,
+              "overflow": false
+            }
+          ],
+          "gaps": [
+            0
+          ],
+          "width": 190.734375,
+          "available": 314,
+          "overflow": false,
+          "ring": false
+        }
+      ],
+      "top": {
+        "close": true,
+        "deskScroll": 0,
+        "bodyScroll": 0,
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false,
+          "page": "Contacts"
+        }
+      }
+    }
+  ],
+  "losses": [
+    {
+      "width": 1280,
+      "stage": "PETREL",
+      "issue": "width"
+    },
+    {
+      "width": 1280,
+      "stage": "PETREL",
+      "issue": "gap"
+    },
+    {
+      "width": 1280,
+      "stage": "PETREL",
+      "issue": "ring"
+    },
+    {
+      "width": 1280,
+      "stage": "KELDA",
+      "issue": "width"
+    },
+    {
+      "width": 1280,
+      "stage": "KELDA",
+      "issue": "gap"
+    },
+    {
+      "width": 1280,
+      "stage": "KELDA",
+      "issue": "ring"
+    },
+    {
+      "width": 1280,
+      "stage": "SKELD",
+      "issue": "width"
+    },
+    {
+      "width": 1280,
+      "stage": "SKELD",
+      "issue": "gap"
+    },
+    {
+      "width": 1280,
+      "stage": "SKELD",
+      "issue": "ring"
+    },
+    {
+      "width": 1280,
+      "stage": "TERN",
+      "issue": "width"
+    },
+    {
+      "width": 1280,
+      "stage": "TERN",
+      "issue": "gap"
+    },
+    {
+      "width": 1280,
+      "stage": "TERN",
+      "issue": "ring"
+    },
+    {
+      "width": 1280,
+      "stage": "TRAFFIC",
+      "issue": "width"
+    },
+    {
+      "width": 1280,
+      "stage": "TRAFFIC",
+      "issue": "gap"
+    },
+    {
+      "width": 1280,
+      "stage": "TRAFFIC",
+      "issue": "ring"
+    },
+    {
+      "width": 1152,
+      "stage": "PETREL",
+      "issue": "width"
+    },
+    {
+      "width": 1152,
+      "stage": "PETREL",
+      "issue": "gap"
+    },
+    {
+      "width": 1152,
+      "stage": "PETREL",
+      "issue": "ring"
+    },
+    {
+      "width": 1152,
+      "stage": "KELDA",
+      "issue": "width"
+    },
+    {
+      "width": 1152,
+      "stage": "KELDA",
+      "issue": "gap"
+    },
+    {
+      "width": 1152,
+      "stage": "KELDA",
+      "issue": "ring"
+    },
+    {
+      "width": 1152,
+      "stage": "SKELD",
+      "issue": "width"
+    },
+    {
+      "width": 1152,
+      "stage": "SKELD",
+      "issue": "gap"
+    },
+    {
+      "width": 1152,
+      "stage": "SKELD",
+      "issue": "ring"
+    },
+    {
+      "width": 1152,
+      "stage": "TERN",
+      "issue": "width"
+    },
+    {
+      "width": 1152,
+      "stage": "TERN",
+      "issue": "gap"
+    },
+    {
+      "width": 1152,
+      "stage": "TERN",
+      "issue": "ring"
+    },
+    {
+      "width": 1152,
+      "stage": "TRAFFIC",
+      "issue": "Close clipped"
+    },
+    {
+      "width": 1152,
+      "stage": "TRAFFIC",
+      "issue": "width"
+    },
+    {
+      "width": 1152,
+      "stage": "TRAFFIC",
+      "issue": "gap"
+    },
+    {
+      "width": 1152,
+      "stage": "TRAFFIC",
+      "issue": "ring"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

@@ -102,3 +102,23 @@ node --test theatre-ui-mutations.test.js watch-view.test.js
 ```
 
 The [old build](evidence/chart-keys/expiry-before.json) failed both keyboard routes. In [Chart names](evidence/chart-keys/expiry-names.json), Down from Close reached Kelda. Down from the retained Kelda row reached Skeld. Escape returned to the chart. In [Stations → Contacts](evidence/chart-keys/expiry-contacts.json), the [Traffic row](evidence/chart-keys/expiry-traffic.jpg) stayed connected and focused, and the expired focus went to Close. Escape returned to Stations. All four runs checked the focus outline against the scrolling bounds, the center against the visible element, and the running clock, rate and orders. The Contacts panel still crowds adjacent text at 120% scale. Reappearance and reorder have unit coverage only.
+
+## Reading the Contacts station
+
+For [#102](https://github.com/bpuryear/abyss-hunters/issues/102), restore 03:24, open Stations → Contacts and Tab through the five public contacts to Traffic. On 1270bd3 the buttons took 117–191 of the 314 available CSS pixels. The two columns touched. At 120% text the last Tab also scrolled part of Close outside the station.
+
+[Previous Traffic row](evidence/contact-rows/before.jpg) · [New Traffic row](evidence/contact-rows/after.jpg) · [Heading and list](evidence/contact-rows/top.jpg)
+
+Names and descriptions now align on the left. Each timed row places its countdown beside the name with “left” after the time, and the distance below. The list scrolls underneath a fixed heading where height permits. The [paired runs](evidence/contact-rows/after.json) used the full 314 px with a 12 px column gap. The tradeoff is more scrolling. At 1152 × 720 with 120% text, reaching Traffic moved the inner scroller 161 px. The [original](evidence/contact-rows/before.json) moved the entire station 25 px. Both were keyboard runs. Independent visual review preferred the new time labels and found the old countdown weight stronger.
+
+The [04:12 live replay](evidence/contact-rows/expiry.json) checked both the expiring row and a surviving row against the new scroll boundary. The [independent keyboard checks](evidence/contact-rows/other-sizes.json) at 960 × 600 with 120% text and 1280 × 720 with 90% text reached all nine enabled controls, selected Traffic with Enter and returned to Stations with Escape. Partially visible unfocused rows remain possible at the scroll edges.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/contacts-before.html OUT=/tmp/contacts-old node tools/contact-rows.mjs --baseline
+OUT=/tmp/contacts-new node tools/contact-rows.mjs
+OUT=/tmp/contacts-widths node tools/contact-rows.mjs --widths
+OUT=/tmp/contacts-live node tools/roster-focus.mjs --contacts
+```
+
+The [width sweep](evidence/contact-rows/widths.json) covered 1150, 1151, 1152, 1280, 1440 and 1920 px at 720 px height. Each width ran with 100% text at device scale 1 and 120% at device scale 2. All 60 focused rows passed the width, spacing, overflow, focus and Close checks. This is a Chromium layout test. Native Mac rendering, other aspect ratios and human reading speed remain unverified.

@@ -1,0 +1,805 @@
+{
+  "sha256": "3eef22468e9dbebef70ead901159c7034e4a2980a12512442e15464aa371551a",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "stages": [
+        {
+          "stage": "tab0",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "openReports",
+          "text": "Contact log",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            5,
+            247
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab1",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C04",
+          "text": "◆ Petrel\nVictor III\n00:48\n12.75 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            156,
+            72.359375
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab2",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C05",
+          "text": "Kelda\nBoris Chilikin\n01:12\n16.90 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            221.640625,
+            6.71875
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab3",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C07",
+          "text": "Skeld\nKola wharf\n03:00\n15.30 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            223.28125,
+            5.078125
+          ],
+          "scroll": 64,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab4",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C06",
+          "text": "Tern\nKrivak I\n01:36\n13.89 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            113.921875,
+            114.4375
+          ],
+          "scroll": 239,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab5",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "P8",
+          "text": "Traffic\nRoyal Viking Star\n6.54 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            179.5625,
+            48.796875
+          ],
+          "scroll": 239,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab6",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "ownCam",
+          "text": "Sable",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            245.203125,
+            5.140625
+          ],
+          "scroll": 239,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "19.2px"
+        },
+        {
+          "stage": "tab7",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "convoy",
+          "text": "Convoy",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            245.203125,
+            5.140625
+          ],
+          "scroll": 239,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "19.2px"
+        },
+        {
+          "stage": "end",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "convoyReport",
+          "text": "Convoy [I]",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            246.859375,
+            5.140625
+          ],
+          "scroll": 281,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "19.2px"
+        },
+        {
+          "stage": "traffic",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "P8",
+          "text": "Traffic\nRoyal Viking Star\n6.54 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            137.5625,
+            90.796875
+          ],
+          "scroll": 281,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "19.2px"
+        },
+        {
+          "stage": "selected",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "P8",
+          "text": "Traffic\nRoyal Viking Star\n6.54 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            137.5625,
+            90.796875
+          ],
+          "scroll": 281,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "true",
+          "font": "19.2px"
+        },
+        {
+          "stage": "escape",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": null,
+          "id": "stationsToggle",
+          "text": "Stations",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": false,
+          "inside": false,
+          "margin": [
+            540,
+            -580
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "19.2px"
+        }
+      ],
+      "traffic": 5
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 90,
+      "stages": [
+        {
+          "stage": "tab0",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "openReports",
+          "text": "Contact log",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            5,
+            367
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab1",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C04",
+          "text": "◆ Petrel\nVictor III\n00:48\n12.75 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            151,
+            208.03125
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab2",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C05",
+          "text": "Kelda\nBoris Chilikin\n01:12\n16.90 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            205.96875,
+            153.0625
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab3",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C07",
+          "text": "Skeld\nKola wharf\n03:00\n15.30 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            260.9375,
+            98.09375
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab4",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "C06",
+          "text": "Tern\nKrivak I\n01:36\n13.89 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            315.90625,
+            43.125
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab5",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "P8",
+          "text": "Traffic\nRoyal Viking Star\n6.54 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            353.875,
+            5.15625
+          ],
+          "scroll": 17,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab6",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "ownCam",
+          "text": "Sable",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            324.84375,
+            47.15625
+          ],
+          "scroll": 101,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "14.4px"
+        },
+        {
+          "stage": "tab7",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "convoy",
+          "text": "Convoy",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            324.84375,
+            47.15625
+          ],
+          "scroll": 101,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "14.4px"
+        },
+        {
+          "stage": "end",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "convoyReport",
+          "text": "Convoy [I]",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            366.84375,
+            5.15625
+          ],
+          "scroll": 101,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "14.4px"
+        },
+        {
+          "stage": "traffic",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "P8",
+          "text": "Traffic\nRoyal Viking Star\n6.54 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            269.875,
+            89.15625
+          ],
+          "scroll": 101,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "false",
+          "font": "14.4px"
+        },
+        {
+          "stage": "selected",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": "Contacts",
+          "id": "BUTTON",
+          "unit": "P8",
+          "text": "Traffic\nRoyal Viking Star\n6.54 km",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": true,
+          "inside": true,
+          "margin": [
+            269.875,
+            89.15625
+          ],
+          "scroll": 101,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": "true",
+          "font": "14.4px"
+        },
+        {
+          "stage": "escape",
+          "clock": "03:24",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ],
+          "desk": null,
+          "id": "stationsToggle",
+          "text": "Stations",
+          "focusRing": true,
+          "hit": true,
+          "closeHit": false,
+          "inside": false,
+          "margin": [
+            660,
+            -700
+          ],
+          "scroll": 0,
+          "hOverflow": [
+            0,
+            0
+          ],
+          "buttonOverflow": [
+            0,
+            0
+          ],
+          "clips": [],
+          "pressed": null,
+          "font": "14.4px"
+        }
+      ],
+      "traffic": 5
+    }
+  ],
+  "errors": []
+}
