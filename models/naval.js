@@ -1,3 +1,4 @@
+import {loadShadow} from './load-shadow.js'
 import {installFunnels} from './funnels.js'
 import {installLamps} from './lamps.js'
 import {workingDeck} from './deck.js'
@@ -58,6 +59,7 @@ export function navalModel(unit){
     material.userData.vehicles=vehicles
     material.userData.deckClose={value:true}
   }
+  const shadow=material.userData.vehicles?null:loadShadow(unit.model,root.children[0],deck.mesh.skeleton.bones)
   if(cloth)root.add(cloth.mesh)
   root.add(deck.mesh)
   const smoke=installFunnels(root.children[0],unit.model)
@@ -75,9 +77,11 @@ export function navalModel(unit){
     lamps?.sample(t,pose)
     cloth?.sample(t)
     deck.sample(t)
+    shadow?.sample()
   }
   root.userData.detail=near=>{
     moving=near
+    shadow?.detail(near)
     smoke?.detail(near)
     lamps?.detail(near)
     if(material.userData.deckClose)material.userData.deckClose.value=near

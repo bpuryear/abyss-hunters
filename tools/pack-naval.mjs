@@ -6,7 +6,8 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
-import {navalRegister,waveTwo,yardShips} from '../naval-register.js'
+import {componentSpan} from './component-span.mjs'
+import {navalRegister,waveTwo,yardShips,europeanStudies} from '../naval-register.js'
 
 const yard=process.argv.includes('--yard')
 const entries={}
@@ -28,34 +29,12 @@ for(const unit of navalRegister){
   // Drop only small, disconnected fittings. Removing individual triangles
   // from a curved hull opens visible holes along the waterline.
   const geo=mesh.geometry,idx=geo.index.array,p=geo.attributes.position
-  const duplicate=new Map(),parent=[]
-  const key=i=>[p.getX(i),p.getY(i),p.getZ(i)].map(n=>Math.round(n*10000)).join(',')
-  for(let i=0;i<p.count;i++){
-    const k=key(i)
-    if(!duplicate.has(k))duplicate.set(k,i)
-    parent.push(duplicate.get(k))
-  }
-  function root(i){
-    while(i!==parent[i])i=parent[i]=parent[parent[i]]
-    return i
-  }
-  for(let i=0;i<idx.length;i+=3){
-    const a=root(idx[i])
-    parent[root(idx[i+1])]=a
-    parent[root(idx[i+2])]=a
-  }
-  const pieces=new Map(),pt=new Vector3()
-  for(let i=0;i<p.count;i++){
-    const r=root(i)
-    if(!pieces.has(r))pieces.set(r,new Box3())
-    pieces.get(r).expandByPoint(pt.fromBufferAttribute(p,i))
-  }
+  const span=componentSpan(geo)
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const cutoff=Math.min(1.2,unit.length*.013)
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
-    const size=pieces.get(root(idx[i])).getSize(pt)
-    const batch=Math.max(size.x,size.y,size.z)>cutoff?large:small
+    const batch=span(idx[i])>cutoff?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
   geo.setIndex(large.concat(small))
@@ -73,7 +52,7 @@ for(const unit of navalRegister){
     assert(gap<.35,unit.model+' unattached halyard '+gap)
     packed.pin=pin
   }
-  if(yard)packed.deck=await packDeck(process.argv[2],unit.model)
+  if(yard)packed.deck=await packDeck(process.argv[2],unit.model,europeanStudies.includes(unit) ? .4 : 0)
   entries[unit.model]={...packed,distant:large.length/3}
 }
 writeFileSync(yard?'models/yard.json':'models/naval.json',JSON.stringify(entries,null,1)+'\n')

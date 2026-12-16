@@ -1,0 +1,137 @@
+{
+  "kortenaer": {
+    "width": 970,
+    "height": 517,
+    "samples": [
+      {
+        "t": 0,
+        "pixels": 1487,
+        "center": [
+          616,
+          187
+        ]
+      },
+      {
+        "t": 3,
+        "pixels": 3015,
+        "center": [
+          385,
+          414
+        ]
+      },
+      {
+        "t": 6,
+        "pixels": 2926,
+        "center": [
+          541,
+          276
+        ]
+      },
+      {
+        "t": 9,
+        "pixels": 0,
+        "center": null
+      },
+      {
+        "t": 12,
+        "pixels": 1487,
+        "center": [
+          616,
+          187
+        ]
+      }
+    ]
+  },
+  "tromp": {
+    "width": 970,
+    "height": 517,
+    "samples": [
+      {
+        "t": 0,
+        "pixels": 6337,
+        "center": [
+          583,
+          318
+        ]
+      },
+      {
+        "t": 3,
+        "pixels": 3540,
+        "center": [
+          492,
+          359
+        ]
+      },
+      {
+        "t": 6,
+        "pixels": 871,
+        "center": [
+          372,
+          344
+        ]
+      },
+      {
+        "t": 9,
+        "pixels": 3540,
+        "center": [
+          492,
+          359
+        ]
+      },
+      {
+        "t": 12,
+        "pixels": 6337,
+        "center": [
+          583,
+          318
+        ]
+      }
+    ]
+  },
+  "suffren": {
+    "width": 970,
+    "height": 517,
+    "samples": [
+      {
+        "t": 0,
+        "pixels": 16653,
+        "center": [
+          488,
+          325
+        ]
+      },
+      {
+        "t": 3,
+        "pixels": 10149,
+        "center": [
+          480,
+          337
+        ]
+      },
+      {
+        "t": 6,
+        "pixels": 3558,
+        "center": [
+          472,
+          348
+        ]
+      },
+      {
+        "t": 9,
+        "pixels": 10149,
+        "center": [
+          480,
+          337
+        ]
+      },
+      {
+        "t": 12,
+        "pixels": 16653,
+        "center": [
+          488,
+          325
+        ]
+      }
+    ]
+  }
+}

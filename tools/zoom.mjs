@@ -38,8 +38,9 @@ try{
         if(root?.userData.detail&&root.children[0]===object){
           window.drawnHull=root
           const box=g.boundingBox
+          const deck=root.children.find(o=>o.userData.fitting)
           window.hullSample={frame:renderer.info.render.frame,geometry:g.id,
-            length:box.max.z-box.min.z,distance:root.position.distanceTo(camera.position),
+            length:box.max.z-box.min.z,deckTriangles:deck?.visible?deck.geometry.drawRange.count/3:0,distance:root.position.distanceTo(camera.position),
             start:g.drawRange.start,count:g.drawRange.count,total:g.index.count}
         }
         return result

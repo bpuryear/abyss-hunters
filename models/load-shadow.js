@@ -1,0 +1,56 @@
+import {Vector3,Vector4} from 'three'
+
+// Deck elevation, half-width, half-length, maximum darkening, local Z offset.
+// These numbers describe the underside of a load in the exported Y-up rig.
+const loads={
+  tromp:['Stores crane and drum pallet',5,1.13,1.13,.66,-5],
+  suffren:['Canot de servitude',4.5,1.12,4.28,.73,.26],
+  kortenaer:['Apron tug',4.4,.91,1.69,.84,0]
+}
+
+// Shade the receiving surface in model space. No shadow map or extra mesh.
+// The source is a rigid bone in the game and a glTF node in the viewer.
+export function loadShadow(id,hull,parts,shared=false){
+  if(!Object.hasOwn(loads,id))return
+  const [label,height,w,h,dark,z]=loads[id]
+  const source=parts.find(o=>(o.userData.fitting??o.name)===label)
+  if(!source)throw Error(id+' missing deck animation '+label)
+  // GLB paint can be shared with the load. Isolate the receiver.
+  if(shared)hull.material=hull.material.clone()
+  const material=hull.material
+  const patch=new Vector4(height,w,h,dark)
+  const pose=new Vector4()
+  const center=new Vector3()
+  function sample(){
+    const q=source.quaternion
+    center.set(0,0,z).applyQuaternion(q).add(source.position)
+    // Local +X in the deck plane. Both animated transforms are rigid.
+    pose.set(center.x,center.z,1-2*q.y*q.y,-2*q.w*q.y)
+  }
+  sample()
+  const previous=material.onBeforeCompile
+  const key=material.customProgramCacheKey()
+  material.customProgramCacheKey=()=>key+'|load-shadow'
+  material.onBeforeCompile=function(shader,renderer){
+    previous.call(this,shader,renderer)
+    shader.uniforms.loadPatch={value:patch}
+    shader.uniforms.loadPose={value:pose}
+    const header='varying vec4 loadSurface;\n'
+    shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nloadSurface=vec4(position,normal.y);')
+    shader.fragmentShader=header+'uniform vec4 loadPatch,loadPose;\n'+
+      shader.fragmentShader.replace('#include <opaque_fragment>',`
+        if(loadPatch.w>0. && loadSurface.w>.95 && abs(loadSurface.y-loadPatch.x)<.12){
+          vec2 offset=loadSurface.xz-loadPose.xy;
+          vec2 axis=loadPose.zw;
+          vec2 local=abs(vec2(dot(offset,axis),dot(offset,vec2(-axis.y,axis.x))));
+          vec2 d=local-loadPatch.yz;
+          float edge=length(max(d,0.))+min(max(d.x,d.y),0.);
+          float shade=1.-smoothstep(-.8,.88,edge);
+          outgoingLight*=1.-loadPatch.w*shade;
+        }
+        #include <opaque_fragment>
+      `)
+  }
+  return {sample,detail(near){patch.w=near?dark:0}}
+}

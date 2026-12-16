@@ -189,6 +189,15 @@ def cargo():
     post(x,y,5,1.19,.36,shade,16)
     post(x,y,5.36,.84,2.62,mist,16,.69)
     post(x,y,7.98,.82,.26,black,16)
+    # Bolt circle and an anti-slip tread around the crane pedestal.
+    for j in range(12):
+        a=j*pi/6
+        post(x+cos(a),y+sin(a),5.36,.079,.081,black,6)
+    for j in range(9):
+        box(x-1.21,y+.52,5.4+j*.29,.13,.51,.055,sand)
+    for i in (-1,1):
+        post(x-1.21,y+.52+i*.243,5.02,.048,3.42,steel,6)
+        rod((x-1.21,y+.52+i*.243,6.91),(x-.43,y+.52+i*.243,6.91),.049,steel,5)
     with moving('Stores crane and drum pallet',(x,y,8.24),'z',-93,12):
         post(x,y,8.24,.86,.37,orange,16)
         box(x,y-.72,8.61,1.48,2.53,1.37,mist,.24)
@@ -201,9 +210,22 @@ def cargo():
             rod((u,y-.29,12.9),(u,y-1.59,9.97),.085,shade)
             for j in range(5):
                 rod((u,y+j,9.2+j*.628),(2*x-u,y+j+1,9.828+j*.628),.078,sand)
+        for s in sides:
+            # Duplex sheaves, hoist drum, dark hoses and inspection covers.
+            u=x+s*.54
+            rod((u-.15,y+5,12.34),(u+.15,y+5,12.34),.325,slate,12)
+            rod((u-.18,y+5,12.34),(u+.18,y+5,12.34),.167,gold,10)
+            box(x+s*.74,y-.92,8.91,.06,1.34,.8,shade)
+            box(x+s*.78,y-.92,8.95,.043,1.21,.7,steel)
+            for j in range(4):box(x+s*.81,y-.89,9.13+.105*j,.025,.84,.045,ink)
+            rod((x+s*.59,y+.24,9.6),(x+s*.59,y+3.45,11.64),.048,black,6)
+        rod((x-.55,y-1.12,10.5),(x+.55,y-1.12,10.5),.43,ink,12)
+        for j in range(9):
+            u=x-.52+.12*j
+            rod((u,y-1.12,10.5),(u+.076,y-1.12,10.5),.443,slate,10)
         y+=5
         rod((x-.69,y,12.34),(x+.69,y,12.34),.24,black,10)
-        for s in sides:post(x+s*.14,y,9.31,.038,3.03,black,6)
+        for s in sides:post(x+s*.14,y,9.31,.065,3.03,black,6)
         box(x,y,9.12,.51,.37,.62,orange,.08)
         for s in sides:
             for a in sides:
@@ -218,6 +240,13 @@ def cargo():
                 for z in (6.81,7.18,7.55,7.91):post(u,v,z,.404,.046,white if z==7.55 else slate,16)
                 post(u,v,7.956,.354,.018,c,16)
                 post(u+.21,v,7.974,.066,.04,black)
+                box(u+s*.379,v,7.26,.018,.196,.176,white)
+                box(u+s*.397,v,7.33,.024,.133,.028,slate)
+                # Bind the load to the pallet with webbing across the lids.
+                box(u,v+a*.401,6.69,.105,.029,1.32,'b58247')
+                box(u,v,7.99,.077,.83,.031,'977755')
+                box(u,v+a*.426,7.07,.147,.04,.151,shade)
+        bake(base,radius=1.6,samples=16)
     circle(x,-10,5.024,1.61,.13,gold)
     for s in sides:stripe(x+s*2,-12,5.03,x+s*2,-8,.091,white)
 
