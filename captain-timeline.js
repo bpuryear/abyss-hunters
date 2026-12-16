@@ -1,4 +1,4 @@
-import {missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const storm=1200
@@ -43,6 +43,10 @@ export function serviceHistory(career){
   add(first.time,ship,'Return to Faslane',first.responder==='Sable'?
     'Morrow’s passengers reached port.':first.responder==='Lark'?
     'Sable returned without passengers. Lark handled the transfer.':'Morrow’s request remained open.','Faslane',first.at==null?1:undefined)
+  const yard=inYardAtDeparture(first)
+  if(first.yard&&readyAt(first)<=tomorrow+ceasefireAt)
+    add(readyAt(first),'Faslane','Sable ready for sea',
+      yard?'Yard work finished after the morning departure.':'Yard work finished in time for the morning departure.','Faslane')
   if(!outcome&&first.time<=tomorrow)return history.sort((a,b)=>a.second-b.second)
 
   const mail=events.includes('lark-sailing'),pier=events.includes('west-pier-replacement')
@@ -62,7 +66,8 @@ export function serviceHistory(career){
   if(late){
     add(tomorrow,ship,'Still on first patrol','Sable was still at sea. The 06:00 departure passed.','West Sound')
   }else if(stayed){
-    add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
+    if(yard)add(tomorrow,'Faslane','Sable still in the yard','The departure passed before Sable was ready. No second patrol.','Faslane')
+    else add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
   }else if(mission==='survey'||outcome.volunteeredAt){
     if(outcome.volunteeredAt){
       add(tomorrow,ship,'Second departure','You chose free patrol in West Sound.','West Sound')

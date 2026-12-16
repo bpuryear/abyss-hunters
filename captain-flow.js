@@ -1,5 +1,5 @@
-import {ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
-import {ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
+import {inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -142,6 +142,11 @@ export function captainFlow(show,launch,button,home){
   function port(){
     const first=captain.portReport,second=captain.secondReport
     const late=missedDeparture(captain)
+    const yard=inYardAtDeparture(first)
+    const waitOnly=second||late||yard
+    const yardPlan=!second&&first.yard?yardSummary(first)+'</p><p><b>19 June · 06:00 UTC</b> · '+
+      (yard?'Sable will miss this departure. No later sailing this morning.':
+        'Next departure. Preview orders without advancing time. Sailing skips the wait.')+'</p><p>':''
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
     const sailing=!first.reliefAvailable?'Lark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.'+
@@ -154,13 +159,15 @@ export function captainFlow(show,launch,button,home){
       second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),
-      '<p>'+(second?assignment(captain):'At departure · '+firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
+      '<p>'+(second?assignment(captain):first.yard?firstDuty(first):'At departure · '+firstDuty(first))+
+      (yardPlan?'<br>Returned to Faslane · ':'<br>Faslane · ')+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
+      yardPlan+
       (ferryUpdate(captain)?ferryUpdate(captain)+'</p><p>':'')+
       (late?'Still at sea for the 19 June 06:00 departure. No further sailing before the accord.':second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
-      (second||late?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
+      (waitOnly?(archived?'':'<button id="waitAccord">Wait for the '+(yard?'19 June ':'')+'06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
-    if((second||late)&&!archived)document.getElementById('waitAccord').onclick=wait
-    if(!second&&!late)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
+    if(waitOnly&&!archived)document.getElementById('waitAccord').onclick=wait
+    if(!waitOnly)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
     document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,port)
   }
   function lost(slot){

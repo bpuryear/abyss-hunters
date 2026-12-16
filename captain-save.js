@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {campaignSeeds,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -23,7 +23,11 @@ function calendar(date,time){
 
 const returnTime=t=>Number.isSafeInteger(t)&&t>0
 function validReport(r){
-  if(!r||Object.keys(r).length!==5||!['ferry','free'].includes(r.mission)||
+  const yard=r?.yard
+  if(yard!==undefined&&(!yard||Object.keys(yard).length!==2||
+    !Number.isInteger(yard.points)||yard.points<0||yard.points>100||
+    !Number.isInteger(yard.kits)||yard.kits<0||yard.kits>2||!yard.points&&!yard.kits))return false
+  if(!r||Object.keys(r).length!==(yard?6:5)||!['ferry','free'].includes(r.mission)||
      !returnTime(r.time)||typeof r.reliefAvailable!=='boolean')return false
   if(r.at===null)return r.responder==='none'&&r.time<900
   if(!returnTime(r.at)||r.at>r.time||r.at>900)return false
@@ -109,7 +113,7 @@ function validCareer(c){
         canonical.events.push(...endingEvents)
       }
     }else if(c.departure===secondDeparture){
-      if(!available(first,c.mission,c.seed))return false
+      if(inYardAtDeparture(first)||!available(first,c.mission,c.seed))return false
       canonical.mission=c.mission
       canonical.departure=secondDeparture
       canonical.events=secondEvents(canonical,scheduled)
@@ -148,7 +152,7 @@ function validCareer(c){
 }
 
 export function nextCaptain(career,mission){
-  if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||!available(career.portReport,mission,career.seed))return null
+  if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||inYardAtDeparture(career.portReport)||!available(career.portReport,mission,career.seed))return null
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
     portReport:{...career.portReport},events:secondEvents(career)}
 }
@@ -206,6 +210,10 @@ export function settleCaptain(career,state,expected,storage){
       const {mission,reliefAvailable,ferry}=c
       saved.portReport={mission,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
       if(missedDeparture(saved))saved=lateReturn(saved)
+      else{
+        const points=Math.ceil(100-state.hull),kits=Math.max(0,2-state.repairs)
+        if(points||kits)saved.portReport.yard={points,kits}
+      }
     }
     if(!validCareer(saved))return invalid()
     const result=write(saved,null,expected,storage)
