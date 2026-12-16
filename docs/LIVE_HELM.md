@@ -52,3 +52,21 @@ node docs/examples/hud-rebuild/measure-area.mjs
 ## Still open
 
 Roadmap, please try locating Reset view without instructions, then read heading and view while turning. The Camera desk can cover part of the boat. G releases on a chart visit while Shift+G persists. This change covers desktop regional manual patrols. Automatic control, all urgent combinations, legacy removal, spatial input, narrow screens, five-second recognition with players and M2 performance still need verification or implementation.
+
+## Keyboard follow-up after #125
+
+[Roadmap reproduction](https://github.com/bpuryear/abyss-hunters/pull/124#issuecomment-7759159351) for [#102](https://github.com/bpuryear/abyss-hunters/issues/102). From Open ocean at 1×, click Speed, press Right, Escape, then Space. Repeat from paused. Try the same sequence on Chart.
+
+| After Escape | Action |
+| --- | --- |
+| Mint outer ring on the named reading group | Space pauses or resumes. Tab moves to the edit button for that reading. |
+| Amber inner ring on the button | Enter or Space opens the scale. |
+| Focus in the scale | Arrows change the order. Space stays local. Escape closes the scale. |
+
+[Before capture](evidence/helm-pause/before.jpg) and [after capture](evidence/helm-pause/after.jpg) show the same speed command and key sequence. Live clocks vary with run time. The [9705286 trace](evidence/helm-pause/before.json) shows the same defect on all three readings in both views. After ordering 10 kn, Space reopened Speed and the clock advanced from 01:29 to 01:31.
+
+The [candidate trace](evidence/helm-pause/after.json) records 12 single pause or resume transitions across six view and reading pairs. Each pause held for two seconds. All six pairs passed Tab then Enter and Tab then Space without advancing the paused clock. The restored input matrix passed 120 edits in 48 layouts at 100% and 120% text. All 1,315 automated tests passed.
+
+An independent Astra replay found that the two focus rings can be confused. Enter acts on the edit button after Tab. It does nothing on the reading group. Screen-reader announcements and testing with players remain open.
+
+Run `node tools/shell-input.mjs --keyboard-only` after building the offline file. Set BUILD to the previous standalone file and use a separate OUT directory to reproduce the failing assertions. Omit the flag to include restored patrols. The [live camera and helm replay](evidence/helm-pause/live.json) also checks the return group and order persistence.

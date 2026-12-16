@@ -76,7 +76,7 @@ function panel(d) {
     ticks+=`<i style="left:${Math.min(i/d.max,1)*100}%" class="${label?'major':''}">${label?'<span>'+label+'</span>':''}</i>`
   }
   return `<section class="instrument">
-    <div class="dial-head"><label for="${d.key}">${d.title}</label>
+    <div class="dial-head" role="group" aria-label="${d.title} helm" tabindex="-1"><label for="${d.key}">${d.title}</label>
       ${d.key==='heading'?'<span id="helmTurn" role="img" hidden><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 14V10Q2 5 7 5H15M11 1L15 5L11 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>':''}
       ${d.key==='speed'?'<span id="helmDrift" hidden title="Speed over ground with propulsion stopped"></span>':''}
       <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span><span class="edgeOrder"></span></span>
@@ -135,7 +135,8 @@ export function mountHelm(container,command){
     editor=null
     delete container.dataset.editor
     trigger.setAttribute('aria-expanded','false')
-    if(restore)trigger.focus({preventScroll:true})
+    // Space resumes patrol shortcuts here. Tab goes to this reading's edit button.
+    if(restore)trigger.closest('.dial-head').focus({preventScroll:true})
   }
   const panels=instruments.map(d=>{
     const {key,max}=d, target='target'+d.title

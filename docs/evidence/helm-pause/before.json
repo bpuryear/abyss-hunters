@@ -1,0 +1,512 @@
+{
+  "hash": "3099f2021925fd0097611a807135795aea75b2fd047878c48b01fcb1563caf12",
+  "browser": "156.0.8078.79",
+  "runs": [],
+  "errors": [],
+  "keyboard": [
+    {
+      "view": "exterior",
+      "key": "heading",
+      "issues": [
+        "pause Escape focus",
+        "pause toggle count",
+        "pause editor reopened",
+        "resume Escape focus",
+        "resume toggle count",
+        "resume editor reopened",
+        "Tab before Enter missed trigger"
+      ],
+      "pause": {
+        "returned": false,
+        "before": {
+          "clock": "00:49",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 0
+        },
+        "after": {
+          "clock": "00:52",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": "heading",
+          "focus": "INPUT",
+          "toggles": 0
+        }
+      },
+      "resume": {
+        "returned": false,
+        "before": {
+          "clock": "01:02",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 1
+        },
+        "after": {
+          "clock": "01:02",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": "heading",
+          "focus": "INPUT",
+          "toggles": 1
+        }
+      },
+      "end": {
+        "clock": "01:02",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "editor": null,
+        "focus": "BUTTON",
+        "toggles": 1
+      }
+    },
+    {
+      "view": "exterior",
+      "key": "speed",
+      "issues": [
+        "pause Escape focus",
+        "pause toggle count",
+        "pause editor reopened",
+        "resume Escape focus",
+        "resume toggle count",
+        "resume editor reopened",
+        "Tab before Enter missed trigger"
+      ],
+      "pause": {
+        "returned": false,
+        "before": {
+          "clock": "01:29",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 2
+        },
+        "after": {
+          "clock": "01:31",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "speed",
+          "focus": "INPUT",
+          "toggles": 2
+        }
+      },
+      "resume": {
+        "returned": false,
+        "before": {
+          "clock": "01:43",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 3
+        },
+        "after": {
+          "clock": "01:43",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "speed",
+          "focus": "INPUT",
+          "toggles": 3
+        }
+      },
+      "end": {
+        "clock": "01:43",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "BUTTON",
+        "toggles": 3
+      }
+    },
+    {
+      "view": "exterior",
+      "key": "depth",
+      "issues": [
+        "pause Escape focus",
+        "pause toggle count",
+        "pause editor reopened",
+        "resume Escape focus",
+        "resume toggle count",
+        "resume editor reopened",
+        "Tab before Enter missed trigger"
+      ],
+      "pause": {
+        "returned": false,
+        "before": {
+          "clock": "02:04",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 4
+        },
+        "after": {
+          "clock": "02:05",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "depth",
+          "focus": "INPUT",
+          "toggles": 4
+        }
+      },
+      "resume": {
+        "returned": false,
+        "before": {
+          "clock": "02:13",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 5
+        },
+        "after": {
+          "clock": "02:13",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "depth",
+          "focus": "INPUT",
+          "toggles": 5
+        }
+      },
+      "end": {
+        "clock": "02:13",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "BODY",
+        "toggles": 5
+      }
+    },
+    {
+      "view": "chart",
+      "key": "heading",
+      "issues": [
+        "pause Escape focus",
+        "pause toggle count",
+        "pause editor reopened",
+        "resume Escape focus",
+        "resume toggle count",
+        "resume editor reopened",
+        "Tab before Enter missed trigger"
+      ],
+      "pause": {
+        "returned": false,
+        "before": {
+          "clock": "02:13",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 6
+        },
+        "after": {
+          "clock": "02:13",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "heading",
+          "focus": "INPUT",
+          "toggles": 6
+        }
+      },
+      "resume": {
+        "returned": false,
+        "before": {
+          "clock": "02:13",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 7
+        },
+        "after": {
+          "clock": "02:13",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "heading",
+          "focus": "INPUT",
+          "toggles": 7
+        }
+      },
+      "end": {
+        "clock": "02:13",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "BUTTON",
+        "toggles": 7
+      }
+    },
+    {
+      "view": "chart",
+      "key": "speed",
+      "issues": [
+        "pause Escape focus",
+        "pause toggle count",
+        "pause editor reopened",
+        "resume Escape focus",
+        "resume toggle count",
+        "resume editor reopened",
+        "Tab before Enter missed trigger"
+      ],
+      "pause": {
+        "returned": false,
+        "before": {
+          "clock": "02:14",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 8
+        },
+        "after": {
+          "clock": "02:14",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "speed",
+          "focus": "INPUT",
+          "toggles": 8
+        }
+      },
+      "resume": {
+        "returned": false,
+        "before": {
+          "clock": "02:14",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 9
+        },
+        "after": {
+          "clock": "02:14",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "speed",
+          "focus": "INPUT",
+          "toggles": 9
+        }
+      },
+      "end": {
+        "clock": "02:14",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "BUTTON",
+        "toggles": 9
+      }
+    },
+    {
+      "view": "chart",
+      "key": "depth",
+      "issues": [
+        "pause Escape focus",
+        "pause toggle count",
+        "pause editor reopened",
+        "resume Escape focus",
+        "resume toggle count",
+        "resume editor reopened",
+        "Tab before Enter missed trigger"
+      ],
+      "pause": {
+        "returned": false,
+        "before": {
+          "clock": "02:14",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 10
+        },
+        "after": {
+          "clock": "02:14",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "depth",
+          "focus": "INPUT",
+          "toggles": 10
+        }
+      },
+      "resume": {
+        "returned": false,
+        "before": {
+          "clock": "02:14",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "BUTTON",
+          "toggles": 11
+        },
+        "after": {
+          "clock": "02:14",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": "depth",
+          "focus": "INPUT",
+          "toggles": 11
+        }
+      },
+      "end": {
+        "clock": "02:14",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "BODY",
+        "toggles": 11
+      }
+    }
+  ]
+}
