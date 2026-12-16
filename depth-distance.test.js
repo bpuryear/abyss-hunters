@@ -28,11 +28,12 @@ test('Norwegian Sea · a diving turn measures the curved horizontal track',()=>{
   const {x,y,depth}=s
   order(s,'heading',210)
   order(s,'depth',60)
-  const points=compareTrack(s,90)
+  const points=compareTrack(s,125)
+  assert.ok(points[90].trackMetres<points[125].trackMetres)
   assert.equal(s.heading,210)
   assert.ok(s.depth>depth)
   const chord=Math.hypot(s.x-x,s.y-y)
-  assert.ok(points[90].trackMetres>chord+100)
+  assert.ok(points[125].trackMetres>chord+100)
 })
 
 test('North Atlantic · distance slows with the boat and continues during drift',()=>{

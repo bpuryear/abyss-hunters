@@ -565,7 +565,8 @@ function reviewHeading(point){
   const next=degrees(draft.heading),b=s.battle
   const cost=b.guided?'Steering to '+next+(b.waypoint?' clears W1 and':'')+' releases Auto helm.':b.waypoint?'Steering to '+next+' clears W1.':''
   const warning=draft.proposed.warning
-  const notes=[cost,warning?warning.name+' depth warning in '+clock(warning.t)+'.':''].filter(Boolean)
+  const horizon=b.patrol204&&warning?.t>600?'Live chart shows the next 10 min.':''
+  const notes=[cost,warning?warning.name+' in '+clock(warning.t)+'.':'',horizon].filter(Boolean)
   show('Review heading',`<section id="detourPreview">
     <div>Paused · ${clock(s.time)} · Sable</div>
     <dl><dt>Current order</dt><dd>${degrees(s.targetHeading)}</dd>

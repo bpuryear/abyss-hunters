@@ -363,6 +363,7 @@ function brakeAtWaypoint(s,reason){
   clearWaypoint(s.battle)
   s.battle.guided=false
   s.targetHeading=s.heading
+  if(s.turnRate!==undefined)s.turnRate=0
   s.targetSpeed=0
   if(s.single)report(s,reason+' · braking to a stop.')
 }
@@ -406,13 +407,36 @@ function coastTurn(s,bed,oldHeading){
   s.heading=oldHeading
 }
 
+// Regional patrols use one-second steps. Choose a rate that can still
+// brake to rest at the order. Over n ticks the braking arc is
+// n * rate - acceleration * n * (n - 1) / 2 degrees.
+function turnHelm(s,delta,damaged){
+  const limit=damaged ? .45 : Math.min(2,.8+.075*s.speed)
+  const acceleration=damaged ? .1 : .4
+  const distance=Math.abs(delta)
+  const ticks=Math.max(1,Math.ceil((Math.sqrt(1+8*distance/acceleration)-1)/2))
+  const braking=distance/ticks+acceleration*(ticks-1)/2
+  const desired=Math.sign(delta)*Math.min(limit,braking)
+  const rate=clamp(approach(s.turnRate,desired,acceleration),-limit,limit)
+  if(Math.abs(rate-delta)<1e-9&&Math.abs(rate)<=acceleration+1e-9){
+    s.heading=s.targetHeading
+    s.turnRate=0
+  }else{
+    s.turnRate=Math.abs(rate)<1e-10?0:rate
+    s.heading=(s.heading+s.turnRate+360)%360
+  }
+}
+
 function helm(s) {
   const bed=regionalBed(s),oldX=s.x,oldY=s.y,oldHeading=s.heading
   if(s.battle?.guided)guide(s)
   const delta=(s.targetHeading-s.heading+540)%360-180
   const faults=s.battle?condition(s.battle.own):null
-  const turn=faults?.slowTurn ? .45 : 2
-  s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
+  if(s.turnRate!==undefined)turnHelm(s,delta,faults?.slowTurn)
+  else{
+    const turn=faults?.slowTurn ? .45 : 2
+    s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
+  }
   if(!faults?.depthLocked)s.depth=approach(s.depth,s.targetDepth,1)
   const drive=s.battle?.drive
   s.speed=approach(s.speed,Math.min(s.targetSpeed,speedLimit(s).max),drive?.cooldown&&s.speed>8?1.5:.5)
@@ -423,7 +447,10 @@ function helm(s) {
   const b=s.battle,mark=b?.waypoint
   const before=mark&&range(s,mark)
   const held=b?.coast165&&b.coastStop&&!s.speed
-  if(held)coastTurn(s,bed,oldHeading)
+  if(held){
+    coastTurn(s,bed,oldHeading)
+    if(s.turnRate&&s.heading===oldHeading)s.turnRate=0
+  }
   else move(s,s.heading,s.speed*.514444)
   let braced=false
   if(b?.current&&!held){
@@ -439,6 +466,7 @@ function helm(s) {
   }
   if(!held&&bed&&!roomForHull(s,bed,s.x,s.y)){
     s.x=oldX;s.y=oldY;s.heading=oldHeading
+    if(s.turnRate!==undefined)s.turnRate=0
     s.speed=s.targetSpeed=0
     b.guided=false
     if(!b.coastStop&&s.single)report(s,b.coast165?'Shallow water · stopped. Turn toward open water, then set speed.':'Coast ahead. Movement stopped at shallow water.')
@@ -619,6 +647,7 @@ export function projectedBoat(s){
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
       priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
+  if(s.turnRate!==undefined)boat.turnRate=s.turnRate
   if(b?.relief164!==undefined)Object.assign(boat.battle,{relief164:b.relief164,index:b.index})
   if(b?.footprint172)boat.battle.footprint172=true
   if(b?.coast165)Object.assign(boat.battle,{coast165:true,coastStop:b.coastStop})

@@ -1,0 +1,143 @@
+{
+  "before": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "0a4822d28b1072c318ef09af9ffa62526bc48943c891826811eb085c4cb56661",
+  "runs": [
+    {
+      "runup": 0,
+      "samples": [
+        {
+          "t": 3,
+          "fixture": "[103,1987,3,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[0,\"heading\",126]],1878240970]",
+          "shot": "accelerating-3.jpg",
+          "clock": "00:03 / 120:00",
+          "paused": true,
+          "orders": [
+            126,
+            16,
+            38
+          ],
+          "heading": 38.39999999999998,
+          "display": "038°",
+          "speed": "10.5 kn"
+        },
+        {
+          "t": 10,
+          "fixture": "[103,1987,10,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[0,\"heading\",126],[10,\"heading\",36]],1081862318]",
+          "shot": "accelerating-10.jpg",
+          "clock": "00:10 / 120:00",
+          "paused": true,
+          "orders": [
+            36,
+            16,
+            38
+          ],
+          "heading": 50.299999999999955,
+          "display": "050°",
+          "speed": "14 kn"
+        },
+        {
+          "t": 11,
+          "fixture": "[103,1987,11,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[0,\"heading\",126],[10,\"heading\",36]],2227473773]",
+          "shot": "accelerating-11.jpg",
+          "clock": "00:11 / 120:00",
+          "paused": true,
+          "orders": [
+            36,
+            16,
+            38
+          ],
+          "heading": 51.71249999999998,
+          "display": "052°",
+          "speed": "14.5 kn"
+        },
+        {
+          "t": 12,
+          "fixture": "[103,1987,12,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[0,\"heading\",126],[10,\"heading\",36]],2810074652]",
+          "shot": "accelerating-12.jpg",
+          "clock": "00:12 / 120:00",
+          "paused": true,
+          "orders": [
+            36,
+            16,
+            38
+          ],
+          "heading": 52.724999999999966,
+          "display": "053°",
+          "speed": "15 kn"
+        }
+      ]
+    },
+    {
+      "runup": 14,
+      "samples": [
+        {
+          "t": 3,
+          "fixture": "[103,1987,17,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[14,\"heading\",126]],2356004792]",
+          "shot": "steady-3.jpg",
+          "clock": "00:17 / 120:00",
+          "paused": true,
+          "orders": [
+            126,
+            16,
+            38
+          ],
+          "heading": 38.39999999999998,
+          "display": "038°",
+          "speed": "16 kn"
+        },
+        {
+          "t": 10,
+          "fixture": "[103,1987,24,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[14,\"heading\",126],[24,\"heading\",36]],1980673723]",
+          "shot": "steady-10.jpg",
+          "clock": "00:24 / 120:00",
+          "paused": true,
+          "orders": [
+            36,
+            16,
+            38
+          ],
+          "heading": 52,
+          "display": "052°",
+          "speed": "16 kn"
+        },
+        {
+          "t": 11,
+          "fixture": "[103,1987,25,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[14,\"heading\",126],[24,\"heading\",36]],1047845718]",
+          "shot": "steady-11.jpg",
+          "clock": "00:25 / 120:00",
+          "paused": true,
+          "orders": [
+            36,
+            16,
+            38
+          ],
+          "heading": 53.60000000000002,
+          "display": "054°",
+          "speed": "16 kn"
+        },
+        {
+          "t": 12,
+          "fixture": "[103,1987,26,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",16],[14,\"heading\",126],[24,\"heading\",36]],3421716441]",
+          "shot": "steady-12.jpg",
+          "clock": "00:26 / 120:00",
+          "paused": true,
+          "orders": [
+            36,
+            16,
+            38
+          ],
+          "heading": 54.80000000000001,
+          "display": "055°",
+          "speed": "16 kn"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
