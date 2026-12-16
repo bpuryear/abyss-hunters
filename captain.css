@@ -104,3 +104,18 @@
   #captainReview .reviewCommand{display:block}
   #captainReview .reviewCommand>div:last-child{text-align:left;margin-top:.5rem}
 }
+#reviewTotals{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  margin:0;
+  padding:.6rem 0;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+#reviewTotals div{padding:0 1rem}
+#reviewTotals div+div{border-left:1px solid var(--rule)}
+#reviewTotals dt{color:#b2cbc2;font-size:.92rem}
+#reviewTotals dd{margin:0;font:600 1.1rem var(--mono)}
+#captainReview .reviewLedger section{display:flex;flex-direction:column}
+#captainReview .creditLine{margin-top:auto;padding-top:.55rem;color:#a6efca;font-size:.89rem}
+#captainReview #portBack{margin-top:1rem}

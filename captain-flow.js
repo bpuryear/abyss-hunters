@@ -1,5 +1,5 @@
 import {ceasefireAt} from './captain-calendar.js'
-import {ferryCredit,firstDuty,portUpdate,retrospective} from './captain-review.js'
+import {ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
 import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -145,13 +145,7 @@ export function captainFlow(show,launch,button,home){
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
     if(second&&!archived)document.getElementById('waitAccord').onclick=wait
     if(!second)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
-    document.getElementById('serviceRecord').onclick=()=>{
-      show('Service record','<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane</p>'+
-        '<p>Patrol 1 · 18 June 1984 · '+firstDuty(first)+'<br>'+passengers+'</p>'+
-        (second?'<p>Patrol 2 · 19 June 1984 · '+assignment(captain)+'<br>'+delivery+'</p>':'')+
-        '<button id="portBack">Back to port</button>','')
-      document.getElementById('portBack').onclick=port
-    }
+    document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,port)
   }
   function result(s){
     if(s.result==='ceasefire')return conclude(s)
