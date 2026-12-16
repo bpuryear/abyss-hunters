@@ -1,0 +1,254 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "scale": 120,
+  "sha256": "b56efacd647f674be9894f8b916bceefa19a65af765a43c71c51b4416eaf518f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "duty": "relief",
+      "raw": "[6,1987,59,[[0,\"relief\",1,\"auto\"],[0,\"speed\",0]],2824424760]",
+      "events": [
+        {
+          "clock": "01:00",
+          "hint": "PAUSED · Relief confirmed · Be within 900 m of start at 03:00."
+        },
+        {
+          "clock": "02:12",
+          "hint": "PAUSED · Bergen reports engine trouble."
+        },
+        {
+          "clock": "03:00",
+          "hint": "PAUSED · Watch handed over · Return via West exit."
+        }
+      ],
+      "restore": {
+        "time": "00:59",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "objective": "Handover pending · Orders at 01:00 · 39 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "dispatch": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Relief confirmed · Be within 900 m of start at 03:00.",
+        "objective": "Relief · Within 900 m at 03:00 · 39 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "return": {
+        "time": "03:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Watch handed over · Return via West exit.",
+        "objective": "Watch relief complete · West exit · 9119 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "exterior": {
+        "time": "03:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Watch handed over · Return via West exit.",
+        "objective": "Watch relief complete · West exit · 9119 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "sea"
+      },
+      "chart": {
+        "time": "03:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Watch handed over · Return via West exit.",
+        "objective": "Watch relief complete · West exit · 9119 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "duty": "recall",
+      "raw": "[7,1987,59,[[0,\"recall\",1,\"auto\"]],371482816]",
+      "events": [
+        {
+          "clock": "01:00",
+          "hint": "PAUSED · Recall · Handover cancelled. Be beyond 900 m from start at 03:00."
+        },
+        {
+          "clock": "02:12",
+          "hint": "PAUSED · Bergen reports engine trouble."
+        },
+        {
+          "clock": "03:00",
+          "hint": "PAUSED · Recall acknowledged · Return via West exit."
+        }
+      ],
+      "restore": {
+        "time": "00:59",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "objective": "Handover pending · Orders at 01:00 · 446 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "dispatch": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "objective": "Recall · Beyond 900 m at 03:00 · 454 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "return": {
+        "time": "03:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Recall acknowledged · Return via West exit.",
+        "objective": "Early recall complete · West exit · 7714 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "exterior": {
+        "time": "03:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Recall acknowledged · Return via West exit.",
+        "objective": "Early recall complete · West exit · 7714 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "sea"
+      },
+      "chart": {
+        "time": "03:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Recall acknowledged · Return via West exit.",
+        "objective": "Early recall complete · West exit · 7714 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "relief restore task or clock missing or clipped",
+    "relief dispatch task or clock missing or clipped",
+    "relief return task or clock missing or clipped",
+    "relief exterior task or clock missing or clipped",
+    "relief chart task or clock missing or clipped",
+    "recall restore task or clock missing or clipped",
+    "recall dispatch task or clock missing or clipped",
+    "recall return task or clock missing or clipped",
+    "recall exterior task or clock missing or clipped",
+    "recall chart task or clock missing or clipped"
+  ],
+  "passed": false
+}

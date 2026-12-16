@@ -20,7 +20,7 @@ import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk,pilotDesk,pilotWatches,selectPilotWatch} from './dispatch-desk.js'
 import './dispatch-desk.css'
-import {sealedHelm,manualOrders,waypointPatrol} from './helm-action.js'
+import {sealedHelm,manualOrders,waypointControls} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
@@ -876,7 +876,7 @@ function start(state,restored=null){
   const sealed=sealedHelm(state)
   const manual=manualOrders(state)
   $('game').classList.toggle('manualOrders',manual)
-  $('game').classList.toggle('waypointPatrol',waypointPatrol(state))
+  $('game').classList.toggle('waypointPatrol',waypointControls(state))
   $('game').classList.toggle('regionalOrders',!!state.battle?.reports166)
   for(const name of ['course','guide','foldGuide','waypoint'])act(name).hidden=manual
   act('cuts').hidden=sealed
@@ -1168,7 +1168,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
     const lane=$(s.battle.traffic.diverted?'alternateLane':'mainLane')
     const route=lane.matches('.holdReset,.closed,.inbound')||lane.firstElementChild.id==='holdClock'||s.battle.plan?.seconds
       ?[lane.firstElementChild.textContent,lane.lastElementChild.textContent].join(' · '):''
-    const warning=waypointPatrol(s)&&!$('plotNotice').hidden?$('plotNotice').textContent:''
+    const warning=waypointControls(s)&&!$('plotNotice').hidden?$('plotNotice').textContent:''
     hint.textContent=values.exception||route||warning||caption
   }
 }
@@ -1431,7 +1431,7 @@ function refresh(){
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
-    if(b.plan&&(!shell||waypointPatrol(s)))routeOrders(b,projection)
+    if(b.plan&&(!shell||waypointControls(s)))routeOrders(b,projection)
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned){
@@ -2319,7 +2319,7 @@ async function finishBattleSave(leave,expected){
 const compactWidth=matchMedia('(min-width:1100px)')
 // Crossings and coastal drills use the same layout with the original Auto and waypoint orders.
 function patrolLayout(state){
-  return state?.single&&(manualOrders(state)||waypointPatrol(state))
+  return state?.single&&(manualOrders(state)||waypointControls(state))
 }
 const patrolWidth=matchMedia('(min-width:900px)')
 compactWidth.addEventListener('change',()=>{

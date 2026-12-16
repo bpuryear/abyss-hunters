@@ -16,3 +16,11 @@ export function waypointPatrol(s){
   // The original Open ocean charts predate the civilian crossing rules.
   return !!b.kelda145||!b.ocean110
 }
+
+// Versions 6–10 have a station assignment and the original waypoint helm.
+// Newer sealed orders use manual controls and pilot bookings lock the route.
+export function waypointControls(s){
+  const b=s?.battle
+  return waypointPatrol(s)||!!(s?.single&&b?.traffic&&!b.ocean112&&
+    ['relief','recall','sealed','berth','queue'].includes(b.duty?.mode))
+}

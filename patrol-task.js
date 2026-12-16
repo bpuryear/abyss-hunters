@@ -1,6 +1,7 @@
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
-import {sealedHelm,waypointPatrol} from './helm-action.js'
+import {sealedHelm,waypointControls} from './helm-action.js'
+import {dutyText,recalled} from './patrol-duty.js'
 import {clock} from './operations.js'
 import {roster} from './breakwater.js'
 import {inside} from './battle.js'
@@ -38,6 +39,20 @@ function convoyTask(s){
   return {task,detail:'Quay closes '+clock(closing),offer,waiting:c.state==='Waiting'&&c.message}
 }
 
+function dispatchTask(s){
+  const {duty,convoy}=s.battle
+  const distance=Math.ceil(Math.hypot(s.x-duty.x,s.y-duty.y))
+  const bergen=duty.line!=null
+  const pending=s.time<60,late=s.time>=180
+  const outside=recalled(s)
+  const task=pending?(bergen?'Bergen watch':'Handover pending'):
+    late?'Stay within 900 m':(outside?'Beyond':'Within')+' 900 m at 03:00'
+  const deadline=join([pending?'Orders at 01:00':late?'Until arrival or 04:00':'',distance+' m from start'])
+  const next=bergen?'Bergen '+(duty.arrived?'crossed':outside?'held':
+    Math.ceil(duty.line-convoy.members[1].y)+' m to line'):''
+  return {task,deadline,next}
+}
+
 // Read only posted times and work already in progress. The assignment
 // countdown has its own place and must not displace the next report.
 export function patrolTask(s,objective='',command,projection){
@@ -55,10 +70,12 @@ export function patrolTask(s,objective='',command,projection){
   const patrol='Patrol '+clock(left)+' left'
   const assignment=active?due('Assignment',b.assignmentDue,s.time):''
   let task=objective.split('\n')[0]||roster[b.index]?.task||s.goal.name
-  const sealed=sealedHelm(s),waypoints=waypointPatrol(s)
+  const sealed=sealedHelm(s),waypoints=waypointControls(s)
+  const dispatch=waypoints&&b.duty&&!open?dispatchTask(s):null
   const station=sealed&&(command?.station||b.duty.boarding==='waiting')
   const convoy=b.kelda145&&!open?convoyTask(s):null
-  if(convoy)task=convoy.task
+  if(dispatch)task=dispatch.task
+  else if(convoy)task=convoy.task
   else if(sealed&&(!open||station))task=command?.title??'Orders at 01:00'
   else if(b.reports166||sealed||waypoints){
     task=expired?'Free patrol':open?'Return via '+s.goal.name:roster[b.index].task
@@ -68,7 +85,7 @@ export function patrolTask(s,objective='',command,projection){
     if(hold)task='Hold '+s.goal.name+' · '+hold+'/'+s.goal.hold+' s'
   }
   const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
-  const deadline=join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
+  const deadline=dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
   const work=[]
@@ -103,7 +120,7 @@ export function patrolTask(s,objective='',command,projection){
   // The drill's return hold is already listed alongside the selected exit.
   const drill=waypoints&&!b.kelda145
   const orders=[
-    drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n'),
+    dispatch?join([dutyText(s),leg]):drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n'),
     command&&join([command.title,command.text]),
     join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     ...routes, offer&&'Booking closes '+clock(offer.until),
@@ -113,6 +130,6 @@ export function patrolTask(s,objective='',command,projection){
   ].filter(Boolean).join('\n')
   const forecast=sealed&&!station?command?.text:''
   const held=waypoints&&b.bluewater&&!b.civilianCrossing&&support?.blocked&&workrooms[i]+' · Water hold'
-  const next=convoy?.offer||work[0]?.text||held||forecast||leg
+  const next=dispatch?.next||convoy?.offer||work[0]?.text||held||forecast||(dispatch?'':leg)
   return {task,deadline,next,exception:join(restrictions.slice(0,2))||convoy?.waiting||'',orders}
 }

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {commandWatch} from './command-watch.js'
-import {manualOrders,waypointPatrol} from './helm-action.js'
+import {manualOrders,waypointPatrol,waypointControls} from './helm-action.js'
 import {startEncounter} from './planner.js'
 import {crewDrill,decodeBattle,encodeBattle,pilotDrill} from './single-check.js'
 import {forecast,order,step} from './sim.js'
@@ -242,4 +242,49 @@ test('original Open ocean reports the Workshop hold before work resumes',()=>{
   for(let i=0;i<3;i++)step(s)
   assert.equal(view().next,'Workshop in 42 s')
   assert.equal(s.time,362)
+})
+
+test('archived dispatches keep route controls and reveal the ring order only at 01:00',()=>{
+  for(const [mode,seed,wait,version] of [
+    ['relief',1987,true,6],['recall',1987,false,7],
+    ['sealed',1,false,8],['sealed',2,true,8],['berth',159,true,9],['queue',1987,false,10]
+  ]){
+    const s=startEncounter(seed,true,0,true,mode,'auto')
+    assert.ok(waypointControls(s))
+    assert.equal(manualOrders(s),false)
+    const inputs=[[0,mode,1,'auto']]
+    if(wait){
+      order(s,'speed',0)
+      inputs.push([0,'speed',0])
+    }
+    const at=time=>{
+      while(!s.result&&s.time<time)step(s)
+      assert.equal(s.time,time)
+      const raw=encodeBattle(s,inputs)
+      assert.equal(JSON.parse(raw)[0],version)
+      const {state}=decodeBattle(raw)
+      const task=boat=>patrolTask(boat,'',null,forecast(boat))
+      assert.deepEqual(task(state),task(s))
+      return task(state)
+    }
+    const pending=at(59)
+    assert.match(pending.deadline,/Orders at 01:00/)
+    assert.doesNotMatch(JSON.stringify(pending),/Recall|Relief|Within|Beyond|Petrel/)
+    const issued=at(60)
+    assert.equal(issued.task,(wait?'Within':'Beyond')+' 900 m at 03:00')
+    assert.equal(issued.deadline,Math.ceil(Math.hypot(s.x-s.battle.duty.x,s.y-s.battle.duty.y))+' m from start')
+    if(mode==='queue')assert.equal(issued.next,'Bergen held')
+    if(mode==='berth'){
+      assert.match(issued.next,/Bergen \d+ m to line/)
+      const late=at(180)
+      assert.equal(late.task,'Stay within 900 m')
+      assert.match(late.deadline,/Until arrival or 04:00/)
+      assert.equal(at(239).task,late.task)
+    }
+    const end=at(mode==='berth'?240:180)
+    assert.equal(end.task,'Return via West exit')
+    assert.match(end.deadline,/12 s hold · Patrol ends 22:00/)
+  }
+  for(const mode of ['slot','exchange','ocean112','ocean207-2'])
+    assert.equal(waypointControls(startEncounter(0,false,0,true,mode)),false,mode)
 })
