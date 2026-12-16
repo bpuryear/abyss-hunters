@@ -20,7 +20,7 @@ import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
 import './dispatch-desk.css'
-import {sealedHelm,manualOrders} from './helm-action.js'
+import {sealedHelm,manualOrders,waypointPatrol} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
@@ -874,7 +874,7 @@ function start(state,restored=null){
   const sealed=sealedHelm(state)
   const manual=manualOrders(state)
   $('game').classList.toggle('manualOrders',manual)
-  $('game').classList.toggle('brokenConvoy',!!state.battle?.kelda145)
+  $('game').classList.toggle('waypointPatrol',waypointPatrol(state))
   $('game').classList.toggle('regionalOrders',!!state.battle?.reports166)
   for(const name of ['course','guide','foldGuide','waypoint'])act(name).hidden=manual
   act('cuts').hidden=sealed
@@ -1165,7 +1165,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
     const lane=$(s.battle.traffic.diverted?'alternateLane':'mainLane')
     const route=lane.matches('.holdReset,.closed,.inbound')||lane.firstElementChild.id==='holdClock'||s.battle.plan?.seconds
       ?[lane.firstElementChild.textContent,lane.lastElementChild.textContent].join(' · '):''
-    const warning=s.battle.kelda145&&!$('plotNotice').hidden?$('plotNotice').textContent:''
+    const warning=waypointPatrol(s)&&!$('plotNotice').hidden?$('plotNotice').textContent:''
     hint.textContent=values.exception||route||warning||caption
   }
 }
@@ -1418,7 +1418,7 @@ function refresh(){
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
-    if(b.plan&&(!shell||b.kelda145))routeOrders(b,projection)
+    if(b.plan&&(!shell||waypointPatrol(s)))routeOrders(b,projection)
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned){
@@ -2300,9 +2300,9 @@ async function finishBattleSave(leave,expected){
 // The patrol uses the three reading bank. Other modes still offer the
 // wider optional compact helm from helm.css.
 const compactWidth=matchMedia('(min-width:1100px)')
-// Broken convoy uses the same layout with the original Auto and waypoint orders.
+// Crossings use the same layout with the original Auto and waypoint orders.
 function patrolLayout(state){
-  return state?.single&&(manualOrders(state)||state.battle?.kelda145)
+  return state?.single&&(manualOrders(state)||waypointPatrol(state))
 }
 const patrolWidth=matchMedia('(min-width:960px)')
 compactWidth.addEventListener('change',()=>{

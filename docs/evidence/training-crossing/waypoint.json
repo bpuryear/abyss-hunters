@@ -1,0 +1,114 @@
+{
+  "raw": "[4,145,0,[[0,\"crossing\",1]],874784752]",
+  "sha256": "3798c0947ef641e89e9cd9ad2d82ff37647f911c19600cb9d8a2ca3d12a54528",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "steps": [
+    {
+      "name": "start",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "external",
+      "paused": true
+    },
+    {
+      "name": "orders",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "tools",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "plot",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "stationsToggle",
+      "paused": true
+    },
+    {
+      "name": "cancel-plot",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "stationsToggle",
+      "paused": true
+    },
+    {
+      "name": "preview",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "",
+      "panel": "Review course\nWest exit · Paused at 00:00\nNow · 16 kn\n15:18\nAfter W1\nNo entry by 22:00\nContinue\nBrake at W1\nOrder\nHold ends\nCool at\n12 kn\nNo hold\n—\n16 kn\nNo hold\n—\n22 kn\nNo hold\n00:53\n28 kn\nNo hold\n00:43\n\nNo turn before deadline · Proposed 16 kn\n\nNo full hold before the deadline.\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nSet W1 · 16 kn anyway",
+      "paused": true
+    },
+    {
+      "name": "cancel-preview",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "map",
+      "paused": true
+    },
+    {
+      "name": "w1",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "map",
+      "paused": true
+    },
+    {
+      "name": "w1-orders",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "w1-tools",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "direct",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "",
+      "panel": "Review course\nWest exit · Paused at 00:00\nNow · 16 kn\nNo entry by 22:00\nDirect entry\n15:18\nOrder\nHold ends\nCool at\n12 kn\nUncertain\n—\n16 kn\nUncertain\n—\n22 kn\nUncertain\n00:53\n28 kn\nUncertain\n00:43\n\nProposed 16 kn\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nGo direct · 16 kn",
+      "paused": true
+    },
+    {
+      "name": "after-direct",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "",
+      "paused": true
+    },
+    {
+      "name": "manual",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "patrolTaskNow",
+      "paused": true
+    },
+    {
+      "name": "auto",
+      "clock": "00:00",
+      "task": "Hunt Petrel\nPatrol ends 22:00",
+      "focus": "patrolTaskNow",
+      "paused": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

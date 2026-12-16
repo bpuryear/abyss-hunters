@@ -7,3 +7,10 @@ export function sealedHelm(s){
 export function manualOrders(s){
   return !!s?.battle?.reports166||sealedHelm(s)
 }
+
+// These patrols retain Auto, W1 and Direct. Dispatch duties have their
+// own order flow even in journals that share the same crossing chart.
+export function waypointPatrol(s){
+  const b=s?.battle
+  return !!(s?.single&&(b?.kelda145||b?.civilianCrossing&&!b.ocean110&&!b.duty))
+}

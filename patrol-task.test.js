@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {commandWatch} from './command-watch.js'
+import {manualOrders,waypointPatrol} from './helm-action.js'
 import {startEncounter} from './planner.js'
 import {decodeBattle,pilotDrill} from './single-check.js'
 import {forecast,order,step} from './sim.js'
@@ -106,4 +107,57 @@ test('a second-zero withdrawal retains Auto and shows the planned leg in Orders'
     assert.ok(view.orders.includes(view.next))
     assert.equal(s.battle.guided,true)
   }
+})
+
+test('crossing drill journals keep waypoint orders separate from dispatch duties',()=>{
+  const start=mode=>startEncounter(145,true,0,true,mode)
+  for(const mode of ['crossing75','crossing80','crossing','kelda155']){
+    const s=start(mode)
+    assert.equal(waypointPatrol(s),true,mode)
+    assert.equal(manualOrders(s),false,mode)
+  }
+  for(const mode of ['relief','recall','sealed','berth','queue','slot','exchange','ocean199-2']){
+    assert.equal(waypointPatrol(start(mode)),false,mode)
+  }
+})
+
+test('crossing updates the forecast on release and on switching exits without advancing time',()=>{
+  const s=startEncounter(145,true,0,true,'crossing')
+  const view=()=>patrolTask(s,'',undefined,forecast(s))
+  assert.equal(view().deadline,'Patrol ends 22:00')
+  assert.equal(view().next,'West exit · ETA 15:18')
+  order(s,'guide')
+  assert.equal(s.battle.guided,false)
+  assert.equal(view().next,'West exit · ETA 15:19')
+  assert.ok(order(s,'divert'))
+  assert.equal(s.battle.guided,true)
+  assert.equal(view().next,'East exit · ETA 16:55')
+  assert.equal(s.time,0)
+})
+
+test('crossing keeps both lane reports accessible when urgent water takes priority',()=>{
+  const s=startEncounter(48,true,0,true,'crossing')
+  while(!s.result&&s.time<860)step(s)
+  const view=patrolTask(s,'',undefined,forecast(s))
+  assert.equal(s.time,860)
+  assert.match(view.exception,/Water 66% rising/)
+  assert.match(view.orders,/Selected · West exit · Hold 12 s · Convoy · Bergen in circle/)
+  assert.match(view.orders,/Alternate · East exit · Hold 12 s · Closed · 00:29 left/)
+})
+
+test('a closed West exit replaces the five-second hold with the traffic state',()=>{
+  // Isolate the same return phase as the seed 562 hold-loss regression.
+  const s=startEncounter(562,true,0,true,'crossing')
+  while(!s.result&&s.time<895)step(s)
+  assert.equal(s.time,895)
+  s.battle.secured=s.time
+  for(let i=1;i<=5;i++){
+    step(s)
+    assert.equal(patrolTask(s).task,'Hold West exit · '+i+'/12 s')
+  }
+  step(s)
+  const view=patrolTask(s)
+  assert.equal(view.task,'West exit closed')
+  assert.match(view.orders,/Bergen in circle/)
+  assert.equal(s.battle.plan.seconds,0)
 })

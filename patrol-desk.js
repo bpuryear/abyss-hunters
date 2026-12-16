@@ -40,7 +40,7 @@ export function mountDesk(game,$,act,onOrders){
     const outside=game.classList.contains('exterior')
     let controls=groups[name]
     if(name==='Orders'&&game.classList.contains('sealedHelm'))controls=['watchEvent','changeLane','#orderDetails','brief']
-    if(game.classList.contains('brokenConvoy')){
+    if(game.classList.contains('waypointPatrol')){
       if(name==='Orders')controls=['brief','changeLane','guide','#orderDetails']
       if(name==='Tools'&&!outside)controls=['waypoint','direct',...controls]
     }

@@ -65,7 +65,7 @@ export function observeScene(game,repaint){
     const patrol=game.classList.contains('patrolShell')
     for(const el of panels){
       if(el===canvas||el.hidden)continue
-      if(el===review&&!(patrol&&!outside&&game.classList.contains('brokenConvoy')&&review.open&&review.dataset.screen==='reviewCourse'))continue
+      if(el===review&&!(patrol&&!outside&&game.classList.contains('waypointPatrol')&&review.open&&review.dataset.screen==='reviewCourse'))continue
       const box=overlap(area,el.getBoundingClientRect())
       if(!box||getComputedStyle(el).visibility==='hidden')continue
       if(outside){
