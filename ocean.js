@@ -1008,9 +1008,21 @@ export function createOcean(canvas){
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
- canvas.addEventListener('pointerdown',ev=>{canvas.setPointerCapture(ev.pointerId);drag=ev})
- canvas.addEventListener('lostpointercapture',()=>drag=null)
+ // Touch pointers can get implicit capture even when another pointer owns the orbit.
+ canvas.addEventListener('pointerdown',ev=>{
+   if(drag)return
+   canvas.setPointerCapture(ev.pointerId)
+   drag=ev
+ })
+ function endOrbit(ev){
+   if(!drag||ev&&drag.pointerId!==ev.pointerId)return
+   drag=null
+   render.onOrbitEnd?.()
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,endOrbit)
  canvas.addEventListener('pointermove',ev=>{
+   if(drag?.pointerId!==ev.pointerId)return
+   render.onOrbit?.()
    if(!drag)return
    releasePin()
    if(autoElevation&&Number.isFinite(baseElevation))el=e=baseElevation
@@ -1021,6 +1033,7 @@ export function createOcean(canvas){
  })
  canvas.addEventListener('wheel',ev=>{
    ev.preventDefault()
+   render.onOrbit?.(true)
    releasePin()
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
@@ -1495,7 +1508,8 @@ export function createOcean(canvas){
    const saved={a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit}
    return ()=>{
      ;({a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit}=saved)
-     lastMotion=drag=null
+     lastMotion=null
+     endOrbit()
      cut=true
      cached=''
    }

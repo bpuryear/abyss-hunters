@@ -76,3 +76,27 @@ OUT=/tmp/pointer-new node tools/photo-pointer.mjs
 ```
 
 To reproduce the old behavior, set BUILD to the 203c7fc standalone, change OUT and append --baseline.
+
+## One pointer per orbit
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) · [Before on ef0ec1e](evidence/orbit-touch/before.json) · [After](evidence/orbit-touch/after.json)
+
+Restore the paused Open ocean journal in [the replay](../tools/orbit-touch.mjs). Press V and Shift+G. Drag one finger 70 px right and leave it still. Put another finger down farther right and move only that finger by 90 px.
+
+| At 1152×720 | Previous | Revised |
+| --- | --- | --- |
+| First drag | [298°](evidence/orbit-touch/before-first.jpg) | [298°](evidence/orbit-touch/after-first.jpg) |
+| Second finger moves | [329°](evidence/orbit-touch/before-second.jpg) | [298°](evidence/orbit-touch/after-second.jpg) |
+| Cancel both, start mouse drag, tap with a finger and continue dragging | [353° stayed at 353°](evidence/orbit-touch/before-continued.jpg) | [323° advanced to 347°](evidence/orbit-touch/after-continued.jpg) |
+
+Only the pointer that started the orbit can turn the view or finish that drag. After cancellation or release, start a fresh drag to change direction. The test uses Chromium touch emulation on Linux. Physical touch devices and trackpads remain untested.
+
+```sh
+BUILD=/tmp/ef0ec1e.html OUT=results/orbit-before node tools/orbit-touch.mjs --baseline
+npm run build && npm run offline
+OUT=results/orbit-after node tools/orbit-touch.mjs
+```
+
+Press P and choose Bow. A second finger moving alone used to switch Bow to Free. Now Bow survives and the original finger still switches to Free on movement. The initial replay read Bow too early on that last step. The saved test waits for each move to reach the canvas. Escape restores the held view. Shift+G releases it. The clock stayed paused at 00:00, orders stayed 037°, 10 kn and 39 m, and the manual save stayed byte-identical.
+
+An [independent desktop replay](evidence/orbit-touch/desktop.json) checked drag, release, wheel, P → Bow → Escape, a one-degree heading edit and V twice. Zoom kept the angle but [cropped the stern slightly](evidence/orbit-touch/zoom.jpg). Entering Photo during a drag kept the orbit indicator active until release.

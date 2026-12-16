@@ -1,0 +1,170 @@
+{
+  "baseline": false,
+  "raw": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"heading\",37],[0,\"speed\",10],[0,\"depth\",39]],386443104]",
+  "browser": "156.0.8078.79",
+  "sha256": "9475ec0d91aeb05b3e72a5778b072cd9c85621fbf3e432d3c56a745461d2c9ce",
+  "runs": [
+    {
+      "stage": "start",
+      "angle": "View 274° W",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "chart",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "drag",
+      "angle": "View 326° NW",
+      "held": "Held",
+      "moving": true,
+      "photo": false,
+      "preset": "free",
+      "focus": "",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "released",
+      "angle": "View 326° NW",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "zoom",
+      "angle": "View 326° NW",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "bow",
+      "angle": "",
+      "held": "Held",
+      "moving": false,
+      "photo": true,
+      "preset": "bow",
+      "focus": "leavePhoto",
+      "time": "00:00 / 120:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "returned",
+      "angle": "View 326° NW",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "stationsToggle",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "helm",
+      "angle": "View 326° NW",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "dial-head",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "roundtrip",
+      "angle": "View 326° NW",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "dial-head",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "interrupted",
+      "angle": "",
+      "held": "Held",
+      "moving": true,
+      "photo": true,
+      "preset": "bow",
+      "focus": "leavePhoto",
+      "time": "00:00 / 120:00",
+      "paused": true,
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "final",
+      "angle": "View 350° N",
+      "held": "Held",
+      "moving": false,
+      "photo": false,
+      "preset": "free",
+      "focus": "stationsToggle",
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    }
+  ],
+  "losses": [],
+  "errors": []
+}
