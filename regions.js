@@ -1,3 +1,4 @@
+import {crossingHull} from './naval-register.js'
 import {wwii} from './fleet.js'
 import {later} from './fleet-late.js'
 
@@ -9,5 +10,9 @@ export const regions=[
 ]
 export const fleets=[...wwii,...later]
 const slots={P5:5,P6:6,P7:7,P8:8,P9:9,C04:0,C05:1,C06:2,C07:4,Sable:3}
-export const vesselFor=(c,id)=>fleets[c?.region]?.[slots[id]]
+export function vesselFor(c,id){
+  const slot=slots[id]
+  if(c?.region===2&&slot>=5&&c.transit)return crossingHull(c.transit)
+  return fleets[c?.region]?.[slot]
+}
 export const periodOrder=c=>c?.region===undefined||c.region===2?'Cruise strike':'Port blackout'

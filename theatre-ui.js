@@ -84,7 +84,7 @@ export function subjectName(s,id){
   const member=s.battle?.convoy?.members.find(v=>v.id===id)
   if(member)return member.name
   const contact=watchView(s).contacts.find(v=>v.id===id)
-  if(s.battle?.reports166&&contact?.role==='Traffic')return vesselFor(s.battle.c,id)?.name??'Traffic'
+  if((s.battle?.reports166||s.battle?.c?.transit)&&contact?.role==='Traffic')return vesselFor(s.battle.c,id)?.name??'Traffic'
   return contact?.name.split(' · ').at(-1)||(s.battle?.survey164&&id&&id!=='Sable'?'Unknown contact':'Sable')
 }
 export function renderUnits(s,focusId,$,act,showSidebar=true){
