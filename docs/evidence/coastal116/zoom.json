@@ -1,0 +1,110 @@
+[
+  {
+    "id": "kobben",
+    "tag": "near",
+    "frame": 4,
+    "geometry": 949,
+    "length": 45.20000076293945,
+    "deckTriangles": 1004,
+    "distance": 389.4159919278564,
+    "start": 0,
+    "count": 62748,
+    "total": 62748
+  },
+  {
+    "id": "kobben",
+    "tag": "far",
+    "frame": 5,
+    "geometry": 949,
+    "length": 45.20000076293945,
+    "deckTriangles": 0,
+    "distance": 714.6610536454773,
+    "start": 0,
+    "count": 39120,
+    "total": 62748
+  },
+  {
+    "id": "kobben",
+    "tag": "return",
+    "frame": 6,
+    "geometry": 949,
+    "length": 45.20000076293945,
+    "deckTriangles": 1004,
+    "distance": 389.4159919278564,
+    "start": 0,
+    "count": 62748,
+    "total": 62748
+  },
+  {
+    "id": "type206",
+    "tag": "near",
+    "frame": 4,
+    "geometry": 949,
+    "length": 47.829999923706055,
+    "deckTriangles": 4416,
+    "distance": 389.44088325290676,
+    "start": 0,
+    "count": 40134,
+    "total": 40134
+  },
+  {
+    "id": "type206",
+    "tag": "far",
+    "frame": 5,
+    "geometry": 949,
+    "length": 47.829999923706055,
+    "deckTriangles": 0,
+    "distance": 714.7010080330092,
+    "start": 0,
+    "count": 20208,
+    "total": 40134
+  },
+  {
+    "id": "type206",
+    "tag": "return",
+    "frame": 6,
+    "geometry": 949,
+    "length": 47.829999923706055,
+    "deckTriangles": 4416,
+    "distance": 389.4408832529067,
+    "start": 0,
+    "count": 40134,
+    "total": 40134
+  },
+  {
+    "id": "zwaardvis",
+    "tag": "near",
+    "frame": 4,
+    "geometry": 949,
+    "length": 65.86999893188477,
+    "deckTriangles": 2672,
+    "distance": 389.5529401929755,
+    "start": 0,
+    "count": 57420,
+    "total": 57420
+  },
+  {
+    "id": "zwaardvis",
+    "tag": "far",
+    "frame": 5,
+    "geometry": 949,
+    "length": 65.86999893188477,
+    "deckTriangles": 1040,
+    "distance": 714.8997385475875,
+    "start": 0,
+    "count": 33108,
+    "total": 57420
+  },
+  {
+    "id": "zwaardvis",
+    "tag": "return",
+    "frame": 6,
+    "geometry": 949,
+    "length": 65.86999893188477,
+    "deckTriangles": 2672,
+    "distance": 389.55294019297537,
+    "start": 0,
+    "count": 57420,
+    "total": 57420
+  }
+]

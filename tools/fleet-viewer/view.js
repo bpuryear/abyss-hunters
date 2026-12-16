@@ -50,7 +50,7 @@ async function load(v){
  const mixer=new T.AnimationMixer(m)
  mixer.clipAction(clip).play()
  root.updateMatrixWorld()
- const size=v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53)
+ const size=v.model==='zwaardvis'?6.35:v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53)
  const center=m.localToWorld(new T.Vector3(...v.focus))
  root.userData={mixer,lamps,smoke,shadow,detail:{size,center}}
  if(lamps){
@@ -247,6 +247,8 @@ function fit(){
  cam.zoom=1
  controls.target.set(0,0,0)
  cam.position.set(...orientations[pose])
+ // Look beneath the projecting wing so the painted number stays visible.
+ if(pose==='detail'&&selected().some(i=>fleet[i].model==='zwaardvis'))cam.position.y=255
  if(pose==='mount'&&selected().some(i=>raisedMountView.has(fleet[i].model)))cam.position.y=1375
  controls.update()
  cam.updateMatrixWorld()

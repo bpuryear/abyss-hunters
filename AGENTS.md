@@ -275,3 +275,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/deck-closeups` on #263. [Compare the five European deck views](docs/DECK_CLOSEUPS.md) at matched times, check the rolling tug, rescue helicopter, suspended stores, launch and landing boats, review silhouette and draw cost. Keep the existing patrol and control assignments.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/deck-families` on #264. [Compare different generations of exterior art](docs/DECK_FITTINGS.md) at Dusk, check the existing three power states, compare ships in Coastal drill, then zoom away and return. Build retains the campaign and control inputs.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/coastal-boats` on #265. [Compare Kobben, Type 206 and Zwaardvis](docs/COASTAL_BOATS.md) at the same scale, play Coastal drill scenarios 4 and 5, inspect waterlines, moving deck art, zoom, Home, chart and reload. Build retains scheduled traffic and campaign logic.
