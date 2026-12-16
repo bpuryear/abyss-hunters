@@ -29,9 +29,12 @@ test('West Pier follow-up replaces the closure and preserves a single patrol cre
     const links=history.filter(e=>e.patrol===2)
     assert.deepEqual(links.map(e=>e.title),[returned?'Return to Faslane':'Reykjavík accord'])
     assert.match(links[0].detail,/recorder and West Pier supplies/)
-    const {completed,assigned,assisted}=serviceLedger(c)
+    const {completed,assigned,assisted,followupAssists}=serviceLedger(c)
+    assert.equal(followupAssists,Number(returned))
     assert.deepEqual([completed,assigned,assisted],[Number(returned),1,0])
     const review=commandReview(c)
+    assert.equal(pier.detail.includes('West Pier assist'),returned)
+    assert.equal(review.includes('West Pier assist'),returned)
     assert.match(review,/06:18:00 · Weather recorder aboard.*06:20:00 · West Pier supplies aboard/)
     assert.match(review,returned?/Both delivered to Faslane/:/Both still aboard at ceasefire. No delivery credited/)
   }
@@ -45,4 +48,18 @@ test('Pre-accord port record orders simultaneous pickups before the delivery',()
   assert.deepEqual(events.map(e=>e.place),['Recorder','West Pier','Faslane'])
   assert.match(events[2].detail,/delivered the weather recorder and West Pier supplies/)
   assert.match(commandReview(c),/Both delivered to Faslane/)
+  assert.equal(serviceLedger(c).followupAssists,1)
+})
+
+test('A follow-up needs both deliveries on recovery and stays separate from free patrol service',()=>{
+  const c=recovery(true)
+  c.portReport.responder='Sable'
+  const {assisted,followupAssists,completed}=serviceLedger(c)
+  assert.deepEqual([assisted,followupAssists,completed],[1,1,1])
+  for(const field of ['collectedAt','suppliesAt']){
+    const incomplete=structuredClone(c)
+    delete incomplete.secondReport[field]
+    assert.equal(serviceLedger(incomplete).followupAssists,0)
+  }
+  assert.equal(serviceLedger({...c,mission:'replacement'}).followupAssists,0)
 })

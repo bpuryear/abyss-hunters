@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {nextCaptain,loadCaptain,saveCaptain,endCaptain,settleCaptain} from './captain-save.js'
 import {prepareDeparture,campaignHint} from './captain-flow.js'
-import {serviceLedger} from './captain-review.js'
+import {commandReview,serviceLedger} from './captain-review.js'
 import {optionalSupplies,canTakeSupplies,pierSite,ceasefireAt} from './captain-calendar.js'
 import {order,step} from './sim.js'
 import {record} from './single-check.js'
@@ -65,9 +65,15 @@ for(const take of [true,false])for(const returnHome of [true,false]){
     command('speed',9)
     advance(768)
     assert.ok(canTakeSupplies(s))
-    const before=checkpoint().replay.state
+    const prior=checkpoint()
+    const before=prior.replay.state
     if(take)command('takeSupplies')
     const saved=checkpoint()
+    assert.equal(serviceLedger(saved.career).followupAssists,0)
+    if(take){
+      assert.equal(order(saved.replay.state,'takeSupplies'),false)
+      assert.equal(saved.replay.state.battle.career.suppliesAt,768)
+    }
     assert.equal(campaignHint(saved).includes('Recorder + supplies aboard'),take)
     assert.deepEqual(s.goal,before.goal)
     for(const k of ['time','targetHeading','targetSpeed','targetDepth'])assert.equal(s[k],before[k])
@@ -79,12 +85,27 @@ for(const take of [true,false])for(const returnHome of [true,false]){
       assert.equal(restored.result,'win')
       const port=settleCaptain(career,restored,store.getItem(),store)
       assert.ok(port.ok)
-      assert.ok(endCaptain(port.career,null,port.raw,store).ok)
+      const reloaded=loadCaptain(store)
+      assert.ok(reloaded.inPort)
+      assert.equal(serviceLedger(reloaded.career).followupAssists,Number(take))
+      assert.equal(commandReview(reloaded.career).includes('West Pier assist'),take)
+      assert.ok(endCaptain(reloaded.career,null,reloaded.raw,store).ok)
     }else assert.ok(endCaptain(career,restored,store.getItem(),store).ok)
     const final=loadCaptain(store).career
     assert.equal(final.ending.collectedAt,590)
     assert.equal(final.ending.suppliesAt,take?768:undefined)
-    assert.equal(serviceLedger(final).completed,Number(returnHome))
+    const review=commandReview(final)
+    assert.equal(review.includes('West Pier assist'),take&&returnHome)
+    for(const c of [final,loadCaptain(store).career]){
+      const beforeReview=structuredClone(c)
+      assert.equal(commandReview(c),review)
+      const {completed,assisted,followupAssists}=serviceLedger(c)
+      assert.deepEqual([completed,assisted,followupAssists],[Number(returnHome),0,Number(take&&returnHome)])
+      assert.deepEqual(c,beforeReview)
+    }
+    const earlier=loadCaptain({getItem:()=>prior.raw})
+    assert.equal(serviceLedger(earlier.career).followupAssists,0)
+    assert.ok(canTakeSupplies(earlier.replay.state))
   })
 }
 
@@ -93,6 +114,7 @@ test('Existing Reid reports retain their single cargo and reject impossible foll
     const store={getItem:()=>raw,setItem:()=>assert.fail('Invalid report written')}
     const {career}=loadCaptain(store)
     assert.equal(career.secondReport?.suppliesAt,undefined)
+    assert.equal(serviceLedger(career).followupAssists,0)
     if(!career.secondReport||career.ending||career.waiting)continue
     for(const suppliesAt of [566,1201,601.5,null]){
       career.secondReport.suppliesAt=suppliesAt

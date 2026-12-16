@@ -191,7 +191,7 @@ export function captainFlow(show,launch,button,home){
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
-      second.suppliesAt?'Weather recorder and pier supplies delivered.':
+      second.suppliesAt?'Weather recorder and pier supplies delivered. One assignment and one West Pier assist credited.':
       captain.mission==='recovery'?(second.collectedAt?'Weather recorder delivered.':'Returned without the weather recorder.'):
       second.collectedAt?(captain.mission==='explore'?'Island mail':assignment(captain))+' delivered.':captain.mission==='explore'?(captain.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
