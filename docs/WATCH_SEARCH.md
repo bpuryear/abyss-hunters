@@ -141,3 +141,34 @@ node tools/bergen-watch.mjs
 node tools/late-watch-chart.mjs
 npm test
 ```
+
+## Predicting the Watch exit
+
+[Roadmap follow-up to #204](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7773907467) asked whether a player could tell what Back would do. The report describes 08:41. The boat is at 08:52. Latest returns to the newest sample inside Watch. Back leaves Watch. Keep the current Back wording and a single patrol clock pending player evidence.
+
+### Shuffled predictions
+
+The facilitator used the same 08:52 manual journal (checksum 63935589) for each trial. Two fresh Astra 6.3 readers saw one unlabelled capture each at 1440×900 with 120% text. Each prediction was entered before the replay left Watch. Neither reader saw the outcome or the other answer. [Responses and measured exits](evidence/watch-exit/predictions.json)
+
+| Trial | Report | Boat | Predicted after 250 ms | Observed |
+| --- | --- | --- | --- | --- |
+| [A](evidence/watch-exit/A.jpg) | 08:41 | 08:52 | 09:00, moving at 32× time | 09:00 |
+| [B](evidence/watch-exit/B.jpg) | 08:41 | 08:52 | 08:52, still paused | 08:52 |
+
+Reader A noted that the arithmetic assumes minutes and seconds. Neither missed the exit mode. These are two model readings of still frames. They do not establish human recognition or interaction speed. If players identify both times but miss the rate, compare an action-first label on the existing button.
+
+### Reproduction
+
+Run the ordinary matrix for regression coverage. For a facilitated session use a fresh output directory for each participant. Show only the requested capture, ask the printed questions and enter the answer without identifying the mode. The runner waits for a prediction before advancing and writes both outcomes to report.json. The starting mode is randomized, so the letters can reverse.
+
+```sh
+npm run build && npm run offline
+OUT=results/watch-exit node tools/bergen-watch.mjs
+OUT=results/watch-reader-01 node tools/bergen-watch.mjs --study
+```
+
+### Regression results
+
+[Chromium replay](evidence/watch-exit/replay.json) on 9c95349 at 1280×720 (100%), 1440×900 and 1920×1080 (120%). In all three paused runs, [Latest](evidence/watch-exit/latest.jpg) cleared the query, restored the original report rows in order, showed Now 08:52 and focused the slider. Enter on Back left the patrol paused.
+
+Independent review found that testing Escape alone could miss a broken Back button. The final matrix also clicks Back directly with the search active. All 12 exits preserved orders and the exact manual journal. In all six keyboard cases the first Escape restored the list, left the 08:41 sample selected and held the patrol at 08:52 through 500 ms. The second Escape or a direct click returned at 08:52. Advancing the controlled clock by 250 ms yielded 09:00 in all six running cases and 08:52 in all six paused cases. Build, offline export and 1,403 unit tests passed. No production code changed.
