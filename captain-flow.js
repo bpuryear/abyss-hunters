@@ -1,5 +1,5 @@
 import {ceasefireAt} from './captain-calendar.js'
-import {retrospective} from './captain-review.js'
+import {ferryCredit,firstDuty,retrospective} from './captain-review.js'
 import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -130,15 +130,14 @@ export function captainFlow(show,launch,button,home){
   function port(){
     const first=captain.portReport,second=captain.secondReport
     const archived=second&&second.time>=ceasefireAt
-    const passengers=first.responder==='Sable'?'Sable brought Morrow’s passengers safely to port.':
-      first.responder==='Lark'?'Lark took Morrow’s passengers when Sable missed the transfer.':'Morrow’s request remains open.'
+    const passengers=ferryCredit(first)
     const sailing=!first.reliefAvailable?'Lark unavailable. West Pier needs transport.':
       first.responder==='Sable'?'Lark can sail with the mail on 19 June at 06:00 UTC.':
-      first.responder==='Lark'?'Lark’s 19 June sailing is cancelled. Supplies await collection at West Pier.':'No island assignment confirmed.'
+      first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'No island assignment confirmed.'
     const delivery=second&&(second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
-    show('Patrol '+(second?2:1)+' · Returned to port',
-      '<p>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
+    show('HMS Sable · Patrol '+(second?2:1),
+      '<p>'+(second?assignment(captain):firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
       (second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
       (second?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
@@ -146,7 +145,7 @@ export function captainFlow(show,launch,button,home){
     if(!second)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port)
     document.getElementById('serviceRecord').onclick=()=>{
       show('Service record','<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane</p>'+
-        '<p>Patrol 1 · 18 June 1984 · '+assignment(first)+'<br>'+passengers+'</p>'+
+        '<p>Patrol 1 · 18 June 1984 · '+firstDuty(first)+'<br>'+passengers+'</p>'+
         (second?'<p>Patrol 2 · 19 June 1984 · '+assignment(captain)+'<br>'+delivery+'</p>':'')+
         '<button id="portBack">Back to port</button>','')
       document.getElementById('portBack').onclick=port
