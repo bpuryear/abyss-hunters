@@ -1,5 +1,7 @@
 # A historical fleet for Abyss
 
+[Updated production atlas and individual ship candidates](FLEET_ATLAS.md)
+
 Start with **six submarines and six escorts** that can share visual research across the 1984 North Atlantic design brief and the 1987 sandbox. Produce one contrasting pair at a time. Keep the existing WWII model commitments in parallel. The [register](FLEET_REGISTER.csv) proposes **250 new military and naval service families**, including 174 assigned to Cold War waves. The register is a research list. [Issue #1](https://github.com/bpuryear/abyss-hunters/issues/1) controls build priority, including the UI work in #102. This proposal supports [comparative research #8](https://github.com/bpuryear/abyss-hunters/issues/8) and [scale review #3](https://github.com/bpuryear/abyss-hunters/issues/3).
 
 ## What the comparison actually counts
