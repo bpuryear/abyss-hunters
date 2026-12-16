@@ -1371,6 +1371,7 @@ function refresh(){
   act('damage').classList.toggle('leaking',!!s.single&&condition(s.battle.own).flooding)
   const timer=$('clock')
   timer.textContent=s.battle?.career?clock(s.time):clock(s.time)+' / '+clock(s.deadline)
+  timer.classList.toggle('campaignElapsed',!!s.battle?.career)
   timer.classList.toggle('patrolClock',!!s.battle?.patrol204)
   if(s.battle?.patrol204&&!s.battle.career){
     timer.title='Elapsed game time / Patrol limit'

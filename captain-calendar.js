@@ -12,6 +12,14 @@ export const inYardAtDeparture=report=>report.time<=nextMorning&&readyAt(report)
 // Journal reconstruction is bounded. A completed return needs no journal.
 export const replayLimit=mission=>mission==='free'||mission==='ferry'?2*nextMorning:nextMorning
 export const morningTime=s=>s.time-(s.battle?.career?.ferry?nextMorning:0)
+// Campaign departures use 06:00 UTC on consecutive days. Orders show
+// calendar time while the helm and historical chart keep elapsed minutes.
+export function campaignStamp(s){
+  const now=new Date(Date.UTC(1984,5,19,6,0,morningTime(s)))
+  return now.getUTCDate()+' June · '+now.toISOString().slice(11,19)+' UTC'
+}
+export const utc=(seconds,precise=false)=>new Date((21600+seconds)*1000).toISOString().slice(11,precise?19:16)
+export const trafficUTC=(start,end)=>utc(start,true)+'–'+utc(end,true)+' UTC'
 export const diversionAt=1800
 export const reopenAt=2100
 export const ceasefireAt=2700
