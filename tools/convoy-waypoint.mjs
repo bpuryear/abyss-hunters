@@ -131,7 +131,7 @@ try{
     await act('bookWatch')
     await shot('booked')
     const ordersBox=await p.locator('#patrolDesk').boundingBox(),receipt=await p.locator('#hint').boundingBox()
-    if(viewport.width<960)assert.ok(!ordersBox||ordersBox.y+ordersBox.height<=receipt.y,'Orders covers the booking receipt')
+    assert.ok(!ordersBox||ordersBox.y+ordersBox.height+8<=receipt.y,'Orders covers the booking receipt')
     assert.match(await p.innerText('#patrolTaskNow'),/Record Kelda/)
     const run=async()=>{
       await act('rate')
