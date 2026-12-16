@@ -30,7 +30,8 @@ export function workingDeck(asset){
   g.addEventListener('dispose',()=>skeleton.dispose())
   const p=new T.Vector3()
   let radius=0,start=0
-  const parts=asset.tracks.map(({axis,pivot,period,amplitude,delay,slide,count},i)=>{
+  const axle=new T.Vector3(1,0,0)
+  const parts=asset.tracks.map(({axis,pivot,period,amplitude,delay,slide,count,radius:wheelRadius},i)=>{
     const origin=new T.Vector3(...pivot)
     const direction=new T.Vector3(...axis)
     const travel=origin.length()+(slide?Math.abs(amplitude):0)
@@ -45,8 +46,10 @@ export function workingDeck(asset){
     const poses=Float32Array.from({length:97},(_,n)=>key(n/8))
     return (frame,f)=>{
       const value=poses[frame]+(poses[frame+1]-poses[frame])*f
-      if(slide)bone.position.copy(origin).addScaledVector(direction,value)
-      else bone.quaternion.setFromAxisAngle(direction,value)
+      if(slide){
+        bone.position.copy(origin).addScaledVector(direction,value)
+        if(wheelRadius)bone.quaternion.setFromAxisAngle(axle,-value/wheelRadius)
+      }else bone.quaternion.setFromAxisAngle(direction,value)
     }
   }).filter(Boolean)
   mesh.boundingSphere=new T.Sphere(new T.Vector3(),radius)

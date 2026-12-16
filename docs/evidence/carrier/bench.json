@@ -1,0 +1,25 @@
+{
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "unpackMs": {
+    "samples": 100,
+    "median": 3.419172,
+    "p95": 12.945689
+  },
+  "movingMs": {
+    "samples": 100,
+    "median": 0.00143,
+    "p95": 0.001928
+  },
+  "pausedMs": {
+    "samples": 100,
+    "median": 0.000015,
+    "p95": 0.000023
+  },
+  "distantMs": {
+    "samples": 100,
+    "median": 0.000009,
+    "p95": 0.000076
+  }
+}

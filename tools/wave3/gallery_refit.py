@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from slip import *
+sys.path.append(str(Path(__file__).resolve().parents[1]/'wave2'))
+from parking import positions
 
 rubber = '1c262f'
 canvas = 'cbb78c'
@@ -23,23 +25,51 @@ def fixed(label, point):
 def tractor(x, y, z, travel, color, tender):
     """A tug and service truck shunt on separate tracks between parked vehicles."""
     label = 'Deck service truck' if tender else 'Tow tractor'
-    with moving(label, (x,y,z), 'ty', travel, 12, 2 if tender else 0):
-        box(x,y,z+.27,1.81,3.84,.49,deck,.16)
-        box(x,y,z+.57,2.08,4.02,.55,color,.21,steel)
-        box(x,y+.67,z+1.11,1.66,1.56,.82,glass,.19)
-        box(x,y+.67,z+1.93,1.81,1.72,.12,color,.14,pale)
-        post(x+.48,y+.61,z+2.05,.12,.2,orange)
+    delay = 2 if tender else 0
+    round_lamps = base.name in ('forrestal','kiev')
+    roof = enamel if base.name in ('kiev','nimitz') else color
+    with moving(label, (x,y,z), 'ty', travel, 12, delay):
+        box(x,y,z+.27,1.53,3.84,.49,deck,.16)
+        # Recess the chassis around the wheels, leaving the mudguards clear.
+        box(x,y,z+.57,1.52,3.86,.38,deck,.12)
+        box(x,y,z+.57,2.08,1.4,.38,color,.06)
+        for end in sides:
+            box(x,y+end*1.88,z+.57,2.08,.26,.38,color,.11)
+        box(x,y,z+.94,2.08,4.02,.18,color,.11,steel)
+        # Lower painted sill, corner posts, divided windshield and sun visor.
+        box(x,y+.67,z+1.11,1.66,1.56,.25,color,.19)
+        box(x,y+.67,z+1.36,1.66,1.56,.57,glass,.19)
+        box(x,y+1.45,z+1.36,.052,.05,.57,color)
+        box(x,y+.67,z+1.93,1.81,1.72,.12,roof,.14,pale)
+        box(x,y+1.505,z+1.87,1.42,.13,.06,roof)
+        post(x+.48,y+.61,z+2.05,.135,.05,black)
+        post(x+.48,y+.61,z+2.10,.11,.15,orange)
+        # The louvers sit just inside the forward bumper's outer face.
+        box(x,y+2.014,z+.63,.83,.024,.41,ink)
+        if base.name == 'kiev':
+            for j in range(-4,5):
+                box(x+j*.085,y+2.033,z+.66,.032,.018,.35,steel)
+        else:
+            for j in range(4):
+                box(x,y+2.033,z+.665+j*.10,.77,.018,.032,pale)
         for s in sides:
             for t in sides:
                 a = y+t*1.23
-                def wheel(u,v,r,c):
-                    rod((x+u*s,a,z+.46),(x+v*s,a,z+.46),r,c,12)
-                wheel(.77,1.2,.46,rubber)
-                wheel(1.2,1.24,.266,steel)
-                wheel(1.24,1.27,.13,color)
                 box(x+s*.96,a,z+.94,.56,1.12,.14,white,.055)
-                box(x+s*.827,y+.67+t*.56,z+1.1,.07,.08,.89,color)
-                box(x+s*.64,y+t*2.01,z+.72,.38,.082,.16,white if t>0 else red)
+                box(x+s*.827,y+.67+t*.56,z+1.35,.07,.08,.58,color)
+                # Scrapes at the outer edge of the wheel guards.
+                stripe(x+s*1.204,a-.26,z+1.083,x+s*1.19,a+.08*t,.033,shade)
+                stripe(x+s*1.17,a+.15,z+1.083,x+s*1.18,a+.26,.021,rust)
+            box(x+s*.83,y+.56,z+1.36,.05,.045,.57,color)
+            box(x+s*.85,y+.26,z+1.26,.055,.16,.04,black)
+            box(x+s*.64,y-2.01,z+.72,.38,.082,.16,red)
+            u = x+s*.644
+            box(u,y+2.012,z+.69,.39,.04,.27,black)
+            if round_lamps:
+                rod((u,y+2.03,z+.825),(u,y+2.05,z+.825),.108,enamel,10)
+            else:
+                box(u,y+2.04,z+.747,.265,.02,.155,white)
+            box(u,y+2.035,z+.98,.19,.026,.055,orange)
             box(x+s*1.048,y,z+.68,.06,1.09,.24,black)
             for j in range(-2,3):
                 box(x+s*1.085,y+j*.18,z+.68,.048,.082,.24,enamel)
@@ -56,6 +86,20 @@ def tractor(x, y, z, travel, color, tender):
             for s in sides:
                 rod((x+s*.54,y-1.94,z+.46),(x,y-3.1,z+.33),.084,steel)
             post(x,y-3.13,z+.21,.14,.27,gold)
+
+    for t, suffix in ((1,' front axle'),(-1,' rear axle')):
+        a = y+t*1.23
+        with moving(label+suffix, (x,a,z+.46), 'ty', travel, 12, delay, radius=.46):
+            rod((x-.79,a,z+.46),(x+.79,a,z+.46),.091,ink,8)
+            for s in sides:
+                def wheel(u,v,r,c):
+                    rod((x+u*s,a,z+.46),(x+v*s,a,z+.46),r,c,24 if c==rubber else 12)
+                wheel(.77,1.2,.46,rubber)
+                wheel(1.2,1.24,.266,steel)
+                wheel(1.24,1.27,.13,color)
+                # One contrasting index mark per rim, staggered between axles.
+                box(x+s*1.248,a+t*.186,z+.419,.018,.119,.082,ink)
+                box(x+s*1.258,a+t*.186,z+.437,.008,.119,.046,white)
 
 
 def traffic(x,y,z,d,color,service):
@@ -258,4 +302,4 @@ stations = [
 
 for key, draw, *args in stations:
     refit(key)
-    finish(draw(*args))
+    finish(draw(*args),parking=positions(key) if draw is traffic else None)
