@@ -61,7 +61,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     </div>
     <div class="logMarks"><button data-first></button><button data-end></button></div>
     ${changes.length?`<section id="crewRecord">
-      <div><b></b><button data-prev-crew aria-label="Previous crew change"></button><button data-next-crew aria-label="Next crew change"></button></div>
+      <div><b></b><button data-prev-crew></button><button data-next-crew></button></div>
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
       <small></small>
     </section>`:''}
@@ -109,20 +109,26 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     crewPanel.querySelector('tbody').innerHTML=c?crewRows(c):'<tr><td colspan="5">No support assignment yet</td></tr>'
     const prev=changes.findLast(t=>t<f.time)
     const next=changes.find(t=>t>f.time)
-    for(const [button,time,label] of [[crewPanel.querySelector('[data-prev-crew]'),prev,'‹ Prev'],[crewPanel.querySelector('[data-next-crew]'),next,'Next ›']]){
+    for(const [button,time,label,name] of [
+      [crewPanel.querySelector('[data-prev-crew]'),prev,'‹ Prev','Previous'],
+      [crewPanel.querySelector('[data-next-crew]'),next,'Next ›','Next']
+    ]){
+      // Move directly to the updated sample before disabling the focused control.
+      if(time==null&&document.activeElement===button)range.focus()
       button.disabled=time==null
       button.textContent=label+(time==null?'':' '+clock(time))
+      button.setAttribute('aria-label',name+' crew change'+(time==null?'':' at '+clock(time)))
       button.onclick=()=>select(time)
     }
   }
   function select(time){
     const f=frames[time]
-    if(crewPanel)showCrew(f)
     range.value=time
     const past=time!==last
     root.toggleAttribute('data-past',past)
     age.textContent=past?clock(last-time)+' earlier':'Current depth'
     range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current'))
+    if(crewPanel)showCrew(f)
     plot()
     position.textContent=(past?'Review ':'Now ')+clock(time)
     actual.textContent='Actual '+f.depth+' m'

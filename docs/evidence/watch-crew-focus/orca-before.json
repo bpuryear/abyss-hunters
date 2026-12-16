@@ -1,0 +1,137 @@
+{
+  "baseline": true,
+  "sha256": "bd0573c8a32a71a32947eb16255d17275fc3dfe2dcd02f3ee5bc8900df2ba69b",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "05:55",
+          "focus": "Previous crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:55, 00:04 earlier, patrol held at 05:59",
+          "crew": "Crew 05:55 · 58 s left"
+        },
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "05:53",
+          "focus": "Previous crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:53, 00:06 earlier, patrol held at 05:59",
+          "crew": "Crew 05:53 · 59 s left"
+        },
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "04:15",
+          "focus": "BODY",
+          "disabled": true,
+          "exposed": true,
+          "ring": false,
+          "review": "04:15, 01:44 earlier, patrol held at 05:59",
+          "crew": "Crew 04:15 · 60 s left"
+        },
+        {
+          "direction": "next",
+          "label": "Next crew change",
+          "stamp": "05:53",
+          "focus": "Next crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:53, 00:06 earlier, patrol held at 05:59",
+          "crew": "Crew 05:53 · 59 s left"
+        },
+        {
+          "direction": "next",
+          "label": "Next crew change",
+          "stamp": "05:55",
+          "focus": "BODY",
+          "disabled": true,
+          "exposed": true,
+          "ring": false,
+          "review": "05:55, 00:04 earlier, patrol held at 05:59",
+          "crew": "Crew 05:55 · 58 s left"
+        }
+      ],
+      "start": {
+        "clock": "05:59",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "journal": "[2,0,359,[[0,\"ocean\",0],[352,\"support\",0],[359,\"pump\",null]],4097739365]"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    [
+      1152,
+      "prev",
+      "05:55",
+      "no time in accessible name"
+    ],
+    [
+      1152,
+      "prev",
+      "05:53",
+      "no time in accessible name"
+    ],
+    [
+      1152,
+      "prev",
+      "04:15",
+      "no time in accessible name"
+    ],
+    [
+      1152,
+      "prev",
+      "04:15",
+      "focus"
+    ],
+    [
+      1152,
+      "next",
+      "05:53",
+      "no time in accessible name"
+    ],
+    [
+      1152,
+      "next",
+      "05:55",
+      "no time in accessible name"
+    ],
+    [
+      1152,
+      "next",
+      "05:55",
+      "focus"
+    ]
+  ],
+  "orcaSpeechFromPreviousUntilSearch": [
+    "Previous crew change button.",
+    "Browse mode",
+    "Newest first",
+    "Review 05:55",
+    "Review 05:53",
+    "Review 04:15",
+    "Watch log SABLE　/　01:44 EARLIERPAUSED 05:59 · 38 M Review 04:15  Actual 38 m Ordered 38 m9.0 kn　·　036°　·　Water 0% Crew 04:15 · 60 s left SupportFloodingSpentLeftState WorkshopDrive 0% 0s 45s Ready QuartersHelm 0% 0s 15s Ready StoresTrim 0% 0s 30s Ready 50% water holds work. Switching keeps time spent. REPORTS Newest firstSelect a report to review depth. Orders appear one second later.",
+    "Latest button.",
+    "Next crew change button.",
+    "Review 05:53",
+    "Review 05:55"
+  ]
+}
