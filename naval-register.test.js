@@ -12,8 +12,8 @@ import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,116)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,89,9])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,121)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,94,9])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -229,8 +229,8 @@ for(const id of ['nimitz','forrestal','kittyhawk','kiev']){
   })
 }
 
-for(const [id,chassis,radius] of [['kortenaer',5,.46],['iwojima',4,.48]]){
-  test(id+' keeps the moving shadow under the tug and culls both axles with it',()=>{
+for(const [id,chassis,radius] of [['kortenaer',5,.46],['iwojima',4,.48],['stlaurent',6,.36]]){
+  test(id+' keeps the moving shadow under the vehicle and culls both axles with it',()=>{
     const root=navalModel(navalRegister.find(v=>v.model===id))
     const deck=root.children.find(o=>o.userData.fitting)
     const bones=deck.skeleton.bones
@@ -259,7 +259,7 @@ for(const [id,chassis,radius] of [['kortenaer',5,.46],['iwojima',4,.48]]){
       return [...ids].sort()
     }
     root.userData.detail(false)
-    assert.deepEqual(included(),[0,1,2,3])
+    assert.deepEqual(included(),id==='stlaurent'?[0,1,2,3,4,5]:[0,1,2,3])
     assert.equal(hull.userData.deckClose.value,false)
     root.userData.detail(true)
     assert.deepEqual(included(),bones.map((_,i)=>i))
@@ -267,3 +267,20 @@ for(const [id,chassis,radius] of [['kortenaer',5,.46],['iwojima',4,.48]]){
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   })
 }
+
+test('Protecteur keeps all three suspended loads and culls the six reels at distance',()=>{
+  const root=navalModel(crossingHull('transit-protecteur'))
+  const deck=root.getObjectByName('Working deck')
+  const g=deck.geometry
+  const visibleParts=()=>{
+    const drawn=new Set()
+    for(let i=0;i<g.drawRange.count;i++)drawn.add(g.attributes.skinIndex.getX(g.index.getX(i)))
+    return deck.skeleton.bones.filter((_,i)=>drawn.has(i)).map(b=>b.name)
+  }
+  root.userData.detail(false)
+  assert.deepEqual(visibleParts(),['Forward travelling stores','Waist travelling stores','After travelling stores'])
+  root.userData.detail(true)
+  assert.equal(visibleParts().filter(s=>s.startsWith('Cable reel')).length,6)
+  assert.equal(g.drawRange.count,g.index.count)
+  root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+})

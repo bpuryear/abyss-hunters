@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {componentSpan} from './component-span.mjs'
-import {navalRegister,waveTwo,yardShips,europeanStudies} from '../naval-register.js'
+import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies} from '../naval-register.js'
 
 const yard=process.argv.includes('--yard')
 const entries={}
@@ -52,7 +52,7 @@ for(const unit of navalRegister){
     assert(gap<.35,unit.model+' unattached halyard '+gap)
     packed.pin=pin
   }
-  if(yard)packed.deck=await packDeck(process.argv[2],unit.model,europeanStudies.includes(unit) ? .4 : 0)
+  if(yard)packed.deck=await packDeck(process.argv[2],unit.model,europeanStudies.includes(unit)||canadianStudies.includes(unit) ? .4 : 0)
   entries[unit.model]={...packed,distant:large.length/3}
 }
 writeFileSync(yard?'models/yard.json':'models/naval.json',JSON.stringify(entries,null,1)+'\n')

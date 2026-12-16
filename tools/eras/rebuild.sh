@@ -18,7 +18,7 @@ blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave2/animate.py
 cp "$out/animated/pennant.json" models/pennant.json
 node tools/pack-naval.mjs "$out"
 node tools/wave2/check.mjs "$out/animated"
-for script in american coastal north supply service tide regent hecla amur dubna tarawa iwojima newport narvik nordkapp whidbey blackswan bogue u175 fletcher enterprise yamato cavour courbet tegetthoff kortenaer bremen tromp suffren fearless kobben type206 zwaardvis
+for script in american coastal north supply service tide regent hecla amur dubna tarawa iwojima newport narvik nordkapp whidbey blackswan bogue u175 fletcher enterprise yamato cavour courbet tegetthoff kortenaer bremen tromp suffren fearless kobben type206 zwaardvis iroquois annapolis stlaurent restigouche protecteur
 do
   blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out"
 done
@@ -30,7 +30,7 @@ node tools/wave3/pack-refit.mjs "$out"
 node tools/pack-naval.mjs "$out" --yard
 blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave3/outfit.py -- "$out/props"
 blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave3/arcade.py -- "$out/props"
-for script in brass_lamp hood_lamp box_lamp canvas_pod enamel
+for script in brass_lamp hood_lamp box_lamp canvas_pod enamel maple
 do
   blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out/props"
 done

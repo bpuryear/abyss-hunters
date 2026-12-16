@@ -5,7 +5,8 @@ import {navalRegister} from './naval-register.js'
 import {navalModel,skySheen} from './models/naval.js'
 import {weatherHull} from './weathering.js'
 
-for(const [id,label,z,height] of [['tromp','Stores crane and drum pallet',-5,5],['suffren','Canot de servitude',.26,4.5]]){
+for(const [id,label,z,height] of [['tromp','Stores crane and drum pallet',-5,5],['suffren','Canot de servitude',.26,4.5],
+  ['protecteur','Waist travelling stores',0,7]]){
   test(id+' keeps the contact patch beneath the load through orbit, skips and restoration',()=>{
     const root=weatherHull(navalModel(navalRegister.find(unit=>unit.model===id)))
     skySheen(root)
