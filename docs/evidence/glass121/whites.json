@@ -1,0 +1,105 @@
+{
+  "width": 800,
+  "height": 500,
+  "minRGB": 250,
+  "before": [
+    {
+      "id": "cavour",
+      "mode": "lamp",
+      "day": 1796,
+      "night": 1186,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "fletcher",
+      "mode": "lamp",
+      "day": 1614,
+      "night": 1182,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "bremen",
+      "mode": "lamp",
+      "day": 2462,
+      "night": 401,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "tromp",
+      "mode": "lamp",
+      "day": 2101,
+      "night": 1395,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "restigouche",
+      "mode": "mount",
+      "day": 0,
+      "night": 0,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "enterprise",
+      "mode": "mount",
+      "day": 0,
+      "night": 0,
+      "dim": 0,
+      "off": 0
+    }
+  ],
+  "after": [
+    {
+      "id": "cavour",
+      "mode": "lamp",
+      "day": 1062,
+      "night": 726,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "fletcher",
+      "mode": "lamp",
+      "day": 796,
+      "night": 637,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "bremen",
+      "mode": "lamp",
+      "day": 1453,
+      "night": 197,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "tromp",
+      "mode": "lamp",
+      "day": 1339,
+      "night": 771,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "restigouche",
+      "mode": "mount",
+      "day": 0,
+      "night": 0,
+      "dim": 0,
+      "off": 0
+    },
+    {
+      "id": "enterprise",
+      "mode": "mount",
+      "day": 0,
+      "night": 0,
+      "dim": 0,
+      "off": 0
+    }
+  ]
+}

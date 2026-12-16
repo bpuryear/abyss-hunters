@@ -279,3 +279,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/coastal-boats` on #265. [Compare Kobben, Type 206 and Zwaardvis](docs/COASTAL_BOATS.md) at the same scale, play Coastal drill scenarios 4 and 5, inspect waterlines, moving deck art, zoom, Home, chart and reload. Build retains scheduled traffic and campaign logic.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/canadian-fleet` on #266. [Compare the five Canadian ship profiles and animations](docs/CANADIAN_FLEET.md) in Coastal drill scenarios 4 and 5. Test zoom, Home, chart and saved crossings. Build retains scheduled traffic and campaign logic.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/deck-glass` on #267. [Check glass and deck reflections on the four lamp designs](docs/DECK_GLASS.md) at Dusk, scrub the motion, switch among three power levels, and verify near and far transitions in Coastal drill scenarios 4 and 5. Build retains the simulation and controls.

@@ -78,7 +78,7 @@ test('Hull condition drives glass, shaft and deck poses through LOD and rewind',
     const head=group.getObjectByName('lamp'),pod=group.getObjectByName('pod')
     const shaft=head.children.find(o=>o.isMesh)
     const level=shaft.material.uniforms.lampPower
-    const shader={uniforms:{},fragmentShader:'#include <opaque_fragment>'}
+    const shader={...ShaderLib.standard,uniforms:{}}
     group.children[0].material.onBeforeCompile(shader)
     assert.equal(shader.uniforms.lampPower,level)
     const angles=()=>[head.rotation.y,pod?.rotation.y??0]
@@ -144,4 +144,49 @@ test('deck light spill follows the lens on the correct receiver through power ch
   }
   assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
   assert.deepEqual(covers,new Set(['canvas_pod','enamel','pod','maple']))
+})
+
+test('Lamp pose is independent of the cover and returns to its loop on all 84 ships',()=>{
+  for(const unit of navalRegister.filter(v=>v.kind==='ship')){
+    const root=navalModel(unit)
+    const {animate,setDeckDamage,detail}=root.userData
+    const group=root.getObjectByName('Deck lighting')
+    const head=group.getObjectByName('lamp'),pod=group.getObjectByName('pod')
+    const shader={...ShaderLib.standard,uniforms:{}}
+    root.children[0].material.onBeforeCompile(shader)
+    const {deckBase,lampSweep}=shader.uniforms
+    const base=sites[unit.model].mount
+    assert.deepEqual(deckBase.value.toArray(),base?[...base,1]:[0,0,0,0])
+    const pose=()=>[head.rotation.y,pod?.rotation.y]
+    animate(3)
+    const clock=pose()
+    animate(3,{lampTurn:1})
+    const right=pose()
+    assert.equal(right[1],clock[1])
+    animate(8,{lampTurn:3,turn:-1})
+    assert.equal(head.rotation.y,right[0])
+    animate(3,{lampTurn:-1})
+    assert.ok(head.rotation.y<right[0])
+    const left=pose()
+    const axis=new Vector3(0,0,-1).applyQuaternion(head.quaternion)
+    assert.ok(Math.hypot(lampSweep.value.x-axis.x,lampSweep.value.y-axis.z)<1e-6)
+    detail(false)
+    animate(7,{lampTurn:0})
+    assert.deepEqual(pose(),left)
+    detail(true)
+    setDeckDamage(2)
+    animate(3,{lampTurn:1})
+    const off=pose()
+    animate(3,{lampTurn:-1})
+    assert.deepEqual(pose(),off)
+    setDeckDamage(1)
+    animate(3,{lampTurn:1})
+    assert.ok(Math.abs(head.rotation.y-off[0]-.24*(right[0]-off[0]))<1e-10)
+    setDeckDamage(0)
+    for(const value of [NaN,Infinity,undefined,null]){
+      animate(3,{lampTurn:value})
+      assert.deepEqual(pose(),clock)
+    }
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+  }
 })

@@ -124,7 +124,7 @@ for(const b of years.querySelectorAll('button')){
 const turn=$('#turn'),auto=$('#auto'),preview=$('#preview')
 let manual
 function setTurn(value){
- manual=value===undefined?undefined:{turn:value}
+ manual=value===undefined?undefined:pose==='lamp'?{lampTurn:value}:{turn:value}
  pressed(auto,!manual)
  if(!manual)turn.value=0
 }
@@ -141,8 +141,10 @@ power.onclick=()=>{setLoss((loss+1)%3);render()}
 function syncPreview(){
  power.hidden=pose!=='mount'&&pose!=='lamp'
  if(power.hidden)setLoss(0)
- preview.hidden=pose!=='mount'
- if(preview.hidden)setTurn()
+ preview.hidden=power.hidden
+ const label=pose==='lamp'?'Lamp turn':'Mount turn'
+ if(preview.hidden||turn.getAttribute('aria-label')!==label)setTurn()
+ turn.setAttribute('aria-label',label)
 }
 function refresh(){
  if(primary===secondary||year&&fleet[secondary].year!==year)secondary=fleet.findIndex((x,i)=>i!==primary&&(!year||x.year===year))
@@ -226,7 +228,7 @@ function render(){
  model.userData.shadow?.sample()
  model.userData.smoke?.sample(elapsed)
  model.userData.lamps?.setDamage(loss)
- model.userData.lamps?.sample(elapsed,pose==='mount'?manual:undefined)
+ model.userData.lamps?.sample(elapsed,manual)
  if(closeUp()){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
