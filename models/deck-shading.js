@@ -7,8 +7,10 @@ export function deckMap(g){
   const box=g.boundingBox??new Box3().setFromBufferAttribute(position)
   const dx=box.max.x-box.min.x,dz=box.max.z-box.min.z
   const scale=Math.min(4,1024/Math.max(dx,dz))
-  const width=Math.ceil(dx*scale)+2,height=Math.ceil(dz*scale)+2
-  const x0=box.min.x-1/scale,z0=box.min.z-1/scale
+  // The border keeps horizontal taps from wrapping onto the next row.
+  const r=Math.max(1,Math.round(.82*scale))
+  const width=Math.ceil(dx*scale)+2*r,height=Math.ceil(dz*scale)+2*r
+  const x0=box.min.x-r/scale,z0=box.min.z-r/scale
   const heights=new Uint16Array(width*height)
   // Walk spans instead of each triangle's entire bounding rectangle.
   // This matters for narrow diagonals across a long flight deck.
@@ -45,19 +47,45 @@ export function deckMap(g){
   // Limit its apparent rise unless there is support on both axes. Keep
   // the original heights for all neighbour reads to avoid scan-order bias.
   const data=new Uint8Array(2*width*height)
+  const high=Math.max(1,box.max.y),quantize=255/high
   for(let i=width;i<heights.length-width;i++){
     if(!heights[i])continue
     const support=Math.min(Math.max(heights[i-1],heights[i+1]),
       Math.max(heights[i-width],heights[i+width]))
     const value=Math.min(heights[i],support+80)
-    data[2*i]=value>>8
-    data[2*i+1]=value&255
+    data[2*i]=Math.round(value*(quantize/256))
   }
-  // Two linear UNORM channels keep sub-centimetre precision. No float
-  // texture extension, extra render pass or camera-dependent history.
+  // Store occlusion at the top surface in the second channel. Lower
+  // surfaces use the interpolated height to recover cover from above.
+  const close=new Float32Array(512),far=new Float32Array(512)
+  function curve(t){
+    t=Math.min(1,Math.max(0,t))
+    return t*t*(3-2*t)
+  }
+  for(let k=0;k<512;k++){
+    const dh=(k-256)/quantize
+    close[k]=curve((dh-.095)/.755)
+    far[k]=curve((dh-.29)/2.06)*.43
+  }
+  // Differences between any two bytes are in [-255,255]. Use the
+  // curves above to avoid a smoothstep per tap in the inner loop.
+  const row=2*width
+  for(let j=r*row;j<data.length-r*row;j+=2){
+    if(!data[j])continue
+    const base=256-data[j]
+    const axial=close[base+data[j-2]]+close[base+data[j+2]]+
+      close[base+data[j-row]]+close[base+data[j+row]]
+    const diagonal=close[base+data[j-row-2]]+close[base+data[j-row+2]]+
+      close[base+data[j+row-2]]+close[base+data[j+row+2]]
+    const wide=far[base+data[j-2*r]]+far[base+data[j+2*r]]+
+      far[base+data[j-r*row]]+far[base+data[j+r*row]]
+    const shade=axial+.71*diagonal+wide
+    data[j+1]=Math.round(Math.min(.56,shade*.12)*255)
+  }
   const map=new DataTexture(data,width,height,RGFormat)
   map.magFilter=map.minFilter=LinearFilter
   map.userData.projection=new Vector4(x0,z0,scale/width,scale/height)
+  map.userData.high=high
   map.needsUpdate=true
   return map
 }
@@ -66,21 +94,12 @@ const header=`
   uniform sampler2D deckHeight;
   uniform vec4 deckProjection;
   uniform bool deckShade;
-  float riseAt(vec2 uv,vec2 offset,float h){
-    vec2 packedHeight=texture2D(deckHeight,uv+offset*deckProjection.zw).rg;
-    return dot(packedHeight,vec2(255.,255./256.))-h;
-  }
+  uniform float deckHigh;
   float skyBlock(vec3 point){
     vec2 uv=(point.xz-deckProjection.xy)*deckProjection.zw;
-    float shade=0.;
-    for(int i=0;i<6;i++){
-      float angle=(float(i)+.5)*1.0471975512;
-      vec2 dir=vec2(cos(angle),sin(angle));
-      float local=riseAt(uv,.31*dir,point.y);
-      float wide=riseAt(uv,.89*dir,point.y);
-      shade+=max(smoothstep(.095,.85,local),.43*smoothstep(.29,2.35,wide));
-    }
-    return min(.56,shade*.16);
+    vec2 sampleDeck=texture2D(deckHeight,uv).rg;
+    float cover=smoothstep(.175,1.25,sampleDeck.r*deckHigh-point.y);
+    return mix(sampleDeck.g,.54,cover);
   }
 `
 const apply=`
@@ -93,6 +112,7 @@ const apply=`
 
 export function deckShading(mesh){
   const mat=mesh.material
+  const high={value:0}
   const enabled={value:false},texture={value:null},projection={value:new Vector4()}
   mesh.geometry.addEventListener('dispose',()=>texture.value?.dispose())
   const previous=mat.onBeforeCompile,key=mat.customProgramCacheKey()
@@ -102,12 +122,14 @@ export function deckShading(mesh){
     shader.uniforms.deckHeight=texture
     shader.uniforms.deckProjection=projection
     shader.uniforms.deckShade=enabled
+    shader.uniforms.deckHigh=high
     shader.fragmentShader=header+shader.fragmentShader.replace('#include <opaque_fragment>',
       apply+'\n#include <opaque_fragment>')
   }
   return near=>{
     if(near&&!texture.value){
       texture.value=deckMap(mesh.geometry)
+      high.value=texture.value.userData.high
       projection.value=texture.value.userData.projection
     }
     enabled.value=near

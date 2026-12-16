@@ -1,0 +1,513 @@
+{
+  "ships": 63,
+  "runsPerShip": 7,
+  "medianMs": 1.923,
+  "p95Ms": 4.537,
+  "totalBytes": 8916988,
+  "rows": [
+    {
+      "model": "perry",
+      "width": 68,
+      "height": 553,
+      "bytes": 75208,
+      "medianMs": 1.67,
+      "p95Ms": 3.906
+    },
+    {
+      "model": "spruance",
+      "width": 78,
+      "height": 695,
+      "bytes": 108420,
+      "medianMs": 2.788,
+      "p95Ms": 5.274
+    },
+    {
+      "model": "type42",
+      "width": 64,
+      "height": 507,
+      "bytes": 64896,
+      "medianMs": 1.936,
+      "p95Ms": 24.376
+    },
+    {
+      "model": "type22",
+      "width": 66,
+      "height": 532,
+      "bytes": 70224,
+      "medianMs": 1.75,
+      "p95Ms": 2.012
+    },
+    {
+      "model": "udaloy",
+      "width": 82,
+      "height": 669,
+      "bytes": 109716,
+      "medianMs": 2.621,
+      "p95Ms": 3.055
+    },
+    {
+      "model": "sovremenny",
+      "width": 82,
+      "height": 641,
+      "bytes": 105124,
+      "medianMs": 2.72,
+      "p95Ms": 2.878
+    },
+    {
+      "model": "emory",
+      "width": 112,
+      "height": 792,
+      "bytes": 177408,
+      "medianMs": 4.519,
+      "p95Ms": 6.482
+    },
+    {
+      "model": "yellowstone",
+      "width": 112,
+      "height": 792,
+      "bytes": 177408,
+      "medianMs": 4.29,
+      "p95Ms": 5.294
+    },
+    {
+      "model": "ugra",
+      "width": 107,
+      "height": 761,
+      "bytes": 162854,
+      "medianMs": 3.792,
+      "p95Ms": 4.179
+    },
+    {
+      "model": "edenton",
+      "width": 71,
+      "height": 351,
+      "bytes": 49842,
+      "medianMs": 1.399,
+      "p95Ms": 1.632
+    },
+    {
+      "model": "nimitz",
+      "width": 256,
+      "height": 1030,
+      "bytes": 527360,
+      "medianMs": 4.52,
+      "p95Ms": 21.792
+    },
+    {
+      "model": "forrestal",
+      "width": 259,
+      "height": 1030,
+      "bytes": 533540,
+      "medianMs": 4.391,
+      "p95Ms": 5.381
+    },
+    {
+      "model": "kittyhawk",
+      "width": 258,
+      "height": 1030,
+      "bytes": 531480,
+      "medianMs": 4.615,
+      "p95Ms": 4.757
+    },
+    {
+      "model": "kiev",
+      "width": 212,
+      "height": 1030,
+      "bytes": 436720,
+      "medianMs": 4.333,
+      "p95Ms": 4.563
+    },
+    {
+      "model": "kirov",
+      "width": 121,
+      "height": 1016,
+      "bytes": 245872,
+      "medianMs": 4.014,
+      "p95Ms": 5.856
+    },
+    {
+      "model": "kresta1",
+      "width": 75,
+      "height": 634,
+      "bytes": 95100,
+      "medianMs": 2.162,
+      "p95Ms": 2.238
+    },
+    {
+      "model": "kresta2",
+      "width": 74,
+      "height": 642,
+      "bytes": 95016,
+      "medianMs": 2.214,
+      "p95Ms": 2.748
+    },
+    {
+      "model": "kynda",
+      "width": 70,
+      "height": 579,
+      "bytes": 81060,
+      "medianMs": 1.592,
+      "p95Ms": 2.745
+    },
+    {
+      "model": "ticonderoga",
+      "width": 74,
+      "height": 699,
+      "bytes": 103452,
+      "medianMs": 2.535,
+      "p95Ms": 2.931
+    },
+    {
+      "model": "longbeach",
+      "width": 96,
+      "height": 886,
+      "bytes": 170112,
+      "medianMs": 3.544,
+      "p95Ms": 3.883
+    },
+    {
+      "model": "belknap",
+      "width": 74,
+      "height": 674,
+      "bytes": 99752,
+      "medianMs": 1.734,
+      "p95Ms": 1.932
+    },
+    {
+      "model": "leahy",
+      "width": 72,
+      "height": 657,
+      "bytes": 94608,
+      "medianMs": 1.667,
+      "p95Ms": 2.042
+    },
+    {
+      "model": "virginia",
+      "width": 84,
+      "height": 719,
+      "bytes": 120792,
+      "medianMs": 2.008,
+      "p95Ms": 6.115
+    },
+    {
+      "model": "california",
+      "width": 81,
+      "height": 734,
+      "bytes": 118908,
+      "medianMs": 1.945,
+      "p95Ms": 2.033
+    },
+    {
+      "model": "leander",
+      "width": 59,
+      "height": 460,
+      "bytes": 54280,
+      "medianMs": 1.31,
+      "p95Ms": 1.429
+    },
+    {
+      "model": "type21",
+      "width": 58,
+      "height": 475,
+      "bytes": 55100,
+      "medianMs": 1.332,
+      "p95Ms": 1.449
+    },
+    {
+      "model": "bristol",
+      "width": 74,
+      "height": 625,
+      "bytes": 92500,
+      "medianMs": 1.916,
+      "p95Ms": 2.055
+    },
+    {
+      "model": "kashin",
+      "width": 70,
+      "height": 583,
+      "bytes": 81620,
+      "medianMs": 1.784,
+      "p95Ms": 1.939
+    },
+    {
+      "model": "grisha",
+      "width": 65,
+      "height": 292,
+      "bytes": 37960,
+      "medianMs": 0.892,
+      "p95Ms": 0.914
+    },
+    {
+      "model": "petya",
+      "width": 65,
+      "height": 334,
+      "bytes": 43420,
+      "medianMs": 0.911,
+      "p95Ms": 0.983
+    },
+    {
+      "model": "kidd",
+      "width": 74,
+      "height": 693,
+      "bytes": 102564,
+      "medianMs": 2.025,
+      "p95Ms": 2.824
+    },
+    {
+      "model": "knox",
+      "width": 67,
+      "height": 541,
+      "bytes": 72494,
+      "medianMs": 1.415,
+      "p95Ms": 1.638
+    },
+    {
+      "model": "garcia",
+      "width": 65,
+      "height": 512,
+      "bytes": 66560,
+      "medianMs": 1.26,
+      "p95Ms": 1.373
+    },
+    {
+      "model": "brooke",
+      "width": 64,
+      "height": 512,
+      "bytes": 65536,
+      "medianMs": 1.282,
+      "p95Ms": 1.476
+    },
+    {
+      "model": "adams",
+      "width": 65,
+      "height": 540,
+      "bytes": 70200,
+      "medianMs": 1.421,
+      "p95Ms": 1.621
+    },
+    {
+      "model": "sacramento",
+      "width": 138,
+      "height": 972,
+      "bytes": 268272,
+      "medianMs": 3.186,
+      "p95Ms": 3.31
+    },
+    {
+      "model": "wichita",
+      "width": 124,
+      "height": 811,
+      "bytes": 201128,
+      "medianMs": 2.75,
+      "p95Ms": 2.821
+    },
+    {
+      "model": "mars",
+      "width": 109,
+      "height": 715,
+      "bytes": 155870,
+      "medianMs": 1.785,
+      "p95Ms": 2.047
+    },
+    {
+      "model": "kilauea",
+      "width": 111,
+      "height": 694,
+      "bytes": 154068,
+      "medianMs": 1.845,
+      "p95Ms": 1.996
+    },
+    {
+      "model": "spear",
+      "width": 116,
+      "height": 792,
+      "bytes": 183744,
+      "medianMs": 2.54,
+      "p95Ms": 2.985
+    },
+    {
+      "model": "algol",
+      "width": 124,
+      "height": 1030,
+      "bytes": 255440,
+      "medianMs": 2.708,
+      "p95Ms": 2.797
+    },
+    {
+      "model": "rover",
+      "width": 84,
+      "height": 569,
+      "bytes": 95592,
+      "medianMs": 1.616,
+      "p95Ms": 1.671
+    },
+    {
+      "model": "olna",
+      "width": 110,
+      "height": 787,
+      "bytes": 173140,
+      "medianMs": 2.548,
+      "p95Ms": 2.764
+    },
+    {
+      "model": "tide",
+      "width": 94,
+      "height": 718,
+      "bytes": 134984,
+      "medianMs": 2.004,
+      "p95Ms": 2.299
+    },
+    {
+      "model": "regent",
+      "width": 101,
+      "height": 787,
+      "bytes": 158974,
+      "medianMs": 2.256,
+      "p95Ms": 2.454
+    },
+    {
+      "model": "hecla",
+      "width": 69,
+      "height": 323,
+      "bytes": 44574,
+      "medianMs": 0.987,
+      "p95Ms": 1.115
+    },
+    {
+      "model": "amur",
+      "width": 74,
+      "height": 493,
+      "bytes": 72964,
+      "medianMs": 1.574,
+      "p95Ms": 1.76
+    },
+    {
+      "model": "dubna",
+      "width": 76,
+      "height": 528,
+      "bytes": 80256,
+      "medianMs": 1.747,
+      "p95Ms": 1.993
+    },
+    {
+      "model": "tarawa",
+      "width": 190,
+      "height": 1006,
+      "bytes": 382280,
+      "medianMs": 4.052,
+      "p95Ms": 4.195
+    },
+    {
+      "model": "iwojima",
+      "width": 143,
+      "height": 728,
+      "bytes": 208208,
+      "medianMs": 2.9,
+      "p95Ms": 3.171
+    },
+    {
+      "model": "newport",
+      "width": 94,
+      "height": 643,
+      "bytes": 120884,
+      "medianMs": 1.871,
+      "p95Ms": 2.032
+    },
+    {
+      "model": "huszar",
+      "width": 31,
+      "height": 279,
+      "bytes": 17298,
+      "medianMs": 0.541,
+      "p95Ms": 0.561
+    },
+    {
+      "model": "sloop",
+      "width": 47,
+      "height": 331,
+      "bytes": 31114,
+      "medianMs": 0.677,
+      "p95Ms": 0.724
+    },
+    {
+      "model": "novara",
+      "width": 58,
+      "height": 529,
+      "bytes": 61364,
+      "medianMs": 1.307,
+      "p95Ms": 1.505
+    },
+    {
+      "model": "gaa",
+      "width": 71,
+      "height": 487,
+      "bytes": 69154,
+      "medianMs": 1.435,
+      "p95Ms": 1.727
+    },
+    {
+      "model": "z36",
+      "width": 55,
+      "height": 515,
+      "bytes": 56650,
+      "medianMs": 1.253,
+      "p95Ms": 1.32
+    },
+    {
+      "model": "flower",
+      "width": 47,
+      "height": 257,
+      "bytes": 24158,
+      "medianMs": 0.61,
+      "p95Ms": 0.704
+    },
+    {
+      "model": "river",
+      "width": 52,
+      "height": 374,
+      "bytes": 38896,
+      "medianMs": 0.84,
+      "p95Ms": 0.955
+    },
+    {
+      "model": "tribal",
+      "width": 52,
+      "height": 467,
+      "bytes": 48568,
+      "medianMs": 1.044,
+      "p95Ms": 1.193
+    },
+    {
+      "model": "essex",
+      "width": 196,
+      "height": 1030,
+      "bytes": 403760,
+      "medianMs": 3.841,
+      "p95Ms": 4.183
+    },
+    {
+      "model": "casablanca",
+      "width": 147,
+      "height": 631,
+      "bytes": 185514,
+      "medianMs": 2.181,
+      "p95Ms": 2.616
+    },
+    {
+      "model": "cimarron",
+      "width": 99,
+      "height": 683,
+      "bytes": 135234,
+      "medianMs": 1.996,
+      "p95Ms": 2.489
+    },
+    {
+      "model": "lst",
+      "width": 71,
+      "height": 407,
+      "bytes": 57794,
+      "medianMs": 0.862,
+      "p95Ms": 1.119
+    }
+  ]
+}

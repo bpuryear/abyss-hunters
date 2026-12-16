@@ -48,7 +48,7 @@ footer{margin:14px 0;line-height:1.55;color:#b0c4cd}
 <input type="range" aria-label="Before image coverage" value="50" min="0" max="100" step=".1"></figure>
 <section><nav aria-label="Comparison"><button>Before</button><button>Split</button><button>After</button></nav>
 <small>Coastal drill &nbsp; / &nbsp; 1024 × 640</small></section>
-<footer>Drag the divider or use the arrow keys to compare the same paused view. The shaded pass adds local contact shadows on surface ships. The submarine is an unchanged control.</footer>
+<footer>Drag the divider or use the arrow keys to compare the same paused view. The left image shows the reference build. The right shows the revised lighting.</footer>
 </main>
 <script>
 const shots=${JSON.stringify(shots).replaceAll('<','\\u003c')}
