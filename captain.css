@@ -141,3 +141,7 @@
 #campaignAdvanced label{display:flex;gap:.8rem;align-items:center;margin:0}
 #scenarioSeed{flex:1;font:inherit;background:#101a1a;color:var(--paper);padding:.45rem;border:1px solid #71857c}
 #campaignAdvanced p{font-size:.9rem;color:#b2cbc2;margin:.5rem 0}
+
+#returnEstimate{border-top:1px solid #54706e;margin-top:.7rem;padding-top:.55rem;font-size:.93rem}
+#returnEstimate div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25em;margin-top:.3rem}
+#returnEstimate .chosenExit{color:var(--hot);font-weight:700}
