@@ -15,7 +15,7 @@ Production and offline builds passed, with 1,383 automated tests passing. Both r
 
 The validated journal carries the watch seed and the four scripted orders. Check the transfer time and the entire order history before 10:43 on entry. An independent reviewer reproduced a false match with an extra speed command at 10:42. Tests cover both sides of that boundary for both seeds, later saves after switching exits and log retries at 10:42 and 10:43. An earlier log retry leaves the exercise. A custom run with an identical opening and transfer is indistinguishable and receives the same choices.
 
-All four [archived journals](evidence/pilot-setup/pilot-save.json) from #175 loaded and re-encoded byte for byte as primary and as backup behind a damaged primary using loadBattle in Node. The browser runs used primary saves, pointer actions for result buttons and a controlled clock. No backup UI, first-time player or Mac performance claim.
+All four [archived journals](evidence/pilot-setup/pilot-save.json) from #175 loaded and re-encoded byte for byte as primary and as backup behind a damaged primary using loadBattle in Node. The browser runs used primary saves, pointer actions for result buttons and a controlled clock. The [backup UI replay](BACKUP_REASON.md) follows separately. First-time player and Mac performance checks remain open.
 
 ## Reproduction
 

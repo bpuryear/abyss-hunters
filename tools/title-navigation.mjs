@@ -59,7 +59,8 @@ try{
     const run={width,height,scale,stages:{}}
     report.runs.push(run)
     for(const [mode,slots] of Object.entries(cases)){
-      const p=await browser.newPage({viewport:{width,height}})
+      const context=await browser.newContext({viewport:{width,height}})
+      const p=await context.newPage()
       p.on('pageerror',e=>report.errors.push(e.message))
       await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
       const press=k=>p.keyboard.press(k)
@@ -86,7 +87,7 @@ try{
       console.log(width,mode,s.count,s.issues)
       if(baseline){
         if(mode==='fresh'&&s.count!==4)report.losses.push({width,stage:mode,issue:s.count+' visible actions'})
-        await p.close()
+        await context.close()
         continue
       }
       if(mode==='fresh'){
@@ -135,6 +136,40 @@ try{
           assert.match(s.brief,mode==='manual'?/Manual save/:/Backup/)
           assert.match(s.brief,/03:24/)
         }
+        if(mode==='backup'){
+          const notice='Manual save · Checkpoint data is damaged.'
+          assert.ok(s.brief.includes(notice))
+          assert.match(s.brief,/Assignment due 22:00/)
+          await press('ArrowDown')
+          assert.equal(await p.isVisible('#backupNotice'),false)
+          await press('ArrowUp')
+          assert.ok(await resume.evaluate(el=>el===document.activeElement))
+          assert.equal(await p.innerText('#backupNotice'),notice)
+          if(width===1280){
+            // Change only this isolated browser context's primary from a second tab.
+            const writer=await p.context().newPage()
+            await writer.route(url,r=>r.fulfill({body:'<title>Save writer</title>',contentType:'text/html'}))
+            await writer.goto(url)
+            for(const [stage,value,reason] of [
+              ['unsupported','[999,0,0,[],0]','Unsupported checkpoint version.'],
+              ['checksum',fixture.replace('232933716','0'),'Checkpoint integrity check failed.'],
+              ['missing',null,'No checkpoint found.'],
+              ['repaired',fixture,''],
+              ['damaged',slots[0],'Checkpoint data is damaged.']
+            ]){
+              await writer.evaluate(([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v),[key,value])
+              const text=reason?'Manual save · '+reason:''
+              await p.waitForFunction(t=>document.querySelector('#backupNotice').textContent===t,text)
+              const changed=await capture(stage)
+              assert.equal(changed.focus,'continueBattle')
+              assert.ok(changed.brief.startsWith(reason?'Backup':'Manual save'))
+              assert.equal(await p.isVisible('#backupNotice'),!!reason)
+              if(reason)assert.ok(changed.brief.includes(text))
+              assert.match(changed.brief,/Assignment due 22:00/)
+            }
+            await writer.close()
+          }
+        }else assert.equal(await p.isVisible('#backupNotice'),false)
         await press('Enter')
         if(mode==='corrupt'){
           await p.waitForSelector('#panel[open]')
@@ -148,7 +183,7 @@ try{
         }
         assert.deepEqual(await p.evaluate(key=>[localStorage.getItem(key),localStorage.getItem(key+'.backup')],key),slots)
       }
-      await p.close()
+      await context.close()
     }
   }
   assert.deepEqual(report.errors,[])

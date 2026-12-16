@@ -1,0 +1,84 @@
+{
+  "baseline": false,
+  "sha256": "5403ad866deec0252ee1a54b69728ea44e3d9dab2bab70cd641c5e4ec61c5a29",
+  "browser": "156.0.8078.79",
+  "fixtures": "7566a5c91d7802d8e63e4df65325723c66aa8e2775500aff5031d069cb011fe3",
+  "broken": "[15,512345",
+  "runs": [
+    {
+      "watch": "A",
+      "seed": 512345145,
+      "action": "otherPilot",
+      "saved": "[15,512345145,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],2195645479]",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "titleTabs": 1,
+      "title": "PROJECT\nABYSS\nContinue\nNew patrol\nCampaign\nReference\nSettings\n\nBackup · Sable · Norwegian Sea\n\n10:43 elapsed · 11:17 remaining\n\nAuto helm · Gale · 16 kn · 38 m\n\nOpens on the paused chart. Space resumes play.\n\nManual save · Checkpoint data is damaged.\n\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "notice": "Manual save · Checkpoint data is damaged.",
+      "restored": {
+        "time": "10:43",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00",
+        "orders": [
+          17,
+          16,
+          38
+        ]
+      },
+      "end": "21:44 / 22:00",
+      "result": "Patrol complete\nNorwegian Sea · Sable · Pilot transfer · Watch A\n\nMission complete. Sable cleared East exit after 210 consecutive seconds.\n\nPATROL COST\nTime at sea\n21:44\nHull remaining\n100%\nRepair kits left\n2\nSupport left\n01:00\nCONFIRMED\nSealed orders\nComplete · 03:00\nEast exit\nClear · 21:44\nCampaign\nUnchanged\nRestart from 00:00\nRetry 10:43\nOther watch\nTitle screen\n\nThe other watch begins with the same pilot message and a different heading.\n\nReview · Chart, watch log and retry",
+      "resultTabs": 3,
+      "again": {
+        "time": "10:43",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00",
+        "orders": [
+          33,
+          16,
+          38
+        ]
+      },
+      "slotsUnchanged": true
+    },
+    {
+      "watch": "B",
+      "seed": 512345241,
+      "action": "retryPilot",
+      "saved": "[15,512345241,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],801568254]",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "titleTabs": 1,
+      "title": "PROJECT\nABYSS\nContinue\nNew patrol\nCampaign\nReference\nSettings\n\nBackup · Sable · Norwegian Sea\n\n10:43 elapsed · 11:17 remaining\n\nAuto helm · Gale · 16 kn · 38 m\n\nOpens on the paused chart. Space resumes play.\n\nManual save · Checkpoint data is damaged.\n\n1917 – 1987   /   Atlantic · Pacific · Mediterranean",
+      "notice": "Manual save · Checkpoint data is damaged.",
+      "restored": {
+        "time": "10:43",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00",
+        "orders": [
+          33,
+          16,
+          38
+        ]
+      },
+      "end": "22:00 / 22:00",
+      "result": "Time expired\nNorwegian Sea · Sable · Pilot transfer · Watch B\n\nSable held East exit for 114 of the required 210 consecutive seconds.\n\nPATROL COST\nTime at sea\n22:00\nHull remaining\n100%\nRepair kits left\n2\nSupport left\n01:00\nCONFIRMED\nSealed orders\nComplete · 03:00\nEast exit\nBest hold · 114/210 s\nCampaign\nUnchanged\nRestart from 00:00\nRetry 10:43\nOther watch\nTitle screen\n\nThe other watch begins with the same pilot message and a different heading.\n\nReview · Chart, watch log and retry",
+      "resultTabs": 2,
+      "again": {
+        "time": "10:43",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00",
+        "orders": [
+          33,
+          16,
+          38
+        ]
+      },
+      "slotsUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

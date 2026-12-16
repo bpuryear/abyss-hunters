@@ -12,7 +12,7 @@
 <nav aria-label="Main menu">
 <div class="titleChoices">
 <div id="saveChoices" hidden>
-<button data-act="continueBattle" hidden></button>
+<button data-act="continueBattle" aria-describedby="backupNotice" hidden></button>
 <button data-act="resumeTab" aria-describedby="tabNotice" data-hint="Resume the latest interruption on the paused chart." hidden></button>
 <button data-act="resume" hidden></button>
 </div>
@@ -49,7 +49,7 @@
 </div>
 <button id="titleBack" data-hint="Return to the previous menu." hidden>Back</button>
 </div>
-<div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuRecap" hidden></p><p id="menuConditions"></p><p id="menuHint"></p><p id="tabNotice">This tab only · Manual save unchanged</p></div>
+<div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuRecap" hidden></p><p id="menuConditions"></p><p id="menuHint"></p><p id="backupNotice"></p><p id="tabNotice">This tab only · Manual save unchanged</p></div>
 </nav></section>
 <footer><span>1917 – 1987 &nbsp; / &nbsp; Atlantic · Pacific · Mediterranean</span><span class="tools"><button data-act="mute" title="Toggle audio" aria-label="Toggle audio"></button><button data-act="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button></span></footer>
 </main>
