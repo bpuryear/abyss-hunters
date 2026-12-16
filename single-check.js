@@ -314,7 +314,7 @@ function tabFingerprint(s){
   const {followNotice,...live}=s
   return checksum(JSON.stringify(live))
 }
-export function checkpointTab(s,inputs,storage){
+export function checkpointTab(s,inputs,storage,backupSource){
   if(!s?.single||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
   try{
     storage??=globalThis.sessionStorage
@@ -322,6 +322,9 @@ export function checkpointTab(s,inputs,storage){
     if(raw.length>maxBytes)return false
     // Reloading a manual checkpoint without playing must not displace
     // unsaved work from another patrol in this tab.
+    // Only an unchanged recovery is safe to skip. A matching backup
+    // behind a healthy primary cannot be opened from the title screen.
+    if(backupSource?.prior===raw&&unchangedBattle(backupSource))return false
     try{if(globalThis.localStorage?.getItem(primary)===raw)return false}catch{}
     storage.setItem(tabKey,tabFingerprint(s)+'|'+raw)
     return true

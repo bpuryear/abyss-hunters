@@ -49,7 +49,7 @@ import {convoyEvent,convoyIncident} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
 import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
-let inputs=[],replacement=null
+let inputs=[],replacement=null,backupSource
 function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
@@ -729,6 +729,7 @@ function start(state,restored=null){
   closeFrame=priorCloseFrame=priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
+  backupSource=restored?.backupSource
   conditions=false
   filmDetails=false
   wakeCamera=prefs.followHits&&!!state.battle?.wake?.run
@@ -1999,9 +2000,10 @@ const actions={
     }
     if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
     inset=true
+    const source=slot.recovered?(snapshot.expected??titleExpected):null
     titleExpected=null
     const {id:member,points}=restoredChart(slot,inspectionSnapshot())
-    start(slot.state,{...slot,chartPoints:points})
+    start(slot.state,{...slot,chartPoints:points,backupSource:source})
     if(member){
       manualCamera()
       focusId=member
@@ -2858,7 +2860,7 @@ document.onkeydown=e=>{
 window.onresize=()=>{if(s)refresh()}
 window.addEventListener('pagehide',event=>{
   // A cached page already retains the live simulation.
-  if(!event.persisted)checkpointTab(s,inputs)
+  if(!event.persisted)checkpointTab(s,inputs,undefined,backupSource)
 })
 document.onvisibilitychange=()=>{
   meter.reset()

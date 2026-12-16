@@ -68,3 +68,24 @@ test('resume a long patrol at 119:59 with a pending order and finish the same fi
   assert.ok(state.result)
   assert.deepEqual(state,s)
 })
+
+test('only skip an unchanged, still accessible backup when preserving an interrupted patrol',t=>{
+  const local=memory(),tab=memory(),{state,inputs}=opening()
+  const source={current:'manual',prior:'[99,7,0,[[0,"ocean204-2",0,"manual"]],847703655]'}
+  local.setItem('abyss.single.1.backup',source.prior)
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:local})
+  t.after(()=>{
+    if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor)
+    else delete globalThis.localStorage
+  })
+  const changed=opening()
+  order(changed.state,'speed',10)
+  record(changed.inputs,changed.state,'speed',10)
+  assert.ok(checkpointTab(changed.state,changed.inputs,tab,source))
+  assert.equal(checkpointTab(state,inputs,tab,source),false)
+  assert.equal(readTab(tab).replay.state.targetSpeed,10)
+  local.setItem('abyss.single.1','changed in another tab')
+  assert.ok(checkpointTab(state,inputs,tab,source))
+  assert.equal(readTab(tab).replay.state.targetSpeed,9)
+})
