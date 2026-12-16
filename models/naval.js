@@ -71,7 +71,7 @@ export function navalModel(unit){
   const deck=workingDeck(rig)
   material.defines={...material.defines,ABYSS_GALLERY:1}
   // Model-specific load shadows include narrow rollers and tandem tow rigs.
-  if(!['agosta','tourville','jeanne'].includes(unit.model)&&rig.tracks.some(t=>t.radius)){
+  if(!['agosta','tourville','jeanne','clemenceau','ouragan'].includes(unit.model)&&rig.tracks.some(t=>t.radius)){
     // Bind directly to the animated chassis. Parked positions are exported
     // from the same stations that place the static Blender vehicles.
     const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius&&rig.tracks[i+1]?.radius)

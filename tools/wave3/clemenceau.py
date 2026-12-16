@@ -230,20 +230,32 @@ def traffic():
             rod((16,-32+s*7.86,D-1),(31,-32+s*7.86,D-1),.34,steel,4)
         aircraft(24,-32)
     with moving('Tracteur',(12,-41,D),'ty',17,12,2):
-        box(12,-41,D+.52,2.2,4.62,.78,lemon,.26)
-        box(12,-40.57,D+1.3,1.92,1.96,1.18,glass,.17)
-        box(12,-40.57,D+2.48,2.13,2.15,.14,lemon)
-        post(12,-40.57,D+2.62,.17,.25,orange)
+        # Low cab, sill, two-step bumper and a recessed radiator.
+        ochre='d3a636'
+        box(12,-41,D+.59,2.16,4.62,.59,ochre,.24)
+        box(12,-41,D+.29,1.78,1.54,.32,ink,.09)
+        box(12,-40.57,D+1.18,1.92,1.96,.99,glass,.17)
+        box(12,-40.57,D+2.17,2.12,2.13,.11,ochre,.12)
+        post(12,-40.57,D+2.28,.17,.08,ink)
+        post(12,-40.57,D+2.36,.12,.17,orange)
         for s in sides:
+            box(12,-41+s*2.29,D+.47,2.04,.17,.22,ink,.06)
+            box(12,-41+s*2.32,D+.73,.85,.06,.36,shade)
+            for k in range(3):
+                box(12,-41+s*2.36,D+.77+k*.11,.71,.04,.04,black)
+            box(12+s*.972,-40.57,D+1.18,.05,.075,1,ochre)
+            box(12+s*.985,-40.57,D+1.31,.046,.29,.055,ash)
+            box(12+s*.91,-41,D+.41,.22,1.14,.09,steel)
             for j in sides:
-                box(12+s*.91,-40.57+j*.93,D+1.3,.14,.14,1.18,lemon)
-                box(12+s*.74,-41+j*2.31,D+.89,.48,.08,.24,chalk if j>0 else scarlet)
+                box(12+s*.91,-40.57+j*.93,D+1.18,.14,.14,1,ochre)
+                box(12+s*.74,-41+j*2.31,D+.84,.35,.08,.19,chalk if j>0 else scarlet)
     for j in sides:
         y,z=-41+j*1.39,D+.48
         with moving(f'Essieu {j}',(12,y,z),'ty',17,12,2,radius=.48):
+            rod((10.81,y,z),(13.19,y,z),.1,ink,8)
             for s in sides:
                 x=12+s*1.255
-                rod((x-.15,y,z),(x+.15,y,z),.48,black,12)
+                rod((x-.15,y,z),(x+.15,y,z),.48,black,20)
                 rod((x,y,z),(x+s*.17,y,z),.29,lemon,8)
                 rod((x,y+.16,z),(x+s*.19,y+.16,z),.07,deck,6)
 

@@ -1,0 +1,218 @@
+{
+  "main": "2a9fa92d5adebf64ea66bb86110e53013347a1ed",
+  "baseline": "9493ce79",
+  "offline": "a4fb711f23a89ea45afa5dfc01051f1f38da8807edb0c2628f8f48e6b279d257",
+  "viewer": "61b35c8c7199fcb876bd1ec3e503f4934fd125711022bb75787c489f607fec1f",
+  "viewerUnchanged": 144,
+  "models": {
+    "clemenceau": {
+      "beforeAfter": {
+        "hull": [
+          21798,
+          21798
+        ],
+        "distant_hull": [
+          13460,
+          13460
+        ],
+        "near_total": [
+          25946,
+          26426
+        ],
+        "distant_total": [
+          14576,
+          15056
+        ],
+        "near_draws": [
+          4,
+          4
+        ],
+        "distant_draws": [
+          2,
+          2
+        ],
+        "fittings": [
+          1116,
+          1596
+        ],
+        "fittings_gzip_bytes": [
+          4396,
+          5267
+        ],
+        "independent_motions": [
+          7,
+          7
+        ]
+      },
+      "treadGapMetres": [
+        -6.467497914997011e-07,
+        0.005909423828125426
+      ],
+      "frames": 289,
+      "motion": {
+        "id": "clemenceau",
+        "tracks": [
+          "Ascenseur tribord",
+          "Tracteur",
+          "Essieu -1",
+          "Essieu 1"
+        ],
+        "samples": 103,
+        "maximumErrorM": 2.4095579883201927e-06,
+        "sha256": "895471f835f58c1a26faf2d9ac18c40291a777c6b736db728d2833aa3ff351a1"
+      }
+    },
+    "ouragan": {
+      "beforeAfter": {
+        "hull": [
+          15782,
+          15782
+        ],
+        "distant_hull": [
+          4510,
+          4510
+        ],
+        "near_total": [
+          19864,
+          20520
+        ],
+        "distant_total": [
+          7378,
+          8034
+        ],
+        "near_draws": [
+          4,
+          4
+        ],
+        "distant_draws": [
+          2,
+          2
+        ],
+        "fittings": [
+          2868,
+          3524
+        ],
+        "fittings_gzip_bytes": [
+          5710,
+          6552
+        ],
+        "independent_motions": [
+          4,
+          8
+        ]
+      },
+      "treadGapMetres": [
+        5.486366028151224e-08,
+        0.004801406860351243
+      ],
+      "frames": 289,
+      "motion": {
+        "id": "ouragan",
+        "tracks": [
+          "Tricolore",
+          "Cross travel and sling",
+          "Well cradle and landing craft",
+          "Cradle axle -5",
+          "Cradle axle -2",
+          "Cradle axle 2",
+          "Cradle axle 5"
+        ],
+        "samples": 103,
+        "maximumErrorM": 1.3845701019441388e-06,
+        "sha256": "8cd1e30e82ae5b4b90df2afd9989df5ebb1af21e1b07ae7f0c1a1a6ef079d86d"
+      }
+    }
+  },
+  "zoom": [
+    {
+      "id": "clemenceau",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 265.34519958496094,
+      "deckTriangles": 1596,
+      "distance": 551.9516452855291,
+      "start": 0,
+      "count": 65394,
+      "total": 65394
+    },
+    {
+      "id": "clemenceau",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 265.34519958496094,
+      "deckTriangles": 1596,
+      "distance": 1013.2909780634739,
+      "start": 0,
+      "count": 40380,
+      "total": 65394
+    },
+    {
+      "id": "clemenceau",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 265.34519958496094,
+      "deckTriangles": 1596,
+      "distance": 551.951645285529,
+      "start": 0,
+      "count": 65394,
+      "total": 65394
+    },
+    {
+      "id": "ouragan",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 149.03182220458984,
+      "deckTriangles": 3524,
+      "distance": 413.8319593592489,
+      "start": 0,
+      "count": 47346,
+      "total": 47346
+    },
+    {
+      "id": "ouragan",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 149.03182220458984,
+      "deckTriangles": 3524,
+      "distance": 759.6884565566983,
+      "start": 0,
+      "count": 13530,
+      "total": 47346
+    },
+    {
+      "id": "ouragan",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 149.03182220458984,
+      "deckTriangles": 3524,
+      "distance": 413.83195935924886,
+      "start": 0,
+      "count": 47346,
+      "total": 47346
+    }
+  ],
+  "restored": [
+    "Restored clemenceau 00:01 Clemenceau 265 m",
+    "Restored ouragan 00:01 Ouragan 149 m"
+  ],
+  "rebuild": [
+    "clemenceau all three match",
+    "ouragan all three match"
+  ],
+  "tests": [
+    "ℹ tests 2179",
+    "ℹ suites 0",
+    "ℹ pass 2179",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 50870.048502"
+  ]
+}
