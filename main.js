@@ -735,6 +735,8 @@ function reviewHeading(point){
   const cost=b.guided?'Steering to '+next+(b.waypoint?' clears W1 and':'')+' releases Auto helm.':b.waypoint?'Steering to '+next+' clears W1.':''
   const warning=draft.proposed.warning
   const horizon=b.patrol204&&warning?.t>600?'Live chart shows the next 10 min.':''
+  const trackKey=$('game').classList.contains('patrolShell')&&!external?
+    '<span class="headingKey"><span>Gold proposal</span><span>Dotted current track</span></span>':''
   const notes=[cost,warning?warning.name+' in '+clock(warning.t)+'.':'',horizon].filter(Boolean)
   showPage('reviewHeading',`<section id="detourPreview">
     <div>Paused · ${clock(s.time)} · Sable</div>
@@ -742,7 +744,7 @@ function reviewHeading(point){
       <dt>Proposed heading</dt><dd>${next}</dd></dl>
     <p>Speed order stays at ${s.targetSpeed} kn.</p>
     ${notes.length?'<p class="late">'+notes.join(' ')+'</p>':''}
-    <p>Enter to steer. Esc keeps the current course.</p>
+    <p>${trackKey}Enter to steer. Esc keeps the current course.</p>
     <footer>${button('close','Keep course')}${button('confirmHeading','Steer '+next)}</footer>
   </section>`,'')
   $('detourPreview').draft=draft
@@ -1700,7 +1702,8 @@ function refresh(){
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
-      $('hintText').textContent=draft.sameCourse?'Next 6 min · Course unchanged':draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
+      // The folded helm's review panel covers the normal chart hint.
+      $('hintText').textContent=panel.querySelector('.headingKey')?'':draft.sameCourse?'Next 6 min · Course unchanged':draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
     const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
@@ -3396,6 +3399,12 @@ document.onclick=e=>{
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
+// Clicking an inert chart control behind the heading review must not
+// move focus to the dialog itself and strand the keyboard choice.
+panel.addEventListener('mousedown',e=>{
+  if(e.target===panel&&panel.dataset.screen==='reviewHeading')e.preventDefault()
+})
+
 // One press can back out of a nested choice. Its repeats must not reach
 // the parent screen or trigger the dialog's native cancel and resume play.
 panel.addEventListener('keydown',e=>{

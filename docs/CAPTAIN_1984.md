@@ -583,3 +583,29 @@ OUT=/tmp/recorder-run node tools/captain-recovery.mjs
 REPLAY=docs/evidence/recorder-recovery/reid.json OUT=/tmp/reid-run node tools/captain-first-use.mjs
 OUT=/tmp/recorder-seeds node tools/captain-seeds.mjs
 ```
+
+## Heading review on the paused chart
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) · [#214](https://github.com/bpuryear/abyss-hunters/issues/214) · [#223](https://github.com/bpuryear/abyss-hunters/issues/223)
+
+Nash tried the clock while reviewing a proposed heading. Enter then appeared to do nothing. Reid reported a partly hidden preview. The folded helm placed the track key behind the review panel. Clicking a control on the inactive chart moved focus from Steer to the dialog itself.
+
+The track key now sits alongside the steering decision. A backdrop click leaves the focused choice alone. Click the paused chart, then Enter to steer or Escape to cancel. Shift+Tab selects Keep course. With that button focused, Enter keeps the order. With time running, a chart click still steers directly.
+
+| Check | [4dd7fb4](evidence/heading-review/before.json) | [Revised](evidence/heading-review/after.json) |
+| --- | --- | --- |
+| Track key clear of panel edge | 0/6 | 6/6 |
+| Enter applies the proposed course after clicking the inactive time control | 0/6 | 6/6 |
+| Escape cancels without changing orders | 6/6 | 6/6 |
+| Direct steering while running | 6/6 | 6/6 |
+
+Compare [Nash before](evidence/heading-review/nash-before.jpg) and [after](evidence/heading-review/nash-after.jpg), and [Reid before](evidence/heading-review/reid-before.jpg) and [after](evidence/heading-review/reid-after.jpg). Each build used 1440×900 at 120%, 1536×960 at 110% and 1920×1080 at 100%. The harness continued from each player's port save, selected the same assignment and reproduced the relevant inputs. It checked focus, heading, speed, depth, elapsed time and the saved campaign. The revised run also clicked outside with Keep course focused. The key adds 4–19 pixels to the panel height at these sizes.
+
+Two independent Astra readers saw one Nash screenshot each. Both identified the 036° order, 021° proposal, retained 9 kn speed and keyboard choices. The first inferred the meaning of the partly hidden dotted track label. The second could read it. Both found the gold proposal difficult to distinguish where it runs along the dashed route to Linden. Human and screen reader validation remain open.
+
+Use the 4dd7fb4 offline bundle for the baseline, then the rebuilt bundle for the revised checks.
+
+```sh
+BUILD=/tmp/heading-before.html OUT=/tmp/heading-old node tools/heading-review.mjs --baseline
+OUT=/tmp/heading-new node tools/heading-review.mjs
+```
