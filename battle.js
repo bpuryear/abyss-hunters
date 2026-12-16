@@ -79,8 +79,14 @@ export function contest(s,report,finish,random,working){
     message(s,report,hadLeak&&!s.repairing&&!damage.flooding&&!damage.lost&&s.hull?afterSeal(s,ownUpdate):ownUpdate,cue)
   }
   if(!s.hull||damage.lost){
+    // Flooding can end a patrol while the hull is still intact. Capture
+    // both thresholds before marking the boat lost.
+    b.hullFailed=!s.hull
+    const cause=!b.hullFailed?'Flooding overwhelmed the crew.':
+      (b.hullDamage||'Hull damage')+(damage.lost?' and flooding overwhelmed Sable.':' destroyed the hull.')
+    const interrupted=s.repairing?' Repairs had '+s.repairing+' s left.':''
     s.hull=0
-    return finish(s,'loss','Sable lost. '+(s.damage||'Flooding overwhelmed the crew.'))
+    return finish(s,'loss','Sable was lost. '+cause+interrupted)
   }
   if(b.patch?.remaining){
     const result=advancePatch(b)
