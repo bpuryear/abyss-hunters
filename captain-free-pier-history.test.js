@@ -52,6 +52,21 @@ test('Passing West Pier preserves the departure link and the unassigned closure'
     assert.deepEqual(history.filter(e=>e.patrol===2).map(e=>e.title),['Second departure'])
     const story=finalHeadlines(c).at(-1)
     assert.equal(history[story.index].title,'Pier pickup closed')
-    assert.match(story.detail,/did not take this assignment/)
+    assert.match(story.detail,/optional on free patrol.*supplies at West Pier/)
   }
+})
+
+test('Pier closure respects return time and the original offer',()=>{
+  const c=record(true,null)
+  delete c.ending
+  c.secondReport.time=1199
+  assert.match(commandReview(c),/Returned before the optional pickup closed/)
+  assert.doesNotMatch(commandReview(c),/06:20 UTC/)
+  assert.ok(!serviceHistory(c).some(e=>e.title==='Pier pickup closed'))
+  c.secondReport.time=1200
+  assert.match(commandReview(c),/Optional pickup closed at 06:20 UTC.*supplies at West Pier/)
+  assert.equal(serviceHistory(c).filter(e=>e.title==='Pier pickup closed').length,1)
+  c.events=['west-pier-replacement']
+  assert.doesNotMatch(commandReview(c),/optional pickup/i)
+  assert.match(serviceHistory(c).find(e=>e.title==='Pier pickup closed').detail,/did not take this assignment/)
 })

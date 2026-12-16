@@ -1,4 +1,4 @@
-import {collectedFreePier,recorderSite,utc,recorderWindow,ferryInPort,afterFerryDeadline,lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowDeparture,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {freePierWindow,collectedFreePier,recorderSite,utc,recorderWindow,ferryInPort,afterFerryDeadline,lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowDeparture,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const storm=1200
@@ -14,6 +14,19 @@ export function collectedFreeMail(career){
 export function freePickupJob(career){
   if(collectedFreePier(career))return 'replacement'
   return collectedFreeMail(career)?'onward':null
+}
+
+// The scheduled pier assignment alone does not imply a voluntary pickup
+// was available on this departure. Older journals lack the volunteer event.
+export function uncollectedOffer(career){
+  const result=career.secondReport??career.ending
+  if(career.mission!=='explore'||result?.collectedAt!==null)return
+  if(career.events.includes(freePierWindow))return 'replacement'
+  if(career.events.includes('lark-sailing'))return 'onward'
+}
+
+export function offerOutcome(job){
+  return job==='replacement'?'Sable did not collect the supplies at West Pier.':'Sable did not collect the island mail from Lark.'
 }
 
 function pickupOffers(events){
@@ -92,7 +105,9 @@ export function serviceHistory(career){
     if(accepted&&outcome?.collectedAt!=null)continue
     const title=job==='onward'?'Mail pickup closed':job==='replacement'?'Pier pickup closed':'Recorder signal lost'
     let detail
-    if(job==='recovery'){
+    if(job===uncollectedOffer(career)){
+      detail='Pickup was optional on free patrol. '+offerOutcome(job)
+    }else if(job==='recovery'){
       detail=accepted?(missed?'Sable accepted recovery but missed the signal deadline.':
         'Sable returned without the recorder before the signal faded.'):
         stayed?'Sable remained in port. No recovery assigned.':'Sable did not take the recovery assignment.'

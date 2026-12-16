@@ -846,3 +846,18 @@ Run `node --test captain-estimates.test.js` for the simulation comparison. Turn 
 Two independent Astra readers each saw one initial view, [previous](evidence/bulletin-estimates/previous.jpg) or [revised](evidence/bulletin-estimates/1440-1850-before.jpg), then the [same bulletin](evidence/bulletin-estimates/1440-1850-after.jpg). Both distinguished the predicted finish from the expected statement and identified the shortfall. The revised reader explicitly reported no visible deadline before notice. Neither reported a guaranteed day. This small comparison established no comprehension advantage. Human interpretation remains open.
 
 Run `node --test captain-closures.test.js captain-statement.test.js` for restore equality, both results and clock controls. Rebuild with `npm run build && npm run offline`, then run `OUT=/tmp/current node tools/posted-closures.mjs`. Repeat with `BUILD=/path/to/b232eb8.html OUT=/tmp/previous node tools/posted-closures.mjs --previous`. Both sets include the Morrow restart at 06:36:59 and during closure, paused Escape checks and final saved results at 1440×900/120% and 1920×1080/100%.
+
+### Reviewing optional pickups
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · The second free patrol now records the uncollected cargo, source and closing time. Returning early leaves the closure out of the timeline until the clock reaches it. A pier assignment alone does not establish that a voluntary pickup was available on an older departure. Passing an offer leaves the patrol link at departure. Collecting and delivering cargo links to the return.
+
+| Restored departure | Return | Career assists passing / delivering | Optional window ended |
+|---|---|---|---|
+| [Mackenzie · Linden Roads](evidence/optional-history/mail.json) | 06:21:07 | 1 / 2 | 06:15 UTC |
+| [Reid · West Sound](evidence/optional-history/pier.json) | 06:29:25 | 0 / 1 | 06:20 UTC |
+
+Rebuild with `npm run build && npm run offline`. Run `node tools/free-mail.mjs` and `node tools/free-pier.mjs` to play each choice at 1440×900/120% and 1920×1080/100%. Compare the record before and after reload, follow the patrol link and return by keyboard. Both captains sailed without assignments. Mackenzie had already helped the ferry.
+
+For the [at-sea endings](evidence/optional-history/news.json), run `node tools/captain-headlines.mjs --optional`. Simulate from the two Reid port saves, stop at 512 seconds and let the accord arrive without collecting cargo. Restore each ending in Chromium and open all four headlines, then reload and check the earlier port save. See the [service record](evidence/optional-history/1440-mail-review.jpg), [headlines](evidence/optional-history/1920-pier-headlines.jpg) and [dated event](evidence/optional-history/1920-pier-outcome.jpg).
+
+A blind Astra reader interpreted the first pier draft correctly but flagged “left the supplies” as a possible delivery. Both accounts now say “did not collect”. A different reader identified the first patrol assist and zero failed assignments in the revised mail ending. These readings do not establish human comprehension or whether another vessel later delivered the mail.

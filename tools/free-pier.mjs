@@ -182,7 +182,23 @@ async function play(width,height,scale,route){
       assert.equal(await p.getAttribute('#reviewTotals','data-assisted'),String(Number(take)))
       assert.equal(await p.getAttribute('#reviewTotals','data-assigned'),'0')
       assert.equal(await slot(),settled)
-      if(visit)await shot('record')
+      const outcome=p.locator('#captainReview .reviewLedger section:last-child .reviewTimes + p')
+      assert.equal(await outcome.innerText(),take
+        ?'06:08:32 · Sable took supplies from West Pier on free patrol. Delivered to Faslane on return. One assist credited.'
+        :'West Sound · No pickup assigned. Optional pickup closed at 06:20 UTC. Sable did not collect the supplies at West Pier.')
+      assert.equal(await p.innerText('#patrolEvent2'),take?'View return':'View departure')
+      await shot(visit?'record':'record-before')
+      for(const el of [outcome,p.locator('#patrolEvent2'),p.locator('#portBack')]){
+        assert.ok(await el.evaluate(node=>{
+          const r=node.getBoundingClientRect()
+          return node.scrollWidth<=node.clientWidth+1&&[r.top+2,r.bottom-2].every(y=>node.contains(document.elementFromPoint(r.x+r.width/2,y)))
+        }))
+      }
+      await enter('#patrolEvent2')
+      assert.ok(await p.isVisible('#campaignTimeline #eventSeek:focus'))
+      await enter('#backToReview')
+      assert.ok(await p.isVisible('#patrolEvent2:focus'))
+      assert.equal(await slot(),settled)
     }
     console.log(id,run.result,run.ledger.assisted)
     return run

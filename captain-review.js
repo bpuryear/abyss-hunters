@@ -1,5 +1,5 @@
 import {utc,recorderWindow,reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
-import {freePickupJob,showTimeline,showHeadlines} from './captain-timeline.js'
+import {uncollectedOffer,offerOutcome,freePickupJob,showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
 function stamp(seconds,day=18){
@@ -102,6 +102,12 @@ function secondPatrol(career,entry,interactive=true){
   }else if(mission==='explore'){
     event='departure'
     outcome=(career.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' · No pickup assigned.'
+    const job=uncollectedOffer(career)
+    if(job){
+      const due=pickupDue(job)
+      const timing=ending||secondReport.time>=due?'Optional pickup closed at '+utc(due)+' UTC.':'Returned before the optional pickup closed.'
+      outcome+=' '+timing+' '+offerOutcome(job)
+    }
   }else if(mission==='recovery'){
     if(collected!=null){
       const {suppliesAt}=secondReport??ending
