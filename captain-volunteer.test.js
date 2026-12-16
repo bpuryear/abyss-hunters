@@ -129,3 +129,53 @@ test('No credit can predate volunteering or skip the observation minute',()=>{
     assert.equal(store.getItem(),prior)
   }
 })
+
+test('A distant survey falls out of reach before the calendar cutoff without touching the helm',()=>{
+  const {s,inputs,career,store}=launch()
+  order(s,'speed',0)
+  record(inputs,s,'speed',0)
+  assert.ok(canVolunteer(s))
+  while(s.time<1140&&canVolunteer(s))advance(s,s.time+1)
+  assert.ok(s.time<1140)
+  const before=structuredClone(s)
+  assert.equal(order(s,volunteer),false)
+  assert.deepEqual(s,before)
+  assert.ok(saveCaptain(career,s,inputs,store.getItem(),store).ok)
+  const restored=loadCaptain(store).replay.state
+  assert.deepEqual(restored,s)
+  assert.equal(canVolunteer(restored),false)
+  advance(restored,1500)
+  assert.ok(restored.log.some(line=>line.includes('Morrow stayed')))
+  assert.equal(restored.result,s.result)
+})
+
+test('Old distant acceptance still replays once, without granting a report or extending the window',()=>{
+  // Produced with encodeBattle on 4fe5933, before reachability checks.
+  const raw='[103,8,1140,[[0,"ocean207-2",0,"manual"],[0,"heading",22],[0,"speed",0],[1140,"volunteerSurvey",null]],2886060515]'
+  const old=decodeBattle(raw,'explore',false,true)
+  assert.equal(old.state.battle.career.survey.volunteeredAt,1140)
+  advance(old.state,1200)
+  assert.equal(old.state.battle.career.survey.at,undefined)
+  assert.equal(old.state.log.filter(line=>line.includes('Volunteered for Morrow')).length,1)
+  assert.equal(decodeBattle(raw,'explore',false,false),null)
+})
+
+test('Last-minute volunteering accounts for braking on site, including the first slow tick',()=>{
+  const {s}=launch()
+  advance(s,480)
+  order(s,'speed',0)
+  advance(s,1120)
+  order(s,'speed',10)
+  advance(s,1140)
+  assert.ok(Math.hypot(s.x-1000,s.y-2500)<500)
+  assert.equal(s.speed,10)
+  assert.equal(order(s,volunteer),false)
+  for(const [speed,possible] of [[5,false],[4.5,true]]){
+    const boat=structuredClone(s)
+    boat.speed=speed
+    order(boat,'speed',0)
+    assert.equal(order(boat,volunteer),possible)
+    advance(boat,1200)
+    assert.equal(boat.battle.career.survey?.at,possible?1200:undefined)
+  }
+})

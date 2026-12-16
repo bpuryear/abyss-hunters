@@ -1,4 +1,4 @@
-import {canVolunteer,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
+import {canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -145,7 +145,8 @@ export function patrolTask(s,objective='',command,projection){
     command&&join([command.title,command.text]),
     optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
-    optional&&'Start by 06:19 UTC ('+clock(volunteerUntil-s.time)+' left). Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.',
+    !optional&&surveyWindowOpen(s)&&surveyBlocker(s),
+    optional&&(s.time===volunteerUntil?'Start now.':'Start by 06:19 UTC ('+clock(volunteerUntil-s.time)+' left).')+' Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.',
     career&&'Elapsed from 06:00 UTC',
     career&&!b.career.ferry&&!b.career.legacy&&s.time<reopenAt&&
       'East closed '+clock(diversionAt)+'–'+clock(reopenAt),

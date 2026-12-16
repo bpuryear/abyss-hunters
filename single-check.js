@@ -6,7 +6,7 @@ import {bookingDue} from './permit104.js'
 // Reconstruct through the simulation so saved strings never become UI markup.
 import {isWatch} from './ocean-choice.js'
 import {startEncounter,watches} from './planner.js'
-import {step,order} from './sim.js'
+import {step,order,replaySurveyOrder} from './sim.js'
 import {assignWatch,respond} from './combat-watch.js'
 import {breachHistory} from './breach.js'
 import {closingPatch,reviewFrame} from './review.js'
@@ -70,7 +70,8 @@ export function tryCrewAction(s,inputs,attempt){
 function apply(s,key,value){
   if(key==='crew201')return value===null&&continueCrew(s)
   if(key==='beat'&&s.battle.wake?.automatic)return false
-  if(key==='volunteerSurvey'||key==='selectExit'||key==='bookExit')return value===null&&order(s,key)
+  if(key==='volunteerSurvey')return value===null&&replaySurveyOrder(s)
+  if(key==='selectExit'||key==='bookExit')return value===null&&order(s,key)
   if(key==='bookWatch'||key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
