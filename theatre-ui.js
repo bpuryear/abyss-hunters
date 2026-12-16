@@ -111,7 +111,7 @@ export function renderUnits(s,focusId,$,act){
   s.contacts.forEach((v,i)=>{
     const row=box.children[i]
     const name=b.reports166&&v.role==='Traffic'?'Traffic':(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
-    const role=vesselFor(b.c,v.id)?.name??v.role
+    const role=v.id==='Iowa'?v.role:vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
     const detail=b.offshore&&!v.loss?distance:status(v)
     const title=b.offshore?name+' · '+status(v)+' · '+distance:''

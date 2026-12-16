@@ -192,7 +192,7 @@ function outfit(tools,details){
 
 export function capitalDeck(primitives,vertexCount){
   const lines=[],details=[]
-  const tools={...primitives,lights:[],pole:(col,a,b,r=.055)=>{
+  const tools={...primitives,vertexCount,tops:[],detailPole:primitives.pole,lights:[],pole:(col,a,b,r=.055)=>{
     if(r<.10)lines.push([col,a,b,r])
     else primitives.pole(col,a,b,r)
   }}
@@ -206,6 +206,7 @@ export function capitalDeck(primitives,vertexCount){
   pennant(primitives.quad,tie,true)
   return geometry=>{
     geometry.userData.deckLights=tools.lights
+    geometry.userData.tops=tools.tops
     const fly=pennantMotion(geometry,tie,solid)
     fly(0,0,0)
     return fly

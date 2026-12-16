@@ -178,6 +178,13 @@ export function createSound() {
     } else if (name === 'save') {
       note(master, 440, .063, 0, .28)
       note(master, 660, .052, .065, .37)
+    } else if (name === 'clash') {
+      // A short, wide accent with a distant low tail for the rival's turn.
+      burst(master,730,.85,.22)
+      burst(master,155,1.7,1.32)
+      note(master,108,.26,0,.77,42,.007)
+      note(pan(master,-.57),84,.16,.08,1.41,34,.03)
+      note(pan(master,.52),69,.12,.23,1.85,38,.07)
     } else if (name === 'departure') {
       // A latch, a rolling mechanical vibration, then a softer second clunk.
       burst(master, 1120, .68, .18)

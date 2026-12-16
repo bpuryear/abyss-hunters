@@ -36,3 +36,10 @@
 
 #planner #patrolLength{margin-top:8px}
 #planner #patrolLength button{padding:7px 4px}
+
+#planner #areaSheet:not([hidden]) ~ #drillOptions{display:none}
+#planner #drillOptions:not([hidden]){
+  display:flex;align-items:center;gap:14px;padding-block:6px;
+  border-bottom:1px solid #85877b;font:500 13px/1.32 var(--display)
+}
+#planner #fleetClash{width:auto;white-space:nowrap;padding:6px 12px}

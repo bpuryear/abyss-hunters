@@ -1,3 +1,4 @@
+import {advanceClash} from './fleet-clash.js'
 import {moveCargo} from './cargo.js'
 import {advanceFerry} from './ferry.js'
 import {unlocked} from './withdrawal.js'
@@ -109,7 +110,7 @@ export function available(s,v){
   const b=s.battle
   if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
   if(v.kind==='site')return b.index===2&&!!b.strike
-  return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||!v.loss)
+  return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||v.id==='Iowa'||!v.loss)
 }
 function log(s,report,line,cue){
   s.battle.report=line
@@ -189,7 +190,10 @@ export function runTheatre(s,report,finish,random){
     if(message&&b.cargo.state==='Delivered'&&b.cargo.watchAt!=null&&!unlocked(b))b.secured=s.time
     if(message)log(s,report,message)
   }
-  if(!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
+  if(b.clash){
+    advanceClash(s,log,report,finish,random)
+    if(s.result)return
+  }else if(!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
     b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
     if(threats.length){

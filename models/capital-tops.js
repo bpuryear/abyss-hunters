@@ -3,7 +3,7 @@
 const dark=0x1b2930,shadow=0x37454c,steel=0x7d8c94,edge=0x9eabb1
 const tau=2*Math.PI
 
-export function capitalTop({quad,tri,block,pole,lights},z,y,r,sign,raised=false){
+export function capitalTop({quad,tri,block,detailPole:pole,lights,tops,vertexCount},z,y,r,sign,raised=false){
   const local=(x,h,d)=>[sign*x,y+h,z-sign*d]
   const join=(col,a,b)=>{
     for(let i=0;i<a.length;i++){
@@ -26,6 +26,7 @@ export function capitalTop({quad,tri,block,pole,lights},z,y,r,sign,raised=false)
       [.8,-back],[-.8,-back],[-1,-back+.18],[-1,front-.32]]
     return path.map(([x,d])=>local(x*w*r,h,d*r))
   }
+  const start=vertexCount()
   let row=shell(1.19,1.01,1.04,1.1)
   for(let i=2;i<row.length;i++)tri(shadow,row[0],row[i-1],row[i])
   for(const [h,w,fore,aft,color] of [
@@ -69,7 +70,10 @@ export function capitalTop({quad,tri,block,pole,lights},z,y,r,sign,raised=false)
       tri(0x091116,paint[i],center,paint[j])
     }
   }
+  const ranges=[[start,vertexCount()]]
+  tops.push({z,sign,ranges})
   return ()=>{
+    const detailStart=vertexCount()
     // Small side galleries and contrasting roof panels break up the broad flats.
     for(const s of [-1,1]){
       const side=s*sign
@@ -87,5 +91,6 @@ export function capitalTop({quad,tri,block,pole,lights},z,y,r,sign,raised=false)
         pole(shadow,[u,y+h,z+sign*.54],[u,y+h,z+sign*4.05],.061)
       }
     }
+    ranges.push([detailStart,vertexCount()])
   }
 }
