@@ -1,0 +1,383 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "8399e82c4dfab6109aeb66e28222d941b7d6d3c3dbdeeaaff5e9852ce26f79fb",
+  "runs": [
+    {
+      "name": "chart-Space-patch-closed",
+      "key": "Space",
+      "action": "patch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 6,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "actions": [],
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "chart-Space-declinePatch-open",
+      "key": "Space",
+      "action": "declinePatch",
+      "open": true,
+      "nav": "Shift+Tab",
+      "tabs": 1,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": true,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "",
+        "actions": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "chart-Enter-patch-open",
+      "key": "Enter",
+      "action": "patch",
+      "open": true,
+      "nav": "Shift+Tab",
+      "tabs": 2,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": true,
+        "exterior": false,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "actions": [],
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "chart-Enter-declinePatch-closed",
+      "key": "Enter",
+      "action": "declinePatch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 7,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": false,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "",
+        "actions": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "sea-Space-patch-open",
+      "key": "Space",
+      "action": "patch",
+      "open": true,
+      "nav": "Shift+Tab",
+      "tabs": 2,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": true,
+        "exterior": true,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": true,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "actions": [],
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "sea-Space-declinePatch-closed",
+      "key": "Space",
+      "action": "declinePatch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 6,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": true,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": true,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "",
+        "actions": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "sea-Enter-patch-closed",
+      "key": "Enter",
+      "action": "patch",
+      "open": false,
+      "nav": "Tab",
+      "tabs": 5,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": true,
+        "focus": "patch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": true,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "actions": [],
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "name": "sea-Enter-declinePatch-open",
+      "key": "Enter",
+      "action": "declinePatch",
+      "open": true,
+      "nav": "Shift+Tab",
+      "tabs": 1,
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": true,
+        "exterior": true,
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "actions": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "desk": false,
+        "exterior": true,
+        "focus": "stationsToggle",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "choice": "",
+        "actions": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

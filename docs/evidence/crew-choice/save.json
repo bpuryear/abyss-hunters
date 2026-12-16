@@ -1,0 +1,164 @@
+{
+  "sha256": "8399e82c4dfab6109aeb66e28222d941b7d6d3c3dbdeeaaff5e9852ce26f79fb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1150,
+      "action": "patch",
+      "key": "Space",
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": true,
+        "job": "Drive · Decide in 12s"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": "Drive patch · 30s"
+      },
+      "raw": "[1,1,183,[[0,\"plan\",0],[179,\"support\",0],[183,\"patch\",null]],3359134227]",
+      "restored": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": "Drive patch · 30s"
+      }
+    },
+    {
+      "width": 1151,
+      "action": "declinePatch",
+      "key": "Enter",
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": true,
+        "job": "Drive · Decide in 12s"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": null
+      },
+      "raw": "[1,1,183,[[0,\"plan\",0],[179,\"support\",0],[183,\"declinePatch\",null]],492808159]",
+      "restored": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": null
+      }
+    },
+    {
+      "width": 1152,
+      "action": "patch",
+      "key": "j",
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": true,
+        "job": "Drive · Decide in 12s"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": "Drive patch · 30s"
+      },
+      "raw": "[1,1,183,[[0,\"plan\",0],[179,\"support\",0],[183,\"patch\",null]],3359134227]",
+      "restored": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": "Drive patch · 30s"
+      }
+    },
+    {
+      "width": 1920,
+      "action": "declinePatch",
+      "key": "Space",
+      "before": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": true,
+        "job": "Drive · Decide in 12s"
+      },
+      "after": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": null
+      },
+      "raw": "[1,1,183,[[0,\"plan\",0],[179,\"support\",0],[183,\"declinePatch\",null]],492808159]",
+      "restored": {
+        "clock": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "offer": false,
+        "job": null
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

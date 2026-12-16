@@ -1,0 +1,619 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "ff56debd5be43d12cec50fa54895412b54460e7170e13bdcc10ec96a0773bbc6",
+  "runs": [
+    {
+      "tools": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "open": false,
+      "target": "declinePatch",
+      "expected": "stationsToggle",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": null,
+        "focus": "declinePatch",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": null,
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": null,
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "tools": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "open": false,
+      "target": "patch",
+      "expected": "stationsToggle",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": null,
+        "focus": "patch",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": null,
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": null,
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "tools": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "open": false,
+      "target": "rate",
+      "expected": "rate",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": null,
+        "focus": "rate",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": null,
+        "focus": "rate",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": null,
+        "focus": "rate",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "tools": false,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "open": true,
+      "target": "declinePatch",
+      "expected": "deskClose",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "declinePatch",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "tools": false,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "open": true,
+      "target": "patch",
+      "expected": "deskClose",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "patch",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "tools": false,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "open": true,
+      "target": "supportDeck",
+      "expected": "supportDeck",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "supportDeck",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "supportDeck",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": "Stations",
+        "focus": "supportDeck",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "tools": true,
+      "viewport": {
+        "width": 960,
+        "height": 480
+      },
+      "scale": 120,
+      "open": true,
+      "target": "declinePatch",
+      "expected": "deskClose",
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "desk": null,
+        "focus": "external",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 12s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "scroll": 131,
+      "before": {
+        "time": "03:14",
+        "paused": false,
+        "desk": "Tools",
+        "focus": "declinePatch",
+        "hit": true,
+        "visible": true,
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "offer": "Drive · Decide in 1s",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "desk": "Tools",
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      },
+      "next": {
+        "time": "03:16",
+        "paused": false,
+        "desk": "Tools",
+        "focus": "BODY",
+        "hit": true,
+        "visible": false,
+        "outline": "rgb(228, 229, 219) none 3px",
+        "offer": null,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "saves": [
+          [],
+          []
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
