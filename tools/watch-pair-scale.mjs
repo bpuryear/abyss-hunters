@@ -20,7 +20,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 const report={short,baseline,fixture,scale:120,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height] of short?[[960,540],[900,480],[1024,600],[1152,648]]:[[1152,720],[1440,900]]){
+  for(const [width,height] of short?[[800,600],[960,540],[900,480],[1024,600],[1152,648]]:[[1152,720],[1440,900]]){
     const viewport={width,height}
     const p=await browser.newPage({viewport,storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:key,value:raw}]}

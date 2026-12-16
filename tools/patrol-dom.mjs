@@ -91,23 +91,23 @@ try{
   if(!baseline){
     await p.keyboard.press('Shift+g')
     report.widths=[]
-    for(const width of [1100,960,959,900,899,900,960,1100]){
+    for(const width of [1100,960,959,900,899,800,799,800,899,900,960,1100]){
       await p.setViewportSize({width,height:720})
-      await p.waitForSelector(width>=900?'#game.patrolShell':'#game:not(.patrolShell)')
+      await p.waitForSelector(width>=800?'#game.patrolShell':'#game:not(.patrolShell)')
       const state=await p.evaluate(()=>window.readPatrol())
       assert.equal(state.hold,'true')
-      assert.deepEqual(state.controls,{...report.steps[0].controls,clock:width<900?"06:55 / 22:00":"06:55"})
+      assert.deepEqual(state.controls,{...report.steps[0].controls,clock:width<800?"06:55 / 22:00":"06:55"})
       report.widths.push({width,hold:state.hold,controls:state.controls})
     }
     await p.keyboard.press('Shift+g')
     await p.keyboard.press('v')
     await p.waitForSelector(chart)
-    await p.setViewportSize({width:899,height:720})
+    await p.setViewportSize({width:799,height:720})
     await p.waitForSelector('#history [data-stamp]:visible')
     await p.click('[data-act=inspectHullDamage]')
     await p.keyboard.press('Escape')
     await p.waitForSelector('[data-act=inspectHullDamage]:focus')
-    await p.setViewportSize({width:900,height:720})
+    await p.setViewportSize({width:800,height:720})
     await p.waitForSelector('[data-act=external]:focus')
     await p.screenshot({path:out+'/narrow.jpg',quality:86})
     assert.deepEqual((await p.evaluate(()=>window.readPatrol())).controls,report.steps[0].controls)

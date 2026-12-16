@@ -1,0 +1,110 @@
+{
+  "baseline": true,
+  "sha256": "bb3b12fa025cdb1d84d55262fb4debc7fb3c7a3ee28726fe2eb925836f7fbc95",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "800-exterior-play",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "pause",
+        "nextEvent",
+        "rate"
+      ],
+      "outside": [
+        "pause",
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "800-chart-play",
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "nextEvent",
+        "rate",
+        "convoyReport"
+      ],
+      "outside": [
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "899-exterior-play",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": false,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "899-chart-play",
+      "width": 899,
+      "height": 720,
+      "scale": 100,
+      "shell": false,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "800-exterior-play",
+    "800-chart-play",
+    "899-exterior-play",
+    "899-chart-play"
+  ],
+  "passed": false
+}

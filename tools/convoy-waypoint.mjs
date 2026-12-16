@@ -65,6 +65,7 @@ try{
     assert.ok((await p.innerText('#detourPreview')).includes('Paused at '+start))
     assert.equal(await p.isVisible('#clock'),false)
     const key=await p.locator('#hint').boundingBox()
+    assert.ok(await p.locator('#hint').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'track key text overflows')
     for(const selector of ['#panel','#top .stations','#helm']){
       const r=await p.locator(selector).boundingBox()
       assert.ok(key.x+key.width<=r.x||r.x+r.width<=key.x||

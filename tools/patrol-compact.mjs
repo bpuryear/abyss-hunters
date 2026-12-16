@@ -35,7 +35,8 @@ function inspect(){
     stations:visible(q('#stationsToggle')),desk:q('#patrolDesk').dataset.page}
 }
 try{
-  for(const [width,height,scale] of [[900,600,120],[959,720,100]]){
+  const sizes=process.argv.includes('--small')?[[800,600,120],[899,720,100]]:[[900,600,120],[959,720,100]]
+  for(const [width,height,scale] of sizes){
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
     ]}})
@@ -52,6 +53,14 @@ try{
     const start=await p.evaluate(inspect)
     for(const view of ['exterior','chart']){
       if(view==='chart'){await press('v');await p.waitForSelector('#game:not(.exterior) #map:visible')}
+      if(view==='chart'&&start.shell&&width<900){
+        await p.locator('#patrolTaskNow').press('Enter')
+        const desk=await p.locator('#patrolDesk').boundingBox()
+        // At launch the East exit circle extends about 54px right of center.
+        assert.ok(desk.x>=width/2+60,'Orders covers the starting exit marker')
+        await p.screenshot({path:out+'/'+width+'-chart-orders.jpg',quality:88})
+        await press('Escape')
+      }
       for(const stage of ['play','stations','back']){
         if(stage!=='play'&&!start.stations)break
         if(stage==='stations')await p.locator('#stationsToggle').press('Enter')
