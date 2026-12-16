@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {campaignHistory} from './captain-timeline.js'
+import {campaignHistory,serviceHistory} from './captain-timeline.js'
 import {loadCaptain,stayCaptain,endCaptain} from './captain-save.js'
 
 const {cases}=JSON.parse(readFileSync(new URL('./docs/evidence/service-ledger/report.json',import.meta.url)))
@@ -84,4 +84,69 @@ test('Returning before the ferry deadline leaves no recorded no-relief event',()
   c.portReport={mission:'ferry',responder:'none',at:null,reliefAvailable:false,time:899}
   const history=campaignHistory(c)
   assert.ok(history.every(e=>e.second!==900&&e.second!==null&&e.title!=='No relief vessel available'))
+})
+
+function links(c){
+  const history=serviceHistory(c)
+  const targets=history.filter(e=>e.patrol)
+  assert.deepEqual(targets.map(e=>e.patrol),targets.length===1?[1]:[1,2])
+  return targets
+}
+
+test('Patrol links follow the responder, then delivery or the end of the voyage',()=>{
+  for(const {first,second,ending} of cases){
+    const a=career(first),c=career(ending)
+    const early=serviceHistory(a)
+    assert.equal(early.at(-1).second,a.portReport.time)
+    assert.ok(!early.some(e=>e.second>=86400))
+    const [transfer]=links(a)
+    assert.equal(transfer.second,a.portReport.at)
+    assert.equal(transfer.title,a.portReport.responder==='Sable'?'Passengers aboard':'Lark covered the ferry')
+    const [same,job]=links(c)
+    assert.deepEqual(transfer,same)
+    if(c.stayed)assert.equal(job,undefined)
+    else if(second){
+      const inPort=career(second)
+      assert.equal(job.title,'Return to Faslane')
+      assert.equal(job.second,86400+c.secondReport.time)
+      assert.deepEqual(links(inPort)[1],job)
+      assert.equal(serviceHistory(inPort).at(-1).second,job.second)
+      assert.ok(!serviceHistory(inPort).some(e=>e.title==='Reykjavík accord'))
+    }else{
+      assert.equal(job.title,'Reykjavík accord')
+      assert.match(job.detail,c.ending.collectedAt?/undelivered/:/without collecting/)
+    }
+  }
+})
+
+test('One morning can have multiple reports. Free patrol links to Sable’s decision.',()=>{
+  const {runs}=JSON.parse(readFileSync(new URL('./docs/evidence/morrow-passage/comparison.json',import.meta.url)))
+  for(const {choice,raw} of runs){
+    const c=career(raw),[first,second]=links(c)
+    assert.equal(first.title,'No relief vessel available')
+    assert.equal(first.second,900)
+    assert.equal(second?.title,({sent:'Weather report sent',missed:'Survey window closed',
+      replacement:'Reykjavík accord',explore:'Second departure'})[choice])
+    if(choice==='explore'){
+      assert.equal(second.second,86400)
+      assert.equal(second.source,'HMS Sable')
+    }
+  }
+})
+
+test('An early port record cannot reveal the next storm, sailing or missed survey',()=>{
+  const c=career(cases[0].first)
+  Object.assign(c.portReport,{responder:'none',at:null,time:899})
+  assert.deepEqual(serviceHistory(c).map(e=>e.title),['First departure','Return to Faslane'])
+  assert.equal(links(c)[0].second,899)
+  const {runs}=JSON.parse(readFileSync(new URL('./docs/evidence/morrow-passage/comparison.json',import.meta.url)))
+  const survey=career(runs.find(r=>r.choice==='sent').raw)
+  delete survey.ending
+  survey.secondReport={reportedAt:549,time:1199}
+  assert.equal(links(survey)[1].second,86400+549)
+  assert.equal(serviceHistory(survey).at(-1).second,86400+1199)
+  survey.secondReport.reportedAt=null
+  assert.equal(links(survey)[1].title,'Return to Faslane')
+  survey.secondReport.time=1200
+  assert.equal(links(survey)[1].title,'Survey window closed')
 })

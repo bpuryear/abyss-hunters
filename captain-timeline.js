@@ -4,14 +4,24 @@ import {campaignExits,chartCoast} from './captain-ui.js'
 const storm=1200
 
 // Seconds since 18 June at 06:00. Reports preserve outcomes but no track or return exit.
-export function campaignHistory({ending,portReport:first,secondReport:second,mission,events,stayed}){
-  if(!ending)return []
+export function campaignHistory(career){
+  return career.ending?serviceHistory(career):[]
+}
+
+// A patrol link follows the event that determined credit. Time alone is
+// ambiguous when a return and a scheduled change share the same second.
+export function serviceHistory({ending,portReport:first,secondReport:second,mission,events,stayed}){
+  if(!first)return []
+  const outcome=ending??second
+  const reportedAt=outcome?.reportedAt
+  const through=ending?Infinity:second?tomorrow+second.time:first.time
   const history=[]
   const service=events.includes(morrowWindow)
-  function add(second,source,title,detail,place){
-    history.push({second,source,title,detail,place,
+  function add(second,source,title,detail,place,patrol){
+    if(second>through)return
+    history.push({second,source,title,detail,place,patrol,
       haven:second>=storm?'closed':'normal',
-      west:service&&ending.reportedAt&&second>=tomorrow+westStart&&second<tomorrow+westEnd?'closed':'normal',
+      west:service&&reportedAt&&second>=tomorrow+westStart&&second<tomorrow+westEnd?'closed':'normal',
       east:second>=tomorrow+diversionAt&&second<tomorrow+reopenAt?'closed':'normal'})
   }
   const ship='HMS Sable',world='Elsewhere'
@@ -21,17 +31,18 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
   if(first.responder==='Sable'){
     add(first.at,ship,'Passengers aboard',first.reliefAvailable?
       'You took Morrow’s passengers, freeing Lark for the mail run.':
-      'You took Morrow’s passengers. Lark was unavailable.','Morrow')
+      'You took Morrow’s passengers. Lark was unavailable.','Morrow',1)
   }else if(first.responder==='Lark'){
-    add(first.at,'Lark','Lark covered the ferry','Lark took Morrow’s passengers and cancelled her supply run.','Morrow')
+    add(first.at,'Lark','Lark covered the ferry','Lark took Morrow’s passengers and cancelled her supply run.','Morrow',1)
   }else if(first.responder==='none'&&first.at!=null){
     add(first.at,'Morrow','No relief vessel available',
-      'Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.','Morrow')
+      'Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.','Morrow',1)
   }
   add(storm,world,'Storm at North Haven','The storm closed the harbor. Traffic would have to divert.','North Haven')
   add(first.time,ship,'Return to Faslane',first.responder==='Sable'?
     'Morrow’s passengers reached port.':first.responder==='Lark'?
-    'Sable returned without passengers. Lark handled the transfer.':'Morrow’s request remained open.','Faslane')
+    'Sable returned without passengers. Lark handled the transfer.':'Morrow’s request remained open.','Faslane',first.at==null?1:undefined)
+  if(!outcome&&first.time<=tomorrow)return history.sort((a,b)=>a.second-b.second)
 
   const mail=events.includes('lark-sailing'),pier=events.includes('west-pier-replacement')
   if(mail)add(tomorrow,'Lark','Island mail sailed','Lark left with the island mail.','Lark')
@@ -43,29 +54,36 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
     add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
   }else if(mission==='survey'){
     add(tomorrow,ship,'Second departure','Morrow needed local weather after the storm. You accepted the Linden survey.','Linden Roads')
-    if(ending.reportedAt)add(tomorrow+ending.reportedAt,ship,'Weather report sent',
-      'You completed the survey and sent the report to Morrow. The passengers still needed transport.','Linden Roads')
-    else if(!second||second.time>=1200)add(tomorrow+1200,world,'Survey window closed','Morrow received no report.','Linden Roads')
-    if(second)add(tomorrow+second.time,ship,'Return to Faslane',ending.reportedAt?
-      'The report had already reached Morrow.':'Sable returned without sending a report.','Faslane')
+    if(reportedAt)add(tomorrow+reportedAt,ship,'Weather report sent',
+      'You completed the survey and sent the report to Morrow. The passengers still needed transport.','Linden Roads',2)
+    else if(!second||second.time>=1200)add(tomorrow+1200,world,'Survey window closed','Morrow received no report.','Linden Roads',2)
+    if(second)add(tomorrow+second.time,ship,'Return to Faslane',reportedAt?
+      'The report had already reached Morrow.':'Sable returned without sending a report.','Faslane',!second.reportedAt&&second.time<1200?2:undefined)
   }else{
     const onward=mission==='onward',free=mission==='explore'
     const cargo=onward?'island mail':'pier supplies'
     const place=onward?'Lark':'West Pier'
     add(tomorrow,ship,'Second departure',free?'You chose free patrol in West Sound.':
-      'You accepted the '+cargo+' assignment.',free?'West Sound':place)
-    if(ending.collectedAt!==null)
-      add(tomorrow+ending.collectedAt,ship,'Cargo aboard','You collected the '+cargo+'. Delivery required a return to port.',place)
+      'You accepted the '+cargo+' assignment.',free?'West Sound':place,free?2:undefined)
+    if(outcome.collectedAt!==null)
+      add(tomorrow+outcome.collectedAt,ship,'Cargo aboard','You collected the '+cargo+'. Delivery required a return to port.',place)
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',free?'Free patrol ended in port.':
-      second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane')
+      second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane',free?undefined:2)
   }
-  if(service)for(const e of morrowSchedule(ending.reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
+  if(service)for(const e of morrowSchedule(reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
   const atClosure=stayed||second?.time<=diversionAt||late&&first.time<=tomorrow+diversionAt?'Sable was in Faslane.':'Sable was at sea.'
   add(tomorrow+diversionAt,world,'East exit closed',
     'Diverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. '+atClosure,'East')
   add(tomorrow+reopenAt,world,'East exit reopened','The diversion ended. Normal traffic rules resumed at East.','East')
-  add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+(ending.location==='port'&&first.time<=tomorrow+ceasefireAt?
-    'Sable was in Faslane.':ending.collectedAt!=null?'Sable was at sea with undelivered cargo.':'Sable was still at sea.'))
+  if(ending){
+    const cargoAtSea=!second&&(mission==='onward'||mission==='replacement')
+    const status=ending.location==='port'&&first.time<=tomorrow+ceasefireAt?'Sable was in Faslane.':
+      ending.collectedAt!=null?'Sable was at sea with undelivered cargo.':
+      cargoAtSea?'Sable was at sea without collecting the '+(mission==='onward'?'island mail.':'pier supplies.'):
+      'Sable was still at sea.'
+    add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+status,
+      undefined,cargoAtSea?2:undefined)
+  }
   return history.sort((a,b)=>a.second-b.second)
 }
 
@@ -94,9 +112,9 @@ function chart({haven,east,west,place},exits){
   </svg>`
 }
 
-export function showTimeline(show,career,back){
+export function showTimeline(show,career,back,patrol){
   const exits=campaignExits(career.seed)
-  const history=campaignHistory(career)
+  const history=serviceHistory(career)
   const last=history.length-1
   show('Campaign timeline',`<div id="campaignTimeline">
     <div id="eventFrame" aria-live="polite"></div>
@@ -105,7 +123,7 @@ export function showTimeline(show,career,back){
       <input id="eventSeek" type="range" min="0" max="${last}" value="0" aria-label="Campaign event">
       <button id="nextEvent" class="sail">Next event</button>
     </div>
-    <button id="backToReview">Back to ceasefire</button>
+    <button id="backToReview">Back to ${career.ending?'ceasefire':'service record'}</button>
   </div>`,'',false,'captain')
   const frame=document.getElementById('eventFrame'),seek=document.getElementById('eventSeek')
   const prev=document.getElementById('previousEvent'),next=document.getElementById('nextEvent')
@@ -130,6 +148,8 @@ export function showTimeline(show,career,back){
   next.onclick=()=>render(seek.valueAsNumber+1)
   seek.oninput=()=>render(seek.valueAsNumber)
   document.getElementById('backToReview').onclick=back
-  render(0)
-  next.focus()
+  const index=patrol?history.findIndex(e=>e.patrol===patrol):0
+  render(Math.max(0,index))
+  if(patrol)seek.focus()
+  else next.focus()
 }
