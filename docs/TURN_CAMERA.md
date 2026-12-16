@@ -20,3 +20,7 @@ Two independent AI readers saw anonymous sequences at 0, 6 and 12 seconds in opp
 Run `node --test follow-turn.test.js caption.test.js` for north crossings, reversal, replay, unbroken sequences of 32 ticks and caption lifetime. Run `node tools/scale87.mjs` for the [renderer comparison](evidence/turn-camera/new/report.json) including free Photo, beam preset and Keep angle. To reproduce the [earlier frames](evidence/turn-camera/old/report.json), run the original tool on 9d766bc. The [fixed trial](evidence/turn-camera/pin/report.json) also called draw.togglePin after rendering the first frame. Its camera distances diverge as the boats drift.
 
 Run `npm run build && npm run offline && node tools/turn-exterior.mjs` for a separate 1× playthrough at 1152 × 720. The [baseline](evidence/turn-camera/old/live.json) and [revised playthrough](evidence/turn-camera/new/live.json) use a real order, switch to the chart and back while underway, then check the paused image. Browser input timing can change the pause tick. The live test does not exercise the transient Following caption. Native M2 performance remains unmeasured.
+
+## Formation exit follow-up
+
+A late review of #89 found a missing caption when the preview moved from a group to a vessel outside it. Resolve the group view first. A Node VM check of the opening of refresh on 73874a4 and the reordered version reproduced the loss and confirmed the caption now remains only for the new exterior subject. Group, Photo, station, wake and chart views still clear it. The separate 1× exterior check passed again.
