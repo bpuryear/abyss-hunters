@@ -72,7 +72,7 @@
   /* Keep station headings and Close visible. Let the whole desk scroll on screens
      too short for a header and a usable row. */
   @media (min-height:420px){
-    & #patrolDesk:is([data-page=Camera],[data-page=Names]){
+    & #patrolDesk:is([data-page=Camera],[data-page=Names],[data-page=Contacts]){
       display:grid;grid-template-rows:auto minmax(0,1fr);overflow:clip;
       & #deskBody{
         overflow:auto;overscroll-behavior:contain;
@@ -81,10 +81,29 @@
       }
     }
   }
-  & #patrolDesk[data-page=Names]{
+  & #patrolDesk:is([data-page=Names],[data-page=Contacts]){
     & #unitList:not([hidden]){display:grid;gap:6px;margin:0}
-    & #unitList button{grid-template-columns:auto 1fr;gap:8px;overflow-wrap:anywhere}
     & #unitList button[aria-pressed=true]{border-left:4px solid var(--mint);color:var(--mint)}
+  }
+  & #patrolDesk[data-page=Contacts]{
+    & #unitList button{
+      grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;
+      font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+    }
+    & #unitList :is(span,time,small){font:500 .875rem/1.25 var(--display);font-variant-numeric:tabular-nums}
+    & #unitList span{grid-area:2/1;color:#bdd2da}
+    & #unitList time{grid-area:1/2;text-align:right;color:var(--mint)}
+    & #unitList time::after{content:' left'}
+    & #unitList time.ending{color:#ffcf88;text-decoration:underline}
+    & #unitList small{grid-area:2/2}
+    & #surveyStations:not([hidden]){display:grid;gap:6px}
+    & #deskBody #surveyStations [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    & #surveyStations output:empty{display:none}
+    & #cameras{gap:6px}
+    & #cameras button{flex:1;padding-inline:6px}
+  }
+  & #patrolDesk[data-page=Names]{
+    & #unitList button{grid-template-columns:auto 1fr;gap:8px;overflow-wrap:anywhere}
     & #unitList :is(small,time){display:none}
     & #unitList span{font-size:.875rem;text-align:right}
     & [data-report]{text-align:left}
