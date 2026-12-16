@@ -1,4 +1,4 @@
-import {diversionAt,reopenAt,eastReserved} from './captain-calendar.js'
+import {diversionAt,reopenAt,eastReserved,surveySeconds} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -11,6 +11,20 @@ export function advanceCareer(s){
       if(s.time===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
       if(s.time===reopenAt)return 'North Haven traffic clear. East exit reopened.'
       if(s.time===2400)return 'Reykjavík talks resume. Joint statement expected at 06:45 UTC.'
+    }
+    if(c.survey){
+      const site=c.survey
+      if(site.at||s.time>site.due)return
+      const previous=site.seconds
+      const inside=Math.hypot(s.x-site.x,s.y-site.y)<=site.radius
+      site.seconds=inside&&s.speed<=4?previous+1:0
+      if(site.seconds===surveySeconds){
+        site.at=s.time
+        return 'Weather report sent to Morrow. Survey complete.'
+      }
+      if(s.time===site.due)return 'Weather window closed. No report sent. Continue at sea or return.'
+      if(previous&&!site.seconds)return 'Weather survey reset. Stay inside the circle at 4 kn or less.'
+      return
     }
     const p=c.pickup
     if(!p||p.at||s.time>p.due)return
@@ -43,6 +57,14 @@ export function careerTask(s){
   if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-s.time)}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){
+    if(c.survey){
+      const {x,y,radius,due,seconds,at}=c.survey
+      if(at||s.time>=due)return {task:at?'Weather report sent':'Survey expired',
+        deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}
+      const distance=Math.ceil(Math.hypot(s.x-x,s.y-y))
+      return {task:distance>radius?'Linden survey · '+distance+' m':s.speed>4?'Slow to 4 kn or less':'Survey · '+seconds+' / '+surveySeconds+' s',
+        deadline:'Within 500 m · ≤4 kn · '+clock(due-s.time)+' left'}
+    }
     const p=c.pickup
     if(p&&!p.at&&s.time<p.due)return {task:'Reach '+p.name+' · '+Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))+' m',
       deadline:'Within 400 m · '+clock(p.due-s.time)+' left'}

@@ -1,16 +1,23 @@
-import {campaignSeeds,reliefScheduled} from './captain-calendar.js'
+import {campaignSeeds,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
 export function startCareerPatrol(mission,larkSailing=false,seed=7){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
-  if(!['ferry','free','onward','replacement','explore'].includes(mission))throw Error('Unknown patrol')
+  if(!['ferry','free','onward','replacement','survey','explore'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
   const b=s.battle
   b.wake.automatic=true
   b.assigned='patrol'
   s.deadline=86400
   if(['free','replacement','explore'].includes(mission))switchRoute(s)
+  if(mission==='survey'){
+    if(seed!==8)throw Error('No survey request')
+    b.rival='Linden Roads'
+    b.career={mission,survey:{...surveySite,seconds:0}}
+    b.assignmentDue=surveySite.due
+    return s
+  }
   if(mission==='explore'){
     b.rival='West Sound'
     b.career={mission,larkSailing}

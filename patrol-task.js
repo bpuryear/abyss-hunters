@@ -144,9 +144,11 @@ export function patrolTask(s,objective='',command,projection){
     command&&join([command.title,command.text]),
     career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
-    career&&!b.career.ferry&&!b.career.legacy&&s.time>=diversionAt-120&&s.time<reopenAt&&'North Haven diversion · East closed 06:30–06:35 UTC',
-    career&&'Route times · elapsed from departure',
-    ...routes, offer&&'Booking closes '+clock(offer.until),
+    career&&'Elapsed from 06:00 UTC',
+    career&&!b.career.ferry&&!b.career.legacy&&s.time<reopenAt&&
+      'East closed '+clock(diversionAt)+'–'+clock(reopenAt),
+    career&&'Traffic resets exit holds.',
+    ...routes, offer&&(career?'Optional 90 s exit booking by ':'Booking closes ')+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)

@@ -872,7 +872,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A future return is a landmark until the player orders a route.
     const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
     const career=s.battle?.career,pickup=career?.pickup
-    const transfer=career?.ferry??pickup
+    const transfer=career?.ferry??career?.survey??pickup
     const pending=transfer&&!transfer.responder&&!transfer.at&&s.time<transfer.due
     const collecting=pending&&career.mission!=='free'&&!s.battle.plan.seconds
     const stationInk=later||collecting?cream:gold
@@ -906,8 +906,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       circle(u,v,3,color,color)
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
-        const name=pickup?pickup.name.toUpperCase():'MORROW'
-        const caption=name+(collecting?' · PICKUP':'')+(transfer.due===900?' · 06:15 UTC':' · 06:20 UTC')
+        const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
+        const caption=name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+(transfer.due===900?' · 06:15 UTC':' · 06:20 UTC')
         note(0,u,v,caption,small,color,{gap:r+10,start:r,required:!!collecting})
       }
     }
