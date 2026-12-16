@@ -20,6 +20,20 @@ test('every vessel mesh matches its register length and clears the orbit at mini
   }
   assert.equal(vessels,36)
 })
+test('coastal contacts keep their framing until a hull needs the longer fleet orbit',()=>{
+  for(const radius of [64,78,79,105,224]){
+    const floor=Math.max(125,1.6*radius)
+    for(const {name,length,kind} of fleets.flat()){
+      const site=kind==='site'
+      const normal=orbitDistance(length,site,false,radius)
+      const coastal=orbitDistance(length,site,false,radius,true)
+      assert.equal(coastal,site?normal:Math.max(floor,normal),name)
+      assert.equal(orbitDistance(length,site,true,radius,true),radius*2.4,name)
+    }
+  }
+  assert.equal(orbitDistance(105,false,false,105),105)
+  assert.ok(orbitDistance(270,false,false,64,true)>270/2+6)
+})
 test('larger hulls occupy more of the default frame and scale in proportion in comparison',()=>{
   const width=(L,common)=>L/orbitDistance(L,false,common,105)
   assert(width(222,false)>width(100,false)*1.15)
@@ -71,6 +85,24 @@ test('low follow orbit keeps a submerged subject in view across zoom and aspect 
 })
 
 import {PerspectiveCamera,Vector3} from 'three'
+test('the coastal low orbit keeps both ends between the inset and roster through a beam crossing',()=>{
+  // Open water in CSS pixels at 1440×900 and 1152×720 with both panels.
+  for(const [width,height] of [[782,690],[544,510]]){
+    const camera=new PerspectiveCamera(46,width/height,.25,6000)
+    const radius=orbitDistance(270,false,false,105,true)*1.62*height/width
+    for(let drag=0;drag<=204;drag+=3){
+      camera.position.setFromSphericalCoords(radius,Math.PI/2-.105,2.18-.006*drag)
+      camera.position.y+=3.46
+      camera.lookAt(0,3,-6)
+      camera.updateMatrixWorld()
+      for(const end of [-135,135]){
+        const x=new Vector3(0,2,end).project(camera).x
+        assert.ok((1-Math.abs(x))*width/2>=12,`${width}px, drag ${drag}, end ${end}`)
+      }
+    }
+  }
+})
+
 test('bridge clearance changes only framing and cannot accumulate',()=>{
   const c=new PerspectiveCamera(48,1.6,.1,10000)
   c.position.set(-65,34,65)

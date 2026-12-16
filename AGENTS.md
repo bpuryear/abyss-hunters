@@ -68,6 +68,8 @@ The dedicated art asset thread owns all 3D asset creation and edits, including p
 
 Art request · [Live periscope station #73](https://github.com/bpuryear/abyss-hunters/issues/73). Please supply a movable mast and a named lens anchor for each playable submarine on the art branch. Document the local forward and up axes, stowed and raised transforms and scale in game metres. Provide matched side and waterline views at both limits so gameplay can attach the camera without guessing offsets. Keep the simulation footprint unchanged.
 
+**Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3)** · On `art/hull-framing`, Art owns the coastal contact orbit calculation. Select Iowa in Coastal drill 5 at 1×, check both ends against the chart and roster, orbit and return from the chart. Keep Match scale and smaller contacts stable. Build retains HUD layout and input ownership.
+
 Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Check the shadow footprint at 512 texels per 250 m against the intended world radius. Compare fully compressed blades with upright ones during grounding for sideways motion away from the anchor. Please address both on the art branch.
 Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge in #69. Keep the same camera distance for future silhouette comparisons and preserve the simulation footprint.
 
