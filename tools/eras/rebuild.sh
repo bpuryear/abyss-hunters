@@ -18,7 +18,7 @@ blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave2/animate.py
 cp "$out/animated/pennant.json" models/pennant.json
 node tools/pack-naval.mjs "$out"
 node tools/wave2/check.mjs "$out/animated"
-for script in american coastal north supply service tide regent hecla amur dubna tarawa iwojima newport narvik nordkapp whidbey blackswan bogue u175 fletcher enterprise yamato cavour courbet tegetthoff kortenaer bremen tromp suffren fearless kobben type206 zwaardvis iroquois annapolis stlaurent restigouche protecteur skram juel wielingen hamburg zuiderkruis daphne agosta rubis redoutable jeanne tourville leygues durance
+for script in american coastal north supply service tide regent hecla amur dubna tarawa iwojima newport narvik nordkapp whidbey blackswan bogue u175 fletcher enterprise yamato cavour courbet tegetthoff kortenaer bremen tromp suffren fearless kobben type206 zwaardvis iroquois annapolis stlaurent restigouche protecteur skram juel wielingen hamburg zuiderkruis daphne agosta rubis redoutable jeanne tourville leygues durance castle island hunt hvid agdlek
 do
   blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out"
 done

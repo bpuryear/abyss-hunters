@@ -35,7 +35,7 @@ const families={
   bison:'spruance ticonderoga belknap leahy california adams',
   petrel:'udaloy kiev kirov kresta1 kresta2 kynda',
   loon:'tourville iroquois annapolis stlaurent restigouche',
-  auk:'leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
+  auk:'hvid leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
 }
 
 function locate(unit){
@@ -111,7 +111,7 @@ function locate(unit){
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
     'kiev','kirov','ticonderoga','virginia','california','kidd','tarawa','whidbey',
     'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
-    'juel','wielingen','zuiderkruis','jeanne','tourville','leygues','durance'].includes(unit.model)
+    'juel','wielingen','zuiderkruis','jeanne','tourville','leygues','durance','castle','hunt','hvid'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
   if(!mount)return {lamp,lightMesh}
   if(unit.year!==1987)return {lamp,mount,lightMesh,coverMesh:'canvas_pod'}

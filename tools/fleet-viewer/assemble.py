@@ -179,12 +179,12 @@ for name,v in register.items():
         stats[name]['parts'][prop.name]=geometry(prop.data)
 sc.frame_set(0)
 columns=[
- (181,[('1917','cavour courbet tegetthoff novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst fletcher b1 gato')]),
+ (181,[('1917','cavour courbet tegetthoff novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst fletcher b1 gato'),('1987    /    UK PATROL','castle island hunt')]),
  (338,[('1944','essex enterprise yamato'),('1987    /    AVIATION','nimitz forrestal kittyhawk kiev tarawa iwojima jeanne'),('1987    /    SUPPORT','algol regent tide')]),
  (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis durance emory spear yellowstone olna ugra mars kilauea rover whidbey newport fearless edenton hecla dubna amur')]),
  (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tourville tromp wielingen')]),
  (184,[('1987    /    ESCORTS','leygues perry knox adams garcia brooke type22 type42 type21 leander skram juel iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
- (145,[('1987    /    SUBMARINES','yankee resolution redoutable franklin lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo rubis zwaardvis agosta daphne type206 kobben')])]
+ (145,[('1987    /    SUBMARINES','yankee resolution redoutable franklin lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo rubis zwaardvis agosta daphne type206 kobben'),('1987    /    DENMARK','hvid agdlek')])]
 left=-744.5
 placed=set()
 for width,sections in columns:

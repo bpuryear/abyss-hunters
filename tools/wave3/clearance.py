@@ -21,10 +21,31 @@ def check(folder, model):
     scene = bpy.context.scene
     parts = [o for o in scene.objects if o.type == 'MESH' and o.get('fitting')]
     assert len(parts) >= 2, model
+    # These rigs have fixed sockets on the hull, except for the fender.
+    # Its ropes run through two moving mitts without piercing the hands.
+    supported = model in {'castle', 'island', 'hunt', 'hvid', 'agdlek'}
+    if supported:
+        hull, = [o for o in scene.objects if o.type == 'MESH' and not o.get('fitting')]
+        body = surfaces(hull)
+    if model == 'agdlek':
+        grips = [o for o in parts if o['fitting'] in ('After sleeve', 'Forward sleeve')]
+        assert len(grips) == 2 and any(o['fitting'] == 'Cork fender' for o in parts)
     collisions = {}
     for frame in range(0, 288, 3):
         scene.frame_set(frame)
         trees = [(o['fitting'], surfaces(o)) for o in parts]
+        if supported:
+            for name, tree in trees:
+                if model == 'agdlek' and name == 'Cork fender':
+                    # Check proximity on both sides of the bridle in metres.
+                    # The collision check below also rejects a pierced glove.
+                    for hand in grips:
+                        if not any(tree.find_nearest(hand.matrix_world @ v.co, .02)[0] is not None
+                                   for v in hand.data.vertices):
+                            raise ValueError(f'{model} {hand.name} lost the line at frame {frame}')
+                    continue
+                if not tree.overlap(body):
+                    raise ValueError(f'{model} {name} lost hull contact at frame {frame}')
         for (name, a), (other, b) in combinations(trees, 2):
             if a.overlap(b):
                 collisions.setdefault((name, other), []).append(frame)
