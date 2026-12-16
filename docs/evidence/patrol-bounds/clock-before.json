@@ -1,0 +1,90 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "baf5358f97340b416fc75b8c5832e610a201409e8a14c4de0ddba5eec9599cfa",
+  "errors": [],
+  "paused": {
+    "before": "03:24",
+    "after": "03:24",
+    "ms": 1307,
+    "frames": 77,
+    "reads": 0,
+    "draws": 0,
+    "desk": true,
+    "paused": true,
+    "taken": []
+  },
+  "live": {
+    "before": "03:24",
+    "after": "03:27",
+    "ms": 3307,
+    "frames": 141,
+    "reads": 3,
+    "draws": 6,
+    "desk": true,
+    "paused": false,
+    "taken": [
+      {
+        "frames": 18,
+        "clock": "03:25",
+        "reads": 0,
+        "draws": 1
+      },
+      {
+        "frames": 20,
+        "clock": "03:25",
+        "reads": 1,
+        "draws": 1
+      },
+      {
+        "frames": 46,
+        "clock": "03:26",
+        "reads": 0,
+        "draws": 1
+      },
+      {
+        "frames": 48,
+        "clock": "03:26",
+        "reads": 1,
+        "draws": 1
+      },
+      {
+        "frames": 99,
+        "clock": "03:27",
+        "reads": 0,
+        "draws": 1
+      },
+      {
+        "frames": 101,
+        "clock": "03:27",
+        "reads": 1,
+        "draws": 1
+      }
+    ]
+  },
+  "pausedAgain": {
+    "before": "03:27",
+    "after": "03:27",
+    "ms": 1305,
+    "frames": 60,
+    "reads": 0,
+    "draws": 0,
+    "desk": true,
+    "paused": true,
+    "taken": []
+  },
+  "afterResize": {
+    "reads": 10,
+    "draws": 25
+  },
+  "resized": {
+    "before": "03:27",
+    "after": "03:27",
+    "ms": 1101,
+    "frames": 56,
+    "reads": 0,
+    "draws": 0,
+    "desk": true,
+    "paused": true,
+    "taken": []
+  }
+}

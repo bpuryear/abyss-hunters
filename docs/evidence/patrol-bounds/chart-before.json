@@ -1,0 +1,3216 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "450a5cff1e9b6b1c36d472ce98ecb02bbb3d25b1291c41639a39a51456ad09e8",
+  "method": "Visible public name ink rectangles including the canvas stroke, projected into CSS pixels. DOM panel rectangles include pointer-transparent messages. No simulation data or private positions.",
+  "runs": [
+    {
+      "id": "1x-100",
+      "dpr": 1,
+      "scale": 100,
+      "start": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 1022.328125,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 970.59375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 615.202219536263,
+            "right": 666.3940682911458,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 640.7981439137044,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 448.10763230896555,
+            "right": 544.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 496.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 366.56591863451456,
+            "right": 510.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 438.36594457445597,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 584.2844352722673,
+            "right": 751.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 667.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 969.4248806703145,
+            "right": 1123.2530056703145,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1046.3389431703145,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 106.31081930950764,
+            "right": 234.91030661419512,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 170.61056296185137,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1016.3969230769231,
+            "right": 1145.9964103816105,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1081.1966667292668,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 876.0601327597439,
+            "right": 997.2596566855251,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 936.6598947226345,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 325.4996428194686,
+            "right": 546.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 435.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "panned": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 1022.328125,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 970.59375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "open": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 924,
+            "right": 1264,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 1022.328125,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 970.59375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "moved": [],
+      "resized": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 796,
+            "right": 1136,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 894.328125,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 842.59375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "closed": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 894.328125,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 842.59375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "1x-120",
+      "dpr": 1,
+      "scale": 120,
+      "start": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 992.0625,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 930.859375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 615.202219536263,
+            "right": 666.3940682911458,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 640.7981439137044,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 448.10763230896555,
+            "right": 544.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 496.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 366.56591863451456,
+            "right": 510.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 438.36594457445597,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 584.2844352722673,
+            "right": 751.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 667.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 969.4248806703145,
+            "right": 1123.2530056703145,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1046.3389431703145,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 106.31081930950764,
+            "right": 234.91030661419512,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 170.61056296185137,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1016.3969230769231,
+            "right": 1145.9964103816105,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1081.1966667292668,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 876.0601327597439,
+            "right": 997.2596566855251,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 936.6598947226345,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 325.4996428194686,
+            "right": 546.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 435.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "panned": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 992.0625,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 930.859375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "open": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 924,
+            "right": 1264,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 992.0625,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 930.859375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "moved": [],
+      "resized": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 796,
+            "right": 1136,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 864.0625,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 802.859375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "closed": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 864.0625,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 802.859375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "2x-100",
+      "dpr": 2,
+      "scale": 100,
+      "start": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 1022.328125,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 970.59375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 615.202219536263,
+            "right": 666.3940682911458,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 640.7981439137044,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 448.10763230896555,
+            "right": 544.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 496.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 366.56591863451456,
+            "right": 510.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 438.36594457445597,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 584.2844352722673,
+            "right": 751.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 667.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 969.4248806703145,
+            "right": 1123.2530056703145,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1046.3389431703145,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 106.31081930950764,
+            "right": 234.91030661419512,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 170.61056296185137,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1016.3969230769231,
+            "right": 1145.9964103816105,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1081.1966667292668,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 876.0601327597439,
+            "right": 997.2596566855251,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 936.6598947226345,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 325.4996428194686,
+            "right": 546.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 435.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "panned": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 1022.328125,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 970.59375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "open": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 924,
+            "right": 1264,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 1022.328125,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 970.59375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "moved": [],
+      "resized": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 796,
+            "right": 1136,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 894.328125,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 842.59375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "closed": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 306.8125,
+            "top": 16,
+            "bottom": 75.984375
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 608,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 894.328125,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 842.59375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "2x-120",
+      "dpr": 2,
+      "scale": 120,
+      "start": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 992.0625,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 930.859375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 615.202219536263,
+            "right": 666.3940682911458,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 640.7981439137044,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 448.10763230896555,
+            "right": 544.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 496.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 366.56591863451456,
+            "right": 510.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 438.36594457445597,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 584.2844352722673,
+            "right": 751.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 667.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 969.4248806703145,
+            "right": 1123.2530056703145,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1046.3389431703145,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 106.31081930950764,
+            "right": 234.91030661419512,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 170.61056296185137,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1016.3969230769231,
+            "right": 1145.9964103816105,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1081.1966667292668,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 876.0601327597439,
+            "right": 997.2596566855251,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 936.6598947226345,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 325.4996428194686,
+            "right": 546.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 435.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "panned": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 992.0625,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 930.859375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "open": {
+        "width": 1280,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 924,
+            "right": 1264,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 992.0625,
+            "right": 1264,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 930.859375,
+            "right": 1264,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 880.2022195362628,
+            "right": 931.3940682911456,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 905.7981439137042,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 713.1076323089655,
+            "right": 809.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 761.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 631.5659186345146,
+            "right": 775.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 703.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 849.2844352722674,
+            "right": 1016.2844963074236,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 932.7844657898455,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 1029.1967922914082,
+            "right": 1183.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1106.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 371.3108193095077,
+            "right": 499.9103066141952,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 435.61056296185143,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "left": 1101.3974723933293,
+            "right": 1230.9969596980168,
+            "top": 521.3076923076924,
+            "bottom": 536.3076923076924,
+            "x": 1166.197216045673,
+            "y": 528.8076923076924,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 1141.0601327597437,
+            "right": 1262.259656685525,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 1201.6598947226344,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 590.4996428194686,
+            "right": 811.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 700.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "moved": [],
+      "resized": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolDesk",
+            "left": 796,
+            "right": 1136,
+            "top": 112,
+            "bottom": 588
+          },
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 864.0625,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 802.859375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [
+              "#patrolDesk"
+            ],
+            "hit": false
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      },
+      "closed": {
+        "width": 1152,
+        "panels": [
+          {
+            "selector": "#patrolTaskNow",
+            "left": 128,
+            "right": 336.328125,
+            "top": 16,
+            "bottom": 83.1875
+          },
+          {
+            "selector": "#helm",
+            "left": 16,
+            "right": 416,
+            "top": 594,
+            "bottom": 704
+          },
+          {
+            "selector": "#top .timer",
+            "left": 864.0625,
+            "right": 1136,
+            "top": 16,
+            "bottom": 64
+          },
+          {
+            "selector": "#top .stations",
+            "left": 802.859375,
+            "right": 1136,
+            "top": 656,
+            "bottom": 704
+          }
+        ],
+        "labels": [
+          {
+            "name": "SABLE",
+            "text": "SABLE",
+            "left": 816.2022195362629,
+            "right": 867.3940682911457,
+            "top": 451.462821362221,
+            "bottom": 466.462821362221,
+            "x": 841.7981439137043,
+            "y": 458.962821362221,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "left": 649.1076323089655,
+            "right": 745.9076658783015,
+            "top": 283.59704452797155,
+            "bottom": 297.59704452797155,
+            "x": 697.5076490936335,
+            "y": 290.59704452797155,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "left": 567.5659186345146,
+            "right": 711.1659705143974,
+            "top": 315.914634405153,
+            "bottom": 332.914634405153,
+            "x": 639.365944574456,
+            "y": 324.414634405153,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "left": 785.2844352722673,
+            "right": 952.2844963074235,
+            "top": 316.2399234862522,
+            "bottom": 333.2399234862522,
+            "x": 868.7844657898454,
+            "y": 324.7399234862522,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "left": 965.1967922914082,
+            "right": 1119.0249172914082,
+            "top": 449.9417028759968,
+            "bottom": 465.9417028759968,
+            "x": 1042.1108547914082,
+            "y": 457.9417028759968,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "left": 307.3108193095076,
+            "right": 435.9103066141951,
+            "top": 553.1796418170546,
+            "bottom": 568.1796418170546,
+            "x": 371.6105629618514,
+            "y": 560.6796418170546,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "left": 905.4606454550562,
+            "right": 1026.6601693808375,
+            "top": 164.61182724922907,
+            "bottom": 179.61182724922907,
+            "x": 966.0604074179469,
+            "y": 172.11182724922907,
+            "blocked": [],
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "left": 526.4996428194686,
+            "right": 747.4987272921248,
+            "top": 249.8323076923077,
+            "bottom": 264.8323076923077,
+            "x": 636.9991850557967,
+            "y": 257.3323076923077,
+            "blocked": [],
+            "hit": true
+          }
+        ]
+      }
+    }
+  ],
+  "overlaps": [
+    {
+      "id": "1x-100",
+      "stage": "open",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "open",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "open",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "open",
+      "name": "SKELD",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "open",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "resized",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "resized",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "resized",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-100",
+      "stage": "resized",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "open",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "open",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "open",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "open",
+      "name": "SKELD",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "open",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "resized",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "resized",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "resized",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "1x-120",
+      "stage": "resized",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "open",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "open",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "open",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "open",
+      "name": "SKELD",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "open",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "resized",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "resized",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "resized",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-100",
+      "stage": "resized",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "open",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "open",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "open",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "open",
+      "name": "SKELD",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "open",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "resized",
+      "name": "SABLE",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "resized",
+      "name": "PUFFIN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "resized",
+      "name": "PETREL",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    },
+    {
+      "id": "2x-120",
+      "stage": "resized",
+      "name": "TERN",
+      "blocked": [
+        "#patrolDesk"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

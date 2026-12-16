@@ -105,6 +105,7 @@ import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Paus
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
 import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance,waypointRadius} from './sim.js'
+import {observeScene} from './scene-bounds.js'
 import {chart} from './chart.js'
 import {createSound} from './sound.js'
 
@@ -660,9 +661,10 @@ const chartMeasure={
   }
 }
 const pairButton=act('pair')
+const scene=observeScene($('game'),()=>{if(s)map.repaint()})
 const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
-},$('chartReading'),$('listening'),chartMeasure,link)
+},$('chartReading'),$('listening'),chartMeasure,link,()=>scene.read().blocks)
 function view(useSea,keepPlot=false){
   const prior=document.activeElement
   const switching=external!==useSea
@@ -675,6 +677,7 @@ function view(useSea,keepPlot=false){
   }
   if(useSea)endMeasure()
   external=useSea
+  scene.invalidate()
   map.setInset(useSea)
   pairButton.hidden=true
   // Only an expanded legacy chart needs a sidebar. The folded patrol
@@ -1709,15 +1712,8 @@ for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
 })
 $('sea').addEventListener('lostpointercapture',()=>$('watch').classList.remove('orbiting'))
-function seaViewport(){
-  const right=$('battle').offsetWidth
-  const left=$('map').offsetWidth
-  const sidebar=right?right+14:0,chart=left?left+14:0
-  const canvas=$('sea')
-  return {sidebar,chart,free:canvas.clientWidth-sidebar-chart,height:canvas.clientHeight}
-}
 function drawSea(wall,force=false){
-  const {sidebar,chart,free,height}=seaViewport()
+  const {sidebar,chart,free,height}=scene.read().sea
   render.formation=formation?placeShip:null
   render.seaRuler=placeRuler
   render.nativeWater=prefs.quality==='high'
@@ -2277,7 +2273,7 @@ const actions={
   },
   lockFrame:()=>{
     if(canFixShip()){
-      const {free,height}=seaViewport()
+      const {free,height}=scene.read().sea
       const ship=poses.read(s,acc).pose.battle.convoy.members.find(v=>v.id===focusId)
       closeFrame=closeFrame?undefined:{...fixedFormation([ship],free,height),id:focusId}
       render.cut()
@@ -2292,7 +2288,7 @@ const actions={
       fixedFrame=undefined
     }else{
       rejoining=undefined
-      const {free,height}=seaViewport()
+      const {free,height}=scene.read().sea
       fixedFrame=fixedFormation(poses.read(s,acc).pose.battle.convoy.members,free,height)
     }
     refresh()
@@ -2919,7 +2915,7 @@ document.onkeydown=e=>{
   const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
-window.onresize=()=>{if(s)refresh()}
+window.onresize=()=>{scene.invalidate();if(s)refresh()}
 window.addEventListener('pagehide',event=>{
   // A cached page already retains the live simulation.
   if(!event.persisted)checkpointTab(s,inputs,undefined,{manualJournal,pending:tabSlot?.value})

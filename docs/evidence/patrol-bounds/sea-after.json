@@ -1,0 +1,682 @@
+{
+  "sha256": "e5a7dc3451b258c05697cfd9d02cad0475d91f86b5c5177cb98f8b7b7cbc9992",
+  "browser": "156.0.8078.79",
+  "journal": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"]],847703655]",
+  "method": "CSS pixel centers in the projected hull intersecting the desk or inset rectangles, plus offscreen pixels. Excludes other controls, wake and water effects.",
+  "runs": [
+    {
+      "name": "clear",
+      "screen": {
+        "width": 1280,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 298,
+        "top": 220,
+        "width": 741,
+        "height": 223
+      },
+      "centroid": [
+        703.1280329345169,
+        356.49945966808184
+      ],
+      "total": 77730,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "stations",
+      "screen": {
+        "width": 1280,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": {
+        "x": 924,
+        "y": 112,
+        "width": 340,
+        "height": 476,
+        "top": 112,
+        "right": 1264,
+        "bottom": 588,
+        "left": 924
+      },
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 183,
+        "top": 251,
+        "width": 575,
+        "height": 171
+      },
+      "centroid": [
+        494.8139005789238,
+        356.13884557048556
+      ],
+      "total": 46811,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "closed",
+      "screen": {
+        "width": 1280,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 298,
+        "top": 220,
+        "width": 741,
+        "height": 223
+      },
+      "centroid": [
+        703.1280329345169,
+        356.49945966808184
+      ],
+      "total": 77730,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "inset",
+      "screen": {
+        "width": 1280,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": {
+        "x": 16,
+        "y": 247.203125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 247.203125,
+        "right": 348.796875,
+        "bottom": 516,
+        "left": 16
+      },
+      "viewport": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 533,
+        "top": 250,
+        "width": 580,
+        "height": 172
+      },
+      "centroid": [
+        847.6482018927445,
+        356.1943007360673
+      ],
+      "total": 47550,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "both",
+      "screen": {
+        "width": 1280,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": {
+        "x": 924,
+        "y": 112,
+        "width": 340,
+        "height": 476,
+        "top": 112,
+        "right": 1264,
+        "bottom": 588,
+        "left": 924
+      },
+      "inset": {
+        "x": 16,
+        "y": 247.203125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 247.203125,
+        "right": 348.796875,
+        "bottom": 516,
+        "left": 16
+      },
+      "viewport": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 454,
+        "top": 294,
+        "width": 352,
+        "height": 101
+      },
+      "centroid": [
+        642.1189082142242,
+        356.6914930256587
+      ],
+      "total": 17421,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "restored",
+      "screen": {
+        "width": 1280,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 298,
+        "top": 220,
+        "width": 741,
+        "height": 223
+      },
+      "centroid": [
+        703.1280329345169,
+        356.49945966808184
+      ],
+      "total": 77730,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "clear",
+      "screen": {
+        "width": 960,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 720,
+        "top": 0,
+        "right": 960,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 193,
+        "top": 247,
+        "width": 597,
+        "height": 178
+      },
+      "centroid": [
+        517.7478000355949,
+        356.32912456247897
+      ],
+      "total": 50569,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "stations",
+      "screen": {
+        "width": 960,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": {
+        "x": 604,
+        "y": 112,
+        "width": 340,
+        "height": 476,
+        "top": 112,
+        "right": 944,
+        "bottom": 588,
+        "left": 604
+      },
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 720,
+        "top": 0,
+        "right": 960,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 113,
+        "top": 290,
+        "width": 368,
+        "height": 107
+      },
+      "centroid": [
+        310.14394572025054,
+        356.66007306889355
+      ],
+      "total": 19160,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "closed",
+      "screen": {
+        "width": 960,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 720,
+        "top": 0,
+        "right": 960,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 193,
+        "top": 247,
+        "width": 597,
+        "height": 178
+      },
+      "centroid": [
+        517.7478000355949,
+        356.32912456247897
+      ],
+      "total": 50569,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "inset",
+      "screen": {
+        "width": 960,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": {
+        "x": 16,
+        "y": 314.40625,
+        "width": 249.59375,
+        "height": 201.59375,
+        "top": 314.40625,
+        "right": 265.59375,
+        "bottom": 516,
+        "left": 16
+      },
+      "viewport": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 720,
+        "top": 0,
+        "right": 960,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 399,
+        "top": 279,
+        "width": 424,
+        "height": 125
+      },
+      "centroid": [
+        626.6215048296899,
+        356.4221774666615
+      ],
+      "total": 25571,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "both",
+      "screen": {
+        "width": 960,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": {
+        "x": 604,
+        "y": 112,
+        "width": 340,
+        "height": 476,
+        "top": 112,
+        "right": 944,
+        "bottom": 588,
+        "left": 604
+      },
+      "inset": {
+        "x": 16,
+        "y": 314.40625,
+        "width": 249.59375,
+        "height": 201.59375,
+        "top": 314.40625,
+        "right": 265.59375,
+        "bottom": 516,
+        "left": 16
+      },
+      "viewport": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 720,
+        "top": 0,
+        "right": 960,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 325,
+        "top": 321,
+        "width": 205,
+        "height": 57
+      },
+      "centroid": [
+        433.333361644301,
+        357.86266349583826
+      ],
+      "total": 5887,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    },
+    {
+      "name": "restored",
+      "screen": {
+        "width": 960,
+        "height": 720
+      },
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "held": true,
+      "angle": "VIEW 274° W",
+      "desk": null,
+      "inset": null,
+      "viewport": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 720,
+        "top": 0,
+        "right": 960,
+        "bottom": 720,
+        "left": 0
+      },
+      "bounds": {
+        "left": 193,
+        "top": 247,
+        "width": 597,
+        "height": 178
+      },
+      "centroid": [
+        517.7478000355949,
+        356.32912456247897
+      ],
+      "total": 50569,
+      "underDesk": 0,
+      "underInset": 0,
+      "clipped": 0,
+      "covered": 0,
+      "lostPercent": 0
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

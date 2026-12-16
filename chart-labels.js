@@ -84,8 +84,8 @@ export function placeLabels(items,blocks,w,h){
       }
       if(best&&score<50)break
     }
-    // Check directly above and below before dropping an existing name.
-    if(!best&&item.slot?.dx!=null){
+    // Check directly above and below before dropping a name, even on the first frame.
+    if(!best&&item.slot){
       for(const left of [x-width/2,x,x-width]){
         for(let cy=32+half;cy<=h-47-half;cy+=6)tryAt(left,cy,Math.abs(cy-y))
       }

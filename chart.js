@@ -1,3 +1,4 @@
+import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders} from './helm-action.js'
 import {exitDistance} from './arrival-status.js'
@@ -25,7 +26,7 @@ import {clock} from './operations.js'
 // historical roster selection independent of chart geography.
 const chartRegion=s=>s.battle?.relief164??s.battle?.c.region
 
-export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure,profile){
+export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure,profile,readBlocks=()=>[]){
   let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
@@ -35,10 +36,17 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   let repaint,hover,rulerCursor,previewFrame,historical=false,overview=false
   let bluewater=false,smallInset=false,savedChart,tracked
+  function cancelDrag(){
+    if(!drag)return
+    const {id}=drag
+    drag=null
+    if(canvas.hasPointerCapture?.(id))canvas.releasePointerCapture(id)
+  }
   // Keep the full ocean chart intact while moving the exterior inset.
   function setInset(enabled){
     // Panel folds and inset size changes can reuse the same mode.
-    drag=hover=rulerCursor=waypointSlot=null
+    cancelDrag()
+    hover=rulerCursor=waypointSlot=null
     if(!bluewater||enabled===!!savedChart)return
     if(enabled){
       savedChart={focus,zoom,follow,tracked}
@@ -60,7 +68,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const view=savedChart??{focus,zoom,follow,tracked}
     const point={...view.focus}
     return ()=>{
-      drag=hover=rulerCursor=waypointSlot=null
+      cancelDrag()
+      hover=rulerCursor=waypointSlot=null
       hits=[]
       relief=original
       if(savedChart)savedChart={...view,focus:{...point}}
@@ -95,7 +104,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   }
   function adjust(action,state,id){
     if(['frame','pair','hulls'].includes(action))tracked=id
-    drag=null
+    cancelDrag()
     if(action==='reset')bluewater=!!state?.battle?.bluewater
     waypointSlot=null
     if(action==='coast'){
@@ -129,9 +138,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
     }
   }
+  const blocked=e=>covered(readBlocks(),e.offsetX,e.offsetY)
   canvas.onwheel=e=>{
     e.preventDefault()
-    if(smallInset&&historical)return
+    if(blocked(e)||smallInset&&historical)return
     const previous=zoom
     adjust(e.deltaY<0?'in':'out')
     if(!follow&&scale){
@@ -141,7 +151,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     repaint?.()
   }
   canvas.onpointerdown=e=>{
-    if(drag||(e.button??0)!==0)return
+    if(drag||(e.button??0)!==0||blocked(e))return
     profile?.hover(null)
     if(!measure?.picking)preview()
     canvas.setPointerCapture(e.pointerId)
@@ -157,6 +167,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   }
   canvas.onpointermove=e=>{
     if(!drag){
+      if(blocked(e)){
+        canvas.style.cursor='default'
+        canvas.onpointerleave()
+        return
+      }
       const plot=plotting()&&!overview
       const pointer={x:e.offsetX,y:e.offsetY}
       preview(plot?pointer:null,measure?.picking&&!e.buttons?pointer:null)
@@ -176,7 +191,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   }
   canvas.onpointerleave=()=>{profile?.hover(null);preview()}
   canvas.onpointercancel=canvas.onlostpointercapture=e=>{
-    if(drag&&e.pointerId===drag.id){drag=null;preview()}
+    if(drag&&e.pointerId===drag.id){cancelDrag();preview()}
   }
   canvas.onpointerup=e=>{
     if(!drag||e.pointerId!==drag.id)return
@@ -185,7 +200,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if((e.button??0)!==0)return
     // A layout change can precede the next draw, or a fast pan can
     // finish without the browser dispatching an intermediate move.
-    if(moved||Math.hypot(e.offsetX-x,e.offsetY-y)>5||canvas.clientWidth!==w||canvas.clientHeight!==h){preview();return}
+    if(blocked(e)||moved||Math.hypot(e.offsetX-x,e.offsetY-y)>5||canvas.clientWidth!==w||canvas.clientHeight!==h){preview();return}
     if(measuring||measure?.active){
       if(measuring&&measure.active&&!overview)measure.place(world({x:e.offsetX,y:e.offsetY}))
       return
@@ -255,7 +270,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   function paint(s,selectedId,projection,convoyFocus,draft,independent){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
-    if(drag&&(w!==canvas.clientWidth||h!==canvas.clientHeight))drag=null
+    if(drag&&(w!==canvas.clientWidth||h!==canvas.clientHeight))cancelDrag()
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h){profile?.frame(null);return}
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
@@ -382,6 +397,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const brake=mark?.stop===true
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
+    const edge=canvas.closest?.('.patrolShell:not(.exterior)')
+    const hud=readBlocks()
+    // Long detours around Stations must expire when its panel closes.
+    const deskOpen=hud.some(b=>b.panel==='patrolDesk')
+    let base=h-(edge?157:48)
+    for(const b of hud){
+      if(b.left<225&&b.right>14&&b.top>h/2)base=Math.min(base,b.top-14)
+    }
     if(!measure?.picking||!layout||savedChart||canvas.hidden||draft)rulerCursor=null
     const marks=!draft&&measure?.display(layout&&!savedChart,rulerCursor&&world(rulerCursor))
     profile?.frame(!draft&&!overview&&!plotting()&&!measure?.active&&bed?{X,Y,w,h,mini,warning:projection?.warning}:null)
@@ -560,11 +583,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(layout&&bed){
       const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
         .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
-      const occupied=delta=>obstacles.some(v=>v.y>=h-146-delta&&v.y<=h-24-delta)
+      const occupied=delta=>obstacles.some(v=>v.y>=(edge?base-50:h-146)-delta&&v.y<=(edge?base+16:h-24)-delta)
       if(occupied(0))lift=[110,220,330].find(d=>h-d>260&&!occupied(d))??0
     }
     if((wp||members?.length)&&!layout)occupiedText=[]
-    const notes=[],blocks=[]
+    const notes=[],blocks=hud.slice()
     function reserve(x,y,rx,ry=rx){
       blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry})
     }
@@ -602,21 +625,22 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
     if(layout){
-      if(!savedChart&&monitor&&!monitor.hidden){
+      if(!hud.length&&!savedChart&&monitor&&!monitor.hidden){
         const {offsetLeft:left,offsetTop:top,offsetWidth:width,offsetHeight:height}=monitor
         if(width)blocks.push({left:left-4,right:left+width+4,top:top-3,bottom:top+height+3,opaque:true})
       }
-      if(!savedChart&&report&&!report.hidden){
+      if(!hud.length&&!savedChart&&report&&!report.hidden){
         const {offsetWidth:width,offsetTop:top,offsetHeight:height}=report
         if(width)reserve(w/2,top+height/2,width/2+4,height/2+3)
       }
-      blocks.push({left:0,right:226,top:h-(contours?130:110)-lift,bottom:h-lift,opaque:!!savedChart||!!lift})
+      if(edge)blocks.push({left:10,right:229,top:base-42-lift,bottom:base+8-lift,opaque:true})
+      else blocks.push({left:0,right:226,top:h-(contours?130:110)-lift,bottom:h-lift,opaque:!!savedChart||!!lift})
       if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
-      if(!savedChart)blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
+      if(!hud.length&&!savedChart)blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
       const half=physical?own.length*scale/2:15
       reserve(x,y,half+3)
-      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:paired||!!draft?.goal,vertical:half+16,start:half,gap:half+10})
+      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:!!hud.length||paired||!!draft?.goal,vertical:half+16,start:half,gap:half+10})
     }
     if(duty){
       const a=X(duty.x),b=Y(duty.y),r=900*scale
@@ -980,10 +1004,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         let slot
         if(!draft?.goal&&!savedChart&&!physical){
           slot=captionSlots.get(v)
-          if(slot?.scale!==scale){
+          if(slot?.scale!==scale||slot.deskOpen&&!deskOpen){
             slot={scale}
             captionSlots.set(v,slot)
           }
+          slot.deskOpen=deskOpen
         }
         note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,slot,side:a<x?-1:1,gap:Math.max(27,dx+10)})
       }
@@ -1192,8 +1217,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     function ruler(){
       c.textAlign='left'
-      const edge=canvas.closest?.('.patrolShell:not(.exterior)')
-      const baseline=h-(edge?157:48)-(overview?0:lift)
+      const baseline=base-(overview?0:lift)
       const span=w/scale
       const across=(span<1000?Math.round(span)+' m':Number((span/1000).toFixed(1))+' km')+' wide'
       c.save()
@@ -1235,5 +1259,5 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
   }
-  return {draw,adjust,setInset,bookmark,subject}
+  return {draw,adjust,setInset,bookmark,subject,repaint:()=>repaint?.()}
 }
