@@ -1,0 +1,695 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "d15ca8cc6ce08adc5668c604f87955056ca96043a37b5cd60c019ac040674013",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "states": {
+        "open": {
+          "focus": "logClock",
+          "query": "",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "visual": {
+          "focus": "reportSearch",
+          "query": "visual",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "time": {
+          "focus": "reportSearch",
+          "query": "00:12",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "oldest": {
+          "focus": "Review 00:12 Visual · Skeld reported",
+          "query": "00:12",
+          "time": 12,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "latest": {
+          "focus": "logClock",
+          "query": "",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "name": {
+          "focus": "reportSearch",
+          "query": "sKELD",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "none": {
+          "focus": "reportSearch",
+          "query": "vk d t q absent",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "cleared": {
+          "focus": "reportSearch",
+          "query": "",
+          "time": 204,
+          "height": 224,
+          "scroll": 0,
+          "searchY": 362.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "states": {
+        "open": {
+          "focus": "logClock",
+          "query": "",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "visual": {
+          "focus": "reportSearch",
+          "query": "visual",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "time": {
+          "focus": "reportSearch",
+          "query": "00:12",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "oldest": {
+          "focus": "Review 00:12 Visual · Skeld reported",
+          "query": "00:12",
+          "time": 12,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "latest": {
+          "focus": "logClock",
+          "query": "",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "name": {
+          "focus": "reportSearch",
+          "query": "sKELD",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "none": {
+          "focus": "reportSearch",
+          "query": "vk d t q absent",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        },
+        "cleared": {
+          "focus": "reportSearch",
+          "query": "",
+          "time": 204,
+          "height": 350,
+          "scroll": 0,
+          "searchY": 389.0625,
+          "heading": "REPORTS",
+          "rows": [
+            [
+              204,
+              "Visual · Skeld reported"
+            ],
+            [
+              192,
+              "Skeld · report expired"
+            ],
+            [
+              181,
+              "Bergen · Berth reopened. Under way."
+            ],
+            [
+              120,
+              "Visual · Tern reported"
+            ],
+            [
+              119,
+              "Fjord leaves for pilot · Puffin stays with Bergen."
+            ],
+            [
+              96,
+              "Visual · Kelda reported"
+            ],
+            [
+              72,
+              "Visual · Petrel reported"
+            ],
+            [
+              60,
+              "Bergen · Berth closed. Slowing to a stop."
+            ],
+            [
+              12,
+              "Visual · Skeld reported"
+            ],
+            [
+              0,
+              "Patrol started."
+            ]
+          ],
+          "helm": {
+            "clock": "03:24 / 120:00",
+            "paused": true,
+            "rate": "1",
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "exterior": false
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

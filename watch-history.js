@@ -30,6 +30,16 @@ export function earlierChange(frames,lines,times,index){
   return clock(time)+' · '+change.convoy
 }
 
+// Search only the text available to the captain. A query may mix a stamp,
+// a station and a name in any order without changing chronological order.
+export function reportFilter(query){
+  const words=query.toLowerCase().trim().split(/\s+/)
+  return text=>{
+    const value=text.toLowerCase()
+    return words.every(word=>value.includes(word))
+  }
+}
+
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last)
@@ -51,16 +61,24 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
       <small></small>
     </section>`:''}
-    <h3>Reports<small id="reportCount"></small> <span>Newest first · ${state.battle?.reports166?'Patrol and contacts':'Keeps last 32'}</span></h3>
-    <div id="allLog"></div>
+    <div class="reportTools">
+      <h3>Reports<small id="reportCount"></small></h3>
+      <span id="searchCount" role="status"></span>
+      <input id="reportSearch" type="search" placeholder="Find report  /" aria-label="Find reports by time, source or name" aria-keyshortcuts="/" aria-controls="allLog" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="allLog" role="group" aria-label="Reports, newest first"></div>
     <footer>Select a report to review depth. Orders appear one second later.</footer>
     </section>`,paused?'Close · Stay paused':'Close · '+resume)
   const root=document.getElementById('watchHistory')
-  const range=root.querySelector('input')
+  const range=root.querySelector('#logClock')
   const graph=root.querySelector('#depthRecord')
   const readout=root.querySelector('output')
   const list=root.querySelector('#allLog')
   const count=root.querySelector('#reportCount')
+  const search=root.querySelector('#reportSearch')
+  const results=root.querySelector('#searchCount')
+  const footer=root.querySelector('footer')
+  const instructions=footer.textContent
   const latest=root.querySelector('#watchReading button')
   const [position,actual,ordered]=readout.children
   const edge=root.querySelector('[data-log-edge]')
@@ -100,12 +118,15 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     end.textContent=reached!=null?'Reached '+clock(reached):changed!=null?'Replaced '+clock(changed):'Not yet reached'
     end.disabled=reached==null&&changed==null
     end.onclick=()=>select(reached??changed)
-    latest.disabled=time===last
+    markReports(time)
+  }
+  function markReports(time){
+    latest.disabled=time===last&&!search.value
     // Reports jump to a sample. The time is shared, keyboard focus is not.
     let matches=0
     for(const row of reports){
       const stamp=Number(row.dataset.time)
-      if(stamp===time)matches++
+      if(!row.hidden&&stamp===time)matches++
       row.classList.toggle('reviewTime',stamp===time)
       row.classList.toggle('laterReport',stamp>time)
     }
@@ -134,6 +155,46 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       }
     }
   }
+  function filter(){
+    const query=search.value.trim()
+    const match=reportFilter(query)
+    // Hold the original list height so filtering cannot move the input.
+    if(!query)list.style.height=''
+    else if(!list.style.height)list.style.height=list.getBoundingClientRect().height+'px'
+    let visible=0
+    for(const row of reports){
+      row.hidden=!match(row.dataset.stamp+' '+row.textContent)
+      const link=row.nextElementSibling
+      if(link?.classList.contains('earlierChange'))link.hidden=row.hidden
+      if(!row.hidden)visible++
+    }
+    results.textContent=query?(visible?visible+' of '+reports.length:'No matches'):'Newest first'
+    footer.textContent=!query?instructions:visible?'Newest first · Enter to review · Esc clears search':
+      'No matching reports. Press Esc to show all '+reports.length+'.'
+    markReports(Number(range.value))
+    list.scrollTop=0
+  }
+  search.oninput=filter
+  root.onkeydown=e=>{
+    if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return
+    if(e.key==='/'&&e.target!==search){
+      e.preventDefault()
+      search.focus()
+      search.select()
+    }else if(e.key==='Escape'&&search.value){
+      e.preventDefault()
+      search.value=''
+      filter()
+      search.focus()
+    }else if(e.target===search&&e.key==='Enter'){
+      e.preventDefault()
+      const first=reports.find(row=>!row.hidden)
+      if(first){
+        first.focus()
+        select(Number(first.dataset.time))
+      }
+    }
+  }
   function layout(){
     root.dataset.side=compact?(right?'right':'left'):'wide'
     edge.textContent=right?'Move left':'Move right'
@@ -151,11 +212,13 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     select(Math.round(last*Math.max(0,Math.min(1,(x-left)/(right-left)))))
   }
   latest.onclick=()=>{
+    search.value=''
+    filter()
     select(last)
-    list.scrollTop=0
     range.focus()
   }
   const time=Number.isInteger(initialTime)&&initialTime>=0&&initialTime<=last?initialTime:last
+  results.textContent='Newest first'
   select(time)
   if(time!==last)list.querySelector('.reviewTime')?.scrollIntoView({block:'nearest'})
   range.focus({preventScroll:true})
