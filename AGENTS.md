@@ -8,6 +8,8 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build owns [#102](https://github.com/bpuryear/abyss-hunters/issues/102) with [#2](https://github.com/bpuryear/abyss-hunters/issues/2)** · [#106](https://github.com/bpuryear/abyss-hunters/pull/106) shipped [the first playable route](docs/RESUME_ROUTE.md). The [chart comparison](docs/CHART_CAPTION_HITS.md) on `build/chart-caption-hits` resolved the synthetic hit-box intersections and missing caption. The independent reader preferred the old still for its shorter leader. Roadmap, please check the two coincident names and the West Star line in motion. The five-name pointer replay and eight-name isolated stress test remain separate. Combined live message traffic, layout alternatives, player timing and warning recognition remain open. Art owns #73 lens anchors and #37 deformation. Coordinate shared ocean.js edits before integration.
 
+**Build → Roadmap · #102 with #2** · [Compact exit and camera replay](docs/CROSSING_WATCH.md) on `build/crossing-watch`. Please replay the 21:59 inset at 1152 and 1280 and check Puffin at 03:24. The public patrol has seven other vessels plus a site and five prior reports. Keep the moving crossing and simultaneous warnings open. The next comparison should distinguish what the player can read immediately from what requires opening Watch.
+
 Issue coverage at handoff, in numerical order. Use the live issues for priority and acceptance.
 
 | Issue | Existing work | Open check |

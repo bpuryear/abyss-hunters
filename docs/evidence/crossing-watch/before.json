@@ -1,0 +1,258 @@
+{
+  "baseline": true,
+  "sha256": "0f839126bbd377901a2cef4626ff921abaa33b9133eefaf0644e367c789e4a5f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "quiet-1280",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "start": {
+        "clock": "00:00 / 120:00",
+        "rate": "1×",
+        "paused": true,
+        "orders": [
+          "36",
+          "10",
+          "38"
+        ]
+      },
+      "width": 265,
+      "height": 210,
+      "markers": [
+        {
+          "kind": "vessel",
+          "x": 111.24875,
+          "y": 85.74175,
+          "radius": 3.5,
+          "clearance": 6.5
+        },
+        {
+          "kind": "own",
+          "x": 132.5,
+          "y": 122.625,
+          "radius": 8.5250001847744,
+          "clearance": 38.358249815225605
+        },
+        {
+          "kind": "convoy",
+          "x": 109.11006927490234,
+          "y": 97.04916381835938,
+          "radius": 9.449999839067459,
+          "clearance": 11.85741397929192
+        }
+      ],
+      "captions": [
+        {
+          "text": "East exit · 6.39 km",
+          "font": "13px \"IBM Plex Mono\", monospace",
+          "left": 71.49997100830078,
+          "top": 61.741749999999996,
+          "right": 222.9000259399414,
+          "bottom": 75.74175
+        }
+      ]
+    },
+    {
+      "id": "busy-1280",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "start": {
+        "clock": "21:59 / 120:00",
+        "rate": "1×",
+        "paused": true,
+        "orders": [
+          "36",
+          "1",
+          "38"
+        ]
+      },
+      "width": 265,
+      "height": 210,
+      "markers": [
+        {
+          "kind": "vessel",
+          "x": 165.6575,
+          "y": 85.74175,
+          "radius": 3.5,
+          "clearance": 6.5
+        },
+        {
+          "kind": "own",
+          "x": 133.05247497558594,
+          "y": 118.74800872802734,
+          "radius": 8.5250001847744,
+          "clearance": 34.48125854325295
+        },
+        {
+          "kind": "member",
+          "x": 122.21371673976869,
+          "y": 61.839599274285355,
+          "radius": 3.5,
+          "clearance": -3.5
+        },
+        {
+          "kind": "member",
+          "x": 117.16228873133923,
+          "y": 67.09178043777219,
+          "radius": 3.5,
+          "clearance": -3.5
+        },
+        {
+          "kind": "member",
+          "x": 123.61486332317031,
+          "y": 69.11468506064776,
+          "radius": 3.5,
+          "clearance": -3.5
+        }
+      ],
+      "captions": [
+        {
+          "text": "East exit · 5.74 km",
+          "font": "13px \"IBM Plex Mono\", monospace",
+          "left": 71.49997100830078,
+          "top": 61.741749999999996,
+          "right": 222.9000259399414,
+          "bottom": 75.74175
+        }
+      ]
+    },
+    {
+      "id": "quiet-1152",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": {
+        "clock": "00:00 / 120:00",
+        "rate": "1×",
+        "paused": true,
+        "orders": [
+          "36",
+          "10",
+          "38"
+        ]
+      },
+      "width": 238,
+      "height": 210,
+      "markers": [
+        {
+          "kind": "vessel",
+          "x": 100.1903829787234,
+          "y": 87.95439999999999,
+          "radius": 3.5,
+          "clearance": 6.5
+        },
+        {
+          "kind": "own",
+          "x": 119,
+          "y": 120.5999984741211,
+          "radius": 8.5250001847744,
+          "clearance": 34.1205982893467
+        },
+        {
+          "kind": "convoy",
+          "x": 98.29742431640625,
+          "y": 97.9626693725586,
+          "radius": 9.449999839067459,
+          "clearance": 10.558269533491142
+        }
+      ],
+      "captions": [
+        {
+          "text": "East exit · 6.39 km",
+          "font": "13px \"IBM Plex Mono\", monospace",
+          "left": 56.37997100830077,
+          "top": 63.95439999999999,
+          "right": 207.7800259399414,
+          "bottom": 77.95439999999999
+        }
+      ]
+    },
+    {
+      "id": "busy-1152",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": {
+        "clock": "21:59 / 120:00",
+        "rate": "1×",
+        "paused": true,
+        "orders": [
+          "36",
+          "1",
+          "38"
+        ]
+      },
+      "width": 238,
+      "height": 210,
+      "markers": [
+        {
+          "kind": "vessel",
+          "x": 148.34791489361703,
+          "y": 87.95439999999999,
+          "radius": 3.5
+        },
+        {
+          "kind": "own",
+          "x": 119.48900604248047,
+          "y": 117.16844940185547,
+          "radius": 8.5250001847744
+        },
+        {
+          "kind": "member",
+          "x": 109.89554502924207,
+          "y": 66.79845382575044,
+          "radius": 3.5
+        },
+        {
+          "kind": "member",
+          "x": 105.42449385582367,
+          "y": 71.44719289811326,
+          "radius": 3.5
+        },
+        {
+          "kind": "member",
+          "x": 111.1357088136997,
+          "y": 73.23767869197759,
+          "radius": 3.5
+        }
+      ],
+      "captions": []
+    }
+  ],
+  "errors": [],
+  "losses": [
+    {
+      "id": "busy-1280",
+      "kind": "member",
+      "x": 122.21371673976869,
+      "y": 61.839599274285355,
+      "clearance": -3.5
+    },
+    {
+      "id": "busy-1280",
+      "kind": "member",
+      "x": 117.16228873133923,
+      "y": 67.09178043777219,
+      "clearance": -3.5
+    },
+    {
+      "id": "busy-1280",
+      "kind": "member",
+      "x": 123.61486332317031,
+      "y": 69.11468506064776,
+      "clearance": -3.5
+    },
+    {
+      "id": "busy-1152",
+      "kind": "missing caption"
+    }
+  ],
+  "passed": true
+}

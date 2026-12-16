@@ -1082,13 +1082,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }else if(bluewater){
       c.textAlign='center'
       if(convoyFocus&&s.battle.survey164)label('SABLE',x,y+24,mint,small)
-      if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
-        const centre=Math.hypot(g.x-s.x,g.y-s.y)
-        const title=g.name+' · '+(manualOrders(s)?exitDistance(centre-g.radius):(centre/1000).toFixed(1)+' km')
-        c.font=small
-        const margin=c.measureText(title).width/2+6
-        label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,stationInk,small)
-      }
       c.save()
       label('N',16,18,cream,small)
       c.beginPath();c.moveTo(16,22);c.lineTo(11,37);c.lineTo(16,34);c.lineTo(21,37);c.closePath()
@@ -1102,6 +1095,31 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       for(const tick of [12,(12+right)/2,right])line(tick,h-12,tick,h-6,cream)
     }
     if(mini)drawConvoy()
+    if(mini&&bluewater&&gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>radius+12){
+      // Use the actual plotted symbols, including a convoy that has split.
+      const centre=Math.hypot(g.x-s.x,g.y-s.y)
+      const title=g.name+' · '+(manualOrders(s)?exitDistance(centre-g.radius):(centre/1000).toFixed(1)+' km')
+      c.font=small
+      c.textAlign='center'
+      const half=c.measureText(title).width/2
+      const cx=Math.max(half+6,Math.min(w-half-6,gx))
+      const left=cx-half,right=cx+half
+      const alt=traffic&&(traffic.diverted?traffic.main:traffic.alternate)
+      const rows=[-17,-29,19,-41,31,-53,43,-65,55]
+      const offset=rows.find(d=>{
+        const row=gy+d
+        if(row<12||row>h-35||left<25&&row<48)return false
+        if(alt&&Math.abs(X(alt.x)-cx)<half+6&&Math.abs(Y(alt.y)-row)<14)return false
+        if(Math.abs(x-cx)<half+11&&Math.abs(y-row)<20)return false
+        if(occupiedText?.some(t=>left<t.right+4&&right>t.left-4&&Math.abs(row-t.y)<19))return false
+        return !hits.some(m=>
+          Math.abs(m.x-cx)<half+10&&Math.abs(m.y-row)<(m.grouped?20:15)||
+          left<m.r+4&&right>m.l-4&&Math.abs(row-m.ly)<20)
+      })
+      // Preserve the distance in a crowded inset even if every row is occupied.
+      const row=offset===undefined?Math.max(12,Math.min(h-35,gy-17)):gy+offset
+      label(title,cx,row+5,stationInk,small)
+    }
     if(trace.length){
       const end=trace.at(-1)
       c.save()
