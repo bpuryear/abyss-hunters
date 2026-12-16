@@ -650,6 +650,8 @@ const chartMeasure={
     if(duration.hidden!==!pace)duration.hidden=!pace
     if(duration.textContent!==pace)duration.textContent=pace
     if(button.hidden===!allowed&&button.getAttribute('aria-pressed')===String(measuring)&&length.textContent===reading)return allowed?points:null
+    const description='Arrow keys pan the full chart. Plus and minus zoom.'
+    $('map').setAttribute('aria-description',description+(measuring?' Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes.':'')+(allowed&&reading?' '+reading:''))
     button.hidden=!allowed
     button.setAttribute('aria-pressed',String(measuring))
     button.textContent=measuring?'Done':'Measure'
@@ -818,7 +820,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders'){
     const controls=$('game').classList.contains('patrolShell')
-      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
+      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
     html='<div class="briefBody">'+controls+html+'</div>'
   }
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
@@ -1300,9 +1302,9 @@ function refresh(){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
   }
-  if(measuring&&!inlineDamage&&!seeking&&!(paused&&stopReason)){
-    const step=ruler.active?'Click to mark '+(ruler.points.length?'end':'start'):'Click to measure again'
-    $('hintText').textContent=(paused?'Paused · ':'')+step+' · Esc to finish'
+  if(measuring&&!inlineDamage&&!seeking&&(!paused||!stopReason||stopReason==='Battle restored')){
+    const step=ruler.active?'Mark '+(ruler.points.length?'B':'A'):'Measure again'
+    $('hintText').textContent=(paused&&!shell?'Paused · ':'')+step+' · Arrows pan · Enter at center or click · Esc to finish'
   }
   // Compact and exterior views have no sidebar history. Keep their incident strip.
   const inSidebar=s.single&&!external&&!$('game').classList.contains('folded')&&innerHeight>=700
@@ -2614,10 +2616,16 @@ const actions={
     else if(!external&&s.battle?.reports166&&!$('map').classList.contains('overview')){
       measuring=true
       ruler.start()
+      $('map').focus({preventScroll:true})
     }
     refresh()
   },
-  clearMeasure:()=>{endMeasure();ruler.clear();refresh()},
+  clearMeasure:()=>{
+    endMeasure()
+    ruler.clear()
+    $('map').focus({preventScroll:true})
+    refresh()
+  },
   waypoint:()=>{
     if(manualOrders(s))return
     if($('map').classList.contains('overview'))map.adjust('reset',s)
@@ -2819,7 +2827,7 @@ panel.oncancel=e=>{
 document.onkeydown=e=>{
   if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
   if(e.repeat&&['Enter','NumpadEnter','Space'].includes(e.code)&&
-     (e.target===document.body||e.target.closest('button'))){
+     (e.target===document.body||e.target===$('map')||e.target.closest('button'))){
     e.preventDefault()
     return
   }
@@ -2870,7 +2878,7 @@ document.onkeydown=e=>{
     return
   }
   if(!s||panel.open||s.result)return
-  if(e.target===$('map')&&!external&&!seaRequest&&map.navigate(e.key)){
+  if(e.target===$('map')&&!external&&!seaRequest&&map.navigate(e.key,e.shiftKey)){
     e.preventDefault()
     return
   }
@@ -2879,12 +2887,12 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
-  if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if($('game').classList.contains('patrolShell')){
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
     if(e.code==='Space'&&e.target.closest('#patrolDesk, #helm button, #helm input'))return
   }
+  if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
     e.preventDefault()
     $('toggleAhead').click()
