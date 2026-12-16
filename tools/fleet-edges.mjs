@@ -14,9 +14,9 @@ const report={sha256:createHash('sha256').update(body).digest('hex'),baseline,fr
 await mkdir(dir,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
-async function inspect(seed,model){
+async function inspect(seed,model,escort=false){
   const transit=model?'transit-'+model:''
-  const id=seed===4?'P5':'P6'
+  const id=escort?'C06':seed===4?'P5':'P6'
   const ship=vesselFor({region:2,transit},id)
   const page=await browser.newPage({offline:true,viewport:{width:1440,height:900}})
   page.setDefaultTimeout(120000)
@@ -87,14 +87,17 @@ async function inspect(seed,model){
     const record={name:ship.name,seed,pose,...sample}
     report.frames.push(record)
     console.log(JSON.stringify(record))
-    await page.screenshot({path:dir+'/'+(model||'scheduled-'+seed)+'-'+pose+'.jpg',quality:92})
+    await page.screenshot({path:dir+'/'+(escort?'escort':model||'scheduled-'+seed)+'-'+pose+'.jpg',quality:92})
   }
   await page.close()
 }
 try{
-  await inspect(5)
-  await inspect(4)
-  await inspect(4,'nimitz')
+  if(!process.argv.includes('--escort')){
+    await inspect(5)
+    await inspect(4)
+    await inspect(4,'nimitz')
+  }
+  await inspect(4,undefined,true)
   assert.deepEqual(report.errors,[])
   if(!baseline)for(const f of report.frames)assert.ok(Math.min(f.left,f.right)>=24,f.name+' '+f.pose)
 }finally{

@@ -1,6 +1,8 @@
 import * as T from 'three'
 
 import {drawMast,installMast} from './models/mast.js'
+import {norwegianSurface} from './models/norwegian-surface.js'
+import {capitalDeck} from './models/capital-deck.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
@@ -13,7 +15,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
     tint.setHex(col)
     for(let i=0;i<3;i++)c.push(tint.r,tint.g,tint.b)
   }
-  let mastRig
+  const capital=year===1987&&shape==='capital'&&unit.name==='Iowa'
+  let mastRig,surfaceRig
   function playerMast(z,foot,top){
     mastRig=drawMast({p,c,quad,cap},year,z,foot,top)
   }
@@ -40,8 +43,9 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const up=new T.Vector3(0,1,0)
   function pole(col,a,b,r=.055){
     const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
-    const ring=v=>Array.from({length:6},(_,i)=>{
-      const t=i*Math.PI/3
+    const sides=capital&&r<.1?3:6
+    const ring=v=>Array.from({length:sides},(_,i)=>{
+      const t=i*Math.PI/(sides/2)
       return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
     })
     const A=ring(a),D=ring(b)
@@ -61,10 +65,31 @@ export function historical(unit,year,playerHull=false,flexible=false){
     for(const s of [-1,1])pole(iron,[x+2*s,y,z],point,.035)
     block(cream,x,y+h,z+.6,.25,.42,.25)
   }
+  // Vary the deck contact shade across a face without an extra material.
+  function gradient(a,b,d){
+    for(const [point,paint] of [a,b,d]){
+      p.push(...point)
+      tint.setHex(paint)
+      c.push(tint.r,tint.g,tint.b)
+    }
+  }
   // The skin is unindexed for panel colours. Store smooth normals only for
   // its lathed surface so fittings and plate edges keep their sharp creases.
   let sailBase
   const smooth=[]
+  if(capital){
+    // The lower corners catch more sky than the ones under the brow.
+    function glazing(low,high,a,b,d,e){
+      p.push(...a,...b,...d,...a,...d,...e)
+      for(const paint of [low,high,high,low,high,low]){
+        tint.setHex(paint)
+        c.push(tint.r,tint.g,tint.b)
+      }
+    }
+    surfaceRig=capitalDeck({block,pole,quad,tri,glazing},()=>p.length/3)
+  }else if(year===1987&&unit.kind==='ship'){
+    surfaceRig=norwegianSurface(unit,{block,pole,quad,tri,gradient},()=>p.length/3)
+  }
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'
@@ -364,7 +389,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
         for(let j=0;j<8;j++)block(skinColor,sign*.142*B,y+.091,L*(-.32+j*.071),.126,.066,.054*L)
       }
     }
-  }else{
+  }else if(!surfaceRig){
     const y=Math.max(3.2,B*(carrier?.36:trade?.33:.28)),beam=carrier?B*.73:B
     const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
     const outline=[...stations,...stations.slice().reverse().map(([z,r,h])=>[z,-r,h])]
@@ -556,5 +581,10 @@ export function historical(unit,year,playerHull=false,flexible=false){
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   if(mastRig)installMast(root,mastRig)
+  if(surfaceRig){
+    root.userData.flyPennant=surfaceRig(geo)
+    root.userData.deckFinish=true
+    root.userData.deckHeight=capital?8.4:carrier?14.6:4.6
+  }
   return root
 }
