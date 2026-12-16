@@ -1,3 +1,4 @@
+import {passLabel} from './chart-measure.js'
 import {manualOrders} from './helm-action.js'
 import {exitDistance} from './arrival-status.js'
 import {unlocked} from './withdrawal.js'
@@ -30,12 +31,12 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   let hits=[],occupiedText,waypointSlot
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
-  let repaint,hover,previewFrame,historical=false,overview=false
+  let repaint,hover,rulerCursor,previewFrame,historical=false,overview=false
   let bluewater=false,smallInset=false,savedChart,tracked
   // Keep the full ocean chart intact while moving the exterior inset.
   function setInset(enabled){
     // Panel folds and inset size changes can reuse the same mode.
-    drag=hover=waypointSlot=null
+    drag=hover=rulerCursor=waypointSlot=null
     if(!bluewater||enabled===!!savedChart)return
     if(enabled){
       savedChart={focus,zoom,follow,tracked}
@@ -57,7 +58,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const view=savedChart??{focus,zoom,follow,tracked}
     const point={...view.focus}
     return ()=>{
-      drag=hover=waypointSlot=null
+      drag=hover=rulerCursor=waypointSlot=null
       hits=[]
       relief=original
       if(savedChart)savedChart={...view,focus:{...point}}
@@ -76,8 +77,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     focus=bluewater?{x:0,y:3000}:{x:180,y:460}
   }
   const world=({x,y})=>({x:focus.x+(x-w/2)/scale,y:focus.y-(y-h/2)/scale})
-  function preview(point){
-    if(!point&&!hover)return
+  function preview(point,cursor){
+    if(!point&&!hover&&!cursor&&!rulerCursor)return
+    rulerCursor=cursor
     hover=point
     previewFrame??=requestAnimationFrame(()=>{
       previewFrame=null
@@ -139,7 +141,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   canvas.onpointerdown=e=>{
     if(drag||(e.button??0)!==0)return
     profile?.hover(null)
-    preview()
+    if(!measure?.picking)preview()
     canvas.setPointerCapture(e.pointerId)
     // Keep the intended label if the boat moves before pointer release.
     drag={measuring:measure?.active,id:e.pointerId,x:e.offsetX,y:e.offsetY,start:focus,hit:hits.find(v=>over(v,e))}
@@ -154,7 +156,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   canvas.onpointermove=e=>{
     if(!drag){
       const plot=plotting()&&!overview
-      preview(plot?{x:e.offsetX,y:e.offsetY}:null)
+      const pointer={x:e.offsetX,y:e.offsetY}
+      preview(plot?pointer:null,measure?.picking&&!e.buttons?pointer:null)
       const hit=!measure?.active&&!plot&&hits.some(v=>over(v,e))
       canvas.style.cursor=hit?'pointer':'crosshair'
       if(profile?.active)profile.hover(plot||measure?.active||hit||e.buttons?null:world({x:e.offsetX,y:e.offsetY}),scale)
@@ -163,6 +166,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(e.pointerId!==drag.id)return
     const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y
     if(Math.hypot(dx,dy)>5||drag.moved){
+      rulerCursor=null
       drag.moved=true;follow=false
       focus={x:drag.start.x-dx/scale,y:drag.start.y+dy/scale}
       repaint?.()
@@ -179,7 +183,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if((e.button??0)!==0)return
     // A layout change can precede the next draw, or a fast pan can
     // finish without the browser dispatching an intermediate move.
-    if(moved||Math.hypot(e.offsetX-x,e.offsetY-y)>5||canvas.clientWidth!==w||canvas.clientHeight!==h)return
+    if(moved||Math.hypot(e.offsetX-x,e.offsetY-y)>5||canvas.clientWidth!==w||canvas.clientHeight!==h){preview();return}
     if(measuring||measure?.active){
       if(measuring&&measure.active&&!overview)measure.place(world({x:e.offsetX,y:e.offsetY}))
       return
@@ -376,7 +380,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const brake=mark?.stop===true
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
-    const marks=!draft&&measure?.display(layout&&!savedChart)
+    if(!measure?.picking||!layout||savedChart||canvas.hidden||draft)rulerCursor=null
+    const marks=!draft&&measure?.display(layout&&!savedChart,rulerCursor&&world(rulerCursor))
     profile?.frame(!draft&&!overview&&!plotting()&&!measure?.active&&bed?{X,Y,w,h,mini}:null)
     function drawConvoy(){
       if(!members?.length)return
@@ -572,15 +577,25 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.save()
       c.lineWidth=2
       if(b){
-        c.setLineDash([6,4])
+        c.setLineDash(rulerCursor?[2,5]:[6,4])
         line(X(a.x),Y(a.y),X(b.x),Y(b.y),ink)
         c.setLineDash([])
-        note(3,(X(a.x)+X(b.x))/2,(Y(a.y)+Y(b.y))/2,measure.label,mono,ink,{vertical:-19,start:0})
+        const lines=[[measure.label,mono]]
+        const detail=measure.active&&passLabel(s,projection?.points,b)
+        if(detail)lines.push([detail,small,'#f1e8fc'])
+        note(3,(X(a.x)+X(b.x))/2,(Y(a.y)+Y(b.y))/2,measure.label,mono,ink,{vertical:-19,start:0,lines})
       }
       for(const p of marks){
-        reserve(X(p.x),Y(p.y),7)
-        circle(X(p.x),Y(p.y),6,ink,'#11252a')
-        circle(X(p.x),Y(p.y),1,ink)
+        const x=X(p.x),y=Y(p.y)
+        reserve(x,y,measure.active?11:7)
+        circle(x,y,measure.active?10:6,ink,'#11252a')
+        if(measure.active){
+          c.textAlign='center'
+          c.textBaseline='middle'
+          c.font=small
+          c.fillStyle=ink
+          c.fillText(p===a?'A':'B',x,y)
+        }else circle(x,y,1,ink)
       }
       c.restore()
     }

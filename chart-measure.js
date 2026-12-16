@@ -63,3 +63,35 @@ export function travelTime(metres,knots){
   const duration=mins>=60?Math.floor(mins/60)+'h '+mins%60+'m':mins+'m '+seconds%60+'s'
   return '≈ '+duration+'\n'+knots.toFixed(1)+' kn over ground'
 }
+
+// Use the same polyline the player can inspect. Only interpolate inside
+// published segments. A stopped boat or tied pass retains the earliest time.
+export function closestPass(origin,points,end){
+  if(!points?.length)return null
+  let a=origin,start=0,t=0,best=(a.x-end.x)**2+(a.y-end.y)**2
+  for(const b of points){
+    const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy
+    if(len){
+      const f=Math.min(1,Math.max(0,((end.x-a.x)*dx+(end.y-a.y)*dy)/len))
+      const d=(a.x+dx*f-end.x)**2+(a.y+dy*f-end.y)**2
+      if(d<best){best=d;t=start+(b.t-start)*f}
+    }
+    a=b
+    start=b.t
+  }
+  return {t,metres:Math.sqrt(best),until:start}
+}
+
+function offset(seconds){
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+}
+
+export function passLabel(origin,points,end){
+  const pass=closestPass(origin,points,end)
+  if(!pass)return ''
+  const {metres,t,until}=pass
+  const gap=metres<1?'<1 m':distanceLabel(metres)
+  const when=t<.5?'now':'+'+offset(Math.round(t))
+  const span=until%60?offset(until):until/60+' min'
+  return 'Next '+span+' · closest to B '+gap+' '+(when==='now'?when:'at '+when)
+}

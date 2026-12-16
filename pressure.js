@@ -78,9 +78,10 @@ export function applyPressure(s,column){
   p.grounded=clearance<0
   let cost=0
   if(p.grounded){
+    const driftDepth=s.depth
     s.depth=Math.max(0,column.floor-keel)
     cost=Math.min(3,-clearance*(.4+s.speed/20))
-    contacts.set(s,{time:s.time,bay:column.bay,cost:Math.min(s.hull,cost)})
+    contacts.set(s,{time:s.time,driftDepth,bay:column.bay,cost:Math.min(s.hull,cost)})
     charge(s.battle,column.bay,Math.min(s.hull,cost))
   }
   const excess=s.depth-limit

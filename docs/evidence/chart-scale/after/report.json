@@ -1,0 +1,1207 @@
+{
+  "baseline": false,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "initial": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      },
+      "first": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "Choose end",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "near": {
+        "actual": "9 kn",
+        "time": "≈ 19m 19s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "5.80 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 1159,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            136
+          ],
+          [
+            "measureTime",
+            136,
+            266
+          ],
+          [
+            "clearMeasure",
+            269,
+            318
+          ],
+          [
+            "convoyReport",
+            321,
+            398
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "preview": {
+        "actual": "9 kn",
+        "time": "≈ 40m 11s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2411,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "left": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "Choose end",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "returned": {
+        "actual": "9 kn",
+        "time": "≈ 40m 11s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2411,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "held": {
+        "actual": "9 kn",
+        "time": "≈ 40m 11s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2411,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "completed": {
+        "actual": "9 kn",
+        "time": "≈ 40m 11s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2411,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "replacement": {
+        "actual": "9 kn",
+        "time": "≈ 23m 12s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "6.97 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 1392,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            136
+          ],
+          [
+            "measureTime",
+            136,
+            266
+          ],
+          [
+            "clearMeasure",
+            269,
+            318
+          ],
+          [
+            "convoyReport",
+            321,
+            398
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "restored": {
+        "actual": "9 kn",
+        "time": "≈ 40m 11s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Measure",
+        "active": "false",
+        "clear": true,
+        "seconds": 2411,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            84
+          ],
+          [
+            "measureLength",
+            87,
+            166
+          ],
+          [
+            "measureTime",
+            166,
+            296
+          ],
+          [
+            "clearMeasure",
+            299,
+            347
+          ],
+          [
+            "convoyReport",
+            350,
+            427
+          ],
+          [
+            "coast",
+            466,
+            512
+          ],
+          [
+            "local",
+            514,
+            567
+          ],
+          [
+            "hulls",
+            569,
+            636
+          ],
+          [
+            "in",
+            638,
+            672
+          ],
+          [
+            "out",
+            674,
+            708
+          ],
+          [
+            "center",
+            710,
+            832
+          ]
+        ]
+      },
+      "cleared": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "initial": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      },
+      "first": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "Choose end",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "near": {
+        "actual": "9 kn",
+        "time": "≈ 17m 49s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "5.35 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 1069,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            136
+          ],
+          [
+            "measureTime",
+            136,
+            266
+          ],
+          [
+            "clearMeasure",
+            269,
+            318
+          ],
+          [
+            "convoyReport",
+            321,
+            398
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "preview": {
+        "actual": "9 kn",
+        "time": "≈ 36m 47s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "11.06 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2207,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "left": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "Choose end",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "returned": {
+        "actual": "9 kn",
+        "time": "≈ 36m 47s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "11.06 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2207,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "held": {
+        "actual": "9 kn",
+        "time": "≈ 36m 47s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "11.06 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2207,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "completed": {
+        "actual": "9 kn",
+        "time": "≈ 36m 47s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "11.06 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 2207,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            144
+          ],
+          [
+            "measureTime",
+            144,
+            274
+          ],
+          [
+            "clearMeasure",
+            277,
+            326
+          ],
+          [
+            "convoyReport",
+            329,
+            406
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "replacement": {
+        "actual": "9 kn",
+        "time": "≈ 21m 6s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "6.34 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true,
+        "seconds": 1266,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            63
+          ],
+          [
+            "measureLength",
+            66,
+            136
+          ],
+          [
+            "measureTime",
+            136,
+            266
+          ],
+          [
+            "clearMeasure",
+            269,
+            318
+          ],
+          [
+            "convoyReport",
+            321,
+            398
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "restored": {
+        "actual": "9 kn",
+        "time": "≈ 36m 47s\n9.7 kn over ground",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "11.06 km",
+        "button": "Measure",
+        "active": "false",
+        "clear": true,
+        "seconds": 2207,
+        "toolbar": [
+          [
+            "measure",
+            14,
+            84
+          ],
+          [
+            "measureLength",
+            87,
+            166
+          ],
+          [
+            "measureTime",
+            166,
+            296
+          ],
+          [
+            "clearMeasure",
+            299,
+            347
+          ],
+          [
+            "convoyReport",
+            350,
+            427
+          ],
+          [
+            "coast",
+            696,
+            750
+          ],
+          [
+            "local",
+            752,
+            814
+          ],
+          [
+            "hulls",
+            816,
+            891
+          ],
+          [
+            "in",
+            893,
+            927
+          ],
+          [
+            "out",
+            929,
+            963
+          ],
+          [
+            "center",
+            965,
+            1093
+          ]
+        ]
+      },
+      "cleared": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      }
+    }
+  ],
+  "sha256": "56357eb5698c1e5d74d42e7fe1562983beb768fcf0dd1ff3fd7585e412c5c668",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

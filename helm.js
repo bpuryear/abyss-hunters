@@ -1,4 +1,4 @@
-import {waterColumn} from './pressure.js'
+import {waterColumn,groundingAt} from './pressure.js'
 import {drift,currentAt} from './current.js'
 import {initGroundTrack} from './surface-motion.js'
 import {civilianSpeed} from './civilian-report.js'
@@ -41,7 +41,9 @@ export function helmMotion(s){
   const {coast165,coastStop,current}=s.battle
   const braced=coast165&&coastStop
   const motion={heading:s.heading,speed:s.speed}
-  initGroundTrack(motion,braced?{x:0,y:0}:currentAt(current,s.depth))
+  // Drift was applied before the seabed limited depth on this tick.
+  const depth=groundingAt(s)?.driftDepth??s.depth
+  initGroundTrack(motion,braced?{x:0,y:0}:currentAt(current,depth))
   return motion
 }
 
