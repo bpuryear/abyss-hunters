@@ -1,0 +1,85 @@
+{
+  "sha256": "afb2cce697e3fcba228a5b907f979b0c6a5eaebefc8a709c64ce33f16eabba64",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "timeout",
+      "key": "final",
+      "width": 960,
+      "height": 600,
+      "selected": "Selected · 22:00\n38 m\nWater 44% · Rising\nHigh · depth locked\nWest exit · 2543 m outside",
+      "reason": "Sable finished 2543 m outside the return circle.",
+      "index": 1320,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "timeout",
+      "key": "before",
+      "width": 960,
+      "height": 600,
+      "selected": "Selected · 16:11\n38 m\nWater 0%\nHull clear\nEast exit · 3/12 s",
+      "reason": "Sable finished 2543 m outside the return circle.",
+      "index": 971,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "timeout",
+      "key": "reset",
+      "width": 960,
+      "height": 600,
+      "selected": "Selected · 16:16\n38 m\nWater 0%\nHull clear\nEast exit · 8 s → 0 s",
+      "reason": "Sable finished 2543 m outside the return circle.",
+      "index": 976,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "win",
+      "key": "final",
+      "width": 960,
+      "height": 600,
+      "selected": "Selected · 16:29\n38 m\nWater 0%\nHull clear\nEast exit · 12/12 s",
+      "reason": "Mission complete. Sable cleared East exit after 12 consecutive seconds.",
+      "index": 989,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "win",
+      "key": "before",
+      "width": 960,
+      "height": 600,
+      "selected": "Selected · 16:11\n38 m\nWater 0%\nHull clear\nEast exit · 3/12 s",
+      "reason": "Mission complete. Sable cleared East exit after 12 consecutive seconds.",
+      "index": 971,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "win",
+      "key": "reset",
+      "width": 960,
+      "height": 600,
+      "selected": "Selected · 16:16\n38 m\nWater 0%\nHull clear\nEast exit · 8 s → 0 s",
+      "reason": "Mission complete. Sable cleared East exit after 12 consecutive seconds.",
+      "index": 976,
+      "overflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": []
+}

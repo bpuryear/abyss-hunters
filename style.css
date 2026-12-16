@@ -738,29 +738,22 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #damageSheet .roomBar button.assigned{border-color:#bf9b54;color:#ffda99;background:#343934}
 
 /* The action report keeps the final verdict above the selectable watch log. */
-#panel.paper:has(#review){width:min(94vw,900px);padding:20px 28px 24px;color:#263a34}
-#panel:has(#review) h2{margin:0 0 10px}
 .reviewHead,.reviewNotes h3{font:650 12px var(--display);letter-spacing:.13em;text-transform:uppercase}
-.reviewHead{display:flex;justify-content:space-between;padding:8px 0;border-block:1px solid #6e7d72}
-#review>p{font:16px/1.5 var(--book);margin:13px 0;color:#552e22}
 .reviewGrid{display:grid;grid-template-columns:1.07fr 1fr;gap:24px;align-items:center}
 #reviewChart{border:1px solid #627268}
 .reviewNotes{font:14px var(--mono)}
 .reviewNotes h3{margin:0 0 6px;border-bottom:1px solid #798578;padding:0 0 5px}
 .reviewNotes h3:nth-of-type(2){margin-top:13px}
 #reviewMission>div{display:flex;justify-content:space-between;padding:3px 0}
-#reviewLog button,#review .reviewTransport button,.reviewActions button:not(:first-child){box-shadow:none;background:transparent;color:#273c39;border:1px solid #7c8679;border-radius:0}
+#reviewLog button,#review .reviewTransport button{box-shadow:none;background:transparent;color:#273c39;border:1px solid #7c8679;border-radius:0}
 #reviewLog button{display:block;margin:0;padding:5px 6px;text-align:left;font:14px var(--mono);border:0;white-space:pre-wrap}
 #reviewLog button[aria-current=time]{background:#9d3e2f;color:#fff8e4}
-#reviewLog button:hover,#review .reviewTransport button:enabled:hover,.reviewActions button:hover{background:#374e47;color:white}
+#reviewLog button:hover,#review .reviewTransport button:enabled:hover{background:#374e47;color:white}
 #reviewReadout{margin:12px 0 8px;padding:9px 12px;background:#293f3c;color:#eeeedd;font:13px var(--mono);white-space:normal}
 .reviewTransport{display:grid;grid-template-columns:144px 1fr 144px;align-items:center;gap:15px}
 #review .reviewTransport button{margin:0;padding:7px;font-size:14px}
 #reviewTime{width:100%;margin:0;accent-color:#953a28;cursor:pointer}
-.reviewActions{margin-top:14px;padding-top:12px;border-top:1px solid #768375;display:flex;gap:12px}
-.reviewActions button{margin:0;padding:10px}
 
-#review>p strong{margin-right:10px;font:600 13px var(--mono);text-transform:uppercase}
 #reviewLog button{overflow-wrap:anywhere}
 @media(max-height:780px){
   #game.single aside .slip #mission{font-size:17px;margin:7px 0}
@@ -1271,12 +1264,8 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #holdLoss #holdReplay{width:164px;flex:none;margin:0 0 0 auto;padding:7px;font:600 14px var(--display)}
 
 @media(max-height:680px){
-  #panel.paper:has(#review){padding-block:10px}
-  #panel:has(#review) h2{margin-bottom:4px;font-size:24px}
-  #review>p{margin:5px 0}
   #reviewReadout{margin:5px 0;padding-block:6px}
   #holdLoss:not([hidden]){margin-top:4px;padding-block:3px}
-  .reviewActions{margin-top:6px;padding-top:6px}
 }
 
 #panel #passageReview .holdCost{
@@ -1652,13 +1641,13 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 }
 
 /* Patrol results share a summary and a bounded watch log. */
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]){width:min(94vw,920px);padding:0;max-height:96dvh;--pad:clamp(14px,2vw,24px)}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult])[open]{display:grid;grid-template-columns:1fr auto}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult])>*{grid-column:1/-1;margin:0 var(--pad)}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) :is(h2,.resultMeta){grid-column:auto;margin:0;padding:.82rem var(--pad);background:#18383c;color:#fff1cf;display:flex;align-items:center}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) h2:focus{outline:none}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) .resultMeta{font:.85rem var(--mono);color:#c0d5ce}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) #reason{font:1.28rem/1.35 var(--book);padding:1rem 0}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]){width:min(94vw,920px);padding:0;max-height:96dvh;--pad:clamp(14px,2vw,24px)}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult])[open]{display:grid;grid-template-columns:1fr auto}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult])>*{grid-column:1/-1;margin:0 var(--pad)}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) :is(h2,.resultMeta){grid-column:auto;margin:0;padding:.82rem var(--pad);background:#18383c;color:#fff1cf;display:flex;align-items:center}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) h2:focus{outline:none}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) .resultMeta{font:.85rem var(--mono);color:#c0d5ce}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) #reason{font:1.28rem/1.35 var(--book);padding:1rem 0}
 .passageColumns{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .passageColumns h3{margin:0;padding-bottom:.42rem;border-bottom:2px solid #54716a;font:600 .84rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .passageColumns dl{margin:0}
@@ -1670,22 +1659,47 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 .resultActions button{margin:0;flex:auto;width:auto;background:none;box-shadow:none;color:#1a3b36;border:1px solid #63786e;padding:.68rem}
 .resultActions button:first-child{background:#194442;color:#fff3ca}
 .resultActions button:enabled:hover{background:#295954;color:white}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) :is(button,summary):focus-visible{outline:3px solid #843718;outline-offset:2px}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) details{border-top:1px solid #53655b;padding-bottom:.4rem}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) summary{padding:.8rem 0;cursor:pointer;color:#193d38;font-weight:600}
-#panel:is([data-screen=passageResult],[data-screen=campaignResult]) details p{margin:0;font-size:.85rem;color:#47574f}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) :is(button,summary):focus-visible{outline:3px solid #843718;outline-offset:2px}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) details{border-top:1px solid #53655b;padding-bottom:.4rem}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) summary{padding:.8rem 0;cursor:pointer;color:#193d38;font-weight:600}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) details p{margin:0;font-size:.85rem;color:#47574f}
 #passageLog div,#patrolNotes div{border-top:1px solid #8c988c;padding:.52rem 0;font-size:.94rem;overflow-wrap:anywhere}
 @media(max-width:760px){
-  #panel:is([data-screen=passageResult],[data-screen=campaignResult])[open],.passageColumns{grid-template-columns:1fr}
-  #panel:is([data-screen=passageResult],[data-screen=campaignResult]) .resultMeta{padding-top:0}
+  #panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult])[open],.passageColumns{grid-template-columns:1fr}
+  #panel:is([data-screen=passageResult],[data-screen=campaignResult],[data-screen=singleResult]) .resultMeta{padding-top:0}
 }
 
 #panel[data-screen=campaignResult] .campaignEffect{margin-top:.65rem;font-weight:600;color:#264a43}
 #panel[data-screen=campaignResult] details p{margin:.5rem 0;font-weight:600}
 @media(max-height:660px){
-  #panel[data-screen=campaignResult] :is(h2,.resultMeta){padding-block:.48rem}
-  #panel[data-screen=campaignResult] #reason{padding:.56rem 0;font-size:1.09rem}
-  #panel[data-screen=campaignResult] .passageColumns dl div{padding:.29rem 0;font-size:.86rem}
-  #panel[data-screen=campaignResult] .resultActions{padding:.58rem 0}
-  #panel[data-screen=campaignResult] summary{padding:.51rem 0}
+  #panel:is([data-screen=campaignResult],[data-screen=singleResult]) :is(h2,.resultMeta){padding-block:.48rem}
+  #panel:is([data-screen=campaignResult],[data-screen=singleResult]) #reason{padding:.56rem 0;font-size:1.09rem}
+  #panel:is([data-screen=campaignResult],[data-screen=singleResult]) .passageColumns dl div{padding:.29rem 0;font-size:.86rem}
+  #panel:is([data-screen=campaignResult],[data-screen=singleResult]) .resultActions{padding:.58rem 0}
+  #panel:is([data-screen=campaignResult],[data-screen=singleResult]) summary{padding:.51rem 0}
+}
+
+#panel[data-screen=singleResult] .nextBrief{padding:0 0 .75rem;font-size:.9rem}
+#panel:has(#singleReview[open]) :is(.passageColumns,.resultActions,.nextBrief){display:none}
+#panel:has(#singleReview[open]) #reason{padding:.52rem 0;font-size:1rem}
+#singleReview[open] summary span:first-child,#singleReview:not([open]) .reviewHead{display:none}
+#singleReview .reviewHead{float:right;line-height:1.3rem}
+#singleReview[open] #review{padding-top:8px}
+#panel #reviewLog button:focus-visible{outline-offset:-3px}
+@media(max-height:680px){
+  #panel:has(#singleReview[open]) :is(h2,.resultMeta){padding-block:.35rem}
+  #panel:has(#singleReview[open]) h2{font-size:1.35rem}
+  #singleReview #reviewLog{max-height:84px}
+  #singleReview .reviewRetry{padding:.35rem 0}
+  #singleReview .reviewRetry button{padding:.45rem .75rem}
+  #singleReview #reviewChart{max-width:385px;justify-self:center;width:100%}
+}
+.reviewRetry{display:flex;gap:1rem;align-items:center;font-size:.86rem;padding:.65rem 0}
+.reviewRetry button{flex:none;margin:0 0 0 auto;width:auto;padding:.6rem 1rem}
+#reviewReadout{flex-wrap:wrap}
+@media(max-width:760px){
+  #singleReview .reviewHead{display:block;float:none}
+  .reviewGrid{grid-template-columns:1fr}
+  .reviewTransport{grid-template-columns:auto 1fr auto}
+  .reviewRetry{flex-wrap:wrap}
 }

@@ -59,7 +59,7 @@ function order(state,key,value){
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
-import {recentHoldLoss,returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
+import {recentHoldLoss,returnState,outcomeLine,reviewFrame,singleTitle,reviewMarkup,setupReview} from './review.js'
 import {bergenNear,transitConflict} from './traffic.js'
 import {planView} from './interior-plan.js'
 import {suspended,floodRisk,supportState,workrooms} from './support.js'
@@ -1706,15 +1706,22 @@ function departure(state=s,journal=inputs){
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?'Patrol complete':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review,s.battle.reports166?(s.battle.patrol204?'Long patrol · ':'Open ocean · ')+s.goal.name:departure())+
-      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.reports166?'<p class="nextBrief">New battle keeps your original exit, helm and crew settings.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting exit, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
-      '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
+    const b=s.battle
+    const next=pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):
+      b.ocean112?departureButtons():button('shuffleBattle','New conditions')
+    const choices=button('replay','Restart from 00:00')+next+button('home','Title screen')
+    const hint=pilotCase?'Pilot transfer · #'+pilotCase+' · The other watch begins with the same pilot message.':
+      b.cargo?.revisions?(b.cargo.watchAt!=null?'Review '+clock(b.cargo.watchAt)+' to retry before accepting Arrival watch.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.'):
+      b.reports166?'New battle keeps your original exit, helm and crew settings.':
+      b.ocean112?'Keep starting exit, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.':''
+    const route=b.reports166?(b.patrol204?'Long patrol · ':'Open ocean · ')+s.goal.name:departure()
+    show(singleTitle(s),reviewMarkup(s,review,route,choices,hint),'',true,'singleResult')
     $('reason').textContent=outcomeLine(s,review)
-    bindReview(panel,review,frame=>{
+    focusBoard()
+    setupReview(panel,review,frame=>{
       const restored=retryAt(s,inputs,frame)
       if(!restored){
-        $('reason').textContent='Could not reconstruct this moment. Select another time or retry from the start.'
+        $('retryNote').textContent='Could not reconstruct this moment. Select another time or retry from the start.'
         return
       }
       start(restored.state,restored)
@@ -3168,6 +3175,13 @@ document.onclick=e=>{
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
 panel.oncancel=e=>{
+  const review=panel.querySelector('#singleReview[open]')
+  if(review){
+    e.preventDefault()
+    review.open=false
+    review.querySelector('summary').focus()
+    return
+  }
   const keep=panel.querySelector('[data-keep-board]')
   if(keep){e.preventDefault();keep.click();return}
   if(saving){e.preventDefault();return}

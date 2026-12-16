@@ -9,7 +9,7 @@ import {pilotOutlook} from './pilot-outlook.js'
 import {dutyEvent,pilotOffer} from './patrol-duty.js'
 import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
-import {clock} from './operations.js'
+import {clock,hullPercent,resultSheet} from './operations.js'
 import {waterReadout} from './integrity.js'
 import {blocked,convoyAtOuter} from './traffic.js'
 import {escortAt} from './crossing.js'
@@ -168,7 +168,7 @@ export function outcomeLine(s,frames){
   if(!last.secure&&last.cargo==='Diverted')return 'Kelda diverted. No report was filed and Sable did not return.'
   if(s.battle.reports166){
     if(!last.secure)return 'Time ran out before the '+s.battle.rival+' objective was complete. Sable could not exit.'
-    if(last.passage==='Closed')return last.gate+' was closed when time ran out. The exit timer reset.'
+    if(last.passage==='Closed')return last.gate+' was closed when time ran out.'
     if(last.passage.endsWith('outside'))return 'Sable finished '+last.passage+' the '+last.gate+'.'
     return 'Sable stayed in the '+last.gate+' for '+last.hold+' of the required '+last.required+' seconds.'
   }
@@ -178,7 +178,14 @@ export function outcomeLine(s,frames){
   return 'Sable held '+last.gate+' for '+last.hold+' of the required '+last.required+' consecutive seconds.'
 }
 
-export function reviewMarkup(s,frames,departure=''){
+export function singleTitle(s){
+  if(!s.hull)return 'Sable lost'
+  if(s.battle.returned||s.battle.duty?.returned)return 'Sable returned'
+  if(s.result==='win')return 'Patrol complete'
+  return s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':'Time expired'
+}
+
+export function reviewMarkup(s,frames,departure='',actions='',hint=''){
   const last=frames.at(-1),won=s.result==='win'
   const b=s.battle
   let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
@@ -204,15 +211,26 @@ export function reviewMarkup(s,frames,departure=''){
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
   const assignment=last.expiredAt?'Expired · '+clock(last.expiredAt):last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
   const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?(b.reports166?'Unavailable':'Locked'):(b.reports166?'Best time inside · ':'Best hold · ')+best.hold+'/'+best.required+' s'
-  return `<section id="review">
-    <div class="reviewHead">${regions[b.relief164??2].name} &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${b.cargo?' · Broken convoy':departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
-    <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
+  const objective=last.watchAt!=null?'Arrival watch':b.rival
+  const sheet=resultSheet(regions[b.relief164??2].name+' · Sable · #'+b.c.seed,[
+    ['Time at sea',clock(last.time)],['Hull remaining',hullPercent(s.hull)],
+    ['Repair kits left',s.repairs],['Support left',clock(b.support.left)]
+  ],[
+    [objective,assignment],[last.gate,passage],['Campaign','Unchanged']
+  ])
+  return `${sheet}
+    <div class="resultActions">${actions}</div>
+    ${hint?'<p class="nextBrief">'+hint+'</p>':''}
+    <details id="singleReview"><summary>Review<span> · Chart, watch log and retry</span>
+      <span class="reviewHead">${b.cargo?'Broken convoy':departure} · ${clock(s.time)} of ${clock(s.deadline)}</span>
+    </summary>
+    <section id="review">
     <div class="reviewGrid">
       <div id="reviewChart"></div>
       <div class="reviewNotes">
         <h3><span id="recordTitle">Mission record</span><button id="toggleRecord" hidden>Crew record</button></h3>
         <section id="reviewMission">
-        <div><span>01 &nbsp; ${last.watchAt!=null?'Arrival watch':s.battle.rival}</span><b>${assignment}</b></div>
+        <div><span>01 &nbsp; ${objective}</span><b>${assignment}</b></div>
         <div><span>02 &nbsp; ${last.gate}</span><b>${passage}</b></div>
         ${detail}${comparison}
         </section>
@@ -226,7 +244,24 @@ export function reviewMarkup(s,frames,departure=''){
     <div class="reviewTransport"><button data-review="previous">‹ Previous event</button>
       <input id="reviewTime" type="range" aria-label="Review elapsed time" min="0" max="${frames.length-1}" value="${frames.length-1}">
       <button data-review="next">Next event ›</button></div>
-  </section>`
+    <div class="reviewRetry">
+      <span id="retryNote" role="status">Select an earlier second to retry paused before orders. Your save stays unchanged.</span>
+      <button id="retryMoment" disabled>Retry from log</button>
+    </div>
+    </section></details>`
+}
+
+// Measure log rows only after disclosure. Keep the selected second across visits.
+export function setupReview(panel,frames,retry){
+  const details=panel.querySelector('#singleReview')
+  let stop
+  // Native toggle is queued as a later task. Bind before the first paint
+  // so a quick key press cannot reach a visible but inactive slider.
+  new MutationObserver(()=>{
+    if(!details.open)stop?.()
+    else stop??=bindReview(panel,frames,retry)
+    panel.scrollTop=0
+  }).observe(details,{attributeFilter:['open']})
 }
 
 const waitDuration=seconds=>seconds<60?seconds+'s':Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s'
@@ -405,4 +440,5 @@ export function bindReview(panel,frames,retry){
   previous.onclick=()=>select(events.findLast(e=>e.index<+slider.value).index)
   next.onclick=()=>select(events.find(e=>e.index>+slider.value).index)
   draw(frames.length-1)
+  return stop
 }

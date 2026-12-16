@@ -1,0 +1,132 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "sha256": "afb2cce697e3fcba228a5b907f979b0c6a5eaebefc8a709c64ce33f16eabba64",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "crew",
+      "raw": "[1,1,260,[[0,\"plan\",0],[179,\"support\",0],[183,\"support\",2]],2096110399]",
+      "from": "04:20",
+      "end": "04:21",
+      "dialog": {
+        "screen": "singleResult",
+        "title": "Sable lost",
+        "focus": "panelTitle",
+        "reason": "A Helm breach overwhelmed Sable. Water was at 33% at 04:20.",
+        "summary": "Review · Chart, watch log and retry",
+        "closed": true,
+        "actions": [
+          "replay",
+          "shuffleBattle",
+          "home",
+          "SUMMARY"
+        ],
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabsToReview": 4,
+      "expanded": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 1,
+        "retryBottom": 15.390625,
+        "focus": ""
+      },
+      "tabsToTime": 11,
+      "retryLabel": "Retry from 04:20",
+      "reopened": "04:20",
+      "tabsToRetry": 2,
+      "selected": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 1,
+        "retryBottom": 15.390625,
+        "focus": "retryMoment"
+      },
+      "returned": {
+        "clock": "04:20 / 05:30",
+        "paused": true,
+        "chart": true
+      },
+      "tabsToRestart": 1,
+      "restart": "00:00 / 05:30",
+      "storageUnchanged": true
+    },
+    {
+      "name": "long",
+      "raw": "[103,7,7199,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],1982387262]",
+      "from": "119:59",
+      "end": "120:00",
+      "dialog": {
+        "screen": "singleResult",
+        "title": "Time expired",
+        "focus": "panelTitle",
+        "reason": "Assignment expired at 22:00. Two-hour patrol limit reached.",
+        "summary": "Review · Chart, watch log and retry",
+        "closed": true,
+        "actions": [
+          "replay",
+          "shuffleBattle",
+          "newKelda",
+          "nextWatch",
+          "home",
+          "SUMMARY"
+        ],
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabsToReview": 6,
+      "expanded": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 1,
+        "retryBottom": 15.390625,
+        "focus": ""
+      },
+      "tabsToTime": 19,
+      "retryLabel": "Retry from 119:59",
+      "reopened": "119:59",
+      "tabsToRetry": 2,
+      "selected": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 1,
+        "retryBottom": 15.390625,
+        "focus": "retryMoment"
+      },
+      "returned": {
+        "clock": "119:59",
+        "paused": true,
+        "chart": true
+      },
+      "tabsToRestart": 1,
+      "restart": "00:00",
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

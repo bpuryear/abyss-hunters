@@ -43,7 +43,7 @@ for(const [scenario,expect,hold,copy] of [
   const els={},panel={querySelector:q=>els[q]??=element()}
   bindReview(panel,frames)
   const readout=els['#reviewReadout'].children.map(el=>el.textContent).join(' / ')
-  const detail={closed:'Transit traffic',outside:'1 m outside circle',changed:'You chose West exit'}[scenario]
+  const detail={closed:'Inside closed East exit · 1s · Transit traffic',outside:'1 m outside circle',changed:'You chose West exit'}[scenario]
   if(detail){
     const stamp=scenario==='changed'?'05:29':'05:30'
     assert.ok(els['#reviewLog'].children.some(el=>el.textContent===stamp+'   '+detail+' · 11 s lost'+(scenario==='changed'?'':' · End')))

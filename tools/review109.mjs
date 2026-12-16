@@ -9,7 +9,7 @@ const baseline=process.env.BASE==='1'
 const out=resolve(process.env.OUT||(baseline?'/tmp/review109a':'/tmp/review109b'))
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||(baseline?'../Abyss-0.108.0.html':'dist/Abyss.html'))
-const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 // Crew drill start at 183, reassign Workshop to Stores, advance to one tick before loss.
 const raw='[1,1,260,[[0,"plan",0],[179,"support",0],[183,"support",2]],2096110399]'
 const width=Number(process.env.WIDTH||1280),height=Math.round(width*9/16)
@@ -25,6 +25,10 @@ try{
   await p.locator('[data-act=continueBattle]').click()
   await p.locator('[data-act=nextEvent]:visible').click()
   const slider=p.locator('#reviewTime'),retry=p.locator('#retryMoment')
+  if(!baseline){
+    await p.click('#singleReview summary')
+    await p.waitForSelector('#reviewChart svg')
+  }
   await slider.waitFor()
   await p.evaluate(()=>document.fonts.ready)
   async function capture(name){
@@ -32,7 +36,7 @@ try{
     const data=await p.evaluate(()=>{
       const by=id=>document.getElementById(id)
       const panel=by('panel'),button=by('retryMoment')
-      const elements=[...document.querySelectorAll('#panel,#review,#reviewCrew,#toggleRecord,#reviewReadout,.reviewActions button,#reviewLog')]
+      const elements=[...document.querySelectorAll('#panel,#review,#reviewCrew,#toggleRecord,#reviewReadout,.reviewRetry button,#reviewLog')]
       const overflow=elements.filter(el=>{
         if(!el.getClientRects().length)return false
         const r=el.getBoundingClientRect()
