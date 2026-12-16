@@ -180,7 +180,7 @@
 
 /* Review course already shows the paused time. Keep the track key on
    the chart side of the dialog and clear of the three helm readings. */
-@media(min-width:800px) and (max-width:1151px){
+@media(min-width:760px) and (max-width:1151px){
   #game.single.patrolShell.waypointPatrol:has(~ #panel[open] .speedReview){
     & #top .timer{display:none}
     & #stage #hint{right:306px;bottom:72px;max-width:min(226px,calc(100vw - 734px));font-size:.875rem}
@@ -205,8 +205,25 @@
 
 @media(max-width:959px){
   #game.single.patrolShell.folded:not(.photo){
+    /* Fit the grounding warning above the depth profile at 120% text. */
+    & #stage #clearance{top:8px;padding:5px 6px;line-height:1.15}
+    & #top .timer button{padding-inline:8px}
+    /* A booked assignment can run under the clock at larger text sizes. */
+    & #top #patrolTaskNow{
+      max-width:calc(100vw - var(--task-left) - 320px);
+      white-space:normal;text-wrap:balance
+    }
+    & #watchLine:has(#crewCall:not([hidden])){max-width:calc(50vw - 84px)}
     /* Leave the starting exit marker clear of the open station list. */
     & #patrolDesk[data-page=Stations],
     &.manualOrders #patrolDesk[data-page=Orders]{max-width:calc(50vw - 84px)}
+  }
+}
+
+@media(max-width:799px){
+  #game.single.patrolShell.folded:not(.photo){
+    & #top .stations button{padding-inline:8px}
+    /* 400px helm, two outer margins and an 8px gap. */
+    & #stage #hint{max-width:calc(100vw - 440px);text-wrap:balance}
   }
 }

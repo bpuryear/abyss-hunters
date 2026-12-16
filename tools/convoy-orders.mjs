@@ -48,7 +48,10 @@ try{
       if(await desk.isVisible())await press('Escape')
       const data=run[stage]=await p.evaluate(()=>{
         const q=sel=>document.querySelector(sel)
-        return {time:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
+        const task=q('#patrolTaskNow'),timer=q('#top .timer')
+        return {clockGap:timer.getBoundingClientRect().left-task.getBoundingClientRect().right,
+          clipped:task.scrollWidth>task.clientWidth+1||task.scrollHeight>task.clientHeight+1,
+          time:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
           orders:['heading','speed','depth'].map(k=>q('#'+k).value),
           task:q('#patrolTaskNow').checkVisibility()?q('#patrolTaskNow').innerText:'',
           next:q('#nextChange').innerText,hint:q('#hintText').innerText,focus:document.activeElement.id}
@@ -57,6 +60,7 @@ try{
       assert.deepEqual(data.orders,run.before.orders)
       await shot(stage)
       if(!baseline){
+        assert.ok(data.clockGap>=8&&!data.clipped,stage+' obscured assignment')
         assert.equal(data.time,when)
         assert.match(data.task,/Quay closes 11:00 · Patrol ends 22:00/)
         if(stage==='before'){
@@ -160,10 +164,10 @@ try{
       await press('v')
       await p.waitForSelector('#game:not(.exterior)')
       if(book){
-        for(const width of [1280,959,900,899,800,799,960]){
+        for(const width of [1280,959,900,899,800,799,768,760,759,960]){
           await p.setViewportSize({width,height:width===1280?720:600})
-          await p.waitForSelector('#game'+(width<800?':not(.patrolShell)':'.patrolShell'))
-          if(width>=800)await chart('resize'+width)
+          await p.waitForSelector('#game'+(width<760?':not(.patrolShell)':'.patrolShell'))
+          if(width>=760)await chart('resize'+width)
         }
       }
       assert.deepEqual(await storage(),saved)

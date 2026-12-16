@@ -35,7 +35,8 @@ function inspect(){
     stations:visible(q('#stationsToggle')),desk:q('#patrolDesk').dataset.page}
 }
 try{
-  const sizes=process.argv.includes('--small')?[[800,600,120],[899,720,100]]:[[900,600,120],[959,720,100]]
+  const sizes=process.argv.includes('--compact')?[[760,600,120],[768,720,120],[799,720,100]]:
+    process.argv.includes('--small')?[[800,600,120],[899,720,100]]:[[900,600,120],[959,720,100]]
   for(const [width,height,scale] of sizes){
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}

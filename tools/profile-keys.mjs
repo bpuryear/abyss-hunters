@@ -15,7 +15,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height,scale] of [[960,540,120],[1280,720,100],[900,600,120],[1152,720,120],[1440,900,120]]){
+  for(const [width,height,scale] of [[760,600,120],[960,540,120],[1280,720,100],[900,600,120],[1152,720,120],[1440,900,120]]){
     const run={width,height,scale,steps:{}}
     report.runs.push(run)
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,
@@ -39,7 +39,7 @@ try{
         const gap=(y,height)=>Math.max(panel.top-y,y-height-panel.bottom)
         const scaleGap=gap(top+window.scaleBottom*map.clientHeight/map.height,42)
         const boatGap=gap(top+window.chartInk.rings[0][1]*map.clientHeight/map.height+15,30)
-        return {boatGap:g.checkVisibility()?boatGap:null,scaleGap:g.checkVisibility()?scaleGap:null,leftGap:notice.left-q('#patrolTaskNow').getBoundingClientRect().right,
+        return {noticeGap:panel.top-notice.bottom,boatGap:g.checkVisibility()?boatGap:null,scaleGap:g.checkVisibility()?scaleGap:null,leftGap:notice.left-q('#patrolTaskNow').getBoundingClientRect().right,
           rightGap:q('#top .timer').getBoundingClientRect().left-notice.right,
           tracking:q('#aheadJump').getAttribute('aria-pressed'),focus:f.id||f.dataset.act||f.tagName,ring:f.matches(':focus-visible')&&parseFloat(getComputedStyle(f).outlineWidth)>0,
           ahead:g.checkVisibility()?Number(g.getAttribute('aria-valuenow')):null,
@@ -62,6 +62,7 @@ try{
     assert.equal(start.frame.rings.length,1)
     await press('y')
     const profile=await read('open',true)
+    check(profile.noticeGap>=0,'profile covered grounding notice')
     check(profile.boatGap>0,'profile covered Sable')
     check(profile.scaleGap>0,'profile covered scale')
     check(profile.focus==='aheadGraph'&&profile.ring,'Y focus')

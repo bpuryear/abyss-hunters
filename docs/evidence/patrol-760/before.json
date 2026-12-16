@@ -1,0 +1,173 @@
+{
+  "baseline": true,
+  "sha256": "467e47da34f31b443d4e73ba07d1c20435d932c7fe3569b39da984a81a28273c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "760-exterior-play",
+      "width": 760,
+      "height": 600,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "pause",
+        "nextEvent",
+        "rate"
+      ],
+      "outside": [
+        "pause",
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "760-chart-play",
+      "width": 760,
+      "height": 600,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "nextEvent",
+        "rate",
+        "convoyReport"
+      ],
+      "outside": [
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "768-exterior-play",
+      "width": 768,
+      "height": 720,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "pause",
+        "nextEvent",
+        "rate"
+      ],
+      "outside": [
+        "pause",
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "768-chart-play",
+      "width": 768,
+      "height": 720,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "nextEvent",
+        "rate",
+        "convoyReport"
+      ],
+      "outside": [
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "799-exterior-play",
+      "width": 799,
+      "height": 720,
+      "scale": 100,
+      "shell": false,
+      "blocked": [
+        "rate"
+      ],
+      "outside": [
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "799-chart-play",
+      "width": 799,
+      "height": 720,
+      "scale": 100,
+      "shell": false,
+      "blocked": [
+        "convoyReport"
+      ],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "760-exterior-play",
+    "760-chart-play",
+    "768-exterior-play",
+    "768-chart-play",
+    "799-exterior-play",
+    "799-chart-play"
+  ],
+  "passed": false
+}

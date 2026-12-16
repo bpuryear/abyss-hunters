@@ -68,7 +68,7 @@ try{
     if(gap){
       if(gap==='accelerate')await tick() // first shown at 1×
       if(gap==='resize'){
-        await p.setViewportSize({width:799,height})
+        await p.setViewportSize({width:759,height})
         await p.clock.fastForward(16)
         await p.waitForSelector('#game:not(.patrolShell)')
       }

@@ -41,7 +41,7 @@ npm test
 
 [Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) · [Original runs on 0f8e0b3](evidence/patrol-800/before.json) · [Revised runs](evidence/patrol-800/after.json)
 
-Start Open ocean, press Space, then V. At 800×600 with 120% text the previous exterior put Pause, Next event and rate beyond the window edge. Chart also lost Next event and rate. The main patrol layout now stays in place at widths from 800 through 899 CSS pixels. Next event is available from the rate control. Below 800 the legacy layout still applies.
+Start Open ocean, press Space, then V. At 800×600 with 120% text the previous exterior put Pause, Next event and rate beyond the window edge. Chart also lost Next event and rate. The main patrol layout now stays in place at widths from 800 through 899 CSS pixels. Next event is available from the rate control. The [760 px follow-up](#patrol-controls-at-760799-px) extends this range.
 
 | 800×600 at 120% | Previous | Revised |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ The first two rows use separate live starts, so elapsed seconds can differ. An i
 
 The [helm test](evidence/patrol-800/helm.json) covered six live keyboard paths plus 16 restored combinations at 800 and 899 px, 100% and 120% text, both views, 00:00 and 06:55. The [camera test](evidence/patrol-800/camera.json) checked hold continuity from 1100 down to 799 and back. The [compact replay](evidence/patrol-800/replay.json) used Settings to change scale and checked controls in both views. These are scripted Chromium checks on Linux. Open panels can still hide chart details. Human recognition and M2 performance remain unverified.
 
-The [crew resize replay](evidence/patrol-800/crew.json) keeps Skip focused at 899 and 800 px. Space saves the patch and leaves the clock paused at 03:03. Stations receives focus. At 799 px Pause receives focus instead.
+The [crew resize replay](evidence/patrol-800/crew.json) keeps Skip focused at 899 and 800 px. Space saves the patch and leaves the clock paused at 03:03. Stations receives focus. At 799 px this earlier build returned focus to Pause. See the newer boundary below.
 
 ### Reproduction
 
@@ -72,4 +72,46 @@ node tools/crew-resize.mjs
 node tools/crew-expiry.mjs --resize-only
 node tools/photo-return.mjs
 node tools/watch-pair-scale.mjs --short
+```
+
+## Patrol controls at 760–799 px
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) · [0654815 baseline](evidence/patrol-760/before.json)
+
+Start Open ocean at 760×600 with 120% text. Press Space, V, then Enter on Stations. Escape returns to Stations. Open Orders from the task. Repeat at 768×720 with 120% text and 799×720 with 100%. The old exterior lost Pause at both larger text settings and rate at all three widths. Next event remains available through the rate control. Windows below 760 px still use the legacy dashboard.
+
+| Check | Baseline or first pass | Revised |
+| --- | --- | --- |
+| Live Open ocean | [0654815 exterior](evidence/patrol-760/before-sea.jpg) | [Exterior](evidence/patrol-760/sea.jpg) |
+| Chart | [0654815 chart](evidence/patrol-760/before-chart.jpg) | [Chart](evidence/patrol-760/chart.jpg) |
+| Broken convoy at 03:30 | [Clock hides reservation](evidence/patrol-760/booking-first.jpg) | [Deadline and reservation](evidence/patrol-760/booking.jpg) |
+| Crew drill at 03:03 | [Prompt covers exit](evidence/patrol-760/crew-first.jpg) | [Focused Skip](evidence/patrol-760/crew.jpg) |
+| Press Y at 00:18 | [Forecast cuts off warning](evidence/patrol-760/profile-first.jpg) | [Grounding warning](evidence/patrol-760/profile.jpg) |
+
+Live launches can differ by a few seconds. Independent keyboard play found the prompt covered part of the East exit and the exterior warning stranded “kn” on a line by itself. A narrower prompt and balanced warning text address both. On short screens the last Stations row can still need scrolling. Tab brings Patrol menu into view. Panels can cover other markers after panning. These Linux Chromium tests do not measure player recognition or Mac performance.
+
+The [forecast replay](evidence/patrol-760/profile.json) measures the warning on three sides. At 760 px with Y open it cleared both upper controls by 12 px and the profile by 25.7 px. [Repeating the independent path](evidence/patrol-760/independent-path.json) kept the clock at 03:03 until deliberate resume, returned focus from Watch to Stations and preserved the orders and journal. [Exterior after resume](evidence/patrol-760/warning.jpg).
+
+The [first pass](evidence/patrol-760/first-pass.json) includes the 06:55 camera hold, the short Watch replay, accelerated expiry across the layout boundary and Photo return. Those checks preceded the wrapping and grounding warning changes. The [focused resize](evidence/patrol-760/resize.json) repeated after the wrapping fix. Tab from Patch to Skip, narrow to 760 px, then press Space. Stations takes focus at 760 px. Pause takes focus in the legacy layout at 759 px.
+
+All 18 [Open ocean stages](evidence/patrol-760/after.json) passed. The [booking replay](evidence/patrol-760/booking.json) measured a 45.6 px gap beside the timer at 760 px. [Review course](evidence/patrol-760/course.jpg) kept the track key above the helm. The [course replay](evidence/patrol-760/course.json) canceled and placed a waypoint, switched guidance, booked the arrival and reached the result at 10:56. The [helm replay](evidence/patrol-760/helm.json) covers six live keyboard paths and sixteen restored combinations across both views at 760 and 799 px.
+
+### Reproduce the compact window tests
+
+Use the offline build from 0654815 at /tmp/patrol-before.html for the first command.
+
+```sh
+BUILD=/tmp/patrol-before.html OUT=results/old-760 node tools/patrol-compact.mjs --compact --baseline
+npm run build && npm run offline
+OUT=results/new-760 node tools/patrol-compact.mjs --compact
+WIDTHS=760,799 LIVE_WIDTH=760 node tools/shell-input.mjs
+node tools/convoy-orders.mjs
+WIDTH=760 node tools/convoy-waypoint.mjs
+node tools/profile-keys.mjs
+node tools/patrol-dom.mjs
+node tools/crew-resize.mjs
+node tools/crew-expiry.mjs --resize-only
+node tools/photo-return.mjs
+node tools/watch-pair-scale.mjs --short
+npm test
 ```
