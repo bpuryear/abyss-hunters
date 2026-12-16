@@ -1,0 +1,90 @@
+{
+  "baseline": true,
+  "sha256": "d9b79033a030f9318916d8d5018bcd0689d1f27f0f456b35e475e950bc0ab1cb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "glass-win",
+      "action": "debriefDock",
+      "from": "33:00",
+      "to": "33:01",
+      "reason": "Recorder delivered. The survey ship’s final log is safe.",
+      "result": {
+        "title": "Patrol complete",
+        "screen": "message",
+        "focus": "debriefDock",
+        "reason": "Recorder delivered. The survey ship’s final log is safe.",
+        "actions": [
+          "debriefDock",
+          "replay",
+          "home"
+        ]
+      }
+    },
+    {
+      "name": "glass-loss",
+      "action": "resumePassage",
+      "from": "44:59",
+      "to": "45:00",
+      "reason": "The 45-minute passage window closed.",
+      "result": {
+        "title": "Patrol failed",
+        "screen": "message",
+        "focus": "replay",
+        "reason": "The 45-minute passage window closed.",
+        "actions": [
+          "replay",
+          "home"
+        ]
+      }
+    },
+    {
+      "name": "sound-win",
+      "action": "replay",
+      "from": "22:47",
+      "to": "22:48",
+      "reason": "Both buoys marked. Orla has a clear route and an escort.",
+      "result": {
+        "title": "Operation complete",
+        "screen": "message",
+        "focus": "replay",
+        "reason": "Both buoys marked. Orla has a clear route and an escort.",
+        "actions": [
+          "replay",
+          "home"
+        ]
+      },
+      "returned": {
+        "clock": "00:00 / 35:00",
+        "mission": "Sound Passage",
+        "paused": false
+      }
+    },
+    {
+      "name": "sound-loss",
+      "action": "dock",
+      "from": "14:18",
+      "to": "14:19",
+      "reason": "Orla arrived at West buoy before your survey was complete.",
+      "result": {
+        "title": "Patrol failed",
+        "screen": "message",
+        "focus": "dock",
+        "reason": "Orla arrived at West buoy before your survey was complete.",
+        "actions": [
+          "dock",
+          "replay",
+          "home"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "glass-win missing named debrief, neutral focus or review",
+    "glass-loss missing named debrief, neutral focus or review",
+    "sound-win missing named debrief, neutral focus or review",
+    "sound-loss missing named debrief, neutral focus or review"
+  ],
+  "passed": false
+}

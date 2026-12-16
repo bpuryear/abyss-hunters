@@ -21,12 +21,16 @@ export function passageBrief(s,inPort=false){
     <p><strong>At each buoy</strong> hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.</p>
   </div>`
 }
+function hullPercent(hull){
+  if(hull===0)return '0%'
+  if(hull<0.01)return '&lt;0.01%'
+  return Math.floor(hull*100)/100+'%'
+}
 export function dockOrders(rush,yard){
   const cost=rush.operation.gates[0].by-yard.operation.gates[0].by
   const hull=s=>{
     const state=s.hull===100?'Sound':s.hull<50?'Critical':'Damaged'
-    const value=s.hull<0.01?'&lt;0.01':Math.floor(s.hull*100)/100
-    return `<b>${value}%</b><br>${state}`
+    return `<b>${hullPercent(s.hull)}</b><br>${state}`
   }
   const row=(label,value)=>`<tr><th scope="row">${label}</th><td>${value(rush)}</td><td>${value(yard)}</td></tr>`
   return `${passageDate}<div class="soundPort">
@@ -69,4 +73,44 @@ export function schedule(s,eta){
   const left=Math.max(0,gates[leg].by-s.time)
   const urgent=left<(eta||0)+hold-seconds
   return {text:'Orla arrives in '+clock(left),urgent}
+}
+
+// A checkpoint from the other sailing can share the same series and clock.
+export function previousPassage(s,prior){
+  if(s.result!=='loss'||!prior||prior.result||prior.battle||prior.seed!==s.seed||
+    prior.time>=s.time||!!s.operation!==!!prior.operation)return false
+  if(!s.operation)return true
+  return s.operation.refit===prior.operation.refit&&
+    ['seed','time','rescued','hull','repairs'].every(k=>s.operation.prior[k]===prior.operation.prior[k])
+}
+
+export function passageResult(s,condition){
+  const won=s.result==='win',op=s.operation
+  const immediate=op?.refit==='rush'
+  const initialHull=immediate?op.prior.hull:100
+  const kits=immediate?op.prior.repairs:op?3:2
+  const facts=op?[
+    ['Buoys marked',op.leg+' of 2'],
+    ['Orla',won?'Escorted':'No escort'],
+    ['Departure',op.refit==='yard'?'After refit':'Immediate'],
+    ['Runa pilot notes',op.prior.rescued?'Available':'Unavailable'],
+    op.leg<2?[op.leg?'East check':'West check',op.seconds+' of '+op.hold+' s']:
+      ['Required per buoy',op.hold+' s']
+  ]:[
+    ['Recorder',won?'Delivered':s.phase==='escape'?'Recovered · undelivered':'Unrecovered'],
+    ['Runa crew',s.rescued?(won?'6 returned safely':'6 taken aboard · return unconfirmed'):s.rescue?'No transfer':'No report'],
+    ...(won?[['Next patrol','Sound Passage'],['Required per buoy',s.rescued?'45 s':'60 s']]:[])
+  ]
+  const rows=items=>items.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
+  return `<div class="resultMeta">${missionName(s)} · Series ${s.seed}</div>
+    <p id="reason"></p>
+    <div class="passageColumns">
+      <section><h3>Patrol cost</h3><dl>${rows([
+        ['Time at sea',clock(s.time)],
+        ['Hull',hullPercent(initialHull)+' → '+hullPercent(s.hull)],
+        ['Sable',condition],
+        ['Repair kits used',kits-s.repairs+' · '+s.repairs+' left']
+      ])}</dl></section>
+      <section id="confirmed"><h3>Confirmed</h3><dl>${rows(facts)}</dl></section>
+    </div>`
 }

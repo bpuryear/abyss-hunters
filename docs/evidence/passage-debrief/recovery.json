@@ -1,0 +1,237 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "d57f5c16ecdade1fcc557f379e3d2069c96ab8ac8da08e11127f9ff961196422",
+  "method": "Resume a 23:01 primary or backup. After defeat, keep both slots or replace the offered save in another tab.",
+  "runs": [
+    {
+      "mode": "unchanged",
+      "recovered": false,
+      "stale": false,
+      "stages": {
+        "result": {
+          "home": false,
+          "game": true,
+          "title": "Patrol failed",
+          "text": "Patrol failed\nGlass Tide · Series 1987\n\nKestrel secured the recorder first.\n\nPATROL COST\nTime at sea\n23:05\nHull\n100% → 100%\nSable\nSound\nRepair kits used\n0 · 2 left\nCONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report\n\nPrevious save · 23:01 · Paused\nReplay from 00:00\nTitle screen\nReview · Recent watch reports",
+          "warning": "",
+          "disabled": false,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "panelTitle",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "resumePassage",
+            "replay",
+            "home"
+          ]
+        },
+        "after": {
+          "home": false,
+          "game": true,
+          "warning": "",
+          "disabled": false,
+          "clock": "23:01 / 45:00",
+          "paused": true,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "pause",
+          "ring": true,
+          "hit": true,
+          "actions": []
+        }
+      },
+      "savesAndHistoryUnchanged": true
+    },
+    {
+      "mode": "backup",
+      "recovered": true,
+      "stale": false,
+      "stages": {
+        "initial-recovery": {
+          "home": false,
+          "game": true,
+          "title": "Previous save restored",
+          "text": "Previous save restored\nThe newest save could not be read. Resuming from 23:01.Continue",
+          "clock": "23:01 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "close",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "close"
+          ]
+        },
+        "result": {
+          "home": false,
+          "game": true,
+          "title": "Patrol failed",
+          "text": "Patrol failed\nGlass Tide · Series 1987\n\nKestrel secured the recorder first.\n\nPATROL COST\nTime at sea\n23:05\nHull\n100% → 100%\nSable\nSound\nRepair kits used\n0 · 2 left\nCONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report\n\nBackup · 23:01 · Paused\nReplay from 00:00\nTitle screen\nReview · Recent watch reports",
+          "warning": "",
+          "disabled": false,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "panelTitle",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "resumePassage",
+            "replay",
+            "home"
+          ]
+        },
+        "after": {
+          "home": false,
+          "game": true,
+          "warning": "",
+          "disabled": false,
+          "clock": "23:01 / 45:00",
+          "paused": true,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "pause",
+          "ring": true,
+          "hit": true,
+          "actions": []
+        }
+      },
+      "savesAndHistoryUnchanged": true
+    },
+    {
+      "mode": "stale",
+      "recovered": false,
+      "stale": true,
+      "stages": {
+        "result": {
+          "home": false,
+          "game": true,
+          "title": "Patrol failed",
+          "text": "Patrol failed\nGlass Tide · Series 1987\n\nKestrel secured the recorder first.\n\nPATROL COST\nTime at sea\n23:05\nHull\n100% → 100%\nSable\nSound\nRepair kits used\n0 · 2 left\nCONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report\n\nPrevious save · 23:01 · Paused\nReplay from 00:00\nTitle screen\nReview · Recent watch reports",
+          "warning": "",
+          "disabled": false,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "panelTitle",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "resumePassage",
+            "replay",
+            "home"
+          ]
+        },
+        "after": {
+          "home": false,
+          "game": true,
+          "title": "Patrol failed",
+          "text": "Patrol failed\nGlass Tide · Series 1987\n\nKestrel secured the recorder first.\n\nPATROL COST\nTime at sea\n23:05\nHull\n100% → 100%\nSable\nSound\nRepair kits used\n0 · 2 left\nCONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report\n\nSave changed or unavailable. Return to the title screen to check the latest save.\n\nPrevious save · 23:01 · Paused\nReplay from 00:00\nTitle screen\nReview · Recent watch reports",
+          "warning": "Save changed or unavailable. Return to the title screen to check the latest save.",
+          "disabled": true,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "home",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "replay",
+            "home"
+          ]
+        },
+        "return": {
+          "home": true,
+          "game": false,
+          "warning": "Save changed or unavailable. Return to the title screen to check the latest save.",
+          "disabled": true,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 18:20 elapsed",
+          "focus": "BODY",
+          "ring": false,
+          "hit": true,
+          "actions": []
+        }
+      },
+      "savesAndHistoryUnchanged": true
+    },
+    {
+      "mode": "prior-only",
+      "recovered": true,
+      "stale": true,
+      "stages": {
+        "initial-recovery": {
+          "home": false,
+          "game": true,
+          "title": "Previous save restored",
+          "text": "Previous save restored\nThe newest save could not be read. Resuming from 23:01.Continue",
+          "clock": "23:01 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "close",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "close"
+          ]
+        },
+        "result": {
+          "home": false,
+          "game": true,
+          "title": "Patrol failed",
+          "text": "Patrol failed\nGlass Tide · Series 1987\n\nKestrel secured the recorder first.\n\nPATROL COST\nTime at sea\n23:05\nHull\n100% → 100%\nSable\nSound\nRepair kits used\n0 · 2 left\nCONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report\n\nBackup · 23:01 · Paused\nReplay from 00:00\nTitle screen\nReview · Recent watch reports",
+          "warning": "",
+          "disabled": false,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "panelTitle",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "resumePassage",
+            "replay",
+            "home"
+          ]
+        },
+        "after": {
+          "home": false,
+          "game": true,
+          "title": "Patrol failed",
+          "text": "Patrol failed\nGlass Tide · Series 1987\n\nKestrel secured the recorder first.\n\nPATROL COST\nTime at sea\n23:05\nHull\n100% → 100%\nSable\nSound\nRepair kits used\n0 · 2 left\nCONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report\n\nSave changed or unavailable. Return to the title screen to check the latest save.\n\nBackup · 23:01 · Paused\nReplay from 00:00\nTitle screen\nReview · Recent watch reports",
+          "warning": "Save changed or unavailable. Return to the title screen to check the latest save.",
+          "disabled": true,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 23:01 elapsed",
+          "focus": "home",
+          "ring": true,
+          "hit": true,
+          "actions": [
+            "replay",
+            "home"
+          ]
+        },
+        "return": {
+          "home": true,
+          "game": false,
+          "warning": "Save changed or unavailable. Return to the title screen to check the latest save.",
+          "disabled": true,
+          "clock": "23:05 / 45:00",
+          "paused": false,
+          "location": "Patrol save · Sable · 18:20 elapsed",
+          "focus": "BODY",
+          "ring": false,
+          "hit": true,
+          "actions": []
+        }
+      },
+      "savesAndHistoryUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

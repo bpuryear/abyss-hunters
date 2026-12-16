@@ -109,7 +109,7 @@ import {mountAhead} from './ahead-ui.js'
 import {mountHelm,helmMode,helmMotion} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,patrolSnapshot,unchangedPatrol,decodeDock} from './save.js'
-import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
+import {clock,missionName,passageBrief,dockOrders,passageResult,previousPassage,gateOrders,schedule} from "./operations.js"
 import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance,waypointRadius} from './sim.js'
 import {observeScene} from './scene-bounds.js'
 import {chart} from './chart.js'
@@ -1753,28 +1753,42 @@ function summary(){
     $('reason').textContent=s.reason
     return
   }
-  let details,follow=''
-  if(s.operation){
-    const op=s.operation
-    details='<span>Buoys marked</span><b>'+op.leg+' of 2</b><span>Ferry Orla</span><b>'+(won?'Escorted':'No escort')+
-      '</b><span>Runa pilot</span><b>'+(op.prior.rescued?'Aboard':'Unavailable')+'</b><span>Departure</span><b>'+
-      (op.refit==='yard'?'After refit':'Immediate')+'</b>'
-    if(!won)follow=button('dock','Reconsider departure')
-  }else{
-    const rescue=s.rescued?(won?'6 returned':'6 taken aboard'):s.rescue?'No transfer':'No report'
-    details='<span>Recorder</span><b>'+(won?'Delivered':s.phase==='escape'?'Undelivered':'Unrecovered')+'</b><span>Runa crew</span><b>'+rescue+'</b>'
-    if(won){
-      port=s
-      if(!write(dockKey,s))follow='<p>Port orders are available only until this page closes.</p>'
-      follow+=button('debriefDock','Next orders · Sound Passage')
-    }
+  const slot=won?null:patrolSnapshot()
+  const restore=previousPassage(s,slot?.state)
+  let next='',warning=''
+  if(!s.operation&&won){
+    port=s
+    if(!write(dockKey,s))warning='Port orders are available only until this page closes.'
+    next=button('debriefDock','Next orders · Sound Passage')
   }
+  if(s.operation&&!won)next=button('dock','Reconsider departure')
+  const replayAction=button('replay','Replay from 00:00')
+  const resumeAction=restore?button('resumePassage',(slot.recovered?'Backup':'Previous save')+' · '+clock(slot.state.time)+' · Paused'):''
+  // A final-tick checkpoint is useful for inspection but may repeat defeat immediately.
+  next+=restore&&s.time-slot.state.time===1?replayAction+resumeAction:resumeAction+replayAction
   show(won?(s.operation?'Operation complete':'Patrol complete'):'Patrol failed',
-    '<label>'+missionName(s)+' · Sable <span>Series '+s.seed+'</span></label><p id="reason"></p>'+
-    '<div class="summary">'+details+'<span>Patrol time</span><b>'+clock(s.time)+
-    '</b><span>Hull remaining</span><b>'+hullState(s)+'</b><span>Repair kits</span><b>'+s.repairs+'</b></div>'+
-    follow+button('replay','Replay patrol')+button('home','Title screen'),'')
+    passageResult(s,hullState(s))+
+    '<p id="resultWarning" role="status">'+warning+'</p>'+
+    '<div class="resultActions">'+next+button('home','Title screen')+'</div>'+
+    '<details><summary>Review · Recent watch reports</summary><p>Observations and orders · Newest first</p><div id="passageLog"></div></details>',
+    '',true,'passageResult')
   $('reason').textContent=s.reason
+  rows($('passageLog'),s.log.filter(line=>line!==s.reason))
+  focusBoard()
+  if(restore)panel.querySelector('[data-act=resumePassage]').onclick=e=>{
+    e.stopPropagation()
+    if(!unchangedPatrol(slot)){
+      $('resultWarning').textContent='Save changed or unavailable. Return to the title screen to check the latest save.'
+      e.currentTarget.disabled=true
+      panel.querySelector('[data-act=home]').focus()
+      return
+    }
+    start(slot.state)
+    paused=true
+    stopReason='Previous save · {pause} to resume'
+    refresh()
+    act('pause').focus({preventScroll:true})
+  }
 }
 panel.addEventListener('close',()=>{
   if(panel.open)return
