@@ -68,3 +68,10 @@ export function bridgeRise(camera,height,inset,length,beam,lift){
   const overlap=Math.max(bottom(-length*.5),bottom(length*.5+beam))-height+inset+12
   return Math.max(0,Math.min(overlap,height*.2,inset*.75))
 }
+
+// Keep the closest corner of the flight deck inside the frame in a quarter
+// view. A shorter hull keeps more water around it for a sense of scale.
+export function transitOrbit(length,radius){
+  const normal=Math.max(56,length*1.18,Math.min(168,length*1.55))
+  return Math.max(length*.5+10,normal*radius/105)
+}

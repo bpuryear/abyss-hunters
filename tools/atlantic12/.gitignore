@@ -1,3 +1,4 @@
 models/
 scene/*.blend*
 scene/verification.json
+__pycache__/

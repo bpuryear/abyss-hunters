@@ -1,3 +1,4 @@
+import {transitRegion} from './regions.js'
 import {crossingHull} from './naval-register.js'
 import {portClosure} from './convoy.js'
 import {placeFleet} from './coast-motion.js'
@@ -41,7 +42,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
   if(duty&&!mixed)offshore='crossing'
-  const theatre=newTheatre(seed,2)
+  const theatre=newTheatre(seed,transitRegion(offshore))
   if(crossingHull(offshore))theatre.transit=offshore
   const s=prepareCrossing(sortie(theatre,kelda?1:0))
   if(kelda){

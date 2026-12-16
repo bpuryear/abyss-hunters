@@ -1,5 +1,5 @@
 import {navalRegister} from './naval-register.js'
-import {regions} from './regions.js'
+import {regions,transitRegion} from './regions.js'
 import {depthPractice} from './shelf-ui.js'
 import {regionalChart} from './regional-chart.js'
 import {drawDeparture,featuredOcean,isWatch} from './ocean-choice.js'
@@ -70,8 +70,8 @@ export function chooseEncounter(show,launch){
           <label id="crossingChoice" hidden>Transit vessel
             <select id="transitHull">
               <option value="">Scheduled traffic</option>
-              ${['sub','ship'].map(kind=>'<optgroup label="'+(kind==='sub'?'Surfaced submarines':'Escorts')+'">'+
-                navalRegister.filter(v=>v.kind===kind).map(v=>'<option value="transit-'+v.model+'">'+v.name+' · '+v.nation+'</option>').join('')+'</optgroup>').join('')}
+              ${[1987,1917,1943,1944].map(year=>'<optgroup label="'+year+' · '+regions.find(r=>r.year===year).name+'">'+
+                navalRegister.filter(v=>v.year===year).map(v=>'<option value="transit-'+v.model+'">'+v.name+' · '+v.role+' · '+v.nation+'</option>').join('')+'</optgroup>').join('')}
             </select>
           </label>
           <dl>
@@ -169,9 +169,10 @@ export function chooseEncounter(show,launch){
     }
   }
   toggle.onclick=()=>details(advanced.hidden)
-  const location=()=>regions[regional()?region:2].name+' · Area chart'
+  const areaIndex=()=>regional()?region:transitRegion(mode())
+  const location=()=>regions[areaIndex()].name+' · Area chart'
   function showArea(){
-    regionalChart(sheet,mission==='kelda'?1:0,regional()?region:2,regional()?i=>{
+    regionalChart(sheet,mission==='kelda'?1:0,areaIndex(),regional()?i=>{
       region=i
       map.click()
       update()
@@ -235,6 +236,7 @@ export function chooseEncounter(show,launch){
     get('#crossingChoice').hidden=mission!=='drill'
     get('#planDifficulty').textContent=difficulty
     get('#planStart').textContent=paused?'Paused chart':'Live exterior'
+    get('#planFacts').textContent='Sable · '+regions[areaIndex()].year
     if(sheet.hidden)map.textContent=location()
     for(const el of root.querySelectorAll('[data-helm]'))el.setAttribute('aria-pressed',String(el.dataset.helm===(helm??(outer?'auto':'manual'))))
     get('#crewScope').textContent=[

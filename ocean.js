@@ -23,7 +23,7 @@ import {exteriorSubjects,sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
-import {bridgeRise,orbitDistance,followPitch,submergedOrbit} from './scale.js'
+import {bridgeRise,orbitDistance,followPitch,submergedOrbit,transitOrbit} from './scale.js'
 import {bowFoam} from './bow-foam.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
@@ -1165,6 +1165,7 @@ export function createOcean(canvas){
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
    const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+     focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
