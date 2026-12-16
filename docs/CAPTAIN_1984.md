@@ -764,3 +764,14 @@ Run `node --test captain-chart.test.js` for the eight directions, coincident pos
 | `OUT=/tmp/lc-pier node tools/recovery-followup.mjs` | [Direct return, detour, delivery and reload](evidence/transfer-chart/pier.json) |
 
 All 18 runs passed on the same build. The four keyboard records matched #303 and the four uninterrupted passages matched #298, including departure and port hashes. The six Reid journeys matched #299 except for the added Faslane delivery reminder from #301.
+
+### Comparing exits before the Reykjavík statement
+
+[Issue #300](https://github.com/bpuryear/abyss-hunters/issues/300) surfaced on Reid’s second departure. At 06:44:59 UTC the [old comparison](evidence/statement-window/before.jpg) still showed a 1440-minute patrol limit. From the 06:40 announcement, [Compare exits](evidence/statement-window/after.jpg) forecasts through 44:59 elapsed. The radio event at 06:45 runs before the next second of exit credit. The comparison does not announce the result.
+
+Both routes use the same forecast period. The chart hint also follows that period after a blind reader flagged a conflicting six-minute caption. Before the announcement, on extended first departures, in archived patrols and in single operations, the previous limits remain.
+
+- Run `node --test captain-statement.test.js` for East and West. These controlled cases place a stopped boat at each exit and let the simulation count the hold. A finish at 06:44:59 returns to port. A hold needing the 06:45:00 tick ends at sea.
+- Run `npm run build && npm run offline && node tools/statement-window.mjs` for the [offline replay](evidence/statement-window/after.json). Use `BUILD=/path/to/304.html node tools/statement-window.mjs --baseline` with the build from a5d646c for the [earlier result](evidence/statement-window/before.json).
+
+The browser replay restores the saved Reid patrol at 06:44:59, opens Q, dismisses it with Escape and resumes at 1×. Both 1440×900 at 120% UI and 1920×1080 at 100% UI preserve the paused time, helm and saved bytes during comparison. Advancing one second records a single ceasefire at sea.

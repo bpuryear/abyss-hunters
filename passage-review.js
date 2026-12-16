@@ -7,7 +7,8 @@ import {speedLimit} from './speed-limit.js'
 import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
-import {campaignStamp,utc} from './captain-calendar.js'
+import {statementNotice} from './captain-watch.js'
+import {campaignStamp,utc,ceasefireAt} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
 import {passageWindows,projectHold} from './passage-window.js'
@@ -56,6 +57,11 @@ export function needsPassageReview(s){
 
 export function comparePassages(s){
   if(!needsPassageReview(s)||s.result||s.repairing)return
+  // The radio event precedes exit credit on its tick. Compare only the
+  // preceding full ticks, without shortening the live patrol or its save.
+  const career=s.battle.career
+  const statement=career&&!career.ferry&&statementNotice(s)
+  if(statement)s={...s,deadline:ceasefireAt-1}
   const proposed=structuredClone(s)
   if(!order(proposed,manualOrders(s)?'selectExit':'divert'))return
   const current=estimate(s,s)
@@ -81,7 +87,7 @@ export function comparePassages(s){
     const lost=waterPreview(s,undefined,undefined,s.deadline-s.time).lost
     if(lost)lossAt=s.time+lost
   }
-  return {lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
+  return {statement,deadline:s.deadline,lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
 }
 
 function crewTable(s,crew){
@@ -104,7 +110,10 @@ function crewTable(s,crew){
     Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
-export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
+export function passageMarkup(s,{statement,deadline,current,alternate,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
+  if(statement)s={...s,deadline}
+  const horizon=statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
+  const cutoff=statement?'before the statement':'by '+clock(s.deadline)
   const exits=manualOrders(s)
   const pending=!unlocked(s.battle)
   const offer=exitOffer(s)
@@ -156,7 +165,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
       else if(convoy.some(w=>w.start>arrival&&w.start<arrival+required))notes.push('Convoy during hold')
     }
     if(noWindow){
-      if(!late&&entry!=='No entry')notes.push('No full hold on this course')
+      if(!late&&entry!=='No entry')notes.push(statement?'No full hold before the statement':'No full hold on this course')
     }else if(!unknown){
       if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('Convoy forecast · stays outside')
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
@@ -181,7 +190,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${!neither&&entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':' if switched.')+'</p>':''}
+    ${!neither&&entry==='No entry'?'<p class="late">No entry '+cutoff+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
     ${route.revised&&!neither?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s'+' · '+afterTransfer(route)+'</p>':''}
@@ -191,7 +200,9 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   const reservation=pilotReservation(s.battle)
   const outcome=pilotOutcome(s.battle)
   const held=s.battle.plan.seconds
-  const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
+  const remaining=s.goal.hold-held
+  const stay=statement&&remaining>s.deadline-s.time?'':' '+remaining+' s left if you stay inside while open.'
+  const warning=held?'<p class="holdCost">Switching resets '+held+' s held.'+stay+'</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'
   const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
@@ -199,12 +210,12 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   const change=`<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
-    <header>${reviewTime(s)} → Limit ${clock(s.deadline)}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
+    <header>${reviewTime(s)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${outcome?'<p class="holdNote">'+outcome+'</p>':''}
     ${offer?portTerms(s):''}
-    ${neither?'<p class="late">Current orders reach neither exit by '+clock(s.deadline)+'.</p>':''}
+    ${neither?'<p class="late">Current orders reach neither exit '+cutoff+'.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
     ${row(alternate,exits?'Other exit':'Proposed course')}
     ${neither&&current.revised?'<p>Unbooked waits swap if Fjord arrives alone before your wait begins.</p>':''}
