@@ -1,4 +1,4 @@
-import {ferryUpdate,missedDeparture} from './captain-calendar.js'
+import {ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
 import {showTimeline} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -68,7 +68,8 @@ function firstPatrol(report,entry,hasFollowUp){
   </section>`
 }
 
-function secondPatrol({mission,ending,secondReport},entry){
+function secondPatrol(career,entry){
+  const {mission,ending,secondReport}=career
   const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
   const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
@@ -83,7 +84,11 @@ function secondPatrol({mission,ending,secondReport},entry){
     event='departure'
     outcome='West Sound · No pickup assigned.'
   }else if(collected===null){
-    outcome=mission==='onward'?'Sable missed the mail pickup from Lark.':'Sable missed the supply pickup at West Pier.'
+    const pickup=mission==='onward'?'mail pickup from Lark':'supply pickup at West Pier'
+    if(missedPickup(career)){
+      event='deadline'
+      outcome=stamp(pickupDue(mission))+' · Sable missed the '+pickup+'.'
+    }else outcome='Sable returned before the '+pickup+' window closed. No cargo collected.'
   }else{
     outcome=`${stamp(collected)} · Sable collected ${mission==='onward'?'island mail from Lark':'supplies from West Pier'}.`
     outcome+=returned?' Cargo delivered to port on return.':' Cargo still aboard at the ceasefire. No delivery credited without a return via either exit.'

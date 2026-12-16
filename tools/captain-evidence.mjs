@@ -13,12 +13,12 @@ const a=cases.find(c=>c.id==='A'),b=cases.find(c=>c.id==='B')
 const url='http://localhost/play'
 const second={
   sent:['Weather report sent',86949],missed:['Survey window closed',87600],
-  explore:['Second departure',86400],replacement:['Reykjavík accord',89100],
+  explore:['Second departure',86400],replacement:['Pier pickup closed',87600],
   delivered:['Return to Faslane',86400+JSON.parse(a.second).career.secondReport.time],
   aboard:['Reykjavík accord',89100]
 }
 const labels={
-  'Weather report sent':'report','Survey window closed':'deadline','Second departure':'departure',
+  'Weather report sent':'report','Survey window closed':'deadline','Pier pickup closed':'deadline','Second departure':'departure',
   'Reykjavík accord':'accord','Return to Faslane':'return','No relief vessel available':'notice',
   'Lark covered the ferry':'transfer','Passengers aboard':'transfer'
 }

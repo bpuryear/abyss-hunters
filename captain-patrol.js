@@ -1,4 +1,4 @@
-import {campaignSeeds,reliefScheduled,surveySite} from './captain-calendar.js'
+import {campaignSeeds,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
@@ -29,7 +29,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     const moving=mission==='onward'
     b.rival=moving?'Lark':'West Pier'
     b.career={mission,...service,pickup:{name:b.rival,x:moving?500:-1000,y:2500,radius:400,
-      cargo:moving?'Island mail':'Supplies',due:moving?900:1200}}
+      cargo:moving?'Island mail':'Supplies',due:pickupDue(mission)}}
     b.assignmentDue=b.career.pickup.due
     return s
   }
