@@ -1,4 +1,5 @@
 import {capitalBridge} from './capital-bridge.js'
+import {capitalTop} from './capital-tops.js'
 import {capitalStacks} from './capital-stacks.js'
 import {pennant,pennantMotion} from './pennant.js'
 
@@ -91,7 +92,7 @@ function plating({quad,pole}){
     const u=inner(a),v=inner(b)
     const wood=[0x938471,0x948572,0x968773,0x90816e]
     // Narrow plank runs span the width with a darker steel margin.
-    const n=26
+    const n=16
     for(let j=0;j<n;j++){
       const at=(p,k)=>lerp(p,mirror(p),k/n)
       quad(wood[(j*3+i%2)%4],at(u,j),at(u,j+1),at(v,j+1),at(v,j))
@@ -116,57 +117,13 @@ function plating({quad,pole}){
   pole(steel,[0,deckY,134.93],[0,deckY+1.06,134.93],.057)
 }
 
-function outfit({block,pole,quad,tri}){
-  const y=deckY
-  // Faceted low deckhouses with sloped weather covers and shadow reveals.
-  function shelter(z,base,r,sign){
-    const corners=[[-.67,-1],[.67,-1],[1,-.55],[1,.59],[.63,.96],[-.63,.96],[-1,.59],[-1,-.55]]
-    const ring=(h,f,bias=0)=>corners.map(([u,v])=>[sign*r*u*f,base+h,z+sign*(v*r*1.1*f+bias)])
-    if(base===y){
-      const inner=ring(.03,1.085),outer=ring(.03,1.165)
-      for(let i=0;i<8;i++){
-        const j=(i+1)%8
-        quad(0x60594f,inner[i],inner[j],outer[j],outer[i])
-      }
-    }
-    let prev=ring(0,1.09)
-    for(const [h,f,bias,col] of [[.52,1.09,0,slate],[.78,1,0,edge],[1.09,1,0,ink],
-      [1.36,1.04,0,steel],[4.46,.95,.29,0x829198],[4.63,.96,.30,slate],
-      [4.76,.96,.32,edge],[5.85,.82,.64,edge],[6,.82,.64,slate]]){
-      const next=ring(h,f,bias)
-      for(let i=0;i<8;i++){
-        const j=(i+1)%8
-        quad(col,prev[i],next[i],next[j],prev[j])
-        if(h===4.46&&(i===2||i===6)){
-          const point=(t,d)=>{
-            const p=lerp(lerp(prev[i],prev[j],t),lerp(next[i],next[j],t),d)
-            p[0]+=Math.sign(p[0])*.045
-            return p
-          }
-          for(let k=0;k<5;k++){
-            const bottom=.46+.067*k
-            quad(ink,point(.19,bottom),point(.19,bottom+.036),
-              point(.45,bottom+.036),point(.45,bottom))
-          }
-          for(const t of [.67,.76])pole(edge,point(t,.12),point(t,1),.061)
-          for(let k=0;k<8;k++)pole(slate,point(.67,.16+.11*k),point(.76,.16+.11*k),.048)
-        }
-      }
-      prev=next
-    }
-    for(let i=2;i<8;i++)tri(slate,prev[0],prev[i],prev[i-1])
-    for(const s of [-1,1]){
-      block(ink,s*2.7,base+6,z+.42*sign,2.46,.1,1.95,.27)
-      block(steel,s*2.7,base+6.1,z+.42*sign,2.28,.22,1.77,.21)
-      for(const u of [-1,1])
-        pole(edge,[s*2.7+u*.87,base+6.32,z-.1],[s*2.7+u*.87,base+6.32,z+.1],.063)
-    }
-  }
+function outfit(tools,details){
+  const {block,pole,quad}=tools,y=deckY
   block(slate,0,y,-53.1,17.1,2.86,26.6,4.1)
   block(steel,0,y+2.86,-53.1,17.36,.36,26.8,4.2)
-  shelter(-76.5,y,7.15,1)
-  shelter(-56,y+3.22,7.41,1)
-  shelter(65,y,7.63,-1)
+  details.push(capitalTop(tools,-76.5,y,7.15,1))
+  details.push(capitalTop(tools,-56,y+3.22,7.41,1,true))
+  details.push(capitalTop(tools,65,y,7.63,-1))
 
   // Aft landing square and compass ring. Thin paint is horizontal throughout.
   block(slate,0,y,104,23,.093,32,2.6)
@@ -234,19 +191,21 @@ function outfit({block,pole,quad,tri}){
 }
 
 export function capitalDeck(primitives,vertexCount){
-  const lines=[]
-  const tools={...primitives,pole:(col,a,b,r=.055)=>{
+  const lines=[],details=[]
+  const tools={...primitives,lights:[],pole:(col,a,b,r=.055)=>{
     if(r<.10)lines.push([col,a,b,r])
     else primitives.pole(col,a,b,r)
   }}
   plating(tools)
-  outfit(tools)
+  outfit(tools,details)
   const tie=capitalBridge(tools,deckY)
   capitalStacks(tools,deckY)
   const solid=vertexCount()
+  for(const detail of details)detail()
   for(const args of lines)primitives.pole(...args)
   pennant(primitives.quad,tie,true)
   return geometry=>{
+    geometry.userData.deckLights=tools.lights
     const fly=pennantMotion(geometry,tie,solid)
     fly(0,0,0)
     return fly

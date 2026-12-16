@@ -1,5 +1,7 @@
 // BASE=6e6fa74 OUT=/tmp/capital-old node tools/capital-study.mjs --before
 // PAIR=/tmp/capital-old OUT=/tmp/capital-shots node tools/capital-study.mjs
+// DECK=1 BEFORE_DECK=fab9a14 OUT=/tmp/p6-former node tools/capital-study.mjs
+// DECK=1 PAIR=/tmp/p6-former OUT=/tmp/p6-current node tools/capital-study.mjs
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
@@ -9,8 +11,13 @@ import assert from 'node:assert/strict'
 
 const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
-const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||'6e6fa74'],{encoding:'utf8'}).trim():null
+const deckViews=process.env.DECK==='1'
+const beforeDeck=process.env.BEFORE_DECK
+const revision=beforeDeck||(process.argv.includes('--before')?(process.env.BASE||'6e6fa74'):null)
+const base=revision?execFileSync('git',['rev-parse','--verify','--end-of-options',revision+'^{commit}'],{encoding:'utf8'}).trim():null
 const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
+const deckFile='models/capital-deck.js'
+const deck=beforeDeck?execFileSync('git',['show',base+':'+deckFile]):await readFile(deckFile)
 const mesh=base?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const probe=`
@@ -79,26 +86,34 @@ window.shoot=({yaw=0,pitch=0,t,range,detail,pose,measure})=>{
     gl.readPixels(720,450,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
     return gl.getError()
   }
-  const data=canvas.toDataURL('image/jpeg',.96)
+  const data=canvas.toDataURL('image/jpeg',${deckViews ? .88 : .96})
   return {data,...stats,name:unit.name,length:unit.length,beam:unit.beam,depth:track.depth,
     speed:track.speed,heading:track.heading,glError:canvas.getContext('webgl2').getError()}
 }
 `
 const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:false,bundle:true,
-  plugins:[{name:'capital-source',setup(b){b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))}}]})
+  plugins:[{name:'capital-source',setup(b){
+    b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))
+    b.onLoad({filter:/\/models\/capital-deck\.js$/},()=>({contents:deck}))
+  }}]})
 const viewport={width:1440,height:900}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
   await mkdir(out,{recursive:true})
-  const report={viewport,base,browser:browser.version(),historical:hash(mesh),frames:[]},errors=[]
+  const report={viewport,base,browser:browser.version(),historical:hash(mesh),deck:hash(deck),frames:[]},errors=[]
   const id='P6'
   const page=await browser.newPage({viewport})
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.setContent('<style>*{margin:0}canvas{width:100vw;height:100vh}</style><canvas></canvas>')
   await page.addScriptTag({content:bundle.outputFiles[0].text})
-  const views=[
+  const views=deckViews?[
+    ['fore',132,26,74,[0,13,-80]],['aft',-54,25,68,[0,12,66]],
+    ['low-bow',153,4,178,[0,12,-48]],['low-beam',90,3,234,[0,11,0]],
+    ['head-on',-172,10,152,[0,14,-66]],['astern',9,11,162,[0,14,61]],
+    ['orbit',-114,30,246,[0,10,0]],['quarter-aft',54,14,275,[0,10,0]]
+  ]:[
     ['ordinary'],['beam',90,6],['quarter',132,11],['above',55,43],['port',-82,14],
     ['bridge',-132,16,65,[0,25,-31]],['launches',82,27,59,[6,17,10]],
     ['stern',-39,29,74,[0,9,104]],['bow',142,24,72,[0,10,-105]],

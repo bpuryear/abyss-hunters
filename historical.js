@@ -42,7 +42,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const up=new T.Vector3(0,1,0)
   function pole(col,a,b,r=.055){
     const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
-    const sides=capital&&r<.1?4:6
+    const sides=capital&&r<.1?3:6
     const ring=v=>Array.from({length:sides},(_,i)=>{
       const t=i*Math.PI/(sides/2)
       return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()

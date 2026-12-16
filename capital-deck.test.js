@@ -62,3 +62,17 @@ test('Iowa retains its painted hull across the detail transition and resumes the
   fly(2,11,.3,3)
   assert.deepEqual(position.array,pose)
 })
+
+test('all nine painted ends face outwards in both ranges',()=>{
+  const model=build(),geometry=model.children[0].geometry
+  const lights=geometry.userData.deckLights
+  assert.equal(lights.length,9)
+  for(const ppm of [1,3]){
+    model.userData.flyPennant(.5,10,0,ppm)
+    for(const [x,y,z] of lights){
+      const side=Math.sign(z),origin=new Vector3(x+.07,y+.03,z+side)
+      const [hit]=new Raycaster(origin,new Vector3(0,0,-side)).intersectObject(model)
+      assert.ok(hit&&Math.abs(hit.distance-1)<.001&&side*hit.face.normal.z>.99)
+    }
+  }
+})
