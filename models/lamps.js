@@ -25,6 +25,7 @@ function shaft(){
   g.setIndex(faces)
   g.boundingSphere=new T.Sphere(new T.Vector3(0,-3,-19),21)
   const m=new T.ShaderMaterial({
+    uniforms:{lampPower:{value:1}},
     transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
     blending:T.AdditiveBlending,
     vertexShader:`
@@ -51,6 +52,7 @@ function shaft(){
     fragmentShader:`
       varying vec3 param;
       varying float strength;
+      uniform float lampPower;
       void main(){
         float w;
         if(param.z<.5){
@@ -60,7 +62,11 @@ function shaft(){
           vec2 d=vec2(param.x,param.y*2.-1.);
           w=.58*exp(-dot(d,d)*4.5)+1.5*exp(-dot(d,d)*23.);
         }
-        gl_FragColor=vec4(1.,.895,.68,w*strength);
+        // Preserve a short warm core in side views where the lens is hidden.
+        float core=(1.-smoothstep(0.,.22,param.y))*(1.-param.z);
+        float level=mix(lampPower,sqrt(lampPower),core);
+        vec3 tint=mix(vec3(1.,.68,.36),vec3(1.,.895,.68),lampPower);
+        gl_FragColor=vec4(tint,w*strength*level);
       }`
   })
   return new T.Mesh(g,m)
@@ -120,11 +126,20 @@ export function installLamps(root,id){
   head.position.fromArray(site.lamp)
   const beam=shaft()
   beam.userData.fitting=true
-  // Give just the ivory glass a warm core even in a shaded bridge wing.
+  // Share the same dimmer across the glass, bloom and shaft. Keep a
+  // blue-black reflection in unlit glass instead of a white painted disc.
+  const power=beam.material.uniforms.lampPower
+  function setDamage(loss){
+    power.value=loss===2 ? 0 : loss===1 ? .24 : 1
+    beam.visible=power.value>0
+  }
   material.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-      if(vColor.r>.96 && vColor.g>.78 && vColor.b<.64)
-        outgoingLight+=vec3(2.8,2.28,1.42);
+    shader.uniforms.lampPower=power
+    shader.fragmentShader='uniform float lampPower;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      if(vColor.r>.96 && vColor.g>.78 && vColor.b<.64){
+        vec3 glass=outgoingLight*vec3(.034,.083,.16);
+        outgoingLight=mix(glass,outgoingLight+vec3(2.8,2.28,1.42),lampPower);
+      }
       #include <opaque_fragment>
     `)
   }
@@ -135,13 +150,13 @@ export function installLamps(root,id){
   function sample(t,pose){
     if(!group.visible)return
     const a=phase+Math.PI*(t%12)/6
-    head.rotation.y=yaw+.56*Math.sin(a)+.06*Math.sin(2*a)
+    head.rotation.y=yaw+power.value*(.56*Math.sin(a)+.06*Math.sin(2*a))
     if(pod){
       const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(a+1.4)
-      pod.rotation.y=home+.62*turn
+      pod.rotation.y=home+.62*turn*power.value
     }
   }
   sample(0)
   root.add(group)
-  return {focus:[x,y+1.55,z],mountFocus,sample,detail(near){group.visible=near},group}
+  return {focus:[x,y+1.55,z],mountFocus,sample,setDamage,detail(near){group.visible=near},group}
 }

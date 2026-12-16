@@ -1,3 +1,4 @@
+import {weatherHull} from './weathering.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {navalRegister} from './naval-register.js'
@@ -65,4 +66,41 @@ test('Exterior fittings follow the art clock, cull together and release with the
     assert.equal(releases,group?4:0)
   }
   assert.deepEqual([lights,mounts],[74,36])
+})
+
+
+test('Hull condition drives glass, shaft and deck poses through LOD and rewind',()=>{
+  for(const unit of navalRegister.filter(v=>v.kind==='ship')){
+    const root=weatherHull(navalModel(unit))
+    const {animate,setDamage,detail}=root.userData
+    const group=root.getObjectByName('Deck lighting')
+    const head=group.getObjectByName('lamp'),pod=group.getObjectByName('pod')
+    const shaft=head.children.find(o=>o.isMesh)
+    const level=shaft.material.uniforms.lampPower
+    const shader={uniforms:{},fragmentShader:'#include <opaque_fragment>'}
+    group.children[0].material.onBeforeCompile(shader)
+    assert.equal(shader.uniforms.lampPower,level)
+    const angles=()=>[head.rotation.y,pod?.rotation.y??0]
+    animate(4,{turn:1})
+    const full=angles()
+    detail(false)
+    setDamage(2)
+    detail(true)
+    animate(4,{turn:1})
+    const off=angles()
+    assert.equal(shaft.visible,false)
+    assert.equal(level.value,0)
+    animate(9,{turn:-1})
+    assert.deepEqual(angles(),off)
+    setDamage(1)
+    animate(4,{turn:1})
+    assert.equal(shaft.visible,true)
+    assert.equal(level.value,.24)
+    angles().forEach((v,i)=>assert.ok(Math.abs(v-off[i]-.24*(full[i]-off[i]))<1e-10))
+    setDamage(0)
+    animate(4,{turn:1})
+    assert.deepEqual(angles(),full)
+    assert.equal(level.value,1)
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+  }
 })

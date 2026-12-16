@@ -124,7 +124,17 @@ function setTurn(value){
 }
 turn.oninput=()=>{setTurn(Number(turn.value));render()}
 auto.onclick=()=>{setTurn(manual?undefined:Number(turn.value));render()}
+const power=$('#power')
+let loss=0
+function setLoss(value){
+ loss=value
+ power.textContent='Power · '+['Full','Dim','Off'][loss]
+ turn.disabled=auto.disabled=loss===2
+}
+power.onclick=()=>{setLoss((loss+1)%3);render()}
 function syncPreview(){
+ power.hidden=pose!=='mount'&&pose!=='lamp'
+ if(power.hidden)setLoss(0)
  preview.hidden=pose!=='mount'
  if(preview.hidden)setTurn()
 }
@@ -208,6 +218,7 @@ function render(){
  renderer.setScissor(0,y,w,h)
  model.userData.mixer?.setTime(elapsed)
  model.userData.smoke?.sample(elapsed)
+ model.userData.lamps?.setDamage(loss)
  model.userData.lamps?.sample(elapsed,pose==='mount'?manual:undefined)
  if(closeUp()){
    const {center}=model.userData[pose]

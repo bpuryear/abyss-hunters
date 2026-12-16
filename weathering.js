@@ -117,6 +117,7 @@ export function weatherHull(model){
   model.userData.setDamage=(value,marks)=>{
     loss.value=value===2?2:value===1?1:0
     scars.value=marks??clean
+    model.userData.setDeckDamage?.(loss.value)
   }
   for(const mat of materials){
     if(model.userData.subFinish)mat.defines={...mat.defines,SUB_FINISH:1}
