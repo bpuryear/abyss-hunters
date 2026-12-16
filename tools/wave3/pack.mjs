@@ -9,7 +9,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Keep the fitting vertices in their local spaces. The Y-up pivot and the
 // number of consecutive vertices in each group are enough to bind the deck.
-export async function packDeck(dir,id,cutoff=0){
+export async function packDeck(dir,id,cutoff=0,wholeRig=false){
   const {focus,tracks,parking}=JSON.parse(readFileSync(join(dir,id+'.motion.json'),'utf8'))
   const bytes=readFileSync(join(dir,'animated',id+'.glb'))
   const {scene,animations}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')
@@ -50,6 +50,12 @@ export async function packDeck(dir,id,cutoff=0){
   // Preserve silhouettes of cranes, planes and other large assemblies in
   // economy mode. Only remove complete small parts, never individual faces.
   const geometry=mergeGeometries(parts)
+  // Removing small parts alone can leave a marshaller without arms or a
+  // helicopter without a tail rotor. These compact crews stay in one draw.
+  if(wholeRig){
+    const packed=packFleetMesh(new Mesh(geometry))
+    return {focus,tracks,parking,distant:packed.triangles,...packed}
+  }
   const large=[],small=[]
   let first=0
   for(const [i,part] of parts.entries()){

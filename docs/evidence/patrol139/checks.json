@@ -1,0 +1,329 @@
+{
+  "pixelsPerMetre": 2.4,
+  "hulls": [
+    {
+      "id": "castle",
+      "triangles": 10390,
+      "distant": 4364,
+      "reductionPct": 57.9980751,
+      "side": 0.9971014,
+      "top": 0.999801,
+      "sha256": "47389b71c3538d470d58b38c62cf97e5a589bca214c6de700d6172e4c2e81e47"
+    },
+    {
+      "id": "island",
+      "triangles": 8234,
+      "distant": 2750,
+      "reductionPct": 66.6018946,
+      "side": 0.9963993,
+      "top": 0.9982852,
+      "sha256": "d627c2f321ba4be52f8be2164e9bc34b7ca1b09d7d076625a150bcbaea4ee65d"
+    },
+    {
+      "id": "hunt",
+      "triangles": 8005,
+      "distant": 3882,
+      "reductionPct": 51.5053092,
+      "side": 0.9948793,
+      "top": 1,
+      "sha256": "18b8421a7a85a895a5fedb302fa5ec20918cc5ce99ea2fa3c0eb8ec4271bf453"
+    },
+    {
+      "id": "hvid",
+      "triangles": 10322,
+      "distant": 5648,
+      "reductionPct": 45.2819221,
+      "side": 0.9942209,
+      "top": 0.9981516,
+      "sha256": "346016486f1bbf16dd5b6de42ae8c8a3b1ccc828e775de1945504b84213e5ef7"
+    },
+    {
+      "id": "agdlek",
+      "triangles": 7228,
+      "distant": 3988,
+      "reductionPct": 44.8256779,
+      "side": 0.9942053,
+      "top": 1,
+      "sha256": "66f4012e153905fd3f3f961e6ad80aef178a8028a44eb5e81b2aa101ebf6f922"
+    }
+  ],
+  "motion": [
+    {
+      "id": "castle",
+      "tracks": [
+        "Right signal flag",
+        "Left signal flag"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.132251598765299e-07,
+      "sha256": "3b7d1b8435a21c37b3c73d11ec2d55846d347b5cc2be78bf98f24a21aa3e17ff"
+    },
+    {
+      "id": "island",
+      "tracks": [
+        "Sliding davits and tender",
+        "Hawser reel"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.773823871145726e-07,
+      "sha256": "c7148df03c86e29b9bc046f7723d3ffea9ae87c7f79f96d9e1f804b869e3311d"
+    },
+    {
+      "id": "hunt",
+      "tracks": [
+        "Cable reel",
+        "Returning cable guide"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.570942422141601e-07,
+      "sha256": "03870ba81a071453aba5c0cf842616f747ed454f095bc787b49578594c637279"
+    },
+    {
+      "id": "hvid",
+      "tracks": [
+        "Dannebrog",
+        "Ice patrol rotor",
+        "Tail fan"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.035000739511044e-06,
+      "sha256": "4d353af24fb210e9f564218792533fa19dcd50306820dbd739d585539f5f660f"
+    },
+    {
+      "id": "agdlek",
+      "tracks": [
+        "After sleeve",
+        "Forward sleeve",
+        "Cork fender",
+        "Danish ensign"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.2299552715273007e-07,
+      "sha256": "9ed525e235aa3c3c56f15495d01fd12d655afc63c9620a19a7e613f702333090"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "castle",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 81.08754348754883,
+      "deckTriangles": 400,
+      "distance": 389.32979769083806,
+      "start": 0,
+      "count": 31170,
+      "total": 31170
+    },
+    {
+      "id": "castle",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 81.08754348754883,
+      "deckTriangles": 400,
+      "distance": 714.7132848580709,
+      "start": 0,
+      "count": 13092,
+      "total": 31170
+    },
+    {
+      "id": "castle",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 81.08754348754883,
+      "deckTriangles": 400,
+      "distance": 389.329797690838,
+      "start": 0,
+      "count": 31170,
+      "total": 31170
+    },
+    {
+      "id": "island",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 60.542625427246094,
+      "deckTriangles": 1340,
+      "distance": 389.280631745091,
+      "start": 0,
+      "count": 24702,
+      "total": 24702
+    },
+    {
+      "id": "island",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 60.542625427246094,
+      "deckTriangles": 1340,
+      "distance": 714.5885544584063,
+      "start": 0,
+      "count": 8250,
+      "total": 24702
+    },
+    {
+      "id": "island",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 60.542625427246094,
+      "deckTriangles": 1340,
+      "distance": 389.280631745091,
+      "start": 0,
+      "count": 24702,
+      "total": 24702
+    },
+    {
+      "id": "hunt",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 60.08180618286133,
+      "deckTriangles": 1360,
+      "distance": 389.3033898965426,
+      "start": 0,
+      "count": 24015,
+      "total": 24015
+    },
+    {
+      "id": "hunt",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 60.08180618286133,
+      "deckTriangles": 1360,
+      "distance": 714.6303729342417,
+      "start": 0,
+      "count": 11646,
+      "total": 24015
+    },
+    {
+      "id": "hunt",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 60.08180618286133,
+      "deckTriangles": 1360,
+      "distance": 389.3033898965426,
+      "start": 0,
+      "count": 24015,
+      "total": 24015
+    },
+    {
+      "id": "hvid",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 72.87528991699219,
+      "deckTriangles": 632,
+      "distance": 389.31296708556044,
+      "start": 0,
+      "count": 30966,
+      "total": 30966
+    },
+    {
+      "id": "hvid",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 72.87528991699219,
+      "deckTriangles": 632,
+      "distance": 714.6816558139701,
+      "start": 0,
+      "count": 16944,
+      "total": 30966
+    },
+    {
+      "id": "hvid",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 72.87528991699219,
+      "deckTriangles": 632,
+      "distance": 389.31296708556044,
+      "start": 0,
+      "count": 30966,
+      "total": 30966
+    },
+    {
+      "id": "agdlek",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 31.531208992004395,
+      "deckTriangles": 960,
+      "distance": 447.80623884576994,
+      "start": 0,
+      "count": 21684,
+      "total": 21684
+    },
+    {
+      "id": "agdlek",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 31.531208992004395,
+      "deckTriangles": 960,
+      "distance": 822.0687680088129,
+      "start": 0,
+      "count": 11964,
+      "total": 21684
+    },
+    {
+      "id": "agdlek",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 31.531208992004395,
+      "deckTriangles": 960,
+      "distance": 447.80623884576994,
+      "start": 0,
+      "count": 21684,
+      "total": 21684
+    }
+  ],
+  "mountViews": [
+    {
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "81983100a9889d4b41e21cdacc45a522867942dcf1622efc2f4398e4d9c13a9a",
+      "frames": [
+        {
+          "id": "hvid",
+          "name": "Hvidbjørnen",
+          "margin": 79.24529842443212,
+          "triangles": 2300,
+          "length": 72.87528991699219,
+          "hierarchy": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "81983100a9889d4b41e21cdacc45a522867942dcf1622efc2f4398e4d9c13a9a",
+      "frames": [
+        {
+          "id": "hvid",
+          "name": "Hvidbjørnen",
+          "margin": 152.86794763664818,
+          "triangles": 2300,
+          "length": 72.87528991699219,
+          "hierarchy": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  ]
+}
