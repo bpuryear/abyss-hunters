@@ -12,27 +12,17 @@ Start with the [design direction](VISION.md) and the [live backlog](https://gith
 | [Scale and movement · #3](https://github.com/bpuryear/abyss-hunters/issues/3) | [Stern framing](FRAME190.md) improved at two desktop sizes. Some surface detail was lost. [Wash](WASH189.md) was checked in Norway. | Compare matched turns in shallow and deep water at normal speed. Ask which cues convey mass and distance. Vary framing, sound and traffic separately. Check the cost in visibility and frame time. |
 | [Independent groups · #4](https://github.com/bpuryear/abyss-hunters/issues/4) | [Earlier group work](gap51/brief.md) describes formation recovery and authored schedules. | Give a civilian group a destination. Compare normal travel with a temporary delay, with and without the player present. Check that the group recovers after a reload and that public reports explain why the captain might reconsider the trip. |
 
-**Continuity across all three · [#6](https://github.com/bpuryear/abyss-hunters/issues/6).** The [Open ocean deadline](../bluewater.js) is 1,320 simulated seconds. Prototype a voyage where a local commitment can expire while the voyage continues. Preserve existing journals. The [chart save](CHARTSAVE187.md) restores a completed line on the primary checkpoint. Backup recovery omits it. Test optional annotations separately from simulation continuity. [Repair and speed](https://github.com/bpuryear/abyss-hunters/pull/13) are separate orders. Check that restoring and cancelling an older queued restart still works on the final repair tick.
+**Continuity across all three · [#6](https://github.com/bpuryear/abyss-hunters/issues/6).** The [Open ocean deadline](../bluewater.js) is 1,320 simulated seconds. Long patrol already lets a local commitment expire while the voyage continues. Verify same-build saves against the [studio goal](STUDIO_GOAL.md). The [chart save](CHARTSAVE187.md) restores a completed line on the primary checkpoint. Backup recovery omits it. Test optional annotations separately from simulation continuity. [Repair and speed](https://github.com/bpuryear/abyss-hunters/pull/13) are separate orders. Check that restoring and cancelling an older queued restart still works on the final repair tick.
+
+[Patrol UI plan](PATROL_UI_PLAN.md) · Start with safe decision dialogs and a quieter chart. The plan includes six measured views, a clickable layout study, a delivery sequence and playtest checks for #2.
+
+See the [three-episode field notes](COLD_WATERS_FIELD_NOTES.md) for chart readability, the four-save comparison and the [live roadmap](https://github.com/bpuryear/abyss-hunters/issues/1) for current priorities.
 
 ### Try the work together
 
 1. Start a manual patrol. Ask the player to identify their immediate task. During comparison ask what **Keep** and **Select** will do before either click. Test both paths separately. Select changes the objective immediately. Neither action should change numeric helm orders. Check replay of older assisted orders separately.
 2. Let independent traffic change its plans. Ask what changed and what the player wants to do. A decision to continue on the original course can be valid. Compare with a run without the disruption.
 3. Save during the disruption, reload and compare with uninterrupted play. Check positions, clock, pending commitments and duplicate news. Repeat in another region. Keep real-time stability, human comprehension and target Mac performance as separate findings.
-
-## Later · Carry consequences between patrols
-
-After repeated sandbox play demonstrates meaningful choices, connect [the strategic map and port · #5](https://github.com/bpuryear/abyss-hunters/issues/5) across two departures. Test whether a captain can distinguish a personal consequence from news elsewhere. Then check [career progression and the final retrospective · #9](https://github.com/bpuryear/abyss-hunters/issues/9) against the recorded history. Keep broader campaign expansion behind those sandbox priorities.
-
-## Handoff and research
-
-Follow [PR review and follow-up](../AGENTS.md#pr-review-and-follow-up) for feedback on work in progress or already merged. In a PR, identify the baseline, the player decision, the test and any loss. Link captures or logs where relevant. A later review can then keep, revise or retire the proposal. Record changing assignments and evidence in the linked issues. Update this page when the order of work changes.
-
-See the [comparative research](COMPARATIVE_RESEARCH.md) for design hypotheses and their limits.
-
-## Earlier priorities and evidence
-
-[Read the comparative roadmap](gap51/roadmap.md) for the evidence, specific experiments, owners, release checks and reasons to reverse a decision. The [0.51 scripted walkthrough](gap51/playthrough.md) records the starting point.
 
 ## Core sandbox priority · Combat and survival
 
@@ -51,3 +41,17 @@ See the [comparative research](COMPARATIVE_RESEARCH.md) for design hypotheses an
 3. Make one civilian group change the player's plan. Unify what the chart, roster, camera, crew and log tell the player. Test the [passage trial](gap51/trial.md) before taking it into the real-time encounter.
 4. Compare fixed and adaptive decisions. Include opportunity costs, damage and partial success. Require players to explain the outcome and choose to replay before expanding the campaign.
 5. In parallel, benchmark motion, distant visibility, water, audio and camera continuity on matched scenes. Keep M2 performance, long sessions, saves, independent novice play and blinded external evaluation as open gates.
+
+## Later · Carry consequences between patrols
+
+After repeated sandbox play demonstrates meaningful choices, connect [the strategic map and port · #5](https://github.com/bpuryear/abyss-hunters/issues/5) across two departures. Test whether a captain can distinguish a personal consequence from news elsewhere. Then check [career progression and the final retrospective · #9](https://github.com/bpuryear/abyss-hunters/issues/9) against the recorded history. Keep broader campaign expansion behind those sandbox priorities.
+
+## Handoff and research
+
+Follow [PR review and follow-up](../AGENTS.md#pr-review-and-follow-up) for feedback on work in progress or already merged. In a PR, identify the baseline, the player decision, the test and any loss. Link captures or logs where relevant. A later review can then keep, revise or retire the proposal. Record changing assignments and evidence in the linked issues. Update this page when the order of work changes.
+
+See the [comparative research](COMPARATIVE_RESEARCH.md) for design hypotheses and their limits.
+
+## Earlier priorities and evidence
+
+[Read the comparative roadmap](gap51/roadmap.md) for the evidence, specific experiments, owners, release checks and reasons to reverse a decision. The [0.51 scripted walkthrough](gap51/playthrough.md) records the starting point.

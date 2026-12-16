@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abyss Hunters · Patrol interface study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#edf5ee;--sea:#82dec7;--dim:#afc3c9;--warm:#ffca79;--bg:#081619;--rule:#365053;--surface:#0c2025f5;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0 auto;max-width:1550px;padding:1rem 2vw 1.5rem}header,footer,nav,.row,.tabs,.heads{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}header,footer,.row,nav{justify-content:space-between}
+header{margin-bottom:1rem}h1,h2,p{margin:0}h1{font-weight:550;letter-spacing:-.035em;font-size:1.42rem}h2{font-size:1.1rem}small,.caps,.tag{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sea)}
+button{cursor:pointer;background:#152e33;border:1px solid #416267;border-radius:.32rem;font:inherit;font-size:.92rem;font-weight:550;color:var(--ink);padding:.5rem .75rem;min-height:2.4rem}
+button:hover{background:#295058}button[aria-pressed=true]{color:#051e20;background:var(--sea);border-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffdb88;outline-offset:3px}
+time,.number,.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#prototype{border:1px solid var(--rule);background:var(--surface);border-radius:.6rem;overflow:hidden;position:relative}
+nav{padding:.55rem .9rem;position:relative;z-index:2;border-bottom:1px solid var(--rule);background:#0b2024}
+.tag{color:var(--warm);border:1px solid #826939;padding:.18rem .48rem;border-radius:.25rem}
+.dim,footer,p{color:var(--dim)}.warm{color:var(--warm)}.green{color:var(--sea)}
+#field{isolation:isolate;position:relative;min-height:clamp(470px,67vh,810px);padding:.85rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;background:#0c2c35}
+#map{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.card{background:var(--surface);border:1px solid #436265;border-radius:.45rem;box-shadow:0 8px 28px #010a0d33}
+#mission{display:flex;align-items:center;gap:1rem;text-align:left;padding:.65rem .85rem}
+#mission strong{font-size:1rem}.row{align-items:flex-start}
+#message{padding:.65rem .9rem;text-align:left;border-left:3px solid var(--warm)}
+#message strong,#mission strong{display:block}#message span{display:block;color:var(--dim);margin-top:.17rem}
+#helm{padding:.66rem .85rem;align-self:flex-end}#helm div{display:flex;gap:1.35rem;margin-top:.37rem}
+#helm b{display:block;font:600 1.18rem/1.4 ui-monospace,monospace;color:var(--ink)}#helm span{color:var(--dim);font-size:.88rem}
+#bottom{align-items:flex-end}#return{padding:.65rem .88rem;text-align:left}#return span{display:block;margin-top:.2rem}
+#art{position:relative;width:min(50%,565px);height:180px;margin:0 auto}
+#art span{position:absolute;font:600 .92rem/1.4 ui-monospace,monospace;background:#0e2b32ec;border-radius:3px;padding:.1rem .28rem;white-space:nowrap}
+#own{top:65%;left:43%;border:1px solid var(--sea);color:var(--sea)}#west{top:0;left:9%}#east{right:5%;top:4%;color:var(--warm)}#bank{top:31%;left:33%;color:#e2ede5}#group{top:55%;left:1%;color:#bcd5eb}
+#scale{color:var(--dim);font: .86rem ui-monospace,monospace;border-bottom:3px solid;border-inline:1px solid;min-width:6rem;text-align:center;margin-bottom:.2rem;text-shadow:0 1px 2px #000}
+footer{margin-top:1rem;font-size:.9rem}footer p{max-width:52rem}kbd{font:inherit;color:var(--sea)}
+dialog{width:min(29rem,96%);max-height:88dvh;background:#10252a;border:1px solid #638184;border-radius:.7rem;padding:1.25rem;color:var(--ink);box-shadow:0 12px 65px #01070888}
+dialog::backdrop{background:#0006}dialog .row{align-items:center;border-bottom:1px solid var(--rule);padding-bottom:.9rem}dialog p{margin-top:.85rem}dialog strong{color:var(--ink)}
+dl{margin:0}dt{color:var(--sea);font: .88rem ui-monospace,monospace;margin-top:1rem}dd{margin:.3rem 0 0}
+#before img{display:block;width:100%;border:1px solid var(--rule);border-radius:.45rem}figure{margin:0}
+[hidden]{display:none!important}
+@media(max-width:800px){.row{gap:.6rem}#art{width:92%}#field{padding:.55rem}#scale{display:none}#helm div{gap:.75rem}#bottom>*{flex-grow:1}#helm div{justify-content:space-between}#art span{font-size:.82rem}body{padding:.65rem}header{gap:.7rem}}
+@media(max-width:425px){#helm div{flex-wrap:wrap}#art{width:100%}#art span{font-size:.78rem}#bank{left:24%}#group{top:53%;left:0}#own{top:78%;left:53%}}
+</style>
+<header><div><small>Abyss Hunters &nbsp; / &nbsp; Design study 01</small><h1>Returning to a busy patrol</h1></div>
+<div class="tabs" role="group" aria-label="Comparison"><button id="base" aria-pressed="false">0.203 capture</button><button id="new" aria-pressed="true">Proposed chart</button></div></header>
+<figure id="before" hidden><img src="../evidence/ui203/busy-chart.jpg" alt="Original 0.203 busy chart at 06:55 with a full sidebar and two horizontal control rows."></figure>
+<main id="prototype">
+<nav aria-label="Patrol"><div class="heads"><b>SABLE</b><span class="dim">Norwegian Sea</span></div>
+<div class="heads"><span class="tag">Paused</span><span>Elapsed <time>06:55</time></span><span>Left <time>15:05</time></span></div>
+<div class="tabs"><button data-page="reports">Watch log <kbd>K</kbd></button><button data-page="systems">Systems</button></div></nav>
+<section id="field" aria-label="Illustrative chart">
+<svg id="map" viewBox="0 0 1280 540" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="grid" width="88" height="88" patternUnits="userSpaceOnUse"><path d="M88 0H0V88" stroke="#97cbcc" opacity=".16" fill="none"/></pattern>
+<radialGradient id="water" cx=".45" cy=".45" r=".76"><stop stop-color="#16444c"/><stop offset="1" stop-color="#071e2b"/></radialGradient>
+<path id="ridge" d="M-30 446 Q110 400 126 315 T224 231 T310 130 Q358 35 520 4 L580 -45"/>
+<path id="shore" d="M1440 22 Q1170 50 1200 168 T1040 296 T952 423 Q981 500 799 612 L1600 605Z"/>
+</defs>
+<path fill="url(#water)" d="M0 0H1280V540H0Z"/>
+<g id="isobaths" fill="none" stroke="#85bbc0" stroke-width="1.2"></g>
+<use href="#shore" fill="#394d43" stroke="#9ba78b" stroke-width="2"/>
+<path fill="url(#grid)" d="M0 0H1280V540H0Z"/>
+</svg>
+<div class="row"><button class="card" id="mission" data-page="orders"><small>Now</small><strong>Survey North Bank</strong><span class="dim">1 / 2 &nbsp; ›</span></button>
+<button class="card" id="message" data-page="systems"><strong class="warm">Leak · Speed limited</strong><span>Report 12 s &nbsp; Workshop 45 s &nbsp; Repair 60 s</span></button></div>
+<div id="art"><span id="west">○ West</span><span id="east">◇ East</span><span id="bank">⌖ North Bank</span><span id="group">◇ Convoy · 3</span><span id="own">▲ SABLE</span></div>
+<div class="row" id="bottom"><div class="card" id="helm"><small>Manual helm</small><div><span>Heading<b>036°</b></span><span>Speed<b>9 kn <em class="warm" style="font: .9rem ui-monospace,monospace">Set 0 kn</em></b></span><span>Depth<b>38 m</b></span></div></div>
+<div id="scale">5 km</div>
+<button class="card" id="return" data-page="port"><small>Return</small> &nbsp; East booked &nbsp; <b>90 s</b> &nbsp; ›<span class="dim">Changes locked during repair</span></button></div>
+</section>
+</main>
+<footer><p id="caption">Layout sketch with a fictional survey. Open the task, warning, Watch log or Return to inspect details. The clock stays paused. Helm values are illustrative.</p><span>1280 × 720 reference</span></footer>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" autofocus>Close</button></div><section id="detail"></section></dialog>
+<template id="orders"><p><strong>1 &nbsp; Survey North Bank</strong></p><p>Report due in 12 seconds. The first step stays open until the survey is confirmed.</p><p><strong>2 &nbsp; Return via East</strong></p><p>The reservation fixes the wait. It leaves the survey open.</p></template>
+<template id="systems"><p class="warm">Leak · Speed limited</p><dl><dt>12 s</dt><dd>Survey report due</dd><dt>45 s</dt><dd>Workshop job finishes</dd><dt>60 s</dt><dd>Repair finishes. Exit changes become available again.</dd></dl><p>Current speed 9 kn. Ordered speed 0 kn. The boat is slowing.</p></template>
+<template id="port"><p><strong>Fixed waits</strong></p><dl><dt>East · Selected and booked</dt><dd>90 s uninterrupted after entry</dd><dt>West</dt><dd>210 s uninterrupted after entry</dd></dl><p>You can change exits after repair. Both waits stay with their exits. Traffic can interrupt a wait. Arrival time remains uncertain.</p></template>
+<template id="reports"><p><strong>Orders now · Survey open</strong></p><dl><dt>06:55</dt><dd>East booking confirmed. Both waits fixed.</dd><dt>06:55</dt><dd>Workshop started. Report pending.</dd><dt>05:51</dt><dd>Convoy under way.</dd></dl><p>Reading history leaves the chart paused.</p></template>
+<script>
+const $=s=>document.querySelector(s)
+for(let i=1;i<=19;i++)for(const [shape,dir] of [['ridge',1],['shore',-1]]){
+  const use=document.createElementNS('http://www.w3.org/2000/svg','use')
+  use.setAttribute('href','#'+shape)
+  use.setAttribute('opacity',i%4===0?.29:.105)
+  use.setAttribute('transform','translate('+(dir*(i*12+4*Math.sin(i)))+' '+(dir*(i*6+5*Math.sin(i/2)))+')')
+  $('#isobaths').append(use)
+}
+const caption=$('#caption').textContent
+function compare(base){
+  $('#base').setAttribute('aria-pressed',String(base))
+  $('#new').setAttribute('aria-pressed',String(!base))
+  $('#prototype').hidden=base
+  $('#before').hidden=!base
+  $('#caption').textContent=base?'Abyss Hunters 0.203 · Regional start 28. Restored at 06:55 after a booking during repair.':caption
+}
+$('#base').onclick=()=>compare(true)
+$('#new').onclick=()=>compare(false)
+const titles={orders:'Orders',systems:'Systems',port:'Return to port',reports:'Watch log'}
+const modal=$('dialog')
+for(const button of document.querySelectorAll('[data-page]'))button.onclick=()=>{
+  const id=button.dataset.page
+  $('#title').textContent=titles[id]
+  $('#detail').replaceChildren($('#'+id).content.cloneNode(true))
+  modal.showModal()
+}
+$('#close').onclick=()=>modal.close()
+document.addEventListener('keydown',e=>{
+  if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!modal.open&&!$('#prototype').hidden&&e.key.toLowerCase()==='k')$('[data-page=reports]').click()
+})
+</script>
+</html>
