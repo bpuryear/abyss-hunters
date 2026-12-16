@@ -57,7 +57,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -105,6 +105,7 @@ import './settings.css'
 import './settings-access.css'
 import {patrolTask} from './patrol-task.js'
 import {quickHints} from './quick-hints.js'
+import {canVolunteer} from './captain-calendar.js'
 import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
@@ -1203,6 +1204,9 @@ function holdView(on){
 }
 let quickPatrol=false
 const tips=quickHints(read('quickHints'),value=>write('quickHints',value))
+const volunteer=document.createElement('button')
+volunteer.dataset.act='volunteerSurvey'
+volunteer.textContent='Volunteer for weather survey'
 const patrolBrief=$('game').querySelector('[data-act=brief]')
 const desk=mountDesk($('game'),$,act,()=>{
   if(quickPatrol){
@@ -1238,7 +1242,14 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   const values=patrolTask(s,objective,commandLine,projection)
   updateCell($('patrolTaskNow').firstElementChild,values.task)
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
-  updateCell($('orderDetails'),values.orders)
+  const details=$('orderDetails')
+  updateCell(details,values.orders)
+  if(canVolunteer(s)){
+    if(!volunteer.isConnected)details.append(volunteer)
+  }else if(volunteer.isConnected){
+    if(document.activeElement===volunteer)$('deskClose').focus()
+    volunteer.remove()
+  }
   updateCell($('nextChange'),values.next)
   const hint=$('hintText')
   hint.toggleAttribute('data-danger',values.floodDanger)
@@ -2215,6 +2226,7 @@ function singleOrders(){
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey?(survey.at?'Weather report sent to Morrow.':s.time>=survey.due?'Survey expired. No weather report sent.':
       'Linden Roads · Stay within 500 m at 4 kn or less for 60 continuous seconds by 06:20 UTC. Leaving or speeding up resets the count. The report goes to Morrow automatically.'):
+      canVolunteer(s)?'Morrow needs weather at Linden Roads. Volunteer in Orders or continue free patrol. Start by 06:19 UTC. Remain within 500 m at 4 kn or less for 60 continuous seconds. The report goes out automatically and earns one assist. Morrow then sails at 06:25 and West closes 06:37–06:39 UTC.':
       !f?(!p?'Explore West Sound. North Haven remains closed by the storm.':
       p.at?p.cargo+' aboard. Return to port for delivery.':s.time>=p.due?'Transfer missed. Continue at sea or return to port.':
       (p.name==='Lark'?'Lark sailed on time. Meet her moving east for island mail by 06:15 UTC.':'Collect supplies at West Pier by 06:20 UTC.')+' Enter the marked 400 m circle.'):
@@ -2478,6 +2490,11 @@ function acceptPilot(key){
   refresh()
 }
 const actions={
+  volunteerSurvey:()=>{
+    if(!s||panel.open||$('patrolDesk').hidden||!order(s,'volunteerSurvey'))return
+    desk.close()
+    refresh()
+  },
   newCareer:()=>career.create(),
   continueCareer:()=>career.resume(),
   saveCaptain:()=>career.save(s,inputs,false),

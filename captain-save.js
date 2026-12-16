@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {campaignSeeds,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite} from './captain-calendar.js'
+import {campaignSeeds,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -65,9 +65,19 @@ function lateReturn(first,waiting=false,ended=false){
   }else saved.calendar=calendar(departure,time)
   return saved
 }
-function validOutcome(mission,time,{collectedAt,reportedAt}){
-  if(mission==='survey')return reportedAt===null||Number.isInteger(reportedAt)&&
-    reportedAt>=surveySeconds&&reportedAt<=Math.min(time,surveySite.due)
+function patrolOutcome(c){
+  if(!c.survey)return {collectedAt:c.pickup?.at??null}
+  const {at,volunteeredAt}=c.survey
+  return volunteeredAt==null?{reportedAt:at??null}:{volunteeredAt,reportedAt:at??null}
+}
+function validOutcome(mission,time,result,scheduled){
+  const {collectedAt,reportedAt,volunteeredAt}=result
+  const voluntary=volunteeredAt!==undefined
+  if(Object.keys(result).length!==(voluntary?3:2))return false
+  if(voluntary&&(!scheduled||mission!=='explore'||!Number.isInteger(volunteeredAt)||
+    volunteeredAt<volunteerFrom||volunteeredAt>Math.min(time,volunteerUntil)))return false
+  if(mission==='survey'||voluntary)return reportedAt===null||Number.isInteger(reportedAt)&&
+    reportedAt>=(volunteeredAt??0)+surveySeconds&&reportedAt<=Math.min(time,surveySite.due)
   const due=mission==='onward'?900:mission==='replacement'?1200:0
   return collectedAt===null||returnTime(collectedAt)&&collectedAt<=Math.min(time,due)
 }
@@ -105,7 +115,7 @@ function validCareer(c){
       canonical.events=secondEvents(canonical,scheduled)
       if(second){
         const {time}=second
-        if(Object.keys(second).length!==2||!returnTime(time)||time>nextMorning||!validOutcome(c.mission,time,second))return false
+        if(!returnTime(time)||time>nextMorning||!validOutcome(c.mission,time,second,scheduled))return false
         canonical.secondReport=second
       }
       if(c.waiting===true){
@@ -114,9 +124,10 @@ function validCareer(c){
       }
       if(c.ending){
         const {location,collectedAt}=c.ending
-        if(Object.keys(c.ending).length!==2||location!==(second?'port':'sea')||
-           !validOutcome(c.mission,ceasefireAt,c.ending))return false
-        if(second&&(second.time>=ceasefireAt||collectedAt!==second.collectedAt||c.ending.reportedAt!==second.reportedAt))return false
+        if(location!==(second?'port':'sea')||
+           !validOutcome(c.mission,ceasefireAt,c.ending,scheduled))return false
+        if(second&&(second.time>=ceasefireAt||collectedAt!==second.collectedAt||c.ending.reportedAt!==second.reportedAt||
+          c.ending.volunteeredAt!==second.volunteeredAt))return false
         canonical.ending=c.ending
         canonical.events.push(...endingEvents)
       }
@@ -190,7 +201,7 @@ export function settleCaptain(career,state,expected,storage){
     if(!validCareer(career)||career.ending||inPort(career)||state.result!=='win'||!samePatrol(career,state)||!returnTime(time))return invalid()
     let saved={...career,calendar:calendar(career.departure,time)}
     if(career.portReport){
-      saved.secondReport=c.survey?{time,reportedAt:c.survey.at??null}:{time,collectedAt:c.pickup?.at??null}
+      saved.secondReport={time,...patrolOutcome(c)}
     }else{
       const {mission,reliefAvailable,ferry}=c
       saved.portReport={mission,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
@@ -231,13 +242,12 @@ export function endCaptain(career,state,expected,storage){
     let ending
     if(state===null){
       if(!career.secondReport&&!career.stayed&&!late)return invalid()
-      ending=career.mission==='survey'?{location:'port',reportedAt:career.secondReport.reportedAt}:
-        {location:'port',collectedAt:career.secondReport?.collectedAt??null}
+      const {time,...outcome}=career.secondReport??{collectedAt:null}
+      ending={location:'port',...outcome}
     }else{
       if(inPort(career)||state.battle.career.legacy||state.result!=='ceasefire'||state.time!==ceasefireAt||!samePatrol(career,state))
         return invalid()
-      ending=career.mission==='survey'?{location:'sea',reportedAt:state.battle.career.survey.at??null}:
-        {location:'sea',collectedAt:state.battle.career.pickup?.at??null}
+      ending={location:'sea',...patrolOutcome(state.battle.career)}
     }
     const saved={...career,calendar:calendar(secondDeparture,ceasefireAt),
       events:[...career.events,...endingEvents],ending}

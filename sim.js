@@ -10,6 +10,7 @@ import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
+import {canVolunteer,surveySite} from './captain-calendar.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
@@ -111,6 +112,12 @@ function offerRescue(s) {
 }
 
 export function order(s,key,value) {
+  if(key==='volunteerSurvey'){
+    if(value!=null||!canVolunteer(s))return false
+    s.battle.career.survey={...surveySite,seconds:0,volunteeredAt:s.time}
+    report(s,'Volunteered for Morrow’s weather survey. Send by 06:20 UTC. Helm and exit unchanged.')
+    return true
+  }
   if(key==='survey')return beginSurvey(s,value)
   if(key==='bookExit'){
     if(value!=null||!bookExit(s))return false

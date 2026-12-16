@@ -190,6 +190,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
         'Lark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.'):
       choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC.':
+      survey&&choice==='explore'?'Morrow will call at 06:03 UTC. Volunteer in Orders or continue free patrol.':
       survey?'Without a weather report, Morrow will stay at Linden Roads.':
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':

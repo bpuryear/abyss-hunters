@@ -33,7 +33,7 @@ export function serviceLedger(career){
   const commandSeconds=(Date.parse(career.calendar)-Date.parse('1984-06-18T06:00:00Z'))/1000
   if(second||away)entries.push({
     assigned:mission==='survey'||mission==='onward'||mission==='replacement',
-    helped:mission==='survey'?(second??ending).reportedAt!=null:!!second&&second.collectedAt!=null,
+    helped:mission==='survey'||mission==='explore'?(second??ending).reportedAt!=null:!!second&&second.collectedAt!=null,
     seconds:second?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000
   })
   return {
@@ -73,10 +73,12 @@ function secondPatrol({mission,ending,secondReport},entry){
   const collected=returned?secondReport.collectedAt:ending.collectedAt
   const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
   let outcome,event
-  if(mission==='survey'){
+  const voluntary=(secondReport??ending).volunteeredAt
+  if(mission==='survey'||voluntary){
     const sent=(secondReport??ending).reportedAt
     event=sent?'report':returned&&secondReport.time<1200?'return':'deadline'
-    outcome=sent?stamp(sent)+' · Sable sent Morrow the weather report. Survey credited on transmission.':'No weather report sent to Morrow.'
+    outcome=voluntary?(sent?stamp(sent)+' · Sable sent the weather report. Assist credited on transmission.':stamp(voluntary)+' · Volunteered for the survey. No report sent.'):
+      sent?stamp(sent)+' · Sable sent Morrow the weather report. Survey credited on transmission.':'No weather report sent to Morrow.'
   }else if(mission==='explore'){
     event='departure'
     outcome='West Sound · No pickup assigned.'

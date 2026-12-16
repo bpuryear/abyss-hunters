@@ -21,6 +21,13 @@ export const reliefScheduled=seed=>seed!==8
 
 export const surveySite={x:1000,y:2500,radius:500,due:1200}
 export const surveySeconds=60
+export const volunteerFrom=180
+export const volunteerUntil=surveySite.due-surveySeconds
+export function canVolunteer(s){
+  const c=s.battle?.career
+  return !!(c?.morrowWindow&&s.battle.c.seed===8&&c.mission==='explore'&&!c.survey&&!s.result&&
+    s.time>=volunteerFrom&&s.time<=volunteerUntil)
+}
 export const surveyOffered=({portReport:r,seed})=>seed===8&&r?.responder==='none'&&!r.reliefAvailable
 
 // A local report gives Morrow's own crew a sailing window on 19 June.
