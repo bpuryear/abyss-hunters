@@ -1,0 +1,43 @@
+{
+  "before": true,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "8b8b70cb5698eb822a58f3e89f58e7aed665b4ee3406499add2618c157508226",
+  "errors": [],
+  "start": {
+    "clock": "12:15 / 120:00",
+    "actual": "7.5 kn",
+    "order": "23",
+    "aria": "23 knots ordered",
+    "label": "Set 23 kn",
+    "water": "Water 45% · Falling"
+  },
+  "note": "Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.",
+  "draining": {
+    "clock": "12:45 / 120:00",
+    "actual": "22.5 kn",
+    "order": "23",
+    "aria": "23 knots ordered",
+    "label": "Set 23 kn",
+    "water": "Water 25% · Falling"
+  },
+  "cooling": {
+    "clock": "13:08 / 120:00",
+    "actual": "23 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Cooling maximum 8 knots",
+    "label": "Set 23 kn\nCooling Max 8",
+    "water": "Water 10% · Falling"
+  },
+  "end": {
+    "clock": "13:24 / 120:00",
+    "actual": "8 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Cooling maximum 8 knots",
+    "label": "Set 23 kn\nCooling Max 8",
+    "water": "Water 0% · Dry"
+  }
+}
