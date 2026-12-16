@@ -1,3 +1,4 @@
+import {sealedHelm} from './helm-action.js'
 import {clock} from './operations.js'
 import {roster} from './breakwater.js'
 import {inside} from './battle.js'
@@ -15,7 +16,7 @@ const due=(name,end,time)=>name+(end-time<=60?' '+countdown(end-time):
 
 // Read only posted times and work already in progress. The assignment
 // countdown has its own place and must not displace the next report.
-export function patrolTask(s,objective=''){
+export function patrolTask(s,objective='',command){
   const b=s.battle, t=b.traffic, left=Math.max(0,s.deadline-s.time)
   const expired=b.expiredAt!=null, open=unlocked(b)
   const selected=t?.diverted?'alternate':'main'
@@ -30,13 +31,17 @@ export function patrolTask(s,objective=''){
   const patrol='Patrol '+clock(left)+' left'
   const assignment=active?due('Assignment',b.assignmentDue,s.time):''
   let task=objective.split('\n')[0]||roster[b.index]?.task||s.goal.name
-  if(b.reports166){
+  const sealed=sealedHelm(s)
+  const station=sealed&&(command?.station||b.duty.boarding==='waiting')
+  if(sealed&&(!open||station))task=command?.title??'Orders at 01:00'
+  else if(b.reports166||sealed){
     task=expired?'Free patrol':open?'Return via '+s.goal.name:roster[b.index].task
     if(!open&&inside(s))task+=' · Hold locked'
     if(open&&lane?.closed&&inside(s))task=s.goal.name+' closed'
     if(hold)task='Hold '+s.goal.name+' · '+hold+'/'+s.goal.hold+' s'
   }
-  const deadline=join([active&&b.assignmentDue<s.deadline?assignment:
+  const detail=sealed&&open&&!hold?s.goal.hold+' s hold':''
+  const deadline=join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
   const work=[]
@@ -66,11 +71,14 @@ export function patrolTask(s,objective=''){
       'Hold '+t[key].hold+' s',lanes[key].text])):[]
   work.sort((a,b)=>a.seconds-b.seconds)
   const orders=[
-    objective||task, join([assignment,patrol]), ...restrictions,
+    objective||task, command&&join([command.title,command.text]),
+    join([assignment,patrol]), ...restrictions,
     ...routes, offer&&'Booking closes '+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)
   ].filter(Boolean).join('\n')
-  return {task,deadline,next:work[0]?.text??'',exception:join(restrictions.slice(0,2)),orders}
+  const forecast=sealed&&!station?command?.text:''
+  const next=work[0]?.text??forecast??''
+  return {task,deadline,next,exception:join(restrictions.slice(0,2)),orders}
 }

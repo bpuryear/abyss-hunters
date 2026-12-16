@@ -42,7 +42,7 @@ try{
     const capture=await p.evaluate(()=>{
       const by=id=>document.getElementById(id)
       const clipped=[...document.querySelectorAll('#panel[open],#panel[open] button,#dispatchDesk')].filter(el=>{
-        if(!el.getClientRects().length)return false
+        if(!el.checkVisibility()||el.closest("details:not([open])"))return false
         const r=el.getBoundingClientRect()
         return el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1||r.x< -1||r.y< -1||r.right>innerWidth+1||r.bottom>innerHeight+1
       }).map(el=>el.id||el.innerText)
@@ -63,7 +63,7 @@ try{
     await click('[data-act=pilotDesk]')
     await shot('pilot')
     const paused=()=>p.isVisible('[data-act=pause].active')
-    const done=()=>p.isVisible('#reviewTime')
+    const done=()=>p.isVisible('#singleReview summary')
     const first=width===1280?'A':'B'
     for(const watch of [first,first==='A'?'B':'A']){
       for(const divert of [false,true]){
@@ -101,12 +101,17 @@ try{
         // Selecting West now releases automatic steering. Issue a separate
         // helm command via the visible range input for each manual crossing.
         if(divert){
-          assert.match(await p.innerText('#helmMode'),/Manual/)
+          assert.match(await p.innerText('#helm .instrument:has(#heading) .edgeNotice'),/Manual helm/)
+          await shot(watch+'-manual')
+          await click('#patrolTaskNow')
+          assert.match(await p.innerText('#orderDetails'),/Manual/)
+          await p.keyboard.press('Escape')
+          await click('[data-helm-edit=heading]')
           const heading=watch==='A'?318:332
           await p.locator('#heading').press('End')
           for(let h=359;h>heading;h--)await p.keyboard.press('ArrowLeft')
           assert.equal(await p.inputValue('#heading'),String(heading))
-          await p.locator('#heading').blur()
+          await p.keyboard.press('Escape')
           await tick(100)
         }
         for(let i=0;i<25&&!await done();i++){

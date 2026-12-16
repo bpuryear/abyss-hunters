@@ -1703,3 +1703,12 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   .reviewTransport{grid-template-columns:auto 1fr auto}
   .reviewRetry{flex-wrap:wrap}
 }
+
+#panel[data-screen=stationOrders] h2:focus{outline:none}
+@media(min-width:760px) and (max-height:740px){
+  #panel.paper[data-screen=stationOrders]{width:min(92vw,800px);max-height:96dvh;padding:14px 22px}
+  #panel[data-screen=stationOrders] h2{font-size:1.45rem;margin-bottom:.35rem}
+  #panel[data-screen=stationOrders] #stationReview p{margin:.38rem 0;line-height:1.25}
+  #panel #stationReview h3{padding-top:.35rem;margin-top:.35rem}
+  #panel #stationReview :is(td,th){padding-block:3px}
+}
