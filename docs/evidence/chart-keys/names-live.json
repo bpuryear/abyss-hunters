@@ -1,0 +1,405 @@
+{
+  "sha256": "f3ed71d8923e014e4e800fc0d96001b0f9e5e4da9ff926daf844d339c4aac2c9",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "fresh": {
+    "tabs": [
+      "external",
+      "watchHistory",
+      "pause",
+      "rate",
+      "map"
+    ],
+    "chart": {
+      "clock": "00:04",
+      "paused": false,
+      "desk": null,
+      "focus": "map",
+      "ring": true,
+      "rows": [],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "held": {
+      "clock": "00:04",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 8.42 km",
+          "focus": true
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "up": {
+      "clock": "00:04",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 8.42 km",
+          "focus": false
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": true
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "tick": {
+      "clock": "00:06",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 8.41 km",
+          "focus": false
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": true
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "escape": {
+      "clock": "00:06",
+      "paused": false,
+      "desk": null,
+      "focus": "map",
+      "ring": true,
+      "rows": [],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "tab": {
+      "clock": "00:06",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 8.41 km",
+          "focus": false
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": true
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "selection": {
+      "clock": "00:06",
+      "paused": false,
+      "desk": null,
+      "focus": "BUTTON",
+      "ring": true,
+      "modal": "Convoy",
+      "rows": [],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  },
+  "restore": {
+    "tabs": [
+      "pause",
+      "rate",
+      "map"
+    ],
+    "chart": {
+      "clock": "00:00",
+      "paused": false,
+      "desk": null,
+      "focus": "map",
+      "ring": true,
+      "rows": [],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "held": {
+      "clock": "00:00",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 7.25 km",
+          "focus": true
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "up": {
+      "clock": "00:00",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 7.25 km",
+          "focus": false
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": true
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "tick": {
+      "clock": "00:02",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 7.23 km",
+          "focus": false
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": true
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "escape": {
+      "clock": "00:02",
+      "paused": false,
+      "desk": null,
+      "focus": "map",
+      "ring": true,
+      "rows": [],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "tab": {
+      "clock": "00:02",
+      "paused": false,
+      "desk": "Names",
+      "focus": "BUTTON",
+      "ring": true,
+      "rows": [
+        {
+          "name": "Traffic\nRoyal Viking Star",
+          "aria": null,
+          "title": "Traffic · Under way · 7.23 km",
+          "focus": false
+        },
+        {
+          "name": "Fjord · Report",
+          "aria": null,
+          "title": "",
+          "focus": true
+        },
+        {
+          "name": "Bergen · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        },
+        {
+          "name": "Puffin · Report",
+          "aria": null,
+          "title": "",
+          "focus": false
+        }
+      ],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    "selection": {
+      "clock": "00:02",
+      "paused": false,
+      "desk": null,
+      "focus": "BUTTON",
+      "ring": true,
+      "modal": "Convoy",
+      "rows": [],
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  }
+}

@@ -651,7 +651,9 @@ const chartMeasure={
     if(duration.textContent!==pace)duration.textContent=pace
     if(button.hidden===!allowed&&button.getAttribute('aria-pressed')===String(measuring)&&length.textContent===reading)return allowed?points:null
     const description='Arrow keys pan the full chart. Plus and minus zoom.'
-    $('map').setAttribute('aria-description',description+(measuring?' Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes.':'')+(allowed&&reading?' '+reading:''))
+    const keys=measuring?' Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes.':
+      $('game').classList.contains('patrolShell')?' Enter opens chart names.':''
+    $('map').setAttribute('aria-description',description+keys+(allowed&&reading?' '+reading:''))
     button.hidden=!allowed
     button.setAttribute('aria-pressed',String(measuring))
     button.textContent=measuring?'Done':'Measure'
@@ -669,7 +671,8 @@ const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
 },$('chartReading'),$('listening'),chartMeasure,link,()=>scene.read().blocks)
 let restoreChartFocus=false
 function view(useSea,keepPlot=false){
-  const prior=document.activeElement
+  const active=document.activeElement
+  const prior=active?.closest('#patrolDesk[data-page=Names]')?$('map'):active
   const switching=external!==useSea
   if(switching)desk.close(false)
   if(!keepPlot)plotting=false
@@ -820,7 +823,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders'){
     const controls=$('game').classList.contains('patrolShell')
-      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
+      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
     html='<div class="briefBody">'+controls+html+'</div>'
   }
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
@@ -2888,6 +2891,12 @@ document.onkeydown=e=>{
     return
   }
   if($('game').classList.contains('patrolShell')){
+    if(e.target===$('map')&&e.key==='Enter'&&!external&&!seaRequest&&!measuring&&!plotting&&$('patrolDesk').hidden){
+      e.preventDefault()
+      map.cancelDrag()
+      desk.names(s.battle.convoy?.members??[])
+      return
+    }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
     if(e.code==='Space'&&e.target.closest('#patrolDesk, #helm button, #helm input'))return

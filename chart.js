@@ -1312,5 +1312,5 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
   }
-  return {draw,adjust,navigate,setInset,bookmark,subject,repaint:()=>repaint?.()}
+  return {draw,adjust,navigate,cancelDrag,setInset,bookmark,subject,repaint:()=>repaint?.()}
 }

@@ -60,3 +60,25 @@ Use the offline file built from 9125c0a for the baseline. Its report intentional
 Opening Stations during a replacement and pressing Escape preserved A. Tabbing back to the chart restored a 335 m preview. Two V presses discarded the unfinished replacement and recovered the previous 3.35 km line. Clear left visible keyboard focus on the map.
 
 Independent visual review found the preview and completed line hard to distinguish. The hint changes to “Measure again” and the dash pattern lengthens. After Escape, Clear is inside Chart tools. The small ruler type and “steady speed” estimate while drifting at zero ordered speed also need player review.
+
+## Choosing chart names
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) requires a keyboard route to contacts even when names collide. On the full patrol chart, Tab from rate to the chart and press Enter. Up and Down wrap through the public contact list and convoy reports. Tab works too. Enter selects a contact or opens the named civilian report. Escape returns to the chart without changing the selection. Reopening the list focuses the selected contact. In Measure, Enter still places a mark.
+
+[Focused chart](evidence/chart-keys/names-focus.jpg) · [Chart names at 120%](evidence/chart-keys/names-open.jpg) · [After selecting traffic](evidence/chart-keys/names-traffic.jpg)
+
+The [reference at 8863188](evidence/chart-keys/names-before.json) left focus on the map when Enter was pressed. The [keyboard replay](../tools/chart-names.mjs) restores the 03:24 journal at 1280 × 720 with 100% text and 1152 × 720 with 120% text and double pixel density. It checks all eight rows for a visible focus ring and an unobstructed center as focus moves, including both ends of the Royal Viking Star text. The chart and the list use the same public roster. The list stays available even when a contact's caption loses its place on the canvas.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/names-before.html OUT=/tmp/names-old node tools/chart-names.mjs --baseline
+OUT=/tmp/names-new node tools/chart-names.mjs
+OUT=/tmp/chart-nav node tools/chart-keys.mjs
+OUT=/tmp/chart-ruler node tools/ruler-keys.mjs
+```
+
+Independent review distinguished the gold focus outline from the mint selection stripe. The reviewer found no clue on the chart for opening the list. The revised chart borrows the empty hint area while it has keyboard focus. The desk can still obscure symbols near the right edge, and Royal Viking Star appears after the word Traffic. This test does not establish how quickly a new player can find the list. Grouping colliding names under a clickable count and testing West Star in motion remain open.
+
+Both [03:24 runs](evidence/chart-keys/names-after.json) selected Petrel, cancelled a change, selected Royal Viking Star and kept the selection after switching views with the list open. Closing Puffin’s report returned focus to the map. Pressing the mouse on open water, holding Enter through a repeat, cancelling and releasing the mouse left all orders unchanged. The clock stayed paused at 1×.
+
+The [running checks](evidence/chart-keys/names-live.json) used Open ocean → V and a resumed 00:00 journal from the opening patrol fixture. Tab to the map, hold Enter, press Up and wait two seconds. Both lists contained only Royal Viking Star and the three civilian reports. Focus stayed on Puffin as the clock advanced. Escape returned to the map. Enter, Tab, Enter opened Fjord’s report. This checks a fixed public roster. Focus behavior when a report expires during navigation and screen reader output remain unverified.
