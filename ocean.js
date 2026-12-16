@@ -1,3 +1,4 @@
+import {shingleBed} from './models/shingle-bed.js'
 import {kelpBed} from './models/kelp-bed.js'
 import {showAtlanticLife} from './models/patrol-life.js'
 import {pod} from './models/pod.js'
@@ -12,7 +13,7 @@ import {oceanLight} from './ocean-light.js'
 export {submergedLift} from './hull-water.js'
 import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
-import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
+import {convoyHull,seaOrbit,seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
@@ -21,9 +22,10 @@ import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
 import {bridgeRise,orbitDistance,followPitch,submergedOrbit} from './scale.js'
+import {bowFoam} from './bow-foam.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
-import {floatPose,seaShader as swell} from './float.js'
+import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
@@ -257,7 +259,7 @@ function vessel(ship = false) {
 
 const common = `
 uniform float t, storm, speed, water, sink, aerial, extent;
-uniform bool regionalSea;
+uniform bool regionalSea,wetEye;
 varying vec3 p;
 uniform sampler2D noiseField;
 float n(vec2 v){
@@ -313,7 +315,7 @@ ${skyShader}
 // for surface silhouettes and close crossings.
 const surface = common+swell+`
 uniform bool fastWater;
-uniform int hullCount;
+uniform int hullCount, breakerIndex;
 uniform vec4 hulls[3];
 uniform vec3 wakeProfile[3];
 // Four ten-second stern samples per civilian hull. XY is in metres in
@@ -389,7 +391,7 @@ void main(){
  // Keep the displaced mesh and buoyancy phases intact. Suppress the smallest
  // reflected facets first, before the nonlinear Fresnel and sunlight terms.
  float unresolved=0.;
- if((fastWater||aerial>1.)&&cameraPosition.y>=water){
+ if((fastWater||aerial>1.)&&!wetEye){
    float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
    unresolved=smoothstep(.15,1.35,footprint);
    ripple*=1.-.78*unresolved;
@@ -401,7 +403,7 @@ void main(){
  float f=pow(1.-abs(dot(N,d)),4.);
  vec3 c;
  #ifndef DEEP_VIEW
- if(cameraPosition.y<water){
+ if(wetEye){
    vec3 haze=deep(d);
  #endif
    c=haze*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
@@ -454,6 +456,7 @@ void main(){
      foam+=bow*motion*(1.-smoothstep(.1,2.+beam*.38,shoulder))*(.37+.35*detail);
      float rim=.39+.42*motion+.35*(detail-.5);
      if(aerial>1.&&wakeProfile[i].z>0.)rim*=mix(.14,1.,smoothstep(0.,.55,motion));
+     if(i==breakerIndex)rim*=1.-motion*mix(.65,.22,smoothstep(-.46,.65,along));
      foam+=waterline*rim;
      contact=max(contact,band*(1.-smoothstep(beam,beam+11.,side)));
    }
@@ -835,6 +838,7 @@ export function createOcean(canvas){
  uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
  uniforms.regionalSea={value:false}
+ uniforms.wetEye={value:false}
  uniforms.aerial={value:1}
  uniforms.extent={value:2002}
  uniforms.viewportH={value:720}
@@ -845,6 +849,8 @@ export function createOcean(canvas){
  uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector3())}
  uniforms.sternPath={value:Array.from({length:12},()=>new T.Vector3())}
  uniforms.hullCount={value:0}
+ uniforms.breakerIndex={value:-1}
+ const breaker=bowFoam(scene,uniforms)
  uniforms.hulls={value:Array.from({length:3},()=>new T.Vector4())}
  function environment(geometry,vertexShader,fragmentShader){
    const mesh=new T.Mesh(geometry,new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader,fragmentShader}))
@@ -859,11 +865,12 @@ export function createOcean(canvas){
  const backdrop=waterBackdrop(scene,underwater)
  const floor=floorMesh(scene,uniforms,common)
  const kelp=kelpBed(uniforms,common)
+ const gravel=shingleBed(uniforms,common)
  const disturb=sediment(scene,uniforms,common)
  const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
-  gl_FragColor=vec4(cameraPosition.y<water?deep(d):sky(d),1.);
+  gl_FragColor=vec4(wetEye?deep(d):sky(d),1.);
  }`)
  sky.renderOrder=2
  const full=new T.PlaneGeometry(2,2,300,300)
@@ -878,7 +885,7 @@ export function createOcean(canvas){
  if(rim)x+=step(vec2(.999),abs(v))*v*74000.;
  // In formation the vertex spacing can exceed a wavelength. Resolve
  // these waves in fragment shading instead of aliasing the hull waterline.
- p=vec3(x.x,water+(aerial>1.||rim?0.:sea(x).x),x.y);
+ p=vec3(x.x,water+(aerial>1.||rim?0.:sea(x).x)+modelMatrix[3].y,x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
  waterMesh.renderOrder=1
@@ -1107,11 +1114,13 @@ export function createOcean(canvas){
      if(!force&&cached===key)return
      cached=key
    }else cached=''
-   const unit=vesselFor(b?.c,focus?.id??'Sable')
+   const convoy=bluewater&&!sharedOrbit&&!group&&!inWake&&focus&&traffic?.includes(focus)
+     ?convoyHull(focus.kind):null
+   const unit=convoy??vesselFor(b?.c,focus?.id??'Sable')
    // Bring the opening camera closer to Sable without resizing the hull.
    // Match scale still uses one shared orbit for every subject.
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
-   const distance=ownLow?submergedOrbit(rad,depth):rad*1.49
+   const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
    const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
@@ -1162,15 +1171,10 @@ export function createOcean(canvas){
    const held=anchor&&pinnedView(anchor,s)
    if(held)camera.position.copy(held.eye)
    sky.position.copy(origin)
-   waterMesh.position.copy(origin)
+   waterMesh.position.set(origin.x,0,origin.z)
    const heading=(s.heading??0)*Math.PI/180
-   const patch=floor(s,camera.position,heading,depth,bed)
-   const below=depth-camera.position.y,submerged=below>0
-   const optics=oceanLight(below,depth-origin.y,s.storm??0)
-   const sink=submerged?optics.scatter:1
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
-   uniforms.sink.value=sink
    uniforms.storm.value=s.storm??0
    const seaTime=s.time-1+poseFraction
    const front=frontNorth(b?.convoy,seaTime)
@@ -1179,15 +1183,148 @@ export function createOcean(canvas){
    uniforms.fastWater.value=light
    uniforms.speed.value=s.speed
    uniforms.t.value=t
+   // Only the camera changes medium. Keep the chart and hull datum fixed.
+   waterMesh.geometry=light?sparse:full
+   const surface=depth+(group?0:eyeWave(camera.position,origin,uniforms.seaFrame.value,
+     t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed))
+   let patch=floor(s,camera.position,heading,depth,bed,surface)
+   let submerged=camera.position.y<surface
+   const below=depth-camera.position.y
    underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
-   waterMesh.geometry=light?sparse:full
    if(group)sky.visible=false
+   const own=vesselFor(b?.c,'Sable')
+   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y),s.depth)
+   const buoyancy=waveFreedom(clearance)
+   boat.rotation.z=float.roll*buoyancy
+   boat.rotation.x=float.pitch*buoyancy
+   boat.position.y=lift+float.heave*buoyancy
+   contacts.forEach(m=>m.visible=false)
+   for(const update of fires.values())update(null,null,t,height,depth,s.time)
+   uniforms.hullCount.value=0
+   uniforms.breakerIndex.value=-1
+   breaker.begin()
+   const visible=traffic&&!underwater.visible?(group?traffic.concat(s.contacts):s.contacts.concat(traffic)):s.contacts
+   for(const c of visible??[]){
+     const civilian=c.kind==='liner'||c.kind==='tug'
+     if(!civilian&&!publicTrack(c))continue
+     const kind=civilian?'ship':c.kind
+     if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
+     // A perspective far plane measures axial depth, so at wide angles
+     // ships beyond the finite water grid could appear above its edge.
+     const pivot=group||focus||s
+     if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
+     const detailed=civilian&&showCrossing(year,c.id,focus===c&&!group&&!inWake,eco)
+     let m=contacts.get(c.id)
+     if(!m||m.userData.year!==year||m.userData.crossing!==detailed){
+       const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
+       const key=(year??0)+':'+c.id+(detailed?':detail':'')
+       if(!stock.has(key)){
+         const model=detailed?crossingModel(c.id):civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+         stock.set(key,model)
+       }
+       m=stock.get(key)
+       m.userData.year=year
+       m.userData.crossing=detailed
+       if(kind==='sub'&&!region&&!m.userData.level){
+         m.userData.level={value:0}
+         filteredLight(m,m.userData.level)
+       }
+       contacts.set(c.id,m)
+       scene.add(m)
+     }
+     m.visible=true
+     m.userData.setDamage?.(c.loss??0)
+     if(m.userData.level)m.userData.level.value=c.depth||0
+     locate(m.position,c)
+     if(kind==='site'){
+       m.userData.update(t,c.loss===2)
+       continue
+     }
+     if(c.id==='C04'&&kind==='sub'){
+       m.rotation.z=.85*(1-Math.exp(-sinking*.18))
+       m.rotation.x=-.47*(1-Math.exp(-sinking*.13))
+       m.userData.level.value+=descent(c)
+     }
+     m.rotation.order='YXZ'
+     m.rotation.y=(s.heading-c.heading)*Math.PI/180
+     if(kind==='ship'){
+       const index=uniforms.hullCount.value
+       const unit=vesselFor(b?.c,c.id)
+       const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
+       const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
+       // The focused spray is independent of the three waterline slots.
+       // Thin the painted rim only if this vessel actually has one.
+       const breaking=detailed&&!submerged&&!light&&!c.loss&&c.speed>0
+       if(breaking)breaker.show(m,length,beam,c.speed)
+       if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
+         if(breaking)uniforms.breakerIndex.value=index
+         uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
+         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:0)
+         if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
+         uniforms.hullCount.value++
+       }
+       const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,localStorm(c.y))
+       m.rotation.z=pose.roll
+       m.rotation.x=pose.pitch
+       m.position.y+=pose.heave
+     }
+     if(c.loss){
+       if(kind==='ship'){
+         if(!fires.has(c.id))fires.set(c.id,shipEffects(scene))
+         fires.get(c.id)(m,{...c,length:vesselFor(b?.c,c.id)?.length},t,height,depth,s.time)
+       }
+       m.rotation.z+=c.loss===2 ? .3+descent(c)*.01 : .13
+       m.rotation.x-=Math.min(.55,descent(c)*.025)
+     }
+   }
+   foam(b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
+   let shake=0
+   if(b||effects){
+     effects??=[damagePlume(scene),damagePlume(scene)]
+     const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
+     const ownFlash=effects[0](boat,b&&s,s,b?.strain?(b.impactAt??-100):b?.lastOwn,depth,t,height,b?.own,history,fraction)
+     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
+     shake=(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
+   }
+   displayed.x=s.x;displayed.y=s.y;displayed.depth=s.depth;displayed.heading=s.heading
+   if(held){
+     camera.lookAt(look.copy(held.direction).add(camera.position))
+   }else{
+     camera.position.y+=shake*Math.sin(t*79)
+     // A vertical jolt can carry the eye through the local surface.
+     if(submerged!==(camera.position.y<surface)){
+       patch=floor(s,camera.position,heading,depth,bed,surface)
+       submerged=camera.position.y<surface
+     }
+     camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
+       origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
+     if(inWake||group)camera.lookAt(origin)
+   }
+   if(b?.plan)spar??=surveySpar(scene)
+   spar?.(b?.plan?s.goal:null,locate,camera,surface-camera.position.y,t,localStorm(s.goal?.y),heading)
+   // Near a crest the normal 25 cm near plane can cut a hole in the
+   // water. Limit the shorter clip distance to the crossing itself.
+   // At millimetre gaps even 12.5 mm can expose the sky through a
+   // clipped wave. Shrink further only in the last 3.5 cm. The 1 mm
+   // floor limits the loss of distant depth precision during a crossing.
+   const gap=Math.abs(camera.position.y-surface)
+   const near=gap<.45?Math.min(.0125,Math.max(.001,gap*.36)):.25
+   // Within 3 mm hold the drawn sheet outside the near plane on the
+   // correct side of the lens. The real eye and water datum stay fixed.
+   waterMesh.position.y=(submerged?1:-1)*Math.max(0,.003-gap)
+   if(camera.near!==near){
+     camera.near=near
+     camera.updateProjectionMatrix()
+   }
+   uniforms.wetEye.value=submerged
+   const optics=oceanLight(below,depth-origin.y,s.storm??0)
+   const sink=submerged?optics.scatter:1
+   uniforms.sink.value=sink
    if(coast)coast.visible=false
    sky.renderOrder=2
-   // Once below the wave zone, the floor fades to open water at 320 m.
-   // A distant sunlit coast beyond it would read as a floating orange seam.
-   if(region&&!underwater.visible&&(!group||bed)&&(!bed||below<=3)){
+   // A wet camera sees only the local floor and water beyond its edge.
+   if(region&&!submerged&&(!group||bed)){
      // Free sailing changes geography without changing the period fleet.
      const area=bed?b.relief164:b.c.region
      const key=area+':'+b.index+':'+(bed?.id??'scenic')
@@ -1196,7 +1333,7 @@ export function createOcean(canvas){
          scene.remove(coast)
          coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
        }
-       coast=coastRange(area,b.index??0,bed)
+       coast=coastRange(area,b.index??0,bed,true)
        // The compressed relief is scenery. Preserve depth within the ridge
        // mesh, then let the real-scale sea and vessels cover it at any range.
        const ridge=coast.children[0]
@@ -1262,104 +1399,6 @@ export function createOcean(canvas){
    }
    // Maintain foreground contrast on the longer underwater orbit.
    scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?optics.haze:Math.max(.0036,optics.haze)):bluewater?.00115:.00072
-   const own=vesselFor(b?.c,'Sable')
-   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y),s.depth)
-   const buoyancy=waveFreedom(clearance)
-   boat.rotation.z=float.roll*buoyancy
-   boat.rotation.x=float.pitch*buoyancy
-   boat.position.y=lift+float.heave*buoyancy
-   contacts.forEach(m=>m.visible=false)
-   for(const update of fires.values())update(null,null,t,height,depth,s.time)
-   uniforms.hullCount.value=0
-   const visible=traffic&&!underwater.visible?(group?traffic.concat(s.contacts):s.contacts.concat(traffic)):s.contacts
-   for(const c of visible??[]){
-     const civilian=c.kind==='liner'||c.kind==='tug'
-     if(!civilian&&!publicTrack(c))continue
-     const kind=civilian?'ship':c.kind
-     if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
-     // A perspective far plane measures axial depth, so at wide angles
-     // ships beyond the finite water grid could appear above its edge.
-     const pivot=group||focus||s
-     if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
-     const detailed=civilian&&showCrossing(year,c.id,focus===c&&!group&&!inWake,eco)
-     let m=contacts.get(c.id)
-     if(!m||m.userData.year!==year||m.userData.crossing!==detailed){
-       const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       const key=(year??0)+':'+c.id+(detailed?':detail':'')
-       if(!stock.has(key)){
-         const model=detailed?crossingModel(c.id):civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
-         stock.set(key,model)
-       }
-       m=stock.get(key)
-       m.userData.year=year
-       m.userData.crossing=detailed
-       if(kind==='sub'&&!region&&!m.userData.level){
-         m.userData.level={value:0}
-         filteredLight(m,m.userData.level)
-       }
-       contacts.set(c.id,m)
-       scene.add(m)
-     }
-     m.visible=true
-     m.userData.setDamage?.(c.loss??0)
-     if(m.userData.level)m.userData.level.value=c.depth||0
-     locate(m.position,c)
-     if(kind==='site'){
-       m.userData.update(t,c.loss===2)
-       continue
-     }
-     if(c.id==='C04'&&kind==='sub'){
-       m.rotation.z=.85*(1-Math.exp(-sinking*.18))
-       m.rotation.x=-.47*(1-Math.exp(-sinking*.13))
-       m.userData.level.value+=descent(c)
-     }
-     m.rotation.order='YXZ'
-     m.rotation.y=(s.heading-c.heading)*Math.PI/180
-     if(kind==='ship'){
-       const index=uniforms.hullCount.value
-       const unit=vesselFor(b?.c,c.id)
-       const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
-       const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
-       if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
-         uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
-         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:0)
-         if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
-         uniforms.hullCount.value++
-       }
-       const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,localStorm(c.y))
-       m.rotation.z=pose.roll
-       m.rotation.x=pose.pitch
-       m.position.y+=pose.heave
-     }
-     if(c.loss){
-       if(kind==='ship'){
-         if(!fires.has(c.id))fires.set(c.id,shipEffects(scene))
-         fires.get(c.id)(m,{...c,length:vesselFor(b?.c,c.id)?.length},t,height,depth,s.time)
-       }
-       m.rotation.z+=c.loss===2 ? .3+descent(c)*.01 : .13
-       m.rotation.x-=Math.min(.55,descent(c)*.025)
-     }
-   }
-   if(b?.plan)spar??=surveySpar(scene)
-   spar?.(b?.plan?s.goal:null,locate,camera,below,t,localStorm(s.goal?.y),heading)
-   foam(b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
-   let shake=0
-   if(b||effects){
-     effects??=[damagePlume(scene),damagePlume(scene)]
-     const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
-     const ownFlash=effects[0](boat,b&&s,s,b?.strain?(b.impactAt??-100):b?.lastOwn,depth,t,height,b?.own,history,fraction)
-     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
-     shake=(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
-   }
-   displayed.x=s.x;displayed.y=s.y;displayed.depth=s.depth;displayed.heading=s.heading
-   if(held){
-     camera.lookAt(look.copy(held.direction).add(camera.position))
-   }else{
-     camera.position.y+=shake*Math.sin(t*79)
-     camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
-       origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
-     if(inWake||group)camera.lookAt(origin)
-   }
    const inset=ownLow&&!transit&&render.followBoat?render.bridgeInset:0
    if(inset)camera.updateMatrixWorld()
    const rise=held?.rise??bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
@@ -1386,10 +1425,11 @@ export function createOcean(canvas){
      }
    }
    kelp(patch,bed,camera,s.time+fraction,light)
+   gravel(patch,bed,camera,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?wakeLift(s,boat.userData.bottom,clearance):undefined)
-   trail.draw(s,t,light,camera.position.y>depth)
+   trail.draw(s,t,light,!submerged)
    const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
    if(wildlife){
      const swim=s.time+fraction
@@ -1467,6 +1507,7 @@ export function createOcean(canvas){
    followElevation=undefined
    sharedOrbit=false
    trail.reset()
+   breaker.begin()
    cut=false
    render.preset('low')
    transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1;previousSubject=undefined

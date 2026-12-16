@@ -5,7 +5,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {build} from 'esbuild'
 
-const dir='docs/evidence/core219'
+const dir=process.env.DIR||'docs/evidence/core219'
 const input=JSON.parse(await readFile(dir+'/play/report.json','utf8'))
 const ocean=await readFile('ocean.js','utf8')
 function section(a,b){

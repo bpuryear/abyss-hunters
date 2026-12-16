@@ -1,0 +1,31 @@
+{
+  "method": "Theoretical sum of projected point-square areas at one fixed distance. Overlaps count repeatedly. Only age clipping changes. This estimate excludes occlusion, other fades and hardware rasterization. It does not measure GPU timing.",
+  "heightPx": 900,
+  "verticalFovDeg": 46,
+  "rangeM": 100,
+  "seedSha256": "1bc59f52babac6aba394c446ca6272d4509f72b35004396c648a715ca96df8e4",
+  "results": [
+    {
+      "clockSeconds": 1,
+      "historySeconds": 1,
+      "total": 1400,
+      "live": 189,
+      "projectedSquarePixels": {
+        "before": 588588,
+        "after": 11255
+      },
+      "reductionPercent": 98.09
+    },
+    {
+      "clockSeconds": 8,
+      "historySeconds": 8,
+      "total": 1400,
+      "live": 1185,
+      "projectedSquarePixels": {
+        "before": 592480,
+        "after": 400386
+      },
+      "reductionPercent": 32.42
+    }
+  ]
+}

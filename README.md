@@ -62,7 +62,7 @@
 
 **0.190 · [Exterior framing](docs/FRAME190.md)** · Orbit behind Sable with the corner HUD open to see the stern and wash above the controls.
 
-**0.189 · [Submerged stern wash](docs/WASH189.md)** · Watch the water behind Sable while changing speed and turning in Open ocean. Scroll out to see more of the trail.
+**0.189 · [Submerged stern wash](docs/WASH189.md) · [Profile comparison](docs/ROLLING_WATER.md)** · Watch the water behind Sable while changing speed and turning in Open ocean. Scroll out to see more of the trail.
 
 **0.188 · [Underwater visibility](docs/WATER188.md)** · Suspended particles retain more consistent brightness across resolution changes. Seabed texture fades with distance.
 
@@ -403,10 +403,13 @@ For the optional Glass Tide patrol, enter the gold circle, then set course to th
 
 ## Reproduce
 
+The optional [North Atlantic art studio](docs/ART_STUDIO.md) builds editable Blender scenes, a field guide and two playable companions.
+
 - Run `npm test` for mission and state regressions, `npm run bench` for seeded outcomes and `npm run bench -- --trace` for rival decisions.
 - Run `npm run build` for the static site, then `npm run offline` for a self-contained dist/Abyss.html. Serve dist over HTTP if local pages or local storage are restricted. The standalone build inlines the library and font notices.
 - With the development server running, use `node tools/patrol.js` and `node tools/capture.js`. Override CHROME with an installed Chromium executable and URL with the exact test page. Results go to results/. On macOS a typical path is /Applications/Google Chrome.app/Contents/MacOS/Google Chrome.
 - [Current evidence](docs/PLAYTESTS.md) • [Known issues](docs/KNOWN_ISSUES.md) • [Project state](docs/PROJECT_STATE.md)
+- [Optional Pelagic survey and four animated Blender animals](docs/PELAGIC_SURVEY.md)
 
 Original procedural models and synthesis. Title illustration generated for this project with OpenAI image generation. Three.js (MIT), Lucide (ISC and MIT), Libre Franklin, Libre Baskerville and IBM Plex Mono (OFL). Review distribution licensing before commercial release.
 

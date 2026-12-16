@@ -1,0 +1,482 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "broadsideDrag": {
+    "x": 120,
+    "y": 28
+  },
+  "drag": {
+    "x": 155,
+    "y": 15
+  },
+  "sha256": "e2bac31830f793910ec4baaa8549ce3ff1ee9367add549963081949364ad5c23",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "broadside": {
+    "angle": "313°",
+    "clock": "00:08 / 22:00",
+    "paused": true,
+    "range": "7.72 km",
+    "helm": {
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "actual": [
+        "036°",
+        "9 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 125646
+  },
+  "order": {
+    "heading": "72",
+    "speed": "16",
+    "depth": "38",
+    "actual": [
+      "036°",
+      "9 kn",
+      "38 m"
+    ]
+  },
+  "turn": {
+    "angle": "330°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 126430
+  },
+  "stern": {
+    "angle": "022°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 132010
+  },
+  "restored": {
+    "angle": "022°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 132349
+  },
+  "returned": {
+    "angle": "330°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 126442
+  },
+  "start": {
+    "angle": "022°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 132000
+  },
+  "film": {
+    "fps": 16,
+    "frames": [
+      {
+        "file": "frame-000.jpg",
+        "ms": 63,
+        "sha256": "ae73651f11f43f7ab444cf1539203b8c4b813460b4866b55c95c909e38d10898"
+      },
+      {
+        "file": "frame-001.jpg",
+        "ms": 125,
+        "sha256": "3a8fd176b22d6b2fd179193272942fdc1e98dc57b7427595feacb7e7e8e81631"
+      },
+      {
+        "file": "frame-002.jpg",
+        "ms": 188,
+        "sha256": "d8b7e8e857487b68717f1dd7f211a30210e1900b5b3b7fbc3415f49799433e62"
+      },
+      {
+        "file": "frame-003.jpg",
+        "ms": 250,
+        "sha256": "6190180d6101fa4bbaa51b70d06a24be19d5423447db896edb16f64de88779f9"
+      },
+      {
+        "file": "frame-004.jpg",
+        "ms": 313,
+        "sha256": "5230fbe9d35ca0511dd4d1edc880e4740092921f8470c25391a34736000dce18"
+      },
+      {
+        "file": "frame-005.jpg",
+        "ms": 375,
+        "sha256": "96a763e153b2ed297d72c60835e37750a5bc4561a6663b8dd37afa69f2789dbc"
+      },
+      {
+        "file": "frame-006.jpg",
+        "ms": 438,
+        "sha256": "24bda3713497eab6abdbec58e5bcb30b0fced88d297d7d027033a89aa0de05cb"
+      },
+      {
+        "file": "frame-007.jpg",
+        "ms": 500,
+        "sha256": "4e71ab7fa15006592fbd6419766dc29b79e5894e1c2a9695c869ad3c4247ce6e"
+      },
+      {
+        "file": "frame-008.jpg",
+        "ms": 563,
+        "sha256": "cfd63df27a0e266023ef21dec7719644d814630624fc20c96d0909b1ead4fe6a"
+      },
+      {
+        "file": "frame-009.jpg",
+        "ms": 625,
+        "sha256": "060477a9ac8f5458ffbdfa2c98b2c238d7680f8bbc24571f00faeb80b7128369"
+      },
+      {
+        "file": "frame-010.jpg",
+        "ms": 688,
+        "sha256": "c772fbc708578702fe3dbd59bc50f58d7c6a284146ca16f85fdc48d63dd2652c"
+      },
+      {
+        "file": "frame-011.jpg",
+        "ms": 750,
+        "sha256": "2c7865fa147ca3ed58677cffc11cde131a007c3854e2e5d0be42631c102140f5"
+      },
+      {
+        "file": "frame-012.jpg",
+        "ms": 813,
+        "sha256": "20d0c1ba12658eff17d203ad11c1965cccf54235368e5a349c01559e02f2b423"
+      },
+      {
+        "file": "frame-013.jpg",
+        "ms": 875,
+        "sha256": "d1aa67ad6a692c33a85518a65bf1f088e4446f463db1e636cc6870f62afecb26"
+      },
+      {
+        "file": "frame-014.jpg",
+        "ms": 938,
+        "sha256": "50b79c22a46cb467278fd7df3b73fc5a0049d2e18588037151968a00bd28fd52"
+      },
+      {
+        "file": "frame-015.jpg",
+        "ms": 1000,
+        "sha256": "362963cc4174e75a9143d07badfc974246e94aeb81373de0728d490b69298234"
+      },
+      {
+        "file": "frame-016.jpg",
+        "ms": 1063,
+        "sha256": "be58292eef60467781d0fee8bb21241a9c6969f0ebb50bba865e622508ee1109"
+      },
+      {
+        "file": "frame-017.jpg",
+        "ms": 1125,
+        "sha256": "1eb6eac71efe966a40da6a0457acada9c46c26f99c5bb03144536db1f167de75"
+      },
+      {
+        "file": "frame-018.jpg",
+        "ms": 1188,
+        "sha256": "77bbdf96fbaaf36a42ecfa17a13f5971d3ed528b3eb99febb5b9ad82f34d1966"
+      },
+      {
+        "file": "frame-019.jpg",
+        "ms": 1250,
+        "sha256": "e75f83db3c993d94eac5ed1dd4ca86bf694058e96265eeb2c96de8fc40fab8a4"
+      },
+      {
+        "file": "frame-020.jpg",
+        "ms": 1313,
+        "sha256": "5491a29cfdbc8e3e80c91cfd479a6839ddcbc6fa45829d0a7e1e81ecc9ba2f90"
+      },
+      {
+        "file": "frame-021.jpg",
+        "ms": 1375,
+        "sha256": "838324747d489b1927514eae2f8a45f5303435dfbb0a9a8c45f67eed95a7bd0c"
+      },
+      {
+        "file": "frame-022.jpg",
+        "ms": 1438,
+        "sha256": "ce97e06bf2b96a98f64b050fce09791f1acba48dfb0a198b6a16e2f9eb72cb6b"
+      },
+      {
+        "file": "frame-023.jpg",
+        "ms": 1500,
+        "sha256": "434dc099bdf5f0917ddc7a973b78a45bcf772b52d40b82fba9d1a20df830cafb"
+      },
+      {
+        "file": "frame-024.jpg",
+        "ms": 1563,
+        "sha256": "ac5dd0dbea50c13e3ee626944164d23191d274b6e4c21f634dcfb79477f199af"
+      },
+      {
+        "file": "frame-025.jpg",
+        "ms": 1625,
+        "sha256": "fc55bb21e812aae62ef371aa9d1c007c172f2fc29c80cd90fd1e4a64a9eeda6b"
+      },
+      {
+        "file": "frame-026.jpg",
+        "ms": 1688,
+        "sha256": "0dd12ba93bd143ad9dfbe98fb51122d7edf6424c6b8e7d33da87ca8c5a1906e5"
+      },
+      {
+        "file": "frame-027.jpg",
+        "ms": 1750,
+        "sha256": "4fd3d9d6bf7ba9f6456825c80826727d7995fa6be29d61a84ecccc68465e5d55"
+      },
+      {
+        "file": "frame-028.jpg",
+        "ms": 1813,
+        "sha256": "8199885fb172225e2f840f6d78577cefa8b632653d53adb995e4385cedc3a940"
+      },
+      {
+        "file": "frame-029.jpg",
+        "ms": 1875,
+        "sha256": "1edb772de5a1fc158299fff1e69255c10254445d1f2328a0e643e86bf11260dd"
+      },
+      {
+        "file": "frame-030.jpg",
+        "ms": 1938,
+        "sha256": "7e4d624b9a9851ca98e4f689906d871492bf42f1f13ac9dca618657515a7f957"
+      },
+      {
+        "file": "frame-031.jpg",
+        "ms": 2000,
+        "sha256": "8405aa999feee5a8c62b1607362ff4d77a1c3a01b0351ee51d611db5c4fb8716"
+      },
+      {
+        "file": "frame-032.jpg",
+        "ms": 2063,
+        "sha256": "b3f81c80a15e3c4422a09d50adb365d48577135dc12caed813de675958739e63"
+      },
+      {
+        "file": "frame-033.jpg",
+        "ms": 2125,
+        "sha256": "69813336ac0b45f7b00bb9a6f3bef355b6293112c420837127325d50471ba7d5"
+      },
+      {
+        "file": "frame-034.jpg",
+        "ms": 2188,
+        "sha256": "387dede03c43282f883f4e840fe83bf78410414ddc5c0075a8a13513bdcca250"
+      },
+      {
+        "file": "frame-035.jpg",
+        "ms": 2250,
+        "sha256": "e0e9fb483857faff905e2639ef17d4373918f5a34c9d6b30622bd1b820b085f7"
+      },
+      {
+        "file": "frame-036.jpg",
+        "ms": 2313,
+        "sha256": "a8b78903f1f875475cf0bb2a19f5e34b404ccb0dc4a97eedc4bed45dd3e37d12"
+      },
+      {
+        "file": "frame-037.jpg",
+        "ms": 2375,
+        "sha256": "0814530393d2693837cdfda02f7a8d527446599db91e1fddf25afb621e9ca4de"
+      },
+      {
+        "file": "frame-038.jpg",
+        "ms": 2438,
+        "sha256": "836c48d8b471c7964b33637f0cfffb3df98521ebabf2fadfb8048c8ca8faeee6"
+      },
+      {
+        "file": "frame-039.jpg",
+        "ms": 2500,
+        "sha256": "44295dd33b85cd0fac5cb0003e3d2726d86bb734f63d1290f4b87cf139465621"
+      },
+      {
+        "file": "frame-040.jpg",
+        "ms": 2563,
+        "sha256": "9b2bb2d0ca78706eeb5e3993d207b28f677716fe08141361ab767b5d10f14dcd"
+      },
+      {
+        "file": "frame-041.jpg",
+        "ms": 2625,
+        "sha256": "536e4a615d47a715e0a59bd64190107a522c768a024363591c74c9b0d0d2bf5b"
+      },
+      {
+        "file": "frame-042.jpg",
+        "ms": 2688,
+        "sha256": "d55188dc4a8a5e13400e0eb9fa94add478df9bf301e46a0ecfc7bc6bc14c3bb2"
+      },
+      {
+        "file": "frame-043.jpg",
+        "ms": 2750,
+        "sha256": "3eb96d1a24bb38726666ff6edb789e2a5eb97bb77ded653ca1b870e021996fdd"
+      },
+      {
+        "file": "frame-044.jpg",
+        "ms": 2813,
+        "sha256": "9044f490b5a6c6ea928500ba556bd31c0ac162db13cac37b850c6134ffe8831c"
+      },
+      {
+        "file": "frame-045.jpg",
+        "ms": 2875,
+        "sha256": "1a86dd6f00365e09b2a071417d16722efbef83dafe57bb713fba8f7270827c87"
+      },
+      {
+        "file": "frame-046.jpg",
+        "ms": 2938,
+        "sha256": "fb0b13adad289d5e54d08fd6cdc858613fbf66f0d4030dd06cdc53db00a37e2a"
+      },
+      {
+        "file": "frame-047.jpg",
+        "ms": 3000,
+        "sha256": "aa832fdf118a5d7fe19d51da4c09555da33c2f632cdb792592170698ce22413a"
+      },
+      {
+        "file": "frame-048.jpg",
+        "ms": 3063,
+        "sha256": "2d1b8985aa468758e3bb258962e25e0383c490b8aa87998217f95a885052d2e4"
+      },
+      {
+        "file": "frame-049.jpg",
+        "ms": 3125,
+        "sha256": "d6aab64508006e7eb814a7c4addecca4cd25bbce52974462eb11a22ab3621c1f"
+      },
+      {
+        "file": "frame-050.jpg",
+        "ms": 3188,
+        "sha256": "32301202de31114915132e4ce20c5ba7d0ab3d045b77ed5d5bc7b26fdeaef2af"
+      },
+      {
+        "file": "frame-051.jpg",
+        "ms": 3250,
+        "sha256": "e5b6fd8cbca4fdf6fcf53d76eed4e1141b31dd86cee11f82705e00bd91e50f27"
+      },
+      {
+        "file": "frame-052.jpg",
+        "ms": 3313,
+        "sha256": "7500eaf797c8368ed4f7416919ea96135eac75227314ae6fe969677715cf4d9c"
+      },
+      {
+        "file": "frame-053.jpg",
+        "ms": 3375,
+        "sha256": "4d500d0cb1f4aa97dbeac1671c8fa8daf9c6bd1708b3e62d1f1b91d9c3b43379"
+      },
+      {
+        "file": "frame-054.jpg",
+        "ms": 3438,
+        "sha256": "b99ce3e18dae739ad28dc0c035d880629e8e317c1e9972f8cac8200f7ac1cc7d"
+      },
+      {
+        "file": "frame-055.jpg",
+        "ms": 3500,
+        "sha256": "6f293f37096f8a07894333671254f414ff25bbe5c0a0867d1a849f3f2c072817"
+      },
+      {
+        "file": "frame-056.jpg",
+        "ms": 3563,
+        "sha256": "89a8a9447d33e442adb8843b8661528af6b33807c782c7c254fb374db2bd6c82"
+      },
+      {
+        "file": "frame-057.jpg",
+        "ms": 3625,
+        "sha256": "a61d985b9325d7c00aeb92d7eacd94fd32c9045d948ebc3feb5b263cc99d0a87"
+      },
+      {
+        "file": "frame-058.jpg",
+        "ms": 3688,
+        "sha256": "d789096aad4458cf8db109a4d2ab32b74ff07a3b3091df3fe2fbf5efd9d77ca5"
+      },
+      {
+        "file": "frame-059.jpg",
+        "ms": 3750,
+        "sha256": "47541a8a01507a35ac903773b43ae845464e47737191262e010c9c7075dd30d2"
+      },
+      {
+        "file": "frame-060.jpg",
+        "ms": 3813,
+        "sha256": "231c6c890a95c1f07334c8c20d161d0b56af791b5fc6be61c539a784ae426533"
+      },
+      {
+        "file": "frame-061.jpg",
+        "ms": 3875,
+        "sha256": "c9d35e6a719f5b4f7794665a0b3b0f98cfc69d5a01974621e7feb2f21ccb7718"
+      },
+      {
+        "file": "frame-062.jpg",
+        "ms": 3938,
+        "sha256": "da6c1a70646848b8114f6cd2001d75a6773dfae9bf5c459981ef521b4ba630d0"
+      },
+      {
+        "file": "frame-063.jpg",
+        "ms": 4000,
+        "sha256": "b02360a2662254093b88fcccd859ec7904bebbe82f72454511418518c41998e5"
+      }
+    ],
+    "startOrders": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38"
+    },
+    "endOrders": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38"
+    }
+  },
+  "end": {
+    "angle": "030°",
+    "clock": "00:20 / 22:00",
+    "paused": true,
+    "range": "7.66 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "060°",
+        "15 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 132268
+  },
+  "passed": true
+}

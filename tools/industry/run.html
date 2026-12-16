@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Abyss · Offshore</title>
+<style>
+*{box-sizing:border-box}body{height:100vh;margin:0;background:#082332;color:#fef8e8;font:15px system-ui;overflow:hidden;font-variant-numeric:tabular-nums}
+#world,#bridge,#veil{position:fixed;inset:0;width:100%;height:100%}
+#world{touch-action:none;cursor:grab}#world:active{cursor:grabbing}
+#bridge{pointer-events:none;background:linear-gradient(#04131fba,transparent 18%,transparent 72%,#04131fd6)}
+#veil{display:grid;place-content:center;color:#ffcf87;letter-spacing:.16em;background:#061927}
+#title{font:normal clamp(32px,3vw,60px) Georgia,serif;letter-spacing:-.02em;line-height:1.2;margin:3px 0 4px;text-shadow:0 1px 6px #07141f80}
+small,#course,#read,#serial,#mission,.hint{font:13px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+#mast{position:absolute;top:4%;left:3%;text-shadow:0 1px 3px #07131f}
+small,#serial{color:#ffd08a}#serial{font-weight:bold}#course{line-height:1.5}
+button{pointer-events:auto;cursor:pointer;min-height:38px;padding:0 14px;border:1px solid #b2dae94a;border-radius:3px;background:#071924de;color:#f7f2e9;font:14px system-ui}
+button:hover,button:focus-visible{border-color:#ffe4aa;background:#203c47}button[aria-pressed=true]{color:#081e24;background:#93e2d6;border-color:#93e2d6}
+button:disabled{color:#929ea0;cursor:default}nav,#bottom,#tools,#tele,#actions,header{display:flex;align-items:center;gap:6px}
+#tools{position:absolute;top:4%;right:3%;flex-wrap:wrap;justify-content:end;max-width:55%}
+#bottom{position:absolute;left:3%;bottom:4%;flex-direction:column;align-items:start;gap:12px}
+#assignment{background:#061925df;padding:17px 20px;border-left:3px solid #ffc375;width:min(348px,93vw)}
+#mission{font-size:12px;color:#ffd08a}#task{font:23px Georgia;margin:7px 0}
+#read{font-size:14px;color:#b4ece8}#actions{margin-top:13px}
+#finish:not(:disabled){background:#ffca77;color:#0b2230}
+#radar{position:absolute;bottom:4%;right:3%;border:1px solid #c5e2db55;border-radius:50%;width:clamp(160px,16vw,246px);aspect-ratio:1}
+#tele{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);gap:4px}
+#tele button{touch-action:none;user-select:none;min-width:49px;font:16px monospace}#neutral{font-size:13px!important}
+#message{position:absolute;top:17%;left:50%;transform:translateX(-50%);background:#061c2bdc;padding:9px 18px;border-radius:3px;text-align:center}
+.hint{font-size:11px;color:#d5e0e5;text-shadow:0 1px 3px #000}
+#return{background:#ffcc80;color:#122332}#nameplate{color:#d5e6ea}
+[hidden]{display:none!important}
+@media(max-width:1120px){#assignment{width:280px;padding:12px}#assignment button{font-size:13px;padding:0 7px}#tele{left:auto;right:3%;transform:none}#radar{bottom:calc(4% + 56px)}#tools{max-width:54%}.hint{display:none}}
+@media(max-width:740px),(max-height:570px){
+button{font-size:12px;min-height:33px;padding:0 8px}small,#mission,#read,#course,#serial{font-size:10px}
+#title{font-size:26px}#mast{top:14px}#tools{top:12px;gap:3px}
+#assignment{padding:8px 11px;width:auto;max-width:96vw}#task{font-size:18px}#radar,.hint,#nameplate{display:none}
+#actions{margin-top:8px}#tele button{padding:0 6px;min-width:31px}
+#bottom{gap:5px}#tools button{font-size:11px}#tele{gap:2px}}
+@media(max-width:555px){#tele{left:3%;bottom:12px}#bottom{bottom:53px}#tools{max-width:47%}#message{top:30%;width:84%}
+#mast{max-width:48%}#return{max-width:95%}#serial{letter-spacing:0}}
+</style></head>
+<body>
+<canvas id="world" aria-label="Offshore pilot launch, drag to orbit and scroll to zoom"></canvas>
+<div id="bridge">
+ <div id="mast"><div id="serial">PROJECT ABYSS &nbsp; / &nbsp; 1987</div><h1 id="title">Nordlys</h1><div id="course"></div></div>
+ <nav id="tools" aria-label="Cameras"></nav>
+ <div id="message" role="status" hidden></div>
+ <canvas id="radar" width="480" height="480" aria-label="North-up service chart"></canvas>
+ <div id="bottom">
+  <div id="assignment">
+   <div id="mission"></div><div id="task"></div><div id="read"></div>
+   <div id="actions"><button id="auto">Steer to stop</button><button id="finish">Transfer [F]</button><button id="restart">Reset</button></div>
+  </div>
+  <nav><button id="route" hidden title="Start the next route"></button><button id="pause">Pause</button><button id="pace">1×</button><button id="hud">Hide HUD</button><button id="exit" hidden>Leave</button></nav>
+  <div class="hint">Drag to orbit &nbsp; / &nbsp; Wheel to zoom &nbsp; / &nbsp; H hides instruments</div>
+ </div>
+ <nav id="tele" aria-label="Launch controls">
+  <button data-key="a" aria-label="Port">A ←</button><button data-key="w" aria-label="Increase throttle">W ↑</button>
+  <button id="neutral" data-key="x">STOP</button><button data-key="s" aria-label="Reduce throttle">S ↓</button><button data-key="d" aria-label="Starboard">D →</button>
+ </nav>
+</div>
+<div id="veil">OFFSHORE &nbsp; / &nbsp; NORWEGIAN SEA</div>
+<script type="application/json" id="ships">SHIP_DATA</script>
+<script>SHIP_CODE</script>
+<!-- THREE_LICENSE -->
+</body></html>

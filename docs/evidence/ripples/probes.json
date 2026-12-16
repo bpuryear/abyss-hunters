@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "floor": "32860b08e9dbb1bde4cd4ff0cd1e5460ce9052171ec20dce37065ecb7e6e9079",
+  "bundle": "c537b54b2136033e421606579cb3a442edf4d8c1ef4c622bf6c14fe03f230687",
+  "frames": [
+    {
+      "file": "sand-overhead.jpg",
+      "x": -420,
+      "y": 90,
+      "height": 12,
+      "pitch": 90,
+      "bed": "gebco26-2-0",
+      "depth": 83.17759999999998,
+      "clearance": 12,
+      "eye": [
+        -420,
+        90
+      ],
+      "sha256": "38a165322535709cdecc0bc2b317fe3b87bcb320922cab04ea17370e3cd60753"
+    },
+    {
+      "file": "sand-oblique.jpg",
+      "x": -420,
+      "y": 90,
+      "height": 7,
+      "pitch": 44,
+      "bed": "gebco26-2-0",
+      "depth": 88.17759999999998,
+      "clearance": 6.93737112662194,
+      "eye": [
+        -420,
+        82.75128780346601
+      ],
+      "sha256": "ff5096aae5d191fed66091b52bf969a63de008dac9481e596b745e797bf8aba3"
+    },
+    {
+      "file": "sand-low.jpg",
+      "x": -420,
+      "y": 90,
+      "height": 3.5,
+      "pitch": 25,
+      "bed": "gebco26-2-0",
+      "depth": 91.67759999999998,
+      "clearance": 3.4351501107237823,
+      "eye": [
+        -420,
+        82.49422577821655
+      ],
+      "sha256": "adb444288628b9074e6f45864369cae0100b6f21019264e2d83ae10978f28a9f"
+    },
+    {
+      "file": "edge-overhead.jpg",
+      "x": -90,
+      "y": -150,
+      "height": 12,
+      "pitch": 90,
+      "bed": "gebco26-2-0",
+      "depth": 90.67199999999993,
+      "clearance": 12,
+      "eye": [
+        -90,
+        -150
+      ],
+      "sha256": "d9e64aaebea03d221ea3928d161af355546aeead9fba16603a8d10370d8f8775"
+    },
+    {
+      "file": "edge-oblique.jpg",
+      "x": -90,
+      "y": -150,
+      "height": 7,
+      "pitch": 44,
+      "bed": "gebco26-2-0",
+      "depth": 95.67199999999993,
+      "clearance": 6.913595350617285,
+      "eye": [
+        -90,
+        -157.248712196534
+      ],
+      "sha256": "17ded74ce66cbeb4a25e365211382a02cf9c9fa8f563f8a2442245b20c702dda"
+    },
+    {
+      "file": "edge-low.jpg",
+      "x": -90,
+      "y": -150,
+      "height": 3.5,
+      "pitch": 25,
+      "bed": "gebco26-2-0",
+      "depth": 99.17199999999993,
+      "clearance": 3.4105311712763324,
+      "eye": [
+        -90,
+        -157.50577422178347
+      ],
+      "sha256": "1d467ca805fce99c389b122da256df220e76320c9fda0ddba45b182bff9ce09a"
+    }
+  ]
+}

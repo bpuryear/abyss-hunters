@@ -1,0 +1,64 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha256": "976e2d8e5fe9d9a1dbd0c0c04592b9b0d17241cc2de333bf6de6e21477ec4904",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "approach",
+      "angle": "273°",
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "approach.jpg",
+      "sha256": "9c49ab17d8d371b7498d7fffa4e9ba8a451252b1f1b43c0cc00cfd53b46c9f56"
+    },
+    {
+      "name": "low",
+      "angle": "309°",
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "low.jpg",
+      "sha256": "d80a3e81919f6c9a0787325671e8d1548fd3a1816803a1534529463e46aa754c"
+    },
+    {
+      "name": "oblique",
+      "angle": "264°",
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "oblique.jpg",
+      "sha256": "ac547df42a983ca1caadbc3d4d8df4ec97c6d07142d34786e9f65ebfe282adfe"
+    }
+  ],
+  "errors": [],
+  "target": "105",
+  "mission": "Norwegian Sea",
+  "opening": {
+    "clock": "00:00 / 22:00",
+    "depth": "38 m",
+    "clearance": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "orders": [
+      "36",
+      "9",
+      "105"
+    ]
+  },
+  "near": {
+    "clock": "01:12 / 22:00",
+    "depth": "105 m",
+    "clearance": "Under keel 5 m\nLimit 165 m\nStress 0%",
+    "orders": [
+      "36",
+      "9",
+      "105"
+    ]
+  },
+  "passed": true
+}

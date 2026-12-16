@@ -1,0 +1,225 @@
+{
+  "baseline": "f8e2a186fdde827b2b82ae38de3c8c6714c3b761",
+  "node": "v24.22.3",
+  "tiles": 384,
+  "before": {
+    "kelpJS": "7dd3d5c31e1e0e3ff386c096734617410dad5cafc50be2e1d40085a6120e13b6",
+    "perChart": [
+      {
+        "id": "gebco26-0-0",
+        "roots": 6712,
+        "axial22m": [
+          0.6187,
+          0.6372
+        ]
+      },
+      {
+        "id": "gebco26-0-1",
+        "roots": 6698,
+        "axial22m": [
+          0.624,
+          0.6301
+        ]
+      },
+      {
+        "id": "gebco26-0-2",
+        "roots": 6597,
+        "axial22m": [
+          0.6274,
+          0.6151
+        ]
+      },
+      {
+        "id": "gebco26-2-0",
+        "roots": 6722,
+        "axial22m": [
+          0.6307,
+          0.5991
+        ]
+      },
+      {
+        "id": "gebco26-2-1",
+        "roots": 6490,
+        "axial22m": [
+          0.6131,
+          0.6214
+        ]
+      },
+      {
+        "id": "gebco26-2-2",
+        "roots": 6553,
+        "axial22m": [
+          0.6224,
+          0.6134
+        ]
+      }
+    ],
+    "meanAxial22m": 0.621,
+    "localMaxAxis22m": {
+      "min": 0.493,
+      "p05": 0.5897,
+      "median": 0.6714,
+      "p95": 0.7425,
+      "max": 0.8211,
+      "mean": 0.6694
+    },
+    "totalRoots": 39772,
+    "rootsPerHectare": 59.4427,
+    "nearestMetres": {
+      "min": 0.77,
+      "p05": 0.9389,
+      "median": 1.7903,
+      "p95": 3.3065,
+      "max": 4.3289,
+      "mean": 1.9268
+    },
+    "rootsWithNeighbourBelow50cm": 0,
+    "sitesPerCall": {
+      "min": 258,
+      "p05": 290,
+      "median": 340,
+      "p95": 389,
+      "max": 447,
+      "mean": 340.526
+    },
+    "within25m": {
+      "min": 0,
+      "p05": 3,
+      "median": 12,
+      "p95": 22,
+      "max": 33,
+      "mean": 12.1979
+    },
+    "within84m": {
+      "min": 74,
+      "p05": 102,
+      "median": 131,
+      "p95": 161,
+      "max": 179,
+      "mean": 131.9896
+    },
+    "batchMs": [
+      8.0601,
+      8.413,
+      8.1765,
+      9.1016,
+      8.2527,
+      8.3645,
+      8.2661,
+      8.2095,
+      8.3457,
+      9.1439
+    ],
+    "medianUsPerPlacement": 21.6299
+  },
+  "after": {
+    "kelpJS": "fb91aa89f37f40d36037366c0f875be7bc0dc9fea9b1bfd771c8f91f653ba8cf",
+    "perChart": [
+      {
+        "id": "gebco26-0-0",
+        "roots": 6610,
+        "axial22m": [
+          0.0387,
+          0.1855
+        ]
+      },
+      {
+        "id": "gebco26-0-1",
+        "roots": 6624,
+        "axial22m": [
+          0.0233,
+          0.1941
+        ]
+      },
+      {
+        "id": "gebco26-0-2",
+        "roots": 6483,
+        "axial22m": [
+          0.0315,
+          0.2337
+        ]
+      },
+      {
+        "id": "gebco26-2-0",
+        "roots": 6657,
+        "axial22m": [
+          0.0847,
+          0.1612
+        ]
+      },
+      {
+        "id": "gebco26-2-1",
+        "roots": 6373,
+        "axial22m": [
+          0.0621,
+          0.3461
+        ]
+      },
+      {
+        "id": "gebco26-2-2",
+        "roots": 6457,
+        "axial22m": [
+          0.1096,
+          0.2452
+        ]
+      }
+    ],
+    "meanAxial22m": 0.143,
+    "localMaxAxis22m": {
+      "min": 0.1327,
+      "p05": 0.2405,
+      "median": 0.4747,
+      "p95": 0.698,
+      "max": 0.8367,
+      "mean": 0.4791
+    },
+    "totalRoots": 39204,
+    "rootsPerHectare": 58.5938,
+    "nearestMetres": {
+      "min": 0.6047,
+      "p05": 0.8342,
+      "median": 1.5815,
+      "p95": 2.9791,
+      "max": 4.1952,
+      "mean": 1.7159
+    },
+    "rootsWithNeighbourBelow50cm": 0,
+    "sitesPerCall": {
+      "min": 243,
+      "p05": 284,
+      "median": 335,
+      "p95": 387,
+      "max": 426,
+      "mean": 335.9453
+    },
+    "within25m": {
+      "min": 0,
+      "p05": 3,
+      "median": 12,
+      "p95": 22,
+      "max": 34,
+      "mean": 11.9557
+    },
+    "within84m": {
+      "min": 78,
+      "p05": 101,
+      "median": 129,
+      "p95": 159,
+      "max": 186,
+      "mean": 129.8151
+    },
+    "batchMs": [
+      9.6545,
+      9.6132,
+      9.4355,
+      10.0825,
+      9.7146,
+      9.7919,
+      9.7698,
+      9.4659,
+      9.5467,
+      10.008
+    ],
+    "medianUsPerPlacement": 25.2202
+  }
+}

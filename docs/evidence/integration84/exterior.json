@@ -1,0 +1,95 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "quality": "balanced",
+  "browser": "156.0.8078.79",
+  "sha256": "71a6df829c653ab44572cea62eeb9b5d71ddb4b6f270e9e21959700e23da7f37",
+  "frames": [
+    {
+      "file": "puffin-beam.jpg",
+      "subject": "PUFFIN",
+      "pose": "beam",
+      "common": false,
+      "clock": "00:00 / 22:00",
+      "buffer": [
+        1440,
+        900
+      ],
+      "sha256": "9f8faec383b9aaa913911bc3a3690bd7a18934849229a4104e93bae58b83f2c8"
+    },
+    {
+      "file": "puffin-quarter.jpg",
+      "subject": "PUFFIN",
+      "pose": "quarter",
+      "common": false,
+      "clock": "00:00 / 22:00",
+      "buffer": [
+        1440,
+        900
+      ],
+      "sha256": "83d4e9cf4aca9192461df178e2fdb46a0f19de46b4cd947fac028ca80ffd8d1f"
+    },
+    {
+      "file": "puffin-closest.jpg",
+      "subject": "PUFFIN",
+      "pose": "closest",
+      "common": false,
+      "clock": "00:00 / 22:00",
+      "buffer": [
+        1440,
+        900
+      ],
+      "sha256": "ac72e9b9014a13080fdedea00a2c04b2fb7c08fdba8a5c21d33976095867759a"
+    },
+    {
+      "file": "puffin-matched-beam.jpg",
+      "subject": "PUFFIN",
+      "pose": "beam",
+      "common": true,
+      "clock": "00:00 / 22:00",
+      "buffer": [
+        1440,
+        900
+      ],
+      "sha256": "44e4e6574935bccffc19d28c4a5ebf787331469d6654539b5825b6fca4df9e48"
+    },
+    {
+      "file": "fjord-matched-beam.jpg",
+      "subject": "FJORD",
+      "pose": "beam",
+      "common": true,
+      "clock": "00:00 / 22:00",
+      "buffer": [
+        1440,
+        900
+      ],
+      "sha256": "a23d9c2947a3ef043ebaeb55e8a36f715395662b128f294fffc289c755342f29"
+    },
+    {
+      "file": "fjord-beam.jpg",
+      "subject": "FJORD",
+      "pose": "beam",
+      "common": false,
+      "clock": "00:00 / 22:00",
+      "buffer": [
+        1440,
+        900
+      ],
+      "sha256": "fa1c3cdbfdc0fc9b63df71c7dee2f877bae6fd6712707387eb032bde5ea28b28"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "start": [
+    "36",
+    "9",
+    "38"
+  ],
+  "end": [
+    "36",
+    "9",
+    "38"
+  ]
+}

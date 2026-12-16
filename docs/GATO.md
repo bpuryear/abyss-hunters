@@ -1,5 +1,7 @@
 # Gato bridge study
 
+[Atlantic follow-up](ATLANTIC_BRIDGE.md) · Compare both player bridges at the same distance.
+
 At equal projected width the 1943 T class and 1944 Gato shared a rectangular tower. Repainting would leave their silhouettes identical. The player Gato now has a lower walk with railings around both ends, a narrower central bridge and staggered uprights. This is an original period impression. No particular boat or wartime refit is claimed.
 
 | 1600 × 900 at 38 m | Main 36b2369 | Revised |

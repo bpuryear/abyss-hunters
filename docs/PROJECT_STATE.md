@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Integrated exterior](INTEGRATION84.md) · Combined camera, chart and waterline checks for #84.
 [Patrol losses](LOSS_REVIEW.md) · The log distinguishes flooding from hull failure and lets the player revisit a repair order.
 [Turn response](TURN_HANDLING.md) · The regional helm carries momentum through course changes and shows the current direction of turn.
 [Independent shuttle](SHUTTLE_CHART.md) · Puffin stays selectable on the patrol chart during its own trips and berth stops.

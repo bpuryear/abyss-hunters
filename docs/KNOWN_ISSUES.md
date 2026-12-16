@@ -2,13 +2,13 @@
 
 **0.220 · [Depth forecast cursor](PROFILE220.md)** · A focused time can crowd the first grounding mark as the clock advances. At crossings hover favors the first equally close sample. Use the graph at coarse scales.
 
-- [0.219](KELP219.md) One kelp shape repeats, pale stone bases can show, and the coast can leave a thin seam in the top 3 m. Adaptive resolution may hide kelp during motion.
+- [0.219](KELP219.md) Some [mixed kelp stands](KELP_FORMS.md#breaking-up-the-planting-grid) still line up at a distance and the coast can leave a thin seam in the top 3 m. Adaptive resolution may hide kelp during motion.
 
 - [0.218](COAST218.md) The shallow Norwegian orbit obstruction is fixed in the test case. Check the 320 m transition on grazing views and as the eye crosses the surface.
 
-- [0.217](SHELF217.md) The revised material still has regular ripples and needs native frame timings.
+- [0.217](SHELF217.md) The [revised ripples](SAND_RIPPLES.md) still show some parallel runs and soft gravel at low angles. Native frame timings remain open.
 
-- [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware, rail aliasing and bow foam.
+- [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware and rail aliasing. The [bow foam review](BOW_FOAM.md) records repeated peaks and visible droplets on the liners.
 
 - [0.215](WILDLIFE215.md) Dolphin setup took 21 ms in one isolated CPU sample. Distant fish can resemble particles. The two northern charts use the same wildlife set.
 
@@ -132,7 +132,7 @@
 - The visual history follows Sable only. Other boats retain simplified drifting effects. Single battle scars reset on replay. Streams can overlap, become hard to distinguish at long range and intersect the sail on tight turns. No GPU performance claim follows from the Chromium captures.
 - The emergency patch preview compares sailing time and excludes closures, dwell and subsequent incidents. Early guided departures rarely punish always patching. Delayed departures expose the cost. These runs are scripted and offer no evidence about human comprehension or enjoyment.
 - In 0.15 the old main-route script (1, 3, 2) won 60/96 fresh campaigns at the standard helm order. With the helm set to maximum it won 96/96. The game still offers too little reason to moderate speed. At standard speed, Iceland seed 113 defeated this controller in every order and exit combination.
-- Matching ship attitude to surface patches improves continuity but long hulls can still clip crests. Sea level for the camera is the mean plane. Contact wakes still have no history. Submarine attenuation uses a simplified water path. The storm is a fictional game forecast.
+- Matching ship attitude to surface patches improves continuity but long hulls can still clip crests. The [camera follows the local wave](WATERLINE.md). Switching mesh density at a crest can still change the view abruptly. Contact wakes still have no history. Submarine attenuation uses a simplified water path. The storm is a fictional game forecast.
 
 - Desktop only. Historical theatres reuse Breakwater missions and a fictional common incident model. Period casts are provisional. Seven procedural shapes cover 36 vessel entries. Twenty entries rotate as observation-only traffic. They follow a public schedule without reacting to other vessels. The passage lock is a game rule. There is no collision response. Damage previews on those exhibits are cosmetic. The active ships have game damage stages. Detailed crew repair choices apply to Sable. No class-specific historical combat simulation.
 - Real outlines use generalized modern Natural Earth data. Elevation, port positions and the close island are invented. The exterior compresses horizon distances. The chart is illustrative. No detailed bathymetry or terrain collision for regional land. Local hazards still apply. No human realism rating or performance claim for high-resolution hardware.

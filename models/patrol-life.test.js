@@ -28,17 +28,18 @@ for(const make of [pod,shoal]){
     const scene=new T.Scene(),cam=new T.PerspectiveCamera(46,1.6,.25,6000)
     cam.position.set(42,10,-28)
     cam.lookAt(0,0,0)
-    const update=make(scene,new T.Vector3(-6,12,5)),mesh=scene.children[0]
+    const update=make(scene,new T.Vector3(-6,12,5))
+    const count=()=>scene.children.reduce((total,m)=>total+m.count,0)
     const bed={elevation:()=>-140}
     const lift=4
     let hidden=0
     for(let i=0;i<1600;i++){
       const args=[i*8.2,i*2.3,0,50,cam,i*.3,bed,[],1]
       update(...args)
-      const before=mesh.count
+      const before=count()
       update(...args,lift)
-      hidden+=Math.max(0,before-mesh.count)
-      for(let j=0;j<mesh.count;j++){
+      hidden+=Math.max(0,before-count())
+      for(const mesh of scene.children)for(let j=0;j<mesh.count;j++){
         const a=mesh.instanceMatrix.array,k=16*j
         assert.ok(Math.hypot(a[k+12],a[k+13]-lift,Math.max(0,Math.abs(a[k+14])-52))>10)
       }

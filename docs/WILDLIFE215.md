@@ -1,5 +1,7 @@
 # Wildlife in the patrol exterior · 0.215
 
+[Herring follow-up](SILVER_SHOALS.md) · Close markings, reduced distant geometry and a matched 122° pass.
+
 A moving reference near the camera makes the separation between the boat and the sea floor easier to see. The [art branch](PATROL_WILDLIFE.md) brought 31 cm herring and 2.62 m white-beaked dolphins into the same water as the player. This integration retains its Blender sources, packed geometry, skeletal stroke approximation and two instanced draws. Neither species creates a chart entry or changes the simulation.
 
 ## What changed in review

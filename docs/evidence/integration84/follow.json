@@ -1,0 +1,294 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "economy": false,
+  "browser": "156.0.8078.79",
+  "source": "working tree",
+  "bundle": "2d0d77df324b1a5abfecf81119e5de099c92c1a67ecee9646ee88a376178a703",
+  "frames": [
+    {
+      "file": "rise-37.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772307531357,
+      "y": -27813.846082526732,
+      "depth": 6.090623105513982,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "a53edbd37048dd4c511bcc2425b24764822bbc1ce2ed75692d6983ebade98516"
+    },
+    {
+      "file": "rise-38.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772308467724,
+      "y": -27813.84561434402,
+      "depth": 6.060415424415347,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "913e3fc0c749edb5cd82e9582ad1c1ba4b71a28883e37dd01b05bac4c97dc649"
+    },
+    {
+      "file": "rise-41.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772310301994,
+      "y": -27813.844697209275,
+      "depth": 6.002679997350397,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "2c52eb06a3f024b69770c238ff8122871a9bfaeb5d7e5326a8f618bc96f9ffc3"
+    },
+    {
+      "file": "rise-41-t2.jpg",
+      "t": 2,
+      "wet": true,
+      "x": -11123.458080053773,
+      "y": -27813.834250172207,
+      "depth": 6.102510466919872,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "0b514a013a5b999a6539870d180f2e7a7977f1bcc237779ac49eb3cbe58c8546"
+    },
+    {
+      "file": "rise-42.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.77231072468,
+      "y": -27813.844485867106,
+      "depth": 5.9896310338700935,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "e162552dec575a12eac85d7c6fc8be5d49112d7f8093ed009d985fb77c7c9b08"
+    },
+    {
+      "file": "rise-43.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772311089537,
+      "y": -27813.844303439364,
+      "depth": 5.97844091467566,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "cd94d8ab4b47a86fcec6514262de4082dba3777c8f7dccc8d26cdf5070acdaa2"
+    },
+    {
+      "file": "rise-44.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772311409044,
+      "y": -27813.84414368515,
+      "depth": 5.968696560350187,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "6675fb208bcd6d2336a281a684d1b3c163976c27a22cfa251a6f09c19ef8e4f6"
+    },
+    {
+      "file": "rise-44-t1.1666666666666667.jpg",
+      "t": 1.1666666666666667,
+      "wet": true,
+      "x": -11123.98578662002,
+      "y": -27813.83981724769,
+      "depth": 6.006466265108407,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "748239237498085ed9c25a8491e0ebcef9c772c823e2ef68beb7b9a4e7d38990"
+    },
+    {
+      "file": "rise-44-t1.176.jpg",
+      "t": 1.176,
+      "wet": true,
+      "x": -11123.979661850166,
+      "y": -27813.83976169206,
+      "depth": 6.00704877109859,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "9200fce5d40662b2a571c7f8a21bd05019f789d3ad344e5c731ab5f8b0d533ae"
+    },
+    {
+      "file": "rise-44-t1.1773.jpg",
+      "t": 1.1773,
+      "wet": true,
+      "x": -11123.978809072329,
+      "y": -27813.839753929522,
+      "depth": 6.007130214199304,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "334b13c80e1bddef061337793c0d1c08503f34398ec9c56309bb8791069593d6"
+    },
+    {
+      "file": "rise-44-t1.1775.jpg",
+      "t": 1.1775,
+      "wet": true,
+      "x": -11123.978677882598,
+      "y": -27813.839752734755,
+      "depth": 6.007142750587256,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "3975d4c301c04bb9d716c47e51b3ee58ee54ba01bfab0aec121d18d04ce9791c"
+    },
+    {
+      "file": "rise-44-t1.178.jpg",
+      "t": 1.178,
+      "wet": true,
+      "x": -11123.978349916277,
+      "y": -27813.83974974722,
+      "depth": 6.007174099348104,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "2d1ba288e5f43855211217361ab99653bebd73f84d8146edba37f820a1f0f311"
+    },
+    {
+      "file": "rise-44-t1.2083333333333333.jpg",
+      "t": 1.2083333333333333,
+      "wet": true,
+      "x": -11123.958474871159,
+      "y": -27813.83956685665,
+      "depth": 6.009096639641896,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "95465c78a18f074ee3cbfdaae403d0ed731478b32ea4da7d1b5ac7a15817ef0a"
+    },
+    {
+      "file": "rise-44-t2.jpg",
+      "t": 2,
+      "wet": true,
+      "x": -11123.458086934663,
+      "y": -27813.833742181592,
+      "depth": 6.071534217758037,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "ff946815a5be16c0a337a0f5f4abd0e447fe66011125f8febff99830d2fb9fc1"
+    },
+    {
+      "file": "rise-44-t4.jpg",
+      "t": 4,
+      "wet": true,
+      "x": -11122.441045823816,
+      "y": -27813.814372988705,
+      "depth": 6.295030858997648,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "5bc7ea21d2dae4dddc1bf4b49875b0819248034e78b17fd8ff2a553b7eb1a500"
+    },
+    {
+      "file": "rise-45.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772311692343,
+      "y": -27813.844002036756,
+      "depth": 5.9600988451706876,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "2f5cf2fffb038482a479f4056dc16f4e21a3445fadbe8fefbce91a94dceb6a3f"
+    },
+    {
+      "file": "rise-46.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772311946266,
+      "y": -27813.84387507457,
+      "depth": 5.952425837629173,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "ec8f37e4717797bf92f47c72fdf0c82a7782f58e75fc1bd9a2a41387ce45c2a0"
+    },
+    {
+      "file": "rise-60.jpg",
+      "t": 0,
+      "wet": true,
+      "x": -11124.772314069894,
+      "y": -27813.842813262134,
+      "depth": 5.889436557574159,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "sha256": "5424bdd76997e730caaa96764bbeb57c56e157beb494f98268e729421901226b"
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "pose": {
+      "x": -11125,
+      "y": -27700,
+      "depth": 9,
+      "heading": 0
+    },
+    "hullFloor": 20.628499999999995,
+    "bed": "gebco26-2-0",
+    "storm": 0.8715
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "poses": 128,
+  "msaa": 4,
+  "nearPixels": 2609.101960784376,
+  "farPixels": 2555.517647058879,
+  "shared": 2434.63921568632,
+  "union": 2729.980392156942,
+  "nearRGB": 836958,
+  "farRGB": 818848,
+  "deltaRGB": 121560,
+  "poseRGBRange": [
+    0.8556286692619324,
+    1.167680263519287
+  ],
+  "smallestProxyPixels": 4.007843017578125,
+  "coverageIoU": 0.8918156418562132,
+  "areaRatio": 0.9794625451473778,
+  "rgbRatio": 0.978362116139639,
+  "relativeDifference": 0.14524026295226283,
+  "instances": [
+    32,
+    12
+  ],
+  "uploadBytes": 3344
+}

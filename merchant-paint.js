@@ -25,6 +25,7 @@ export function deckShade(beam,scale){
 
 const header=yardHeader+`
 uniform sampler2D deckHeight;
+uniform bool tintedPanes;
 uniform vec2 deckUV;
 varying float finish;
 float shelter(vec2 offset){
@@ -59,9 +60,20 @@ const paint=`
     diffuseColor.rgb*=1.-.36*wet;
     diffuseColor.rgb+=vec3(.036,.048,.045)*yardLine(abs(tide-.56),.13,footprint)*grain;
   }else if(finish<1.5){
-    // Dark glazing and a narrow band of reflected sky.
     float shine=pow(.5+.5*sin(yardPos.y*3.4+cloud),4.);
-    diffuseColor.rgb=mix(vec3(.004,.013,.023),vec3(.068,.153,.18),.15*grain+.55*shine*closeUp);
+    vec3 glass=mix(vec3(.004,.013,.023),vec3(.068,.153,.18),.15*grain+.55*shine*closeUp);
+    if(tintedPanes){
+      // Keep a softer sky reflection over the baked pane colours.
+      // The grazing highlight depends on the viewing angle.
+      vec3 eye=normalize(vViewPosition);
+      vec3 pane=normalize(vNormal);
+      float edge=1.-abs(dot(eye,pane));
+      float horizon=dot(reflect(-eye,pane),viewMatrix[1].xyz);
+      float sky=smoothstep(-.38,.18,horizon+.12*(grain-.5));
+      vec3 tint=diffuseColor.rgb*(.57+.52*sky)+vec3(.068,.105,.13)*(.18+.82*sky)*edge*edge;
+      glass=mix(glass,tint,.5);
+    }
+    diffuseColor.rgb=glass;
   }else if(finish<2.5){
     diffuseColor.rgb*=.65+.45*grain;
   }else{
@@ -74,10 +86,11 @@ const paint=`
   }
 `
 
-export function merchantPaint(shade){
+export function merchantPaint(shade,tintedPanes=false){
   const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.64})
   mat.onBeforeCompile=shader=>{
     shader.uniforms.deckHeight={value:shade.map}
+    shader.uniforms.tintedPanes={value:tintedPanes}
     shader.uniforms.deckUV={value:shade.uv}
     shader.vertexShader='attribute float coatingType; varying float finish; varying vec3 yardPos; varying vec3 yardNormal;\n'+
       shader.vertexShader.replace('#include <begin_vertex>',

@@ -1,0 +1,84 @@
+{
+  "before": false,
+  "browser": "156.0.8078.79",
+  "sha256": "71a6df829c653ab44572cea62eeb9b5d71ddb4b6f270e9e21959700e23da7f37",
+  "fixture": "[103,5,3380,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2946622495]",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": {
+        "clock": "56:20 / 120:00",
+        "paused": true,
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      },
+      "labels": [
+        {
+          "text": "FJORD · At anchor",
+          "x": 532.9673759232194,
+          "y": 178.34722730525152,
+          "hit": true
+        },
+        {
+          "text": "BERGEN · At anchor",
+          "x": 332.91614029311677,
+          "y": 192.44731204187102,
+          "hit": true
+        },
+        {
+          "text": "PUFFIN · At anchor",
+          "x": 316.2445331396017,
+          "y": 282.9826930352353,
+          "hit": true
+        }
+      ],
+      "selected": "G3",
+      "details": "Puffin · Tug\n3.17 km from Sable\nNorthbound 61:00\nBergen cargo · Delivered 54:21\nThrough water\n266°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n000°\n0.7 kn"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": {
+        "clock": "56:20 / 120:00",
+        "paused": true,
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      },
+      "labels": [
+        {
+          "text": "FJORD · At anchor",
+          "x": 488.36030763272254,
+          "y": 213.6216197807278,
+          "hit": true
+        },
+        {
+          "text": "BERGEN · At anchor",
+          "x": 464.95982436937743,
+          "y": 185.911985621229,
+          "hit": true
+        },
+        {
+          "text": "PUFFIN · At anchor",
+          "x": 440.96897505090453,
+          "y": 364.1946070507044,
+          "hit": true
+        }
+      ],
+      "selected": "G3",
+      "details": "Puffin · Tug\n3.17 km from Sable\nNorthbound 61:00\nBergen cargo · Delivered 54:21\nThrough water\n266°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n000°\n0.7 kn"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

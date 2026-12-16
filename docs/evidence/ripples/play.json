@@ -1,0 +1,116 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha256": "aea70025e244f6ea4e78ee668c744cc9b7ef82fadcccb8da9a116e285817805c",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "approach",
+      "angle": "273°",
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "approach.jpg",
+      "sha256": "1dea42b5839a546158714ac3afa69c0d02abb67d837ab0e47c4c2df800f84a98"
+    },
+    {
+      "name": "low",
+      "angle": "309°",
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "low.jpg",
+      "sha256": "5cfdf106f3d37d71624804d438780d691b461333e4d1086ec08365c243b19d52"
+    },
+    {
+      "name": "oblique",
+      "angle": "264°",
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "oblique.jpg",
+      "sha256": "17778d716249b506871ffbae9f292a2dc542b2307366c82416879952d0ef8a07"
+    }
+  ],
+  "errors": [],
+  "target": "105",
+  "mission": "Norwegian Sea",
+  "opening": {
+    "clock": "00:00 / 22:00",
+    "depth": "38 m",
+    "clearance": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "orders": [
+      "36",
+      "9",
+      "105"
+    ]
+  },
+  "near": {
+    "clock": "01:12 / 22:00",
+    "depth": "105 m",
+    "clearance": "Under keel 5 m\nLimit 165 m\nStress 0%",
+    "orders": [
+      "36",
+      "9",
+      "105"
+    ]
+  },
+  "motion": [
+    {
+      "file": "motion-0.jpg",
+      "sha256": "eb33cc5e067e89d4e4ec2b8c5aeec617bdccaccdf2153c014f2c0dfeafd58e89"
+    },
+    {
+      "file": "motion-1.jpg",
+      "sha256": "a5acb1548b1819fd39b586d0a118b0d0f67993fd8020976933078937b724f90a"
+    },
+    {
+      "file": "motion-2.jpg",
+      "sha256": "ae724fab7b6c333056db6cf650dfff2c925786e79715d12aa87fe00057abdbb4"
+    },
+    {
+      "file": "motion-3.jpg",
+      "sha256": "f237108b943895c1195485a42d2391ebd6c9d29b36a7261666ea01eeb31017b8"
+    },
+    {
+      "file": "motion-4.jpg",
+      "sha256": "e09227dfcedc09d76edba6a299479d90c11be20d4bd3fa343e45802e0212c57c"
+    },
+    {
+      "file": "motion-5.jpg",
+      "sha256": "c91d196ad50c263ade2dad2bf918d1745110deab07935156d749fef36a0f1441"
+    },
+    {
+      "file": "motion-6.jpg",
+      "sha256": "04bcb41ec71c742701444b7cd8807c4bf57dd27ee4aadf201bdfd7efc9f22599"
+    },
+    {
+      "file": "motion-7.jpg",
+      "sha256": "26e1e774e6e7370fd87b932257c28c7400ff6ef5fd6397a8bf5b070a73ce87c1"
+    },
+    {
+      "file": "motion-8.jpg",
+      "sha256": "ee7db790c33b359852b490b98fba7ba9b377d12773b8e60f9a104a9e5334e3c7"
+    },
+    {
+      "file": "motion-9.jpg",
+      "sha256": "4d1cac431ba0d72a7de48f83083763e40537844722771197b4c71e3e37c7ceeb"
+    }
+  ],
+  "end": {
+    "clock": "01:13 / 22:00",
+    "depth": "105 m",
+    "clearance": "Under keel 5 m\nLimit 165 m\nStress 0%",
+    "orders": [
+      "36",
+      "9",
+      "105"
+    ]
+  },
+  "passed": true
+}

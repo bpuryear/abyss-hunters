@@ -22,13 +22,12 @@ void main(){
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`
 const fragmentShader=`
-uniform float t,water;
+uniform float t;
 uniform sampler2D field;
 varying vec4 shape;
 varying vec2 chart;
 varying float range;
 void main(){
-  if(cameraPosition.y<=water)discard;
   float age=shape.z;
   vec2 uv=chart/256.;
   vec2 drift=t*vec2(.0012,-.0008);
@@ -96,7 +95,6 @@ export function wakeTrail(scene,front={value:new T.Vector2()}){
   }
   function draw(s,t,eco=false,aboveWater=true){
     mesh.visible=false
-    // The fragment shader discards this whole ribbon at or below water.
     // Keep sampling during the cut so resurfacing restores the latest trail.
     if(!aboveWater)return
     const strength=power(s)

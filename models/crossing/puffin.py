@@ -17,7 +17,7 @@ from mathutils import Vector as V
 
 out = Path("results/crossing").resolve()
 out.mkdir(exist_ok=True, parents=True)
-offwhite = "e4ddc3"
+offwhite = "fff5dc"
 cream = "c8ba96"
 rubber = "1a2428"
 steel = "536264"
@@ -389,7 +389,7 @@ def house():
     slab(4, 2.49, 8, 13, 2.93, offwhite)
     slab(4, 2.53, 8.08, 13.08, 0.34, black)
     slab(4, 5.32, 8.55, 13.52, 0.22, steel)
-    slab(5, 5.5, 6, 8, 2.35, "da9c42")
+    slab(5, 5.5, 6, 8, 2.35, "fbbf57")
     slab(4, 5.48, 8.58, 13.55, 0.057, cream)
     slab(5.3, 7.88, 9.025, 9.33, 0.07, cream, 0.78)
     slab(5.3, 7.68, 9, 9.3, 0.29, black, 0.78)
@@ -419,11 +419,11 @@ def house():
 
     for h, k, z, r, c in [
         (7.91, 0.94, 8.71, 0.94, offwhite),
-        (8.71, 0.94, 8.86, 0.95, red),
+        (8.71, 0.94, 8.86, 0.95, orange),
         (8.86, 0.95, 10.31, 1.06, black),
         (10.31, 1.06, 10.5, 1.12, offwhite),
-        (10.5, 1.12, 10.73, 1.12, black),
-        (10.73, 1.1, 10.8, 1.1, steel),
+        (10.5, 1.12, 10.73, 1.12, orange),
+        (10.73, 1.1, 10.8, 1.1, "b4b9ad"),
     ]:
         a, b = shape(h, k), shape(z, r)
         prism(a, b, c)
@@ -526,9 +526,65 @@ def working_deck():
                 line((x + 0.15 * s, y + 0.36 * d, z + 0.48), (x - 0.27 * s, y + 0.77 * d, 3.1), 0.054, cream)
 
 
+def raft(s):
+    # Rounded glass-fibre shell with orange end caps in a pair of saddles.
+    x, z = 3.64 * s, 6.23
+
+    def hoop(y, r):
+        return [V((x + r * m.cos(i * m.pi / 7), y, z - r * m.sin(i * m.pi / 7))) for i in range(14)]
+
+    case = [(2.10, 0.24), (2.16, 0.36), (2.28, 0.415), (4.29, 0.415), (4.41, 0.36), (4.47, 0.24)]
+    face(hoop(*case[0])[::-1], orange)
+    for i, (a, b) in enumerate(itertools.pairwise(case)):
+        skin(hoop(*a), hoop(*b), offwhite if i == 2 else orange, True)
+    face(hoop(*case[-1]), orange)
+    for y in (2.55, 4.02):
+        box(x, y, 5.64, 0.83, 0.24, 0.21, steel)
+        for d in sides:
+            rod((x + d * 0.36, y, 5.71), (x + d * 0.26, y, 5.90), 0.086, red, 6)
+        rod((x, y - 0.068, z), (x, y + 0.068, z), 0.435, edge, 14)
+        box(x + s * 0.43, y, z, 0.05, 0.18, 0.16, galv)
+
+
+def ventilator(s):
+    # Engine room cowls face aft. Swept circular elbows leave the space
+    # between the stacks clear for the access ladder and grilles.
+    x, y = s * 1.14, -1.30
+    upright(x, y, 5.53, 0.21, 0.431, steel)
+    upright(x, y, 5.74, 1.82, 0.312, offwhite, 12)
+    upright(x, y, 6.21, 0.13, 0.341, red, 12)
+    upright(x, y, 7.46, 0.10, 0.353, steel, 12)
+
+    def circle(t, r, lip=0):
+        center = V((x, y - 0.73 * (1 - m.cos(t)) - lip, 7.56 + 0.73 * m.sin(t)))
+        u, v = V((r, 0, 0)), V((0, r * m.cos(t), r * m.sin(t)))
+        return [center + m.cos(i * m.pi / 6) * u + m.sin(i * m.pi / 6) * v for i in range(12)]
+
+    elbow = [circle(i * m.pi / 10, 0.312 + 0.018 * i) for i in range(6)]
+    for a, b in itertools.pairwise(elbow):
+        skin(a, b, offwhite, True)
+    lip = circle(m.pi / 2, 0.534, 0.27)
+    mouth = circle(m.pi / 2, 0.471, 0.27)
+    throat = circle(m.pi / 2, 0.325, -0.17)
+    skin(elbow[-1], lip, offwhite, True)
+    skin(lip, mouth, orange)
+    skin(mouth, throat, red, True)
+    face(throat, "602622")
+
+
 def fittings():
     global section
     section = "Deck fittings"
+    # Aft ladder through the opening in the bridge rail.
+    for s in sides:
+        x = 0.36 * s
+        upright(x, 0.47, 5.53, 3.39, 0.055, gold, 6)
+        rod((x, 0.47, 8.92), (0.47 * s, 0.83, 8.92), 0.055, gold)
+        for z in (5.87, 7.79):
+            rod((x, 0.47, z), (x, 1.0 if z < 6 else 0.65, z), 0.042, steel)
+    for i in range(8):
+        z = 5.82 + i * 0.30
+        rod((-0.36, 0.47, z), (0.36, 0.47, z), 0.049, galv, 6, caps=False)
     # Anchor windlass and chain leads on the crown of the forecastle.
     box(0, 14, 2.93, 3.36, 2.26, 0.52, black)
     spool(0, 14, 3.87, 1.63, 0.73, galv)
@@ -552,12 +608,19 @@ def fittings():
         for k in range(10):
             box(s * 4.58, -2.05 + 0.247 * (k + 1), 2.6 + 0.293 * (k + 1), 0.84, 0.32, 0.071, galv)
         box(s * 4.52, 0.75, 5.457, 0.872, 0.88, 0.154, steel)
-        # Life raft canister cradles.
-        for y in (2.44, 4.13):
-            box(3.63 * s, y, 5.65, 1.03, 0.21, 0.34, black)
-        rod((s * 3.61, 2.13, 6.08), (s * 3.61, 4.43, 6.08), 0.431, offwhite, 14)
-        for y in (2.44, 4.13):
-            rod((s * 3.61, y - 0.069, 6.08), (s * 3.61, y + 0.069, 6.08), 0.449, steel, 14)
+        raft(s)
+        ventilator(s)
+        # High work lamps aimed down the timber deck.
+        x = 3.7 * s
+        # Carry the head on a visible yoke against the dark water.
+        box(x, -10, 6.29, 0.46, 0.38, 0.18, red)
+        for side in sides:
+            box(x + side * 0.216, -10, 6.525, 0.09, 0.21, 0.39, gold)
+        rod((x, -9.84, 6.76), (x, -10.19, 6.61), 0.247, gold, 8)
+        rod((x, -10.18, 6.61), (x, -10.25, 6.58), 0.253, black, 8)
+        rod((x, -10.25, 6.58), (x, -10.28, 6.567), 0.201, offwhite, 8)
+        # Rescue ring hung on the aft bridge rail.
+        ring(4.435 * s, 2.51, 8.43, 0.407, orange)
         # Towing arch gussets and deck shoes.
         for y in (-12, -7):
             box(s * 4, y, 2.69, 0.71, 0.91, 0.23, black)
@@ -593,7 +656,7 @@ def fittings():
         box(1.21 * s, 0.973, 6.64, 1.33, 0.11, 1.09, steel)
         for k in range(5):
             box(1.21 * s, 0.894, 6.28 + 0.18 * k, 1.19, 0.109, 0.086, black)
-        rail([(s * 4.35, 1.55, 7.97), (s * 3.51, 0.83, 7.97), (0, 0.83, 7.97)])
+        rail([(s * 4.35, 1.55, 7.97), (s * 3.51, 0.83, 7.97), (s * 0.47, 0.83, 7.97)])
         rail([(4.11 * s, -2.12, 5.54), (4.11 * s, -2.58, 5.54), (s * 3.43, -2.58, 5.54)])
         rail([(1.83 * s, -2.58, 5.54), (0, -2.58, 5.54)])
         rail([(4.11 * s, -2.12, 5.54), (4.11 * s, 0.2, 5.54)])

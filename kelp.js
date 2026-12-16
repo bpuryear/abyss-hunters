@@ -20,19 +20,26 @@ export function kelpSites(bed,east,north){
   for(let i=col-7;i<=col+7;i++)for(let j=row-7;j<=row+7;j++){
     const cover=hash(i,j)
     if(cover<.43)continue
-    const cx=cell*(i+.27+.46*hash(i+1345,j))-ox
-    const cy=cell*(j+.27+.46*hash(i,j-921))-oy
-    const count=3+Math.floor(9*(cover-.43))
+    // Slide rows sideways and bend them over the same regional field.
+    // Bend before subtracting the chart origin so adjoining patrols agree.
+    const x0=cell*(i+.27+.46*hash(i+1345,j)+hash(853,j)-.5)
+    const u=x0/48,knot=Math.floor(u),f=u-knot
+    const bend=(1-f)*hash(knot,3721)+f*hash(knot+1,3721)-.5
+    const cx=x0-ox
+    const cy=cell*(j+.30+.40*hash(i,j-921)+bend)-oy
+    const count=2+Math.floor(7*(cover-.43)/.57)
+    const spread=.78+.22*hash(i-173,j+79)
     for(let k=0;k<count;k++){
       const a=hash(i+413,j)*Math.PI*2+2.4*k
-      const d=(.77+1.3*hash(i+311,j+47*k))*Math.sqrt(k)
+      const d=(.77+1.3*hash(i+311,j+47*k))*Math.sqrt(k)*spread
       const x=cx+d*Math.cos(a),z=-(cy+d*Math.sin(a))
       if((x-east)**2+(z+north)**2>reach**2)continue
       const y=bed.elevation(x,-z)
       if(!(y<=-5&&y>=-32))continue
       const size=hash(i-211*k,j+48)
       const scale=(.54+.96*size)*(1-.38*Math.max(0,(-y-20)/12))
-      sites.push({x,y,z,scale,angle:hash(i+199,j-153*k)*Math.PI*2})
+      const form=hash(i+564+23*k,j-911)
+      sites.push({x,y,z,scale,form,angle:hash(i+199,j-153*k)*Math.PI*2})
     }
   }
   return sites

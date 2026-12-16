@@ -1,3 +1,5 @@
+// FILM=1 OUT=results/stern-film node tools/turn189.mjs captures a 4 s wide stern pass.
+// Add BEAM=1 to film the same passage in profile.
 // Compare broadside and stern views through a manual turn. Override BUILD, OUT or CHROME.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -5,8 +7,9 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const wide=process.env.WIDE==='1'
-const out=process.env.OUT||'docs/evidence/core189/'+(wide?'wide/':'')+(process.env.BUILD?'before':'play')
+const film=process.env.FILM==='1'
+const wide=film||process.env.WIDE==='1'
+const out=process.env.OUT||(film?'results/stern-film':'docs/evidence/core189/'+(wide?'wide/':'')+(process.env.BUILD?'before':'play'))
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const viewport={width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)},broadside={x:120,y:wide?28:110},drag={x:155,y:wide?15:35}
@@ -115,6 +118,43 @@ try{
   }
   const delta=Math.abs(parseInt(log.returned.angle,10)-parseInt(log.turn.angle,10))
   assert.ok(Math.min(delta,360-delta)<=2)
+  if(film){
+    const beam=process.env.BEAM==='1'
+    if(!beam)await orbit(drag)
+    await capture('start')
+    assert.equal(log.start.angle,beam?log.returned.angle:log.stern.angle)
+    assert.equal(log.start.clock,log.stern.clock)
+    const fps=16,frames=[]
+    log.film={angle:beam?'beam':'stern',fps,frames}
+    const orders=async()=>{
+      const {heading,speed,depth}=await helm()
+      return {heading,speed,depth}
+    }
+    const startOrders=await orders()
+    log.film.startOrders=startOrders
+    await p.keyboard.press('Space')
+    assert.ok(!await p.isVisible('[data-act=pause].active'))
+    for(let i=0,elapsed=0;i<fps*4;i++){
+      const ms=Math.round(1000*(i+1)/fps)
+      await tick(ms-elapsed)
+      elapsed=ms
+      const file='frame-'+String(i).padStart(3,'0')+'.jpg'
+      const jpg=await p.screenshot({path:out+'/'+file,quality:95,
+        style:'body *{visibility:hidden!important} #sea{visibility:visible!important}'})
+      frames.push({file,ms,sha256:createHash('sha256').update(jpg).digest('hex')})
+      if((i+1)%fps===0){
+        const clock=await p.innerText('#clock')
+        console.log(file,clock)
+        assert.equal(clock.slice(0,5),'00:'+(16+(i+1)/fps))
+        assert.deepEqual(await orders(),startOrders)
+      }
+    }
+    await p.keyboard.press('Space')
+    await capture('end')
+    log.film.endOrders=await orders()
+    assert.deepEqual(log.film.endOrders,startOrders)
+    assert.equal(new Set(frames.map(f=>f.sha256)).size,fps*4)
+  }
   assert.deepEqual(log.errors,[])
   log.passed=true
 }finally{

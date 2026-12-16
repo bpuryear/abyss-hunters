@@ -1,0 +1,441 @@
+{
+  "orig": {
+    "play": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "browser": "156.0.8078.79",
+      "source": "36b2369",
+      "bundle": "7e5c54d1014a7b8f735eed633f7b664836997348c8a73656167834844013f5f8",
+      "frames": [
+        {
+          "name": "quarter",
+          "t": 0,
+          "x": -11033.1823592828,
+          "y": -27635.935692015555,
+          "depth": 16.097282467090416,
+          "bedDepth": 19.097282467090416,
+          "glError": 0,
+          "sha256": "5eb28f1cf513277fa180795c11b799c8c33a1ee0018ebb7c28e7f4e66e2e0c13"
+        },
+        {
+          "name": "beam",
+          "t": 0,
+          "x": -11013.041897612722,
+          "y": -27700.313072257628,
+          "depth": 15.73475415702908,
+          "bedDepth": 18.73475415702908,
+          "glError": 0,
+          "sha256": "4f9a6ed6e62d7387d7606db18349a5ff12b16cc08015cdecf62ac34bd54ed971"
+        },
+        {
+          "name": "beam2",
+          "t": 2,
+          "x": -11013.04574396221,
+          "y": -27699.02058209954,
+          "depth": 15.734823391319829,
+          "bedDepth": 18.73482339131983,
+          "glError": 0,
+          "sha256": "01c42ba817904e406ecf277cae296743c3926c8105d25c533ff43ab9f6e08821"
+        },
+        {
+          "name": "beam4",
+          "t": 4,
+          "x": -11013.05896441896,
+          "y": -27698.02028854545,
+          "depth": 15.735061359541277,
+          "bedDepth": 18.735061359541277,
+          "glError": 0,
+          "sha256": "299eabd44afc510fa65baa114fe211ef44599ed2b994893a7826ca4e1359c546"
+        },
+        {
+          "name": "stern",
+          "t": 0,
+          "x": -11124.776083069051,
+          "y": -27811.958316196728,
+          "depth": 13.375188994235195,
+          "bedDepth": 16.375188994235195,
+          "glError": 0,
+          "sha256": "00d91dc975be0f968f2ac522fdb8a8f8385a50ec1bf2bfa6587fad4c7abf8873"
+        }
+      ],
+      "errors": [],
+      "fixture": {
+        "pose": {
+          "x": -11125,
+          "y": -27700,
+          "depth": 9,
+          "heading": 0
+        },
+        "hullFloor": 20.628499999999995,
+        "bed": "gebco26-2-0"
+      },
+      "passed": true
+    },
+    "close": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "156.0.8078.79",
+      "source": "36b2369",
+      "bundle": "c4fa61938786ef58713668e71b211c267abb7fe9c5085398635390a200c6a9a7",
+      "frames": [
+        {
+          "name": "canopy",
+          "t": 0,
+          "x": -11128.21976750816,
+          "y": -27586.687713736,
+          "depth": 17.80795581514694,
+          "bedDepth": 20.80795581514694,
+          "glError": 0,
+          "sha256": "880184bb807b97b7fe3f3c5cb8bfe8999592e112e32104bf47f58c38f59b7158"
+        },
+        {
+          "name": "fronds",
+          "t": 0,
+          "x": -11053.7571777322,
+          "y": -27611.82686692365,
+          "depth": 16.467629199179626,
+          "bedDepth": 19.467629199179626,
+          "glError": 0,
+          "sha256": "8a9f44ddda3a12de190691606d88e80d9012b3c244f4b143b099120a674c7778"
+        },
+        {
+          "name": "roots",
+          "t": 0,
+          "x": -11020.292746383648,
+          "y": -27656.56692318863,
+          "depth": 15.865269434905628,
+          "bedDepth": 18.865269434905628,
+          "glError": 0,
+          "sha256": "af5e055af5038427a59d7423e7ab8cc1acd4beaa2c9d5d48259a5642b64a1961"
+        }
+      ],
+      "errors": [],
+      "fixture": {
+        "pose": {
+          "x": -11125,
+          "y": -27700,
+          "depth": 9,
+          "heading": 0
+        },
+        "hullFloor": 20.628499999999995,
+        "bed": "gebco26-2-0"
+      },
+      "passed": true
+    },
+    "patrol": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "5041d7367b1072508ab103f1dc2b63e173e86594dc2749f7ecb0f0840554b36c",
+      "browser": "156.0.8078.79",
+      "steps": [
+        {
+          "name": "approach",
+          "angle": "273\u00b0",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "approach.jpg",
+          "sha256": "9c49ab17d8d371b7498d7fffa4e9ba8a451252b1f1b43c0cc00cfd53b46c9f56"
+        },
+        {
+          "name": "low",
+          "angle": "309\u00b0",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "low.jpg",
+          "sha256": "d80a3e81919f6c9a0787325671e8d1548fd3a1816803a1534529463e46aa754c"
+        },
+        {
+          "name": "oblique",
+          "angle": "264\u00b0",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "oblique.jpg",
+          "sha256": "ac547df42a983ca1caadbc3d4d8df4ec97c6d07142d34786e9f65ebfe282adfe"
+        }
+      ],
+      "errors": [],
+      "target": "105",
+      "mission": "Norwegian Sea",
+      "opening": {
+        "clock": "00:00 / 22:00",
+        "depth": "38 m",
+        "clearance": "Under keel 62 m\nLimit 165 m\nStress 0%",
+        "orders": [
+          "36",
+          "9",
+          "105"
+        ]
+      },
+      "near": {
+        "clock": "01:12 / 22:00",
+        "depth": "105 m",
+        "clearance": "Under keel 5 m\nLimit 165 m\nStress 0%",
+        "orders": [
+          "36",
+          "9",
+          "105"
+        ]
+      },
+      "passed": true
+    }
+  },
+  "final": {
+    "play": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "browser": "156.0.8078.79",
+      "source": "working tree",
+      "bundle": "71248ce1453966597683134e9d4c01c4a5bf143df7cdf4ed665444ae5862c101",
+      "frames": [
+        {
+          "name": "quarter",
+          "t": 0,
+          "x": -11033.1823592828,
+          "y": -27635.935692015555,
+          "depth": 16.097282467090416,
+          "bedDepth": 19.097282467090416,
+          "glError": 0,
+          "sha256": "0645414216c893865b67240905441eb0332335c1d06ae58a1f231b3a98255e64"
+        },
+        {
+          "name": "beam",
+          "t": 0,
+          "x": -11013.041897612722,
+          "y": -27700.313072257628,
+          "depth": 15.73475415702908,
+          "bedDepth": 18.73475415702908,
+          "glError": 0,
+          "sha256": "4f824119aef66cf9e5fecf0967df48fa97637a3a88cd604de7a270a4d9b4c39c"
+        },
+        {
+          "name": "beam2",
+          "t": 2,
+          "x": -11013.04574396221,
+          "y": -27699.02058209954,
+          "depth": 15.734823391319829,
+          "bedDepth": 18.73482339131983,
+          "glError": 0,
+          "sha256": "f527f7abb418b1dca05c28fdffd53347c89549c19dc599b107ebaddeb6802c51"
+        },
+        {
+          "name": "beam4",
+          "t": 4,
+          "x": -11013.05896441896,
+          "y": -27698.02028854545,
+          "depth": 15.735061359541277,
+          "bedDepth": 18.735061359541277,
+          "glError": 0,
+          "sha256": "867f9a1a39e3aa11dd22f1c1dff478ed5fe318d5fd14e7506a5cea6ac7680742"
+        },
+        {
+          "name": "stern",
+          "t": 0,
+          "x": -11124.776083069051,
+          "y": -27811.958316196728,
+          "depth": 13.375188994235195,
+          "bedDepth": 16.375188994235195,
+          "glError": 0,
+          "sha256": "87e7c4b9b4a908d1e5a001c162d80cc4ffb4110a40bc941d98f8a8a4a72fa18f"
+        }
+      ],
+      "errors": [],
+      "fixture": {
+        "pose": {
+          "x": -11125,
+          "y": -27700,
+          "depth": 9,
+          "heading": 0
+        },
+        "hullFloor": 20.628499999999995,
+        "bed": "gebco26-2-0"
+      },
+      "rise": [
+        {
+          "file": "rise-37.jpg",
+          "t": 0,
+          "x": -11124.772453810428,
+          "y": -27813.77294308863,
+          "depth": 3.400595338813937,
+          "bedDepth": 16.24706746796113,
+          "glError": 0
+        },
+        {
+          "file": "rise-38.jpg",
+          "t": 0,
+          "x": -11124.772511178748,
+          "y": -27813.74425896692,
+          "depth": 2.7180403198755165,
+          "bedDepth": 16.249092727207977,
+          "glError": 0
+        },
+        {
+          "file": "rise-41.jpg",
+          "t": 0,
+          "x": -11124.772732411411,
+          "y": -27813.633642783083,
+          "depth": 0.6715798565855486,
+          "bedDepth": 16.256902841746086,
+          "glError": 0
+        },
+        {
+          "file": "rise-44.jpg",
+          "t": 0,
+          "x": -11124.773027276784,
+          "y": -27813.48621029304,
+          "depth": -1.3725581012866108,
+          "bedDepth": 16.267312376267785,
+          "glError": 0
+        },
+        {
+          "file": "rise-60.jpg",
+          "t": 0,
+          "x": -11124.77583845843,
+          "y": -27812.0806213435,
+          "depth": -12.208110657149533,
+          "bedDepth": 16.366553734329884,
+          "glError": 0
+        }
+      ],
+      "passed": true
+    },
+    "close": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "156.0.8078.79",
+      "source": "working tree",
+      "bundle": "a1c7b44c163f93ed115fb121446711798c2bcbf5e607cb4deb08894482c0c697",
+      "frames": [
+        {
+          "name": "canopy",
+          "t": 0,
+          "x": -11128.21976750816,
+          "y": -27586.687713736,
+          "depth": 17.80795581514694,
+          "bedDepth": 20.80795581514694,
+          "glError": 0,
+          "sha256": "349a4fe8d0ee437339055308d982bdd12bb08f528039f2c265d76b7d4090998d"
+        },
+        {
+          "name": "fronds",
+          "t": 0,
+          "x": -11053.7571777322,
+          "y": -27611.82686692365,
+          "depth": 16.467629199179626,
+          "bedDepth": 19.467629199179626,
+          "glError": 0,
+          "sha256": "5654d827d6466a2c6d1cadebde571280704f5508e21aaf1e592e5f6110d2a9e0"
+        },
+        {
+          "name": "roots",
+          "t": 0,
+          "x": -11020.292746383648,
+          "y": -27656.56692318863,
+          "depth": 15.865269434905628,
+          "bedDepth": 18.865269434905628,
+          "glError": 0,
+          "sha256": "5d2c13ebc29efc979aa6cfa81fcb3b7a304ea1699eebaa53b75f942dc394e811"
+        }
+      ],
+      "errors": [],
+      "fixture": {
+        "pose": {
+          "x": -11125,
+          "y": -27700,
+          "depth": 9,
+          "heading": 0
+        },
+        "hullFloor": 20.628499999999995,
+        "bed": "gebco26-2-0"
+      },
+      "film": {
+        "view": "roots",
+        "fps": 16,
+        "seconds": 5,
+        "quality": 94,
+        "count": 80,
+        "frameHashDigest": "48b22aff0aee937a1f24a4e5d1ad06c2345299124b8b471a3a384ef578e9b732"
+      },
+      "passed": true
+    },
+    "patrol": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "ea258d7a1f52db1fb9b53acc158e7c2dcd6f4ee49e81e44c7f214530eb9bd5bb",
+      "browser": "156.0.8078.79",
+      "steps": [
+        {
+          "name": "approach",
+          "angle": "273\u00b0",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "approach.jpg",
+          "sha256": "9c49ab17d8d371b7498d7fffa4e9ba8a451252b1f1b43c0cc00cfd53b46c9f56"
+        },
+        {
+          "name": "low",
+          "angle": "309\u00b0",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "low.jpg",
+          "sha256": "d80a3e81919f6c9a0787325671e8d1548fd3a1816803a1534529463e46aa754c"
+        },
+        {
+          "name": "oblique",
+          "angle": "264\u00b0",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "oblique.jpg",
+          "sha256": "ac547df42a983ca1caadbc3d4d8df4ec97c6d07142d34786e9f65ebfe282adfe"
+        }
+      ],
+      "errors": [],
+      "target": "105",
+      "mission": "Norwegian Sea",
+      "opening": {
+        "clock": "00:00 / 22:00",
+        "depth": "38 m",
+        "clearance": "Under keel 62 m\nLimit 165 m\nStress 0%",
+        "orders": [
+          "36",
+          "9",
+          "105"
+        ]
+      },
+      "near": {
+        "clock": "01:12 / 22:00",
+        "depth": "105 m",
+        "clearance": "Under keel 5 m\nLimit 165 m\nStress 0%",
+        "orders": [
+          "36",
+          "9",
+          "105"
+        ]
+      },
+      "passed": true
+    }
+  }
+}

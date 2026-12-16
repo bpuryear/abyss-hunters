@@ -123,7 +123,81 @@ export function historical(unit,year,playerHull=false,flexible=false){
       for(let i=-16;i<=16;i++)for(const s of [-1,1])
         block(ink,s*.27*B,.435*B,L*i*.022,.04,.18,L*.012)
     }
-    if(playerHull&&year===1944&&unit.name==='Gato class'){
+    if(playerHull&&year===1943&&unit.name==='T class'){
+      // Original Atlantic bridge. Sweep the rounded brow forward and
+      // leave the rear walk low so the two ends read differently in fog.
+      const z=L*tower,deckY=.52*B,walk=deckY+2.86
+      const slate=0x506365,foam=0x9caaa5,shadow=0x303e43
+      // Break up the broad top plane with a narrow weathered walkway.
+      block(iron,0,deckY-.008,0,.513*B,.037,.794*L,.245*B)
+      for(const [start,end] of [[-31,-21],[-20.88,-8.45],[4.5,16],[16.12,26],[26.12,31]])
+        block(0x5e635e,0,deckY+.025,(start+end)/2,2.66,.027,end-start,.15)
+      function oval(height,front,aft,r){
+        const points=[]
+        for(const sign of [-1,1])for(let i=0;i<=6;i++){
+          const angle=i*Math.PI/6
+          points.push([sign*r*Math.cos(angle),height,z+(sign<0?front+r:aft-r)+sign*r*Math.sin(angle)])
+        }
+        return points
+      }
+      // Cap both ends of a closed, rounded block.
+      function band(col,lo,hi){
+        skin(col,lo,hi)
+        cap(col,hi)
+        cap(col,lo.slice().reverse())
+      }
+      const foot=oval(deckY-.01,-5.95,5.25,1.44)
+      const chine=oval(deckY+.27,-5.88,5.18,1.32)
+      const waist=oval(walk-.35,-5.44,4.35,1.28)
+      const ledge=oval(walk-.13,-5.8,5.48,1.68)
+      const rim=oval(walk,-5.8,5.48,1.68)
+      skin(shadow,foot,chine)
+      skin(slate,chine,waist)
+      // Cool bounce on the underside keeps the overhang legible from below.
+      skin(0x78969d,waist,ledge)
+      skin(foam,ledge,rim)
+      cap(iron,rim)
+      // Open, flared coaming with a dark inner wall and a narrow rolled edge.
+      const crown=walk+2.14
+      const sill=oval(walk,-5.52,.79,1.42)
+      const brow=oval(crown-.22,-5.94,.94,1.52)
+      const lip=oval(crown,-6.08,1.02,1.62)
+      const inside=oval(crown,-5.92,.86,1.46)
+      const well=oval(walk+.6,-5.3,.68,1.24)
+      skin(grey,sill,brow)
+      skin(foam,brow,lip)
+      skin(light,lip,inside)
+      skin(shadow,inside,well)
+      cap(iron,well)
+      // Recessed side panels, ribs and a short return rail over the overhang.
+      for(const side of [-1,1]){
+        for(let i=0;i<4;i++){
+          const d=z-3.94+.85*i
+          block(ink,side*1.5,crown-.88,d,.07,.38,.57)
+          block(foam,side*1.52,crown-.51,d,.1,.065,.64)
+        }
+        for(let i=0;i<5;i++)
+          block(shadow,side*1.29,walk-1.18,z-3.48+i*.62,.06,.31,.37)
+        for(const d of [-4.01,-.41,1.4,3.2])
+          pole(iron,[side*1.28,walk-1.08,z+d],[side*1.61,walk-.13,z+d+.17],.069)
+        pole(slate,[side*.86,walk-1.38,z+3.48],[side*1.04,walk-.09,z+4.85],.09)
+      }
+      const rail=[[1.53,-.68],[1.53,.82],[1.53,2.33],[1.53,3.82],[1.08,4.9],
+        [0,5.35],[-1.08,4.9],[-1.53,3.82],[-1.53,2.33],[-1.53,.82],[-1.53,-.68]]
+      for(const [i,[x,d]] of rail.entries()){
+        pole(grey,[x,walk,z+d],[x,walk+1.04,z+d],.05)
+        if(i)for(const dy of [.53,1.04]){
+          const [px,pd]=rail[i-1]
+          pole(foam,[px,walk+dy,z+pd],[x,walk+dy,z+d],.047)
+        }
+      }
+      band(shadow,oval(walk,.88,3.45,.62),oval(walk+.66,1.04,3.32,.55))
+      for(const [d,height,r] of [[-1.72,1.36,.16],[-.74,1.82,.125]]){
+        pole(iron,[0,walk+.58,z+d],[0,crown+height,z+d],r)
+        pole(slate,[0,walk+.59,z+d],[0,crown+.39,z+d],r+.11)
+        pole(foam,[0,crown+.39,z+d],[0,crown+.49,z+d],r+.14)
+      }
+    }else if(playerHull&&year===1944&&unit.name==='Gato class'){
       // A cut-down fairwater with stepped, open lookout platforms.
       // Keep the deck and bridge in the same vertex batch as the hull.
       const z=L*tower,walk=y+h*.63,top=y+h+.18
