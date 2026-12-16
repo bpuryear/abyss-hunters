@@ -1,4 +1,4 @@
-import {utc,eastReserved,westReserved,morrowPosition,canVolunteer,surveySite} from './captain-calendar.js'
+import {utc,eastReserved,westReserved,morrowPosition,optionalMail,mailSite,canVolunteer,surveySite} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -872,9 +872,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A future return is a landmark until the player orders a route.
     const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
     const career=s.battle?.career,pickup=career?.pickup
-    const optional=canVolunteer(s)
-    const transfer=optional?surveySite:career?.ferry??career?.survey??pickup
-    const pending=transfer&&!transfer.responder&&!transfer.at&&s.time<transfer.due
+    const mail=optionalMail(s),optional=mail||canVolunteer(s)
+    const transfer=mail??(optional?surveySite:career?.ferry??career?.survey??pickup)
+    const pending=transfer&&!transfer.responder&&!transfer.at&&(mail||s.time<transfer.due)
     const collecting=pending&&!optional&&career.mission!=='free'&&!s.battle.plan.seconds
     const stationInk=later||collecting?cream:gold
     if(wp){
@@ -902,12 +902,12 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(layout)note(0,fx,fy,'MORROW',small,mint,{gap:12,start:6,required:true})
     }
     // The crossing continues after collection and on an unassigned patrol.
-    if((career?.larkSailing||career?.mission==='onward')&&s.time<900){
-      const lx=X(500+s.time),ly=Y(2500)
+    if((career?.larkSailing||career?.mission==='onward')&&s.time<=mailSite(0).due){
+      const site=mailSite(s.time),lx=X(site.x),ly=Y(site.y)
       line(lx,ly,lx+10,ly,mint)
       line(lx+6,ly-3,lx+10,ly,mint)
       line(lx+6,ly+3,lx+10,ly,mint)
-      if(layout&&(!pickup||pickup.at))note(0,lx,ly,'LARK',small,mint,{gap:14,start:4})
+      if(layout&&!mail&&(!pickup||pickup.at))note(0,lx,ly,'LARK',small,mint,{gap:14,start:4})
     }
     if(pending){
       const u=X(transfer.x),v=Y(transfer.y),r=transfer.radius*scale
@@ -917,7 +917,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
         const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
-        const caption=optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
+        const caption=mail?'LARK · OPTIONAL MAIL':optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
         note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
       }
     }

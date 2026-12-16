@@ -71,7 +71,7 @@ function apply(s,key,value){
   if(key==='crew201')return value===null&&continueCrew(s)
   if(key==='beat'&&s.battle.wake?.automatic)return false
   if(key==='volunteerSurvey')return value===null&&replaySurveyOrder(s)
-  if(key==='selectExit'||key==='bookExit')return value===null&&order(s,key)
+  if(key==='takeMail'||key==='selectExit'||key==='bookExit')return value===null&&order(s,key)
   if(key==='bookWatch'||key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
