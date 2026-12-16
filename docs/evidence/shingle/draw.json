@@ -1,0 +1,148 @@
+{
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "bed": "gebco26-2-0",
+  "width": 640,
+  "height": 360,
+  "warmup": 3,
+  "samples": 12,
+  "rows": [
+    {
+      "name": "quarter",
+      "changed": 0,
+      "relit": 942,
+      "full": {
+        "calls": 2,
+        "triangles": 11322,
+        "median": 6.35,
+        "max": 11,
+        "ms": [
+          9.9,
+          6.4,
+          6.3,
+          6.2,
+          5.9,
+          6.1,
+          5.9,
+          6,
+          11,
+          7.1,
+          8,
+          7.5
+        ]
+      },
+      "lod": {
+        "calls": 4,
+        "triangles": 8231,
+        "median": 5.95,
+        "max": 11.8,
+        "ms": [
+          6.1,
+          6.4,
+          5.7,
+          5.8,
+          5.5,
+          5.8,
+          5,
+          5.6,
+          11.8,
+          7.3,
+          8.3,
+          7.2
+        ]
+      }
+    },
+    {
+      "name": "beam",
+      "changed": 0,
+      "relit": 551,
+      "full": {
+        "calls": 2,
+        "triangles": 8271,
+        "median": 5.35,
+        "max": 24.4,
+        "ms": [
+          5.4,
+          5.1,
+          5,
+          5,
+          4.9,
+          5.2,
+          24.4,
+          5.5,
+          5.4,
+          6,
+          8.8,
+          5.3
+        ]
+      },
+      "lod": {
+        "calls": 4,
+        "triangles": 5671,
+        "median": 4.75,
+        "max": 9.9,
+        "ms": [
+          5.2,
+          4.5,
+          4.3,
+          4.4,
+          4.3,
+          4.7,
+          5.3,
+          5.6,
+          4.6,
+          9.9,
+          5.1,
+          4.8
+        ]
+      }
+    },
+    {
+      "name": "stern",
+      "changed": 0,
+      "relit": 1722,
+      "full": {
+        "calls": 2,
+        "triangles": 10002,
+        "median": 7.5,
+        "max": 22.7,
+        "ms": [
+          7.3,
+          22.7,
+          8.5,
+          7.5,
+          7.9,
+          7.5,
+          11.3,
+          7.1,
+          8.5,
+          6.9,
+          6.9,
+          7.4
+        ]
+      },
+      "lod": {
+        "calls": 4,
+        "triangles": 7885,
+        "median": 6.85,
+        "max": 20.1,
+        "ms": [
+          6.7,
+          6.8,
+          8.2,
+          6.8,
+          9.3,
+          10.1,
+          20.1,
+          6.9,
+          7.1,
+          6,
+          6.6,
+          5.9
+        ]
+      }
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "bundle": "68d94807118a404c11f07eae39da4e6e1f9d17f2b84e9f9c3a2f53921cea4fae",
+  "method": "Norwegian shelf camera positions. Geometry only with the floor as a depth mask. Counts exclude the floor. Alternating full vs LOD with identical burial. Wall times include render, mask and synchronous one-pixel readback, excluding scatter, update, compilation and assembly. Changed counts RGB pixels differing between tiers. Relit counts RGB pixels changed on reversing the underwater light direction."
+}

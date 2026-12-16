@@ -1,0 +1,157 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "source": "working tree",
+  "bundle": "7bed4c050b202762beebf2566e2e92ff2f514404b16f82fc753a532a3dc55cac",
+  "frames": [
+    {
+      "name": "quarter",
+      "t": 0,
+      "x": -11032.034638773835,
+      "y": -27635.134888165747,
+      "depth": 16.076623497929127,
+      "bedDepth": 19.076623497929127,
+      "calls": 11,
+      "triangles": 233244,
+      "buffer": [
+        1440,
+        900
+      ],
+      "glError": 0,
+      "sha256": "09c1d0d73c4a263f885853e54000b79ce16c8f457d94bf05ec6ee87c4fbecb70"
+    },
+    {
+      "name": "beam",
+      "t": 0,
+      "x": -11011.642421332881,
+      "y": -27700.316985660847,
+      "depth": 15.709563583991837,
+      "bedDepth": 18.709563583991837,
+      "calls": 11,
+      "triangles": 224029,
+      "buffer": [
+        1440,
+        900
+      ],
+      "glError": 0,
+      "sha256": "65ad728c7ebd364f421247f02f3131426acd2f08cb6cec61e3e95b92d8d28e48"
+    },
+    {
+      "name": "paused",
+      "t": 0,
+      "x": -11011.642421332881,
+      "y": -27700.316985660847,
+      "depth": 15.709563583991837,
+      "bedDepth": 18.709563583991837,
+      "calls": 11,
+      "triangles": 224029,
+      "buffer": [
+        1440,
+        900
+      ],
+      "glError": 0,
+      "sha256": "65ad728c7ebd364f421247f02f3131426acd2f08cb6cec61e3e95b92d8d28e48"
+    },
+    {
+      "name": "beam2",
+      "t": 2,
+      "x": -11011.646315761738,
+      "y": -27699.008339375785,
+      "depth": 15.709633683711338,
+      "bedDepth": 18.70963368371134,
+      "calls": 11,
+      "triangles": 223623,
+      "buffer": [
+        1440,
+        900
+      ],
+      "glError": 0,
+      "sha256": "6065bba97433f242441479524b62f26fc9a890af615865c56c6fddee3f1120e5"
+    },
+    {
+      "name": "beam4",
+      "t": 4,
+      "x": -11011.659701474198,
+      "y": -27697.995542152268,
+      "depth": 15.709874626535623,
+      "bedDepth": 18.709874626535623,
+      "calls": 12,
+      "triangles": 225856,
+      "buffer": [
+        1440,
+        900
+      ],
+      "glError": 0,
+      "sha256": "35cf0ddb8fd234160caf45e137d98c66043d42c77b98fbfa9e0e2fba61175835"
+    },
+    {
+      "name": "stern",
+      "t": 0,
+      "x": -11124.773284107414,
+      "y": -27813.35779514919,
+      "depth": 13.276379168976224,
+      "bedDepth": 16.276379168976224,
+      "calls": 12,
+      "triangles": 231845,
+      "buffer": [
+        1440,
+        900
+      ],
+      "glError": 0,
+      "sha256": "ae1d00d9c08724a261f382821fe5a69f1e58c707663c34a54bb76a9e96e284ae"
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "pose": {
+      "x": -11125,
+      "y": -27700,
+      "depth": 9,
+      "heading": 0
+    },
+    "hullFloor": 20.628499999999995,
+    "bed": "gebco26-2-0"
+  },
+  "delta": [
+    {
+      "name": "quarter",
+      "calls": 4,
+      "triangles": 7870,
+      "changed": true
+    },
+    {
+      "name": "beam",
+      "calls": 4,
+      "triangles": 5475,
+      "changed": true
+    },
+    {
+      "name": "paused",
+      "calls": 4,
+      "triangles": 5475,
+      "changed": true
+    },
+    {
+      "name": "beam2",
+      "calls": 4,
+      "triangles": 5279,
+      "changed": true
+    },
+    {
+      "name": "beam4",
+      "calls": 4,
+      "triangles": 5640,
+      "changed": true
+    },
+    {
+      "name": "stern",
+      "calls": 4,
+      "triangles": 7885,
+      "changed": true
+    }
+  ],
+  "passed": true
+}
