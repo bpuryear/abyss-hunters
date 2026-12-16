@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Independent shuttle](SHUTTLE_CHART.md) · Puffin stays selectable on the patrol chart during its own trips and berth stops.
 [Storm exposure](STORM_PREVIEW.md) · Repair and route forecasts include storm damage in patrols with compartment strain.
 [Drift and grounding](DRIFT_STATUS.md) · The corner helm shows residual motion and the chart keeps warnings visible when engines stop.
 [Forecast distance](TRACK_DISTANCE.md) · The depth profile pairs travel time with distance along the projected track.
