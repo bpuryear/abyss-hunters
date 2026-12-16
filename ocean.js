@@ -1016,9 +1016,14 @@ export function createOcean(canvas){
  })
  function endOrbit(ev){
    if(!drag||ev&&drag.pointerId!==ev.pointerId)return
+   const id=drag.pointerId
    drag=null
+   // A keyboard transition can retire the view before pointerup. Clear the
+   // owner first so lostpointercapture cannot finish the same orbit twice.
+   if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)
    render.onOrbitEnd?.()
  }
+ render.cancelOrbit=()=>endOrbit()
  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,endOrbit)
  canvas.addEventListener('pointermove',ev=>{
    if(drag?.pointerId!==ev.pointerId)return
@@ -1516,6 +1521,7 @@ export function createOcean(canvas){
  }
  let savedOrbit
  render.photo=(on,keep)=>{
+   endOrbit()
    if(on){
      // Photography borrows the orbit without advancing the compass or
      // replacing the fixed camera's original position and travel limit.
@@ -1556,6 +1562,7 @@ export function createOcean(canvas){
  }
  render.sample=s=>{trail.sample(s);turn.sample(s)}
  render.reset=()=>{
+   endOrbit()
    releasePin()
    displayed.heading=null
    savedOrbit=null
