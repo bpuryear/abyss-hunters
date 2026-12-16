@@ -1,5 +1,7 @@
 # Four-corner patrol HUD
 
+For the current 960 px breakpoint, keyboard changes and remaining older layouts, see [Patrol controls](PATROL_DOM.md) and [Open ocean](LIVE_HELM.md). The measurements below describe the first release.
+
 Build owns the first playable slice of [#102](https://github.com/bpuryear/abyss-hunters/issues/102) on `build/hud-shell`. The comparison uses [the roadmap study](examples/hud-rebuild/README.md), [#2](https://github.com/bpuryear/abyss-hunters/issues/2) and the [#8](https://github.com/bpuryear/abyss-hunters/issues/8) scene measurements. The new default covers desktop regional single patrols from 1100 CSS pixels. The original journal format and simulation are unchanged.
 
 ## Play it

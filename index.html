@@ -42,14 +42,6 @@
 </nav></section>
 <footer><span>1917 – 1987 &nbsp; / &nbsp; Atlantic · Pacific · Mediterranean</span><span class="tools"><button data-act="mute" title="Toggle audio" aria-label="Toggle audio"></button><button data-act="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button></span></footer>
 </main>
-<div id="patrolBand"><div id="patrolOrders" hidden>
-  <span id="patrolView"></span>
-  <button id="patrolTask" title="Open briefing" aria-haspopup="dialog"></button>
-  <strong id="assignmentTime"></strong>
-  <span id="patrolReport"></span>
-  <span id="patrolLeft"></span>
-  <b id="patrolRate"></b>
-</div></div>
 <main id="game" hidden>
 <div id="top">
 <button data-act="menu" aria-label="Patrol menu" title="Patrol menu (Esc)"><i data-lucide="menu"></i></button>
@@ -61,7 +53,7 @@
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
 <button data-act="rate" title="Cycle time compression (T)">1×</button></div>
 </div>
-<div id="stage"><div id="viewRibbon" role="group" aria-label="Camera direction"></div><canvas id="sea" hidden></canvas><canvas id="map"></canvas><span id="profileMark" aria-hidden="true" hidden></span>
+<div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas><span id="profileMark" aria-hidden="true" hidden></span>
 <div id="wakeResult" role="status" hidden></div>
 <section id="wakeRun" hidden>
 <strong id="wakeTitle" role="status"></strong><span id="wakePlan"></span><span id="wakeView"></span>
@@ -106,7 +98,6 @@
 </div>
 </div>
 <aside>
-<div id="orderRoll">
 <article class="orders">
 <div class="slip">
 <div class="stamp">Patrol orders <span id="phase"></span></div>
@@ -125,13 +116,6 @@
 <div class="standOrders"><button data-act="standhold">Manual</button><button data-act="standpump">Pumps</button><button data-act="standpatch">Patch</button></div>
 <div id="watchPlan"></div>
 </div>
-<div id="bridgeTabs" hidden>
-<button id="ordersTab" aria-pressed="true">Orders</button>
-<button id="seaTab" aria-pressed="false">Conditions</button>
-<button id="bridgeDamage">Damage</button>
-<button id="moreDetails" aria-keyshortcuts="Shift+O" title="Switch between full and corner instruments (Shift+O)">Full HUD</button>
-</div>
-<div id="conditions" hidden></div>
 <div id="cameras"><button data-act="ownCam">Sable</button><button data-act="foeCam"></button><button data-act="convoy" hidden>Convoy</button></div>
 <div id="groupWatch" hidden><div><span>Speed</span><label>Report <select id="readShip" title="Show a live report without moving the camera">
 <option value="">Off</option><option value="G1">Fjord</option><option value="G2">Bergen</option><option value="G3">Puffin</option></select></label></div>
@@ -164,7 +148,6 @@
 <div id="trackBody"><div class="columns"><span>ID</span><span>Contact</span><span>km</span><span>Conf.</span></div>
 <div id="tracks"></div><div id="detail" hidden></div></div></article>
 <article class="log"><button class="plate" data-act="log" title="Watch log and depth history (K)" aria-keyshortcuts="K">Watch log <span>＋</span></button><div id="history"></div></article>
-</div>
 <section id="hullDock" hidden>
 <div id="repairOutlook" hidden title="Current leaks and assigned support only. Future incidents are excluded. Pump assumes continuous pumping. A full repair spends a kit and stops pumps and engines. Set speed again afterward.">
   <span><small>Pump · 4 kn max</small><b></b></span>

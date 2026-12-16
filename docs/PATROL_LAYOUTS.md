@@ -1,4 +1,6 @@
-# Long patrol layout comparison
+# Long patrol layout comparison (archived)
+
+These settings were retired. Replay the experiment at [9f1ca13](https://github.com/bpuryear/abyss-hunters/commit/9f1ca13). For the current game see [Patrol controls](PATROL_DOM.md).
 
 For [#102](https://github.com/bpuryear/abyss-hunters/issues/102) and [#2](https://github.com/bpuryear/abyss-hunters/issues/2), choose **Settings → Long patrol layout**. Click the current task to read the briefing. Conditions toggles independently on the corner HUD. The folded chart and full exterior use the top strip when the side panel is unavailable. Standard remains the default.
 

@@ -62,7 +62,7 @@ for(const [width,height] of [[1152,720],[1280,720],[1440,900]]){
       }
       const priority=el('priority'),box=bounds(priority)
       return {clock:el('clock').innerText.slice(0,5),paused:!!document.querySelector('[data-act=pause].active'),
-        map:bounds(el('map')),dock:bounds(el('hullDock')),roll:bounds(el('orderRoll')),scroll:el('orderRoll').scrollTop,
+        map:bounds(el('map')),dock:bounds(el('hullDock')),roll:bounds(document.querySelector('#game aside')),scroll:document.querySelector('#game aside').scrollTop,
         priority:priority.value,priorityBox:box,reachable:priority.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)),
         outlook:el('repairOutlook')&&measure('repairOutlook'),repairEffect:measure('repairEffect'),faults:measure('faults')}
     })
@@ -82,6 +82,17 @@ for(const [width,height] of [[1152,720],[1280,720],[1440,900]]){
   }
   await click('continueBattle')
   await capture('crew','-1','16:07')
+  // The sidebar itself scrolls. Damage controls must stay in reach.
+  const scroll=await p.evaluate(()=>{
+    const aside=document.querySelector('#game aside'),dock=document.querySelector('#hullDock')
+    const top=dock.getBoundingClientRect().top,initial=aside.scrollTop
+    aside.scrollTop=aside.scrollHeight
+    const result={distance:aside.scrollTop-initial,shift:dock.getBoundingClientRect().top-top}
+    aside.scrollTop=initial
+    return result
+  })
+  summary.steps.at(-1).scrollTest=scroll
+  assert.ok(Math.abs(scroll.shift)<1,'Sidebar scroll displaced damage controls')
   const priority=p.locator('#priority')
   await priority.focus()
   for(const [label,value] of [['drive','0'],['helm','1']]){

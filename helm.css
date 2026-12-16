@@ -189,7 +189,7 @@
 /* Pair the objective with the watch only when the hull is all clear.
    Keep the full dispatch row for faults, crew calls and guide actions. */
 @media(min-width:1150px){
-  #game.single.folded.regionalOrders.manualOrders:not(.patrolShell,.photo,.exterior,.combat,.sealedHelm,.patrolSummary):has(>#helm.compact):has(#crewCall[hidden]):has(#dispatch [data-act=foldGuide][hidden]):has(#faults.sound){
+  #game.single.folded.regionalOrders.manualOrders:not(.patrolShell,.photo,.exterior,.combat,.sealedHelm):has(>#helm.compact):has(#crewCall[hidden]):has(#dispatch [data-act=foldGuide][hidden]):has(#faults.sound){
     grid-template-rows:42px minmax(var(--stageMin,310px),1fr) minmax(46px,max-content) auto;
     grid-template-columns:clamp(200px,19vw,320px) minmax(0,1fr);
     & #stage{grid-column:1/-1}

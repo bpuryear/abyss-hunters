@@ -28,7 +28,7 @@ import {terminalNotice} from './terminal.js'
 import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
-import {mountRecent,helmEvent,priorReportStamp} from './recent-watch.js'
+import {mountRecent,helmEvent} from './recent-watch.js'
 import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
@@ -94,17 +94,13 @@ import '@fontsource/libre-franklin/latin-600.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 import './helm.css'
-import './bridge.css'
-import './bridge-helm.css'
-import './patrol-layout.css'
 import './patrol-shell.css'
 import './edge-helm.css'
 import {patrolTask} from './patrol-task.js'
 import {mountDesk} from './patrol-desk.js'
-import {mountRibbon} from './view-ribbon.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
-import {mountHelm,helmMode,helmMotion,stableRepair,repairNotice} from './helm.js'
+import {mountHelm,helmMode,helmMotion} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
@@ -165,6 +161,7 @@ prefs.quality=qualityFor(prefs)
 delete prefs.eco
 delete prefs.nativeWater
 delete prefs.patrolLayout
+delete prefs.fullExterior
 const meter=frameMeter(),adaptive=adaptiveScale()
 function options(){
   if(listening)updateListening()
@@ -680,22 +677,27 @@ function view(useSea,keepPlot=false){
   external=useSea
   map.setInset(useSea)
   pairButton.hidden=true
-  const host=external&&s.battle?$('stage'):$('damageMount')
+  // Only an expanded legacy chart needs a sidebar. The folded patrol
+  // keeps its controls in place across chart, exterior and inset changes.
+  const sidebar=!external&&!$('game').classList.contains('folded')
+  const host=!sidebar&&s.battle?$('stage'):$('damageMount')
   if($('battle').parentNode!==host)host.append($('battle'))
   const dock=$('hullDock')
-  dock.hidden=external||!s.single
-  if(!dock.hidden){
+  dock.hidden=!sidebar||!s.single
+  if(!dock.hidden&&!dock.contains($('cutaway'))){
     dock.prepend(act('log'))
     act('inspectHullDamage').append($('faults'),$('cutaway'))
     dock.append($('repairEffect'),$('detailOrder'),$('repairOutlook'))
-  }else if(dock.contains($('cutaway'))){
+  }else if(dock.hidden&&dock.contains($('cutaway'))){
     $('history').before(act('log'))
     $('battle').querySelector('.stamp').after($('faults'),$('cutaway'),$('detailOrder'),$('repairEffect'))
   }
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
-  if(external||$('game').classList.contains('folded'))$('stage').append($('wakeRun'))
-  else act('fire').after($('wakeRun'))
+  const wake=$('wakeRun')
+  if(sidebar){
+    if(wake.previousElementSibling!==act('fire'))act('fire').after(wake)
+  }else if(wake.parentNode!==$('stage'))$('stage').append(wake)
   $('zoom').hidden=external
   $('plotTools').hidden=external||!s.single
   const historical=s.battle?.c.region!==undefined
@@ -738,7 +740,6 @@ function start(state,restored=null){
   shipLabels=true
   inputs=restored?.inputs??[]
   manualJournal=restored?.raw
-  conditions=false
   filmDetails=false
   wakeCamera=prefs.followHits&&!!state.battle?.wake?.run
   replacement=null
@@ -762,11 +763,11 @@ function start(state,restored=null){
     stopReason=restored.recovered?'Recovered earlier battle save':'Battle restored'
   }
   desk.close(false)
-  const regional=state.single&&state.battle?.reports166&&compactWidth.matches
+  const regional=state.single&&state.battle?.reports166&&patrolWidth.matches
   if(regional)inset=false
   $('game').classList.toggle('folded',!!state.single&&!!state.battle?.assigned&&(regional||prefs.foldedSidebar===true))
   $('game').classList.toggle('wide',!!state.single&&prefs.wideInset===true)
-  setCompactHelm(!!state.single&&compactWidth.matches&&(regional||prefs.compactHelm===true))
+  setCompactHelm(!!state.single&&(regional||compactWidth.matches&&prefs.compactHelm===true))
   $('game').classList.toggle('single',!!state.single)
   const sealed=sealedHelm(state)
   const manual=manualOrders(state)
@@ -781,7 +782,6 @@ function start(state,restored=null){
   $('mission').textContent=s.single?regions[s.battle.relief164??2].name:missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
-  $('orderRoll').scrollTop=0
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
   map.setInset(false);map.adjust('reset',s)
@@ -957,20 +957,6 @@ document.addEventListener('surveyStation',e=>{
 function canObserve(id){
   return !id||!s?.battle?.survey164||watchView(s).contacts.some(v=>v.id===id)||s.battle.convoy?.members.some(v=>v.id===id)
 }
-const ribbon=mountRibbon($('viewRibbon'))
-const bridgeSize=matchMedia('(min-width:1152px) and (min-height:680px)')
-bridgeSize.addEventListener('change',()=>{if(s)refresh()})
-let conditions=false
-$('moreDetails').onclick=()=>{
-  rememberLayout('fullExterior',!prefs.fullExterior)
-  conditions=false
-  refresh()
-  const nextFocus=$('moreDetails').getClientRects().length?$('moreDetails'):$('toggleAhead')
-  nextFocus.focus({preventScroll:true})
-}
-$('seaTab').onclick=()=>{conditions=usingPatrolLayout()?!conditions:true;refresh()}
-$('ordersTab').onclick=()=>{conditions=false;refresh()}
-$('bridgeDamage').onclick=()=>act('damage').click()
 function cameraCue(label){
   const watch=$('watch')
   if(label)watch.dataset.camera=label
@@ -986,56 +972,15 @@ function holdView(on){
   button.textContent=on?'Release view':'Hold view'
   button.title=on?'Turn with Sable again (Shift+G)':'Follow Sable without turning the view. Drag to change direction (Shift+G)'
 }
-$('patrolTask').onclick=()=>actions.brief()
-function usingPatrolLayout(){
-  return s.single&&s.battle?.patrol204&&!photo&&!s.result&&['strip','side'].includes(prefs.patrolLayout)
-}
-function patrolLayout(){
-  const b=s.battle,game=$('game'),orders=$('patrolOrders')
-  if(!usingPatrolLayout()){
-    if(!orders.hidden){
-      orders.hidden=true
-      game.classList.remove('patrolSummary')
-    }
-    return
-  }
-  game.classList.add('patrolSummary')
-  // A folded chart and the full exterior have no persistent orders panel.
-  const side=prefs.patrolLayout==='side'&&!game.matches('.folded,.combat')&&
-    (!external||game.classList.contains('bridge'))
-  const anchor=external?$('bridgeTabs'):$('objective')
-  if(side){
-    if(orders.previousElementSibling!==anchor)anchor.after(orders)
-  }else if(orders.parentNode!==$('patrolBand'))$('patrolBand').append(orders)
-  orders.hidden=false
-  const active=!b.expiredAt&&!b.secured
-  const short=s.deadline-s.time<s.goal.hold-b.plan.seconds
-  const task=short?'Too little time to exit':active?roster[b.index].task+(inside(s)?' · Hold locked':''):
-    (b.expiredAt?'Optional return':'Return')+' · '+s.goal.name
-  $('patrolView').textContent=external?'Exterior':'Chart'
-  $('patrolTask').textContent=task
-  const due=b.assignmentDue-s.time
-  const soon=active&&due<=60
-  $('assignmentTime').textContent=active?'Assignment due '+clock(b.assignmentDue)+(soon?' · in '+due+'s':''):
-    b.expiredAt?'Free patrol':'Assignment complete'
-  $('assignmentTime').classList.toggle('soon',soon)
-  $('patrolReport').textContent=b.observation?'Report in '+(b.observation.until-s.time)+'s':''
-  $('patrolLeft').textContent='Patrol · '+clock(s.deadline-s.time)+' left'
-  $('patrolRate').textContent=(paused?'Paused':'Running')+' · '+rate+'×'
-  $('patrolRate').classList.toggle('running',!paused)
-}
-
 const desk=mountDesk($('game'),$,act)
-function patrolShell(film,inlineDamage){
+function patrolShell(active,objective,inlineDamage){
   const game=$('game')
-  const active=compactWidth.matches&&game.matches('.single.regionalOrders.manualOrders.folded')&&
-    !film&&!photo&&!station&&!s.result
   game.classList.toggle('patrolShell',active)
   if(!active){desk.close(false);return}
   $('clock').textContent=clock(s.time)
   $('clock').setAttribute('aria-label','Elapsed '+clock(s.time))
   act('rate').title='Time controls (T cycles rate)'
-  const values=patrolTask(s,$('objective').textContent)
+  const values=patrolTask(s,objective)
   updateCell($('patrolTaskNow').firstElementChild,values.task)
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   updateCell($('orderDetails'),values.orders)
@@ -1048,57 +993,17 @@ function patrolShell(film,inlineDamage){
     hint.textContent=values.exception||route
   }
 }
-function bridgeLayout(compactReturn){
-  const game=$('game')
-  const available=external&&s.single&&s.battle?.reports166&&bridgeSize.matches&&
-    !photo&&!station&&!focusId&&!formation&&!s.result&&!listening&&!s.battle.pending&&
-    !game.classList.contains('folded')&&!$('helm').classList.contains('compact')&&
-    !(inset&&game.classList.contains('wide'))&&$('crewCall').hidden&&
-    (s.repairing?stableRepair(s):!$('battle').classList.contains('leaking')&&!s.damage)
-  const active=!!available&&!prefs.fullExterior
-  const prior=document.activeElement
-  game.classList.toggle('bridge',active)
-  game.classList.toggle('bridgeRepair',active&&!!s.repairing)
-  $('bridgeTabs').hidden=!available
-  const ownView=game.classList.contains('patrolShell')&&external&&!focusId&&!formation
-  const pin=(active||ownView)&&!shot&&!inWake()
-  act('resetView').hidden=!ownView||!pin
-  act('pinCamera').hidden=!pin
-  act('holdView').hidden=!pin
-  if(!pin){
+function canHoldView(){
+  return external&&s.single&&s.battle?.reports166&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
+}
+function cameraControls(){
+  const available=canHoldView()
+  const show=available&&$('game').classList.contains('patrolShell')
+  for(const key of ['resetView','pinCamera','holdView'])act(key).hidden=!show
+  if(!available){
     // A chart visit keeps compass hold. A new patrol starts with a fresh camera.
     if(external||station||s.result)holdView(false)
     render?.releasePin()
-  }
-  $('moreDetails').textContent=active?'Full HUD':'Corner HUD'
-  $('moreDetails').setAttribute('aria-expanded',String(!active))
-  $('conditions').hidden=!active||!conditions
-  $('seaTab').setAttribute('aria-pressed',String(conditions))
-  $('ordersTab').setAttribute('aria-pressed',String(!conditions))
-  if(active){
-    game.style.setProperty('--insetWidth',inset?'clamp(238px,21vw,320px)':'0px')
-    $('conditions').textContent=[s.battle.weather,$('helmCurrent').textContent,$('groundTrack').textContent].filter(Boolean).join('  ·  ')
-    if(!focusId)$('watch').firstElementChild.textContent=helmMode(s)
-    const report=$('report'),stamp=priorReportStamp(s)
-    if(report.dataset.stamp!==stamp)report.dataset.stamp=stamp
-    const leg=$('liveLeg').querySelector('p')
-    if((compactReturn||s.repairing)&&leg.textContent.includes('\n')){
-      leg.textContent=$('objective').textContent
-      if(compactReturn)compactReturn.heading.textContent=compactReturn.text
-    }
-    if(s.repairing){
-      // Keep incident history in the log and the current leak in the watch.
-      if(repairNotice($('report').textContent))$('report').hidden=true
-      if(s.battle.repairResume&&!condition(s.battle.own).flooding)$('watch').firstElementChild.textContent+=' · Repair '+s.repairing+'s'
-    }
-    if($('hintText').textContent==='Drag to orbit   ·   Scroll to zoom')$('hintText').textContent=''
-  }
-  if(prior?.matches('button,select,input')&&!prior.getClientRects().length&&!panel.open&&!photo){
-    // The compact exterior replaces the active view button with the return action.
-    const next=active&&prior===act('external')?act('chart'):
-      active&&!$('depthAhead').hidden?$('toggleAhead'):
-      available?$('moreDetails'):act(external?'external':'chart')
-    next.focus({preventScroll:true})
   }
 }
 function refresh(){
@@ -1208,7 +1113,11 @@ function refresh(){
   }
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
   if(s.operation)instruction=gateOrders(s,remaining)
-  $('objective').textContent=instruction
+  const film=inWake()&&!station
+  const shell=patrolWidth.matches&&$('game').matches('.single.regionalOrders.folded')&&
+    !film&&!photo&&!station&&!s.result
+  let objective=instruction
+  if(!shell)$('objective').textContent=instruction
   $('helmOrder').hidden=!s.single||!!s.battle.reports166
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('rangeGoal').textContent=s.single&&s.battle.bluewater?s.goal.name+' · ':''
@@ -1249,7 +1158,7 @@ function refresh(){
       }
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Critical','Lost','Offline'].includes(watchState))
     }
-    $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
+    if(!shell)$('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
     updateCell($('report'),incidentText(b.report)??'')
     const line=$('race')
@@ -1333,21 +1242,23 @@ function refresh(){
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
-    if(b.plan)routeOrders(b,projection)
+    if(b.plan&&!shell)routeOrders(b,projection)
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned){
-      renderUnits(s,focusId,$,act)
-      if(s.single){
+      objective=renderUnits(s,focusId,$,act,!shell)
+      if(s.single&&!shell){
         const order=$('helmOrder')
         order.firstElementChild.textContent=helmMode(s)
         order.lastElementChild.textContent=b.repairResume?'16 kn queued':s.targetSpeed+' kn set'
       }
-      const strip=$('dispatch')
-      strip.firstElementChild.textContent=b.expiredAt?'Free patrol':b.withdrawnAt!=null?'Withdrawal':b.secured?'Return':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
-      strip.children[1].textContent=$('objective').textContent
-      strip.lastElementChild.textContent='Sable · '+ownStatus
-      strip.classList.toggle('urgent',list.some(m=>m.bad))
+      if(!shell){
+        const strip=$('dispatch')
+        strip.firstElementChild.textContent=b.expiredAt?'Free patrol':b.withdrawnAt!=null?'Withdrawal':b.secured?'Return':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
+        strip.children[1].textContent=objective
+        strip.lastElementChild.textContent='Sable · '+ownStatus
+        strip.classList.toggle('urgent',list.some(m=>m.bad))
+      }
     }
   }
   const registerPanel=act('roster').parentElement
@@ -1364,9 +1275,7 @@ function refresh(){
       ?'AUTO-PAUSED · '+rate+'× · '+heatMessage(s,projection.trip)
       :'PAUSED · '+incidentText(stopReason)
     const restored=stopReason==='Battle restored'||stopReason==='Recovered earlier battle save'
-    if(restored&&usingPatrolLayout()){
-      $('hintText').textContent=stopReason+' · Space to resume'
-    }else if(restored&&s.battle?.observation){
+    if(restored&&s.battle?.observation){
       $('hintText').textContent+=' · Report in '+(s.battle.observation.until-s.time)+'s · Space to resume'
     }
     if(restored&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
@@ -1389,7 +1298,6 @@ function refresh(){
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
     (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
   $('hint').classList.toggle('alarm',!!inlineDamage||paused&&!!stopReason)
-  let compactReturn
   if(s.single){
     const via=!!s.battle.waypoint
     act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
@@ -1404,7 +1312,7 @@ function refresh(){
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
-    compactReturn=updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
+    updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare exits':'Compare exits [Q]'):'Switch exit'
@@ -1431,7 +1339,6 @@ function refresh(){
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hintText').textContent='1× · '+s.followNotice.text
   }
-  const film=inWake()&&!station
   if(!film)filmDetails=false
   const priorFocus=document.activeElement
   $('game').classList.toggle('film',film&&!filmDetails)
@@ -1446,9 +1353,8 @@ function refresh(){
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
-  patrolShell(film,inlineDamage)
-  bridgeLayout(compactReturn)
-  patrolLayout()
+  patrolShell(shell,objective,inlineDamage)
+  cameraControls()
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
@@ -1804,7 +1710,6 @@ for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
 })
 $('sea').addEventListener('lostpointercapture',()=>$('watch').classList.remove('orbiting'))
 function seaViewport(){
-  if($('game').classList.contains('bridge'))return {sidebar:0,chart:0,free:$('sea').clientWidth,height:$('sea').clientHeight}
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0,chart=left?left+14:0
@@ -1837,14 +1742,13 @@ function drawSea(wall,force=false){
   }
   render.closeFrame=closeFrame
   render.followBoat=external&&!photo&&!shot&&!formation&&!closeFrame&&!inWake()
-  render.bridgeInset=render.followBoat&&$('game').classList.contains('bridge')?Math.max($('helm').offsetHeight,$('map').offsetHeight)+10:0
+  render.bridgeInset=0
   render.fixedFrame=fixedFrame
   if(rejoining){
     render.fixedFrame=resumeFormation(rejoining.frame,pose.battle.convoy.members,free,height,wall-rejoining.wall)
     if(!render.fixedFrame)rejoining=undefined
   }
   render(watchView(pose),visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
-  if($('game').classList.contains('bridge'))ribbon(render.viewAngle)
   showAngle($('lookDirection'),station||photo||formation||closeFrame?null:render.viewAngle)
 }
 function capture(){
@@ -1956,7 +1860,7 @@ ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera switches the exterior view and slows time to 1×. Turn it off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. In the corner HUD, Hold view (Shift+G) follows Sable without rotating through a turn. Drag to change the held direction. Fix camera (G) stays in one place. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. In Open ocean, Hold view (Shift+G) follows Sable without rotating through a turn. Drag to change the held direction. Fix camera (G) stays in one place. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -2015,16 +1919,28 @@ async function finishBattleSave(leave,expected){
   if(leave)return home()
   show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Open the saved battle from the title screen to return to the paused chart.</p>','Resume')
 }
-// Mirror helm.css without replacing the player's choice at narrow widths.
+// The patrol uses the three reading bank. Other modes still offer the
+// wider optional compact helm from helm.css.
 const compactWidth=matchMedia('(min-width:1100px)')
+const patrolWidth=matchMedia('(min-width:960px)')
 compactWidth.addEventListener('change',()=>{
-  if(!s?.single)return
-  if(s.battle?.reports166&&!station){
-    $('game').classList.toggle('folded',compactWidth.matches)
+  if(!s?.single||s.battle?.reports166)return
+  setCompactHelm(compactWidth.matches&&prefs.compactHelm===true)
+  refresh()
+})
+patrolWidth.addEventListener('change',()=>{
+  if(!s?.single||!s.battle?.reports166)return
+  const prior=document.activeElement
+  if(station)previousFold=patrolWidth.matches
+  else{
+    $('game').classList.toggle('folded',patrolWidth.matches)
     view(external,true)
   }
-  setCompactHelm(compactWidth.matches&&(s.battle?.reports166||prefs.compactHelm===true))
+  setCompactHelm(patrolWidth.matches)
   refresh()
+  if(!panel.open&&!photo&&prior!==document.body&&!prior.getClientRects().length){
+    act(external?'chart':'external').focus({preventScroll:true})
+  }
 })
 // Only explicit layout commands persist. Station changes temporarily reveal the sidebar.
 function rememberLayout(key,value){
@@ -2353,11 +2269,11 @@ const actions={
     refresh()
   },
   holdView:()=>{
-    if(!act('holdView').hidden)holdView(act('holdView').getAttribute('aria-pressed')!=='true')
+    if(canHoldView())holdView(act('holdView').getAttribute('aria-pressed')!=='true')
   },
   pinCamera:()=>{
     holdView(false)
-    if(!act('pinCamera').hidden)render.togglePin()
+    if(canHoldView())render.togglePin()
   },
   lockFrame:()=>{
     if(canFixShip()){
@@ -2965,13 +2881,13 @@ document.onkeydown=e=>{
     else actions.pair()
     return
   }
-  if(e.shiftKey&&e.code==='KeyG'&&act('holdView').hidden)return
-  if(e.code==='KeyG'&&!act('pinCamera').hidden){
+  if(e.code==='KeyG'&&canHoldView()){
     e.preventDefault()
     if(e.shiftKey)actions.holdView()
     else actions.pinCamera()
     return
   }
+  if(e.shiftKey&&e.code==='KeyG')return
   if((external&&formation&&(e.code==='KeyL'||e.code==='KeyG'))||(e.code==='KeyG'&&canFixShip())){
     e.preventDefault()
     if(e.code==='KeyG')actions.lockFrame()
@@ -2981,11 +2897,6 @@ document.onkeydown=e=>{
   if(e.code==='KeyK'&&s.single){
     e.preventDefault()
     actions.log()
-    return
-  }
-  if(e.code==='KeyO'&&e.shiftKey){
-    e.preventDefault()
-    if(!$('bridgeTabs').hidden)$('moreDetails').click()
     return
   }
   if(e.code==='KeyH'&&s.single){

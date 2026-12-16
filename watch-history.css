@@ -23,7 +23,7 @@
 #watchHistory footer{display:block;font:500 13px/1.35 var(--display);margin-top:11px;color:#b2c4bd}
 #panel:has(#watchHistory)>button{padding:8px 12px;margin-top:12px}
 @media(max-height:800px) and (min-height:700px){
-  #game.single:not(.exterior) aside #orderRoll #history{display:block;padding:6px 10px}
+  #game.single:not(.exterior) aside .log #history{display:block;padding:6px 10px}
   #game.single:not(.exterior) aside #history div[data-stamp]{font:500 13px/1.4 var(--display);padding:5px 0;gap:6px}
   #game.single:not(.exterior) aside #history div[data-stamp]:not(:first-child){display:none}
 }
