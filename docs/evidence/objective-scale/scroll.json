@@ -1,0 +1,70 @@
+{
+  "raw": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"]],2600315001]",
+  "sha256": "16dbc30e4258b0c3d13161431276e94befb16aca2d3220107331697ca3830ffc",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "start": {
+    "buttons": [
+      {
+        "action": "close",
+        "clear": true
+      },
+      {
+        "action": "confirmPassage",
+        "clear": true
+      },
+      {
+        "action": "bookExit",
+        "clear": true
+      }
+    ],
+    "top": 0,
+    "overflow": 137,
+    "footerTop": 624.40625,
+    "forecastBottom": 618.40625,
+    "outerOverflow": 0
+  },
+  "end": {
+    "buttons": [
+      {
+        "action": "close",
+        "clear": true
+      },
+      {
+        "action": "confirmPassage",
+        "clear": true
+      },
+      {
+        "action": "bookExit",
+        "clear": true
+      }
+    ],
+    "top": 137,
+    "overflow": 137,
+    "footerTop": 624.40625,
+    "forecastBottom": 618.40625,
+    "outerOverflow": 0
+  },
+  "enlarged": {
+    "buttons": [
+      {
+        "action": "close",
+        "clear": true
+      },
+      {
+        "action": "confirmPassage",
+        "clear": true
+      },
+      {
+        "action": "bookExit",
+        "clear": true
+      }
+    ],
+    "top": 0,
+    "overflow": 363,
+    "footerTop": 613.6875,
+    "forecastBottom": 607.6875,
+    "outerOverflow": 0
+  },
+  "passed": true
+}

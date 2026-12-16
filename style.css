@@ -1474,7 +1474,7 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 #game.regionalOrders #hullDock.healthy :is(#faults,#cutaway,#hullState,.hullLabel){display:none}
 #game.regionalOrders #hullDock.healthy .stamp{border:0;margin-bottom:0}
 #game.regionalOrders:not(.exterior) aside .slip #objective{
-  font-size:16px;line-height:1.35;margin:5px 0 4px
+  font-size:1rem;line-height:1.35;margin:5px 0 4px
 }
 #game.regionalOrders:not(.exterior) aside #helmOrder[hidden]+.dist{
   padding-top:5px;border-top:1px solid #415454;font-size:12px
