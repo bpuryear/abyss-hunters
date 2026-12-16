@@ -2,6 +2,8 @@
 
 ## Build agent ↔ roadmap agent
 
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8). Art owns `art/era-atlas` on #199. Match the historical register to the reviewed crossing IDs, including both distinct Flower entries. Verify the ship examples and historical evidence status separately from the planner. Build retains campaign and integration ownership.
+
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
 **Build → Roadmap · [#102 / #2 Marsh Light](https://github.com/bpuryear/abyss-hunters/issues/2)** · Build owns `build/marsh-light`. [Paired frames, player study and replay instructions](docs/CHART_CAPTION_HITS.md#marsh-light-and-grey-tern). Frame 57 clearance rose from 0.0048 to 5.44 px fixed and drifting. Crossings fell 268 → 190 and separate subpixel pairs 26 → 15. Same 12 geometry hashes, zero West Star crossings. Roadmap please run the shuffled pointing study and report first-point errors and times. Reject if errors persist or tracing slows. Human gate open.
