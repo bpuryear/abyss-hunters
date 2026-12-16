@@ -1160,7 +1160,8 @@ export function createOcean(canvas){
      followPitch(elevation,viewRadius,depth-origin.y-liftCamera):elevation
    followElevation=pitch!==elevation?pitch:undefined
    const inclination=Math.PI/2-pitch-motion.elevation
-   const yaw=compass.update(s.heading,turnYaw+.025*Math.sin(t*.24),az,viewRadius*Math.sin(inclination))
+   const normalYaw=turnYaw+.025*Math.sin(t*.24)
+   const yaw=savedOrbit?normalYaw:compass.update(s.heading,normalYaw,az,viewRadius*Math.sin(inclination))
    camera.position.setFromSphericalCoords(viewRadius,inclination,az+yaw+focusAngle+motion.azimuth)
    camera.position.add(origin)
    camera.position.y+=liftCamera
@@ -1502,13 +1503,21 @@ export function createOcean(canvas){
  let savedOrbit
  render.photo=(on,keep)=>{
    if(on){
-     savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit}
+     // Photography borrows the orbit without advancing the compass or
+     // replacing the fixed camera's original position and travel limit.
+     savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit,anchor}
+     anchor=null
      // Start free orbit at the displayed angle. Presets remain exact.
-     az+=turnYaw;a+=turnYaw
+     const yaw=turnYaw+compass.adjustment
+     az+=yaw;a+=yaw
      if(followElevation!==undefined)el=e=followElevation
-   }else if(keep){savedOrbit=null;keepPhotoYaw=true}
-   else if(savedOrbit){
-     ;({a,e,r,az,el,rad,autoElevation,lowOrbit}=savedOrbit)
+   }else if(keep){
+     if(savedOrbit?.anchor)render.onPin?.(false)
+     savedOrbit=null
+     compass.reset()
+     keepPhotoYaw=true
+   }else if(savedOrbit){
+     ;({a,e,r,az,el,rad,autoElevation,lowOrbit,anchor}=savedOrbit)
      savedOrbit=null
      lastMotion=null
      cut=true

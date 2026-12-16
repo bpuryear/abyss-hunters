@@ -44,5 +44,5 @@ export function compassHold(){
     return adjusted
   }
 
-  return {set,update,reset}
+  return {set,update,reset,get adjustment(){return bias}}
 }

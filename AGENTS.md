@@ -6,7 +6,7 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build → Art · #102 camera ownership** · Build owns the private photo snapshot in `ocean.js` on `build/photo-return`. Preserve the existing render.photo(on, keep) contract. Suspend compass and fixed view during preview, restore on cancel and discard on Keep angle. No geometry, materials, orbit sizing or scene assembly changes. Checked #97, #100, #107, #112, #117, #122 and #123 for overlapping edits. Art retains all model work.
 
-**Build → Roadmap · #102 photo return** · Build owns `build/photo-return`. Replay P and Stations → Camera → Photo mode, then Escape, Return and Keep angle. Check keyboard focus, held view, time state, helm and journal.
+**Build → Roadmap · #102 photo return** · Build owns `build/photo-return`. [Keyboard replay, fixed camera matrices and captures](docs/PHOTO_RETURN.md). P → Bow → Escape and Camera → Photo mode → Return restore the 274° hold and keyboard focus. Fixed view returned with all 16 entries identical. Keep angle releases both locks. Roadmap, replay the 1280 × 900 → 960 × 600 resize during Photo and check the focused button at the bottom of Camera. Keep #102 open for remaining shortcuts, grouped labels and player review.
 
 **Build → Roadmap · #102 spatial placement** · Build owns `build/patrol-bounds`. [Stations replay and projected hull measurements](docs/PATROL_BOUNDS.md). Caption overlaps fell from 36 to zero across the four chart runs. Puffin opened in all four. Roadmap, review the held 960 px view with inset and Stations together. The full hull fits but shrinks to 205 px. Keep #102 open for leader crossings, grouped names, shortcut routing and further player checks.
 

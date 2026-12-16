@@ -71,3 +71,16 @@ test('rejoining after a fixed pass preserves the last compass direction',()=>{
   const angle=orbit+hold.update(111,.1,orbit,80)
   assert.equal(viewAngle({x:-80*Math.sin(angle),z:-6-80*Math.cos(angle)},111),200)
 })
+
+test('reading the photo entry adjustment leaves the held bearing intact',()=>{
+  const hold=compassHold()
+  assert.equal(hold.adjustment,0)
+  hold.set(true)
+  hold.update(355,.03,.4,105)
+  const held=hold.update(25,-.02,.4,105)
+  close(hold.adjustment-.02,held)
+  close(hold.update(25,.06,.4,105),held)
+  close(hold.adjustment+.06,held)
+  hold.reset()
+  assert.equal(hold.adjustment,0)
+})
