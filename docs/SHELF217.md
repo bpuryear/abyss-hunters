@@ -2,6 +2,8 @@
 
 Dark patches on the old floor gave little sense of scale at five metres of clearance. We compared the original sediment, exposed rock with continuous joints, and a second pass with smaller stones and partly buried seams. All three use the same bathymetry and ship motion. This pass changes the surface material only. Individual formations and kelp remain future work.
 
+See the [sand ripple follow-up](SAND_RIPPLES.md) for matched patrol views, moving samples and the revised Economy check.
+
 ## Repeatable test
 
 Use Open ocean on the Norwegian Sea, order 105 m, keep 036° at 9 kn and run to 01:12. The display reads 5 m under the keel. The harness uses the normal UI, pauses for three orbits, then returns to the chart. It checks orders, time, depth, clearance, camera headings and the 1440 × 900 render buffer against the previous version. Two baseline runs produced identical JPEG hashes. See the [baseline](evidence/core217/before/report.json), [first pass](evidence/core217/first/report.json) and [revision](evidence/core217/play/report.json).
@@ -25,7 +27,7 @@ npm run offline
 node tools/standalone.js
 BUILD=../Abyss-0.216.0.html node tools/shelf217.mjs
 node tools/shelf217.mjs
-node tools/floor-cost217.mjs
+BASELINE=5f8fde3 node tools/floor-cost217.mjs
 ```
 
 Both reviewers preferred the revision in all three views. The cost is less visible texture in the hull shadow. Foreground grit can still look pixelated and the sand ripples remain too regular. The final Economy branch left all three reviewed Balanced JPEG hashes unchanged.

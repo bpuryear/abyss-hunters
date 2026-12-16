@@ -5,7 +5,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const baseline=process.env.BUILD?.endsWith('Abyss-0.216.0.html')??false
-const out=process.env.OUT||'docs/evidence/core217/'+(baseline?'before':'play')
+const out=process.env.OUT||'results/shelf217/'+(baseline?'before':'play')
 await mkdir(out,{recursive:true})
 const viewport={width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)}
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
@@ -94,10 +94,29 @@ try{
   await shot('low')
   await drag(-130,93)
   await shot('oblique')
+  // Optional 1× pass for checking texture movement against the still poses.
+  if(process.env.MOTION==='1'){
+    log.motion=[]
+    await p.keyboard.press('Space')
+    for(let i=0;i<10;i++){
+      await tick(100)
+      assert.ok(!await paused())
+      const buffer=await p.locator('#sea').evaluate(c=>[c.width,c.height])
+      assert.deepEqual(buffer,[viewport.width,viewport.height])
+      const file='motion-'+i+'.jpg'
+      const jpg=await p.screenshot({path:out+'/'+file,quality:95})
+      log.motion.push({file,sha256:createHash('sha256').update(jpg).digest('hex')})
+    }
+    assert.equal(new Set(log.motion.map(frame=>frame.sha256)).size,10)
+    await pause()
+    log.end=await readings()
+    assert.match(log.end.clock,/^01:13/)
+    assert.deepEqual(log.end.orders,log.near.orders)
+  }
   await p.keyboard.press('v')
   await tick(200)
   assert.ok(await p.isVisible('#map'))
-  assert.deepEqual(await readings(),log.near)
+  assert.deepEqual(await readings(),log.end||log.near)
   if(!baseline){
     const prior=JSON.parse(await readFile(process.env.BEFORE||'docs/evidence/core217/before/report.json','utf8'))
     for(const key of ['viewport','target','mission','opening','near'])assert.deepEqual(log[key],prior[key])
