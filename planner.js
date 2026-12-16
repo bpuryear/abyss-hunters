@@ -1,3 +1,4 @@
+import {beginClash} from './fleet-clash.js'
 import {portClosure} from './convoy.js'
 import {placeFleet} from './coast-motion.js'
 import {startStern} from './stern.js'
@@ -40,7 +41,9 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
   if(duty&&!mixed)offshore='crossing'
-  const s=prepareCrossing(sortie(newTheatre(seed,2),kelda?1:0))
+  const theatre=newTheatre(seed,2)
+  if(offshore==='fleetClash')theatre.fleetClash=true
+  const s=prepareCrossing(sortie(theatre,kelda?1:0))
   if(kelda){
     // The standalone chart places both return passages north of departure.
     // Keep the assignment's traffic schedule and weather, not the port names.
@@ -142,6 +145,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     // The navigation brief replaces the generic opening assignment.
     s.log[s.log.length-1]=s.battle.report
   }
+  if(theatre.fleetClash)beginClash(s)
   return placeFleet(s)
 }
 

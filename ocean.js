@@ -1,3 +1,5 @@
+import {deckPose} from './models/clash-pose.js'
+import {deckFlash} from './models/deck-flash.js'
 import {compassHold} from './compass-hold.js'
 import {followTurn} from './follow-turn.js'
 import {shingleBed} from './models/shingle-bed.js'
@@ -978,7 +980,7 @@ export function createOcean(canvas){
  let boat=baseBoat
  const rain=squall(scene)
  const models=new Map(),fires=new Map(),stock=new Map()
- let coast,coastKey,fish,dolphins
+ let coast,coastKey,fish,dolphins,burst
  function periodModel(c,id){
    const key=c.region+':'+id
    if(!models.has(key)){
@@ -1230,6 +1232,7 @@ export function createOcean(canvas){
    boat.rotation.x=float.pitch*buoyancy
    boat.position.y=lift+float.heave*buoyancy
    contacts.forEach(m=>m.visible=false)
+   burst?.(null)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
    uniforms.breakerIndex.value=-1
@@ -1311,6 +1314,19 @@ export function createOcean(canvas){
        }
        m.rotation.z+=c.loss===2 ? .3+descent(c)*.01 : .13
        m.rotation.x-=Math.min(.55,descent(c)*.025)
+     }
+     if(b?.clash&&c.id==='Iowa'){
+       const geo=m.children[0].geometry
+       m.userData.pose??=deckPose(geo)
+       // Events start on the published tick. A held pose samples its end
+       // until the next pair of snapshots is available for interpolation.
+       const displayedTime=s.time+poseFraction
+       m.userData.pose(displayedTime-(b.clash.poseAt??0),b.clash.side??0)
+       const age=displayedTime-b.clash.flash
+       if(age>=0&&age<3){
+         burst??=deckFlash(scene)
+         burst(m,geo.userData.deckLights,age)
+       }
      }
    }
    foam(b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
@@ -1554,6 +1570,7 @@ export function createOcean(canvas){
    target.set(0,0,0)
    foam(null,0,0)
    effects?.forEach(effect=>effect(null,null))
+   for(const update of fires.values())update.reset()
  }
  return render
 }

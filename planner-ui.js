@@ -14,11 +14,13 @@ import {recordCost} from './cargo.js'
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let region=2
+  let fleetClash=false
   let sealed=false,kelda=false,long=false
   const manualOnly=()=>size==='ocean'&&!kelda
   const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':(long?'ocean207-':'ocean199-')+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
+  const drillMode=standardMode=>fleetClash?'fleetClash':standardMode
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
     ?{slot:true,outer:false,helm:'auto'}
     :{slot:false,outer:chosenOuter,helm:manualOnly()?'manual':chosenHelm}
@@ -33,6 +35,10 @@ export function chooseEncounter(show,launch){
       </span>
     </div>
     <div id="areaSheet" hidden></div>
+    <div id="drillOptions" hidden>
+      <button id="fleetClash" aria-pressed="false" aria-describedby="clashNote">Fleet clash</button>
+      <span id="clashNote">In Fleet clash, Iowa is an independent rival who can challenge Sable or Tern. Petrel remains the objective.</span>
+    </div>
     <div id="planDuty" hidden>
       <div class="planOptions" role="group" aria-label="Assignment" aria-describedby="dutyNote">
         <button data-duty="crossing">Standard</button>
@@ -148,6 +154,8 @@ export function chooseEncounter(show,launch){
     get('[data-helm=manual]').disabled=slot
     get('[data-route=outer]').disabled=slot
     go.textContent=size==='crossing'&&duty!=='crossing'?'Start paused':'Begin battle'
+    get('#drillOptions').hidden=size!=='drill'
+    get('#fleetClash').setAttribute('aria-pressed',String(fleetClash))
     get('#planDuty').hidden=size!=='crossing'
     for(const el of root.querySelectorAll('[data-duty]'))el.setAttribute('aria-pressed',String(el.dataset.duty===duty))
     get('#dutyNote').textContent={
@@ -202,8 +210,8 @@ export function chooseEncounter(show,launch){
       get('#sailingNote').textContent='No encounter selected'
       return
     }
-    const ocean=size!=='drill'
-    const p=planFor(seed,size==='crossing'?'crossing':ocean&&oceanMode(),{outer,helm})
+    const mode=size==='drill'?drillMode(false):size==='crossing'?'crossing':oceanMode()
+    const p=planFor(seed,mode,{outer,helm})
     get('#returnChart').innerHTML=planChart(p,outer,p.watch||size==='crossing'&&duty!=='crossing')
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
@@ -244,6 +252,7 @@ export function chooseEncounter(show,launch){
       (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
       (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset the West exit timer.':size==='crossing'?'<br><b>Convoy traffic can reset the West exit timer.</b>':'')
   }
+  get('#fleetClash').onclick=()=>{fleetClash=!fleetClash;update()}
   get('#timedPatrol').onclick=()=>{long=false;update()}
   get('#longPatrol').onclick=()=>{long=true;update()}
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
@@ -270,7 +279,7 @@ export function chooseEncounter(show,launch){
     e.stopPropagation()
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:oceanMode(),helm)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?drillMode(true):size==='crossing'?duty:oceanMode(),helm)
   }
   update()
   field.focus()

@@ -14,7 +14,9 @@ export function primaryGate(i,seed,weather){
 export function schedule(c,index,route=c.voyage?.route){
   if(c.region===undefined)return
   const next=route==='tender'
-  const slot=5+(c.seed+c.turn+index*2+Number(next))%5
+  const scheduled=5+(c.seed+c.turn+index*2+Number(next))%5
+  // In Fleet clash the capital ship is already in the battle roster.
+  const slot=c.fleetClash&&scheduled===6?5:scheduled
   const ship=fleets[c.region][slot]
   const roll=Math.imul(c.seed+97*c.turn+index*139,2654435761)>>>0
   let closes=85+roll%126
