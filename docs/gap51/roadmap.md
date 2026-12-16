@@ -2,6 +2,8 @@
 
 Start with the [current roadmap](../ROADMAP.md). The [0.161 decision page](brief.md) summarizes earlier sandbox work. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+> **Updated direction · [#22](https://github.com/bpuryear/abyss-hunters/issues/22).** The owner has retired rhythm prompts from the design. Any suggestion below to retain optional pulse practice or an arcade mode is historical. See the [patrol event studies](../PATROL_EVENT_STUDIES.md).
+
 **0.134 · [Crew time](crew-window.md)**. Test whether a later order turns the extra kit into an assignment saved.
 
 **0.133 · [Gale dispatch](gale-dispatch.md)**. Compare orders before return. The next priority is whether preserving a kit changes what a captain can do later.

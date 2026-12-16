@@ -1,5 +1,7 @@
 # Which decisions actually change the battle?
 
+> **Updated direction · [#22](https://github.com/bpuryear/abyss-hunters/issues/22).** The owner has retired rhythm prompts from the design. Any suggestion below to retain optional pulse practice or an arcade mode is historical. See the [patrol event studies](../PATROL_EVENT_STUDIES.md).
+
 **Move timed pulses out of the central mission loop. Keep practice as an optional exercise.** Retain the damage clock, dual crews, contested passages, incident journal and camera controls. Make the next playable slice earn its length by forcing the player to revise a plan in response to a changing situation. A longer crossing by itself will not solve this.
 
 ## The strongest counterexample to the current design

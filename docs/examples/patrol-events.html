@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abyss Hunters · Patrol events</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#29444e;--muted:#a2bdc5;--green:#81dec7;--gold:#ffcd83}
+body{background:#07141c;color:#edf8f7;font:15px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:1220px;margin:auto;padding:24px 4vw}
+header,nav,footer,.bar,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header{padding-bottom:17px;border-bottom:1px solid var(--line)}
+small,.label,time{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;color:var(--muted)}
+header b{letter-spacing:.18em;font-size:14px}header b:before{content:"≋";color:var(--green);font-size:24px;margin-right:12px;vertical-align:-2px}
+h1,h2,p{margin:0}h1{font:400 clamp(26px,3vw,40px) Georgia,serif;letter-spacing:-.02em;margin:19px 0 6px}
+p{color:var(--muted)}nav{margin:18px 0}
+button{border:1px solid #42606d;background:#10232f;color:#ebf7f7;padding:10px 15px;border-radius:5px;cursor:pointer;font:600 14px system-ui}
+button[aria-pressed=true],#run{color:#061a20;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.48;cursor:default}button:hover:enabled{filter:brightness(1.18)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.scene,aside{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c202b}
+aside{padding:18px}h2{font:400 23px/1.25 Georgia,serif}
+.picture{position:relative}canvas{display:block;width:100%;height:auto}
+.picture .bar{position:absolute;left:0;right:0;top:0;background:linear-gradient(#001322b8,transparent);padding:16px}
+#mode{color:#fff}#stamp{color:var(--gold)}
+.details{padding:17px;display:grid;gap:10px}.details h2{font-size:25px}
+#state{color:var(--gold)}#description{min-height:3em;color:#d5e6e8}
+#entries{margin:12px 0 0;padding:0;list-style:none}li{border-top:1px solid var(--line);padding:12px 0}
+li time{color:var(--green);display:block;margin-bottom:4px}
+li p{font-size:14px;margin-top:4px}
+#plan{border-top:1px solid var(--line);padding-top:10px}
+#plan p{font-size:14px;color:#d5e6e8;margin:6px 0}
+#plan button{padding:7px 10px}
+footer{padding:17px 0 8px}#note{color:var(--green);min-height:22px;font-size:14px}details{margin-top:10px;border-top:1px solid var(--line);padding:14px 0;color:var(--muted)}
+summary{cursor:pointer;color:#d9e7e6}details p{margin:12px 0;max-width:85ch}
+@media(min-width:801px) and (max-height:820px){
+ main{padding:9px 3vw;max-width:1160px}
+ header{padding-bottom:5px}
+ h1{font-size:28px;margin:8px 0 2px}
+ nav{margin:9px 0}
+ .details{gap:5px;padding:12px 16px}
+ .details h2{font-size:21px}
+ #description{min-height:0}
+ button{padding:8px 12px}
+ li{padding:7px 0}
+ footer{padding:9px 0 5px}
+ canvas{max-height:37vh;object-fit:cover;object-position:50% 15%}
+}
+@media(max-width:800px){.grid{grid-template-columns:1fr}button{padding:10px 12px}.details{gap:8px}main{padding-top:15px}nav{gap:8px}.picture .bar{padding:9px}}
+</style>
+<main>
+<header><b>ABYSS HUNTERS</b><span class="label">DESIGN STUDY &nbsp; / &nbsp; PATROL EVENTS</span></header>
+<h1>What happened while you were watching?</h1>
+<p>Step through a fictional patrol log. Compare two events, revisit a moment and pick up where you left off.</p>
+<nav aria-label="Select a study">
+<button id="vertical" aria-pressed="true">01 &nbsp; Vertical launch</button>
+<button id="torpedo" aria-pressed="false">02 &nbsp; Torpedo report</button>
+</nav>
+<div class="grid">
+<section class="scene" aria-label="Event storyboard">
+<div class="picture"><canvas width="1280" height="590" role="img" id="art"></canvas>
+<div class="bar"><span class="label" id="mode"></span><time id="stamp"></time></div></div>
+<div class="details">
+<div class="bar"><small>SABLE &nbsp; / &nbsp; NORWEGIAN SEA</small><small id="state"></small></div>
+<h2 id="headline"></h2><p id="description"></p>
+<div id="plan" hidden>
+<small>NEXT WATCH &nbsp; / &nbsp; CAPTAIN’S PLAN</small>
+<p>Survey the bay for a new chart entry, or keep the evening berth. You can decide after the report.</p>
+<div class="actions"><button id="port" aria-pressed="true">Keep berth</button><button id="survey" aria-pressed="false">Take survey</button></div>
+<p id="cost" role="status"></p></div>
+<div class="actions"><button id="run">Run watch</button><button id="next">Next update →</button><button id="look" aria-pressed="false">View event still</button></div>
+</div></section>
+<aside><div class="bar"><h2>Watch log</h2><small id="clock"></small></div>
+<ol id="entries" aria-live="polite" aria-relevant="additions"></ol></aside>
+</div>
+<footer><div class="actions"><button id="save">Save moment</button><button id="restore" disabled>Restore</button></div><button id="reset">Restart study</button></footer>
+<div id="note" role="status"></div>
+<details><summary>What to try</summary>
+<p>In the first study, open the event still. Advance the log twice while the still stays open. What time is the image from? What changed at the harbor? Press Escape to return.</p>
+<p>In the second, choose the survey and save while the result is pending. Advance to the end and restore. What was known then, and what was still pending? Try keeping the berth instead. The plan changes your next watch. The crew report arrives either way.</p>
+<p>This is a silent, hand-drawn interface study with fictional entries. Run watch plays the story automatically. Next update steps through it for review. Times are narrative labels. The two examples have separate progress and share one save slot in this browser. Restart resets only the selected study. No orders are issued.</p>
+</details>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const cases = [
+ [
+  ['18:42','Vertical launch recorded','A brief glow breaks the surface. The exterior view stays with Sable. The event still is available on request.','RECORDED', 'Exterior view retained.'],
+  ['18:43','Harbor bulletin','The berth is closed. Fjord has left Bergen to keep its appointment.','BERTH CLOSED', 'Berth closed. Fjord left Bergen to keep its appointment.'],
+  ['18:46','Harbor update','The berth is open again. Fjord is still traveling alone.','BERTH OPEN', 'Berth reopened. Fjord continued alone.'],
+  ['18:48','Watch handover','The event and both harbor updates are archived. The crew reports normal service at the pier.','HANDOVER','Normal pier service resumed.']
+ ],
+ [
+  ['21:07','Torpedo event acknowledged','The crew has logged the event. There is no confirmed outcome yet.','AWAITING REPORT', 'Outcome pending.'],
+  ['21:08','Weather bulletin','Rain is clearing over the harbor. The crew is still waiting for the event report.','AWAITING REPORT', 'Rain clearing. Report still pending.'],
+  ['21:12','Report received','The crew confirms a miss. The event record is complete.','MISS CONFIRMED', 'Crew confirmed a miss.'],
+  ['21:16','Watch handover','One completed report. No change to the captain’s career total.','ARCHIVED','No change to career total.']
+ ]
+]
+let study=0, progress=[0,0], still=false, saved, survey=false, timer=null
+const key='abyss-design-study-event-v2'
+try {
+ const x=JSON.parse(localStorage.getItem(key))
+ if(x && [0,1].includes(x.study) && Number.isInteger(x.step) && cases[x.study][x.step]) saved=x
+} catch {}
+function paint(){
+ const canvas=$('art'), c=canvas.getContext('2d')
+ const surface=still && study===0, bubbles=still && study===1
+ canvas.setAttribute('aria-label',surface?'An archived wide view of a luminous column of sea spray at dusk.':bubbles?'A still of a fading wake in dark water.':'Sable in profile below a rippled surface.')
+ let seed=7543
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ function stroke(x,y,dx,dy,alpha,width=1){
+  c.strokeStyle='rgba(193,248,248,'+alpha+')';c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke()
+ }
+ const sky=c.createLinearGradient(0,0,0,590)
+ const tones=surface?['#192943','#745462','#eb9f71','#335065','#071927']:['#1e687b','#07415b','#053549','#062334','#03111e']
+ tones.forEach((t,i)=>sky.addColorStop([0,.35,.51,.52,1][i],t))
+ c.fillStyle=sky;c.fillRect(0,0,1280,590)
+ if(surface){
+  c.fillStyle='#172936';c.beginPath();c.moveTo(0,315)
+  for(let x=0;x<=1280;x+=16)c.lineTo(x,306-(Math.cos(x/92)+1)*16-rand()*14)
+  c.lineTo(1280,316);c.fill()
+  let g=c.createRadialGradient(765,243,1,765,243,188)
+  g.addColorStop(0,'#fff7c6');g.addColorStop(1,'#ff9b4900');c.fillStyle=g;c.fillRect(555,52,410,395)
+  for(let i=0;i<3900;i++){
+   const a=rand(),w=16+94*Math.pow(a,6)+15*(1-a)
+   c.fillStyle=rand()>.6?'#fff3dc4a':'#ffcc9e3f';c.beginPath()
+   c.arc(765+(rand()-rand())*w-26*(1-a),68+a*256,rand()*9+1,0,Math.PI*2);c.fill()
+  }
+  for(let i=0;i<1950;i++){
+   const y=rand()*274+316, x=rand()*1280
+   if(Math.abs(x-753)<rand()*(y-230)*.9){
+    c.fillStyle='#ffcb8f88';c.fillRect(x,y,rand()*33+2,rand()*4)
+   }else stroke(x,y,rand()*60,rand()*4-2,rand()*.34,rand()*3)
+  }
+ } else {
+  for(let i=0;i<130;i++){
+   let x=rand()*1650
+   c.fillStyle='rgba(140,227,219,'+rand()*.017+')';c.beginPath()
+   c.moveTo(x,0);c.lineTo(x+rand()*130,0);c.lineTo(x-420,570);c.lineTo(x-460,570);c.fill()
+  }
+  for(let i=0;i<950;i++)stroke(rand()*1280,rand()**3*105,rand()*70,-rand()*8,rand()*.22,rand()*3)
+  for(let i=0;i<1400;i++){
+   c.fillStyle='rgba(169,241,232,'+rand()*.38+')'
+   c.fillRect(rand()*1280,rand()*590,rand()*2,rand()*2)
+  }
+  c.fillStyle='#03101bbb';c.beginPath();c.moveTo(0,590)
+  for(let x=0;x<=1280;x+=20)c.lineTo(x,535+Math.sin(x/159)*39+rand()*22)
+  c.lineTo(1280,590);c.fill()
+  if(bubbles){
+   for(let i=0;i<2800;i++){
+    let x=rand()*1280,y=337-x*.10+(rand()-rand())*(140-x*.085)
+    c.strokeStyle='rgba(161,243,237,'+rand()*.46+')';c.lineWidth=rand()*2;c.beginPath()
+    c.arc(x,y,rand()**4*7+.6,0,Math.PI*2);c.stroke()
+   }
+  }else{
+   let g=c.createLinearGradient(0,252,0,415)
+   ;['#357683','#122f40','#071a29','#03121b'].forEach((v,i)=>g.addColorStop(i/3,v))
+   c.fillStyle='#0a202d'
+   c.fill(new Path2D('M646 282 L663 186 Q703 180 768 187 L786 280 Z M293 323 L259 229 L310 231 L382 325 Z M299 345 L284 427 L319 427 L371 352 Z'))
+   c.fillStyle=g;c.fill(new Path2D('M215 329 Q439 267 610 266 L943 265 C1149 265 1150 403 948 406 L629 408 Q403 394 215 338 Z'))
+   stroke(666,187,95,0,.58,3);stroke(625,269,311,0,.32,2)
+   for(let x=668;x<760;x+=14)stroke(x,199,7,0,.5,5)
+   for(let i=0;i<480;i++)stroke(225-rand()*230,333+(rand()-rand())*22,rand()*14,1,rand()*.2)
+  }
+ }
+}
+function draw(){
+ const n=progress[study], [t,h,d,state]=cases[study][n]
+ $('vertical').setAttribute('aria-pressed',study===0)
+ $('torpedo').setAttribute('aria-pressed',study===1)
+ $('mode').textContent=still?'EVENT STILL':'EXTERIOR'
+ $('stamp').textContent=still?cases[study][0][0]+' · ARCHIVE':t+' · CURRENT'
+ $('clock').textContent=t+' · CURRENT'
+ $('state').textContent=state
+ $('headline').textContent=h
+ $('description').textContent=d
+ $('look').textContent=still?'Return to Sable':'View event still'
+ $('look').setAttribute('aria-pressed',still)
+ $('next').disabled=n===cases[study].length-1
+ $('next').textContent=$('next').disabled?'Watch complete':'Next update →'
+ $('run').disabled=$('next').disabled
+ $('run').textContent=timer!==null?'Pause watch':'Run watch'
+ $('plan').hidden=study!==1
+ $('port').setAttribute('aria-pressed',!survey)
+ $('survey').setAttribute('aria-pressed',survey)
+ $('cost').textContent=survey?'Next watch · Survey the bay. Berth tomorrow morning.':'Next watch · Return this evening. Bay remains uncharted.'
+ $('restore').disabled=!saved
+ $('restore').textContent=saved?'Restore '+cases[saved.study][saved.step][0]:'Restore'
+ const list=$('entries')
+ if(list.dataset.study!==String(study)||list.children.length>n+1)list.replaceChildren()
+ list.dataset.study=study
+ for(let i=list.children.length;i<=n;i++){
+  const [when,title,,,fact]=cases[study][i]
+  const row=document.createElement('li'), time=document.createElement('time')
+  const summary=document.createElement('p')
+  summary.textContent=fact
+  time.textContent=when;row.append(time,title,summary);list.prepend(row)
+ }
+ paint()
+}
+function stop(){clearInterval(timer);timer=null}
+function show(k){stop();study=k;still=false;$('note').textContent='';draw()}
+$('vertical').onclick=()=>show(0)
+$('torpedo').onclick=()=>show(1)
+$('look').onclick=()=>{still=!still;draw()}
+$('port').onclick=()=>{survey=false;draw()}
+$('survey').onclick=()=>{survey=true;draw()}
+$('run').onclick=()=>{
+ if(timer!==null)stop()
+ else timer=setInterval(advance,5000)
+ draw()
+}
+$('next').onclick=advance
+function advance(){
+ const needsFocus=[$('next'),$('run')].includes(document.activeElement)
+ if(progress[study]<cases[study].length-1)progress[study]++
+ if(progress[study]===cases[study].length-1)stop()
+ $('note').textContent=''
+ draw()
+ if(needsFocus&&$('next').disabled)$('look').focus()
+}
+$('reset').onclick=()=>{progress[study]=0;if(study===1)survey=false;show(study)}
+$('save').onclick=()=>{
+ saved={study,step:progress[study],survey}
+ try {localStorage.setItem(key,JSON.stringify(saved));$('note').textContent='Moment saved in this browser.'}
+ catch {$('note').textContent='Browser storage unavailable. Saved until this page closes.'}
+ draw()
+}
+$('restore').onclick=()=>{if(!saved)return;progress[saved.study]=saved.step;if(saved.study===1)survey=Boolean(saved.survey);show(saved.study);$('note').textContent='Restored to the exterior view.'}
+document.addEventListener('keydown',e=>{if(still&&e.key==='Escape'){still=false;draw();$('look').focus()}})
+draw()
+</script>
+</html>
