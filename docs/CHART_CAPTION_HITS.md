@@ -127,4 +127,21 @@ BUILD=/tmp/groups-before.html OUT=/tmp/groups-old node tools/chart-groups.mjs --
 OUT=/tmp/groups-final node tools/chart-groups.mjs
 ```
 
-[Baseline](evidence/chart-groups/before.json) lacked a count. [Candidate](evidence/chart-groups/after.json) passed both 1280 at 100% and 1152 at 120% in Chromium. Independent play exposed a water click passing through to the helm. After the input fix, [12 independent dismissals](evidence/chart-groups/independent.json) across both widths, paused and running, kept 036/0/38 and returned focus to the chart. The separate roster replay covered Petrel expiring at 04:12 in the full list. Expiry of a member inside an open pair and unaided player discovery remain unverified.
+[Baseline](evidence/chart-groups/before.json) lacked a count. [Candidate](evidence/chart-groups/after.json) passed both 1280 at 100% and 1152 at 120% in Chromium. Independent play exposed a water click passing through to the helm. After the input fix, [12 independent dismissals](evidence/chart-groups/independent.json) across both widths, paused and running, kept 036/0/38 and returned focus to the chart. The separate roster replay covered Petrel expiring at 04:12 in the full list. See the group expiry replay below. Unaided player discovery remains unverified.
+
+## Report expiry inside a group
+
+The 04:06 save from the roster replay also exercises [#102](https://github.com/bpuryear/abyss-hunters/issues/102) with two names sharing a shortcut. Temporarily shorten the window to 280 CSS pixels, zoom out three steps, press Enter on the chart and restore 720 pixels before opening Petrel and Skeld. No positions or expiry times are injected. This is a resize stress case. At 720 pixels throughout, these two markers remain separate.
+
+With the ca8028d offline build saved separately, run the same paths on both files.
+
+```sh
+BUILD=/tmp/expiry-before.html OUT=/tmp/expiry-old node tools/roster-focus.mjs --group --baseline
+OUT=/tmp/expiry-final node tools/roster-focus.mjs --group
+```
+
+Compare [before](evidence/chart-expiry/before.json) and [after](evidence/chart-expiry/after.json). The replay checks text bounds relative to each shortcut, the rows before and after 04:12, keyboard focus by button identity, the next arrow step, Escape, the restored roster and unchanged orders. The 1280 run focuses Petrel at 100% scale and DPR 1. The 1152 run focuses Skeld at 120% and DPR 2.
+
+The four-name shortcut [overflowed its button](evidence/chart-expiry/before.jpg) by 7.05 and 13.66 CSS pixels. Sizing rows to their content left [7.05 and 7.66 pixels of clearance](evidence/chart-expiry/after.jpg). At 04:12 the heading now reads “1 name left”. [Petrel’s removal](evidence/chart-expiry/PETREL-expired.jpg) moved focus to Close, while [Skeld retained focus](evidence/chart-expiry/SKELD-expired.jpg) on the same button. Both runs kept 036/0/38 at 1×.
+
+The open chooser retains the groups from when Enter was pressed. After resizing, they can differ from the new chart counts. This keeps the action under the player's finger stable. Escape and Enter rebuild the groups from the current view. The 280-pixel window cannot fit the entire header and list together. The two runs exercise one surviving row, leaving an empty group untested.
