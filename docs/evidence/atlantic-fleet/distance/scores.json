@@ -1,0 +1,182 @@
+[
+  {
+    "file": "C04-near.png",
+    "full": 3326,
+    "candidate": 3326,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "C04-full.png",
+    "full": 3326,
+    "candidate": 3326,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "C04-switch.png",
+    "full": 3326,
+    "candidate": 2082,
+    "changed": 374,
+    "above8": 21,
+    "above16": 1,
+    "above32": 0,
+    "peak": 23
+  },
+  {
+    "file": "C04-quarter.png",
+    "full": 3326,
+    "candidate": 2082,
+    "changed": 514,
+    "above8": 47,
+    "above16": 12,
+    "above32": 0,
+    "peak": 26
+  },
+  {
+    "file": "C04-under.png",
+    "full": 3326,
+    "candidate": 2082,
+    "changed": 246,
+    "above8": 9,
+    "above16": 0,
+    "above32": 0,
+    "peak": 12
+  },
+  {
+    "file": "C04-port.png",
+    "full": 3326,
+    "candidate": 2082,
+    "changed": 195,
+    "above8": 22,
+    "above16": 0,
+    "above32": 0,
+    "peak": 15
+  },
+  {
+    "file": "C04-hold.png",
+    "full": 3326,
+    "candidate": 2082,
+    "changed": 466,
+    "above8": 38,
+    "above16": 5,
+    "above32": 0,
+    "peak": 22
+  },
+  {
+    "file": "C04-restore.png",
+    "full": 3326,
+    "candidate": 3326,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "C04-return.png",
+    "full": 3326,
+    "candidate": 3326,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "P9-near.png",
+    "full": 3570,
+    "candidate": 3570,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "P9-full.png",
+    "full": 3570,
+    "candidate": 3570,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "P9-switch.png",
+    "full": 3570,
+    "candidate": 2386,
+    "changed": 430,
+    "above8": 59,
+    "above16": 2,
+    "above32": 0,
+    "peak": 24
+  },
+  {
+    "file": "P9-quarter.png",
+    "full": 3570,
+    "candidate": 2386,
+    "changed": 371,
+    "above8": 38,
+    "above16": 13,
+    "above32": 2,
+    "peak": 36
+  },
+  {
+    "file": "P9-under.png",
+    "full": 3570,
+    "candidate": 2386,
+    "changed": 233,
+    "above8": 12,
+    "above16": 0,
+    "above32": 0,
+    "peak": 12
+  },
+  {
+    "file": "P9-port.png",
+    "full": 3570,
+    "candidate": 2386,
+    "changed": 219,
+    "above8": 20,
+    "above16": 0,
+    "above32": 0,
+    "peak": 15
+  },
+  {
+    "file": "P9-hold.png",
+    "full": 3570,
+    "candidate": 2386,
+    "changed": 519,
+    "above8": 33,
+    "above16": 0,
+    "above32": 0,
+    "peak": 16
+  },
+  {
+    "file": "P9-restore.png",
+    "full": 3570,
+    "candidate": 3570,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  },
+  {
+    "file": "P9-return.png",
+    "full": 3570,
+    "candidate": 3570,
+    "changed": 0,
+    "above8": 0,
+    "above16": 0,
+    "above32": 0,
+    "peak": 0
+  }
+]

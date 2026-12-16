@@ -18,7 +18,7 @@ export function atlanticStations({name}){
   ]
 }
 
-export function atlanticCasing({block,quad,tri},{name,beam:B,length:L}){
+export function atlanticCasing({block,quad,tri,closeOnly=draw=>draw()},{name,beam:B,length:L}){
   const broad=name==='Victor III',y=B/2
   const coal=0x111c21,steel=broad?0x37464c:0x435152
   const rim=broad?0x536167:0x646f69,wall=broad?0x29353c:0x354244
@@ -40,21 +40,23 @@ export function atlanticCasing({block,quad,tri},{name,beam:B,length:L}){
     }
     previous=row
   }
-  for(const z of broad?[-.299,.065,.129]:[-.274,-.203,.091,.174]){
-    // Foremost panel on the swept casing sits on the sloped section.
-    const h=broad&&z<-.238?deck-.05:deck
-    block(steel,0,y+h-.055,z*L,1.53,.113,2.02,.48)
-    block(wall,0,y+h+.058,z*L,1.27,.042,1.77,.39)
-  }
-  // Broken runs of dark inset paint on the tall casing.
-  if(!broad)for(const side of [-1,1]){
-    for(let i=0;i<21;i++){
-      if([3,7,8,14,19].includes(i))continue
-      const x=side*(.21*B+.024),z=L*(-.29+i*.024),w=i%3===0?.49:.77
-      const corners=[[x,y+.08,z-w],[x,y+.29,z-w],[x,y+.29,z+w],[x,y+.08,z+w]]
-      quad(coal,...(side>0?corners:corners.reverse()))
+  closeOnly(()=>{
+    for(const z of broad?[-.299,.065,.129]:[-.274,-.203,.091,.174]){
+      // Foremost panel on the swept casing sits on the sloped section.
+      const h=broad&&z<-.238?deck-.05:deck
+      block(steel,0,y+h-.055,z*L,1.53,.113,2.02,.48)
+      block(wall,0,y+h+.058,z*L,1.27,.042,1.77,.39)
     }
-  }
+    // Broken runs of dark inset paint on the tall casing.
+    if(!broad)for(const side of [-1,1]){
+      for(let i=0;i<21;i++){
+        if([3,7,8,14,19].includes(i))continue
+        const x=side*(.21*B+.024),z=L*(-.29+i*.024),w=i%3===0?.49:.77
+        const corners=[[x,y+.08,z-w],[x,y+.29,z-w],[x,y+.29,z+w],[x,y+.08,z+w]]
+        quad(coal,...(side>0?corners:corners.reverse()))
+      }
+    }
+  })
 
   // Each course gives height over the walk, half-width, and the two
   // ends of the outline. Rake the long blue sail into the deck or
@@ -134,7 +136,7 @@ export function atlanticCasing({block,quad,tri},{name,beam:B,length:L}){
   }
   for(let i=1;i<lower.length-1;i++)tri(coal,lower[0],lower[i+1],lower[i])
   const crown=broad?victorBridge:oberonBridge
-  crown({block,quad,tri},{beam:B,length:L})
+  crown({block,quad,tri,closeOnly},{beam:B,length:L})
 }
 
 // Tapered edges replace the shared rectangular tail silhouette.

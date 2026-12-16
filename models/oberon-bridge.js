@@ -1,6 +1,6 @@
 // Open bridge on the flat crown of the 1987 Oberon. Local heights
 // start at the existing roof, which remains visible as the well floor.
-export function oberonBridge({block,quad,tri},{beam,length}){
+export function oberonBridge({block,quad,tri,closeOnly},{beam,length}){
   const y=beam/2+.72+6.45,z=-.093*length
   const shadow=0x172326,green=0x435352,edge=0x707b76,rail=0x91998d
   // The high rounded lip falls away to an open rail at the after end.
@@ -41,7 +41,7 @@ export function oberonBridge({block,quad,tri},{beam,length}){
     const x=sign*1.102
     for(const d of [-.24,.61,1.46,2.31]){
       block(green,x,y+.4,z+d,.082,.71,.082)
-      block(0x596661,x,y+.415,z+d,.116,.091,.114)
+      closeOnly(()=>block(0x596661,x,y+.415,z+d,.116,.091,.114))
     }
     block(rail,x,y+1.065,z+1.01,.079,.077,2.74)
     block(edge,x,y+.767,z+1.01,.068,.062,2.69)

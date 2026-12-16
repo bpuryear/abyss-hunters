@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {atlanticRange} from './models/atlantic-range.js'
 import {atlanticStations,atlanticCasing,atlanticTail} from './models/atlantic-hulls.js'
 import {fleetOiler} from './models/fleet-oiler.js'
 import {fortStores} from './models/fort-stores.js'
@@ -70,7 +71,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   }
   // The skin is unindexed for panel colours. Store smooth normals only for
   // its lathed surface so fittings and plate edges keep their sharp creases.
-  let sailBase
+  let sailBase,range
   const smooth=[]
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
@@ -248,7 +249,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
         pole(grey,[0,top+.14,z+d],[0,top+height*.58,z+d],.21)
       }
     }else if(atlantic){
-      atlanticCasing({block,quad,tri},unit)
+      if(!flexible)range=atlanticRange(p,stations,sectors)
+      atlanticCasing({block,quad,tri,closeOnly:range?.closeOnly},unit)
     }else{
       block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
       block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
@@ -341,11 +343,15 @@ export function historical(unit,year,playerHull=false,flexible=false){
             const t=.15+i*.265
             patch(stone,sign,t,t+.097,z,z+(i%2?.0034:.0063))
           }
-          for(let i=0;i<20;i++){
-            const z=fore+.035+i*(aft-fore-.07)/20
-            patch(iron,sign,5.57,5.87,z,z+.017)
-            patch(soot,sign,5.61,5.78,z+.002,z+.015,.051)
+          const panels=()=>{
+            for(let i=0;i<20;i++){
+              const z=fore+.035+i*(aft-fore-.07)/20
+              patch(iron,sign,5.57,5.87,z,z+.017)
+              patch(soot,sign,5.61,5.78,z+.002,z+.015,.051)
+            }
           }
+          if(range)range.closeOnly(panels)
+          else panels()
         }
       }else{
         // Stepped coaming, footplates and recessed covers.
@@ -565,6 +571,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
     root.userData.flyPennant=pennantMotion(geo,tie,solidCount)
     root.userData.flyPennant(0,0,0)
   }
+  range?.install(root,geo)
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   return root

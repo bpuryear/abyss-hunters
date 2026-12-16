@@ -1,5 +1,5 @@
 // The existing charcoal roof closes the well and shows between the plates.
-export function victorBridge({quad,tri},{beam:B,length:L}){
+export function victorBridge({quad,tri,closeOnly},{beam:B,length:L}){
   const roof=B/2+.23+5.07
   const seam=0x223139,blue=0x293b44,steel=0x41545c,lip=0x526468
   // Sweep each course from the rounded brow to the narrow trailing edge.
@@ -36,13 +36,15 @@ export function victorBridge({quad,tri},{beam:B,length:L}){
     [seam,.62,-.1798,-.1472,-.02,-.02]
   ])
   // A pair of shallow, bevelled plates follows the shrinking roof width.
-  for(const [w,a,b,h] of [[.91,-.126,-.104,.23],[.59,-.102,-.082,.16]]){
-    const top=loft([
-      [null,w,a,b,-.03,-.03],
-      [seam,w,a,b,.04,.028],
-      [steel,w-.09,a+.001,b-.001,h,.11],
-      [blue,w-.17,a+.002,b-.002,h,.11]
-    ])
-    for(let i=1;i<top.length-1;i++)tri(0x243138,top[0],top[i+1],top[i])
-  }
+  closeOnly(()=>{
+    for(const [w,a,b,h] of [[.91,-.126,-.104,.23],[.59,-.102,-.082,.16]]){
+      const top=loft([
+        [null,w,a,b,-.03,-.03],
+        [seam,w,a,b,.04,.028],
+        [steel,w-.09,a+.001,b-.001,h,.11],
+        [blue,w-.17,a+.002,b-.002,h,.11]
+      ])
+      for(let i=1;i<top.length-1;i++)tri(0x243138,top[0],top[i+1],top[i])
+    }
+  })
 }

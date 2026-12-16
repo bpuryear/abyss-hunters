@@ -150,3 +150,58 @@ for(const unit of units.slice(0,2))test(unit.name+' has a rounded bow, recessed 
     assert.ok(Math.abs(pane.point.x)<(swept?1.61:1.48))
   }
 })
+
+for(const unit of units.slice(0,2))test(unit.name+' switches hull detail by draw range alone',()=>{
+  const root=historical(unit,1987),mesh=root.children[0],g=mesh.geometry
+  const {position,normal}=g.attributes,full=position.count
+  assert.deepEqual(g.drawRange,{start:0,count:full})
+  assert.ok(g.index.array.subarray(0,full).every((v,i)=>v===i))
+  const buffers=Object.entries({...g.attributes,index:g.index}).map(([key,a])=>
+    ({key,a,array:a.array,version:a.version,copy:a.array.slice()}))
+
+  function checkRange(){
+    const {start,count}=g.drawRange,box=new Box3()
+    assert.equal(count%3,0)
+    let smooth=0
+    for(let i=start;i<start+count;i+=3){
+      const ids=[i,i+1,i+2].map(j=>g.index.getX(j))
+      assert.ok(ids.every(id=>Number.isInteger(id)&&id>=0&&id<full))
+      const [a,b,c]=ids.map(id=>new Vector3().fromBufferAttribute(position,id))
+      box.expandByPoint(a).expandByPoint(b).expandByPoint(c)
+      const face=b.sub(a).cross(c.sub(a))
+      assert.ok(face.lengthSq()>0,'degenerate triangle at '+i)
+      const [u,v,w]=ids.map(id=>new Vector3().fromBufferAttribute(normal,id))
+      if(u.equals(v)&&u.equals(w))continue
+      smooth++
+      assert.ok(face.x*a.x+face.y*a.y>0,'inward hull winding at '+i)
+      assert.ok([u,v,w].every(n=>face.dot(n)>0),'inverted hull normal at '+i)
+    }
+    assert.ok(smooth>0)
+    return box
+  }
+
+  const close=checkRange()
+  for(const ppm of [1,3]){
+    root.userData.setHullDetail(ppm)
+    assert.equal(root.children.length,1)
+    assert.equal(root.children[0],mesh)
+    assert.equal(mesh.geometry,g)
+    for(const {key,a,array,version,copy} of buffers){
+      assert.equal(key==='index'?g.index:g.attributes[key],a)
+      assert.equal(a.array,array)
+      assert.equal(a.version,version)
+      assert.deepEqual(a.array,copy)
+    }
+    if(ppm===1){
+      assert.deepEqual(g.drawRange,{start:full,count:g.index.count-full})
+      assert.ok(g.drawRange.count<full*.7)
+      assert.ok(checkRange().equals(close))
+    }else assert.deepEqual(g.drawRange,{start:0,count:full})
+  }
+})
+
+test('Atlantic hull detail stays specific to the two 1987 exteriors',()=>{
+  for(const unit of units.slice(0,2))assert.equal(historical(unit,1944).userData.setHullDetail,undefined)
+  const trafalgar=fleets.flat().find(u=>u.name==='Trafalgar')
+  assert.equal(historical(trafalgar,1987).userData.setHullDetail,undefined)
+})

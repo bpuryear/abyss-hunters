@@ -8,14 +8,18 @@ import {vesselFor} from '../regions.js'
 import {launch,tender} from '../models/atlantic-studio.js'
 
 const dir=process.argv[2]||'/tmp/fleet-assets'
-for(const id of ['C04','C05','P7','P9','Haldor','Kestrel']){
-  const unit=id==='Haldor'?tender:id==='Kestrel'?launch:vesselFor({region:2},id)
+for(const id of ['C04','C05','P7','P9','Haldor','Kestrel','C04-LOD1','P9-LOD1']){
+  const unit=id==='Haldor'?tender:id==='Kestrel'?launch:vesselFor({region:2},id.split('-')[0])
   const model=historical(unit,1987),fly=model.userData.flyPennant
   const g=model.children[0].geometry,attr=g.attributes
-  const triangles=attr.position.count/3
-  const bytes=Object.values(attr).reduce((s,a)=>s+a.array.byteLength,0)
+  const distant=id.endsWith('-LOD1')
+  const bytes=Object.values(attr).reduce((s,a)=>s+a.array.byteLength,g.index?.array.byteLength||0)
   fly?.(0,10,.25,0)
-  const far=Math.min(triangles,g.drawRange.count/3)
+  model.userData.setHullDetail?.(1)
+  const far=Math.min(attr.position.count,g.drawRange.count)/3
+  if(distant)assert(g.index&&far>0&&far<attr.position.count/3)
+  else model.userData.setHullDetail?.(3)
+  const triangles=distant?far:attr.position.count/3
   fly?.(0,10,.25)
   const file=readFileSync(dir+'/'+id+'.glb')
   const {scene,animations}=await new GLTFLoader().parseAsync(new Uint8Array(file).buffer,'')
@@ -31,8 +35,15 @@ for(const id of ['C04','C05','P7','P9','Haldor','Kestrel']){
     assert.ok(mesh.attributes.uv.array.every(Number.isFinite))
     if(o.morphTargetInfluences)flag=o
     const hoist=o.name==='Hoist'
+    let axes
     for(const [i,j] of mesh.index.array.entries()){
       let k=o.morphTargetInfluences?attr.position.count-144+i:i
+      if(g.index){
+        k=g.index.getX(g.drawRange.start+i)
+        if(i%3===0)axes=projection(g,i)
+        const p=attr.position,xyz=[p.getX(k),-p.getZ(k),p.getY(k)],uv=mesh.attributes.uv
+        error=Math.max(error,Math.abs(uv.getX(j)-xyz[axes[0]]/4),Math.abs(uv.getY(j)-(1-xyz[axes[1]]/4)))
+      }
       if(unit===tender){
         // Round trip places the separated hoist after the fixed hull.
         const {start,end}=model.userData.hoist
@@ -47,8 +58,8 @@ for(const id of ['C04','C05','P7','P9','Haldor','Kestrel']){
     }
     corners+=mesh.index.count
   })
-  assert.equal(corners,attr.position.count)
-  assert.ok(error<.001,id+' geometry or paint drift '+error)
+  assert.equal(corners,triangles*3)
+  assert.ok(error<.001,id+' geometry, UV or paint drift '+error)
   const frames=unit===tender?144:fly?48:0
   assert.equal(Boolean(flag),Boolean(fly))
   if(fly)for(let i=0;i<=frames;i++){
@@ -61,6 +72,16 @@ for(const id of ['C04','C05','P7','P9','Haldor','Kestrel']){
     if(unit===tender)checkHoist(scene.getObjectByName('Hoist'),i)
   }
   console.log(JSON.stringify({id,triangles,far,bytes,error,samples:frames?frames+1:0}))
+}
+
+// Match atlas1987.py's dominant-axis UV projection in Blender coordinates.
+function projection(g,i){
+  const [a,b,c]=[0,1,2].map(offset=>{
+    const k=g.index.getX(g.drawRange.start+i+offset),p=g.attributes.position
+    return new Vector3(p.getX(k),-p.getZ(k),p.getY(k))
+  })
+  const normal=b.sub(a).cross(c.sub(a)).toArray().map(Math.abs)
+  return [[1,2],[0,2],[0,1]][normal.indexOf(Math.max(...normal))]
 }
 
 // Measure the exported line rings and block face independently of batching order.

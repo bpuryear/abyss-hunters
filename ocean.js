@@ -1267,6 +1267,10 @@ export function createOcean(canvas){
      m.userData.setDamage?.(c.loss??0)
      if(m.userData.level)m.userData.level.value=c.depth||0
      locate(m.position,c)
+     if(m.userData.setHullDetail){
+       const distance=camera.position.distanceTo(m.position)
+       m.userData.setHullDetail(.5*height*camera.projectionMatrix.elements[5]/Math.max(1,distance))
+     }
      if(kind==='site'){
        m.userData.update(t,c.loss===2)
        continue

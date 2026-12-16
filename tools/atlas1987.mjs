@@ -15,12 +15,13 @@ const out=resolve(process.argv[2]||'/tmp/fleet-assets')
 mkdirSync(out,{recursive:true})
 const scratch=mkdtempSync(join(tmpdir(),'atlas1987-'))
 const ids=['C04','C05','P7','P9','Haldor','Kestrel']
+const companions=[]
 try{
   for(const id of ids){
     const unit=id==='Haldor'?tender:id==='Kestrel'?launch:vesselFor({region:2},id)
     const root=historical(unit,1987)
     const {geometry,material}=root.children[0]
-    assert(!geometry.index && material.vertexColors)
+    assert(material.vertexColors)
     const {position,normal,color}=geometry.attributes
     const frames=[]
     if(root.userData.flyPennant){
@@ -53,10 +54,26 @@ try{
       data.hook=root.userData.hoist
     }
     writeFileSync(join(scratch,id+'.json'),JSON.stringify(data))
+    if(id==='C04'||id==='P9'){
+      const {index,drawRange}=geometry
+      assert.deepEqual(drawRange,{start:0,count:position.count})
+      assert(index.array.subarray(0,position.count).every((k,i)=>k===i))
+      root.userData.setHullDetail(1)
+      const {start,count}=drawRange
+      assert(count>0&&count<position.count&&count%3===0&&start+count<=index.count)
+      const distant=id+'-LOD1'
+      companions.push(distant)
+      for(const key of ['position','normal','color']){
+        const a=geometry.attributes[key],values=[]
+        for(const k of index.array.subarray(start,start+count))values.push(a.getX(k),a.getY(k),a.getZ(k))
+        data[key]=values
+      }
+      writeFileSync(join(scratch,distant+'.json'),JSON.stringify(data))
+    }else assert(!geometry.index)
   }
   const script=fileURLToPath(new URL('./atlas1987.py',import.meta.url))
   execFileSync('blender',['--background','--factory-startup','--python-exit-code','1',
-    '--python',script,'--',scratch,out,...ids],{stdio:'inherit'})
+    '--python',script,'--',scratch,out,...ids,...companions],{stdio:'inherit'})
 }finally{
   rmSync(scratch,{recursive:true,force:true})
 }

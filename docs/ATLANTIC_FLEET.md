@@ -4,6 +4,37 @@
 
 Four contacts now have distinct exterior art in the existing roster. Haldor and Kestrel are fictional naval studies for studio review. Fort Grange remains a stores ship. These are original period impressions at the game's dimensions. The models do not establish historical accuracy.
 
+## Submarine distance meshes
+
+The close-up bows and open bridges at fe750ad still submitted every detail when the hull was only a few hundred pixels wide. The two 1987 submarine contacts now reuse their original vertex attributes and draw one of two ranges in a single index buffer. Each distant bow joins the original ten profile stations. The two full-width rings, all 32 sides, windows, rails, painted sail marks, tail and caps remain. The small deck covers, shoulder paint, raised roof plates on Victor III and post collars on Oberon drop out. The game still uses one mesh and one draw for each boat.
+
+| Boat | Full triangles | Distant triangles | Reduction | Added index bytes | Total buffer bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Victor III | 3,326 | 2,082 | 37.4% | 32,448 | 391,656 |
+| Oberon | 3,570 | 2,386 | 33.2% | 35,736 | 421,296 |
+
+These counts supersede the single-range figures below. The extra indices increase memory at both ranges. Each switch changes two draw parameters with no new upload. The selected geometry is smaller at distance. Overall frame time on a native GPU remains unmeasured.
+
+The ocean renderer switches to the distant range below 2.5 projected pixels per metre. It restores the full range at 2.7 or above. Between those values the current range stays active. Small movements around the boundary can otherwise switch the mesh on successive frames. At 1440 × 900 and 46° vertical field of view, the first 420 m broadside was full, 430 m was reduced, and returning to 420 m retained reduced detail. Zooming to 385 m restored full detail. The last 420 m broadside matched the first byte for byte. Those distances depend on the viewport and lens.
+
+[Victor III pairs](evidence/atlantic-fleet/distance/C04-pairs.png) · [Oberon pairs](evidence/atlantic-fleet/distance/P9-pairs.png) · [Shuffle order](evidence/atlantic-fleet/distance/order.txt) · [Pixel counts](evidence/atlantic-fleet/distance/scores.json)
+
+The crops show the previous full model on the left and the reduced draw on the right. Rows show the 430 m beam, 460 m quarter, 435 m submerged view, 600 m port view and the return through 420 m. Two independent reviewers each compared five shuffled full-frame pairs for one boat. They received the [Cold Waters composition study](COLD_VISUALS.md) and the earlier game observer frames. Both tied all five comparisons for silhouette, scale cues and clarity. These were internal trials. The 600 m view lost contrast against the water and showed a pale strip beneath the mountains on both versions. Both submerged profiles looked flat. Fine motion through the switch still needs real-time hardware review.
+
+The [baseline](evidence/atlantic-fleet/distance/baseline.json) and [revised](evidence/atlantic-fleet/distance/revised.json) records use the same staged contact in the ocean renderer, with matching viewport, camera, clock and draw counts. The eight full-detail PNGs matched exactly. Of ten distant comparisons only the Oberon quarter had any pixel above a 32-level change in an 8-bit RGB channel. Two pixels exceeded that threshold, with a maximum of 36. The original full-detail GLBs for all six assets matched the previous exports byte for byte. The two new static GLBs and editable Blender files come from the actual reduced indices. The [exchange checks](evidence/atlantic-fleet/distance/export.jsonl) verify triangle corners and projected UVs on both submarine ranges. The byte column in that log includes both ranges.
+
+During review a previous-version capture loaded newer bridge helpers. The baseline loader now resolves the bridge files at the same revision as the casing. Reproduce with both runs on the same browser and graphics backend.
+
+```sh
+node --test atlantic-fleet.test.js regions.test.js
+SUB_RANGE=1 OUT=/tmp/range-old node tools/atlantic-units.mjs --before
+SUB_RANGE=1 PAIR=/tmp/range-old OUT=/tmp/range-new node tools/atlantic-units.mjs
+node tools/atlas1987.mjs /tmp/range-models
+node tools/check-atlas1987.mjs /tmp/range-models
+npm run offline
+OUT=/tmp/range-observer node tools/atlantic-patrol.mjs
+```
+
 ## Submarine bridges
 
 [Matched 114 m broadside](evidence/atlantic-fleet/casings/scale.jpg) · [Oberon bridge](evidence/atlantic-fleet/casings/P9-sail.jpg) · [Victor III bridge](evidence/atlantic-fleet/casings/C04-sail.jpg) · [Oberon bow](evidence/atlantic-fleet/casings/P9-bow.jpg) · [Victor III bow](evidence/atlantic-fleet/casings/C04-bow.jpg)
