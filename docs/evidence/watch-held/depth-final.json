@@ -1,0 +1,263 @@
+{
+  "baseline": false,
+  "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]",
+  "browser": "156.0.8078.79",
+  "sha256": "0ce83daf69fd4e2e444f908228b25b7a745fe4960ba366ea52000ab0a199e04d",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "stage": "depth-38",
+          "time": "08:52",
+          "helm": 38,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current"
+        },
+        {
+          "stage": "depth-59",
+          "time": "08:52",
+          "helm": 59,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 59 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 59 m"
+        },
+        {
+          "stage": "earlier",
+          "time": "08:52",
+          "helm": 59,
+          "paused": true,
+          "text": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:41, 38 m. Ordered depth 38 m.",
+          "focus": "",
+          "marks": "Reached at first sample · 00:00",
+          "query": "08:41 Bergen",
+          "reports": 7,
+          "slider": "08:41, 00:11 earlier, patrol held at 08:52"
+        },
+        {
+          "stage": "latest",
+          "time": "08:52",
+          "helm": 59,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 59 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 59 m"
+        },
+        {
+          "stage": "depth-80",
+          "time": "08:52",
+          "helm": 80,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 80 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 80 m"
+        },
+        {
+          "stage": "depth-38",
+          "time": "08:52",
+          "helm": 38,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current"
+        },
+        {
+          "stage": "depth-80",
+          "time": "08:52",
+          "helm": 80,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 80 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 80 m"
+        },
+        {
+          "stage": "sample",
+          "time": "08:53",
+          "helm": 80,
+          "paused": true,
+          "text": "Now 08:53\nActual 39 m\nOrdered 80 m",
+          "graph": "Sable depth history, sampled each second. At 08:53, 39 m. Ordered depth 80 m.",
+          "focus": "logClock",
+          "marks": "First sample 08:53\nNot yet reached",
+          "query": "",
+          "reports": 7,
+          "slider": "08:53, current"
+        },
+        {
+          "stage": "reload",
+          "time": "08:52",
+          "helm": 38,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [
+        {
+          "stage": "depth-38",
+          "time": "08:52",
+          "helm": 38,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current"
+        },
+        {
+          "stage": "depth-59",
+          "time": "08:52",
+          "helm": 59,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 59 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 59 m"
+        },
+        {
+          "stage": "earlier",
+          "time": "08:52",
+          "helm": 59,
+          "paused": true,
+          "text": "Review 08:41\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:41, 38 m. Ordered depth 38 m.",
+          "focus": "",
+          "marks": "Reached at first sample · 00:00",
+          "query": "08:41 Bergen",
+          "reports": 7,
+          "slider": "08:41, 00:11 earlier, patrol held at 08:52"
+        },
+        {
+          "stage": "latest",
+          "time": "08:52",
+          "helm": 59,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 59 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 59 m"
+        },
+        {
+          "stage": "depth-80",
+          "time": "08:52",
+          "helm": 80,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 80 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 80 m"
+        },
+        {
+          "stage": "depth-38",
+          "time": "08:52",
+          "helm": 38,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current"
+        },
+        {
+          "stage": "depth-80",
+          "time": "08:52",
+          "helm": 80,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nPending 80 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "38 m · Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current, Pending 80 m"
+        },
+        {
+          "stage": "sample",
+          "time": "08:53",
+          "helm": 80,
+          "paused": true,
+          "text": "Now 08:53\nActual 39 m\nOrdered 80 m",
+          "graph": "Sable depth history, sampled each second. At 08:53, 39 m. Ordered depth 80 m.",
+          "focus": "logClock",
+          "marks": "First sample 08:53\nNot yet reached",
+          "query": "",
+          "reports": 7,
+          "slider": "08:53, current"
+        },
+        {
+          "stage": "reload",
+          "time": "08:52",
+          "helm": 38,
+          "paused": true,
+          "text": "Now 08:52\nActual 38 m\nOrdered 38 m",
+          "graph": "Sable depth history, sampled each second. At 08:52, 38 m. Ordered depth 38 m.",
+          "focus": "logClock",
+          "marks": "Reached at first sample · 00:00",
+          "query": "",
+          "reports": 7,
+          "slider": "08:52, current"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "jumps": [
+    "First sample 01:01",
+    "Reached 01:45"
+  ],
+  "beforeHide": "Back to 03:00 · Resume at 1×",
+  "afterHide": "Back to 03:00 · Stay paused"
+}

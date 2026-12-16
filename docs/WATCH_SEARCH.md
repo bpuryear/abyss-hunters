@@ -172,3 +172,35 @@ OUT=results/watch-reader-01 node tools/bergen-watch.mjs --study
 [Chromium replay](evidence/watch-exit/replay.json) on 9c95349 at 1280×720 (100%), 1440×900 and 1920×1080 (120%). In all three paused runs, [Latest](evidence/watch-exit/latest.jpg) cleared the query, restored the original report rows in order, showed Now 08:52 and focused the slider. Enter on Back left the patrol paused.
 
 Independent review found that testing Escape alone could miss a broken Back button. The final matrix also clicks Back directly with the search active. All 12 exits preserved orders and the exact manual journal. In all six keyboard cases the first Escape restored the list, left the 08:41 sample selected and held the patrol at 08:52 through 500 ms. The second Escape or a direct click returned at 08:52. Advancing the controlled clock by 250 ms yielded 09:00 in all six running cases and 08:52 in all six paused cases. Build, offline export and 1,403 unit tests passed. No production code changed.
+
+## Held time and pending depth
+
+[Roadmap #214](https://github.com/bpuryear/abyss-hunters/issues/214) follows first-use sessions on 745cd20. The comparison here uses 582d01f, which also includes the camera and helm fixes. Watch temporarily holds the patrol. The background clock retains elapsed time and the selected rate. Back says exactly what will happen. The pause control and Quick prompt return when Watch closes.
+
+| Watch entry | Before | Revised | Clock after Back |
+| --- | --- | --- | --- |
+| Quick at 1× | [Running and Space to pause](evidence/watch-held/before-quick-held.jpg) | [Held at 00:01](evidence/watch-held/final-quick-held.jpg) | 00:02 after one second |
+| Paused Bergen | Paused control behind Watch | Stay paused | 08:52 after one second |
+| Bergen at 32× | Running | Resume at 32× | 09:00 after 250 ms |
+| Next event | [Running and N to stop](evidence/watch-held/before-next-held.jpg) | [Water 19% rising](evidence/watch-held/final-next-held.jpg) | 09:00 after 250 ms, still seeking |
+
+The [original clock run](evidence/watch-held/before-report.json) had six conflicting prompts or controls across four cases. In the [independent revised run](evidence/watch-held/final-report.json) none remained. Press K, wait one second, move Watch left, wait another second and use Back. Time stayed fixed inside Watch. Testing used controlled browser time, Quick at 1440×900 and Bergen at 1920×1080 with 120% text. Independent review caught a leftover outline above Stations in the first revision and verified its removal.
+
+### Which depth belongs to which second?
+
+Restore the 08:52 Bergen save with checksum 63935589. Open Depth, step right from 38 to 59, then Escape and K. The [previous Watch](evidence/watch-held/before-pending.jpg) said Ordered 38 m. The [revised Watch](evidence/watch-held/final-pending.jpg) says Pending 59 m. The graph describes its last recorded sample. Search for 08:41 Bergen and press Enter. That [earlier report](evidence/watch-held/earlier.jpg) retains its 38 m order. Latest clears the query and focuses the slider at 08:52 with the pending order.
+
+Repeat at 80 m, reverse to 38 and set 80 again. Advance one second. At [08:53](evidence/watch-held/sample.jpg) the boat has reached 39 m and the graph records the 80 m order. Reloading the original manual save restores 38 m. The report count and manual bytes stayed unchanged during the paused edits. The new UI combines jumps that point to the same sample. Expand hides the side-switch button.
+
+A version 9 save retained separate jumps to 01:01 and 01:45. An independent reviewer identified another case where hiding the document pauses the game during Watch. A synthetic visibility change left the original Back button promising to resume even though the patrol stayed paused. The revised button changes to Stay paused. Native tab switching remains unverified.
+
+[Original depth replay](evidence/watch-held/depth-before.json) · [Revised depth replay](evidence/watch-held/depth-final.json). The two viewport and text settings were 1280×720 at 100% and 1440×900 at 120%. The recorded frames include actual speed only. Historical speed orders would require collecting the accepted target at sample time during play and journal reconstruction. Current orders cannot establish an earlier request.
+
+Run with a saved 582d01f offline file and a current build. The checks use Linux Chromium. First-use player comparisons, screen reader playback and Mac performance remain open.
+
+```sh
+BUILD=/path/to/582d01f.html OUT=results/clock-before node tools/watch-held-clock.mjs --baseline
+BUILD=/path/to/582d01f.html OUT=results/depth-before node tools/watch-depth.mjs --baseline
+node tools/watch-held-clock.mjs
+node tools/watch-depth.mjs
+```
