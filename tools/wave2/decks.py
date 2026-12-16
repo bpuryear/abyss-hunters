@@ -53,6 +53,35 @@ def shell():
                 rod((x,y,-D*.63),(x+2.9*cos(t),y-.84,-D*.63+2.9*sin(t)),.84,'987954',6,.54)
         box(s*B*.32,-L*.915,-D*.81,.74,6,D*.61,red,.31,dy=1)
 
+# Two gallery stations per lift. Forrestal groups two aft of the
+# island, Kitty Hawk two ahead. Keep the outline and recess together.
+lifts={
+    'forrestal':{-1:(3,),1:(-11,-6,6)},
+    'kittyhawk':{-1:(-10,),1:(-10,2,6)}
+}
+
+def lift(s,i):
+    y=(i+1)*L/17
+    half=L/17
+    x=flight(y/L,s)
+    # A recessed dark back wall and a bright lower sill behind the truss
+    box(s*(B+.85),y,H-10,1.1,2*half,8.55,ink)
+    box(s*(B+2),y,H-10,4,2*half,.65,steel,.23,deck)
+    for t in sides:
+        a=y+t*(half-.55)
+        rod((s*B,a,H-10),(x*.96,a,H-1.55),.79,steel,5)
+        rod((x*.96,a,H-1.55),(s*B,a,H-2),.57,shade,4)
+    for j in range(6):
+        a=y-half+j*half/3
+        b=a+half/3
+        rod((x,a,H-4),(x,b,H-1.6),.23,ash,4)
+        rod((x,a,H-4),(x*.94,a,H-1.6),.26,shade,4)
+    box(x,y,H-4.35,.75,2*half,.48,steel)
+    box(x,y,H-1.65,.8,2*half,1.65,ash,.22,deck)
+    for t in sides:
+        stripe(x,y+t*half,H+.08,x-s*13,y+t*half,.26,gold)
+    stripe(x-s*13,y-half,H+.08,x-s*13,y+half,.26,gold)
+
 def gallery():
     for (a,l,r),(b,m,n) in zip(plan,plan[1:]):
         p=[(r,a*L,H),(n,b*L,H),(m,b*L,H),(l,a*L,H)]
@@ -71,14 +100,17 @@ def gallery():
                     u=a+(j+.45)*4/L
                     box(*edge(u,.18,1.23),.56,2,.67,pale if j%4 else orange)
     for s in sides:
+        bays=lifts[key][s] if key in lifts else ()
         for i in range(-14,14):
+            if i in bays:lift(s,i)
+            if i in bays or i-1 in bays:continue
             a=i/17
             b=(i+1)/17
             x=flight(a,s);y=flight(b,s)
             if min(abs(x),abs(y))<B*.97:continue
             p=[(x*.98,L*a,H-1.32),(y*.98,L*b,H-1.32),(s*B*.72,L*b,H-1.32),(s*B*.72,L*a,H-1.32)]
             q=[(s*B*.86,L*a,6),(s*B*.86,L*b,6),(s*B*.72,L*b,6),(s*B*.72,L*a,6)]
-            if i%5==1 and abs(i)<11 and not K:
+            if not bays and i%5==1 and abs(i)<11 and not K:
                 # Deep setbacks at the gallery openings
                 box(s*(B+.5),L*(a+b)/2,H-10,1,L*(b-a),8.55,ink)
                 for h in (5,8):
@@ -86,7 +118,15 @@ def gallery():
                 for k in range(3):
                     rod((s*B,L*a+k*3,H-8),(x*.94,L*a+k*3,H-8),.23,shade,4)
             else:
-                join(q,p,[shade,'506573' if i%3 else '657883',shade,shade])
+                panel='506573' if i%3 else '657883'
+                if bays:
+                    # Light catches the shoulders, darkens under the lip.
+                    panel='748891' if key=='forrestal' else '637985'
+                    mid=[V(v).lerp(V(w),.77) for v,w in zip(q,p)]
+                    join(q,mid,[shade,panel,shade,shade])
+                    join(mid,p,[deck,'374955',deck,deck])
+                else:
+                    join(q,p,[shade,panel,shade,shade])
             if i%3==0:
                 for k in range(3):
                     u=a+(b-a)*(.18+.28*k)
@@ -94,6 +134,7 @@ def gallery():
             rod(q[0],p[0],.42,ash,4)
             rod(q[0],p[1],.17,shade,4)
         for j in [-.61,-.17,.21,.55]:
+            if any(abs(j*17-i-1)<1.6 for i in bays):continue
             x=flight(j,s)-s*2.2
             y=j*L
             box(x,y,H-6,4.3,10,1.35,steel,.75,deck)
@@ -162,6 +203,7 @@ def paint():
     for i in range(-31,31):
         for x in range(-16,17,4):
             stripe(x,i*5,H+.042,x+.27,i*5,.27,'63707a')
+    if key in lifts:return
     for y in [-95,39,64]:
         for s in sides:
             stripe(17,y+11*s,z,30,y+11*s,.26,gold)
@@ -184,6 +226,34 @@ def lattice(x,y,z,h,w):
     post(x,y,z+h+5,.17,3.2,pale)
     for s in sides:
         rod((x,y,z+h+1),(x+s*6,y,z+h*.51),.068,black,4)
+
+def funnel(x,y,z):
+    # A broad, upright casing versus a lower, raked profile.
+    if key=='forrestal':
+        w,l,h,rake,cap=10.7,18,12.5,.6,4.15
+    else:
+        w,l,h,rake,cap=9.3,14,10,2.1,2.45
+    box(x,y,z,w,l,h,ash,2,dy=-rake,t=.91)
+    for s in sides:
+        for j in range(6):
+            f=.22+j*.084
+            box(x+s*w*.5*(1-.09*f),y-rake*f,z+h*f,.3,l*.57,.53,deck)
+    y-=rake
+    box(x,y,z+h,w*.96,l*.96,cap,black,2,ink,t=.96)
+    for s in sides:
+        post(x+s*w*.17,y,z+h+cap-.1,1.57,.8,black)
+    if key=='kittyhawk':
+        # Project a separate open tower aft of the stack.
+        a=y-21
+        box(x,a+5,z-2.5,8,17,2.5,shade,1,deck)
+        for s in sides:
+            rod((x+s*3,a-2,z-2.5),(x+s*3,a+9,z-8),.66,steel,5)
+        lattice(x,a,z,18,3.17)
+    else:
+        a=y-14
+        post(x,a,z,2.45,8,steel)
+        box(x,a,z+7.6,8,8,.66,shade,2,deck)
+        oval(x,a,z+10.5,3.95,3.95,3.8)
 
 def island():
     x,y,l,w={'nimitz':(27,-26,31,9),'kittyhawk':(26,-16,45,10),'forrestal':(25,3,50,11),'kiev':(8,-1,76,14)}[key]
@@ -217,6 +287,8 @@ def island():
     lattice(x,Y-3,z+10.3,16 if key=='nimitz' else 13,3.14)
     if key=='nimitz':
         lattice(x,y-25,H,29,3.31)
+    elif key in lifts:
+        funnel(x,y-6,z)
     else:
         sy=y-6
         box(x,sy,z,w-1,16,11.2,ash,1.53,dy=-1.5,t=.91)
@@ -224,13 +296,7 @@ def island():
         for s in sides:
             post(x+s*w*.17,sy-1,z+15,1.67,.81,black)
             for j in range(8):box(x+s*(w/2-.66-j*.03),sy,z+j+.4,.31,10,.5,deck)
-        if K:
-            lattice(x,y-27,z,17,3.74)
-        elif key=='kittyhawk':
-            lattice(x,y-20,z,12,2.41)
-        else:
-            post(x,y-19,z,2,8,steel)
-            oval(x,y-19,z+9,3.7,3.7,3.4)
+        lattice(x,y-27,z,17,3.74)
     for s in sides:
         for a,b in [(Y+1,z+10.4),(y-l/2+2,z)]:
             X=x+s*(w/2+1)

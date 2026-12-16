@@ -1,29 +1,57 @@
 import * as T from 'three'
 import clip from './pennant.json' with {type:'json'}
 
-// Sample the same two-second vertex poses as the Blender shape keys. Time is
-// absolute so a paused frame, fast-forward and a replay take the same path.
-export function pennant([x,y,z,scale]){
-  const {frames,rows,bands,colors,seconds}=clip
-  const g=new T.BufferGeometry()
-  const indices=[],paint=[],offsets=[]
+// Weld each strip wherever the dye is continuous. Compute normals on the
+// unbroken fabric so the paint boundaries never introduce hard lighting edges.
+function bake({frames,rows,bands,colors}){
+  const offsets=[],indices=[],base=[],dye=[]
   for(let i=0;i<bands.length;i++){
     const color=new T.Color('#'+colors[bands[i]])
-    const start=offsets.length
-    for(let j=0;j<rows;j++){
-      for(let k=0;k<2;k++){
+    const joined=i>0&&bands[i]===bands[i-1]
+    const start=offsets.length-(joined?rows:0)
+    for(let k=joined?1:0;k<2;k++){
+      for(let j=0;j<rows;j++){
         offsets.push((i+k)*rows+j)
-        paint.push(color.r,color.g,color.b)
+        dye.push(color)
       }
-      const a=start+j*2
-      if(j)indices.push(a-2,a-1,a+1,a-2,a+1,a)
+    }
+    for(let j=0;j<rows-1;j++){
+      for(const idx of [j,j+rows,j+rows+1,j,j+rows+1,j+1]){
+        indices.push(start+idx)
+        base.push(i*rows+idx)
+      }
     }
   }
-  const p=new T.BufferAttribute(new Float32Array(offsets.length*3),3)
-  p.setUsage(T.DynamicDrawUsage)
+  const surface=new T.BufferGeometry()
+  surface.setIndex(base)
+  const poses=frames.map(points=>{
+    surface.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3))
+    surface.computeVertexNormals()
+    const n=surface.attributes.normal
+    const pose=[]
+    for(const [k,index] of offsets.entries()){
+      const {r,g,b}=dye[k]
+      const v=index%rows/(rows-1)
+      // A little transmitted light on the crests, occlusion inside folds.
+      // Bake this term once per pose to keep the shaded side legible at dusk.
+      const light=.96+.55*n.getZ(index)+.13*(.5-v)
+      pose.push(...points[index],n.getX(index),n.getY(index),n.getZ(index),r*light,g*light,b*light)
+    }
+    return Float32Array.from(pose)
+  })
+  return {indices,poses}
+}
+
+let baked
+export function pennant([x,y,z,scale]){
+  const {indices,poses}=baked??=bake(clip)
+  const g=new T.BufferGeometry()
+  const buffer=new T.InterleavedBuffer(new Float32Array(poses[0].length),9)
+  buffer.setUsage(T.DynamicDrawUsage)
   g.setIndex(indices)
-  g.setAttribute('position',p)
-  g.setAttribute('color',new T.Float32BufferAttribute(paint,3))
+  for(const [i,name] of ['position','normal','color'].entries()){
+    g.setAttribute(name,new T.InterleavedBufferAttribute(buffer,3,i*3))
+  }
   g.boundingSphere=new T.Sphere(new T.Vector3(),1.2)
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({
     vertexColors:true,side:T.DoubleSide,roughness:.92
@@ -32,30 +60,15 @@ export function pennant([x,y,z,scale]){
   mesh.userData.fabric=true
   mesh.position.set(x,y,z)
   mesh.scale.setScalar(scale)
-  const normal=new T.Vector3(),next=new T.Vector3()
   let previous
   function sample(time){
     if(!mesh.visible||time===previous)return
     previous=time
-    const frame=(time%seconds+seconds)%seconds*frames.length/seconds
+    const frame=(time%clip.seconds+clip.seconds)%clip.seconds*poses.length/clip.seconds
     const i=Math.floor(frame),s=frame-i
-    const a=frames[i],b=frames[(i+1)%frames.length]
-    for(let j=0;j<offsets.length;j++){
-      const l=a[offsets[j]],r=b[offsets[j]]
-      for(let c=0;c<3;c++)p.array[j*3+c]=l[c]+(r[c]-l[c])*s
-    }
-    p.needsUpdate=true
-    g.computeVertexNormals()
-    // Paint changes require duplicate vertices. Smooth each fold across the seam.
-    const n=g.attributes.normal
-    for(let i=1;i<bands.length;i++){
-      for(let j=0;j<rows;j++){
-        const a=i*2*rows+2*j,b=a-2*rows+1
-        normal.fromBufferAttribute(n,a).add(next.fromBufferAttribute(n,b)).normalize()
-        n.setXYZ(a,normal.x,normal.y,normal.z)
-        n.setXYZ(b,normal.x,normal.y,normal.z)
-      }
-    }
+    const a=poses[i],b=poses[(i+1)%poses.length]
+    for(let j=0;j<a.length;j++)buffer.array[j]=a[j]+(b[j]-a[j])*s
+    buffer.needsUpdate=true
   }
   sample(0)
   return {mesh,sample}

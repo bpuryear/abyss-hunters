@@ -401,11 +401,18 @@ def petya():
     # Aft deckhouse and boat handling derrick
     post(0,-15,Z+2.44,1.24,1.48,steel,12)
     box(0,-15,Z+3.92,2.24,2.36,.75,ash,.44,deck)
-    post(0,-12.86,Z+2.44,.21,6.86,shade)
-    rod((0,-12.86,6.41),(0,-6.14,9.73),.21,steel)
-    rod((0,-12.86,12.18),(0,-6.14,9.73),.058,black)
+    # Open boat derrick and pale sheaves. Preserve the triangular opening
+    # against both bright sky and dark water.
+    post(0,-12.86,Z+2.44,.23,6.86,steel)
+    post(0,-12.86,11.81,.30,.48,deck)
+    rod((-.21,-6.14,9.73),(.21,-6.14,9.73),.28,pale,8)
+    for s in sides:
+        rod((s*1.12,-13.57,Z+2.44),(0,-12.86,9.57),.094,ash)
+        rod((s*.16,-12.86,6.41),(s*.16,-6.14,9.73),.056,ash)
+    rod((0,-12.86,6.41),(0,-6.14,9.73),.19,deck)
+    rod((0,-12.86,12.18),(0,-6.14,9.73),.085,shade)
     rod((0,-6.14,9.73),(0,-6.14,6.64),.055,black)
-    rod((0,-12.86,12.18),(0,4.41,17.13),.049,black)
+    rod((0,-12.86,12.18),(0,4.41,17.13),.071,shade)
     box(0,12.12,10.31,5.37,2.47,.82,ash,.48,floor)
     for s in sides:
         boat(s*3.26,-7,Z)

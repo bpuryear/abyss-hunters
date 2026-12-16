@@ -10,7 +10,8 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
  args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
-  const page=await browser.newPage({viewport:{width:1440,height:900},offline:true})
+  const viewport=process.env.COMPACT==='1'?{width:960,height:600}:{width:1440,height:900}
+  const page=await browser.newPage({viewport,offline:true})
   page.setDefaultTimeout(90000)
   const errors=[]
   page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
@@ -76,6 +77,11 @@ try{
       assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+'-flutter.jpg'))
     }
     await page.keyboard.press('Escape')
+    if(process.env.HOME_CHECK==='1'){
+      await page.keyboard.press('Home')
+      await shot('home')
+      assert.doesNotMatch(await page.textContent('#watch'),/Observing AI/)
+    }
     await page.keyboard.press('v')
     await page.locator('#map:visible').waitFor()
     assert.deepEqual(errors,[])

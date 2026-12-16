@@ -109,17 +109,19 @@ for(const unit of waveTwo){
     const root=navalModel(unit)
     const {animate,detail}=root.userData
     const flag=root.children[1],p=flag.geometry.attributes.position
+    assert.equal(p.count,100)
+    assert.equal(flag.geometry.index.count,128*3)
     const rest=p.array.slice()
     animate(.36)
-    const flying=p.array.slice(),version=p.version
-    assert.notDeepEqual(rest,flying)
+    const flying=p.array.slice(),version=p.data.version
+    assert.notDeepEqual(rest.slice(-9,-6),flying.slice(-9,-6))
     assert.ok(flying.every(Number.isFinite))
-    for(let j=0;j<5;j++)assert.deepEqual(rest.slice(j*6,j*6+3),flying.slice(j*6,j*6+3))
+    for(let j=0;j<5;j++)assert.deepEqual(rest.slice(j*9,j*9+3),flying.slice(j*9,j*9+3))
     animate(.36)
-    assert.equal(p.version,version)
+    assert.equal(p.data.version,version)
     detail(false)
     animate(.91)
-    assert.equal(p.version,version)
+    assert.equal(p.data.version,version)
     assert.equal(flag.visible,false)
     detail(true)
     animate(2)
@@ -130,3 +132,29 @@ for(const unit of waveTwo){
     root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
   })
 }
+
+
+test('pennant folds share normals at dye boundaries and leave the pose cache immutable',()=>{
+  const a=navalModel(waveTwo[0]),b=navalModel(waveTwo[1])
+  const {position,normal,color}=a.children[1].geometry.attributes
+  const reference=b.children[1].geometry.attributes.position.array.slice()
+  const first=new Vector3(),second=new Vector3()
+  for(let i=0;i<=64;i++){
+    a.userData.animate(i/32)
+    assert.deepEqual(b.children[1].geometry.attributes.position.array,reference)
+    for(let k=0;k<position.count;k++){
+      assert.ok(Math.abs(first.fromBufferAttribute(normal,k).length()-1)<.025)
+      assert.ok(color.getX(k)>0&&color.getY(k)>0&&color.getZ(k)>0)
+    }
+    for(const start of [10,25,40]){
+      for(let k=start;k<start+5;k++){
+        for(const attr of [position,normal]){
+          first.fromBufferAttribute(attr,k)
+          second.fromBufferAttribute(attr,k-5)
+          assert.deepEqual(first,second)
+        }
+      }
+    }
+  }
+  for(const model of [a,b])model.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
+})
