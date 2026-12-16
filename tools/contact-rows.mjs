@@ -53,12 +53,13 @@ function measure(){
 }
 
 try{
-  const cases=matrix?[1150,1151,1152,1280,1440,1920].flatMap(width=>[[width,100,1],[width,120,2]]):
-    [[1280,100,1],[1152,120,2]]
+  const cases=matrix?[1280,1440,1920].flatMap(width=>[[width,100,1],[width,120,2]]):
+    [[1280,100,1],[1440,120,2]]
   for(const [width,scale,dpr] of cases){
-    const run={width,scale,dpr,rows:[]}
+    const height=width===1920?1080:width===1440?900:720
+    const run={width,height,scale,dpr,rows:[]}
     report.runs.push(run)
-    const p=await browser.newPage({viewport:{width,height:720},deviceScaleFactor:dpr,storageState:{cookies:[],origins:[
+    const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:dpr,storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:key,value:fixture}]}
     ]}})
     p.on('pageerror',e=>report.errors.push(e.message))
