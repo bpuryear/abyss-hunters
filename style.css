@@ -1092,11 +1092,18 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #home .singleRow button{text-align:left;font-weight:600;font-size:1.21em;line-height:2;border-bottom:1px solid #d6e2e660}
 #home .singleRow .preferred{border-color:currentColor}
 .menuBrief{margin:1em 0 .45em;height:6.95em}
+/* Keep the enlarged recovery menu clear of the footer on short screens. */
+@media(max-height:760px){
+  #home .title:has([data-act=resumeTab]:not([hidden])) h1{font-size:min(7.6vw,9vh)}
+  #home nav:has([data-act=resumeTab]:not([hidden])){margin-top:1vh}
+}
 /* Keep the four-line recap stable when the pointer moves between buttons. */
 .menuBrief:has(#menuRecap:not([hidden])){width:max(100%,min(39em,78vw))}
 #menuLocation{font:400 1.02em/1.5 var(--book);color:#f2ebda}
 #menuRecap,#menuOrders{font:500 .98em/1.55 var(--display);color:#fff}
 #menuConditions,#menuHint{margin-top:.3em;font:400 max(14px,.86em)/1.45 var(--display);color:#cbd6de;text-shadow:0 1px 4px #000}
+#tabNotice{visibility:hidden;font:500 max(14px,.82em)/1.4 var(--display);color:#ffe1a6}
+#home nav:has([data-act=resumeTab].preferred) #tabNotice{visibility:visible}
 .menuGroup{display:grid;justify-items:start}
 .menuGroup+.menuGroup{margin-top:1em}
 .menuGroup h2{font:500 max(12px,.72em)/1.8 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:#c2bca9;margin-bottom:.3em}
