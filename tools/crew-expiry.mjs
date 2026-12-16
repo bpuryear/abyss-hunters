@@ -14,6 +14,7 @@ const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),br
 try{
   const views=[['chart',960,600,120],['exterior',1280,720,100]]
   for(const [view,width,height,scale] of views)for(const gap of ['resize','accelerate',250,500,16,0]){
+    if(process.argv.includes('--resize-only')&&gap!=='resize')continue
     if(view==='exterior'&&typeof gap==='string')continue
     const run={view,width,height,scale,gap}
     report.runs.push(run)
@@ -67,7 +68,7 @@ try{
     if(gap){
       if(gap==='accelerate')await tick() // first shown at 1×
       if(gap==='resize'){
-        await p.setViewportSize({width:940,height})
+        await p.setViewportSize({width:899,height})
         await p.clock.fastForward(16)
         await p.waitForSelector('#game:not(.patrolShell)')
       }

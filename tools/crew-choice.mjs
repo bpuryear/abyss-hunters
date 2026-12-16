@@ -66,7 +66,7 @@ try{
     if(mode==='resize'){
       assert.ok((await p.evaluate(read)).ring)
       await p.setViewportSize({width:959,height})
-      await p.waitForSelector('#game:not(.patrolShell)')
+      await p.waitForSelector(baseline?'#game:not(.patrolShell)':'#game.patrolShell')
     }
     const clicks=await p.evaluateHandle(()=>{
       const actions=[]
@@ -74,7 +74,7 @@ try{
       return actions
     })
     const before=run.before=await p.evaluate(read)
-    assert.ok(before.paused&&before.clock===(narrow?'03:03 / 05:30':'03:03')&&before.desk===open&&before.exterior===exterior)
+    assert.ok(before.paused&&before.clock===(baseline&&narrow?'03:03 / 05:30':'03:03')&&before.desk===open&&before.exterior===exterior)
     assert.equal(before.focus,action)
     assert.ok(before.ring,name+' missing focus')
     assert.deepEqual(before.actions,['patch','declinePatch'])
@@ -92,7 +92,7 @@ try{
     if(!after.paused||after.clock!==before.clock)report.losses.push(name+' pause changed')
     run.activations=await clicks.jsonValue()
     if(run.activations.length!==1||run.activations[0]!==action)report.losses.push(name+' activation count')
-    const destination=narrow?'pause':'stationsToggle'
+    const destination=baseline&&narrow?'pause':'stationsToggle'
     if(!after.ring||after.focus!==destination||after.desk)report.losses.push(name+' focus not restored to '+destination)
     if(narrow&&after.paused&&!after.actions.length){
       await p.evaluate(()=>document.activeElement.blur())

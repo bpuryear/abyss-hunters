@@ -55,7 +55,7 @@ function readingFocus(trigger){
    (parseFloat(style.outlineWidth)>0||style.boxShadow!=='none')&&trigger.getAttribute('aria-expanded')==='false'
 }
 async function liveKeyboard(){
- const p=await browser.newPage({viewport:{width:1280,height:720}})
+ const p=await browser.newPage({viewport:{width:Number(process.env.LIVE_WIDTH||1280),height:720}})
  p.on('pageerror',e=>report.errors.push(e.message))
  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
  const press=k=>p.keyboard.press(k)

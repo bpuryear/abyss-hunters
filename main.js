@@ -2317,7 +2317,7 @@ const compactWidth=matchMedia('(min-width:1100px)')
 function patrolLayout(state){
   return state?.single&&(manualOrders(state)||waypointPatrol(state))
 }
-const patrolWidth=matchMedia('(min-width:960px)')
+const patrolWidth=matchMedia('(min-width:900px)')
 compactWidth.addEventListener('change',()=>{
   if(!s?.single||patrolLayout(s))return
   setCompactHelm(compactWidth.matches&&prefs.compactHelm===true)
