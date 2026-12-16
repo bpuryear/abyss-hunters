@@ -111,10 +111,10 @@ daphne,transit-daphne,Daphné,France,Submarine,1987,Norwegian Sea,57.8,6.74,272,
 agosta,transit-agosta,Agosta,France,Submarine,1987,Norwegian Sea,67.6,6.8,272,new,Art,-,-,Coastal drill,-,-,22464,11080,2,1,922464,73100,-,0.996095,1,4224,0,10160,5,26688,11080,0,-,0
 rubis,transit-rubis,Rubis,France,Submarine,1987,Norwegian Sea,72.1,7.6,272,new,Art,-,-,Coastal drill,-,-,27352,12036,2,1,1118664,90973,-,0.9944954,0.9992801,2120,0,9990,4,29472,12036,0,-,0
 redoutable,transit-redoutable,Le Redoutable,France,Submarine,1987,Norwegian Sea,128.7,10.6,272,new,Art,-,-,Coastal drill,-,-,28867,15300,2,2,1124514,84272,-,0.9972927,0.9994576,736,620,3443,3,29603,15920,0,-,0
-jeanne,transit-jeanne,Jeanne d’Arc,France,Cruiser,1987,Norwegian Sea,181.38,24,pending,new,Art,-,-,Coastal drill,-,-,8590,4610,4,2,454452,46851,-,0.9971257,0.9972575,3378,112,20429,10,15000,4722,3032,yes,0
-tourville,transit-tourville,Tourville,France,Frigate,1987,Norwegian Sea,152.75,15.8,pending,new,Art,-,-,Coastal drill,-,-,8174,4777,4,1,430260,51463,-,0.9945258,1,2240,0,13892,7,13414,4777,3000,yes,0
-leygues,transit-leygues,Georges Leygues,France,Frigate,1987,Norwegian Sea,139,14,pending,new,Art,-,-,Coastal drill,-,-,9534,3418,4,2,508692,53939,-,0.9960339,0.9997969,404,164,1829,7,12272,3582,2334,yes,0
-durance,transit-durance,Durance,France,Oiler,1987,Norwegian Sea,157.2,21.2,pending,new,Art,-,-,Coastal drill,-,-,10264,6546,4,2,533280,51023,-,0.9955049,0.9994994,684,572,3631,4,11878,7118,930,-,0
+jeanne,transit-jeanne,Jeanne d’Arc,France,Cruiser,1987,Norwegian Sea,181.38,24,296,new,Art,-,-,Coastal drill,-,-,8590,4610,4,2,454452,46851,-,0.9971257,0.9972575,3378,112,20429,10,15000,4722,3032,yes,0
+tourville,transit-tourville,Tourville,France,Frigate,1987,Norwegian Sea,152.75,15.8,296,new,Art,-,-,Coastal drill,-,-,8174,4777,4,1,430260,51463,-,0.9945258,1,2240,0,13892,7,13414,4777,3000,yes,0
+leygues,transit-leygues,Georges Leygues,France,Frigate,1987,Norwegian Sea,139,14,296,new,Art,-,-,Coastal drill,-,-,9534,3418,4,2,508692,53939,-,0.9960339,0.9997969,404,164,1829,7,12272,3582,2334,yes,0
+durance,transit-durance,Durance,France,Oiler,1987,Norwegian Sea,157.2,21.2,296,new,Art,-,-,Coastal drill,-,-,10264,6546,4,2,533280,51023,-,0.9955049,0.9994994,684,572,3631,4,11878,7118,930,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0

@@ -39,7 +39,7 @@ Totals include accessories. Overlap compares the near and distant hull at 2.4 pi
 
 Blender 4.3.2 regenerated all four static GLBs, animated GLBs and motion files byte for byte in a fresh folder. The 18 moving parts passed 96 mutual clearance poses per vessel. This does not prove clearance against the static hull. The game matched the animated exports within 0.004 mm across 103 sampled times per ship. The viewer loaded 134 entries. The assembled Blender file reopened with 656 animated parts and no external dependencies.
 
-The combined tree with main at 046fea71 passed 2,082 tests, production and offline builds. The offline page measured 19,995,899 bytes. Patrol checks used encounter 4 at 960 × 600 and encounter 5 at 1440 × 900. The independent tester also checked save restoration.
+The combined tree with main at 046fea71 passed 2,082 tests, production and offline builds. That page measured 19,995,899 bytes. Repeating the builds with d7fea274 gave 2,095 passing tests and a 19,997,544 byte offline page. Patrol checks used encounter 4 at 960 × 600 and encounter 5 at 1440 × 900. The independent tester also checked save restoration.
 
 ## Repeat
 
