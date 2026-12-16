@@ -37,7 +37,9 @@ document.body.style.margin='0'
 canvas.style.cssText='width:1280px;height:720px;display:block'
 document.body.replaceChildren(canvas)
 const draw=createOcean(canvas)
-draw.followBoat=true
+// The recent follow camera deliberately keeps the eye submerged. Test the
+// same free orbit and preserve the original historical camera path.
+draw.followBoat=${before}
 let eye,wet,wall=0
 T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){eye=camera.position.clone()
   const sky=scene.children.find(o=>o.material?.uniforms?.regionalSea)
@@ -85,13 +87,16 @@ try{
  await page.mouse.down()
  // The 24 fps sequence skips the final millimetres of the crossing.
  // Bracket the switch on either side, down to submillimetre gaps.
- const edge=economy?[.840,.8414,.8416,.842]:[1.176,1.1773,1.1775,1.178]
- for(const dy of film?[44]:[37,38,41,42,43,44,45,46,60]){
+ // The longer swell now breaks across the free camera one pixel lower.
+ const rise=before?44:43
+ const edge=before?(economy?[.840,.8414,.8416,.842]:[1.176,1.1773,1.1775,1.178]):
+   economy?[.751,.7514,.7517,.753]:[1.166,1.1674,1.1677,1.169]
+ for(const dy of film?[rise]:[37,38,41,42,43,44,45,46,60]){
    await page.mouse.move(400,320+dy)
    // Include the last covered frame and first uncovered frame at 24 fps.
-   const crossing=economy?21:29
+   const crossing=economy?(before?21:19):29
    const times=film?Array.from({length:46},(_,i)=>i/24):
-     dy===44?[0,(crossing-1)/24,...edge,crossing/24,2,4]:dy===41?[0,2]:[0]
+     dy===rise?[0,(crossing-1)/24,...edge,crossing/24,2,4]:dy===41?[0,2]:[0]
    for(const t of times){
      const result=await draw(t)
      assert.equal(result.glError,0)
@@ -102,11 +107,11 @@ try{
    }
  }
  await page.mouse.up()
- const crest=film?log.frames[0]:log.frames.find(f=>f.file==='rise-44.jpg')
- assert.ok(Math.abs(crest.depth+1.373)<.01)
+ const crest=film?log.frames[0]:log.frames.find(f=>f.file==='rise-'+rise+'.jpg')
+ assert.ok(Math.abs(crest.depth+(before?1.373:.6915))<.01)
  if(!film)assert.ok(log.frames[0].depth>3&&log.frames.at(-1).depth<0)
  const band=crest.buffer[0]*30
- assert.ok(before&&!edgeBefore?crest.tanPixels>.8*band:crest.tanPixels<.05*band,'Check sky fill below the crest at rise-44')
+ assert.ok(before&&!edgeBefore?crest.tanPixels>.8*band:crest.tanPixels<.05*band,'Check sky fill below the crest at rise-'+rise)
  if(edgeBefore&&!film){
    const leak=log.frames.find(f=>f.t===edge[2])
    assert.ok(!leak.wet&&leak.tanPixels>.5*band,'Expected a visible hole on the first dry sample')
@@ -114,10 +119,11 @@ try{
  if(!before){
    for(const f of log.frames){
      // At 2 s a trough uncovers the eye even below mean sea level.
-     // At 45 px only the more coarsely sampled crest still covers it.
-     const dy=film?44:parseInt(f.file.slice(5))
-     const lastWet=dy===44?edge[1]:0
-     assert.equal(f.wet,f.t<=lastWet&&dy<=(economy?45:44),f.file)
+     // The next crest covers the eye again at 4 s. At 44 px only the
+     // more coarsely sampled crest covers the eye at the start.
+     const dy=film?rise:parseInt(f.file.slice(5))
+     const wet=dy===rise?f.t<=edge[1]||f.t===4:f.t===0&&dy<=(economy?44:43)
+     assert.equal(f.wet,wet,f.file)
      assert.ok(f.tanPixels<.05*band,f.file)
    }
  }
