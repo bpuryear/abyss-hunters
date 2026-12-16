@@ -37,6 +37,7 @@ try{
       const summary={scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+      const slots=names.map(()=>({}))
       let previous=new Map()
       for(let frame=0;frame<=60;frame++){
         const d=(frame-30)*4
@@ -44,7 +45,7 @@ try{
         const blocks=marks.map(([x,y])=>({left:x-19,right:x+19,top:y-19,bottom:y+19}))
         const count=messages?Math.floor(frame/10):0
         for(let i=0;i<Math.min(5,count);i++)blocks.push({left:526,right:752,top:68+i*38,bottom:102+i*38,opaque:true})
-        const items=marks.map(([x,y],id)=>({id,x,y,hit:{x,y},side:x<w/2?-1:1,
+        const items=marks.map(([x,y],id)=>({id,x,y,slot:slots[id],hit:{x,y},side:x<w/2?-1:1,
           lines:[[names[id]+' · 2.0 km',font]],color:id?'#99d9d1':'#f9ce76'}))
         c.fillStyle='#17292e'
         c.fillRect(0,0,w,h)
@@ -54,8 +55,7 @@ try{
           c.fillStyle=item.color
           c.beginPath();c.arc(item.x,item.y,item.id?4:8,0,2*Math.PI);c.fill()
         }
-        // Selected first. Ordinary regional vessel captions receive no
-        // persistent slot or required flag in chart.js.
+        // As on the main chart, each contact keeps its slot at fixed zoom.
         paintLabels(c,items,blocks,w,h)
         const row={frame,missing:[],flips:[],jumps:[],overlaps:0,inkOverlaps:0,hitOverlaps:0}
         const current=new Map(),labels=[],ink=[],hits=[]
@@ -107,5 +107,5 @@ try{
     console.log(totals)
   }
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
-  assert.ok(report.runs.every(run=>!run.markerMoves&&!run.overlaps))
+  assert.ok(report.runs.every(run=>!run.markerMoves&&!run.overlaps&&!run.inkOverlaps&&!run.hitOverlaps&&!run.missing&&!run.selectedFlips))
 }finally{await browser.close()}

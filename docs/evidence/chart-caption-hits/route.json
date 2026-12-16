@@ -1,0 +1,239 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "0f839126bbd377901a2cef4626ff921abaa33b9133eefaf0644e367c789e4a5f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "quiet",
+      "clock": "00:00",
+      "steps": [
+        {
+          "step": "resume",
+          "focus": "resumeTab",
+          "focusRing": true,
+          "text": "Sable · Norwegian Sea · 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 10 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nThis tab only · Manual save unchanged"
+        },
+        {
+          "step": "chart",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nExterior\nSidebar\nCombat [C]\nDamage [D]\nListen [U]\nBriefing\nCalm\n00:00 / 120:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nMeasure\nConvoy [I]\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nPAUSED · Battle restored\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel by 22:00\n\nEast exit · 6.39 km\nNo entry in 10 min\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nTraffic\nRoyal Viking Star\n7.25 km\nPatrol started.\nWATCH LOG\n＋\nINSPECT HULL\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nAuto camera · On\n◆ RETURN · EAST · 210 S\nTraffic 13:30–15:04\nWEST · 12 S\nAlternate exit\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 033° · 9.8 kn\nCompact · H\nSPEED\n9 kn\nSet 10 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nCurrent → 006° · 0.9 kn\nUnder keel 62 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "00:00 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmNo entry in 10 min"
+        },
+        {
+          "step": "exterior",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nBriefing\nFix camera\nHold view\nWatch [K]\n00:00 / 120:00\nNext event\n1×\n180\n210\n240\n270\n300\n330\n000\n274°\nPAUSED · Battle restored\nSABLE · MANUAL HELM\nLarge chart\nHide chart\nPhoto mode\nOrders\nConditions\nDamage\nFull HUD\n\nHunt Petrel by 22:00\nThen · East exit · Hold 210 s\n\n◆ RETURN · EAST · 210 S\nTraffic 13:30–15:04\nCompare exits [Q]\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nCompact · H\nSPEED\n9 kn\nSet 10 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nUnder keel 62 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "00:00 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmNo entry in 10 min"
+        },
+        {
+          "step": "watch",
+          "focus": "logClock",
+          "focusRing": true,
+          "text": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 00:00 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\nReview 00:00\nActual 38 m\nOrdered 38 m\n9.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · PATROL AND CONTACTS\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+          "clock": "00:00 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmNo entry in 10 min"
+        },
+        {
+          "step": "closed",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nBriefing\nFix camera\nHold view\nWatch [K]\n00:00 / 120:00\nNext event\n1×\n180\n210\n240\n270\n300\n330\n000\n274°\nPAUSED · Battle restored\nSABLE · MANUAL HELM\nLarge chart\nHide chart\nPhoto mode\nOrders\nConditions\nDamage\nFull HUD\n\nHunt Petrel by 22:00\nThen · East exit · Hold 210 s\n\n◆ RETURN · EAST · 210 S\nTraffic 13:30–15:04\nCompare exits [Q]\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nCompact · H\nSPEED\n9 kn\nSet 10 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nUnder keel 62 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "00:00 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmNo entry in 10 min"
+        },
+        {
+          "step": "back",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nExterior\nSidebar\nCombat [C]\nDamage [D]\nListen [U]\nBriefing\nCalm\n00:00 / 120:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nMeasure\nConvoy [I]\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nPAUSED · Battle restored\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel by 22:00\n\nEast exit · 6.39 km\nNo entry in 10 min\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nTraffic\nRoyal Viking Star\n7.25 km\nPatrol started.\nWATCH LOG\n＋\nINSPECT HULL\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nAuto camera · On\n◆ RETURN · EAST · 210 S\nTraffic 13:30–15:04\nWEST · 12 S\nAlternate exit\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 033° · 9.8 kn\nCompact · H\nSPEED\n9 kn\nSet 10 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nCurrent → 006° · 0.9 kn\nUnder keel 62 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "00:00 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmNo entry in 10 min"
+        }
+      ],
+      "journalMatched": true
+    },
+    {
+      "name": "busy",
+      "clock": "21:59",
+      "steps": [
+        {
+          "step": "resume",
+          "focus": "resumeTab",
+          "focusRing": true,
+          "text": "Sable · Norwegian Sea · 21:59 elapsed · 98:01 left\n\nOrders · 036° · Speed 1 kn · Depth 38 m\n\nEast exit selected · Report in 12s\n\nEast open · Chart paused · Assignment due 22:00 · Space to resume\n\nThis tab only · Manual save unchanged"
+        },
+        {
+          "step": "chart",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nExterior\nSidebar\nCombat [C]\nDamage [D]\nListen [U]\nBriefing\nCalm\n21:59 / 120:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nMeasure\nConvoy [I]\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nPAUSED · Battle restored · Report in 12s · Space to resume\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel by 22:00\n\nEast exit · 5.74 km\nNo entry in 10 min\nWatch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nVisual · N to advance\nTraffic\nRoyal Viking Star\n7.90 km\nConvoy traffic clear of West exit.\nWATCH LOG\n＋\nINSPECT HULL\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nAuto camera · On\n◆ RETURN · EAST · 12 S\nFinish objective first\nWEST · 210 S\nClear now · Bergen nearby\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 006° · 0.9 kn\nCompact · H\nSPEED\n0 kn\nSet 1 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nCurrent → 006° · 0.9 kn\nUnder keel 73 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "21:59 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmNo entry in 10 min"
+        },
+        {
+          "step": "exterior",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nBriefing\nFix camera\nHold view\nWatch [K]\n21:59 / 120:00\nNext event\n1×\n180\n210\n240\n270\n300\n330\n000\n274°\nPAUSED · Battle restored · Report in 12s · Space to resume\nSABLE · MANUAL HELM\nLarge chart\nHide chart\nPhoto mode\nOrders\nConditions\nDamage\nFull HUD\n\nHunt Petrel by 22:00\nThen · East exit · Hold 12 s\n\nConvoy traffic clear of West exit.\n◆ RETURN · EAST · 12 S\nFinish objective first\nCompare exits [Q]\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nCompact · H\nSPEED\nDrift 0.9 kn\n0 kn\nSet 1 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nUnder keel 73 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "21:59 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmNo entry in 10 min"
+        },
+        {
+          "step": "watch",
+          "focus": "logClock",
+          "focusRing": true,
+          "text": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 21:59 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n05:00\n10:00\n15:00\n21:59\nReview 21:59\nActual 38 m\nOrdered 38 m\n0.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · PATROL AND CONTACTS\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+          "clock": "21:59 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmNo entry in 10 min"
+        },
+        {
+          "step": "closed",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nBriefing\nFix camera\nHold view\nWatch [K]\n21:59 / 120:00\nNext event\n1×\n180\n210\n240\n270\n300\n330\n000\n274°\nPAUSED · Battle restored · Report in 12s · Space to resume\nSABLE · MANUAL HELM\nLarge chart\nHide chart\nPhoto mode\nOrders\nConditions\nDamage\nFull HUD\n\nHunt Petrel by 22:00\nThen · East exit · Hold 12 s\n\nConvoy traffic clear of West exit.\n◆ RETURN · EAST · 12 S\nFinish objective first\nCompare exits [Q]\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nCompact · H\nSPEED\nDrift 0.9 kn\n0 kn\nSet 1 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nUnder keel 73 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "21:59 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmNo entry in 10 min"
+        },
+        {
+          "step": "back",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Chart\nExterior\nSidebar\nCombat [C]\nDamage [D]\nListen [U]\nBriefing\nCalm\n21:59 / 120:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nMeasure\nConvoy [I]\nCoast\nPatrol\nClose-up\n+\n−\nCenter on Sable\nPAUSED · Battle restored · Report in 12s · Space to resume\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel by 22:00\n\nEast exit · 5.74 km\nNo entry in 10 min\nWatch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nVisual · N to advance\nTraffic\nRoyal Viking Star\n7.90 km\nConvoy traffic clear of West exit.\nWATCH LOG\n＋\nINSPECT HULL\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nAuto camera · On\n◆ RETURN · EAST · 12 S\nFinish objective first\nWEST · 210 S\nClear now · Bergen nearby\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 006° · 0.9 kn\nCompact · H\nSPEED\n0 kn\nSet 1 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nProfile · Y\nCurrent → 006° · 0.9 kn\nUnder keel 73 m\nLimit 165 m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+          "clock": "21:59 / 120:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmNo entry in 10 min"
+        }
+      ],
+      "journalMatched": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

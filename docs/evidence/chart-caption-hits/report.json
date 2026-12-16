@@ -1,0 +1,3729 @@
+{
+  "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+  "viewport": {
+    "width": 760,
+    "height": 460
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "a720ce5991590c94e303cfd6211035e37de67808a89f24a3470964904080d082",
+  "runs": [
+    {
+      "scale": 1,
+      "messages": false,
+      "font": "500 14px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 24,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 125.99945068359375,
+        "GREY TERN": 151.1993408203125,
+        "ELDER": 117.5994873046875,
+        "NORTH SOUND": 167.999267578125,
+        "WEST STAR": 151.1993408203125,
+        "JUNIPER": 134.3994140625,
+        "MARSH LIGHT": 167.999267578125,
+        "SKYLARK": 134.3994140625
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        }
+      ]
+    },
+    {
+      "scale": 1.25,
+      "messages": false,
+      "font": "500 17.5px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 24,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 157.4993133544922,
+        "GREY TERN": 188.99917602539062,
+        "ELDER": 146.99935913085938,
+        "NORTH SOUND": 209.99908447265625,
+        "WEST STAR": 188.99917602539062,
+        "JUNIPER": 167.999267578125,
+        "MARSH LIGHT": 209.99908447265625,
+        "SKYLARK": 167.999267578125
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        }
+      ]
+    },
+    {
+      "scale": 1.5,
+      "messages": false,
+      "font": "500 21px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 24,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 188.99917602539062,
+        "GREY TERN": 226.79901123046875,
+        "ELDER": 176.39923095703125,
+        "NORTH SOUND": 251.9989013671875,
+        "WEST STAR": 226.79901123046875,
+        "JUNIPER": 201.59912109375,
+        "MARSH LIGHT": 251.9989013671875,
+        "SKYLARK": 201.59912109375
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "WEST STAR",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "messages": true,
+      "font": "500 14px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 34,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 125.99945068359375,
+        "GREY TERN": 151.1993408203125,
+        "ELDER": 117.5994873046875,
+        "NORTH SOUND": 167.999267578125,
+        "WEST STAR": 151.1993408203125,
+        "JUNIPER": 134.3994140625,
+        "MARSH LIGHT": 167.999267578125,
+        "SKYLARK": 134.3994140625
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        }
+      ]
+    },
+    {
+      "scale": 1.25,
+      "messages": true,
+      "font": "500 17.5px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 35,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 157.4993133544922,
+        "GREY TERN": 188.99917602539062,
+        "ELDER": 146.99935913085938,
+        "NORTH SOUND": 209.99908447265625,
+        "WEST STAR": 188.99917602539062,
+        "JUNIPER": 167.999267578125,
+        "MARSH LIGHT": 209.99908447265625,
+        "SKYLARK": 167.999267578125
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        }
+      ]
+    },
+    {
+      "scale": 1.5,
+      "messages": true,
+      "font": "500 21px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 1,
+      "selectedFlips": 0,
+      "slotJumps": 28,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 188.99917602539062,
+        "GREY TERN": 226.79901123046875,
+        "ELDER": 176.39923095703125,
+        "NORTH SOUND": 251.9989013671875,
+        "WEST STAR": 226.79901123046875,
+        "JUNIPER": 201.59912109375,
+        "MARSH LIGHT": 251.9989013671875,
+        "SKYLARK": 201.59912109375
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "WEST STAR",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [
+            "SKYLARK"
+          ],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        }
+      ]
+    }
+  ]
+}

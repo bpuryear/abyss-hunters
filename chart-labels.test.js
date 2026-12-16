@@ -33,3 +33,41 @@ test('long names at the right edge flip inside the chart without clipping',()=>{
   assert.equal(placed.right-placed.left,110)
   assert.deepEqual(placeLabels([{x:610,y:201,width:110}],[],600,400),[])
 })
+
+test('one-line vessel captions leave the full 24px click areas separate',()=>{
+  const marks=[140,162].map(y=>({x:305,y,width:95,height:20,hit:{}}))
+  const placed=placeLabels(marks,[],600,400)
+  assert.equal(placed.length,2)
+  const [a,b]=placed
+  assert.ok(a.right<b.left||b.right<a.left||Math.abs(a.cy-b.cy)>=24)
+})
+
+test('two vessels at the same point keep one origin and independently clickable names',async t=>{
+  const {chart}=await import('./chart.js')
+  const {chartCanvas}=await import('./test-support/chart-canvas.js')
+  const {startEncounter}=await import('./planner.js')
+  const s=startEncounter(7,false,0,true,'ocean204-2','manual')
+  const vessel=s.contacts.find(v=>v.name==='Petrel')
+  const traffic=s.contacts.find(v=>v.role==='Traffic')
+  traffic.x=vessel.x
+  traffic.y=vessel.y
+  const canvas=chartCanvas(t),c=canvas.getContext('2d')
+  const labels=[],symbols=[],selected=[]
+  const map=chart(canvas,()=>assert.fail('caption click issued a helm order'),id=>selected.push(id))
+  map.adjust('reset',s)
+  c.translate=(x,y)=>symbols.push([x,y])
+  c.fillText=(text,x,y)=>{
+    if(/^(PETREL|ROYAL VIKING STAR)/.test(text))labels.push({text,x,y})
+  }
+  map.draw(s,vessel.id,{points:[]})
+  assert.equal(labels.length,2)
+  assert.ok(symbols.some(([x,y],i)=>x>0&&y>0&&symbols.slice(i+1).some(([a,b])=>x===a&&y===b)))
+  for(const {text,x,y} of labels){
+    for(const dx of [1,c.measureText(text).width-1]){
+      const event={pointerId:1,offsetX:x+dx,offsetY:y-5}
+      canvas.onpointerdown(event)
+      canvas.onpointerup(event)
+      assert.equal(selected.pop(),text.startsWith('PETREL')?vessel.id:traffic.id)
+    }
+  }
+})
