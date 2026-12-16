@@ -96,3 +96,36 @@ test('Reid can compare the pier detour and both exit holds before departure',()=
     else assert.deepEqual(returns,[1678,1867])
   }
 })
+
+for(const linden of [false,true])test('West Pier is an alternative to '+(linden?'Linden':'a direct return')+' on free patrol',()=>{
+  const plan=patrolEstimate('explore',7,linden,true)
+  const usual=patrolEstimate('explore',7,linden)
+  assert.equal(usual.pier,undefined)
+  assert.equal(plan.speed,9)
+  for(const exit of ['east','west']){
+    assert.deepEqual(plan[exit],usual[exit])
+    assert.deepEqual(plan.pier[exit],{...patrolEstimate('replacement',7)[exit],selected:usual[exit].selected})
+    for(const pickup of [false,true]){
+      const s=startCareerPatrol('explore',false,7,false,linden,true)
+      function advance(until){
+        while(!s.result&&s.time<until){step(s);respond(s)}
+      }
+      if(pickup){
+        order(s,'heading',338)
+        advance(512)
+        assert.ok(order(s,'takeSupplies'))
+      }else if(linden){
+        order(s,'heading',22)
+        advance(528)
+      }
+      if(!plan[exit].selected)order(s,'selectExit')
+      order(s,'guide')
+      order(s,'speed',plan.speed)
+      advance(2700)
+      assert.equal(s.result,'win')
+      assert.equal(s.goal.name.toLowerCase(),exit+' exit')
+      const estimate=(pickup?plan.pier:plan)[exit]
+      assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,exit+' at '+s.time+' s, pickup='+pickup)
+    }
+  }
+})

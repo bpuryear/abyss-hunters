@@ -819,3 +819,17 @@ Run `npm run build && npm run offline && OUT=/tmp/free-pier node tools/free-pier
 Offline Chromium at 1440×900 (120%) and 1920×1080 (100%). Both runs preserved pause, orders and slot through Q and Escape. Compare [previous](evidence/posted-closures/previous.jpg) and [revised](evidence/posted-closures/1440-before.jpg) warnings, [crossing](evidence/posted-closures/1920-during.jpg) and [return](evidence/posted-closures/1920-arrival.jpg). One blinded Astra reader understood the reset in the initial revision but questioned automatic restart and mixed clocks. The final text explains restart and pairs elapsed finish with UTC. Human comprehension remains untested.
 
 Rebuild with `npm run build && npm run offline`, then run `node tools/posted-closures.mjs`. For comparison pass the earlier offline file via BUILD and add `--baseline`. Run `node --test captain-closures.test.js captain-passage.test.js` for exact ticks. North Haven tests position a stopped boat on station. The extended first patrol advances the clock by one day to test date conversion. East can finish at 06:29:59, loses 11 seconds on closure, earns its first second at 06:35:00 and finishes at 06:35:11.
+
+### Free patrol via West Pier
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · When Lark has covered Morrow on seed 7, preview Free patrol on the second departure. [West Sound](evidence/free-route/1920-take-board.jpg) compares a direct return with visiting the pier. [Linden Roads](evidence/free-route/1440-take-linden.jpg) compares two alternative stops. The highlighted column follows the selected exit. Visiting the pier still requires a voluntary transfer in Orders.
+
+| Route at 9 kn | East estimate | East elapsed | West estimate | West elapsed |
+|---|---|---|---|---|
+| Direct | 21–25 min | 21:07 | 25–30 min | 29:25 |
+| Linden | 21–25 min | 21:07 | 29–33 min | 32:56 |
+| West Pier | 24–29 min | 24:17 | 25–30 min | 29:25 |
+
+Run `node --test captain-estimates.test.js` for the simulation comparison. Turn toward the exit from departure, near the Linden center at second 528 (52 m away), or after taking supplies at second 512. The ranges model straight legs and exit holds, not every helm choice. Continuing on 022° through second 575 (242 m from Linden) before turning for West took 33:22, 22 seconds above the displayed range.
+
+[Offline play](evidence/free-route/report.json) · Run `npm run build && npm run offline && node tools/free-pier.mjs`. At 1440×900/120% and 1920×1080/100%, changing areas preserved the port save. Both West runs returned at 06:29:25 after a save and reload. Passing earned zero assists and delivering earned one. One independent Astra reader recognized the optional pickup and overlapping estimates, but asked whether a delay into the East closure would interrupt a hold. Human discovery remains untested.

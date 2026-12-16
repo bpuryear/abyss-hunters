@@ -60,8 +60,8 @@ export function campaignExits(seed){
 
 // Straight legs at departure speed, via the initial task position. The exit
 // hold begins at the near edge. A closure interrupts and resets that hold.
-export function patrolEstimate(choice,seed,linden=false){
-  const s=startCareerPatrol(choice,false,seed,false,linden),{traffic,career}=s.battle
+export function patrolEstimate(choice,seed,linden=false,freePier=false){
+  const s=startCareerPatrol(choice,false,seed,false,linden,freePier),{traffic,career}=s.battle
   const task=career.survey??career.pickup??(choice==='ferry'?career.ferry:linden?surveySite:s)
   const first=choice==='free'||choice==='ferry'
   const flow=currentAt(s.battle.current,s.depth)
@@ -71,8 +71,8 @@ export function patrolEstimate(choice,seed,linden=false){
     const along=(x*flow.x+y*flow.y)/d,cross=(x*flow.y-y*flow.x)/d
     return (d-radius)/(Math.sqrt((s.speed*.514444)**2-cross**2)+along)
   }
-  function route(exit,close,open,via){
-    const travel=leg(s,task)+(via?leg(task,via):0)+leg(via??task,exit,exit.radius)
+  function route(exit,close,open,stop,via){
+    const travel=leg(s,stop)+(via?leg(stop,via):0)+leg(via??stop,exit,exit.radius)
     const arrival=Math.ceil(travel)+(career.survey?surveySeconds:0)
     // Fjord can move the pilot between exits after departure.
     const short=Math.min(traffic.main.hold,traffic.alternate.hold)
@@ -81,24 +81,26 @@ export function patrolEstimate(choice,seed,linden=false){
     const minutes=hold=>((waits(hold)?open:arrival)+hold)/60
     return {low:Math.floor(minutes(short)),high:Math.ceil(minutes(long)),delayed:waits(long),selected:exit.name===s.goal.name}
   }
-  const exits=via=>({
-    east:route(traffic.main,first?Infinity:diversionAt,reopenAt,via),
-    west:route(traffic.alternate,career.survey?westStart:Infinity,westEnd,via)
+  const exits=(stop,via)=>({
+    east:route(traffic.main,first?Infinity:diversionAt,reopenAt,stop,via),
+    west:route(traffic.alternate,career.survey?westStart:Infinity,westEnd,stop,via)
   })
-  const estimate={speed:s.speed,...exits()}
-  if(choice==='recovery')estimate.pier={...exits(pierSite),minutes:Math.ceil(leg(task,pierSite)/60)}
+  const estimate={speed:s.speed,...exits(task)}
+  if(choice==='recovery')estimate.pier={...exits(task,pierSite),minutes:Math.ceil(leg(task,pierSite)/60)}
+  if(career.freePier)estimate.pier=exits(pierSite)
   return estimate
 }
 
 function estimateText(choice,linden,{east,west,speed,pier}){
   if(pier){
+    const recovery=choice==='recovery'
     const cell=r=>`<td${r.selected?' class="chosenExit"':''}>${r.low}–${r.high} min${r.delayed?' · May wait':''}</td>`
     return `<table>
       <caption>Est. time away at ${speed} kn · Includes holds, excludes slowing</caption>
-      <thead><tr><th scope="col">Route</th><th scope="col">East exit</th><th scope="col" class="chosenExit">West exit</th></tr></thead>
+      <thead><tr><th scope="col">Route</th><th scope="col"${east.selected?' class="chosenExit"':''}>East exit</th><th scope="col"${west.selected?' class="chosenExit"':''}>West exit</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Recorder only</th>${cell(east)}${cell(west)}</tr>
-        <tr><th scope="row">+ West Pier</th>${cell(pier.east)}${cell(pier.west)}</tr>
+        <tr><th scope="row">${recovery?'Recorder only':linden?'Via Linden':'Direct return'}</th>${cell(east)}${cell(west)}</tr>
+        <tr><th scope="row">${recovery?'+ West Pier':'Via West Pier'}</th>${cell(pier.east)}${cell(pier.west)}</tr>
       </tbody>
     </table>`
   }
@@ -297,7 +299,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
     west.setAttribute('aria-pressed',!linden)
     east.setAttribute('aria-pressed',linden)
     board.dataset.preview=choice
-    const estimate=patrolEstimate(choice,seed,visiting)
+    const estimate=patrolEstimate(choice,seed,visiting,freePier)
     document.getElementById('returnEstimate').innerHTML=estimateText(choice,visiting,estimate)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
     document.getElementById('patrolContext').textContent=first?

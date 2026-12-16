@@ -73,6 +73,7 @@ try{
         assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
         assert.ok(result.selected.startsWith(['explore','free','replacement','recovery'].includes(choice)?'West':'East'))
         if(choice==='recovery')assert.match(result.estimate,/East exit.*West exit.*Recorder only.*27–31 min.*West Pier.*30–34 min/s)
+        else if(id==='pier'&&choice==='explore')assert.match(result.estimate,/Direct return.*21–25 min.*25–30 min.*Via West Pier.*24–29 min.*25–30 min/s)
         else assert.match(result.estimate,/East · [0-9]+–[0-9]+ min.*West · [0-9]+–[0-9]+ min/s)
       }
       await use('#sailPatrol')

@@ -97,8 +97,19 @@ async function play(width,height,scale,route){
     await enter('#continueCareer')
     await enter('#reviewOrders')
     await enter('[data-patrol=explore]')
-    await enter('#areaWest')
-    await shot('board')
+    for(const area of ['Linden','West']){
+      await enter('#area'+area)
+      const estimate=run[area]=await p.innerText('#returnEstimate')
+      assert.match(estimate,area==='West'?/Direct return.*21–25 min.*25–30 min/s:/Via Linden.*21–25 min.*29–33 min/s)
+      assert.match(estimate,/Via West Pier.*24–29 min.*25–30 min/s)
+      assert.equal(await p.innerText('#returnEstimate thead .chosenExit'),area==='West'?'West exit':'East exit')
+      assert.equal(await slot(),port)
+      await shot(area==='West'?'board':'linden')
+      assert.ok(await p.evaluate(()=>['#returnEstimate','#sailPatrol','#patrolContext'].every(selector=>{
+        const el=document.querySelector(selector),r=el.getBoundingClientRect()
+        return el.scrollWidth<=el.clientWidth+1&&[r.top+2,r.bottom-2].every(y=>el.contains(document.elementFromPoint(r.x+r.width/2,y)))
+      })))
+    }
     assert.equal(await slot(),port)
     await enter('#sailPatrol')
     await p.waitForSelector('#game.patrolShell #map:visible')
