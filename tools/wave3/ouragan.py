@@ -218,12 +218,9 @@ def gantry():
 def lighter():
     y=-21
     with moving('Well cradle and landing craft',(0,y,7.12),'ty',10,12,2):
-        box(0,y,7.42,4.71,13,.39,tar)
-        box(0,y,7.81,5.22,15.46,1.07,'536665',.46,pine,t=1.15)
+        box(0,y,7.64,3.52,13,.31,tar)
+        box(0,y,7.95,5.22,15.46,.93,'536665',.46,pine,t=1.15)
         for s in sides:
-            for j in (-5,-2,2,5):
-                rod((s*1.79,y+j,7.51),(s*2.45,y+j,7.51),.39,black,10)
-                rod((s*2.45,y+j,7.51),(s*2.52,y+j,7.51),.22,lemon,8)
             box(s*2.65,y,8.88,.66,17.21,1.48,'647b77')
             box(s*2.65,y,10.36,.76,17.32,.12,mist)
             box(s*3,y,9,.17,17.2,.23,tar)
@@ -247,6 +244,15 @@ def lighter():
         post(-1.45,y+6.4,11.69,.58,.42,tar)
         for j in range(8):
             box(0,y-7+j*1.31,8.89,2.31,.17,.05,shade)
+
+    # Each axle follows the same journey. Offset hub marks show reversal.
+    for j in (-5,-2,2,5):
+        with moving(f'Cradle axle {j}',(0,y+j,7.51),'ty',10,12,2,radius=.39):
+            rod((-1.87,y+j,7.51),(1.87,y+j,7.51),.117,shade,8)
+            for s in sides:
+                rod((s*1.79,y+j,7.51),(s*2.45,y+j,7.51),.39,black,20)
+                rod((s*2.45,y+j,7.51),(s*2.52,y+j,7.51),.22,lemon,10)
+                rod((s*2.52,y+j+.13,7.51),(s*2.55,y+j+.13,7.51),.055,tar,6)
 
 if __name__=='__main__':
     begin('ouragan',149)

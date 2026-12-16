@@ -30,8 +30,8 @@ export async function packDeck(dir,id,cutoff=0,wholeRig=false){
     assert.equal(body.radius,undefined,id+' unpaired axle')
     if(!tracks[i+1]?.radius)continue
     assert.ok(body.slide&&body.axis[2]===-1,id+' vehicle translation')
-    // The covered cart adds one axle, the helicopter tow adds two.
-    const axles=id==='jeanne'?4:id==='tourville'?3:2
+    // The Ouragan cradle has four axles under a single chassis.
+    const axles=(id==='jeanne'||id==='ouragan')?4:id==='tourville'?3:2
     for(let j=1;j<=axles;j++){
       const wheel=tracks[i+j]
       assert.ok(wheel?.radius>0&&wheel.slide&&wheel.axis[2]===-1,id+' missing axle')

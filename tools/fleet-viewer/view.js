@@ -261,6 +261,7 @@ function render(){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
    if(pose==='detail'&&['kortenaer','stlaurent','leygues','castle'].includes(fleet[id].model))model.rotation.y+=1.43
+   if(pose==='detail'&&fleet[id].model==='ouragan')model.rotation.y+=1.25
    if(pose==='detail'&&fleet[id].model==='redoutable')model.rotation.y+=.97
    if(pose==='detail'&&['sierra','rubis'].includes(fleet[id].model))model.rotation.y+=.48
    if(pose==='detail'&&['hunt','island'].includes(fleet[id].model))model.rotation.y+=.6

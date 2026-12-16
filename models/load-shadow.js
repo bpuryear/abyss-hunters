@@ -3,6 +3,8 @@ import {Vector3,Vector4} from 'three'
 // Deck elevation, half-width, half-length, maximum darkening, local Z offset, optional local X offset.
 // These numbers describe the underside of a load in the exported Y-up rig.
 const loads={
+  clemenceau:['Tracteur',16,1.03,2.16,.81,0],
+  ouragan:['Well cradle and landing craft',7,2.26,6.95,.59,0],
   jeanne:['Tracteur et hélicoptère',10.2,1.29,3.24,.7,-.43],
   tourville:['Tracteur et remorque',5.1,1,1.74,.84,0],
   durance:['Swing pallet outboard',6,1.44,1.15,.48,-10],
@@ -43,7 +45,9 @@ export function loadShadow(id,hull,parts){
   const previous=material.onBeforeCompile
   const key=material.customProgramCacheKey()
   const second=tow[id]
-  material.customProgramCacheKey=()=>key+'|load-shadow'+(second?'|tow':'')
+  // Tyre centres in the chassis plane. Mirror both axes for paired wheels.
+  const tyres=id==='clemenceau'?'vec2(1.255,1.39)':id==='ouragan'?'vec2(2.12,2.)':null
+  material.customProgramCacheKey=()=>key+'|load-shadow'+(second?'|tow':'')+(tyres?'|'+id:'')
   material.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer)
     shader.uniforms.loadPatch={value:patch}
@@ -64,6 +68,11 @@ export function loadShadow(id,hull,parts){
           vec2 trailer=abs(local-vec2(0.,towPatch.x))-towPatch.yz;
           edge=min(edge,length(max(trailer,0.))+min(max(trailer.x,trailer.y),0.));`:''}
           float shade=1.-smoothstep(-.8,.88,edge);
+          ${tyres?`
+          vec2 tyre=abs(local)-${tyres};
+          ${id==='ouragan'?'tyre.y=min(abs(tyre.y),abs(tyre.y-3.));':''}
+          float contact=1.-smoothstep(.085,.52,length(tyre*vec2(1.,.8)));
+          shade=mix(shade,1.15,contact);`:''}
           outgoingLight*=1.-loadPatch.w*shade;
         }
         #include <opaque_fragment>

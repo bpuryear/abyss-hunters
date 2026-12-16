@@ -8,6 +8,8 @@ import {weatherHull} from './weathering.js'
 for(const [id,label,z,height,x=0] of [['tromp','Stores crane and drum pallet',-5,5],['suffren','Canot de servitude',.26,4.5],
   ['jeanne','Tracteur et hélicoptère',-.43,10.2],
   ['tourville','Tracteur et remorque',0,5.1],
+  ['clemenceau','Tracteur',0,16],
+  ['ouragan','Well cradle and landing craft',0,7],
   ['durance','Swing pallet outboard',-10,6],
   ['protecteur','Waist travelling stores',0,7],['agosta','Sail loft trolley',0,2.035],
   ['redoutable','Quayside stores derrick',0,3.25,2.71]]){
@@ -78,22 +80,32 @@ test('Agosta keeps both rollers in step with the trolley and hides the whole uni
   root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
 })
 
-for(const [id,label,radii] of [
+for(const [id,label,radii,retained] of [
+  // These rigs start two seconds into the stroke, away from their authored origins.
+  ['clemenceau','Tracteur',[.48,.48],{originZ:41,travel:17}],
+  ['ouragan','Well cradle and landing craft',[.39,.39,.39,.39],{originZ:21,travel:10}],
   ['jeanne','Tracteur et hélicoptère',[.38,.32,.36,.36]],
   ['tourville','Tracteur et remorque',[.392,.392,.323]]
 ]){
-  test(id+' wheels stay on deck, roll with the tow and disappear together at distance',()=>{
+  test(id+' wheels roll with the load and '+(retained?'freeze':'disappear')+' together at distance',()=>{
     const root=navalModel(navalRegister.find(v=>v.model===id))
-    const {bones}=root.getObjectByName('Working deck').skeleton
+    const deck=root.getObjectByName('Working deck')
+    const {bones}=deck.skeleton
     const i=bones.findIndex(b=>b.name===label)
     assert.ok(i>=0)
-    const body=bones[i],start=body.position.z
+    const body=bones[i],start=retained?.originZ??body.position.z
     const wheels=bones.slice(i+1,i+1+radii.length)
     assert.equal(wheels.length,radii.length)
     const offsets=wheels.map(w=>w.position.clone().sub(body.position))
     const axis=new Vector3(1,0,0)
     for(let frame=0;frame<=288;frame++){
       root.userData.animate(frame/24)
+      // Check the authored curve at each 8 Hz key and tyre travel on every frame.
+      if(retained&&frame%3===0){
+        const phase=(frame/24+2)*2*Math.PI/12
+        const expected=start-retained.travel*(1-Math.cos(phase))/2
+        assert.ok(Math.abs(body.position.z-expected)<1e-5)
+      }
       for(const [k,w] of wheels.entries()){
         assert.ok(Math.abs(offsets[k].y-radii[k])<1e-5)
         assert.ok(w.position.clone().sub(body.position).distanceTo(offsets[k])<1e-5)
@@ -101,14 +113,63 @@ for(const [id,label,radii] of [
         assert.ok(w.quaternion.angleTo(w.quaternion.clone().setFromAxisAngle(axis,angle))<1e-5)
       }
     }
-    const g=root.getObjectByName('Working deck').geometry
+    const g=deck.geometry
     root.userData.detail(false)
-    for(let j=0;j<g.drawRange.count;j++){
-      const part=g.attributes.skinIndex.getX(g.index.getX(j))
-      assert.ok(part<i||part>i+radii.length)
+    if(retained){
+      assert.equal(deck.visible,true)
+      assert.equal(g.drawRange.count,g.index.count)
+      const transforms=()=>bones.map(b=>[...b.position,...b.quaternion])
+      const frozen=transforms()
+      root.userData.animate(3)
+      assert.deepEqual(transforms(),frozen)
+    }else{
+      for(let j=0;j<g.drawRange.count;j++){
+        const part=g.attributes.skinIndex.getX(g.index.getX(j))
+        assert.ok(part<i||part>i+radii.length)
+      }
     }
     root.userData.detail(true)
     assert.equal(g.drawRange.count,g.index.count)
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+  })
+}
+
+// The axle transforms alone cannot detect a tyre modelled off centre or
+// a coarse circular profile. Check both sides against their bearing surface.
+for(const [id,prefix,count,level] of [
+  ['clemenceau','Essieu ',2,16],['ouragan','Cradle axle ',4,7.12]
+]){
+  test(id+' keeps the tread within 6 mm of the deck or rails',()=>{
+    const root=navalModel(navalRegister.find(v=>v.model===id))
+    const deck=root.getObjectByName('Working deck')
+    const {position,skinIndex}=deck.geometry.attributes
+    const {bones}=deck.skeleton
+    const tyres=[]
+    for(const [index,bone] of bones.entries()){
+      if(!bone.name.startsWith(prefix))continue
+      for(const side of [-1,1]){
+        const vertices=[]
+        for(let j=0;j<position.count;j++){
+          if(skinIndex.getX(j)===index&&position.getX(j)*side>0)vertices.push(j)
+        }
+        assert.ok(vertices.length)
+        tyres.push(vertices)
+      }
+    }
+    assert.equal(tyres.length,2*count)
+    const p=new Vector3()
+    let low=Infinity,high=-Infinity
+    for(let frame=0;frame<=288;frame++){
+      root.userData.animate(frame/24)
+      root.updateMatrixWorld()
+      for(const vertices of tyres){
+        let gap=Infinity
+        for(const j of vertices)gap=Math.min(gap,deck.getVertexPosition(j,p).y-level)
+        low=Math.min(low,gap)
+        high=Math.max(high,gap)
+      }
+    }
+    assert.ok(low>-.00001&&high<.006,id+' tread gaps in metres '+[low,high])
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   })
 }
