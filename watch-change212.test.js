@@ -85,3 +85,29 @@ test('Watch invents no links on a quiet trip or a restore before the change',()=
     assert.deepEqual(links(state,review),[])
   }
 })
+
+test('Watch keeps both 21:59 reports on their original tick across a 22:01 reload',()=>{
+  const s=startEncounter(7,false,0,true,'ocean207-2','manual')
+  s.battle.wake.automatic=true
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  order(s,'speed',0)
+  record(inputs,s,'speed',0)
+  while(s.time<1321&&!s.result){
+    if(s.time===1319){
+      assert.ok(order(s,'selectExit'))
+      record(inputs,s,'selectExit')
+    }
+    step(s)
+    respond(s)
+  }
+  assert.equal(s.time,1321)
+  const {state,review}=decodeBattle(encodeBattle(s,inputs))
+  const entries=watchEntries(state,state.time)
+  assert.deepEqual(entries,watchEntries(s,s.time))
+  assert.deepEqual(entries.times.slice(0,3),[1320,1319,1319])
+  assert.match(entries.lines[0],/Assignment expired/)
+  assert.match(entries.lines[1],/West exit selected/)
+  assert.match(entries.lines[2],/Puffin/)
+  assert.equal(review[1319].gate,'East exit')
+  assert.equal(review[1320].gate,'West exit')
+})

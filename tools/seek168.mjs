@@ -105,7 +105,9 @@ try{
     await row.press('Enter')
     assert.equal(await p.inputValue('#logClock'),'12')
     assert.equal(await p.innerText('#clock'),log.SonarExpired.clock)
-    assert.equal(await row.getAttribute('aria-pressed'),'true')
+    assert.equal(await row.getAttribute('aria-pressed'),null)
+    assert.match(await row.getAttribute('aria-label'),/^Review 00:12 /)
+    assert.ok(await row.evaluate(el=>el===document.activeElement&&el.classList.contains('reviewTime')))
     for(const [t,pattern] of [[12,/Radar/i],[24,/Sonar/i],[192,/expir/i],[204,/expir/i]]){
       assert.ok(log.entries.some(r=>r.time===t&&pattern.test(r.text)),'Missing Watch log event at '+t+' s')
     }

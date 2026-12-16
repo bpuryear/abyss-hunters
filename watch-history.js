@@ -51,7 +51,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
       <small></small>
     </section>`:''}
-    <h3>Reports <span>Newest first · ${state.battle?.reports166?'Patrol and contacts':'Keeps last 32'}</span></h3>
+    <h3>Reports<small id="reportCount"></small> <span>Newest first · ${state.battle?.reports166?'Patrol and contacts':'Keeps last 32'}</span></h3>
     <div id="allLog"></div>
     <footer>Select a report to review depth. Orders appear one second later.</footer>
     </section>`,paused?'Close · Stay paused':'Close · '+resume)
@@ -60,6 +60,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const graph=root.querySelector('#depthRecord')
   const readout=root.querySelector('output')
   const list=root.querySelector('#allLog')
+  const count=root.querySelector('#reportCount')
   const latest=root.querySelector('#watchReading button')
   const [position,actual,ordered]=readout.children
   const edge=root.querySelector('[data-log-edge]')
@@ -100,11 +101,15 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     end.disabled=reached==null&&changed==null
     end.onclick=()=>select(reached??changed)
     latest.disabled=time===last
+    // Reports jump to a sample. The time is shared, keyboard focus is not.
+    let matches=0
     for(const row of reports){
       const stamp=Number(row.dataset.time)
-      row.setAttribute('aria-pressed',String(stamp===time))
+      if(stamp===time)matches++
+      row.classList.toggle('reviewTime',stamp===time)
       row.classList.toggle('laterReport',stamp>time)
     }
+    count.textContent=matches>1?' · '+matches+' at '+clock(time):''
   }
   for(const [i,row] of reports.entries()){
     const time=times[i]
@@ -120,7 +125,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     row.dataset.time=time
     row.tabIndex=0
     row.setAttribute('role','button')
-    row.setAttribute('aria-label',clock(time)+' '+row.textContent)
+    row.setAttribute('aria-label','Review '+clock(time)+' '+row.textContent)
     row.onclick=()=>select(time)
     row.onkeydown=e=>{
       if(e.key==='Enter'||e.key===' '){
@@ -152,6 +157,6 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   }
   const time=Number.isInteger(initialTime)&&initialTime>=0&&initialTime<=last?initialTime:last
   select(time)
-  if(time!==last)list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  if(time!==last)list.querySelector('.reviewTime')?.scrollIntoView({block:'nearest'})
   range.focus({preventScroll:true})
 }
