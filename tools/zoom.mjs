@@ -36,6 +36,7 @@ try{
         const root=object.parent
         const result=draw.apply(this,arguments)
         if(root?.userData.detail&&root.children[0]===object){
+          window.drawnHull=root
           const box=g.boundingBox
           window.hullSample={frame:renderer.info.render.frame,geometry:g.id,
             length:box.max.z-box.min.z,distance:root.position.distanceTo(camera.position),
@@ -96,6 +97,38 @@ try{
   assert.equal(near.count,near.total)
   assert.ok(far.count>0&&far.count<near.count)
   assert.equal(back.count,near.count)
+  if(process.env.DECK_TEST==='1'){
+    // Force only the art input on the observed hull. Leave the journal,
+    // contact, simulation and camera eligibility untouched.
+    await page.evaluate(()=>{
+      const u=window.drawnHull.userData
+      const present=u.setDamage
+      u.setDamage=(loss,marks)=>present(window.artLoss??loss,marks)
+    })
+    const readings=[]
+    for(const [tag,loss] of [['full',0],['dim',1],['off',2],['restored',0]]){
+      await page.evaluate(value=>{window.artLoss=value},loss)
+      await page.selectOption('#orbit','quarter')
+      await page.clock.fastForward(1200)
+      await page.selectOption('#orbit','beam')
+      await page.clock.fastForward(1200)
+      const sample=await page.evaluate(()=>{
+        const group=window.drawnHull.getObjectByName('Deck lighting')
+        const head=group.getObjectByName('lamp')
+        const beam=head.children.find(o=>o.isMesh)
+        return {shown:group.visible,level:beam.material.uniforms.lampPower.value,
+          beam:beam.visible,head:head.rotation.y,pod:group.getObjectByName('pod')?.rotation.y}
+      })
+      console.log(JSON.stringify({id,tag,...sample}))
+      assert.ok(sample.shown)
+      assert.equal(sample.level,[1,.24,0][loss])
+      assert.equal(sample.beam,loss!==2)
+      readings.push(sample)
+      await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:92})
+    }
+    assert.deepEqual(readings[0],readings[3])
+    assert.deepEqual(errors,[])
+  }
   await page.close()
  }
 }finally{await browser.close()}

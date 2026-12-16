@@ -1,0 +1,14 @@
+{"id":"perry","tag":"near","frame":5,"geometry":975,"length":136.53844451904297,"distance":477.7793944359341,"start":0,"count":44148,"total":44148}
+{"id":"perry","tag":"far","frame":6,"geometry":975,"length":136.53844451904297,"distance":877.1038021351718,"start":0,"count":27708,"total":44148}
+{"id":"perry","tag":"return","frame":7,"geometry":975,"length":136.53844451904297,"distance":477.779394435934,"start":0,"count":44148,"total":44148}
+{"id":"perry","tag":"full","shown":true,"level":1,"beam":true,"head":-1.3263942032678828,"pod":1.7074479452504487}
+{"id":"perry","tag":"dim","shown":true,"level":0.24,"beam":true,"head":-1.5121398171484133,"pod":1.2457875068601076}
+{"id":"perry","tag":"off","shown":true,"level":0,"beam":false,"head":-1.5707963267948966,"pod":1.1}
+{"id":"perry","tag":"restored","shown":true,"level":1,"beam":true,"head":-1.3263942032678828,"pod":1.7074479452504487}
+{"id":"cavour","tag":"near","frame":5,"geometry":979,"length":176.17529296875,"distance":489.07736249516273,"start":0,"count":74004,"total":74004}
+{"id":"cavour","tag":"far","frame":6,"geometry":979,"length":176.17529296875,"distance":897.839608803864,"start":0,"count":52098,"total":74004}
+{"id":"cavour","tag":"return","frame":7,"geometry":979,"length":176.17529296875,"distance":489.07736249516273,"start":0,"count":74004,"total":74004}
+{"id":"cavour","tag":"full","shown":true,"level":1,"beam":true,"head":-1.508128033965219}
+{"id":"cavour","tag":"dim","shown":true,"level":0.24,"beam":true,"head":-1.5557559365157738}
+{"id":"cavour","tag":"off","shown":true,"level":0,"beam":false,"head":-1.5707963267948966}
+{"id":"cavour","tag":"restored","shown":true,"level":1,"beam":true,"head":-1.508128033965219}

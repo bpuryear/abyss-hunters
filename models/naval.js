@@ -62,6 +62,7 @@ export function navalModel(unit){
   const smoke=installFunnels(root.children[0],unit.model)
   const lamps=installLamps(root.children[0],unit.model)
   if(lamps){
+    root.userData.setDeckDamage=lamps.setDamage
     hull.addEventListener('dispose',()=>lamps.group.traverse(o=>{
       if(o.isMesh){o.geometry.dispose();o.material.dispose()}
     }))
