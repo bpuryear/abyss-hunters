@@ -1,0 +1,262 @@
+{
+  "baseline": false,
+  "sha256": "85245f7d060b5df8703e8b5494c74a98079e1395576ee9209bc0585596071fdf",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "id": "C05",
+      "start": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "chart",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "selected": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Kelda",
+        "status": "Under way · Length 162 m",
+        "mode": "observer",
+        "focus": "C05",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "chart": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Kelda",
+        "status": "Under way · Length 162 m",
+        "mode": "observer",
+        "focus": "stationsToggle",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "returned": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Kelda",
+        "status": "Under way · Length 162 m",
+        "mode": "observer",
+        "focus": "stationsToggle",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "stationsToggle",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "expired": {
+        "clock": "04:36",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "deskClose",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "P8",
+      "start": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "chart",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "selected": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Royal Viking Star",
+        "status": "Under way · Length 205 m",
+        "mode": "observer",
+        "focus": "P8",
+        "selected": "P8",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "chart": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Royal Viking Star",
+        "status": "Under way · Length 205 m",
+        "mode": "observer",
+        "focus": "stationsToggle",
+        "selected": "P8",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "returned": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Royal Viking Star",
+        "status": "Under way · Length 205 m",
+        "mode": "observer",
+        "focus": "stationsToggle",
+        "selected": "P8",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "stationsToggle",
+        "selected": "P8",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "id": "C05",
+      "start": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "chart",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "selected": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Kelda",
+        "status": "Under way · Length 162 m",
+        "mode": "observer",
+        "focus": "C05",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "chart": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Kelda",
+        "status": "Under way · Length 162 m",
+        "mode": "observer",
+        "focus": "stationsToggle",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "returned": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Observing AI · Kelda",
+        "status": "Under way · Length 162 m",
+        "mode": "observer",
+        "focus": "stationsToggle",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:24",
+        "paused": true,
+        "label": "Your boat · Sable",
+        "status": "",
+        "mode": "own",
+        "focus": "stationsToggle",
+        "selected": "C05",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

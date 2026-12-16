@@ -32,3 +32,24 @@ node tools/coast165.mjs
 ```
 
 [Report test](evidence/core166/log/report.json) · [Radar](evidence/core166/log/radar.jpg) · [Sonar](evidence/core166/log/sonar.jpg) · [Mixed ages](evidence/core166/log/combined.jpg) · [Expiry](evidence/core166/log/expired.jpg)
+
+## Following a public contact from the exterior
+
+[Art PR #203](https://github.com/bpuryear/abyss-hunters/pull/203) identified a missing import. The same fault affected existing ships on main. On the 03:24 journal, press V and open Stations → Contacts. Select Kelda or Traffic. On [4ea60cf](evidence/contact-camera/before.json) all three desktop runs raised `status is not a function`. The camera could move while the label still belonged to Sable. The clock showed a second time because the refresh stopped halfway through.
+
+The exterior now uses the same status function as the roster. The observation check still runs first. Press Escape, then V twice. The subject should survive the round trip. Press Home to return the camera to Sable while retaining the selected row.
+
+| 1440×900, 120% text | Original | Revised |
+| --- | --- | --- |
+| Traffic selected | [Missing subject label](evidence/contact-camera/before.jpg) | [Royal Viking Star](evidence/contact-camera/after.jpg) |
+
+Independent review called out the difference between the selected contact and the current camera subject. At 1280×720, reselect Kelda and leave focus on its row. Use Next event through 04:36. [When the report expires](evidence/contact-camera/expired.jpg), the camera returns to Sable, selection clears and focus moves to Close. The [desktop replay](evidence/contact-camera/after.json) compares the clock, orders and stored journal and repeats the Kelda round trip at 1920×1080.
+
+```sh
+BUILD=/tmp/4ea60cf.html OUT=results/camera-before node tools/contact-camera.mjs --baseline
+npm run build && npm run offline
+OUT=results/camera-after node tools/contact-camera.mjs
+npm test
+```
+
+The [independent pointer replay](evidence/contact-camera/pointer.json) selected Traffic and entered Photo. [Returning](evidence/contact-camera/photo-return.jpg) restored the Royal Viking Star view and Stations focus. At 1440×900 with 120% text, the observation-only note at the bottom of Contacts still requires scrolling to read in full. These Linux Chromium runs cover existing vessels. They do not validate the new roster in #203, same-tick report renewal in the camera, or M2 performance.
