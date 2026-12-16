@@ -26,7 +26,8 @@ const closeViews={
   amur:33,dubna:36,tarawa:27,iwojima:20,newport:24,
   narvik:16,nordkapp:20,whidbey:25,blackswan:14,bogue:23,u175:11,fletcher:16,enterprise:24,yamato:27,
   cavour:18,courbet:16,tegetthoff:20,
-  kortenaer:20,bremen:18,tromp:14.8,suffren:16,fearless:21
+  kortenaer:20,bremen:18,tromp:14.8,suffren:16,fearless:21,
+  kobben:6.55,type206:9.8,zwaardvis:13.5
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275

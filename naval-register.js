@@ -98,7 +98,12 @@ export const europeanStudies=[
   hull('suffren','Suffren','France',158,15.5,'ship',1987,'Frigate'),
   hull('fearless','Fearless','UK',158.5,24.4,'ship',1987,'Landing ship')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies]
+export const coastalStudies=[
+  hull('kobben','Kobben','Norway',45.2,4.7,'sub'),
+  hull('type206','Type 206','West Germany',48.6,4.6,'sub'),
+  hull('zwaardvis','Zwaardvis','Netherlands',66.9,8.4,'sub')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

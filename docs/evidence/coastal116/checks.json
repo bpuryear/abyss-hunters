@@ -1,0 +1,72 @@
+{
+  "pixelsPerMetre": 2.4,
+  "motion": [
+    {
+      "id": "kobben",
+      "tracks": [
+        "Foredeck warping drum",
+        "Port folding guard",
+        "Starboard folding guard"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.638831600440458e-07,
+      "sha256": "7d8c6453046bf780646f6dc94281117bae650b9d15fd796f39ca52a9b1c7c921"
+    },
+    {
+      "id": "type206",
+      "tracks": [
+        "Harbour pennant",
+        "Bronze screw",
+        "After handwheel",
+        "Foredeck cover",
+        "Forward handwheel",
+        "Port safety rail",
+        "Starboard safety rail"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.949807469547859e-07,
+      "sha256": "8a7965d45077af5433d157b84bba99becc4446c4e70dad670f70c5a2fc42fc0a"
+    },
+    {
+      "id": "zwaardvis",
+      "tracks": [
+        "Bronze screw",
+        "Canvas roll carriage",
+        "Bridge hatch handwheel",
+        "Dutch ensign"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.149377754194041e-07,
+      "sha256": "446caab0a3c65810868cc2291b1d00dd0a12c85226e283b6e602ec3e8f258533"
+    }
+  ],
+  "hulls": [
+    {
+      "id": "kobben",
+      "triangles": 20916,
+      "distant": 13040,
+      "reductionPct": 37.6553834,
+      "side": 0.9967062,
+      "top": 1,
+      "sha256": "28a4ce433ca4cd2eb94555046ccb39e445efe246b82c9513feafad03819d51c0"
+    },
+    {
+      "id": "type206",
+      "triangles": 13378,
+      "distant": 6736,
+      "reductionPct": 49.6486769,
+      "side": 0.9966353,
+      "top": 1,
+      "sha256": "c7e15ad43445920da4b135d3f00de79c2434aab21f85d12abcd77d2904306237"
+    },
+    {
+      "id": "zwaardvis",
+      "triangles": 19140,
+      "distant": 11036,
+      "reductionPct": 42.3406479,
+      "side": 0.998757,
+      "top": 1,
+      "sha256": "1c3ae9bd33269ec56598373a8133855841f7c710dfdfbde5a14f82cfaf917265"
+    }
+  ]
+}

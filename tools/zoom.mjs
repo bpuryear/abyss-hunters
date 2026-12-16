@@ -19,7 +19,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 try{
  for(const {model:id,name,length} of studies){
   // A tall window lets shorter subjects cross 650 m within the wheel limits.
-  const page=await browser.newPage({viewport:{width:960,height:length<140?1450:length<180?1200:900},offline:true})
+  const height=length<140?Math.max(1450,Math.ceil(128000/length)):length<180?1200:900
+  const page=await browser.newPage({viewport:{width:960,height},offline:true})
   page.setDefaultTimeout(90000)
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
