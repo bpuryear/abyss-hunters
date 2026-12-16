@@ -194,7 +194,7 @@ export function mountHelm(container,command){
       const order=display(d,value)
       edgeOrder.textContent=order===actual.textContent?'':'Order '+order
       let alert=''
-      if(key==='heading')alert=s.battle?.guided?'Auto helm':sealedHelm(s)?'Manual helm':''
+      if(key==='heading')alert=s.battle?.guided?'Auto helm':sealedHelm(s)||s.battle?.kelda145?'Manual helm':''
       if(key==='speed'){
         if(blocked)alert=s.battle?.repairResume?'16 kn queued':''
         else if(limit.cause)alert=limit.cause+' max '+limit.max+' kn'

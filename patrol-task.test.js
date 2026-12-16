@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {commandWatch} from './command-watch.js'
 import {startEncounter} from './planner.js'
 import {decodeBattle,pilotDrill} from './single-check.js'
-import {order,step} from './sim.js'
+import {forecast,order,step} from './sim.js'
 import {patrolTask} from './patrol-task.js'
 
 test('patrol task keeps the local deadline, report and remaining patrol time distinct',()=>{
@@ -61,3 +61,49 @@ for(const [seed,forecast] of [[512345145,'East · Est. hold end 21:44'],[5123452
     assert.equal(s.targetHeading,before.targetHeading)
   })
 }
+
+function convoyAt(time,version='kelda155'){
+  const s=startEncounter(8,false,2,true,version,'auto')
+  while(!s.result&&s.time<time)step(s)
+  assert.equal(s.time,time)
+  return s
+}
+
+test('Kelda separates the pilot deadline from the watch, quay and patrol deadlines',()=>{
+  for(const [time,next] of [[179,''],[180,'Pilot [W] · 1:00'],[239,'Pilot [W] · 0:01'],
+    [240,'Arrival watch [W] · 2:00'],[359,'Arrival watch [W] · 0:01'],[360,'']]){
+    const view=patrolTask(convoyAt(time))
+    assert.equal(view.next,next)
+    assert.equal(view.deadline,'Quay closes 11:00 · Patrol ends 22:00')
+  }
+  const short=convoyAt(210)
+  short.battle.support.left=29
+  assert.match(patrolTask(short).next,/Insufficient support/)
+  for(const version of ['kelda147','kelda151'])assert.equal(patrolTask(convoyAt(210,version)).next,'')
+})
+
+test('the accepted watch changes the assignment and only a booked pilot promises a hold',()=>{
+  for(const [time,action] of [[210,'bookWatch'],[330,'arrivalWatch']]){
+    const s=convoyAt(time)
+    assert.ok(order(s,action))
+    const view=patrolTask(s,'',undefined,forecast(s))
+    assert.equal(view.task,'Record Kelda at East Quay')
+    assert.equal(view.deadline.includes('East booked · 12 s'),time===210)
+    assert.equal(view.next,'East exit · ETA 10:45')
+    assert.equal(s.battle.support.left,0)
+  }
+})
+
+test('a second-zero withdrawal retains Auto and shows the planned leg in Orders',()=>{
+  const s=convoyAt(0,'kelda145')
+  assert.doesNotMatch(patrolTask(s).deadline,/Quay/)
+  assert.ok(order(s,'withdraw'))
+  assert.equal(patrolTask(s).task,'Withdraw via East exit')
+  for(const [point,prefix] of [[[1000,500],'Via W1'],[[1000,500,'stop'],'Brake at W1'],[null,'East exit']]){
+    assert.ok(order(s,'waypoint',point))
+    const view=patrolTask(s,'',undefined,forecast(s))
+    assert.ok(view.next.startsWith(prefix),view.next)
+    assert.ok(view.orders.includes(view.next))
+    assert.equal(s.battle.guided,true)
+  }
+})

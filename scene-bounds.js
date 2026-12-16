@@ -31,6 +31,8 @@ export function observeScene(game,repaint){
     '#crewCall','#hint','#clearance','#stats','#wakeRun','#wakeResult','#depthAhead',
     '#listening','#chartReading','#battle','#map'
   ].join(','))]
+  const review=document.getElementById('panel')
+  panels.push(review)
   let dirty=true,cached,frame
   function invalidate(){
     dirty=true
@@ -63,6 +65,7 @@ export function observeScene(game,repaint){
     const patrol=game.classList.contains('patrolShell')
     for(const el of panels){
       if(el===canvas||el.hidden)continue
+      if(el===review&&!(patrol&&!outside&&game.classList.contains('brokenConvoy')&&review.open&&review.dataset.screen==='reviewCourse'))continue
       const box=overlap(area,el.getBoundingClientRect())
       if(!box||getComputedStyle(el).visibility==='hidden')continue
       if(outside){

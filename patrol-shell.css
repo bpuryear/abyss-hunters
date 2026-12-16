@@ -145,8 +145,17 @@
   font:500 .81rem var(--display);background:var(--key);border:1px solid var(--edge)
 }
 #game.patrolShell:has(#patrolDesk:not([hidden])) #stage #hint:has(#quickHint:not([hidden])){display:none}
-#game.single.patrolShell.sealedHelm.folded:not(.photo){
+#game.single.patrolShell:is(.sealedHelm,.brokenConvoy).folded:not(.photo){
   & #chartReading{top:132px;left:16px;transform:none;max-width:min(340px,36%)}
   & #patrolDesk[data-page=Orders]{bottom:144px;max-height:calc(100% - 256px)}
   & #deskBody [data-act=watchEvent]:disabled{display:none}
+}
+
+/* Review course already shows the paused time. Keep the track key on
+   the chart side of the dialog and clear of the three helm readings. */
+@media(min-width:960px) and (max-width:1151px){
+  #game.single.patrolShell.brokenConvoy:has(~ #panel[open] .speedReview){
+    & #top .timer{display:none}
+    & #stage #hint{right:306px;bottom:72px;max-width:226px;font-size:.875rem}
+  }
 }

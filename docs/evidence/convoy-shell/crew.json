@@ -1,0 +1,22 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "sha256": "c4cf2f0ae6a16140576a068956f27fea2e456fce569bee597746ad129fd09f92",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "choice6",
+    "choice1278452648",
+    "Sable was lost. Flooding overwhelmed the crew.",
+    "lost",
+    "selected",
+    "assigned",
+    "Kelda assignment abandoned at 06:50. Sable returned via East exit at 12:42 after a 12 s hold.",
+    "safe"
+  ],
+  "errors": [],
+  "passed": true
+}
