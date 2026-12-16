@@ -59,15 +59,20 @@ test('two vessels at the same point keep one origin and independently clickable 
   c.fillText=(text,x,y)=>{
     if(/^(PETREL|ROYAL VIKING STAR)/.test(text))labels.push({text,x,y})
   }
-  map.draw(s,vessel.id,{points:[]})
-  assert.equal(labels.length,2)
-  assert.ok(symbols.some(([x,y],i)=>x>0&&y>0&&symbols.slice(i+1).some(([a,b])=>x===a&&y===b)))
-  for(const {text,x,y} of labels){
-    for(const dx of [1,c.measureText(text).width-1]){
-      const event={pointerId:1,offsetX:x+dx,offsetY:y-5}
-      canvas.onpointerdown(event)
-      canvas.onpointerup(event)
-      assert.equal(selected.pop(),text.startsWith('PETREL')?vessel.id:traffic.id)
+  for(const focus of [null,vessel,traffic,null]){
+    labels.length=symbols.length=0
+    map.draw(s,focus?.id??null,{points:[]})
+    assert.equal(labels.length,2)
+    assert.ok(symbols.some(([x,y],i)=>x>0&&y>0&&symbols.slice(i+1).some(([a,b])=>x===a&&y===b)))
+    for(const {text,x,y} of labels){
+      const contact=text.startsWith('PETREL')?vessel:traffic
+      assert.equal(text.endsWith(' km'),contact===focus,text)
+      for(const dx of [1,c.measureText(text).width-1]){
+        const event={pointerId:1,offsetX:x+dx,offsetY:y-5}
+        canvas.onpointerdown(event)
+        canvas.onpointerup(event)
+        assert.equal(selected.pop(),contact.id)
+      }
     }
   }
 })

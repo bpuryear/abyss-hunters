@@ -57,3 +57,25 @@ node --test chart-labels.test.js
 ```
 
 The offline build `724db874a1ef18206a30baed6768826bb5551d62b3eb6ae06b77c7cb1a169844` passed the separate [45-click test](evidence/leader-clearance/labels.json) with no misses or heading changes and the [linked forecast replay](evidence/leader-clearance/forecast.json). The six chart label tests include the coincident-marker control and a new regression for an existing vertical line.
+
+## Distance on selection
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) asks for the full chart to omit distances from unselected names. The 03:24 journal starts with Hunt Petrel assigned and no contact selected. The diamond stays beside Petrel throughout. Selecting a different name changes the distance shown without changing the assignment.
+
+[Previous chart](evidence/selected-range/before.jpg) · [No selection](evidence/selected-range/start.jpg) · [Petrel selected after returning from exterior](evidence/selected-range/back.jpg)
+
+Independent review of the two unlabeled starting views favored the shorter names for finding Petrel and the previous chart for comparing distances. Seeing Petrel’s distance now takes a selection even though it is the assignment. The meaning of the diamond was unclear to the reviewer. This comparison covers two versions of this game and provides no genre ranking.
+
+Replay the same journal in Chromium with 1280 × 720 at 100% text and device scale 1, then 1152 × 720 at 120% text and device scale 2. Use the standalone from ac18c51 as the reference. Its report records the old behavior as a failure of the new requirement.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/range-before.html OUT=/tmp/range-old node tools/selected-range.mjs --baseline
+OUT=/tmp/range-new node tools/selected-range.mjs
+OUT=/tmp/range-overlay node tools/overlay-chart.mjs
+node --test chart-labels.test.js
+```
+
+At both sizes, the [reference](evidence/selected-range/before.json) showed five distances throughout. The [new replay](evidence/selected-range/after.json) showed zero initially and exactly one after each click. Tern, Skeld, Kelda, Royal Viking Star and Petrel retained their previous readings of 13.9, 15.3, 16.9, 6.5 and 12.8 km respectively. After V twice, Petrel was still selected. All eight names remained drawn and the clock, pause, rate and helm orders stayed fixed.
+
+The separate overlay replay opened Puffin after panning with Stations open at all four combinations of text scale and device scale. It recorded no panel intersections. With Petrel and Royal Viking Star placed at one point, the unit test clicked both ends of each caption before selection, after each selection and after clearing. This checks a stationary pair. Moving groups and the keyboard list remain open.
