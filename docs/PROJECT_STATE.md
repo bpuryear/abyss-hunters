@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[1944 Gato bridge](GATO.md) · Revised the player silhouette and checked both exterior presets.
 
 **0.220 · [Depth forecast cursor](PROFILE220.md)** · The six-minute forecast now shares a cursor with the chart and exterior inset. Inspection leaves orders and zoom alone.
 
