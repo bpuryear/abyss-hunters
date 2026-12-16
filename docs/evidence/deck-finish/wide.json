@@ -1,0 +1,116 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "197a78919033021bc61c95bfddc36a9fb4354d4335787156da391f77889d8818",
+  "frames": [
+    {
+      "id": "nimitz",
+      "name": "Nimitz",
+      "margin": 113.38681690370697,
+      "triangles": 2998,
+      "length": 333.12567138671875,
+      "hierarchy": true,
+      "samples": [
+        {
+          "state": "full",
+          "hash": "aef6bb006b571b8848b3b98650e6fe663390e1ec77eecc43ec79d6d72f1f4db9"
+        },
+        {
+          "state": "dim",
+          "hash": "26fac6d311567d4ea1be678c5ca6397b9de71819febf66bf898045ff00ffd970"
+        },
+        {
+          "state": "off",
+          "hash": "7eccd0445739425672e2dd829c801f4b3ab6ca22834161e91dcb450a52a59173"
+        },
+        {
+          "state": "restored",
+          "hash": "aef6bb006b571b8848b3b98650e6fe663390e1ec77eecc43ec79d6d72f1f4db9"
+        }
+      ]
+    },
+    {
+      "id": "kiev",
+      "name": "Kiev",
+      "margin": 114.98227209762092,
+      "triangles": 2830,
+      "length": 273.1250305175781,
+      "hierarchy": true,
+      "samples": [
+        {
+          "state": "full",
+          "hash": "5cdc268d3b65de1950f3b1e4c4aded46506c68dcd46f5be5e3f6cb893bd67241"
+        },
+        {
+          "state": "dim",
+          "hash": "9d10f63b947fc14e7da88a7cedcbfaeef07063d0a5e7c0d603a69078ef6c400f"
+        },
+        {
+          "state": "off",
+          "hash": "ae0a57df448673772acf492e33bdfc5fe739fa16cd276a22013acee585d48dae"
+        },
+        {
+          "state": "restored",
+          "hash": "5cdc268d3b65de1950f3b1e4c4aded46506c68dcd46f5be5e3f6cb893bd67241"
+        }
+      ]
+    },
+    {
+      "id": "adams",
+      "name": "Charles F. Adams",
+      "margin": 134.71781028685564,
+      "triangles": 3288,
+      "length": 133.27528381347656,
+      "hierarchy": true,
+      "samples": [
+        {
+          "state": "full",
+          "hash": "c271b075427fdec88c5727c9ee20e742d4132fa9ef8e9d5e8810928ace25ab22"
+        },
+        {
+          "state": "dim",
+          "hash": "93661991cc80f523da2e37203655cc089b39c18f0812dd462239877733a08650"
+        },
+        {
+          "state": "off",
+          "hash": "369e4929fa798cc50dacdb99118d49f102f62895f04a05d9373683ae61529172"
+        },
+        {
+          "state": "restored",
+          "hash": "c271b075427fdec88c5727c9ee20e742d4132fa9ef8e9d5e8810928ace25ab22"
+        }
+      ]
+    },
+    {
+      "id": "iroquois",
+      "name": "Iroquois",
+      "margin": 114.09449223221986,
+      "triangles": 2966,
+      "length": 129.8651580810547,
+      "hierarchy": true,
+      "samples": [
+        {
+          "state": "full",
+          "hash": "2d1a09485ac21ddadf2a13c6afba48126ef70554ae310743a7873226fbc4a760"
+        },
+        {
+          "state": "dim",
+          "hash": "bcafef5eb9c650888e55da8562aff57c0e4b4cfd44487c47ad48d55921ae515c"
+        },
+        {
+          "state": "off",
+          "hash": "13dd90df652e1ddf86dbf049c974e65cc8a5a3e399db9216a5fa069c936e1b80"
+        },
+        {
+          "state": "restored",
+          "hash": "2d1a09485ac21ddadf2a13c6afba48126ef70554ae310743a7873226fbc4a760"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

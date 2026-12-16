@@ -1,5 +1,7 @@
 import {plumeOffsets} from './breach.js'
 export const yardNoise=`
+#ifndef ABYSS_YARD_NOISE
+#define ABYSS_YARD_NOISE
 float yardHash(vec2 p){
   vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
   a+=dot(a,a.yzx+33.33);
@@ -11,6 +13,7 @@ float yardNoise(vec2 p){
   return mix(mix(yardHash(a),yardHash(a+vec2(1.,0.)),f.x),
              mix(yardHash(a+vec2(0.,1.)),yardHash(a+1.),f.x),f.y);
 }
+#endif
 `
 // Plate layout and weathering use model metres, independent of camera and time.
 // Flat decks and end faces have their own projection so seams do not smear.

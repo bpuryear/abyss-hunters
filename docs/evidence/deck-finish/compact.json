@@ -1,0 +1,64 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "197a78919033021bc61c95bfddc36a9fb4354d4335787156da391f77889d8818",
+  "frames": [
+    {
+      "id": "type42",
+      "name": "Type 42",
+      "margin": 40.06391998928899,
+      "triangles": 2914,
+      "length": 125.05703353881836,
+      "hierarchy": true,
+      "samples": [
+        {
+          "state": "full",
+          "hash": "5fc9649fe7ff7f9167614805a5e6eab2071aaaa5a71bfcc0de19860af128a037"
+        },
+        {
+          "state": "dim",
+          "hash": "505bba4f943a08e6cfc6a0b167579fa40bb5f472f99d085ab9c18130f039cc2f"
+        },
+        {
+          "state": "off",
+          "hash": "e753dec6a8239c519f862f1543f4d35ff3345b95b9224231d7232f3f63b9f538"
+        },
+        {
+          "state": "restored",
+          "hash": "5fc9649fe7ff7f9167614805a5e6eab2071aaaa5a71bfcc0de19860af128a037"
+        }
+      ]
+    },
+    {
+      "id": "hvid",
+      "name": "Hvidbjørnen",
+      "margin": 79.24529842443212,
+      "triangles": 2300,
+      "length": 72.87528991699219,
+      "hierarchy": true,
+      "samples": [
+        {
+          "state": "full",
+          "hash": "d4aa971fb5aa76bf4f72aae9742b39bc6c489a3e7c3daaa88aa7fd8b7fa6526b"
+        },
+        {
+          "state": "dim",
+          "hash": "d2cf1a20a09592ce1670c28481d142f16263d4b923c5f76fbfa3f92800f640d3"
+        },
+        {
+          "state": "off",
+          "hash": "b8ab9729ce8bf9387a6f4aa7f96d769d41771612a29dced747f19be9a4fe0ff5"
+        },
+        {
+          "state": "restored",
+          "hash": "d4aa971fb5aa76bf4f72aae9742b39bc6c489a3e7c3daaa88aa7fd8b7fa6526b"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

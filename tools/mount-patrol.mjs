@@ -1,4 +1,5 @@
 // BUILD=dist/Abyss.html OUT=results/mounts node tools/mount-patrol.mjs [model ...]
+// CONDITION=1 also checks a reversible, renderer-only condition override at fixed time.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
@@ -29,7 +30,7 @@ await p.addInitScript(()=>{
     r.renderBufferDirect=function(camera,scene,g,m,obj){
       const result=draw.apply(this,arguments)
       if(obj.parent?.name==='Deck lighting'&&obj.isSkinnedMesh&&obj.parent.parent.parent.userData.naval){
-        window.fitting={camera,obj}
+        window.fitting={camera,obj,r,scene}
       }
       return result
     }
@@ -97,6 +98,34 @@ try{
         hierarchy:obj.getObjectByName('crest')?.parent.name==='pod'}
     })
     await p.screenshot({path:out+'/'+id+'.jpg',quality:90})
+    if(process.env.CONDITION){
+      // Only the captured model is changed. Leave the simulation and save alone.
+      frame.samples=[]
+      const before=await p.innerText('#game')
+      const photoClock=await p.textContent('#clock')
+      let view
+      for (const [state,loss] of [['full',0],['dim',1],['off',2],['restored',0]]){
+        const result=await p.evaluate(loss=>{
+          const {obj,camera,r,scene}=window.fitting
+          const root=obj.parent.parent.parent
+          root.userData.setDamage(loss)
+          root.userData.animate(0)
+          r.render(scene,camera)
+          return {view:[...camera.matrixWorld.elements,...camera.projectionMatrix.elements],imageJpg:r.domElement.toDataURL('image/jpeg',.89),image:r.domElement.toDataURL('image/png')}
+        },loss)
+        const bytes=Buffer.from(result.image.split(',')[1],'base64')
+        const hash=createHash('sha256').update(bytes).digest('hex')
+        await writeFile(out+'/'+id+'-'+state+'.jpg',Buffer.from(result.imageJpg.split(',')[1],'base64'))
+        if(view)assert.deepEqual(view,result.view)
+        else view=result.view
+        assert.equal(await p.innerText('#game'),before)
+        assert.equal(await p.textContent('#clock'),photoClock)
+        frame.samples.push({state,hash})
+      }
+      const hashes=frame.samples.map(x=>x.hash)
+      assert.equal(hashes[0],hashes[3])
+      assert.equal(new Set(hashes).size,3)
+    }
     assert.ok(frame.margin>=12&&frame.hierarchy&&Math.abs(frame.length-length)<3,id+JSON.stringify(frame))
     await key('Escape')
     await p.waitForSelector('#game.exterior:not(.photo) #sea')

@@ -305,3 +305,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/french-surface` on #293. [Compare four 1987 French surface silhouettes](docs/FRENCH_SURFACE.md) and their individual moving deck scenes in Coastal drill, inspect deck detail, change distance and return to Sable. Build owns the scheduled roster, mechanics, saves and integration.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/northern-patrol` on #296. [Compare five small 1987 naval ships](docs/NORTHERN_PATROL.md) in Coastal drill 4 and 5, check Deck detail, zoom, reload and Home. Build owns the schedule, controls, simulation and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #37. Art owns `art/deck-finish` on #302. [Check the deck fittings](docs/DECK_FINISH.md) at close range in Coastal drill, compare their contact shading and paint as the ship moves, cycle the viewer's three power settings and return Home. Build owns the simulation, controls and merge.

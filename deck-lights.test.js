@@ -120,15 +120,22 @@ test('deck light spill follows the lens on the correct receiver through power ch
     const shaft=head.children.find(o=>o.isMesh)
     const shader={...ShaderLib.standard,uniforms:{}}
     root.children[0].material.onBeforeCompile(shader)
-    const {lampSite,lampSweep,lampPower}=shader.uniforms
+    const {lampSite,lampSweep,lampPower,deckFacing}=shader.uniforms
     assert.deepEqual(lampSite.value.toArray(),site.lamp)
     assert.equal(lampPower,shaft.material.uniforms.lampPower)
     assert.match(shader.fragmentShader,/lampPower\*glow/)
     if(['tromp','suffren'].includes(unit.model))assert.ok(shader.uniforms.loadPose)
     lights.add(site.lightMesh??'lamp')
     if(site.mount)covers.add(site.figure??site.coverMesh)
+    const pod=group.getObjectByName('pod')
+    function checkContact(){
+      if(!pod)return assert.equal(deckFacing.value.length(),0)
+      const facing=new Vector3(0,0,-1).applyQuaternion(pod.quaternion)
+      assert.ok(Math.hypot(deckFacing.value.x-facing.x,deckFacing.value.y-facing.z)<1e-6,unit.model)
+    }
     for(const t of [1,5,9,12,1]){
       animate(t)
+      checkContact()
       const axis=new Vector3(0,0,-1).applyQuaternion(head.quaternion)
       assert.ok(Math.hypot(lampSweep.value.x-axis.x,lampSweep.value.y-axis.z)<1e-6)
     }
@@ -139,6 +146,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
     assert.equal(lampPower.value,0)
     detail(true)
     animate(6)
+    checkContact()
     assert.equal(lampSweep.value.z,1)
     assert.equal(lampPower.value,0)
     setDamage(1)
