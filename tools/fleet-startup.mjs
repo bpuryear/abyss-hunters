@@ -9,13 +9,17 @@ import {navalRegister} from '../naval-register.js'
 const software=process.env.SOFTWARE==='1'
 const viewport={width:1280,height:720}
 const cycle=['rover','olna','algol','wichita','mars']
+// RETENTION=1 compares equally long runs, each in a fresh browser.
+// Both start with the same five and revisit all ten in the second lap.
+const retention=process.env.RETENTION==='1'
+const ten=[...cycle,'tide','hecla','narvik','nordkapp','tarawa']
 const url='http://localhost/Abyss.html'
 const builds=process.argv.slice(2)
 assert.ok(builds.length,'Pass one or more offline HTML builds')
 const elapsed=start=>Math.round(performance.now()-start)
 const mib=n=>+(n/1048576).toFixed(2)
 
-async function measure(file){
+async function measure(file,route,ids){
   const body=await readFile(file)
   const browser=await chromium.launch({
     executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -36,6 +40,25 @@ async function measure(file){
       await page.clock.install({time})
       await page.clock.pauseAt(new Date(+time+20000))
     }
+    if(retention)await page.addInitScript(()=>{
+      // Three's public devtools event lets us read counters from the shipping
+      // bundle. A weak reference lets the application release the renderer.
+      let ref,peak=0
+      const events=window.__THREE_DEVTOOLS__=new EventTarget()
+      events.addEventListener('observe',({detail})=>{
+        if(detail.isWebGLRenderer&&detail.domElement?.id==='sea')ref=new WeakRef(detail)
+      })
+      const collect=entries=>{for(const e of entries)peak=Math.max(peak,e.duration)}
+      const observer=new PerformanceObserver(list=>collect(list.getEntries()))
+      observer.observe({type:'longtask'})
+      window.readFleetCounters=()=>{
+        collect(observer.takeRecords())
+        const renderer=ref?.deref()
+        const snapshot={...renderer?.info.memory,longestTaskMs:peak}
+        peak=0
+        return snapshot
+      }
+    })
     const start=performance.now()
     await page.goto(url)
     await page.locator('#newPatrol:visible').waitFor()
@@ -43,7 +66,7 @@ async function measure(file){
     const patrols=[]
     let adapter
     const click=text=>page.getByText(text,{exact:true}).last().click()
-    for(const id of ['sacramento',...cycle,...cycle]){
+    for(const id of ['sacramento',...ids]){
       const ship=navalRegister.find(row=>row.model===id)
       await page.click('#newPatrol')
       await page.click('[data-act=planner]')
@@ -52,6 +75,7 @@ async function measure(file){
       await page.click('#advancedPlan')
       await page.fill('#encounterNumber','5')
       await page.click('#advancedPlan')
+      if(retention)await page.evaluate(()=>window.readFleetCounters())
       const launch=performance.now()
       await page.click('[data-act=launchPlan]')
       if(software)await page.clock.fastForward(100)
@@ -63,11 +87,13 @@ async function measure(file){
       await click('Contacts')
       const row=page.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
       assert.ok((await row.innerText()).toLowerCase().includes(ship.name.toLowerCase()),id)
+      const select=performance.now()
       await row.click()
       if(await page.isVisible('#patrolDesk'))await page.click('#deskClose')
       if(software)await page.clock.fastForward(1200)
       else await page.waitForTimeout(1200)
       assert.ok((await page.textContent('#watch')).includes('Length '+ship.length+' m'),id)
+      const selectToWatchMs=elapsed(select)
       const renderer=await page.locator('#sea:visible').evaluate(canvas=>{
         const gl=canvas.getContext('webgl2')
         const ext=gl?.getExtension('WEBGL_debug_renderer_info')
@@ -87,18 +113,28 @@ async function measure(file){
       const {usedSize,backingStorageSize}=await session.send('Runtime.getHeapUsage')
       assert.deepEqual(errors,[])
       const sample={id,helmMs,heapMiB:mib(usedSize),backingMiB:mib(backingStorageSize)}
+      if(retention){
+        const memory=await page.evaluate(()=>window.readFleetCounters())
+        assert.ok(memory.geometries>0&&memory.textures>0,'Missing Three renderer counters')
+        Object.assign(sample,memory,{selectToWatchMs})
+      }
       if(!patrols.length)sample.navigationToHelmMs=firstHelmMs
       patrols.push(sample)
       console.error(file,patrols.length,id,helmMs,sample.heapMiB,sample.backingMiB)
     }
     const sorted=patrols.slice(1).map(p=>p.helmMs).sort((a,b)=>a-b)
-    return {file,bytes:body.length,browser:browser.version(),adapter,menuMs,
-      medianSwitchHelmMs:Math.round((sorted[4]+sorted[5])/2),patrols}
+    const mid=sorted.length/2
+    return {file,route,bytes:body.length,browser:browser.version(),adapter,menuMs,
+      medianSwitchHelmMs:Math.round((sorted[mid-1]+sorted[mid])/2),patrols}
   }finally{await browser.close()}
 }
 
 const results=[]
-for(const file of builds)results.push(await measure(file))
+if(retention){
+  assert.equal(builds.length,1,'Retention compares two routes through one build')
+  results.push(await measure(builds[0],'repeat-five',[...cycle,...cycle,...cycle,...cycle]))
+  results.push(await measure(builds[0],'repeat-ten',[...ten,...ten]))
+}else for(const file of builds)results.push(await measure(file,'repeat-five',[...cycle,...cycle]))
 const [baseline,...candidates]=results
 const comparisons=candidates.map(run=>{
   assert.equal(run.adapter,baseline.adapter)

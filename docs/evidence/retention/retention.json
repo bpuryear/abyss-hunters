@@ -1,0 +1,463 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "software": true,
+  "results": [
+    {
+      "file": "../ABYSS/Norway-98/Abyss.html",
+      "route": "repeat-five",
+      "bytes": 21810167,
+      "browser": "156.0.8078.79",
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "menuMs": 1604,
+      "medianSwitchHelmMs": 277,
+      "patrols": [
+        {
+          "id": "sacramento",
+          "helmMs": 2088,
+          "heapMiB": 25.41,
+          "backingMiB": 37.42,
+          "geometries": 11,
+          "textures": 3,
+          "longestTaskMs": 966,
+          "selectToWatchMs": 435,
+          "navigationToHelmMs": 5246
+        },
+        {
+          "id": "rover",
+          "helmMs": 228,
+          "heapMiB": 25.92,
+          "backingMiB": 38.34,
+          "geometries": 15,
+          "textures": 4,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 97
+        },
+        {
+          "id": "olna",
+          "helmMs": 237,
+          "heapMiB": 26.38,
+          "backingMiB": 39.66,
+          "geometries": 19,
+          "textures": 5,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 118
+        },
+        {
+          "id": "algol",
+          "helmMs": 200,
+          "heapMiB": 26.59,
+          "backingMiB": 40.72,
+          "geometries": 23,
+          "textures": 6,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 87
+        },
+        {
+          "id": "wichita",
+          "helmMs": 234,
+          "heapMiB": 26.74,
+          "backingMiB": 42.08,
+          "geometries": 27,
+          "textures": 7,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 89
+        },
+        {
+          "id": "mars",
+          "helmMs": 228,
+          "heapMiB": 26.83,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 138
+        },
+        {
+          "id": "rover",
+          "helmMs": 242,
+          "heapMiB": 26.87,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 78
+        },
+        {
+          "id": "olna",
+          "helmMs": 282,
+          "heapMiB": 26.97,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 83
+        },
+        {
+          "id": "algol",
+          "helmMs": 157,
+          "heapMiB": 27.15,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 52,
+          "selectToWatchMs": 78
+        },
+        {
+          "id": "wichita",
+          "helmMs": 248,
+          "heapMiB": 27.19,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 85
+        },
+        {
+          "id": "mars",
+          "helmMs": 166,
+          "heapMiB": 27.22,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 190
+        },
+        {
+          "id": "rover",
+          "helmMs": 310,
+          "heapMiB": 27.25,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 222
+        },
+        {
+          "id": "olna",
+          "helmMs": 336,
+          "heapMiB": 27.27,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 93
+        },
+        {
+          "id": "algol",
+          "helmMs": 376,
+          "heapMiB": 27.3,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 99
+        },
+        {
+          "id": "wichita",
+          "helmMs": 332,
+          "heapMiB": 27.31,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 126
+        },
+        {
+          "id": "mars",
+          "helmMs": 361,
+          "heapMiB": 27.33,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 96
+        },
+        {
+          "id": "rover",
+          "helmMs": 271,
+          "heapMiB": 27.33,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 98
+        },
+        {
+          "id": "olna",
+          "helmMs": 381,
+          "heapMiB": 27.34,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 136
+        },
+        {
+          "id": "algol",
+          "helmMs": 435,
+          "heapMiB": 27.35,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 108
+        },
+        {
+          "id": "wichita",
+          "helmMs": 443,
+          "heapMiB": 27.35,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 61,
+          "selectToWatchMs": 112
+        },
+        {
+          "id": "mars",
+          "helmMs": 383,
+          "heapMiB": 27.35,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 57,
+          "selectToWatchMs": 98
+        }
+      ]
+    },
+    {
+      "file": "../ABYSS/Norway-98/Abyss.html",
+      "route": "repeat-ten",
+      "bytes": 21810167,
+      "browser": "156.0.8078.79",
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "menuMs": 1694,
+      "medianSwitchHelmMs": 277,
+      "patrols": [
+        {
+          "id": "sacramento",
+          "helmMs": 4735,
+          "heapMiB": 25.4,
+          "backingMiB": 37.42,
+          "geometries": 11,
+          "textures": 3,
+          "longestTaskMs": 1941,
+          "selectToWatchMs": 643,
+          "navigationToHelmMs": 9122
+        },
+        {
+          "id": "rover",
+          "helmMs": 320,
+          "heapMiB": 25.92,
+          "backingMiB": 38.34,
+          "geometries": 15,
+          "textures": 4,
+          "longestTaskMs": 52,
+          "selectToWatchMs": 131
+        },
+        {
+          "id": "olna",
+          "helmMs": 283,
+          "heapMiB": 26.38,
+          "backingMiB": 39.66,
+          "geometries": 19,
+          "textures": 5,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 185
+        },
+        {
+          "id": "algol",
+          "helmMs": 419,
+          "heapMiB": 26.59,
+          "backingMiB": 40.72,
+          "geometries": 23,
+          "textures": 6,
+          "longestTaskMs": 58,
+          "selectToWatchMs": 118
+        },
+        {
+          "id": "wichita",
+          "helmMs": 336,
+          "heapMiB": 26.74,
+          "backingMiB": 42.08,
+          "geometries": 27,
+          "textures": 7,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 153
+        },
+        {
+          "id": "mars",
+          "helmMs": 368,
+          "heapMiB": 26.83,
+          "backingMiB": 42.92,
+          "geometries": 31,
+          "textures": 8,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 130
+        },
+        {
+          "id": "tide",
+          "helmMs": 336,
+          "heapMiB": 26.93,
+          "backingMiB": 44.39,
+          "geometries": 35,
+          "textures": 9,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 147
+        },
+        {
+          "id": "hecla",
+          "helmMs": 331,
+          "heapMiB": 27.11,
+          "backingMiB": 45.48,
+          "geometries": 39,
+          "textures": 10,
+          "longestTaskMs": 64,
+          "selectToWatchMs": 124
+        },
+        {
+          "id": "narvik",
+          "helmMs": 390,
+          "heapMiB": 27.38,
+          "backingMiB": 46.94,
+          "geometries": 43,
+          "textures": 12,
+          "longestTaskMs": 57,
+          "selectToWatchMs": 171
+        },
+        {
+          "id": "nordkapp",
+          "helmMs": 292,
+          "heapMiB": 27.49,
+          "backingMiB": 48.16,
+          "geometries": 47,
+          "textures": 13,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 87
+        },
+        {
+          "id": "tarawa",
+          "helmMs": 231,
+          "heapMiB": 27.59,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 89
+        },
+        {
+          "id": "rover",
+          "helmMs": 282,
+          "heapMiB": 27.63,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 102
+        },
+        {
+          "id": "olna",
+          "helmMs": 264,
+          "heapMiB": 27.64,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 83
+        },
+        {
+          "id": "algol",
+          "helmMs": 240,
+          "heapMiB": 27.67,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 77
+        },
+        {
+          "id": "wichita",
+          "helmMs": 226,
+          "heapMiB": 27.68,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 54,
+          "selectToWatchMs": 87
+        },
+        {
+          "id": "mars",
+          "helmMs": 247,
+          "heapMiB": 27.69,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 84
+        },
+        {
+          "id": "tide",
+          "helmMs": 251,
+          "heapMiB": 27.69,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 82
+        },
+        {
+          "id": "hecla",
+          "helmMs": 261,
+          "heapMiB": 27.7,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 51,
+          "selectToWatchMs": 77
+        },
+        {
+          "id": "narvik",
+          "helmMs": 235,
+          "heapMiB": 27.71,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 76
+        },
+        {
+          "id": "nordkapp",
+          "helmMs": 236,
+          "heapMiB": 27.72,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 76
+        },
+        {
+          "id": "tarawa",
+          "helmMs": 272,
+          "heapMiB": 27.72,
+          "backingMiB": 49.75,
+          "geometries": 51,
+          "textures": 15,
+          "longestTaskMs": 0,
+          "selectToWatchMs": 90
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "file": "../ABYSS/Norway-98/Abyss.html",
+      "menuDeltaMs": 90,
+      "navigationToHelmDeltaMs": 3876,
+      "medianSwitchHelmDeltaMs": 0,
+      "finalHeapDeltaMiB": 0.37,
+      "finalBackingDeltaMiB": 6.83
+    }
+  ]
+}
