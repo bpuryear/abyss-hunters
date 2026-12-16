@@ -61,7 +61,7 @@ export function campaignExits(seed){
 
 // Project only the opening helm orders, through the public pickup deadline.
 // Lark moves while Sable turns out of port. The pier stays put.
-export function pickupApproach(seed,linden,mail){
+export function pickupApproach(seed,linden,mail,visit){
   const s=startCareerPatrol('explore',mail,seed,false,linden,!mail)
   s.targetHeading=freeHeading(linden)
   const due=mail?mailSite(0).due:pierSite.due
@@ -71,6 +71,7 @@ export function pickupApproach(seed,linden,mail){
     if(Math.hypot(x-site.x,y-site.y)>site.radius)return
     if(!window)window={start:t,end:t}
     else if(t===window.end+1)window.end=t
+    if(t===window.end)visit?.(t,x,y)
   },undefined,undefined,undefined,due)
   return window
 }
@@ -85,8 +86,8 @@ function pickupPreview(seed,linden,mail,speed){
 
 // Straight legs at departure speed, via the initial task position. The exit
 // hold begins at the near edge. A closure interrupts and resets that hold.
-export function patrolEstimate(choice,seed,linden=false,freePier=false){
-  const s=startCareerPatrol(choice,false,seed,false,linden,freePier),{traffic,career}=s.battle
+export function patrolEstimate(choice,seed,linden=false,freePier=false,freeMail=false){
+  const s=startCareerPatrol(choice,freeMail,seed,false,linden,freePier),{traffic,career}=s.battle
   const task=career.survey??career.pickup??(choice==='ferry'?career.ferry:linden?surveySite:s)
   const first=choice==='free'||choice==='ferry'
   const flow=currentAt(s.battle.current,s.depth)
@@ -97,7 +98,7 @@ export function patrolEstimate(choice,seed,linden=false,freePier=false){
     return (d-radius)/(Math.sqrt((s.speed*.514444)**2-cross**2)+along)
   }
   function route(exit,close,open,stop,via){
-    const travel=leg(s,stop)+(via?leg(stop,via):0)+leg(via??stop,exit,exit.radius)
+    const travel=(stop.elapsed??leg(s,stop))+(via?leg(stop,via):0)+leg(via??stop,exit,exit.radius)
     const arrival=Math.ceil(travel)+(career.survey?surveySeconds:0)
     // Fjord can move the pilot between exits after departure.
     const short=Math.min(traffic.main.hold,traffic.alternate.hold)
@@ -113,11 +114,29 @@ export function patrolEstimate(choice,seed,linden=false,freePier=false){
   const estimate={speed:s.speed,...exits(task)}
   if(choice==='recovery'||career.survey)estimate.pier={...exits(task,pierSite),minutes:Math.ceil(leg(task,pierSite)/60)}
   if(career.freePier)estimate.pier=exits(pierSite)
+  if(career.larkSailing||choice==='onward'){
+    // On 022° the assigned transfer is automatic at first contact. A free
+    // patrol can turn for home at any point in the same moving window.
+    let mail
+    pickupApproach(seed,true,true,(elapsed,x,y)=>{
+      if(mail&&choice==='onward')return
+      const candidate=exits({elapsed,x,y})
+      if(!mail)mail=candidate
+      else for(const side of ['east','west']){
+        mail[side].low=Math.min(mail[side].low,candidate[side].low)
+        mail[side].high=Math.max(mail[side].high,candidate[side].high)
+        mail[side].delayed||=candidate[side].delayed
+      }
+    })
+    if(choice==='onward')Object.assign(estimate,mail)
+    else estimate.mail=mail
+  }
   return estimate
 }
 
-function estimateText(choice,linden,{east,west,speed,pier}){
-  if(pier){
+function estimateText(choice,linden,{east,west,speed,pier,mail}){
+  const optional=pier??mail
+  if(optional){
     const recovery=choice==='recovery',survey=choice==='survey'
     const cell=r=>`<td${r.selected?' class="chosenExit"':''}>${r.low}–${r.high} min${r.delayed?' · May wait':''}</td>`
     return `<table>
@@ -125,12 +144,12 @@ function estimateText(choice,linden,{east,west,speed,pier}){
       <thead><tr><th scope="col">Route</th><th scope="col"${east.selected?' class="chosenExit"':''}>East exit</th><th scope="col"${west.selected?' class="chosenExit"':''}>West exit</th></tr></thead>
       <tbody>
         <tr><th scope="row">${recovery?'Recorder only':survey?'Survey only':linden?'Via Linden':'Direct return'}</th>${cell(east)}${cell(west)}</tr>
-        <tr><th scope="row">${recovery||survey?'+ West Pier':'Via West Pier'}</th>${cell(pier.east)}${cell(pier.west)}</tr>
+        <tr><th scope="row">${mail?'Via Lark (022°)':recovery||survey?'+ West Pier':'Via West Pier'}</th>${cell(optional.east)}${cell(optional.west)}</tr>
       </tbody>
     </table>`
   }
   const line=(label,r)=>`<span${r.selected?' class="chosenExit"':''}>${label} · ${r.low}–${r.high} min${r.delayed?' · May wait':''}</span>`
-  const via=linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':'Via pickup'
+  const via=choice==='onward'?'Via Lark (022°)':linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':'Via pickup'
   return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
@@ -169,7 +188,7 @@ ${chartCoast}
     <circle cx="${x}" cy="${y}" r="${recovery?7:10}" fill="none" stroke="currentColor" stroke-width="2"/>
     <circle cx="${x}" cy="${y}" r="4"/>
     ${mission==='onward'?'<path d="M292 170h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
-    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${freePier?' · Optional':survey?' · Survey':pending?' · Pickup':''}</text>
+    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${freePier||free&&mission==='onward'?' · Optional':survey?' · Survey':pending?' · Pickup':''}</text>
   </g>`:''}
   ${survey?`<g fill="#a6efca">
     <circle cx="${pierX}" cy="${pierY}" r="3.5"/>
@@ -328,7 +347,8 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
     west.setAttribute('aria-pressed',!linden)
     east.setAttribute('aria-pressed',linden)
     board.dataset.preview=choice
-    const estimate=patrolEstimate(choice,seed,visiting,freePier)
+    const freeMail=choice==='explore'&&mission==='onward'
+    const estimate=patrolEstimate(choice,seed,visiting,freePier,freeMail)
     document.getElementById('returnEstimate').innerHTML=estimateText(choice,visiting,estimate)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
     document.getElementById('patrolContext').textContent=first?
@@ -340,7 +360,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='recovery'?`After recovery, West Pier is ${pierSite.x-recorderSite.x} m east. Allow ${estimate.pier.minutes} min at ${estimate.speed} kn plus turning and acceleration. Take supplies by ${utc(pierSite.due)} UTC. Deliver for one West Pier assist.`:
       recovery&&choice==='replacement'?'Taking supplies leaves the recorder at sea when its signal cuts out.':
       recovery?'On free patrol you skip both pickups. The gold line marks the selected return exit.':
-      freePier||choice==='explore'&&mission==='onward'?pickupPreview(seed,visiting,!freePier,estimate.speed):
+      freePier||freeMail?pickupPreview(seed,visiting,freeMail,estimate.speed):
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'

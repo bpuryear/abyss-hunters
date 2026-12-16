@@ -198,12 +198,22 @@ async function play(width,height,scale,take,speed){
     await p.clock.pauseAt(new Date(+start+60000))
     await enter('#continueCareer')
     await enter('#reviewOrders')
+    if(!baseline){
+      await enter('[data-patrol=onward]')
+      assert.match(await p.innerText('#returnEstimate'),/Via Lark.*West · 28–33 min/s)
+      assert.equal(await slot(),port)
+    }
     await enter('[data-patrol=explore]')
     for(const area of ['West','Linden']){
       await enter('#area'+area)
       await shot(area==='Linden'?'board':'west')
       assert.equal(await slot(),port)
       if(baseline)continue
+      const estimate=run[area+'Estimate']=await p.innerText('#returnEstimate')
+      assert.match(estimate,area==='West'?/Direct return.*21–25 min.*25–30 min/s:/Via Linden.*21–25 min.*29–33 min/s)
+      assert.match(estimate,/Via Lark \(022°\).*21–25 min.*28–34 min/s)
+      assert.equal(await p.innerText('#returnEstimate thead .chosenExit'),area==='West'?'West exit':'East exit')
+      assert.match(await p.textContent('#patrolMap'),/Lark · Optional/)
       const context=run[area+'Context']=await p.innerText('#patrolContext')
       assert.match(context,/400 m/)
       assert.match(context,/06:15 UTC/)
