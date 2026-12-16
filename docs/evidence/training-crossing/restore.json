@@ -1,0 +1,222 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "3798c0947ef641e89e9cd9ad2d82ff37647f911c19600cb9d8a2ca3d12a54528",
+  "method": "Resume a West crossing paused with Bergen in the circle. Save manual helm, reload, resume Auto, compare twice, switch to East, save and reload.",
+  "limit": "Both crossings are before assignment credit. Neither has an active hold to reset.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "raw": "[5,48,860,[[0,\"crossing\",1]],1157355443]",
+      "stamp": "14:20",
+      "stages": {
+        "west": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · West exit · ETA 18:38\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Closed · 00:29 left",
+          "helm": "Heading\n341°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            341,
+            16,
+            38
+          ]
+        },
+        "manual": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nHead early to West exit · 16 kn\nHunt Petrel · West exit · ETA 18:38\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Closed · 00:29 left",
+          "helm": "Heading\n341°\nManual helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            341,
+            16,
+            38
+          ]
+        },
+        "manual-restored": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nHead early to West exit · 16 kn\nHunt Petrel · West exit · ETA 18:38\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Closed · 00:29 left",
+          "helm": "Heading\n341°\nManual helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            341,
+            16,
+            38
+          ]
+        },
+        "compare": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · West exit · ETA 18:38\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Closed · 00:29 left",
+          "panel": "Compare exits\nPaused 14:20 → Limit 22:00\n\nFlooding · loss at 17:40 on current orders.\n\nCURRENT COURSE\nReview crew · D\nWest exit\nETA 18:38\n\nConvoy · Bergen in circle\n\nConvoy est. now–16:19\n\n◆ Hold after hull loss · 18:49\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t76%\tLoss 17:40\nPump\t46%\t—\t—\nRepair\t26%\t19:38\t19:49\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 15:20.\nPROPOSED COURSE\nEast exit\nNo ETA\n\nClosed · 00:29 left\n\nNo entry by 22:00 if switched.\n\nTransit · 13:37–14:49\n\nSwitching sets Auto helm to 16 kn.\n\nFinish the objective first. Stay inside for 12 s. Stripes show traffic. No new damage or delays assumed.\n\nEsc keeps paused\nSwitch to East exit\nKeep course",
+          "helm": "Heading\n341°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            341,
+            16,
+            38
+          ]
+        },
+        "cancel": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · West exit · ETA 18:38\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Closed · 00:29 left",
+          "helm": "Heading\n341°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            341,
+            16,
+            38
+          ]
+        },
+        "east": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · East exit · Late at this speed\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · East exit · Hold 12 s · Closed · 00:29 left\nAlternate · West exit · Hold 12 s · Convoy · Bergen in circle",
+          "helm": "Heading\n341°\nOrder 076°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            76,
+            16,
+            38
+          ]
+        },
+        "east-restored": {
+          "clock": "14:20",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · East exit · Late at this speed\nPatrol 07:40 left\nWater 66% rising · Depth locked\nSelected · East exit · Hold 12 s · Closed · 00:29 left\nAlternate · West exit · Hold 12 s · Convoy · Bergen in circle",
+          "helm": "Heading\n341°\nOrder 076°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m\nTrim locked",
+          "orders": [
+            76,
+            16,
+            38
+          ]
+        }
+      },
+      "saves": [
+        {
+          "saved": "[5,48,860,[[0,\"crossing\",1],[860,\"guide\",null]],53566332]",
+          "backup": "[5,48,860,[[0,\"crossing\",1]],1157355443]"
+        },
+        {
+          "saved": "[5,48,860,[[0,\"crossing\",1],[860,\"guide\",null],[860,\"guide\",null],[860,\"divert\",null]],4204450102]",
+          "backup": "[5,48,860,[[0,\"crossing\",1],[860,\"guide\",null]],53566332]"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "raw": "[4,118,880,[[0,\"crossing\",1]],1547400766]",
+      "stamp": "14:40",
+      "stages": {
+        "west": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · West exit · ETA 15:46\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Clear · closes 14:43–15:55",
+          "helm": "Heading\n337°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            337,
+            16,
+            38
+          ]
+        },
+        "manual": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nHead early to West exit · 16 kn\nHunt Petrel · West exit · ETA 15:46\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Clear · closes 14:43–15:55",
+          "helm": "Heading\n337°\nManual helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            337,
+            16,
+            38
+          ]
+        },
+        "manual-restored": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nHead early to West exit · 16 kn\nHunt Petrel · West exit · ETA 15:46\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Clear · closes 14:43–15:55",
+          "helm": "Heading\n337°\nManual helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            337,
+            16,
+            38
+          ]
+        },
+        "compare": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · West exit · ETA 15:46\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Clear · closes 14:43–15:55",
+          "panel": "Compare exits\nPaused 14:40 → Limit 22:00\n\nFlooding · loss at 18:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nWest exit\nETA 15:46\n\nConvoy · Bergen in circle\n\nConvoy est. now–16:34\n\nConvoy at entry\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t74%\t15:46\t16:45\nPump\t44%\t18:28\t18:39\nRepair\t24%\t16:46\t16:57\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 15:40.\nPROPOSED COURSE\nEast exit\nNo ETA\n\nClear · closes 14:43–15:55\n\nNo entry by 22:00 if switched.\n\nSwitching sets Auto helm to 16 kn.\n\nFinish the objective first. Stay inside for 12 s. Stripes show traffic. No new damage or delays assumed.\n\nEsc keeps paused\nSwitch to East exit\nKeep course",
+          "helm": "Heading\n337°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            337,
+            16,
+            38
+          ]
+        },
+        "cancel": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · West exit · ETA 15:46\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · West exit · Hold 12 s · Convoy · Bergen in circle\nAlternate · East exit · Hold 12 s · Clear · closes 14:43–15:55",
+          "helm": "Heading\n337°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            337,
+            16,
+            38
+          ]
+        },
+        "east": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · East exit · Late at this speed\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · East exit · Hold 12 s · Clear · closes 14:43–15:55\nAlternate · West exit · Hold 12 s · Convoy · Bergen in circle",
+          "helm": "Heading\n337°\nOrder 092°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            92,
+            16,
+            38
+          ]
+        },
+        "east-restored": {
+          "clock": "14:40",
+          "paused": true,
+          "task": "Hunt Petrel\nPatrol ends 22:00",
+          "desk": "Orders\nClose\nBriefing\nCompare exits [Q]\nSwitch to manual helm\nHunt Petrel · East exit · Late at this speed\nPatrol 07:20 left\nWater 64% rising · Slow turns\nSelected · East exit · Hold 12 s · Clear · closes 14:43–15:55\nAlternate · West exit · Hold 12 s · Convoy · Bergen in circle",
+          "helm": "Heading\n337°\nOrder 092°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+          "orders": [
+            92,
+            16,
+            38
+          ]
+        }
+      },
+      "saves": [
+        {
+          "saved": "[4,118,880,[[0,\"crossing\",1],[880,\"guide\",null]],1722706089]",
+          "backup": "[4,118,880,[[0,\"crossing\",1]],1547400766]"
+        },
+        {
+          "saved": "[4,118,880,[[0,\"crossing\",1],[880,\"guide\",null],[880,\"guide\",null],[880,\"divert\",null]],2497225337]",
+          "backup": "[4,118,880,[[0,\"crossing\",1],[880,\"guide\",null]],1722706089]"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

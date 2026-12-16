@@ -7,20 +7,23 @@ import {startEncounter} from '../planner.js'
 import {step} from '../sim.js'
 import {encodeBattle,decodeBattle} from '../single-check.js'
 
-// Restore at 03:30 with time to book the pilot. All later orders use the UI.
-const state=startEncounter(8,false,2,true,'kelda155','auto')
-while(!state.result&&state.time<210)step(state)
-const raw=encodeBattle(state,[[0,'kelda155',4,'auto']])
+// --crossing starts the training journal on West. The default replays
+// Broken convoy with 30 seconds to book the pilot.
+const crossing=process.argv.includes('--crossing')
+const state=crossing?startEncounter(145,true,0,true,'crossing'):startEncounter(8,false,2,true,'kelda155','auto')
+const start=crossing?'00:00':'03:30',eta=crossing?'15:18':'10:45'
+while(!crossing&&!state.result&&state.time<210)step(state)
+const raw=encodeBattle(state,[crossing?[0,'crossing',1]:[0,'kelda155',4,'auto']])
 const restored=decodeBattle(raw).state
-assert.equal(restored.time,210)
+assert.equal(restored.time,crossing?0:210)
 assert.ok(restored.battle.guided)
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const out=process.env.OUT||'results/convoy-waypoint',url='http://localhost/play'
+const out=process.env.OUT||(crossing?'results/crossing-waypoint':'results/convoy-waypoint'),url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const viewport={width:960,height:600}
-const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),viewport,scale:120,steps:[],errors:[]}
+const report={raw,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),viewport,scale:120,steps:[],errors:[]}
 try{
   const p=await browser.newPage({viewport})
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -59,7 +62,7 @@ try{
     await p.mouse.click(255,250)
     await p.waitForSelector('#detourPreview')
     assert.match(await p.innerText('#routeAlert'),/No full hold/)
-    assert.match(await p.innerText('#detourPreview'),/Paused at 03:30/)
+    assert.ok((await p.innerText('#detourPreview')).includes('Paused at '+start))
     assert.equal(await p.isVisible('#clock'),false)
     const key=await p.locator('#hint').boundingBox()
     for(const selector of ['#panel','#top .stations','#helm']){
@@ -74,14 +77,19 @@ try{
   await act('continueBattle')
   await p.waitForSelector('#map:visible')
   await shot('start')
-  assert.match(await p.innerText('#clock'),/^03:30/)
+  assert.equal(await p.innerText('#clock'),start)
   assert.ok(await p.isVisible(paused))
   await orders()
   await shot('orders')
-  await act('brief')
-  await shot('booking')
-  assert.match(await p.innerText('#panel'),/Pilot booking/)
-  await act('keepOrders')
+  if(crossing){
+    assert.equal(await p.innerText('#nextChange'),'West exit · ETA '+eta)
+    await escape()
+  }else{
+    await act('brief')
+    await shot('booking')
+    assert.match(await p.innerText('#panel'),/Pilot booking/)
+    await act('keepOrders')
+  }
   await tools()
   await shot('tools')
   await act('waypoint')
@@ -104,7 +112,7 @@ try{
   await shot('w1-tools')
   await act('direct')
   await shot('direct')
-  assert.equal(await p.innerText('#routeEntry'),'10:45')
+  assert.equal(await p.innerText('#routeEntry'),eta)
   await act('confirmDetour')
   await shot('after-direct')
   for(const mode of ['Manual','Auto']){
@@ -113,29 +121,33 @@ try{
     await shot(mode.toLowerCase())
     assert.ok(await p.getByText(mode+' helm',{exact:true}).first().isVisible())
   }
-  assert.match(await p.innerText('#clock'),/^03:30/)
+  assert.equal(await p.innerText('#clock'),start)
   assert.ok(await p.isVisible(paused))
-  await orders()
-  await act('brief')
-  await act('bookWatch')
-  await shot('booked')
-  assert.match(await p.innerText('#patrolTaskNow'),/Record Kelda/)
-  const run=async()=>{
-    await act('rate')
-    await p.click('[data-rate="32"]:visible')
-    if(await p.isVisible(paused))await act('pause')
+  if(crossing){
+    assert.equal(await p.innerText('#nextChange'),'West exit · ETA '+eta)
+  }else{
+    await orders()
+    await act('brief')
+    await act('bookWatch')
+    await shot('booked')
+    assert.match(await p.innerText('#patrolTaskNow'),/Record Kelda/)
+    const run=async()=>{
+      await act('rate')
+      await p.click('[data-rate="32"]:visible')
+      if(await p.isVisible(paused))await act('pause')
+    }
+    await run()
+    await p.waitForSelector('[data-act=declinePatch]:visible',{timeout:60000})
+    await shot('damage')
+    await act('declinePatch')
+    await run()
+    await p.waitForSelector('#panel[open][data-screen=singleResult]',{timeout:60000})
+    await shot('result')
+    const result=await p.innerText('#panel')
+    assert.match(result,/Patrol complete/)
+    assert.match(result,/arrival recorded at 09:35/)
+    assert.match(result,/Clear · 10:56/)
   }
-  await run()
-  await p.waitForSelector('[data-act=declinePatch]:visible',{timeout:60000})
-  await shot('damage')
-  await act('declinePatch')
-  await run()
-  await p.waitForSelector('#panel[open][data-screen=singleResult]',{timeout:60000})
-  await shot('result')
-  const result=await p.innerText('#panel')
-  assert.match(result,/Patrol complete/)
-  assert.match(result,/arrival recorded at 09:35/)
-  assert.match(result,/Clear · 10:56/)
   assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),raw)
   assert.deepEqual(report.errors,[])
   report.passed=true

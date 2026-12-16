@@ -1,6 +1,6 @@
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
-import {sealedHelm} from './helm-action.js'
+import {sealedHelm,waypointPatrol} from './helm-action.js'
 import {clock} from './operations.js'
 import {roster} from './breakwater.js'
 import {inside} from './battle.js'
@@ -55,19 +55,19 @@ export function patrolTask(s,objective='',command,projection){
   const patrol='Patrol '+clock(left)+' left'
   const assignment=active?due('Assignment',b.assignmentDue,s.time):''
   let task=objective.split('\n')[0]||roster[b.index]?.task||s.goal.name
-  const sealed=sealedHelm(s)
+  const sealed=sealedHelm(s),waypoints=waypointPatrol(s)
   const station=sealed&&(command?.station||b.duty.boarding==='waiting')
   const convoy=b.kelda145&&!open?convoyTask(s):null
   if(convoy)task=convoy.task
   else if(sealed&&(!open||station))task=command?.title??'Orders at 01:00'
-  else if(b.reports166||sealed||b.kelda145){
+  else if(b.reports166||sealed||waypoints){
     task=expired?'Free patrol':open?'Return via '+s.goal.name:roster[b.index].task
     if(!open&&inside(s))task+=' · Hold locked'
     if(b.withdrawnAt!=null)task='Withdraw via '+s.goal.name
     if(open&&lane?.closed&&inside(s))task=s.goal.name+' closed'
     if(hold)task='Hold '+s.goal.name+' · '+hold+'/'+s.goal.hold+' s'
   }
-  const detail=convoy?.detail||((sealed||b.kelda145)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
+  const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
   const deadline=join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
@@ -97,11 +97,14 @@ export function patrolTask(s,objective='',command,projection){
     join([key===selected?'Selected':'Alternate',lanes[key].title,key===reserved&&'Booked',
       'Hold '+t[key].hold+' s',lanes[key].text])):[]
   work.sort((a,b)=>a.seconds-b.seconds)
-  const leg=b.kelda145&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
+  const leg=waypoints&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
     s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
+  // The drill's return hold is already listed alongside the selected exit.
+  const crossing=waypoints&&!b.kelda145
   const orders=[
-    objective||task, leg, command&&join([command.title,command.text]),
-    join([assignment,patrol]), ...restrictions,
+    crossing?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n'),
+    command&&join([command.title,command.text]),
+    join([assignment,patrol]), crossing?join(restrictions):restrictions.join('\n'),
     ...routes, offer&&'Booking closes '+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',

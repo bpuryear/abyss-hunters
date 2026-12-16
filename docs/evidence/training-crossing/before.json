@@ -1,0 +1,124 @@
+{
+  "baseline": true,
+  "seed": 145,
+  "sha256": "b2e6291f6c27725638d64bb1503241d240d0c47c981852a4bb7081e01c4032e6",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "entry": {
+        "time": "00:00 / 22:00",
+        "readable": false,
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "task": "",
+        "hint": "PAUSED · Crossing #145 · Space to start",
+        "orders": [
+          "358",
+          "16",
+          "38"
+        ]
+      },
+      "sea": {
+        "time": "00:00 / 22:00",
+        "readable": false,
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "task": "",
+        "hint": "PAUSED · Crossing #145 · Space to start",
+        "orders": [
+          "358",
+          "16",
+          "38"
+        ]
+      },
+      "traffic": [
+        "Fjord",
+        "Bergen",
+        "Puffin"
+      ],
+      "returned": {
+        "time": "00:00 / 22:00",
+        "readable": false,
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "task": "",
+        "hint": "PAUSED · Crossing #145 · Space to start",
+        "orders": [
+          "358",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "entry": {
+        "time": "00:00 / 22:00",
+        "readable": true,
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "task": "",
+        "hint": "PAUSED · Crossing #145 · Space to start",
+        "orders": [
+          "358",
+          "16",
+          "38"
+        ]
+      },
+      "sea": {
+        "time": "00:00 / 22:00",
+        "readable": true,
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "task": "",
+        "hint": "PAUSED · Crossing #145 · Space to start",
+        "orders": [
+          "358",
+          "16",
+          "38"
+        ]
+      },
+      "traffic": [
+        "Fjord",
+        "Bergen",
+        "Puffin"
+      ],
+      "returned": {
+        "time": "00:00 / 22:00",
+        "readable": true,
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "task": "",
+        "hint": "PAUSED · Crossing #145 · Space to start",
+        "orders": [
+          "358",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960 entry: unreadable clock or missing task deadline",
+    "960 sea: unreadable clock or missing task deadline",
+    "960 returned: unreadable clock or missing task deadline",
+    "1280 entry: unreadable clock or missing task deadline",
+    "1280 sea: unreadable clock or missing task deadline",
+    "1280 returned: unreadable clock or missing task deadline"
+  ],
+  "passed": false
+}

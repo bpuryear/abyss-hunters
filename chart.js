@@ -1,6 +1,6 @@
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
-import {manualOrders} from './helm-action.js'
+import {manualOrders,waypointPatrol} from './helm-action.js'
 import {exitDistance} from './arrival-status.js'
 import {unlocked} from './withdrawal.js'
 import {isPilot} from './permit104.js'
@@ -623,7 +623,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // Move the whole legend and its label exclusion box together.
     // Test only the units disclosed to this chart.
     let lift=0
-    if(layout&&(bed||edge&&s.battle?.kelda145)){
+    if(layout&&(bed||edge&&waypointPatrol(s))){
       const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
         .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
       const occupied=delta=>obstacles.some(v=>v.y>=(edge?base-50:h-146)-delta&&v.y<=(edge?base+16:h-24)-delta)
