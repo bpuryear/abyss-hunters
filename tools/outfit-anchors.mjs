@@ -95,7 +95,8 @@ function locate(unit){
   // older 1987 subjects and give the squarer superstructures a pale case.
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
     'kiev','kirov','ticonderoga','virginia','california','kidd','tarawa','whidbey',
-    'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur'].includes(unit.model)
+    'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
+    'juel','wielingen','zuiderkruis'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
   const coverMesh=mount&&(unit.nation==='Canada'?'maple':unit.year<1950?'canvas_pod':modern?'enamel':undefined)
   return {lamp,mount,lightMesh,coverMesh}

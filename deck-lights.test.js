@@ -66,7 +66,7 @@ test('Exterior fittings follow the art clock, cull together and release with the
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
     assert.equal(releases,group?4:0)
   }
-  assert.deepEqual([lights,mounts],[84,44])
+  assert.deepEqual([lights,mounts],[89,48])
 })
 
 
@@ -146,7 +146,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
   assert.deepEqual(covers,new Set(['canvas_pod','enamel','pod','maple']))
 })
 
-test('Lamp pose is independent of the cover and returns to its loop on all 84 ships',()=>{
+test('Lamp pose is independent of the cover and returns to its loop on every surface ship',()=>{
   for(const unit of navalRegister.filter(v=>v.kind==='ship')){
     const root=navalModel(unit)
     const {animate,setDeckDamage,detail}=root.userData

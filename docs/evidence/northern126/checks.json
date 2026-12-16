@@ -1,0 +1,118 @@
+{
+  "pixelsPerMetre": 2.4,
+  "motion": [
+    {
+      "id": "skram",
+      "tracks": [
+        "Dannebrog",
+        "Accommodation ladder",
+        "Brow reduction wheel",
+        "Landing barrier"
+      ],
+      "samples": 103,
+      "maximumErrorM": 9.219258804389687e-07,
+      "sha256": "3ae5fe2c3b6b30ead0a01e4519b4b6c8092d3cef4e4949aedc2b01ce814acb7e"
+    },
+    {
+      "id": "juel",
+      "tracks": [
+        "Weather scanner",
+        "Dannebrog",
+        "Port lookout lamp",
+        "Rescue tender and telescoping davit"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.192045185520422e-07,
+      "sha256": "869b7fff11ba5c1428d8572cd7287c7c5530ad70d748d08f3761d501d3129dba"
+    },
+    {
+      "id": "wielingen",
+      "tracks": [
+        "Belgian colours",
+        "Cable reel",
+        "Traversing guide"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.717909469375888e-07,
+      "sha256": "979bd2c538b4baff230dde47051b489f0bcb5f94512097234549ea17da7cc3d8"
+    },
+    {
+      "id": "hamburg",
+      "tracks": [
+        "Aft sheave",
+        "Aft signal hoist",
+        "Forward sheave",
+        "Forward signal hoist",
+        "Cup anemometer",
+        "Federal colours",
+        "Wind streamer"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.400700527024857e-06,
+      "sha256": "c44f44fddd3bb504e051d2c97beab2cfd5aa68c85b04c0e7e3e62a21acab557f"
+    },
+    {
+      "id": "zuiderkruis",
+      "tracks": [
+        "Forward port double hose lift",
+        "Forward starboard double hose lift",
+        "Waist port double hose lift",
+        "Waist port runner",
+        "Waist starboard double hose lift",
+        "Waist starboard runner",
+        "After port double hose lift",
+        "After starboard double hose lift"
+      ],
+      "samples": 103,
+      "maximumErrorM": 9.658042069600252e-07,
+      "sha256": "f140e4c3b08cb0d1f6fa602b81e90446f14eeb376f04ad0002723ca135d766c0"
+    }
+  ],
+  "hulls": [
+    {
+      "id": "skram",
+      "triangles": 21748,
+      "distant": 9534,
+      "reductionPct": 56.1614861,
+      "side": 0.9941176,
+      "top": 0.9987915,
+      "sha256": "514779aaaf7b0f138c63a87afba66c065d80af3ff64762f8f5a64e1df0ae8666"
+    },
+    {
+      "id": "juel",
+      "triangles": 16984,
+      "distant": 9056,
+      "reductionPct": 46.6792275,
+      "side": 0.9945897,
+      "top": 1,
+      "sha256": "34bbce379dcb001e61cb8de414977dcf4f2edc92b4210054116a6a0ec416c5d9"
+    },
+    {
+      "id": "wielingen",
+      "triangles": 18306,
+      "distant": 7614,
+      "reductionPct": 58.4070796,
+      "side": 0.9970137,
+      "top": 1,
+      "sha256": "bd41f8bb64b5054aa9798162d9660b1e6facb2428d836270ba8b6b06c49fd2cb"
+    },
+    {
+      "id": "hamburg",
+      "triangles": 23184,
+      "distant": 12122,
+      "reductionPct": 47.7139406,
+      "side": 0.9938417,
+      "top": 1,
+      "sha256": "5a6e959342d50abd16f1846bb1e82b3125d3e3a1ae9ea92d63fb1d93d893cb7c"
+    },
+    {
+      "id": "zuiderkruis",
+      "triangles": 24950,
+      "distant": 12046,
+      "reductionPct": 51.7194389,
+      "side": 0.9952275,
+      "top": 1,
+      "sha256": "93334a866d2900e2eff5938aa40f8fd2fc4150bf18659c7c2aac5a82dcc6c671"
+    }
+  ]
+}

@@ -28,11 +28,12 @@ const closeViews={
   cavour:18,courbet:16,tegetthoff:20,
   kortenaer:20,bremen:18,tromp:14.8,suffren:16,fearless:21,
   kobben:6.55,type206:9.8,zwaardvis:13.5,
-  iroquois:18,annapolis:19,stlaurent:14,restigouche:11.5,protecteur:15.8
+  iroquois:18,annapolis:19,stlaurent:14,restigouche:11.5,protecteur:15.8,
+  skram:11.7,juel:10.4,wielingen:10,hamburg:16,zuiderkruis:21.3
 }
 // Relative to the deck preset. Face the workshop doors from astern and
 // look past the foreground upright on the replenishment ship.
-const detailYaw={stlaurent:-1.64,protecteur:.33}
+const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.19,hamburg:-.42,zuiderkruis:-.48}
 export function deckYaw(unit,mode){
   return mode==='detail'?(detailYaw[unit.model]??0):0
 }

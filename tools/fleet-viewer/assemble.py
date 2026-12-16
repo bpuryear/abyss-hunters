@@ -15,7 +15,7 @@ sc.name = 'Fleet 1917 - 1987  |  Studio'
 sc.frame_start, sc.frame_end, sc.render.fps = 0, 287, 24
 sc.unit_settings.system = 'METRIC'
 sc.unit_settings.length_unit = 'METERS'
-sc.render.resolution_x, sc.render.resolution_y = 5056, 4224
+sc.render.resolution_x, sc.render.resolution_y = 5056, 4640
 sc.render.resolution_percentage = 100
 sc.render.engine = 'CYCLES'
 sc.cycles.samples = 6
@@ -181,9 +181,9 @@ sc.frame_set(0)
 columns=[
  (181,[('1917','cavour courbet tegetthoff novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst fletcher b1 gato')]),
  (338,[('1944','essex enterprise yamato'),('1987    /    CARRIERS','nimitz forrestal kittyhawk kiev tarawa iwojima'),('1987    /    SUPPORT','algol regent tide')]),
- (248,[('1987    /    SUPPORT','sacramento wichita protecteur emory spear yellowstone olna ugra mars kilauea rover whidbey newport fearless edenton hecla dubna amur')]),
- (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin suffren tromp')]),
- (184,[('1987    /    ESCORTS','perry knox adams garcia brooke type22 type42 type21 leander iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
+ (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis emory spear yellowstone olna ugra mars kilauea rover whidbey newport fearless edenton hecla dubna amur')]),
+ (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tromp wielingen')]),
+ (184,[('1987    /    ESCORTS','perry knox adams garcia brooke type22 type42 type21 leander skram juel iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
  (145,[('1987    /    SUBMARINES','yankee resolution franklin lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo zwaardvis type206 kobben')])]
 left=-744.5
 placed=set()
@@ -192,9 +192,9 @@ for width,sections in columns:
     def height(n):
         l,r,d,u=bounds(pair(n))
         return u-d
-    gap=(1177-sum(height(n) for n in rows)-32*len(sections)-15)/(len(rows)-1)
+    gap=(1307-sum(height(n) for n in rows)-32*len(sections)-15)/(len(rows)-1)
     print('gap',gap,flush=True)
-    y=557
+    y=622
     for section_index,(header,names) in enumerate(sections):
         if section_index: y-=6
         label(header,left,y-6,11,mint)
@@ -212,12 +212,12 @@ for width,sections in columns:
             y-=gap
     left+=25.8+width
 assert placed==set(register)
-label('F L E E T    /    1 9 1 7   -   1 9 8 7',-744.5,603,24)
-label(f'{len(register)}  CLASSES     /     COMMON  SCALE',-312,602,13,mint)
-stroke(644.5,599,100,0)
+label('F L E E T    /    1 9 1 7   -   1 9 8 7',-744.5,668,24)
+label(f'{len(register)}  CLASSES     /     COMMON  SCALE',-312,667,13,mint)
+stroke(644.5,664,100,0)
 for i in range(11):
-    stroke(644.5+i*10,599,0,9 if i%5==0 else 4)
-label('100 m',631.5,603,12,mint,True)
+    stroke(644.5+i*10,664,0,9 if i%5==0 else 4)
+label('100 m',631.5,668,12,mint,True)
 sc.render.filepath='//Scale.png'
 sc.frame_set(0)
 # Bake the guide lettering so solid shading shows the same inks as the camera.
@@ -253,7 +253,7 @@ assert sc.camera and sc.unit_settings.scale_length==1
 boxes={}
 def check(name,box):
     l,r,d,u=box
-    assert -790<l<r<790 and -660<d<u<660,(name,box)
+    assert -790<l<r<790 and -725<d<u<725,(name,box)
     for other,(a,c,e,f) in boxes.items():
         assert l>c or r<a or d>f or u<e,(name,other,box,boxes[other])
     boxes[name]=box

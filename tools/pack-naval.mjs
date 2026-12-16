@@ -7,10 +7,12 @@ import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {componentSpan} from './component-span.mjs'
-import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies} from '../naval-register.js'
+import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies,northernStudies} from '../naval-register.js'
 
 const yard=process.argv.includes('--yard')
 const entries={}
+// Whole-component cutoffs from the Northern escorts profile comparisons.
+const profileLimits={skram:1.5,wielingen:1.65,hamburg:1.35,zuiderkruis:2}
 for(const unit of navalRegister){
   if(yardShips.includes(unit)!==yard)continue
   const path=join(process.argv[2],unit.model+'.glb')
@@ -31,7 +33,7 @@ for(const unit of navalRegister){
   const geo=mesh.geometry,idx=geo.index.array,p=geo.attributes.position
   const span=componentSpan(geo)
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
-  const cutoff=Math.min(1.2,unit.length*.013)
+  const cutoff=profileLimits[unit.model]??Math.min(1.2,unit.length*.013)
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const batch=span(idx[i])>cutoff?large:small
@@ -52,7 +54,10 @@ for(const unit of navalRegister){
     assert(gap<.35,unit.model+' unattached halyard '+gap)
     packed.pin=pin
   }
-  if(yard)packed.deck=await packDeck(process.argv[2],unit.model,europeanStudies.includes(unit)||canadianStudies.includes(unit) ? .4 : 0)
+  if(yard){
+    const trim=[europeanStudies,canadianStudies,northernStudies].some(group=>group.includes(unit))
+    packed.deck=await packDeck(process.argv[2],unit.model,trim ? .4 : 0)
+  }
   entries[unit.model]={...packed,distant:large.length/3}
 }
 writeFileSync(yard?'models/yard.json':'models/naval.json',JSON.stringify(entries,null,1)+'\n')
