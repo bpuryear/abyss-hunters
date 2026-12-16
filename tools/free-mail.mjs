@@ -199,9 +199,23 @@ async function play(width,height,scale,take,speed){
     await enter('#continueCareer')
     await enter('#reviewOrders')
     await enter('[data-patrol=explore]')
-    await enter('#areaLinden')
-    await shot('board')
-    assert.equal(await slot(),port)
+    for(const area of ['West','Linden']){
+      await enter('#area'+area)
+      await shot(area==='Linden'?'board':'west')
+      assert.equal(await slot(),port)
+      if(baseline)continue
+      const context=run[area+'Context']=await p.innerText('#patrolContext')
+      assert.match(context,/400 m/)
+      assert.match(context,/06:15 UTC/)
+      assert.ok(context.includes('Deliver to Faslane for one assist.'),context)
+      assert.ok(context.includes(area==='Linden'
+        ?'At 9 kn · In range 06:07:27–06:10:08 UTC'
+        :'At 9 kn · This course misses Lark'),context)
+      assert.ok(await p.evaluate(()=>['#returnEstimate','#sailPatrol','#patrolContext'].every(selector=>{
+        const el=document.querySelector(selector),r=el.getBoundingClientRect()
+        return el.scrollWidth<=el.clientWidth+1&&[r.top+2,r.bottom-2].every(y=>el.contains(document.elementFromPoint(r.x+r.width/2,y)))
+      })))
+    }
     await enter('#sailPatrol')
     await p.waitForSelector('#game.patrolShell #map:visible')
     await p.clock.fastForward(50)

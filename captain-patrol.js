@@ -10,6 +10,8 @@ export const approachCourses={
   recovery:{heading:323,place:'Recorder'}
 }
 
+export const freeHeading=linden=>linden?22:338
+
 export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')

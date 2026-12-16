@@ -1,6 +1,7 @@
+import {forecast} from './sim.js'
 import {currentAt} from './current.js'
-import {startCareerPatrol,approachCourses} from './captain-patrol.js'
-import {offersFreePier,afterFerryDeadline,utc,campaignSeeds,diversionAt,pierSite,recorderSite,recoveryOffered,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
+import {startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
+import {mailSite,trafficUTC,offersFreePier,afterFerryDeadline,utc,campaignSeeds,diversionAt,pierSite,recorderSite,recoveryOffered,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
@@ -56,6 +57,30 @@ export function campaignExits(seed){
       km:(Math.hypot(x,y)/1000).toFixed(1),hold}
   }
   return {east:project(main),west:project(alternate)}
+}
+
+// Project only the opening helm orders, through the public pickup deadline.
+// Lark moves while Sable turns out of port. The pier stays put.
+export function pickupApproach(seed,linden,mail){
+  const s=startCareerPatrol('explore',mail,seed,false,linden,!mail)
+  s.targetHeading=freeHeading(linden)
+  const due=mail?mailSite(0).due:pierSite.due
+  let window
+  forecast(s,false,(t,x,y)=>{
+    const site=mail?mailSite(t):pierSite
+    if(Math.hypot(x-site.x,y-site.y)>site.radius)return
+    if(!window)window={start:t,end:t}
+    else if(t===window.end+1)window.end=t
+  },undefined,undefined,undefined,due)
+  return window
+}
+
+function pickupPreview(seed,linden,mail,speed){
+  const site=mail?mailSite(0):pierSite
+  const window=pickupApproach(seed,linden,mail)
+  const timing=window?'In range '+trafficUTC(window.start,window.end):'This course misses '+site.name
+  return 'Optional '+(mail?'mail from Lark':'supplies at West Pier')+' · Use Orders within '+site.radius+' m by '+utc(site.due)+' UTC. '+
+    'At '+speed+' kn · '+timing+'. Deliver to Faslane for one assist.'
 }
 
 // Straight legs at departure speed, via the initial task position. The exit
@@ -311,8 +336,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='recovery'?`After recovery, West Pier is ${pierSite.x-recorderSite.x} m east. Allow ${estimate.pier.minutes} min at ${estimate.speed} kn plus turning and acceleration. Take supplies by ${utc(pierSite.due)} UTC. Deliver for one West Pier assist.`:
       recovery&&choice==='replacement'?'Taking supplies leaves the recorder at sea when its signal cuts out.':
       recovery?'On free patrol you skip both pickups. The gold line marks the selected return exit.':
-      freePier?'Optional supplies · Within 400 m of West Pier, use Orders by 06:20 UTC. Deliver to Faslane for one free patrol assist.':
-      choice==='explore'&&mission==='onward'?'Optional mail · Within 400 m of Lark, use Orders by 06:15 UTC or sail on.':
+      freePier||choice==='explore'&&mission==='onward'?pickupPreview(seed,visiting,!freePier,estimate.speed):
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
