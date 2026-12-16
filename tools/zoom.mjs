@@ -19,7 +19,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 try{
  for(const {model:id,name,length} of studies){
   // A tall window lets shorter subjects cross 650 m within the wheel limits.
-  const height=length<140?Math.max(1450,Math.ceil(128000/length)):length<180?1200:900
+  // Keep the largest decks inside the transition at the starting zoom.
+  const height=length<140?Math.max(1450,Math.ceil(128000/length)):length<180?1200:length>300?750:900
   const page=await browser.newPage({viewport:{width:960,height},offline:true})
   page.setDefaultTimeout(90000)
   const errors=[]
@@ -36,7 +37,7 @@ try{
       renderer.renderBufferDirect=function(camera,scene,g,material,object){
         const root=object.parent
         const result=draw.apply(this,arguments)
-        if(root?.userData.detail&&root.children[0]===object){
+        if(root?.userData.naval&&root.children[0]===object){
           window.drawnHull=root
           const box=g.boundingBox
           const deck=root.children.find(o=>o.userData.fitting)

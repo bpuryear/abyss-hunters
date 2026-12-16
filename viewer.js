@@ -50,6 +50,8 @@ export function drydock(host,unit,year){
     observer?.disconnect()
     const resources=new Set()
     scene?.traverse(o=>{
+      // Deck fittings release their own resources with the hull geometry.
+      if(o.userData.fitting)return
       if(o.geometry)resources.add(o.geometry)
       if(o.shadow)resources.add(o.shadow)
       if(o.material)for(const m of [o.material].flat()){
@@ -78,7 +80,7 @@ export function drydock(host,unit,year){
     const bounds=new T.Box3().setFromObject(model)
     const size=bounds.getSize(new T.Vector3()),length=size.z
     model.position.sub(bounds.getCenter(new T.Vector3()))
-    model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}})
+    model.traverse(m=>{if(m.isMesh&&!m.material.transparent){m.castShadow=true;m.receiveShadow=true}})
     const camera=new T.OrthographicCamera(-1,1,1,-1,.1,6*length)
     const key=new T.DirectionalLight(0xffedde,2.75)
     key.position.set(-.56,1,-.36).multiplyScalar(length)
@@ -147,6 +149,7 @@ export function drydock(host,unit,year){
     function action(i){
       if(i<3){
         model.userData.setDamage(i)
+        model.userData.animate?.(0)
         controls.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
       }else if(i===3)magnify(1/1.2)
       else if(i===4)magnify(1.2)

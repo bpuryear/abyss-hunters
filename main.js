@@ -78,6 +78,7 @@ import {openVoyage} from './voyage-ui.js'
 import {regionalDeparture,regionBrief} from './weather-board.js'
 import {registerSheet} from './region-ui.js'
 import {waveTwo} from './naval-register.js'
+import {scheduledSite} from './models/scheduled-deck.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
@@ -2021,7 +2022,7 @@ function boardPrompt(screen,opener,keep,html){
 function photoSubject(){
   $('subject').textContent=subjectName(s,focusId)
   const unit=focusId&&vesselFor(s.battle?.c,focusId)
-  const available=!!unit?.model
+  const available=!!unit?.model||!!scheduledSite(unit)
   $('detailAngle').hidden=!available
   $('pennantAngle').hidden=!waveTwo.includes(unit)
   const preset=$('orbit').selectedOptions[0]

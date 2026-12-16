@@ -1,6 +1,7 @@
 import {loadShadow} from './load-shadow.js'
 import {installFunnels} from './funnels.js'
-import {installLamps} from './lamps.js'
+import {fitDeckLights} from './lamps.js'
+import {scheduledSite} from './scheduled-deck.js'
 import {workingDeck} from './deck.js'
 import refit from './refit.json' with {type:'json'}
 import yard from './yard.json' with {type:'json'}
@@ -11,7 +12,7 @@ import {decode,unpack} from './packed.js'
 import hulls from './naval.json' with {type:'json'}
 
 export const deckFocus=(unit,mode)=>mode==='pennant'?hulls[unit?.model]?.pin:
-  (refit[unit?.model]??yard[unit?.model]?.deck)?.focus
+  (refit[unit?.model]??yard[unit?.model]?.deck)?.focus??scheduledSite(unit)?.focus
 
 // Distance in metres at the default Photo zoom. Keep small motions readable
 // while leaving orbit control with the player.
@@ -37,11 +38,11 @@ const closeViews={
 const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.19,hamburg:-.42,zuiderkruis:-.48,
   daphne:.08,agosta:.3,rubis:-.43,redoutable:-1.12}
 export function deckYaw(unit,mode){
-  return mode==='detail'?(detailYaw[unit.model]??0):0
+  return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275
-  return closeViews[unit.model]??(unit.kind==='sub'?14.7:24.15)
+  return closeViews[unit.model]??scheduledSite(unit)?.distance??(unit.kind==='sub'?14.7:24.15)
 }
 
 // Build only the crossing selected for this patrol. Use the same paint
@@ -75,13 +76,7 @@ export function navalModel(unit){
   if(cloth)root.add(cloth.mesh)
   root.add(deck.mesh)
   const smoke=installFunnels(root.children[0],unit.model)
-  const lamps=installLamps(root.children[0],unit.model)
-  if(lamps){
-    root.userData.setDeckDamage=lamps.setDamage
-    hull.addEventListener('dispose',()=>lamps.group.traverse(o=>{
-      if(o.isMesh){o.geometry.dispose();o.material.dispose()}
-    }))
-  }
+  const lamps=fitDeckLights(root,unit.model)
   let moving=true
   root.userData.animate=(t,pose)=>{
     if(!moving)return
