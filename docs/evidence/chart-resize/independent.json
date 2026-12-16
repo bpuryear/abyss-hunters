@@ -1,0 +1,142 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "8d99a92f0f85fc32b2e06f1d291f7536aafbc2b9e193a6b9987ce8218c88c3cb",
+  "method": "Playwright wall time in ms from dispatching Escape on Watch until map or report answer is observable after a render frame. Excludes screenshots. Three trials. Not human timing. Click locations scripted. Inputs exclude Escape.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "separate": {
+        "ms": [
+          209,
+          88,
+          105
+        ],
+        "inputs": [],
+        "chart": [
+          "FJORD · Solo",
+          "BERGEN · Under way",
+          "PUFFIN · Holding back",
+          "PETREL ◆",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "answer": "FJORD · Solo",
+        "state": {
+          "paused": true,
+          "clock": "03:24",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "median": 105
+      },
+      "grouped": {
+        "ms": [
+          560,
+          484,
+          466
+        ],
+        "inputs": [
+          "Click 2 names",
+          "Click Fjord · Report"
+        ],
+        "chart": [
+          "2 names",
+          "BERGEN · Under way",
+          "PUFFIN · Holding back",
+          "PETREL ◆",
+          "KELDA",
+          "SKELD",
+          "TERN"
+        ],
+        "list": "Overlapping names\nClose\nTraffic\nRoyal Viking Star\nFjord · Report",
+        "answer": "Fjord\nSailing independently",
+        "state": {
+          "paused": true,
+          "clock": "03:24",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "median": 484
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "separate": {
+        "ms": [
+          301,
+          123,
+          139
+        ],
+        "inputs": [],
+        "chart": [
+          "FJORD · Solo",
+          "BERGEN · Under way",
+          "PUFFIN · Holding back",
+          "PETREL ◆",
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "ROYAL VIKING STAR"
+        ],
+        "answer": "FJORD · Solo",
+        "state": {
+          "paused": true,
+          "clock": "03:24",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "median": 139
+      },
+      "grouped": {
+        "ms": [
+          448,
+          686,
+          441
+        ],
+        "inputs": [
+          "Click 2 names",
+          "Click Fjord · Report"
+        ],
+        "chart": [
+          "2 names",
+          "BERGEN · Under way",
+          "PUFFIN · Holding back",
+          "PETREL ◆",
+          "KELDA",
+          "SKELD",
+          "TERN"
+        ],
+        "list": "Overlapping names\nClose\nTraffic\nRoyal Viking Star\nFjord · Report",
+        "answer": "Fjord\nSailing independently",
+        "state": {
+          "paused": true,
+          "clock": "03:24",
+          "orders": [
+            36,
+            0,
+            38
+          ]
+        },
+        "median": 448
+      }
+    }
+  ],
+  "losses": [],
+  "errors": []
+}
