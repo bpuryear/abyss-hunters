@@ -14,7 +14,10 @@ const scale=Number(replay?.scale??process.env.SCALE??(width===1440?120:100))
 const body=await readFile(process.env.BUILD??'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const url='http://localhost/play'
-if(replay)assert.equal(hash(body),replay.sha256,'Use the recorded offline build')
+// With --compare, hold the original inputs and save hashes fixed across builds.
+const compare=process.argv.includes('--compare')
+if(compare)assert.ok(replay,'--compare needs a REPLAY trace')
+if(replay&&!compare)assert.equal(hash(body),replay.sha256,'Use the recorded offline build')
 await mkdir(out)
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -37,6 +40,23 @@ try{
     const slot=raw?hash(raw):null
     if(raw)report.slots[slot]=raw
     const file=out+'/'+name
+    if(compare){
+      const review=p.locator('#panel[open] #passageReview')
+      if(await review.count()){
+        const info=await review.evaluate(el=>{
+          const timer=document.querySelector('#top [data-act=pause]')
+          return {header:el.querySelector('header').innerText,
+            status:getComputedStyle(timer,'::after').content,
+            booking:el.querySelector('.portTerms span')?.innerText,
+            overflow:el.scrollWidth-el.clientWidth}
+        })
+        console.log(name,info)
+        assert.equal(info.status,'"Paused"')
+        assert.match(info.header,/UTC.*\nElapsed mm:ss/)
+        if(info.booking)assert.match(info.booking,/ UTC/)
+        assert.equal(info.overflow,0)
+      }
+    }
     await p.screenshot({path:file,quality:88})
     if(replay)assert.equal(slot,replay.steps[report.steps.length].slot,'Saved campaign differs at '+name)
     report.steps.push({name,actions,slot})

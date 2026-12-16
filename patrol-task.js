@@ -156,7 +156,7 @@ export function patrolTask(s,objective='',command,projection){
     b.career?.morrowWindow&&b.career.survey?.at&&s.time<westEnd&&
       'West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
     career&&'Traffic resets exit holds.',
-    ...routes, offer&&(career?'Optional 90 s exit booking by '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
+    ...routes, offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)
