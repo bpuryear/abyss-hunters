@@ -2,7 +2,7 @@
 // node tools/fleet-scorecard.mjs /tmp/silhouettes.json
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {navalRegister,waveTwo,waveFour,auxiliaryDecks,norwegianPair,atlanticStudies,pacificStudies,mediterraneanStudies,europeanStudies,coastalStudies,canadianStudies,northernStudies,frenchStudies,frenchSurface,northernPatrol,yardShips} from '../naval-register.js'
+import {navalRegister,waveTwo,waveFour,auxiliaryDecks,norwegianPair,atlanticStudies,pacificStudies,mediterraneanStudies,europeanStudies,coastalStudies,canadianStudies,northernStudies,frenchStudies,frenchSurface,northernPatrol,northernSubs,yardShips} from '../naval-register.js'
 import {regions,fleets,transitRegion,vesselFor} from '../regions.js'
 import yard from '../models/yard.json' with {type:'json'}
 import refit from '../models/refit.json' with {type:'json'}
@@ -39,7 +39,7 @@ for(const unit of navalRegister){
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)
   assert.ok(now.sha256&&(yardShips.includes(unit)||old?.sha256),'Run check-naval.mjs with the path to the Blender exports')
-  const source=northernPatrol.includes(unit)?302:frenchSurface.includes(unit)?296:frenchStudies.includes(unit)?272:northernStudies.includes(unit)?269:canadianStudies.includes(unit)?267:coastalStudies.includes(unit)?266:europeanStudies.includes(unit)?263:mediterraneanStudies.includes(unit)?260:pacificStudies.includes(unit)?257:atlanticStudies.includes(unit)?254:norwegianPair.includes(unit)?249:auxiliaryDecks.includes(unit)?243:waveFour.includes(unit)?237:yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
+  const source=northernSubs.includes(unit)?308:northernPatrol.includes(unit)?302:frenchSurface.includes(unit)?296:frenchStudies.includes(unit)?272:northernStudies.includes(unit)?269:canadianStudies.includes(unit)?267:coastalStudies.includes(unit)?266:europeanStudies.includes(unit)?263:mediterraneanStudies.includes(unit)?260:pacificStudies.includes(unit)?257:atlanticStudies.includes(unit)?254:norwegianPair.includes(unit)?249:auxiliaryDecks.includes(unit)?243:waveFour.includes(unit)?237:yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
   const edition=old?'refit':'new'
   assert.equal(regions[region].year,unit.year)
   assert.equal(now.triangles,record.triangles)
