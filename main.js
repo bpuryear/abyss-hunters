@@ -364,7 +364,10 @@ let formation=false,priorFormation=false,shipLabels=true
 let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
 let selectedId=null, inset=true,focusId=null,register=''
-const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
+const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()}, {
+  navigation:code=>code===prefs.keys.view||code===prefs.keys.log,
+  inWatch:()=>panel.open&&!!$('watchHistory')
+})
 const link=profileLink($('map'),$('profileMark'))
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
