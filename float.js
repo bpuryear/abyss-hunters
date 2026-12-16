@@ -4,9 +4,11 @@ import {inner,outer,extraSea} from './rough-water.js'
 export const swell=[
   // Angular frequencies follow sqrt(9.81 * |k|), rounded to 0.001 rad/s.
   // Long cross-swell under shorter groups travelling on related bearings.
-  [.063,.039,.32,.853],
-  [.141,.028,.38,1.188],
-  [.173,.074,.34,1.359],
+  // A 145 m, 9.6 s swell lifts long hulls without increasing the sum of amplitudes.
+  [.038,.021,.23,.653],
+  [.063,.039,.24,.853],
+  [.141,.028,.30,1.188],
+  [.173,.074,.27,1.359],
   [.102,.196,.24,1.472],
   [-.073,.287,.19,1.704],
   [.456,.254,.125,2.263],
@@ -15,32 +17,37 @@ export const swell=[
 ]
 const sinc=x=>Math.abs(x)<1e-6 ? 1-x*x/6 : Math.sin(x)/x
 
-// Fit a plane through three transverse by seven longitudinal water patches.
-// Average each sine across a patch analytically, avoiding false motion from
-// sampling narrow crests at fixed intervals along a large hull.
-export function floatPose(x,z,yaw,length,beam,t,storm){
+// Normalized first moment of sin(q*s) on -1 <= s <= 1. Use the
+// power series near zero to avoid cancelling nearly equal terms.
+const moment=q=>Math.abs(q)<.001 ? q*(1/3-q*q/30) : (sinc(q)-Math.cos(q))/q
+
+// Continuous least-squares fit over the rectangular waterplane. For
+// half-width a and transverse wavenumber k, mean(x*sin(k*x)) is
+// a*moment(k*a), and mean(x*x) is a*a/3. Integrate both axes separately.
+// No fixed probe spacing, so even short chop cannot alias into hull tilt.
+export function floatPose(x,z,yaw,length,beam,t,storm,depth=0){
   const cs=Math.cos(yaw),sn=Math.sin(yaw)
-  const width=.8*beam/3, span=.88*length/7
+  const width=.4*beam,span=.44*length
   let mean=0,across=0,along=0
   for(const [kx,kz,amplitude,omega] of swell){
     const u=width*(kx*cs-kz*sn),v=span*(kx*sn+kz*cs)
-    const weight=amplitude*sinc(.5*u)*sinc(.5*v)
+    const sx=sinc(u),sz=sinc(v)
+    // Linear deep-water orbital decay. Short ripples disappear first.
+    // Depth is the simulation datum in metres, independent of camera pose.
+    const weight=depth>0?amplitude*Math.exp(-Math.hypot(kx,kz)*depth):amplitude
     const phase=kx*x+kz*z+omega*t
-    for(let i=-3;i<=3;i++)for(let j=-1;j<=1;j++){
-      const y=weight*Math.sin(phase+i*v+j*u)
-      mean+=y
-      across+=j*y
-      along+=i*y
-    }
+    const slope=weight*Math.cos(phase)
+    mean+=weight*Math.sin(phase)*sx*sz
+    across+=slope*moment(u)*sz
+    along+=slope*sx*moment(v)
   }
   // In Three YXZ, +pitch raises the bow (local -Z) and +roll lifts +X.
-  // Taper the angular response under steep chop. No frame-history filter,
-  // so cuts, pause and revisiting a visual timestamp reproduce the pose.
+  // Keep angular compliance and limits independent of frame history.
   const sea=1+2*storm
   return {
-    heave:mean*sea/21,
-    pitch:.105*Math.tanh(-.65*along*sea/(84*span*.105)),
-    roll:.19*Math.tanh(.48*across*sea/(14*width*.19))
+    heave:mean*sea,
+    pitch:.105*Math.tanh(-.65*3*along*sea/(span*.105)),
+    roll:.19*Math.tanh(.48*3*across*sea/(width*.19))
   }
 }
 

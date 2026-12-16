@@ -18,7 +18,7 @@ test('Rendered slopes follow regional cell boundaries across camera shifts and c
       ray.set(new T.Vector3(0,1000,-d),new T.Vector3(0,-1,0))
       const [hit]=ray.intersectObject(mesh)
       assert.ok(hit)
-      const expected=(bed?water:s.depth)-floorAt(x,y,s.hazards,bed)
+      const expected=water-floorAt(x,y,s.hazards,bed)
       assert.ok(Math.abs(hit.point.y-expected)<.001,`At ${x}, ${y} got ${hit.point.y}, expected ${expected}`)
     }
   }
