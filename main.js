@@ -1283,7 +1283,7 @@ function refresh(){
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
   act('incidentReport').hidden=!incident||external
-  if(incident)$('inspectConvoy').textContent='Follow '+b.convoy.members.find(v=>v.id===incidentMember()).name
+  if(incident)$('inspectConvoy').textContent='Follow '+s.battle.convoy.members.find(v=>v.id===incidentMember()).name
   $('inspectConvoy').hidden=!incident||external&&focusId===incidentMember()
   act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&

@@ -13,8 +13,9 @@
 #watchHistory #allLog div{padding:8px 10px;cursor:pointer;font:500 15px/1.36 var(--display)}
 #allLog div[data-stamp]::before,#game.single #history div[data-stamp]::before{content:attr(data-stamp);color:#98cbbc;font:500 13px/1.6 var(--mono)}
 #watchHistory #allLog div:hover{background:#2a3a39}
-#watchHistory #allLog div[aria-pressed=true]{background:#30433e;color:#f4e8cf;box-shadow:inset 3px 0 #edb55e}
-#watchHistory #allLog div[aria-pressed=true]::before{color:#f5c77b}
+#watchHistory #reportCount{font:inherit;color:#f5c77b}
+#watchHistory #allLog div.reviewTime{background:#30433e;color:#f4e8cf}
+#watchHistory #allLog div.reviewTime::before{color:#f5c77b}
 #watchHistory #allLog div:focus-visible{outline:2px solid #ecc485;outline-offset:-2px}
 #watchHistory .earlierChange{padding:0 8px 8px 5rem;font:500 14px/1.4 var(--display);color:#c5d9d3}
 #watchHistory .earlierChange summary{cursor:pointer;color:#98e1c7;padding:3px}

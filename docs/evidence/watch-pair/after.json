@@ -1,0 +1,310 @@
+{
+  "baseline": false,
+  "fixture": "docs/evidence/core85/checkpoint85.txt",
+  "sha256": "ae14ed12cd176a658437a75a09dd03d2f22c17110b409a9bc2c825ad3fc1636a",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "rows": [
+        [
+          "36",
+          "Tern inbound · West exit."
+        ],
+        [
+          "36",
+          "Petrel · Damaged."
+        ],
+        [
+          "0",
+          "Crew acknowledged · Petrel · Pending."
+        ],
+        [
+          "0",
+          "Patrol started."
+        ]
+      ],
+      "start": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "tern": {
+        "heading": "REPORTS · 2 AT 00:36\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 36,
+        "focus": "Tern inbound · West exit.",
+        "highlights": [
+          "36",
+          "36"
+        ],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "petrel": {
+        "heading": "REPORTS · 2 AT 00:36\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 36,
+        "focus": "Petrel · Damaged.",
+        "highlights": [
+          "36",
+          "36"
+        ],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "latest": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "reload": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "rows": [
+        [
+          "36",
+          "Tern inbound · West exit."
+        ],
+        [
+          "36",
+          "Petrel · Damaged."
+        ],
+        [
+          "0",
+          "Crew acknowledged · Petrel · Pending."
+        ],
+        [
+          "0",
+          "Patrol started."
+        ]
+      ],
+      "start": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "tern": {
+        "heading": "REPORTS · 2 AT 00:36\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 36,
+        "focus": "Tern inbound · West exit.",
+        "highlights": [
+          "36",
+          "36"
+        ],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "petrel": {
+        "heading": "REPORTS · 2 AT 00:36\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 36,
+        "focus": "Petrel · Damaged.",
+        "highlights": [
+          "36",
+          "36"
+        ],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "latest": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "reload": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rows": [
+        [
+          "36",
+          "Tern inbound · West exit."
+        ],
+        [
+          "36",
+          "Petrel · Damaged."
+        ],
+        [
+          "0",
+          "Crew acknowledged · Petrel · Pending."
+        ],
+        [
+          "0",
+          "Patrol started."
+        ]
+      ],
+      "start": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "tern": {
+        "heading": "REPORTS · 2 AT 00:36\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 36,
+        "focus": "Tern inbound · West exit.",
+        "highlights": [
+          "36",
+          "36"
+        ],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "petrel": {
+        "heading": "REPORTS · 2 AT 00:36\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 36,
+        "focus": "Petrel · Damaged.",
+        "highlights": [
+          "36",
+          "36"
+        ],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "latest": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      },
+      "reload": {
+        "heading": "REPORTS\nNEWEST FIRST · KEEPS LAST 32",
+        "height": 143.1875,
+        "clock": "01:07 / 22:00",
+        "time": 67,
+        "focus": "",
+        "highlights": [],
+        "pressed": 0,
+        "toggles": 0,
+        "labels": [
+          "Review 00:36 Tern inbound · West exit.",
+          "Review 00:36 Petrel · Damaged."
+        ]
+      }
+    }
+  ],
+  "passed": true
+}
