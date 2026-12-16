@@ -1,0 +1,53 @@
+{
+  "baseline": true,
+  "sha256": "7247c37208b939ca819dc5e0e7ec3519f2b3270a936258b01ba7aaf184dc80d1",
+  "browser": "156.0.8078.79",
+  "stages": {
+    "board": {
+      "reachable": true,
+      "disabled": [],
+      "explicit": false,
+      "markers": [],
+      "pressed": [],
+      "sail": [
+        0,
+        1,
+        2
+      ],
+      "ring": false
+    }
+  },
+  "errors": [],
+  "losses": [
+    "No separate selection, 3 immediate launch buttons"
+  ],
+  "expected": [
+    {
+      "title": "Silent passage",
+      "task": "Hunt Petrel",
+      "effect": "Petrel leaves the theatre. Later patrols face fewer incidents.",
+      "deadline": "05:30"
+    },
+    {
+      "title": "Broken convoy",
+      "task": "Stop the naval supply ship",
+      "effect": "Supply trips end. Damage to other units persists through refits.",
+      "deadline": "04:40"
+    },
+    {
+      "title": "Dark coast",
+      "task": "Disable Skeld station",
+      "effect": "The island goes dark. Later withdrawals gain a minute.",
+      "deadline": "06:15"
+    }
+  ],
+  "launch": {
+    "index": 1,
+    "timer": "00:00 / 04:40"
+  },
+  "stale": {
+    "focus": "reloadBoard",
+    "home": true
+  },
+  "passed": false
+}

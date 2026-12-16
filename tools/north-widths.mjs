@@ -3,10 +3,11 @@ import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 
-const out=process.env.OUT||'results/north-widths'
+const operation=process.argv.includes('--breakwater')
+const out=process.env.OUT||(operation?'results/breakwater-widths':'results/north-widths')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
-const report={sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
+const report={operation,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
 try{
@@ -18,7 +19,8 @@ try{
     await page.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
     await page.goto(url)
     await page.click('#campaignMenu')
-    await page.click('#home [data-act=campaign]')
+    await page.click(operation?'#home [data-act=theatre]':'#home [data-act=campaign]')
+    if(operation)await page.click('#panel [data-act=refitTheatre]')
     await page.evaluate(()=>document.fonts.ready.then(()=>true))
     for(const width of [960,1150,1151,1152,1280,1440,1920]){
       const height=width===960?600:720
@@ -32,10 +34,10 @@ try{
         const misses=targets.filter(el=>{
           const r=el.getBoundingClientRect()
           return !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
-        }).map(el=>el.dataset.act??el.dataset.pick??el.dataset.sector)
+        }).map(el=>el.dataset.act??el.dataset.pick??el.dataset.sector??el.dataset.job)
         return {map:[map.clientWidth,map.clientHeight],status:getComputedStyle(map.querySelector('span')).fontSize,
           scroll:[panel.scrollWidth-panel.clientWidth,panel.scrollHeight-panel.clientHeight],misses,
-          focus:document.activeElement.dataset.sector,ring:document.activeElement.matches(':focus-visible')}
+          focus:document.activeElement.dataset.sector??document.activeElement.dataset.job,ring:document.activeElement.matches(':focus-visible')}
       })
       if(width===960||width===1280)await page.screenshot({path:out+'/'+width+'-'+scale+'.jpg',quality:90})
       report.runs.push({width,height,scale,...state})

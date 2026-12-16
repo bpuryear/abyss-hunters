@@ -296,14 +296,14 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
 .war .ports button{width:auto;padding:.45rem 1rem}
 @media(max-width:900px){.war .dispatch-line{flex-wrap:wrap}}
 
-/* North Line. The chart markers remain anchored to the engraved coastline. */
-#panel[open][data-screen=northLine]{
+/* Strategic boards. The chart markers remain anchored to the engraved coastline. */
+#panel[open]:has(> .lineLayout){
   width:min(96vw,1560px,max(940px,195dvh));max-width:98vw;max-height:96dvh;padding:0;
   display:grid;grid-template-columns:1fr auto;align-items:center;
   --gutter:clamp(14px,1.9vw,32px);--ocean:#18383c;--copper:#87321e
 }
-#panel[data-screen=northLine] h2,.lineMeta{background:var(--ocean);color:#f3ebd2;margin:0;padding:.72rem var(--gutter);align-self:stretch;display:flex;align-items:center}
-#panel[data-screen=northLine] h2:focus{outline:none}
+#panel:has(> .lineLayout) h2,.lineMeta{background:var(--ocean);color:#f3ebd2;margin:0;padding:.72rem var(--gutter);align-self:stretch;display:flex;align-items:center}
+#panel:has(> .lineLayout) h2:focus{outline:none}
 .lineMeta{gap:1.4rem;font:.9rem var(--mono);color:#c0d5ce}
 .lineMeta b{color:#ffe0a0}
 .lineLayout,.lineFoot{grid-column:1/-1;margin:0 var(--gutter)}
@@ -315,12 +315,27 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
   position:absolute;width:18%;margin:0;transform:translate(-50%,-4.2cqw);padding:7.2cqw 0 .65cqw;
   border:0;background:none;box-shadow:none;text-align:center;color:#122f36;line-height:1.2;filter:none
 }
+.operationMap button{width:24%}
+.operationMap button:disabled{opacity:1;color:#374844;cursor:default}
+.operationPort.linePort{grid-template-columns:1fr 1.55fr .9fr}
+.operationPort button small{font-size:.81rem}
+.lineFoot .daybook{border:none;padding:0;font:inherit;font-size:.9rem}
+.lineFoot .ports:has(.daybook){flex-wrap:wrap}
+.lineFoot .ports details[open]{flex-basis:100%}
+#panel[data-screen=breakwater] .lineForecast p:last-child{color:var(--ocean)}
+#panel[data-screen=breakwater] .lineForecast strong{display:block;margin-top:.45rem}
+@media(max-height:660px){
+  #panel[data-screen=breakwater] .lineFoot .ports{padding:.34rem 0}
+  #panel[data-screen=breakwater] .linePort{padding:.38rem 0}
+  #panel[data-screen=breakwater] .lineFoot .lineReport{margin:.33rem 0}
+}
+.lineFoot .daybook summary{padding:.48rem 0}
 .lineMap button strong,.lineMap button span{display:block}
 .lineMap button strong{font:700 clamp(1rem,2.65cqw,1.55rem) var(--book);padding:.18em 0}
 .lineMap button span{font:500 clamp(.76rem,1.78cqw,1.1rem) var(--display)}
 .lineMap .lineAlert{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .lineMap button::before{content:"";position:absolute;inset:0;border:2px solid transparent;border-radius:4px;z-index:-1}
-.lineLayout:not(:has(:focus-visible)) .lineMap button:hover::before,.lineMap button:focus-visible::before{border-color:var(--ocean);background:#fff8d635}
+.lineLayout:not(:has(:focus-visible)) .lineMap button[aria-pressed=false]:enabled:hover::before{border-color:var(--ocean);background:#fff8d635}
 .lineMap button[aria-pressed=true]::before{background:linear-gradient(transparent 0 7.15cqw,var(--ocean) 7.15cqw) border-box}
 .lineMap button[aria-pressed=true]{color:#fff9df}
 .lineMap button[aria-pressed=true]::after{content:"";width:5.4cqw;height:5.4cqw;position:absolute;top:4.2cqw;left:50%;transform:translate(-50%,-50%);border:2px solid var(--ocean);border-radius:50%}
@@ -349,11 +364,11 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
 .lineFoot .ports button{margin:0;flex-shrink:0}
 .lineFoot details{margin-right:auto;font-size:.9rem}
 .lineFoot summary{cursor:pointer;padding:.48rem 0}
-#panel[data-screen=northLine] :is(button,summary):focus-visible{outline:3px solid #81320d;outline-offset:2px}
+#panel:has(> .lineLayout) :is(button,summary):focus-visible{outline:3px solid #81320d;outline-offset:2px}
 @media(max-height:760px),(max-width:1100px){
-  #panel[open][data-screen=northLine]{--gutter:14px}
-  #panel[data-screen=northLine] h2,.lineMeta{padding-block:.44rem}
-  #panel[data-screen=northLine] h2{font-size:1.35rem}
+  #panel[open]:has(> .lineLayout){--gutter:14px}
+  #panel:has(> .lineLayout) h2,.lineMeta{padding-block:.44rem}
+  #panel:has(> .lineLayout) h2{font-size:1.35rem}
   .lineScore{padding:.4rem .1rem;font-size:.84rem}
   #lineBrief{gap:.47rem}
   #lineBrief h3{font-size:1.32rem}
@@ -367,14 +382,14 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
 @media(max-width:860px){
   .lineLayout{grid-template-columns:1fr}
   #lineBrief{border:0;padding:0}
-  .linePort{grid-template-columns:1fr 1fr}
+  .linePort,.operationPort.linePort{grid-template-columns:1fr 1fr}
   .linePort div{grid-column:1/-1}
 }
 @media(max-width:620px){
   .lineMeta{font-size:.76rem;display:grid;gap:.15rem}
   .lineMap button strong{font-size:3.1cqw}
   .lineMap button span{font-size:2.55cqw}
-  .linePort{grid-template-columns:1fr}
+  .linePort,.operationPort.linePort{grid-template-columns:1fr}
 }
 .assignments button{display:grid;grid-template-columns:1.2fr 2fr .6fr;align-items:center;gap:12px;text-align:left;margin:0;border-radius:0;background:none;box-shadow:none;border:0;border-block-start:1px solid #35483b80;color:#20342e;padding:1rem .3rem}
 .assignments small{display:block;font:400 .82rem/1.4 var(--display);margin-top:.28rem}

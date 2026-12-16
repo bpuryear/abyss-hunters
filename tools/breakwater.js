@@ -15,9 +15,11 @@ try{
  const click=a=>p.click('[data-act='+a+']:visible')
  const unit=id=>p.click('[data-unit='+id+']')
  const shot=name=>p.screenshot({path:'results/bw-'+name+'.png'})
+ await p.click('#campaignMenu')
  await click('theatre')
  await shot('board')
  for(let i of process.env.SEA?[2]:[0,1,2]){
+   await p.click('[data-pick="'+i+'"]')
    await p.click('[data-job="'+i+'"]')
    await click('pause')
    await shot('chart'+i)
@@ -47,7 +49,7 @@ try{
    await click('fire')
    if(i===0){
      await unit('C06')
-     await click('menu');await click('save')
+     await click('menu');await click('saveLoad');await click('save')
      assert.match(await p.innerText('#panel'),/Patrol saved/)
      await p.reload();await click('resume')
      await click('pause')
@@ -67,8 +69,10 @@ try{
    await click('theatre')
    if(i<2){
      await click('refitTheatre')
-     await p.reload();await click('theatre')
-     assert(await p.isDisabled('[data-job="'+i+'"]'))
+     await p.reload()
+     await p.click('#campaignMenu')
+     await click('theatre')
+     assert(await p.isDisabled('[data-pick="'+i+'"]'))
    }else{
      assert.match(await p.innerText('#panel'),/Operation complete/i)
      await shot('victory')
