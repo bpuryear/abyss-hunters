@@ -1,0 +1,348 @@
+{
+  "sha256": "2e219df4f51859a53b1436151929fc86e35e39d0aacd376eb2e1f76ed437f92e",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "view": "chart",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "action": "patch",
+      "before": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive · Decide in 12s",
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support",
+        "buttons": 2
+      },
+      "decision": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 30s",
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s",
+        "buttons": 0
+      },
+      "chosen": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "32",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 30s",
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s",
+        "buttons": 0
+      },
+      "deadline": {
+        "time": "03:15",
+        "paused": false,
+        "rate": "32",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 18s",
+        "hint": "Water 23% rising · Breach fatal",
+        "buttons": 0
+      },
+      "past": {
+        "time": "03:23",
+        "paused": false,
+        "rate": "32",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 10s",
+        "hint": "Water 27% rising · Breach fatal",
+        "buttons": 0
+      },
+      "expiries": [],
+      "matches": [
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "storageUnchanged": true
+    },
+    {
+      "view": "chart",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "action": "declinePatch",
+      "before": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive · Decide in 12s",
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support",
+        "buttons": 2
+      },
+      "decision": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "PAUSED · Patch saved for a later breach",
+        "buttons": 0
+      },
+      "chosen": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "32",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "Water 17% rising · Drive max 5 kn",
+        "buttons": 0
+      },
+      "deadline": {
+        "time": "03:15",
+        "paused": false,
+        "rate": "32",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "Water 23% rising · Breach fatal",
+        "buttons": 0
+      },
+      "past": {
+        "time": "03:23",
+        "paused": false,
+        "rate": "32",
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "Water 27% rising · Breach fatal",
+        "buttons": 0
+      },
+      "expiries": [],
+      "matches": [
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "storageUnchanged": true
+    },
+    {
+      "view": "exterior",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "action": "patch",
+      "before": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive · Decide in 12s",
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support",
+        "buttons": 2
+      },
+      "decision": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 30s",
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s",
+        "buttons": 0
+      },
+      "chosen": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "32",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 30s",
+        "hint": "Water 17% rising · Patch max 4 kn · 30 s",
+        "buttons": 0
+      },
+      "deadline": {
+        "time": "03:15",
+        "paused": false,
+        "rate": "32",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 18s",
+        "hint": "Water 23% rising · Breach fatal",
+        "buttons": 0
+      },
+      "past": {
+        "time": "03:23",
+        "paused": false,
+        "rate": "32",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive patch · 10s",
+        "hint": "Water 27% rising · Breach fatal",
+        "buttons": 0
+      },
+      "expiries": [],
+      "matches": [
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "storageUnchanged": true
+    },
+    {
+      "view": "exterior",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "action": "declinePatch",
+      "before": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Drive · Decide in 12s",
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support",
+        "buttons": 2
+      },
+      "decision": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "1",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "PAUSED · Patch saved for a later breach",
+        "buttons": 0
+      },
+      "chosen": {
+        "time": "03:03",
+        "paused": true,
+        "rate": "32",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "Water 17% rising · Drive max 5 kn",
+        "buttons": 0
+      },
+      "deadline": {
+        "time": "03:15",
+        "paused": false,
+        "rate": "32",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "Water 23% rising · Breach fatal",
+        "buttons": 0
+      },
+      "past": {
+        "time": "03:23",
+        "paused": false,
+        "rate": "32",
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "",
+        "hint": "Water 27% rising · Breach fatal",
+        "buttons": 0
+      },
+      "expiries": [],
+      "matches": [
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

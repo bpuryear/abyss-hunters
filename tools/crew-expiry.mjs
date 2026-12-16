@@ -12,8 +12,10 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[],losses:[]}
 try{
-  for(const [view,width,height,scale] of [['chart',960,600,120],['exterior',1280,720,100]]){
-    const run={view,width,height,scale}
+  const views=[['chart',960,600,120],['exterior',1280,720,100]]
+  for(const [view,width,height,scale] of views)for(const gap of ['resize','accelerate',250,500,16,0]){
+    if(view==='exterior'&&typeof gap==='string')continue
+    const run={view,width,height,scale,gap}
     report.runs.push(run)
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
@@ -23,13 +25,15 @@ try{
     const start=new Date('2026-01-01')
     await p.clock.install({time:start})
     const press=k=>p.keyboard.press(k),tick=()=>p.clock.fastForward(1000)
-    const shot=name=>p.screenshot({path:out+'/'+view+'-'+name+'.jpg',quality:88})
+    const shot=name=>p.screenshot({path:out+'/'+view+'-'+(gap?gap+'-':'')+name+'.jpg',quality:88})
     const storage=()=>p.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))
     const clock=()=>p.innerText('#clock')
     async function sample(stage,time){
       const state=run[stage]=await p.evaluate(()=>{
         const q=sel=>document.querySelector(sel),call=q('#crewCall')
-        return {time:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
+        const crew=call.getBoundingClientRect(),water=q('#hintText').getBoundingClientRect()
+        return {separate:crew.bottom<=water.top||crew.right<=water.left||crew.left>=water.right,
+          time:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
           exterior:q('#game').classList.contains('exterior'),
           orders:['heading','speed','depth'].map(id=>q('#'+id).value),
           message:call.checkVisibility()?call.innerText:'',
@@ -37,8 +41,8 @@ try{
           buttons:[...call.querySelectorAll('button')].filter(b=>b.checkVisibility()).map(b=>b.dataset.act),
           warning:q('#hintText').checkVisibility()?q('#hintText').innerText:''}
       })
-      assert.equal(state.time,time)
-      assert.equal(state.paused,stage==='start')
+      if(time)assert.equal(state.time,time)
+      assert.equal(state.paused,stage==='start'||stage==='paused')
       assert.equal(state.exterior,view==='exterior')
       assert.deepEqual(state.orders,run.start.orders)
       await shot(stage)
@@ -60,6 +64,54 @@ try{
     // One real game tick per browser animation frame, with no crew response.
     for(let i=0;i<16&&await clock()!=='03:14';i++)await tick()
     assert.deepEqual((await sample('last','03:14')).buttons,['patch','declinePatch'])
+    if(gap){
+      if(gap==='accelerate')await tick() // first shown at 1×
+      if(gap==='resize'){
+        await p.setViewportSize({width:940,height})
+        await p.clock.fastForward(16)
+        await p.waitForSelector('#game:not(.patrolShell)')
+      }
+      for(let i=0;i<5;i++)await press('t')
+      assert.equal(await p.locator('[data-rate="32"]').first().evaluate(el=>el.classList.contains('active')),true)
+      const advance=ms=>p.clock.fastForward(ms)
+      if(gap==='resize'){
+        await advance(500)
+        await p.setViewportSize({width,height})
+        await p.clock.fastForward(16)
+        await p.waitForSelector('#game.patrolShell')
+        assert.equal((await sample('returned','03:30')).message,'')
+        await p.close()
+        continue
+      }
+      if(gap!=='accelerate')await advance(gap)
+      if(gap===16)await advance(16)
+      const first=await sample('first',gap===16||gap==='accelerate'?'03:15':gap===250?'03:22':'03:30')
+      await press('Space')
+      await advance(3000)
+      const paused=await sample('paused',first.time)
+      await press('Space')
+      for(let i=0;i<3;i++)await advance(250)
+      for(let i=0;i<4;i++)await press('t') // 8× to avoid the end of the drill
+      for(let i=0;i<4;i++)await advance(250)
+      await advance(220)
+      const late=await sample('late')
+      for(const state of [first,paused,late]){
+        if(!state.task.includes('Drive patch window closed'))report.losses.push(view+' '+gap+' '+state.time+' missing receipt')
+        assert.deepEqual(state.buttons,[])
+        assert.match(state.warning,/Water/)
+        assert.ok(state.separate)
+      }
+      await advance(160)
+      assert.equal((await sample('clear')).message,'')
+      await press('k')
+      await press('/')
+      await p.keyboard.type('patch window closed')
+      run.history=await p.locator('#allLog [data-time]:visible').evaluateAll(rows=>rows.map(el=>+el.dataset.time))
+      assert.deepEqual(run.history,[195,111])
+      assert.deepEqual(await storage(),before)
+      await p.close()
+      continue
+    }
     await tick()
     for(const [stage,time] of [['expired','03:15'],['receipt','03:20']]){
       if(stage==='receipt')for(let i=0;i<5;i++)await tick()

@@ -1,0 +1,87 @@
+{
+  "baseline": true,
+  "sha256": "64517ce107fb7c15d19ef8f8c10f88536bb3080089ab104bdb7a60c19edf43e8",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "errors": [],
+  "last": {
+    "time": "03:14",
+    "paused": false,
+    "rate": "32×",
+    "orders": [
+      36,
+      9,
+      38
+    ],
+    "task": "Drive · Decide in 1s",
+    "buttons": [
+      "patch",
+      "declinePatch"
+    ]
+  },
+  "jump": {
+    "time": "03:22",
+    "paused": false,
+    "rate": "32×",
+    "orders": [
+      36,
+      9,
+      38
+    ],
+    "task": "",
+    "buttons": []
+  },
+  "paused": {
+    "time": "03:22",
+    "paused": true,
+    "rate": "32×",
+    "orders": [
+      36,
+      9,
+      38
+    ],
+    "task": "",
+    "buttons": []
+  },
+  "raw": "[1,1,202,[[0,\"plan\",0],[179,\"support\",0]],4230839002]",
+  "restored": {
+    "time": "03:22",
+    "paused": true,
+    "rate": "1×",
+    "orders": [
+      36,
+      9,
+      38
+    ],
+    "task": "",
+    "buttons": []
+  },
+  "rows": [
+    {
+      "time": 195,
+      "text": "Drive patch window closed"
+    },
+    {
+      "time": 111,
+      "text": "Drive patch window closed"
+    }
+  ],
+  "back": {
+    "time": "03:22",
+    "paused": true,
+    "rate": "1×",
+    "orders": [
+      36,
+      9,
+      38
+    ],
+    "task": "",
+    "buttons": []
+  },
+  "missed": true,
+  "passed": false
+}
