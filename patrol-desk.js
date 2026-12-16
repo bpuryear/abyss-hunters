@@ -3,7 +3,8 @@
 export function mountDesk(game,$,act){
   const desk=$('patrolDesk'),body=$('deskBody'),stations=$('stationsToggle'),task=$('patrolTaskNow')
   const homes=new Map()
-  let opener
+  let opener,filter
+  const shortcuts=new Map()
   const groups={
     Stations:['@Orders','@Contacts','@Tools','@Camera','@Systems','damage','supportDeck','listen','combat','loadout','brief','menu'],
     Orders:['#orderDetails','changeLane','brief'],
@@ -16,8 +17,13 @@ export function mountDesk(game,$,act){
   }
   function close(focus=true){
     if(desk.hidden)return
+    if(filter){
+      filter=null
+      for(const row of $('unitList').children)row.hidden=false
+    }
     for(const [node,marker] of homes)marker.replaceWith(node)
     homes.clear()
+    shortcuts.clear()
     body.replaceChildren()
     desk.hidden=true
     if(opener!==$('map'))opener.setAttribute('aria-expanded','false')
@@ -51,17 +57,48 @@ export function mountDesk(game,$,act){
     desk.scrollTop=0
     $('deskClose').focus({preventScroll:true})
   }
-  function names(members){
+  function filterNames(){
+    // A report may expire while a player is navigating the group shortcuts.
+    if(shortcuts.size){
+      const live=new Set([...body.querySelectorAll('[data-unit],[data-report]')].map(b=>b.dataset.unit??b.dataset.report))
+      for(const [row,ids] of shortcuts){
+        if(ids.every(id=>live.has(id)))continue
+        if(document.activeElement===row)$('deskClose').focus()
+        row.remove()
+        shortcuts.delete(row)
+      }
+    }
+    if(!filter)return
+    for(const row of $('unitList').children){
+      const hidden=!filter.includes(row.dataset.unit)
+      if(row.hidden!==hidden)row.hidden=hidden
+    }
+  }
+  function names(members,ids,clusters=[]){
     if(!desk.hidden)return
     open('Names',$('map'))
-    $('deskTitle').textContent='Chart names'
+    filter=ids
+    $('deskTitle').textContent=ids?'Overlapping names':'Chart names'
     for(const member of members){
+      if(ids&&!ids.includes(member.id))continue
       const row=document.createElement('button')
       row.dataset.report=member.id
       row.textContent=member.name+' · Report'
       body.append(row)
     }
-    const current=body.querySelector('[data-unit][aria-pressed=true]')??body.querySelector('button')
+    for(const cluster of clusters){
+      const row=document.createElement('button')
+      row.textContent=cluster.ids.length+' names · '+cluster.names.join(', ')
+      row.onclick=e=>{
+        e.stopPropagation()
+        close(false)
+        names(members,cluster.ids)
+      }
+      shortcuts.set(row,cluster.ids)
+      body.insertBefore(row,$('unitList'))
+    }
+    filterNames()
+    const current=body.querySelector('[data-unit][aria-pressed=true]:not([hidden])')??body.querySelector('button:not([hidden])')
     if(current)current.focus()
     else body.append('No contacts reported')
   }
@@ -69,7 +106,7 @@ export function mountDesk(game,$,act){
     if(desk.dataset.page!=='Names'||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
     const step=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0
     if(!step)return
-    const rows=[...body.querySelectorAll('button')]
+    const rows=[...body.querySelectorAll('button:not([hidden])')]
     if(!rows.length)return
     e.preventDefault()
     const i=rows.indexOf(e.target)
@@ -78,9 +115,18 @@ export function mountDesk(game,$,act){
   task.onclick=()=>open('Orders',task)
   stations.onclick=()=>open('Stations',stations)
   $('deskClose').onclick=()=>close()
+  // Dismissing the chooser on open water must not also preview a heading.
+  $('map').addEventListener('pointerdown',e=>{
+    if(desk.hidden||desk.dataset.page!=='Names'||e.button!==0)return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    close()
+  },true)
   game.addEventListener('click',e=>{
     if(!game.classList.contains('patrolShell'))return
     const button=e.target.closest('button')
+    // A group opens on pointer release. Ignore its following canvas click.
+    if(filter&&e.target===$('map'))return
     if(!desk.hidden&&desk.dataset.page==='Names'&&body.contains(button)){
       close()
     }else if(button===act('rate')){
@@ -90,5 +136,5 @@ export function mountDesk(game,$,act){
       close()
     }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task)close(false)
   })
-  return {close,names}
+  return {close,names,filterNames}
 }

@@ -447,7 +447,12 @@ function inspectGroup(id){
   inspect(id)
   sheet.querySelector('[data-inspect][aria-pressed=true]').focus({preventScroll:true})
 }
-function chartSelection(id,incident,grouped){
+function chartSelection(id,incident,grouped,ids){
+  if(ids){
+    desk.close(false)
+    desk.names(s.battle.convoy?.members??[],ids)
+    return
+  }
   if(grouped&&convoyStop())id=incidentMember()
   if(!s.single||!s.battle.convoy?.members.some(v=>v.id===id))
     return selectTrack(id,incident)
@@ -1270,6 +1275,7 @@ function refresh(){
     $('unitList').hidden=!b.assigned
     if(b.assigned){
       objective=renderUnits(s,focusId,$,act,!shell)
+      desk.filterNames()
       if(s.single&&!shell){
         const order=$('helmOrder')
         order.firstElementChild.textContent=helmMode(s)
@@ -2894,7 +2900,13 @@ document.onkeydown=e=>{
     if(e.target===$('map')&&e.key==='Enter'&&!external&&!seaRequest&&!measuring&&!plotting&&$('patrolDesk').hidden){
       e.preventDefault()
       map.cancelDrag()
-      desk.names(s.battle.convoy?.members??[])
+      const members=s.battle.convoy?.members??[]
+      // Match the order of the public roster followed by civilian reports.
+      const roster=[...watchView(s).contacts,...members]
+      const groups=map.groups().map(ids=>({
+        ids,names:roster.filter(v=>ids.includes(v.id)).map(v=>subjectName(s,v.id))
+      }))
+      desk.names(members,null,groups)
       return
     }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}

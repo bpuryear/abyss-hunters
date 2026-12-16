@@ -1,0 +1,4022 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "00f4b0315bd31f0aed733aea84f35fc788e11f19434603721eae75078287b9e1",
+  "method": "Click and drag the measured center of the grouped caption ink in CSS pixels. Inspect only visible Names rows.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "start": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo"
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way"
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back"
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "zoom": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "menu0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "up0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": true
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "down0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "cancel0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "all0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "menu1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "up1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": true
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "down1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "cancel1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "all1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "outside": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": true,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "chart",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "back": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "beforeWater": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "water": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "keyboardFull": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "keyboardGroup": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedFull": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedAfterFull": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Chart names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedSecond": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedAfterSecond": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveStart": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.89529646181035,
+            "y": 327.8650928100498
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0592266951123,
+            "y": 366.60495878259985
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:25",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveGroup": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.89529646181035,
+            "y": 327.8650928100498
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0592266951123,
+            "y": 366.60495878259985
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:25",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveDismiss": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.92646358200875,
+            "y": 327.82004854913293
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0678334521674,
+            "y": 366.5894779239112
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:26",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveAll": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveAgain": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Chart names",
+        "rows": [],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveGroup1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveDismiss1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.9887496806915,
+            "y": 327.72992312968324
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0857985251788,
+            "y": 366.5571919909978
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:28",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveUnfiltered": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 509.9887496806915,
+            "y": 327.72992312968324
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0857985251788,
+            "y": 366.5571919909978
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:28",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveAfterUnfiltered": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 510.01986827169605,
+            "y": 327.6848416951534
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 530.0951571185061,
+            "y": 366.54038800081594
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Chart names",
+        "rows": [],
+        "controls": {
+          "clock": "03:29",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "start": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo"
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way"
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back"
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "zoom": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "menu0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "up0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": true
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "down0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "cancel0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "all0": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "menu1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "up1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": true
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "down1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "cancel1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "all1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "outside": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": true,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "chart",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "back": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "beforeWater": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "water": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "keyboardFull": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "keyboardGroup": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedFull": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedAfterFull": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Chart names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedSecond": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "pausedAfterSecond": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.86411355200755,
+            "y": 327.91012495583595
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0508703276543,
+            "y": 366.6199974534151
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveStart": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.8952964618104,
+            "y": 327.8650928100498
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.05922669511233,
+            "y": 366.60495878259985
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:25",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveGroup": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.8952964618104,
+            "y": 327.8650928100498
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.05922669511233,
+            "y": 366.60495878259985
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": true
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:25",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveDismiss": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveAll": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveAgain": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Chart names",
+        "rows": [],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveGroup1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Overlapping names",
+        "rows": [
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": true
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveDismiss1": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.95761471948026,
+            "y": 327.7749920350183
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0766906877742,
+            "y": 366.57355547400084
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Overlapping names",
+        "rows": [],
+        "controls": {
+          "clock": "03:27",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveUnfiltered": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.9887496806915,
+            "y": 327.72992312968324
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0857985251788,
+            "y": 366.5571919909978
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [
+          "2 names · Royal Viking Star, Fjord",
+          "2 names · Bergen, Puffin"
+        ],
+        "ranges": [],
+        "focus": "BUTTON",
+        "ring": true,
+        "desk": "Names",
+        "title": "Chart names",
+        "rows": [
+          {
+            "name": "◆ PETREL",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "KELDA",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "SKELD",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TERN",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "TRAFFIC",
+            "type": "unit",
+            "focused": false
+          },
+          {
+            "name": "FJORD · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "BERGEN · REPORT",
+            "type": "report",
+            "focused": false
+          },
+          {
+            "name": "PUFFIN · REPORT",
+            "type": "report",
+            "focused": false
+          }
+        ],
+        "controls": {
+          "clock": "03:28",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "liveAfterUnfiltered": {
+        "labels": [
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 445.9887496806915,
+            "y": 327.72992312968324
+          },
+          {
+            "name": "group",
+            "text": "2 names",
+            "x": 466.0857985251788,
+            "y": 366.5571919909978
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          }
+        ],
+        "exterior": false,
+        "camera": "View 274° W",
+        "shortcuts": [],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "title": "Chart names",
+        "rows": [],
+        "controls": {
+          "clock": "03:28",
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    }
+  ],
+  "losses": [],
+  "errors": []
+}

@@ -9,7 +9,7 @@ import {activity} from './civilian-report.js'
 import {escortAt} from './crossing.js'
 import {pairFrame,passageFrame} from './chart-frame.js'
 import {breadcrumbs} from './breadcrumbs.js'
-import {paintLabels} from './chart-labels.js'
+import {paintLabels,groupMarkers} from './chart-labels.js'
 import {convoyHull} from './formation.js'
 import {gridSpacing,planform} from './scale.js'
 import {vesselFor,regions} from './regions.js'
@@ -192,11 +192,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(centerRuler||!measure?.picking)preview()
     canvas.setPointerCapture(e.pointerId)
     // Keep the intended label if the boat moves before pointer release.
-    drag={measuring:measure?.active,id:e.pointerId,x:e.offsetX,y:e.offsetY,start:focus,hit:hits.find(v=>over(v,e))}
+    const hit=hits.find(v=>v.ids&&overLabel(v,e))??hits.find(v=>over(v,e))
+    drag={measuring:measure?.active,id:e.pointerId,x:e.offsetX,y:e.offsetY,start:focus,hit}
+  }
+  function overLabel(v,e){
+    return e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<(v.hitHeight??12)
   }
   function over(v,e){
     const x=e.offsetX-v.x,y=e.offsetY-v.y
-    if(Math.hypot(x,y)<(v.radius??18)||e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<(v.hitHeight??12))return true
+    if(Math.hypot(x,y)<(v.radius??18)||overLabel(v,e))return true
     if(!v.half)return false
     const a=v.heading*Math.PI/180
     return Math.abs(x*Math.cos(a)+y*Math.sin(a))<v.beam+4&&Math.abs(x*Math.sin(a)-y*Math.cos(a))<=v.half
@@ -242,7 +246,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       return
     }
     if(overview&&(!hit||plotting())){localView();repaint?.()}
-    else if(hit&&select&&!plotting())select(hit.id,hit.incident,hit.grouped)
+    else if(hit&&select&&!plotting())select(hit.id,hit.incident,hit.grouped,hit.ids)
     else steer(world({x:e.offsetX,y:e.offsetY}))
   }
   const X=x=>w/2+(x-focus.x)*scale,Y=y=>h/2-(y-focus.y)*scale
@@ -634,7 +638,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       notes.push({priority,x,y,color,lines:[[text,font]],...options})
     }
     function finishLabels(){
-      if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
+      if(layout){
+        notes.sort((a,b)=>a.priority-b.priority)
+        const collapse=edge&&!savedChart&&!draft&&!physical&&!paired&&!plotting()&&!measure?.active
+        paintLabels(c,collapse?groupMarkers(notes,w,h,sans):notes,blocks,w,h)
+      }
       if(center){
         // Leave the middle open so a mark at the cursor stays readable.
         c.save()
@@ -1312,5 +1320,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
   }
-  return {draw,adjust,navigate,cancelDrag,setInset,bookmark,subject,repaint:()=>repaint?.()}
+  const groups=()=>[...new Set(hits.map(hit=>hit.ids).filter(Boolean))]
+  return {draw,adjust,navigate,groups,cancelDrag,setInset,bookmark,subject,repaint:()=>repaint?.()}
 }
