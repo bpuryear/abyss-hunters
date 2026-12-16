@@ -1,0 +1,10 @@
+C04 1 switch candidate base
+C04 2 quarter candidate base
+C04 3 under candidate base
+C04 4 port candidate base
+C04 5 hold base candidate
+P9 1 switch base candidate
+P9 2 quarter candidate base
+P9 3 under base candidate
+P9 4 port base candidate
+P9 5 hold candidate base

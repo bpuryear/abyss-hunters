@@ -1,0 +1,144 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base": null,
+  "browser": "156.0.8078.79",
+  "historical": "b4fea71204a979e38e3017a34829e3800b629b1261a0ba97123f7c6020e1045a",
+  "frames": [
+    {
+      "file": "Haldor-beam.jpg",
+      "id": "Haldor",
+      "pose": "beam",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        146.87099350798667,
+        15.436763455367092,
+        0
+      ],
+      "distance": 147.68000000000006,
+      "rotation": [
+        -0.030436145980279886,
+        0.6919083999049719,
+        0.02921814998226213,
+        0.720751487595012
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 189830,
+      "points": 0,
+      "lines": 0,
+      "name": "Haldor",
+      "length": 142,
+      "beam": 21,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "captureSha256": "03b928bd191058389841f79d372cf6defbcceab7569462a977425f193f5da449"
+    },
+    {
+      "file": "Haldor-quarter.jpg",
+      "id": "Haldor",
+      "pose": "quarter",
+      "yaw": 132,
+      "pitch": 11,
+      "t": 3,
+      "eye": [
+        107.73125479339124,
+        28.17867243720815,
+        -97.0016575132505
+      ],
+      "distance": 147.68000000000004,
+      "rotation": [
+        -0.03715467336333079,
+        0.9034634518159795,
+        0.08002115162124156,
+        0.4194877075353099
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 189830,
+      "points": 0,
+      "lines": 0,
+      "name": "Haldor",
+      "length": 142,
+      "beam": 21,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "captureSha256": "5b4de13d5115d50e0cafeb4b7c7a6218cead01cfa5f0d3593dace668a6ee600b"
+    },
+    {
+      "file": "Haldor-raised.jpg",
+      "id": "Haldor",
+      "pose": "raised",
+      "yaw": 55,
+      "pitch": 26,
+      "t": 3,
+      "eye": [
+        108.72924942853456,
+        64.73865095781098,
+        76.13304007374364
+      ],
+      "distance": 147.68000000000006,
+      "rotation": [
+        -0.18898133235272505,
+        0.43562997207809623,
+        0.09408458816660477,
+        0.8750203847448048
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 189830,
+      "points": 0,
+      "lines": 0,
+      "name": "Haldor",
+      "length": 142,
+      "beam": 21,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "captureSha256": "deeb320cb84ce4fb16cdb10ad97c6d7594baf94985f25102b749a9d07c3688ff"
+    },
+    {
+      "file": "Haldor-motion.jpg",
+      "id": "Haldor",
+      "pose": "motion",
+      "yaw": 132,
+      "pitch": 11,
+      "t": 6,
+      "eye": [
+        107.73125479339126,
+        28.178672437208135,
+        -97.0016575132505
+      ],
+      "distance": 147.68000000000004,
+      "rotation": [
+        -0.03715467336333077,
+        0.9034634518159794,
+        0.08002115162124149,
+        0.41948770753531
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 189830,
+      "points": 0,
+      "lines": 0,
+      "name": "Haldor",
+      "length": 142,
+      "beam": 21,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "captureSha256": "8f9e18c20559456e49cf17db5e6a3f1cf208fa5e42f04f675d193c0c932d3315"
+    }
+  ],
+  "note": "Digest of original capture, before JPEG compression for review."
+}

@@ -1,4 +1,9 @@
 import * as T from 'three'
+import {atlanticRange} from './models/atlantic-range.js'
+import {atlanticStations,atlanticCasing,atlanticTail} from './models/atlantic-hulls.js'
+import {fleetOiler} from './models/fleet-oiler.js'
+import {fortStores} from './models/fort-stores.js'
+import {pennant,pennantMotion} from './models/pennant.js'
 
 import {drawMast,installMast} from './models/mast.js'
 
@@ -6,6 +11,11 @@ import {drawMast,installMast} from './models/mast.js'
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
 export function historical(unit,year,playerHull=false,flexible=false){
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
+  const stores=year===1987&&unit.name==='Fort Grange'
+  const oiler=year===1987&&unit.name==='Boris Chilikin'
+  const auxiliary=stores?fortStores:oiler?fleetOiler:unit.studio?.outfit
+  const rigging=[]
+  let tie,solidCount,hoist
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
   function tri(col,a,b,d){
@@ -39,6 +49,10 @@ export function historical(unit,year,playerHull=false,flexible=false){
   }
   const up=new T.Vector3(0,1,0)
   function pole(col,a,b,r=.055){
+    if(auxiliary&&r<.105){rigging.push([col,a,b,r]);return}
+    rod(col,a,b,r)
+  }
+  function rod(col,a,b,r){
     const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
     const ring=v=>Array.from({length:6},(_,i)=>{
       const t=i*Math.PI/3
@@ -52,8 +66,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const light=old?0xa9b2a9:0xb4c2c4
   const liner=shape==='liner',carrier=shape==='carrier',cargo=shape==='cargo',tanker=shape==='tanker'
   const trade=liner||cargo||tanker
-  const paint=trade?(liner?ink:seed%2?0x3b4845:0x394653):grey
-  const wall=trade?cream:light,deck=old?0x746959:0x47565b
+  const paint=unit.studio?.paint??(stores?0x64777f:oiler?0x455b61:trade?(liner?ink:seed%2?0x3b4845:0x394653):grey)
+  const wall=unit.studio?.wall??(auxiliary?0x98a8aa:trade?cream:light),deck=old?0x746959:0x47565b
   function mast(x,y,z,h){
     const point=[x,y+h,z+.6]
     pole(grey,[x,y,z],point,.2)
@@ -63,13 +77,14 @@ export function historical(unit,year,playerHull=false,flexible=false){
   }
   // The skin is unindexed for panel colours. Store smooth normals only for
   // its lathed surface so fittings and plate edges keep their sharp creases.
-  let sailBase
+  let sailBase,range
   const smooth=[]
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'
-    const stations=detailed?sableProfile():old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
-      [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]]
+    const atlantic=year===1987&&atlanticStations(unit)
+    const stations=atlantic||(detailed?sableProfile():old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
+      [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]])
     // Normalized axial station, radius and derivative. The paint strips
     // below use these same stations, including their original endpoints.
     function sableProfile(){
@@ -99,7 +114,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
       rings.push([z,r,slope])
     }
-    let prev,lastNormals
+    let prev,lastNormals,first
     for(const [k,[z,r,slope]] of rings.entries()){
       const normals=[]
       const ring=Array.from({length:sectors},(_,i)=>{
@@ -118,10 +133,12 @@ export function historical(unit,year,playerHull=false,flexible=false){
         smooth.push(lastNormals[i],normals[j],normals[i])
         tri(color,prev[i],ring[j],ring[i])
       }
+      if(k===0)first=ring
       prev=ring
       lastNormals=normals
     }
-    if(detailed)cap(skinColor,prev.reverse())
+    if(atlantic)cap(skinColor,first)
+    if(detailed||atlantic)cap(skinColor,prev.reverse())
     const tower=steam?.02:old?-.02:-.14+(seed%5)*.012
     const y=B*.5,h=B*(steam?.35:old?.51:.57)
     if(old){
@@ -239,6 +256,9 @@ export function historical(unit,year,playerHull=false,flexible=false){
         else pole(iron,[0,top+.14,z+d],[0,top+height,z+d],.105)
         pole(grey,[0,top+.14,z+d],[0,top+height*.58,z+d],.21)
       }
+    }else if(atlantic){
+      if(!flexible)range=atlanticRange(p,stations,sectors)
+      atlanticCasing({block,quad,tri,closeOnly:range?.closeOnly},unit)
     }else{
       block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
       block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
@@ -287,6 +307,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
       skin(0x655a46,ring(.67,42.27),ring(.71,42.01))
       skin(iron,ring(.55,42.5),ring(.67,42.27))
+    }else if(atlantic){
+      atlanticTail({quad,tri},unit)
     }else{
       block(skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
       block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
@@ -320,61 +342,88 @@ export function historical(unit,year,playerHull=false,flexible=false){
         if(sign>0)quad(col,at(a,lo),at(b,lo),at(b,hi),at(a,hi))
         else quad(col,at(b,lo),at(a,lo),at(a,hi),at(b,hi))
       }
-      // Stepped coaming, footplates and recessed covers.
-      block(iron,0,y-.21,-.074*L,B*.34,.29,L*.589,.64)
-      block(soot,0,y+.08,-.074*L,B*.245,.046,L*.575,.47)
-      for(const z of [-.315,-.244,.038,.169]){
-        block(pewter,0,y+.126,z*L,1.78,.067,1.94,.55)
-        block(skinColor,0,y+.193,z*L,1.53,.053,1.69,.49)
-        block(iron,0,y+.246,z*L,.18,.089,1.02)
-      }
-      const center=L*tower
-      block(iron,0,y+.13,center,.369*B,.36,.151*L,.16*B,.144)
-      block(soot,0,y+h-.84,center+.45,.285*B,.69,.1354*L,.134*B,.046)
-      for(const sign of [-1,1]){
-        strip(soot,sign,-1,-.89,-.45,.41)
-        strip(pewter,sign,-.89,-.834,-.45,.41)
-        strip(soot,sign,4.9,5,-.4,.34)
-        strip(iron,sign,5,5.13,-.4,.34)
-        strip(soot,sign,6.42,6.92,-.4,.24)
-        for(let i=0;i<30;i++){
-          const z=-.355+i*.019
-          patch(iron,sign,6.46,6.89,z,z+.017,.048)
-          patch(soot,sign,6.51,6.73,z+.002,z+.015,.067)
-          patch(soot,sign,5.54,5.73,z,z+.012)
+      if(atlantic){
+        // Shoulder paint starts where the curved bow reaches full beam.
+        const [[fore],[aft]]=stations.filter(([,radius])=>radius===1)
+        for(const sign of [-1,1]){
+          strip(soot,sign,-1,-.87,-.45,.41)
+          strip(pewter,sign,-.87,-.8,-.45,.41)
+          strip(soot,sign,4.84,5,-.45,.38)
+          strip(iron,sign,5,5.12,-.45,.38)
+          for(const z of [fore+.017,aft-.025])for(let i=0;i<9;i++){
+            const t=.15+i*.265
+            patch(stone,sign,t,t+.097,z,z+(i%2?.0034:.0063))
+          }
+          const panels=()=>{
+            for(let i=0;i<20;i++){
+              const z=fore+.035+i*(aft-fore-.07)/20
+              patch(iron,sign,5.57,5.87,z,z+.017)
+              patch(soot,sign,5.61,5.78,z+.002,z+.015,.051)
+            }
+          }
+          if(range)range.closeOnly(panels)
+          else panels()
         }
-        for(const z of [-.387,.224])for(let i=0;i<9;i++){
-          const t=.16+i*.268
-          patch(stone,sign,t,t+.097,z,z+(i%2?.0034:.0063))
+      }else{
+        // Stepped coaming, footplates and recessed covers.
+        block(iron,0,y-.21,-.074*L,B*.34,.29,L*.589,.64)
+        block(soot,0,y+.08,-.074*L,B*.245,.046,L*.575,.47)
+        for(const z of [-.315,-.244,.038,.169]){
+          block(pewter,0,y+.126,z*L,1.78,.067,1.94,.55)
+          block(skinColor,0,y+.193,z*L,1.53,.053,1.69,.49)
+          block(iron,0,y+.246,z*L,.18,.089,1.02)
         }
-        // Fictional yard insignia and a contrasting trim stripe around the sail.
-        const wall=(c,v,u,z0,z1,width)=>{
-          const at=(k,z)=>[sign*(.14*B+.031),y+h*k,center+z]
-          if(sign>0)quad(c,at(v,z0),at(u,z1),at(u,z1+width),at(v,z0+width))
-          else quad(c,at(v,z0+width),at(u,z1+width),at(u,z1),at(v,z0))
+        const center=L*tower
+        block(iron,0,y+.13,center,.369*B,.36,.151*L,.16*B,.144)
+        block(soot,0,y+h-.84,center+.45,.285*B,.69,.1354*L,.134*B,.046)
+        for(const sign of [-1,1]){
+          strip(soot,sign,-1,-.89,-.45,.41)
+          strip(pewter,sign,-.89,-.834,-.45,.41)
+          strip(soot,sign,4.9,5,-.4,.34)
+          strip(iron,sign,5,5.13,-.4,.34)
+          strip(soot,sign,6.42,6.92,-.4,.24)
+          for(let i=0;i<30;i++){
+            const z=-.355+i*.019
+            patch(iron,sign,6.46,6.89,z,z+.017,.048)
+            patch(soot,sign,6.51,6.73,z+.002,z+.015,.067)
+            patch(soot,sign,5.54,5.73,z,z+.012)
+          }
+          for(const z of [-.387,.224])for(let i=0;i<9;i++){
+            const t=.16+i*.268
+            patch(stone,sign,t,t+.097,z,z+(i%2?.0034:.0063))
+          }
+          // Fictional yard insignia and a contrasting trim stripe around the sail.
+          const wall=(c,v,u,z0,z1,width)=>{
+            const at=(k,z)=>[sign*(.14*B+.031),y+h*k,center+z]
+            if(sign>0)quad(c,at(v,z0),at(u,z1),at(u,z1+width),at(v,z0+width))
+            else quad(c,at(v,z0+width),at(u,z1+width),at(u,z1),at(v,z0))
+          }
+          wall(pewter,.77,.794,-.039*L,-.039*L,.083*L)
+          if(seed%3===2)wall(ochre,.47,.58,-.019*L,-.019*L,.038*L)
+          else for(const dz of (seed%3?[-.005*L]:[-.012*L,.002*L]))wall(stone,.39,.68,dz,dz+.013*L,.006*L)
+          for(let i=0;i<8;i++)wall(iron,.113+i*.071,.143+i*.071,.034*L,.034*L,.008*L)
+          for(let i=0;i<6;i++){
+            const z=center+L*(-.027+i*.011)
+            block(iron,sign*.142*B,y+h-.755,z,.064,.498,.0086*L)
+          }
+          for(let j=0;j<8;j++)block(skinColor,sign*.142*B,y+.091,L*(-.32+j*.071),.126,.066,.054*L)
         }
-        wall(pewter,.77,.794,-.039*L,-.039*L,.083*L)
-        if(seed%3===2)wall(ochre,.47,.58,-.019*L,-.019*L,.038*L)
-        else for(const dz of (seed%3?[-.005*L]:[-.012*L,.002*L]))wall(stone,.39,.68,dz,dz+.013*L,.006*L)
-        for(let i=0;i<8;i++)wall(iron,.113+i*.071,.143+i*.071,.034*L,.034*L,.008*L)
-        for(let i=0;i<6;i++){
-          const z=center+L*(-.027+i*.011)
-          block(iron,sign*.142*B,y+h-.755,z,.064,.498,.0086*L)
-        }
-        for(let j=0;j<8;j++)block(skinColor,sign*.142*B,y+.091,L*(-.32+j*.071),.126,.066,.054*L)
       }
     }
   }else{
     const y=Math.max(3.2,B*(carrier?.36:trade?.33:.28)),beam=carrier?B*.73:B
+    if(unit.studio?.launch)unit.studio.launch({block,pole,quad,tri})
+    else surface(y,beam)
+  }
+  function surface(y,beam){
     const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
     const outline=[...stations,...stations.slice().reverse().map(([z,r,h])=>[z,-r,h])]
     const layer=(height,w,l,rise)=>outline.map(([z,r,h])=>[r*beam*.5*w,height+h*rise,z*L*l])
-    const shuttle=tanker&&year===1987
     let prev=layer(-y*.95,.58,.81,0)
     cap(oxide,prev.slice().reverse())
     for(const [h,w,l,s,col] of [[-.45,.92,.95,0,oxide],[.48,.955,.966,0,ink],[y-.22,.999,.998,1.65,paint],[y,1,1,1.65,wall]]){
       const next=layer(h,w,l,s)
-      if(shuttle&&h===y-.22){
+      if(oiler&&h===y-.22){
         const stripe=layer(.85,.9576,.9679,.1)
         skin(0x8e9b91,prev,stripe)
         prev=stripe
@@ -382,7 +431,10 @@ export function historical(unit,year,playerHull=false,flexible=false){
       skin(col,prev,next)
       prev=next
     }
-    cap(deck,prev)
+    if(auxiliary){
+      // Join opposite stations so a raised bow does not lift the work deck.
+      for(let i=1;i<stations.length;i++)quad(deck,prev[i-1],prev.at(-i),prev.at(-i-1),prev[i])
+    }else cap(deck,prev)
     for(let i=0;i<prev.length;i++){
       const a=prev[i],b=prev[(i+1)%prev.length]
       const lift=v=>[v[0],v[1]+.82,v[2]]
@@ -412,7 +464,18 @@ export function historical(unit,year,playerHull=false,flexible=false){
         block(col,x,base+h*a,z+a,w,h*(b-a),1.34*w,.32*w,b-a)
       }
     }
-    if(carrier){
+    if(auxiliary){
+      tie=auxiliary({block,pole,quad,tri,
+        hanging(pivot,build){
+          const start=p.length/3
+          build()
+          hoist={start,end:p.length/3,pivot}
+        }
+      },L,B,y)
+      solidCount=p.length/3
+      for(const args of rigging)rod(...args)
+      pennant(quad,tie,stores)
+    }else if(carrier){
       const base=y+4.6,x=B*.35
       block(grey,0,y,0,beam*.89,3.7,L*.79,4)
       block(deck,0,base-.9,0,B,.9,L*.98,5)
@@ -475,45 +538,6 @@ export function historical(unit,year,playerHull=false,flexible=false){
         }
         for(let i=-2;i<=2;i++)pole(i?grey:oxide,[i*.78,y+.5,-L*.32],[i*.78,y+.5,L*.19],.24)
         for(let i=-3;i<3;i++)block(iron,0,y,i*L*.09,beam*.64,.28,1)
-        if(shuttle){
-          // Broken raised catwalk and two open transfer frames. Keep air
-          // between frames and house when seen as a small broadside.
-          const gold=0xe0a653
-          for(const [a,b] of [[-.34,-.21],[-.18,.04],[.07,.225]]){
-            const center=(a+b)*L/2,length=(b-a)*L
-            block(light,0,y+2.37,center,2.5,.32,length)
-            for(const side of [-1,1]){
-              block(iron,side*1.05,y+3.45,center,.09,.1,length)
-              for(let k=0;k<=5;k++)
-                block(grey,side*1.05,y,a*L+length*k/5,.19,3.5,.26)
-            }
-          }
-          for(const [t,height] of [[-.195,10],[.055,12.4]]){
-            const mid=t*L
-            block(iron,0,y,mid,15,1.05,4.8)
-            for(const side of [-1,1]){
-              const foot=side*6.6,tip=side*4.9
-              block(gold,foot,y+1,mid,1.5,1.3,3.1)
-              pole(light,[foot,y+2,mid],[tip,y+height,mid],.47)
-              pole(gold,[foot,y+2,mid],[foot,y+height*.77,mid+6],.22)
-              pole(ink,[tip,y+height,mid],[foot,y+height*.77,mid+6],.052)
-              block(iron,tip,y+height-1.8,mid,1.68,.52,2.2)
-            }
-            block(light,0,y+height-.55,mid,11.9,.74,1.4)
-            block(iron,0,y+height+.2,mid,5,.24,1.44)
-          }
-          block(wall,0,y,-L*.368,10,2.4,8,.5)
-          block(iron,0,y+2.4,-L*.368,10.6,.3,8.35)
-          mast(0,y+2.7,-L*.37,7)
-          const front=z-L*.046
-          for(const side of [-1,1]){
-            block(grey,side*7.66,top-2.8,front,4.5,.35,5.9)
-            block(cream,side*8.3,top-2.45,front,3.04,.89,5.55)
-            block(ink,side*8.3,top-1.56,front,3.04,.75,5.55)
-            block(light,side*8.3,top-.81,front,3.24,.24,5.83)
-            pole(grey,[side*6.07,top-5.6,front],[side*9.2,top-2.7,front],.17)
-          }
-        }
       }else if(cargo){
         for(const t of old?[-.31,-.17,.21,.34]:[-.31,-.17,-.03,.11]){
           block(iron,0,y+.04,t*L,beam*.67,.83,.11*L,.47)
@@ -552,7 +576,13 @@ export function historical(unit,year,playerHull=false,flexible=false){
   geo.computeVertexNormals()
   const root=new T.Group()
   for(const [i,v] of smooth.entries())geo.attributes.normal.setXYZ(i,v.x,v.y,v.z)
+  if(hoist)root.userData.hoist=hoist
   if(sailBase)root.userData.sailBase=sailBase
+  if(tie){
+    root.userData.flyPennant=pennantMotion(geo,tie,solidCount)
+    root.userData.flyPennant(0,0,0)
+  }
+  range?.install(root,geo)
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   if(mastRig)installMast(root,mastRig)

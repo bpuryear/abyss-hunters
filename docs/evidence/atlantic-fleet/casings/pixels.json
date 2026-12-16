@@ -1,0 +1,50 @@
+{
+  "victor-iii": {
+    "count": 334,
+    "above8": 4,
+    "above16": 0,
+    "maximum": 15,
+    "bounds": [
+      740,
+      386,
+      901,
+      432
+    ]
+  },
+  "oberon": {
+    "count": 347,
+    "above8": 39,
+    "above16": 2,
+    "maximum": 21,
+    "bounds": [
+      691,
+      361,
+      1333,
+      747
+    ]
+  },
+  "boris-chilikin": {
+    "count": 1,
+    "above8": 0,
+    "above16": 0,
+    "maximum": 1,
+    "bounds": [
+      1157,
+      98,
+      1157,
+      98
+    ]
+  },
+  "fort-grange": {
+    "count": 1,
+    "above8": 0,
+    "above16": 0,
+    "maximum": 1,
+    "bounds": [
+      1157,
+      98,
+      1157,
+      98
+    ]
+  }
+}

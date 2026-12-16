@@ -1,0 +1,39 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha256": "1d53a0d5594e21146e180c5bc9064e4fcd932e3ceaf79ec7f622a5af4894b795",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "under",
+    "surface",
+    "east",
+    "southeast"
+  ],
+  "errors": [],
+  "under": {
+    "depth": "38 m",
+    "direction": "View 274° W",
+    "clock": "00:00 / 22:00",
+    "sea": true
+  },
+  "surface": {
+    "depth": "0 m",
+    "direction": "VIEW 272° W",
+    "clock": "01:36 / 22:00",
+    "sea": true
+  },
+  "east": {
+    "depth": "0 m",
+    "direction": "VIEW 086° E",
+    "clock": "01:36 / 22:00",
+    "sea": true
+  },
+  "southeast": {
+    "depth": "0 m",
+    "direction": "VIEW 125° SE",
+    "clock": "01:36 / 22:00",
+    "sea": true
+  }
+}
