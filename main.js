@@ -306,6 +306,7 @@ function refreshBattleSlot({slot,expected}=battleSnapshot()){
   titleSlot=slot
   const resume=act('continueBattle')
   const focused=menu.contains(document.activeElement)?document.activeElement:null
+  $('backupNotice').textContent=slot.recovered?'Manual save · '+rejectedJournal(expected.current):''
   resume.hidden=!slot.state&&!slot.invalid
   resume.dataset.hint=slot.state?'Opens on the paused chart. {pause} resumes play.':
     rejectedJournal(expected?.current??expected?.prior)+' Review recovery details.'
