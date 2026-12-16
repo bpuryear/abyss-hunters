@@ -283,3 +283,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/deck-glass` on #267. [Check glass and deck reflections on the four lamp designs](docs/DECK_GLASS.md) at Dusk, scrub the motion, switch among three power levels, and verify near and far transitions in Coastal drill scenarios 4 and 5. Build retains the simulation and controls.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/northern-escorts` on #268. [Compare Danish, Belgian, West German and Dutch ships](docs/NORTHERN_ESCORTS.md) in the 1987 Coastal drill scenarios 4 and 5. Check deck animation, Home, chart, zoom and restored ship names. Build retains traffic, campaign and controls.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/fleet-streams` on #269. [Check fleet packing](docs/FLEET_STREAMS.md), compare startup and repeated patrol memory, and match Coastal drill renders, Home and restored crossings. Build owns patrol and campaign logic.
