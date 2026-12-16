@@ -81,6 +81,13 @@ export function careerTask(s){
     if(surveyWindowOpen(s))return {task:'Free patrol · '+patrolArea(c),deadline:'Survey out of reach · Continue patrol'}
     if(c.survey){
       const {x,y,radius,due,seconds,at}=c.survey
+      if(c.suppliesAt)return {task:'Report sent · Supplies aboard',deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}
+      const pier=optionalSupplies(s)
+      if(pier){
+        const near=canTakeSupplies(s),meters=Math.ceil(Math.hypot(s.x-pier.x,s.y-pier.y))
+        return {task:'Weather report sent',pierOffer:near?'In range':meters+' m away',
+          deadline:near?'Pier in range · By 06:20 UTC':'Optional pier · '+meters+' m'}
+      }
       if(at||s.time>=due)return {task:at?'Weather report sent':'Survey expired',
         deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}
       const distance=Math.ceil(Math.hypot(s.x-x,s.y-y))

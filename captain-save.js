@@ -75,7 +75,8 @@ function lateReturn(first,waiting=false,ended=false){
   return saved
 }
 function patrolOutcome(c){
-  if(c.suppliesAt!=null)return {collectedAt:c.pickup.at,suppliesAt:c.suppliesAt}
+  if(c.suppliesAt!=null)return c.survey?{reportedAt:c.survey.at,suppliesAt:c.suppliesAt}:
+    {collectedAt:c.pickup.at,suppliesAt:c.suppliesAt}
   if(!c.survey)return {collectedAt:c.pickup?.at??null}
   const {at,volunteeredAt}=c.survey
   return volunteeredAt==null?{reportedAt:at??null}:{volunteeredAt,reportedAt:at??null}
@@ -83,8 +84,13 @@ function patrolOutcome(c){
 function validOutcome({mission,events},time,result,scheduled){
   const {collectedAt,reportedAt,volunteeredAt,suppliesAt}=result
   const followup=suppliesAt!==undefined
-  if(followup&&(mission!=='recovery'||!returnTime(collectedAt)||!returnTime(suppliesAt)||
-    suppliesAt<collectedAt||suppliesAt>Math.min(time,pickupDue('replacement'))))return false
+  if(followup){
+    if(!returnTime(suppliesAt)||suppliesAt>Math.min(time,pickupDue('replacement')))return false
+    if(mission==='survey'){
+      if(!scheduled||!events.includes(morrowWindow)||!events.includes('west-pier-replacement')||
+        !returnTime(reportedAt)||suppliesAt<=reportedAt)return false
+    }else if(mission!=='recovery'||!returnTime(collectedAt)||suppliesAt<collectedAt)return false
+  }
   const voluntary=volunteeredAt!==undefined
   if(Object.keys(result).length!==(voluntary||followup?3:2))return false
   if(voluntary&&(!scheduled||mission!=='explore'||!Number.isInteger(volunteeredAt)||

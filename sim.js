@@ -129,7 +129,8 @@ export function order(s,key,value) {
       return true
     }
     s.battle.career.suppliesAt=s.time
-    report(s,'Supplies aboard from West Pier. Return to port to deliver both cargoes.')
+    report(s,s.battle.career.survey?'West Pier supplies aboard. Survey credited. Return to Faslane for the delivery assist.':
+      'Supplies aboard from West Pier. Return to port to deliver both cargoes.')
     return true
   }
   if(key==='takeMail'){

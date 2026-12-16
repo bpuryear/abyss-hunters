@@ -7,7 +7,7 @@ import {campaignHistory} from '../captain-timeline.js'
 import {prepareDeparture} from '../captain-flow.js'
 import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
-import {captainKey,loadCaptain,nextCaptain,endCaptain} from '../captain-save.js'
+import {captainKey,loadCaptain,nextCaptain,endCaptain,settleCaptain} from '../captain-save.js'
 
 const out=process.env.OUT||'results/captain-headlines',body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const fixture=async path=>JSON.parse(await readFile(new URL('../docs/evidence/'+path,import.meta.url)))
@@ -32,6 +32,35 @@ if(process.argv.includes('--optional')){
     assert.equal(state.result,'ceasefire')
     assert.ok(endCaptain(career,state,first,store).ok)
     cases.push({id,first,ending:raw})
+  }
+}
+if(process.argv.includes('--survey-pier')){
+  cases.length=0
+  for(const id of ['delivered','aboard']){
+    let raw=port
+    const store={getItem:()=>raw,setItem:(_,value)=>{raw=value}}
+    const career=nextCaptain(loadCaptain(store).career,'survey')
+    const {state:s}=prepareDeparture(career,true)
+    function advance(t){
+      while(!s.result&&s.time<t){step(s);respond(s)}
+    }
+    advance(480)
+    order(s,'speed',0)
+    advance(550)
+    assert.equal(s.battle.career.survey.at,549)
+    order(s,'heading',255)
+    order(s,'speed',9)
+    advance(960)
+    assert.ok(order(s,'takeSupplies'))
+    if(id==='delivered')order(s,'guide')
+    else order(s,'speed',0)
+    advance(2700)
+    if(id==='delivered'){
+      assert.ok(settleCaptain(career,s,port,store).ok)
+      assert.ok(endCaptain(loadCaptain(store).career,null,raw,store).ok)
+    }else assert.ok(endCaptain(career,s,port,store).ok)
+    assert.ok(loadCaptain(store).ended)
+    cases.push({id,first:port,ending:raw})
   }
 }
 const url='http://localhost/play'
@@ -95,19 +124,25 @@ async function play(width,height,scale){
       await shot(id+'-headlines')
       const stories=p.locator('#panel button[data-story]')
       const indices=await stories.evaluateAll(nodes=>nodes.map(n=>n.dataset.story))
-      assert.equal(indices.length,4)
+      const surveyPier=id==='delivered'||id==='aboard'
+      assert.equal(indices.length,surveyPier?5:4)
       assert.equal(run.news.storyFocus,indices[0])
       const copy=await stories.allInnerTexts()
       const ferry={Lark:'Lark took Morrow’s passengers',Sable:'Sable takes Morrow’s passengers',none:'No relief vessel available'}
       assert.ok(copy[2].includes(ferry[career.portReport.responder]))
       const outcome={A:'Sable delivers pier supplies',B:'Sable collects island mail',C:'Island mail pickup closes',
         pier:'West Pier pickup closes',mail:'Island mail pickup closes',sent:'Morrow sailed',missed:'Morrow stayed at Linden Roads'}
-      assert.ok(copy[3].includes(outcome[id]))
+      assert.ok(copy[3].includes(surveyPier?'Morrow sailed':outcome[id]))
+      if(surveyPier){
+        assert.match(run.review.text,/Survey credited on transmission/)
+        assert.match(copy[4],/Sable collects pier supplies/)
+        assert.match(copy[4],id==='delivered'?/One West Pier assist credited/:/No delivery was credited/)
+      }
       if(id==='pier'||id==='mail'){
         assert.match(copy[3],/optional on free patrol/)
         assert.match(run.review.text,/No pickup assigned. Optional pickup closed/)
       }
-      const seconds=[89100,1200,career.portReport.at,{A:88164,B:86847,C:87300,pier:87600,mail:87300,sent:87900,missed:87900}[id]]
+      const seconds=[89100,1200,career.portReport.at,surveyPier?87900:{A:88164,B:86847,C:87300,pier:87600,mail:87300,sent:87900,missed:87900}[id],87360]
       for(const [j,key] of indices.entries()){
         assert.match(key,/^(0|[1-9]\d*)$/)
         const event=history[Number(key)]
@@ -123,7 +158,7 @@ async function play(width,height,scale){
         assert.equal(frame.titleText,event.title)
         assert.equal(frame.focus,'eventSeek')
         if(!j)await shot(id+'-event')
-        if(j===3)await shot(id+'-outcome')
+        if(j===indices.length-1)await shot(id+'-outcome')
         await enter('#backToReview')
         const back=await read('return '+j)
         assert.equal(back.text,run.news.text)

@@ -1283,6 +1283,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
     else updateCell(surveyStatus,volunteer.dataset.act==='takeSupplies'?
       (offered?'Supplies available · Tab to collect':s.battle.career?.freePier?
         (optionalSupplies(s)?'Outside 400 m · Return within range before the pier closes':'Pier closed · Free patrol continues'):
+        s.battle.career?.survey?'Pickup unavailable · Survey credited':
         optionalSupplies(s)?'Outside transfer circle · Recorder aboard':'Pier closed · Recorder aboard'):
       volunteer.dataset.act==='takeMail'?
       (offered?'Mail available · Tab to collect':optionalMail(s)?'Outside 400 m · Return within range before mail closes':'Mail closed · Free patrol continues'):
@@ -2270,7 +2271,9 @@ function battleBriefLabel(state){
 function singleOrders(){
   if(s.battle.career){
     const {ferry:f,pickup:p,survey}=s.battle.career
-    const task=survey?(survey.at?'Weather report sent to Morrow.':s.time>=survey.due?'Survey expired. No weather report sent.':
+    const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
+      survey&&optionalSupplies(s)?'Weather report sent to Morrow. Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Delivery to Faslane earns one West Pier assist.':
+      survey?(survey.at?'Weather report sent to Morrow.':s.time>=survey.due?'Survey expired. No weather report sent.':
       'Linden Roads · Stay within 500 m at 4 kn or less for 60 continuous seconds by 06:20 UTC. Leaving or speeding up resets the count. The report goes to Morrow automatically.'):
       s.battle.career.suppliesAt?'Weather recorder and pier supplies aboard. Return to port to deliver both.':
       s.battle.career.freePier&&optionalSupplies(s)?'Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist or sail on.':

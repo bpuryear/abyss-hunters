@@ -71,6 +71,11 @@ export function optionalSupplies(s){
   const c=s.battle?.career
   if(s.result||s.time>pierSite.due)return
   if(c?.freePier&&!c.pickup)return pierSite
+  if(c?.mission==='survey'&&c.morrowWindow&&!c.legacy&&c.survey.at&&!c.suppliesAt){
+    // Even full speed with a favourable current covers less than 16 m per tick.
+    const reach=pierSite.radius+(pierSite.due-s.time)*16
+    if(Math.hypot(s.x-pierSite.x,s.y-pierSite.y)<=reach)return pierSite
+  }
   if(c?.mission==='recovery'&&c.pickup.at&&!c.suppliesAt)return pierSite
 }
 export function canTakeSupplies(s){
