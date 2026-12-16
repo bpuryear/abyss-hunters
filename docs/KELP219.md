@@ -26,7 +26,7 @@ Both reviewers found the initial plants useful for scale but too evenly spaced. 
 
 The same reviewers compared four unlabeled pairs with varying order. Seven votes favoured the revision. One tied on the beam shot because the first pass retained more distant leaf detail. Pale bases still show at the right edge, the plants share one underlying silhouette, and the foreground sediment looks pixelated. This internal comparison used the Cold Waters composition study as context. A competitive win remains unverified.
 
-The [camera rise](evidence/core219/play/report.json) sampled five additional frames between [3.4 m below](evidence/core219/play/rise-37.jpg) and [12.2 m above](evidence/core219/play/rise-60.jpg) the surface. All completed without GL errors. A thin right-edge line remains [2.7 m below](evidence/core219/play/rise-38.jpg) where the coast remains enabled. These samples do not exclude a visible transition at 3 m or a change in plant detail at 25 m. Adaptive mode can hide vegetation when it lowers resolution.
+The [camera rise](evidence/core219/play/report.json) sampled five additional frames between [3.4 m below](evidence/core219/play/rise-37.jpg) and [12.2 m above](evidence/core219/play/rise-60.jpg) the surface. All completed without GL errors. A thin right-edge line remains [2.7 m below](evidence/core219/play/rise-38.jpg) where the coast remains enabled. These samples do not exclude a visible transition at 3 m or a change in plant detail at 25 m. The original Adaptive mode hid vegetation at low resolution. [The revised renderer](KELP_ADAPTIVE.md) keeps the plants visible.
 
 ## Measurements
 

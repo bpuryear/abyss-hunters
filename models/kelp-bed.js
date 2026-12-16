@@ -48,9 +48,10 @@ function stand(uniforms,common){
   }
   geometry.setAttribute('collapse',new T.BufferAttribute(gunzipSync(decode(data.collapse)),1))
   const material=new T.ShaderMaterial({
-    side:T.DoubleSide,vertexColors:true,uniforms:{...uniforms,targets:{value:destinations(geometry)},swellTime:{value:0}},
+    side:T.DoubleSide,vertexColors:true,uniforms:{...uniforms,targets:{value:destinations(geometry)},swellTime:{value:0},reduced:{value:false}},
     vertexShader:`
       uniform float swellTime;
+      uniform bool reduced;
       attribute vec3 fanPosition,fanNormal,spirePosition,spireNormal;
       uniform highp sampler2D targets;
       attribute float habit,cover,collapse;
@@ -94,6 +95,15 @@ function stand(uniforms,common){
         }
         // The coarse strip samples only the bright outer edges. Carry a
         // transverse coordinate so the centre keeps its deeper green.
+        // The lowest Adaptive steps also draw strips in the foreground.
+        if(reduced){
+          w=1.;
+          // A 12–18 mm stem often falls between samples at 480 px.
+          // Broaden its two opposite edges without moving the centre.
+          if(gl_VertexID>=${data.ranges[0].vertices}&&gl_VertexID<${bladeStart}){
+            blade.xz+=.012*n.xz;
+          }
+        }
         int id=gl_VertexID-${bladeStart};
         float u=float(max(id,0)%4)/3.;
         ribbon=vec3(mix(u,step(.5,u),w),blade.y,w);
@@ -220,11 +230,11 @@ export function kelpBed(uniforms,common){
   const clip=new T.Matrix4(),frustum=new T.Frustum()
   const sphere=new T.Sphere(),eye=new T.Vector3(),matrix=new T.Matrix4(),scale=new T.Vector3()
   let meshes=[],chart,u,v,sites=[]
-  return (floor,bed,camera,seconds,light)=>{
+  return (floor,bed,camera,seconds,eco,reduced=false)=>{
     for(const mesh of meshes){mesh.visible=false;mesh.count=0}
     if(!floor)return
     floor.material.uniforms.hasKelp.value=false
-    if(light||!bed)return
+    if(eco||!bed)return
     const anchor=floor.material.uniforms.anchor.value
     if(chart!==bed||u!==anchor.x||v!==anchor.y){
       chart=bed
@@ -253,7 +263,7 @@ export function kelpBed(uniforms,common){
         meshes=stand(uniforms,common)
         floor.add(...meshes)
       }
-      const mesh=meshes[d2<=25*25?0:1]
+      const mesh=meshes[!reduced&&d2<=25*25?0:1]
       matrix.makeRotationY(site.angle).scale(scale.setScalar(site.scale))
       matrix.setPosition(site.x-u,site.y-.068*site.scale,site.z-v)
       mesh.geometry.attributes.habit.setX(mesh.count,site.form)
@@ -262,6 +272,7 @@ export function kelpBed(uniforms,common){
     }
     for(const mesh of meshes){
       if(!mesh.count)continue
+      mesh.material.uniforms.reduced.value=reduced
       mesh.material.uniforms.swellTime.value=seconds%5
       for(const attr of [mesh.instanceMatrix,mesh.geometry.attributes.habit,mesh.geometry.attributes.cover]){
         attr.clearUpdateRanges()

@@ -857,7 +857,6 @@ export function createOcean(canvas){
  uniforms.sternPath={value:Array.from({length:12},()=>new T.Vector3())}
  uniforms.hullCount={value:0}
  uniforms.breakerIndex={value:-1}
- const breaker=bowFoam(scene,uniforms)
  uniforms.hulls={value:Array.from({length:3},()=>new T.Vector4())}
  function environment(geometry,vertexShader,fragmentShader){
    const mesh=new T.Mesh(geometry,new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader,fragmentShader}))
@@ -865,6 +864,7 @@ export function createOcean(canvas){
    scene.add(mesh)
    return mesh
  }
+ const breaker=bowFoam(scene,uniforms)
  const dome=new T.SphereGeometry(4500,32,24)
  const vertex=`varying vec3 p;void main(){p=position+modelMatrix[3].xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
  const underwater=environment(dome,vertex,'#define DEEP_VIEW 1\n'+surface)
@@ -1440,7 +1440,7 @@ export function createOcean(canvas){
        model.userData.setRiggingDetail(ppm)
      }
    }
-   kelp(patch,bed,camera,s.time+fraction,light)
+   kelp(patch,bed,camera,s.time+fraction,eco,light)
    gravel(patch,bed,camera,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)

@@ -1,0 +1,388 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "source": "c40233b",
+  "bundle": "159b901b63701a7c28a715f6eb32430272227981384d33d3e070592a521fb55f",
+  "frames": [
+    {
+      "name": "canopy",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "sha256": "ecdd17af903bf1b10e0ce503d2043afbdbbca3611db5e232e5212d699fbada77"
+    },
+    {
+      "name": "fronds",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "sha256": "e079b9106f7e5e3aad3cfe6eb56d20e4ff6c5b805eabc23b676e035cec60c108"
+    },
+    {
+      "name": "roots",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "sha256": "e8d45c7fcf06543b0f3fda36df0563fcb5bbb2607218a8c821407e70bccb9cbf"
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "pose": {
+      "x": -11125,
+      "y": -27700,
+      "depth": 9,
+      "heading": 0
+    },
+    "hullFloor": 20.628499999999995,
+    "bed": "gebco26-2-0"
+  },
+  "steps": [
+    {
+      "file": "canopy-start.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 800,
+      "draws": [
+        {
+          "count": 10,
+          "triangles": 20820
+        },
+        {
+          "count": 30,
+          "triangles": 6300
+        }
+      ],
+      "sha256": "f9851b49d733ffa9540fb645982162218e81dd7496611d4bacf39d3756614e31"
+    },
+    {
+      "file": "canopy-low.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 640,
+      "draws": [],
+      "sha256": "ba0394f8b7212d2c54d3e3c090793ed14fbd9a3e5cbd5c118c0cc99bbfdc4e82"
+    },
+    {
+      "file": "canopy-lowest.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 480,
+      "draws": [],
+      "sha256": "11e8fb1b53fee7cc2e7fb41a0a141162d4eb2741e09985d48fd2ef17ad579a89"
+    },
+    {
+      "file": "canopy-pause.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 1440,
+      "draws": [
+        {
+          "count": 10,
+          "triangles": 20820
+        },
+        {
+          "count": 30,
+          "triangles": 6300
+        }
+      ],
+      "sha256": "29acc3b29e7bed9f99bfc1de2cc3df2111cfd4912e9110ab4e0794a99d955911"
+    },
+    {
+      "file": "canopy-eco.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 480,
+      "draws": [],
+      "sha256": "6ff2b6ab155ba4d569bb66696610bb70dddd8c27e1a3de9c1ca9ab16be4e6130"
+    },
+    {
+      "file": "canopy-resume.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 640,
+      "draws": [],
+      "sha256": "ba0394f8b7212d2c54d3e3c090793ed14fbd9a3e5cbd5c118c0cc99bbfdc4e82"
+    },
+    {
+      "file": "canopy-restore.jpg",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "width": 800,
+      "draws": [
+        {
+          "count": 10,
+          "triangles": 20820
+        },
+        {
+          "count": 30,
+          "triangles": 6300
+        }
+      ],
+      "sha256": "f9851b49d733ffa9540fb645982162218e81dd7496611d4bacf39d3756614e31"
+    },
+    {
+      "file": "fronds-start.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 800,
+      "draws": [
+        {
+          "count": 4,
+          "triangles": 8328
+        },
+        {
+          "count": 40,
+          "triangles": 8400
+        }
+      ],
+      "sha256": "fdfc7ae34363bc3d33542efc26c436326a8914568037870c26358c8d99ac9f17"
+    },
+    {
+      "file": "fronds-low.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 640,
+      "draws": [],
+      "sha256": "bf6151110f97ab2fb6e6d1fbb95c610ad69649d2d508bd3f62dbd4199cca73d6"
+    },
+    {
+      "file": "fronds-lowest.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 480,
+      "draws": [],
+      "sha256": "125bece1b957d895b03bcb6e4b2fabacd819f8db85d5dff6c02ee41a20f00083"
+    },
+    {
+      "file": "fronds-pause.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 1440,
+      "draws": [
+        {
+          "count": 4,
+          "triangles": 8328
+        },
+        {
+          "count": 40,
+          "triangles": 8400
+        }
+      ],
+      "sha256": "4b23cff8932dc3f851242d904a67241887b4aa95fe573b1479ede2f35c251c93"
+    },
+    {
+      "file": "fronds-eco.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 480,
+      "draws": [],
+      "sha256": "125bece1b957d895b03bcb6e4b2fabacd819f8db85d5dff6c02ee41a20f00083"
+    },
+    {
+      "file": "fronds-resume.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 640,
+      "draws": [],
+      "sha256": "bf6151110f97ab2fb6e6d1fbb95c610ad69649d2d508bd3f62dbd4199cca73d6"
+    },
+    {
+      "file": "fronds-restore.jpg",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "width": 800,
+      "draws": [
+        {
+          "count": 4,
+          "triangles": 8328
+        },
+        {
+          "count": 40,
+          "triangles": 8400
+        }
+      ],
+      "sha256": "fdfc7ae34363bc3d33542efc26c436326a8914568037870c26358c8d99ac9f17"
+    },
+    {
+      "file": "roots-start.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 800,
+      "draws": [
+        {
+          "count": 5,
+          "triangles": 10410
+        },
+        {
+          "count": 38,
+          "triangles": 7980
+        }
+      ],
+      "sha256": "aea3a23390c07afee7a5f4c965b48d83193296bf8075d03648c1154ca07a5246"
+    },
+    {
+      "file": "roots-low.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 640,
+      "draws": [],
+      "sha256": "528e5feb3d4a306f1ed3a6b5790543e374a5040d4d8f45d3874d6f31347cb896"
+    },
+    {
+      "file": "roots-lowest.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 480,
+      "draws": [],
+      "sha256": "7926a62d8e9faa99d05514ed3cec69a54b5e0e3e5d3644147d53f77199ce3d02"
+    },
+    {
+      "file": "roots-pause.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 1440,
+      "draws": [
+        {
+          "count": 5,
+          "triangles": 10410
+        },
+        {
+          "count": 38,
+          "triangles": 7980
+        }
+      ],
+      "sha256": "ba9186b962533bc4826c039dc2644674581dd65582bf744f980e3732a079c789"
+    },
+    {
+      "file": "roots-eco.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 480,
+      "draws": [],
+      "sha256": "7926a62d8e9faa99d05514ed3cec69a54b5e0e3e5d3644147d53f77199ce3d02"
+    },
+    {
+      "file": "roots-resume.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 640,
+      "draws": [],
+      "sha256": "528e5feb3d4a306f1ed3a6b5790543e374a5040d4d8f45d3874d6f31347cb896"
+    },
+    {
+      "file": "roots-restore.jpg",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "width": 800,
+      "draws": [
+        {
+          "count": 5,
+          "triangles": 10410
+        },
+        {
+          "count": 38,
+          "triangles": 7980
+        }
+      ],
+      "sha256": "aea3a23390c07afee7a5f4c965b48d83193296bf8075d03648c1154ca07a5246"
+    }
+  ],
+  "passed": true
+}

@@ -12,13 +12,13 @@ function norway(){
   const s={battle:{relief164:2,index:0},hazards:[],x:-11125,y:-27700,depth:9}
   const bed=regionalBed(s),water=s.depth+2.3
   const [ground]=scene.children
-  return ({offset=110,heading=0,time=48.25,eco=false,deep=false,surface=false}={})=>{
+  return ({offset=110,heading=0,time=48.25,eco=false,reduced=false,deep=false,surface=false}={})=>{
     const state=deep?{...s,x:0,y:0}:s
     // Keep a fixed chart bearing to the boat while rotating the scene.
     camera.position.set(offset,surface?20:-3,0).applyAxisAngle(new T.Vector3(0,1,0),heading)
     const patch=floor(state,camera.position,heading,water,bed)
     camera.lookAt(0,0,0)
-    kelp(patch,bed,camera,time,eco)
+    kelp(patch,bed,camera,time,eco,reduced)
     scene.updateMatrixWorld()
     const visible=[]
     scene.traverseVisible(node=>{if(node.isInstancedMesh)visible.push(node)})
@@ -47,7 +47,7 @@ function norway(){
     for(const p of sites){
       const point=new T.Vector3(p.x-s.x,p.y+water,p.z+s.y).applyAxisAngle(new T.Vector3(0,1,0),heading)
       if(camera.position.distanceTo(point)>84||!frustum.intersectsSphere(new T.Sphere(point,1.9*p.scale)))continue
-      const tier=Number(camera.position.distanceTo(point)>25)
+      const tier=Number(reduced||camera.position.distanceTo(point)>25)
       point.y-=.068*p.scale
       forms[tier].push(Math.fround(p.form))
       roots[tier].push(new T.Matrix4().makeRotationY(heading+p.angle)
@@ -84,6 +84,27 @@ test('first draw with only distant kelp leaves the unused near mesh hidden',()=>
   assert.equal(poses[0],null)
   assert.equal(meshes[0].visible,false)
   assert.ok(poses[1])
+})
+
+test('reduced detail keeps every visible plant in the distant draw across full and Economy switches',()=>{
+  const frame=norway(),offset=105
+  const start=frame({offset,reduced:true,time:4.75})
+  const [near,far]=start.meshes,index=far.geometry.index,count=far.count
+  assert.equal(index.count,210*3)
+  function checkFrame(reduced,time){
+    const {meshes,poses,shade}=frame({offset,reduced,time})
+    start.meshes.forEach((mesh,i)=>assert.equal(mesh,meshes[i]))
+    assert.equal(near.count+far.count,count)
+    assert.equal(far.geometry.index,index)
+    assert.equal(far.material.uniforms.reduced.value,reduced)
+    assert.deepEqual(shade,start.shade)
+    if(reduced)assert.deepEqual(poses,start.poses)
+    else assert.ok(poses.every(Boolean))
+  }
+  checkFrame(false,5)
+  checkFrame(true,5.25)
+  frame({offset,reduced:true,eco:true})
+  checkFrame(true,6)
 })
 
 test('Norway instanced kelp stays chart aligned across turns and floor snaps',()=>{
@@ -160,6 +181,26 @@ test('each growth form survives a 25 m detail switch at the same root',()=>{
         }
       }
       assert.deepEqual(matches,[[Number(range>25),Math.fround(p.form)]])
+    }
+  }
+})
+
+test('reduced stem edges widen symmetrically around their original centres',()=>{
+  const {meshes:[,far]}=norway()({offset:105,reduced:true})
+  const {position,normal}=far.geometry.attributes,index=far.geometry.index
+  const match=far.material.vertexShader.match(/blade\.xz\+=(\.[0-9]+)\*n\.xz/)
+  assert.ok(match)
+  const amount=Number(match[1])
+  const point=i=>new T.Vector2(position.getX(i),position.getZ(i))
+  const edge=i=>point(i).addScaledVector(new T.Vector2(normal.getX(i),normal.getZ(i)),amount)
+  // Nine diametral strips follow the 48 stone triangles.
+  for(let i=48*3;i<(48+18)*3;i+=6){
+    for(const [a,b] of [[0,1],[2,5]]){
+      const left=index.getX(i+a),right=index.getX(i+b)
+      const mid=point(left).lerp(point(right),.5)
+      const x=edge(left),y=edge(right),width=x.distanceTo(y)
+      assert.ok(width>.03&&width<.045)
+      assert.ok(x.lerp(y,.5).distanceTo(mid)<.001)
     }
   }
 })

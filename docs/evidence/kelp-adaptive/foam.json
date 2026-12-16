@@ -1,0 +1,91 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "1e0bac99f1befc987b0f33a29283c05b556266d98a657f28b06d45aef521a284",
+  "quality": "balanced",
+  "runs": [
+    {
+      "name": "Fjord",
+      "id": "G1",
+      "frames": [
+        {
+          "angle": "beam",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-beam.jpg",
+          "sha256": "fa1c3cdbfdc0fc9b63df71c7dee2f877bae6fd6712707387eb032bde5ea28b28"
+        },
+        {
+          "angle": "quarter",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-quarter.jpg",
+          "sha256": "0e2723ebc58743a0b9044f02ecb084c387fa959ac4183537bbe6f1baaace1707"
+        },
+        {
+          "angle": "bow",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-bow.jpg",
+          "sha256": "ecbf9b4eecab0472ca113de73567834ad0a3c855d38aa0ee1f96db1124853f52"
+        },
+        {
+          "angle": "live",
+          "clock": "00:04 / 22:00",
+          "paused": false,
+          "subject": "OBSERVING AI · FJORD · 7.54 KM FROM SABLEVIEW 248° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+          "buffer": [
+            1440,
+            690
+          ],
+          "file": "fjord-live.jpg",
+          "sha256": "a9f66e3e4789ccf1c25e4588163a952da27b3692ef433dea62165c1bc42089e1"
+        },
+        {
+          "angle": "bow4",
+          "clock": "00:04 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-bow4.jpg",
+          "sha256": "ec14d29fef05c878d581dbb48806012e867eba75b250dba89a6d83d4210ca644"
+        }
+      ],
+      "start": [
+        "36",
+        "9",
+        "38"
+      ],
+      "details": "Fjord · Cargo liner\n7.54 km from Sable\nPilot · 11:00 (no cutoff) · With convoy\nWest exit · No convoy inside.\nThrough water\n035°\n9.0 kn\nOver ground\n029°\n9.8 kn\nCurrent to\n341°\n1.2 kn",
+      "end": [
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  ],
+  "errors": [],
+  "method": "Open ocean, Convoy, Follow. Photograph beam, quarter and a forward oblique orbit. Keep view, run four seconds at 1×, pause and repeat the oblique view. Hide the toolbar only in photos.",
+  "passed": true
+}

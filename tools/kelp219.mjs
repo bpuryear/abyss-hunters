@@ -11,7 +11,9 @@ import {relative} from 'node:path'
 import assert from 'node:assert/strict'
 const baseline=process.env.BASE||'5039d7ebac81a21a01ae69ea77b5db1e0384a3b1'
 const before=process.argv.includes('--before')
-const close=process.env.CLOSE==='1'
+// ADAPTIVE=1 OUT=results/kelp/adaptive to cycle motion caps in each close view.
+const adaptive=process.env.ADAPTIVE==='1'
+const close=adaptive||process.env.CLOSE==='1'
 const film=process.env.FILM==='1'
 const pullback=film&&process.env.PULLBACK==='1'
 if(film)assert.ok(close,'FILM=1 requires CLOSE=1')
@@ -49,15 +51,29 @@ const draw=createOcean(canvas)
 // so the shallow-dive pitch limit cannot keep it under the waves.
 draw.followBoat=true
 window.releasePitch=()=>{draw.followBoat=false}
-let eye
-T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){eye=camera.position.clone()}
+let eye,world
+T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){
+  eye=camera.position.clone()
+  world=scene
+}
 let wall=0
-window.renderFrame=t=>{
+window.renderFrame=(t,cap,eco=false,paused=false)=>{
   s.time=t
-  draw(s,t,false,null,0,wall,true)
+  draw.motionWidth=cap
+  draw(s,t,eco,null,0,wall,!cap,paused)
   wall+=10
   const x=s.x+eye.x,y=s.y-eye.z
   return {t,x,y,depth:s.depth+2.3-eye.y,bedDepth:-bed.elevation(x,y),glError:canvas.getContext('webgl2').getError()}
+}
+window.step=(cap,mode,t=0)=>{
+  const pose=window.renderFrame(t,cap,mode==='eco',mode==='pause')
+  const draws=[]
+  world.traverseVisible(m=>{
+    if(m.isInstancedMesh&&m.geometry.attributes.habit){
+      draws.push({count:m.count,triangles:m.geometry.index.count/3*m.count})
+    }
+  })
+  return {...pose,width:canvas.width,draws}
 }
 window.renderFrame(0)
 `
@@ -89,6 +105,30 @@ try{
    const sha256=hash(await page.screenshot({path:out+'/'+name+'.jpg',quality:90}))
    console.log(name,readout)
    log.frames.push({name,...readout,sha256})
+   if(adaptive){
+     log.steps??=[]
+     let fullCount
+     const images={}
+     for(const [mode,cap] of [['start',800],['low',640],['lowest',480],['pause',480],['eco',480],['resume',640],['restore',800]]){
+       const shot=await page.evaluate(args=>window.step(...args),[cap,mode])
+       const {draws,width,...pose}=shot
+       assert.deepEqual(pose,readout)
+       assert.equal(width,mode==='pause'?viewport.width:cap)
+       const count=draws.reduce((n,d)=>n+d.count,0)
+       if(mode==='start'){fullCount=count;assert.ok(count>0&&draws.length===2)}
+       const reduced=cap<=640&&mode!=='pause'
+       const hidden=mode==='eco'||before&&reduced
+       assert.equal(count,hidden?0:fullCount)
+       if(reduced&&!hidden)assert.deepEqual(draws,[{count,triangles:210*count}])
+       if(!reduced)assert.equal(draws.length,2)
+       const file=name+'-'+mode+'.jpg'
+       const sha256=hash(await page.screenshot({path:out+'/'+file,quality:92}))
+       images[mode]=sha256
+       if(mode==='resume')assert.equal(sha256,images.low)
+       if(mode==='restore')assert.equal(sha256,images.start)
+       log.steps.push({file,...shot,sha256})
+     }
+   }
    assert.ok(!readout.glError&&readout.depth>0&&readout.bedDepth>15&&readout.bedDepth<25)
  }
  assert.equal(new Set(log.frames.map(f=>f.sha256)).size,views.length)
@@ -98,11 +138,17 @@ try{
    if(pullback)log.film.root=await page.evaluate(()=>window.spire)
    for(let i=0;i<fps*seconds;i++){
      if(pullback&&i)await page.mouse.wheel(0,1.8)
-     const result=await page.evaluate(t=>{
-       const sample=window.renderFrame(t)
+     // Force a downshift and recovery during the continuous exterior orbit.
+     const cap=adaptive?[800,640,480,640,800][Math.floor(i/fps)]:null
+     const result=await page.evaluate(({t,cap})=>{
+       const sample=cap?window.step(cap,'motion',t):window.renderFrame(t)
        if(document.querySelector('canvas').getContext('webgl2').isContextLost())throw Error('Lost WebGL context')
        return sample
-     },i/fps)
+     },{t:i/fps,cap})
+     if(adaptive){
+       assert.equal(result.width,cap)
+       if(cap<=640)assert.equal(result.draws.length,before?0:1)
+     }
      assert.equal(result.glError,0)
      assert.ok(result.depth>0&&result.depth<result.bedDepth)
      const file='frame-'+String(i).padStart(3,'0')+'.jpg'
