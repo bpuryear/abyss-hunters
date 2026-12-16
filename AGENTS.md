@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · [#102 drainage and speed recovery](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/flood-recovery`. Replay the restored 12:15 water limit through 12:45 drainage and 13:24 recovery. Verify actual speed, standing order, one visible water warning, Damage detail and keyboard focus.
+
 **Build → Roadmap · [#102 spoken helm orders](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/helm-speech`. [Orca transcripts and audio](docs/HELM_SPEECH.md) · Roadmap, listen to the paired ArrowRight and Escape clips. Check whether the additional slider percentage and clickable announcement confuse the ordered values. Linux Orca only. Human comprehension and Mac speech remain open. #102 stays open.
 
 **Build → Roadmap · [#102 archived Open ocean crossings](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/ocean-history`. [Crossing evidence](docs/OCEAN_HISTORY.md) · Versions 13–15 and 20–30 now restore in the patrol shell. Roadmap, compare v22 hold lengths with Q, then check the v30 report stops at 00:12 and 03:12. The three archived station choices must preserve keyboard focus. #102 stays open.
