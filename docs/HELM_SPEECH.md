@@ -39,3 +39,21 @@ OUT=results/keyboard node tools/shell-input.mjs --keyboard-only
 ```
 
 For the previous build set BUILD to its offline HTML and pass --baseline to both helm-speech.mjs and helm-orca.mjs. The verifier checks English Orca utterances in sequence. Speech wording can vary across versions and preferences.
+
+## Crossing north with the heading keys
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) requires the keyboard and pointer to operate the same helm. On 95a0eaf the + and − buttons crossed north, but the native range stopped there. End followed by Right now orders 000° and Home followed by Left orders 359°. Up and Down follow the same directions. Only these endpoint steps change. The speed and depth ranges still stop at their limits.
+
+[Earlier chart](evidence/heading-north/before.jpg) · [Revised chart](evidence/heading-north/after.jpg) · [Revised exterior](evidence/heading-north/sea.jpg)
+
+The [baseline](evidence/heading-north/before.json) missed all 16 single steps across the two views, four repeated-key sequences and both recovery checks. On the [revised build](evidence/heading-north/after.json) both 960 × 540 at 120% and 1280 × 720 at 100% crossed north, preserved 036° actual at paused 00:00 and recovered the 001° order after reload. The manual save remained byte-identical. The [independent 1152 × 720 run](evidence/heading-north/independent.json) also checked repeated steps in both directions, a fresh pointer selection, the next arrow and visible focus on Escape.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/before.html OUT=results/north-old node tools/heading-north.mjs --baseline
+OUT=results/north-new node tools/heading-north.mjs
+OUT=results/north-keyboard node tools/shell-input.mjs --keyboard-only
+OUT=results/north-locks node tools/helm-locks.mjs
+```
+
+For [Orca output](evidence/heading-north/speech.txt), repeat the isolated procedure above with `--north` on both helm scripts. The first run lost focus while moving to Speed. A second run announced the north sequence but missed the initial Heading focus line while the page was still being read. After allowing 15 seconds for the extended run to settle, the full transcript check passed, including 359, 0, 1, 0, 359 degrees and the return to the actual reading. Linux Chromium also passed [live keyboard](evidence/heading-north/keyboard.json) and [locked control](evidence/heading-north/locks.json) checks. Fast navigation during automatic reading, human comprehension and Mac VoiceOver remain unverified.

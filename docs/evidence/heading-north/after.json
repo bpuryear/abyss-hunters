@@ -1,0 +1,507 @@
+{
+  "baseline": false,
+  "raw": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"heading\",37],[0,\"speed\",10],[0,\"depth\",39]],386443104]",
+  "browser": "156.0.8078.79",
+  "sha256": "a2deaca65a84087f06ec29ed270986235bc84190f061e02c8c6fde08f65af4d1",
+  "runs": [
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "steps": [
+        {
+          "action": "ArrowRight",
+          "expected": 0,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowLeft",
+          "expected": 359,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowDown",
+          "expected": 359,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowUp",
+          "expected": 0,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Decrease heading",
+          "expected": 359,
+          "view": "chart",
+          "focus": "Decrease heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Increase heading",
+          "expected": 0,
+          "view": "chart",
+          "focus": "Increase heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "repeat",
+          "expected": 1,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 001°",
+          "orders": [
+            1,
+            10,
+            39
+          ],
+          "speech": "1 degree ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowRight",
+          "expected": 0,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowLeft",
+          "expected": 359,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowDown",
+          "expected": 359,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowUp",
+          "expected": 0,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Decrease heading",
+          "expected": 359,
+          "view": "sea",
+          "focus": "Decrease heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Increase heading",
+          "expected": 0,
+          "view": "sea",
+          "focus": "Increase heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "repeat",
+          "expected": 1,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 001°",
+          "orders": [
+            1,
+            10,
+            39
+          ],
+          "speech": "1 degree ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "recovered",
+          "expected": 1,
+          "view": "chart",
+          "focus": null,
+          "actual": "036°",
+          "label": "Order 001°",
+          "orders": [
+            1,
+            10,
+            39
+          ],
+          "speech": "1 degree ordered",
+          "paused": true,
+          "time": "00:00"
+        }
+      ],
+      "tab": "Resume tab · 00:00 · 001°"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "action": "ArrowRight",
+          "expected": 0,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowLeft",
+          "expected": 359,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowDown",
+          "expected": 359,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowUp",
+          "expected": 0,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Decrease heading",
+          "expected": 359,
+          "view": "chart",
+          "focus": "Decrease heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Increase heading",
+          "expected": 0,
+          "view": "chart",
+          "focus": "Increase heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "repeat",
+          "expected": 1,
+          "view": "chart",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 001°",
+          "orders": [
+            1,
+            10,
+            39
+          ],
+          "speech": "1 degree ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowRight",
+          "expected": 0,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowLeft",
+          "expected": 359,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowDown",
+          "expected": 359,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "ArrowUp",
+          "expected": 0,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Decrease heading",
+          "expected": 359,
+          "view": "sea",
+          "focus": "Decrease heading",
+          "actual": "036°",
+          "label": "Order 359°",
+          "orders": [
+            359,
+            10,
+            39
+          ],
+          "speech": "359 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "Increase heading",
+          "expected": 0,
+          "view": "sea",
+          "focus": "Increase heading",
+          "actual": "036°",
+          "label": "Order 000°",
+          "orders": [
+            0,
+            10,
+            39
+          ],
+          "speech": "0 degrees ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "repeat",
+          "expected": 1,
+          "view": "sea",
+          "focus": "heading",
+          "actual": "036°",
+          "label": "Order 001°",
+          "orders": [
+            1,
+            10,
+            39
+          ],
+          "speech": "1 degree ordered",
+          "paused": true,
+          "time": "00:00"
+        },
+        {
+          "action": "recovered",
+          "expected": 1,
+          "view": "chart",
+          "focus": null,
+          "actual": "036°",
+          "label": "Order 001°",
+          "orders": [
+            1,
+            10,
+            39
+          ],
+          "speech": "1 degree ordered",
+          "paused": true,
+          "time": "00:00"
+        }
+      ],
+      "tab": "Resume tab · 00:00 · 001°"
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}
