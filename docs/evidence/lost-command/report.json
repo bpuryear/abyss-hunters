@@ -1,0 +1,96 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "db0e970e72577f09922219b25d5405dc31e3036d4bd20c9fcd7c25faf4023470",
+  "runs": [
+    {
+      "id": "1440-free",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "checkpoint": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"check\":2535865563}",
+      "departure": [
+        "36",
+        "9",
+        "38"
+      ],
+      "loss": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "terminal": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"loss\":{\"time\":305,\"reason\":\"Sable was lost. Flooding overwhelmed the crew.\"},\"check\":1421766510}",
+      "restored": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "warning": "Replace saved campaign?\n\nStarting this patrol will replace the loss report and earlier save for Commander Sam Reid. Single patrol saves stay separate.\n\nReplace and sailKeep campaign",
+      "recovered": [
+        "36",
+        "9",
+        "38"
+      ],
+      "replaced": true
+    },
+    {
+      "id": "1920-free",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "checkpoint": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"check\":2535865563}",
+      "departure": [
+        "36",
+        "9",
+        "38"
+      ],
+      "loss": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "terminal": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"loss\":{\"time\":305,\"reason\":\"Sable was lost. Flooding overwhelmed the crew.\"},\"check\":1421766510}",
+      "restored": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "warning": "Replace saved campaign?\n\nStarting this patrol will replace the loss report and earlier save for Commander Sam Reid. Single patrol saves stay separate.\n\nReplace and sailKeep campaign",
+      "recovered": [
+        "36",
+        "9",
+        "38"
+      ],
+      "replaced": true
+    },
+    {
+      "id": "1440-replacement",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "checkpoint": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":2219,\"reliefAvailable\":true}},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"check\":533516355}",
+      "departure": [
+        "36",
+        "9",
+        "38"
+      ],
+      "loss": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "terminal": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":2219,\"reliefAvailable\":true}},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"loss\":{\"time\":305,\"reason\":\"Sable was lost. Flooding overwhelmed the crew.\"},\"check\":3952206838}",
+      "restored": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "warning": "Replace saved campaign?\n\nStarting this patrol will replace the loss report and earlier save for Commander Sam Reid. Single patrol saves stay separate.\n\nReplace and sailKeep campaign",
+      "recovered": [
+        "36",
+        "9",
+        "38"
+      ],
+      "replaced": true
+    },
+    {
+      "id": "1920-replacement",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "checkpoint": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":2219,\"reliefAvailable\":true}},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"check\":533516355}",
+      "departure": [
+        "36",
+        "9",
+        "38"
+      ],
+      "loss": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "terminal": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":2219,\"reliefAvailable\":true}},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"loss\":{\"time\":305,\"reason\":\"Sable was lost. Flooding overwhelmed the crew.\"},\"check\":3952206838}",
+      "restored": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "warning": "Replace saved campaign?\n\nStarting this patrol will replace the loss report and earlier save for Commander Sam Reid. Single patrol saves stay separate.\n\nReplace and sailKeep campaign",
+      "recovered": [
+        "36",
+        "9",
+        "38"
+      ],
+      "replaced": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

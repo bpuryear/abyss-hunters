@@ -165,8 +165,8 @@ function matches(c,state,inputs){
 
 // Detect accidental corruption of the appointment and journal together.
 // The nested patrol still has its own checksum and deterministic replay.
-function checksum(career,journal){
-  const text=JSON.stringify([career,journal])
+function checksum(career,journal,loss){
+  const text=JSON.stringify(loss===undefined?[career,journal]:[career,journal,loss])
   let n=2166136261
   for(let i=0;i<text.length;i++)n=Math.imul(n^text.charCodeAt(i),16777619)
   return n>>>0
@@ -174,8 +174,8 @@ function checksum(career,journal){
 
 const invalid=()=>({ok:false,reason:'invalid'})
 
-function write(career,journal,expected,storage){
-  const raw=JSON.stringify({career,journal,check:checksum(career,journal)})
+function write(career,journal,expected,storage,loss){
+  const raw=JSON.stringify({career,journal,loss,check:checksum(career,journal,loss)})
   if(raw.length>maxLength)return invalid()
   try{
     storage??=globalThis.localStorage
@@ -258,6 +258,33 @@ export function endCaptain(career,state,expected,storage){
   }catch{return invalid()}
 }
 
+// A loss seals the last playable journal. It is never a port return or a
+// ceasefire. A deliberate rewind removes only this marker from the slot.
+function validLoss(c,loss){
+  return loss&&Object.keys(loss).length===2&&returnTime(loss.time)&&
+    loss.time>(Date.parse(c.calendar)-Date.parse(c.departure))/1000&&
+    !Number.isNaN(new Date(Date.parse(c.departure)+loss.time*1000).getTime())&&
+    typeof loss.reason==='string'&&loss.reason.length>0&&loss.reason.length<=512
+}
+
+export function loseCommand(career,state,expected,storage){
+  try{
+    const prior=loadCaptain({getItem:()=>expected})
+    const loss={time:state.time,reason:state.reason}
+    if(!prior.replay||state.result!=='loss'||state.hull!==0||!samePatrol(career,state)||
+      !validLoss(prior.career,loss)||!validCareer(career)||
+      JSON.stringify({...career,calendar:prior.career.calendar})!==JSON.stringify(prior.career))return invalid()
+    const saved=write(prior.career,JSON.parse(expected).journal,expected,storage,loss)
+    return saved.ok?{...saved,career:prior.career,loss}:saved
+  }catch{return invalid()}
+}
+
+export function restoreEarlier(expected,storage){
+  const prior=loadCaptain({getItem:()=>expected})
+  if(!prior.loss)return invalid()
+  return write(prior.career,JSON.parse(expected).journal,expected,storage)
+}
+
 export function loadCaptain(storage){
   let raw=null
   try{
@@ -266,15 +293,16 @@ export function loadCaptain(storage){
     if(raw===null)return {raw}
     if(typeof raw!=='string'||raw.length>maxLength)return {raw,error:true}
     const packet=JSON.parse(raw)
-    const {career,journal,check}=packet
-    if(Object.keys(packet).length!==3||!validCareer(career)||check!==checksum(career,journal))
+    const {career,journal,loss,check}=packet
+    if(Object.keys(packet).length!==(loss===undefined?3:4)||!validCareer(career)||check!==checksum(career,journal,loss))
       return {raw,error:true}
+    if(loss!==undefined&&(career.ending||inPort(career)||!validLoss(career,loss)))return {raw,error:true}
     if(career.ending)return journal===null?{raw,career,ended:true}:{raw,error:true}
     if(inPort(career))return journal===null?{raw,career,inPort:true}:{raw,error:true}
     if(typeof journal!=='string')return {raw,error:true}
     const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow))
     if(!replay||!matches(career,replay.state,replay.inputs)||career.calendar!==calendar(career.departure,replay.state.time))
       return {raw,error:true}
-    return {career,replay,raw}
+    return loss?{career,loss,raw}:{career,replay,raw}
   }catch{return {raw,error:true}}
 }

@@ -1,6 +1,6 @@
 import {ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
-import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
+import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
@@ -14,17 +14,17 @@ function escapeName(name){
 export function captainFlow(show,launch,button,home){
   let captain,expected
   function refresh(){
-    const {career,raw,error,inPort,ended}=loadCaptain()
+    const {career,raw,error,inPort,ended,loss}=loadCaptain()
     const resume=document.getElementById('continueCareer')
     resume.hidden=!career&&!(error&&raw)
-    resume.dataset.hint=career?'Commander '+career.name+' · '+career.boat+' · '+(ended?'Ceasefire':inPort?'In port · Faslane':assignment(career))+' · '+date(career,(Date.parse(career.calendar)-Date.parse(career.departure))/1000):'Campaign checkpoint unreadable.'
+    resume.dataset.hint=career?'Commander '+career.name+' · '+career.boat+' · '+(loss?'Command lost':ended?'Ceasefire':inPort?'In port · Faslane':assignment(career))+' · '+date(career,loss?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000):'Campaign checkpoint unreadable.'
   }
   window.addEventListener('storage',e=>{
     if(!document.getElementById('home').hidden&&(!e.key||e.key===captainKey))refresh()
   })
-  function create(name='',priorSeed=7){
+  function create(name='',priorSeed=7,back){
     captainForm(show,(entered,seed)=>{
-      if(!newCaptain(entered,'free',seed))return create('')
+      if(!newCaptain(entered,'free',seed))return create('',priorSeed,back)
       function choices(){
         const prior=loadCaptain()
         patrolBoard(show,entered,mission=>{
@@ -39,21 +39,30 @@ export function captainFlow(show,launch,button,home){
             launch(state,inputs)
           }
           if(!prior.raw)return sail()
-          show('Replace saved campaign?','<p>Starting this patrol will replace '+(prior.career?'Commander '+escapeName(prior.career.name)+'’s campaign':'the unreadable campaign checkpoint')+'. Single patrol saves stay separate.</p><button id="replaceCareer">Replace and sail</button><button id="keepCareer">Keep campaign</button>','')
+          const replaced=prior.loss?'the loss report and earlier save for Commander '+escapeName(prior.career.name):
+            prior.career?'Commander '+escapeName(prior.career.name)+'’s campaign':'the unreadable campaign checkpoint'
+          show('Replace saved campaign?','<p>Starting this patrol will replace '+replaced+'. Single patrol saves stay separate.</p><button id="replaceCareer">Replace and sail</button><button id="keepCareer">Keep campaign</button>','')
           document.getElementById('replaceCareer').onclick=sail
           const keep=document.getElementById('keepCareer')
-          keep.onclick=choices
+          keep.dataset.keepBoard=''
+          keep.onclick=prior.loss?resume:choices
           keep.focus()
-        },()=>create(entered,seed),seed)
+        },()=>create(entered,seed,back),seed)
       }
       choices()
     },name,priorSeed)
+    if(back){
+      const cancel=document.querySelector('#panel [data-act=close]')
+      cancel.dataset.keepBoard=''
+      cancel.onclick=e=>{e.stopPropagation();back()}
+    }
   }
   function resume(){
     const slot=loadCaptain()
     if(!slot.career)return show('Campaign unavailable','<p>The saved patrol is missing or unreadable. No checkpoint has been changed.</p>')
     captain=slot.career
     expected=slot.raw
+    if(slot.loss)return lost(slot)
     if(slot.ended)return retrospective(show,captain,home)
     if(captain.waiting)return awaitNews()
     if(slot.inPort)return port()
@@ -154,7 +163,41 @@ export function captainFlow(show,launch,button,home){
     if(!second&&!late)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
     document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,port)
   }
+  function lost(slot){
+    const {career:c,loss,raw}=slot
+    const checkpoint=date(c,(Date.parse(c.calendar)-Date.parse(c.departure))/1000)
+    show('Command lost',`
+      <div class="captainDate">${date(c,loss.time)}</div>
+      <p>Commander ${escapeName(c.name)} · HMS Sable<br>Patrol ${c.portReport?2:1} · ${assignment(c)}</p>
+      <p id="lossReason"></p>
+      <p>This command has ended. Continue campaign reopens this report.</p>
+      <div class="captainStamp">Earlier save</div>
+      <p>${checkpoint} · At sea<br>Loading rewinds this patrol and clears the loss.</p>
+      <button class="sail" id="loadEarlier">Load earlier save</button>
+      <p>A new campaign replaces this report and the earlier save only when you confirm departure.</p>
+      <button id="lossNew">New campaign</button>
+      ${button('home','Title screen')}`,'',false,'captain')
+    document.getElementById('lossReason').textContent=loss.reason
+    document.getElementById('loadEarlier').onclick=()=>{
+      const restored=restoreEarlier(raw)
+      if(!restored.ok)return show('Earlier save unavailable','<p>'+
+        (restored.reason==='changed'?'Another tab changed the campaign. Its save was kept.':'Could not restore the earlier patrol. Check browser storage and try again.')+
+        '</p>'+button('home','Title screen'),'')
+      resume()
+    }
+    document.getElementById('lossNew').onclick=()=>create('',7,()=>lost(slot))
+    const title=document.getElementById('panelTitle')
+    title.tabIndex=-1
+    title.focus()
+  }
   function result(s){
+    if(s.result==='loss'&&s.hull===0){
+      const saved=loseCommand(captain,s,expected)
+      if(saved.ok)return lost(saved)
+      return show('Command lost',record(s)+'<p>'+escapeName(s.reason)+'</p><p>'+
+        (saved.reason==='changed'?'Another tab changed the campaign. Its save was kept.':'Could not save the loss. Check the earlier checkpoint on the title screen.')+
+        '</p>'+button('home','Title screen'),'')
+    }
     if(s.result==='ceasefire')return conclude(s)
     if(s.result!=='win')return show(s.reason,record(s)+'<p>Continue campaign restores the last at-sea checkpoint.</p>'+button('home','Title screen'),'')
     const saved=settleCaptain(captain,s,expected)

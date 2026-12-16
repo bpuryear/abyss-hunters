@@ -4,7 +4,7 @@
 
 Choose **New campaign**, [name the commanding officer](evidence/captain-1984/name.jpg) and compare [Ferry request](evidence/captain-1984/preview-ferry.jpg) with [Free patrol](evidence/captain-1984/preview-free.jpg). The first playable service is the Royal Navy. HMS Sable uses the existing Trafalgar artwork and Norwegian Sea setting in a fictional 1984 conflict. The departure chart is schematic. Faslane is the home port and the voyage starts at sea.
 
-Previewing orders leaves the campaign untouched. Sailing saves the departure and opens the [paused chart](evidence/captain-1984/departure.jpg). Press Esc for **Save patrol**. [Continue campaign](evidence/captain-1984/continue.jpg) restores the named captain and the same mechanical state. Single patrol and Operations use their own saves.
+Previewing orders leaves the campaign untouched. Sailing saves the departure and opens the [paused chart](evidence/captain-1984/departure.jpg). Press Esc for **Save patrol**. [Continue campaign](evidence/captain-1984/continue.jpg) restores the named captain and the same mechanical state. Single patrol and Operations use their own saves. After losing Sable, see [Loss of command](#loss-of-command).
 
 ## Evidence
 
@@ -246,7 +246,7 @@ The test restores the full simulation at 86,399, 86,400 and 86,401 seconds. A si
 
 ## Remaining campaign work
 
-The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. At-sea journal replay is bounded to less than 48 simulated hours on the first patrol and 24 on the second. A first return commits without replay, including after the journal limit. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
+The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and the fate of a captain after losing a boat remain open. A lost command preserves the previous checkpoint for an explicit rewind. At-sea journal replay is bounded to less than 48 simulated hours on the first patrol and 24 on the second. A first return commits without replay, including after the journal limit. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
 
 ## Comparing time away
 
@@ -278,3 +278,14 @@ On 19 June, **View deadline** now opens the event that ruled out delivery. The s
 A separate Astra reader saw the stay in port and correctly reported one assist and no failed job. The heading “Mail pickup closed” briefly suggested a missed duty before the reader checked the detail. A fresh Astra reader identified the accepted job, the 06:20 miss and the separate 06:45 accord. The reader could not tell where Sable was at 06:20 or why it missed the pickup. The saved summary contains neither fact. The marker locates the opportunity. It does not reconstruct Sable’s track.
 
 Run `node --test captain-timeline.test.js` for simultaneous events, early returns and controlled final-second pickups through save and reload. After `npm run build && npm run offline`, repeat the Chromium runs with `node tools/captain-evidence.mjs` for [service links](evidence/pickup-history/links.json), `node tools/captain-ending.mjs` for [1× and 32× endings](evidence/pickup-history/accord.json) and `node tools/captain-timeline.mjs` for [forward and reverse review](evidence/pickup-history/timeline.json).
+
+## Loss of command
+
+If Sable is lost, the [dated report](evidence/lost-command/1440-replacement-loss.jpg) ends that command. **Continue campaign** reopens the report after a reload. There is no port return, extra service credit or automatic reassignment. The simulation establishes the boat’s loss. The captain’s fate remains unresolved.
+
+- **Load earlier save** clears the loss and [restores the paused patrol](evidence/lost-command/1440-replacement-recovered.jpg) at the displayed checkpoint. Progress since that save is discarded.
+- **New campaign** allows a preview. Back returns to the report. At the [replacement warning](evidence/lost-command/1920-free-warning.jpg), Keep campaign is focused. Only Replace and sail discards both the old report and the earlier save.
+
+The loss time and reason are included in the campaign checksum alongside the previous appointment and journal. Existing healthy checkpoints keep their format. If the browser refuses the write, the earlier save may still be available and the report warns that the loss could not be stored. A stale tab cannot replace an already changed checkpoint. Truly simultaneous writes remain untested.
+
+Run `node --test captain-loss.test.js` for nonzero checkpoints, changed slots, corrupt reports and failed writes. After `npm run build && npm run offline`, run `node tools/captain-loss.mjs` for the [four browser comparisons](evidence/lost-command/report.json). These start from saved departures on 18 and 19 June. A keyboard run in offline Chromium with a controlled clock reaches flooding loss at 06:05:05, then tests reload, both cancellation paths, rewind and confirmed replacement. The standalone save remains unchanged. A separate Astra reader of the first draft could not predict the result of Continue or New campaign. A fresh reader of the [revised report](evidence/lost-command/1440-free-loss.jpg) predicted all three choices, but needed to see setup to find Back.
