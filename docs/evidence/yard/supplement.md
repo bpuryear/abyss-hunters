@@ -1,0 +1,15 @@
+# Supplemental exterior references
+
+The four linked photographs or crops below were checked visually. None confirms a 1984 or 1987 appearance. No third-party artwork or photographs should ship with the project.
+
+| Family | Reference | Visible shape and limitations |
+|---|---|---|
+| Golf | [Side view in H. I. Sutton’s archive](https://github.com/h-i-sutton/h-i-sutton.github.io/blob/2eaf2a7378b0994a3b5ef934997063d47a55822a/images/GOLF.jpg) | A long, low hull supports a very prominent sail. Its higher front section steps down to a long, nearly level roof and a slanted trailing edge. Backlighting obscures the finish. The caption gives no individual boat or variant. |
+| Skipjack | [Processed crop](https://github.com/Cold-War-Iron-Curtain-Dev-Team/ColdWarIronCurtain/blob/7aca5c1eaa29379857c38c700d7149c7c6666e60/Cold%20War%20Iron%20Curtain/gfx/interface/doctrines/cwic/tracks/cw_track_submarines_e2.png) of a [circa 1965 photograph](https://commons.wikimedia.org/wiki/File:USS_Skipjack_(SSN-585)_underway,_circa_in_1965.jpg) per [credits](https://github.com/Cold-War-Iron-Curtain-Dev-Team/ColdWarIronCurtain/blob/7aca5c1eaa29379857c38c700d7149c7c6666e60/Cold%20War%20Iron%20Curtain/gfx/interface/doctrines/cwic/CREDITS.md) | The high front view shows a broad rounded bow and a narrow sail with a rounded leading edge. Foam obscures the sides, and the crop and dark processing prevent reliable length or paint comparisons. Only the derivative was accessible. |
+| November | [Oblique photograph in Sutton’s archive](https://github.com/h-i-sutton/h-i-sutton.github.io/blob/2eaf2a7378b0994a3b5ef934997063d47a55822a/images/sub_November.jpg) | A steep forward sail edge contrasts with a long sloping rear transition. A line of dark openings follows the upper hull. The tinted image leaves paint uncertain. |
+| Charlie | [Pier photograph in Sutton’s archive](https://github.com/h-i-sutton/h-i-sutton.github.io/blob/2eaf2a7378b0994a3b5ef934997063d47a55822a/images/Ru_CHARLIE.jpg) | The low, broad bow arches into rounded shoulders. The compact sail has curved corners. Light streaks break up the dark waterline. Exposure and weathering limit color inference, and the variant remains unclear. |
+
+## Catalog leads only
+
+- The [British Porpoise class photo record for HMS Rorqual](https://en.wikipedia.org/wiki/File:HMS_Rorqual_(Porpoise-class_submarine).jpg) has a [historical description](https://github.com/deveth0/solr-aem/blob/HEAD/sample-content/jcr_root/content/wcm-io-samples/en/wiki/fi/file-hms-rorqual--porpoise-class-submarine--jpg/.content.xml) that identifies an earlier sister and marks the image non-free. The photograph was inaccessible.
+- A [Norfolk photograph of Craney Island](https://commons.wikimedia.org/wiki/File:A_port_quarter_view_of_the_Army_Corps_of_Engineers_service_craft_Craney_Island_underway_on_the_Elizabeth_River._The_submarine_tender_USS_L.Y._SPEAR_(AS_36)_is_in_the_background_-_DPLA_-_aa28fdbb7921134ddc6c395bee57b584.jpeg) reportedly includes USS L. Y. Spear in the background according to [Qualla metadata](https://github.com/bendyline/qualla/blob/HEAD/media/d/q/9/c/norfolk-virginia-wp.json). Visibility and date remain unverified.

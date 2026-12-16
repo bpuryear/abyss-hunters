@@ -1,0 +1,958 @@
+[
+  {
+    "id": "losangeles",
+    "tracks": [
+      "Port folding handrail",
+      "Starboard folding handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.021597008584363e-7,
+    "sha256": "f053ca08f6f9584dc8caece979b32318211d50d837f0affaf68461136f329732"
+  },
+  {
+    "id": "sturgeon",
+    "tracks": [
+      "Warping head",
+      "Aft rising bitt",
+      "Fore rising bitt"
+    ],
+    "samples": 103,
+    "maximumErrorM": 1.7357134548954912e-7,
+    "sha256": "57a127e491c634aea5e4fce3aca66ff8c69ae349b65708711c96505964126588"
+  },
+  {
+    "id": "swiftsure",
+    "tracks": [
+      "Heaving line drum",
+      "Reel traverse"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.601232983463864e-7,
+    "sha256": "aada3754d9ef2f206dd8e9ee8c96a848371ab07b33cec853618203f2ac26b3e0"
+  },
+  {
+    "id": "foxtrot",
+    "tracks": [
+      "Aft wind scoop",
+      "Fore wind scoop"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.694813751511324e-7,
+    "sha256": "e274bdcc06f6757b303d9b3c156be847b61abce158b1629c5d6ca2a94da86b90"
+  },
+  {
+    "id": "tango",
+    "tracks": [
+      "Heaving line drum",
+      "Reel traverse"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.6971362855068833e-7,
+    "sha256": "628de570eaa6e42af15aecc6fd03cdd2f6634f70b79a1aac030f72dc3ccb39c4"
+  },
+  {
+    "id": "oscar",
+    "tracks": [
+      "Port folding handrail",
+      "Starboard folding handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.7415764855010036e-7,
+    "sha256": "00818714034d052cc9822e213e64d92367dedde3ed695f44a8ae550c7efd3afb"
+  },
+  {
+    "id": "perry",
+    "tracks": [
+      "Port flight deck shuttle",
+      "Starboard flight deck shuttle"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000021479900353020176,
+    "sha256": "6757776aaf79d2ad8f150c1c0c19a59d1806169e75b9825c723aa23448a4885e"
+  },
+  {
+    "id": "spruance",
+    "tracks": [
+      "Port flight deck shuttle",
+      "Starboard flight deck shuttle"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000002151945339160075,
+    "sha256": "6f73ef7c7a376d61234adaec9e3fb4bb416bdbb02088427f5ccf07239fde42fb"
+  },
+  {
+    "id": "type42",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.083871115331314e-7,
+    "sha256": "ef7b5a1a47baf73f6465482d4cb25fc818427370d5eeafb0937d291bcaea5646"
+  },
+  {
+    "id": "type22",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3",
+      "Safety net 4"
+    ],
+    "samples": 103,
+    "maximumErrorM": 8.601459517963086e-7,
+    "sha256": "395dfb00cbfd9738032f6fde184e857a994001cde30d9332f82797a8a3ddf7b6"
+  },
+  {
+    "id": "udaloy",
+    "tracks": [
+      "After davit",
+      "Forward davit"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000017180566049492788,
+    "sha256": "b0beff7789c19cc043576864f265ab8aacdcd1527e80ad11a567687e7e604a54"
+  },
+  {
+    "id": "sovremenny",
+    "tracks": [
+      "After davit",
+      "Forward davit"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000012814684076117117,
+    "sha256": "1181d4c6e98c99cedcb00dc006f061b9f0d8e04b56c7feaae060b168b355116b"
+  },
+  {
+    "id": "alfa",
+    "tracks": [
+      "Warping head",
+      "Aft rising bitt",
+      "Fore rising bitt"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.4528791201070865e-7,
+    "sha256": "ab71ccbc48e9f32a49f214447b73ca7834df7541cd0d8dec2e0d67b6a94e0634"
+  },
+  {
+    "id": "kilo",
+    "tracks": [
+      "Port folding handrail",
+      "Starboard folding handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.26439726902086e-7,
+    "sha256": "4960f7eae8c2be5e9d8865b5b767de8937ebc201cea714fa1e03a0a528640cf1"
+  },
+  {
+    "id": "typhoon",
+    "tracks": [
+      "Port folding handrail",
+      "Starboard folding handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.959024327158841e-7,
+    "sha256": "4fe3b63a7a5b85068a653ce874732a5b4fcc0032e3381355b8e715eef959b256"
+  },
+  {
+    "id": "resolution",
+    "tracks": [
+      "Warping head",
+      "Aft rising bitt",
+      "Fore rising bitt"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.3322737643052555e-7,
+    "sha256": "5e9c7041d92467705bc4a76bdc1465c17f7e7be3280a10be71eda88ff5187c9d"
+  },
+  {
+    "id": "emory",
+    "tracks": [
+      "Bay 1 aft",
+      "Bay 1 forward",
+      "Bay 2 aft",
+      "Bay 2 forward",
+      "Bay 3 aft",
+      "Bay 3 forward",
+      "Bay 4 aft",
+      "Bay 4 forward"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000019514702700709714,
+    "sha256": "acf04d911f1f7143aaede0dfc87f5099ca4f63dd5442603686ccb20db7d6d5a6"
+  },
+  {
+    "id": "yellowstone",
+    "tracks": [
+      "Port hatch leaf",
+      "Starboard hatch leaf"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.768371589136677e-7,
+    "sha256": "05e0564e5ccc5b105e696fc9b47834ffcc87c0fa91b82fbad98dd92406a6eee4"
+  },
+  {
+    "id": "ugra",
+    "tracks": [
+      "Port spreader",
+      "Starboard spreader"
+    ],
+    "samples": 103,
+    "maximumErrorM": 8.638721368759029e-7,
+    "sha256": "25e6309f68c76b3a2f43fb4fb3b874bf98f814cf088c17190405b2c17fa4998c"
+  },
+  {
+    "id": "edenton",
+    "tracks": [
+      "Winding head 1",
+      "Winding head 2"
+    ],
+    "samples": 103,
+    "maximumErrorM": 8.940759016113589e-7,
+    "sha256": "9497c2863bd40ffc4646c80fda28559471ba9cd89dcdf70308d0ef7ea1aad137"
+  },
+  {
+    "id": "nimitz",
+    "tracks": [
+      "Tow tractor",
+      "Deck service truck"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000003829400819245379,
+    "sha256": "0b725444558e634086678a1e28c21e71fb8f30fd6e9596abc2d2d9656b407fae"
+  },
+  {
+    "id": "forrestal",
+    "tracks": [
+      "Tow tractor",
+      "Deck service truck"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000019365882921163303,
+    "sha256": "4477128d921caab06d53a23445a098708166d43f966ebf5884cf6cfc5e4a66aa"
+  },
+  {
+    "id": "kittyhawk",
+    "tracks": [
+      "Tow tractor",
+      "Deck service truck"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000003833723305034718,
+    "sha256": "dcdf14b58bf0089651a4bbab9a0c57caf6ee8f51efad9607246d44f00637f312"
+  },
+  {
+    "id": "kiev",
+    "tracks": [
+      "Tow tractor",
+      "Deck service truck"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000003819462660703143,
+    "sha256": "56953a830fffbf7543ec36a57288dc8848d688ffffa559fb476b944358286078"
+  },
+  {
+    "id": "kirov",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 8.241160179078411e-7,
+    "sha256": "a22fe937ccd472c41a4a06f3853b7d72f02c755108a53e6b355a2d75029415dc"
+  },
+  {
+    "id": "kresta1",
+    "tracks": [
+      "After fender",
+      "Forward fender"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.451903151168756e-7,
+    "sha256": "69b7a593738c282f0096b2c396443b31cf8d284a9b67c54d4f2c886982bf482e"
+  },
+  {
+    "id": "kresta2",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 7.860089159293779e-7,
+    "sha256": "c7913b2d9235482a6175b0a2fa7a970c1c19314111effe1814b7d99325d1bef6"
+  },
+  {
+    "id": "kynda",
+    "tracks": [
+      "Accommodation ladder",
+      "Landing buoy"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000010738840992218422,
+    "sha256": "9ad37a8c26e6eea88342b11512fc7bd26e626fa47f6dd28946c456dd6ec9df2c"
+  },
+  {
+    "id": "ticonderoga",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 9.901057271380013e-7,
+    "sha256": "9854b7971c1f5be050a70af4103aa5f2ee43bbf29b371069bff09cecc34e258e"
+  },
+  {
+    "id": "longbeach",
+    "tracks": [
+      "Accommodation ladder",
+      "Landing buoy"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000001685933318579603,
+    "sha256": "0d81e1f98897ae884caa6829cee2420e2da7c236f6153ef6e6bd358a669af4bd"
+  },
+  {
+    "id": "belknap",
+    "tracks": [
+      "After fender",
+      "Forward fender"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.768391200776659e-7,
+    "sha256": "370d976feac60048fd5e24a189a5d6d5afb984efd08ba70c1aa7786c9b960e09"
+  },
+  {
+    "id": "leahy",
+    "tracks": [
+      "Accommodation ladder",
+      "Landing buoy"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000001365130075220915,
+    "sha256": "410f7cb87cd96a1ebffcaeaf64a1c0a5896239036bc12edd84dc01488d32374f"
+  },
+  {
+    "id": "virginia",
+    "tracks": [
+      "Aft ventilation lid",
+      "Forward ventilation lid"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.958228470945162e-7,
+    "sha256": "23d6ef0afe9fbecceb5e5f9aedaaf9c578dd31d41cb1a2469fab21933b7f382d"
+  },
+  {
+    "id": "california",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000010634602110537553,
+    "sha256": "2ed86a5e114c867d8e357cbd48e62f2d607251a5254888a52bf88e2f514cb89f"
+  },
+  {
+    "id": "leander",
+    "tracks": [
+      "After fender",
+      "Forward fender"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.990772156457392e-7,
+    "sha256": "6d82dd32427d9fa8b3b8f1bf90bf5b33bd9c8a4e2fa14404e0160d2d771e70ff"
+  },
+  {
+    "id": "type21",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2"
+    ],
+    "samples": 103,
+    "maximumErrorM": 7.37138884379623e-7,
+    "sha256": "c33b42b74fe6bd1ecec7ae276519952d4cfbfe14370772eb488f2c6f475134d8"
+  },
+  {
+    "id": "bristol",
+    "tracks": [
+      "Accommodation ladder",
+      "Landing buoy"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000014465700796870755,
+    "sha256": "4e77da9620aae761a56b4f926833ff7c8ef2df213f3a79fb3b5f977fe4e63e7b"
+  },
+  {
+    "id": "kashin",
+    "tracks": [
+      "After fender",
+      "Forward fender"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.281923753730521e-7,
+    "sha256": "5ca9c3a5fe8730414e8fd1e104ae761b225c6b02e4b09b57ed835613cd71f078"
+  },
+  {
+    "id": "grisha",
+    "tracks": [
+      "Aft warping drum",
+      "Forward warping drum"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.624600605008737e-7,
+    "sha256": "0d6207c47ea75d3f7efad71a06d667a59d71582b081762fae1c175a2d3f0344a"
+  },
+  {
+    "id": "petya",
+    "tracks": [
+      "After fender",
+      "Forward fender"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.0060928475909226e-7,
+    "sha256": "04502f8d67b7f91be0366a50d2f48f23330f175ad5bfb334a58339a2986e7dee"
+  },
+  {
+    "id": "kidd",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 8.662963602287415e-7,
+    "sha256": "986d4540bfff09f89d351224886daf385aa0c12f8d73805b3db0bb6c6794a816"
+  },
+  {
+    "id": "knox",
+    "tracks": [
+      "After fender",
+      "Forward fender"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.269931214662382e-7,
+    "sha256": "8507842515b183afa746dd3d85ed51b010c5c0e757512b7b610b21dd38c80300"
+  },
+  {
+    "id": "garcia",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2"
+    ],
+    "samples": 103,
+    "maximumErrorM": 7.271687595898117e-7,
+    "sha256": "8add3c039c58b4de9d003fc7ee8f766a982e342922e93d1f643fd44509870616"
+  },
+  {
+    "id": "brooke",
+    "tracks": [
+      "Aft warping drum",
+      "Forward warping drum"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.324562734130371e-7,
+    "sha256": "e85d150f090ce3c03e085ecaa99d90c1b12d8af0cf4dc747d6cabc19fd644dd4"
+  },
+  {
+    "id": "adams",
+    "tracks": [
+      "Accommodation ladder",
+      "Landing buoy"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000012466508126129303,
+    "sha256": "d3c1c8900e461f3d0c054be092568f52374cc748727d43fd432b3949731f29e2"
+  },
+  {
+    "id": "permit",
+    "tracks": [
+      "Bronze screw",
+      "Bridge hatch",
+      "Fairwater planes"
+    ],
+    "samples": 103,
+    "maximumErrorM": 9.695483702564834e-7,
+    "sha256": "42bd18ee3b3ab8c6d50141527cdfcb7ef4ae6fe083fea769635936eed7c783ad"
+  },
+  {
+    "id": "skipjack",
+    "tracks": [
+      "Bronze screw",
+      "Bridge hatch",
+      "Fairwater planes"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000001008539434586779,
+    "sha256": "bcd2409ecd6d9f69c7b30a9e86f9971fc060ffe72a01dbef90e2c9b1a91e586b"
+  },
+  {
+    "id": "franklin",
+    "tracks": [
+      "Bronze screw",
+      "Bridge hatch",
+      "Fairwater planes"
+    ],
+    "samples": 103,
+    "maximumErrorM": 9.481017491713654e-7,
+    "sha256": "f1e2a0deafd77bd1cc45afc5006532df0fc7ae9e7bb61f3f4d5bf913e194e1f6"
+  },
+  {
+    "id": "lafayette",
+    "tracks": [
+      "Bronze screw",
+      "Bridge hatch",
+      "Fairwater planes"
+    ],
+    "samples": 103,
+    "maximumErrorM": 9.481017491713654e-7,
+    "sha256": "d88bdbafc8b29c3efd390ee96879f46a089b48e49f210e6e57ec8def14b50371"
+  },
+  {
+    "id": "madison",
+    "tracks": [
+      "Bronze screw",
+      "Bridge hatch",
+      "Fairwater planes"
+    ],
+    "samples": 103,
+    "maximumErrorM": 9.481017491713654e-7,
+    "sha256": "a7a50a319b3a69ba1f169eb4ed6f8edf3935d8687b27c64c0ecbc2203feaa964"
+  },
+  {
+    "id": "valiant",
+    "tracks": [
+      "Centre screw",
+      "Companion hatch",
+      "Folding port handrail",
+      "Folding starboard handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000010483683167259276,
+    "sha256": "975f386a75e537d05d4d3763dac9638a8068405ca44df21b35bc93e1948e5a18"
+  },
+  {
+    "id": "churchill",
+    "tracks": [
+      "Centre screw",
+      "Companion hatch",
+      "Folding port handrail",
+      "Folding starboard handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000010528990480909479,
+    "sha256": "7e38952def5bc43cbd53de68e6f9d000b9634eab16ae1d8f56eb5f684ad9a186"
+  },
+  {
+    "id": "porpoise",
+    "tracks": [
+      "Port screw",
+      "Starboard screw",
+      "Companion hatch",
+      "Folding port handrail",
+      "Folding starboard handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000010079743152467467,
+    "sha256": "6ba83d32ea78675ee99354d41bf3f77c2cbc10379f79511e2ab47c3ece790397"
+  },
+  {
+    "id": "romeo",
+    "tracks": [
+      "Port screw",
+      "Starboard screw",
+      "Companion hatch",
+      "Folding port handrail",
+      "Folding starboard handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.00000100109155332461,
+    "sha256": "cf5cbd8fb9d031b38020829d14a5ee5471e08b18d4d486509de9d51e36d30e32"
+  },
+  {
+    "id": "whiskey",
+    "tracks": [
+      "Port screw",
+      "Starboard screw",
+      "Companion hatch",
+      "Folding port handrail",
+      "Folding starboard handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 9.996775528288461e-7,
+    "sha256": "1c089c15d151cb7c19f91bd4c0189bbba3fa4bce7664760f84fb1c8b6c726ee4"
+  },
+  {
+    "id": "golf",
+    "tracks": [
+      "Port screw",
+      "Starboard screw",
+      "Companion hatch",
+      "Folding port handrail",
+      "Folding starboard handrail"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000010013291718163963,
+    "sha256": "f75401c8005e503e82be1d15069df6426a508b75ea66da039c4aa473cccd3f21"
+  },
+  {
+    "id": "delta3",
+    "tracks": [
+      "Crew hatch",
+      "Folding rail port",
+      "Folding rail starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 7.257439133277012e-7,
+    "sha256": "a6ee3957daebd9157a434d0d0413b04284afd164009f271595aafdeec0d9673d"
+  },
+  {
+    "id": "yankee",
+    "tracks": [
+      "Warping drum",
+      "Mooring bitts port",
+      "Mooring bitts starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.6787744092817475e-7,
+    "sha256": "d25df13e0ac160162f965dec88cad74611376895623d3533e358e693fcab8050"
+  },
+  {
+    "id": "charlie",
+    "tracks": [
+      "Crew hatch",
+      "Mooring bitts port",
+      "Mooring bitts starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.052206580611476e-7,
+    "sha256": "aee0b774517838065f45705261f5d966b6637a98e7f8bbead53f856753200348"
+  },
+  {
+    "id": "echo2",
+    "tracks": [
+      "Warping drum",
+      "Folding rail port",
+      "Folding rail starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.6787744135590236e-7,
+    "sha256": "8526b6944b0f266c4902582c2585a80e9421fb22bc2a29a17545a6c965020326"
+  },
+  {
+    "id": "november",
+    "tracks": [
+      "Crew hatch",
+      "Folding rail port",
+      "Folding rail starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.639235046815782e-7,
+    "sha256": "103e1edef200321c7a2dea3ea8927676823fd07610735347395a4265c3cc607f"
+  },
+  {
+    "id": "juliett",
+    "tracks": [
+      "Warping drum",
+      "Mooring bitts port",
+      "Mooring bitts starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.678774412133265e-7,
+    "sha256": "262dc6ba7b114c28fa5507346d3a0542eb6627d181dfaaf29d9d0b2e6eeeefcd"
+  },
+  {
+    "id": "sacramento",
+    "tracks": [
+      "Hangar shutter port",
+      "Hangar shutter starboard",
+      "Deck crane port",
+      "Deck crane starboard",
+      "Hauling drum"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000004209810746567546,
+    "sha256": "3b85438005effe46b472126b9daaaafe0c17f0b9a5df47e2737c4d1c6e057dc2"
+  },
+  {
+    "id": "wichita",
+    "tracks": [
+      "Hangar shutter port",
+      "Hangar shutter starboard",
+      "Deck crane port",
+      "Deck crane starboard",
+      "Hauling drum"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000004599419660261763,
+    "sha256": "621cc245a00b746be428c7367ce65a2278948f08af081092b45e3eeb00fc1234"
+  },
+  {
+    "id": "mars",
+    "tracks": [
+      "Hangar shutter port",
+      "Hangar shutter starboard",
+      "Deck crane port",
+      "Deck crane starboard",
+      "Hauling drum"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000004210690931338182,
+    "sha256": "662a7e39e1270af6c04e7ce051f3c64c7a52cf9b2ec08e9aa448a458f96a19f4"
+  },
+  {
+    "id": "kilauea",
+    "tracks": [
+      "Hangar shutter port",
+      "Hangar shutter starboard",
+      "Deck crane port",
+      "Deck crane starboard",
+      "Hauling drum"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000005089844648485333,
+    "sha256": "c4380ddf142dc4306d2c0b0342a7732a4b294141762b24a5d8e4123a8c04af1e"
+  },
+  {
+    "id": "spear",
+    "tracks": [
+      "Port service crane",
+      "Starboard service crane",
+      "Fore hatch crane"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.000008855665139452633,
+    "sha256": "f825f77586897ac80753f70ac302eeb787dae916f42deb827603d2c7bbf6da02"
+  },
+  {
+    "id": "algol",
+    "tracks": [
+      "Port aft heavy lift",
+      "Port forward heavy lift",
+      "Starboard aft heavy lift",
+      "Starboard forward heavy lift"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.00001130270747637659,
+    "sha256": "9cc1df4162c89496cadaedce77040df9fcf0bbe0ccdca9add458ca601d8f8b87"
+  },
+  {
+    "id": "rover",
+    "tracks": [
+      "Forward port saddle",
+      "Forward port reel",
+      "Forward starboard saddle",
+      "Forward starboard reel",
+      "Stores crane"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000046073317314092015,
+    "sha256": "85edc4ef34d759743df6acadee8827a376424013e2704bcad0d0edcabc639b1e"
+  },
+  {
+    "id": "olna",
+    "tracks": [
+      "Aft port saddle",
+      "Aft port reel",
+      "Aft starboard saddle",
+      "Aft starboard reel",
+      "Waist port saddle",
+      "Waist port reel",
+      "Waist starboard saddle",
+      "Waist starboard reel",
+      "Forward port saddle",
+      "Forward port reel",
+      "Forward starboard saddle",
+      "Forward starboard reel"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000013785790237196018,
+    "sha256": "2ab20d22d95ff700f1706a4d16c9bf5759a7c1373ae447964b2539242bdbbc76"
+  },
+  {
+    "id": "u27",
+    "tracks": [
+      "Vent leaf 1",
+      "Vent leaf 2",
+      "Vent leaf 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.023743515209471e-7,
+    "sha256": "d22a19e2f7148fe3f63ba3b455a960055044034d27650ed2ecaea1d35fbba938"
+  },
+  {
+    "id": "eclass",
+    "tracks": [
+      "Aft wind scoop",
+      "Fore wind scoop"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.7035050605570106e-7,
+    "sha256": "ce3b15f13103fb817b66e9acc05b7034625d399b77e632ec9f3da6e0dbfddd61"
+  },
+  {
+    "id": "huszar",
+    "tracks": [
+      "Port engine room shutters",
+      "Starboard engine room shutters"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.934627186720033e-7,
+    "sha256": "f17eff409bad1d817954a4d4f591da65e121d9eb319a93a20b8f22220fcc5f1e"
+  },
+  {
+    "id": "sloop",
+    "tracks": [
+      "Port engine room shutters",
+      "Starboard engine room shutters"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.907097462210252e-7,
+    "sha256": "7b9f0c2e5ead3d7df82d4eb02c0df52c337f8c494033adc615976e998b4a75c1"
+  },
+  {
+    "id": "novara",
+    "tracks": [
+      "Port engine room shutters",
+      "Starboard engine room shutters"
+    ],
+    "samples": 103,
+    "maximumErrorM": 5.194136807711483e-7,
+    "sha256": "49896595965a7b30a83b79a3bce8a024f32ffc047f6699a2b51362cded2280c6"
+  },
+  {
+    "id": "gaa",
+    "tracks": [
+      "Port hatch leaf",
+      "Starboard hatch leaf"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.174712034022738e-7,
+    "sha256": "237f8a649e7bdc79ca7faa9c2c91871d5a4c8ea48b5092d12c648e226ca85990"
+  },
+  {
+    "id": "viic",
+    "tracks": [
+      "Vent leaf 1",
+      "Vent leaf 2",
+      "Vent leaf 3",
+      "Vent leaf 4"
+    ],
+    "samples": 103,
+    "maximumErrorM": 2.296537847342759e-7,
+    "sha256": "7f72e89a729dcd71ff990835086a71defa8e9151718e53d557a573e5e8392a23"
+  },
+  {
+    "id": "tclass",
+    "tracks": [
+      "Heaving line drum",
+      "Reel traverse"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.0806715053890556e-7,
+    "sha256": "37ea8a704e936bc0a0e3a034dc50899e5c26fad0ff472c818395060f3964a5e9"
+  },
+  {
+    "id": "z36",
+    "tracks": [
+      "Port cowl",
+      "Starboard cowl"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.791770907579775e-7,
+    "sha256": "7b4f9503056e40f26decdd4f0caa3d8a1b1f299c0d06796d5ae77b34aa037c30"
+  },
+  {
+    "id": "flower",
+    "tracks": [
+      "Port storm cover",
+      "Starboard storm cover"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.887212436537358e-7,
+    "sha256": "bb21c884f57ce2e3490525d6eb377c96356193951a867317c5f319b96277c93e"
+  },
+  {
+    "id": "river",
+    "tracks": [
+      "Port cowl",
+      "Starboard cowl"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.363882155844133e-7,
+    "sha256": "32417697a8311322615509aa557d9ac16fe00bc7bdb931ede7ec1df1441816a9"
+  },
+  {
+    "id": "tribal",
+    "tracks": [
+      "Port storm cover",
+      "Starboard storm cover"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.344410579830319e-7,
+    "sha256": "fac6365d5c1cd585a18b2380c89c7afbf178936022cb14c2df910880011eda0a"
+  },
+  {
+    "id": "b1",
+    "tracks": [
+      "Aft travelling saddle",
+      "Fore travelling saddle"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000011945478066716285,
+    "sha256": "2a9cfd2a50ad7dc065480bbe91d5e4cc5dfdf261e36208c4b2ac305fdd9f1ddb"
+  },
+  {
+    "id": "gato",
+    "tracks": [
+      "Vent leaf 1",
+      "Vent leaf 2",
+      "Vent leaf 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.044742481472753e-7,
+    "sha256": "764c2da4a0553ce79b9b14c27bcf410406b1b2203862fdaae4358a437e888f35"
+  },
+  {
+    "id": "essex",
+    "tracks": [
+      "After barrier",
+      "Forward barrier"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.0000011449800236893081,
+    "sha256": "aca22b4645ef9ee2a735efada01f6fa4300aa53adcf1d959f7b8e5d772a4f3a8"
+  },
+  {
+    "id": "casablanca",
+    "tracks": [
+      "Safety net 1",
+      "Safety net 2",
+      "Safety net 3"
+    ],
+    "samples": 103,
+    "maximumErrorM": 0.00000100203218516386,
+    "sha256": "d29ac2769396b4c48c64075f8a8c2ffe6a440e45e69be944a7890e0f2d7bd397"
+  },
+  {
+    "id": "cimarron",
+    "tracks": [
+      "Winding head 1",
+      "Winding head 2"
+    ],
+    "samples": 103,
+    "maximumErrorM": 6.239410846300423e-7,
+    "sha256": "311eb7783bac09b03457280d219f96e400dba1b70d45fbc419131c1c0491b30a"
+  },
+  {
+    "id": "lst",
+    "tracks": [
+      "Winding head 1",
+      "Winding head 2"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.954742625149567e-7,
+    "sha256": "f437b21b7ce3efb08e5681fcc0124ad2ff0b8ddb23a3afd12845576070837a29"
+  }
+]

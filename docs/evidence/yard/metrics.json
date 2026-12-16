@@ -1,0 +1,797 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "losangeles",
+      "triangles": 15168,
+      "distant": 11628,
+      "reductionPct": 23.3386076,
+      "side": 0.9969895,
+      "top": 1,
+      "sha256": "b3323b03db9047cb0f798dcdf86d3a29b2b4b0cc55fe682b59a44bf5137b35f4"
+    },
+    {
+      "id": "sturgeon",
+      "triangles": 16632,
+      "distant": 12444,
+      "reductionPct": 25.1803752,
+      "side": 0.9993758,
+      "top": 1,
+      "sha256": "0621308df0f110b6aceef7cdb7ebfed9f1c6be3738a0eb7d2247f507ec760fc6"
+    },
+    {
+      "id": "swiftsure",
+      "triangles": 15604,
+      "distant": 12160,
+      "reductionPct": 22.0712638,
+      "side": 0.9993458,
+      "top": 1,
+      "sha256": "c8552ab504d73ee3de1ee45fcb7bbfd7cf83adb4f71c594fbaa03f250c41a6fe"
+    },
+    {
+      "id": "foxtrot",
+      "triangles": 12716,
+      "distant": 6696,
+      "reductionPct": 47.3419314,
+      "side": 0.9935196,
+      "top": 0.9968088,
+      "sha256": "941ca0fcd6e0de0fa65629a146ef003d17504892d075b7a7b6fd8d499f86fd68"
+    },
+    {
+      "id": "tango",
+      "triangles": 11064,
+      "distant": 5972,
+      "reductionPct": 46.0231381,
+      "side": 0.994168,
+      "top": 0.997364,
+      "sha256": "4bfa6987f0786364691740231802c916cb4640eb706ff470b0f034fe510bec84"
+    },
+    {
+      "id": "oscar",
+      "triangles": 12232,
+      "distant": 8364,
+      "reductionPct": 31.6219751,
+      "side": 0.9980575,
+      "top": 0.9998489,
+      "sha256": "972f11e28db55e966bde66286a253c2e76ab76f2b80dc16776f8cf2fc85576a2"
+    },
+    {
+      "id": "perry",
+      "triangles": 14716,
+      "distant": 9236,
+      "reductionPct": 37.23838,
+      "side": 0.9971182,
+      "top": 0.9987645,
+      "sha256": "b61a29beb71530364a4927e23e4f07a9a71aa9456ae531b7aea22b534c4f43e1"
+    },
+    {
+      "id": "spruance",
+      "triangles": 19572,
+      "distant": 12596,
+      "reductionPct": 35.642755,
+      "side": 0.9983737,
+      "top": 0.9993879,
+      "sha256": "20b4eab1f3e4d2b9402479e07dc3001664f3bf6785ec323382ea8818aeb8d745"
+    },
+    {
+      "id": "type42",
+      "triangles": 18672,
+      "distant": 10995,
+      "reductionPct": 41.1150386,
+      "side": 0.9965072,
+      "top": 1,
+      "sha256": "b522a25b6ad505b087d4ca9abdc4cee51aa5a425bd84d67f37c095098c388e33"
+    },
+    {
+      "id": "type22",
+      "triangles": 18932,
+      "distant": 11555,
+      "reductionPct": 38.9657722,
+      "side": 0.9968847,
+      "top": 0.9997943,
+      "sha256": "d9685b8eb99d2a5bab99948d45b6c96fb06eae671aa91e7baa98ac2e329aef60"
+    },
+    {
+      "id": "udaloy",
+      "triangles": 14312,
+      "distant": 10017,
+      "reductionPct": 30.009782,
+      "side": 0.99864,
+      "top": 0.9999325,
+      "sha256": "1a59bb57a0da4045fe8dd2874c92e80094247a038ee465574866d155b7b358ef"
+    },
+    {
+      "id": "sovremenny",
+      "triangles": 13744,
+      "distant": 9309,
+      "reductionPct": 32.2686263,
+      "side": 0.9991667,
+      "top": 0.9999309,
+      "sha256": "b3ac003ea0ad06a2c13e101a561efe3770d143685b80b4167164b9f47b13db34"
+    },
+    {
+      "id": "alfa",
+      "triangles": 5748,
+      "distant": 4604,
+      "reductionPct": 19.9025748,
+      "side": 0.9985004,
+      "top": 1,
+      "sha256": "ad30e5d10265273486d1ad362e080f9706d2c8dae954cc5e1bdf2eaaa4627f47"
+    },
+    {
+      "id": "kilo",
+      "triangles": 6510,
+      "distant": 4998,
+      "reductionPct": 23.2258065,
+      "side": 0.9989746,
+      "top": 1,
+      "sha256": "731886562d4b6b70d7bb497cfe1c90b9c8490672d813b867f843d2c99577a110"
+    },
+    {
+      "id": "typhoon",
+      "triangles": 9866,
+      "distant": 8326,
+      "reductionPct": 15.6091628,
+      "side": 0.999465,
+      "top": 1,
+      "sha256": "94c5f37f38d31684daeb17023e78252016915ad3d2bd30854b19c3218ecb3ee3"
+    },
+    {
+      "id": "resolution",
+      "triangles": 7702,
+      "distant": 5842,
+      "reductionPct": 24.1495715,
+      "side": 0.9993748,
+      "top": 1,
+      "sha256": "733e7def66eaaccd65a41dd0aa65e60ad3e8d8138281031ddcf417aba07c3f4b"
+    },
+    {
+      "id": "emory",
+      "triangles": 22514,
+      "distant": 14426,
+      "reductionPct": 35.9243138,
+      "side": 0.9989317,
+      "top": 1,
+      "sha256": "9cb7bc67afc92a3c22d1ab5d966cc8c2005bd7e19a1401d23974fa9e5d885244"
+    },
+    {
+      "id": "yellowstone",
+      "triangles": 20814,
+      "distant": 13470,
+      "reductionPct": 35.2839435,
+      "side": 0.9990264,
+      "top": 1,
+      "sha256": "ad6fb442d963dde4c70ae76e6fa240c52c0f9d074f68ba5cdb0da73369614649"
+    },
+    {
+      "id": "ugra",
+      "triangles": 19432,
+      "distant": 11396,
+      "reductionPct": 41.3544669,
+      "side": 0.998865,
+      "top": 0.9998734,
+      "sha256": "0465152e8dcf4e2fbfe4fc56bd9f7fef8c59887656d3431c5d9900a83cad688d"
+    },
+    {
+      "id": "edenton",
+      "triangles": 12908,
+      "distant": 7004,
+      "reductionPct": 45.7390765,
+      "side": 0.9960225,
+      "top": 0.9977263,
+      "sha256": "b6a67a753db8422bac56e4f00f84ddc17c863e84b53c751f9a81c5b8588c1a80"
+    },
+    {
+      "id": "nimitz",
+      "triangles": 17152,
+      "distant": 14468,
+      "reductionPct": 15.6483209,
+      "side": 0.9999019,
+      "top": 1,
+      "sha256": "fbfba5f2afeb30b3b57a562770145cb406fe974ff8d0db7351db301abce673b6"
+    },
+    {
+      "id": "forrestal",
+      "triangles": 17162,
+      "distant": 14542,
+      "reductionPct": 15.266286,
+      "side": 0.9995136,
+      "top": 1,
+      "sha256": "b8b0e14d51a71d5f773e98b09e9327852d38f68b0ef3323cfcdf491dae3060f6"
+    },
+    {
+      "id": "kittyhawk",
+      "triangles": 17592,
+      "distant": 15004,
+      "reductionPct": 14.7112324,
+      "side": 0.9998515,
+      "top": 1,
+      "sha256": "d6530aa6704a4a8895485a320fcd0dd7f26a6bc377a99813d300625912701e14"
+    },
+    {
+      "id": "kiev",
+      "triangles": 18182,
+      "distant": 17138,
+      "reductionPct": 5.7419426,
+      "side": 0.9996809,
+      "top": 1,
+      "sha256": "3e9e7cc92536b013f24d08e0f1ec8bcc34bb68b33bd3163fe93143ccf8b7324a"
+    },
+    {
+      "id": "kirov",
+      "triangles": 24322,
+      "distant": 15270,
+      "reductionPct": 37.2173341,
+      "side": 0.9993507,
+      "top": 1,
+      "sha256": "15c917a0acae042f2f427b1b8f73cb93aa3dbe4f4d0af3fc886d1df45170ba36"
+    },
+    {
+      "id": "kresta1",
+      "triangles": 18590,
+      "distant": 11942,
+      "reductionPct": 35.7611619,
+      "side": 0.9992026,
+      "top": 0.9999249,
+      "sha256": "d42630e4dd56a535e1c4cf1f2e88e02b55f5085255284561a9400f6d645a3f6e"
+    },
+    {
+      "id": "kresta2",
+      "triangles": 18462,
+      "distant": 11846,
+      "reductionPct": 35.8357708,
+      "side": 0.9977443,
+      "top": 1,
+      "sha256": "4995055754364b1790b01a21585c46b26967a5d1a5cf67db57725f6fdfd32f87"
+    },
+    {
+      "id": "kynda",
+      "triangles": 13662,
+      "distant": 9426,
+      "reductionPct": 31.0057093,
+      "side": 0.9990845,
+      "top": 1,
+      "sha256": "52048a66311bf73b2fc33e1892f9f8fb41e1f8b0a90245e3feee9e69d8df61d6"
+    },
+    {
+      "id": "ticonderoga",
+      "triangles": 16866,
+      "distant": 11418,
+      "reductionPct": 32.301672,
+      "side": 0.9976976,
+      "top": 1,
+      "sha256": "f3501ab70885b84347b2ed197a92a03140c2836c153000f3700da33177d93b50"
+    },
+    {
+      "id": "longbeach",
+      "triangles": 17122,
+      "distant": 10644,
+      "reductionPct": 37.8343651,
+      "side": 0.9982439,
+      "top": 1,
+      "sha256": "36a40d65217ba4b6300c0c26490ad43d02d4e64af0aa01201b782ed06b83d9a0"
+    },
+    {
+      "id": "belknap",
+      "triangles": 13694,
+      "distant": 8250,
+      "reductionPct": 39.7546371,
+      "side": 0.9976517,
+      "top": 0.9998573,
+      "sha256": "787e0cb1215e7fc3766e521ffd9f954208d510274096a151a5e4d4fe1061194f"
+    },
+    {
+      "id": "leahy",
+      "triangles": 13130,
+      "distant": 8340,
+      "reductionPct": 36.4813404,
+      "side": 0.997445,
+      "top": 1,
+      "sha256": "e60e4acf6a4da3d4842074727e1152233dc6db7ce1f33c78bc3abd39ff6acbce"
+    },
+    {
+      "id": "virginia",
+      "triangles": 14570,
+      "distant": 8654,
+      "reductionPct": 40.6039808,
+      "side": 0.9983023,
+      "top": 1,
+      "sha256": "00e85448fd12943958b049056bf13aa94a8bcf455d0b41d3e5dcbac23c21b10a"
+    },
+    {
+      "id": "california",
+      "triangles": 15312,
+      "distant": 9270,
+      "reductionPct": 39.4592476,
+      "side": 0.9984912,
+      "top": 1,
+      "sha256": "9c809952e17bf6f8123caf6ef2a765498d76a0501fc29a4b19b001af9710075a"
+    },
+    {
+      "id": "leander",
+      "triangles": 16446,
+      "distant": 8374,
+      "reductionPct": 49.0818436,
+      "side": 0.9952255,
+      "top": 0.9998689,
+      "sha256": "235d3f3f0eda6d1a2eba9f52c85800047f1f812ec7e221bdb98faa4c67aaff66"
+    },
+    {
+      "id": "type21",
+      "triangles": 15518,
+      "distant": 7366,
+      "reductionPct": 52.5325429,
+      "side": 0.9977928,
+      "top": 1,
+      "sha256": "daac5e5416b04af6358728d029ffa45ef480604cd810840f5b27c5b2a96600d4"
+    },
+    {
+      "id": "bristol",
+      "triangles": 20766,
+      "distant": 10874,
+      "reductionPct": 47.6355581,
+      "side": 0.9976516,
+      "top": 1,
+      "sha256": "6b69c6c94e68ebc0101dbdbbf80b061cdd54ef9d2060614825cfd465009e7b44"
+    },
+    {
+      "id": "kashin",
+      "triangles": 19284,
+      "distant": 10312,
+      "reductionPct": 46.5256171,
+      "side": 0.9969703,
+      "top": 1,
+      "sha256": "98dfe78a1216fa2914e67231a2640a76016da3a6e329488f01c77a5a5eb4c5e6"
+    },
+    {
+      "id": "grisha",
+      "triangles": 12742,
+      "distant": 8006,
+      "reductionPct": 37.1684194,
+      "side": 0.9979183,
+      "top": 1,
+      "sha256": "d5c24e2aeb10ee2d5774f5d26dd92e8ebb5859a72089dd6c5cdbe70f5df099cb"
+    },
+    {
+      "id": "petya",
+      "triangles": 12830,
+      "distant": 6678,
+      "reductionPct": 47.9501169,
+      "side": 0.9915902,
+      "top": 1,
+      "sha256": "b993e71f0d40e8745682454e0c79fb7c86c38912853ceb7d04d13eb6d1887aca"
+    },
+    {
+      "id": "kidd",
+      "triangles": 16648,
+      "distant": 11236,
+      "reductionPct": 32.5084094,
+      "side": 0.9979653,
+      "top": 1,
+      "sha256": "2e79eb390bc86d7811d8d58be01ef4966f6a1e41e5b3fcc9edc5496524cacd5f"
+    },
+    {
+      "id": "knox",
+      "triangles": 12088,
+      "distant": 8018,
+      "reductionPct": 33.6697551,
+      "side": 0.9975841,
+      "top": 0.9989673,
+      "sha256": "d9504cd5e108a29a482b2e9cbd86876dd8e2419a6ee1d822fd50e92eb12b6ee3"
+    },
+    {
+      "id": "garcia",
+      "triangles": 11724,
+      "distant": 7684,
+      "reductionPct": 34.4592289,
+      "side": 0.9970808,
+      "top": 0.9986188,
+      "sha256": "a71b3bc18bf48550ef525b02afda100676830a27ded0a9441727068d2cd216d7"
+    },
+    {
+      "id": "brooke",
+      "triangles": 11428,
+      "distant": 7184,
+      "reductionPct": 37.1368568,
+      "side": 0.9974457,
+      "top": 0.9986175,
+      "sha256": "c05eb7d966d651c9918b27de4f5c8bc3d17cc02eae48a8983112066e3f02736a"
+    },
+    {
+      "id": "adams",
+      "triangles": 13224,
+      "distant": 8624,
+      "reductionPct": 34.785239,
+      "side": 0.9973123,
+      "top": 1,
+      "sha256": "d9d760fb4670b64c51148df813192b30d871980aeb3617c3da2c6e1cd9650b16"
+    },
+    {
+      "id": "permit",
+      "triangles": 10656,
+      "distant": 6144,
+      "reductionPct": 42.3423423,
+      "side": 0.9994997,
+      "top": 1,
+      "sha256": "5514a2471790e037ab7c455a3edfc891ac1c21e18c34f57255db41db01cb68d2"
+    },
+    {
+      "id": "skipjack",
+      "triangles": 10588,
+      "distant": 5796,
+      "reductionPct": 45.2587835,
+      "side": 0.9997219,
+      "top": 1,
+      "sha256": "0c1bfb97b31f177986f3608db1d5a0b50b8a78a3d337ef2b5c665277ddca5486"
+    },
+    {
+      "id": "franklin",
+      "triangles": 18964,
+      "distant": 8852,
+      "reductionPct": 53.3220839,
+      "side": 0.9998691,
+      "top": 1,
+      "sha256": "e5eebacece200a6bee3d4c38141bf4c26685b87746b35e4d31eef87e4bd5c553"
+    },
+    {
+      "id": "lafayette",
+      "triangles": 18764,
+      "distant": 8824,
+      "reductionPct": 52.9737796,
+      "side": 0.9993296,
+      "top": 1,
+      "sha256": "33727fbbe3078bb1a4f396a708aad100e6a98cc28cf0b6df241d61ae9f4bcec3"
+    },
+    {
+      "id": "madison",
+      "triangles": 18872,
+      "distant": 8884,
+      "reductionPct": 52.9249682,
+      "side": 0.9997326,
+      "top": 1,
+      "sha256": "aaeb7f5a61ed2dfe135d17f1c24f3798e04af578b7af8940617ff8bd5cb434ad"
+    },
+    {
+      "id": "valiant",
+      "triangles": 8256,
+      "distant": 3318,
+      "reductionPct": 59.8110465,
+      "side": 0.9989219,
+      "top": 1,
+      "sha256": "6a8a092edf97e602123b2b0eb069f76c6afdf4ef0ac6611e1d1d2f9a772e5ebd"
+    },
+    {
+      "id": "churchill",
+      "triangles": 8246,
+      "distant": 3330,
+      "reductionPct": 59.6167839,
+      "side": 0.998745,
+      "top": 1,
+      "sha256": "541e9fb424f7f5f5c8f122574632a63f38fd65ce9340fb18c470aad939cad7c9"
+    },
+    {
+      "id": "porpoise",
+      "triangles": 9270,
+      "distant": 3658,
+      "reductionPct": 60.5393743,
+      "side": 0.9977101,
+      "top": 1,
+      "sha256": "e6b8ba025dfa8c249d6dcf09ad6a923a6e0350bf0c778932b88cfa60de7b503b"
+    },
+    {
+      "id": "romeo",
+      "triangles": 8670,
+      "distant": 3656,
+      "reductionPct": 57.8316032,
+      "side": 0.9972997,
+      "top": 1,
+      "sha256": "01128591d146bf5b64f8b70435d5bc7d87caee61995802d0688312023e5ea403"
+    },
+    {
+      "id": "whiskey",
+      "triangles": 8428,
+      "distant": 3688,
+      "reductionPct": 56.2411011,
+      "side": 0.9993241,
+      "top": 1,
+      "sha256": "365c0c1e64ed6653d4f8fe46faa5782384406a7990b3050c28a323a6f8ba40d1"
+    },
+    {
+      "id": "golf",
+      "triangles": 10806,
+      "distant": 3866,
+      "reductionPct": 64.2235795,
+      "side": 0.9981715,
+      "top": 1,
+      "sha256": "728ba278303f3f1cb7178f6e916273077e01fd69895dd35eb04b49c8c0523b26"
+    },
+    {
+      "id": "delta3",
+      "triangles": 13714,
+      "distant": 10422,
+      "reductionPct": 24.0046668,
+      "side": 0.9992496,
+      "top": 1,
+      "sha256": "a80f1b8a43ebb977b68cdd49e47c6f195510a72e3ea7a2b2b2c332afeec8b931"
+    },
+    {
+      "id": "yankee",
+      "triangles": 12902,
+      "distant": 10084,
+      "reductionPct": 21.8415749,
+      "side": 1,
+      "top": 1,
+      "sha256": "f42f65658de66925723ef74ce654224d1ef2bf4f012b502e8323a9b3cbd68b07"
+    },
+    {
+      "id": "charlie",
+      "triangles": 11614,
+      "distant": 9374,
+      "reductionPct": 19.2870673,
+      "side": 0.999817,
+      "top": 1,
+      "sha256": "5514203283940ffe77693ca4a2dcdf1e49a3a7494e921f26497d8161713a66a3"
+    },
+    {
+      "id": "echo2",
+      "triangles": 14796,
+      "distant": 10880,
+      "reductionPct": 26.4666126,
+      "side": 1,
+      "top": 1,
+      "sha256": "b7902e7cfdbd2768a5ec6c72138dee682bbf99f67c2d0043c7bb90a7b8d8594e"
+    },
+    {
+      "id": "november",
+      "triangles": 11766,
+      "distant": 9638,
+      "reductionPct": 18.0860105,
+      "side": 0.9987433,
+      "top": 1,
+      "sha256": "401ece137599894c94a1ef96593848c6bdcffd02b41a196cabeafc62b5836eff"
+    },
+    {
+      "id": "juliett",
+      "triangles": 13068,
+      "distant": 9976,
+      "reductionPct": 23.6608509,
+      "side": 0.9998165,
+      "top": 1,
+      "sha256": "e6062bc30220169d1ac8aa76427b7a1baa221578e1c38ab50ec71ec0387e864e"
+    },
+    {
+      "id": "sacramento",
+      "triangles": 24910,
+      "distant": 14154,
+      "reductionPct": 43.179446,
+      "side": 0.9978963,
+      "top": 1,
+      "sha256": "82a801b7e045f46644de20fcd215359347110b801e5b6bdf68f5a5bde96480cd"
+    },
+    {
+      "id": "wichita",
+      "triangles": 23938,
+      "distant": 13888,
+      "reductionPct": 41.9834573,
+      "side": 0.9973435,
+      "top": 1,
+      "sha256": "69a95c7a99867042e651ebbf73c5d4bb24ad54e8cb3c6b6aca1664fbc70fc3c4"
+    },
+    {
+      "id": "mars",
+      "triangles": 12810,
+      "distant": 8020,
+      "reductionPct": 37.392662,
+      "side": 0.9995025,
+      "top": 1,
+      "sha256": "2e1a65be63bdb07dee9291234f8d0849248719649c4caddb759c7fe1dc68d5c6"
+    },
+    {
+      "id": "kilauea",
+      "triangles": 12642,
+      "distant": 8046,
+      "reductionPct": 36.3550071,
+      "side": 0.9994417,
+      "top": 1,
+      "sha256": "9fe8039488b00d20aa732573ea572683bec51a73771529d2968bc4be64588d0d"
+    },
+    {
+      "id": "spear",
+      "triangles": 18136,
+      "distant": 13132,
+      "reductionPct": 27.5915307,
+      "side": 0.9990473,
+      "top": 1,
+      "sha256": "eeac17c253baea5b8a1dfc24f430861f7d2e5e2f1c208bb50047fe2a77d4a929"
+    },
+    {
+      "id": "algol",
+      "triangles": 14356,
+      "distant": 10352,
+      "reductionPct": 27.8907774,
+      "side": 0.9997885,
+      "top": 1,
+      "sha256": "f4ca76758f1a4029d0283c15aa5a35e0ccbdf5272318b21c7fc91a524cb2cba0"
+    },
+    {
+      "id": "rover",
+      "triangles": 13782,
+      "distant": 9162,
+      "reductionPct": 33.5219852,
+      "side": 0.9978075,
+      "top": 1,
+      "sha256": "c0fc35dd7f7561d8b8a5589527519d779d8e39a3393c23c75db9ac363fd1eda5"
+    },
+    {
+      "id": "olna",
+      "triangles": 19046,
+      "distant": 12554,
+      "reductionPct": 34.0858973,
+      "side": 0.9986981,
+      "top": 1,
+      "sha256": "5621212622a4de982346c73ce40a3d7687fa6eff192865cbd17c88d7807e240e"
+    },
+    {
+      "id": "u27",
+      "triangles": 10990,
+      "distant": 9110,
+      "reductionPct": 17.1064604,
+      "side": 0.9947753,
+      "top": 1,
+      "sha256": "4e6be1c33509ee54edba6f04a49a89524dd4aaa1ebfc0b082e15d32a06a78770"
+    },
+    {
+      "id": "eclass",
+      "triangles": 13188,
+      "distant": 11362,
+      "reductionPct": 13.8459205,
+      "side": 0.9993548,
+      "top": 1,
+      "sha256": "f0b36847e81542a8792ed1b3f81a4b39b5dc1fac19a69fda866aae92937be17f"
+    },
+    {
+      "id": "huszar",
+      "triangles": 8214,
+      "distant": 5998,
+      "reductionPct": 26.9783297,
+      "side": 0.9917907,
+      "top": 0.9994874,
+      "sha256": "3afeccf10115e3bb054f1cd4ff57d16591caf8065a8f917d705cca147ba9b12a"
+    },
+    {
+      "id": "sloop",
+      "triangles": 9084,
+      "distant": 6320,
+      "reductionPct": 30.4271246,
+      "side": 0.9965897,
+      "top": 1,
+      "sha256": "fff077754e57652f2d4a86506df9f0d5c733f7b8adfd8802a5b192e0c2ceb32d"
+    },
+    {
+      "id": "novara",
+      "triangles": 14080,
+      "distant": 9108,
+      "reductionPct": 35.3125,
+      "side": 0.9971248,
+      "top": 1,
+      "sha256": "5ce6c96fbfc84476dd033f1428cefab635cff4685a8c9cd54efaceed365914be"
+    },
+    {
+      "id": "gaa",
+      "triangles": 13960,
+      "distant": 8436,
+      "reductionPct": 39.5702006,
+      "side": 0.9985667,
+      "top": 1,
+      "sha256": "616e0d51ba38297df2cdeeb3e4d0e6edc63fc0a37d8ceb421037da8b255d0264"
+    },
+    {
+      "id": "viic",
+      "triangles": 15554,
+      "distant": 11946,
+      "reductionPct": 23.1966054,
+      "side": 0.9953429,
+      "top": 1,
+      "sha256": "e25d40039ddf52a12718cf349ee10fc9e06a3226e69137d350d5c8a59d30d0f5"
+    },
+    {
+      "id": "tclass",
+      "triangles": 14466,
+      "distant": 10940,
+      "reductionPct": 24.3743951,
+      "side": 0.9966997,
+      "top": 1,
+      "sha256": "9c8720f6d72c979893c3ce6c83a2609eb4efabdeaf91b0e16cebd8a88d1d0b6c"
+    },
+    {
+      "id": "z36",
+      "triangles": 15142,
+      "distant": 6560,
+      "reductionPct": 56.676793,
+      "side": 0.9957612,
+      "top": 0.9997366,
+      "sha256": "d1e281ca50a94254376b38d704818a9cde1c3c29e8514148a1e6de2e04d65104"
+    },
+    {
+      "id": "flower",
+      "triangles": 9437,
+      "distant": 6924,
+      "reductionPct": 26.6292254,
+      "side": 0.9963186,
+      "top": 1,
+      "sha256": "7eb1fd7ff2faafc451f18a2b3db526947ff79ece3afdc7cd6314d1fa2374ea69"
+    },
+    {
+      "id": "river",
+      "triangles": 11399,
+      "distant": 5472,
+      "reductionPct": 51.9957891,
+      "side": 0.9925389,
+      "top": 1,
+      "sha256": "810cb33c179c649b4f71019578faa8502e7101e156ba74314dc7c7f8fb933e16"
+    },
+    {
+      "id": "tribal",
+      "triangles": 13389,
+      "distant": 6180,
+      "reductionPct": 53.8427067,
+      "side": 0.9936889,
+      "top": 1,
+      "sha256": "a0b1dcfea498817133a3287b8f22bf7e50b28958768af660ab71af1ea5c617a8"
+    },
+    {
+      "id": "b1",
+      "triangles": 12212,
+      "distant": 8774,
+      "reductionPct": 28.1526368,
+      "side": 0.9968685,
+      "top": 1,
+      "sha256": "30e001e04aee6449498fae66bc8b5102f51f3cf525cd38e4c8c47f11dca53238"
+    },
+    {
+      "id": "gato",
+      "triangles": 12432,
+      "distant": 8638,
+      "reductionPct": 30.518018,
+      "side": 0.9958082,
+      "top": 1,
+      "sha256": "8c4ac3f3318c32d8816947850a55e0fc1c7fd61f41fbdeca3d4ccbc6dfe413e8"
+    },
+    {
+      "id": "essex",
+      "triangles": 15404,
+      "distant": 9916,
+      "reductionPct": 35.6271098,
+      "side": 0.9997878,
+      "top": 1,
+      "sha256": "cdbee9c1fdd776735c0fbc5709cb5a4c463021a6b0e851860ab9360ca8e2552b"
+    },
+    {
+      "id": "casablanca",
+      "triangles": 11710,
+      "distant": 7878,
+      "reductionPct": 32.7241674,
+      "side": 0.99975,
+      "top": 0.9999161,
+      "sha256": "25dbf0f49b1eec2e2a5ee2c6391810be579ac6e69766ac2488a11df14351f8c7"
+    },
+    {
+      "id": "cimarron",
+      "triangles": 16868,
+      "distant": 12916,
+      "reductionPct": 23.4289779,
+      "side": 0.9971365,
+      "top": 1,
+      "sha256": "9ca24586a209832c61310f6c7ff5391955f8addff6c3b1ee8ac1921a9feef436"
+    },
+    {
+      "id": "lst",
+      "triangles": 8236,
+      "distant": 6228,
+      "reductionPct": 24.3807674,
+      "side": 0.9983137,
+      "top": 1,
+      "sha256": "3468f03a9324c733f99b4a470c5d66fe344c326a13279fcf74853c732a776315"
+    }
+  ]
+}
