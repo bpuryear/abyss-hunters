@@ -59,12 +59,39 @@ async function check(viewport){
     await key('i')
     await p.waitForSelector('#convoySheet:visible')
     if(select)await p.click('[data-inspect='+id+']')
+    return memberView(id,subject)
+  }
+  async function memberView(expected,name){
     const chosen=await p.getAttribute('#convoySheet [aria-pressed=true][data-inspect]','data-inspect')
-    assert.equal(chosen,id)
+    assert.equal(chosen,expected)
     const details=await p.innerText('#memberReport')
-    assert.ok(details.includes(subject))
+    assert.ok(details.startsWith(name+' · '))
     const history=await p.innerText('#memberHistory')
+    assert.match(history,/Recent activity\s+\d+:\d+/i)
+    for(const selector of ['#memberReport > span','#memberHistory li:first-child']){
+      const readable=await p.locator(selector).evaluate(el=>{
+        const boxes=[...el.getClientRects()].filter(r=>r.width&&r.height)
+        return boxes.length>0&&boxes.every(r=>[r.top+2,r.bottom-2].every(y=>
+          el.contains(document.elementFromPoint(r.left+r.width/2,y))))
+      })
+      assert.ok(readable,expected+' '+selector)
+    }
     return {chosen,details,history}
+  }
+  async function checkCargo(controls,puffin,loading){
+    await p.click('[data-inspect=G2]')
+    const bergen=await memberView('G2','Bergen')
+    await snap(loading?'bergen-loading':'bergen-waiting')
+    const notice=loading?'Bergen cargo → Puffin · Loading 27:15':'Bergen cargo waiting since 02:30'
+    for(const view of [puffin,bergen]){
+      assert.ok(view.details.includes(notice),view.details)
+      assert.equal(view.details.includes('Puffin departure 29:15 → 32:15'),loading)
+    }
+    assert.deepEqual(await readings(),controls)
+    await p.click('[data-inspect=G3]')
+    assert.deepEqual(await memberView(id,subject),puffin)
+    assert.deepEqual(await readings(),controls)
+    return bergen
   }
   async function watch(){
     await key('k')
@@ -78,6 +105,7 @@ async function check(viewport){
   run.selected=await inspect(true)
   assert.match(run.selected.details,/After Bergen · Crew starts 27:15/)
   assert.match(run.selected.details,/Southbound 29:15 · Original 28:00/)
+  run.bergenWaiting=await checkCargo(run.before,run.selected,false)
   await click('frameCivilian')
   assert.deepEqual(await readings(),run.before)
   run.log=await watch()
@@ -112,7 +140,8 @@ async function check(viewport){
   run.loading=await inspect(false)
   await snap('loading')
   assert.match(run.loading.details,/North berth · Crew until 32:15/)
-  assert.match(run.loading.details,/Bergen’s cargo · Southbound 32:15/)
+  assert.match(run.loading.details,/Southbound 32:15 · Original 28:00/)
+  run.bergenLoading=await checkCargo(run.later,run.loading,true)
   await key('Escape')
   run.laterLog=await watch()
   assert.equal(run.laterLog.split('Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.').length,2)
