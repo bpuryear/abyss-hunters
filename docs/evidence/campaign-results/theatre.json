@@ -1,0 +1,248 @@
+{
+  "baseline": false,
+  "sha256": "4af11a459281b77ee98d41bd20635f80860a57e961ce4b89fedf9d666f02e340",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "tender",
+      "key": "abyss.breakwater.1.0",
+      "time": "01:47",
+      "reason": "Petrel objective complete. Sable cleared East exit.",
+      "next": {
+        "seed": 1943,
+        "turn": 2,
+        "front": [
+          1,
+          -2,
+          -1,
+          0,
+          0
+        ],
+        "hull": 100,
+        "repairs": 2,
+        "ammo": 6,
+        "result": null,
+        "reason": "",
+        "report": "Petrel leaves the theatre. Later patrols face fewer incidents. Tender serviced all compartments.",
+        "region": 0,
+        "journal": [
+          {
+            "job": 0,
+            "time": 107,
+            "won": true,
+            "detour": false,
+            "approach": "tender",
+            "sailing": 1426
+          }
+        ],
+        "fleet": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "title": "Patrol successful",
+        "screen": "campaignResult",
+        "reason": "Petrel objective complete. Sable cleared East exit.",
+        "confirmed": "CONFIRMED\nPetrel\nComplete\nAssignments\n1 of 3 complete\nSpare days\n2\nTender return\n6 torpedoes · 2 kits\nNext day\n2 / 5",
+        "summary": "Review · Patrol record",
+        "actions": [
+          "theatre",
+          "home"
+        ],
+        "overflow": [
+          0,
+          0
+        ],
+        "text": "Patrol successful\nNorth Atlantic · Silent passage · Day 1\n\nPetrel objective complete. Sable cleared East exit.\n\nPATROL COST\nPatrol time\n01:47 · 1 day\nHull\n100% → 100%\nSable at exit\nFlooding\nRepair kits\n2 → 1\nTorpedoes\n6 → 4\nApproach\nTender · 23:46\nCONFIRMED\nPetrel\nComplete\nAssignments\n1 of 3 complete\nSpare days\n2\nTender return\n6 torpedoes · 2 kits\nNext day\n2 / 5\n\nPetrel leaves the theatre. Later patrols face fewer incidents. Tender serviced all compartments.\n\nCampaign chart\nTitle screen\nReview · Patrol record",
+        "focus": "panelTitle"
+      },
+      "tabs": [
+        "theatre",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Patrol record\n\nAt patrol end\n\nTrim · Damaged\nWater · Leaking\nDrive cooldowns · 0\nPetrel · Lost\nKelda · Under way\nSkeld · Online\nTern · Under way\nTransit · Under way\nPort · Sound · Officer Bell · Tender work complete. 6 torpedoes, 2 repair kits.\n\nObservations and orders · Newest first\n\nSable hit. Trim damaged · depth locked. Flooding.\nHunt Petrel. Then clear East exit.",
+      "board": "Breakwater\n1943 · North Atlantic · T class\n1 of 3 complete\nDAY 2 / 5\n23°30′W\n23°00′W\n22°30′W\n22°00′W\n21°30′W\n63°24′N\n63°39′N\n63°54′N\nN\nNorth Atlantic\n63°39′N · 23°00′W · 1943\n0\n10\n20 km\n✓\n2\n3\nTERN · PATROLLING (OPTIONAL)\n2 SPARE DAYS\n\nOne day per patrol or refit\nSelect an assignment · ← →\n\n2 · Broken convoy\nStop the naval supply ship · Dithmarschen class\nSupply trips end. Damage to other units persists through refits.\nGale · Both exits 400 m farther out\nQuick start\nSail approach\nPatrol limit 04:40 · Main exit closed 01:55–03:31 · Britannic class crossing\nQuick start · Broken convoy\nFive-day forecast\tDay 1\tToday\tDay 3\tDay 4\tDay 5\n1 · Petrel ✓\t—\t—\t—\t—\t—\n2 · Kelda\t—\tGale\tCalm\tCalm\tSettled\n3 · Skeld\t—\tCalm\tSettled\tSettled\tGale\n\nPetrel leaves the theatre. Later patrols face fewer incidents. Tender serviced all compartments.\n\nSable · Sound\n6 torpedoes · 2 kits\nRefit restores hull and stores. Kelda also repairs damaged enemy units.\nRefit · 1 day\nDay 3 / 5\nPatrol log · 1 day recorded\nOperation rules\nTheatre chart\nNew operation\nTitle screen"
+    },
+    {
+      "name": "loss",
+      "key": "abyss.breakwater.1",
+      "time": "04:03",
+      "reason": "Sable foundered.",
+      "next": {
+        "seed": 1987,
+        "turn": 3,
+        "front": [
+          0,
+          -1,
+          1,
+          0,
+          -2
+        ],
+        "hull": 0,
+        "repairs": 2,
+        "ammo": 6,
+        "result": "loss",
+        "reason": "Sable was lost.",
+        "report": "Operation ended. Sable was lost.",
+        "journal": [
+          {
+            "job": -1,
+            "time": 0,
+            "won": false
+          },
+          {
+            "job": -1,
+            "time": 0,
+            "won": false
+          },
+          {
+            "job": 0,
+            "time": 243,
+            "won": false
+          }
+        ],
+        "fleet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "systems": {
+          "drive": 1,
+          "helm": 1,
+          "trim": 1,
+          "water": 600,
+          "work": 0,
+          "latest": "trim"
+        }
+      },
+      "result": {
+        "title": "Patrol failed",
+        "screen": "campaignResult",
+        "reason": "Sable foundered.",
+        "confirmed": "CONFIRMED\nPetrel\nIncomplete\nAssignments\n0 of 3 complete\nOperation\nLost",
+        "summary": "Review · Patrol record",
+        "actions": [
+          "theatre",
+          "resetTheatre",
+          "home"
+        ],
+        "overflow": [
+          0,
+          0
+        ],
+        "text": "Patrol failed\nBreakwater · Silent passage · Day 3\n\nSable foundered.\n\nPATROL COST\nPatrol time\n04:03 · 1 day\nHull\n100% → 0%\nSable at exit\nLost\nRepair kits\n2 → 2\nTorpedoes\n6 → 6\nCONFIRMED\nPetrel\nIncomplete\nAssignments\n0 of 3 complete\nOperation\nLost\n\nSable was lost.\n\nCampaign result\nNew operation…\nTitle screen\nReview · Patrol record",
+        "focus": "panelTitle"
+      },
+      "tabs": [
+        "theatre",
+        "resetTheatre",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Patrol record\n\nAt patrol end\n\nDrive · Damaged\nHelm · Damaged\nTrim · Damaged\nWater · Lost\nPetrel · Under way\nKelda · Under way\nSkeld · Online\nTern · Under way\n\nObservations and orders · Newest first\n\nSable hit. Trim breached. Flooding overwhelmed the boat.\nWater rising.\nSable hit. Drive damaged · speed limited. Flooding.\nSable hit. Helm damaged · slow turns. Flooding.\nHunt Petrel. Then clear East exit.",
+      "board": "Breakwater\n0 of 3 complete\nDAY 3 / 5\nN\n1\n2\n3\nNOT TO SCALE\nPetrel\nSubmarine\nKelda\nSupply ship\nSkeld\nRadar station\nTERN · PATROLLING (OPTIONAL)\nOperation lost\n\nSable was lost.\n\nSable · Lost\n\nPatrol log · 3 days recorded\nOperation rules\nNew operation\nTitle screen",
+      "boardOverflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "victory",
+      "key": "abyss.breakwater.1.0",
+      "time": "01:47",
+      "reason": "Petrel objective complete. Sable cleared East exit.",
+      "next": {
+        "seed": 1943,
+        "turn": 5,
+        "front": [
+          1,
+          -2,
+          -1,
+          0,
+          0
+        ],
+        "hull": 100,
+        "repairs": 2,
+        "ammo": 6,
+        "result": "win",
+        "reason": "All three assignments complete.",
+        "report": "Petrel leaves the theatre. Later patrols face fewer incidents. Tender serviced all compartments.",
+        "region": 0,
+        "journal": [
+          {
+            "job": 1,
+            "time": 180,
+            "won": true
+          },
+          {
+            "job": 2,
+            "time": 180,
+            "won": true
+          },
+          {
+            "job": -1,
+            "time": 0,
+            "won": false
+          },
+          {
+            "job": -1,
+            "time": 0,
+            "won": false
+          },
+          {
+            "job": 0,
+            "time": 107,
+            "won": true,
+            "detour": false,
+            "approach": "tender",
+            "sailing": 1426
+          }
+        ],
+        "fleet": [
+          2,
+          2,
+          2,
+          0
+        ]
+      },
+      "result": {
+        "title": "Patrol successful",
+        "screen": "campaignResult",
+        "reason": "Petrel objective complete. Sable cleared East exit.",
+        "confirmed": "CONFIRMED\nPetrel\nComplete\nAssignments\n3 of 3 complete\nTender return\n6 torpedoes · 2 kits\nOperation\nWon",
+        "summary": "Review · Patrol record",
+        "actions": [
+          "theatre",
+          "resetTheatre",
+          "home"
+        ],
+        "overflow": [
+          0,
+          0
+        ],
+        "text": "Patrol successful\nNorth Atlantic · Silent passage · Day 5\n\nPetrel objective complete. Sable cleared East exit.\n\nPATROL COST\nPatrol time\n01:47 · 1 day\nHull\n100% → 100%\nSable at exit\nFlooding\nRepair kits\n2 → 1\nTorpedoes\n6 → 4\nApproach\nTender · 23:46\nCONFIRMED\nPetrel\nComplete\nAssignments\n3 of 3 complete\nTender return\n6 torpedoes · 2 kits\nOperation\nWon\n\nAll three assignments complete.\n\nCampaign result\nNew operation…\nTitle screen\nReview · Patrol record",
+        "focus": "panelTitle"
+      },
+      "tabs": [
+        "theatre",
+        "resetTheatre",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Patrol record\n\nAt patrol end\n\nHelm · Damaged\nWater · Leaking\nDrive cooldowns · 0\nPetrel · Lost\nSkeld · Offline\nTern · Under way\nTransit · Under way\nPort · Sound · Officer Bell · Tender work complete. 6 torpedoes, 2 repair kits.\n\nObservations and orders · Newest first\n\nSable hit. Helm damaged · slow turns. Flooding.\nHunt Petrel. Then clear East exit.",
+      "board": "Breakwater\n1943 · North Atlantic · T class\n3 of 3 complete\nDAY 5 / 5\n23°30′W\n23°00′W\n22°30′W\n22°00′W\n21°30′W\n63°24′N\n63°39′N\n63°54′N\nN\nNorth Atlantic\n63°39′N · 23°00′W · 1943\n0\n10\n20 km\n✓\n✓\n✓\nTERN · PATROLLING (OPTIONAL)\nOperation complete\n\nAll three assignments complete.\n\nSable · Sound\n\nPatrol log · 5 days recorded\nOperation rules\nTheatre chart\nNew operation\nTitle screen",
+      "boardOverflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

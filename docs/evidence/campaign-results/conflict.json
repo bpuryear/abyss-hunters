@@ -1,0 +1,63 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "4af11a459281b77ee98d41bd20635f80860a57e961ce4b89fedf9d666f02e340",
+  "method": "Launch the first patrol. While paused, use a second tab to refit. Finish the patrol, then reload the board by keyboard.",
+  "runs": [
+    {
+      "screen": "northLine",
+      "reason": "Gannet completed the route first.",
+      "rejected": "Rime patrol failed. Rime lost one step.",
+      "expected": "Refit complete. Reserve deployed. Rime push blocked.",
+      "paused": "00:00 / 04:45",
+      "result": {
+        "screen": "campaignResult",
+        "title": "Patrol failed",
+        "text": "Patrol failed\nNorth Line · Rime · Turn 1\n\nGannet completed the route first.\n\nPATROL COST\nPatrol time\n04:03\nHull\n100% → 100%\nSable at exit\nFlooding\nRepair kits\n2 → 2\nTorpedoes\n6 → 6\nSAVE CONFLICT\nCampaign\nUnchanged by this patrol\n\nThe campaign changed in another tab. This result was not saved.\n\nReload board\nTitle screen\nReview · Patrol record",
+        "warning": "The campaign changed in another tab. This result was not saved.",
+        "confirmed": "SAVE CONFLICT\nCampaign\nUnchanged by this patrol",
+        "focus": "panelTitle",
+        "ring": true,
+        "hit": true
+      },
+      "reloaded": {
+        "screen": "northLine",
+        "title": "North Line",
+        "text": "North Line\nSeries 1987\nTurn 2/12\nN\nCONTROL\n−2 TO +2\nRime\nNeutral\nSula\nEnemy lead\nEnemy push\nVarg\nOur lead\nHest\nNeutral\nNarvik\nEnemy held\nOURS 0/3\nENEMY 1/3\nBALANCE -2\n\nEnemy push · Sula\nSelect a sector · ← →\n\nPATROL ORDERS\nSula\nCross the gates\nRelief 06:50\nON VICTORY\nControl\n-1 → +1\nBalance\n-2 → 0\n\nBlocks the push at Sula.\n\nReturn without a win · Balance -3\n\nSail to Sula\n\nRefit complete. Reserve deployed. Rime push blocked.\n\nSable · Sound\n6 torpedoes · 2 kits\nRefit restores hull and stores in one turn.\nRefit\nSula -1 → -2 · Balance -3\nCovered refit\nReserve spent\nCampaign rules\nNew campaign\nTitle screen",
+        "focus": "panelTitle",
+        "ring": true,
+        "hit": true
+      },
+      "storagePreserved": true
+    },
+    {
+      "screen": "breakwater",
+      "reason": "Sable foundered.",
+      "rejected": "Operation ended. Sable was lost.",
+      "expected": "Sable refitted.",
+      "paused": "00:00 / 05:30",
+      "result": {
+        "screen": "campaignResult",
+        "title": "Patrol failed",
+        "text": "Patrol failed\nBreakwater · Silent passage · Day 1\n\nSable foundered.\n\nPATROL COST\nPatrol time\n04:03\nHull\n100% → 0%\nSable at exit\nLost\nRepair kits\n2 → 2\nTorpedoes\n6 → 6\nSAVE CONFLICT\nCampaign\nUnchanged by this patrol\n\nThe campaign changed in another tab. This result was not saved.\n\nReload board\nTitle screen\nReview · Patrol record",
+        "warning": "The campaign changed in another tab. This result was not saved.",
+        "confirmed": "SAVE CONFLICT\nCampaign\nUnchanged by this patrol",
+        "focus": "panelTitle",
+        "ring": true,
+        "hit": true
+      },
+      "reloaded": {
+        "screen": "breakwater",
+        "title": "Breakwater",
+        "text": "Breakwater\n0 of 3 complete\nDAY 2 / 5\nN\n1\n2\n3\nNOT TO SCALE\nPetrel\nSubmarine\nKelda\nSupply ship\nSkeld\nRadar station\nTERN · PATROLLING (OPTIONAL)\n1 SPARE DAY\n\nOne day per patrol or refit\nSelect an assignment · ← →\n\nASSIGNMENT 1 · PETREL\nSilent passage\nHunt Petrel\nPatrol limit\n05:30\n\nHold the marked exit for 12 seconds.\n\nON COMPLETION\n\nPetrel leaves the theatre. Later patrols face fewer incidents.\n\nSail · Silent passage\n\nSable refitted.\n\nSable · Sound\n6 torpedoes · 2 kits\nRefit restores hull and stores. Kelda also repairs damaged enemy units.\nRefit · 1 day\nDay 3 / 5\nPatrol log · 1 day recorded\nOperation rules\nNew operation\nTitle screen",
+        "focus": "panelTitle",
+        "ring": true,
+        "hit": true
+      },
+      "storagePreserved": true
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}

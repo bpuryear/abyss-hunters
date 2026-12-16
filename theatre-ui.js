@@ -23,7 +23,7 @@ export const theatreOrders=`<p>Breakwater lasts five days. Complete three assign
 
 function daybook(c){
   if(!c.journal.length)return ''
-  return `<details class="daybook" ${c.result?'open':''}><summary>Patrol log · ${c.journal.length} ${c.journal.length===1?'day':'days'} recorded</summary>
+  return `<details class="daybook"><summary>Patrol log · ${c.journal.length} ${c.journal.length===1?'day':'days'} recorded</summary>
     ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')+(e.approach?' · '+e.approach+' passage '+clock(e.sailing):'')}</div>`).join('')}</details>`
 }
 
@@ -54,11 +54,11 @@ function operationSheet(c,complete,spare,saved,area){
       <section id="lineBrief" aria-live="polite" aria-atomic="true">
         ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p><p>Sable · ${hullState(c)}</p>`:area?regionBrief(c,first):operationBrief(c,first)}
       </section>
-      ${area?sailingBoard(c,first):''}
+      ${area&&!c.result?sailingBoard(c,first):''}
       </div>
     </div>
     <div class="lineFoot">
-      <p class="lineReport">${saved?'':'<strong>Storage unavailable. Progress is temporary.</strong> '}${c.result==='loss'?'':c.report}</p>
+      <p class="lineReport">${saved?'':'<strong>Storage unavailable. Progress is temporary.</strong> '}${c.result?'':c.report}</p>
       ${c.result?'':`<section class="linePort operationPort" aria-label="Port">
         <div><strong>Sable · ${hullState(c)}</strong>
           <span>${c.ammo} ${c.ammo===1?'torpedo':'torpedoes'} · ${c.repairs} ${c.repairs===1?'kit':'kits'}</span></div>

@@ -73,13 +73,13 @@ import {startEncounter,watches} from './planner.js'
 import {chooseEncounter} from './planner-ui.js'
 import './planner.css'
 import {eventReadout,laneReadout,updateWatchLine} from './watch-line.js'
-import {watchReport} from './voyage.js'
+import {campaignResult,patrolNotes} from './campaign-result.js'
 import {openVoyage} from './voyage-ui.js'
 import {regionalDeparture,regionBrief} from './weather-board.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
-import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
+import {newTheatre,validFleet,nextDay,roster} from './breakwater.js'
 import {openingOrders,renderUnits,theatreSheet,operationBrief,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
@@ -1734,23 +1734,27 @@ function summary(){
   write('history',[entry,...(Array.isArray(history)?history:[])].slice(0,10))
   if(s.battle){
     const b=s.battle
-    if(b.assigned){
-      theatre=nextDay(b.c,s)
-      const saved=recordBoard()
-      const after=b.c.voyage&&theatre.hull?
-        '<div class="dispatch-line"><span>'+(b.c.voyage.route==='tender'?'After service':'On return')+' · '+hullState(theatre)+'</span><span>'+watchReport(theatre)+'</span></div>':''
-      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b>'+(b.c.voyage?'<span>Approach · '+b.c.voyage.route+'</span><b>'+clock(b.c.voyage.elapsed)+'</b>':'')+'<span>Sable at exit</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+(b.drive?'<span>Drive cooldowns</span><b>'+b.drive.trips+'</b>':'')+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div>'+after+'<p>'+theatre.report+'</p>'+(saved===null?boardWarning:saved?'':'<p>Storage unavailable.</p>')+button('theatre',saved===null?'Reload board':'Campaign chart'),'')
-      $('reason').textContent=s.reason
-      return
-    }
-    front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs,systems:b.own})
-    const ok=line.save(front)
+    if(b.assigned)theatre=nextDay(b.c,s)
+    else front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs,systems:b.own})
+    const after=b.assigned?theatre:front
+    const saved=b.assigned?recordBoard():line.save(front)
+    const label=saved===null?'Reload board':after.result?'Campaign result':b.assigned?'Campaign chart':'Next deployment'
+    const next=button(b.assigned?'theatre':'returnLine',label)
+    const restart=saved!==null&&after.result?(b.assigned?button('resetTheatre','New operation…'):button('newWar','New campaign…')):''
+    const warning=saved===null?'The campaign changed in another tab. This result was not saved.':
+      saved?'':'Progress is temporary. Storage unavailable.'
     show(won?'Patrol successful':'Patrol failed',
-      '<label>North Line · '+sectors[b.index]+'<span>Turn '+b.c.turn+'</span></label><p id="reason"></p>'+
-      timeSheet(b)+'<p>'+front.report+'</p><div class="summary"><span>'+b.rival+'</span><b>'+(b.sunk?'Sunk':'Survived')+
-      '</b><span>Hull</span><b>'+hullState(s)+'</b><span>Torpedoes left</span><b>'+b.ammo+
-      '</b></div>'+(ok===null?boardWarning:ok?'':'<p>Progress is temporary. Storage unavailable.</p>')+button('returnLine',ok===null?'Reload board':front.result?'Campaign result':'Next deployment'),'')
+      campaignResult(s,after,saved)+
+      '<p id="resultWarning" role="status">'+warning+'</p>'+
+      '<div class="resultActions">'+next+restart+button('home','Title screen')+'</div>'+
+      '<details><summary>Review · Patrol record</summary>'+timeSheet(b)+
+      '<p>At patrol end</p><div id="patrolNotes"></div>'+
+      '<p>Observations and orders · Newest first</p><div id="passageLog"></div></details>',
+      '',true,'campaignResult')
     $('reason').textContent=s.reason
+    rows($('patrolNotes'),patrolNotes(s,after,saved))
+    rows($('passageLog'),s.log.filter(line=>line!==s.reason))
+    focusBoard()
     return
   }
   const slot=won?null:patrolSnapshot()
@@ -1818,7 +1822,6 @@ async function inspectHull(){
     act('inspectHull').textContent='Return to profile'
   }catch(err){console.error(err);host.textContent='3D inspection requires WebGL2.'}
 }
-const boardWarning='<p>The campaign changed in another tab. This result was not saved.</p>'
 function boardConflict(slot){
   const name=slot===line?'North Line':'Breakwater'
   show(name+' save changed','<p>Another tab changed this campaign. Reload the saved board to review the latest turn. Your action was not applied.</p>'+

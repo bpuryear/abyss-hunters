@@ -21,7 +21,7 @@ export function passageBrief(s,inPort=false){
     <p><strong>At each buoy</strong> hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.</p>
   </div>`
 }
-function hullPercent(hull){
+export function hullPercent(hull){
   if(hull===0)return '0%'
   if(hull<0.01)return '&lt;0.01%'
   return Math.floor(hull*100)/100+'%'
@@ -104,16 +104,20 @@ export function passageResult(s,condition){
     ['Runa crew',s.rescued?(won?'6 returned safely':'6 taken aboard · return unconfirmed'):s.rescue?'No transfer':'No report'],
     ...(won?[['Next patrol','Sound Passage'],['Required per buoy',s.rescued?'45 s':'60 s']]:[])
   ]
+  return resultSheet(missionName(s)+' · Series '+s.seed,[
+    ['Time at sea',clock(s.time)],
+    ['Hull',hullPercent(initialHull)+' → '+hullPercent(s.hull)],
+    ['Sable',condition],
+    ['Repair kits used',kits-s.repairs+' · '+s.repairs+' left']
+  ],facts)
+}
+
+export function resultSheet(meta,cost,facts,heading='Confirmed'){
   const rows=items=>items.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
-  return `<div class="resultMeta">${missionName(s)} · Series ${s.seed}</div>
+  return `<div class="resultMeta">${meta}</div>
     <p id="reason"></p>
     <div class="passageColumns">
-      <section><h3>Patrol cost</h3><dl>${rows([
-        ['Time at sea',clock(s.time)],
-        ['Hull',hullPercent(initialHull)+' → '+hullPercent(s.hull)],
-        ['Sable',condition],
-        ['Repair kits used',kits-s.repairs+' · '+s.repairs+' left']
-      ])}</dl></section>
-      <section id="confirmed"><h3>Confirmed</h3><dl>${rows(facts)}</dl></section>
+      <section><h3>Patrol cost</h3><dl>${rows(cost)}</dl></section>
+      <section id="confirmed"><h3>${heading}</h3><dl>${rows(facts)}</dl></section>
     </div>`
 }

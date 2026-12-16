@@ -34,6 +34,17 @@ function validPrior(prior, seed) {
     && [0, 6].includes(prior.rescued)
 }
 
+// Engines can differ in the last bits of sin/cos when regenerating a route.
+// Compare only coordinates with a tolerance. Keep the saved geometry intact.
+function sameRoute(stops,expected){
+  return Array.isArray(stops)&&stops.length===expected.length&&expected.every((stop,i)=>{
+    const saved=stops[i]
+    return point(saved)&&Object.keys(saved).length===Object.keys(stop).length&&
+      Object.keys(stop).every(key=>key==='x'||key==='y'?
+        Math.abs(saved[key]-stop[key])<=1e-10:saved[key]===stop[key])
+  })
+}
+
 // Version 0.4 patrols keep the original circle and victory rule.
 function validRoute(s,b){
   if(b.c.fleet!==undefined)return validSortie(s)
@@ -43,7 +54,7 @@ function validRoute(s,b){
   const p=b.plan, reference=plan(b.c,b.index,b.version)
   if(!p||p.deadline!==reference.deadline||![1,2,3].includes(b.version)||typeof b.guided!=='boolean'||!count(p.leg,reference.stops.length-1)||
       p.type!==reference.type||p.title!==reference.title||
-      JSON.stringify(p.stops)!==JSON.stringify(reference.stops))return false
+      !sameRoute(p.stops,reference.stops))return false
   if(b.version>=2){
     const times=(values,n)=>Array.isArray(values)&&values.length===n&&values.every((value,i)=>count(value,s.time)&&value>(values[i-1]??0))
     if(!validRace(b.race,p.stops)||b.race.style!==newRace(s.seed).style)return false
@@ -51,7 +62,7 @@ function validRoute(s,b){
     if(!times(b.times?.own,p.leg)||!times(b.times?.other,b.race.leg+Number(completed)))return false
     if(!b.sunk&&b.race.seconds>=raceHold(b.race,p.stops[b.race.leg]))return false
   }else if(b.race!==undefined||b.times!==undefined)return false
-  const g=reference.stops[p.leg]
+  const g=p.stops[p.leg]
   return count(p.seconds,g.hold-1)&&(!p.seconds||inBand(g,s.depth))&&
     s.goal?.level===g.level&&Object.keys(g).every(k=>s.goal?.[k]===g[k])
 }
