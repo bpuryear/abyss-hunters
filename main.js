@@ -930,13 +930,25 @@ function showPage(screen,html,back){
 }
 function show(title,html,back='Close',paper=false,screen='message'){
   stylePanel(screen,paper)
+  const patrolOrders=screen==='battleOrders'&&$('game').classList.contains('patrolShell')
   if(screen==='battleOrders'){
-    const controls=$('game').classList.contains('patrolShell')
-      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns.'+(s.battle?.reports166?' In Measure, Enter marks the center and Shift+arrows pan in smaller steps.':'')+' Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
-    html='<div class="briefBody">'+(s?.battle?.kelda145?html+controls:controls+html)+'</div>'
+    const controls=patrolOrders?`<details id="patrolHelp">
+      <summary>Helm and chart controls</summary>
+      <p><b>Helm</b> · Select a reading. Use the arrow keys to change the order and Escape to close the editor.</p>
+      <p><b>Chart</b> · Tab to the chart. Pan with arrows, zoom with + and − and return to Sable with Home. Press Enter to browse names with ↑ and ↓. Enter selects and Escape returns.${s.battle?.reports166?' In Measure, Enter marks the center and Shift+arrows pan in smaller steps.':''}</p>
+      <p><b>Orders</b> · Select the task for Orders. Open Stations for contacts and chart tools. The O and H layout shortcuts have retired.</p>
+    </details>`:''
+    html='<div class="briefBody">'+html+controls+'</div>'
   }
   panel.innerHTML='<h2 id="panelTitle"></h2>'+html+(back?button('close',back.label??back):'')
   $('panelTitle').textContent=title
+  if(patrolOrders){
+    const help=$('patrolHelp')
+    // Reveal the explanation as well as the focused summary on expansion.
+    help.ontoggle=()=>{
+      if(help.open&&panel.open)help.scrollIntoView({block:'nearest'})
+    }
+  }
   // Keep the separate withdrawal action reachable beside Back. The diversion
   // decision has its own paired choices inside the report.
   if(screen==='battleOrders'&&s?.battle?.kelda145){
@@ -945,7 +957,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
   }
   // Opening orders must never confirm a binding decision.
   const passage=panel.querySelector('#passageReview')
-  const heading=(passage||screen==='battleOrders'&&s?.battle?.kelda145)&&$('panelTitle')
+  const heading=(passage||patrolOrders||screen==='battleOrders'&&s?.battle?.kelda145)&&$('panelTitle')
   if(heading){
     heading.tabIndex=-1
     heading.autofocus=true

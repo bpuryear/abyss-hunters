@@ -1,0 +1,212 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "c4cf2f0ae6a16140576a068956f27fea2e456fce569bee597746ad129fd09f92",
+  "runs": [
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 105,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "clock": "08:00"
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "clock": "08:00"
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "clock": "08:00"
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "clock": "08:00"
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "clock": "08:00"
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "08:00"
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning"
+      ],
+      "name": "convoy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "clock": "08:00"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 119,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "clock": "02:40"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "clock": "02:40"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "clock": "02:40"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "clock": "02:40"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "clock": "02:40"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "02:40"
+    },
+    {
+      "first": "Controls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "",
+      "summaries": [],
+      "name": "ocean",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "clock": "02:40"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
