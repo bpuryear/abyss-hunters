@@ -1,0 +1,249 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "scale": 120,
+  "sha256": "d98d0e1e894446e13f4bf28bc9b5020bc006549b14289da95fe7f6de634b2ea3",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "duty": "relief",
+      "raw": "[6,1987,59,[[0,\"relief\",1,\"auto\"],[0,\"speed\",0]],2824424760]",
+      "events": [
+        {
+          "clock": "01:00",
+          "hint": "PAUSED · Relief confirmed · Be within 900 m of start at 03:00."
+        },
+        {
+          "clock": "02:12",
+          "hint": "PAUSED · Bergen reports engine trouble."
+        },
+        {
+          "clock": "03:00",
+          "hint": "PAUSED · Watch handed over · Return via West exit."
+        }
+      ],
+      "restore": {
+        "time": "00:59",
+        "paused": true,
+        "shell": true,
+        "task": "Handover pending\nOrders at 01:00 · 39 m from start",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "",
+        "hint": "",
+        "objective": "Stay inside West exit for 12 s. Engines stopped.",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "pendingLabels": [
+        "Orders at 01:00"
+      ],
+      "dispatch": {
+        "time": "01:00",
+        "paused": true,
+        "shell": true,
+        "task": "Within 900 m at 03:00\n39 m from start",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "",
+        "hint": "PAUSED · Relief confirmed · Be within 900 m of start at 03:00.",
+        "objective": "Stay inside West exit for 12 s. Engines stopped.",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "return": {
+        "time": "03:00",
+        "paused": true,
+        "shell": true,
+        "task": "Return via West exit\n12 s hold · Patrol ends 22:00",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "West exit · Stopped",
+        "hint": "PAUSED · Watch handed over · Return via West exit.",
+        "objective": "Stay inside West exit for 12 s. Engines stopped.",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "exterior": {
+        "time": "03:00",
+        "paused": true,
+        "shell": true,
+        "task": "Return via West exit\n12 s hold · Patrol ends 22:00",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "West exit · Stopped",
+        "hint": "PAUSED · Watch handed over · Return via West exit.",
+        "objective": "Stay inside West exit for 12 s. Engines stopped.",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "sea"
+      },
+      "chart": {
+        "time": "03:00",
+        "paused": true,
+        "shell": true,
+        "task": "Return via West exit\n12 s hold · Patrol ends 22:00",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "West exit · Stopped",
+        "hint": "PAUSED · Watch handed over · Return via West exit.",
+        "objective": "Stay inside West exit for 12 s. Engines stopped.",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "0",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "duty": "recall",
+      "raw": "[7,1987,59,[[0,\"recall\",1,\"auto\"]],371482816]",
+      "events": [
+        {
+          "clock": "01:00",
+          "hint": "PAUSED · Recall · Handover cancelled. Be beyond 900 m from start at 03:00."
+        },
+        {
+          "clock": "02:12",
+          "hint": "PAUSED · Bergen reports engine trouble."
+        },
+        {
+          "clock": "03:00",
+          "hint": "PAUSED · Recall acknowledged · Return via West exit."
+        }
+      ],
+      "restore": {
+        "time": "00:59",
+        "paused": true,
+        "shell": true,
+        "task": "Handover pending\nOrders at 01:00 · 446 m from start",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "",
+        "hint": "",
+        "objective": "Stay inside West exit for 12 s. ",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "pendingLabels": [
+        "Orders at 01:00"
+      ],
+      "dispatch": {
+        "time": "01:00",
+        "paused": true,
+        "shell": true,
+        "task": "Beyond 900 m at 03:00\n454 m from start",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "",
+        "hint": "PAUSED · Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "objective": "Stay inside West exit for 12 s. ",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "return": {
+        "time": "03:00",
+        "paused": true,
+        "shell": true,
+        "task": "Return via West exit\n12 s hold · Patrol ends 22:00",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "West exit · ETA 18:38",
+        "hint": "PAUSED · Recall acknowledged · Return via West exit.",
+        "objective": "Stay inside West exit for 12 s. ",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "exterior": {
+        "time": "03:00",
+        "paused": true,
+        "shell": true,
+        "task": "Return via West exit\n12 s hold · Patrol ends 22:00",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "West exit · ETA 18:38",
+        "hint": "PAUSED · Recall acknowledged · Return via West exit.",
+        "objective": "Stay inside West exit for 12 s. ",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "sea"
+      },
+      "chart": {
+        "time": "03:00",
+        "paused": true,
+        "shell": true,
+        "task": "Return via West exit\n12 s hold · Patrol ends 22:00",
+        "taskVisible": true,
+        "clockVisible": true,
+        "next": "West exit · ETA 18:38",
+        "hint": "PAUSED · Recall acknowledged · Return via West exit.",
+        "objective": "Stay inside West exit for 12 s. ",
+        "mode": "Auto · West exit",
+        "helm": [
+          "341",
+          "16",
+          "38"
+        ],
+        "modal": false,
+        "view": "chart"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}
