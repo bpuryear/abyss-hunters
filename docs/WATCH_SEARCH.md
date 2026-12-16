@@ -94,3 +94,28 @@ OUT=results/late-search node tools/watch-search.mjs
 ```
 
 The [independent compact replay](evidence/late-watch/first-pass.json) found that a first pass still buried the change when the delivery also matched. The [same replay on the revised build](evidence/late-watch/recheck.json) found seven Puffin results and three cargo results, including the 27:15 revision in both. The query temporarily replaces the matching disclosure with a chronological result. Clearing the query removes that temporary row, so the selected sample can remain visible in the graph without a highlighted report.
+
+## Keyboard focus at the first and last crew changes
+
+In the archived Open ocean save, press K with Watch focused. Tab to Previous. Press Enter three times to review 05:55, 05:53 and 04:15. Tab to Next and press Space twice to review 05:53 and 05:55. The last crew change still happened four seconds before the held patrol clock. Only Latest should return this review to 05:59.
+
+| Endpoint | Main at `7a0867f` | Focus on review slider |
+| --- | --- | --- |
+| First at 04:15, 960×540, 120% | [Before](evidence/watch-crew-focus/960-prev-before.jpg) | [After](evidence/watch-crew-focus/960-prev-after.jpg) |
+| Last at 05:55, 1280×720, 100% | [Before](evidence/watch-crew-focus/1280-next-before.jpg) | [After](evidence/watch-crew-focus/1280-next-after.jpg) |
+
+[Baseline](evidence/watch-crew-focus/before.json) lost focus to the page body at all four endpoints and omitted the destination time from all ten accessible names. The baseline harness refocused the slider after recording each loss. [Replay](evidence/watch-crew-focus/after.json) checks the focused element, visible focus state and center hit at each step. On intermediate steps the same button remains focused. Independent review recommended the slider at either limit because repeated Enter on the opposite button could reverse the player's last action.
+
+After the last change, press / and type **no-such-record**. Escape clears the empty search. Shift+Tab back to Latest, Enter, then Escape restores Watch focus. The script compares pause, clock, three orders and the saved journal after each crew jump and again on return.
+
+```sh
+BUILD=/tmp/7a0867f.html OUT=results/crew-before node tools/watch-crew-focus.mjs --baseline
+npm run build && npm run offline
+OUT=results/crew-after node tools/watch-crew-focus.mjs
+# With Orca running on the same accessible Linux desktop
+OUT=results/crew-speech node tools/watch-crew-focus.mjs --speech
+```
+
+Orca 48.1 on Linux with Chromium at 1152×720 used Enter on Watch. The [original speech log](evidence/watch-crew-focus/orca-before.json) omitted the destination on both buttons. In the [revised log](evidence/watch-crew-focus/orca-after.json), Orca announces “Previous crew change at 05:55” and “Next crew change at 05:53” on arrival. Both slider announcements give the reviewed time, age and held clock. The excerpts cover first Previous focus through the last Next activation.
+
+Speech still repeats the time at both limits. On the way forward Orca announces the new Next destination before the selected sample. Independent review flagged that suppressing the whole readout while the slider is focused could also silence depth updates. The shipped change preserves the existing readout. Human comprehension, VoiceOver and NVDA remain unverified.

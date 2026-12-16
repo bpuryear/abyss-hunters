@@ -1,0 +1,238 @@
+{
+  "baseline": true,
+  "sha256": "bd0573c8a32a71a32947eb16255d17275fc3dfe2dcd02f3ee5bc8900df2ba69b",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "steps": [
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "05:55",
+          "focus": "Previous crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:55, 00:04 earlier, patrol held at 05:59",
+          "crew": "Crew 05:55 · 58 s left"
+        },
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "05:53",
+          "focus": "Previous crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:53, 00:06 earlier, patrol held at 05:59",
+          "crew": "Crew 05:53 · 59 s left"
+        },
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "04:15",
+          "focus": "BODY",
+          "disabled": true,
+          "exposed": true,
+          "ring": false,
+          "review": "04:15, 01:44 earlier, patrol held at 05:59",
+          "crew": "Crew 04:15 · 60 s left"
+        },
+        {
+          "direction": "next",
+          "label": "Next crew change",
+          "stamp": "05:53",
+          "focus": "Next crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:53, 00:06 earlier, patrol held at 05:59",
+          "crew": "Crew 05:53 · 59 s left"
+        },
+        {
+          "direction": "next",
+          "label": "Next crew change",
+          "stamp": "05:55",
+          "focus": "BODY",
+          "disabled": true,
+          "exposed": true,
+          "ring": false,
+          "review": "05:55, 00:04 earlier, patrol held at 05:59",
+          "crew": "Crew 05:55 · 58 s left"
+        }
+      ],
+      "start": {
+        "clock": "05:59",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "journal": "[2,0,359,[[0,\"ocean\",0],[352,\"support\",0],[359,\"pump\",null]],4097739365]"
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "05:55",
+          "focus": "Previous crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:55, 00:04 earlier, patrol held at 05:59",
+          "crew": "Crew 05:55 · 58 s left"
+        },
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "05:53",
+          "focus": "Previous crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:53, 00:06 earlier, patrol held at 05:59",
+          "crew": "Crew 05:53 · 59 s left"
+        },
+        {
+          "direction": "prev",
+          "label": "Previous crew change",
+          "stamp": "04:15",
+          "focus": "BODY",
+          "disabled": true,
+          "exposed": true,
+          "ring": false,
+          "review": "04:15, 01:44 earlier, patrol held at 05:59",
+          "crew": "Crew 04:15 · 60 s left"
+        },
+        {
+          "direction": "next",
+          "label": "Next crew change",
+          "stamp": "05:53",
+          "focus": "Next crew change",
+          "disabled": false,
+          "exposed": true,
+          "ring": true,
+          "review": "05:53, 00:06 earlier, patrol held at 05:59",
+          "crew": "Crew 05:53 · 59 s left"
+        },
+        {
+          "direction": "next",
+          "label": "Next crew change",
+          "stamp": "05:55",
+          "focus": "BODY",
+          "disabled": true,
+          "exposed": true,
+          "ring": false,
+          "review": "05:55, 00:04 earlier, patrol held at 05:59",
+          "crew": "Crew 05:55 · 58 s left"
+        }
+      ],
+      "start": {
+        "clock": "05:59",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "journal": "[2,0,359,[[0,\"ocean\",0],[352,\"support\",0],[359,\"pump\",null]],4097739365]"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    [
+      960,
+      "prev",
+      "05:55",
+      "no time in accessible name"
+    ],
+    [
+      960,
+      "prev",
+      "05:53",
+      "no time in accessible name"
+    ],
+    [
+      960,
+      "prev",
+      "04:15",
+      "no time in accessible name"
+    ],
+    [
+      960,
+      "prev",
+      "04:15",
+      "focus"
+    ],
+    [
+      960,
+      "next",
+      "05:53",
+      "no time in accessible name"
+    ],
+    [
+      960,
+      "next",
+      "05:55",
+      "no time in accessible name"
+    ],
+    [
+      960,
+      "next",
+      "05:55",
+      "focus"
+    ],
+    [
+      1280,
+      "prev",
+      "05:55",
+      "no time in accessible name"
+    ],
+    [
+      1280,
+      "prev",
+      "05:53",
+      "no time in accessible name"
+    ],
+    [
+      1280,
+      "prev",
+      "04:15",
+      "no time in accessible name"
+    ],
+    [
+      1280,
+      "prev",
+      "04:15",
+      "focus"
+    ],
+    [
+      1280,
+      "next",
+      "05:53",
+      "no time in accessible name"
+    ],
+    [
+      1280,
+      "next",
+      "05:55",
+      "no time in accessible name"
+    ],
+    [
+      1280,
+      "next",
+      "05:55",
+      "focus"
+    ]
+  ]
+}
