@@ -45,3 +45,28 @@ OUT=results/title-check node tools/title-navigation.mjs
 OUT=results/manual-check node tools/tab-deadline.mjs
 OUT=results/backup-check node tools/tab-deadline.mjs --backup
 ```
+
+## Comparing assignment outcomes
+
+For [the #103 follow-up](https://github.com/bpuryear/abyss-hunters/issues/103#issuecomment-7770396882), two valid patrols with different assignment outcomes now announce the outcome immediately after the button name and role. Equal outcomes keep pending work in its original position. A single save keeps its source first. The archived Orca recording above predates this change.
+
+[Original order at 60d1cc0](evidence/recovery-speech/original-order.json) · [Assignment first](evidence/recovery-speech/assignment-first.json)
+
+At 1440×900, Chromium 156 exposed the correct description on each of five focus visits starting on the tab and moving in both directions. A second window then replaced the manual save with a 22:00 journal with the same orders and no pending report. Both expired. The tab still described the seven-second report. Restoring the 21:59 manual journal brought the assignment back to the front. Only Enter loaded the tab. The 21:59 manual and 21:58 backup matched the original bytes after recovery. Both builds produced identical PNGs for the [manual](evidence/recovery-speech/continueBattle.jpg) and [tab](evidence/recovery-speech/resumeTab.jpg) previews. The linked JPEGs show the shared frames.
+
+| en-us rate | Manual through deadline | Tab through expiry | Both in full |
+| --- | --- | --- | --- |
+| 175 wpm | 12.50 → 4.92 s | 11.74 → 3.88 s | 39.01 → 39.93 s |
+| 250 wpm | 8.61 → 3.43 s | 8.08 → 2.70 s | 26.81 → 27.28 s |
+
+These are PCM durations from the accessibility tree with “button.” appended to each name and a period at the end of each prefix. Synthesis can vary by hundredths of a second. The complete pair grew slightly. Screen reader delays and interruptions could erase part of the gain. No new Orca, VoiceOver, NVDA or human results were collected. Counterbalance the two builds and ask which save still has time after six seconds and again with unrestricted listening. Include the tied controls and check for slower recognition there.
+
+To repeat with a 60d1cc0 offline file and the current build, run from the repository root with espeakng-loader 0.2.4 installed.
+
+```sh
+BUILD=/path/to/60d1cc0.html OUT=results/original node tools/tab-watch-deadline.mjs --original-order
+OUT=results/revised node tools/tab-watch-deadline.mjs
+python3 tools/recovery-timing.py results/original/report.json results/revised/report.json
+cmp results/original/continueBattle.png results/revised/continueBattle.png
+cmp results/original/resumeTab.png results/revised/resumeTab.png
+```

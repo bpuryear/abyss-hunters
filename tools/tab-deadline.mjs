@@ -40,7 +40,7 @@ function visibleText(el){
 
 async function inspect([clock,left,seconds,assignment,journal],width,large){
   const name=clock.replace(':','')+'-'+width+(large?'-large':'')
-  const context=await browser.newContext({viewport:{width,height:720},storageState:{cookies:[],origins:[
+  const context=await browser.newContext({viewport:{width,height:width===1280?720:900},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:backup?[{name:key,value:"damaged"},{name:key+".backup",value:journal}]:[{name:key,value:journal}]}
   ]}})
   try{
@@ -87,6 +87,8 @@ async function inspect([clock,left,seconds,assignment,journal],width,large){
         const name=await button.textContent()
         const desc=nodes.find(n=>n.role.value==='button'&&n.name?.value===name)?.description?.value
         assert.ok(desc?.includes(assignment)&&desc.includes('Report in '+seconds+' seconds'),desc)
+        assert.ok(desc.startsWith('Sable · '),desc)
+        assert.equal(desc.split('Assignment ').length,2)
         assert.ok(desc.includes('Speed '+kn+(kn?' knot ·':' knots ·')),desc)
         assert.equal(desc.includes('Manual save unchanged'),!!kn)
         assert.equal(desc.includes('Checkpoint data is damaged'),backup&&!kn)
@@ -141,7 +143,7 @@ async function inspect([clock,left,seconds,assignment,journal],width,large){
 }
 
 try{
-  for(const row of cases)for(const width of [1280,1152])for(const large of [true,false])await inspect(row,width,large)
+  for(const row of cases)for(const width of [1280,1440])for(const large of [true,false])await inspect(row,width,large)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
