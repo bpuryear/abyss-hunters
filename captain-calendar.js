@@ -37,6 +37,21 @@ export const patrolArea=patrol=>patrol.linden?'Linden Roads':'West Sound'
 // Only departures verified for this campaign. Other ocean seeds may load a training watch.
 export const campaignSeeds=[7,8,10]
 export const reliefScheduled=seed=>seed!==8
+export const ferryDue=900
+export const ferryInPort='ferry-deadline-in-port'
+export const reliefResponder=available=>available?'Lark':'none'
+
+// Forecast for the board and settlement when the calendar advances. Keep
+// the arrival report as it was when Sable entered port.
+export function afterFerryDeadline(first){
+  return first.at===null?
+    {...first,at:ferryDue,responder:reliefResponder(first.reliefAvailable)}:first
+}
+export function reliefNews(career){
+  if(!career.events.includes(ferryInPort))return ''
+  return '18 June · 06:15 UTC · '+(career.portReport.reliefAvailable?
+    'Lark took Morrow’s passengers and cancelled her supply run.':'No relief vessel reached Morrow.')
+}
 
 // Seconds after the second departure. Collection on the final tick counts.
 export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1200:0

@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -30,9 +30,9 @@ function validReport(r){
     !Number.isInteger(yard.kits)||yard.kits<0||yard.kits>2||!yard.points&&!yard.kits))return false
   if(!r||Object.keys(r).length!==(yard?6:5)||!['ferry','free'].includes(r.mission)||
      !returnTime(r.time)||typeof r.reliefAvailable!=='boolean')return false
-  if(r.at===null)return r.responder==='none'&&r.time<900
-  if(!returnTime(r.at)||r.at>r.time||r.at>900)return false
-  return r.responder==='Sable'||r.at===900&&r.responder===(r.reliefAvailable?'Lark':'none')
+  if(r.at===null)return r.responder==='none'&&r.time<ferryDue
+  if(!returnTime(r.at)||r.at>r.time||r.at>ferryDue)return false
+  return r.responder==='Sable'||r.at===ferryDue&&r.responder===reliefResponder(r.reliefAvailable)
 }
 function available(r,mission,seed){
   if(mission==='survey')return surveyOffered({portReport:r,seed})
@@ -40,18 +40,20 @@ function available(r,mission,seed){
     mission==='replacement'&&(r.responder==='Lark'||!r.reliefAvailable)
 }
 // A pre-window departure must replay under its original traffic rules.
-function secondEvents(career,scheduled=true){
-  const {events,portReport:report}=career
+function secondEvents(career,scheduled=true,resolve=true){
+  const {events,portReport}=career
+  const report=resolve?afterFerryDeadline(portReport):portReport
   const extra=available(report,'onward')?['lark-sailing']:
     available(report,'replacement')?['west-pier-replacement']:[]
+  if(resolve&&portReport.at===null)extra.unshift(ferryInPort)
   if(scheduled&&surveyOffered(career))extra.push(morrowWindow)
   return [...events,...extra,'north-haven-closed']
 }
 const waitStart=report=>Math.max(ceasefireAt-5,report?.time??0)
-function stayedAtFaslane(career,scheduled=true){
+function stayedAtFaslane(career,scheduled=true,resolve=true){
   // Advance the world clock without inventing another departure or assignment.
   return {...career,stayed:true,waiting:true,calendar:calendar(secondDeparture,waitStart()),
-    events:secondEvents(career,scheduled)}
+    events:secondEvents(career,scheduled,resolve)}
 }
 const endingEvents=['north-haven-diversion','ceasefire']
 
@@ -105,8 +107,10 @@ function validCareer(c){
         Object.keys(late).every(k=>JSON.stringify(c[k])===JSON.stringify(late[k]))
     }
     const scheduled=c.events?.includes(morrowWindow)
+    // Already committed older voyages retain their original offers.
+    const resolve=c.events?.includes(ferryInPort)
     if(c.stayed===true){
-      Object.assign(canonical,stayedAtFaslane(canonical,scheduled))
+      Object.assign(canonical,stayedAtFaslane(canonical,scheduled,resolve))
       if(c.ending){
         if(c.ending.location!=='port'||c.ending.collectedAt!==null||Object.keys(c.ending).length!==2)return false
         delete canonical.waiting
@@ -114,10 +118,10 @@ function validCareer(c){
         canonical.events.push(...endingEvents)
       }
     }else if(c.departure===secondDeparture){
-      if(inYardAtDeparture(first)||!available(first,c.mission,c.seed))return false
+      if(inYardAtDeparture(first)||!available(resolve?afterFerryDeadline(first):first,c.mission,c.seed))return false
       canonical.mission=c.mission
       canonical.departure=secondDeparture
-      canonical.events=secondEvents(canonical,scheduled)
+      canonical.events=secondEvents(canonical,scheduled,resolve)
       if(c.mission==='explore'&&c.events.includes(lindenSecond))canonical.events.push(lindenSecond)
       if(second){
         const {time}=second
@@ -155,7 +159,7 @@ function validCareer(c){
 
 export function nextCaptain(career,mission,linden=false){
   if(linden&&mission!=='explore')return null
-  if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||inYardAtDeparture(career.portReport)||!available(career.portReport,mission,career.seed))return null
+  if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||inYardAtDeparture(career.portReport)||!available(afterFerryDeadline(career.portReport),mission,career.seed))return null
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
     portReport:{...career.portReport},events:[...secondEvents(career),...(linden?[lindenSecond]:[])]}
 }

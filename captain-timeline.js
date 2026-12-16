@@ -1,4 +1,4 @@
-import {lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowDeparture,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {ferryInPort,afterFerryDeadline,lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowDeparture,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const storm=1200
@@ -31,15 +31,17 @@ export function serviceHistory(career){
   add(0,ship,'First departure',first.mission==='ferry'?
     'You accepted Morrow’s request to take passengers home.':
     'You chose free patrol in '+firstArea+'. Taking Morrow’s passengers was optional.',first.mission==='ferry'?'Morrow':firstArea)
+  const inPort=events.includes(ferryInPort)
+  const resolved=inPort?afterFerryDeadline(first):first
   if(first.responder==='Sable'){
     add(first.at,ship,'Passengers aboard',first.reliefAvailable?
       'You took Morrow’s passengers, freeing Lark for the mail run.':
       'You took Morrow’s passengers. Lark was unavailable.','Morrow',1)
-  }else if(first.responder==='Lark'){
-    add(first.at,'Lark','Lark covered the ferry','Lark took Morrow’s passengers and cancelled her supply run.','Morrow',1)
-  }else if(first.responder==='none'&&first.at!=null){
-    add(first.at,'Morrow','No relief vessel available',
-      'Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.','Morrow',1)
+  }else if(resolved.responder==='Lark'){
+    add(resolved.at,'Lark','Lark covered the ferry','Lark took Morrow’s passengers and cancelled her supply run.','Morrow',inPort?undefined:1)
+  }else if(resolved.responder==='none'&&resolved.at!=null){
+    add(resolved.at,'Morrow','No relief vessel available',
+      'Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.','Morrow',inPort?undefined:1)
   }
   add(storm,world,'Storm at North Haven','The storm closed the harbor. Traffic would have to divert.','North Haven')
   add(first.time,ship,'Return to Faslane',first.responder==='Sable'?
@@ -160,7 +162,8 @@ export function finalHeadlines(career){
     (reliefAvailable?'Your transfer freed Lark to carry the island mail.':'You took the passengers aboard without relief from Lark.'):
     responder==='Lark'?(mission==='free'?'Your free patrol passed up the transfer.':'Sable missed the transfer.')+
       ' Lark took Morrow’s passengers and cancelled her supply run.':undefined
-  story(e=>e.patrol===1&&e.second<=tomorrow+ceasefireAt,
+  if(career.events.includes(ferryInPort))story(e=>e.place==='Morrow'&&e.source===(reliefAvailable?'Lark':'Morrow'))
+  else story(e=>e.patrol===1&&e.second<=tomorrow+ceasefireAt,
     responder==='Sable'?'Sable takes Morrow’s passengers':undefined,transfer)
   if(career.events.includes(morrowWindow)){
     story(e=>e.source==='Morrow'&&e.second===tomorrow+morrowDeparture)
