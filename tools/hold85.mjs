@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'/tmp/hold85')
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const summary={sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),cases:[],errors:[]}
 try{
  for(const suffix of ['', 'win']){
@@ -15,12 +15,19 @@ try{
   const p=await browser.newPage({viewport:{width,height}})
   const name=suffix||'timeout'
   const raw=await readFile('docs/evidence/core85/checkpoint85'+suffix+'.txt','utf8')
-  await p.addInitScript(data=>localStorage.setItem('abyss.single.1',data),raw)
+  await p.addInitScript(data=>{
+    localStorage.setItem('abyss.single.1',data)
+    localStorage.setItem('options',JSON.stringify({scale:120}))
+  },raw)
   p.on('pageerror',e=>summary.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({body,contentType:'text/html'}):r.abort())
   await p.goto('http://localhost/play')
   await p.locator('[data-act=continueBattle]').click()
   await p.locator('[data-act=nextEvent]:visible').click()
+  if(!process.env.BASELINE){
+    await p.click('#singleReview summary')
+    await p.waitForSelector('#reviewChart svg')
+  }
   const slider=p.locator('#reviewTime')
   await slider.waitFor()
   await p.evaluate(()=>document.fonts.ready)
@@ -71,6 +78,12 @@ try{
     await slider.press('End')
     await p.clock.runFor(5500)
     assert.equal(+await slider.inputValue(),suffix?989:1320)
+    await play.click()
+    await p.keyboard.press('Escape')
+    await p.clock.runFor(2500)
+    await p.click('#singleReview summary')
+    await p.clock.runFor(1500)
+    assert.equal(+await slider.inputValue(),971)
   }
   await p.close()
  }

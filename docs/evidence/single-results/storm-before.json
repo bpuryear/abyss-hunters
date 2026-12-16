@@ -1,0 +1,76 @@
+{
+  "before": false,
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "4af11a459281b77ee98d41bd20635f80860a57e961ce4b89fedf9d666f02e340",
+  "fixture": "[103,2,422,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",0],[0,\"speed\",0]],2815630171]",
+  "runs": [
+    {
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "text": "Sable was lost. Storm damage destroyed the hull.",
+      "stamp": "FINAL · 07:03",
+      "folded": false,
+      "direct": false,
+      "focus": "",
+      "visible": true,
+      "shot": "960-loss.jpg",
+      "retry": {
+        "clock": "07:01",
+        "paused": true,
+        "chart": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "scale": 100,
+      "text": "Sable was lost. Storm damage destroyed the hull.",
+      "stamp": "FINAL · 07:03",
+      "folded": false,
+      "direct": false,
+      "focus": "",
+      "visible": true,
+      "shot": "1152-loss.jpg",
+      "retry": {
+        "clock": "07:01",
+        "paused": true,
+        "chart": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "text": "Sable was lost. Storm damage destroyed the hull.",
+      "stamp": "FINAL · 07:03",
+      "folded": false,
+      "direct": false,
+      "focus": "",
+      "visible": true,
+      "shot": "1440-loss.jpg",
+      "retry": {
+        "clock": "07:01",
+        "paused": true,
+        "chart": true
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960 review already open",
+    "1152 review already open",
+    "1440 review already open"
+  ],
+  "passed": true
+}

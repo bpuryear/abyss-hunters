@@ -1,0 +1,90 @@
+{
+  "before": false,
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "afb2cce697e3fcba228a5b907f979b0c6a5eaebefc8a709c64ce33f16eabba64",
+  "fixture": "[103,2,422,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",0],[0,\"speed\",0]],2815630171]",
+  "runs": [
+    {
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "text": "Sable was lost. Storm damage destroyed the hull.",
+      "stamp": "07:03",
+      "folded": true,
+      "direct": true,
+      "focus": "panelTitle",
+      "visible": true,
+      "shot": "960-loss.jpg",
+      "retryInSelection": true,
+      "returned": {
+        "focus": true,
+        "hit": true
+      },
+      "retryVisible": true,
+      "retry": {
+        "clock": "07:01",
+        "paused": true,
+        "chart": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "scale": 100,
+      "text": "Sable was lost. Storm damage destroyed the hull.",
+      "stamp": "07:03",
+      "folded": true,
+      "direct": true,
+      "focus": "panelTitle",
+      "visible": true,
+      "shot": "1152-loss.jpg",
+      "retryInSelection": true,
+      "returned": {
+        "focus": true,
+        "hit": true
+      },
+      "retryVisible": true,
+      "retry": {
+        "clock": "07:01",
+        "paused": true,
+        "chart": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "text": "Sable was lost. Storm damage destroyed the hull.",
+      "stamp": "07:03",
+      "folded": true,
+      "direct": true,
+      "focus": "panelTitle",
+      "visible": true,
+      "shot": "1440-loss.jpg",
+      "retryInSelection": true,
+      "returned": {
+        "focus": true,
+        "hit": true
+      },
+      "retryVisible": true,
+      "retry": {
+        "clock": "07:01",
+        "paused": true,
+        "chart": true
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

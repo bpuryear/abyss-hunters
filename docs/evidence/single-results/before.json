@@ -1,0 +1,159 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "sha256": "4af11a459281b77ee98d41bd20635f80860a57e961ce4b89fedf9d666f02e340",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "crew",
+      "raw": "[1,1,260,[[0,\"plan\",0],[179,\"support\",0],[183,\"support\",2]],2096110399]",
+      "from": "04:20",
+      "end": "04:21",
+      "dialog": {
+        "screen": "message",
+        "title": "Sable lost",
+        "focus": "BUTTON",
+        "reason": "A Helm breach overwhelmed Sable. Water was at 33% at 04:20.",
+        "closed": null,
+        "actions": [
+          "toggleRecord",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "replay",
+          "retryMoment",
+          "shuffleBattle",
+          "home"
+        ],
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "expanded": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 11,
+        "retryBottom": 11,
+        "focus": ""
+      },
+      "tabsToTime": 1,
+      "retryLabel": "Retry from 04:20",
+      "tabsToRetry": 3,
+      "selected": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 11,
+        "retryBottom": 11,
+        "focus": "retryMoment"
+      },
+      "returned": {
+        "clock": "04:20 / 05:30",
+        "paused": true,
+        "chart": true
+      },
+      "tabsToRestart": 2,
+      "restart": "00:00 / 05:30",
+      "storageUnchanged": true
+    },
+    {
+      "name": "long",
+      "raw": "[103,7,7199,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],1982387262]",
+      "from": "119:59",
+      "end": "120:00",
+      "dialog": {
+        "screen": "message",
+        "title": "Time expired",
+        "focus": "BUTTON",
+        "reason": "Assignment expired at 22:00. Two-hour patrol limit reached.",
+        "closed": null,
+        "actions": [
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "replay",
+          "retryMoment",
+          "shuffleBattle",
+          "newKelda",
+          "nextWatch",
+          "home"
+        ],
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "expanded": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 11,
+        "retryBottom": 11,
+        "focus": ""
+      },
+      "tabsToTime": 1,
+      "retryLabel": "Retry from 119:59",
+      "tabsToRetry": 3,
+      "selected": {
+        "overflow": [
+          0,
+          0
+        ],
+        "scrollTop": 0,
+        "titleTop": 11,
+        "retryBottom": 11,
+        "focus": "retryMoment"
+      },
+      "returned": {
+        "clock": "119:59",
+        "paused": true,
+        "chart": true
+      },
+      "tabsToRestart": 2,
+      "restart": "00:00",
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "crew missing folded review, neutral focus or initial fit",
+    "long missing folded review, neutral focus or initial fit"
+  ],
+  "passed": false
+}
