@@ -69,6 +69,13 @@ export function poseBuffer(){
   }
 }
 
+// Following describes the current camera. Once control changes, returning
+// to that subject must not revive the claim. Past events remain factual.
+export function retireFollowNotice(s,subject){
+  const following=s.followNotice?.following
+  if(following!=null&&following!==subject)delete s.followNotice
+}
+
 // Observe public event stamps after every tick, including intermediate
 // ticks at high compression. Prefer own ship on a simultaneous breach.
 export function cameraEvent(s){

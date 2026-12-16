@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Following a turn](TURN_CAMERA.md) · Sable turns within the frame while the camera follows the boat.
 [Live ruler and perceived scale](CHART_SCALE.md) · Preview a measurement and see the nearest forecast pass to its endpoint.
 [Chart recovery and Watch controls](RECOVERY_WATCH.md) · Earlier saves retain their own chart details. Watch follows interface size.
 [Patrol review](PATROL_REVIEW.md) · Chart, convoy, loss review and journal corrections. [Civilian comparison](CAPTAINS199.md) · Two independent readers compared four departures.

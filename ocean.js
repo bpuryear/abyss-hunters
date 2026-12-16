@@ -1,3 +1,4 @@
+import {followTurn} from './follow-turn.js'
 import {shingleBed} from './models/shingle-bed.js'
 import {kelpBed} from './models/kelp-bed.js'
 import {showAtlanticLife} from './models/patrol-life.js'
@@ -1033,6 +1034,8 @@ export function createOcean(canvas){
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
+ const turn=followTurn()
+ let turnYaw=0,keepPhotoYaw=false
  // Keep the pose associated with the last displayed camera, even between ticks.
  const displayed={}
  let anchor
@@ -1109,6 +1112,13 @@ export function createOcean(canvas){
    const angle=focus?(s.heading-focus.heading)*Math.PI/180:0
    if(cut){focusAngle=angle;cut=false}
    focusAngle+=Math.atan2(Math.sin(angle-focusAngle),Math.cos(angle-focusAngle))*blend
+   turnYaw=bluewater&&s.turnRate!==undefined&&!focus&&!sharedOrbit&&!inWake&&!group&&render.followBoat
+     ?turn.offset(s.time,poseFraction):0
+   if(keepPhotoYaw){
+     // A kept photo already includes its entire displayed azimuth.
+     az-=turnYaw;a-=turnYaw
+     keepPhotoYaw=false
+   }
    // Once an orbit settles a paused view needs no more GPU work.
    const settled=Math.abs(az-a)+Math.abs(el-e)+Math.abs(rad-r)<.0001 &&
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
@@ -1116,7 +1126,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1138,7 +1148,7 @@ export function createOcean(canvas){
    const pitch=ownLow&&render.followBoat&&!transit?
      followPitch(elevation,viewRadius,depth-origin.y-liftCamera):elevation
    followElevation=pitch!==elevation?pitch:undefined
-   camera.position.setFromSphericalCoords(viewRadius,Math.PI/2-pitch-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
+   camera.position.setFromSphericalCoords(viewRadius,Math.PI/2-pitch-motion.elevation,az+turnYaw+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=liftCamera
    const clearance=region&&(bed||b.current)?waterColumn(s).clearance:Infinity
@@ -1479,8 +1489,10 @@ export function createOcean(canvas){
  render.photo=(on,keep)=>{
    if(on){
      savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit}
+     // Start free orbit at the displayed angle. Presets remain exact.
+     az+=turnYaw;a+=turnYaw
      if(followElevation!==undefined)el=e=followElevation
-   }else if(keep)savedOrbit=null
+   }else if(keep){savedOrbit=null;keepPhotoYaw=true}
    else if(savedOrbit){
      ;({a,e,r,az,el,rad,autoElevation,lowOrbit}=savedOrbit)
      savedOrbit=null
@@ -1505,13 +1517,15 @@ export function createOcean(canvas){
    render.preset(enabled?'beam':'low')
    if(enabled){autoElevation=true;rad=r=105;az=a=-Math.PI/2;el=e=.21}
  }
- render.sample=trail.sample
+ render.sample=s=>{trail.sample(s);turn.sample(s)}
  render.reset=()=>{
    releasePin()
    displayed.heading=null
    savedOrbit=null
    followElevation=undefined
    sharedOrbit=false
+   turn.reset()
+   turnYaw=0;keepPhotoYaw=false
    trail.reset()
    breaker.begin()
    cut=false
