@@ -4,7 +4,7 @@
     "height": 900
   },
   "browser": "156.0.8078.79",
-  "sha256": "310b447fa5e6b461a86926164434c2367c70ea146c7522edcc81047593644ca5",
+  "sha256": "fba5f66b335dfb849c6e0ab7b913f1424c35dc70095e93945c1a63b54f07c35e",
   "samples": [
     {
       "quality": "balanced",
@@ -17,7 +17,7 @@
         900
       ],
       "file": "balanced-herring--422.jpg",
-      "sha256": "a13221fb45e2b3b860d2f49433ea3eb97520fb670ce9e8692e814d1cf5c8a118"
+      "sha256": "97b4d9dc19d712b6dbf98be45af52d046f555ea9bcbd5ca8ee186cdac70f4b3a"
     },
     {
       "quality": "balanced",
@@ -30,7 +30,7 @@
         900
       ],
       "file": "balanced-swim-1.jpg",
-      "sha256": "237a5cf6edc3023b98825531e8ec781cab032f545a5f1b47bd754af48cdfb465"
+      "sha256": "2fe3d13080cd801619e0175fe7c24f13b9cd53452b52f6d18103f796273cee31"
     },
     {
       "quality": "balanced",
@@ -43,7 +43,7 @@
         900
       ],
       "file": "balanced-swim-2.jpg",
-      "sha256": "9a10c40f97e4cd41dc6f66cc10b9a5cc0670cace82ac93a72a3253e3f2ca5156"
+      "sha256": "feb35911d11a420e400695d3af47e68edabf3d88b1d9753114aeed1980cec82d"
     },
     {
       "quality": "balanced",
@@ -56,7 +56,7 @@
         900
       ],
       "file": "balanced-swim-3.jpg",
-      "sha256": "5d762d24f9cb925ea3ba3bb07e25d352f8a518df836fdbe9dcaa0dfce1cc8c81"
+      "sha256": "16adc969849d9f3d0b6cd9e07c657ec590fe556b46e305f21d06511d5ed9037b"
     },
     {
       "quality": "balanced",
@@ -69,7 +69,7 @@
         900
       ],
       "file": "balanced-swim-4.jpg",
-      "sha256": "217fb5fc4a71b32fc7dbcf7632d2efe2b651ad97a4c74a9512d9fefaf4a79cde"
+      "sha256": "0c55c2421e17e19a394f1096703d121d194fe959b0a4467bb1062100ae148367"
     },
     {
       "quality": "balanced",
@@ -82,7 +82,7 @@
         900
       ],
       "file": "balanced-swim-5.jpg",
-      "sha256": "6c2d77e52efd7ab4f335be5554efc07d20cc5e518d7cc8d28d701f5aa3ff3d66"
+      "sha256": "c821f33074322694c6e3c0ac943be88de3fef19867f617aeeaf2909bfbf70517"
     },
     {
       "quality": "balanced",
@@ -95,7 +95,7 @@
         900
       ],
       "file": "balanced-swim-6.jpg",
-      "sha256": "4d7a1581458951b1b69497be607ac5590c277f59406173fede5b6f295991c0b4"
+      "sha256": "b99d8772a2b67aaa927f63405da5d53f160289cd059b06981556bdcef7154482"
     },
     {
       "quality": "balanced",
@@ -108,7 +108,7 @@
         900
       ],
       "file": "balanced-swim-7.jpg",
-      "sha256": "ef4f59a61a2ff4c7fbf1b9eb401ff17bf7228fd975a409a002d3c6c9c558fe4c"
+      "sha256": "e4915354c63d8c7136d914188ceb7c2a4c6691a33a803c92bdf0498301515406"
     },
     {
       "quality": "balanced",
@@ -121,7 +121,7 @@
         900
       ],
       "file": "balanced-swim-8.jpg",
-      "sha256": "9c47b3870ca46628f1f75f51286b1085b5b5a96303fc9feee5cacc08fd71473e"
+      "sha256": "e3742d47207bb5ab69afcd7680ae42cbef4e2c06b6c72fc7ab8e778f5a39a9b1"
     },
     {
       "quality": "balanced",
@@ -134,7 +134,7 @@
         900
       ],
       "file": "balanced-swim-9.jpg",
-      "sha256": "78f3b83fe7175b47c0128cf36f732ab0395415711f663f78059bdfd10046acdd"
+      "sha256": "5717234fb1268b9defdcaa8cdddb8fd3f1465eb5bd417374dd7ec4637bda6ae4"
     },
     {
       "quality": "balanced",
@@ -147,7 +147,7 @@
         900
       ],
       "file": "balanced-swim-10.jpg",
-      "sha256": "ff89f8102d547364095e4b44955d085d74b68df574ee5861a8da451cd20722b7"
+      "sha256": "7b49c5cd6f8e03f06955ebb0e52d1494912cc62cfdbf5b59cf4c48ec56c24f35"
     },
     {
       "quality": "balanced",
@@ -160,7 +160,7 @@
         900
       ],
       "file": "balanced-swim-11.jpg",
-      "sha256": "63d20cd325291721c14a0cda793896b1923a84a9a2b690663a35dd906e9639e5"
+      "sha256": "79af15fa4d5367e19a25ff24bdc77993cbcf96bf15519e9dd20af0dc9d231fd9"
     },
     {
       "quality": "balanced",
@@ -173,7 +173,7 @@
         900
       ],
       "file": "balanced-swim-12.jpg",
-      "sha256": "190703bd68a0b781f3ea4a54b1f07f9ed28049f4260ccc454ae70aa38af1f5c1"
+      "sha256": "fdda368ccd7c03f786413a6f631bb448e00103d62f7072da5dcc2930bbde2915"
     },
     {
       "quality": "balanced",
@@ -186,7 +186,7 @@
         900
       ],
       "file": "balanced-swim-13.jpg",
-      "sha256": "b40410940e6f10ebc217d2ecb4069027398dac5599c520eacaed2a2bbff94995"
+      "sha256": "62a8a9f367e03ca38c368425ca8381f591cd22c77d3c319c5deb6cc097f6d909"
     },
     {
       "quality": "balanced",
@@ -199,7 +199,7 @@
         900
       ],
       "file": "balanced-swim-14.jpg",
-      "sha256": "846468281b7d2c1959ee6b94bb1b761c2773001f08b73dce93e819b1459311bb"
+      "sha256": "89dfc66aecdf9d4c1ba5a5b59721a9367c7d91eda2e5440b69ca182b56a8a941"
     },
     {
       "quality": "balanced",
@@ -212,7 +212,7 @@
         900
       ],
       "file": "balanced-swim-15.jpg",
-      "sha256": "91ea02edf062a6ed775da76ac11163b57b5e7cc8f66d0bd7b824770d1ce5977d"
+      "sha256": "bd01bf80141b9264f5fa5256b045fbc300e5a36e518a81fc9a24ec67ae2d7c5e"
     },
     {
       "quality": "balanced",
@@ -225,7 +225,7 @@
         900
       ],
       "file": "balanced-swim-16.jpg",
-      "sha256": "4fd886d754f268dee8e732b5488f5023496b02f8c7473b92b387d8642d8f0704"
+      "sha256": "932e9b202c8be9282a5ab04fe93d3250f01f0ebb965584e656b0ce8d90e3292d"
     },
     {
       "quality": "balanced",
@@ -238,7 +238,7 @@
         900
       ],
       "file": "balanced-swim-17.jpg",
-      "sha256": "4cd11c45a7d7be4362ded5d7e91d51bdc59fee6d86ec63eba477800a1f173ef1"
+      "sha256": "644ba67cbee4a3dd226099a4271ccf828c68c59603d2b593abf2247d8084d86f"
     },
     {
       "quality": "balanced",
@@ -251,7 +251,7 @@
         900
       ],
       "file": "balanced-swim-18.jpg",
-      "sha256": "8c2df102f90eb987fb73b4826edaacf7cfecbe346264932b83cfef8b729dab61"
+      "sha256": "36642799a96dcbc9d5c2e72305dc1da16680121ed4d4a13762328a710e2b5024"
     },
     {
       "quality": "balanced",
@@ -264,7 +264,7 @@
         900
       ],
       "file": "balanced-swim-19.jpg",
-      "sha256": "5ff8b5411d006d5b43ee4c0012543161330f5e572614c560a1c3a6f7d361faa3"
+      "sha256": "785ee03576a6ac83b2f10b2c6a70e519424304c7b7bb27f5ab1e6ca221e1a630"
     },
     {
       "quality": "balanced",
@@ -277,7 +277,7 @@
         900
       ],
       "file": "balanced-swim-20.jpg",
-      "sha256": "302de6e0a78657c35ff39fa1e25c00ecb05797dba8d155a97afcb2f8f39ac1a3"
+      "sha256": "08f98be4c15c29ae59b1167c386987bb9f1eae4430430b37df45eb9269c2e1a8"
     },
     {
       "quality": "balanced",
@@ -290,7 +290,7 @@
         900
       ],
       "file": "balanced-swim-21.jpg",
-      "sha256": "5d872f286f442576e8e6c7ad2a37d540f400c68a9521e521890ee49049c93782"
+      "sha256": "927be2dfe3bc464fe473ee0251353dae10e04fde47c720c68165cf9c6a7fc07b"
     },
     {
       "quality": "balanced",
@@ -303,7 +303,7 @@
         900
       ],
       "file": "balanced-swim-22.jpg",
-      "sha256": "cb944bdaf5d6569bb2b33160e4e6fa7c7c2504633c5ceba520e19c5f0698bd09"
+      "sha256": "463f430bfcaf1a9dbb46e5c27da84fd5873d2ce31ffbbaa669da01929f039ea5"
     },
     {
       "quality": "balanced",
@@ -316,7 +316,7 @@
         900
       ],
       "file": "balanced-swim-23.jpg",
-      "sha256": "a490cdccdc66826c296ae7da900cceee1971a3a1bbcd1fbe244158be2ddac31d"
+      "sha256": "ce3c05955c3797fae959239dbc3b8b382320f34e7a85242976717bb06e5dabe6"
     },
     {
       "quality": "balanced",
@@ -329,7 +329,7 @@
         900
       ],
       "file": "balanced-swim-24.jpg",
-      "sha256": "87610232d32feae695b44e54201c90eac98a7840499e0a646a5e9a6127646dad"
+      "sha256": "86bdb8ae8ea3fd8f59737646c2dd34f1a7b42716cc56d5faeb22c01318b87f89"
     }
   ],
   "errors": [],

@@ -99,8 +99,7 @@ test('changing display size moves fish between batches without changing stroke, 
         const matrix=new T.Matrix4()
         mesh.getMatrixAt(i,matrix)
         const point=new T.Vector3().setFromMatrixPosition(matrix).applyMatrix4(camera.matrixWorldInverse)
-        const scale=new T.Vector3().setFromMatrixScale(matrix)
-        const length=.306*scale.x*h*camera.projectionMatrix.elements[5]/(-2*point.z)
+        const length=.306*h*camera.projectionMatrix.elements[5]/(-2*point.z)
         assert.equal(length>16,mesh===near)
         keys.push([...matrix.elements,...mesh.instanceColor.array.slice(i*3,i*3+3)])
       }
@@ -131,4 +130,20 @@ test('distant herring keeps the original fork, fins and stroke vertices within 4
   assert.ok(bounds.min.z<-.15&&bounds.max.z>.14&&bounds.max.y>.04&&bounds.min.y<-.03)
   for(const sign of [-1,1])assert.ok(points.some(p=>p.z>.14&&sign*p.y>.025))
   for(let i=0;i<points.length;i+=3)assert.ok(new T.Triangle(...points.slice(i,i+3)).getArea()>1e-7)
+})
+
+test('transparent shoals draw distant centres first across both batches regardless of size',()=>{
+  const {view,camera,batches}=orbit()
+  let mixed=0
+  for(let i=0;i<600;i++){
+    const positions=view(i/10,i*2.2,i*.3)
+    if(batches.every(mesh=>mesh.count))mixed++
+    let previous=Infinity
+    for(const p of positions){
+      const depth=-p.applyMatrix4(camera.matrixWorldInverse).z
+      assert.ok(depth<=previous+.00001,'out of order on frame '+i)
+      previous=depth
+    }
+  }
+  assert.ok(mixed>200)
 })

@@ -4,7 +4,7 @@
     "height": 900
   },
   "browser": "156.0.8078.79",
-  "sha256": "310b447fa5e6b461a86926164434c2367c70ea146c7522edcc81047593644ca5",
+  "sha256": "fba5f66b335dfb849c6e0ab7b913f1424c35dc70095e93945c1a63b54f07c35e",
   "samples": [
     {
       "quality": "balanced",
@@ -30,7 +30,7 @@
         900
       ],
       "file": "balanced-dolphins.jpg",
-      "sha256": "a52f1f0218045c4844a1b9e9ff537bd6c8dee3013359fe21f448d7d35dc2fb63"
+      "sha256": "6a79fe9c58a16bfc6232ef2086a9ad1f1b07e46241eb7b06c30b92fb2bdc6565"
     },
     {
       "quality": "balanced",
@@ -43,7 +43,7 @@
         900
       ],
       "file": "balanced-live-1.jpg",
-      "sha256": "a451149b76f77db190889794fad077da0b567998d173902c652d4220bf3846d6"
+      "sha256": "1a1e4609ecf57800f1fdf07913c485d3b8f71beb3f79a76ebb97bda1d69b9b65"
     },
     {
       "quality": "balanced",
@@ -56,7 +56,7 @@
         900
       ],
       "file": "balanced-live-2.jpg",
-      "sha256": "edf33cf04c8922b2708412cf2d6e1501a65dd7c5f7b5892e600c230a582e394a"
+      "sha256": "d18f94f4bf5d84ba1d89a89e2941d722a31d8045f8e3d4e74bb3733530541a0a"
     },
     {
       "quality": "balanced",
@@ -69,7 +69,7 @@
         900
       ],
       "file": "balanced-live-3.jpg",
-      "sha256": "2b23bc174581a28793018de08d06d47363c6b235ff5116d68b192b8b84fc6c0c"
+      "sha256": "40ff74d5f9c86f6def8c917b6cfe084964c9f4d7af5c3ec809a2a0a2f1c7c1b6"
     },
     {
       "quality": "balanced",
@@ -82,7 +82,7 @@
         900
       ],
       "file": "balanced-live-4.jpg",
-      "sha256": "1bf8579b377d6d9c577304d39e675cf6f17073bb4ef2084a1370cafae51618ac"
+      "sha256": "38eaa80e8a82215e5405cdd8e9f39be585db8c27cfe29452878e62c1334561c0"
     },
     {
       "quality": "economy",
@@ -117,13 +117,13 @@
     "paused": true,
     "clock": "00:02 / 22:00",
     "angle": "124°",
-    "scene": "776504b921b1432e93c97acbd2c69250c00df4f2df52b7e193ce7a45eff61c26"
+    "scene": "e0d0e17e52d8432c91fed2dacd29de38bdd44871f977d25f70d3ef3d80f4e66a"
   },
   "afterPause": {
     "paused": true,
     "clock": "00:02 / 22:00",
     "angle": "124°",
-    "scene": "776504b921b1432e93c97acbd2c69250c00df4f2df52b7e193ce7a45eff61c26"
+    "scene": "e0d0e17e52d8432c91fed2dacd29de38bdd44871f977d25f70d3ef3d80f4e66a"
   },
   "passed": true
 }

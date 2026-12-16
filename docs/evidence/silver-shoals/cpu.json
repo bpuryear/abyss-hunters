@@ -3,7 +3,7 @@
   "cpu": "AMD EPYC 9V45 96-Core Processor",
   "platform": "linux",
   "sha256": {
-    "models/shoal.js": "d2dd5a41ac329eb3dc0ed06a613de069244f0ce60ad3cdbdaf848771d4cf6099",
+    "models/shoal.js": "cd31a6052ee139ebe86aed3f692b3db89679e87f3c2e555c6919dcf5ae7edd49",
     "models/pod.js": "408f6b36bfdb95bc5780d3edfca67740c47b24303b5b4dc125270c8c162fa83c",
     "models/herring-lod.js": "ef331522a158e714f21df72e7fae34a11263c30402246be3045cde090d29e939"
   },
@@ -15,47 +15,47 @@
   "setup": "One construction per actor after module loading, excludes JSON import.",
   "geometry": "One draw per visible nonempty mesh. Count indexed triangles per instance before clipping. Means include empty frames. Batches in scene order, fewest triangles per instance for the far mesh.",
   "setupMs": {
-    "shoal": 1.924455,
-    "pod": 4.168763
+    "shoal": 2.574326,
+    "pod": 4.304297
   },
   "results": [
     {
       "mode": "travel",
       "sumMs": {
-        "p50": 0.018227,
-        "p95": 0.03304,
-        "p99": 0.058628,
-        "max": 0.442038
+        "p50": 0.024968,
+        "p95": 0.054041,
+        "p99": 0.091598,
+        "max": 1.185009
       },
       "actors": [
         {
           "name": "shoal",
           "capacity": 240,
           "ms": {
-            "p50": 0.017266,
-            "p95": 0.030987,
-            "p99": 0.054552,
-            "max": 0.440225
+            "p50": 0.023475,
+            "p95": 0.050346,
+            "p99": 0.084668,
+            "max": 1.181343
           },
           "visibleFrames": 7200,
           "peak": 133,
           "meanInstances": 74.214167,
           "atCapacityFrames": 0,
-          "matrixVersionChanges": 13749,
-          "meanDraws": 1.909583,
+          "matrixVersionChanges": 12957,
+          "meanDraws": 1.799583,
           "peakDraws": 2,
-          "meanTriangles": 8269.024444,
-          "peakTriangles": 21582,
+          "meanTriangles": 7368.650556,
+          "peakTriangles": 19496,
           "batches": [
             {
               "triangles": 48,
-              "instances": 420622,
+              "instances": 442376,
               "visibleFrames": 7200
             },
             {
               "triangles": 346,
-              "instances": 113720,
-              "visibleFrames": 6549
+              "instances": 91966,
+              "visibleFrames": 5757
             }
           ]
         },
@@ -63,10 +63,10 @@
           "name": "pod",
           "capacity": 12,
           "ms": {
-            "p50": 0.000872,
-            "p95": 0.001843,
-            "p99": 0.005769,
-            "max": 0.235526
+            "p50": 0.000982,
+            "p95": 0.005288,
+            "p99": 0.006529,
+            "max": 0.265191
           },
           "visibleFrames": 806,
           "peak": 2,
@@ -90,20 +90,20 @@
     {
       "mode": "identical",
       "sumMs": {
-        "p50": 0.019349,
-        "p95": 0.02039,
-        "p99": 0.037656,
-        "max": 0.21237
+        "p50": 0.025499,
+        "p95": 0.028733,
+        "p99": 0.052239,
+        "max": 2.865746
       },
       "actors": [
         {
           "name": "shoal",
           "capacity": 240,
           "ms": {
-            "p50": 0.018097,
-            "p95": 0.019038,
-            "p99": 0.035364,
-            "max": 0.210347
+            "p50": 0.024156,
+            "p95": 0.02663,
+            "p99": 0.050165,
+            "max": 2.859587
           },
           "visibleFrames": 7200,
           "peak": 93,
@@ -112,17 +112,17 @@
           "matrixVersionChanges": 14400,
           "meanDraws": 2,
           "peakDraws": 2,
-          "meanTriangles": 12212,
-          "peakTriangles": 12212,
+          "meanTriangles": 12510,
+          "peakTriangles": 12510,
           "batches": [
             {
               "triangles": 48,
-              "instances": 482400,
+              "instances": 475200,
               "visibleFrames": 7200
             },
             {
               "triangles": 346,
-              "instances": 187200,
+              "instances": 194400,
               "visibleFrames": 7200
             }
           ]
@@ -131,10 +131,10 @@
           "name": "pod",
           "capacity": 12,
           "ms": {
-            "p50": 0.001232,
-            "p95": 0.001402,
-            "p99": 0.001712,
-            "max": 0.132691
+            "p50": 0.001332,
+            "p95": 0.001483,
+            "p99": 0.001933,
+            "max": 0.09931
           },
           "visibleFrames": 7200,
           "peak": 2,

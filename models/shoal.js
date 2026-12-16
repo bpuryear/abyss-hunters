@@ -84,7 +84,9 @@ export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
     attribute.addUpdateRange(0,count*attribute.itemSize)
     attribute.needsUpdate=true
   }
-  const pose=new T.Object3D(),params=new T.Color()
+  const pose=new T.Object3D(),queue=[]
+  const pool=Array.from({length:capacity},()=>({depth:0,matrix:new T.Matrix4(),paint:new T.Color()}))
+  const farthestFirst=(a,b)=>b.depth-a.depth
   const frustum=new T.Frustum(),matrix=new T.Matrix4(),school=new T.Sphere(new T.Vector3(),4)
   let seed=431
   const random=()=>(seed=seed*16807%2147483647)/2147483647
@@ -105,7 +107,9 @@ export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
     if(below<=0)return
     camera.updateMatrixWorld()
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
-    // A broadside herring spans 16 logical pixels at this view depth.
+    // One camera plane for both translucent batches. Split by the
+    // nominal 16 px fish so size variation cannot invert their order.
+    queue.length=0
     // Use the orbit viewport so adaptive resolution never flips detail.
     const cut=.306*.5*(camera.view?.enabled?camera.view.height:900)*camera.projectionMatrix.elements[5]/16
     const m=camera.matrixWorldInverse.elements
@@ -141,14 +145,20 @@ export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
         const stroke=f.phase+time*14/f.size
         pose.rotation.set(.12*cos(beat),yaw-.16*cos(beat)+.037*sin(stroke),.13*sin(beat),'YXZ')
         pose.scale.setScalar(f.size)
-        pose.updateMatrix()
-        const depthAlongView=-(m[2]*p.x+m[6]*p.y+m[10]*p.z+m[14])
-        const fish=depthAlongView<cut*f.size?near:far
-        fish.setMatrixAt(fish.count,pose.matrix)
-        fish.setColorAt(fish.count++,params.setRGB(stroke,opacity,beat))
-        if(near.count+far.count===capacity)break
+        const item=pool[queue.length]
+        item.depth=-(m[2]*p.x+m[6]*p.y+m[10]*p.z+m[14])
+        item.matrix.compose(p,pose.quaternion,pose.scale)
+        item.paint.setRGB(stroke,opacity,beat)
+        queue.push(item)
+        if(queue.length===capacity)break
       }
-      if(near.count+far.count===capacity)break
+      if(queue.length===capacity)break
+    }
+    queue.sort(farthestFirst)
+    for(const item of queue){
+      const fish=item.depth<cut?near:far
+      fish.setMatrixAt(fish.count,item.matrix)
+      fish.setColorAt(fish.count++,item.paint)
     }
     for(const fish of batches)if(fish.count){
       fish.visible=true
