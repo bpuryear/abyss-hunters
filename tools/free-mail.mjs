@@ -249,6 +249,38 @@ async function play(width,height,scale,take,speed){
     assert.equal(run.result.time,1267)
     assert.equal(run.ledger.assigned,0)
     assert.equal(run.ledger.assisted,take?2:1)
+    const settled=await slot()
+    for(let visit=0;!baseline&&visit<2;visit++){
+      if(visit){
+        await p.reload()
+        await p.clock.fastForward(100)
+        await enter('#continueCareer')
+      }
+      await enter('#serviceRecord')
+      const record=await p.innerText('#captainReview')
+      if(!visit)run.record=record
+      else assert.equal(record,run.record)
+      assert.equal(await p.getAttribute('#reviewTotals','data-assisted'),String(run.ledger.assisted))
+      assert.equal(await p.getAttribute('#reviewTotals','data-assigned'),'0')
+      assert.equal(await slot(),settled)
+      const outcome=p.locator('#captainReview .reviewLedger section:last-child .reviewTimes + p')
+      assert.equal(await outcome.innerText(),take
+        ?(focus?'06:10:08':'06:08:32')+' · Sable took island mail from Lark on free patrol. Delivered to Faslane on return. One assist credited.'
+        :'Linden Roads · No pickup assigned. Optional pickup closed at 06:15 UTC. Sable did not collect the island mail from Lark.')
+      assert.equal(await p.innerText('#patrolEvent2'),take?'View return':'View departure')
+      await shot(visit?'record':'record-before')
+      for(const el of [outcome,p.locator('#patrolEvent2'),p.locator('#portBack')]){
+        assert.ok(await el.evaluate(node=>{
+          const r=node.getBoundingClientRect()
+          return node.scrollWidth<=node.clientWidth+1&&[r.top+2,r.bottom-2].every(y=>node.contains(document.elementFromPoint(r.x+r.width/2,y)))
+        }))
+      }
+      await enter('#patrolEvent2')
+      assert.ok(await p.isVisible('#campaignTimeline #eventSeek:focus'))
+      await enter('#backToReview')
+      assert.ok(await p.isVisible('#patrolEvent2:focus'))
+      assert.equal(await slot(),settled)
+    }
     console.log(id,run.result,run.ledger.assisted)
     return run
   }catch(e){

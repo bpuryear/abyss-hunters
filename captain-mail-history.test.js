@@ -46,3 +46,18 @@ test('Passing up mail leaves the free patrol departure link and unassigned closu
   assert.equal(history.find(e=>e.patrol===2).title,'Second departure')
   assert.equal(history[finalHeadlines(c).at(-1).index].title,'Mail pickup closed')
 })
+
+test('An uncollected mail offer stays distinct from an incomplete assignment',()=>{
+  for(const returned of [true,false]){
+    const c=record(null,returned)
+    const review=commandReview(c)
+    assert.match(review,/Optional pickup closed at 06:15 UTC.*island mail from Lark/)
+    assert.doesNotMatch(review,/Assignment incomplete/)
+    assert.match(finalHeadlines(c).at(-1).detail,/optional on free patrol.*island mail from Lark/)
+    assert.doesNotMatch(commandReview(record(900,returned)),/Optional pickup closed/)
+    c.mission='onward'
+    assert.match(commandReview(c),/Assignment incomplete/)
+    assert.doesNotMatch(commandReview(c),/Optional pickup closed/)
+    assert.match(finalHeadlines(c).at(-1).detail,/accepted the assignment/)
+  }
+})

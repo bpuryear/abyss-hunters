@@ -4,7 +4,10 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {campaignHistory} from '../captain-timeline.js'
-import {captainKey} from '../captain-save.js'
+import {prepareDeparture} from '../captain-flow.js'
+import {order,step} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {captainKey,loadCaptain,nextCaptain,endCaptain} from '../captain-save.js'
 
 const out=process.env.OUT||'results/captain-headlines',body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const fixture=async path=>JSON.parse(await readFile(new URL('../docs/evidence/'+path,import.meta.url)))
@@ -13,6 +16,23 @@ const {runs,port}=await fixture('morrow-passage/comparison.json')
 const cases=ledger.cases.filter(c=>['A','B','C'].includes(c.id))
 for(const id of ['sent','missed']){
   cases.push({id,first:port,ending:runs.find(r=>r.choice===id).raw})
+}
+if(process.argv.includes('--optional')){
+  cases.length=0
+  const credit=await fixture('captain-credit/report.json')
+  for(const [id,source] of [['pier','A'],['mail','C']]){
+    const first=credit.runs.find(r=>r.id===source).raw
+    let raw=first
+    const store={getItem:()=>raw,setItem:(_,value)=>{raw=value}}
+    const career=nextCaptain(loadCaptain(store).career,'explore',id==='mail')
+    const {state}=prepareDeparture(career)
+    while(!state.result&&state.time<512){step(state);respond(state)}
+    order(state,'speed',0)
+    while(!state.result&&state.time<2700){step(state);respond(state)}
+    assert.equal(state.result,'ceasefire')
+    assert.ok(endCaptain(career,state,first,store).ok)
+    cases.push({id,first,ending:raw})
+  }
 }
 const url='http://localhost/play'
 await mkdir(out,{recursive:true})
@@ -81,9 +101,13 @@ async function play(width,height,scale){
       const ferry={Lark:'Lark took Morrow’s passengers',Sable:'Sable takes Morrow’s passengers',none:'No relief vessel available'}
       assert.ok(copy[2].includes(ferry[career.portReport.responder]))
       const outcome={A:'Sable delivers pier supplies',B:'Sable collects island mail',C:'Island mail pickup closes',
-        sent:'Morrow sailed',missed:'Morrow stayed at Linden Roads'}
+        pier:'West Pier pickup closes',mail:'Island mail pickup closes',sent:'Morrow sailed',missed:'Morrow stayed at Linden Roads'}
       assert.ok(copy[3].includes(outcome[id]))
-      const seconds=[89100,1200,career.portReport.at,{A:88164,B:86847,C:87300,sent:87900,missed:87900}[id]]
+      if(id==='pier'||id==='mail'){
+        assert.match(copy[3],/optional on free patrol/)
+        assert.match(run.review.text,/No pickup assigned. Optional pickup closed/)
+      }
+      const seconds=[89100,1200,career.portReport.at,{A:88164,B:86847,C:87300,pier:87600,mail:87300,sent:87900,missed:87900}[id]]
       for(const [j,key] of indices.entries()){
         assert.match(key,/^(0|[1-9]\d*)$/)
         const event=history[Number(key)]
