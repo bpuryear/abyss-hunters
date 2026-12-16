@@ -1,0 +1,116 @@
+{
+  "sha256": "e4eb74ea6937c13b7b9b19dfd28e09a0c7616af83ecf64c2e1395551856d7d6c",
+  "raw": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"heading\",37],[0,\"speed\",10],[0,\"depth\",39]],386443104]",
+  "browser": "156.0.8078.79",
+  "events": [
+    {
+      "key": "heading",
+      "action": "focus",
+      "focus": "heading",
+      "role": "button",
+      "label": "Heading 036° Order 037°",
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "heading",
+      "action": "Enter",
+      "focus": "heading",
+      "role": "range",
+      "label": null,
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "heading",
+      "action": "ArrowRight",
+      "focus": "heading",
+      "role": "range",
+      "label": null,
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "heading",
+      "action": "Escape",
+      "focus": "dial-head",
+      "role": "group",
+      "label": "Heading helm",
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "speed",
+      "action": "focus",
+      "focus": "speed",
+      "role": "button",
+      "label": "Speed 9 kn Order 10 kn",
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "speed",
+      "action": "Enter",
+      "focus": "speed",
+      "role": "range",
+      "label": null,
+      "value": "10 knots ordered",
+      "time": "00:00"
+    },
+    {
+      "key": "speed",
+      "action": "ArrowRight",
+      "focus": "speed",
+      "role": "range",
+      "label": null,
+      "value": "11 knots ordered",
+      "time": "00:00"
+    },
+    {
+      "key": "speed",
+      "action": "Escape",
+      "focus": "dial-head",
+      "role": "group",
+      "label": "Speed helm",
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "depth",
+      "action": "focus",
+      "focus": "depth",
+      "role": "button",
+      "label": "Depth 38 m Order 39 m",
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "depth",
+      "action": "Enter",
+      "focus": "depth",
+      "role": "range",
+      "label": null,
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "depth",
+      "action": "ArrowRight",
+      "focus": "depth",
+      "role": "range",
+      "label": null,
+      "value": null,
+      "time": "00:00"
+    },
+    {
+      "key": "depth",
+      "action": "Escape",
+      "focus": "dial-head",
+      "role": "group",
+      "label": "Depth helm",
+      "value": null,
+      "time": "00:00"
+    }
+  ],
+  "errors": []
+}

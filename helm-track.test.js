@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {helmTrack} from './helm.js'
+import {helmTrack,spokenReading,spokenAlert} from './helm.js'
 import {startEncounter} from './planner.js'
 import {step,order} from './sim.js'
 
@@ -57,4 +57,23 @@ test('drifting offshore and scraping the seabed retain a moving course',()=>{
   assert.equal(dive.battle.pressure.grounded,true)
   assert.ok(helmTrack(dive).course!==null)
   assert.match(helmTrack(dive).text,/8\.4 kn$/)
+})
+
+test('spoken helm readings retain zero, single units and fractional speeds',()=>{
+  assert.equal(spokenReading('heading',0),'0 degrees')
+  assert.equal(spokenReading('heading',1),'1 degree')
+  assert.equal(spokenReading('heading',359),'359 degrees')
+  assert.equal(spokenReading('speed',1),'1 knot')
+  assert.equal(spokenReading('speed',9.5),'9.5 knots')
+  assert.equal(spokenReading('depth',1),'1 meter')
+  assert.equal(spokenReading('depth',40),'40 meters')
+})
+
+test('spoken helm alerts use whole units without changing limits',()=>{
+  assert.equal(spokenAlert('! Keel <1 m'),'! Keel less than one meter')
+  assert.equal(spokenAlert('! Keel 1 m'),'! Keel 1 meter')
+  assert.equal(spokenAlert('! Limit 131 m'),'! Limit 131 meters')
+  assert.equal(spokenAlert('Water max 6 kn'),'Water max 6 knots')
+  assert.equal(spokenAlert('16 kn queued'),'16 knots queued')
+  assert.equal(spokenAlert('! Stress 90%'),'! Stress 90%')
 })

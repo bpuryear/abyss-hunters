@@ -1,0 +1,28 @@
+Heading helm panel
+Heading actual 36 degrees, 37 degrees ordered collapsed button.
+Focus mode
+leaving panel.
+Heading horizontal slider 37 degrees ordered 10 percent.
+38 degrees ordered
+Heading actual 36 degrees, 38 degrees ordered clickable.
+Browse mode
+Heading actual 36 degrees, 38 degrees ordered collapsed button.
+Focus mode
+leaving panel.
+Speed helm panel
+Speed actual 9 knots, 10 knots ordered collapsed button.
+leaving panel.
+Speed horizontal slider 10 knots ordered 35 percent.
+11 knots ordered
+Speed actual 9 knots, 11 knots ordered clickable.
+Browse mode
+Speed actual 9 knots, 11 knots ordered collapsed button.
+Focus mode
+leaving panel.
+Depth helm panel
+Depth actual 38 meters, 39 meters ordered collapsed button.
+leaving panel.
+Depth horizontal slider 39 meters ordered 17 percent.
+Current → 006° · 0.9 kn Under keel 62 m Limit 165 m Stress 0%
+40 meters ordered
+Depth actual 38 meters, 40 meters ordered clickable.
