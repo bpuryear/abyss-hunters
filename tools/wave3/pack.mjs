@@ -30,11 +30,14 @@ export async function packDeck(dir,id,cutoff=0){
     assert.equal(body.radius,undefined,id+' unpaired axle')
     if(!tracks[i+1]?.radius)continue
     assert.ok(body.slide&&body.axis[2]===-1,id+' vehicle translation')
-    for(const wheel of [tracks[i+1],tracks[i+2]]){
+    // The covered cart adds one axle, the helicopter tow adds two.
+    const axles=id==='jeanne'?4:id==='tourville'?3:2
+    for(let j=1;j<=axles;j++){
+      const wheel=tracks[i+j]
       assert.ok(wheel?.radius>0&&wheel.slide&&wheel.axis[2]===-1,id+' missing axle')
       for(const key of ['amplitude','period','delay'])assert.equal(wheel[key],body[key],id+' mismatched '+key)
     }
-    i+=2
+    i+=axles
   }
   const parts=tracks.map(t=>{
     const item=scene.getObjectByName(t.name)
@@ -52,7 +55,7 @@ export async function packDeck(dir,id,cutoff=0){
   for(const [i,part] of parts.entries()){
     part.computeBoundingBox()
     const {max,min}=part.boundingBox
-    // A chassis is immediately followed by its two rolling axle tracks.
+    // A chassis is immediately followed by its rolling axle tracks.
     // Keep shutters, elevators and rotors independent of vehicle culling.
     const vehicle=tracks[i].radius||tracks[i+1]?.radius
     // Drop the six small cable reels together on the support ship.

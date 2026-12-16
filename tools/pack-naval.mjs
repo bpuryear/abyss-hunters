@@ -7,13 +7,14 @@ import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {componentSpan} from './component-span.mjs'
-import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies,northernStudies} from '../naval-register.js'
+import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies,northernStudies,frenchSurface} from '../naval-register.js'
 
 const yard=process.argv.includes('--yard')
 const entries={}
-// Whole-component cutoffs from the Northern escort and French submarine profile comparisons.
+// Whole-component cutoffs from the Northern escort and French fleet profile comparisons.
 const profileLimits={skram:1.5,wielingen:1.65,hamburg:1.35,zuiderkruis:2,
-  daphne:.98,agosta:1.15,rubis:1.5,redoutable:2}
+  daphne:.98,agosta:1.15,rubis:1.5,redoutable:2,
+  jeanne:3.5,tourville:2,leygues:3,durance:2}
 for(const unit of navalRegister){
   if(yardShips.includes(unit)!==yard)continue
   const path=join(process.argv[2],unit.model+'.glb')
@@ -56,7 +57,7 @@ for(const unit of navalRegister){
     packed.pin=pin
   }
   if(yard){
-    const trim=[europeanStudies,canadianStudies,northernStudies].some(group=>group.includes(unit))
+    const trim=[europeanStudies,canadianStudies,northernStudies,frenchSurface].some(group=>group.includes(unit))
     packed.deck=await packDeck(process.argv[2],unit.model,trim ? .4 : 0)
   }
   entries[unit.model]={...packed,distant:large.length/3}

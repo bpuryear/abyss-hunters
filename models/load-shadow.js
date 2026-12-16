@@ -3,6 +3,9 @@ import {Vector3,Vector4} from 'three'
 // Deck elevation, half-width, half-length, maximum darkening, local Z offset, optional local X offset.
 // These numbers describe the underside of a load in the exported Y-up rig.
 const loads={
+  jeanne:['Tracteur et hélicoptère',10.2,1.29,3.24,.7,-.43],
+  tourville:['Tracteur et remorque',5.1,1,1.74,.84,0],
+  durance:['Swing pallet outboard',6,1.44,1.15,.48,-10],
   agosta:['Sail loft trolley',2.035,.53,.53,.9,0],
   redoutable:['Quayside stores derrick',3.25,.65,.5,.56,0,2.71],
   protecteur:['Waist travelling stores',7,1.61,1.19,.44,0],
@@ -10,6 +13,13 @@ const loads={
   tromp:['Stores crane and drum pallet',5,1.13,1.13,.66,-5],
   suffren:['Canot de servitude',4.5,1.12,4.28,.73,.26],
   kortenaer:['Apron tug',4.4,.91,1.69,.84,0]
+}
+
+// A rigid tow shares its chassis transform. Keep the space under the
+// drawbar clear by shading the second footprint separately.
+const tow={
+  jeanne:new Vector3(-8.1+.43,1.02,1.66),
+  tourville:new Vector3(4.97,.98,1.46)
 }
 
 // Shade the receiving surface in model space. No shadow map or extra mesh.
@@ -32,22 +42,27 @@ export function loadShadow(id,hull,parts){
   sample()
   const previous=material.onBeforeCompile
   const key=material.customProgramCacheKey()
-  material.customProgramCacheKey=()=>key+'|load-shadow'
+  const second=tow[id]
+  material.customProgramCacheKey=()=>key+'|load-shadow'+(second?'|tow':'')
   material.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer)
     shader.uniforms.loadPatch={value:patch}
     shader.uniforms.loadPose={value:pose}
+    if(second)shader.uniforms.towPatch={value:second}
     const header='varying vec4 loadSurface;\n'
     shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nloadSurface=vec4(position,normal.y);')
-    shader.fragmentShader=header+'uniform vec4 loadPatch,loadPose;\n'+
+    shader.fragmentShader=header+(second?'uniform vec3 towPatch;\n':'')+'uniform vec4 loadPatch,loadPose;\n'+
       shader.fragmentShader.replace('#include <opaque_fragment>',`
         if(loadPatch.w>0. && loadSurface.w>.95 && abs(loadSurface.y-loadPatch.x)<.12){
           vec2 offset=loadSurface.xz-loadPose.xy;
           vec2 axis=loadPose.zw;
-          vec2 local=abs(vec2(dot(offset,axis),dot(offset,vec2(-axis.y,axis.x))));
-          vec2 d=local-loadPatch.yz;
+          vec2 local=vec2(dot(offset,axis),dot(offset,vec2(-axis.y,axis.x)));
+          vec2 d=abs(local)-loadPatch.yz;
           float edge=length(max(d,0.))+min(max(d.x,d.y),0.);
+          ${second?`
+          vec2 trailer=abs(local-vec2(0.,towPatch.x))-towPatch.yz;
+          edge=min(edge,length(max(trailer,0.))+min(max(trailer.x,trailer.y),0.));`:''}
           float shade=1.-smoothstep(-.8,.88,edge);
           outgoingLight*=1.-loadPatch.w*shade;
         }

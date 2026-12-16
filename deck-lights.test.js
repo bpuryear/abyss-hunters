@@ -69,7 +69,7 @@ test('Exterior fittings follow the art clock, cull together and release with the
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
     assert.equal(releases,group?4:0)
   }
-  assert.deepEqual([lights,mounts],[89,48])
+  assert.deepEqual([lights,mounts],[93,51])
 })
 
 
@@ -194,7 +194,7 @@ test('Lamp pose is independent of the cover and returns to its loop on every sur
   }
 })
 
-test('Mount view frames only the 44 paired 1987 crossings and each pose restores after zoom',()=>{
+test('Mount view frames only the 47 paired 1987 crossings and each pose restores after zoom',()=>{
   const loops=new Set()
   for(const unit of navalRegister){
     const id=unit.model,site=sites[id],pin=deckFocus(unit,'mount')
@@ -264,5 +264,5 @@ test('Mount view frames only the 44 paired 1987 crossings and each pose restores
     }
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
-  assert.equal(loops.size,44)
+  assert.equal(loops.size,47)
 })

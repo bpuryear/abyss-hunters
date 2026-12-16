@@ -1,0 +1,275 @@
+{
+  "pixelsPerMetre": 2.4,
+  "hulls": [
+    {
+      "id": "jeanne",
+      "triangles": 8590,
+      "distant": 4610,
+      "reductionPct": 46.3329453,
+      "side": 0.9971257,
+      "top": 0.9972575,
+      "sha256": "fa7f91c08565d78f427591d2dd01d1457bc268ac0815e15e36c99c608c83cc3a"
+    },
+    {
+      "id": "tourville",
+      "triangles": 8174,
+      "distant": 4777,
+      "reductionPct": 41.5586004,
+      "side": 0.9945258,
+      "top": 1,
+      "sha256": "c2b55e0488624ea8ff8fcbad84a21bff3a169574f85f85204359a34031c3c843"
+    },
+    {
+      "id": "leygues",
+      "triangles": 9534,
+      "distant": 3418,
+      "reductionPct": 64.1493602,
+      "side": 0.9960339,
+      "top": 0.9997969,
+      "sha256": "d63ba251f78dc3550f4c4ad8cc44982b4bec7f977f5b84f737fee0b67e813e50"
+    },
+    {
+      "id": "durance",
+      "triangles": 10264,
+      "distant": 6546,
+      "reductionPct": 36.2236945,
+      "side": 0.9955049,
+      "top": 0.9994994,
+      "sha256": "dd701806982d2b2f09312d71c2fa68955595ff1e24c686d9b5eb3e03780549d7"
+    }
+  ],
+  "motion": [
+    {
+      "id": "jeanne",
+      "tracks": [
+        "Veille panoramique",
+        "Pavillon national",
+        "Tracteur et hélicoptère",
+        "Train principal",
+        "Train avant",
+        "Essieu arrière",
+        "Essieu avant"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.0634671494140557e-06,
+      "sha256": "d4519b71881695a3b90b8544e5d833bd8059c85da12b4d2e82ec14b52179a886"
+    },
+    {
+      "id": "tourville",
+      "tracks": [
+        "Tracteur et remorque",
+        "Essieu 1",
+        "Essieu 2",
+        "Essieu 3"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.6986900538028065e-06,
+      "sha256": "5f016ef56276ce9cb9d18e16aecd7be101bd167e6771b4966b84ba3afe2417b8"
+    },
+    {
+      "id": "leygues",
+      "tracks": [
+        "Hangar gauche",
+        "Hangar droite",
+        "Signal bâbord",
+        "Signal tribord"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.595566794707334e-07,
+      "sha256": "83ce7a85669b97f91a53d024c87482e638081180008673117453efd11feae57b"
+    },
+    {
+      "id": "durance",
+      "tracks": [
+        "Swing pallet outboard",
+        "Signal paddle -1",
+        "Signal paddle 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.8350517865580585e-06,
+      "sha256": "c00ab28bd41108e6fb128b6a9f06e186459e7266590e2050c2119236675274c6"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "jeanne",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 181.45198822021484,
+      "deckTriangles": 3378,
+      "distance": 377.8373116915219,
+      "start": 0,
+      "count": 25770,
+      "total": 25770
+    },
+    {
+      "id": "jeanne",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 181.45198822021484,
+      "deckTriangles": 112,
+      "distance": 693.5984864969209,
+      "start": 0,
+      "count": 13830,
+      "total": 25770
+    },
+    {
+      "id": "jeanne",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 181.45198822021484,
+      "deckTriangles": 3378,
+      "distance": 377.8373116915219,
+      "start": 0,
+      "count": 25770,
+      "total": 25770
+    },
+    {
+      "id": "tourville",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 152.78075408935547,
+      "deckTriangles": 2240,
+      "distance": 424.2405192923791,
+      "start": 0,
+      "count": 24522,
+      "total": 24522
+    },
+    {
+      "id": "tourville",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 152.78075408935547,
+      "deckTriangles": 0,
+      "distance": 778.8019741363873,
+      "start": 0,
+      "count": 14331,
+      "total": 24522
+    },
+    {
+      "id": "tourville",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 152.78075408935547,
+      "deckTriangles": 2240,
+      "distance": 424.2405192923791,
+      "start": 0,
+      "count": 24522,
+      "total": 24522
+    },
+    {
+      "id": "leygues",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 139.05451202392578,
+      "deckTriangles": 404,
+      "distance": 477.78003385499653,
+      "start": 0,
+      "count": 28602,
+      "total": 28602
+    },
+    {
+      "id": "leygues",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 139.05451202392578,
+      "deckTriangles": 164,
+      "distance": 877.1043972559756,
+      "start": 0,
+      "count": 10254,
+      "total": 28602
+    },
+    {
+      "id": "leygues",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 139.05451202392578,
+      "deckTriangles": 404,
+      "distance": 477.78003385499653,
+      "start": 0,
+      "count": 28602,
+      "total": 28602
+    },
+    {
+      "id": "durance",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 157.31752014160156,
+      "deckTriangles": 684,
+      "distance": 436.5961029437473,
+      "start": 0,
+      "count": 30792,
+      "total": 30792
+    },
+    {
+      "id": "durance",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 157.31752014160156,
+      "deckTriangles": 572,
+      "distance": 801.4871175394346,
+      "start": 0,
+      "count": 19638,
+      "total": 30792
+    },
+    {
+      "id": "durance",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 157.31752014160156,
+      "deckTriangles": 684,
+      "distance": 436.5961029437473,
+      "start": 0,
+      "count": 30792,
+      "total": 30792
+    }
+  ],
+  "mountViews": {
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "browser": "156.0.8078.79",
+    "sha256": "b2afdc70d3bca3ce672738ca22aa66788b430a41ddc408228511316cc8c1a51d",
+    "frames": [
+      {
+        "id": "jeanne",
+        "name": "Jeanne d’Arc",
+        "margin": 51.959130497454794,
+        "triangles": 2998,
+        "length": 181.45198822021484,
+        "hierarchy": true
+      },
+      {
+        "id": "tourville",
+        "name": "Tourville",
+        "margin": 54.07235183301282,
+        "triangles": 2966,
+        "length": 152.78075408935547,
+        "hierarchy": true
+      },
+      {
+        "id": "leygues",
+        "name": "Georges Leygues",
+        "margin": 58.47017359664943,
+        "triangles": 2300,
+        "length": 139.05451202392578,
+        "hierarchy": true
+      }
+    ],
+    "errors": [],
+    "passed": true
+  }
+}

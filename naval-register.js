@@ -123,7 +123,13 @@ export const frenchStudies=[
   hull('rubis','Rubis','France',72.1,7.6,'sub'),
   hull('redoutable','Le Redoutable','France',128.7,10.6,'sub')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies]
+export const frenchSurface=[
+  hull('jeanne','Jeanne d’Arc','France',181.38,24,'ship',1987,'Cruiser'),
+  hull('tourville','Tourville','France',152.75,15.8,'ship',1987,'Frigate'),
+  hull('leygues','Georges Leygues','France',139,14,'ship',1987,'Frigate'),
+  hull('durance','Durance','France',157.2,21.2,'ship',1987,'Oiler')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
