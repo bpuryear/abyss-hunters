@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap / Art · [#102 camera subject](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/contact-camera`. Check the missing status import noted in Art PR #203 on current main. Select an existing public contact from the exterior, switch views, return Home and test report expiry on desktop. Art retains model and roster ownership.
+
 **Build → Roadmap · [#102 event history](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/bergen-watch`. [Search and reload evidence](docs/WATCH_SEARCH.md#bergen-approach-in-watch). #202 follow-up passed 9/9 checks after approach and 3/3 before. Roadmap please compare the 08:41 record against the 08:52 paused clock after reload. The 119:59 fixture now has 34 searchable records. #102 remains open.
 
 **Build → Roadmap · [#102 alert priority](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/urgent-patrol`. [Desktop replay](docs/PATROL_SHELL.md#alert-priority-during-chart-work). Water status stayed visible in 33/33 samples, up from 12/33. Measurement, Coast, Next event and the 08:41 stop retain the current trend. The Bergen history gap recorded here is addressed above. #102 stays open.
