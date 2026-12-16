@@ -1285,7 +1285,7 @@ export function createOcean(canvas){
        if(m.userData.flyPennant){
          const distance=camera.position.distanceTo(m.position)
          const ppm=.5*height*camera.projectionMatrix.elements[5]/Math.max(1,distance)
-         m.userData.flyPennant(s.time+fraction,c.speed??0,localStorm(c.y),ppm)
+         m.userData.flyPennant(s.time+poseFraction,c.speed??0,localStorm(c.y),ppm)
        }
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
