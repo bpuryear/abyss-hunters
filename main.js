@@ -28,7 +28,7 @@ import {terminalNotice} from './terminal.js'
 import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
-import {mountRecent,helmEvent} from './recent-watch.js'
+import {mountRecent,helmEvent,priorReportStamp} from './recent-watch.js'
 import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
@@ -1034,6 +1034,8 @@ function bridgeLayout(compactReturn){
     game.style.setProperty('--insetWidth',inset?'clamp(238px,21vw,320px)':'0px')
     $('conditions').textContent=[s.battle.weather,$('helmCurrent').textContent,$('groundTrack').textContent].filter(Boolean).join('  ·  ')
     if(!focusId)$('watch').firstElementChild.textContent=helmMode(s)
+    const report=$('report'),stamp=priorReportStamp(s)
+    if(report.dataset.stamp!==stamp)report.dataset.stamp=stamp
     const leg=$('liveLeg').querySelector('p')
     if((compactReturn||s.repairing)&&leg.textContent.includes('\n')){
       leg.textContent=$('objective').textContent
