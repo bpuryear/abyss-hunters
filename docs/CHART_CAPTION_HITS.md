@@ -79,3 +79,37 @@ node --test chart-labels.test.js
 At both sizes, the [reference](evidence/selected-range/before.json) showed five distances throughout. The [new replay](evidence/selected-range/after.json) showed zero initially and exactly one after each click. Tern, Skeld, Kelda, Royal Viking Star and Petrel retained their previous readings of 13.9, 15.3, 16.9, 6.5 and 12.8 km respectively. After V twice, Petrel was still selected. All eight names remained drawn and the clock, pause, rate and helm orders stayed fixed.
 
 The separate overlay replay opened Puffin after panning with Stations open at all four combinations of text scale and device scale. It recorded no panel intersections. With Petrel and Royal Viking Star placed at one point, the unit test clicked both ends of each caption before selection, after each selection and after clearing. This checks a stationary pair. Moving groups and the keyboard list remain open.
+
+## West Star at the chart margin
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) asks whether a player can follow West Star and distinguish coincident names in motion. The previous test measured lines crossing **text**. It missed lines crossing **each other**. In the [reference frame](evidence/leader-edges/before.png), West Star’s line cuts across the line from Marsh Light. At 150% synthetic text size the preferred left position missed the margin by 5.8 CSS pixels. The painter now tries the margin when the shortfall is smaller than the normal gap from the symbol. Existing checks still reserve symbols, text, click areas and panels.
+
+[Revised frame](evidence/leader-edges/after.png) · [Before totals](evidence/leader-edges/before.json) · [After totals](evidence/leader-edges/after.json)
+
+| Messages | Text | Intersecting pairs across frames | Frames affected out of 61 | Pairs involving West Star | Offset jumps ≥20 px |
+| --- | --- | ---: | ---: | ---: | ---: |
+| None | 100% | 31 → 31 | 25 → 25 | 0 → 0 | 4 → 4 |
+| None | 125% | 31 → 31 | 25 → 25 | 0 → 0 | 4 → 4 |
+| None | 150% | 98 → 31 | 61 → 25 | 67 → 0 | 5 → 4 |
+| Five | 100% | 24 → 24 | 17 → 17 | 0 → 0 | 10 → 10 |
+| Five | 125% | 24 → 24 | 17 → 17 | 0 → 0 | 9 → 9 |
+| Five | 150% | 86 → 20 | 61 → 17 | 66 → 1 | 10 → 9 |
+
+Each unordered pair counts once per frame if the visible centerlines intersect, including endpoint touches and collinear overlap. Stroke thickness is excluded. The six runs retained every name, with no symbol displacement, caption side flips, text collisions, overlapping click boxes or leaders crossing other text. West Star still crossed Grey Tern at frame 60 with messages at 150%. Other pairs account for another 160 intersections. Small movements increased in the 150% control, with 64 offset changes versus 61. A separate trial penalizing intersecting lines increased jumps in the controls and was discarded.
+
+An independent reviewer preferred the revised unlabeled frame for matching the two names to their markers. Marsh Light's short line still looked faint. This is a synthetic stress test at fixed zoom with eight long captions. The two central markers coincide at frame 30. The full game uses different distances and type sizing. Clickable groups and live player recognition remain open.
+
+```sh
+git show 4ec28e9:chart-labels.js > /tmp/lines-before.js
+SOURCE=/tmp/lines-before.js OUT=/tmp/lines-old node tools/crossing-labels.mjs --baseline
+OUT=/tmp/lines-new node tools/crossing-labels.mjs
+node --test chart-labels.test.js
+```
+
+The linked totals retain the West Star frame numbers. The commands also generate the full frame records.
+
+### Moving West Star
+
+The original fixture keeps West Star fixed while Kite 7 and Grey Tern cross. Add `--drift` to both benchmark commands to move West Star from (282, 236) to (302, 246) over the same interval. Against the [matching moving baseline](evidence/leader-edges/moving-before.json), [West Star intersections](evidence/leader-edges/moving-after.json) fell from 124 to nine, all with Grey Tern. West Star no longer switched sides. Marsh Light still switched once in each 150% run, and Grey Tern switched once with five messages at 100%. The moving check compares jumps and flips with its own baseline. It also checks that West Star never flips or crosses Marsh Light. The one-intersection limit from the fixed West Star fixture would fail on this path.
+
+The standalone build `a407fd5a95cbf4a3355bfa45cf160a16466779f9eb550133cdf0ee2a8d4491aa` passed `node tools/selected-range.mjs` at both sizes and `node tools/overlay-chart.mjs` at four display settings. These replays cover real chart clicks and repositioning near an open station. They use different vessels from the synthetic crossing.

@@ -75,7 +75,12 @@ export function placeLabels(items,blocks,w,h){
     for(const extra of item.slot?[0,16,32,48,78,126,180]:[0,36,78,126,180]){
       if(extra>=score)break
       for(const dir of [side,-side]){
-        const left=dir>0?x+gap+extra:x-gap-extra-width
+        // A long name can miss the margin by less than its leader gap.
+        // Try the edge on that same side. The symbol and text checks still
+        // apply, so a tight fit may need a row above or below the marker.
+        const ideal=dir>0?x+gap+extra:x-gap-extra-width
+        const edge=Math.max(34,Math.min(w-6-width,ideal))
+        const left=!extra&&Math.abs(edge-ideal)<gap?edge:ideal
         for(const dy of [0,-24,24,-48,48,-72,72,-96,96,-120,120,-144,144]){
           const cost=Math.abs(dy)+extra+(dir===side?1:17)
           if(cost>=score)break
