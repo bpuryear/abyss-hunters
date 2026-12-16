@@ -97,3 +97,5 @@ OUT=results/stations-after node tools/station-continuity.mjs
 node tools/patrol-shell.mjs
 npm test
 ```
+
+An [independent fresh patrol](evidence/station-continuity/fresh.json) at 1440×900 started outside. Tab to the lane button in Orders and press V. The button kept keyboard focus on the chart. Clicking Exterior left Orders open. Escape returned to the task. Systems survived V both ways, then Escape returned to Stations. Camera and Chart tools each closed on V. The focused element passed a center hit test in all 13 samples.
