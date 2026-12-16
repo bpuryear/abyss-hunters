@@ -111,8 +111,8 @@ export function floorMesh(scene,uniforms,common){
   const previous=new Float32Array(vertices.count)
   const stride=geometry.parameters.widthSegments+1
   let banks,ready=false
-  return (s,eye,heading,water,bed=null)=>{
-    mesh.visible=!!(s.battle?.current||bed)&&eye.y<water
+  return (s,eye,heading,water,bed=null,surface=water)=>{
+    mesh.visible=!!(s.battle?.current||bed)&&eye.y<surface
     if(!mesh.visible&&!bed)return
     const c=Math.cos(heading),d=Math.sin(heading)
     const x=s.x+c*eye.x-d*eye.z,y=s.y-d*eye.x-c*eye.z
@@ -124,7 +124,7 @@ export function floorMesh(scene,uniforms,common){
     }
     const base=water
     eye.y=Math.max(eye.y,base+heightAt(x,y)+3)
-    if(!mesh.visible||bed&&eye.y>=water){mesh.visible=false;return}
+    if(!mesh.visible||bed&&eye.y>=surface){mesh.visible=false;return}
     // Regional grid breaks lie at 250 + 500k metres. Place vertices on
     // every break so triangles never bridge a change in terrain slope.
     const span=bed?750:768,pitch=span/(stride-1),snap=8*pitch

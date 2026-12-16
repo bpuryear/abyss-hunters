@@ -92,7 +92,7 @@ const palettes=[
 ]
 // Signed grids keep metres on all three axes. Legacy charts retain their
 // scenic silhouette and compression. All vertices share the chart origin.
-export function coastRange(index,job,bed=null){
+export function coastRange(index,job,bed=null,surfaceOnly=false){
   const group=new T.Group()
   const [x0,y0]=centers[index][job]
   const fallback=landField(coasts[index],x0,y0)
@@ -150,17 +150,20 @@ export function coastRange(index,job,bed=null){
   const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
   // Fractured strata break up the interpolated facets. Use a local position
   // so the pattern remains attached to the rock through camera rotations.
-  material.customProgramCacheKey=()=>bed?'regional-coast':'scenic-coast'
+  // In patrol the whole ridge is hidden underwater. A dry eye in a wave
+  // trough can sit below mean sea level and still see the shoreline.
+  const clipNear=bed&&!surfaceOnly
+  material.customProgramCacheKey=()=>bed?(clipNear?'regional-coast':'surface-coast'):'scenic-coast'
   material.onBeforeCompile=shader=>{
     // Only the regional coast has a metre-scale waterline. A 250 m
     // shore triangle can cut through the eye even when the fine floor
     // leaves three metres of clearance. Let the latter own nearby terrain.
-    const varyings='varying vec3 stonePos;\n'+(bed?'varying float belowSea;\n':'')
+    const varyings='varying vec3 stonePos;\n'+(clipNear?'varying float belowSea;\n':'')
     shader.vertexShader=varyings+shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n stonePos=position;'+(bed?' belowSea=modelMatrix[3].y-cameraPosition.y;':''))
+      '#include <begin_vertex>\n stonePos=position;'+(clipNear?' belowSea=modelMatrix[3].y-cameraPosition.y;':''))
     shader.fragmentShader=varyings+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
-      ${bed?`if(belowSea>0. && dot(vViewPosition,vViewPosition)<${floorRange**2}.)discard;`:''}
+      ${clipNear?`if(belowSea>0. && dot(vViewPosition,vViewPosition)<${floorRange**2}.)discard;`:''}
       vec3 q=stonePos*.089;
       float ledge=sin(q.y*4.+q.x*.41+sin(q.z*.51)+sin(q.x*1.26));
       float grit=fract(sin(dot(floor(q*2.),vec3(13.,53.,27.)))*34567.);
