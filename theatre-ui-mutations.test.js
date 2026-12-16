@@ -10,7 +10,7 @@ function chart(){
   const s=startEncounter(1,false,0,true,'ocean')
   const writes=[]
   function button(){
-    const cells=['name','role','detail'].map(field=>{
+    const cells=['name','role','time','detail'].map(field=>{
       let text=''
       return {
         get textContent(){return text},
@@ -19,7 +19,9 @@ function chart(){
     })
     let title=''
     const row={
-      dataset:{},children:cells,firstElementChild:cells[0],lastElementChild:cells[2],
+      scrollIntoView(){this.revealed=true},
+      remove(){box.children.splice(box.children.indexOf(this),1)},
+      dataset:{},children:cells,firstElementChild:cells[0],lastElementChild:cells[3],
       get title(){return title},
       set title(value){writes.push([this.dataset.unit,'title']);title=value},
       getAttribute(key){return this[key]??null},
@@ -29,16 +31,26 @@ function chart(){
   }
   const box={
     children:[],ownerDocument:{createElement:button},
-    replaceChildren(...rows){writes.push(['roster']);this.children=rows}
+    closest:()=>true,
+    append(row){this.insertBefore(row,null)},
+    insertBefore(row,anchor){
+      writes.push(['roster'])
+      assert.notEqual(row,this.ownerDocument.activeElement)
+      if(this.children.includes(row))row.remove()
+      this.children.splice(anchor?this.children.indexOf(anchor):this.children.length,0,row)
+    }
   }
+  const control=()=>({focus(){box.ownerDocument.activeElement=this}})
+  const close=control(),map=control(),chartSwitch=control()
+  const controls={unitList:box,deskClose:close,map}
   const other={firstElementChild:{},classList:{toggle(){}},querySelector(){return {}}}
   function render(){
     writes.length=0
-    renderUnits(s,null,id=>id==='unitList'?box:other,()=>other)
+    renderUnits(s,null,id=>controls[id]??other,key=>key==='chart'?chartSwitch:other)
     return writes
   }
   render()
-  return {s,box,render}
+  return {s,box,render,close,map,chartSwitch}
 }
 
 test('contact list preserves rows and only updates changed ranges through live ticks',()=>{
@@ -82,4 +94,38 @@ test('selection, loss and roster changes reach the contact list immediately',()=
   assert.deepEqual(render()[0],['roster'])
   assert.deepEqual(box.children.map(r=>r.dataset.unit),s.contacts.map(v=>v.id))
   assert.deepEqual(render(),[])
+})
+
+test('expiry, reappearance and reorder keep a surviving focused button connected',()=>{
+  const {s,box,render,close}=chart()
+  const last=box.children.at(-1)
+  box.ownerDocument.activeElement=last
+  const removed=s.contacts.shift()
+  const check=()=>{
+    render()
+    assert.deepEqual(box.children.map(row=>row.dataset.unit),s.contacts.map(v=>v.id))
+    assert.equal(last.revealed,true)
+    assert.equal(box.ownerDocument.activeElement,last)
+    assert.equal(box.children.find(row=>row.dataset.unit===last.dataset.unit),last)
+  }
+  check()
+  s.contacts.unshift(removed)
+  check()
+  s.contacts.reverse()
+  check()
+  s.contacts.shift()
+  render()
+  assert.equal(box.ownerDocument.activeElement,close)
+  assert.ok(!box.children.includes(last))
+})
+
+test('an expired row outside the station returns focus to a visible chart control',()=>{
+  for(const exterior of [true,false]){
+    const {s,box,render,map,chartSwitch}=chart()
+    box.closest=selector=>exterior&&selector==='.exterior'
+    box.ownerDocument.activeElement=box.children[0]
+    s.contacts.shift()
+    render()
+    assert.equal(box.ownerDocument.activeElement,exterior?chartSwitch:map)
+  }
 })

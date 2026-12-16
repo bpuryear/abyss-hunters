@@ -107,13 +107,41 @@ function updateUnitList(s,focusId,$,act,selected){
   $('progress').hidden=true
   $('count').textContent=b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
+  let keepVisible
   if(box.children.length!==s.contacts.length||s.contacts.some((v,i)=>box.children[i].dataset.unit!==v.id)){
-    box.replaceChildren(...s.contacts.map(v=>{
+    // Public reports can expire while the player is reading a different row.
+    // Keep the focused button connected and never transfer its action to a peer.
+    const previous=new Map(Array.from(box.children,row=>[row.dataset.unit,row]))
+    const active=box.ownerDocument.activeElement
+    const current=s.contacts.map(v=>{
+      const retained=previous.get(v.id)
+      if(retained){
+        previous.delete(v.id)
+        if(retained===active)keepVisible=retained
+        return retained
+      }
       const row=box.ownerDocument.createElement('button')
       row.dataset.unit=v.id
       row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time><small></small>'
       return row
-    }))
+    })
+    for(const row of previous.values()){
+      if(row===active){
+        const fallback=box.closest('#patrolDesk')?$('deskClose'):box.closest('.exterior')?act('chart'):$('map')
+        fallback.focus()
+      }
+      row.remove()
+    }
+    for(const [i,row] of current.entries()){
+      const here=box.children[i]
+      if(here===row)continue
+      if(row===active){
+        // A reorder may put the focused row earlier. Move its siblings instead.
+        for(const sibling of current.slice(i+1))box.append(sibling)
+        break
+      }
+      box.insertBefore(row,here??null)
+    }
   }
   s.contacts.forEach((v,i)=>{
     const row=box.children[i]
@@ -141,6 +169,7 @@ function updateUnitList(s,focusId,$,act,selected){
     if(row.title!==title)row.title=title
     if(row.getAttribute('aria-pressed')!==pressed)row.setAttribute('aria-pressed',pressed)
   })
+  keepVisible?.scrollIntoView({block:'nearest'})
   act('foeCam').disabled=!selected
   if(!selected){
     act('foeCam').textContent=b.reports166?'Contact':'No contact selected'

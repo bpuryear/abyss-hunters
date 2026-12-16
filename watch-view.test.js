@@ -35,7 +35,7 @@ test('an undisclosed roster clears stale rows, camera and detail labels',()=>{
   const s=startEncounter(1,false,0,true,'ocean')
   s.battle.survey164=true
   s.contacts=s.contacts.filter(v=>v.role!=='Traffic')
-  const box={children:[{dataset:{unit:s.battle.selected}}],replaceChildren(...rows){this.children=rows}}
+  const box={ownerDocument:{},children:[{dataset:{unit:s.battle.selected},remove(){box.children=[]}}]}
   const cells={}
   const el=id=>id==='unitList'?box:cells[id]??={firstElementChild:{},classList:{toggle(){}},querySelector(){return {}}}
   renderUnits(s,null,el,el)
