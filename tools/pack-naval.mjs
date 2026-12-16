@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
-import {navalRegister} from '../naval-register.js'
+import {navalRegister,waveTwo} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
 
 const entries={}
@@ -57,6 +57,19 @@ for(const unit of navalRegister){
   }
   geo.setIndex(large.concat(small))
   const {binary,...stats}=packMesh(mesh)
+  if(waveTwo.includes(unit)){
+    const pin=JSON.parse(readFileSync(join(process.argv[2],unit.model+'.rig.json'),'utf8'))
+    assert.equal(pin.length,4)
+    assert(pin.every(Number.isFinite)&&pin[1]>0&&pin[3]>0)
+    const top=new Vector3(...pin)
+    let gap=Infinity
+    for(let i=0;i<p.count;i++){
+      pt.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld)
+      gap=Math.min(gap,pt.distanceTo(top))
+    }
+    assert(gap<.35,unit.model+' unattached halyard '+gap)
+    stats.pin=pin
+  }
   entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
 }
 writeFileSync('models/naval.json',JSON.stringify(entries,null,1)+'\n')

@@ -1,3 +1,4 @@
+import {waveTwo} from './naval-register.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
 import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
@@ -2017,6 +2018,13 @@ function boardPrompt(screen,opener,keep,html){
   }
   cancel.focus()
 }
+function photoSubject(){
+  $('subject').textContent=subjectName(s,focusId)
+  const unit=focusId&&vesselFor(s.battle?.c,focusId)
+  const available=waveTwo.includes(unit)
+  $('detailAngle').hidden=!available
+  if(!available&&$('orbit').value==='detail')$('orbit').value='quarter'
+}
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
   if(on)photoOpener=document.activeElement
@@ -2047,8 +2055,8 @@ function setPhoto(on,keep=false){
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
   act('switchBoat').hidden=!s.battle
-  $('subject').textContent=subjectName(s,focusId)
   $('orbit').value='free'
+  if(on)photoSubject()
   act('capture').textContent='Save PNG'
   refresh()
   if(on)act('leavePhoto').focus({preventScroll:true})
@@ -2499,7 +2507,7 @@ const actions={
   switchBoat:()=>{
     const subjects=[null,...watchView(s).contacts.map(v=>v.id),...(s.battle.convoy?.members.map(v=>v.id)??[])]
     focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]
-    $('subject').textContent=subjectName(s,focusId)
+    photoSubject()
     photoAngle()
     refresh()
   },

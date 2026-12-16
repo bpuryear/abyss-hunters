@@ -4,6 +4,33 @@ const hull=(model,name,nation,length,beam,kind='ship',year=1987,role=kind==='sub
   model,name,nation,length,beam,kind,year,role,shape:kind==='sub'?'sub':
     ({Carrier:'carrier',Tender:'cargo',Oiler:'tanker','Landing ship':'cargo'})[role]??'escort'
 })
+export const waveTwo=[
+  hull('nimitz','Nimitz','US',333,40.8,'ship',1987,'Carrier'),
+  hull('forrestal','Forrestal','US',325,39.4,'ship',1987,'Carrier'),
+  hull('kittyhawk','Kitty Hawk','US',323.8,39.6,'ship',1987,'Carrier'),
+  hull('kiev','Kiev','USSR',273,31,'ship',1987,'Carrier'),
+  hull('kirov','Kirov','USSR',252,28.5,'ship',1987,'Cruiser'),
+  hull('kresta1','Kresta I','USSR',156.5,17,'ship',1987,'Cruiser'),
+  hull('kresta2','Kresta II','USSR',158.5,16.9,'ship',1987,'Cruiser'),
+  hull('kynda','Kynda','USSR',142.7,15.8,'ship',1987,'Cruiser'),
+  hull('ticonderoga','Ticonderoga','US',173,16.8,'ship',1987,'Cruiser'),
+  hull('longbeach','Long Beach','US',219.8,22.3,'ship',1987,'Cruiser'),
+  hull('belknap','Belknap','US',166.7,16.8,'ship',1987,'Cruiser'),
+  hull('leahy','Leahy','US',162.5,16.2,'ship',1987,'Cruiser'),
+  hull('virginia','Virginia','US',178,19.2,'ship',1987,'Cruiser'),
+  hull('california','California','US',181.7,18.6,'ship',1987,'Cruiser'),
+  hull('leander','Leander','UK',113.4,13.1,'ship',1987,'Escort'),
+  hull('type21','Type 21','UK',117,12.7,'ship',1987,'Escort'),
+  hull('bristol','Bristol','UK',154.5,16.8,'ship',1987,'Escort'),
+  hull('kashin','Kashin','USSR',144,15.8,'ship',1987,'Escort'),
+  hull('grisha','Grisha III','USSR',71.2,10.15,'ship',1987,'Escort'),
+  hull('petya','Petya','USSR',81.8,9.2,'ship',1987,'Escort'),
+  hull('kidd','Kidd','US',171.6,16.8,'ship',1987,'Escort'),
+  hull('knox','Knox','US',133.5,14.25,'ship',1987,'Escort'),
+  hull('garcia','Garcia','US',126.3,13.5,'ship',1987,'Escort'),
+  hull('brooke','Brooke','US',126.3,13.5,'ship',1987,'Escort'),
+  hull('adams','Charles F. Adams','US',133.2,14.3,'ship',1987,'Escort'),
+]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
@@ -26,6 +53,7 @@ export const navalRegister=[
   hull('ugra','Ugra','USSR',188.6,24.8,'ship',1987,'Tender'),
   hull('edenton','Edenton','US',86,15.2,'ship',1987,'Tug'),
 
+  ...waveTwo,
   hull('u27','U-27','Austria-Hungary',37,4,'sub',1917),
   hull('eclass','E class','UK',55,7,'sub',1917),
   hull('huszar','Huszár','Austria-Hungary',68,6,'ship',1917,'Destroyer'),

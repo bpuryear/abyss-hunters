@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {navalRegister,crossingHull} from './naval-register.js'
+import {navalRegister,crossingHull,waveTwo} from './naval-register.js'
 import {startEncounter,planFor} from './planner.js'
 import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
@@ -12,8 +12,8 @@ import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,38)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[6,6,20,6])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,63)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[6,6,45,6])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -46,9 +46,9 @@ for(const unit of navalRegister){
       assert.deepEqual(copy,s)
     }
   })
-  test(unit.name+' keeps waterline, paint and a single draw at both levels',()=>{
+  test(unit.name+' keeps waterline, paint and one distant draw',()=>{
     const m=weatherHull(navalModel(unit))
-    assert.equal(m.children.length,1)
+    assert.equal(m.children.length,waveTwo.includes(unit)?2:1)
     const g=m.children[0].geometry
     assert.ok(g.boundingBox.min.y<0&&g.boundingBox.max.y>0)
     assert.ok(Math.abs(g.boundingBox.max.z-g.boundingBox.min.z-unit.length)<3)
@@ -59,8 +59,7 @@ for(const unit of navalRegister){
     m.userData.detail(true)
     assert.equal(g.drawRange.count,g.index.count)
     m.userData.setDamage(1)
-    m.children[0].material.dispose()
-    g.dispose()
+    m.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
   })
 }
 
@@ -86,8 +85,7 @@ test('normal quarter and broadside keep the transit outline inside the frame',()
       }
       assert.ok(width<.97&&height<.97,unit.name+' '+width+' '+height)
     }
-    mesh.geometry.dispose()
-    mesh.material.dispose()
+    m.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
   }
 })
 
@@ -105,3 +103,30 @@ test('existing period contacts use matching art while player boats keep their ri
   }
   assert.equal(new Set(models).size,10)
 })
+
+for(const unit of waveTwo){
+  test(unit.name+' keeps the hoist pinned during flutter, pause and replay',()=>{
+    const root=navalModel(unit)
+    const {animate,detail}=root.userData
+    const flag=root.children[1],p=flag.geometry.attributes.position
+    const rest=p.array.slice()
+    animate(.36)
+    const flying=p.array.slice(),version=p.version
+    assert.notDeepEqual(rest,flying)
+    assert.ok(flying.every(Number.isFinite))
+    for(let j=0;j<5;j++)assert.deepEqual(rest.slice(j*6,j*6+3),flying.slice(j*6,j*6+3))
+    animate(.36)
+    assert.equal(p.version,version)
+    detail(false)
+    animate(.91)
+    assert.equal(p.version,version)
+    assert.equal(flag.visible,false)
+    detail(true)
+    animate(2)
+    assert.deepEqual(rest,p.array)
+    animate(.36)
+    assert.deepEqual(flying,p.array)
+    assert.equal(flag.visible,true)
+    root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
+  })
+}

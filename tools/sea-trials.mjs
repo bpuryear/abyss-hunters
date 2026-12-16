@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import {mkdir,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {navalRegister} from '../naval-register.js'
+import {navalRegister,waveTwo} from '../naval-register.js'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const seed=process.env.SEED||'5'
@@ -62,6 +62,19 @@ try{
     await shot('beam')
     await page.selectOption('#orbit','quarter')
     await shot('quarter')
+    if(waveTwo.includes(ship)){
+      assert.equal(await page.locator('#detailAngle').evaluate(o=>o.hidden),false)
+      await page.selectOption('#orbit','detail')
+      await shot('detail')
+      await page.click('[data-act=keepPhoto]')
+      await page.locator('[data-act=pause]:visible').click()
+      await page.clock.fastForward(360)
+      await page.locator('[data-act=pause]:visible').click()
+      await page.keyboard.press('p')
+      await page.selectOption('#orbit','detail')
+      await shot('flutter')
+      assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+'-flutter.jpg'))
+    }
     await page.keyboard.press('Escape')
     await page.keyboard.press('v')
     await page.locator('#map:visible').waitFor()

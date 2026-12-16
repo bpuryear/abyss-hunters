@@ -31,7 +31,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen} from './models/naval.js'
+import {navalModel,skySheen,pennantPin} from './models/naval.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1006,7 +1006,9 @@ export function createOcean(canvas){
  scene.fog=new T.FogExp2(0x116276,.004)
  const snow=marineSnow(uniforms)
  scene.add(snow)
- const poses={low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const detailPoint=new T.Vector3()
+ let deckDetail=false
+ const poses={detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1152,7 +1154,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,deckDetail,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1164,7 +1166,8 @@ export function createOcean(canvas){
    displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
-   const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+   const pin=deckDetail&&focus&&!group&&!inWake&&!sharedOrbit&&!focus.loss&&pennantPin(unit)
+   const orbit=pin?rad*.155:bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
@@ -1179,9 +1182,15 @@ export function createOcean(canvas){
    const inclination=Math.PI/2-pitch-motion.elevation
    const normalYaw=turnYaw+.025*Math.sin(t*.24)
    const yaw=savedOrbit?normalYaw:compass.update(s.heading,normalYaw,az,viewRadius*Math.sin(inclination))
-   camera.position.setFromSphericalCoords(viewRadius,inclination,az+yaw+focusAngle+motion.azimuth)
+   // Look in from the same side as the halyard, outside an offset island.
+   const side=pin&&pin[0]<0?-1:1
+   camera.position.setFromSphericalCoords(viewRadius,inclination,side*az+yaw+focusAngle+motion.azimuth)
    camera.position.add(origin)
-   camera.position.y+=liftCamera
+   if(pin){
+     detailPoint.set(pin[0],pin[1]-.2*pin[3],pin[2]+.45*pin[3]).applyAxisAngle(up,focusAngle)
+     camera.position.add(detailPoint)
+     detailPoint.add(origin)
+   }else camera.position.y+=liftCamera
    const clearance=region&&(bed||b.current)?waterColumn(s).clearance:Infinity
    const lift=region?submergedLift(s.depth,boat.userData.bottom,clearance):0
    // The same animated artwork is visible in free orbit and the event camera.
@@ -1298,7 +1307,10 @@ export function createOcean(canvas){
      }
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
-     if(naval)m.userData.detail(!eco&&m.position.distanceTo(camera.position)<650)
+     if(naval){
+       m.userData.detail(pin&&focus===c||!eco&&m.position.distanceTo(camera.position)<650)
+       m.userData.animate?.(s.time+fraction)
+     }
      if(kind==='ship'||naval&&kind==='sub'&&!c.depth){
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
@@ -1350,6 +1362,7 @@ export function createOcean(canvas){
      }
      camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
        origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
+     if(pin)camera.lookAt(detailPoint)
      if(inWake||group)camera.lookAt(origin)
    }
    if(b?.plan)spar??=surveySpar(scene)
@@ -1512,9 +1525,9 @@ export function createOcean(canvas){
  // restore the game orbit before the side panels resize the viewport.
  // Inspection and photo mode can nest. Each caller owns its own snapshot.
  render.bookmarkOrbit=()=>{
-   const saved={a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit}
+   const saved={a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit,deckDetail}
    return ()=>{
-     ;({a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit}=saved)
+     ;({a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit,deckDetail}=saved)
      lastMotion=null
      endOrbit()
      cut=true
@@ -1526,7 +1539,7 @@ export function createOcean(canvas){
    if(on){
      // Photography borrows the orbit without advancing the compass or
      // replacing the fixed camera's original position and travel limit.
-     savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit,anchor}
+     savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit,anchor,deckDetail}
      anchor=null
      // Start free orbit at the displayed angle. Presets remain exact.
      const yaw=turnYaw+compass.adjustment
@@ -1538,7 +1551,7 @@ export function createOcean(canvas){
      compass.reset()
      keepPhotoYaw=true
    }else if(savedOrbit){
-     ;({a,e,r,az,el,rad,autoElevation,lowOrbit,anchor}=savedOrbit)
+     ;({a,e,r,az,el,rad,autoElevation,lowOrbit,anchor,deckDetail}=savedOrbit)
      savedOrbit=null
      lastMotion=null
      cut=true
@@ -1548,6 +1561,7 @@ export function createOcean(canvas){
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
  render.preset=(pose,submerged=false)=>{
    if(!Object.hasOwn(poses,pose))return
+   deckDetail=pose==='detail'
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false

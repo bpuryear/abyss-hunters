@@ -236,6 +236,8 @@ For every new or visually changed 3D model, obtain independent visual criticism 
 - Link open follow-ups from the feature issue so the next contributor can find them. For a direct push, link the commit there. Reuse existing threads. When addressing feedback, link the fix and test result, or explain why the evidence supports a different decision.
 - Keep durable working agreements here and changes in priority in [issue #1](https://github.com/bpuryear/abyss-hunters/issues/1). Keep individual findings in GitHub discussions. A review does not grant merge permission.
 
+Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/wave-two` on #207. Follow 25 new naval crossings. Check animated fabric, changing sea state, camera framing, pause and reload.
+
 Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/four-eras` on #203. [Replays and critiques](docs/FOUR_ERAS.md). Compare warships, submarines and support vessels across four periods in Custom → Coastal drill. Follow Transit underway, compare at shared scale and verify reload. Build retains the patrol shell.
 
 Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/atlantic-twelve`. In Custom → Coastal drill, choose a naval crossing, follow Transit in motion and compare length, waterline and legibility at normal zoom. Verify the same departure after reload. Default departures keep their existing ships.

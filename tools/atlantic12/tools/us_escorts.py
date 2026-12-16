@@ -325,8 +325,9 @@ def fittings():
             c='30486a' if j<7 and i<2 else (white if j%2 else 'b53930')
             add(r,c);add(r[::-1],c)
 
-def save():
+def save(smooth=()):
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()
+    for i in smooth:mesh.polygons[i].use_smooth=True
     paint=mesh.color_attributes.new(name='Paint',type='BYTE_COLOR',domain='CORNER')
     paint.data.foreach_set('color_srgb',colors)
     uv=mesh.uv_layers.new(name='Tile 4m')
