@@ -58,7 +58,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -106,7 +106,7 @@ import './settings.css'
 import './settings-access.css'
 import {patrolTask} from './patrol-task.js'
 import {quickHints} from './quick-hints.js'
-import {canVolunteer,surveyWindowOpen,surveyBlocker} from './captain-calendar.js'
+import {optionalMail,canTakeMail,canVolunteer,surveyWindowOpen,surveyBlocker} from './captain-calendar.js'
 import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
@@ -1225,8 +1225,6 @@ function holdView(on){
 let quickPatrol=false
 const tips=quickHints(read('quickHints'),value=>write('quickHints',value))
 const volunteer=document.createElement('button')
-volunteer.dataset.act='volunteerSurvey'
-volunteer.textContent='Volunteer for weather survey'
 // A key aimed at a disappearing offer must not activate the next control.
 const surveyStatus=document.createElement('strong')
 surveyStatus.id='surveyStatus'
@@ -1273,12 +1271,18 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   const details=$('orderDetails')
   updateCell(details,values.orders)
-  const offered=canVolunteer(s)
+  const mail=canTakeMail(s),offered=mail||canVolunteer(s)
+  if(offered&&volunteer.dataset.act!==(mail?'takeMail':'volunteerSurvey')){
+    volunteer.dataset.act=mail?'takeMail':'volunteerSurvey'
+    volunteer.textContent=mail?'Take island mail':'Volunteer for weather survey'
+  }
   const lostOffer=!offered&&document.activeElement===volunteer
   if(lostOffer)volunteer.replaceWith(surveyStatus)
   if(surveyStatus.isConnected){
     if(!details.closest('#patrolDesk')||offered&&document.activeElement!==surveyStatus)surveyStatus.remove()
-    else updateCell(surveyStatus,offered?'Survey available · Tab to volunteer':
+    else updateCell(surveyStatus,volunteer.dataset.act==='takeMail'?
+      (mail?'Mail available · Tab to collect':optionalMail(s)?'Outside transfer circle · Free patrol continues':'Mail closed · Free patrol continues'):
+      offered?'Survey available · Tab to volunteer':
       surveyWindowOpen(s)?'Survey out of reach · Free patrol continues':'Survey closed · Free patrol continues')
     if(lostOffer)surveyStatus.focus()
   }
@@ -2263,6 +2267,7 @@ function singleOrders(){
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey?(survey.at?'Weather report sent to Morrow.':s.time>=survey.due?'Survey expired. No weather report sent.':
       'Linden Roads · Stay within 500 m at 4 kn or less for 60 continuous seconds by 06:20 UTC. Leaving or speeding up resets the count. The report goes to Morrow automatically.'):
+      optionalMail(s)?'Optional · Within 400 m of Lark, take island mail in Orders by 06:15 UTC and deliver in port, or sail on.':
       canVolunteer(s)?'Morrow needs weather at Linden Roads. Volunteer in Orders or continue free patrol. Start by 06:19 UTC. Remain within 500 m at 4 kn or less for 60 continuous seconds. The report goes out automatically and earns one assist. Morrow then sails at 06:25 and West closes 06:37–06:39 UTC.':
       surveyWindowOpen(s)?surveyBlocker(s)+' Continue free patrol or return to port.':
       !f?(!p?'Explore '+(s.battle.career.linden?'Linden Roads':'West Sound')+'. North Haven remains closed by the storm.':
@@ -2529,12 +2534,14 @@ function acceptPilot(key){
   if(document.activeElement===act('changeLane')&&!$('patrolDesk').hidden)$('deskClose').focus()
   refresh()
 }
+function acceptPatrolOffer(key){
+  if(!s||panel.open||$('patrolDesk').hidden||!order(s,key))return
+  desk.close()
+  refresh()
+}
 const actions={
-  volunteerSurvey:()=>{
-    if(!s||panel.open||$('patrolDesk').hidden||!order(s,'volunteerSurvey'))return
-    desk.close()
-    refresh()
-  },
+  takeMail:()=>acceptPatrolOffer('takeMail'),
+  volunteerSurvey:()=>acceptPatrolOffer('volunteerSurvey'),
   newCareer:()=>career.create(),
   continueCareer:()=>career.resume(),
   saveCaptain:()=>career.save(s,inputs,false),

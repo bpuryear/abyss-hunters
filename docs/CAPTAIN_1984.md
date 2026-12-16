@@ -625,3 +625,18 @@ Two independent Astra readers compared numbered screenshots without being told w
 [Six paired browser runs and ten capture pairs](evidence/heading-tracks/comparison.json) used the same inputs as the preceding checks. All six keyboard and order results matched across builds. The eight preview images changed and both 1440×900 post-cancel images matched byte for byte. Three canvas tests failed on c14905c and passed on the revised renderer, including a 000° proposal. They inspect the dot and solid strokes, destination captions and restored guide after cancel and commit.
 
 Run `node --test chart-heading.test.js` and `OUT=/tmp/track-new node tools/heading-review.mjs` after rebuilding offline. For comparison run the same harness with `BUILD=/tmp/track-base.html OUT=/tmp/track-old` using c14905c. Both builds include the earlier keyboard fix.
+
+### Island mail on free patrol
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #5 · #9. Mackenzie brought Morrow’s passengers home on 18 June, leaving Lark free to sail. The next morning the captain can choose Free patrol, encounter Lark and take the mail in Orders. Passing through the circle alone changes nothing. The assigned Island mail route still collects automatically.
+
+Reproduce with `OUT=/tmp/free-mail node tools/free-mail.mjs`. The [browser record](evidence/free-mail/report.json) starts with the existing Mackenzie port save. Each pair uses the same initial helm and East exit via Linden Roads. It saves and reloads on approach and after the choice, then checks the closed window and port report. The browser uses a controlled clock. This measures continuity and outcomes, not frame rate.
+
+| Choice at 06:08:32 UTC | Return to Faslane | Assignments | Career assists |
+| --- | --- | ---: | ---: |
+| Sail on | 06:21:07 | 0 | 1 |
+| Take island mail | 06:21:07 | 0 | 2 |
+
+Both branches ran at 1440×900 with 120% UI and 1920×1080 with 100% UI. A separate simulation test keeps the mail aboard through the ceasefire and checks that only the earlier assist counts. Run `node --test captain-mail*.test.js` for the boundary, replay, service history and headline checks.
+
+An independent Astra reader understood the choice and flagged a repeated instruction inside Orders and the scope of “No deadline”. The revised [board](evidence/free-mail/board.jpg) names the patrol deadline separately and [Orders](evidence/free-mail/offer.jpg) explains delivery credit. At this zoom Sable can cover Lark’s symbol while alongside. Lark’s label remains visible. The reader also wanted separate headings for the mission and area rows. These checks do not establish unprompted discovery by human players.

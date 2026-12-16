@@ -176,13 +176,13 @@ export function secondBoard(show,career,sail,back,stay,selection,linden=false){
 
 const previews={
   ferry:['Ferry request','Arrive by 06:15 UTC','Come within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.'],
-  free:['Free patrol','West Sound · No deadline','Manual helm · 338° ordered. West exit selected. You can still help Morrow by 06:15 UTC.'],
+  free:['Free patrol','West Sound · No deadline for patrol','Manual helm · 338° ordered. West exit selected. You can still help Morrow by 06:15 UTC.'],
   onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected.'],
   replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected.'],
   recovery:['Recorder recovery',`Collect by ${utc(recorderSite.due)} UTC`,
     `Come within ${recorderSite.radius} m of the weather recorder at ${recorderSite.maxSpeed} kn or less. Return via either exit to deliver it. West selected.`],
   survey:['Weather survey','Send by 06:20 UTC','Stay within 500 m of Linden Roads at 4 kn or less for 60 continuous seconds. The report goes out automatically. East selected.'],
-  explore:['Free patrol','West Sound · No deadline','Manual helm · 338° ordered. No pickup. West exit selected.']
+  explore:['Free patrol','West Sound · No deadline for patrol','Manual helm · 338° ordered. No pickup assigned. West exit selected.']
 }
 
 function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,extra,linden=false){
@@ -253,10 +253,11 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='recovery'?`Recorder ${-recorderSite.x/1000} km west and ${recorderSite.y/1000} km north. Supplies stay at West Pier.`:
       recovery&&choice==='replacement'?'Taking supplies leaves the recorder at sea when its signal cuts out.':
       recovery?'On free patrol you skip both pickups. The gold line marks the selected return exit.':
+      choice==='explore'&&mission==='onward'?'Optional mail · Within 400 m of Lark, use Orders by 06:15 UTC or sail on.':
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
-    const [label,heading,detail]=visiting?['Free patrol','Linden Roads · No deadline',
+    const [label,heading,detail]=visiting?['Free patrol','Linden Roads · No deadline for patrol',
       'Manual helm · 022° ordered. East exit selected. '+(first?
       'Passing within 400 m of Morrow by 06:15 UTC takes passengers aboard. Turn away to skip.':
       'No pickup assigned.')]:previews[choice]

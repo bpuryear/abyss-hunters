@@ -1,4 +1,4 @@
-import {campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
+import {optionalMail,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -140,14 +140,15 @@ export function patrolTask(s,objective='',command,projection){
   const drill=waypoints&&!b.kelda145
   const summary=choosing?join([task,decision]):dispatch?join([dutyText(s),leg]):
     drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n')
-  const optional=canVolunteer(s)
+  const optional=canVolunteer(s),mail=optionalMail(s)
   const morning=career&&morningTime(s)
   const orders=[
     career&&campaignStamp(s),
     summary,
     command&&join([command.title,command.text]),
-    optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
+    optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
+    mail&&'Take mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.',
     !optional&&surveyWindowOpen(s)&&surveyBlocker(s),
     optional&&(s.time===volunteerUntil?'Last start now · Finish at 06:20 UTC':'Start by 06:19 UTC ('+clock(volunteerUntil-s.time)+' left). Automatic report due by 06:20 UTC.'),
     optional&&'Stay within 500 m at 4 kn or less for 60 s. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.',

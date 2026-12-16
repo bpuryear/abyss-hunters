@@ -1,4 +1,4 @@
-import {reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -37,7 +37,7 @@ export function advanceCareer(s){
     }
     const p=c.pickup
     if(!p||p.at||s.time>p.due)return
-    if(c.mission==='onward')p.x=500+s.time
+    if(c.mission==='onward')p.x=mailSite(s.time).x
     if(Math.hypot(s.x-p.x,s.y-p.y)<=p.radius&&(!p.maxSpeed||s.speed<=p.maxSpeed)){
       p.at=s.time
       if(p.maxSpeed)return 'Weather recorder aboard. Return to port for delivery.'
@@ -69,6 +69,7 @@ export function careerTask(s){
   if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-morningTime(s))}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){
+    if(canTakeMail(s))return {mailOffer:true,task:'Lark alongside · Optional mail',deadline:'Open Orders · By 06:15 UTC'}
     if(canVolunteer(s))return {task:'Free patrol · '+patrolArea(c),deadline:'Optional survey · Open Orders'}
     if(surveyWindowOpen(s))return {task:'Free patrol · '+patrolArea(c),deadline:'Survey out of reach · Continue patrol'}
     if(c.survey){

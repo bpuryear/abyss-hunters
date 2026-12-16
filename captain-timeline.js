@@ -5,6 +5,12 @@ const storm=1200
 const cargoNames={onward:'island mail',replacement:'pier supplies',recovery:'weather recorder'}
 const sites={onward:'Lark',replacement:'West Pier',recovery:'Recorder'}
 
+// Free patrol stays unassigned. The transfer itself records the choice.
+export function collectedFreeMail(career){
+  return career.mission==='explore'&&career.events.includes('lark-sailing')&&
+    Number.isInteger((career.secondReport??career.ending)?.collectedAt)
+}
+
 function pickupOffers(events){
   const offers=[]
   if(events.includes('lark-sailing'))offers.push('onward')
@@ -65,6 +71,7 @@ export function serviceHistory(career){
 
   const late=first.time>tomorrow
   const missed=missedPickup(career)
+  const freeMail=collectedFreeMail(career)
   const recovering=mission==='recovery'
   for(const job of pickupOffers(events)){
     const site=sites[job]
@@ -73,7 +80,7 @@ export function serviceHistory(career){
     if(job==='recovery')add(tomorrow,site,'Weather recorder adrift',
       'The storm dislodged a weather recorder. Its signal would last until '+utc(recorderSite.due)+' UTC.',site)
 
-    // Only the accepted assignment can use the shared collection timestamp.
+    if(job==='onward'&&freeMail)continue
     const accepted=mission===job
     if(accepted&&outcome?.collectedAt!=null)continue
     const title=job==='onward'?'Mail pickup closed':job==='replacement'?'Pier pickup closed':'Recorder signal lost'
@@ -109,13 +116,19 @@ export function serviceHistory(career){
       'The report had already reached Morrow.':'Sable returned without sending a report.','Faslane',!second.reportedAt&&second.time<1200?2:undefined)
   }else{
     const free=mission==='explore'
-    const cargo=cargoNames[mission],place=sites[mission]
+    const job=freeMail?'onward':mission
+    const cargo=cargoNames[job],place=sites[job]
+    const departureLink=free&&!freeMail
     add(tomorrow,ship,'Second departure',free?'You chose free patrol in '+secondArea+'.':
-      'You accepted the '+cargo+' assignment.',free?secondArea:place,free?2:undefined)
-    if(outcome.collectedAt!==null)
-      add(tomorrow+outcome.collectedAt,ship,recovering?'Recorder aboard':'Cargo aboard','You collected the '+cargo+'. Delivery required a return to port.',place)
-    if(second)add(tomorrow+second.time,ship,'Return to Faslane',free?'Free patrol ended in port.':
-      second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane',free||missed?undefined:2)
+      'You accepted the '+cargo+' assignment.',free?secondArea:place,departureLink?2:undefined)
+    if(outcome.collectedAt!=null&&cargo)
+      add(tomorrow+outcome.collectedAt,ship,recovering?'Recorder aboard':'Cargo aboard',
+        freeMail?'You took island mail from Lark on free patrol. Delivery required a return to port.':
+        'You collected the '+cargo+'. Delivery required a return to port.',place)
+    if(second)add(tomorrow+second.time,ship,'Return to Faslane',
+      freeMail?'You delivered the island mail. One free patrol assist credited.':
+      free?'Free patrol ended in port.':second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.',
+      'Faslane',departureLink||missed?undefined:2)
   }
   if(service)for(const e of morrowSchedule(reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
   const atClosure=stayed||second?.time<=diversionAt||late&&first.time<=tomorrow+diversionAt?'Sable was in Faslane.':'Sable was at sea.'
@@ -123,8 +136,9 @@ export function serviceHistory(career){
     'Diverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. '+atClosure,'East')
   add(tomorrow+reopenAt,world,'East exit reopened','The diversion ended. Normal traffic rules resumed at East.','East')
   if(ending){
-    const cargoAtSea=!second&&!!cargoNames[mission]
+    const cargoAtSea=!second&&(freeMail||!!cargoNames[mission])
     const status=ending.location==='port'&&first.time<=tomorrow+ceasefireAt?'Sable was in Faslane.':
+      freeMail?'Sable was at sea with the island mail aboard. No delivery credited.':
       recovering&&ending.collectedAt!=null?'Sable was still at sea with the recorder aboard. No delivery credited.':
       ending.collectedAt!=null?'Sable was at sea with undelivered cargo.':
       cargoAtSea?'Sable was at sea without collecting the '+cargoNames[mission]+'.':
@@ -193,9 +207,10 @@ export function finalHeadlines(career){
   }else{
     for(const job of pickupOffers(career.events)){
       const cargo=cargoNames[job],site=sites[job]
-      if(career.mission===job&&career.ending.collectedAt!=null){
+      const freeMail=job==='onward'&&collectedFreeMail(career)
+      if(freeMail||career.mission===job&&career.ending.collectedAt!=null){
         if(career.secondReport)story(e=>e.patrol===2,'Sable delivers '+cargo,
-          'You brought the '+cargo+' home to Faslane.')
+          freeMail?'You delivered Lark’s mail to Faslane on free patrol. One assist credited.':'You brought the '+cargo+' home to Faslane.')
         else story(e=>e.source==='HMS Sable'&&e.second===tomorrow+career.ending.collectedAt&&e.place===site,
           'Sable collects '+cargo,'The '+cargo+' remained aboard at the ceasefire. No delivery was credited.')
       }else story(e=>e.source===site&&e.second===tomorrow+pickupDue(job),

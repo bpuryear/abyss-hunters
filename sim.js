@@ -10,7 +10,7 @@ import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
-import {canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
+import {canTakeMail,mailSite,canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
@@ -121,6 +121,12 @@ export function replaySurveyOrder(s){
 }
 
 export function order(s,key,value) {
+  if(key==='takeMail'){
+    if(value!=null||!canTakeMail(s))return false
+    s.battle.career.pickup={...mailSite(s.time),at:s.time}
+    report(s,'Island mail aboard from Lark. Return to port for delivery.')
+    return true
+  }
   if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
   if(key==='survey')return beginSurvey(s,value)
   if(key==='bookExit'){

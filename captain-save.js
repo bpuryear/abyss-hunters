@@ -79,7 +79,7 @@ function patrolOutcome(c){
   const {at,volunteeredAt}=c.survey
   return volunteeredAt==null?{reportedAt:at??null}:{volunteeredAt,reportedAt:at??null}
 }
-function validOutcome(mission,time,result,scheduled){
+function validOutcome({mission,events},time,result,scheduled){
   const {collectedAt,reportedAt,volunteeredAt}=result
   const voluntary=volunteeredAt!==undefined
   if(Object.keys(result).length!==(voluntary?3:2))return false
@@ -87,7 +87,7 @@ function validOutcome(mission,time,result,scheduled){
     volunteeredAt<volunteerFrom||volunteeredAt>Math.min(time,volunteerUntil)))return false
   if(mission==='survey'||voluntary)return reportedAt===null||Number.isInteger(reportedAt)&&
     reportedAt>=(volunteeredAt??0)+surveySeconds&&reportedAt<=Math.min(time,surveySite.due)
-  const due=pickupDue(mission)
+  const due=pickupDue(mission==='explore'&&events.includes('lark-sailing')?'onward':mission)
   return collectedAt===null||returnTime(collectedAt)&&collectedAt<=Math.min(time,due)
 }
 const inPort=c=>c.departure===departure?!!c.portReport:!!c.secondReport
@@ -130,7 +130,7 @@ function validCareer(c){
       if(c.mission==='explore'&&c.events.includes(lindenSecond))canonical.events.push(lindenSecond)
       if(second){
         const {time}=second
-        if(!returnTime(time)||time>nextMorning||!validOutcome(c.mission,time,second,scheduled))return false
+        if(!returnTime(time)||time>nextMorning||!validOutcome(canonical,time,second,scheduled))return false
         canonical.secondReport=second
       }
       if(c.waiting===true){
@@ -140,7 +140,7 @@ function validCareer(c){
       if(c.ending){
         const {location,collectedAt}=c.ending
         if(location!==(second?'port':'sea')||
-           !validOutcome(c.mission,ceasefireAt,c.ending,scheduled))return false
+           !validOutcome(canonical,ceasefireAt,c.ending,scheduled))return false
         if(second&&(second.time>=ceasefireAt||collectedAt!==second.collectedAt||c.ending.reportedAt!==second.reportedAt||
           c.ending.volunteeredAt!==second.volunteeredAt))return false
         canonical.ending=c.ending
