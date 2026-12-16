@@ -1,5 +1,5 @@
 import {optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
-import {careerTask} from './captain-watch.js'
+import {careerTask,statementNotice} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
 import {sealedHelm,waypointControls} from './helm-action.js'
@@ -158,6 +158,8 @@ export function patrolTask(s,objective='',command,projection){
       'East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
     b.career?.morrowWindow&&b.career.survey?.at&&s.time<westEnd&&
       'West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
+    career&&statementNotice(s),
+    b.career?.suppliesAt&&'Return to Faslane to deliver both cargoes and earn the West Pier assist.',
     career&&'Traffic resets exit holds.',
     ...routes, offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),

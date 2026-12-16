@@ -8,6 +8,8 @@ import {optionalSupplies,canTakeSupplies,pierSite,ceasefireAt} from './captain-c
 import {order,step} from './sim.js'
 import {record} from './single-check.js'
 import {respond} from './combat-watch.js'
+import {patrolTask} from './patrol-task.js'
+import {startCareerPatrol} from './captain-patrol.js'
 
 const trace=JSON.parse(readFileSync(new URL('./docs/evidence/recorder-recovery/reid.json',import.meta.url)))
 function departure(mission='recovery'){
@@ -120,5 +122,40 @@ test('Existing Reid reports retain their single cargo and reject impossible foll
       career.secondReport.suppliesAt=suppliesAt
       assert.equal(endCaptain(career,null,raw,store).reason,'invalid')
     }
+  }
+})
+
+test('Reid restores the announced statement with cargo and exit intact',()=>{
+  const {command,advance,checkpoint}=departure()
+  advance(576)
+  command('speed',0)
+  advance(608)
+  command('heading',108)
+  command('speed',9)
+  advance(768)
+  command('takeSupplies')
+  command('speed',0)
+  for(const [t,left] of [[2399,null],[2400,'05:00'],[2699,'00:01']]){
+    advance(t)
+    const slot=checkpoint(),state=slot.replay.state
+    const {orders,deadline}=patrolTask(state)
+    assert.match(deadline,/Return via .* exit · 12 s/)
+    assert.match(orders,/Return to Faslane to deliver both/)
+    for(const text of [orders,campaignHint(slot)]){
+      assert.match(text,/Recorder \+ supplies aboard/)
+      assert.doesNotMatch(text,/ceasefire|ratified/i)
+      if(left)assert.ok(text.includes('Reykjavík statement expected 06:45 UTC · '+left),text)
+      else assert.doesNotMatch(text,/statement expected/)
+    }
+    state.battle.career.legacy=true
+    assert.doesNotMatch(campaignHint(slot)+patrolTask(state).orders,/statement expected/)
+  }
+})
+
+test('The statement follows 19 June UTC even on an extended first patrol',()=>{
+  const s=startCareerPatrol('ferry')
+  for(const t of [2400,86400+2399,86400+2400,86400+2700]){
+    s.time=t
+    assert.equal(patrolTask(s).orders.includes('statement expected'),t===86400+2400)
   }
 })
