@@ -1,0 +1,196 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scale": 120,
+  "sha256": "101a0e799ba0f9af5a2d20056f987be3fc3383706beddd423bc87e59d3e24211",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "slots": {
+    "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:39:13Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2353,\"reliefAvailable\":false}},\"journal\":null,\"check\":2490155472}",
+    "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2353,\"reliefAvailable\":false}},\"journal\":\"[103,8,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3775948103]\",\"check\":2773455159}",
+    "57b4d2d1ff36fc40c601385afb13e51921fe615ccdcfe09c95a40f27a34fef41": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:25:14Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2353,\"reliefAvailable\":false},\"secondReport\":{\"time\":1514,\"reportedAt\":549}},\"journal\":null,\"check\":969128447}",
+    "3d3d0622679daed3b252a0eabcf9bca8ed46f4a6c60455ca3fa0d6d89964f6d0": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:44:55Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2353,\"reliefAvailable\":false},\"secondReport\":{\"time\":1514,\"reportedAt\":549},\"waiting\":true},\"journal\":null,\"check\":821758348}",
+    "de455ed594b8c64f0f0d632eef0983b9f6ff4877c6f89ac42162353e451021e9": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2353,\"reliefAvailable\":false},\"secondReport\":{\"time\":1514,\"reportedAt\":549},\"ending\":{\"location\":\"port\",\"reportedAt\":549}},\"journal\":null,\"check\":1033125768}"
+  },
+  "steps": [
+    {
+      "name": "000.jpg",
+      "actions": [],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    },
+    {
+      "name": "001.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    },
+    {
+      "name": "002.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    },
+    {
+      "name": "003.jpg",
+      "actions": [
+        [
+          1038,
+          267
+        ]
+      ],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    },
+    {
+      "name": "004.jpg",
+      "actions": [
+        [
+          975,
+          793
+        ]
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "005.jpg",
+      "actions": [
+        [
+          750,
+          465
+        ],
+        [
+          1396,
+          45
+        ]
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "006.jpg",
+      "actions": [
+        "Enter",
+        [
+          1396,
+          42
+        ]
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "007.jpg",
+      "actions": [
+        [
+          1299,
+          864
+        ],
+        [
+          1395,
+          44
+        ]
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "008.jpg",
+      "actions": [
+        [
+          1124,
+          236
+        ],
+        [
+          1292,
+          44
+        ],
+        {
+          "wait": 15
+        }
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "009.jpg",
+      "actions": [
+        [
+          220,
+          822
+        ]
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "010.jpg",
+      "actions": [
+        [
+          117,
+          729
+        ],
+        {
+          "wait": 3
+        }
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "011.jpg",
+      "actions": [
+        [
+          172,
+          728
+        ],
+        [
+          216,
+          816
+        ],
+        "q"
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "012.jpg",
+      "actions": [
+        [
+          1361,
+          685
+        ],
+        {
+          "wait": 26
+        }
+      ],
+      "slot": "a06d1a6fd8db065a02c10728e1492aae537e79752a8d0c9fea53c77df5035206"
+    },
+    {
+      "name": "013.jpg",
+      "actions": [
+        {
+          "wait": 4
+        }
+      ],
+      "slot": "57b4d2d1ff36fc40c601385afb13e51921fe615ccdcfe09c95a40f27a34fef41"
+    },
+    {
+      "name": "014.jpg",
+      "actions": [
+        [
+          712,
+          617
+        ]
+      ],
+      "slot": "3d3d0622679daed3b252a0eabcf9bca8ed46f4a6c60455ca3fa0d6d89964f6d0"
+    },
+    {
+      "name": "015.jpg",
+      "actions": [
+        [
+          714,
+          535
+        ],
+        {
+          "wait": 6
+        }
+      ],
+      "slot": "de455ed594b8c64f0f0d632eef0983b9f6ff4877c6f89ac42162353e451021e9"
+    }
+  ],
+  "startSlot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+}

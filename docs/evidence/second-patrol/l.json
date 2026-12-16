@@ -1,0 +1,195 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scale": 120,
+  "sha256": "101a0e799ba0f9af5a2d20056f987be3fc3383706beddd423bc87e59d3e24211",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "slots": {
+    "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:31:39Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":1899,\"reliefAvailable\":true}},\"journal\":null,\"check\":1118019607}",
+    "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":1899,\"reliefAvailable\":true}},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"]],3753561468]\",\"check\":4040364145}",
+    "6b2d233e45df6eebfa3d48e841a5339fa5ab4d46537001e72bf54faed5157730": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:09Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":1899,\"reliefAvailable\":true},\"secondReport\":{\"time\":1809,\"collectedAt\":470}},\"journal\":null,\"check\":3065487229}",
+    "48fb962b2c5f994d60d545b53d0f32e4ee11cc8e703c1bbd169873e099420501": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:44:55Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":1899,\"reliefAvailable\":true},\"secondReport\":{\"time\":1809,\"collectedAt\":470},\"waiting\":true},\"journal\":null,\"check\":3201152566}",
+    "a7ccab5489f3119a63760eea0fad4cf8e287b823e247c974d0bde52d27a40753": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"replacement\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":1899,\"reliefAvailable\":true},\"secondReport\":{\"time\":1809,\"collectedAt\":470},\"ending\":{\"location\":\"port\",\"collectedAt\":470}},\"journal\":null,\"check\":3106106317}"
+  },
+  "steps": [
+    {
+      "name": "000.jpg",
+      "actions": [],
+      "slot": "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601"
+    },
+    {
+      "name": "001.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601"
+    },
+    {
+      "name": "002.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601"
+    },
+    {
+      "name": "003.jpg",
+      "actions": [
+        [
+          980,
+          771
+        ]
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "004.jpg",
+      "actions": [
+        [
+          689,
+          465
+        ]
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "005.jpg",
+      "actions": [
+        "Enter",
+        [
+          1396,
+          46
+        ]
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "006.jpg",
+      "actions": [
+        [
+          1254,
+          278
+        ],
+        {
+          "wait": 16
+        }
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "007.jpg",
+      "actions": [
+        [
+          1396,
+          46
+        ],
+        [
+          1125,
+          234
+        ],
+        [
+          1301,
+          42
+        ],
+        {
+          "wait": 15
+        }
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "008.jpg",
+      "actions": [
+        [
+          628,
+          311
+        ],
+        "Enter",
+        {
+          "wait": 32
+        }
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "009.jpg",
+      "actions": [
+        [
+          1370,
+          560
+        ],
+        "q"
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "010.jpg",
+      "actions": [
+        [
+          1352,
+          604
+        ],
+        [
+          198,
+          817
+        ]
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "011.jpg",
+      "actions": [
+        [
+          118,
+          727
+        ],
+        [
+          536,
+          289
+        ]
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "012.jpg",
+      "actions": [
+        {
+          "wait": 4
+        },
+        "q"
+      ],
+      "slot": "75c07fea89e894b4dce074a5493e66c50baa3984eb4924f55e8d2ae57535b59d"
+    },
+    {
+      "name": "013.jpg",
+      "actions": [
+        "Escape",
+        {
+          "wait": 4
+        }
+      ],
+      "slot": "6b2d233e45df6eebfa3d48e841a5339fa5ab4d46537001e72bf54faed5157730"
+    },
+    {
+      "name": "014.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": "48fb962b2c5f994d60d545b53d0f32e4ee11cc8e703c1bbd169873e099420501"
+    },
+    {
+      "name": "015.jpg",
+      "actions": [
+        [
+          729,
+          488
+        ],
+        {
+          "wait": 6
+        }
+      ],
+      "slot": "a7ccab5489f3119a63760eea0fad4cf8e287b823e247c974d0bde52d27a40753"
+    }
+  ],
+  "startSlot": "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601"
+}

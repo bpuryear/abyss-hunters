@@ -13,6 +13,15 @@ const width=Number(replay?.width??process.env.WIDTH??1440),height=width===1440?9
 const scale=Number(replay?.scale??process.env.SCALE??(width===1440?120:100))
 const body=await readFile(process.env.BUILD??'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
+// FROM=<trace> starts a new run from its final checkpoint, including on replay.
+const source=process.env.FROM?JSON.parse(await readFile(process.env.FROM)):null
+const startSlot=source?.steps.at(-1).slot??replay?.startSlot
+const storage=[{name:'options',value:JSON.stringify({scale})}]
+if(source||startSlot){
+  const value=(source??replay).slots[startSlot]
+  assert.ok(value&&hash(value)===startSlot,'Missing or damaged starting checkpoint')
+  storage.push({name:'abyss.captain.1',value})
+}
 const url='http://localhost/play'
 // With --compare, hold the original inputs and save hashes fixed across builds.
 // --helm tests Loch and Nash at 014 and Mackenzie before booking at 009. Dismiss the
@@ -25,11 +34,12 @@ await mkdir(out)
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const report={width,height,scale,sha256:hash(body),browser:browser.version(),errors:[],slots:{},steps:[]}
+if(startSlot)report.startSlot=startSlot
 const input=replay?replay.steps.slice(1).map(step=>JSON.stringify(step.actions)):
   createInterface({input:process.stdin,terminal:false})
 try{
   const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+    {origin:new URL(url).origin,localStorage:storage}
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
