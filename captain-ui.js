@@ -111,26 +111,26 @@ export function patrolEstimate(choice,seed,linden=false,freePier=false){
     west:route(traffic.alternate,career.survey?westStart:Infinity,westEnd,stop,via)
   })
   const estimate={speed:s.speed,...exits(task)}
-  if(choice==='recovery')estimate.pier={...exits(task,pierSite),minutes:Math.ceil(leg(task,pierSite)/60)}
+  if(choice==='recovery'||career.survey)estimate.pier={...exits(task,pierSite),minutes:Math.ceil(leg(task,pierSite)/60)}
   if(career.freePier)estimate.pier=exits(pierSite)
   return estimate
 }
 
 function estimateText(choice,linden,{east,west,speed,pier}){
   if(pier){
-    const recovery=choice==='recovery'
+    const recovery=choice==='recovery',survey=choice==='survey'
     const cell=r=>`<td${r.selected?' class="chosenExit"':''}>${r.low}–${r.high} min${r.delayed?' · May wait':''}</td>`
     return `<table>
       <caption>Est. time away at ${speed} kn · Includes holds, excludes slowing</caption>
       <thead><tr><th scope="col">Route</th><th scope="col"${east.selected?' class="chosenExit"':''}>East exit</th><th scope="col"${west.selected?' class="chosenExit"':''}>West exit</th></tr></thead>
       <tbody>
-        <tr><th scope="row">${recovery?'Recorder only':linden?'Via Linden':'Direct return'}</th>${cell(east)}${cell(west)}</tr>
-        <tr><th scope="row">${recovery?'+ West Pier':'Via West Pier'}</th>${cell(pier.east)}${cell(pier.west)}</tr>
+        <tr><th scope="row">${recovery?'Recorder only':survey?'Survey only':linden?'Via Linden':'Direct return'}</th>${cell(east)}${cell(west)}</tr>
+        <tr><th scope="row">${recovery||survey?'+ West Pier':'Via West Pier'}</th>${cell(pier.east)}${cell(pier.west)}</tr>
       </tbody>
     </table>`
   }
   const line=(label,r)=>`<span${r.selected?' class="chosenExit"':''}>${label} · ${r.low}–${r.high} min${r.delayed?' · May wait':''}</span>`
-  const via=linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':choice==='survey'?'Via survey':'Via pickup'
+  const via=linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':'Via pickup'
   return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
@@ -146,7 +146,7 @@ function chart(mission,choice,exits,linden,freePier){
   const pending=!free
   const visible=pending||first||mission==='onward'||freePier
   const pierX=270+pierSite.x*.021,pierY=223-pierSite.y*.021
-  const description=freePier?'Free patrol. West Pier supplies are optional.':recovery?'Recover the recorder first. West Pier is optional, 600 m east of the recorder.':linden?'Linden Roads · Free patrol.':survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
+  const description=freePier?'Free patrol. West Pier supplies are optional.':recovery?'Recover the recorder first. West Pier is optional, 600 m east of the recorder.':linden?'Linden Roads · Free patrol.':survey?'Survey at Linden Roads first. West Pier is optional, 2 km west of the survey.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
   const exit=(name,x,y,selected,side)=>{
     const ink=selected?(pending?'#f3ebd3':'#ffce77'):'#a6efca'
     return `<g fill="${ink}">
@@ -171,7 +171,11 @@ ${chartCoast}
     ${mission==='onward'?'<path d="M292 170h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
     <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${freePier?' · Optional':survey?' · Survey':pending?' · Pickup':''}</text>
   </g>`:''}
-  ${recovery?`<g fill="#a6efca">
+  ${survey?`<g fill="#a6efca">
+    <circle cx="${pierX}" cy="${pierY}" r="3.5"/>
+    <path d="M${pierX} ${pierY}l-16 -16h-12" fill="none" stroke="#a6efca" stroke-width="1.5"/>
+    <text x="215" y="159" text-anchor="end">West Pier · Optional</text>
+  </g>`:recovery?`<g fill="#a6efca">
     <circle cx="${pierX}" cy="${pierY}" r="3.5"/>
     <path d="M${pierX} ${pierY}l20 -20h14" fill="none" stroke="#a6efca" stroke-width="1.5"/>
     <text x="289" y="155">West Pier · Optional</text>
@@ -330,7 +334,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
     document.getElementById('patrolContext').textContent=first?
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
         'Lark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.'):
-      choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC. After reporting, you can also take West Pier supplies by 06:20 UTC.':
+      choice==='survey'?`Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC. Optional pickup by ${utc(pierSite.due)} UTC · Allow ${estimate.pier.minutes} min from Linden at ${estimate.speed} kn plus turning and acceleration.`:
       survey&&choice==='explore'?'Morrow will call at 06:03 UTC. Volunteer in Orders or continue free patrol.':
       survey?'Without a weather report, Morrow will stay at Linden Roads.':
       choice==='recovery'?`After recovery, West Pier is ${pierSite.x-recorderSite.x} m east. Allow ${estimate.pier.minutes} min at ${estimate.speed} kn plus turning and acceleration. Take supplies by ${utc(pierSite.due)} UTC. Deliver for one West Pier assist.`:

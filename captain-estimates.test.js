@@ -53,6 +53,54 @@ for(const [choice,seed,heading,side] of [['survey',8,22,'east'],['replacement',7
   })
 }
 
+test('Linden survey at 9 kn reaches both closures only via West Pier',()=>{
+  const plan=patrolEstimate('survey',8)
+  assert.equal(plan.speed,9)
+  assert.equal(plan.pier.minutes,8)
+  assert.deepEqual(plan.east,{selected:true,low:23,high:28,delayed:false})
+  assert.deepEqual(plan.west,{selected:false,low:30,high:34,delayed:false})
+  assert.deepEqual(plan.pier.east,{selected:true,low:35,high:39,delayed:true})
+  assert.deepEqual(plan.pier.west,{selected:false,low:34,high:43,delayed:true})
+
+  function advance(s,until){
+    while(!s.result&&s.time<until){step(s);respond(s)}
+  }
+  const start=startCareerPatrol('survey',false,8,true)
+  order(start,'heading',22)
+  advance(start,480)
+  order(start,'speed',0)
+  advance(start,550)
+  assert.equal(start.battle.career.survey.at,549)
+
+  for(const exit of ['east','west'])for(const detour of [false,true]){
+    const s=structuredClone(start)
+    if(detour){
+      order(s,'heading',255)
+      order(s,'speed',9)
+      advance(s,960)
+      assert.ok(order(s,'takeSupplies'))
+    }
+    if(exit==='west')order(s,'selectExit')
+    order(s,'guide')
+    order(s,'speed',plan.speed)
+    if(detour){
+      // East arrives during the diversion. West loses 206 seconds to Morrow.
+      const [close,open,held]=exit==='east'?[1800,2100,0]:[2220,2340,206]
+      for(const [time,seconds] of [[close-1,held],[close,0],[open-1,0],[open,1]]){
+        advance(s,time)
+        assert.equal(s.battle.plan.seconds,seconds,exit+' at '+time)
+      }
+    }
+    advance(s,2700)
+    assert.equal(s.result,'win')
+    assert.equal(s.goal.name.toLowerCase(),exit+' exit')
+    assert.equal(s.battle.career.survey.at,549)
+    assert.equal(s.battle.career.suppliesAt,detour?960:undefined)
+    const estimate=(detour?plan.pier:plan)[exit]
+    assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,exit+' at '+s.time+' s, pickup='+detour)
+  }
+})
+
 test('Reid can compare the pier detour and both exit holds before departure',()=>{
   const plan=patrolEstimate('recovery',10)
   assert.equal(plan.speed,9)

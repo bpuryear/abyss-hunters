@@ -6,17 +6,21 @@ import {createHash} from 'node:crypto'
 import {captainKey,loadCaptain} from '../captain-save.js'
 
 const baseline=process.argv.includes('--baseline')
-const out=process.env.OUT||'results/recovery-estimates'
-const fixture=JSON.parse(await readFile('docs/evidence/recorder-recovery/reid.json','utf8'))
+const survey=process.argv.includes('--survey')
+const mission=survey?'survey':'recovery'
+const course=survey?'022°':'323°'
+const out=process.env.OUT||'results/'+mission+'-estimates'
+const file=survey?'morrow-history/report.json':'recorder-recovery/reid.json'
+const fixture=JSON.parse(await readFile('docs/evidence/'+file,'utf8'))
 const decode=raw=>loadCaptain({getItem:key=>key===captainKey?raw:null})
-const port=fixture.slots[fixture.startSlot]
+const port=survey?fixture.port:fixture.slots[fixture.startSlot]
 const first=decode(port).career
-assert.equal(first.name,'Reid')
-assert.equal(first.portReport.responder,'Lark')
+assert.equal(first.name,survey?'Sam Reid':'Reid')
+assert.equal(first.portReport.responder,survey?'none':'Lark')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
+const report={mission,baseline,sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
 let browser
 
 async function play(width,height,scale){
@@ -59,8 +63,15 @@ async function play(width,height,scale){
     }
     assert.equal(state.heading,heading)
     assert.equal(state.rows.length,baseline?0:3)
-    if(baseline)assert.match(state.estimate,/Via recorder.*29–39 min · May wait.*27–31 min/s)
-    else{
+    if(baseline)assert.match(state.estimate,survey?/Via survey.*23–28 min.*30–34 min/s:/Via recorder.*29–39 min · May wait.*27–31 min/s)
+    else if(survey){
+      assert.match(await p.getAttribute('.departureChart','aria-label'),/West Pier/)
+      assert.match(await p.innerText('#patrolContext'),/06:20 UTC.*8 min/)
+      assert.match(await p.innerText('#patrolBrief'),/Hold 12 s at the selected exit/)
+      assert.match(state.rows[0],/East exit.*West exit/)
+      assert.equal(state.rows[1],'Survey only\t23–28 min\t30–34 min')
+      assert.match(state.rows[2],/\+ West Pier.*35–39 min · May wait.*34–43 min · May wait/)
+    }else{
       assert.match(await p.getAttribute('.departureChart','aria-label'),/West Pier is optional, 600 m east/)
       assert.match(await p.innerText('#patrolContext'),/Allow 3 min at 9 kn.*06:20 UTC.*West Pier assist/)
       assert.match(await p.innerText('#patrolBrief'),/Hold 12 s at the selected exit. East hold now 210 s/)
@@ -78,24 +89,24 @@ async function play(width,height,scale){
     await p.clock.pauseAt(new Date(+start+60000))
     await enter('#continueCareer')
     await enter('#reviewOrders')
-    await enter('[data-patrol=recovery]')
+    await enter('[data-patrol='+mission+']')
     await preview('initial','036°')
     await enter('#approachCourse')
-    await preview('approach','323°')
+    await preview('approach',course)
     await shot('board')
     await enter('[data-patrol=explore]')
     await preview('free')
-    await enter('[data-patrol=recovery]')
-    await preview('restored','323°')
+    await enter('[data-patrol='+mission+']')
+    await preview('restored',course)
     await enter('#stayPort')
     await enter('#keepOrdersAtPort')
-    await preview('cancelled','323°')
+    await preview('cancelled',course)
     run.saveUnchanged=true
     await p.locator('#sailPatrol').press('Enter')
     await p.waitForSelector('#game.patrolShell #map:visible')
     await p.clock.fastForward(50)
     run.helm=await p.evaluate(()=>['heading','speed','depth'].map(k=>+document.getElementById(k).value))
-    assert.deepEqual(run.helm,[323,9,38])
+    assert.deepEqual(run.helm,[survey?22:323,9,38])
   }catch(e){
     await shot('failure')
     throw e
