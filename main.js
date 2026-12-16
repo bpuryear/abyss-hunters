@@ -1709,10 +1709,11 @@ function refresh(){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
       // The folded helm's review panel covers the normal chart hint.
-      $('hintText').textContent=panel.querySelector('.headingKey')?'':draft.sameCourse?'Next 6 min · Course unchanged':draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
+      const span=draft.statement?'Until statement':'Next 6 min'
+      $('hintText').textContent=panel.querySelector('.headingKey')?'':draft.sameCourse?span+' · Course unchanged':draft.goal?span+' · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
-    const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
+    const chartProjection=draft?.statement&&!external?draft.current:commandLine?.station?{...projection,check:commandLine.fix}:projection
     map.draw(watchView(s),selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId))
   }else link.frame(null)
 }
@@ -3161,7 +3162,7 @@ const actions={
     const comparison=comparePassages(s)
     if(!comparison)return
     showPage('compareExits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
-    $('passageReview').draft={sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
+    $('passageReview').draft={statement:comparison.statement,sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{
