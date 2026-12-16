@@ -130,20 +130,48 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
   }
   // Parked, folded rescue aircraft and service equipment. Keep the
   // aircraft behind the island and outboard of the painted centre strip.
+  // Inset the tyre and chock contact patch into the existing gradient.
+  // Sharing its four outer vertices keeps the shading continuous at deck level.
+  function chockWheel(edge,x,z,r){
+    const point=(u,h,v)=>[x+u*r,d+h,z+v*r]
+    const patch=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([u,v])=>
+      [point(u*.52,.024,v*1.26),0x111b21])
+    for(let i=0;i<4;i++){
+      const j=(i+1)%4
+      gradient(edge[i],edge[j],patch[j])
+      gradient(edge[i],patch[j],patch[i])
+    }
+    gradient(patch[0],patch[1],patch[2])
+    gradient(patch[0],patch[2],patch[3])
+    for(const s of [-1,1]){
+      // Rise alongside the tyre's lower facet, clear of its first corner.
+      const end=u=>[point(u,.024,s*.48),point(u,.47*r,s*.9),point(u,.024,s*1.24)]
+      const a=end(s*.57),b=end(-s*.57)
+      tri(0xbf8233,...a)
+      tri(0xbf8233,b[2],b[1],b[0])
+      quad(0xd89f3e,a[0],b[0],b[1],a[1])
+      quad(0xe8b754,a[1],b[1],b[2],a[2])
+    }
+  }
   function shadeDeck(rows){
     let previous
-    for(const [z,width,core] of rows){
+    for(const [z,width,core,wheels] of rows){
       const row=[-1,-.42,.42,1].map(t=>[[8.7+t*width,d+.024,z],Math.abs(t)===1?0x465156:core])
       if(previous)for(let i=0;i<3;i++){
-        gradient(previous[i],row[i],row[i+1])
-        gradient(previous[i],row[i+1],previous[i+1])
+        const edge=[previous[i],row[i],row[i+1],previous[i+1]]
+        if(wheels?.[i])chockWheel(edge,...wheels[i])
+        else{
+          gradient(edge[0],edge[1],edge[2])
+          gradient(edge[0],edge[2],edge[3])
+        }
       }
       previous=row
     }
   }
-  shadeDeck([[37.4,1.3,0x465156],[39.6,2.25,0x323c41],[41,2.88,0x222c30],
-    [44.5,3.23,0x202c32],[46.7,2.41,0x313c40],[48.4,1.68,0x384247],
-    [51.2,1.36,0x40494f],[53.5,.64,0x465156]])
+  const nose=[8.7,39.65,.28],port=[8.7-1.78,44.4,.36],starboard=[8.7+1.78,44.4,.36]
+  shadeDeck([[37.4,1.3,0x465156],[39,1.99,0x384247],[40.3,2.56,0x2b3539,[null,nose]],
+    [41,2.88,0x222c30],[43.6,3.14,0x212c32],[45.2,2.97,0x263237,[port,null,starboard]],
+    [46.7,2.41,0x313c40],[48.4,1.68,0x384247],[51.2,1.36,0x40494f],[53.5,.64,0x465156]])
   shadeDeck([[29.92,1,0x465156],[30.94,1.54,0x222a30],[32.9,1.62,0x20292f],
     [33.87,1,0x3e484c],[34.35,.93,0x2f383c],[35.32,.92,0x303a3f],[35.95,.73,0x465156]])
   deckRescue({block,pole,tri,quad},8.7,d,43)

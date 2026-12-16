@@ -62,3 +62,15 @@ This covers surface scale in #3. The broader player-camera and handling question
 ## Tractor review · [#107](https://github.com/bpuryear/abyss-hunters/pull/107)
 
 [Front and rear before and after](evidence/norwegian-decks/bumper-comparison.jpg) at 79ee981 and the winding fix. Both steel corners faced inward and disappeared under backface culling. Reversing the two triangles restored them without adding geometry or changing materials. The new exterior ray test failed on the old tractor. Both ends passed after the fix. The DETAIL run now includes both inspections. The same close cameras and light showed a thin yellow lip under each corner. Independent review found no change in scale or lighting. The chips remain angular and barely visible from across the apron. The ordinary Coastal drill 4 observer still showed both ships. The Blender and GLB check retained 14,117 carrier triangles and 10,329 in the distant mesh.
+
+## Rescue 07 · P5 follow-up
+
+The wheels looked suspended above a single soft shadow. Brightening the whole shadow would leave the tyre contacts indistinct. Each wheel now sits between ochre wedges in a shaded patch cut into the original deck gradient. Two orange doors carry the fictional number 07. The rotor crown and four joints give the folded blades a visible attachment.
+
+[Previous apron](evidence/norwegian-decks/detail/P5-apron.jpg) · [Revised apron](evidence/norwegian-decks/rescue/P5-apron.jpg) · [Starboard](evidence/norwegian-decks/rescue/P5-rescue.jpg) · [Port](evidence/norwegian-decks/rescue/P5-portside.jpg) · [Coastal drill 4](evidence/norwegian-decks/rescue/observer.jpg)
+
+An independent reviewer preferred the new treatment in both shuffled pairs at 1440 × 900. The orange doors separated the two dark panes and the wedges helped ground the tyres. The first port view lost the diagonal stroke of the seven. A winding correction and ray checks cover both numbers and all six wedges. The folded tips still overlap the tail visually from some angles. The orange patch is visible in the ordinary observer, but the small stencil needs close zoom. The aircraft stays parked.
+
+The carrier now uses 14,473 near and 10,685 distant triangles, up 356 in each view, with 1,563,084 attribute bytes. Five matched inspection views kept the same draw counts. Repeating the Blender 4.3.2 round trip reproduced positions and colors exactly. Maximum normal error was 0.00031 or less, and the pennant passed 49 animation samples. The new paint and contact details remain in the distant mesh. This increases the submitted triangles even when the aircraft shrinks below a useful size. No native GPU comparison was made.
+
+Run the detail and patrol commands above and compare [camera and draw records](evidence/norwegian-decks/rescue/report.json) with the [earlier pass](evidence/norwegian-decks/detail/report.json). Re-export the carrier alone with `node tools/deck-export.mjs /tmp/rescue P5`.

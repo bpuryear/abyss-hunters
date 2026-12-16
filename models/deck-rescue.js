@@ -62,12 +62,25 @@ export function deckRescue({block,pole,quad,tri},x,y,z){
       for(let i=2;i<points.length;i++)tri(color,points[0],points[i-1],points[i])
     }
     patch(keel,1.376,2.01,-.15,2.43,1.93,.14)
-    patch(blue,1.392,2.01,-.15,2.34,1.84,.12)
+    patch(orange,1.392,2.01,-.15,2.34,1.84,.12)
+    // Cream sill and a dark inset step. The stop at the aft end of
+    // the door keeps the paint clear of the projecting wheel fairing.
+    patch(cream,1.407,1.225,-.18,2.18,.092)
+    patch(keel,1.41,1.365,-.91,.53,.105,.04)
+    // Stencilled rescue number. Reverse the layout on the other side
+    // to read from left to right when viewed from outside the cabin.
+    const mark=(u,h,w,t)=>patch(cream,1.415,h-.065,-.17-s*u,w,t)
+    for(const h of [1.47,1.81])mark(-.18,h,.255,.065)
+    for(const u of [-.275,-.085])mark(u,1.64,.065,.275)
+    mark(.166,1.81,.28,.065)
+    const seven=(u,h)=>p(s*1.415,h-.065,-.17-s*u)
+    quad(cream,seven(.06,1.4375),seven(.15,1.4375),seven(.30,1.7775),seven(.21,1.7775))
     for(const v of [-.69,.39]){
       patch(rubber,1.409,2.31,v,.94,.88,.16)
       patch(glass,1.425,2.31,v,.84,.78,.14)
       patch(sky,1.44,2.54,v,.74,.18,.08)
     }
+    patch(keel,1.41,1.68,-1.04,.38,.14,.045)
     patch(cream,1.42,1.68,-1.04,.31,.071)
     patch(cream,1.38,1.68,-1.93,.24,.067)
     block(metal,x+s*1.37,y+2.91,z-.15,.115,.073,2.55)
@@ -117,9 +130,14 @@ export function deckRescue({block,pole,quad,tri},x,y,z){
   pole(keel,p(0,3.25,0),p(0,4.27,0),.31)
   pole(metal,p(0,4.24,0),p(0,4.77,0),.168)
   pole(keel,p(0,4.48,0),p(0,4.81,0),.4)
+  // Capped rotor crown and folded blade hinges.
+  pole(metal,p(0,4.79,0),p(0,4.87,0),.36)
+  pole(roof,p(0,4.87,0),p(0,4.98,0),.23)
   for(const s of [-1,1])for(const inner of [false,true]){
     const u=inner?.34:.82,h=inner?4.72:4.54,v=inner?.35:-.22
     pole(metal,p(0,h,0),p(s*u,h,v),.102)
+    pole(keel,p(s*u,h-.13,v),p(s*u,h+.13,v),.15)
+    block(orange,x+s*u,y+h+.075,z+v,.18,.065,.19,.03)
     const blade=[[v,u,.09,h],[v+.81,u+.16,.184,h-.02],
       [v+6.85,u+.52,.156,h-.32],[v+7.21,u+.53,.146,h-.36]]
     loft(blade.map(([d,a,w,b])=>[p(s*a-w,b+.036,d),p(s*a+w,b+.036,d),

@@ -71,3 +71,21 @@ test('both steel chips on the parked tractor are visible from outside the bumper
     assert.ok(hit&&Math.abs(hit.distance-.1)<1e-5,'outward chip at '+side)
   }
 })
+
+test('both rescue numbers read 07 from outside and all three tyres have paired chocks',()=>{
+  const model=historical(vesselFor({region:2},'P5'),1987)
+  for(const side of [-1,1]){
+    // Sample the left stem of the zero and the diagonal of the seven.
+    for(const u of [-.275,.18]){
+      const origin=new Vector3(8.7+side*1.6,14.6+1.54,43-.17-side*u)
+      const ray=new Raycaster(origin,new Vector3(-side,0,0))
+      const [hit]=ray.intersectObject(model)
+      assert.ok(hit&&Math.abs(hit.distance-.185)<1e-5,'stencil '+side+' '+u)
+    }
+    for(const [x,z,r] of [[6.92,44.4,.36],[10.48,44.4,.36],[8.7,39.65,.28]]){
+      const origin=new Vector3(x,14.6+.7*r,z+side*1.07*r)
+      const [hit]=new Raycaster(origin,new Vector3(0,-1,0)).intersectObject(model)
+      assert.ok(hit&&Math.abs(hit.point.y-14.6-(.024+.47*r)/2)<1e-5,'chock '+x+' '+side)
+    }
+  }
+})
