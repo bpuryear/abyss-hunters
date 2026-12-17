@@ -31,7 +31,7 @@ const paint=`
   float pixel=max(.001,max(length(dFdx(metal)),length(dFdy(metal))));
   float nearPlates=1.-smoothstep(.09,.72,pixel);
   float nearSpecks=1.-smoothstep(.012,.09,pixel);
-  #ifdef ABYSS_SABLE_FINISH
+  #if defined(ABYSS_SABLE_FINISH) || defined(ABYSS_ATLANTIC)
     // A normal-dependent longitudinal offset shears vertical joints as
     // the flank rolls into the crown. Keep stations fixed along the hull.
     metal+=vec2(yardLength*.411,.51);
@@ -48,6 +48,10 @@ const paint=`
   float seam=yardLine(min(edge.x,edge.y),.014,pixel*.66)*nearPlates;
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
+  #ifdef ABYSS_ATLANTIC
+    seam*=.21;
+    rivet*=.12;
+  #endif
   #ifdef ABYSS_IOWA
     // Keep the old steel sheen without outlining a grid at patrol range.
     seam*=.17;

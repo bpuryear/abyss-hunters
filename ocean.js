@@ -36,7 +36,7 @@ import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
 import {navalModel,skySheen} from './models/naval.js'
-import {historical} from './historical.js'
+import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
 import {weatherHull} from './weathering.js'
@@ -470,6 +470,8 @@ void main(){
      float rim=.39+.42*motion+.35*(detail-.5);
      if(aerial>1.&&wakeProfile[i].z>0.)rim*=mix(.14,1.,smoothstep(0.,.55,motion));
      if(i==breakerIndex)rim*=1.-motion*mix(.65,.22,smoothstep(-.46,.65,along));
+     // Less white water along the low, rounded Oberon casing.
+     if(wakeProfile[i].z<0.)rim*=.54;
      foam+=waterline*rim;
      contact=max(contact,band*(1.-smoothstep(beam,beam+11.,side)));
    }
@@ -910,15 +912,26 @@ export function createOcean(canvas){
  scene.add(rim)
  // Animate the same filtered light field for both vessels at their displayed depths.
  function filteredLight(model,level){
-  for(const mesh of model.children){
+  const meshes=model.userData.spinScrew?[...model.children,...model.children[0].children]:model.children
+  for(const mesh of meshes){
    mesh.material.onBeforeCompile=shader=>{
      if(model.userData.sailBase)shader.uniforms.sailBase={value:model.userData.sailBase}
      shader.uniforms.abyssClock=uniforms.t
      shader.uniforms.surfaceLevel=level
      shader.uniforms.rippleField=uniforms.noiseField
      shader.uniforms.hullFrame=uniforms.seaFrame
-     shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-       '#include <begin_vertex>\n localHull=vec3((modelMatrix*vec4(position,1.)).xz,position.y).xzy;')
+     shader.uniforms.viewDepth=uniforms.water
+     shader.vertexShader='varying vec3 localHull;\n#ifdef ABYSS_ATLANTIC\n uniform float surfaceLevel,viewDepth;\n#endif\n'+
+       shader.vertexShader.replace('#include <begin_vertex>',`
+         #include <begin_vertex>
+         localHull=(modelMatrix*vec4(position,1.)).xyz;
+         #ifdef ABYSS_ATLANTIC
+           // Include the shaft offset, rotation and the surfaced boat's heave.
+           localHull.y+=surfaceLevel-viewDepth;
+         #else
+           localHull.y=position.y;
+         #endif
+       `)
      shader.fragmentShader=`
        varying vec3 localHull;
        uniform float abyssClock,surfaceLevel;
@@ -989,7 +1002,7 @@ export function createOcean(canvas){
    if(!models.has(key)){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,player=id==='Sable'
-     const m=unit.model?navalModel(unit):historical(unit,year,player,player)
+     const m=unit.model?navalModel(unit):player?historical(unit,year,true,true):patrolContact(unit,year)
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
@@ -998,7 +1011,7 @@ export function createOcean(canvas){
        filteredLight(m,m.userData.level)
      }
      weatherHull(m)
-     if(unit.model)skySheen(m)
+     if(unit.model||m.userData.setHullDetail)skySheen(m)
      if(id==='Sable')m.userData.setGrounding=installGrounding(m,unit)
      scene.add(m)
      models.set(key,m)
@@ -1327,8 +1340,17 @@ export function createOcean(canvas){
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
      m.userData.animateDeck?.(s.time+fraction,c.speed,localStorm(c.y),
        !eco&&m.position.distanceTo(camera.position)<900,c.loss)
+     if(m.userData.setHullDetail){
+       const distance=Math.max(1,camera.position.distanceTo(m.position))
+       const ppm=.5*height*camera.projectionMatrix.elements[5]/distance
+       m.userData.setHullDetail(eco?0:ppm)
+       m.userData.spinScrew(s.time+fraction,c.speed??0,c.loss??0,ppm)
+     }
      if(naval)m.userData.detail(!eco&&m.position.distanceTo(camera.position)<650)
-     if(kind==='ship'||naval&&kind==='sub'&&!c.depth){
+     // The surfaced Canadian transit also displaces water. Keep the
+     // diving contact on its existing depth and sinking animation.
+     const surfaced=m.userData.surfaceDraft>0&&!c.depth
+     if(kind==='ship'||surfaced||naval&&kind==='sub'&&!c.depth){
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
@@ -1340,14 +1362,14 @@ export function createOcean(canvas){
        if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
          if(breaking)uniforms.breakerIndex.value=index
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
-         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:0)
+         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:surfaced?-1:0)
          if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
          uniforms.hullCount.value++
        }
        const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,localStorm(c.y))
        m.rotation.z=pose.roll
        m.rotation.x=pose.pitch
-       m.position.y+=pose.heave
+       m.position.y+=pose.heave-(surfaced?m.userData.surfaceDraft:0)
      }
      if(c.loss){
        if(kind==='ship'){
