@@ -1,0 +1,373 @@
+{
+  "base": "cbd2e2fe",
+  "change": "969bcf8c",
+  "play": {
+    "iowa": {
+      "chromium": "156.0.8078.79",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "journalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "identicalPngHashes": {
+        "beam.png": "fef040da41c18fcfc09b1eec79e723b6b18a468c3325ea92de4ed27f6c8e67f4",
+        "exterior.png": "4f8e9176d3e96ae72f5a88331a0aa47d138136b0ecc589ffbf28562fed6a83e5",
+        "home.png": "06a55c6c6bd2bcfccb8ac417f8038d9e60aa6ca7ee4eacfb9aa13b5b8a9e2033",
+        "moving.png": "23b703f246fa9ccfbd3c3456359059c8e712240129e59ae8d232687abbce5af1",
+        "quarter.png": "18e219774871a14add6f74c1676728f93580de847d2fce6542850b732659a24d",
+        "restored.png": "621f2d20818dd29c52545763d80a23963bd17c1e0b3959800b98fb8aa26f35b2",
+        "returned.png": "e1ff7e1e241bc6c6dc3df455ae3ad2fb04dae5275a5349812be720ce2872b92e",
+        "starboard-high.png": "fb492783d812d7c278e736ab8d4452e7a03e8229def9fe76be5a599373413d9b",
+        "starboard.png": "ff60a5ccb9cb1c14e7bde75bccc6859fe6822a29f571227dac5d992293ac4df9"
+      }
+    },
+    "invincible": {
+      "chromium": "156.0.8078.79",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "identicalPngHashes": {
+        "beam.png": "6f468f210e4ebcdae3f4ac08654fb25a59280c0b65e3bb34c475167e3101ba85",
+        "deck.png": "ae1f063c21bdda1ca44f282ffdd6260170972ab99cd2bb9b7674702c178ac149",
+        "exterior.png": "83cf39f9ee59aef02c9046537636575e18c2d5d92f82a4d36c0f204a9c8d9956",
+        "home.png": "06a55c6c6bd2bcfccb8ac417f8038d9e60aa6ca7ee4eacfb9aa13b5b8a9e2033",
+        "moving.png": "50d77fa0c195f2b3d6390e057e8c8a753bcbdadd10a74bbd13a311afa4c98267",
+        "quarter.png": "accd72d8d862d497b9cb3c6ff095ecdcb5b3cff37d0f26c5f2d33d2fb42fc03f",
+        "restored.png": "3416498a1b306cac537fc17a9885301bbc3f72ea45b82f67d33c7ad79e7fa527",
+        "returned.png": "2527280b9a5282ec75e1535720b7a92b6ba806ab43312eaf9176178d4ae39132"
+      }
+    }
+  },
+  "builds": {
+    "base": {
+      "sha256": "fde77c1ec1f0597a476f2a08f41d5e28e3641f6f089cf7a2ba2ffa77847626a3",
+      "offlineBytes": 11164491,
+      "node": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64",
+        "ships": {
+          "Invincible": {
+            "samples": [
+              {
+                "cpuMs": 147.403,
+                "wallMs": 100.02523099999999,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 140.512,
+                "wallMs": 102.82982200000001,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 75.989,
+                "wallMs": 43.356353999999996,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 71.927,
+                "wallMs": 41.16151000000001,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 61.581,
+                "wallMs": 31.956531,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              }
+            ],
+            "cpuMs": 75.989,
+            "wallMs": 43.356353999999996,
+            "arrayBufferDelta": 1904560
+          },
+          "Iowa": {
+            "samples": [
+              {
+                "cpuMs": 82.197,
+                "wallMs": 38.803999999999995,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 94.079,
+                "wallMs": 69.85328599999998,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 78.748,
+                "wallMs": 41.663748,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 101.521,
+                "wallMs": 65.078243,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 96.11,
+                "wallMs": 62.48529599999999,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              }
+            ],
+            "cpuMs": 94.079,
+            "wallMs": 62.48529599999999,
+            "arrayBufferDelta": 2574016
+          }
+        }
+      },
+      "browser": {
+        "platform": "linux",
+        "arch": "x64",
+        "ships": {
+          "Invincible": {
+            "id": "P5",
+            "triangles": 17072,
+            "samples": [
+              95,
+              96.4,
+              34.5,
+              43.5,
+              55.1,
+              43,
+              48.9,
+              91.2,
+              40.5
+            ],
+            "wallMs": 48.9
+          },
+          "Iowa": {
+            "id": "P6",
+            "triangles": 19936,
+            "samples": [
+              119.2,
+              107.9,
+              60.1,
+              41,
+              65.2,
+              93.2,
+              52.5,
+              60.4,
+              45.9
+            ],
+            "wallMs": 60.4
+          }
+        },
+        "chromium": "156.0.8078.79"
+      },
+      "browserReverse": {
+        "platform": "linux",
+        "arch": "x64",
+        "ships": {
+          "Invincible": {
+            "id": "P5",
+            "triangles": 17072,
+            "samples": [
+              48.7,
+              39,
+              35.2,
+              45.1,
+              42.3,
+              35.3,
+              47.9,
+              40,
+              36.1
+            ],
+            "wallMs": 40
+          },
+          "Iowa": {
+            "id": "P6",
+            "triangles": 19936,
+            "samples": [
+              54.5,
+              49.4,
+              36.3,
+              41.8,
+              62.4,
+              43.1,
+              67.7,
+              45.3,
+              42.3
+            ],
+            "wallMs": 45.3
+          }
+        },
+        "chromium": "156.0.8078.79"
+      }
+    },
+    "now": {
+      "sha256": "07149e7f31f9c246fd5bd593eb04560293f7346a73cf4a31e6687e12195409ea",
+      "offlineBytes": 11164757,
+      "node": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64",
+        "ships": {
+          "Invincible": {
+            "samples": [
+              {
+                "cpuMs": 33.113,
+                "wallMs": 18.381713999999988,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 26.107,
+                "wallMs": 13.537229999999994,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 28.675,
+                "wallMs": 18.255342999999996,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 38.691,
+                "wallMs": 22.76379200000001,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              },
+              {
+                "cpuMs": 36.682,
+                "wallMs": 17.479212000000004,
+                "arrayBufferDelta": 1904560,
+                "triangles": 17072
+              }
+            ],
+            "cpuMs": 33.113,
+            "wallMs": 18.255342999999996,
+            "arrayBufferDelta": 1904560
+          },
+          "Iowa": {
+            "samples": [
+              {
+                "cpuMs": 40.77,
+                "wallMs": 19.632120999999998,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 38.651,
+                "wallMs": 17.72054599999999,
+                "arrayBufferDelta": 2573980,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 42.057,
+                "wallMs": 23.404638,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 36.502,
+                "wallMs": 18.230266,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              },
+              {
+                "cpuMs": 39.951,
+                "wallMs": 22.751882999999992,
+                "arrayBufferDelta": 2574016,
+                "triangles": 19936
+              }
+            ],
+            "cpuMs": 39.951,
+            "wallMs": 19.632120999999998,
+            "arrayBufferDelta": 2574016
+          }
+        }
+      },
+      "browser": {
+        "platform": "linux",
+        "arch": "x64",
+        "ships": {
+          "Invincible": {
+            "id": "P5",
+            "triangles": 17072,
+            "samples": [
+              40.6,
+              44.7,
+              42.5,
+              34.5,
+              25.3,
+              26.7,
+              33.7,
+              28.1,
+              32.3
+            ],
+            "wallMs": 33.7
+          },
+          "Iowa": {
+            "id": "P6",
+            "triangles": 19936,
+            "samples": [
+              37.6,
+              48,
+              28.2,
+              30.9,
+              27.6,
+              52.1,
+              27.3,
+              47.3,
+              59.6
+            ],
+            "wallMs": 37.6
+          }
+        },
+        "chromium": "156.0.8078.79"
+      },
+      "browserReverse": {
+        "platform": "linux",
+        "arch": "x64",
+        "ships": {
+          "Invincible": {
+            "id": "P5",
+            "triangles": 17072,
+            "samples": [
+              50.2,
+              34.6,
+              37.1,
+              35.2,
+              28.2,
+              30.8,
+              29.2,
+              38.2,
+              27.8
+            ],
+            "wallMs": 34.6
+          },
+          "Iowa": {
+            "id": "P6",
+            "triangles": 19936,
+            "samples": [
+              45.2,
+              26.8,
+              36.9,
+              29.3,
+              40.3,
+              40.5,
+              23.8,
+              31.9,
+              28
+            ],
+            "wallMs": 31.9
+          }
+        },
+        "chromium": "156.0.8078.79"
+      }
+    }
+  }
+}
