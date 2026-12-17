@@ -1,0 +1,77 @@
+{
+  "essex-quarter": {
+    "shoreColumns": 969,
+    "skyPixelsBetween": 0,
+    "openColumns": 471,
+    "beforePeak4px": 3.14,
+    "afterPeak4px": 10.91,
+    "sampleColumns": 969,
+    "before": 24.71,
+    "after": 11.42
+  },
+  "essex-beam": {
+    "shoreColumns": 1440,
+    "skyPixelsBetween": 0,
+    "sampleColumns": 683,
+    "before": 49.39,
+    "after": 21.91
+  },
+  "essex-low": {
+    "shoreColumns": 965,
+    "skyPixelsBetween": 0,
+    "openColumns": 475,
+    "beforePeak4px": 7.77,
+    "afterPeak4px": 18.76,
+    "sampleColumns": 648,
+    "before": 43.64,
+    "after": 19.32
+  },
+  "flower-quarter": {
+    "shoreColumns": 0,
+    "skyPixelsBetween": 0,
+    "openColumns": 1440,
+    "beforePeak4px": 11.13,
+    "afterPeak4px": 25.39
+  },
+  "flower-beam": {
+    "shoreColumns": 0,
+    "skyPixelsBetween": 0,
+    "openColumns": 1440,
+    "beforePeak4px": 29.02,
+    "afterPeak4px": 34.81
+  },
+  "flower-low": {
+    "shoreColumns": 0,
+    "skyPixelsBetween": 0,
+    "openColumns": 1440,
+    "beforePeak4px": 18.46,
+    "afterPeak4px": 31.1
+  },
+  "u27-quarter": {
+    "shoreColumns": 711,
+    "skyPixelsBetween": 0,
+    "openColumns": 729,
+    "beforePeak4px": 18.11,
+    "afterPeak4px": 28.03,
+    "sampleColumns": 702,
+    "before": 42.98,
+    "after": 19.3
+  },
+  "u27-beam": {
+    "shoreColumns": 0,
+    "skyPixelsBetween": 0,
+    "openColumns": 1440,
+    "beforePeak4px": 22.88,
+    "afterPeak4px": 31.1
+  },
+  "u27-low": {
+    "shoreColumns": 713,
+    "skyPixelsBetween": 0,
+    "openColumns": 727,
+    "beforePeak4px": 27.89,
+    "afterPeak4px": 32.67,
+    "sampleColumns": 713,
+    "before": 31.95,
+    "after": 14.52
+  }
+}

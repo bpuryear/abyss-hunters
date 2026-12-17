@@ -1,0 +1,25 @@
+{
+  "id": "essex",
+  "area": "Western Pacific",
+  "year": 1944,
+  "seed": "5",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "clock": "00:02 / 05:30",
+  "subject": "ESSEX",
+  "angles": [
+    "beam",
+    "quarter",
+    "low"
+  ],
+  "pan": {
+    "x": 720,
+    "y": 450,
+    "dx": 4,
+    "ms": 100,
+    "frames": 12
+  }
+}

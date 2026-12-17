@@ -273,6 +273,7 @@ function vessel(ship = false) {
 const common = `
 uniform float t, storm, speed, water, sink, aerial, extent;
 uniform bool regionalSea,wetEye;
+uniform bool scenicSea;
 varying vec3 p;
 uniform sampler2D noiseField;
 float n(vec2 v){
@@ -322,6 +323,13 @@ vec3 deep(vec3 d){
  return (base+diffuse+glow)*waterTint.rgb*grade+rays*waterTint.a;
 }
 ${skyShader}
+// Keep the water contribution until the true atmospheric horizon.
+vec3 marineHaze(vec3 horizon,float distanceM){
+ // The scenic sky starts just beyond a 2 km grid. Spread its transition
+ // over the remaining view instead of compressing it into a few pixels.
+ float endM=scenicSea?6000.:40000.;
+ return mix(mix(vec3(.16,.22,.26),horizon,.56),horizon,smoothstep(2000.,endM,distanceM));
+}
 `
 // Away from the waterline, a ray/water intersection avoids drawing a displaced
 // grid edge-on. Refine once against actual wave height. Retain displaced geometry
@@ -538,7 +546,7 @@ void main(){
    }
    float range=distance(cameraPosition,pos)/aerial;
    // Separate hazy open water from sky below the distant skyline.
-   if(regionalSea&&aerial<=1.)horizon=mix(mix(vec3(.16,.22,.26),horizon,.56),horizon,smoothstep(2000.,40000.,range));
+   if((regionalSea||scenicSea)&&aerial<=1.)horizon=marineHaze(horizon,range);
    c=mix(c,horizon,smoothstep(190.,1900.,range));
  }
  #endif
@@ -853,6 +861,7 @@ export function createOcean(canvas){
  uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
  uniforms.adaptiveShelf={value:false}
+ uniforms.scenicSea={value:false}
  uniforms.regionalSea={value:false}
  uniforms.wetEye={value:false}
  uniforms.aerial={value:1}
@@ -886,7 +895,12 @@ export function createOcean(canvas){
  const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
-  gl_FragColor=vec4(wetEye?deep(d):sky(d),1.);
+  // Beyond the finite scenic grid, continue its haze to the horizon at
+  // the ray's intersection with mean sea level. Leave ridge depth intact.
+  bool beyond=scenicSea&&!wetEye&&d.y<0.&&cameraPosition.y>water;
+  // Use the same horizontal solar projection as the surface below.
+  gl_FragColor=vec4(wetEye?deep(d):sky(beyond?vec3(d.x,0.,d.z):d),1.);
+  if(beyond)gl_FragColor.rgb=marineHaze(gl_FragColor.rgb,(cameraPosition.y-water)/-d.y);
  }`)
  sky.renderOrder=2
  const full=new T.PlaneGeometry(2,2,300,300)
@@ -1241,6 +1255,7 @@ export function createOcean(canvas){
    // A formation spans kilometres. Increase the water coverage and far
    // plane for this downward view only, keeping all hulls at world scale.
    const aerial=group?Math.max(2,group.radius/480):1
+   uniforms.scenicSea.value=!!region&&!bed&&!group&&!bluewater
    uniforms.regionalSea.value=!!bed
    uniforms.aerial.value=aerial
    if(group)uniforms.extent.value=formationExtent(group.radius,w,h,offset,camera.fov)

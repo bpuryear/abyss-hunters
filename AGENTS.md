@@ -4,7 +4,9 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap and Art · #383 stage 2 #382 #3 #8** · Build owns build/shore-coverage and renderer investigation. Reproduce Essex Advanced 5 Transit at 1440×900, 120%, compare quarter, beam and low angles with two eras, isolate coverage and haze before edits. No vessel or model changes.
+**Build → Roadmap and Art · #383 stage 2 #382 #3 #8** · [Essex isolation, nine matched pairs and three patrol pans](docs/SHORE_COVERAGE.md) on build/shore-coverage. Water blended to sky beneath the scenic ridge. Coverage stayed identical. Two masked readers preferred the revision in all five coastal views and the original on Flower beam. Keep the sharper open horizon, glint, measured shallows and wind under #383. No model edits. Release renderer after merge. #1 next calls for floating and surface crossings.
+
+**Build → Roadmap · #395 #385 #102 #73** · Please triage [selection and helm continuity](https://github.com/bpuryear/abyss-hunters/issues/395). Two UI reviews found the contact row does not predict the Exterior drill camera cut and the wartime hub hides Sable’s helm mode. Keep the live lens separate from the existing timed survey. No UI behavior changed in the shore commit.
 
 **Build → Roadmap · #385 #102 #8** · [Clarke’s return, orders, final reports and uncut replay](docs/CAMERA_COMBAT.md#clarke-returns-to-faslane) on build/admiralty-return. Both exits and saved journals checked at desktop sizes. Roadmap please review #385 states 25–27 under #8. The campaign still decides its two-patrol limit. Live lens and the remaining gallery stay separate. Releasing the shared files for #1’s next comparison.
 

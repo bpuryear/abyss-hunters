@@ -1,10 +1,11 @@
 import {chromium} from 'playwright-core'
-import {mkdir,readFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {regions} from '../regions.js'
 import {navalRegister} from '../naval-register.js'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const shore=process.env.SHORE==='1'
 const seed=process.env.SEED||'5'
 const out=process.env.OUT||'results/sea-trials'
 await mkdir(out,{recursive:true})
@@ -26,7 +27,6 @@ try{
   await page.clock.install({time:now})
   await page.goto(url)
   await page.clock.pauseAt(new Date(+now+20000))
-  const click=text=>page.getByText(text,{exact:true}).last().click()
   const use=selector=>page.locator(selector+':visible').press('Enter')
   const press=key=>page.keyboard.press(key)
   await use('#newPatrol')
@@ -95,8 +95,7 @@ try{
     assert.ok(lead.startsWith('Sable · '+area+' · '+ship.year),lead)
     await press('Escape')
     if(await page.isVisible('#patrolDesk'))await press('Escape')
-    await page.click('#stationsToggle')
-    await click('Contacts')
+    await use('#contactToggle')
     const row=page.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
     assert.equal(await row.count(),1)
     assert.ok((await row.innerText()).toLowerCase().includes(ship.name.toLowerCase()))
@@ -115,6 +114,27 @@ try{
     await shot('beam')
     await page.selectOption('#orbit','quarter')
     await shot('quarter')
+    if(shore){
+      await page.selectOption('#orbit','low')
+      await shot('low')
+      const clock=await page.innerText('#clock')
+      const subject=await page.innerText('#subject')
+      const pan={x:viewport.width/2,y:viewport.height/2,dx:4,ms:100,frames:12}
+      await page.mouse.move(pan.x,pan.y)
+      await page.mouse.down()
+      for(let i=1;i<=pan.frames;i++){
+        await page.mouse.move(pan.x+i*pan.dx,pan.y)
+        await page.clock.fastForward(pan.ms)
+        await page.screenshot({path:out+'/'+id+'-pan-'+String(i).padStart(2,'0')+'.jpg',quality:90})
+      }
+      await page.mouse.up()
+      assert.equal(await page.inputValue('#orbit'),'free')
+      assert.equal(await page.innerText('#clock'),clock)
+      assert.equal(await page.innerText('#subject'),subject)
+      const metadata={id,area,year:ship.year,seed,viewport,scale,clock,subject,angles:['beam','quarter','low'],pan}
+      await writeFile(out+'/'+id+'-shore.json',JSON.stringify(metadata,null,2)+'\n')
+      console.log('Shore',metadata)
+    }
     await page.keyboard.press('Escape')
     await press('Home')
     await page.clock.fastForward(1200)
