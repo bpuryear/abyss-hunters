@@ -178,3 +178,18 @@ Use `ANGLES=beam QUALITY=high node tools/transit-selection.mjs 5 --motion` for t
 [Before](evidence/transit-motion/iowa-before.webp) · [After](evidence/transit-motion/iowa-after.webp) · [Game replay](evidence/transit-motion/iowa-after.json) · [Spray checks](evidence/transit-motion/iowa-release.json) · [Perry control](evidence/transit-motion/perry.mp4) and [log](evidence/transit-motion/perry.json)
 
 The offline Iowa patrol at 1440×900, 120% UI matched all six prior ship and camera readings and the saved journal hash through pause, Photo, Home, reload and reacquisition. The separate renderer check at FPS=1 for twelve seconds used one spray call at speed on High. Both the slot and call count cleared when the camera returned to Sable. Rest and Economy had no spray. Both Economy check films matched the earlier FPS=1 films byte for byte. The existing Perry control used five draws and slot zero in all 96 samples. The browser build, offline bundle and 1,889 Node tests passed. Additional bow and quarter comparisons, player trials and M2 performance are still open.
+
+### Elevated bow comparison
+
+Three fresh Astra 6.3 readers independently saw four masked pairs. The sheets preserve full framing at 480×300 per sample. Read across each row, one sample per simulated second for 12 seconds. All three rated each choice high confidence. Each pair used the same capture bundle, with the same camera rotation and matching eye and hull displacements across all 96 frames. The pinned rest control is described above.
+
+| Pair | Ship and detail | Reader 1 | Reader 2 | Reader 3 | Moving |
+| --- | --- | --- | --- | --- | --- |
+| [1A](evidence/transit-motion/bow/1A.jpg) / [1B](evidence/transit-motion/bow/1B.jpg) | Invincible High | A | A | A | A |
+| [2A](evidence/transit-motion/bow/2A.jpg) / [2B](evidence/transit-motion/bow/2B.jpg) | Invincible Economy | A | A | A | A |
+| [3A](evidence/transit-motion/bow/3A.jpg) / [3B](evidence/transit-motion/bow/3B.jpg) | Iowa High | B | B | B | B |
+| [4A](evidence/transit-motion/bow/4A.jpg) / [4B](evidence/transit-motion/bow/4B.jpg) | Iowa Economy | B | B | B | B |
+
+All readers cited broken white water at the High Iowa bow. Two found the Economy Iowa wake stripe-like. One also found the Invincible Economy crest too smooth. This distinguishes motion from rest without establishing realistic absolute speed, convincing motion in real time or a competitive win. The shuffled key happened to repeat the moving side for each ship. The four pairs therefore supply limited independent evidence. Keep Invincible’s existing path under #1. No new emitter or model changes.
+
+[Capture logs, clip and sample hashes](evidence/transit-motion/bow/runs.json). Invincible Economy used an earlier capture bundle than the other pairs. Compare only within each pair. Reproduce the original framing with `ANGLES=bow node tools/transit-selection.mjs 4 --motion` and repeat for seed 5. For each clip select frames 0, 8, …, 88, resize to 480×300 and tile three columns by four rows.
