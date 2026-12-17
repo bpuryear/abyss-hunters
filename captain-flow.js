@@ -26,6 +26,11 @@ export function prepareDeparture(c,approach=false){
   return {state,inputs}
 }
 
+function waitDuration(seconds){
+  const m=Math.floor(seconds/60),s=seconds%60
+  return m&&s?m+'m '+s+'s':m?m+'m':s+'s'
+}
+
 export function campaignHint({career,loss,ended,inPort,replay}){
   if(!career)return 'Campaign checkpoint unreadable.'
   const elapsed=loss?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000
@@ -33,17 +38,27 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   const summary=['Commander '+career.name,career.boat,status,date(career,elapsed)]
   if(!replay)return summary.join(' · ')
   const {state}=replay
-  const {task,deadline}=careerTask(state)
+  const {task,deadline}=careerTask(state,waitDuration)
   const watch=[state.goal.name+' selected']
-  // A closure takes priority on Watch. Keep the independent pickup result
-  // with the assignment so the route warning never hides what is aboard.
-  const {pickup}=state.battle.career
+  // Closures and holds take priority on Watch. Keep the patrol result
+  // independently so the same route warning can't hide a different outcome.
+  const {pickup,survey,suppliesAt,ferry}=state.battle.career
   const resolved=pickup&&(pickup.at!=null||state.time>=pickup.due)
-  if(state.battle.career.suppliesAt)summary[2]=state.battle.career.survey?'Report sent · Supplies aboard':'Recorder + supplies aboard'
+  const closed=task===state.goal.name+' closed'
+  const holding=state.battle.plan.seconds>0
+  if(suppliesAt)summary[2]=survey?'Report sent · Supplies aboard':'Recorder + supplies aboard'
   else if(resolved)summary[2]=pickup.maxSpeed?(pickup.at?'Weather recorder aboard':'Recorder signal lost'):(career.mission==='explore'?pickup.cargo:status)+(pickup.at!=null?' aboard':' · Transfer missed')
-  if(task===state.goal.name+' closed')watch.push('Closed')
-  else if(task.startsWith(status+' · '))summary[2]=task
-  else if(!resolved&&task!==status&&task!==summary[2])watch.push(task)
+  else if(closed||holding){
+    if(survey?.at)summary[2]='Weather report sent'
+    else if(survey&&state.time>=survey.due)summary[2]='Survey expired'
+    else if(ferry?.responder)summary[2]=ferry.responder==='Sable'?'Passengers aboard':
+      ferry.responder==='Lark'?'Lark covered Morrow':'Morrow still waiting'
+  }
+  if(closed)watch.push('Closed')
+  else if(!holding){
+    if(task.startsWith(status+' · '))summary[2]=task
+    else if(!resolved&&task!==status&&task!==summary[2])watch.push(task)
+  }
   if(!deadline.startsWith('Return via '))watch.push(deadline)
   const notice=statementNotice(state)
   if(notice)watch.push(notice)

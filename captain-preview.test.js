@@ -54,7 +54,7 @@ test('Next-day preview identifies the closing exit and avoids stale cargo deadli
   assert.match(pending,/Reach Lark .*00:01 left/)
   assert.doesNotMatch(pending,/missed|aboard/i)
   assert.match(p.at(900),/Transfer missed/)
-  assert.match(p.at(1800),/East exit selected · Closed · Use West or wait 05:00/)
+  assert.match(p.at(1800),/East exit selected · Closed · Use West or wait 5m/)
   assert.doesNotMatch(p.at(2100),/closed|wait/i)
 })
 
@@ -79,7 +79,7 @@ test('The same East closure leaves the two mail histories distinguishable',()=>{
   assert.match(loaded.at(447),/Island mail aboard/)
   loaded.at(500)
   loaded.act('speed',0)
-  for(const [time,wait] of [[1799,null],[1800,'05:00'],[2099,'00:01'],[2100,null]]){
+  for(const [time,wait] of [[1799,null],[1800,'5m'],[1801,'4m 59s'],[2099,'1s'],[2100,null]]){
     const a=missed.at(time),b=loaded.at(time)
     assert.match(a,/Island mail · Transfer missed/)
     assert.match(b,/Island mail aboard/)
@@ -97,4 +97,64 @@ test('A missed pier transfer remains visible after switching to the closed exit'
   assert.match(p.at(1200),/Pier supplies · Transfer missed/)
   p.act('selectExit')
   assert.match(p.at(1800),/Pier supplies · Transfer missed .*\nEast exit selected · Closed/)
+})
+
+const morrow=read(fixture('morrow-history').port).career
+
+for(const mission of ['survey','explore'])test(mission+' · East closure keeps the report outcome',()=>{
+  const c=nextCaptain(morrow,mission,mission==='explore')
+  for(const sent of [false,true]){
+    const p=watch(c)
+    if(mission==='survey')p.act('heading',22)
+    if(!sent)p.act('speed',0)
+    if(mission==='explore'){
+      p.at(180)
+      p.act('volunteerSurvey')
+    }
+    if(sent){
+      p.at(480)
+      p.act('speed',0)
+      assert.doesNotMatch(p.at(548),/report sent/i)
+      assert.match(p.at(549),/Weather report sent/)
+    }else{
+      assert.doesNotMatch(p.at(1199),/expired/)
+      assert.match(p.at(1200),/Survey expired/)
+    }
+    for(const [time,wait] of [[1799,null],[1800,'5m'],[1801,'4m 59s'],[2099,'1s'],[2100,null]]){
+      const hint=p.at(time)
+      assert.equal(hint.match(/Weather report sent|Survey expired/g)?.length,1)
+      assert.match(hint,sent?/Weather report sent/:/Survey expired/)
+      if(wait)assert.equal(hint.split('\n')[1],'East exit selected · Closed · Use West or wait '+wait+' · Chart paused')
+      else assert.doesNotMatch(hint,/Closed|Use West/)
+    }
+  }
+})
+
+test('Weather report survives a West hold, its interruption and restart',()=>{
+  const p=watch(nextCaptain(morrow,'survey'))
+  p.act('heading',22)
+  p.at(480)
+  p.act('speed',0)
+  p.at(1350)
+  p.act('selectExit')
+  p.act('guide')
+  for(const [time,status] of [[2219,'Hold 177 / 210 s'],[2220,'Closed · Morrow · 2m left'],
+    [2339,'Closed · Morrow · 1s left'],[2340,'Hold 1 / 210 s']]){
+    const hint=p.at(time)
+    assert.match(hint,/Weather report sent/)
+    assert.equal(hint.split('\n')[1],'West exit selected · '+status+' · Chart paused')
+  }
+})
+
+test('An East hold preserves the actual passenger transfer without claiming delivery',()=>{
+  for(const [seed,heading,time,result] of [[7,22,970,'Passengers aboard'],[7,36,985,'Lark covered Morrow'],[8,36,1054,'Morrow still waiting']]){
+    const p=watch(newCaptain('Jo','ferry',seed))
+    p.act('heading',heading)
+    p.at(560)
+    p.act('guide')
+    const hint=p.at(time)
+    assert.ok(hint.includes(result),hint)
+    assert.equal(hint.split('\n')[1],'East exit selected · Hold 1 / 12 s · Chart paused')
+    assert.doesNotMatch(hint,/delivered|home/i)
+  }
 })

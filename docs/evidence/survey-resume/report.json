@@ -1,0 +1,697 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "60c7b5c5734c4e40cf7cb8f10b3de6df5e64883368056b21a7514cb96013d803",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1799,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],2495025052]\",\"check\":470074573}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Survey expired · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Weather report sent\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1799,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],4144654448]\",\"check\":4077042451}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Survey expired · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Survey expired\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1799,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],2495025052]\",\"check\":470074573}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Survey expired · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Weather report sent\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1799,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],4144654448]\",\"check\":4077042451}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Survey expired · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Survey expired\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1800,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],4182810647]\",\"check\":168432047}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1800,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],778178299]\",\"check\":2303616174}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1800,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],4182810647]\",\"check\":168432047}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1800,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],778178299]\",\"check\":2303616174}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 5m · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2099,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],4078968330]\",\"check\":2168726499}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2099,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],2282774390]\",\"check\":2367951493}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2099,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],4078968330]\",\"check\":2168726499}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2099,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],2282774390]\",\"check\":2367951493}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather report sent · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Survey expired · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 1s · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2100,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],1445474827]\",\"check\":1870213973}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Survey expired · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Weather report sent\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2100,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],547057303]\",\"check\":4241442881}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Survey expired · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Survey expired\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2100,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[480,\\\"speed\\\",0]],1445474827]\",\"check\":1870213973}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": 549,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Survey expired · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Weather report sent\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Weather survey\n\nWeather report sent to Morrow.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2100,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"survey\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[0,\\\"speed\\\",0]],547057303]\",\"check\":4241442881}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "reportedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Weather report sent · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Weather survey · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Survey expired · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Survey expired\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Weather survey\n\nSurvey expired. No weather report sent.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
