@@ -275,3 +275,22 @@ The simulation suite covers a hit on the counterstrike tick, another one second 
 - **Boundaries** · The West return without engagement, both named assignments and removal of a previously sunk Petrel from optional targets passed in the simulation suite. The existing hold, counterstrike and confirmed sinking states retain priority. No change to credit or mission rules.
 
 Run `npm run build && npm run offline`, then `node tools/free-orders.mjs` and `node tools/free-return.mjs`. For the baseline set BUILD to the a9fdf78 offline HTML and a separate OUT directory, then run `node tools/free-orders.mjs --baseline`. Both scripts use 1440×900 at 120% and 1920×1080 at 100%. The full suite passed 1,787 tests.
+
+## Can a confirmed sinking return as a fresh contact?
+
+[#371 decision and old Ames journal](https://github.com/bpuryear/abyss-hunters/issues/371#issuecomment-7819434410). Keep completed events in Watch and reserve active survey reports for eligible contacts. This follows the distinction between the active Duty List and the Journal in [Square Enix’s HUD guide](https://na.finalfantasyxiv.com/game_manual/view/#entry-hud_dutylist). A public sinking changes eligibility only once it has occurred. An unseen unit’s damage state does not decide a survey. Survey delivery precedes impact on the same tick.
+
+Two independent Astra 6.3 readers received the same questions and one screenshot each. The [original reader](evidence/sunk-expiry/1440-renewal.jpg) interpreted “Kelda renewed” as reacquisition and wanted to check whether the ship survived. The [new reader](evidence/sunk-survey/1440-delivery.jpg) identified Tern as the reason for the pause and wanted to check Tern’s course in Contacts. They still questioned Tern’s allegiance and whose hold the task displayed. These are readings of single frames by agents.
+
+| New Ames patrol | Observed outcome |
+| --- | --- |
+| 00:12 and 01:12 | Sonar reports Kelda. Heavy sinks her one minute later. |
+| 03:00 and 03:11 | Request Sonar. Reload one second before the original report expires. |
+| 03:12 | N stops once for Tern. [Contacts](evidence/sunk-survey/1440-after-contacts.jpg) clears Kelda and gives Tern a three-minute report. [Watch after reload](evidence/sunk-survey/1920-reload-watch.jpg) retains one original report, one loss and the original expiry. |
+| 03:24 and 03:36 | Skeld then Petrel. [All four stations](evidence/sunk-survey/1440-current.jpg) and the [Contact log request](evidence/sunk-survey/1920-log.jpg) disable when all living cards are current. |
+
+Wartime journals use version 105 for new departures. Version 103 keeps the old sequence even on repeated saves. The posted 193 s packet restored the selected renewed Kelda and resaved byte for byte twice. A derived 191 s fixture with the same earlier orders reproduced the 193 s packet. Continuing to port and sailing again produced a mixed 103 and 105 journal, with Kelda still absent and Heavy spent. The new replay records Kelda once for 8,400 t. A damaged survivor, a live renewal on expiry and an unrelated arrival remain eligible.
+
+Reproduce with `npm run build && npm run offline`, then `node tools/sunk-survey.mjs` for [new patrols](evidence/sunk-survey/results.json) and `node tools/sunk-expiry.mjs` for [legacy patrols](evidence/sunk-survey/legacy.json). Both use offline Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI. Run `node --test war-journal.test.js war-sim.test.js survey.test.js report-events.test.js` to exercise replay and draw boundaries.
+
+All 1,794 automated tests passed. Ten legacy browser runs matched the #372 stop reasons, roster text and event times. The two new browser passes produced identical reports at both sizes. These clock-controlled checks do not measure frame rate.

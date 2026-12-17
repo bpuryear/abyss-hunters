@@ -1,0 +1,264 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "defe2e2373465d149a24e91f51af1cea4b8774e0be17324909ac66ae35e92c29",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "Kelda\nBoris Chilikin\n00:01\nLost",
+      "stop": {
+        "time": "03:12",
+        "reason": "PAUSED · Sonar · Tern reported"
+      },
+      "after": {
+        "contacts": "Tern\nKrivak I\n03:00\n12.77 km\nTraffic\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · report expired"
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · East exit."
+          ],
+          [
+            72,
+            "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "reload": {
+        "contacts": "Tern\nKrivak I\n03:00\n12.77 km\nTraffic\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · report expired"
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · East exit."
+          ],
+          [
+            72,
+            "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "remaining": [
+        {
+          "time": "03:24",
+          "reason": "PAUSED · Sonar · Skeld reported"
+        },
+        {
+          "time": "03:36",
+          "reason": "PAUSED · Sonar · Petrel reported"
+        }
+      ],
+      "stations": "All current",
+      "request": "All contacts current"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "Kelda\nBoris Chilikin\n00:01\nLost",
+      "stop": {
+        "time": "03:12",
+        "reason": "PAUSED · Sonar · Tern reported"
+      },
+      "after": {
+        "contacts": "Tern\nKrivak I\n03:00\n12.77 km\nTraffic\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · report expired"
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · East exit."
+          ],
+          [
+            72,
+            "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "reload": {
+        "contacts": "Tern\nKrivak I\n03:00\n12.77 km\nTraffic\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · report expired"
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · East exit."
+          ],
+          [
+            72,
+            "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "remaining": [
+        {
+          "time": "03:24",
+          "reason": "PAUSED · Sonar · Skeld reported"
+        },
+        {
+          "time": "03:36",
+          "reason": "PAUSED · Sonar · Petrel reported"
+        }
+      ],
+      "stations": "All current",
+      "request": "All contacts current"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

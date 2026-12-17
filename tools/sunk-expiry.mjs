@@ -22,6 +22,8 @@ function fixture(kind){
   const delay=kind==='simultaneous'||renew?0:5
   const name=wolf?'Petrel':'Kelda',id=wolf?'C04':'C05'
   const s=startCareerPatrol(wolf?'wolf':'raider')
+  // Replay the original #372 saves on both builds, including the legacy renewal.
+  s.battle.career.legacySurvey=true
   const inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
     record(inputs,s,key,value)
