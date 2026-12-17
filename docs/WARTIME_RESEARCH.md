@@ -312,3 +312,11 @@ The wording changes only in full wartime Watch. An impact must match both vessel
 Run `npm run build && npm run offline && node tools/watch-outcome.mjs`. For the baseline set BUILD to the offline HTML from b1b34bd and OUT to another directory, then run `node tools/watch-outcome.mjs --baseline`. [Original](evidence/watch-outcome/before/results.json), [first revision](evidence/watch-outcome/first/results.json) and [final](evidence/watch-outcome/after/results.json) each cover four saves at 1440×900 with 120% UI and 1920×1080 with 100% UI. The 62 rows in each run matched in order, timestamp, count, text and accessible label after accounting for the two wording changes. [Filtered desktop view](evidence/watch-outcome/after/1920-A-filter.png). The automated suite passed 1,795 tests.
 
 The same final offline build passed two new survey runs, ten old journal runs and two VLS follow-up runs with the updated Watch checks.
+
+## Returning to Sable from a filtered report
+
+[Keyboard replay](evidence/watch-outcome/keyboard.json) for [#214](https://github.com/bpuryear/abyss-hunters/issues/214) on cbd2e2fe. Use the Watch outcome command above. Each run places focus on the exterior Watch button before K. This tests keyboard return from a known control. It does not measure how quickly players find Watch.
+
+Press / and type Kelda. Enter reviews the newest match, which at 03:12 is an expired report even when the ship sank at 01:12. Tab and Space visit the remaining matches down to the original 00:12 observation. The two 00:36 rows have separate keyboard stops and share a sample. The first Escape restores the full list and focuses search while leaving 00:12 selected. The second returns focus to Watch on the exterior helm. Across eight runs and 34 report activations, the saved journal, paused live time, 1× rate and helm orders stayed unchanged.
+
+One independent Astra reviewer reading the filtered stills interpreted “Back to 03:12 · Stay paused” as a possible jump within history. Both captures include “Esc clears search”. Retain the time and exit mode required by #214. Roadmap should assess whether naming the destination improves first-use understanding. No change to player copy in this check.
