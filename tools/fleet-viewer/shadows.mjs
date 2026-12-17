@@ -8,11 +8,11 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 try{
   const p=await browser.newPage({viewport:{width:1280,height:720},offline:true})
   p.setDefaultTimeout(120000)
-  await p.setContent(readFileSync(new URL('Viewer.html',import.meta.url),'utf8'))
+  await p.setContent(readFileSync(process.env.VIEWER_DIR?process.env.VIEWER_DIR+'/Viewer.html':new URL('Viewer.html',import.meta.url),'utf8'))
   await p.waitForSelector('#stage[data-loaded]')
   await p.evaluate(()=>document.querySelector('#pause').click())
   const result={}
-  for(const ship of ['kortenaer','tromp','suffren']){
+  for(const ship of ['kortenaer','tromp','suffren','kaiser']){
     const i=await p.evaluate(ship=>{
       const i=fleet.findIndex(v=>v.model===ship)
       fleet[i].button.click()
@@ -50,9 +50,13 @@ try{
   for(const [id,{samples}] of Object.entries(result)){
     const [start,out,far,back,end]=samples
     assert.ok(start.pixels>0&&out.pixels>0,id)
-    assert.notDeepEqual(start.center,out.center,id)
     assert.equal(start.pixels,end.pixels,id)
     assert.deepEqual(start.center,end.center,id)
+    if(id==='kaiser'){
+      assert.ok(start.pixels>far.pixels,id)
+      continue
+    }
+    assert.notDeepEqual(start.center,out.center,id)
     if(id==='kortenaer')continue
     assert.ok(start.pixels>out.pixels&&out.pixels>far.pixels,id)
     assert.equal(out.pixels,back.pixels,id)

@@ -94,6 +94,8 @@
   "coutinho": {"lamp":[3.5,10.76,-8.5],"mount":[-2,10.76,-8.5],"lightMesh":"box_lamp","figure":"auk","beats":1,"offset":0.51,"weathered":true},
   "cacine": {"lamp":[2,8.925,-4.5],"lightMesh":"box_lamp"},
   "gabriel": {"lamp":[6,15,-28.5]},
+  "kaiser": {"lamp":[7.5,24.33,45.5],"lightMesh":"box_lamp"},
+  "sliva": {"lamp":[5,14,-9.5]},
   "huszar": {"lamp":[1,5.87,-15],"lightMesh":"brass_lamp"},
   "sloop": {"lamp":[2,8.95,-11],"lightMesh":"brass_lamp"},
   "novara": {"lamp":[2.5,12.36,-24],"mount":[-1.5,12.36,-25],"lightMesh":"brass_lamp","coverMesh":"canvas_pod"},

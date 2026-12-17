@@ -28,6 +28,7 @@ const tow={
 // Shade the receiving surface in model space. No shadow map or extra mesh.
 // The source is a rigid bone in the game and a glTF node in the viewer.
 export function loadShadow(id,hull,parts){
+  if(id==='kaiser')return hoseShadows(hull.material,parts)
   if(!Object.hasOwn(loads,id))return
   const [label,height,w,h,dark,z,x=0]=loads[id]
   const source=parts.find(o=>(o.userData.fitting??o.name)===label)
@@ -80,4 +81,47 @@ export function loadShadow(id,hull,parts){
       `)
   }
   return {sample,detail(near){patch.w=near?dark:0}}
+}
+
+// Each hoist raises two hose loops over the same spot. Their lowest bend
+// hangs 5.1 m below the saddle. Fade the contact shade as the gap opens.
+function hoseShadows(material,parts){
+  const [port,starboard]=['Port','Starboard'].map(side=>{
+    const label=side+' hose saddle'
+    const part=parts.find(o=>(o.userData.fitting??o.name)===label)
+    if(!part)throw Error('kaiser missing '+label)
+    return part.position
+  })
+  let visible=true
+  const weights=new Vector4()
+  const attenuation=y=>.55/(1+.48*Math.max(0,y-5.1-7))
+  function sample(){
+    if(!visible)return
+    weights.set(attenuation(port.y),attenuation(starboard.y),starboard.x+1.32,starboard.z)
+  }
+  sample()
+  const previous=material.onBeforeCompile
+  const key=material.customProgramCacheKey()
+  material.customProgramCacheKey=()=>key+'|hose-shadows'
+  material.onBeforeCompile=function(shader,renderer){
+    previous.call(this,shader,renderer)
+    shader.uniforms.hoseShade={value:weights}
+    const header='varying vec4 hoseSurface;\n'
+    shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nhoseSurface=vec4(position,normal.y);')
+    shader.fragmentShader=header+'uniform vec4 hoseShade;\n'+
+      shader.fragmentShader.replace('#include <opaque_fragment>',`
+        if(hoseSurface.w>.95 && abs(hoseSurface.y-7.)<.12){
+          vec2 d=vec2(abs(hoseSurface.x)-hoseShade.z,abs(hoseSurface.z-hoseShade.w)-1.55);
+          float shadow=1.-smoothstep(.05,1.32,length(d*vec2(1.35,.78)));
+          outgoingLight*=1.-shadow*(hoseSurface.x<0.?hoseShade.x:hoseShade.y);
+        }
+        #include <opaque_fragment>
+      `)
+  }
+  return {sample,detail(near){
+    visible=near
+    if(near)sample()
+    else weights.set(0,0,0,0)
+  }}
 }
