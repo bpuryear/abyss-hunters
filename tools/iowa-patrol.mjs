@@ -1,4 +1,5 @@
 // BUILD=dist/Abyss.html BATTERY=1 OUT=results/iowa-patrol node tools/iowa-patrol.mjs
+// DESKTOP=1 selects 1920 × 1080. SCALE=120 enables larger interface text.
 // Add TWINS=1 to require the secondary battery, CLOSE=1 for two closer Photo views.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -9,21 +10,24 @@ import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
 const twins=process.env.TWINS==='1'
-const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
+const scale=Number(process.env.SCALE||100)
+const viewport=process.env.DESKTOP==='1'?{width:1920,height:1080}:process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/iowa-patrol'
 const file=pathToFileURL(process.env.BUILD||'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const ship=vesselFor({region:2,transit:''},'P6')
 assert.equal(ship.name,'Iowa')
 const body=await readFile(file),url='http://localhost/play'
-const report={sha256:hash(body),viewport,ship,shots:[],errors:[],passed:false}
+const report={sha256:hash(body),viewport,scale,ship,shots:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 try{
   report.browser=browser.version()
-  const p=await browser.newPage({offline:true,viewport})
-  p.setDefaultTimeout(12000)
+  const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+  ]}})
+  p.setDefaultTimeout(45000)
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
   await p.addInitScript(({length,twins})=>{
