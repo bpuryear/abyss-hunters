@@ -60,7 +60,7 @@ test('confirmed sinking retires only the interruption, keeping the expired repor
 })
 
 test('a delivery at the same second still stops the run',()=>{
-  for(const [station,message] of [['Radar','Radar · Petrel reported'],['Sonar','Sonar · Kelda renewed']]){
+  for(const [station,message] of [['Radar','Radar · Petrel reported'],['Sonar','Sonar · Tern reported']]){
     const {s}=moss(true)
     until(s,180)
     assert.ok(order(s,'survey',station))
@@ -76,4 +76,13 @@ test('only the expired contact’s published sinking can silence a live report l
     s.battle.career.engagements=[record]
     assert.equal(reportEvent(s),'Kelda · Report expired')
   }
+})
+
+test('a live track still renews on its expiry tick',()=>{
+  const {s}=moss(false)
+  until(s,180)
+  assert.ok(order(s,'survey','Sonar'))
+  until(s,192)
+  assert.equal(reportEvent(s),'Sonar · Kelda renewed')
+  assert.equal(s.battle.reportUntil.C05,372)
 })

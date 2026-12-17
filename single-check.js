@@ -24,6 +24,9 @@ const maxInputs=16384,maxBytes=768*1024
 // Extended patrols store 97–100 (original) or 101–104 (civilian shuttle).
 // Base ids 47+ have no legacy form. Strip the offset exactly once.
 const automaticOffset=50
+// Same opening as 103. Only new wartime draws retire confirmed losses.
+// Earlier crews can have recorded selections of those renewed tracks.
+const warSurveyVersion=105
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -112,8 +115,11 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(!Array.isArray(packet)||packet.length!==5)return null
     const [storedVersion,seed,time,inputs,check]=packet
     if(!Number.isInteger(storedVersion))return null
-    const automatic=storedVersion>automaticOffset
-    const version=automatic?storedVersion-automaticOffset:storedVersion
+    const war=warMissions.includes(mission)
+    if(storedVersion===warSurveyVersion&&!war)return null
+    const openingVersion=storedVersion===warSurveyVersion?103:storedVersion
+    const automatic=openingVersion>automaticOffset
+    const version=automatic?openingVersion-automaticOffset:openingVersion
     if(version<1||(version>2&&!briefByVersion.has(version))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
@@ -132,14 +138,14 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
-    const war=warMissions.includes(mission)
     if(mission!==undefined){
       if(!war&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))return null
-      if(storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission)+(war?1:0))return null
+      if(openingVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission)+(war?1:0))return null
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
     const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    if(war&&storedVersion===103)state.battle.career.legacySurvey=true
     // A pre-accord journal already beyond the ending keeps the old return rules.
     if(mission&&!war&&!state.battle.career.ferry&&time>=ceasefireAt){
       if(mission==='survey'||mission==='recovery'||freePier||volunteerPier)return null
@@ -191,7 +197,8 @@ function packetFor(s,time,inputs){
   const version=s.battle.survey164?(s.battle.convoy?.shuttle207?51:s.battle.patrol204?47:s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
-  const packet=[storedVersion,s.battle.c.seed,time,inputs]
+  const c=s.battle.career
+  const packet=[c?.war&&!c.legacySurvey?warSurveyVersion:storedVersion,s.battle.c.seed,time,inputs]
   packet.push(checksum(JSON.stringify(packet)))
   return JSON.stringify(packet)
 }

@@ -1,3 +1,4 @@
+import {warReport,displacement} from './war-patrol.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -43,7 +44,7 @@ function patrol(mission,seed=7,sunk=[],heavySpent=false){
     assert.deepEqual(replay.state,s)
     assert.deepEqual(replay.inputs,inputs)
   }
-  return {s,issue,wait,identify,launch,reload}
+  return {s,issue,wait,identify,launch,reload,inputs}
 }
 
 for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
@@ -278,5 +279,47 @@ test('free patrol leaves engagement optional through departure, exit change and 
   assert.equal(s.result,'win')
   assert.equal(s.battle.ammo,6)
   assert.deepEqual(s.battle.career.engagements,[])
+  reload()
+})
+
+test('Ames reloads a new survey across Kelda expiry without a new track or duplicate credit',()=>{
+  const {s,identify,issue,wait,inputs:orders}=patrol('raider')
+  identify('C05')
+  issue('prepare','heavy')
+  wait(24)
+  issue('fire')
+  wait(144)
+  issue('survey','Sonar')
+  wait(11)
+  assert.equal(s.time,191)
+  assert.equal(s.battle.reportUntil.C05,192)
+  const raw=encodeBattle(s,orders)
+  assert.equal(JSON.parse(raw)[0],105)
+  assert.equal(decodeBattle(raw),null)
+  assert.equal(decodeBattle(raw,'free'),null)
+  const {state,inputs}=decodeBattle(raw,'raider')
+  step(state)
+  respond(state)
+  const b=state.battle
+  assert.equal(b.selected,null)
+  assert.equal(b.seen164.C05,undefined)
+  assert.equal(b.reportUntil.C05,undefined)
+  assert.deepEqual(b.reports166.map(r=>[r.time,r.name]),[[192,'Tern'],[12,'Kelda']])
+  assert.deepEqual(warReport(state).sunk,['C05'])
+  assert.equal(displacement(warReport(state).sunk),8400)
+  step(state)
+  respond(state)
+  assert.deepEqual(decodeBattle(encodeBattle(state,inputs),'raider').state,state)
+})
+
+test('a damaged survivor remains eligible for a new report',()=>{
+  const {s,identify,launch,issue,wait,reload}=patrol('raider')
+  identify('C05')
+  launch()
+  wait(180-s.time)
+  issue('survey','Sonar')
+  wait(12)
+  assert.equal(s.battle.reportUntil.C05,372)
+  assert.deepEqual(warReport(s).damaged,['C05'])
   reload()
 })

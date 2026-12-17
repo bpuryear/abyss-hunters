@@ -1,3 +1,4 @@
+import {hasSurveyCard} from './survey.js'
 import './report-desk166.css'
 import {drawReportMap} from './report-map166.js'
 import {reportRows} from './ledger166.js'
@@ -99,7 +100,7 @@ export function mountReports(root,s){
     request.hidden=prior||!sheet
     hint.hidden=!request.hidden
     hint.textContent=prior?'Choose Now to request a report.':'Choose a station to request a report.'
-    request.disabled=!!b.observation||s.contacts.every(v=>v.role==='Traffic'||b.seen164[v.id]===true)
+    request.disabled=!!b.observation||!hasSurveyCard(s)
     request.textContent=b.observation?'Report in progress':request.disabled?'All contacts current':'Request '+sheet+' · 12 s'
   }
   request.onclick=()=>{
