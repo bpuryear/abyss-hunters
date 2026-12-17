@@ -1,4 +1,5 @@
 import './captain.css'
+import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
@@ -58,7 +59,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','prepare','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -458,6 +459,13 @@ function crewSound(name,label=crewCaptions[name]){
     clearCaption()
     showQuickHint()
   },3000)
+}
+function prepareTube(kind){
+  if(!order(s,'prepare',kind))return
+  sound.cue(kind==='cancel'?'crewCancel':'tubePrep')
+  refresh()
+  const next=act(kind==='cancel'?'prepareSingle':'standDown')
+  if(!next.hidden)next.focus()
 }
 function processCrew(){
   if(!s.single)return
@@ -1487,14 +1495,14 @@ function refresh(){
       const ownWatch=!focusId&&s.single?leakWatch(s,water,breaches.closed):null
       const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):ownWatch??boatStatus
       const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
-      watching.firstElementChild.textContent=focusId?'Observing AI · '+subjectName(s,focusId)+range:'Your boat · Sable'
+      watching.firstElementChild.textContent=focusId?(b.career?.war?'Observing · ':'Observing AI · ')+subjectName(s,focusId)+range:'Your boat · Sable'
       const unit=vesselFor(b.c,focusId??'Sable')
-      watching.lastElementChild.textContent=watchState+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
+      watching.lastElementChild.textContent=(b.career?.war&&watchState==='Lost'?'Confirmed sunk':watchState)+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       if(!focusId&&watchState==='All clear'&&s.single)watching.lastElementChild.textContent=''
       if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
-        watching.firstElementChild.textContent='Observing AI · Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
+        watching.firstElementChild.textContent=(b.career?.war?'Observing · ':'Observing AI · ')+'Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
         const mode=fixedFrame?'Camera fixed':resumeNotice?'Tracking resumed · edge':shipLabels?'Ranges to Sable':'Labels off'
         watching.lastElementChild.textContent='North → · Sable '+direction+' · '+mode
       }
@@ -1703,6 +1711,7 @@ function refresh(){
   if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake())
+  updateLaunch(s,$,act,paused)
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
@@ -1907,7 +1916,7 @@ function departure(state=s,journal=inputs){
   return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
-  if(s.battle?.career)return career.result(s)
+  if(s.battle?.career)return career.result(s,inputs)
   const won=s.result==='win'
   if(s.single){
     const b=s.battle
@@ -2274,6 +2283,7 @@ function battleBriefLabel(state){
 }
 function singleOrders(){
   if(s.battle.career){
+    if(s.battle.career.war)return career.record(s)+"<p>Use Stations → Contacts to request a report, select an assigned hostile and prepare a round. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
       survey&&optionalSupplies(s)?'Weather report sent to Morrow. Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Delivery to Faslane earns one West Pier assist.':
@@ -2928,6 +2938,9 @@ const actions={
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
   },
+  prepareSingle:()=>prepareTube('single'),
+  prepareHeavy:()=>prepareTube('heavy'),
+  standDown:()=>prepareTube('cancel'),
   fire:()=>{
     if(order(s,'fire')){
       sound.cue('departure')
@@ -3680,16 +3693,17 @@ function tick(){
   render?.sample(s)
   breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
-  if(s.single&&s.battle.secured===s.time)sound.cue('secured')
+  if(s.single&&!s.battle.career?.war&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){
     updateListening()
-    sound.cue(s.result)
+    if(!s.battle?.career?.war||s.result!=='win')sound.cue(s.result)
     summary()
     return
   }
   if(s.battle){
     const latest=s.log[0]
-    const report=!prefs.convoyStops&&latest===convoyEvent(s.battle.convoy,s.time)?s.log[1]:latest
+    const preparing=s.battle.career?.war&&(s.battle.prepared||s.battle.pending)
+    const report=(!prefs.convoyStops||preparing)&&latest===convoyEvent(s.battle.convoy,s.time)?s.log[1]:latest
     const approach=outside&&bergenNear(s)
     const arrived=d>s.goal.radius&&inside(s)
     const resumed=resumedOutlook(s,yielding)

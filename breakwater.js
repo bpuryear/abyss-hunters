@@ -1,5 +1,5 @@
 import {ceasefireAt,accord} from './captain-calendar.js'
-import {advanceCareer} from './captain-watch.js'
+import {advanceCareer,warTarget} from './captain-watch.js'
 import {moveCargo} from './cargo.js'
 import {advanceFerry} from './ferry.js'
 import {unlocked} from './withdrawal.js'
@@ -110,6 +110,7 @@ export function validSortie(s){
 export function available(s,v){
   const b=s.battle
   if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
+  if(b.career?.war)return b.ammo>0&&b.seen164[v.id]===true&&warTarget(b.career.mission,v.id)
   if(v.kind==='site')return b.index===2&&!!b.strike
   return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||!v.loss)
 }
@@ -118,15 +119,45 @@ function log(s,report,line,cue){
   if(cue)s.battle.cue=cue
   report(s,line)
 }
+export function prepare(s,kind,report){
+  const b=s.battle
+  if(!b?.career?.war||s.result)return false
+  if(kind==='cancel'){
+    if(!b.prepared)return false
+    delete b.prepared
+    log(s,report,'Tube preparation cancelled. Round retained.')
+    return true
+  }
+  if(b.prepared||!['single','heavy'].includes(kind)||kind==='heavy'&&b.career.heavySpent)return false
+  const v=s.contacts.find(v=>v.id===b.selected)
+  if(!available(s,v))return false
+  const seconds=kind==='heavy'?24:4
+  b.prepared={id:v.id,kind,readyAt:s.time+seconds}
+  log(s,report,'Preparing '+kind+' torpedo · '+v.name+' · '+seconds+' s.')
+  return true
+}
 export function commit(s,report){
   const b=s.battle,v=s.contacts.find(v=>v.id===b.selected)
   if(!available(s,v))return false
+  if(b.career?.war){
+    const tube=b.prepared
+    if(tube?.id!==v.id||tube.readyAt>s.time)return false
+    if(tube.kind==='heavy'){
+      if(b.career.heavySpent)return false
+      b.career.heavySpent=true
+    }
+    b.committedKind=tube.kind
+    delete b.prepared
+  }
   b.committed=v.id
   b.pending=s.time+(v.kind==='site'?32:18)
   if(v.kind==='site')b.strike=0
   else{b.ammo--;b.departure=s.time;beginWake(s,v)}
   const message=b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
-  log(s,report,message,'departure')
+  if(b.career?.war&&!v.loss){
+    b.career.engagements.push({id:v.id,enemyAt:s.time+90})
+    log(s,report,message+' Sink '+v.name+' within 90 s to prevent a counterstrike.','departure')
+  }else log(s,report,message,'departure')
   return true
 }
 export function runTheatre(s,report,finish,random){
@@ -170,7 +201,8 @@ export function runTheatre(s,report,finish,random){
   if(!b.duty&&b.pending&&s.time>=b.pending){
     const v=s.contacts.find(v=>v.id===b.committed)
     if(s.single)b.lastEvent=b.committed
-    const stages=finishWake(s)
+    const stages=finishWake(s)*(b.committedKind==='heavy'?2:1)
+    delete b.committedKind
     b.committed=null;b.pending=0
     if(b.wake)b.wake.missed=stages===0
     if(!stages){
@@ -180,6 +212,12 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
+      if(b.career?.war&&v.loss===2){
+        const event=b.career.engagements.find(e=>e.id===v.id)
+        delete event.enemyAt
+        event.sunkAt=s.time
+        b.secured??=s.time
+      }
       if(!unlocked(b)&&b.cargo?.watchAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
       log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
@@ -191,10 +229,13 @@ export function runTheatre(s,report,finish,random){
     if(message&&b.cargo.state==='Delivered'&&b.cargo.watchAt!=null&&!unlocked(b))b.secured=s.time
     if(message)log(s,report,message)
   }
-  if(!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
+  // Each exposed contact has one chance to retaliate. Resolve simultaneous impacts first.
+  const retaliation=b.career?.war&&b.career.engagements.find(e=>e.enemyAt===s.time)
+  if(retaliation||!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
-    b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
-    if(threats.length){
+    if(retaliation)delete retaliation.enemyAt
+    else b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
+    if(retaliation||threats.length){
       b.lastOwn=s.time
       if(b.strain)b.impactAt=s.time
       log(s,report,'Sable hit. '+breach(b.own,random(s)),'breach')
@@ -207,6 +248,10 @@ export function runTheatre(s,report,finish,random){
       b.report=b.cue?b.report+' '+message:message
       report(s,b.wake?.automatic?message:b.report)
     }
+  }
+  if(b.prepared?.readyAt===s.time){
+    const v=s.contacts.find(v=>v.id===b.prepared.id)
+    log(s,report,v.name+' · '+b.prepared.kind+' torpedo ready. Awaiting launch order.','tubeReady')
   }
   // Honor a result on the last second. Expiry does not issue helm orders.
   if(b.career){
@@ -223,6 +268,10 @@ export function runTheatre(s,report,finish,random){
   s.progress=unlocked(b) ? .5+.5*b.plan.seconds/g.hold : 0
   if(b.career){
     if(b.plan.seconds===g.hold)return finish(s,'win','Sable returned via '+g.name+'.')
+    if(b.career.war){
+      if(s.time>=s.deadline)return finish(s,'loss','Sable overdue. Patrol limit reached.')
+      return
+    }
     // Keep a finite planning horizon without turning it into a loss.
     if(s.time>=s.deadline-3600)s.deadline+=86400
     return

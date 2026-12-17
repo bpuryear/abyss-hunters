@@ -25,12 +25,12 @@ export function captainForm(show,onName,name='',seed=7){
         <summary>Advanced</summary>
         <label>Scenario seed
           <select id="scenarioSeed">
-            ${campaignSeeds.map(n=>`<option value="${n}" ${n===seed?'selected':''}>${n} · Lark ${reliefScheduled(n)?'available':'unavailable'}</option>`).join('')}
+            ${campaignSeeds.map(n=>`<option value="${n}" ${n===seed?'selected':''}>${n}</option>`).join('')}
           </select>
         </label>
-        <p>The seed sets local conditions and the relief schedule for both patrols.</p>
+        <p>The seed sets sea conditions and the sequence of contact reports.</p>
       </details>
-      <button id="choosePatrol" class="sail">Choose first patrol</button>
+      <button id="choosePatrol" class="sail">Review combat orders</button>
     </form>`,'Back',false,'captain')
   const input=document.getElementById('captainName')
   input.value=name

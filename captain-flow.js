@@ -1,7 +1,9 @@
+import {warOrders,availableOrders,targets,tourOver,displacement} from './war-patrol.js'
+import {campaignStamp} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
-import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
-import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
+import {loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
+import {captainForm,secondBoard} from './captain-ui.js'
 import {careerTask,statementNotice} from './captain-watch.js'
 import {startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
 
@@ -72,33 +74,24 @@ export function captainFlow(show,launch,button,home){
     const slot=loadCaptain()
     const resume=document.getElementById('continueCareer')
     resume.hidden=!slot.career&&!(slot.error&&slot.raw)
-    resume.dataset.hint=campaignHint(slot)
+    resume.dataset.hint=slot.career?.version===2?'Commander '+slot.career.name+' · HMS Sable · '+(slot.replay?
+      warOrders[slot.replay.state.battle.career.mission].title+' · '+campaignStamp(slot.replay.state):'Operation report'):campaignHint(slot)
   }
+  let war
   function create(name='',priorSeed=7,back){
     captainForm(show,(entered,seed)=>{
-      if(!newCaptain(entered,'free',seed))return create('',priorSeed,back)
+      const prior=loadCaptain()
+      const fresh={career:{version:2,name:entered,seed},raw:prior.raw,reports:[],journal:[]}
       function choices(){
-        const prior=loadCaptain()
-        patrolBoard(show,entered,(mission,linden,approach)=>{
-          const sail=()=>{
-            const appointment=newCaptain(entered,mission,seed,linden)
-            const {state,inputs}=prepareDeparture(appointment,approach)
-            const result=saveCaptain(appointment,state,inputs,prior.raw)
-            if(!result.ok)return failed(result.reason,false)
-            captain=appointment
-            expected=result.raw
-            launch(state,inputs)
-          }
-          if(!prior.raw)return sail()
-          const replaced=prior.loss?'the loss report and earlier save for Commander '+escapeName(prior.career.name):
-            prior.career?'Commander '+escapeName(prior.career.name)+'’s campaign':'the unreadable campaign checkpoint'
-          show('Replace saved campaign?','<p>Starting this patrol will replace '+replaced+'. Single patrol saves stay separate.</p><button id="replaceCareer">Replace and sail</button><button id="keepCareer">Keep campaign</button>','')
-          document.getElementById('replaceCareer').onclick=sail
+        orders(fresh,mission=>{
+          if(!prior.raw)return depart(fresh,mission)
+          const priorName=prior.career?'Commander '+escapeName(prior.career.name)+'’s campaign':'the unreadable campaign checkpoint'
+          show('Replace saved campaign?','<p>Starting this patrol will replace '+priorName+'.</p><button id="replaceCareer">Replace and sail</button><button id="keepCareer">Keep campaign</button>','')
+          document.getElementById('replaceCareer').onclick=()=>depart(fresh,mission)
           const keep=document.getElementById('keepCareer')
-          keep.dataset.keepBoard=''
-          keep.onclick=prior.loss?resume:choices
+          keep.onclick=choices
           keep.focus()
-        },()=>create(entered,seed,back),seed)
+        },()=>create(entered,seed,back))
       }
       choices()
     },name,priorSeed)
@@ -108,11 +101,70 @@ export function captainFlow(show,launch,button,home){
       cancel.onclick=e=>{e.stopPropagation();back()}
     }
   }
+  function orders(slot,sail,cancel){
+    const sunk=slot.reports.flatMap(r=>r.sunk)
+    const choices=availableOrders(sunk)
+    show('War orders',`<div class="warOrders">
+      <small>${18+slot.reports.length} JUN 1984 · 0600 UTC / NORWEGIAN SEA</small>
+      <strong>HMS Sable · Cdr ${escapeName(slot.career.name)}</strong>
+      <p>${sunk.length?targets[sunk[0]].name+' is confirmed sunk. The remaining threat is still at sea.':'Enemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.'}</p>
+      <div class="warChoices">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+'</button>').join('')}</div>
+      <p id="warBrief" aria-live="polite"></p>
+      <small>Stations → Contacts · Request a report and prepare a round. Return through either exit within 24 hours.</small>
+      <small>${slot.reports[0]?.heavySpent?'Heavy round expended. Two single hits required.':'One heavy round for the operation. Reserve it or spend it on this patrol.'}</small>
+      <button class="sail" id="sailWar">Accept and sail</button>
+      <button id="warBack">Back</button></div>`,'',false,'captain')
+    const buttons=document.querySelectorAll('[data-war]')
+    function choose(key){
+      for(const el of buttons)el.setAttribute('aria-pressed',String(el.dataset.war===key))
+      document.getElementById('warBrief').textContent=warOrders[key].brief
+      document.getElementById('sailWar').onclick=()=>sail(key)
+    }
+    for(const el of buttons)el.onclick=()=>choose(el.dataset.war)
+    document.getElementById('warBack').onclick=cancel
+    choose(choices[0])
+    buttons[0].focus()
+  }
+  function depart(slot,mission){
+    const state=startCareerPatrol(mission,!!slot.reports.length,slot.career.seed,false,false,false,false,slot.reports.flatMap(r=>r.sunk),!!slot.reports[0]?.heavySpent)
+    const inputs=[[0,'ocean207-2',0,'manual']]
+    const saved=saveWar(slot.career,slot.journal,state,inputs,slot.raw)
+    if(!saved.ok)return failed(saved.reason,false)
+    war=saved
+    captain=slot.career
+    launch(state,inputs)
+  }
+  function warPort(){
+    const {reports}=war,last=reports.at(-1)
+    const done=tourOver(reports)
+    const names=ids=>ids.map(id=>targets[id].name).join(' and ')
+    const sunk=reports.flatMap(r=>r.sunk)
+    const total=displacement(sunk).toLocaleString('en-GB')
+    const record=reports.map((r,i)=>`<section>
+      <small>${18+i} JUN · ${warOrders[r.mission].title} · ${waitDuration(r.time)}</small>
+      ${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}
+      <p>${r.sunk.length?names(r.sunk)+' confirmed sunk.':'No confirmed sinking.'} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
+    </section>`).join('')
+    const next=done?sunk.length===2?'Both threats eliminated. The convoy route is clear of Petrel and Kelda.':'The operation has ended. Surviving enemy units remain at sea.':
+      'Faslane has orders for a second patrol. Surviving enemy vessels can sail again.'
+    show(!last.exit?'Command lost':done?'Operation report':'Faslane · Patrol report',`<div class="warOrders">
+      <strong>Commander ${escapeName(captain.name)} · HMS Sable</strong>${record}
+      <strong>${total} t confirmed · naval displacement</strong>
+      <p>${next}</p>${done?'':'<button id="nextWar" class="sail">Review next orders</button>'}
+      ${button('home','Title screen')}</div>`,'',false,'captain')
+    const nextButton=document.getElementById('nextWar')
+    if(nextButton)nextButton.onclick=()=>orders(war,mission=>depart(war,mission),warPort)
+    ;(nextButton??document.querySelector('#panel [data-act=home]')).focus()
+  }
   function resume(){
     const slot=loadCaptain()
     if(!slot.career)return show('Campaign unavailable','<p>The saved patrol is missing or unreadable. No checkpoint has been changed.</p>')
     captain=slot.career
     expected=slot.raw
+    if(captain.version===2){
+      war=slot
+      return slot.replay?launch(slot.replay.state,slot.replay.inputs,slot.replay):warPort()
+    }
     if(slot.loss)return lost(slot)
     if(slot.ended)return retrospective(show,captain,home)
     if(captain.waiting)return awaitNews()
@@ -120,6 +172,7 @@ export function captainFlow(show,launch,button,home){
     launch(slot.replay.state,slot.replay.inputs,slot.replay)
   }
   function record(s){
+    if(s.battle.career.war)return '<p>Commander '+escapeName(captain.name)+' · HMS Sable<br>'+campaignStamp(s)+' · '+warOrders[s.battle.career.mission].title+'</p>'
     return '<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane<br>'+date(captain,s.time)+' · '+assignment(captain)+'</p>'+(reliefNews(captain)?'<p>'+reliefNews(captain)+'</p>':'')
   }
   function pause(s){
@@ -130,7 +183,9 @@ export function captainFlow(show,launch,button,home){
     show('Patrol not saved','<p>'+message+'</p>'+button(atSea?'menu':'close',atSea?'Back to patrol menu':'Back'),'')
   }
   function save(s,inputs,leave){
-    const result=saveCaptain(captain,s,inputs,expected)
+    const combat=s.battle.career.war
+    const result=combat?saveWar(captain,war.journal.slice(0,-1),s,inputs,war.raw):saveCaptain(captain,s,inputs,expected)
+    if(combat&&result.ok)war=result
     if(!result.ok)return failed(result.reason,true)
     expected=result.raw
     if(leave)return home()
@@ -293,7 +348,13 @@ export function captainFlow(show,launch,button,home){
     title.tabIndex=-1
     title.focus()
   }
-  function result(s){
+  function result(s,inputs){
+    if(s.battle.career.war){
+      const saved=saveWar(captain,war.journal.slice(0,-1),s,inputs,war.raw)
+      if(!saved.ok)return portError(saved.reason)
+      war=saved
+      return warPort()
+    }
     if(s.result==='loss'&&s.hull===0){
       const saved=loseCommand(captain,s,expected)
       if(saved.ok)return lost(saved)

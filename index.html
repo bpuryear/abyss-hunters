@@ -13,7 +13,7 @@
 <div class="titleChoices">
 <div id="careerChoices">
 <button id="continueCareer" data-act="continueCareer" data-hint="Return to your captain’s campaign." hidden>Continue campaign</button>
-<button id="newCareer" data-act="newCareer" data-hint="Name a Royal Navy captain and take command in 1984.">New campaign</button>
+<button id="newCareer" data-act="newCareer" data-hint="Norwegian Sea · 1984. Command HMS Sable against enemy shipping and submarines.">New campaign</button>
 </div>
 <div id="saveChoices" hidden>
 <button data-act="continueBattle" aria-describedby="manualSummary backupNotice" hidden></button>
@@ -156,6 +156,14 @@
 <select id="priority"><option value="-1">Crew choice</option>
 <option value="0">Drive</option><option value="1">Helm</option><option value="2">Trim</option></select></label>
 <div id="repairEffect" hidden></div>
+<section id="tubePanel" aria-label="Fire control" hidden>
+<strong id="tubeStatus"></strong>
+<small id="tubeNote" role="status"></small>
+<progress id="tubeMeter" aria-label="Crew progress" hidden></progress>
+<button data-act="prepareSingle">Single · 4 s</button>
+<button data-act="prepareHeavy">Heavy · 24 s</button>
+<button data-act="standDown">Stand down</button>
+</section>
 <button data-act="fire">Fire torpedo</button>
 </section></div>
 <div id="choice" hidden><label>Runa · 6 survivors</label><p id="estimate"></p><button data-act="divert">Divert to rescue</button></div>
