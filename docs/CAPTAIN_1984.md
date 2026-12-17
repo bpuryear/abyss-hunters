@@ -1184,3 +1184,20 @@ Rebuild with `npm run build && npm run offline`. Run `node --test captain-bookin
 The two West reservations used to produce identical save bytes both in port and after the accord. They now have distinct checksums and one reservation event each. The unbooked journal retains its earlier port and accord bytes. The [original East and West comparisons](evidence/booking-history/returns.json) use the tool without --history. Run `OUT=results/earlier node tools/captain-timeline.mjs` for [five earlier campaigns at both resolutions](evidence/booking-history/older.json).
 
 The first blind Astra reader could not identify who booked East. A second reader identified the captain but guessed the closure forced the switch. After the log explained the fixed holds and missing switch evidence, a fresh reader recovered the two times and exits and declined to infer a cause. These were screenshot readings. Human comprehension remains open.
+
+## Why is East closed?
+
+[#102’s Orders check](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7816324550) uses an existing Reid journal. This tests the shared exit display and old saves. New wartime commands still start on combat patrols.
+
+At [06:14:55 UTC](evidence/exit-reasons/1440-Lark-late.jpg), crossing traffic has nine seconds left. Sable must spend 12 uninterrupted seconds inside East to return. The optional pickup expires first. The [Q comparison](evidence/exit-reasons/1440-Lark-late-compare.jpg) carries the same crossing reason. Traffic ends at 06:15:04 in this replay. The later [North Haven reservation](evidence/exit-reasons/1440-Lark-1799-reserved.jpg) runs from 06:30 until [06:35](evidence/exit-reasons/1920-Lark-2099-reopened.jpg). The earlier countdown cannot promise a clear circle. Bergen blocks West only on entry. At [West Pier](evidence/exit-reasons/1440-West-Pier-late.jpg), the recorder still needs delivery even when the optional stop is unreachable.
+
+**Reproduction** · Save the 1b20a88 offline file and run the current script with `BUILD=/tmp/before-east.html OUT=/tmp/east-before node tools/pickup-reach.mjs --before-exit`. Then use `npm run build && npm run offline && OUT=/tmp/east-after node tools/pickup-reach.mjs`. Chromium uses a controlled clock. For each size, the script restores four journals, reloads the 895-second case, advances across the boundaries and opens Compare exits five times. The later windows use separate checkpoints at 1799 and 2099 seconds.
+
+[Before](evidence/exit-reasons/before.json) and [after](evidence/exit-reasons/report.json) have identical journal hashes, helm orders and compact objectives in the matched cases. Q stayed visible in all 20 comparisons. Ten paired Q checks passed. Thirteen panels got shorter and seven retained their height. The first attempt added a line at 120%. Removing the repeated return instruction and displaying sub-minute crossings in seconds recovered the space.
+
+**Fresh readings** · Each Astra 6.3 reader saw one new frame without the proposed wording or an explanation of the times.
+
+- [1440×900 at 120%](evidence/exit-reasons/1440-Lark-late.jpg) · Chose East. Identified crossing traffic, the 12-second hold, the 06:30–06:35 closure and Bergen in West. Asked whether holding requires stopping and whether the dashed route steers automatically.
+- [1920×1080 at 100%](evidence/exit-reasons/1920-Lark-late.jpg) · Chose East. Identified all three durations and the uninterrupted hold. Wanted an arrival estimate before the reservation.
+
+Both read the compact 12 s as a possible deadline until they read Orders. Both asked about the consequence of missing Lark. Human comprehension remains untested.

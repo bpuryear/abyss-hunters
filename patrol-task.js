@@ -129,10 +129,15 @@ export function patrolTask(s,objective='',command,projection){
   const offer=exitOffer(s)
   const showBoth=!pilot||choosing
   const exits=showBoth?[selected,selected==='main'?'alternate':'main']:[selected]
-  const routes=lanes?exits.map(key=>
-    join([pilot?(key===selected&&pilot.permit?'Booked':''):key===selected?'Selected':'Alternate',
+  const routes=lanes?exits.map(key=>{
+    if(career&&key===selected){
+      const route=join(['Return via '+lanes[key].title,key===reserved&&'Booked','Hold '+t[key].hold+' s'])
+      return route+(lanes[key].closed?'\n':' · ')+lanes[key].text
+    }
+    return join([pilot?(key===selected&&pilot.permit?'Booked':''):key===selected?'Selected':'Alternate',
       lanes[key].title,pilot&&'By '+clock(key==='main'?pilot.northClose:pilot.outerClose),key===reserved&&'Booked',
-      'Hold '+t[key].hold+' s',lanes[key].text])):[]
+      'Hold '+t[key].hold+' s',lanes[key].text])
+  }):[]
   work.sort((a,b)=>a.seconds-b.seconds)
   const leg=waypoints&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
     !pilot&&s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
@@ -146,7 +151,7 @@ export function patrolTask(s,objective='',command,projection){
     career&&campaignStamp(s),
     summary,
     command&&join([command.title,command.text]),
-    optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer||career.pierOffer?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
+    optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer||career.pierOffer||career.routeOnly?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
     career&&pickupBlocker(s),
     career?.pierOffer&&'West Pier · '+career.pierOffer,
@@ -156,15 +161,16 @@ export function patrolTask(s,objective='',command,projection){
     !optional&&surveyWindowOpen(s)&&surveyBlocker(s),
     optional&&(s.time===volunteerUntil?'Last start now · Finish at 06:20 UTC':'Start by 06:19 UTC ('+clock(volunteerUntil-s.time)+' left). Automatic report due by 06:20 UTC.'),
     optional&&'Stay within 500 m at 4 kn or less for 60 s. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.',
-    career&&!b.career.legacy&&morning>=0&&morning<reopenAt&&
-      'East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
-    b.career?.morrowWindow&&b.career.survey?.at&&s.time<westEnd&&
-      'West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
     career&&statementNotice(s),
     b.career?.suppliesAt&&(b.career.survey?'Survey credited. Deliver supplies to Faslane for one West Pier assist.':
       'Return to Faslane to deliver both cargoes and earn the West Pier assist.'),
+    ...routes,
     career&&'Traffic resets exit holds.',
-    ...routes, offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
+    career&&!b.career.legacy&&morning>=0&&morning<diversionAt&&
+      'Later · East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
+    b.career?.morrowWindow&&b.career.survey?.at&&s.time<westStart&&
+      'Later · West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
+    offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)

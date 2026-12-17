@@ -82,8 +82,10 @@ export function laneReadout(s,lane,span=(start,end)=>clock(start)+'–'+clock(en
   }
   if(held||crossing){
     const end=Math.max(held?sweep.clear:0,crossing?t.opens:0)
-    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Closed'
-    return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
+    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Closed · Crossing traffic'
+    const remaining=end-s.time
+    const timer=!held&&remaining<60?remaining+' s':clock(remaining)
+    return {title,text:reason+' · '+timer+' left',closed:true}
   }
   // Disjoint future closures share one line. Announce the earlier one first.
   if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
