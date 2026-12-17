@@ -46,6 +46,7 @@ export function laneReadout(s,lane,span=(start,end)=>clock(start)+'–'+clock(en
   const held=escortAt(s,lane)
   const inbound=sweep?.lane===lane&&!sweep.done&&!held
   const title=t[lane].name
+  if(s.battle.blockedLane===lane)return {title,closed:true,text:'Blocked · Clearance unknown'}
   if(lane==='alternate'&&westReserved(s))return {title,closed:true,text:'Closed · Morrow · '+clock(westEnd-s.time)+' left'}
   if(lane==='main'&&eastReserved(s))return {title,closed:true,text:'Closed · North Haven traffic · '+clock(reopenAt-morningTime(s))+' left'}
   if(lane==='alternate'&&s.battle.civilianCrossing){

@@ -247,7 +247,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
         notes.push(w.source+' · '+span)
     }
     if(delay)notes.unshift(delay.name+' may yield at '+stamp(delay.start))
-    if(unknown)notes.push('Convoy timing uncertain')
+    if(schedule.convoyUnknown)notes.push('Convoy timing uncertain')
     if(eta&&entry!=='On station'){
       const arrival=s.time+eta
       if(convoy.some(w=>arrival>=w.start&&arrival<w.end))notes.push('Convoy at entry')
