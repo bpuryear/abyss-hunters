@@ -1,10 +1,10 @@
 # Campaign chase · Two distinct rounds
 
-In a fresh wartime patrol, choose the raider encounter. Open **Contacts**, use Sonar and wait for the Kelda report. Select Kelda, prepare a single torpedo or VLS round and launch when ready. Use **W** to follow, **V** for the chart and **Home** for Sable. Each shot below starts from the same encounter in a separate patrol.
+From **New campaign**, choose **Intercept Kelda**. Open **Stations → Contacts**, use Sonar and wait for the Kelda report. Select Kelda, open Sable’s **Weapons** panel and prepare a single torpedo or VLS round. Launch when ready. Use **W** to follow, **V** for the chart and **Home** for Sable. Each shot below starts from the same encounter in a separate patrol.
 
 ![The previous shared exterior at left and revised models at right. Top row shows the torpedo at 18 seconds, bottom row the VLS round at 12 seconds.](evidence/chase-rounds/compare.webp)
 
-[Watch both chase launches](evidence/chase-rounds/patrol.webp) · Two 1× gameplay clips from a 1152 × 720 controlled-clock replay. The preview runs at 10 frames per second.
+[Watch both chase launches](evidence/chase-rounds/patrol.webp) · Two 1× gameplay clips on fe73ff0c with the art patch from a 1152 × 720 controlled-clock replay. The preview runs at 10 frames per second.
 
 The previous model changed its painted band for the vertical launch. At chase distance the two shapes looked alike. Instead of adding more paint to that mesh, this pass gives each round an independent Blender silhouette and moving parts. The older departure film keeps its original art. Combat outcomes, trajectories, camera and particle effects remain with Build.
 
@@ -41,9 +41,9 @@ The first rotor was too bright and large. The revision reduces its span by about
 | Torpedo | 4,108 | 2 | 121,896 |
 | VLS round | 3,316 | 3 | 87,816 |
 
-The renderer unpacks each new model once on first use and keeps it for later shots. Both together add 209,712 geometry bytes to the retained departure mesh, excluding bubbles, materials and driver overhead. The offline file grew from 10,999,108 to 11,099,513 bytes. The [export checks](evidence/chase-rounds/export.json) sampled 97 rotor and 49 wing poses. Two Blender builds produced identical packed JSON. Repeating the offline build produced the same SHA-256.
+The renderer unpacks each new model once on first use and keeps it for later shots. Both together add 209,712 geometry bytes to the retained departure mesh, excluding bubbles, materials and driver overhead. The offline file grew from 11,003,249 to 11,103,654 on 1b20a88e bytes. The [export checks](evidence/chase-rounds/export.json) sampled 97 rotor and 49 wing poses. Two Blender builds produced identical packed JSON. Repeating the offline build produced the same SHA-256.
 
-The [baseline](evidence/chase-rounds/baseline.json) and [instrumented replay](evidence/chase-rounds/patrol.json) used Chromium with SwiftShader. The latter checked actual submitted meshes, the partially deployed wings at two seconds, pause across redraw, local transforms after save and reload, 8× time, approach and disappearance at impact. Both patrols returned to Sable and reported damage to Kelda. All 1,770 tests and both builds passed on main at fe73ff0c with this patch. Native GPU frame time remains unmeasured.
+The [baseline](evidence/chase-rounds/baseline.json) and [instrumented replay](evidence/chase-rounds/patrol.json) used Chromium with SwiftShader. The latter checked actual submitted meshes, the partially deployed wings at two seconds, pause across redraw, local transforms after save and reload, 8× time, approach and disappearance at impact. Both patrols returned to Sable and reported damage to Kelda. All 1,770 tests and both builds passed on 1b20a88e with this patch. With Sable’s new Weapons panel the six matched views (both launches and midpoints, water exit and partial wing deployment) reproduced the earlier patch on fe73ff0c byte for byte. Native GPU frame time remains unmeasured.
 
 Use Blender 4.3, Node 24 and Chromium. The pack command replaces the generated JSON.
 
