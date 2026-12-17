@@ -20,7 +20,7 @@ In **New patrol → Custom → Coastal drill**, leave **Scheduled traffic** sele
 
 ## Remaining visual differences
 
-* In the [November 1986 Missouri photograph][missouri] the dome tilts with the barrels. This rig keeps the dome upright as the barrels elevate.
+* In the [November 1986 Missouri photograph][missouri] the dome tilts with the barrels. This first rig kept the dome upright. The [subsequent Blender revision](MERLIN.md) couples the two parts.
 * Krivak's first pass made the upper housing too small. Enlarging it by 70% brought the two closer, though the upper barrels remain shorter. The lower gun is static. The upper one still disappears at the existing 650 m detail cutoff.
 * The searchlight positions, weathering and motion are artistic choices. No combat events, firing rules, saves or patrol schedules changed.
 
