@@ -23,19 +23,27 @@ export function easternBatteries(root,geometry,mounts){
     if(last===t)return
     last=t
     let changed=false
-    for(const [k,{base,joint,keys,range}] of mounts.entries()){
+    for(const [k,{base,joint,keys,range,side}] of mounts.entries()){
       const [yaw,pitch]=pose(keys,t)
       if(yaw===previous[k][0]&&pitch===previous[k][1])continue
       previous[k]=[yaw,pitch]
       changed=true
-      const [x,y,z]=base,[,h,d]=joint
+      const [x,y,z]=base,[l,h,d]=joint
       const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch)
       const [start,barrel,end]=range
       // Elevate in house space first. Then turn both about the deck bearing.
       for(let i=start*3;i<end*3;i+=3){
-        const j=i-first,u=p[j]-x,nx=n[j]
-        let v=p[j+1]-y,w=p[j+2]-z,ny=n[j+1],nz=n[j+2]
-        if(i>=barrel*3){
+        const j=i-first
+        let u=p[j]-x,v=p[j+1]-y,w=p[j+2]-z
+        let nx=n[j],ny=n[j+1],nz=n[j+2]
+        if(side&&i>=barrel*3){
+          // The four outboard mounts have their trunnions parallel to Z.
+          const r=u-l,q=v-h,m=nx
+          u=l+a*r-b*q
+          v=h+b*r+a*q
+          nx=a*m-b*ny
+          ny=b*m+a*ny
+        }else if(i>=barrel*3){
           const r=v-h,q=w-d,m=ny
           v=h+a*r-b*q
           w=d+b*r+a*q

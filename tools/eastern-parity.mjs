@@ -14,7 +14,7 @@ for(const model of ['udaloy','sovremenny']){
   assert.equal(animations.length,1)
   const [clip]=animations
   assert.equal(clip.duration,12)
-  assert.equal(clip.tracks.length,4)
+  assert.equal(clip.tracks.length,12)
   const player=new AnimationMixer(scene)
   const action=player.clipAction(clip).setLoop(LoopOnce,1)
   action.clampWhenFinished=true

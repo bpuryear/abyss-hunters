@@ -11,7 +11,7 @@ for(const model of ['udaloy','sovremenny']){
     const g=root.children[0].geometry
     const {position,normal}=g.attributes
     const {batteries,triangles,distant}=hulls[model]
-    assert.equal(batteries.length,2)
+    assert.deepEqual(batteries.map(b=>b.side??0),[0,0,1,1,-1,-1])
     const pose=(t,near=true,loss=0)=>root.userData.animateDeck(t,8,0,near,loss)
     const snapshot=()=>[position.array.slice(),normal.array.slice()]
     const rest=snapshot()
@@ -51,6 +51,35 @@ for(const model of ['udaloy','sovremenny']){
     for(const near of [false,true]){
       root.userData.detail(near)
       assert.equal(g.drawRange.count,3*(near?triangles:distant))
+    }
+  })
+}
+
+for(const model of ['udaloy','sovremenny']){
+  test(model+' outboard mounts lift on both sides and preserve tube lengths',()=>{
+    const root=navalModel({model})
+    const {position}=root.children[0].geometry.attributes
+    const mounts=hulls[model].batteries.slice(2)
+    const tips=mounts.map(({range:[,start,end],side,base})=>{
+      assert.equal(Math.sign(base[0]),side)
+      let tip=start
+      for(let i=start+1;i<end;i++)if(side*(position.getX(i)-position.getX(tip))>0)tip=i
+      return tip
+    })
+    const offset=(i,base)=>[position.getX(i)-base[0],position.getY(i)-base[1],position.getZ(i)-base[2]]
+    const distance=([x,y,z],joint)=>Math.hypot(x-joint[0],y-joint[1],z-joint[2])
+    const rest=mounts.map(({base},i)=>offset(tips[i],base))
+    for(let t=0;t<=12;t+=.125){
+      root.userData.animateDeck(t,0,0,true,0)
+      for(const [i,{base,joint,side}] of mounts.entries()){
+        const p=offset(tips[i],base)
+        assert.ok(side*p[0]>1.9)
+        assert.ok(Math.abs(distance(p,joint)-distance(rest[i],joint))<.00001)
+        if(t===4){
+          assert.ok(p[1]>rest[i][1]+.35)
+          assert.ok(i%2?p[2]>.75:p[2]<-.75)
+        }
+      }
     }
   })
 }

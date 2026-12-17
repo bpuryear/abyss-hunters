@@ -5,7 +5,7 @@ from mathutils import Vector as V
 from math import sin,cos,pi,tau,radians
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from batteries import ak100, ak130
+from batteries import ak100, ak130, ak630
 OUT=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path(__file__).resolve().parent.parent/'models'
 OUT.mkdir(exist_ok=True)
 steel='818e97'
@@ -91,7 +91,11 @@ def hull():
                     a,b=station[i:i+2]
                     face([(-a[0],*a[1:]),a,b,(-b[0],*b[1:])][::(1 if y<0 else -1)],c)
             prev=station
-        rail(path+[prev[-1]])
+        if U:
+            rail([q for q in path if q.y < -26.7])
+            rail([q for q in path if q.y > -14.3]+[prev[-1]])
+        else:
+            rail(path+[prev[-1]])
         x=s*3.84
         box(x,-66,-5.25,.49,4.5,3.35,oxide,.21,.81,-1)
         rod((x,-62,-3.85),(x,-37,-2.95),.34,oxide,8)
@@ -116,6 +120,7 @@ def hull():
             x=s*(9.31-max(y-16,0)*.024-max(y-30,0)*.03-.11)
             rod((x-.23*s,y,5.5),(x+.1*s,y,5.5),.22,rubber,7)
         for y,z,x in [(-71,5,5),(-59,5,6),(-17,5,7),(38,7,6),(59,7.37,4),(68,7.88,2)]:
+            if U and y==-17: continue
             box(s*x,y,z-.14,1.25,2,.25,shadow)
             for d in [-.5,.5]: post(s*x,y+d,z,.23,.58,rubber,6,1.23)
         # Irregular iron runoff below scuppers
@@ -190,7 +195,26 @@ def stack(y,z,h,w,l):
     for s in sides:
         post(s*w*.174,y-1.64,z+h+1.75,w*.14,.5,shadow,10)
         post(s*w*.174,y-1.64,z+h+2.23,w*.12,.04,rubber,10)
-        vents(s*w*.472,y-.3,z+1.25,l*.64,2.4)
+        if U and y==-20:
+            # Tributs has grouped rectangular louvres rising behind both guns.
+            # Tilt the frames with the funnel instead of floating vertical cards.
+            def grille(dy,dz,span,height,rows):
+                def pt(u,v,off):
+                    k=(dz+v)/h
+                    return (s*(w*.5*(1-.21*k)+off),y+dy+u-1.45*k,z+dz+v)
+                face([pt(u,v,.023) for u,v in
+                      [(-span/2,0),(span/2,0),(span/2,height),(-span/2,height)]][::s],rubber)
+                for j in range(rows):
+                    t=(j+.5)*height/rows
+                    face([pt(u,v,.045) for u,v in
+                          [(-span/2,t-.044),(span/2,t-.044),(span/2,t+.044),(-span/2,t+.044)]][::s],steel)
+            for dy in (-1.26,1.26):
+                grille(dy,.28,2.12,2.41,10)
+                grille(dy,3.12,1.97,1.42,6)
+            for dy in (-1.92,-.64,.64,1.92):
+                grille(dy,5.04,1.04,.86,4)
+        else:
+            vents(s*w*.472,y-.3,z+1.25,l*.64,2.4)
         line((s*w*.5,y-2,z),(s*w*.4,y-3.5,z+h+.6),.18,pale)
 
 def tower(y,z,h,w):
@@ -260,13 +284,15 @@ def flight(y,z):
         face([(r*cos(tau*j/40),y+r*sin(tau*j/40),z+.032) for j,r in [(i,5.76),(i,6),(i+1,6),(i+1,5.76)]],white)
     for s in sides:
         box(1.45*s,y,z+.012,.44,4.25,.04,white)
-        box(6.7*s,y,z+.012,.19,13,.04,white)
+        span=13 if U else 11.5
+        box(6.7*s,y+(span-13)/2,z+.012,.19,span,.04,white)
     box(0,y,z+.012,2.75,.44,.04,white)
     for i in [-4,-3,3,4]: box(0,y+i*1.78,z+.011,.24,1,.04,white)
 
 def fittings():
     for s in sides:
         for y in [-39,-31,-23,-15]:
+            if U and y in (-23,-15): continue
             box(s*6.85,y,5,1.18,3.4,1.38,steel,.2,top=pale)
         for y in [4,10,16,22,28]:
             box(s*7.18,y,7,.45,2,1.2,pale)
@@ -298,6 +324,7 @@ def fittings():
                 box(x,b+.2,z+1.23,.22,.12,.15,shadow)
         for y in [30,37]: box(s*6.5,y,7,3.46,1,1.32,shadow)
         for y in [-37,-21,-10,5,12,26]:
+            if U and y==-21: continue
             z=5 if y<0 else 7
             post(s*8.15,y,z,.29,.78,shadow,7)
             post(s*8.15,y,z+.78,.41,.12,pale,7)
@@ -308,6 +335,9 @@ def fittings():
         for k in range(5):
             a=tau*k/5
             face([(.075*s,-L-.72+.43*sin(j),9.04+.43*cos(j)) for j in [a,a+2*tau/5,a+4*tau/5]][::s],red)
+
+SOV_BRIDGE=21
+
 
 def ship():
     hull()
@@ -341,7 +371,7 @@ def ship():
             line((s*1.5,13,27),(s*1.5,-11,23),.048,rubber)
     else:
         tier(0,36,7,8.06,19.5,2.6,steel)
-        bridge(21,13.7)
+        bridge(SOV_BRIDGE,13.7)
         tier(0,11.3,13.7,8,8,4.4)
         tower(11,18.1,15.54,7)
         tier(0,-9,5,12.9,19,6.86)
@@ -355,7 +385,7 @@ def ship():
         tower(-39,12.59,11.07,5.74)
         for s in sides:
             vents(s*5.86,-41,6.57,5,1.92)
-            rail([(s*7.85,i,9.84) for i in range(-32,-16,3)])
+            rail([(s*7.85,i,9.84) for i in range(-32,-19,3)])
             line((s*2,10,31),(s*2,-40,22),.048,rubber)
         for y,z,r in [(31,9.6,2.52),(-48,9.28,2.15)]:
             post(0,y,z,r,2.56,steel)
@@ -363,6 +393,50 @@ def ship():
         for y,z in [(42,9.6),(-58,5)]:
             post(0,y,z,2.42,1.47,shadow)
             box(0,y,z+1.38,4,1.34,1.44,pale,.31)
+
+    for side in sides:
+        galleries(side)
+
+
+def galleries(s):
+    # Kulakov and Spiridonov have both mounts on a common after gallery.
+    if U:
+        x,y=s*7.42,-20.5
+        box(x,y,5,3.29,12.02,4.99,steel,.58)
+        box(x,y,9.82,3.64,12.22,.26,pale,.61,top=deck)
+        vents(s*9.08,-20.5,6.6,3.75,1.24)
+        # Raised central director and the access ladder on the outer bulkhead.
+        box(s*7.2,y,10.07,3.62,3.21,1.48,steel,.32,.86,top=deck)
+        post(s*7.2,y,11.52,.94,.33,shadow,12)
+        box(s*7.2,y,11.82,1.42,1.65,1.28,pale,.22,.68)
+        rod((s*7.25,y,12.76),(s*7.94,y,13.17),.91,pale,14,1.05)
+        rod((s*7.92,y,13.16),(s*8.45,y,13.47),1.04,white,14,.61)
+        for k in sides:
+            line((s*9.19,-18.1+k*.31,5.23),(s*9.19,-18.1+k*.31,10.32),.045)
+            rail([(s*a,y+k*1.38,11.55) for a in (5.85,7.12,8.48)],.76)
+        for i in range(14):
+            h=5.49+i*.34
+            line((s*9.19,-18.41,h),(s*9.19,-17.79,h),.042)
+    else:
+        # Otlichnyy has small projecting bridge shelves and a separate
+        # reinforced gallery forward of the flight circle on each side.
+        box(s*5.22,28.37,11.8,3.24,4.36,1.78,steel,.43)
+        box(s*6.06,28.42,13.46,4.94,5.41,.31,pale,.88,top=deck)
+        box(s*7.54,-17.94,9.54,3.53,4.04,.32,pale,.62,top=deck)
+        for y,z,x in [(28.12,13.46,8.19),(29.95,13.46,8.19),
+                      (-18.92,9.51,9.06),(-17.13,9.51,9.06)]:
+            # Folded triangular support webs beneath the cantilever.
+            loft([[(s*a,y+t,h) for a,h in ((x-2.9,z),(x-2.9,z-1.62),(x,z))][::s]
+                  for t in (.085,-.085)],steel)
+        # Light rail and deck access on the bridge face behind the shelf.
+        rail([(s*6.34,y,13.77) for y in (25.87,26.61,27.35)],.86)
+        front=SOV_BRIDGE+6
+        box(s*4.15,front+.01,13.82,1.07,.12,1.91,shadow,.048)
+        box(s*4.15,front+.09,13.88,.97,.09,1.79,pale,.04)
+        box(s*4.38,front+.16,14.74,.29,.1,.074,shadow)
+        rail([(s*x,30.91,13.77) for x in (4.68,6.08,7.75)],.72)
+        rail([(s*x,-16.15,9.86) for x in (6.8,7.87,8.76)],.67)
+
 
 def train():
     limits.append(len(vs))
@@ -388,6 +462,18 @@ def battery(y,z,sign,keys):
                        keys=[[t,a,sign*e] for t,a,e in keys]))
 
 
+def side_mount(s,x,y,z,keys):
+    first=len(vs)
+    ak630.draw(sys.modules[__name__])
+    for i in range(first,len(vs)):
+        a,b,c=vs[i]
+        vs[i]=(s*(x+b),y-s*a,z+c)
+    limits.append(len(vs))
+    a,b,h=pivots[-1]
+    mounts.append(dict(base=[s*x,z,-y],joint=[s*b,h,s*a],side=s,
+                       keys=[[t,s*turn,s*lift] for t,turn,lift in keys]))
+
+
 def batteries():
     # Stagger two visual inspection sweeps. Times in seconds, angles in
     # degrees. These poses have no connection to combat or hidden contacts.
@@ -397,6 +483,15 @@ def batteries():
     else:
         battery(56,7.08,1,[[0,0,0],[3,18,8],[5,18,8],[9,-13,4],[12,0,0]])
         battery(-67,4.995,-1,[[0,0,0],[2,0,0],[5,-16,5],[6,-16,5],[10,10,8],[12,0,0]])
+
+    stations=((7.65,-16.45,10.08),(7.65,-24.55,10.08)) if U else (
+              (6.65,29.1,13.77),(7.55,-17.9,9.86))
+    for s in (1,-1):
+        wait=.75 if s==1 else 1.25
+        side_mount(s,*stations[0],[[0,0,0],[wait,0,0],[2.5,26,17],[4,26,17],
+                                   [6.5,-9,4],[9,-9,4],[12,0,0]])
+        side_mount(s,*stations[1],[[0,0,0],[wait+1,0,0],[4,-24,11],[6,-24,11],
+                                   [8,13,21],[9,13,21],[11,0,0],[12,0,0]])
 
 
 def separate(ob,part,name,pivot):
@@ -436,7 +531,9 @@ def animate(ob,name):
         barrel.parent=house
         barrel.location=joint
         for t,a,e in mount['keys']:
-            for part,index,angle in [(house,2,a),(barrel,0,e)]:
+            # Outboard tubes pitch about Blender Y (negative glTF Z).
+            pitch=(barrel,1,-e) if 'side' in mount else (barrel,0,e)
+            for part,index,angle in [(house,2,a),pitch]:
                 part.rotation_euler[index]=radians(angle)
                 part.keyframe_insert(data_path='rotation_euler',index=index,frame=t*24)
         # Horizontal handles at one third give the same smoothstep as patrol.
@@ -495,7 +592,7 @@ def export(name):
     bm=bmesh.new()
     bm.from_mesh(m)
     layer=bm.verts.layers.float['_BATTERY']
-    for part in range(5):
+    for part in range(1+2*len(mounts)):
         bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v[layer]==part],dist=.00001)
     for edge in bm.edges:
         if edge.is_manifold and edge.calc_face_angle()>radians(44):

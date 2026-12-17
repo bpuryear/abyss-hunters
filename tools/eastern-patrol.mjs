@@ -6,6 +6,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {decodeBattle} from '../single-check.js'
+import hulls from '../models/naval.json' with {type:'json'}
 import {vesselFor} from '../regions.js'
 
 const baseline=process.env.BASELINE&&JSON.parse(await readFile(process.env.BASELINE,'utf8'))
@@ -30,7 +31,7 @@ async function patrol(model){
   p.setDefaultTimeout(120000)
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
-  await p.addInitScript(model=>{
+  await p.addInitScript(({model,ranges})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -51,7 +52,15 @@ async function patrol(model){
           const a=g.attributes.position.array
           const bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
           for(let i=0;i<bits.length;i++)pose=Math.imul(pose^bits[i],16777619)
-          window.hull={frame,pose,calls:0,triangles:0,eye:eye.toArray(),center:center.toArray(),
+          const aa=bits.length===3*ranges.at(-1)[2]?ranges.map(([start,barrel,end])=>{
+            const digest=(from,to)=>{
+              let h=0
+              for(let i=from*3;i<to*3;i++)h=Math.imul(h^bits[i],16777619)
+              return h
+            }
+            return [digest(start,barrel),digest(barrel,end)]
+          }):[]
+          window.hull={frame,pose,aa,calls:0,triangles:0,eye:eye.toArray(),center:center.toArray(),
             position:root.position.toArray(),full:g.index.count/3}
         }
         window.hull.calls+=stats.calls-calls
@@ -59,7 +68,7 @@ async function patrol(model){
         return result
       }
     })
-  },model)
+  },{model,ranges:hulls[model].batteries.slice(2).map(b=>b.range)})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -185,8 +194,30 @@ async function patrol(model){
     assert.deepEqual(baseline.viewport,viewport)
     const previous=baseline.patrols.find(v=>v.ship.model===model)
     assert.equal(run.journalSha256,previous.journalSha256)
-    const poses=v=>v.shots.map(({clock,subject,draw})=>[clock,subject,draw.position,draw.eye,draw.center,draw.calls])
+    const poses=v=>v.shots.filter(s=>!s.file.endsWith('-gallery.jpg')).map(({clock,subject,draw})=>[clock,subject,draw.position,draw.eye,draw.center,draw.calls])
     assert.deepEqual(poses(run),poses(previous))
+  }
+  // Revisit High separately. At four seconds all four AA groups should
+  // have changed in local space relative to the opening frame.
+  if(baseline){
+    await p.evaluate(()=>localStorage.setItem('options',JSON.stringify({quality:'high'})))
+    await p.reload()
+    await use(resume)
+    await p.waitForSelector('#game.patrolShell')
+    await follow()
+    await press('Space')
+    for(let i=0;i<3;i++)await tick(1000)
+    assert.equal(await p.textContent('#clock'),'00:04')
+    await press('Space')
+    await p.waitForSelector('[data-act=pause].active')
+    await press('p')
+    await p.selectOption('#orbit','beam')
+    await tick(1200)
+    await p.locator('#sea').dispatchEvent('wheel',{deltaY:-2000})
+    const atFour=await shot('gallery',true)
+    assert.equal(atFour.aa.length,4)
+    assert.equal(atFour.aa.length,initial.aa.length)
+    for(const [i,h] of atFour.aa.flat().entries())assert.notEqual(h,initial.aa.flat()[i])
   }
   await p.close()
 }
