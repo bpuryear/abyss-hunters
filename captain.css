@@ -278,10 +278,10 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & #top .timer [data-act=pause]{width:7.5rem;justify-content:center}
   &.exterior #top #patrolTaskNow{min-width:13rem}
   --helm-inset:4px;
-  --boat-top:calc(var(--helm-inset) + clamp(96px,6rem,110px));
+  --boat-top:calc(var(--helm-inset) + var(--dial));
   & #helm.helm-bank.compact{bottom:var(--helm-inset)}
   & #boatCommand{
-    position:absolute;z-index:4;left:16px;bottom:var(--boat-top);width:400px;
+    position:absolute;z-index:4;left:16px;bottom:var(--boat-top);width:calc(3 * var(--dial));
     color:#fff5e5;font:600 1rem/1.2 var(--display);font-variant-numeric:tabular-nums
   }
   & #boatBar{

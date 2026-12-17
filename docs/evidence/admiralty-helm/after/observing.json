@@ -1,0 +1,163 @@
+{
+  "sha256": "09a87e792821b6f97303e7e734b30c84131b99be16fcc9924c2a3374d2fbc4c0",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "cancelled": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "cancelled": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "contact": "Transit\nOberon\nObservation only\n1.88 km",
+      "start": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "cancelled": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "contact": "Transit\nOberon\nObservation only\n1.88 km",
+      "start": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "cancelled": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "156.0.8078.79"
+}

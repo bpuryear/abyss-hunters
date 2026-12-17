@@ -172,3 +172,27 @@ Build with `npm run offline`. Run `node tools/station-time.mjs` and `node tools/
 `node tools/observing-helm.mjs --stations` checks [Tern and Oberon](evidence/station-time/observing.json). Heading → Right → Escape changed Sable’s order from 036° to 037° without changing camera subject, speed, depth or pause state. The station test also checks Leave → Cancel and follows Fjord through Photo → Escape from the wartime chart. The two coastal drills have no convoy, so the Fjord check uses the wartime patrol.
 
 These checks cover the at-sea screens above. They leave the common frame for Faslane, next orders and the final report open, along with human review and Mac performance.
+
+## Admiralty steering
+
+The [approved #385 design](https://github.com/bpuryear/abyss-hunters/blob/c174df16f5e036537a8337933640b3be7476d4dd/docs/design/admiralty-385/README.md) supersedes the previous immediate heading and depth changes. The three physical gauges display Sable’s readings. The rose and vertical scale hold a local draft. Enter on the scale or the named Set button issues the order. Escape discards it. Speed bells act immediately with a 28 kn maximum from the game. Fine adjustments retain one-knot control. Opening Speed leaves focus on the current reading, so pressing Space there cannot select Stop.
+
+| Coastal drill 4 at 1440×900, 120% | Before | Revised |
+| --- | --- | --- |
+| Heading 036° → 037° | [Range](evidence/admiralty-helm/before/1440-heading.jpg) | [Draft and signed turn](evidence/admiralty-helm/after/1440-heading.jpg) |
+| Depth 38 → 39 m | [Range](evidence/admiralty-helm/before/1440-depth.jpg) | [Vertical scale](evidence/admiralty-helm/after/1440-depth.jpg) |
+| Speed 9 kn → Stop | [Range](evidence/admiralty-helm/before/1440-speed.jpg) | [Telegraph](evidence/admiralty-helm/after/1440-speed.jpg) |
+| Paused at 00:00 | [Orders](evidence/admiralty-helm/before/1440-ordered.jpg) | [Actual and ordered](evidence/admiralty-helm/after/1440-ordered.jpg) |
+| Combat | [Old helm](evidence/admiralty-helm/before/1440-combat.jpg) | [Same gauges](evidence/admiralty-helm/after/1440-combat.jpg) |
+
+A fresh Astra reader found that pending orders covered the lower bezel, shifted readings and left speed commitment unclear. The revision reserves space for the order line and says “Applies immediately”. A keyboard replay also caught Space selecting Stop for a saved 10 kn order. The speed readout now takes initial focus.
+
+- [Before](evidence/admiralty-helm/before/inputs.json) and [after](evidence/admiralty-helm/after/inputs.json) restored identical packets at 1440×900 and 1920×1080. Cancelled drags, wraps around north, depth limits and Escape added no entries. The accepted commands were heading 37°, depth 39 m and speed 0 kn, once each.
+- [Baseline layout](evidence/admiralty-helm/before/layout.json) and [revised layout](evidence/admiralty-helm/after/layout.json) measured the same controls through C, C, Escape, pointer opening and outside dismissal. In each revised run at 1280×720, 1440×900 and 1920×1080, maximum edge movement was zero. [Live Combat and control](evidence/admiralty-helm/after/journal.json) produced identical saves. [Default shortcuts](evidence/admiralty-helm/after/nav.json) and [remapped shortcuts](evidence/admiralty-helm/after/nav2.json) retained keyboard focus through Watch and view changes.
+- [Tern and Oberon](evidence/admiralty-helm/after/observing.json) stayed selected when cancelling and setting Sable’s heading. The earlier #381 label experiment remains historical evidence. The revised test reads the actual helm identification strip.
+
+Rebuild with `npm run offline`. Run `node tools/admiralty-helm.mjs`, `node tools/combat-layout.mjs` with and without `--journal`, `node tools/helm-navigation.mjs` with and without `--desktop`, and `node tools/observing-helm.mjs --stations`. For the older inputs use `LEGACY=1 BUILD=/path/to/9be23875.html` with the Admiralty script. The earlier layout report used that commit’s original test.
+
+This delivery covers steering. The five-action bank, camera controls, narrower layouts and campaign migration still need separate verification. The owner requested desktop and laptop tests only. No human or Mac performance result is inferred.
+
+The [live Tern turn and reload](evidence/admiralty-helm/after/tern.json) used `node tools/observing-helm.mjs`. The observed ship’s record matched a no-turn control while Sable changed course. [Wartime checks](evidence/admiralty-helm/after/war.json) with `node tools/station-time.mjs` retained the helm, paused clock and Fjord camera through Photo at both sizes.

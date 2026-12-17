@@ -51,10 +51,10 @@ try{
   for(const [i,id] of ['heading','speed','depth'].entries()){
     await p.locator('#'+id+'Edit').press('Enter')
     await press('ArrowRight')
-    orders[i]++
+    const editor=id==='speed'?'bellState':id+'Draft'
     await press('Space')
     await press('t')
-    await read(id+' edited',id)
+    await read(id+' edited',editor)
     await press(keys.log)
     const watch=await read(id+' Watch')
     if(id==='speed')await p.screenshot({path:out+'/watch.jpg',quality:88})
@@ -75,17 +75,17 @@ try{
         await press('Escape')
       }
       await p.waitForSelector('dialog[open]',{state:'hidden'})
-      await read(id+' return',id)
+      await read(id+' return',editor)
     }
     await press(keys.view)
     if(!baseline)await p.waitForSelector(sea?'#game:not(.exterior) #map:visible':'#game.exterior #sea:visible')
     const switched=await p.isVisible('#game.exterior')
     if(switched===sea)report.losses.push(id+' view')
     sea=switched
-    await read(id+' view',id)
+    await read(id+' view',editor)
     if(id==='heading')await p.screenshot({path:out+'/view.jpg',quality:88})
     await press('ArrowLeft')
-    orders[i]--
+
     await press('Escape')
     const closed=await read(id+' closed')
     assert.ok(!closed.editor&&!closed.watch)

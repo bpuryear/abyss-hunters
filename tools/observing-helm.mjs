@@ -1,4 +1,4 @@
-// #381. The alternate label exists only for a paired screenshot in this test.
+// #381 / #385. Camera observation never transfers control of the helm.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -60,6 +60,11 @@ async function play(width,height,scale,seed=4){
     await use('#headingEdit')
     await press('ArrowRight')
     await press('Escape')
+    run.cancelled=await read()
+    assert.deepEqual(run.cancelled,run.start)
+    await use('#headingEdit')
+    await press('ArrowRight')
+    await press('Enter')
     run.after=await read()
     assert.deepEqual(run.after,{...run.start,orders:[37,9,38]})
     await shot(seed+'-heading')
@@ -77,25 +82,21 @@ async function play(width,height,scale,seed=4){
   assert.equal(run.start.clock,'00:01')
   assert.deepEqual(run.start.orders,[36,9,38])
   await shot('original')
-  const notice=p.locator('#helm .instrument:has(#heading) .edgeNotice')
+  const notice=p.locator('#helm .helmIdentity span')
   const original=await notice.innerText()
-  assert.equal(original,'Manual helm')
+  assert.equal(original,'SABLE · MANUAL')
   const bounds=()=>p.locator('#helm [data-helm-edit]').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().toJSON()))
   const before=await bounds()
-  const measure=text=>notice.evaluate((el,text)=>{
-    el.textContent=text
-    const r=el.getBoundingClientRect(),box=el.closest('.instrument').getBoundingClientRect()
-    return {text:el.innerText,width:r.width,height:r.height,line:parseFloat(getComputedStyle(el).lineHeight),
-      inside:r.right<=box.right&&r.bottom<=box.bottom&&el.scrollWidth<=el.clientWidth+1}
-  },text)
-  run.label=await measure('Sable · Manual')
-  assert.deepEqual(await bounds(),before)
-  await shot('named')
-  await notice.evaluate((el,label)=>el.textContent=label,original)
+  const identity=()=>notice.evaluate(el=>{
+    const r=el.getBoundingClientRect(),box=el.closest('.helmIdentity').getBoundingClientRect()
+    return {text:el.innerText,width:r.width,height:r.height,
+      inside:r.left>=box.left&&r.right<=box.right&&r.bottom<=box.bottom&&el.scrollWidth<=el.clientWidth+1}
+  })
+  run.label=await identity()
   await press('Space')
   await use('#headingEdit')
   for(let i=0;i<5;i++)await press('ArrowRight')
-  await press('Escape')
+  await press('Enter')
   run.ordered=await read()
   assert.deepEqual(run.ordered,{...run.start,paused:true,orders:[41,9,38]})
   await press('Space')
@@ -106,11 +107,8 @@ async function play(width,height,scale,seed=4){
   assert.match(run.turn.view,/Tern/)
   assert.notEqual(run.turn.actual,run.start.actual)
   await shot('turn')
-  run.long=await measure('Sable · Manual helm')
-  run.short=await measure('Sable · Manual')
-  await shot('turn-named')
-  await measure(original)
-  for(const label of [run.label,run.short])assert.ok(label.inside&&label.height<=label.line+1)
+  assert.ok(run.label.inside)
+  assert.deepEqual(await identity(),run.label)
   assert.deepEqual(await bounds(),before)
   await press('Home')
   await tick(1200)
@@ -125,7 +123,7 @@ async function play(width,height,scale,seed=4){
   const journal=()=>p.evaluate(()=>localStorage.getItem('abyss.single.1'))
   const raw=await journal()
   run.packet=JSON.parse(raw)
-  console.log(width,run.long,run.short)
+  console.log(width,run.label)
   assert.deepEqual(run.packet[3],[[0,'offshore',0],[0,'select','C06'],[1,'heading',41]])
   const {state,inputs}=decodeBattle(raw)
   assert.equal(encodeBattle(state,inputs),raw)

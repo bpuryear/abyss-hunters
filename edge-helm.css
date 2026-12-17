@@ -1,13 +1,18 @@
+.helmIdentity,.speedBells{display:none}
+#game.patrolShell{
+  --dial:clamp(112px,6.75rem,132px);
+  --condensed:'Barlow Condensed',var(--display)
+}
 /* The other layouts retain the original dials and their native controls. */
 #helm.helm-bank [data-helm-edit],#helm.helm-bank .edgeOrder,#helm .edgeNotice{display:none}
 
 #game.patrolShell #helm.helm-bank.compact{
   position:absolute;left:16px;bottom:16px;z-index:4;
-  width:min(400px,calc(100% - 32px));
+  width:calc(3 * var(--dial));
   /* Reserve the order and warning lines before the first edit. */
-  height:clamp(96px,6rem,110px);
+  height:var(--dial);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;
-  background:#091923;color:#fff4df;border:0;box-shadow:none;padding:0;
+  background:transparent;color:#fff4df;border:0;box-shadow:none;padding:0;
   font-family:var(--display);font-variant-numeric:tabular-nums;
   & :is(.compass,.damage-panel,.helm-tools,.depth-info,.thermal,.control-line),& #helmTurn,
   & .ordered>span:first-child{display:none}
@@ -46,11 +51,51 @@
   & button[data-helm-edit]:focus-visible{outline:2px solid #ffcb79;outline-offset:-3px}
   & button[data-helm-edit][aria-expanded=true]{box-shadow:inset 0 -3px #75e8c1}
   & .instrument:has([data-helm-edit][aria-expanded=true]) .control-line{
-    display:grid;position:absolute;left:0;right:0;bottom:calc(100% + 4px);
-    grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;padding:12px;
-    background:#091923
+    display:grid;position:absolute;left:0;right:0;
+    grid-template-columns:minmax(0,1fr);padding:0;max-width:360px;
+    bottom:calc(100% + 34px);max-height:calc(100dvh - var(--dial) - 175px);
+    overflow:auto;overscroll-behavior:contain;box-shadow:0 10px 24px #0006
   }
-  & .control-line button{height:44px;box-shadow:none;border:1px solid #8ca7ab;background:#213943}
-  & .control-line .tape{background:#102a36;box-shadow:none}
-  & .control-line input:focus-visible{outline:2px solid #75e8c1;outline-offset:2px}
+  & .helmIdentity{
+    position:absolute;bottom:calc(100% + 4px);left:0;right:0;
+    display:flex;align-items:center;gap:10px;color:#faf7eb;
+    font:600 .925rem var(--condensed);text-transform:uppercase;
+    letter-spacing:.1em;text-shadow:0 1px 3px #000
+  }
+  & .helmIdentity::before{content:'';width:23px;height:3px;background:#e9c889}
+  & .helmIdentity::after{content:'';flex:1;height:1px;background:#b9cacd88}
+  & #speedControls>:not(.speedBells){display:none}
+  & .speedBells{
+    display:grid;background:#0c191f;border:1px solid #43585e;
+    font:600 1rem var(--condensed);color:#faf7eb;padding:0 12px 12px;gap:8px
+  }
+  & .speedBells header{
+    display:flex;align-items:center;gap:9px;margin:0 -12px;padding-left:13px;
+    background:#13262e;border-bottom:1px solid #394e55;text-transform:uppercase;letter-spacing:.09em
+  }
+  & .speedBells header::before{content:'';width:2px;height:.8em;background:#e9c889}
+  & .speedBells button{
+    border:1px solid #43585e;border-radius:0;box-shadow:none;color:inherit;
+    background:#1b3039;height:44px;font:inherit
+  }
+  & .speedBells button:hover:enabled{background:#29414a}
+  & .speedBells header button{margin-left:auto;width:44px;border:0;background:none;font:500 1.35rem var(--display)}
+  & .speedBells header small{font:500 .75rem var(--display);letter-spacing:0;text-transform:none;color:#ffcb79}
+  & .bellState:focus-visible{outline:2px solid #e9c889;outline-offset:3px}
+  & .bellState,& .fineSpeed{display:flex;justify-content:space-between;align-items:center;font:500 .875rem var(--mono)}
+  & .bellState b{color:#ffb281}
+  & .fineSpeed button{width:27%}
+  & .bellList{display:grid;gap:4px}
+  & [data-bell]{
+    display:grid;grid-template-columns:26% 1fr 24%;padding:0 10px;align-items:center;
+    text-align:left;letter-spacing:.05em;text-transform:uppercase
+  }
+  & [data-bell] b{text-align:right;text-transform:none;font:500 .875rem var(--mono)}
+  & [data-bell] i{
+    height:10px;background:linear-gradient(to right,#e9c889 var(--power),#43585e var(--power));
+    mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 5px)
+  }
+  & [data-bell][aria-pressed=true]{border-color:#e9c889;color:#e9c889}
+  & [data-bell][aria-pressed=true] span::before{content:'✓ '}
 }
+#game.patrolShell:has(#boatCommand:not([hidden])) #helm .helmIdentity{display:none}

@@ -214,11 +214,6 @@
 #patrolDesk #helmColumn:not([hidden]){display:grid;gap:4px}
 #patrolDesk #unitList button{height:auto;display:grid;grid-template-columns:1fr auto}
 #game.patrolShell #closeAhead{display:block;min-height:32px;padding:4px 8px}
-#game.patrolShell #helm button[data-helm-edit]::after{
-  content:'⌄';position:absolute;top:6px;right:8px;color:#92e9cf;font-size:16px
-}
-#game.patrolShell #helm button[data-helm-edit]:disabled::after{content:''}
-
 #game.single.regionalOrders.exterior:not(.patrolShell) #watch[data-mode=own][data-camera]::after{
   content:attr(data-camera);color:#92e9cf;font-weight:600
 }

@@ -1,3 +1,6 @@
+import {mountDraft} from './helm-draft.js'
+import {mountBells} from './helm-bells.js'
+import {gaugeMarkup,updateGauge} from './helm-gauge.js'
 import {waterColumn,groundingAt} from './pressure.js'
 import {drift,currentAt} from './current.js'
 import {initGroundTrack} from './surface-motion.js'
@@ -87,7 +90,7 @@ function panel(d) {
     ticks+=`<i style="left:${Math.min(i/d.max,1)*100}%" class="${label?'major':''}">${label?'<span>'+label+'</span>':''}</i>`
   }
   return `<section class="instrument">
-    <div class="dial-head" role="group" aria-label="${d.title} helm" tabindex="-1"><label for="${d.key}">${d.title}</label>
+    <div class="dial-head" role="group" aria-label="${d.title} helm" tabindex="-1">${gaugeMarkup(d)}<label for="${d.key}">${d.title}</label>
       ${d.key==='heading'?'<span id="helmTurn" role="img" hidden><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 14V10Q2 5 7 5H15M11 1L15 5L11 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>':''}
       ${d.key==='speed'?'<span id="helmDrift" hidden title="Speed over ground with propulsion stopped"></span>':''}
       <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span><span class="edgeOrder"></span></span>
@@ -116,6 +119,7 @@ function panel(d) {
 export function mountHelm(container,command,{navigation,inWatch}){
   container.classList.add('helm-bank')
   container.innerHTML=`<div class="compass">${gyro()}</div>${instruments.map(panel).join('')}
+    <div class="helmIdentity"><span></span></div>
     <section class="damage-panel">
       <div class="dial-head"><span>Sable · Hull</span><span class="actual" id="hull"></span></div>
       <div class="integrity"><div></div></div>
@@ -139,11 +143,15 @@ export function mountHelm(container,command,{navigation,inWatch}){
   compass.onpointermove=e=>{if(compass.hasPointerCapture(e.pointerId))steer(e)}
   // Keep the original range, label, step buttons and command path. The
   // edge layout exposes one control line at a time above the readings.
-  let editor
+  let editor,activeControl
+  const identity=find('.helmIdentity span')
+  window.addEventListener('blur',()=>closeEditor())
+  window.addEventListener('resize',()=>closeEditor(container.contains(document.activeElement)))
   function closeEditor(restore=false){
     if(!editor)return
     const trigger=editor
     editor=null
+    activeControl.close()
     delete container.dataset.editor
     trigger.setAttribute('aria-expanded','false')
     // Space resumes patrol shortcuts here. Tab goes to this reading's edit button.
@@ -168,13 +176,22 @@ export function mountHelm(container,command,{navigation,inWatch}){
     const [down,up]=root.querySelectorAll('.control-line button')
     const trigger=root.querySelector('[data-helm-edit]')
     const edgeOrder=root.querySelector('.edgeOrder'),notice=root.querySelector('.edgeNotice')
+    const svg=root.querySelector('.helmGauge')
+    const line=input.closest('.control-line')
+    const mount=key==='speed'?mountBells:mountDraft
+    const control=mount({key,max,line,input,cancel:()=>closeEditor(true),commit:value=>{
+      if(editor!==trigger||trigger.disabled||!Number.isInteger(value)||value<0||value>max)return
+      closeEditor(true)
+      command(key,value)
+    }})
     trigger.onclick=()=>{
       if(editor===trigger)return closeEditor(true)
       closeEditor()
       editor=trigger
+      activeControl=control
       container.dataset.editor=key
       trigger.setAttribute('aria-expanded','true')
-      input.focus({preventScroll:true})
+      control.open(+input.value)
     }
     trigger.onkeydown=e=>{
       if(editor===trigger&&e.key==='Escape'){
@@ -187,13 +204,12 @@ export function mountHelm(container,command,{navigation,inWatch}){
         if(e.repeat)e.preventDefault()
       }
     }
-    const line=input.closest('.control-line')
     line.onkeydown=e=>{
       // Pass only view and Watch to the patrol shortcut handler. Keep
       // clock controls and native range editing local to the open scale.
       if(editor!==trigger||navigation(e.code))return
       e.stopPropagation()
-      if(e.key==='Escape'||(e.key==='Enter'&&e.target===input)){
+      if(e.key==='Escape'){
         e.preventDefault()
         closeEditor(true)
       }
@@ -227,6 +243,10 @@ export function mountHelm(container,command,{navigation,inWatch}){
       up.disabled=blocked||(key!=='heading'&&value>=max)
       const reading=key==='heading'?Math.round(s.heading)%360:key==='depth'?Math.round(s.depth):s.speed
       actual.textContent=display(d,reading)
+      if(container.classList.contains('compact')){
+        updateGauge(svg,reading,value,max,key)
+        control.update(reading,value,limit)
+      }
       trigger.disabled=blocked
       if(blocked&&editor===trigger)closeEditor()
       const order=display(d,value)
@@ -246,7 +266,9 @@ export function mountHelm(container,command,{navigation,inWatch}){
           else if(water.load>=.75)alert='! Stress '+Math.floor(water.load*100)+'%'
         }
       }
-      notice.textContent=alert
+      // The drill identifies the controlling boat and mode above all three
+      // dials. Wartime patrols still carry their own command bar.
+      notice.textContent=key==='heading'&&!s.battle?.career?.war?'':alert
       const spokenOrder=spokenReading(key,value)+' ordered'
       const status=[d.title+' actual '+spokenReading(key,reading),edgeOrder.textContent&&spokenOrder,
         spokenAlert(alert),key==='speed'&&blocked&&'Locked during repair'].filter(Boolean).join(', ')
@@ -300,7 +322,10 @@ export function mountHelm(container,command,{navigation,inWatch}){
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
     const b=s.battle
-    if(s.single)mode.textContent=helmMode(s)
+    if(s.single){
+      mode.textContent=helmMode(s)
+      identity.textContent='Sable · '+(b.guided?'Auto':'Manual')
+    }
     const profile=b?.current
     ground.hidden=!profile
     driftSpeed.hidden=true

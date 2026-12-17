@@ -38,13 +38,13 @@ try{
       console.log(key,action,state.focus,state.value)
       report.events.push({key,action,...state})
       assert.equal(state.time,'00:00')
-      assert.equal(state.role,action==='focus'?'button':action==='Escape'?'group':'range')
-      const pending=order+Number(action==='ArrowRight'||action==='Escape')
+      assert.equal(state.role,action==='focus'?'button':action==='Escape'?'group':key==='speed'?'group':'slider')
+      const pending=order
       assert.equal(await p.locator('#'+key).inputValue(),String(pending))
       if(!baseline){
         const expected=actual+' '+unit+', '+pending+' '+unit+' ordered'
         assert.ok((await button.getAttribute('aria-label')).includes(expected))
-        if(state.role==='range')assert.equal(state.value,pending+' '+unit+' ordered')
+        if(state.role==='slider')assert.ok(state.value.includes(String(order+Number(action==='ArrowRight'))))
         if(action==='Escape'){
           assert.equal(await p.evaluate(()=>document.activeElement.getAttribute('aria-labelledby')),key+'Edit')
           assert.equal(await button.getAttribute('aria-expanded'),'false')
@@ -66,7 +66,8 @@ try{
     for(const [action,value] of [['End',359],['ArrowRight',0],['ArrowRight',1],['ArrowLeft',0],['ArrowLeft',359]]){
       await p.keyboard.press(action)
       await p.waitForTimeout(1500)
-      const order=+await p.inputValue('#heading')
+      const order=+await p.getAttribute('#headingDraft','aria-valuenow')
+      assert.equal(await p.inputValue('#heading'),'37')
       report.events.push({key:'heading',action,order})
       if(!baseline)assert.equal(order,value)
     }

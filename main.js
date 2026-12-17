@@ -105,6 +105,9 @@ import './style.css'
 import './helm.css'
 import './patrol-shell.css'
 import './edge-helm.css'
+import '@fontsource/barlow-condensed/latin-600.css'
+import './helm-gauge.css'
+import './helm-draft.css'
 import {settingsPage,bindSettings} from './settings.js'
 import './settings.css'
 import './settings-access.css'
@@ -1094,7 +1097,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
   if(screen==='battleOrders'){
     const controls=patrolOrders?`<details id="patrolHelp">
       <summary>Helm and chart controls</summary>
-      <p><b>Helm</b> · Select a reading. Use the arrow keys to change the order and Escape to close the editor.</p>
+      <p><b>Helm</b> · Select Heading or Depth and use the arrows. Enter sets the order. Escape cancels it. Select a speed bell to order it immediately.</p>
       <p><b>Chart</b> · Tab to the chart. Pan with arrows, zoom with + and − and return to Sable with Home. Press Enter to browse names with ↑ and ↓. Enter selects and Escape returns.${s.battle?.reports166?' In Measure, Enter marks the center and Shift+arrows pan in smaller steps.':''}</p>
       <p><b>Orders</b> · Select the task for Orders. Open Stations for contacts and chart tools. The O and H layout shortcuts have retired.</p>
     </details>`:''

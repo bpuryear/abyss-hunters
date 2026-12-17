@@ -22,7 +22,7 @@ const art=await readFile('public/atlantic.png','base64')
 const css=file('.css').replace('/atlantic.png','data:image/png;base64,'+art)
 if(css.includes('/atlantic.png'))throw Error('Unbundled title art')
 const js=file('.js').replaceAll(/<\/script/gi,'<\\/script')
-const licenses=await Promise.all(['three','lucide','@fontsource/libre-franklin','@fontsource/libre-baskerville','@fontsource/ibm-plex-mono'].map(async name=>
+const licenses=await Promise.all(['three','lucide','@fontsource/barlow-condensed','@fontsource/libre-franklin','@fontsource/libre-baskerville','@fontsource/ibm-plex-mono'].map(async name=>
   name+'\n'+await readFile('node_modules/'+name+'/LICENSE','utf8')))
 licenses.push('fflate 0.8.2\n'+await readFile('public/licenses/fflate.txt','utf8'))
 const html=(await readFile('index.html','utf8')).replace('</head>',()=>'<style>'+css+'</style></head>')
