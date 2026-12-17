@@ -14,7 +14,12 @@ export function reportEvent(s,archivedDue=false){
   const newest=entries[0]
   const received=newest.time===s.time
   const expired=entries.find(r=>r.time===s.time-180)
-  if(!received)return expired?expired.name+' · Report expired':''
-  if(expired?.id===newest.id)return newest.station+' · '+newest.name+' renewed'
-  return (expired?expired.name+' expired · ':'')+newest.station+' · '+newest.name+' reported'
+  if(received&&expired?.id===newest.id)return newest.station+' · '+newest.name+' renewed'
+  // Only a public sinking confirmation retires the expiry interruption.
+  // The ledger and any new delivery on this tick remain independent.
+  const career=s.battle.career
+  const confirmed=expired&&career?.war&&career.engagements.some(e=>e.id===expired.id&&e.sunkAt>0&&e.sunkAt<=s.time)
+  const lost=expired&&!confirmed
+  if(!received)return lost?expired.name+' · Report expired':''
+  return (lost?expired.name+' expired · ':'')+newest.station+' · '+newest.name+' reported'
 }

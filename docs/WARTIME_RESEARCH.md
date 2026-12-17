@@ -229,3 +229,25 @@ Two independent Astra readers interpreted one frame each. The running reader kne
 [Final station replay](evidence/station-controls/report.json) · Each size recorded 21 frames. The largest change in x, y, width or height across Close, Contact log and all four sensor buttons was zero CSS pixels. The initial Sonar point still hit Sonar after every report. Navigation, notifications and the clock stayed clear. All five focused rows were visible when tabbing. The roster had 123 px of overflow at 1280×720 and none at [1440×900 with 120% text](evidence/station-controls/1440-report4.jpg) or [1920×1080](evidence/station-controls/1920-report4.jpg). The fourth report left Kelda selected and Sable's orders unchanged.
 
 Save the offline build from f49b10b and run `BUILD=/tmp/stations-old.html OUT=/tmp/stations-before node tools/contact-watch.mjs --stations --baseline`. On this revision run `npm run build && npm run offline`, then `OUT=/tmp/stat-final node tools/contact-watch.mjs --stations` and `OUT=/tmp/stat-weapons-final node tools/contact-watch.mjs` for the [separate weapon regression](evidence/station-controls/inspection.json).
+
+## Should an old track interrupt the return?
+
+[Roadmap player reports](https://github.com/bpuryear/abyss-hunters/issues/352#issuecomment-7818413864) · Ames saw Kelda sink at 01:12. Elm saw Petrel sink at 01:48. Their three-minute contact reports still interrupted Next Event at 03:12 and 03:48. Each interruption repeated a loss the player already knew about.
+
+Only the public confirmation for that same contact suppresses the expiry notice in Next Event. The survey still removes the track, clears a stale selection and preserves both timestamps in Watch. An attack order, damage, another sinking or a future confirmation cannot suppress the stop. The existing event loop handles other events independently, so arrivals and simultaneous reports retain their own stops.
+
+The browser replay loads input journals one second before expiry and presses N. To make the next real stop observable, the confirmed cases include another survey due five seconds after expiry. A separate run puts the new delivery on the expiry tick. The live control leaves Kelda afloat. These are controlled boundary cases rather than full patrol playthroughs.
+
+To reproduce, save the offline build from 357b4b5 as /tmp/expiry-original.html and run `BUILD=/tmp/expiry-original.html OUT=/tmp/sunk-before node tools/sunk-expiry.mjs --baseline`. Build the revision with `npm run build && npm run offline`, then run `OUT=/tmp/sunk-after node tools/sunk-expiry.mjs` and `node --test report-events.test.js watch-history168.test.js`. The [archived ocean165-3 control](evidence/sunk-expiry/legacy.json) used tools/ocean-watch-history.mjs with the viewport set to 1440×900 at 120%. The live Petrel expiry still stopped the run.
+
+| Case | Previous first stop | Revised first stop |
+| --- | --- | --- |
+| Kelda confirmed | [03:12 expiry](evidence/sunk-expiry/before/1440-Kelda.jpg) | [03:17 Petrel reported](evidence/sunk-expiry/1440-Kelda.jpg) |
+| Petrel confirmed | [03:48 expiry](evidence/sunk-expiry/before/1920-Petrel.jpg) | [03:53 Kelda reported](evidence/sunk-expiry/1920-Petrel.jpg) |
+| Kelda still live | 03:12 expiry | [03:12 expiry](evidence/sunk-expiry/1440-live.jpg) |
+| New report simultaneous with obsolete expiry | 03:12 combined notice | [03:12 Petrel reported](evidence/sunk-expiry/1920-simultaneous.jpg) |
+| Same contact renewed | 03:12 renewal | [03:12 renewal](evidence/sunk-expiry/1440-renewal.jpg) |
+
+[Previous results](evidence/sunk-expiry/before/results.json) and [revised results](evidence/sunk-expiry/results.json) include ten runs each at 1440×900 with 120% text and 1920×1080 with default text. Renewals ran separately on the same build hashes. Final timestamp and message assertions were also checked against the captured records. All ten paired Watch histories matched after reaching the same event.
+
+The renewal case exposed [#371](https://github.com/bpuryear/abyss-hunters/issues/371). A new survey can draw a confirmed sinking again as a three-minute Lost contact. We retained existing survey draws pending roadmap review.
