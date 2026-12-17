@@ -251,3 +251,17 @@ To reproduce, save the offline build from 357b4b5 as /tmp/expiry-original.html a
 [Previous results](evidence/sunk-expiry/before/results.json) and [revised results](evidence/sunk-expiry/results.json) include ten runs each at 1440×900 with 120% text and 1920×1080 with default text. Renewals ran separately on the same build hashes. Final timestamp and message assertions were also checked against the captured records. All ten paired Watch histories matched after reaching the same event.
 
 The renewal case exposed [#371](https://github.com/bpuryear/abyss-hunters/issues/371). A new survey can draw a confirmed sinking again as a three-minute Lost contact. We retained existing survey draws pending roadmap review.
+
+## Counterstrike warning at impact
+
+[#352 · Lynn](https://github.com/bpuryear/abyss-hunters/issues/352#issuecomment-7818413864) asked whether the captain could judge the risk to Sable while watching Kelda. At 00:44 the [old impact view](evidence/counterstrike-camera/before/1440-impact.jpg) said “All clear” while [Chart](evidence/counterstrike-camera/before/1440-chart.jpg) warned of a counterstrike in 01:06. The hull readout answered a different question from the mission clock.
+
+Two fresh Astra 6.3 readers each saw only one impact frame and received the same questions about the hit, Sable’s safety and their next task. Both understood that Kelda was burning and still afloat. The original reader concluded Sable looked safe. The first revision’s reader correctly distinguished a dry hull from a counterstrike in 66 seconds, but found the timer easy to miss. We then gave the warning a larger amber label in the [camera task line](evidence/counterstrike-camera/after/1440-impact.jpg). [Chart](evidence/counterstrike-camera/after/1440-chart.jpg) and camera use the same public countdown. Neither reader knew whether fire alone would sink Kelda.
+
+The replay starts from an input recording one second before impact. Switch to Chart, prepare a single torpedo, launch at 00:48 and follow it to [impact at 01:24](evidence/counterstrike-camera/after/1920-sunk.jpg). The existing [Watch entry](evidence/counterstrike-camera/after/1920-history.jpg) explains why the timer ended. A separate reader of the first revision’s Watch understood prevention and withdrawal but questioned where the hold begins and whether “Lost” alone means sunk. These are single-frame readings by agents. They cannot establish human reaction times or competitive wins.
+
+A new reader of the amber version identified 01:06, Hull sound and Home. They still could not predict whether sinking Kelda would prevent retaliation and found “Calm” confusing. Roadmap can assess those questions separately.
+
+Run `npm run build && npm run offline && node tools/counterstrike-camera.mjs` with Chromium. For comparison, set BUILD to the offline HTML from 5604c74, choose a separate OUT directory and pass --baseline to the same script. [Before](evidence/counterstrike-camera/before/report.json) and [after](evidence/counterstrike-camera/after/report.json) include hashes, fit measurements, Watch and reload at 1440×900 with 120% UI and 1920×1080 with 100% UI. The run uses a controlled clock and software rendering. It measures no device frame rates.
+
+The simulation suite covers a hit on the counterstrike tick, another one second too late and Petrel sinking with six seconds still on Kelda’s clock. Only the first earns prevention. The full suite passed 1,786 tests, with the 12 war simulation tests repeated after the amber styling.

@@ -75,6 +75,13 @@ export function advanceCareer(s){
   }
 }
 
+// Public launch warnings outlive the contact report and the camera shot.
+export function counterstrikeTask(s){
+  const c=s.battle.career
+  const danger=c?.war&&c.engagements.find(e=>e.enemyAt>s.time)
+  if(danger)return {task:'Sink '+targets[danger.id].name,deadline:'Counterstrike in '+clock(danger.enemyAt-s.time)}
+}
+
 export function careerTask(s,closureTime=clock){
   const b=s.battle,c=b.career,f=c.ferry
   if(westReserved(s)&&b.traffic.diverted)return {routeOnly:true,task:'West exit closed',deadline:'Morrow · '+closureTime(westEnd-s.time)+' left'}
@@ -82,9 +89,9 @@ export function careerTask(s,closureTime=clock){
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(c.war){
     // Launch warnings and confirmed losses remain public after the live report expires.
-    const danger=c.engagements.find(e=>e.enemyAt>s.time)
+    const danger=counterstrikeTask(s)
     const home=s.goal.name+' · Hold '+s.goal.hold+' s'
-    if(danger)return {task:'Sink '+targets[danger.id].name,deadline:'Counterstrike in '+clock(danger.enemyAt-s.time)}
+    if(danger)return danger
     const sunk=c.engagements.filter(e=>e.sunkAt).map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}
     if(c.mission!=='sweep')return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
