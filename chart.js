@@ -447,8 +447,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const layout=s.single&&!mini&&!overview
     const edge=canvas.closest?.('.patrolShell:not(.exterior)')
     const hud=readBlocks()
-    // Long detours around Stations must expire when its panel closes.
+    // Expire caption detours when either drawer changes.
     const deskOpen=hud.some(b=>b.panel==='patrolDesk')
+    const weaponsOpen=hud.some(b=>b.panel==='weaponDrawer')
     let base=h-(edge?157:48)
     for(const b of hud){
       if(b.left<225&&b.right>14&&b.top>h/2)base=Math.min(base,b.top-14)
@@ -883,14 +884,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       line(x0,y0,x1,y1,tint)
       c.restore()
     }
-    // A future return is a landmark until the player orders a route.
-    const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
+    // On manual wartime patrols even an unlocked exit cannot steer the boat.
+    const later=s.single&&(s.battle.career?.war||!unlocked(s.battle))&&!s.battle.guided&&!wp&&!draft?.goal
     const career=s.battle?.career,pickup=career?.pickup
     const pier=optionalSupplies(s),mail=optionalMail(s),optional=pier||mail||canVolunteer(s)
     const transfer=pier??mail??(optional?surveySite:career?.ferry??career?.survey??pickup)
     const pending=transfer&&!transfer.responder&&!transfer.at&&(pier||mail||s.time<transfer.due)
     const collecting=pending&&!optional&&career.mission!=='free'&&!s.battle.plan.seconds
-    const stationInk=later||collecting?cream:gold
+    const stationInk=(later&&!career?.war)||collecting?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
       if(!brake)routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
@@ -1138,11 +1139,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         let slot
         if(!draft?.goal&&!savedChart&&!physical){
           slot=captionSlots.get(v)
-          if(slot?.scale!==scale||slot.deskOpen&&!deskOpen){
-            slot={scale}
+          if(slot?.scale!==scale||slot.deskOpen!==deskOpen||slot.weaponsOpen!==weaponsOpen){
+            slot={scale,deskOpen,weaponsOpen}
             captionSlots.set(v,slot)
           }
-          slot.deskOpen=deskOpen
         }
         note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,slot,side:a<x?-1:1,gap:Math.max(27,dx+10)})
       }

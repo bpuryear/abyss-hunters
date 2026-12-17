@@ -17,6 +17,9 @@ function checkRoute(t,s){
   map.adjust('reset',s)
   let path,dash=[]
   const routes=[],labels=[]
+  const stack=[]
+  c.save=()=>stack.push([dash,c.strokeStyle])
+  c.restore=()=>{[dash,c.strokeStyle]=stack.pop()}
   c.setLineDash=d=>{dash=d}
   c.beginPath=()=>{path=[]}
   c.moveTo=c.lineTo=(x,y)=>path.push([x,y])
@@ -28,6 +31,11 @@ function checkRoute(t,s){
     routes.length=labels.length=0
     map.draw(s,null)
     assert.equal(labels.some(line=>line.includes('PICKUP')),pickup)
+    if(!target){
+      assert.ok(labels.some(label=>label.includes('EAST EXIT')))
+      assert.deepEqual(routes,[])
+      return
+    }
     const [[x,y],[u,v]]=routes[0]
     const dx=target.x-s.x,dy=target.y-s.y
     assert.ok(Math.abs((u-x)*dy+(v-y)*dx)<1e-5)
@@ -142,3 +150,14 @@ test('assigned pickups keep their regular captions even at zero separation',t=>{
     assert.ok(draw(s).some(line=>line.startsWith(name.toUpperCase()+' · PICKUP · ')))
   }
 })
+
+for(const mission of ['raider','wolf','sweep']){
+  test(mission+' keeps the exit marker separate from manual steering',t=>{
+    const s=startCareerPatrol(mission)
+    advance(s,188)
+    const heading=s.heading
+    checkRoute(t,s)(null,false)
+    advance(s,205)
+    assert.equal(s.heading,heading)
+  })
+}
