@@ -2,6 +2,10 @@
 
 The immediate goal is to let the player judge size, distance and the condition of the boat from the normal patrol camera. The [art studio](https://github.com/bpuryear/abyss-hunters/pull/44) supplies 48 subjects, including six already in patrol. Its [inventory](https://github.com/bpuryear/abyss-hunters/blob/6fa9bdc13de0f4eaacd01834369e946583732ddc/docs/evidence/art-studio/art-manifest.json) lists the source set, geometry counts and clips. Twenty-four have animation clips. Some are studies that may stay in the studio.
 
+## Fleet production
+
+[Four eras](FOUR_ERAS.md) brings 26 further models from the [proposed register](https://github.com/bpuryear/abyss-hunters/pull/199) into the public crossing. This makes 38 Blender exteriors including the first 12. Ten existing AI slots also use the new art. Next compare both carriers at fixed scale, obtain dated reference pairs for the four tender families, and test a working deck animation before adding more fittings. Track the distant coast seam separately.
+
 ## Delivery order
 
 The first three steps have working code. The remainder is a proposed sequence, with no delivery dates or promise to ship every study. Player boat and water work can proceed alongside scenery.

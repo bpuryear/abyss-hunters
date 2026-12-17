@@ -358,8 +358,9 @@ def save():
         cam.rotation_euler=(V((0,0,9))-cam.location).to_track_quat('-Z','Y').to_euler()
         cam.data.type='ORTHO';cam.data.ortho_scale=2*L
         sc.render.resolution_x=1100;sc.render.resolution_y=466;sc.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
-out.mkdir(exist_ok=True)
-for P,name,L,B,D,Z in [(True,'perry',67.95,6.85,4.5,5.17),(False,'spruance',85.8,8.4,5.85,6.14)]:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    v=[];f=[];colors=[];random.seed(1987)
-    hull();detail();fittings();save()
+if __name__=="__main__":
+    out.mkdir(exist_ok=True)
+    for P,name,L,B,D,Z in [(True,'perry',67.95,6.85,4.5,5.17),(False,'spruance',85.8,8.4,5.85,6.14)]:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        v=[];f=[];colors=[];random.seed(1987)
+        hull();detail();fittings();save()

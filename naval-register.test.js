@@ -2,15 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {navalRegister,crossingHull} from './naval-register.js'
 import {startEncounter,planFor} from './planner.js'
-import {fleets,vesselFor} from './regions.js'
+import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
 import {step} from './sim.js'
 import {respond} from './combat-watch.js'
 import {navalModel} from './models/naval.js'
 import {weatherHull} from './weathering.js'
+import {transitOrbit} from './scale.js'
+import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,12)
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,38)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[6,6,20,6])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -27,7 +30,10 @@ for(const unit of navalRegister){
       if(s.battle.wake)s.battle.wake.automatic=true
       const v=s.contacts.find(v=>v.role==='Traffic'),x=v.x
       assert.equal(vesselFor(s.battle.c,v.id),unit)
-      assert.equal(vesselFor(s.battle.c,'Sable'),fleets[2][3])
+      const region=s.battle.c.region
+      assert.equal(regions[region].year,unit.year)
+      assert.equal(vesselFor(s.battle.c,'Sable'),fleets[region][3])
+      assert.equal(vesselFor(s.battle.c,'C05'),fleets[region][1])
       assert.equal(v.kind,unit.kind)
       const plan=planFor(seed,mode,{outer,helm:'manual'})
       assert.equal(plan.opens,s.battle.traffic.opens)
@@ -57,3 +63,45 @@ for(const unit of navalRegister){
     g.dispose()
   })
 }
+
+test('normal quarter and broadside keep the transit outline inside the frame',()=>{
+  for(const unit of navalRegister){
+    const m=navalModel(unit),mesh=m.children[0]
+    const p=mesh.geometry.attributes.position
+    assert.ok(transitOrbit(unit.length,64)>=unit.length/2+10)
+    for(const [az,el,rad] of [[2.18,.205,105],[Math.PI/2,unit.kind==='sub'?.123:.04,122]]){
+      const eye=new Vector3().setFromSphericalCoords(transitOrbit(unit.length,rad),Math.PI/2-el,az)
+      eye.y+=3
+      const center=new Vector3(0,3,0)
+      const view=new Matrix4().lookAt(eye,center,new Vector3(0,1,0)).setPosition(eye).invert()
+      const point=new Vector3()
+      let width=0,height=0
+      for(let i=0;i<p.count;i++){
+        point.fromBufferAttribute(p,i)
+        if(point.y<0)continue
+        point.applyMatrix4(view)
+        const halfHeight=-point.z*Math.tan(23*Math.PI/180)
+        width=Math.max(width,Math.abs(point.x)/(1.62*halfHeight))
+        height=Math.max(height,Math.abs(point.y)/halfHeight)
+      }
+      assert.ok(width<.97&&height<.97,unit.name+' '+width+' '+height)
+    }
+    mesh.geometry.dispose()
+    mesh.material.dispose()
+  }
+})
+
+test('existing period contacts use matching art while player boats keep their rigs',()=>{
+  const models=[]
+  for(const [i,fleet] of fleets.entries()){
+    assert.equal(fleet[3].model,undefined)
+    for(const unit of fleet){
+      if(!unit.model)continue
+      models.push(unit.model)
+      const transit=crossingHull('transit-'+unit.model)
+      assert.equal(transit.year,regions[i].year)
+      for(const key of ['kind','beam','length'])assert.equal(transit[key],unit[key])
+    }
+  }
+  assert.equal(new Set(models).size,10)
+})

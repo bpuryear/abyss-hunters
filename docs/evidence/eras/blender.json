@@ -1,0 +1,655 @@
+{
+  "blender": "4.3.2",
+  "file": "Fleet.blend",
+  "bytes": 9721574,
+  "models": {
+    "novara": {
+      "title": "Novara",
+      "year": 1917,
+      "mesh": {
+        "vertices": 25264,
+        "faces": 5592,
+        "paint": "Paint",
+        "paint_sha256": "80195d80a6fa74cabfec9d28d1618d1e5a3ca84062e9ea1fd7693a082e081a0c",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -333.28466796875,
+        193.28756713867188,
+        226.99996948242188
+      ]
+    },
+    "gaa": {
+      "title": "G\u00e4a",
+      "year": 1917,
+      "mesh": {
+        "vertices": 25378,
+        "faces": 5709,
+        "paint": "Paint",
+        "paint_sha256": "1ac106ea3996b2840813ed2b6e73c8ac62d9d27feaa303237a86610885f26db9",
+        "keys": 0
+      },
+      "projected_m": [
+        -240.0,
+        -119.92471313476562,
+        190.85536193847656,
+        226.5716094970703
+      ]
+    },
+    "sloop": {
+      "title": "Flower sloop",
+      "year": 1917,
+      "mesh": {
+        "vertices": 16350,
+        "faces": 3633,
+        "paint": "Paint",
+        "paint_sha256": "40d8f1556b2ad0494565f29e705966eb3fc44ec031f726e5a559ae29283bb4be",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -382.9246826171875,
+        148.424072265625,
+        173.0578155517578
+      ]
+    },
+    "huszar": {
+      "title": "Husz\u00e1r",
+      "year": 1917,
+      "mesh": {
+        "vertices": 14534,
+        "faces": 3160,
+        "paint": "Paint",
+        "paint_sha256": "664437e942cc3660027a130d121c13a33618d0edc6b97f1375ccd667be80e1e6",
+        "keys": 0
+      },
+      "projected_m": [
+        -239.99998474121094,
+        -171.92469787597656,
+        150.89727783203125,
+        167.94483947753906
+      ]
+    },
+    "eclass": {
+      "title": "E class",
+      "year": 1917,
+      "mesh": {
+        "vertices": 25380,
+        "faces": 6096,
+        "paint": "Paint",
+        "paint_sha256": "c27c067f77b69b0b689705f119c391987e3a4b3fc4cd2a2661185fe17ac98f65",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -408.9999694824219,
+        117.73828125,
+        130.62652587890625
+      ]
+    },
+    "u27": {
+      "title": "U-27",
+      "year": 1917,
+      "mesh": {
+        "vertices": 21028,
+        "faces": 5019,
+        "paint": "Paint",
+        "paint_sha256": "5cda1910345e17cea174e3fd967a06f12e2ef583a2d6f70fceffcee5ece51d1b",
+        "keys": 0
+      },
+      "projected_m": [
+        -239.99998474121094,
+        -202.99998474121094,
+        119.1878662109375,
+        129.30328369140625
+      ]
+    },
+    "z36": {
+      "title": "Type 1936A",
+      "year": 1943,
+      "mesh": {
+        "vertices": 28492,
+        "faces": 6675,
+        "paint": "Paint",
+        "paint_sha256": "c0192e48228d3963632d86f045e24f987709782e7250f46eb0f9a2b71e3c9eb4",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -336.9246826171875,
+        38.131526947021484,
+        69.94076538085938
+      ]
+    },
+    "tribal": {
+      "title": "Tribal",
+      "year": 1943,
+      "mesh": {
+        "vertices": 25245,
+        "faces": 5928,
+        "paint": "Paint",
+        "paint_sha256": "fb5a65a31e6650fa14d16fb120ed3b27b3cf565a2a37e90dec63793949c48b86",
+        "keys": 0
+      },
+      "projected_m": [
+        -240.0,
+        -124.92234802246094,
+        39.240142822265625,
+        69.40462493896484
+      ]
+    },
+    "river": {
+      "title": "River",
+      "year": 1943,
+      "mesh": {
+        "vertices": 21637,
+        "faces": 5119,
+        "paint": "Paint",
+        "paint_sha256": "b225614f24a5ea4eab4fa16fdde860e6de53a65889652c47d29f85958ea89863",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -372.12127685546875,
+        -7.579599380493164,
+        20.333993911743164
+      ]
+    },
+    "flower": {
+      "title": "Flower corvette",
+      "year": 1943,
+      "mesh": {
+        "vertices": 18029,
+        "faces": 4296,
+        "paint": "Paint",
+        "paint_sha256": "cd39da7fa532def957ceff3d4ad532d029a59b8d6520a2ba9c93bf147308eceb",
+        "keys": 0
+      },
+      "projected_m": [
+        -239.99998474121094,
+        -177.4204864501953,
+        -7.096991539001465,
+        18.497060775756836
+      ]
+    },
+    "tclass": {
+      "title": "T class",
+      "year": 1943,
+      "mesh": {
+        "vertices": 27768,
+        "faces": 6651,
+        "paint": "Paint",
+        "paint_sha256": "3ef2c4ea05d8bd83c055c1a8b86dfb95fc7b7f352a0ad20c96092bbc56b710b5",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -379.9999694824219,
+        -41.60976028442383,
+        -25.37713623046875
+      ]
+    },
+    "viic": {
+      "title": "Type VIIC",
+      "year": 1943,
+      "mesh": {
+        "vertices": 29860,
+        "faces": 7153,
+        "paint": "Paint",
+        "paint_sha256": "5ca0a73cade1224dd466f85a3a7124880ea7035ce6796faea9e76a84a3230df0",
+        "keys": 0
+      },
+      "projected_m": [
+        -239.99998474121094,
+        -172.8999786376953,
+        -41.21565628051758,
+        -26.499523162841797
+      ]
+    },
+    "essex": {
+      "title": "Essex",
+      "year": 1944,
+      "mesh": {
+        "vertices": 29790,
+        "faces": 7193,
+        "paint": "Paint",
+        "paint_sha256": "62e8a92d8108be6f2167259f4cbfbb9f4d1d6ce2d05569269985fd49dc49c49a",
+        "keys": 0
+      },
+      "projected_m": [
+        -464.0,
+        -197.8673553466797,
+        -163.4542999267578,
+        -89.40727996826172
+      ]
+    },
+    "lst": {
+      "title": "LST-1",
+      "year": 1944,
+      "mesh": {
+        "vertices": 15992,
+        "faces": 3878,
+        "paint": "Paint",
+        "paint_sha256": "111c88eaa472db8bd171821154dfcc4e3c4e720dc26c2a1564d415c0b42065de",
+        "keys": 0
+      },
+      "projected_m": [
+        -179.99998474121094,
+        -79.92462921142578,
+        -149.95257568359375,
+        -117.14826965332031
+      ]
+    },
+    "cimarron": {
+      "title": "Cimarron",
+      "year": 1944,
+      "mesh": {
+        "vertices": 31398,
+        "faces": 7265,
+        "paint": "Paint",
+        "paint_sha256": "9dc3462fae43d2483c1bc0a64cebaacda61ad52b9ca4d39e2d7cc1f102dc7393",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -294.9246826171875,
+        -232.30746459960938,
+        -188.29522705078125
+      ]
+    },
+    "casablanca": {
+      "title": "Casablanca",
+      "year": 1944,
+      "mesh": {
+        "vertices": 22372,
+        "faces": 5331,
+        "paint": "Paint",
+        "paint_sha256": "3f86d0a2252c8e98a2c8148bb52c0587fd47fa4734460a815a61f015080298cf",
+        "keys": 0
+      },
+      "projected_m": [
+        -240.0,
+        -83.75077819824219,
+        -233.98696899414062,
+        -181.2518310546875
+      ]
+    },
+    "b1": {
+      "title": "Type B1",
+      "year": 1944,
+      "mesh": {
+        "vertices": 23356,
+        "faces": 5572,
+        "paint": "Paint",
+        "paint_sha256": "48d20f294093186a2afb9694e6cb4bcb26bccdafc916f55951f2a54b852c8576",
+        "keys": 0
+      },
+      "projected_m": [
+        -463.9999694824219,
+        -355.2999572753906,
+        -270.20245361328125,
+        -251.78453063964844
+      ]
+    },
+    "gato": {
+      "title": "Gato",
+      "year": 1944,
+      "mesh": {
+        "vertices": 23852,
+        "faces": 5710,
+        "paint": "Paint",
+        "paint_sha256": "6047b740a698a77f6921519c2a91dfae3560187650470adc524a9137f522c240",
+        "keys": 0
+      },
+      "projected_m": [
+        -239.99998474121094,
+        -144.99998474121094,
+        -269.63751220703125,
+        -252.10426330566406
+      ]
+    },
+    "emory": {
+      "title": "Emory S. Land",
+      "year": 1987,
+      "mesh": {
+        "vertices": 44266,
+        "faces": 10876,
+        "paint": "Paint",
+        "paint_sha256": "19644ad09de39025ebb597003cc878289ba6422b28c9ba1542231b77d25ef7f8",
+        "keys": 0
+      },
+      "projected_m": [
+        33.99998474121094,
+        230.37525939941406,
+        167.37196350097656,
+        227.0
+      ]
+    },
+    "yellowstone": {
+      "title": "Yellowstone",
+      "year": 1987,
+      "mesh": {
+        "vertices": 40878,
+        "faces": 10032,
+        "paint": "Paint",
+        "paint_sha256": "65328a29bcebd033619b978ae6e8471fd868829197e3ca0595167ee2cb3cc7ff",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        454.3752746582031,
+        167.37196350097656,
+        226.62841796875
+      ]
+    },
+    "ugra": {
+      "title": "Ugra",
+      "year": 1987,
+      "mesh": {
+        "vertices": 38134,
+        "faces": 9351,
+        "paint": "Paint",
+        "paint_sha256": "a8386a7220c81485d976a7e699201cee7294f1ec48b23342147f71d1f83afe6a",
+        "keys": 0
+      },
+      "projected_m": [
+        33.9999885559082,
+        222.67529296875,
+        101.19315338134766,
+        154.76419067382812
+      ]
+    },
+    "edenton": {
+      "title": "Edenton",
+      "year": 1987,
+      "mesh": {
+        "vertices": 23928,
+        "faces": 5510,
+        "paint": "Paint",
+        "paint_sha256": "496b754acbad86e709b1610292c769c67811e48707e5019acd65c5b572607a43",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        344.146728515625,
+        105.87841796875,
+        138.96893310546875
+      ]
+    },
+    "spruance": {
+      "title": "Spruance",
+      "year": 1987,
+      "mesh": {
+        "vertices": 38188,
+        "faces": 9308,
+        "paint": "Paint",
+        "paint_sha256": "b75c17a074ab3a396f4777d50d15826dc73ab23104cc20679944c56a61659c06",
+        "keys": 0
+      },
+      "projected_m": [
+        34.0,
+        206.2384490966797,
+        42.55944061279297,
+        88.58538818359375
+      ]
+    },
+    "udaloy": {
+      "title": "Udaloy I",
+      "year": 1987,
+      "mesh": {
+        "vertices": 9626,
+        "faces": 6242,
+        "paint": "Paint",
+        "paint_sha256": "78a5fc180a2ec40b9d61643bd6ff69a43e7183720d1b8550c7212c374847afa5",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        423.7381591796875,
+        42.0921516418457,
+        87.34544372558594
+      ]
+    },
+    "sovremenny": {
+      "title": "Sovremenny",
+      "year": 1987,
+      "mesh": {
+        "vertices": 9312,
+        "faces": 5952,
+        "paint": "Paint",
+        "paint_sha256": "481b534b09c0f438a03e064e78aa76d50fc443ef7efc8bae9c560b4766fe3f91",
+        "keys": 0
+      },
+      "projected_m": [
+        33.9999885559082,
+        192.7381591796875,
+        -18.689462661743164,
+        29.484384536743164
+      ]
+    },
+    "perry": {
+      "title": "Oliver Hazard Perry",
+      "year": 1987,
+      "mesh": {
+        "vertices": 28840,
+        "faces": 7062,
+        "paint": "Paint",
+        "paint_sha256": "dede2fd5a6e853c238bfac0f662d9899dcb2f5b0c0f3a9d1b0a43e6aa64d4f50",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        394.5384521484375,
+        -16.57209014892578,
+        22.888484954833984
+      ]
+    },
+    "type22": {
+      "title": "Type 22",
+      "year": 1987,
+      "mesh": {
+        "vertices": 35884,
+        "faces": 8476,
+        "paint": "Paint",
+        "paint_sha256": "5bd1f2fae6b9c43541969e97cacbd51316e37879f09091376e64b0bcd51b28dc",
+        "keys": 0
+      },
+      "projected_m": [
+        33.9999885559082,
+        165.3812255859375,
+        -68.0661849975586,
+        -31.297225952148438
+      ]
+    },
+    "type42": {
+      "title": "Type 42",
+      "year": 1987,
+      "mesh": {
+        "vertices": 35316,
+        "faces": 8322,
+        "paint": "Paint",
+        "paint_sha256": "4bc51c9ba6f7b976ba1f9ccec9cca1e9340a971d3ca60e32afbefb5df9357c13",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        383.0570068359375,
+        -67.8855209350586,
+        -31.619096755981445
+      ]
+    },
+    "typhoon": {
+      "title": "Typhoon",
+      "year": 1987,
+      "mesh": {
+        "vertices": 11992,
+        "faces": 4317,
+        "paint": "Paint",
+        "paint_sha256": "4b7a22230dd82c283dd011aa0517a33dc4ba784f86bdc79344623ccd2990b0eb",
+        "keys": 0
+      },
+      "projected_m": [
+        33.9999885559082,
+        209.0,
+        -121.85894012451172,
+        -80.67395782470703
+      ]
+    },
+    "oscar": {
+      "title": "Oscar I",
+      "year": 1987,
+      "mesh": {
+        "vertices": 7110,
+        "faces": 5294,
+        "paint": "Paint",
+        "paint_sha256": "36b0cc641b211d78b9204ea5b9a94efbf00e89b8963e0c2158add9270c24b3d4",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        400.4999694824219,
+        -120.37737274169922,
+        -85.82294464111328
+      ]
+    },
+    "resolution": {
+      "title": "Resolution",
+      "year": 1987,
+      "mesh": {
+        "vertices": 8680,
+        "faces": 3335,
+        "paint": "Paint",
+        "paint_sha256": "12e30f64fdb567956d5e5700b612e0b7881fc519a20fff9675d283aa4f7df7dd",
+        "keys": 0
+      },
+      "projected_m": [
+        33.9999885559082,
+        163.5,
+        -162.10568237304688,
+        -134.46670532226562
+      ]
+    },
+    "losangeles": {
+      "title": "Los Angeles",
+      "year": 1987,
+      "mesh": {
+        "vertices": 8190,
+        "faces": 6902,
+        "paint": "Paint",
+        "paint_sha256": "7e502a203d7dc1b9fc10819483ae2deeeee40dc388730c58dc60d09020eecb87",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        367.70001220703125,
+        -162.23117065429688,
+        -137.60140991210938
+      ]
+    },
+    "foxtrot": {
+      "title": "Foxtrot",
+      "year": 1987,
+      "mesh": {
+        "vertices": 7300,
+        "faces": 5564,
+        "paint": "Paint",
+        "paint_sha256": "6edc56d13e82984d254eeff44f774b03004f60b0ada022bfbca504f0f5f2bece",
+        "keys": 0
+      },
+      "projected_m": [
+        34.0,
+        124.83522033691406,
+        -199.47171020507812,
+        -175.26992797851562
+      ]
+    },
+    "tango": {
+      "title": "Tango",
+      "year": 1987,
+      "mesh": {
+        "vertices": 6332,
+        "faces": 4890,
+        "paint": "Paint",
+        "paint_sha256": "30d602364528ca0f3e5c4a2c1a7331b7b6ecbf1e652970a0fe8e358b1d6509c6",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        347.5303955078125,
+        -199.81356811523438,
+        -174.8389129638672
+      ]
+    },
+    "sturgeon": {
+      "title": "Sturgeon",
+      "year": 1987,
+      "mesh": {
+        "vertices": 9060,
+        "faces": 7604,
+        "paint": "Paint",
+        "paint_sha256": "a2247f4e661acbc6785ead3fa051e97d9af05bb3691947aafb2bc2c5773e4827",
+        "keys": 0
+      },
+      "projected_m": [
+        34.000003814697266,
+        123.10000610351562,
+        -236.90037536621094,
+        -212.42132568359375
+      ]
+    },
+    "swiftsure": {
+      "title": "Swiftsure",
+      "year": 1987,
+      "mesh": {
+        "vertices": 8430,
+        "faces": 7096,
+        "paint": "Paint",
+        "paint_sha256": "b9dcfe7409fd694b86aa3e6ce63fe845f6cb0c3a0351bf5725c89885028cdc95",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        340.9000244140625,
+        -236.67599487304688,
+        -212.52586364746094
+      ]
+    },
+    "alfa": {
+      "title": "Alfa",
+      "year": 1987,
+      "mesh": {
+        "vertices": 5431,
+        "faces": 2566,
+        "paint": "Paint",
+        "paint_sha256": "c1c1abc9f335ad25ecec7efc2ae9ff98cc1bce4c5d750af15b2ee1c60ae1f6b3",
+        "keys": 0
+      },
+      "projected_m": [
+        33.999996185302734,
+        115.39999389648438,
+        -275.3922119140625,
+        -251.64468383789062
+      ]
+    },
+    "kilo": {
+      "title": "Kilo",
+      "year": 1987,
+      "mesh": {
+        "vertices": 6906,
+        "faces": 2843,
+        "paint": "Paint",
+        "paint_sha256": "470e3470a2d2311cf79144622faa50c5173500f90f2554d88cb5ab425578e249",
+        "keys": 0
+      },
+      "projected_m": [
+        257.9999694824219,
+        330.5999755859375,
+        -274.318359375,
+        -249.50814819335938
+      ]
+    }
+  },
+  "external_dependencies": [],
+  "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0."
+}

@@ -1,5 +1,7 @@
 # Twelve North Atlantic crossing vessels
 
+[Four-era fleet](FOUR_ERAS.md) · The roster now has 38 selectable crossings, including the original twelve. See the new rebuild instructions for the complete register.
+
 [Scale study #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [comparisons #8](https://github.com/bpuryear/abyss-hunters/issues/8) · [first wave of the proposed register](https://github.com/bpuryear/abyss-hunters/pull/199)
 
 [Scheduled Iowa and its animated battery](IOWA_BATTERY.md) · Encounter 5 with Scheduled traffic retains a separate exterior from the twelve optional crossings.
@@ -48,10 +50,7 @@ Blender sources use metres, +Y forward and +Z up. GLBs use −Z forward and +Y u
 Use Blender 4.3.2, Node 24 and the repository dependencies. The packer uses the existing mesh format. The assembled scene is optional and independent of the game build.
 
 ```sh
-for script in tools/atlantic12/tools/*.py
-do
-  blender -b --factory-startup -t 1 --python-exit-code 1 -P "$script"
-done
+sh tools/eras/rebuild.sh
 blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/atlantic12/scene/assemble.py
 node tools/pack-naval.mjs tools/atlantic12/models
 node tools/check-naval.mjs tools/atlantic12/models
