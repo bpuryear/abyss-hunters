@@ -1,5 +1,5 @@
 // BUILD=dist/Abyss.html RIG=1 OUT=results/krivak-patrol node tools/krivak-patrol.mjs
-// SMALL=1 selects laptop size. CLIP=1 records six seconds after restore.
+// SCALE=120 selects larger UI. FHD=1 uses 1920×1080. CLIP=1 records six seconds after restore.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -9,20 +9,24 @@ import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
 const rig=process.env.RIG==='1'
-const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
+const scale=Number(process.env.SCALE||100)
+const viewport=process.env.FHD==='1'?{width:1920,height:1080}:
+  process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/krivak-patrol'
 const file=pathToFileURL(process.env.BUILD||'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const ship=vesselFor({region:2,transit:''},'C06')
 assert.equal(ship.name,'Krivak I')
 const body=await readFile(file),url='http://localhost/play'
-const report={sha256:hash(body),viewport,ship,shots:[],errors:[],passed:false}
+const report={sha256:hash(body),viewport,scale,ship,shots:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 try{
   report.browser=browser.version()
-  const p=await browser.newPage({offline:true,viewport})
+  const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+  ]}})
   p.setDefaultTimeout(12000)
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})

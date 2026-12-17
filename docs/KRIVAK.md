@@ -70,3 +70,24 @@ do
   VIEW=$view blender -b results/krivak/Krivak-1987.blend --python-exit-code 1 -P tools/krivak-portrait.py -- results/krivak
 done
 ```
+
+## Integration on the wartime helm
+
+Build compared [c2a0237c](evidence/krivak/old.json) with the [integrated patrol](evidence/krivak/new.json) at 1440×900 with 120% UI, then repeated the [integrated patrol at 1920×1080](evidence/krivak/fhd.json) with 100% UI. In both builds Tern appears as Krivak I at 3.55 km. At 1440 all eight corresponding views match on camera coordinates, ship position, subject and clock. The 1920 run uses different framing and matches positions, subjects and clock. Each ship draw went from 3,740 to 17,320 triangles at close range. The offline build grew by 22,688 bytes. The three runs have identical saved journal hashes. Both integrated runs checked seven moving parts through pause, Photo and reload. Home read “Your boat · Sable”. All 1,812 tests passed. GPU cost on M2 remains unmeasured.
+
+Two independent Astra reviewers each read one unlabeled pair of full-size Chromium stills. Images below are WebP copies.
+
+| View | Earlier | Integrated | Assessment |
+| --- | --- | --- | --- |
+| Under way | [F](evidence/krivak/F.webp) | [G](evidence/krivak/G.webp) | Preferred G for warship recognition. F looked civilian. At first glance the reader attributed the helm to Tern, then correctly identified Sable. [Roadmap review #381](https://github.com/bpuryear/abyss-hunters/issues/381). |
+| Beam | [J](evidence/krivak/J.webp) | [H](evidence/krivak/H.webp) | Preferred H for the stepped mounts and bridge. Glare stayed below the bow. Fine rigging and the radar mesh looked jagged. |
+
+[Transition measurements](evidence/krivak/transitions.json) sample 288 poses over 12 seconds. Switching the rig to distant detail or either damage state resets parts to their starting pose. Maximum displacement from the animated position was 8.68 m on the rotating screen and 3.86 m on a barrel. Restoring near detail and zero loss recovered every tested position. These direct geometry checks do not establish how visible the reset is in motion. Art owns follow-up on this discontinuity.
+
+Use the offline build command above. For the original run supply the earlier HTML via BUILD and omit RIG.
+
+```sh
+SCALE=120 RIG=1 OUT=results/tern-laptop node tools/krivak-patrol.mjs
+FHD=1 RIG=1 OUT=results/tern-desktop node tools/krivak-patrol.mjs
+node tools/tern-transition.mjs
+```
