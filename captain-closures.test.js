@@ -234,3 +234,50 @@ test('Reid compares both exits against one UTC scale without using the journal l
   assert.ok(order(s,'bookExit'))
   assert.doesNotMatch(review(s).html,/bookedPin|If booked/)
 })
+
+test('Only an observed early arrival explains a missing booking before the cutoff',()=>{
+  const s=pierReturn(510,true)
+  const advance=to=>{while(s.time<to){step(s);respond(s)}}
+  advance(565)
+  const before=review(s).html
+  assert.match(before,/Book before 06:12 UTC or Fjord’s arrival/)
+  assert.doesNotMatch(before,/Booking closed|06:09:26/)
+  const booked=structuredClone(s)
+  assert.ok(order(booked,'bookExit'))
+  step(booked)
+  respond(booked)
+  assert.match(review(booked).html,/East exit booked at 06:09:25 UTC/)
+  assert.doesNotMatch(review(booked).html,/Booking closed/)
+  advance(566)
+  const closed=/Booking closed · Fjord arrived 06:09:26 UTC/
+  assert.match(review(s).html,closed)
+  assert.equal(order(structuredClone(s),'bookExit'),false)
+  for(const change of [{reports166:false},{exitBooking:{lane:'main',time:565}},{plan:{...s.battle.plan,seconds:1}}]){
+    const other=structuredClone(s)
+    Object.assign(other.battle,change)
+    assert.doesNotMatch(review(other).html,/Booking closed/)
+  }
+  advance(719)
+  assert.match(review(s).html,closed)
+  advance(720)
+  assert.doesNotMatch(review(s).html,/Booking closed|Book before/)
+})
+
+test('West requires steering and retains its longer wait when East is booked',()=>{
+  const start=pierReturn(510,true)
+  assert.match(review(start).html,/No entry if switched without steering/)
+  for(const [book,guide,finish] of [[false,false,2700],[false,true,1627],[true,true,1825]]){
+    const s=structuredClone(start)
+    if(book)assert.ok(order(s,'bookExit'))
+    assert.ok(order(s,'selectExit'))
+    assert.equal(s.goal.hold,book?210:12)
+    assert.equal(s.battle.guided,false)
+    if(guide){
+      order(s,'guide')
+      order(s,'speed',9)
+    }
+    while(!s.result&&s.time<2700){step(s);respond(s)}
+    assert.equal(s.time,finish)
+    assert.equal(s.result,guide?'win':'ceasefire')
+  }
+})
