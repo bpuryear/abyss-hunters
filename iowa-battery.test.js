@@ -31,7 +31,7 @@ test('Only scheduled 1987 Iowa gets the new battery and plating',()=>{
   const {position,normal,color}=g.attributes
   assert.ok(position.count<20000*3)
   assert.ok(g.index.array instanceof Uint16Array)
-  assert.ok(g.index.count<=25000*3)
+  assert.ok(g.index.count<=29500*3)
   for(const a of [position,normal,color]){
     assert.equal(a.count,position.count)
     assert.ok(a.array.every(Number.isFinite))
@@ -141,7 +141,7 @@ test('Four close-in positions keep the radar on the housing as each cluster elev
   assert.deepEqual(guardPose(24),guardPose(0))
   assert.equal(guards.length,4)
   assert.deepEqual(guards.map(t=>t.pivot.map(Math.round)),
-    [[-7,22,-21],[-7,22,4],[7,22,-21],[7,22,4]])
+    [[-7,22,-21],[-7,22,11],[7,22,-21],[7,22,11]])
   const cue=angles=>poseBattery(batteryPose(0),secondaryPose(0),angles)
   const tips=()=>guards.map(t=>vector(p,t.rifles[0].ranges.at(-1)[1]-1))
   for(const t of guards)assert.equal(t.rifles.length,1)
@@ -162,7 +162,7 @@ test('Four close-in positions keep the radar on the housing as each cluster elev
   const moving=p.array.slice()
   animateDeck(5,12,0,false,0)
   const end=g.drawRange.count
-  assert.ok(end<=17500*3)
+  assert.ok(end<=19000*3)
   const visible=new Set(g.index.array.subarray(0,end))
   for(const t of guards)for(const part of [t,...t.rifles]){
     const [core,detail]=part.ranges
@@ -208,4 +208,52 @@ test('Indexing preserves seam colors, normals, moving boundaries and the cloth s
   const flat=g.toNonIndexed()
   for(const key of ['position','normal','color'])
     assert.ok(flat.attributes[key].array.every((v,i)=>v===reference.attributes[key].array[i]),key)
+})
+
+test('Iowa keeps eight closed boxes and four covered racks on both sides through LOD',()=>{
+  const boat=build()
+  const g=boat.children[0].geometry,p=g.attributes.position
+  const down=(x,z)=>new Raycaster(new Vector3(x,25,z),new Vector3(0,-1,0))
+    .intersectObject(boat)[0]?.point.y
+  for(const near of [true,false]){
+    boat.userData.animateDeck(1,12,.4,near,0)
+    // Dirty ranges include all 38 moving parts and the flag. Static
+    // galleries must leave the upload below the previous 537,024 bytes.
+    const bytes=[p,g.attributes.normal].flatMap(a=>a.updateRanges).reduce((n,r)=>n+4*r.count,0)
+    assert.ok(bytes<537024)
+    for(const s of [-1,1]){
+      // Sample each lid at both ends. The forward pair lies athwartships,
+      // while the pair behind the second stack narrows towards the stern.
+      for(const end of [-2,2]){
+        for(const z of [1.5,5.48])
+          assert.ok(Math.abs(down(s*(8.03+end),z)-(near?21.15:21.11))<.001)
+        for(const z of [32.97,39.04])
+          assert.ok(Math.abs(down(s*(8.89-.53*end),z+.85*end)-(near?20.7:20.66))<.001)
+      }
+      // One ray normal to the center of each recessed red cover. Only
+      // the canister in the expected row and column can intercept it.
+      for(const z of [17.7,21.5])for(const u of [-.48,.48])for(const h of [-.43,.43]){
+        const along=.5*h-Math.sqrt(.75)*2.24
+        const target=new Vector3(s*8.22+Math.cos(1.05)*u-s*Math.sin(1.05)*along,
+          19.02+2.14+Math.sqrt(.75)*h+1.12,z+s*Math.sin(1.05)*u+Math.cos(1.05)*along)
+        const outward=new Vector3(s*Math.sin(1.05)*Math.sqrt(.75),.5,-Math.cos(1.05)*Math.sqrt(.75))
+        const ray=new Raycaster(target.clone().add(outward),outward.negate())
+        const hit=ray.intersectObject(boat)[0]
+        assert.ok(hit && hit.point.distanceTo(target)<1e-4)
+        assert.ok(hit.face.normal.dot(ray.ray.direction)<-.999)
+      }
+    }
+  }
+})
+
+test('Normal tolerance removes panel noise but preserves distinct corners',()=>{
+  const b=deckBuffers(2)
+  b.tri(0x234567,[0,0,0],[1,0,0],[1,1,0])
+  b.tri(0x234567,[0,0,0],[1,1,0],[0,1,0])
+  const g=b.finish(),n=g.attributes.normal
+  n.setX(3,1e-6)
+  n.setX(4,1e-3)
+  indexDeck(g,[],6)
+  assert.equal(g.index.getX(0),g.index.getX(3))
+  assert.notEqual(g.index.getX(2),g.index.getX(4))
 })

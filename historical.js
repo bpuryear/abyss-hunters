@@ -31,7 +31,7 @@ function buildHull(unit,year,playerHull,flexible,atlantic){
   // estimates are allocation hints. Refit changes need no count updates.
   const flight=year===1987&&shape==='carrier'&&unit.name==='Invincible'
   const battleship=year===1987&&shape==='capital'&&unit.name==='Iowa'
-  const buffers=flight||battleship?deckBuffers(flight?17072:24984):null
+  const buffers=flight||battleship?deckBuffers(flight?17072:29084):null
   const tri=buffers?.tri??((col,a,b,d)=>{
     p.push(...a,...b,...d)
     tint.setHex(col)
