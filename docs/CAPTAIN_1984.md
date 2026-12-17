@@ -941,3 +941,20 @@ Run `node --test captain-survey-pier.test.js captain-survey-pier-history.test.js
 One independent Astra reader recognized the completed report, four remaining minutes and delivery requirement. They were unsure about pickup time and the value of an assist. Human discovery remains open.
 
 For the [assigned comparison](evidence/volunteer-pier/assigned.json) run `node tools/survey-pier.mjs` without the flag. The same pickup and return earned one assignment instead of a free patrol assist. Separately, `node tools/captain-volunteer.mjs` [plays the invitation from departure](evidence/volunteer-pier/depart.json). Morrow sailed after the report and stayed when the player ignored the request. Both comparisons ran at 1440×900 with 120% text and 1920×1080 with 100% text on the same offline build.
+
+### Time away after volunteering
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #1 · #5 · #102. On the second departure with Morrow waiting, the [previous board](evidence/volunteer-estimates/before.jpg) estimated only the ordinary free patrol. Compare the routes from [West Sound](evidence/volunteer-estimates/1440-west.jpg) and [Linden Roads](evidence/volunteer-estimates/1920-linden.jpg). The highlighted column follows the selected exit. To volunteer from West Sound, change the initial course to 022° at sea or select Linden before departure. Answer the call in Orders.
+
+| Route at 9 kn | East estimate | East UTC | West estimate | West UTC |
+|---|---|---|---|---|
+| Direct from West Sound | 22–27 min | 06:22:58 | 25–30 min | 06:29:21 |
+| Via Linden without reporting | 22–27 min | 06:22:57 | 29–33 min | 06:32:36 |
+| Report only | 23–28 min | 06:24:00 | 30–34 min | 06:33:18 |
+| Report and pier | 35–39 min | 06:35:11 | 34–43 min | 06:42:29 |
+
+Run `node --test captain-estimates.test.js`. The 12 free returns cover both areas, all three options and both exits. Four assigned survey controls took the same times as the report routes. The volunteer runs answered at 06:08, sent at 06:09:09 and collected supplies at 06:16 when taking the detour. Only the detour hit closures. East reopened at 06:35. West lost 206 seconds of hold progress and restarted at 06:39. The forecasts assume the stated route and speed. A later change of course can affect arrival.
+
+After `npm run build && npm run offline`, run `node tools/recovery-estimates.mjs --survey` and `node tools/captain-areas.mjs`. For the [earlier board](evidence/volunteer-estimates/before.json), point BUILD at the offline file from 7a31a97 and add `--prior-free` to the first command. The [final comparison](evidence/volunteer-estimates/report.json) checks the highlighted column on every row, switching areas, changing orders and cancelling a stay without changing the port save. The [launch and reload runs](evidence/volunteer-estimates/areas.json) check the helm and unaccepted invitation on both displays, 1440×900 at 120% and 1920×1080 at 100%.
+
+An early version highlighted East on both report rows when West was selected. An independent Astra reader also found the reserved crossing unclear. After correcting the selection and explaining the reset, another reader identified the selected exit, hold loss and optional actions. The destination for delivery and whether reporting requires volunteering were unclear to them on this screen. Human interpretation remains open.

@@ -53,7 +53,7 @@ for(const [choice,seed,heading,side] of [['survey',8,22,'east'],['replacement',7
   })
 }
 
-test('Linden survey at 9 kn reaches both closures only via West Pier',()=>{
+test('Survey estimates flag both closures only via West Pier',()=>{
   const plan=patrolEstimate('survey',8)
   assert.equal(plan.speed,9)
   assert.equal(plan.pier.minutes,8)
@@ -61,45 +61,79 @@ test('Linden survey at 9 kn reaches both closures only via West Pier',()=>{
   assert.deepEqual(plan.west,{selected:false,low:30,high:34,delayed:false})
   assert.deepEqual(plan.pier.east,{selected:true,low:35,high:39,delayed:true})
   assert.deepEqual(plan.pier.west,{selected:false,low:34,high:43,delayed:true})
-
-  function advance(s,until){
-    while(!s.result&&s.time<until){step(s);respond(s)}
-  }
-  const start=startCareerPatrol('survey',false,8,true)
-  order(start,'heading',22)
-  advance(start,480)
-  order(start,'speed',0)
-  advance(start,550)
-  assert.equal(start.battle.career.survey.at,549)
-
-  for(const exit of ['east','west'])for(const detour of [false,true]){
-    const s=structuredClone(start)
-    if(detour){
-      order(s,'heading',255)
-      order(s,'speed',9)
-      advance(s,960)
-      assert.ok(order(s,'takeSupplies'))
-    }
-    if(exit==='west')order(s,'selectExit')
-    order(s,'guide')
-    order(s,'speed',plan.speed)
-    if(detour){
-      // East arrives during the diversion. West loses 206 seconds to Morrow.
-      const [close,open,held]=exit==='east'?[1800,2100,0]:[2220,2340,206]
-      for(const [time,seconds] of [[close-1,held],[close,0],[open-1,0],[open,1]]){
-        advance(s,time)
-        assert.equal(s.battle.plan.seconds,seconds,exit+' at '+time)
-      }
-    }
-    advance(s,2700)
-    assert.equal(s.result,'win')
-    assert.equal(s.goal.name.toLowerCase(),exit+' exit')
-    assert.equal(s.battle.career.survey.at,549)
-    assert.equal(s.battle.career.suppliesAt,detour?960:undefined)
-    const estimate=(detour?plan.pier:plan)[exit]
-    assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,exit+' at '+s.time+' s, pickup='+detour)
-  }
 })
+
+function advance(s,until){
+  while(!s.result&&s.time<until){step(s);respond(s)}
+}
+
+for(const [mission,linden] of [['survey',false],['explore',false],['explore',true]]){
+  const free=mission==='explore'
+  const area=free?(linden?'Linden':'West Sound'):'Assigned survey'
+  test(area+' at 9 kn matches the return estimates and waits only via West Pier',()=>{
+    const survey=patrolEstimate('survey',8)
+    const plan=free?patrolEstimate('explore',8,linden):survey
+    const start=startCareerPatrol(mission,false,8,true,linden)
+    assert.equal(start.speed,plan.speed)
+    assert.equal(plan.speed,9)
+    assert.equal(plan.east.selected,start.goal.name==='East exit')
+
+    function finish(s,exit,estimate){
+      if(!plan[exit].selected)order(s,'selectExit')
+      order(s,'guide')
+      order(s,'speed',plan.speed)
+      assert.equal(s.goal.name.toLowerCase(),exit+' exit')
+      assert.equal(estimate.delayed,Boolean(s.battle.career.suppliesAt))
+      if(estimate.delayed){
+        // East arrives during the diversion. West loses 206 seconds to Morrow.
+        const [close,open,held]=exit==='east'?[1800,2100,0]:[2220,2340,206]
+        for(const [time,seconds] of [[close-1,held],[close,0],[open-1,0],[open,1]]){
+          advance(s,time)
+          assert.equal(s.battle.plan.seconds,seconds,exit+' at '+time)
+        }
+      }
+      advance(s,2700)
+      assert.equal(s.result,'win')
+      assert.equal(s.battle.career.mission,mission)
+      assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,exit+' at '+s.time+' s')
+    }
+
+    if(free)for(const exit of ['east','west']){
+      const s=structuredClone(start)
+      if(linden){
+        order(s,'heading',22)
+        advance(s,528)
+      }
+      finish(s,exit,plan[exit])
+      assert.equal(s.battle.career.survey,undefined)
+      assert.equal(s.battle.career.suppliesAt,undefined)
+    }
+
+    order(start,'heading',22)
+    advance(start,480)
+    if(free){
+      const before=structuredClone(start)
+      assert.ok(order(start,'volunteerSurvey'))
+      for(const key of ['time','targetDepth','targetHeading','targetSpeed'])assert.equal(start[key],before[key])
+    }
+    order(start,'speed',0)
+    advance(start,550)
+    assert.equal(start.battle.career.survey.at,549)
+    for(const exit of ['east','west'])for(const detour of [false,true]){
+      const s=structuredClone(start)
+      if(detour){
+        order(s,'heading',255)
+        order(s,'speed',9)
+        advance(s,960)
+        assert.ok(order(s,'takeSupplies'))
+      }
+      finish(s,exit,(detour?survey.pier:survey)[exit])
+      assert.equal(s.battle.career.survey.volunteeredAt,free?480:undefined)
+      assert.equal(s.battle.career.survey.at,549)
+      assert.equal(s.battle.career.suppliesAt,detour?960:undefined)
+    }
+  })
+}
 
 test('Reid can compare the pier detour and both exit holds before departure',()=>{
   const plan=patrolEstimate('recovery',10)
@@ -111,9 +145,6 @@ test('Reid can compare the pier detour and both exit holds before departure',()=
   assert.deepEqual(plan.pier.east,{selected:false,low:35,high:39,delayed:true})
   assert.equal(patrolEstimate('replacement',10).pier,undefined)
   const start=startCareerPatrol('recovery',false,10)
-  function advance(s,until){
-    while(!s.result&&s.time<until){step(s);respond(s)}
-  }
   order(start,'heading',323)
   advance(start,576)
   order(start,'speed',0)
