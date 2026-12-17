@@ -1,0 +1,559 @@
+{
+  "baseline": "49c9f922",
+  "candidate": "f3193b60",
+  "reports": {
+    "main49": {
+      "sha256": "2523bb742e92b3845f827a2a54155a5333e2cd8872b5a364733da359fe80d93f",
+      "browser": "156.0.8078.79",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "errors": [],
+      "C04": {
+        "seed": 1,
+        "contact": "\u25c6 Petrel\nVictor III\n3.31 km",
+        "speed": 6,
+        "home": "Your boat \u00b7 Sable",
+        "journalSha256": "4f4e58431e530720a78b8b1b198c77a154de7ea872fe15b41c0d0ce818b8003e",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": {
+          "C04-exterior.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-moving.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-beam.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-deck.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-quarter.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-stern.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-returned.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "C04-restored.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          }
+        }
+      },
+      "P9": {
+        "seed": 53,
+        "contact": "Transit\nOberon\nObservation only\n1.88 km",
+        "speed": 17.818589908069033,
+        "home": "Your boat \u00b7 Sable",
+        "journalSha256": "0020bbb40cb60d76a1ebc160d0092db20697ae71a48dfbf8642af574cee40f65",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": {
+          "P9-exterior.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-moving.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-beam.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-deck.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-quarter.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-stern.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-submerged.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-returned.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          },
+          "P9-restored.jpg": {
+            "calls": 1,
+            "triangles": 1992,
+            "angles": {}
+          }
+        }
+      }
+    },
+    "combined": {
+      "sha256": "63a0542244a34a5f6a79a8a384e41674c40852a7df440deebeb7dab32a779937",
+      "browser": "156.0.8078.79",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "errors": [],
+      "C04": {
+        "seed": 1,
+        "contact": "\u25c6 Petrel\nVictor III\n3.31 km",
+        "speed": 6,
+        "home": "Your boat \u00b7 Sable",
+        "journalSha256": "4f4e58431e530720a78b8b1b198c77a154de7ea872fe15b41c0d0ce818b8003e",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": {
+          "C04-exterior.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 0.20943951023931953
+            }
+          },
+          "C04-moving.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-beam.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-deck.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-quarter.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-stern.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-returned.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-restored.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.0943951023931953
+            }
+          }
+        }
+      },
+      "P9": {
+        "seed": 53,
+        "contact": "Transit\nOberon\nObservation only\n1.88 km",
+        "speed": 17.818589908069033,
+        "home": "Your boat \u00b7 Sable",
+        "journalSha256": "0020bbb40cb60d76a1ebc160d0092db20697ae71a48dfbf8642af574cee40f65",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": {
+          "P9-exterior.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.6219861239168767,
+              "Starboard": -0.6219861239168767
+            }
+          },
+          "P9-moving.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-beam.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-deck.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-quarter.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-stern.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-submerged.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-returned.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-restored.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 6.219861239168766,
+              "Starboard": -6.219861239168766
+            }
+          }
+        }
+      }
+    },
+    "compact": {
+      "sha256": "63a0542244a34a5f6a79a8a384e41674c40852a7df440deebeb7dab32a779937",
+      "browser": "156.0.8078.79",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "passed": true,
+      "errors": [],
+      "C04": {
+        "seed": 1,
+        "contact": "\u25c6 Petrel\nVictor III\n3.31 km",
+        "speed": 6,
+        "home": "Your boat \u00b7 Sable",
+        "journalSha256": "4f4e58431e530720a78b8b1b198c77a154de7ea872fe15b41c0d0ce818b8003e",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": {
+          "C04-exterior.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 0.20943951023931953
+            }
+          },
+          "C04-moving.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-beam.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-deck.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-quarter.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-stern.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-returned.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.3038346126325147
+            }
+          },
+          "C04-restored.jpg": {
+            "calls": 2,
+            "triangles": 4610,
+            "angles": {
+              "Screw": 2.0943951023931953
+            }
+          }
+        }
+      },
+      "P9": {
+        "seed": 53,
+        "contact": "Transit\nOberon\nObservation only\n1.88 km",
+        "speed": 17.818589908069033,
+        "home": "Your boat \u00b7 Sable",
+        "journalSha256": "0020bbb40cb60d76a1ebc160d0092db20697ae71a48dfbf8642af574cee40f65",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": {
+          "P9-exterior.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.6219861239168767,
+              "Starboard": -0.6219861239168767
+            }
+          },
+          "P9-moving.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-beam.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-deck.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-quarter.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-stern.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-submerged.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-returned.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 0.5586620559060562,
+              "Starboard": -0.5586620559060562
+            }
+          },
+          "P9-restored.jpg": {
+            "calls": 3,
+            "triangles": 5896,
+            "angles": {
+              "Port": 6.219861239168766,
+              "Starboard": -6.219861239168766
+            }
+          }
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "C04",
+      "triangles": 4610,
+      "far": 2862,
+      "bytes": 531648,
+      "glbBytes": 414512,
+      "errors": {
+        "position": 0,
+        "normal": 0.00019999999494757503,
+        "color": 0
+      },
+      "samples": 49,
+      "screws": 1
+    },
+    {
+      "id": "C04-LOD1",
+      "triangles": 2862,
+      "far": 2862,
+      "bytes": 531648,
+      "glbBytes": 280468,
+      "errors": {
+        "position": 0,
+        "normal": 0.00019999999494757503,
+        "color": 0
+      },
+      "samples": 49,
+      "screws": 1
+    },
+    {
+      "id": "P9",
+      "triangles": 5896,
+      "far": 3346,
+      "bytes": 678396,
+      "glbBytes": 549596,
+      "errors": {
+        "position": 0,
+        "normal": 0.00039999998989515007,
+        "color": 0
+      },
+      "samples": 49,
+      "screws": 2
+    },
+    {
+      "id": "P9-LOD1",
+      "triangles": 3346,
+      "far": 3346,
+      "bytes": 678396,
+      "glbBytes": 309716,
+      "errors": {
+        "position": 0,
+        "normal": 0.00039999998989515007,
+        "color": 0
+      },
+      "samples": 49,
+      "screws": 2
+    }
+  ],
+  "clearance": [
+    "C04.blend clearance passed at 49 poses",
+    "P9.blend clearance passed at 49 poses",
+    "C04-LOD1.blend clearance passed at 49 poses",
+    "P9-LOD1.blend clearance passed at 49 poses"
+  ],
+  "cpuMs": {
+    "old": {
+      "Victor III": {
+        "samples": [
+          17.2,
+          17.2,
+          11.1,
+          11.4,
+          12,
+          18.9,
+          15.4,
+          23
+        ],
+        "median": 16.3
+      },
+      "Oberon": {
+        "samples": [
+          18.3,
+          17.5,
+          9.3,
+          9.3,
+          12.6,
+          17.1,
+          13.2,
+          15.9
+        ],
+        "median": 14.55
+      }
+    },
+    "new": {
+      "Victor III": {
+        "samples": [
+          21.1,
+          26.8,
+          23.2,
+          24.5,
+          28.2,
+          19,
+          27.9,
+          22.3
+        ],
+        "median": 23.85
+      },
+      "Oberon": {
+        "samples": [
+          100.3,
+          29.1,
+          35.7,
+          35.7,
+          32.3,
+          30.9,
+          32.8,
+          34.1
+        ],
+        "median": 33.45
+      }
+    }
+  }
+}
