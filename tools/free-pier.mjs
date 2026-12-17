@@ -111,7 +111,7 @@ async function play(width,height,scale,route){
       await enter('#area'+area)
       const estimate=run[area]=await p.innerText('#returnEstimate')
       assert.match(estimate,area==='West'?/Direct return.*21–25 min.*25–30 min/s:/Via Linden.*21–25 min.*29–33 min/s)
-      assert.match(estimate,/Via West Pier.*24–29 min.*25–30 min/s)
+      assert.match(estimate,/Via West Pier \(338°\).*23–29 min.*26–30 min/s)
       assert.equal(await p.innerText('#returnEstimate thead .chosenExit'),area==='West'?'West exit':'East exit')
       assert.equal(await slot(),port)
       await shot(area==='West'?'board':'linden')

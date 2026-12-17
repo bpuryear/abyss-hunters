@@ -1,0 +1,259 @@
+{
+  "planned": true,
+  "browser": "156.0.8078.79",
+  "sha256": "e8d5f0f8040393a2010f9feb538e3dc2cff0ef29be76406ec589b53b07ab8e06",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "first",
+      "choice": "free",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "first",
+      "choice": "ferry",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 29–33 min",
+      "selected": "East · 21–25 min",
+      "fit": true,
+      "restoredHeading": 22
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "pier",
+      "choice": "explore",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia West Pier (338°)\t23–29 min\t26–30 min",
+      "selected": "West exit",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "pier",
+      "choice": "replacement",
+      "estimate": "Via West Pier (334°) at 9 kn · Est. time away incl. holds\nEast · 24–28 min\nWest · 26–30 min",
+      "selected": "West · 26–30 min",
+      "fit": true,
+      "restoredHeading": 334
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "mail",
+      "choice": "explore",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "selected": "West exit",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "mail",
+      "choice": "onward",
+      "estimate": "Via Lark (022°) at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–33 min",
+      "selected": "East · 21–25 min",
+      "fit": true,
+      "restoredHeading": 22
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "morrow",
+      "choice": "replacement",
+      "estimate": "Via West Pier (334°) at 9 kn · Est. time away incl. holds\nEast · 25–29 min\nWest · 26–30 min",
+      "selected": "West · 26–30 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "morrow",
+      "choice": "explore",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t22–27 min\t25–30 min\nReport only\t23–28 min\t30–34 min\nReport + pier\t35–39 min · May wait\t34–43 min · May wait",
+      "selected": "West exit",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "morrow",
+      "choice": "survey",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nSurvey only\t23–28 min\t30–34 min\n+ West Pier\t35–39 min · May wait\t34–43 min · May wait",
+      "selected": "East exit",
+      "fit": true,
+      "restoredHeading": 22
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "recorder",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 23–27 min\nWest · 27–31 min",
+      "selected": "West · 27–31 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "recorder",
+      "choice": "replacement",
+      "estimate": "Via West Pier (334°) at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 27–31 min",
+      "selected": "West · 27–31 min",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "id": "recorder",
+      "choice": "recovery",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+      "selected": "West exit",
+      "fit": true,
+      "restoredHeading": 323
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "first",
+      "choice": "free",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 25–30 min",
+      "selected": "West · 25–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "first",
+      "choice": "ferry",
+      "estimate": "Via pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 29–33 min",
+      "selected": "East · 21–25 min",
+      "fit": true,
+      "restoredHeading": 22
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "pier",
+      "choice": "explore",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia West Pier (338°)\t23–29 min\t26–30 min",
+      "selected": "West exit",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "pier",
+      "choice": "replacement",
+      "estimate": "Via West Pier (334°) at 9 kn · Est. time away incl. holds\nEast · 24–28 min\nWest · 26–30 min",
+      "selected": "West · 26–30 min",
+      "fit": true,
+      "restoredHeading": 334
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "mail",
+      "choice": "explore",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "selected": "West exit",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "mail",
+      "choice": "onward",
+      "estimate": "Via Lark (022°) at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–33 min",
+      "selected": "East · 21–25 min",
+      "fit": true,
+      "restoredHeading": 22
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "morrow",
+      "choice": "replacement",
+      "estimate": "Via West Pier (334°) at 9 kn · Est. time away incl. holds\nEast · 25–29 min\nWest · 26–30 min",
+      "selected": "West · 26–30 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "morrow",
+      "choice": "explore",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t22–27 min\t25–30 min\nReport only\t23–28 min\t30–34 min\nReport + pier\t35–39 min · May wait\t34–43 min · May wait",
+      "selected": "West exit",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "morrow",
+      "choice": "survey",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nSurvey only\t23–28 min\t30–34 min\n+ West Pier\t35–39 min · May wait\t34–43 min · May wait",
+      "selected": "East exit",
+      "fit": true,
+      "restoredHeading": 22
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "recorder",
+      "choice": "explore",
+      "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 23–27 min\nWest · 27–31 min",
+      "selected": "West · 27–31 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "recorder",
+      "choice": "replacement",
+      "estimate": "Via West Pier (334°) at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 27–31 min",
+      "selected": "West · 27–31 min",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "id": "recorder",
+      "choice": "recovery",
+      "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+      "selected": "West exit",
+      "fit": true,
+      "restoredHeading": 323
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
