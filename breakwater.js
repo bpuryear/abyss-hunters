@@ -7,6 +7,7 @@ import {exitOffer,transferPilot} from './return-pilot.js'
 import {updateDuty} from './patrol-duty.js'
 import {crossingTraffic} from './bluewater.js'
 import {moveConvoy,convoyEvent} from './convoy.js'
+import {launchTrack,impactTrack} from './weapon-track.js'
 import {beginWake,finishWake} from './resonance.js'
 import {moveEscort,updateCrossing,escortAt} from './crossing.js'
 import {validVoyage,voyageInfo,arrived} from './voyage.js'
@@ -107,10 +108,17 @@ export function validSortie(s){
       Number.isInteger(v.hit)&&v.hit>=-100&&v.hit<=s.time&&Number.isFinite(v.depth)&&v.depth>=0&&v.depth<=220
   })
 }
-export function available(s,v){
+export const prepSeconds={single:4,heavy:24,vls:8}
+const roundName=kind=>kind==='vls'?'VLS round':kind+' torpedo'
+export function available(s,v,kind='single'){
   const b=s.battle
   if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
-  if(b.career?.war)return b.ammo>0&&b.seen164[v.id]===true&&warTarget(b.career.mission,v.id)
+  if(b.career?.war){
+    if(b.seen164[v.id]!==true||!warTarget(b.career.mission,v.id))return false
+    if(kind==='vls')return v.kind==='ship'&&!b.vlsSpent
+    return b.ammo>0&&(kind==='single'||kind==='heavy'&&!b.career.heavySpent)
+  }
+  if(kind==='vls')return false
   if(v.kind==='site')return b.index===2&&!!b.strike
   return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||!v.loss)
 }
@@ -125,35 +133,46 @@ export function prepare(s,kind,report){
   if(kind==='cancel'){
     if(!b.prepared)return false
     delete b.prepared
-    log(s,report,'Tube preparation cancelled. Round retained.')
+    log(s,report,'Preparation cancelled. Round retained.')
     return true
   }
-  if(b.prepared||!['single','heavy'].includes(kind)||kind==='heavy'&&b.career.heavySpent)return false
+  if(b.prepared||typeof kind!=='string'||!Object.hasOwn(prepSeconds,kind))return false
   const v=s.contacts.find(v=>v.id===b.selected)
-  if(!available(s,v))return false
-  const seconds=kind==='heavy'?24:4
+  if(!available(s,v,kind))return false
+  const seconds=prepSeconds[kind]
   b.prepared={id:v.id,kind,readyAt:s.time+seconds}
-  log(s,report,'Preparing '+kind+' torpedo · '+v.name+' · '+seconds+' s.')
+  log(s,report,'Preparing '+roundName(kind)+' · '+v.name+' · '+seconds+' s.')
   return true
 }
 export function commit(s,report){
   const b=s.battle,v=s.contacts.find(v=>v.id===b.selected)
-  if(!available(s,v))return false
+  if(!available(s,v,b.prepared?.kind))return false
   if(b.career?.war){
     const tube=b.prepared
     if(tube?.id!==v.id||tube.readyAt>s.time)return false
-    if(tube.kind==='heavy'){
-      if(b.career.heavySpent)return false
-      b.career.heavySpent=true
-    }
+    if(tube.kind==='heavy')b.career.heavySpent=true
     b.committedKind=tube.kind
     delete b.prepared
   }
   b.committed=v.id
   b.pending=s.time+(v.kind==='site'?32:18)
   if(v.kind==='site')b.strike=0
-  else{b.ammo--;b.departure=s.time;beginWake(s,v)}
-  const message=b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
+  else{
+    b.departure=s.time
+    if(b.committedKind==='vls'){
+      b.vlsSpent=true
+      // Supply the separate round to the legacy wake so torpedo stock stays intact.
+      b.wake.stock[b.wake.card]++
+      beginWake(s,v)
+      b.wake.run.span=8
+      b.pending=s.time+24
+    }else{
+      b.ammo--
+      beginWake(s,v)
+    }
+    launchTrack(s,v)
+  }
+  const message=b.committedKind==='vls'?'VLS launched · '+v.name+'.':b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
   if(b.career?.war&&!v.loss){
     b.career.engagements.push({id:v.id,enemyAt:s.time+90})
     log(s,report,message+' Sink '+v.name+' within 90 s to prevent a counterstrike.','departure')
@@ -202,6 +221,7 @@ export function runTheatre(s,report,finish,random){
     const v=s.contacts.find(v=>v.id===b.committed)
     if(s.single)b.lastEvent=b.committed
     const stages=finishWake(s)*(b.committedKind==='heavy'?2:1)
+    if(stages&&v.kind!=='site')impactTrack(s,v)
     delete b.committedKind
     b.committed=null;b.pending=0
     if(b.wake)b.wake.missed=stages===0
@@ -251,7 +271,7 @@ export function runTheatre(s,report,finish,random){
   }
   if(b.prepared?.readyAt===s.time){
     const v=s.contacts.find(v=>v.id===b.prepared.id)
-    log(s,report,v.name+' · '+b.prepared.kind+' torpedo ready. Awaiting launch order.','tubeReady')
+    log(s,report,v.name+' · '+roundName(b.prepared.kind)+' ready. Awaiting launch order.','tubeReady')
   }
   // Honor a result on the last second. Expiry does not issue helm orders.
   if(b.career){

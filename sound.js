@@ -186,6 +186,11 @@ export function createSound() {
       burst(master, 860, .4, .12)
       note(master, 308, .10, .03, .21, 120)
       note(master, 246, .08, .16, .23, 105)
+    } else if (name === 'verticalLaunch') {
+      burst(master, 94, 1.6, 1.6)
+      note(master, 56, .24, .01, 1.8, 126, .06)
+      note(master, 153, .09, .12, 1.1, 302, .18)
+      burst(master, 670, .72, 1.7)
     } else if (name === 'departure') {
       // A latch, a rolling mechanical vibration, then a softer second clunk.
       burst(master, 1120, .68, .18)

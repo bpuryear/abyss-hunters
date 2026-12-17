@@ -1,4 +1,5 @@
 import './captain.css'
+import {weaponTrack} from './weapon-track.js'
 import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
 import {captainFlow} from './captain-flow.js'
@@ -402,7 +403,7 @@ const link=profileLink($('map'),$('profileMark'))
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
-const inWake=()=>!!(external&&!photo&&(!station||director)&&wakeCamera&&s?.battle?.wake?.run&&s.battle.pending-s.time>2)
+const inWake=()=>!!(external&&!photo&&(!station||director)&&wakeCamera&&(s?.battle?.weapon?weaponTrack(s)?.visible:s?.battle?.wake?.run&&s.battle.pending-s.time>2))
 function leaveStation(){
   if(!station)return
   if(shot)render.adoptMotion()
@@ -1346,7 +1347,7 @@ function cameraControls(){
     render?.releasePin()
   }
 }
-let chartTool,chartPaused
+let chartTool,chartPaused,weaponPlot,lastPlot=0
 function refresh(){
   // A held chart press must never turn into a different command on release.
   const tool=measuring?'measure':plotting?'waypoint':'heading'
@@ -1718,6 +1719,7 @@ function refresh(){
   patrolShell(shell,objective,inlineDamage,commandLine,projection)
   showQuickHint()
   cameraControls()
+  weaponPlot=null
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
@@ -1730,7 +1732,9 @@ function refresh(){
       $('plotNotice').hidden=true
     }
     const chartProjection=draft?.statement&&!external?draft.current:commandLine?.station?{...projection,check:commandLine.fix}:projection
-    map.draw(watchView(s),selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId))
+    const args=[watchView(s),selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId)]
+    if(weaponTrack(s)?.visible&&!draft)weaponPlot=args
+    map.draw(...args,acc)
   }else link.frame(null)
 }
 function relayDepth(){
@@ -2283,7 +2287,7 @@ function battleBriefLabel(state){
 }
 function singleOrders(){
   if(s.battle.career){
-    if(s.battle.career.war)return career.record(s)+"<p>Use Stations → Contacts to request a report, select an assigned hostile and prepare a round. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
+    if(s.battle.career.war)return career.record(s)+"<p>Use Stations → Contacts to request a report, select an assigned hostile and prepare a round. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
       survey&&optionalSupplies(s)?'Weather report sent to Morrow. Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Delivery to Faslane earns one West Pier assist.':
@@ -2938,12 +2942,26 @@ const actions={
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
   },
+  prepareVls:()=>prepareTube('vls'),
+  trackWeapon:async()=>{
+    if(inWake())return returnToSable()
+    if(!weaponTrack(s)?.visible||s.result||photo)return
+    manualCamera()
+    desk.close(false)
+    cancelSeek()
+    rate=1
+    wakeCamera=true
+    focusId=null
+    if(!external)await actions.external()
+    render?.cut()
+    refresh()
+  },
   prepareSingle:()=>prepareTube('single'),
   prepareHeavy:()=>prepareTube('heavy'),
   standDown:()=>prepareTube('cancel'),
   fire:()=>{
     if(order(s,'fire')){
-      sound.cue('departure')
+      sound.cue(s.battle.committedKind==='vls'?'verticalLaunch':'departure')
       if(s.battle.wake?.run){
         wakeCamera=autoCamera()||(station&&director)
         cancelSeek()
@@ -3038,6 +3056,7 @@ const actions={
   cuts:()=>{prefs.followHits=!prefs.followHits;wakeCamera=autoCamera()&&!!s.battle.wake?.run;options();refresh()},
   watchEvent:async()=>{
     if(!s?.single)return
+    if(weaponTrack(s)?.visible)return actions.trackWeapon()
     const review=stationReview(s)
     if(review){
       show('Station orders',review.html,'',true,'stationOrders')
@@ -3246,6 +3265,7 @@ const actions={
   direct:()=>{if(manualOrders(s))return;if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
   chart:()=>{
     if(quickPatrol)tips.complete('chart')
+    if(s?.battle?.weapon)wakeCamera=false
     view(false)
     refresh()
   },
@@ -3693,6 +3713,7 @@ function tick(){
   render?.sample(s)
   breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
+  if(inWake()&&s.battle.weapon?.end===s.time&&rate>1){cancelSeek();rate=1;acc=0}
   if(s.single&&!s.battle.career?.war&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){
     updateListening()
@@ -3768,7 +3789,11 @@ function tick(){
       stopReason='Drive heat'
     }
     if(station&&!photo)direct()
-    const event=external&&!station&&autoCamera()&&cameraEvent(s)
+    if(s.battle.weapon&&wakeCamera&&!weaponTrack(s)?.visible){
+      wakeCamera=false
+      render?.cut()
+    }
+    const event=external&&!station&&!weaponTrack(s)&&autoCamera()&&cameraEvent(s)
     if(event&&canObserve(event.id)){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'
@@ -3834,6 +3859,10 @@ function frame(now){
     const active=!seaRequest?.opening&&!paused&&!held&&!s.result&&!document.hidden
     const sea=external&&!panel.open
     adaptive.sample(now,active&&sea&&!photo&&prefs.quality==='adaptive')
+    if(active&&weaponPlot&&now-lastPlot>=50){
+      map.draw(...weaponPlot,acc)
+      lastPlot=now
+    }
     if(sea)drawSea(now/1000)
     if(prefs.stats){
       const text=meter.sample(now,active,sea?'Exterior '+focusId:live?'Crew':'Chart')

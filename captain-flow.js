@@ -75,7 +75,7 @@ export function captainFlow(show,launch,button,home){
     const resume=document.getElementById('continueCareer')
     resume.hidden=!slot.career&&!(slot.error&&slot.raw)
     resume.dataset.hint=slot.career?.version===2?'Commander '+slot.career.name+' · HMS Sable · '+(slot.replay?
-      warOrders[slot.replay.state.battle.career.mission].title+' · '+campaignStamp(slot.replay.state):'Operation report'):campaignHint(slot)
+      warOrders[slot.replay.state.battle.career.mission].title+' · '+campaignStamp(slot.replay.state)+' · VLS '+(slot.replay.state.battle.vlsSpent?'spent':'1 ready'):'Operation report'):campaignHint(slot)
   }
   let war
   function create(name='',priorSeed=7,back){
@@ -111,6 +111,7 @@ export function captainFlow(show,launch,button,home){
       <div class="warChoices">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
       <small>Stations → Contacts · Request a report and prepare a round. Return through either exit within 24 hours.</small>
+      <small id="verticalOrder"></small>
       <small>${slot.reports[0]?.heavySpent?'Heavy round expended. Two single hits required.':'One heavy round for the operation. Reserve it or spend it on this patrol.'}</small>
       <button class="sail" id="sailWar">Accept and sail</button>
       <button id="warBack">Back</button></div>`,'',false,'captain')
@@ -118,6 +119,8 @@ export function captainFlow(show,launch,button,home){
     function choose(key){
       for(const el of buttons)el.setAttribute('aria-pressed',String(el.dataset.war===key))
       document.getElementById('warBrief').textContent=warOrders[key].brief
+      document.getElementById('verticalOrder').textContent=key==='wolf'||sunk.includes('C05')?
+        'VLS unavailable against submarines.':'VLS · One round per departure. Damages Kelda. W tracks the launch.'
       document.getElementById('sailWar').onclick=()=>sail(key)
     }
     for(const el of buttons)el.onclick=()=>choose(el.dataset.war)

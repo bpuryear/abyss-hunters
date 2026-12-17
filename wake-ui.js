@@ -1,3 +1,4 @@
+import {weaponTrack} from './weapon-track.js'
 import {status} from './breakwater.js'
 import {clock} from './operations.js'
 import {cards} from './resonance.js'
@@ -16,6 +17,28 @@ export function updateWake(s,$,act,paused,following){
   const b=s.battle,w=b?.wake,run=w?.run
   const load=act('loadout'),box=$('wakeRun')
   const result=$('wakeResult')
+  const track=weaponTrack(s)
+  const follow=act('trackWeapon')
+  follow.hidden=!track?.visible
+  if(track){
+    const vertical=track.type==='vls'
+    load.hidden=result.hidden=true
+    box.hidden=false
+    box.style.setProperty('--signal',vertical?'#ffb16b':'#74e7ff')
+    const target=track.visible?track.targetName:'Report expired'
+    const title=(vertical?'VLS':'Torpedo')+' · '+target
+    if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
+    const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
+    $('wakePlan').textContent=track.impact?subject?.loss===2?'Sunk · Return via '+s.goal.name:'Impact · '+(subject?'Damaged':'Report logged'):clock(track.end-s.time)+' to report'
+    $('wakeView').textContent=''
+    follow.textContent=following?'Return to Sable [Home]':'Track weapon [W]'
+    if(following){
+      $('watch').firstElementChild.textContent=target
+      $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':'Torpedo camera'
+      $('watch').classList.remove('urgent')
+    }
+    return
+  }
   result.hidden=!w?.last||!!run||$('sea').hidden||s.time-w.lastAt>=5
   if(!result.hidden){
     result.classList.toggle('miss',!!w.missed)
