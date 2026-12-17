@@ -27,7 +27,7 @@ for obj in scene.objects:
     if obj.type == "LIGHT":
         obj.hide_render = True
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 4 if preview else 32
+scene.cycles.samples = 4 if preview else 20
 scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 1
 scene.render.resolution_x = 2400

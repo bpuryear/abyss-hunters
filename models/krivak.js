@@ -20,21 +20,22 @@ export function krivak(unit,primitives,p,c){
   const {quad,pole}=primitives,lines=[]
   // Long railings and struts need silhouettes, with no visible end caps.
   const up=new T.Vector3(0,1,0)
-  function rail(color,a,b,r){
+  function rail(color,a,b,r,sides=3){
     const dir=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
     const q=new T.Quaternion().setFromUnitVectors(up,dir)
-    const ring=v=>[0,1,2].map(i=>{
-      const t=i*2*Math.PI/3
+    const ring=v=>Array.from({length:sides},(_,i)=>{
+      const t=i*2*Math.PI/sides
       return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
     })
     const lo=ring(a),hi=ring(b)
-    for(let i=0;i<3;i++){
-      const j=(i+1)%3
+    for(let i=0;i<sides;i++){
+      const j=(i+1)%sides
       quad(color,lo[i],hi[i],hi[j],lo[j])
     }
   }
   function spar(color,a,b,r=.055){
     if(r<.1)lines.push([color,a,b,r])
+    else if(r<.15)rail(color,a,b,r,5)
     else pole(color,a,b,r)
   }
   const y=4.6

@@ -44,7 +44,10 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
         }
       }
     })
-    rod(iron,[s*.9,.12,-54],[s*1.65,.12,-47],.16)
+    // Raised hawse lip and inset throat where the chain leaves the deck.
+    rod(steel,[s*.9,0,-54],[s*.9,.21,-54],.5)
+    rod(soot,[s*.9,.21,-54],[s*.9,.23,-54],.365)
+    rod(iron,[s*.9,.22,-54],[s*1.65,.12,-47],.16)
     box(steel,s*1.65,0,-46.8,1.58,.5,1.9,.26)
     rod(iron,[s*1.65,.5,-46.8],[s*1.65,1.12,-46.8],.53)
     rod(fog,[s*1.65,1.12,-46.8],[s*1.65,1.26,-46.8],.64)
@@ -114,6 +117,14 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
     box(fog,0,h,z,4,.42,3.3,.48)
     for(const s of sides){
       rod(steel,[s*1,h-2.6,z-.5],[s*(w-.3),h,z],.14)
+      if(h===16){
+        for(let i=2;i<=6;i++){
+          rod(iron,[s*i,h,z],[s*i,h-.48,z],.061)
+          rod(iron,[s*i,h-.48,z],[s*(i+.85),h,z],.042)
+        }
+        rod(seam,[s*2,h-.48,z],[s*6,h-.48,z],.065)
+        for(const x of [4.24,5.74])rod(iron,[s*x,h,z],[s*(x+.21),h-3.42,z-.1],.043)
+      }
       rod(iron,[s*w,h,z],[s*w,h+1.1,z],.067)
       rod(seam,[s*w,h,z],[s*6.4,7.95,-12],.032)
     }
@@ -122,22 +133,22 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
 
   // Raked uptake, salt-faded band and recessed twin exhausts.
   tier(steel,seam,[3.48,3.94,-4.7,6,1.6],[6,3.8,-4.4,6,1.5])
-  tier(fog,steel,[6,3.42,-4,5.3,1.5],[12.7,2.8,-1.4,6.2,1.28])
-  tier(faded,seam,[12.7,2.8,-1.4,6.2,1.28],[13.38,2.74,-1.14,6.3,1.25],0,false)
-  tier(iron,soot,[13.38,2.74,-1.14,6.3,1.25],[15,2.62,-.5,6.54,1.23],0,false)
+  tier(fog,steel,[6,3.55,-4.31,5.95,1.5],[9.68,3.26,-3.3,6.25,1.28])
+  tier(faded,seam,[9.68,3.26,-3.3,6.25,1.28],[10.03,3.23,-3.22,6.3,1.25],0,false)
+  tier(iron,soot,[10.03,3.23,-3.22,6.3,1.25],[11.25,3.15,-2.9,6.54,1.23],0,false)
   for(const s of sides){
-    rod(iron,[s*1.13,15,3],[s*1.13,15.43,3.1],1.06)
-    rod(soot,[s*1.13,15.41,3.1],[s*1.13,15.47,3.1],.87)
+    rod(iron,[s*1.26,11.25,2.1],[s*1.26,11.58,2.18],1.06)
+    rod(soot,[s*1.26,11.57,2.18],[s*1.26,11.61,2.18],.87)
     box(iron,s*3.89,3.92,.4,.18,1.78,6)
     near(()=>{
       for(let i=0;i<6;i++)box(steel,s*4,4.05+i*.29,.4,.19,.09,6.14)
     })
     // External casing pipes and narrow access ladder follow the rake.
-    rod(seam,[s*3.43,6,3.42],[s*2.87,12.7,4.19],.116)
+    rod(seam,[s*3.61,6,3.42],[s*3.34,9.68,3.71],.116)
     near(()=>{
-      for(const z of [.42,1.03])rod(iron,[s*3.57,6,z],[s*2.95,13.36,z+1.8],.055)
-      for(let i=0;i<=17;i++){
-        const x=s*(3.57-.62*i/17),h=6.08+.42*i,z=.42+1.8*i/17
+      for(const z of [.42,1.03])rod(iron,[s*3.66,6,z],[s*3.34,10.03,z+.76],.055)
+      for(let i=0;i<=10;i++){
+        const x=s*(3.66-.32*i/10),h=6.04+.39*i,z=.42+.76*i/10
         rod(steel,[x,h,z],[x,h,z+.61],.045)
       }
     })
@@ -146,6 +157,16 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
       rod(faded,[s*3.44,4.29,z],[s*5.36,4.29,z],.56)
       rod(seam,[s*4.31,4.29,z],[s*4.49,4.29,z],.58)
     }
+  }
+
+  // Raked pole and short yard abaft the main array, as seen on Retivyy.
+  rod(steel,[0,3.48,7.5],[0,17.1,9.4],.172)
+  rod(iron,[0,17.1,9.4],[0,21.7,10.03],.105)
+  rod(steel,[-3.64,14,8.97],[3.64,14,8.97],.126)
+  for(const s of sides){
+    rod(steel,[s*2.51,3.48,8.48],[0,14,8.97],.119)
+    rod(iron,[s*3.54,14,8.97],[0,11.72,8.65],.073)
+    rod(iron,[s*3.54,14,8.97],[s*3.05,3.48,11.3],.041)
   }
 
   // Boat recess between deckhouses. The two davits cradle a clinker launch.
