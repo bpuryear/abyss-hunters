@@ -22,6 +22,7 @@ import {convoyHull,seaOrbit,seaRuler,formationFrame,formationPitch,formationExte
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
+import {chaseRounds} from './models/chase-rounds.js'
 import {exteriorSubjects,sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
@@ -1056,6 +1057,7 @@ export function createOcean(canvas){
  const insert=new T.Group()
  scene.add(insert)
  const drawTrail=createCurrentTrail(insert)
+ const drawRound=chaseRounds(insert,filteredLight)
  const bubbles=insert.getObjectByProperty('isPoints',true)
  const updateWeaponEffects=weaponEffects(scene)
  const origin=new T.Vector3(),target=new T.Vector3()
@@ -1195,12 +1197,13 @@ export function createOcean(canvas){
    // The same animated artwork is visible in free orbit and the event camera.
    const run=b?.wake?.run
    const track=weaponTrack(s,fraction)
+   drawRound(track)
    const chase=inWake&&track?.visible?track:null
    bubbles.visible=!(track?.type==='vls'&&track.depth<0)
    if(track?.visible){
      locate(insert.position,track)
      insert.rotation.set(T.MathUtils.degToRad(track.pitch),T.MathUtils.degToRad(s.heading-track.heading),0,'YXZ')
-     drawTrail(track.impact?null:track.progress,track.elapsed,track.type==='vls'?1:run?.card)
+     drawTrail(track.impact?null:track.progress,track.elapsed,run?.card,false)
      if(chase){
        const contact=s.contacts.find(c=>c.id===track.targetId)
        const length=vesselFor(b.c,contact.id)?.length??120

@@ -4,6 +4,9 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 
+// ROUND_ART=1 also inspect submitted meshes and capture close flight views.
+const roundArt=process.env.ROUND_ART==='1'
+const torpedo=['Torpedo Shell','Torpedo Rotor'],vertical=['Vertical Shell','Vertical Port','Vertical Starboard']
 const out=process.env.OUT||'results/weapon-camera',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const report={sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
@@ -15,6 +18,26 @@ async function play(browser,kind,prep,flight,width,height,scale){
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
   ]}})
+  if(roundArt)await p.addInitScript(names=>{
+    const events=window.__THREE_DEVTOOLS__=new EventTarget()
+    events.addEventListener('observe',({detail:r})=>{
+      if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
+      const draw=r.renderBufferDirect
+      r.renderBufferDirect=function(camera,scene,g,material,m){
+        const result=draw.apply(this,arguments)
+        if(!camera.isPerspectiveCamera)return result
+        // Reset on every sea frame, including frames without a projectile.
+        const frame=r.info.render.frame
+        if(window.roundDraw?.frame!==frame)window.roundDraw={frame,parts:{}}
+        if(m.isMesh&&names.includes(m.name)){
+          const center=m.position.clone().setFromMatrixPosition(m.matrixWorld)
+          window.roundDraw.parts[m.name]={world:m.matrixWorld.toArray(),local:m.matrix.toArray(),
+            angles:m.rotation.toArray().slice(0,3),ndc:center.project(camera).toArray()}
+        }
+        return result
+      }
+    })
+  },[...torpedo,...vertical])
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
@@ -26,6 +49,36 @@ async function play(browser,kind,prep,flight,width,height,scale){
   const fire='[data-act=fire]',track='[data-act=trackWeapon]'
   const shot=name=>p.screenshot({path:out+'/'+kind+'-'+name+'.jpg',quality:90})
   const launched=12+prep,weapon=kind==='Vls'?'VLS':'Torpedo'
+  async function inspect(name,elapsed){
+    const draw=await p.evaluate(()=>window.roundDraw)
+    assert.ok(draw,name+' missing sea draw')
+    run[name].draw=draw
+    const parts=kind==='Vls'?vertical:torpedo
+    assert.deepEqual(Object.keys(draw.parts).sort(),elapsed>=flight?[]:[...parts].sort(),name+' round meshes')
+    if(elapsed>=flight){
+      assert.ok(draw.frame>run.approach.draw.frame,'Impact needs a fresh sea frame')
+      return
+    }
+    assert.ok(draw.parts[parts[0]].ndc.every(v=>Math.abs(v)<1),name+' shell outside chase view')
+    if(kind==='Single'){
+      const angle=draw.parts['Torpedo Rotor'].angles[2]
+      assert.ok(Math.cos(angle+Math.PI*elapsed)>.99999,name+' rotor phase')
+    }else{
+      const sweep=wing=>draw.parts[wing].angles[1]
+      assert.ok(Math.abs(sweep('Vertical Port')+sweep('Vertical Starboard'))<1e-6,name+' wing symmetry')
+      for(const wing of vertical.slice(1)){
+        const degrees=Math.abs(sweep(wing))*180/Math.PI
+        if(name==='hero')assert.ok(degrees>20&&degrees<40,wing+' must be opening')
+        else assert.ok(Math.abs(degrees-(elapsed<=1?58:0))<.01,name+' '+wing+' sweep')
+      }
+    }
+  }
+  function samePose(a,b,space){
+    for(const [part,mesh] of Object.entries(run[a].draw.parts)){
+      const other=run[b].draw.parts[part]
+      assert.ok(mesh[space].every((v,i)=>Math.abs(v-other[space][i])<1e-6),part+' changed from '+a+' to '+b)
+    }
+  }
   async function contacts(){
     if(await desk.isVisible())return
     await use('#stationsToggle')
@@ -47,7 +100,9 @@ async function play(browser,kind,prep,flight,width,height,scale){
       const rate=Number(await p.locator('[data-rate].active').getAttribute('data-rate'))
       if(await paused())await use('[data-act=pause]')
       await tick(Math.min(1000,(end-before)*1000/rate))
-      assert.ok(await seconds()>before,'Flight clock stopped')
+      const after=await seconds()
+      if(roundArt&&after>before+1)run.compressedRate=rate
+      assert.ok(after>before,'Flight clock stopped')
     }
     if(!await paused())await use('[data-act=pause]')
   }
@@ -86,6 +141,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
     else assert.equal(state.plan,'00:'+String(flight-elapsed).padStart(2,'0')+' to report')
     if(!exterior)assert.ok(state.trackPixels>20,'Missing weapon trail')
     else if(name!=='home')assert.ok(state.watch.includes((elapsed>=flight?'Impact':weapon)+' camera'))
+    if(roundArt&&exterior&&name!=='home')await inspect(name,elapsed)
     return state
   }
   try{
@@ -118,9 +174,31 @@ async function play(browser,kind,prep,flight,width,height,scale){
     await p.waitForSelector('#game.exterior #sea:visible')
     await advance(1)
     await sample('launch',1,true)
+    if(roundArt){
+      if(kind==='Vls'){
+        // Reid starts at 38 m, giving a breach at about 1.36 s.
+        await use('[data-act=pause]')
+        await tick(400)
+        await use('[data-act=pause]')
+        await sample('breach',1,true)
+        await use('[data-act=pause]')
+        await tick(600)
+        await use('[data-act=pause]')
+      }else await advance(1)
+      await sample('hero',2,true)
+      await advance(3)
+      await sample('beforeSave',5,true)
+      // A settled frozen view is cached. Resize to require a fresh draw.
+      await p.setViewportSize({width:width-2,height})
+      await tick(1000)
+      await p.setViewportSize({width,height})
+      await sample('held',5,true)
+      assert.ok(run.held.draw.frame>run.beforeSave.draw.frame)
+      samePose('beforeSave','held','world')
+    }
     await press('v')
     await p.waitForSelector('#game:not(.exterior) #map:visible')
-    await advance(4)
+    if(!roundArt)await advance(4)
     if(await desk.isVisible())await use('#deskClose')
     const chart=await sample('chart',5,false)
     const journal=()=>p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
@@ -139,6 +217,9 @@ async function play(browser,kind,prep,flight,width,height,scale){
     await shot('controls')
     await use(track)
     await sample('chase',5,true)
+    // Reload discards ship interpolation history. Compare the articulated
+    // model in its own frame, independent of the moving ship and target.
+    if(roundArt)samePose('beforeSave','chase','local')
     assert.ok(await p.locator('#sea').evaluate(c=>!!c.getContext('webgl2')&&!c.getContext('webgl2').isContextLost()))
     await press('Home')
     assert.match((await sample('home',5,true)).watch,/Your boat · Sable/i)
@@ -149,6 +230,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
     for(let i=0;i<3;i++)await press('t')
     await flyTo(flight/2)
     await sample('mid',flight/2,true)
+    if(roundArt)assert.ok(run.compressedRate>1,'No accelerated flight step')
     await flyTo(flight-1)
     await sample('approach',flight-1,true)
     await flyTo(flight+1)
