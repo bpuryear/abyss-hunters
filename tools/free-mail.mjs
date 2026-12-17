@@ -102,7 +102,7 @@ async function play(width,height,scale,take,speed){
     await p.clock.fastForward(1000)
     const raw=await slot(),saved=decode(raw)
     assert.ok(saved.inPort)
-    assert.deepEqual(saved.career.secondReport,{time:arrival,collectedAt:null})
+    assert.deepEqual(saved.career.secondReport,{time:arrival,collectedAt:null,...(baseline?{}:{exit:'East'})})
     run.port=hash(raw)
     run.assisted=serviceLedger(saved.career).assisted
     assert.equal(run.assisted,serviceLedger(first).assisted)

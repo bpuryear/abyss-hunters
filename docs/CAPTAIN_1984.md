@@ -221,7 +221,7 @@ From **Ceasefire**, select **Campaign timeline**. Use Previous event and Next ev
 
 Compare the [return before the diversion](evidence/campaign-timeline/1440-A-88200.jpg) with [Sable still at sea](evidence/campaign-timeline/1440-B-88200.jpg). North Haven closed independently on 18 June at 06:20. East closes the following day at 06:30 and [reopens at 06:35](evidence/campaign-timeline/1440-B-88500.jpg). The harbor stays closed. In the [Faslane case](evidence/campaign-timeline/1440-C-86400.jpg), Lark sails at 06:00 on 19 June while Sable remains in port.
 
-The schematic reuses the departure coastline. Gold marks the subject of the event. The save records no continuous track or actual return exit, so the map cannot show Sable’s route or say a diversion caused a missed delivery. A first Astra reader identified the five-minute closure but found the gold marker ambiguous. The revised chart names the focus and the closure report gives Sable’s status. A second independent Astra reader distinguished the two locations, correctly read the reopening and saw no evidence that the diversion caused Sable’s different whereabouts.
+The schematic reuses the departure coastline. Gold marks the subject of the event. These older saves contain no track or exit. [Later returns](#which-exit-did-sable-use) record the exit alone. The map cannot reconstruct a continuous route or attribute a missed delivery to a diversion. A first Astra reader identified the five-minute closure but found the gold marker ambiguous. The revised chart names the focus and the closure report gives Sable’s status. A second independent Astra reader distinguished the two locations, correctly read the reopening and saw no evidence that the diversion caused Sable’s different whereabouts.
 
 Run `node --test captain-timeline.test.js`, then `npm run build`, `npm run offline` and `node tools/captain-timeline.mjs`. The [browser report](evidence/campaign-timeline/report.json) uses five saved outcomes at 1440×900 with 120% UI and 1920×1080 with 100% UI. It checks event times against the campaign packets, checks the visible and accessible dates, steps backward, seeks by keyboard, restores the review and loads the earlier return. The test uses offline Chromium with simulated saves. It does not measure human comprehension or target hardware performance.
 
@@ -1131,3 +1131,18 @@ Using a kit cost 86 seconds at sea and cut half an hour from the yard estimate. 
 Run `npm run build && npm run offline`, then `OUT=results/second-yard node tools/second-yard.mjs`. To compare with 8cb3120, point BUILD at its offline HTML, choose a different OUT and add --baseline. The [browser checks](evidence/second-yard/report.json) start from 21:40 elapsed, play the return at accelerated time and reload in port, during the radio watch and after the accord. Run `node --test captain-second-yard.test.js` for intact, damaged and repaired patrols, invalid saves and midnight rollover.
 
 A blind Astra reader of the [service record](evidence/second-yard/1440-hull-service.jpg) distinguished the delivery credit from the 90-minute repair estimate. They could not identify the damage cause or tell whether to advance time. The report preserves the outstanding work only. Human comprehension remains untested.
+
+### Which exit did Sable use?
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #1 · #6 · #102. Open **Service record** to see each patrol’s return time and exit. For a West Pier delivery, **View return** opens the dated event with that exit in gold. If the patrol link leads to an earlier transfer or survey, advance the timeline to **Return to Faslane**. Old reports still focus on Faslane. A captain can change course after booking, so neither a booking nor a mission identifies the actual exit.
+
+Reid collected the supplies at 06:07:39 and booked East at 06:08:30 on 19 June. Compare the two 9 kn runs from the same departure.
+
+| Orders after booking | Arrival UTC | Timeline focus | East at arrival |
+| --- | --- | --- | --- |
+| Remain on Auto to East | 06:28:15 | [East exit](evidence/return-exits/1440-East-record-timeline.jpg) | Normal |
+| Switch to West and restore Auto | 06:30:25 | [West exit](evidence/return-exits/1440-West-record-timeline.jpg) | Closed |
+
+Run `npm run build && npm run offline`, then `OUT=results/return-exits node tools/return-exits.mjs`. The [replays](evidence/return-exits/report.json) simulate to 30 seconds before arrival, restore the journal in offline Chromium and finish at 32×. Compare the [service record](evidence/return-exits/1440-West-record.jpg) and the [timeline after reloading the accord](evidence/return-exits/1920-West-accord-timeline.jpg). The checks compare event times, exit labels, keyboard focus and save contents. Run `node tools/captain-timeline.mjs` for earlier saves and `node --test captain-save.test.js captain-second-yard.test.js captain-timeline.test.js` for malformed routes, older reports and independent patrol histories.
+
+[Five older campaigns at both resolutions](evidence/return-exits/older.json) kept their event order and review controls. A blind Astra reader identified the West return, delivery, time and both closures. They could not reconstruct the original course or the separate time of unloading. The timeline records delivery on return and does not store a continuous track. Human comprehension remains untested.

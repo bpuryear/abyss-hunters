@@ -43,7 +43,7 @@ function pickupOffers(events){
   return offers
 }
 
-// Seconds since 18 June at 06:00. Reports preserve outcomes but no track or return exit.
+// Seconds since 18 June at 06:00. Reports preserve outcomes but no continuous track.
 export function campaignHistory(career){
   return career.ending?serviceHistory(career):[]
 }
@@ -67,6 +67,10 @@ export function serviceHistory(career){
       west:service&&reportedAt&&second>=tomorrow+westStart&&second<tomorrow+westEnd?'closed':'normal',
       east:second>=tomorrow+diversionAt&&second<tomorrow+reopenAt?'closed':'normal'})
   }
+  function returned(report,elapsed,detail,patrol){
+    const route=report.exit?'Returned via '+report.exit+' exit. ':''
+    add(elapsed,ship,'Return to Faslane',route+detail,report.exit??'Faslane',patrol)
+  }
   const ship='HMS Sable',world='Elsewhere'
   add(0,ship,'First departure',first.mission==='ferry'?
     'You accepted Morrow’s request to take passengers home.':
@@ -84,9 +88,9 @@ export function serviceHistory(career){
       'Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.','Morrow',inPort?undefined:1)
   }
   add(storm,world,'Storm at North Haven','The storm closed the harbor. Traffic would have to divert.','North Haven')
-  add(first.time,ship,'Return to Faslane',first.responder==='Sable'?
+  returned(first,first.time,first.responder==='Sable'?
     'Morrow’s passengers reached port.':first.responder==='Lark'?
-    'Sable returned without passengers. Lark handled the transfer.':'Morrow’s request remained open.','Faslane',first.at==null?1:undefined)
+    'Sable returned without passengers. Lark handled the transfer.':'Morrow’s request remained open.',first.at==null?1:undefined)
   const yard=inYardAtDeparture(first)
   if(first.yard&&readyAt(first)<=tomorrow+ceasefireAt)
     add(readyAt(first),'Faslane','Sable ready for sea',
@@ -142,9 +146,9 @@ export function serviceHistory(career){
     else if(!second||second.time>=1200)add(tomorrow+1200,world,'Survey window closed','Morrow received no report.','Linden Roads',2)
     if(suppliesAt!=null)add(tomorrow+suppliesAt,ship,'Pier supplies aboard',
       'After sending the report, you stopped at West Pier for supplies. Delivery required a return to port.',sites.replacement)
-    if(second)add(tomorrow+second.time,ship,'Return to Faslane',
+    if(second)returned(second,tomorrow+second.time,
       suppliesAt!=null?'You delivered West Pier supplies. One West Pier assist credited.':reportedAt?
-      'The report had already reached Morrow.':'Sable returned without sending a report.','Faslane',!second.reportedAt&&second.time<1200?2:undefined)
+      'The report had already reached Morrow.':'Sable returned without sending a report.',!second.reportedAt&&second.time<1200?2:undefined)
   }else{
     const free=mission==='explore'
     const job=freeJob??mission
@@ -158,11 +162,11 @@ export function serviceHistory(career){
         'You collected the '+cargo+'. Delivery required a return to port.',place)
     if(suppliesAt!=null)add(tomorrow+suppliesAt,ship,'Pier supplies aboard',
       'After recovering the recorder, you stopped at West Pier for supplies. Both needed a return to port.',sites.replacement)
-    if(second)add(tomorrow+second.time,ship,'Return to Faslane',
+    if(second)returned(second,tomorrow+second.time,
       suppliesAt!=null?'You delivered the weather recorder and West Pier supplies. One assignment and one West Pier assist credited.':
       freeJob?'You delivered the '+cargo+'. One free patrol assist credited.':
       free?'Free patrol ended in port.':second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.',
-      'Faslane',departureLink||missed?undefined:2)
+      departureLink||missed?undefined:2)
   }
   if(service)for(const e of morrowSchedule(reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
   const atClosure=stayed||second?.time<=diversionAt||late&&first.time<=tomorrow+diversionAt?'Sable was in Faslane.':'Sable was at sea.'
@@ -188,7 +192,7 @@ export function serviceHistory(career){
 function chart({haven,east,west,place},exits){
   const closed=east==='closed',stormy=haven==='closed'
   const pickup={'Linden Roads':291,Morrow:291,Lark:280.5,Recorder:270+recorderSite.x*.021,'West Pier':249,'West Sound':144}[place]
-  const highlight=place==='East'?'East exit':place
+  const highlight=place==='East'||place==='West'?place+' exit':place
   const ink=site=>site===place?'#ffce77':'#c3e4d6'
   return `<svg viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea schematic. North Haven ${haven}. East exit ${east}. West exit ${west}. ${highlight??'Regional event'}.">
     ${chartCoast}

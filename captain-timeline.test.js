@@ -227,3 +227,18 @@ for(const [mission,due] of [['onward',900],['replacement',1200]]){
     assert.ok(!serviceHistory(restored).some(e=>e.title.endsWith('pickup closed')))
   })
 }
+
+test('Each return focuses its recorded exit without assigning a route to older saves',()=>{
+  const c=saved('A')
+  const arrivals=()=>campaignHistory(c).filter(e=>e.title==='Return to Faslane')
+  const original=arrivals()
+  assert.deepEqual(original.map(e=>e.place),['Faslane','Faslane'])
+  assert.ok(original.every(e=>!e.detail.includes(' via ')))
+  c.secondReport.exit='West'
+  assert.deepEqual(arrivals()[0],original[0])
+  c.portReport.exit='East'
+  const [first,second]=arrivals()
+  assert.deepEqual(first,{...original[0],place:'East',detail:'Returned via East exit. '+original[0].detail})
+  assert.deepEqual(second,{...original[1],place:'West',detail:'Returned via West exit. '+original[1].detail})
+  assert.deepEqual(campaignHistory(c).filter(e=>e.source==='Elsewhere').map(e=>e.second),[1200,88200,88500,89100])
+})

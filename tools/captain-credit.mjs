@@ -50,7 +50,7 @@ function second(raw,mission){
   advance(s,2000)
   const result=settle(career,s,raw)
   assert.deepEqual(decode(result).career.secondReport,onward?
-    {time:1267,collectedAt:447}:{time:1764,collectedAt:463})
+    {time:1267,collectedAt:447,exit:'East'}:{time:1764,collectedAt:463,exit:'West'})
   return result
 }
 

@@ -116,7 +116,7 @@ for(const mission of ['survey','explore'])for(const route of ['direct','delivery
       assert.equal(state.goal.name,'East exit')
       assert.ok(settleCaptain(saved.career,state,saved.raw,store).ok)
       const arrival=loadCaptain(store)
-      assert.deepEqual(arrival.career.secondReport,{time,...outcome})
+      assert.deepEqual(arrival.career.secondReport,{time,exit:'East',...outcome})
       if(route==='delivery'){
         if(voluntary){
           const missing=structuredClone(arrival.career)
