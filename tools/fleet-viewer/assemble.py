@@ -115,19 +115,14 @@ def vessel(name):
     return b.data.objects[register[name]['name']]
 def pair(name):
     ob=vessel(name)
-    return [ob,*ob.children]
+    return [ob,*ob.children_recursive]
 anchors=json.loads((base.parents[1]/'models/anchors.json').read_text())
 assert set(anchors)<=set(register)
 def asset_name(site,kind):
     if kind=='lamp': return site.get('lightMesh',kind)
-    if kind=='pod': return site.get('coverMesh',kind)
+    if kind=='pod': return site.get('figure',site.get('coverMesh',kind))
+    if kind=='crest': return site['figure']+'_top'
     return kind
-
-props={}
-for kind in sorted({asset_name(site,kind) for site in anchors.values() for kind in ('lamp','plinth','pod')}):
-    with b.data.libraries.load(str(assets/'props'/(kind+'.blend')),link=False) as (src,dst):
-        dst.meshes=src.meshes
-    props[kind],=dst.meshes
 
 def fittings_for(site):
     if not site: return {}
@@ -135,14 +130,26 @@ def fittings_for(site):
     if 'mount' in site:
         x,y,z=site['mount']
         result.update(plinth=(x,y,z),pod=(x,y+.46,z))
+        if site.get('figure'):
+            # Local to the turning housing, in the runtime Y-up coordinates.
+            result['crest']=(0,1.05,0)
     return result
+
+props={}
+for key in sorted({asset_name(site,kind) for site in anchors.values() for kind in fittings_for(site)}):
+    with b.data.libraries.load(str(assets/'props'/(key+'.blend')),link=False) as (src,dst):
+        dst.meshes=src.meshes
+    props[key],=dst.meshes
 
 def sweep(site,kind,frame):
     x,_,z=site['lamp']
     phase=abs(x)*.61+z*.13
     a=phase+pi*frame/144
+    motion=a+site.get('offset',0)
     if kind=='pod':
-        return (1.1 if site['mount'][0]<0 else -1.1)+.62*sin(a+1.4)
+        return (1.1 if site['mount'][0]<0 else -1.1)+.62*sin(motion+1.4)
+    if kind=='crest':
+        return .155+.165*sin(motion*site['beats']-.8)
     return (pi/2 if x<0 else -pi/2)+.56*sin(a)+.06*sin(2*a)
 
 for name,v in register.items():
@@ -167,15 +174,18 @@ for name,v in register.items():
         ob.name=title+' | '+('Yard pennant' if ob.data.shape_keys else ob.name.split('.')[0])
         ob.parent=hull
         stats[name]['parts'][ob.name]=geometry(ob.data)
+    attached={}
     for kind,(x,y,z) in fittings_for(anchors.get(name)).items():
         prop=add(parent,title+' | '+kind.title(),(x,-z,y),props[asset_name(anchors[name],kind)])
-        prop.parent=hull
+        prop.parent=attached['pod'] if kind=='crest' else hull
+        attached[kind]=prop
         prop['fitting']=kind
         prop['finish']=asset_name(anchors[name],kind)
         if kind!='plinth':
+            axis=0 if kind=='crest' else 2
             for frame in range(289):
-                prop.rotation_euler.z=sweep(anchors[name],kind,frame)
-                prop.keyframe_insert(data_path='rotation_euler',index=2,frame=frame)
+                prop.rotation_euler[axis]=sweep(anchors[name],kind,frame)
+                prop.keyframe_insert(data_path='rotation_euler',index=axis,frame=frame)
         stats[name]['parts'][prop.name]=geometry(prop.data)
 sc.frame_set(0)
 columns=[
@@ -279,7 +289,7 @@ for name,record in stats.items():
     check(name,record['projected_m'])
 assert len(stats)==len(register)
 assert sum(bool(o.data.shape_keys) for o in b.data.collections["01  |  Fleet"].all_objects)==25
-for kind in ('lamp','plinth','pod'):
+for kind in ('lamp','plinth','pod','crest'):
     fittings=[o for o in sc.objects if o.get('fitting')==kind]
     assert len(fittings)==sum(kind in fittings_for(site) for site in anchors.values())
     finishes={o['finish'] for o in fittings}
@@ -287,11 +297,15 @@ for kind in ('lamp','plinth','pod'):
     for key in finishes:
         assert len({o.data for o in fittings if o['finish']==key})==1
     for name,site in anchors.items():
+        points=fittings_for(site)
+        if kind not in points: continue
         key=asset_name(site,kind)
-        site=fittings_for(site)
-        if kind not in site: continue
-        x,y,z=site[kind]
-        ob,=[o for o in vessel(name).children if o.get('fitting')==kind]
+        x,y,z=points[kind]
+        ob,=[o for o in pair(name)[1:] if o.get('fitting')==kind]
+        if kind=='crest':
+            assert ob.parent.get('fitting')=='pod' and ob.parent.parent==vessel(name)
+        else:
+            assert ob.parent==vessel(name)
         assert ob['finish']==key
         assert (ob.location-Vector((x,-z,y))).length<1e-4
         if kind=='plinth':
@@ -302,8 +316,10 @@ def sample():
     for n in stats:
         for ob in pair(n)[1:]:
             if ob.get('fitting')=='plinth': continue
-            if ob.get('fitting') in ('lamp','pod'):
-                assert abs(ob.rotation_euler.z-sweep(anchors[n],ob['fitting'],sc.frame_current))<1e-5
+            kind=ob.get('fitting')
+            if kind in ('lamp','pod','crest'):
+                axis=0 if kind=='crest' else 2
+                assert abs(ob.rotation_euler[axis]-sweep(anchors[n],kind,sc.frame_current))<1e-5
             if ob.data.shape_keys:
                 yield ob.name,[k.value for k in ob.data.shape_keys.key_blocks]
             else:
@@ -318,7 +334,7 @@ for i in [7,48,79,112,160,212,260,288]:
         if i==288: assert delta<.001,(key,delta)
         elif delta>.000001: moved.add(key)
 for n in stats:
-    assert any(ob.name in moved and ob.get('fitting') not in ('lamp','plinth','pod') and not ob.data.shape_keys for ob in pair(n)[1:]),n
+    assert any(ob.name in moved and ob.get('fitting') not in ('lamp','plinth','pod','crest') and not ob.data.shape_keys for ob in pair(n)[1:]),n
     for ob in pair(n)[1:]:
         if ob.get('fitting')=='plinth': continue
         if ob.name not in moved:

@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
+import sites from '../../models/anchors.json' with {type:'json'}
 import {navalRegister} from '../../naval-register.js'
 import {fileURLToPath} from 'node:url'
 process.chdir(process.env.VIEWER_DIR||fileURLToPath(new URL('.',import.meta.url)))
@@ -189,7 +190,7 @@ await p.setContent(readFileSync('Viewer.html','utf8'))
  await p.click('#quarter')
  assert.equal(await p.isVisible('#preview'),false)
  assert.ok(await p.isHidden('#flyby'))
- for(const id of ['stockholm','pohjanmaa']){
+ for(const id of ['stockholm','pohjanmaa','perry','knox','sovremenny','kashin','suffren','leygues']){
    await p.evaluate(id=>fleet.find(v=>v.model===id).button.click(),id)
    await ready()
    await p.click('#mount')
@@ -204,10 +205,23 @@ await p.setContent(readFileSync('Viewer.html','utf8'))
    assert.deepEqual(mid.rotation,end.rotation)
    assert.deepEqual(mid.dot,end.dot)
    assert.ok(left.dot[0]<mid.dot[0]&&mid.dot[0]<right.dot[0])
-   assert.ok(left.rotation[1]<mid.rotation[1]&&mid.rotation[1]<right.rotation[1])
+   // Port and starboard mounts turn in opposite directions for the same cue.
+   const direction=-Math.sign(sites[id].mount[0])
+   assert.ok(direction*(mid.rotation[1]-left.rotation[1])>0,id)
+   assert.ok(direction*(right.rotation[1]-mid.rotation[1])>0,id)
    assert.ok(mid.rotation[2]>Math.max(left.rotation[2],right.rotation[2]))
    await p.screenshot({path:id+'-pass.jpg',quality:92})
-   console.log('Flyby',id,JSON.stringify(pass))
+   await p.click('#lamp')
+   await p.click('#flyby')
+   const lamp=[]
+   for(const t of [9,0,3,12]){
+     await p.locator('#time').evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event('input'))},t)
+     lamp.push((await angles())[0])
+   }
+   const sign=-Math.sign(sites[id].lamp[0])
+   assert.equal(lamp[1],lamp[3],id)
+   assert.ok(sign*(lamp[1]-lamp[0])>0&&sign*(lamp[2]-lamp[1])>0,id)
+   console.log('Flyby',id,JSON.stringify({pass,lamp}))
    await p.click('#quarter')
  }
  assert.deepEqual(errors,[])

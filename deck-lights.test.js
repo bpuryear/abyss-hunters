@@ -154,7 +154,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
   assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
-  assert.deepEqual(covers,new Set(['canvas_pod','bison','puffin','petrel','auk','loon','orca','tern']))
+  assert.deepEqual(covers,new Set(['canvas_pod','bison','puffin','petrel','auk','loon','orca','tern','merlin','kite','gannet']))
 })
 
 test('Lamp pose is independent of the cover and returns to its loop on every surface ship',()=>{

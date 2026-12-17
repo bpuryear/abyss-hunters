@@ -1,0 +1,270 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "7ed1698fdbadd6e487edd56f6102272fea340b8e55e87db22227f638c19220ee",
+  "frames": [
+    {
+      "id": "perry",
+      "name": "Oliver Hazard Perry",
+      "margin": 54.89149391443243,
+      "triangles": 3364,
+      "length": 136.53844451904297,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.039146528176022904
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.05405743568272203
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "1072b771a2fb0c9857ea209897a54a4c2c69779addb33ba97f12ea333126d7c1"
+        },
+        {
+          "state": "dim",
+          "hash": "66c8ce3a978d48ba9afc4a88e8f2ce2c574c970072bf4b0adb6ccc24f67a0289"
+        },
+        {
+          "state": "off",
+          "hash": "53aba96283968a55ebd8cd259ba608573b764614ac3f88fbde83df1bc43c94a0"
+        },
+        {
+          "state": "restored",
+          "hash": "1072b771a2fb0c9857ea209897a54a4c2c69779addb33ba97f12ea333126d7c1"
+        }
+      ]
+    },
+    {
+      "id": "sovremenny",
+      "name": "Sovremenny",
+      "margin": 56.641810966945,
+      "triangles": 3377,
+      "length": 158.7381820678711,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "30e229f4cabe5576278309068bd3dd08a5fe307223822578094b14a685f48e39"
+        },
+        {
+          "state": "dim",
+          "hash": "683a079befbba336df6505baf46ad495dfefe65124f77cebc5e2b2045b65ccc8"
+        },
+        {
+          "state": "off",
+          "hash": "4631bc3b476e01c41f5d762e5149ef53cf9235c4969070604c3fe11aaa480b0b"
+        },
+        {
+          "state": "restored",
+          "hash": "30e229f4cabe5576278309068bd3dd08a5fe307223822578094b14a685f48e39"
+        }
+      ]
+    },
+    {
+      "id": "kashin",
+      "name": "Kashin",
+      "margin": 70.37166224805708,
+      "triangles": 3661,
+      "length": 144.05364227294922,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "cc2c3a98dac8fdfa449f472310357fa1ae0963b3236d073fd3292127c262720d"
+        },
+        {
+          "state": "dim",
+          "hash": "5c104a9db6280db4bb110a2c66fce732f7daf0ba3a682e290409e5c48dee6344"
+        },
+        {
+          "state": "off",
+          "hash": "7bf76ab5ab9f1748f6ed849bdb6efe9871802125ab853c3af297d0ea1f7c4c47"
+        },
+        {
+          "state": "restored",
+          "hash": "cc2c3a98dac8fdfa449f472310357fa1ae0963b3236d073fd3292127c262720d"
+        }
+      ]
+    },
+    {
+      "id": "knox",
+      "name": "Knox",
+      "margin": 63.32483712622377,
+      "triangles": 3648,
+      "length": 133.57528686523438,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.039146528176022904
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.05405743568272203
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "ae696b0aa5ba4e86dccd472be884e9830490ff58a13ec9ee63e9c3c246cd6704"
+        },
+        {
+          "state": "dim",
+          "hash": "9ab1e4d17ac0e5b98017b003a61593a0364aedf41716f6e06c7a40b88b27aae9"
+        },
+        {
+          "state": "off",
+          "hash": "79f4939b2d9b79d6dc6af9b923f285b77c9aa7d370b726f3320b7c6c00d2051a"
+        },
+        {
+          "state": "restored",
+          "hash": "ae696b0aa5ba4e86dccd472be884e9830490ff58a13ec9ee63e9c3c246cd6704"
+        }
+      ]
+    },
+    {
+      "id": "suffren",
+      "name": "Suffren",
+      "margin": 47.74651814133114,
+      "triangles": 3148,
+      "length": 158.07528686523438,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": -0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": -1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": -1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "52f37561caf32b0df8c57017d6feb5f5dfa55211cad86b4377cb76a7dfbb4515"
+        },
+        {
+          "state": "dim",
+          "hash": "f892f0dc290297cd38e46372d33105c5f695ad9135865b0fa96330f8e7eeffa8"
+        },
+        {
+          "state": "off",
+          "hash": "61f8f81be1ef8480584657cbd9925b2417d200bd785c01635f8976d7249ebdbf"
+        },
+        {
+          "state": "restored",
+          "hash": "52f37561caf32b0df8c57017d6feb5f5dfa55211cad86b4377cb76a7dfbb4515"
+        }
+      ]
+    },
+    {
+      "id": "leygues",
+      "name": "Georges Leygues",
+      "margin": 58.47017359664943,
+      "triangles": 3148,
+      "length": 139.05451202392578,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.03914652817602286
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.05405743568272198
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "fb8458b03cc8bac9a57d3a166b45f82ec974e91f4be7d6b2696752fd7082d9f5"
+        },
+        {
+          "state": "dim",
+          "hash": "5c386b71daedbac5f0038cb88d7dd4baabfd1df91710d4cc704ca11f91e1bc27"
+        },
+        {
+          "state": "off",
+          "hash": "9a8007714d3d3af1490e2a7bd9ca68b32afbbbdd3085e9aa5da144552bf1f154"
+        },
+        {
+          "state": "restored",
+          "hash": "fb8458b03cc8bac9a57d3a166b45f82ec974e91f4be7d6b2696752fd7082d9f5"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

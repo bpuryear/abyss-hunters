@@ -34,7 +34,7 @@ const angles={
   leander:-0.86,type21:-1.25,bristol:2.6,kashin:-0.86,kidd:-1.59,
   knox:-0.51,garcia:-2.6,brooke:-0.51,adams:-1.25,tarawa:2.6,
   iwojima:1.59,narvik:-1.25,kortenaer:0.86,bremen:1.59,tromp:1.59,
-  suffren:0.51,iroquois:0.86,annapolis:-0.51,stlaurent:-1.25,restigouche:-0.86,
+  suffren:2.2,iroquois:0.86,annapolis:-0.51,stlaurent:-1.25,restigouche:-0.86,
   skram:0.51,juel:-1.25,wielingen:-1.25,hamburg:-2.6,
   jeanne:1.25,tourville:1.59,leygues:-1.25,hvid:-1.25,
   clemenceau:.86,slava:0,estienne:-.86,descubierta:-1.25,
