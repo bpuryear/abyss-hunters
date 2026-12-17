@@ -1,3 +1,4 @@
+import {stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer,warTarget} from './captain-watch.js'
 import {moveCargo} from './cargo.js'
@@ -115,8 +116,7 @@ export function available(s,v,kind='single'){
   if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
   if(b.career?.war){
     if(b.seen164[v.id]!==true||!warTarget(b.career.mission,v.id))return false
-    if(kind==='vls')return v.kind==='ship'&&!b.vlsSpent
-    return b.ammo>0&&(kind==='single'||kind==='heavy'&&!b.career.heavySpent)
+    return stocked(b,kind)&&(kind!=='vls'||v.kind==='ship')
   }
   if(kind==='vls')return false
   if(v.kind==='site')return b.index===2&&!!b.strike
@@ -140,6 +140,7 @@ export function prepare(s,kind,report){
   const v=s.contacts.find(v=>v.id===b.selected)
   if(!available(s,v,kind))return false
   const seconds=prepSeconds[kind]
+  if(b.choice)b.choice=kind
   b.prepared={id:v.id,kind,readyAt:s.time+seconds}
   log(s,report,'Preparing '+roundName(kind)+' · '+v.name+' · '+seconds+' s.')
   return true
@@ -151,6 +152,7 @@ export function commit(s,report){
     const tube=b.prepared
     if(tube?.id!==v.id||tube.readyAt>s.time)return false
     if(tube.kind==='heavy')b.career.heavySpent=true
+    delete b.choice
     b.committedKind=tube.kind
     delete b.prepared
   }

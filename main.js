@@ -60,7 +60,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','prepare','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','prepare','updateContact','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -462,6 +462,10 @@ function crewSound(name,label=crewCaptions[name]){
   },3000)
 }
 function prepareTube(kind){
+  if(!s.battle.selected&&kind!=='cancel'){
+    if(order(s,'chooseRound',kind))refresh()
+    return
+  }
   if(!order(s,'prepare',kind))return
   sound.cue(kind==='cancel'?'crewCancel':'tubePrep')
   refresh()
@@ -2287,7 +2291,7 @@ function battleBriefLabel(state){
 }
 function singleOrders(){
   if(s.battle.career){
-    if(s.battle.career.war)return career.record(s)+"<p>Use Stations → Contacts to request a report, select an assigned hostile and prepare a round. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
+    if(s.battle.career.war)return career.record(s)+"<p>Use Stations → Contacts to request a report, select an assigned hostile and prepare a round. Track refreshes one live report in 12 seconds and occupies the watch. You can inspect another ship without changing a prepared order. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
       survey&&optionalSupplies(s)?'Weather report sent to Morrow. Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Delivery to Faslane earns one West Pier assist.':
@@ -2941,6 +2945,19 @@ const actions={
   foeCam:()=>{if(!canObserve(s.battle.selected||'C04'))return;manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
+  },
+  updateContact:()=>{
+    if(!order(s,'updateContact',s.battle.selected))return
+    crewSound('crewAck','Tracking '+s.contacts.find(v=>v.id===s.battle.selected).name)
+    refresh()
+    $('deskClose').focus()
+  },
+  preparedContact:()=>{
+    const id=s.battle.prepared?.id
+    if(id&&s.battle.seen164[id]){
+      selectTrack(id)
+      act('standDown').focus()
+    }
   },
   prepareVls:()=>prepareTube('vls'),
   trackWeapon:async()=>{

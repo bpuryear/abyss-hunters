@@ -1,9 +1,18 @@
 import {targets} from './war-patrol.js'
 import {available,prepSeconds} from './breakwater.js'
 import {clock} from './operations.js'
+import {canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
-// Orders persist in the journal. Moving the camera or inspecting a different
-// report cannot redirect an order already given to the crew.
+const names={single:'Single',heavy:'Heavy',vls:'VLS'}
+const costs={
+  single:'One torpedo · one hit',
+  heavy:'One torpedo + the only heavy upgrade for both patrols · two hits',
+  vls:'One independent round per departure · one hit on a surface ship'
+}
+const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
+
+// A magazine choice spends nothing. Inspection and a crew order can
+// refer to different ships, but a launch must match the original order.
 export function updateLaunch(s,$,act,paused){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
@@ -13,27 +22,41 @@ export function updateLaunch(s,$,act,paused){
   const target=targets[flight??prep?.id??v?.id]
   const ready=prep&&prep.readyAt<=s.time
   const same=prep&&prep.id===v?.id
-  const fire=act('fire'),single=act('prepareSingle'),heavy=act('prepareHeavy')
-  const vls=act('prepareVls'),torpedoes=available(s,v),vertical=available(s,v,'vls')
-  const eligible=torpedoes||vertical
-  panel.hidden=!flight&&!prep&&!v
+  const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
   fire.hidden=!prep&&!flight
   fire.disabled=!ready||!same||!available(s,v,prep.kind)
   fire.classList.remove('observationOnly')
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
-  if(panel.hidden)return
-  const status=$('tubeStatus'),note=$('tubeNote')
-  const label=target?.name??v.name
-  const title=label+' · Sable has '+b.ammo+' torpedoes'
-  if(status.textContent!==title)status.textContent=title
-  single.hidden=heavy.hidden=!!prep||!!flight||!eligible
-  single.disabled=!torpedoes
-  heavy.disabled=!available(s,v,'heavy')
-  vls.hidden=!!prep||!!flight||!v
-  vls.disabled=!vertical
-  vls.textContent=vertical?'VLS · 8 s · 1 left':b.vlsSpent?'VLS spent':v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire'
-  heavy.textContent=b.career.heavySpent?'Heavy spent':'Heavy · 24 s'
+  back.hidden=!prep||same
+  if(!back.hidden)text(back,'Reselect '+target.name)
+  const left=b.reportUntil?.[v?.id]-s.time
+  const job=b.observation
+  track.hidden=!canUpdate(s,v)&&!job?.id
+  track.disabled=!!job||left<=updateSeconds
+  if(!track.hidden)text(track,job?.id?'Updating '+s.contacts.find(u=>u.id===job.id).name+' · '+(job.until-s.time)+' s':
+    job?'Watch busy · '+(job.until-s.time)+' s':left<=updateSeconds?'Too late to update · Request a new report after expiry':
+    'Update '+v.name+' track · '+updateSeconds+' s')
+  const subject=v?.role==='Traffic'?'Traffic':v?.name
+  const label=target?.name??subject
+  text($('tubeStatus'),(label?label+' · ':'')+'Sable has '+b.ammo+' torpedoes')
+  const inventory=!v&&!prep&&!flight
+  const eligible=available(s,v)||available(s,v,'vls')
+  for(const kind of Object.keys(names)){
+    const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
+    const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
+    const offered=inventory?stocked(b,kind):available(s,v,kind)
+    button.hidden=!!prep||!!flight||!inventory&&!eligible&&kind!=='vls'
+    button.disabled=!offered||!enough
+    const chosen=kind===b.choice
+    button.classList.toggle('magazineChoice',chosen)
+    if(inventory)button.setAttribute('aria-pressed',String(chosen))
+    else button.removeAttribute('aria-pressed')
+    button.title=costs[kind]
+    const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s · 1 left'):
+      kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s'
+    text(button,offered&&!enough?names[kind]+' · Track too short':(chosen?'◆ ':'')+caption)
+  }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')
   meter.hidden=!prep&&!flight
@@ -41,10 +64,16 @@ export function updateLaunch(s,$,act,paused){
     meter.max=flight?b.pending-b.departure:prepSeconds[prep.kind]
     meter.value=meter.max-Math.max(0,(flight?b.pending:prep.readyAt)-s.time)
   }
-  const detail=flight?(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report':
-    prep?(prep.kind==='vls'?'VLS':prep.kind==='heavy'?'Heavy':'Single')+' · '+(!same?'Reselect contact or stand down':ready?'Ready to launch':paused?'Resume to prepare':'Crew preparing'):
-    v.role==='Traffic'?'Protected traffic · Hold fire':v.loss===2?'Confirmed sunk':
-    !target||!eligible?b.ammo?'Outside orders · Hold fire':'No torpedoes left':
-    v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'
-  if(note.textContent!==detail)note.textContent=detail
+  let note
+  if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
+  else if(prep)note=names[prep.kind]+' · '+(!same?'Inspecting '+(subject??'no contact')+' · Order still on '+target.name:ready?'Ready to launch':paused?'Resume to prepare':'Crew preparing')
+  else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
+  else if(v.role==='Traffic')note='Protected traffic · Hold fire'
+  else if(v.loss===2)note='Confirmed sunk'
+  else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
+  else if(left<=24&&!job&&left>updateSeconds)note='Update track to keep it live during preparation.'
+  else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
+  else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
+  else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'
+  text($('tubeNote'),note)
 }

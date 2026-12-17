@@ -261,3 +261,15 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   width:fit-content;max-width:calc(100% - 24px)
 }
 #game #stage:has(#wakeRun [data-act=trackWeapon]:not([hidden])) #watch[data-mode=event] [data-act=returnSable]{display:none}
+#tubePanel :is([data-act=updateContact],[data-act=preparedContact]){grid-column:1/-1}
+#patrolDesk #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
+#game.single.patrolShell.folded:not(.photo) #patrolDesk[data-page=Contacts]:has(#tubePanel:not([hidden])){
+  width:min(420px,36vw);
+  & #deskBody{gap:5px}
+  & #tubePanel{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  & #tubePanel [data-act=prepareVls]:not([hidden]){grid-column:auto}
+  & #tubePanel:has([data-act=prepareSingle][hidden]) [data-act=prepareVls]{grid-column:1/-1}
+  & #tubePanel button{padding:4px}
+  & #tubePanel small{font-size:.86rem}
+  & #deskBody #cameras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
