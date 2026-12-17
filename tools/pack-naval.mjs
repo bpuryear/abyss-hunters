@@ -29,31 +29,6 @@ for(const unit of navalRegister){
   // Drop only small, disconnected fittings. Removing individual triangles
   // from a curved hull opens visible holes along the waterline.
   const geo=mesh.geometry,idx=geo.index.array,p=geo.attributes.position
-  const groups=geo.attributes._battery
-  let batteries
-  if(groups){
-    batteries=JSON.parse(mesh.userData.batteries)
-    assert.equal(batteries.length,2)
-    // The exporter may split UVs and normals. Measure the final vertex runs
-    // and reject interleaving rather than assuming Blender vertex indices.
-    let cursor=0
-    for(const [i,mount] of batteries.entries()){
-      const house=1+i*2
-      while(cursor<p.count&&!groups.getX(cursor))cursor++
-      const start=cursor
-      while(cursor<p.count&&groups.getX(cursor)===house)cursor++
-      const barrel=cursor
-      while(cursor<p.count&&groups.getX(cursor)===house+1)cursor++
-      assert(start<barrel&&barrel<cursor)
-      mount.range=[start,barrel,cursor]
-    }
-    assert.equal(cursor,p.count)
-    for(let i=0;i<idx.length;i+=3){
-      const part=groups.getX(idx[i])
-      assert.equal(part,groups.getX(idx[i+1]))
-      assert.equal(part,groups.getX(idx[i+2]))
-    }
-  }
   const duplicate=new Map(),parent=[]
   const key=i=>[p.getX(i),p.getY(i),p.getZ(i)].map(n=>Math.round(n*10000)).join(',')
   for(let i=0;i<p.count;i++){
@@ -86,7 +61,6 @@ for(const unit of navalRegister){
   }
   geo.setIndex(large.concat(small))
   const {binary,...stats}=packMesh(mesh)
-  if(batteries)stats.batteries=batteries
   entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
 }
 writeFileSync('models/naval.json',JSON.stringify(entries,null,1)+'\n')
