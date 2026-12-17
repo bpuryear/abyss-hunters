@@ -1,4 +1,5 @@
-// Start 25 seconds before the first report lapses. All ship state comes from the input journal.
+// --stations starts at 00:00 and repeats Sonar at its original screen coordinates.
+// Otherwise start 25 seconds before the first report lapses. All ship state comes from the input journal.
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
@@ -9,20 +10,27 @@ import {respond} from '../combat-watch.js'
 import {saveWar} from '../captain-save.js'
 const out=process.env.OUT||'results/contact-watch'
 await mkdir(out,{recursive:true})
+const stations=process.argv.includes('--stations')
 const baseline=process.argv.includes('--baseline')
 const cue=process.argv.includes('--prior-cue')?'':' · Manual launch'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const result={baseline,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
 const state=startCareerPatrol('raider')
 const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
-order(state,'survey','Sonar')
-while(state.time<167){step(state);respond(state)}
-assert.equal(state.battle.reportUntil.C05-state.time,25)
-assert.ok(saveWar({version:2,name:'Reid',seed:7},[],state,[[0,'ocean207-2',0,'manual'],[0,'survey','Sonar']],null,storage).ok)
+const journal=[[0,'ocean207-2',0,'manual']]
+if(!stations){
+  journal.push([0,'survey','Sonar'])
+  order(state,'survey','Sonar')
+  while(state.time<167){step(state);respond(state)}
+  assert.equal(state.battle.reportUntil.C05-state.time,25)
+}
+assert.ok(saveWar({version:2,name:stations?'Ames':'Reid',seed:7},[],state,journal,null,storage).ok)
 const url='http://localhost/watch'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 try{
-  for(const [width,height,scale] of [[1440,900,120],[1920,1080,100]]){
+  const sizes=[[1440,900,120],[1920,1080,100]]
+  if(stations)sizes.unshift([1280,720,100])
+  for(const [width,height,scale] of sizes){
     const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
       {name:'options',value:JSON.stringify({scale})},{name:'abyss.captain.1',value:storage.value}
     ]}]}})
@@ -55,6 +63,12 @@ try{
       await p.screenshot({path:out+'/'+width+'-'+key+'.jpg',quality:87})
     }
     await use('#continueCareer')
+    if(stations){
+      await contacts()
+      await stationReplay(p,run)
+      await p.close()
+      continue
+    }
     await use('#ownWeapons')
     await contacts()
     const position=async()=>p.locator('#helm').boundingBox()
@@ -281,4 +295,99 @@ try{
   }
   assert.deepEqual(result.errors,[])
   await writeFile(out+'/report.json',JSON.stringify(result,null,2)+'\n')
+  if(stations&&!baseline)for(const run of result.runs)assert.deepEqual(run.failures,[],String(run.width))
 }finally{await browser.close()}
+
+async function stationReplay(p,run){
+  const failures=run.failures=[]
+  const check=(ok,msg)=>{if(!ok)failures.push(msg)}
+  const snapshot=async (stage,busy=false,running=false)=>{
+    const frame=run[stage]=await p.evaluate(()=>{
+      const q=selector=>document.querySelector(selector)
+      const buttons={}
+      for(const b of document.querySelectorAll('#deskClose,#surveyStations button')){
+        const {x,y,width,height}=b.getBoundingClientRect()
+        buttons[b.id||b.textContent]={x,y,width,height,visible:[4,width-4].every(dx=>[4,height-4].every(dy=>b.contains(document.elementFromPoint(x+dx,y+dy))))}
+      }
+      const list=q('#unitList'),focus=document.activeElement
+      const bounds=list.getBoundingClientRect(),rect=focus.getBoundingClientRect()
+      const style=getComputedStyle(focus),ring=parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset)
+      const desk=q('#patrolDesk').getBoundingClientRect()
+      const clear=[...document.querySelectorAll('#hint,#top .stations,#top .timer')].every(el=>{
+        const r=el.getBoundingClientRect()
+        return r.bottom<=desk.top||r.top>=desk.bottom||r.right<=desk.left||r.left>=desk.right
+      })
+      const fits=[...list.querySelectorAll('[data-unit]')].every(el=>el.scrollHeight<=el.clientHeight+1)
+      return {buttons,clear,fits,scroll:list.scrollTop,overflow:list.scrollHeight-list.clientHeight,
+        focus:focus.dataset.unit||focus.id,inside:focus.matches(':focus-visible')&&ring>0&&
+          rect.top-ring>=bounds.top-1&&rect.bottom+ring<=bounds.bottom+1&&
+          rect.left-ring>=bounds.left-1&&rect.right+ring<=bounds.left+list.clientWidth+1&&
+          focus.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)),
+        paused:!!q('[data-act=pause].active'),time:q('#clock').innerText,station:q('#surveyStations').innerText,hint:q('#hintText').innerText,
+        orders:['heading','speed','depth'].map(k=>+q('#'+k).value),
+        selected:q('#unitList [aria-pressed=true]')?.dataset.unit,rows:q('#unitList').innerText,
+        active:q('#surveyStations [aria-pressed=true]')?.textContent}
+    })
+    for(const [key,button] of Object.entries(frame.buttons)){
+      const initial=run.initial.buttons[key]
+      check(button.visible,stage+' obscured '+key)
+      check(['x','y','width','height'].every(k=>Math.abs(button[k]-initial[k])<=1),stage+' moved '+key)
+    }
+    check(frame.clear,stage+' overlaps messages or navigation')
+    check(frame.fits,stage+' clipped roster text')
+    assert.deepEqual(frame.orders,run.initial.orders)
+    if(run.selected)assert.equal(frame.selected,'C05')
+    assert.equal(frame.paused,!running)
+    if(busy)assert.match(frame.station,/\d+ s\n[\s\S]*\nSonar(?: · N to advance)?$/)
+    assert.equal(frame.active,busy?'Sonar':undefined)
+    check(frame.station.includes('N to advance')===(busy&&!running),stage+' advance hint')
+    check(frame.hint.includes('N to stop')===running,stage+' stop hint')
+    if(!stage.startsWith('tab'))await p.screenshot({path:out+'/'+run.width+'-'+stage+'.jpg',quality:87})
+    return frame
+  }
+  const first=await snapshot('initial')
+  const {x,y,width,height}=first.buttons.Sonar
+  const press=k=>p.keyboard.press(k)
+  const hit=()=>p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('button')?.textContent||null,[x+width/2,y+height/2])
+  for(let i=1;i<=4;i++){
+    // Reacquire Sonar only on the old build so the baseline can finish all four reports.
+    const point=await hit()
+    if(baseline&&point!=='Sonar')await p.getByRole('button',{name:'Sonar',exact:true}).click()
+    else await p.mouse.click(x+width/2,y+height/2)
+    await snapshot('busy'+i,true)
+    await press('n')
+    await p.clock.fastForward(50)
+    await snapshot('running'+i,true,true)
+    if(i===1){
+      await press('n')
+      await snapshot('stopped',true)
+      await press('Escape')
+      assert.ok(await p.isHidden('#patrolDesk'))
+      await p.locator('#contactToggle').press('Enter')
+      await snapshot('reopened',true)
+      await press('n')
+    }
+    await p.clock.fastForward(1000)
+    const report=await snapshot('report'+i)
+    assert.equal(report.time,'00:'+12*i)
+    assert.ok(report.rows.includes(['Kelda','Tern','Skeld','Petrel'][i-1]))
+    report.originalHit=await hit()
+    check(report.originalHit==='Sonar','original point hits '+report.originalHit+' after report '+i)
+    if(i===1){
+      await p.locator('[data-unit=C05]').press('Enter')
+      await snapshot('selected')
+    }
+  }
+  await p.locator('#deskClose').focus()
+  const rows=await p.locator('#unitList [data-unit]:visible').evaluateAll(rows=>rows.map(el=>el.dataset.unit))
+  assert.equal(rows.length,5)
+  for(let i=0;i<20&&rows.length;i++){
+    await press('Tab')
+    if(!await p.locator('#unitList [data-unit]:focus').count())continue
+    const frame=await snapshot('tab'+i)
+    assert.equal(frame.focus,rows.shift())
+    check(frame.inside,'clipped focus '+frame.focus)
+  }
+  assert.deepEqual(rows,[])
+  console.log(run.width,failures.length,'failures')
+}

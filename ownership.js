@@ -13,8 +13,8 @@ export function mountOwnership(watch,center){
   center.append(caption)
   const title=center.title
   const survey=mountSurvey()
-  return (battle,external,remote,wake,s,inSidebar)=>{
-    survey(s,inSidebar)
+  return (battle,external,remote,wake,s,inSidebar,canAdvance)=>{
+    survey(s,inSidebar,canAdvance)
     back.hidden=!external||!battle||!remote
     const mode=!battle?'':wake?'event':remote?'observer':'own'
     if(watch.dataset.mode!==mode)watch.dataset.mode=mode
@@ -56,7 +56,7 @@ function mountSurvey(){
   for(const button of buttons)button.onclick=()=>{
     document.dispatchEvent(new CustomEvent('surveyStation',{detail:button.textContent}))
   }
-  return (s,inSidebar)=>{
+  return (s,inSidebar,canAdvance)=>{
     const b=s?.battle
     panel.hidden=!b?.survey164
     if(panel.hidden)return
@@ -66,7 +66,8 @@ function mountSurvey(){
     const complete=s.contacts.every(c=>c.role==='Traffic'||b.seen164?.[c.id]===true)
     const label=remaining?remaining+' s':complete?(b.reports166?'All current':'All reported'):b.reports166?'12 s/report':'Choose station'
     if(progress.textContent!==label)progress.textContent=label
-    const message=remaining?observation.station+(b.reports166?' · N to advance':' · In progress'):
+    const hint=!b.reports166?' · In progress':canAdvance?' · N to advance':''
+    const message=remaining?observation.station+hint:
       b.discovery||(b.reports166?'Choose a station for a report':'Choose a station for a 12 s report')
     // Completed reports already appear in the timestamped chart history.
     const archived=!!(inSidebar&&b.reports166&&b.discovery&&b.discovery!=='All reports received'&&!remaining)
