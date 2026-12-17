@@ -4,6 +4,8 @@ In a fresh wartime patrol, choose the raider encounter. Open **Contacts**, use S
 
 ![The previous shared exterior at left and revised models at right. Top row shows the torpedo at 18 seconds, bottom row the VLS round at 12 seconds.](evidence/chase-rounds/compare.webp)
 
+[Watch both chase launches](evidence/chase-rounds/patrol.webp) · Two 1× gameplay clips from a 1152 × 720 controlled-clock replay. The preview runs at 10 frames per second.
+
 The previous model changed its painted band for the vertical launch. At chase distance the two shapes looked alike. Instead of adding more paint to that mesh, this pass gives each round an independent Blender silhouette and moving parts. The older departure film keeps its original art. Combat outcomes, trajectories, camera and particle effects remain with Build.
 
 ## Motion and historical cues
