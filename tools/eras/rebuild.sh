@@ -30,10 +30,12 @@ node tools/wave3/pack-refit.mjs "$out"
 node tools/pack-naval.mjs "$out" --yard
 blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave3/outfit.py -- "$out/props"
 blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave3/arcade.py -- "$out/props"
-for script in brass_lamp hood_lamp box_lamp canvas_pod enamel maple merlin kite skua gannet tern osprey fulmar cormorant
+mounts='merlin kite skua gannet tern osprey fulmar cormorant'
+for script in brass_lamp hood_lamp box_lamp canvas_pod enamel maple $mounts
 do
   blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out/props"
 done
+blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/fleet-viewer/check-overlaps.py -- "$out/props" $mounts
 node tools/pack-outfit.mjs "$out/props"
 node tools/pack-deck-pair.mjs "$out/props"
 node tools/outfit-anchors.mjs

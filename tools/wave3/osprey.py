@@ -21,7 +21,7 @@ def pedestal():
                (.572, 0, .219, .219, paint), (.606, 0, .184, .184, metal)], slate)
     for a in angles(6):
         x, y = cos(a), sin(a)
-        rod((.442*x, .442*y, .062), (.442*x, .442*y, .094), .036, slate, 6)
+        rod((.442*x, .442*y, .062), (.442*x, .442*y, .094), .037, metal, 4)
     for i in range(6):
         x, y = cos(i*tau/6), sin(i*tau/6)
         skin((([(r*x-d*y, r*y+d*x, z) for r, z in
@@ -34,7 +34,7 @@ def pedestal():
                  (.071, 1.144), (-.076, 1.144), (-.127, 1.066)]
         skin((([(s*x, y, z) for y, z in cheek[::s]], paint)
               for x in (.44, .523)), grey)
-        rod((s*.421, 0, 1.05), (s*.548, 0, 1.05), .083, slate, 10)
+        rod((s*.421, 0, 1.05), (s*.548, 0, 1.05), .083, metal, 8)
         rod((s*.544, 0, 1.05), (s*.567, 0, 1.05), .047, light, 6)
         box(s*.526, 0, .705, .033, .05, .25, paint, top=light)
         rod((s*.163, 0, .48), (s*.47, 0, .61), .041, grey, 5)
@@ -49,17 +49,29 @@ def gun(s):
     box(x, -.393, -.112, .193, .233, .074, grey, top=paint)
     box(x, -.05, -.115, .216, .41, .043, paint, top=light)
     rod((x+s*.072, -.33, .033), (x+s*.072, .137, .033), .024, steel, 6)
-    box(.315*s, -.156, .021, .181, .336, .235, slate, .016, grey)
-    box(.315*s, -.156, .25, .194, .351, .031, grey, .018, paint)
-    for y in (-.25, -.065):
-        box(.407*s, y, .048, .014, .023, .185, grey)
-    box(.317*s, -.158, .28, .04, .114, .016, metal)
+    # Swept-back feed cases with pressed flutes and carrying handles.
+    case = [(-.306, .02), (-.012, .02), (-.012, .236),
+            (-.056, .342), (-.398, .342), (-.398, .23)]
+    skin((([(s*u, y, z) for y, z in case[::s]], '4a555a')
+          for u in (.224, .398)), '404b51')
+    box(.311*s, -.227, .329, .198, .363, .039, grey, .018, paint)
+    for y in (-.308, -.225, -.142):
+        box(.4*s, y, .099, .019, .027, .222, slate, dy=-.063)
+    for y in (-.309, -.145):
+        box(.311*s, y, .367, .025, .029, .047, metal)
+    box(.311*s, -.227, .408, .026, .192, .023, steel)
+    box(.311*s, -.012, .15, .071, .027, .097, grey)
+    box(.311*s, .002, .177, .103, .018, .038, steel)
 
-    # Long straight twin silhouette with a dark recessed end.
-    rows = [(.241, .072, steel), (.33, .072, steel), (.348, .058, metal),
-            (.586, .056, steel), (.612, .042, metal), (1.492, .031, rubber),
-            (1.519, .042, steel), (1.595, .042, steel),
-            (1.595, .026, metal), (1.561, .026, black)]
+    # Stepped jackets and light-catching ribs separate the paired tubes.
+    rows = [(.241, .072, steel), (.33, .072, steel), (.348, .059, metal)]
+    for y in (.366, .456, .546):
+        rows.extend([(y, .069, slate), (y+.041, .069, grey),
+                     (y+.05, .058, metal)])
+    rows.extend([(.612, .046, steel),
+                 (1.492, .033, [steel,rubber,rubber,rubber,steel,metal,slate,metal]),
+                 (1.519, .042, steel), (1.595, .042, steel),
+                 (1.595, .026, slate), (1.561, .026, black)])
     skin((([(x+r*cos(a), y, -r*sin(a)) for a in angles(8)], c)
           for y, r, c in rows), black)
 
@@ -80,14 +92,14 @@ def sight():
         rod((s*.146, .112, .068), (0, .112, .212), .012, paint, 4)
     def hoop(r, y):
         return [(r*cos(a), y, .394-r*sin(a)) for a in angles(16)]
-    contours = [hoop(.143, .102), hoop(.143, .122),
-                hoop(.13, .122), hoop(.13, .102)]
+    contours = [hoop(.143, .094), hoop(.143, .13),
+                hoop(.115, .13), hoop(.115, .094)]
     for i, loop in enumerate(contours):
         for j, p in enumerate(loop):
             prev = contours[i-1]
-            add([prev[j-1], prev[j], p, loop[j-1]], steel)
-    box(0, .112, .262, .008, .01, .264, metal)
-    box(0, .112, .39, .264, .01, .008, metal)
+            add([prev[j-1], prev[j], p, loop[j-1]], [light, steel, paint, black][i])
+    box(0, .112, .262, .014, .019, .264, steel)
+    box(0, .112, .39, .264, .013, .014, steel)
 
 
 def crest():

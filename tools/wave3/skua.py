@@ -47,6 +47,23 @@ def pedestal():
                  [(-.035,1.01),(-.018,.893),(-.009,1.01)][::s]], zinc)
         box(s*.815,-.156,.648,.047,.079,.064,slate,top=grey)
 
+        for y in (-.261,-.051):
+            box(s*.837,y,.859,.058,.020,.024,iron)
+        box(s*.866,-.156,.854,.024,.238,.034,grey,top=light)
+
+        # Forward of the lid, a projecting round end cap and raised boss.
+        def cap(x,r,c):
+            return [(s*x,.322+r*cos(a),1.05+s*r*sin(a)) for a in angles(10)], c
+        skin([cap(.665,.132,iron),cap(.797,.132,slate),
+              cap(.82,.111,light)], zinc)
+        rod((s*.816,.322,1.05), (s*.836,.322,1.05), .058, slate, 6)
+
+        # Paired roof grabs stand proud of the rolled shoulders.
+        x = s*.414
+        for y in (-.492,.08):
+            rod((x,y,1.548), (x,y,1.694), .022, slate, 6)
+        rod((x,-.512,1.694), (x,.1,1.694), .021, light, 6)
+
     # Flush aft hatch and a low roof ventilator.
     def hatch(y,k,c):
         return [(x*k,y+.111*z,.955+z*k) for x,z in [
@@ -64,18 +81,19 @@ def pedestal():
 
 def crest():
     begin('skua_top', 3.2)
-    skin([([(x,r*cos(a),r*sin(a)) for a in angles(24)],c)
+    skin([([(x,r*cos(a),r*sin(a)) for a in angles(16)],c)
           for x,r,c in [(-.361,.386,tar),(-.339,.4,slate),
                         (.339,.4,grey),(.361,.386,slate)]], iron)
     for s in sides:
         # Folded canvas at the slot gives way to a slim dark silhouette.
         profile = [(.349,.132,iron),(.431,.134,tar),(.454,.142,'605f57'),
                    (.488,.127,'77766a'),(.51,.119,'54564e'),(.526,.123,'737267'),
-                   (.57,.096,'696b61'),(.57,.083,tar),(.752,.081,iron),
-                   (.782,.065,slate),(.807,.065,iron),(.827,.052,tar),
-                   (1.524,.042,'343d40'),(1.524,.048,iron),(1.59,.048,tar),
-                   (1.59,.032,slate),(1.524,.032,black)]
-        skin([([(s*.185+r*cos(a),y,-r*sin(a)) for a in angles(10)],c)
+                   (.57,.096,'696b61'),(.57,.083,tar),(.689,.081,iron),
+                   (.697,.09,zinc),(.752,.09,slate),
+                   (.782,.065,grey),(.807,.065,iron),(.827,.052,tar),
+                   (1.482,.044,'343d40'),(1.494,.056,slate),(1.59,.056,iron),
+                   (1.59,.032,grey),(1.524,.032,black)]
+        skin([([(s*.185+r*cos(a),y,-r*sin(a)) for a in angles(8)],c)
               for y,r,c in profile], '060708')
     for x,y,z in base.v:
         assert hypot(x,y,z) <= 1.645
@@ -87,4 +105,4 @@ def crest():
 if __name__ == '__main__':
     lower, upper = pedestal(), crest()
     print('Skua triangles',lower,upper,lower+upper)
-    assert lower+upper < 2100
+    assert lower+upper <= 1920

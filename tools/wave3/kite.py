@@ -32,6 +32,7 @@ def pedestal():
     rows = [hood(*row) for row in [
         (.17, .735, .49, .832, shadow), (.219, .788, .549, .902, grey),
         (.275, .799, .564, .928, paint), (.72, .799, .564, .928, paint),
+        (.739, .802, .565, .93, shadow), (.755, .799, .564, .928, edge),
         (.916, .774, .509, .907, paint), (1.094, .72, .43, .87, paint),
         (1.235, .643, .348, .809, paint), (1.342, .551, .261, .735, sun),
         (1.414, .454, .183, .656, sun), (1.451, .39, .12, .58, sun)]]
@@ -50,7 +51,16 @@ def pedestal():
                 rod((s*.803, y, z), (s*.817, y, z), .014, sun, 6)
         for z in (.435, .55):
             box(s*.818, -.333, z, .044, .023, .023, shadow)
-        box(s*.839, -.333, .435, .016, .023, .138, paint)
+        box(s*.839, -.333, .43, .016, .03, .148, paint)
+        # Grime runs from the bottom dogs onto the skirt.
+        for y, length in [(-.392, .043), (-.188, .032)]:
+            add([(s*.8, y+dy, .322+dz) for dy, dz in
+                 [(-.022, 0), (.004, -length), (.015, 0)][::s]], '868981')
+
+        # Stand-off rails follow the curve of the upper casing.
+        for y in (-.536, -.012):
+            rod((s*.64, y, .968), (s*.824, y, 1.047), .024, shadow, 6)
+        rod((s*.824, -.555, 1.047), (s*.824, .007, 1.047), .02, edge, 6)
     box(0, -.927, .295, .59, .025, .386, shadow)
     box(0, -.942, .309, .566, .016, .358, paint)
     for x in (-.183, .183):
@@ -58,6 +68,11 @@ def pedestal():
     box(0, -.265, 1.443, .485, .446, .024, grey, .05, sun)
     for x in (-.147, .147):
         box(x, -.478, 1.46, .087, .044, .032, grey, top=paint)
+    for x in (-.084, .084):
+        box(x, -.16, 1.462, .022, .032, .059, shadow)
+    box(0, -.16, 1.513, .20, .040, .021, grey, top=edge)
+    for i in range(4):
+        box(0, -.957, .376+i*.056, .406, .043, .025, steel, top=grey)
     return export(1.645, 2)
 
 
@@ -74,13 +89,15 @@ def crest():
               for y, r, c in rows), cap)
 
     tube([(.348, .134, coal), (.414, .134, shadow), (.468, .097, steel),
-          (.489, .088, coal), (1.589, .083, '333b3e'),
-          (1.605, .079, steel), (1.605, .067, shadow),
-          (1.575, .066, coal)], black)
+          (.489, .094, coal), (.588, .094, steel), (.59, .105, grey),
+          (.634, .105, shadow), (.644, .091, steel), (.668, .085, coal),
+          (1.44, .08, '333b3e'), (1.451, .091, steel),
+          (1.51, .091, '51595a'), (1.519, .085, grey),
+          (1.519, .069, shadow), (1.489, .068, coal)], black)
     for a in angles(6):
-        x, z = .042*cos(a), .042*sin(a)
+        x, z = .045*cos(a), .045*sin(a)
         skin((([(x+r*cos(b), y, z-r*sin(b)) for b in angles(6)], c)
-              for y, r, c in [(1.57, .019, steel), (1.627, .019, steel),
+              for y, r, c in [(1.485, .021, steel), (1.627, .021, coal),
                               (1.627, .013, grey)]), black)
     for x, y, z in base.v:
         assert hypot(x, y, z) <= 1.645

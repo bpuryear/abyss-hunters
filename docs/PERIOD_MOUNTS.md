@@ -1,5 +1,7 @@
 # Late Cold War deck weapons
 
+The [next pass](DECK_PATINA.md) revises six profiles, adds a third foundation and bakes shading into all eight designs.
+
 The earlier close views relied on thick enamel bands, faceted pods and repeated circular markings. For this pass, the handholds, gun openings, service doors, seats and sensor profiles carry the silhouette. Each fitting uses two linked moving meshes over a fixed steel foundation. The [class register](evidence/period-mounts/roster.csv) records positions, deck support, costs and animation checks.
 
 ![Earlier studies and revised patrol views](evidence/period-mounts/comparison.webp)

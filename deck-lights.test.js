@@ -334,6 +334,7 @@ test('Perry and Knox use distinct aft platforms and the fleet uses the intended 
   for(const [model,site] of Object.entries(sites)){
     if(!site.figure)continue
     assert.equal(site.baseMesh==='light_plinth',['gannet','osprey'].includes(site.figure),model)
+    assert.equal(site.baseMesh==='skirt',['kite','skua'].includes(site.figure),model)
     assert.ok(figures[site.figure].triangles+figures[site.figure+'_top'].triangles<=2100,model)
   }
 })

@@ -1,4 +1,4 @@
-"""Fictional twin AA silhouette for deck close-ups."""
+"""Shared deck fittings, paint bake and legacy twin miniature."""
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
@@ -29,6 +29,85 @@ def export(r, h):
     count = sum(len(face)-2 for face in base.f)
     save(())
     return count
+
+# Bake only the shadows that move with a rigid part. World-space sunlight,
+# passing objects and the deck contact patch are still handled by the game.
+def shade_recesses():
+    from mathutils.geometry import normal
+    from mathutils.bvhtree import BVHTree
+
+    mesh = BVHTree.FromPolygons(base.v, base.f)
+    # Cosine-weighted golden-angle spiral. Identical directions on coplanar
+    # faces avoid noise along seams and make the export reproducible.
+    samples = 32
+    directions = []
+    for i in range(samples):
+        r = sqrt((i+.5)/samples)
+        phi = i*pi*(3-sqrt(5))
+        directions.append((r*cos(phi), r*sin(phi), sqrt(1-r*r)))
+    reach = .32
+    corner = 0
+    for face in base.f:
+        points = [V(base.v[j]) for j in face]
+        n = normal(points)
+        u = n.orthogonal().normalized()
+        v = n.cross(u)
+        rays = [x*u + y*v + z*n for x,y,z in directions]
+        center = sum(points, V()) / len(points)
+        for pt in points:
+            # Move inward from edges to avoid sampling the reverse side of
+            # the adjacent face. Cap the inset on long barrel and rail faces.
+            inset = center - pt
+            origin = pt + inset * min(.14, .016/max(inset.length, .001)) + n*.001
+            occlusion = 0
+            for ray in rays:
+                distance = mesh.ray_cast(origin, ray, reach)[3]
+                if distance is not None:
+                    occlusion += 1 - distance/reach
+            # Authoring colors are sRGB. Keep dark crevices readable at dusk.
+            gain = 1 - .42*occlusion/samples
+            for j in range(3):
+                base.colors[corner+j] *= gain
+            corner += 4
+    assert corner == len(base.colors)
+
+
+def save(smooth=()):
+    kind = base.name.removesuffix('_top')
+    if kind in ('plinth', 'light_plinth', 'skirt', 'merlin', 'kite', 'skua',
+                'gannet', 'tern', 'osprey', 'fulmar', 'cormorant'):
+        shade_recesses()
+    base.save(smooth)
+
+
+def skirt():
+    # A continuous welded coaming for the eastern gunhouses. The red-brown
+    # non-slip paint stops at the foot of the sloped sides.
+    begin('skirt', 2.76)
+    shell(16, [
+        (0,0,1.38,1.38,deck), (.043,0,1.38,1.38,'533e36'),
+        (.067,0,1.35,1.35,'a36852'), (.067,0,1.16,1.16,'895140'),
+        (.09,0,1.12,1.12,'55463d'), (.125,0,1.10,1.10,'626e71'),
+        (.368,0,.914,.914,'8e9998'), (.391,0,.90,.90,'a6afac'),
+        (.391,0,.88,.88,'465151'), (.46,0,.88,.88,'455053')], '333b40')
+    for i in range(8):
+        a = (i+.5)*tau/8
+        x,y = 1.246*cos(a),1.246*sin(a)
+        add([(x+.041*cos(j*tau/6), y+.041*sin(j*tau/6), .069)
+             for j in range(6)], '554b43')
+    # Flush drain slots and a raised lip following the facets of the cone.
+    for i in (1,4,6,9,12,14):
+        a = (i+.5)*tau/16
+        def strip(top, bottom, w, c):
+            pts=[]
+            for z,side in ((bottom,-w),(bottom,w),(top,w),(top,-w)):
+                r = (1.10-(z-.125)*.186/.243)*cos(pi/16)+.003
+                pts.append((r*cos(a)-side*sin(a),r*sin(a)+side*cos(a),z))
+            add(pts,c)
+        strip(.231,.163,.121,'384145')
+        strip(.249,.231,.134,'b2b8b3')
+    return export(1.39,.46)
+
 
 def plinth():
     begin('plinth', 2.76)
@@ -121,3 +200,4 @@ if __name__ == '__main__':
     count = plinth()+pod()
     assert count < 1600
     assert light_plinth() <= 420
+    assert skirt() <= 380
