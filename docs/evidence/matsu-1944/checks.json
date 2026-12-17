@@ -1,0 +1,404 @@
+{
+  "base": "c133cfa8",
+  "candidate": "b38e2461",
+  "assetSha256": "c7e57245783a7bbadce986939c02f4c5fb2e2272e3e5e41972bf95c6a3d4167e",
+  "runs": {
+    "before": {
+      "sha256": "63a0542244a34a5f6a79a8a384e41674c40852a7df440deebeb7dab32a779937",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "quality": "balanced",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nMatsu class\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "bytes": 16393925,
+      "shots": {
+        "exterior.png": {
+          "time": "00:00",
+          "png": "02e119448fdfc3223f347981a59e98a63904470e3c25534a905b395528868fcf",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "moving.png": {
+          "time": "00:01",
+          "png": "edf07860571f67963d1c9ffd578d4374d16b2cf219f494140bce183dd43d3858",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "beam.png": {
+          "time": "00:01 / 05:30",
+          "png": "e2b6b3b026190e0647412a9420f22899e8665a07d943c5c62f220421774ef71d",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "deck.png": {
+          "time": "00:01 / 05:30",
+          "png": "70f293078b22b6615ac37702f29a0ada875c6a0fc62e5927ef98d6f3b367cb6c",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "quarter.png": {
+          "time": "00:01 / 05:30",
+          "png": "29a7d429533127a907a87636329c309a8a835e60e30bc8c65a7b7552b962c8c8",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "stern.png": {
+          "time": "00:01 / 05:30",
+          "png": "a0cf2bda65a0672216e244948582d5d2312b2f7eb86dc5d33262a37d5d2b39c6",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "returned.png": {
+          "time": "00:01",
+          "png": "2083039b766fd2af379b8c6de7a25418c7340bae42edf615596d4aad6504e83d",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "restored.png": {
+          "time": "00:01",
+          "png": "2b2305f3080d72f691292d4e0d3b0581bafe89a4dea72f5d808f06039bec48bf",
+          "triangles": 3664,
+          "calls": 1
+        }
+      }
+    },
+    "before-small": {
+      "sha256": "63a0542244a34a5f6a79a8a384e41674c40852a7df440deebeb7dab32a779937",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 100,
+      "quality": "economy",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nMatsu class\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "bytes": 16393925,
+      "shots": {
+        "exterior.png": {
+          "time": "00:00",
+          "png": "f44bf2dbc41c4da2eba38586ff1d08f2200d0be32a917820318182ea406145a7",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "moving.png": {
+          "time": "00:01",
+          "png": "e0752fb9f07c86900949c64ed9c2588a26f9ce9315e8f37e64fe5e71d171b684",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "beam.png": {
+          "time": "00:01 / 05:30",
+          "png": "a39d3f49112f0d9054409673234eb6cdf0e877822f9a55855850fb15cbf9c821",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "deck.png": {
+          "time": "00:01 / 05:30",
+          "png": "07fcb7aa542a8924b7b16ff1e0843010d597fd6e532fbd4ea2be075467256cd7",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "quarter.png": {
+          "time": "00:01 / 05:30",
+          "png": "e8bc3b84ff5926ecddef35185da2d822e5cfb348599fa63b875d8cd4d7cade4a",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "stern.png": {
+          "time": "00:01 / 05:30",
+          "png": "fb4fe50c3f1589211ae5b3402f76f2da331f0ae32293fcd9fef3fee277d97623",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "returned.png": {
+          "time": "00:01",
+          "png": "0f7c39334153647d4f4676d312ad178801133368b634fdfcc7dc0697c39b12a1",
+          "triangles": 3664,
+          "calls": 1
+        },
+        "restored.png": {
+          "time": "00:01",
+          "png": "c856e3e8034fcf9ccfa4842a6d97828d2aa3ffcff2478861924eb32dddec81e8",
+          "triangles": 3664,
+          "calls": 1
+        }
+      }
+    },
+    "final": {
+      "sha256": "ecbd43e26e86af799d6dba1cea0f3d3957dc478a50e222c134ea4d766ec70fc1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "quality": "balanced",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nMatsu class\n3.55 km",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "restoredJournalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "bytes": 16863430,
+      "shots": {
+        "exterior.png": {
+          "time": "00:00",
+          "png": "58476997e02842b1b465b8480fb20e1aa9b0d0556490d8f4799004b80f307467",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": 976015044
+        },
+        "moving.png": {
+          "time": "00:01",
+          "png": "54ae69210dc07c802ac7ce77f1ec44798077b0231d975fad1ca97d193fc8f391",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "beam.png": {
+          "time": "00:01 / 05:30",
+          "png": "7020570756e2c5c686c2c9c409e6186373a9cae0879b2f3ed2bed4a3c70ae69d",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "deck.png": {
+          "time": "00:01 / 05:30",
+          "png": "a55c99e058fe6d143073b0f2792c31af41644f00aa3b490b5cf379307c9a95cd",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "quarter.png": {
+          "time": "00:01 / 05:30",
+          "png": "b4e0a2f58f6c9f14201d1582e01cef786134cdaea8adea42005376a06514cb4f",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "stern.png": {
+          "time": "00:01 / 05:30",
+          "png": "05bca162ba27467c7ec65bddb61615143dae52991e4ec0d58ad2d2c7cf57f6ce",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "returned.png": {
+          "time": "00:01",
+          "png": "1e7f95c3b3fcf4a4282759423a2ddfde8ac5097a464f0e51d0ba018e471a7de1",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "restored.png": {
+          "time": "00:01",
+          "png": "f2c32c7b61de9deffb5d7fb62b43e6e717f7879dac50f5fc9e8f8558642f96ed",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": 905654163
+        }
+      }
+    },
+    "economy": {
+      "sha256": "ecbd43e26e86af799d6dba1cea0f3d3957dc478a50e222c134ea4d766ec70fc1",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 100,
+      "quality": "economy",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nMatsu class\n3.55 km",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "restoredJournalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "bytes": 16863430,
+      "shots": {
+        "exterior.png": {
+          "time": "00:00",
+          "png": "b0365a9853c5cdd18c562a0d77468316d845cee38ff2038995eb0b227c7fdd6d",
+          "triangles": 9426,
+          "calls": 1,
+          "signature": 162474914
+        },
+        "moving.png": {
+          "time": "00:01",
+          "png": "1743813d524817fbb6a92e8ccb3cd8efaf90ccfea91cfb9adc46b21c2e78e078",
+          "triangles": 9426,
+          "calls": 1,
+          "signature": 162474914
+        },
+        "beam.png": {
+          "time": "00:01 / 05:30",
+          "png": "f888cae015fc678d8ff8808a668e6c0f91e0d35058450cbbc47e74fcf322544a",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "deck.png": {
+          "time": "00:01 / 05:30",
+          "png": "cce3dfe845d443b94a1311dfe9588819454439d773b09a20a94bb7023b9db713",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "quarter.png": {
+          "time": "00:01 / 05:30",
+          "png": "bfdd37627a395ce038de74314d2703b13cb1cb61a67653c221e8a779939b75f6",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "stern.png": {
+          "time": "00:01 / 05:30",
+          "png": "e9ba5d2518f1d9284482f3b9739c675116c244e7f946dfe71c273bf92d56c701",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "returned.png": {
+          "time": "00:01",
+          "png": "809bb8c4ac8d88ca0527e4670ae31cfa015276270080ce64fe5d73684395e947",
+          "triangles": 9426,
+          "calls": 1,
+          "signature": 162474914
+        },
+        "restored.png": {
+          "time": "00:01",
+          "png": "4ce76e1a669e9a28801fd1b493acfd969cf4a7fbdfa2b6b784d3608cc88540b0",
+          "triangles": 9426,
+          "calls": 1,
+          "signature": 162474914
+        }
+      }
+    },
+    "movie": {
+      "sha256": "ecbd43e26e86af799d6dba1cea0f3d3957dc478a50e222c134ea4d766ec70fc1",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 100,
+      "quality": "balanced",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nMatsu class\n3.55 km",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "restoredJournalSha256": "fb547daae3a73d154712d2ce0a24ac294be072eb3932853265a3f5b62579e621",
+      "end": "00:07",
+      "bytes": 16863430,
+      "shots": {
+        "exterior.png": {
+          "time": "00:00",
+          "png": "d8faee0bd817ca714b7d5d7097cbef2d540d97aa7bb69cd9861881616060ff83",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": 976015044
+        },
+        "moving.png": {
+          "time": "00:01",
+          "png": "a19ca8bcba854e112476e6871078ef2a6754722b1946154665f3589cc72e6f4e",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "beam.png": {
+          "time": "00:01 / 05:30",
+          "png": "f888cae015fc678d8ff8808a668e6c0f91e0d35058450cbbc47e74fcf322544a",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "deck.png": {
+          "time": "00:01 / 05:30",
+          "png": "cce3dfe845d443b94a1311dfe9588819454439d773b09a20a94bb7023b9db713",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "quarter.png": {
+          "time": "00:01 / 05:30",
+          "png": "bfdd37627a395ce038de74314d2703b13cb1cb61a67653c221e8a779939b75f6",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "stern.png": {
+          "time": "00:01 / 05:30",
+          "png": "e9ba5d2518f1d9284482f3b9739c675116c244e7f946dfe71c273bf92d56c701",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "returned.png": {
+          "time": "00:01",
+          "png": "f4e10340c91f579607067b5d31b43f75438694a8dcd737273b3110ffff6ecc05",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": -1721594441
+        },
+        "restored.png": {
+          "time": "00:01",
+          "png": "91602ce045ca0377d608d98f4e5c6a72da484830cdec2e1e36dfb5889cdc09fc",
+          "triangles": 27138,
+          "calls": 1,
+          "signature": 905654163
+        }
+      }
+    }
+  },
+  "firstConstructionMs": {
+    "old": {
+      "samples": [
+        27.1,
+        17.5,
+        19,
+        17.7,
+        15.7,
+        16.4,
+        16.6,
+        21
+      ],
+      "median": 17.6
+    },
+    "new": {
+      "samples": [
+        24.6,
+        26.4,
+        24.9,
+        24.6,
+        35.6,
+        22.7,
+        21.2,
+        47.9
+      ],
+      "median": 24.75
+    }
+  },
+  "webp": {
+    "beam-old.webp": "ed93458dffd9bd68d455b02e27ce625997effc3e53f1b87887270c7ad2d454e9",
+    "beam.webp": "c6fe1649c0898092d278b1e1b0bf47671c3cabc60191d66a905bf795291c6c92",
+    "deck.webp": "c36b0282b706c968ce02c7eb1f1d6b098d44c3a31cc8a238188f2b73fe888e00",
+    "quarter-old.webp": "78cc0422f8d66c6250807ef9ec5d58f8ccfadd0c85d46ab029e2e6656d835337",
+    "quarter.webp": "6d133005624068457382488991e6d3c699bc4492820487b29dd1dd7d10cd0cb0",
+    "stern.webp": "78a90e4ad7ca30b5888a221616bbd1c34dc6890ccfb30e9cf681cf43fd0e3545"
+  }
+}
