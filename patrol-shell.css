@@ -312,3 +312,21 @@
 #detourPreview .headingKey span+span::before{
   border-top:3px dotted #35545c
 }
+
+/* Leave the clock (including its next change) and view controls visible.
+   Back and the title stay fixed while reports scroll inside Watch. */
+@media(min-height:580px){
+  #game.patrolShell:has(#boatCommand:not([hidden])) + #panel:has(#watchHistory){
+    inset-block:112px 80px;
+    max-height:calc(100vh - 192px);
+    & #watchHistory{overflow:auto;overscroll-behavior:contain;padding-inline:6px;margin-inline:-6px}
+    @media(max-height:760px){
+      padding-block:8px;
+      & >h2{margin-bottom:4px}
+      & #watchHistory .logTools{top:9px}
+      & #watchHistory .logDetails{padding-block:3px}
+      & #watchHistory .logMarks{margin-bottom:4px}
+      & #watchHistory #allLog div{padding-block:5px}
+    }
+  }
+}

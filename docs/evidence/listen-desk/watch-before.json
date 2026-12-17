@@ -1,0 +1,115 @@
+{
+  "baseline": true,
+  "sha256": "92757235904615fbd31ee46774547699d3676d6b604cef24376aaf20ebc69be4",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "view": "chart",
+      "clockBottom": 71.25,
+      "top": 44.71875,
+      "bottom": 855.28125,
+      "navTop": 836,
+      "rows": 11,
+      "panel": {
+        "visible": 809,
+        "total": 809
+      },
+      "history": {
+        "visible": 692,
+        "total": 692
+      },
+      "reports": {
+        "visible": 350,
+        "total": 508
+      },
+      "searchGutter": 0,
+      "focus": "logClock",
+      "scrollTop": 158,
+      "returned": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "view": "exterior",
+      "clockBottom": 71.25,
+      "top": 44.71875,
+      "bottom": 855.28125,
+      "navTop": 836,
+      "rows": 11,
+      "panel": {
+        "visible": 809,
+        "total": 809
+      },
+      "history": {
+        "visible": 692,
+        "total": 692
+      },
+      "reports": {
+        "visible": 350,
+        "total": 508
+      },
+      "searchGutter": 0,
+      "focus": "logClock",
+      "scrollTop": 158,
+      "returned": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "view": "chart",
+      "clockBottom": 71.25,
+      "top": 17.71875,
+      "bottom": 702.28125,
+      "navTop": 656,
+      "rows": 11,
+      "panel": {
+        "visible": 683,
+        "total": 683
+      },
+      "history": {
+        "visible": 566,
+        "total": 566
+      },
+      "reports": {
+        "visible": 224,
+        "total": 508
+      },
+      "searchGutter": 0,
+      "focus": "logClock",
+      "scrollTop": 284,
+      "returned": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "view": "exterior",
+      "clockBottom": 71.25,
+      "top": 17.71875,
+      "bottom": 702.28125,
+      "navTop": 656,
+      "rows": 11,
+      "panel": {
+        "visible": 683,
+        "total": 683
+      },
+      "history": {
+        "visible": 566,
+        "total": 566
+      },
+      "reports": {
+        "visible": 224,
+        "total": 508
+      },
+      "searchGutter": 0,
+      "focus": "logClock",
+      "scrollTop": 284,
+      "returned": true
+    }
+  ],
+  "errors": []
+}

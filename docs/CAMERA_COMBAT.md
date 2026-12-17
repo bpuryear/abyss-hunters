@@ -91,3 +91,31 @@ Continue restored a raider patrol at 00:20 with 16 seconds of preparation left. 
 | 4× | 00:42, ready | 00:22, 14 s remaining | 00:26, 10 s remaining | Paused at 00:22, 14 s remaining |
 
 All four returns preserved the rate and focused Settings in Pause. The drill retained Save / Load. Run `npm run offline` and `node tools/war-pause.mjs`. For the separate 1440×900 checkpoint comparison run `WIDTH=1440 HEIGHT=900 node tools/pause-recovery.mjs`.
+
+## Listening from Sable
+
+During a wartime patrol, choose Stations → Listen or press U. The right desk shows Sable’s four sound channels. Mix gets focus. Back, Escape or U returns to the previous page. Without a previous page the button reads Close and focus returns to Stations. The left Weapons drawer stays available. The standalone monitor in other layouts retains its movable dock.
+
+At 01:26 in the raider replay, the old Stations page covered every channel even though Mix received keyboard focus. Camera also covered all four channels in the exterior. On the chart the shorter Camera page left them exposed. The test probes the center of each control, selects Drive and verifies focus and the channel reset on return.
+
+| Entry | Before | After |
+| --- | --- | --- |
+| Stations → Listen at 1280×720 | [Stations covers Mix](evidence/listen-desk/covered.jpg) | [Sound controls](evidence/listen-desk/listen.jpg) |
+| Camera → U at 1440×900, 120% | [Camera covers Mix](evidence/listen-desk/camera.jpg) | [Sound controls](evidence/listen-desk/return.jpg) |
+
+[Baseline](evidence/listen-desk/before.json) · [Control hit tests and navigation](evidence/listen-desk/after.json)
+
+An independent Astra reviewer found the selected channel hard to identify on the first revision. The buttons had the correct pressed state but the desk’s button styling concealed it. The selected channel now has a distinct fill and an underline. The test compares computed styling and pressed state for Mix and [Drive](evidence/listen-desk/drive.jpg). This is a monitor of Sable’s own sound. Contact observation remains in Contacts.
+
+### Watch at 120% text
+
+[Earlier Watch](evidence/listen-desk/watch-covered.png) · [Revised Watch](evidence/listen-desk/watch.png) · [Before measurements](evidence/listen-desk/watch-before.json) · [After measurements](evidence/listen-desk/watch-after.json)
+
+| Chart and exterior | Old panel bounds, y | New panel bounds, y | Navigation begins | Report viewport |
+| --- | --- | --- | --- | --- |
+| 1280×720 | 17.7–702.3 | 112–640 | 656 | 96 px |
+| 1440×900 | 44.7–855.3 | 112–820 | 836 | 247 px |
+
+The clock ends at y 71.25. The 11-entry test scrolls to the earliest report by wheel, selects 00:00 by pointer and tabs backward to check focus against the visible row. Back restores focus to Watch. Only the report list needed scrolling at these sizes. At 1280×720 the short list still requires more scrolling.
+
+Run `npm run offline`, `node tools/listen-desk.mjs` and `node tools/watch-bounds.mjs`. To repeat the comparison, use `--baseline` with BUILD pointing to the offline game from 919e745c and a separate OUT folder per run. The Listen replay checks 100% at 1280×720 and 120% at 1440×900. The separate Watch test uses 120% at both sizes.

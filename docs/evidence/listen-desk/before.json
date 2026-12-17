@@ -1,0 +1,113 @@
+{
+  "baseline": true,
+  "sha256": "92757235904615fbd31ee46774547699d3676d6b604cef24376aaf20ebc69be4",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "view": "chart",
+      "Stations": {
+        "page": "Stations",
+        "hits": [
+          "deskBody",
+          "deskBody",
+          "deskBody",
+          "deskBody"
+        ],
+        "mix": true
+      },
+      "Camera": {
+        "page": "Camera",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "view": "exterior",
+      "Stations": {
+        "page": "Stations",
+        "hits": [
+          "deskBody",
+          "deskBody",
+          "deskBody",
+          "deskBody"
+        ],
+        "mix": true
+      },
+      "Camera": {
+        "page": "Camera",
+        "hits": [
+          "deskBody",
+          "deskBody",
+          "deskBody",
+          "deskBody"
+        ],
+        "mix": true
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "view": "chart",
+      "Stations": {
+        "page": "Stations",
+        "hits": [
+          "deskBody",
+          "deskBody",
+          "deskBody",
+          "deskBody"
+        ],
+        "mix": true
+      },
+      "Camera": {
+        "page": "Camera",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "view": "exterior",
+      "Stations": {
+        "page": "Stations",
+        "hits": [
+          "deskBody",
+          "deskBody",
+          "deskBody",
+          "deskBody"
+        ],
+        "mix": true
+      },
+      "Camera": {
+        "page": "Camera",
+        "hits": [
+          "deskBody",
+          "deskBody",
+          "deskBody",
+          "deskBody"
+        ],
+        "mix": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

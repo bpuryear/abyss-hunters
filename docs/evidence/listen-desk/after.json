@@ -1,0 +1,145 @@
+{
+  "baseline": false,
+  "sha256": "a6b9a61caee31ea0679e40656e18686958bce2c5ca480af75fdcba0f6feb99a4",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "view": "chart",
+      "Stations": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "Camera": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "watchScroll": 169,
+      "paired": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "view": "exterior",
+      "Stations": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "Camera": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "watchScroll": 169,
+      "paired": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "view": "chart",
+      "Stations": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "Camera": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "watchScroll": 101,
+      "paired": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "view": "exterior",
+      "Stations": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "Camera": {
+        "page": "Listen",
+        "hits": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mix": true,
+        "initial": "mix",
+        "chosen": "drive",
+        "returns": true
+      },
+      "watchScroll": 101,
+      "paired": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

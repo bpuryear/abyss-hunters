@@ -176,12 +176,17 @@ const showListening=mountListening($('stage'),focus=>{
 },()=>toggleListening(false),()=>refresh())
 function updateListening(){
   const available=!!s?.battle?.pressure&&!s.result&&!station&&!inWake()&&!photo
-  if(!available){listening=false;listenFocus='mix'}
+  if(!available){
+    if(listening&&$('patrolDesk').contains($('listening')))desk.close(false)
+    listening=false;listenFocus='mix'
+  }
   listenButton.hidden=!available
   listenButton.setAttribute('aria-expanded',String(listening))
   showListening(s,listening,listenFocus,paused,prefs.muted,prefs.volume)
 }
 function toggleListening(open){
+  if(!open&&$('patrolDesk').contains($('listening')))return desk.back()
+  if(open&&!$('boatCommand').hidden)desk.listen()
   listening=open
   if(!open)listenFocus='mix'
   refresh()
@@ -1295,6 +1300,11 @@ const desk=mountDesk($('game'),$,act,()=>{
   if(!station||$('game').classList.contains('combat'))return
   leaveStation()
   refresh()
+},()=>{
+  listening=false
+  listenFocus='mix'
+  listenButton.setAttribute('aria-expanded','false')
+  $('listening').hidden=true
 })
 function showQuickHint(){
   const box=$('quickHint'),dismiss=$('dismissTips')
@@ -2792,6 +2802,7 @@ const actions={
   records,
   watchHistory:()=>actions.log(),
   log:time=>{
+    if(listening&&$('patrolDesk').contains($('listening')))desk.close()
     if(s.single)return watchHistory(show,rows,s,review,paused,rate,seeking,time)
     show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},
@@ -3663,7 +3674,7 @@ document.onkeydown=e=>{
       setWeapons(false)
       return
     }
-    if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
+    if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.back();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
     if(e.code==='Escape'&&e.target.closest('#depthAhead')){
       e.preventDefault()

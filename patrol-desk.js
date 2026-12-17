@@ -1,9 +1,9 @@
 // Lend the active station its live controls. The home markers preserve
 // keyboard order when leaving a patrol for a different game mode.
-export function mountDesk(game,$,act,onOrders,onCombatClose){
+export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
   const desk=$('patrolDesk'),body=$('deskBody'),stations=$('stationsToggle'),task=$('patrolTaskNow')
   const homes=new Map()
-  let opener,filter
+  let opener,filter,listenParent
   const shortcuts=new Map()
   const groups={
     Stations:['@Orders','@Contacts','@Tools','@Camera','@Systems','damage','supportDeck','listen','combat','loadout','brief','menu'],
@@ -20,8 +20,48 @@ export function mountDesk(game,$,act,onOrders,onCombatClose){
   function followsView(){
     return !desk.hidden&&(desk.dataset.page==='Orders'||desk.dataset.page==='Systems')
   }
+  // Keep the previous page mounted so Back restores its live controls,
+  // chart filter and scroll position even if a report expires meanwhile.
+  function listen(){
+    if(desk.hidden){
+      opener=stations
+      opener.setAttribute('aria-expanded','true')
+    }else{
+      listenParent={page:desk.dataset.page,title:$('deskTitle').textContent,
+        focus:document.activeElement,scroll:body.scrollTop}
+    }
+    body.hidden=true
+    desk.dataset.page='Listen'
+    $('deskTitle').textContent='Listen'
+    $('deskClose').textContent=listenParent?'Back':'Close'
+    desk.append($('listening'))
+    desk.hidden=false
+    desk.scrollTop=0
+  }
+  function endListen(){
+    const parent=listenParent
+    listenParent=null
+    onListenClose()
+    $('stage').append($('listening'))
+    $('deskClose').textContent='Close'
+    body.hidden=false
+    if(parent){
+      desk.dataset.page=parent.page
+      $('deskTitle').textContent=parent.title
+      body.scrollTop=parent.scroll
+    }
+    return parent
+  }
+  function back(){
+    if(desk.dataset.page==='Listen'&&listenParent){
+      const {focus}=endListen()
+      const target=desk.contains(focus)&&focus.getClientRects().length&&!focus.disabled?focus:$('deskClose')
+      target.focus({preventScroll:true})
+    }else close()
+  }
   function close(focus=true){
     if(desk.hidden)return
+    if(desk.dataset.page==='Listen')endListen()
     if(filter){
       filter=null
       for(const row of $('unitList').children)row.hidden=false
@@ -97,8 +137,10 @@ export function mountDesk(game,$,act,onOrders,onCombatClose){
     }
     if(filter.remaining!==remaining){
       filter.remaining=remaining
-      $('deskTitle').textContent=remaining===filter.ids.length?remaining+' names from chart':
+      const title=remaining===filter.ids.length?remaining+' names from chart':
         remaining===0?'No names left':remaining===1?'1 name left':remaining+' names left'
+      if(listenParent)listenParent.title=title
+      else $('deskTitle').textContent=title
     }
   }
   function names(members,ids,clusters=[]){
@@ -144,7 +186,7 @@ export function mountDesk(game,$,act,onOrders,onCombatClose){
   $('ownSystems').onclick=()=>open('Systems',$('ownSystems'))
   task.onclick=()=>open('Orders',task)
   stations.onclick=()=>open('Stations',stations)
-  $('deskClose').onclick=()=>close()
+  $('deskClose').onclick=back
   // Dismissing the chooser on open water must not also preview a heading.
   $('map').addEventListener('pointerdown',e=>{
     if(desk.hidden||desk.dataset.page!=='Names'||e.button!==0)return
@@ -175,7 +217,7 @@ export function mountDesk(game,$,act,onOrders,onCombatClose){
       close(desk.dataset.page==='Combat'&&document.activeElement===document.body)
     }
   })
-  return {close,names,filterNames,followsView,
+  return {close,back,listen,names,filterNames,followsView,
     combat:()=>open('Combat',stations),
     inCombat:()=>!desk.hidden&&desk.dataset.page==='Combat'}
 }

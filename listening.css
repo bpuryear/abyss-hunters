@@ -70,3 +70,23 @@ body:has(#panel[open]) #listening{visibility:hidden}
     }
   }
 }
+
+/* The wartime desk owns placement and dismissal. The standalone monitor
+   retains its port/starboard dock controls in other layouts. */
+#game.single.patrolShell.folded:not(.photo) #patrolDesk[data-page=Listen]{
+  width:min(420px,36vw);
+  & #listening{
+    position:static;width:auto;box-shadow:none;background:none;border:0;font-size:1rem;
+    & header{margin-bottom:6px;padding:7px 10px}
+    & header button{display:none}
+    & header span{font-size:.88rem}
+    & [role=group]{padding:4px 0 10px;gap:5px}
+    & [data-listen]{height:38px;font-size:.94rem}
+    & [data-listen][aria-pressed=true]{
+      background:var(--mint);color:#0f2726;border-color:#dbece7;
+      text-decoration:underline 2px;text-underline-offset:4px
+    }
+    & dl{margin:0;line-height:1.6}
+    & dd{white-space:normal;font-size:.94rem;line-height:1.7}
+  }
+}
