@@ -1,3 +1,4 @@
+import {contactStatus} from './contact-status.js'
 import {eastReserved,reopenAt,morningTime,westReserved,westEnd} from './captain-calendar.js'
 import {watchView} from './watch-view.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue} from './cargo.js'
@@ -36,7 +37,9 @@ export function eventReadout(s){
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}
   if(b.pending)return {title:b.committedKind==='vls'?'VLS in flight':'Torpedo in water',text:v.name+' · '+clock(b.pending-s.time),id}
   if(b.wake?.missed)return {title:'Contact lost',text:v.name+' · Miss',id}
-  return {title:'Impact · '+clock(v.hit),text:v.name+' · '+(v.loss===2?'Lost':'Damaged'),id}
+  const title=(b.prepared?'Last impact · ':'Impact · ')+clock(v.hit)
+  const outcome=b.career?.war?contactStatus(s,v):v.loss===2?'Lost':'Damaged'
+  return {title,text:v.name+' · '+outcome,id}
 }
 
 export function laneReadout(s,lane,span=(start,end)=>clock(start)+'–'+clock(end)){

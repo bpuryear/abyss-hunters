@@ -136,3 +136,21 @@ The browser continued a paused patrol with a prepared order, selected 4×, launc
 [Before launch cut](evidence/camera-return/old-launch.jpg) · [Revised launch cut](evidence/camera-return/launch.jpg) · [Return to Sable](evidence/camera-return/return.jpg) · [Repeat run](evidence/camera-return/repeat.json)
 
 The first launch screenshots preceded the paused render. The repeat gives the browser 100 ms of controlled time to display the new view without advancing the simulation and leaves the return button untouched after the last tick. The paired screenshots come from that repeat. Run `npm run offline` then `node tools/camera-return.mjs`. Set KINDS=single or KINDS=vls to split the two runs. Set MODES=on for the automatic cut alone. The baseline command is in the script.
+
+## Public impact reports
+
+In #385 the same torpedo left Kelda “Lost” in Contacts, “Confirmed sunk” in Weapons and “Sunk” in the camera strip. The new display checks the public engagement record and dates a historical event by its own journal time. The original journal keeps “Lost”. A disappearing report alone cannot establish a sinking.
+
+| Patrol time | Previous display | Revised display |
+| --- | --- | --- |
+| 00:52 | Damaged | [Damaged, four seconds to prepare](evidence/impact-status/0052-chart.jpg) |
+| 00:56 | [Impact beside a ready order](evidence/impact-status/old-0056.jpg) | [Last impact 00:52 and a separate launch order](evidence/impact-status/final-0056.jpg) |
+| 01:32 | [Conflicting contact and weapon labels](evidence/impact-status/old-0132.jpg) | [Confirmed sunk](evidence/impact-status/final-0132.jpg) and [both hits in Watch](evidence/impact-status/0132-history.jpg) |
+
+Scrub the Contact log back from [01:32](evidence/impact-status/0132-reports-92.jpg) to [00:52](evidence/impact-status/0132-reports-52.jpg) and [00:12](evidence/impact-status/0132-reports-12.jpg). A later confirmation never appears in an earlier observation. Report expiry applies to the observation. W says “View impact” during the impact window.
+
+One fresh Astra 6.3 reader identified the ready order, previous damage and subsequent sinking from two stills. They could not tell whether W would replay or center the impact. They also flagged the timer, the line to the wreck and the exit hold instruction. The timer now says “Report expires in”. The other ambiguities remain for review. No human usability or M2 result.
+
+Run `npm run offline` then `node tools/impact-status.mjs`. Set `WIDTH=1280 HEIGHT=720` for the [laptop](evidence/impact-status/laptop-0056.jpg) pass. Use `BUILD=/path/to/b2d73125.html` with `--baseline` for the old display. The test loads a deterministic 00:51 journal, advances in Chromium, prepares and launches the second round through the controls, checks both history views and compares the 01:32 save byte for byte with a separate simulation replay before and after reload. [Before](evidence/impact-status/old.json), [1440×900](evidence/impact-status/final.json) and [1280×720](evidence/impact-status/laptop.json) all produced the same packet hash at 120% text.
+
+The same offline build passed [eight Watch cases](evidence/impact-status/watch-outcome.json) and [ten report expiry cases](evidence/impact-status/sunk-expiry.json) at 1440×900 and 1920×1080. Run `node tools/watch-outcome.mjs` and `node tools/sunk-expiry.mjs`. These cover live expiry, simultaneous delivery, renewal and expiry following a confirmed loss.

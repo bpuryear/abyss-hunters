@@ -104,7 +104,7 @@ async function play(raw,width,height,scale){
   await use('#contactToggle')
   run.before=await kelda.innerText()
   assert.match(run.before,/00:01/)
-  assert.match(run.before,/Lost/i)
+  assert.match(run.before,/Confirmed sunk/i)
   await use('#deskClose')
   run.stop=await seek()
   console.log(width,run.stop)

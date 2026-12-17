@@ -87,7 +87,7 @@ async function play({kind,name,id,expiry,sunk,delay,renew,raw},width,height,scal
   run.task=await p.innerText('#patrolTaskNow')
   if(sunk)assert.match(run.task,new RegExp(name+' sunk','i'))
   assert.match(run.before,/00:01/)
-  assert.equal(/Lost/i.test(run.before),sunk)
+  assert.equal((baseline?/Lost/i:/Confirmed sunk/i).test(run.before),sunk)
   await use('#deskClose')
   async function seek(){
     await p.keyboard.press('n')

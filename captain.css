@@ -292,7 +292,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & #centerSable strong{letter-spacing:.07em}
   & #centerSable small{grid-column:1/-1}
   & #top .stations #contactToggle:not([hidden]){display:block}
-  & #patrolDesk[data-page=Contacts] #unitList time::before{content:'Expires in '}
+  & #patrolDesk[data-page=Contacts] #unitList time::before{content:'Report expires in '}
   & #patrolDesk[data-page=Contacts] #unitList time::after{content:''}
   & #boatBar #ownSystems small{color:#c5d6db}
   & #boatBar svg{width:38px;height:20px}

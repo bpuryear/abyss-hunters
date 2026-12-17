@@ -1,3 +1,4 @@
+import {contactStatus} from './contact-status.js'
 import {targets} from './war-patrol.js'
 import {available,prepSeconds} from './breakwater.js'
 import {clock} from './operations.js'
@@ -76,7 +77,7 @@ export function updateLaunch(s,$,act,paused,following){
   }
   else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
-  else if(v.loss===2)note='Confirmed sunk'
+  else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
   else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'

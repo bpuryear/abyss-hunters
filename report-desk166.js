@@ -1,3 +1,4 @@
+import {recordedOutcome} from './contact-status.js'
 import {hasSurveyCard} from './survey.js'
 import './report-desk166.css'
 import {drawReportMap} from './report-map166.js'
@@ -83,7 +84,8 @@ export function mountReports(root,s){
     if(!rows.length)list.textContent=prior?'No reports at this time.':'No reports yet.'
     hits=drawReportMap(canvas,s,sheet,id,at)
     const selected=rows.find(r=>r.id===id)
-    find('footer strong').textContent=selected?selected.name+' · Report history':'Crew reports'
+    const outcome=selected&&recordedOutcome(s,selected.id,at)
+    find('footer strong').textContent=selected?selected.name+' · '+(outcome||'Report history'):'Crew reports'
     history.replaceChildren()
     if(selected){
       for(const entry of written.filter(r=>r.id===id)){

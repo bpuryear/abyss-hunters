@@ -1,3 +1,4 @@
+import {contactStatus,impactLine} from './contact-status.js'
 import './captain.css'
 import {weaponTrack} from './weapon-track.js'
 import {updateLaunch} from './launch-panel.js'
@@ -85,7 +86,7 @@ import {regionalDeparture,regionBrief} from './weather-board.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
-import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
+import {newTheatre,validFleet,nextDay,roster} from './breakwater.js'
 import {openingOrders,renderUnits,theatreSheet,operationBrief,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
@@ -1163,7 +1164,7 @@ function rows(el,lines,limit=lines.length,times=lines===s.log?s.logTimes:null){
     const line=el.children[i]??el.appendChild(document.createElement('div'))
     // Keep archived log data intact when showing the original return order.
     const gate=s.single&&s.battle.traffic?.main
-    const message=el===$('history')?helmEvent(lines[i]):lines[i]
+    const message=el===$('history')?helmEvent(impactLine(s.battle?.career,lines[i],times?.[i])):lines[i]
     if(s.single&&times){
       const stamp=clock(times[i])
       if(line.dataset.stamp!==stamp)line.dataset.stamp=stamp
@@ -1257,7 +1258,8 @@ function updateGroupWatch(convoy,visible){
 // The incident log keeps its original message for replay. The live badge
 // and helm carry the current state even after this report ages.
 function incidentText(text){
-  return helmEvent(text)?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
+  const stamp=s?.battle?.career?.war?s.logTimes?.[s.log.indexOf(text)]:null
+  return helmEvent(impactLine(s?.battle?.career,text,stamp))?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
 }
 document.addEventListener('openReports',()=>{
   if(!s?.battle?.reports166||panel.open)return
@@ -1564,11 +1566,11 @@ function refresh(){
       const watching=$('watch')
       const member=b.convoy?.members.find(v=>v.id===focusId)
       const ownWatch=!focusId&&s.single?leakWatch(s,water,breaches.closed):null
-      const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):ownWatch??boatStatus
+      const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?contactStatus(s,s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):ownWatch??boatStatus
       const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
       watching.firstElementChild.textContent=focusId?(b.career?.war?'Observing · ':'Observing AI · ')+subjectName(s,focusId)+range:'Your boat · Sable'
       const unit=vesselFor(b.c,focusId??'Sable')
-      watching.lastElementChild.textContent=(b.career?.war&&watchState==='Lost'?'Confirmed sunk':watchState)+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
+      watching.lastElementChild.textContent=watchState+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       if(!focusId&&watchState===soundLabel&&s.single)watching.lastElementChild.textContent=''
       if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
@@ -1577,7 +1579,7 @@ function refresh(){
         const mode=fixedFrame?'Camera fixed':resumeNotice?'Tracking resumed · edge':shipLabels?'Ranges to Sable':'Labels off'
         watching.lastElementChild.textContent='North → · Sable '+direction+' · '+mode
       }
-      watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Critical','Lost','Offline'].includes(watchState))
+      watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Critical','Lost','Confirmed sunk','Offline'].includes(watchState))
     }
     if(!shell)$('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'

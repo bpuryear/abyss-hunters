@@ -1,4 +1,4 @@
-import {targets} from './war-patrol.js'
+import {impactLine} from './contact-status.js'
 import {crewChanges,crewRows,crewCaption} from './crew-history.js'
 import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
@@ -13,12 +13,9 @@ export function watchEntries(state,last,frames){
   // Only full Watch has replay frames. Keep the live sidebar and saved log intact.
   const career=state.battle?.career
   const warWatch=frames&&career?.war
-  const engagements=warWatch?career.engagements:[]
   const entries=state.log.map((line,i)=>{
     const time=state.logTimes[i]
-    if(time>0&&engagements.some(e=>e.sunkAt===time&&line.startsWith(targets[e.id]?.name+' · Lost.')))
-      line=line.replace(' · Lost.',' · Confirmed sunk.')
-    return {line,time}
+    return {line:warWatch?impactLine(career,line,time):line,time}
   })
   frames?.forEach((frame,i)=>{
     if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})

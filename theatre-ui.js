@@ -1,3 +1,4 @@
+import {contactStatus} from './contact-status.js'
 import {careerTask} from './captain-watch.js'
 import {inside as insideExit} from './battle.js'
 import {watchView} from './watch-view.js'
@@ -11,7 +12,7 @@ import {sailingBoard,regionBrief} from './weather-board.js'
 import {operationMap} from './warMap.js'
 import {blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
-import {roster,status,available,patrolWindow} from './breakwater.js'
+import {roster,available,patrolWindow} from './breakwater.js'
 import {clock} from './operations.js'
 import {hullState} from './campaign.js'
 
@@ -188,8 +189,8 @@ function updateUnitList(s,focusId,$,act,selected){
     const name=b.reports166&&v.role==='Traffic'?'Traffic':(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
     const role=vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
-    const detail=b.offshore&&!v.loss?distance:status(v)
-    const title=b.offshore?name+' · '+status(v)+' · '+distance:''
+    const detail=b.offshore&&!v.loss?distance:contactStatus(s,v)
+    const title=b.offshore?name+' · '+contactStatus(s,v)+' · '+distance:''
     const timer=row.children[2]
     const left=b.reportUntil?.[v.id]-s.time
     timer.hidden=!(left>0)
@@ -228,7 +229,7 @@ function updateUnitList(s,focusId,$,act,selected){
   button.disabled=!available(s,selected)
   button.textContent=b.pending?subjectName(s,b.committed)+' · '+clock(b.pending-s.time):
     selected.role==='Traffic'?(b.reports166?'Traffic · observation only':'Transit · observation only'):
-    selected.loss===2?selected.name+' · '+status(selected):
+    selected.loss===2?selected.name+' · '+contactStatus(s,selected):
     selected.kind==='site'?(b.index===2?periodOrder(b.c)+' · Skeld':'Dark Coast only'):
     !b.ammo?'Torpedoes depleted':button.disabled?'Secondary objective disabled':'Fire torpedo · '+selected.name+' · '+b.ammo+' left'
 }

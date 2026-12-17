@@ -1,3 +1,4 @@
+import {contactStatus} from './contact-status.js'
 import {weaponTrack} from './weapon-track.js'
 import {status} from './breakwater.js'
 import {clock} from './operations.js'
@@ -29,9 +30,13 @@ export function updateWake(s,$,act,paused,following){
     const title=(vertical?'VLS':'Torpedo')+' · '+target
     if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
     const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
-    $('wakePlan').textContent=track.impact?subject?.loss===2?'Sunk · Return via '+s.goal.name:'Impact · '+(subject?'Damaged':'Report logged'):clock(track.end-s.time)+' to report'
+    const stamp=clock(track.end)
+    const impact=b.prepared?'Last impact '+stamp:'Impact'
+    $('wakePlan').textContent=!track.impact?clock(track.end-s.time)+' to report':
+      !subject?'Report logged':subject.loss===2?contactStatus(s,subject)+' · '+stamp:
+      impact+' · '+contactStatus(s,subject)
     $('wakeView').textContent=''
-    follow.textContent=following?'Return to Sable [Home]':'Track weapon [W]'
+    follow.textContent=following?'Return to Sable [Home]':track.impact?'View impact [W]':'Track weapon [W]'
     if(following){
       $('watch').firstElementChild.textContent=track.visible?'Target · '+target:target
       $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':'Torpedo camera'
@@ -44,7 +49,7 @@ export function updateWake(s,$,act,paused,following){
     result.classList.toggle('miss',!!w.missed)
     const unit=watchView(s).contacts.find(v=>v.id===b.lastEvent)
     const completed=b.secured===w.lastAt&&w.lastAt!=null
-    const outcome=w.missed?'No impact':b.career?.war&&unit?.loss===2?'Sunk · Return via '+s.goal.name:completed?'Objective complete':unit?status(unit):'Report logged'
+    const outcome=w.missed?'No impact':b.career?.war&&unit?.loss===2?contactStatus(s,unit):completed?'Objective complete':unit?status(unit):'Report logged'
     // Legacy journals can include a score in w.last. Show only the dated outcome.
     const text=[clock(w.lastAt),unit?.name,outcome].filter(Boolean).join(' · ')
     if(result.textContent!==text)result.textContent=text
