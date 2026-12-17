@@ -405,13 +405,26 @@ const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
 const inWake=()=>!!(external&&!photo&&(!station||director)&&wakeCamera&&(s?.battle?.weapon?weaponTrack(s)?.visible:s?.battle?.wake?.run&&s.battle.pending-s.time>2))
+function placeStation(){
+  const compact=previousFold&&patrolWidth.matches&&patrolLayout(s)
+  const game=$('game')
+  game.classList.toggle('combat',!compact)
+  game.classList.toggle('folded',compact)
+  if(compact){
+    map.cancelDrag()
+    desk.combat()
+  }else if(desk.inCombat())desk.close(false)
+}
 function leaveStation(){
   if(!station)return
   if(shot)render.adoptMotion()
   station=false
   shot=null
-  $('game').classList.remove('combat')
-  $('game').classList.toggle('folded',previousFold)
+  if(desk.inCombat())desk.close(false)
+  if($('game').classList.contains('combat')){
+    $('game').classList.remove('combat')
+    $('game').classList.toggle('folded',previousFold)
+  }
 }
 function direct(){
   const next=station&&director&&!prefs.reduceMotion?shotAt(watchView(s)):null
@@ -1277,6 +1290,11 @@ const desk=mountDesk($('game'),$,act,()=>{
     tips.complete('orders')
     showQuickHint()
   }
+},()=>{
+  // A narrow viewport can move the same watch back to the legacy sidebar.
+  if(!station||$('game').classList.contains('combat'))return
+  leaveStation()
+  refresh()
 })
 function showQuickHint(){
   const box=$('quickHint'),dismiss=$('dismissTips')
@@ -1494,7 +1512,7 @@ function refresh(){
   if(s.operation)instruction=gateOrders(s,remaining)
   const film=inWake()&&!station
   const shell=patrolWidth.matches&&patrolLayout(s)&&$('game').classList.contains('folded')&&
-    !film&&!photo&&!station&&!s.result
+    !film&&!photo&&!s.result
   let objective=instruction
   if(!shell)$('objective').textContent=instruction
   $('helmOrder').hidden=!s.single||!!s.battle.reports166
@@ -2563,11 +2581,11 @@ compactWidth.addEventListener('change',()=>{
 patrolWidth.addEventListener('change',()=>{
   if(!patrolLayout(s))return
   const prior=document.activeElement
-  if(station)previousFold=patrolWidth.matches
-  else{
-    $('game').classList.toggle('folded',patrolWidth.matches)
-    view(external,true)
-  }
+  if(station){
+    previousFold=patrolWidth.matches
+    placeStation()
+  }else $('game').classList.toggle('folded',patrolWidth.matches)
+  view(external,true)
   setCompactHelm(patrolWidth.matches)
   refresh()
   if(!panel.open&&!photo&&prior!==document.body&&!prior.getClientRects().length){
@@ -2797,14 +2815,14 @@ const actions={
   combat:async()=>{
     if(s?.battle?.duty||s?.battle?.career)return
     if(!s?.single)return
+    if(desk.inCombat()){desk.close();return}
     if(station){leaveStation();view(true);refresh();return}
     if(!external)await actions.external()
     if(!external||!s?.single)return
     if(act('common').getAttribute('aria-pressed')==='true')actions.common()
     station=true
     previousFold=$('game').classList.contains('folded')
-    $('game').classList.remove('folded')
-    $('game').classList.add('combat')
+    placeStation()
     view(true);refresh()
   },
   standhold:()=>stand('hold'),

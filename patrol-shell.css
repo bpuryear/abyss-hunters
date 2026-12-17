@@ -107,7 +107,7 @@
   /* Keep station headings and Close visible. Let the whole desk scroll on screens
      too short for a header and a usable row. */
   @media (min-height:420px){
-    & #patrolDesk:is([data-page=Stations],[data-page=Camera],[data-page=Names],[data-page=Contacts]){
+    & #patrolDesk:is([data-page=Stations],[data-page=Combat],[data-page=Camera],[data-page=Names],[data-page=Contacts]){
       display:grid;grid-template-rows:auto minmax(0,1fr);overflow:clip;
       & #deskBody{
         overflow:auto;overscroll-behavior:contain;
@@ -176,6 +176,16 @@
     & #unitList :is(small,time){display:none}
     & #unitList span{font-size:.875rem;text-align:right}
     & [data-report]{text-align:left}
+  }
+  & #combatDesk{
+    display:grid;gap:10px;font:500 .94rem/1.4 var(--mono);
+    & .crewHeader:first-child{display:none}
+    & .crewHeader,& .watchFrame{flex-wrap:wrap;gap:6px;font-size:inherit}
+    & .watchFrame{border:0;padding:0;margin:0}
+    & .standOrders{margin:0;gap:6px}
+    & #watchPlan{margin:0;padding:0;border:0;font-size:inherit}
+    & [data-act=director]{margin:0}
+    & button[aria-pressed=true]{border-color:var(--mint);background:#203d3d;color:var(--mint)}
   }
   & #patrolDesk[data-page=Time]{bottom:auto;top:112px}
   & #patrolDesk header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}

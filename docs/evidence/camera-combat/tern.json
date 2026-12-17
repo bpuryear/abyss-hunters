@@ -1,0 +1,195 @@
+{
+  "sha256": "649804821906f7b3d78ca6920587693faa4602b3c21d952abc8608de828f1ed3",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "label": {
+        "text": "Sable · Manual",
+        "width": 106.265625,
+        "height": 19.1875,
+        "line": 19.2,
+        "inside": true
+      },
+      "ordered": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "turn": {
+        "view": "Observing AI · Tern",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "long": {
+        "text": "Sable · Manual helm",
+        "width": 146.640625,
+        "height": 19.1875,
+        "line": 19.2,
+        "inside": false
+      },
+      "short": {
+        "text": "Sable · Manual",
+        "width": 106.265625,
+        "height": 19.1875,
+        "line": 19.2,
+        "inside": true
+      },
+      "home": {
+        "view": "Your boat · Sable",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "packet": [
+        51,
+        4,
+        3,
+        [
+          [
+            0,
+            "offshore",
+            0
+          ],
+          [
+            0,
+            "select",
+            "C06"
+          ],
+          [
+            1,
+            "heading",
+            41
+          ]
+        ],
+        3965387049
+      ],
+      "restored": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "label": {
+        "text": "Sable · Manual",
+        "width": 92.984375,
+        "height": 16.796875,
+        "line": 16.8,
+        "inside": true
+      },
+      "ordered": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "turn": {
+        "view": "Observing AI · Tern",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "long": {
+        "text": "Sable · Manual helm",
+        "width": 128.3125,
+        "height": 16.796875,
+        "line": 16.8,
+        "inside": false
+      },
+      "short": {
+        "text": "Sable · Manual",
+        "width": 92.984375,
+        "height": 16.796875,
+        "line": 16.8,
+        "inside": true
+      },
+      "home": {
+        "view": "Your boat · Sable",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "packet": [
+        51,
+        4,
+        3,
+        [
+          [
+            0,
+            "offshore",
+            0
+          ],
+          [
+            0,
+            "select",
+            "C06"
+          ],
+          [
+            1,
+            "heading",
+            41
+          ]
+        ],
+        3965387049
+      ],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "browser": "156.0.8078.79"
+}

@@ -1,12 +1,13 @@
 // Lend the active station its live controls. The home markers preserve
 // keyboard order when leaving a patrol for a different game mode.
-export function mountDesk(game,$,act,onOrders){
+export function mountDesk(game,$,act,onOrders,onCombatClose){
   const desk=$('patrolDesk'),body=$('deskBody'),stations=$('stationsToggle'),task=$('patrolTaskNow')
   const homes=new Map()
   let opener,filter
   const shortcuts=new Map()
   const groups={
     Stations:['@Orders','@Contacts','@Tools','@Camera','@Systems','damage','supportDeck','listen','combat','loadout','brief','menu'],
+    Combat:['#combatDesk'],
     Orders:['#orderDetails','changeLane','brief'],
     Systems:['#hull','#bilge','pump','repair','.thermal','#helmColumn','#helmCurrent','#groundTrack','#weather'],
     Names:['#unitList'],
@@ -32,6 +33,7 @@ export function mountDesk(game,$,act,onOrders){
     desk.hidden=true
     if(opener!==$('map'))opener.setAttribute('aria-expanded','false')
     if(focus)opener.focus({preventScroll:true})
+    if(desk.dataset.page==='Combat')onCombatClose()
   }
   function open(name,button){
     if(!desk.hidden&&opener===button&&desk.dataset.page===name)return close()
@@ -39,7 +41,7 @@ export function mountDesk(game,$,act,onOrders){
     opener=button
     desk.dataset.page=name
     if(name==='Orders')onOrders?.()
-    $('deskTitle').textContent=name
+    $('deskTitle').textContent=name==='Combat'?'Combat watch':name
     if(opener!==$('map'))opener.setAttribute('aria-expanded','true')
     const outside=game.classList.contains('exterior')
     let controls=groups[name]
@@ -154,7 +156,8 @@ export function mountDesk(game,$,act,onOrders){
     if(!game.classList.contains('patrolShell'))return
     const button=e.target.closest('button')
     if(e.target.closest('#boatCommand')||button===$('contactToggle'))return
-    if(!$('boatCommand').hidden&&desk.dataset.page==='Contacts'&&e.target.closest('#helm'))return
+    if(e.target.closest('#helm')&&(desk.dataset.page==='Combat'||
+      !$('boatCommand').hidden&&desk.dataset.page==='Contacts'))return
     if(button?.matches('[data-act=chart],[data-act=external]')&&followsView())return
     // A group opens on pointer release. Ignore its following canvas click.
     if(filter&&e.target===$('map'))return
@@ -168,7 +171,11 @@ export function mountDesk(game,$,act,onOrders){
       close($('depthAhead').hidden)
     }else if(button?.matches('[data-act=waypoint],[data-act=direct],[data-act=guide],[data-rate],[data-act=nextEvent],[data-act=measure],[data-act=clearMeasure]')){
       close()
-    }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task)close(false)
+    }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task){
+      close(desk.dataset.page==='Combat'&&document.activeElement===document.body)
+    }
   })
-  return {close,names,filterNames,followsView}
+  return {close,names,filterNames,followsView,
+    combat:()=>open('Combat',stations),
+    inCombat:()=>!desk.hidden&&desk.dataset.page==='Combat'}
 }
