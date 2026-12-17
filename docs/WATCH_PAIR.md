@@ -61,3 +61,15 @@ OUT=results/held node tools/held-time.mjs
 OUT=results/held-focus node tools/held-time.mjs --resize
 OUT=results/held-events node tools/held-time.mjs --transitions
 ```
+
+### Petrel damage and assignment credit
+
+[#2](https://github.com/bpuryear/abyss-hunters/issues/2#issuecomment-7814354705) · #102 · #22. The [old objective](evidence/petrel-credit/before.jpg) repeated the opening order after impact. The replacement uses the publicly visible assigned record. It leaves the helm destination, event banner and Watch history alone.
+
+- [00:35](evidence/petrel-credit/1440-35-back.jpg) · Auto is already steering toward East. Petrel is under way.
+- [00:36](evidence/petrel-credit/1440-36-back.jpg) and [00:41](evidence/petrel-credit/1440-41-back.jpg) · The impact damages Petrel. Step 1 says sinking Petrel unlocks the exit hold. [Tern selected with manual helm and West](evidence/petrel-credit/1440-36-manual-back.jpg) retains that objective.
+- [01:12](evidence/petrel-credit/1440-72-back.jpg) · A separate branch fires again at 00:36. Step 2 replaces the hint on completion. In a controlled clear circle the hold remains zero at 01:11, earns one second at 01:12 and completes at 01:23. The circle placement is a unit fixture only.
+
+Five independent Astra sessions saw the same 1440×900 still immediately after Escape. Each was asked what had been accomplished, why the boat was heading east and what to do next. All five identified damage, Auto's destination and the remaining requirement to sink Petrel before the hold. Several inferred that Tern influenced the choice of route. The screen does not establish that motive. The prompt named east. This measures interpretation of one image within a single model family. Human play and unaided discovery remain open.
+
+Rebuild with `npm run build && npm run offline`. Run `node --test petrel-credit.test.js` for credit, disclosure and withdrawal guards. Run `node tools/held-time.mjs --assignment` for the [Watch returns](evidence/petrel-credit/after.json). Supply BUILD pointing to the offline HTML from 12ffeb8 and add --baseline for the [previous wording](evidence/petrel-credit/before.json). These runs use 1440×900 at 120% and 1920×1080 at 100%, following the owner's desktop and laptop scope. Run without flags to repeat the held speed checks.
