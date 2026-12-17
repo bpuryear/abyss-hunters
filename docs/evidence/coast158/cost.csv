@@ -133,12 +133,12 @@ cacine,transit-cacine,Cacine,Portugal,Patrol,1987,Norwegian Sea,44,7.7,320,new,A
 gabriel,transit-gabriel,São Gabriel,Portugal,Oiler,1987,Norwegian Sea,146,18.3,320,new,Art,-,-,Coastal drill,-,-,13396,6940,4,2,676680,57327,-,0.9950256,1,1284,1284,5131,4,15894,8224,1214,-,0
 kaiser,transit-kaiser,Henry J. Kaiser,US,Oiler,1987,Norwegian Sea,206.5,29.7,323,new,Art,-,-,Coastal drill,-,-,19462,7406,4,2,997428,69508,-,0.9932097,1,1472,1472,6326,5,21864,8878,930,-,0
 sliva,transit-sliva,Sliva,USSR,Tug,1987,Norwegian Sea,69.2,15.4,323,new,Art,-,-,Coastal drill,-,-,16134,6514,4,2,816612,77379,-,0.9933495,1,5860,1756,6988,6,23208,8270,1214,-,0
-tarantul,transit-tarantul,Tarantul,USSR,Fast craft,1987,Norwegian Sea,56.1,10.2,pending,new,Art,-,-,Coastal drill,-,-,12050,4926,4,2,616572,62085,-,0.9943545,1,984,984,7407,4,13964,5910,930,-,0
-osa,transit-osa,Osa,USSR,Fast craft,1987,Norwegian Sea,38.6,7.64,pending,new,Art,-,-,Coastal drill,-,-,9392,4228,4,2,474624,49568,-,0.9927942,1,732,732,4294,3,11338,4960,1214,-,0
-nanuchka,transit-nanuchka,Nanuchka,USSR,Corvette,1987,Norwegian Sea,59.3,11.8,pending,new,Art,-,-,Coastal drill,-,-,12992,5024,4,2,664368,65311,-,0.993808,1,748,748,4162,6,16604,5772,2864,yes,0
-zhuk,transit-zhuk,Zhuk,USSR,Patrol,1987,Norwegian Sea,23.8,5,pending,new,Art,-,-,Coastal drill,-,-,7870,4238,4,2,404676,40504,-,0.9957082,1,948,948,5557,6,10032,5186,1214,-,0
-stenka,transit-stenka,Stenka,USSR,Patrol,1987,Norwegian Sea,39.7,7.64,pending,new,Art,-,-,Coastal drill,-,-,11316,6604,4,2,582072,51521,-,0.992554,0.9986595,600,600,3042,5,12846,7204,930,-,0
-turya,transit-turya,Turya,USSR,Hydrofoil,1987,Norwegian Sea,39.8,7.6,pending,new,Art,-,-,Coastal drill,-,-,10418,5272,4,2,531612,55071,-,0.9927478,1,544,544,4229,4,12176,5816,1214,-,0
+tarantul,transit-tarantul,Tarantul,USSR,Fast craft,1987,Norwegian Sea,56.1,10.2,326,new,Art,-,-,Coastal drill,-,-,12050,4926,4,2,616572,62085,-,0.9943545,1,984,984,7407,4,13964,5910,930,-,0
+osa,transit-osa,Osa,USSR,Fast craft,1987,Norwegian Sea,38.6,7.64,326,new,Art,-,-,Coastal drill,-,-,9392,4228,4,2,474624,49568,-,0.9927942,1,732,732,4294,3,11338,4960,1214,-,0
+nanuchka,transit-nanuchka,Nanuchka,USSR,Corvette,1987,Norwegian Sea,59.3,11.8,326,new,Art,-,-,Coastal drill,-,-,12992,5024,4,2,664368,65311,-,0.993808,1,748,748,4162,6,16604,5772,2864,yes,0
+zhuk,transit-zhuk,Zhuk,USSR,Patrol,1987,Norwegian Sea,23.8,5,326,new,Art,-,-,Coastal drill,-,-,7870,4238,4,2,404676,40504,-,0.9957082,1,948,948,5557,6,10032,5186,1214,-,0
+stenka,transit-stenka,Stenka,USSR,Patrol,1987,Norwegian Sea,39.7,7.64,326,new,Art,-,-,Coastal drill,-,-,11316,6604,4,2,582072,51521,-,0.992554,0.9986595,600,600,3042,5,12846,7204,930,-,0
+turya,transit-turya,Turya,USSR,Hydrofoil,1987,Norwegian Sea,39.8,7.6,326,new,Art,-,-,Coastal drill,-,-,10418,5272,4,2,531612,55071,-,0.9927478,1,544,544,4229,4,12176,5816,1214,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0
