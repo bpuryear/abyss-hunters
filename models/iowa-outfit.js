@@ -1,6 +1,6 @@
 // The late-service skyline. Heights are measured from the weather deck.
 // Keep air between the antenna frames so they read against a bright sky.
-export function iowaOutfit({block,pole,quad},y){
+export function iowaOutfit({block,pole},y){
   const black=0x27343b,navy=0x3a474e,steel=0x758692,edge=0xa4adb1,ivory=0xd8d9cd
   const foot=(x,h,z)=>[x,y+h,z]
   const rod=(col,a,b,r)=>pole(col,foot(...a),foot(...b),r)
@@ -48,15 +48,6 @@ export function iowaOutfit({block,pole,quad},y){
     drum(ivory,x,18.4,-31.8,1.27,.85)
     drum(ivory,x,19.6,-31.8,.26,.61)
     rod(navy,[s*8.7,16.6,-34],[s*9.36,24.1,-35.3],.107)
-    for(const z of [3.2,12.8]){
-      block(steel,s*3.74,y+7.54,z,2.4,3.12,5.58,.27)
-      block(edge,s*3.74,y+10.61,z,2.69,.22,5.73,.34)
-      for(const d of [-1.8,0,1.8]){
-        const x=s*4.95
-        const at=(a,b)=>foot(x,a,z+s*b+d)
-        quad(navy,at(8,-.8),at(10.32,-.8),at(10.32,.8),at(8,.8))
-      }
-    }
   }
   // Step up the silhouette between the forward stack and the bridge.
   drum(steel,0,0,-16.8,11.6,2.58)

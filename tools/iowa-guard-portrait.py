@@ -2,6 +2,7 @@
 -P tools/iowa-guard-portrait.py -- OUTDIR
 
 ANGLE=fore or aft frames one starboard mount. ANGLE=wide includes both.
+Use ANGLE=boxes, racks, stern or plan for the missile galleries.
 Set FRAME to select a pose or PREVIEW=1 for a half-size framing check.
 """
 import os
@@ -32,11 +33,15 @@ def platform(y, original_y):
     return min(guards, key=lambda p: (p - base).length)
 
 
-fore, aft = platform(20.8, 7), platform(-3.8, -23)
+fore, aft = platform(20.8, 7), platform(-10.75, -23)
 origin, offset, lens = {
     "fore": (fore, (6, -9, 3.2), 43),
     "aft": (aft, (7, 9, 3.5), 45),
     "wide": ((fore + aft) / 2, (43, -24, 14), 45),
+    "boxes": (Vector((7.8, -4.4, 18.6)), (19, 11, 11), 43),
+    "racks": (Vector((8.3, -19.7, 18.3)), (13, -3, 5.4), 47),
+    "stern": (Vector((8.2, -35.9, 17.2)), (17, -11, 10), 43),
+    "plan": (Vector((0, -17, 15)), (49, -15, 70), 34),
 }[angle]
 target = origin + Vector((0.55, 0, 2.12))
 
@@ -89,7 +94,7 @@ bpy.ops.object.camera_add(location=target + Vector(offset))
 scene.camera = camera = bpy.context.object
 camera.data.lens = lens
 aim(camera)
-if angle != "wide":
+if angle in ("fore", "aft"):
     camera.data.dof.use_dof = True
     camera.data.dof.focus_distance = Vector(offset).length
     camera.data.dof.aperture_fstop = 1.4
@@ -106,7 +111,7 @@ def softbox(name, position, size, power, color):
     aim(light)
 
 
-side = -1 if angle == "aft" else 1
+side = -1 if angle in ("aft", "stern") else 1
 softbox("Key", (23, 9 * side, 23), 14, 17500, (1, .83, .65))
 softbox("Rim", (-12, 22 * side, 15), 9, 19000, (.55, .79, 1))
 softbox("Fill", (4, -22 * side, 11), 18, 4500, (.79, .89, 1))

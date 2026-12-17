@@ -6,7 +6,7 @@ export function guardStations(tools,deck,details){
   const {block,quad,rail}=tools
   const pale=0xb1bcbd,steel=0x87969b,slate=0x52626a
   const mounts=[],finishes=[],y=deck+13.5
-  for(const s of [-1,1])for(const z of [-20.8,3.8]){
+  for(const s of [-1,1])for(const z of [-20.8,10.75]){
     const fore=z<0,x=7.2*s
     const at=(u,h,v)=>[x+s*u,y+h,z+v]
     // Carry the gallery back into the adjacent deckhouse and set its

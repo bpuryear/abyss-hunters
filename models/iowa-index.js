@@ -12,6 +12,10 @@ export function indexDeck(g,mounts,cloth){
   const starts=new Uint32Array(position.count+1)
   const indices=new Uint32Array(position.count)
   const same=(v,i,j)=>v[i]===v[j]&&v[i+1]===v[j+1]&&v[i+2]===v[j+2]
+  // Cross products from adjacent triangles on long planar panels
+  // vary slightly after Float32 storage. Never round position or paint.
+  const smooth=(i,j)=>Math.abs(n[i]-n[j])<1e-5&&Math.abs(n[i+1]-n[j+1])<1e-5&&
+    Math.abs(n[i+2]-n[j+2])<1e-5
   let count=0
   for(let first=0;first<position.count;first+=3){
     starts[first]=count
@@ -22,7 +26,7 @@ export function indexDeck(g,mounts,cloth){
       let index=count
       if(share)for(let a=first-3;a<first;a++){
         const j=indices[a]*3
-        if(same(p,i,j)&&same(n,i,j)&&same(c,i,j)){
+        if(same(p,i,j)&&same(c,i,j)&&smooth(i,j)){
           index=indices[a]
           break
         }

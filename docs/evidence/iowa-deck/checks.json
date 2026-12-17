@@ -1,0 +1,353 @@
+{
+  "base": "f385099b",
+  "firstConstruction": {
+    "old": {
+      "samplesMs": [
+        59.4,
+        37.2,
+        38.6,
+        43.7,
+        33.7,
+        41.7,
+        40.6,
+        30,
+        23.9,
+        37.7,
+        30.8,
+        33.8,
+        39.3,
+        32.6,
+        36.9,
+        33.3
+      ],
+      "medianMs": 37.05
+    },
+    "new": {
+      "samplesMs": [
+        46.8,
+        28.6,
+        46,
+        46.9,
+        48.3,
+        28.9,
+        48.1,
+        37.5,
+        38.1,
+        67.6,
+        45.4,
+        45.3,
+        36.4,
+        43.4,
+        54.8,
+        52.8
+      ],
+      "medianMs": 45.7
+    }
+  },
+  "cpuPose": {
+    "old": {
+      "node": "v24.22.3",
+      "frames": 1440,
+      "batch": 24,
+      "near": {
+        "triangles": 24984,
+        "vertices": 54026,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 537024,
+        "medianBatchMsPerFrame": 0.08787954166666623,
+        "p95BatchMsPerFrame": 0.10196562500000066
+      },
+      "distant": {
+        "triangles": 17068,
+        "vertices": 54026,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 4.841666666640284e-05,
+        "p95BatchMsPerFrame": 5.508333333281712e-05
+      },
+      "paused": {
+        "triangles": 24984,
+        "vertices": 54026,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.0458333333787475e-05,
+        "p95BatchMsPerFrame": 4.8833333334386e-05
+      }
+    },
+    "new": {
+      "node": "v24.22.3",
+      "frames": 1440,
+      "batch": 24,
+      "near": {
+        "triangles": 29084,
+        "vertices": 58911,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 483840,
+        "medianBatchMsPerFrame": 0.07878720833333357,
+        "p95BatchMsPerFrame": 0.09451949999999994
+      },
+      "distant": {
+        "triangles": 18572,
+        "vertices": 58911,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.6708333333402834e-05,
+        "p95BatchMsPerFrame": 2.9624999999811052e-05
+      },
+      "paused": {
+        "triangles": 29084,
+        "vertices": 58911,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.0416666666041767e-05,
+        "p95BatchMsPerFrame": 3.591666666598788e-05
+      }
+    }
+  },
+  "patrols": {
+    "prior": {
+      "sha256": "a91503a4bf04fa54c6afbd17c0b53401d166ecb80aab1d7facbd7f5e228d5ac3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Transit\nIowa\nObservation only\n1.32 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "restoredJournalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "bytes": 16400153,
+      "views": {
+        "exterior.png": [
+          "00:00",
+          24984,
+          "246a140e7da89a38ed104718934cc7a49376d22cb22c210054817bd390e6ddf8"
+        ],
+        "moving.png": [
+          "00:01",
+          24984,
+          "aff0db9054a61618e0fb7056ad7153248ee640aec18fc16bbc927cd54996a470"
+        ],
+        "beam.png": [
+          "00:01 / 05:30",
+          24984,
+          "95483d46c052b197a3cfadd7e257a5cf238eed2962078d9025f8160921a4067e"
+        ],
+        "quarter.png": [
+          "00:01 / 05:30",
+          24984,
+          "8b6aa4976d118ba19a285238ea6244c4fc8acd41297cbd7857fcbc8f0fa0f722"
+        ],
+        "starboard.png": [
+          "00:01 / 05:30",
+          24984,
+          "c2f84c0e20e23ad5536bba859339e432ff2bc69bddf4801be8e513caa7a1fc85"
+        ],
+        "starboard-high.png": [
+          "00:01 / 05:30",
+          24984,
+          "4ee9ec2c7c648c1cc03b3f100d5eb979f3b2b6c516f1ddd3e5e15e56f8c7a005"
+        ],
+        "returned.png": [
+          "00:01",
+          24984,
+          "e727788921d8c772e6ebcdf900bd195b252b8301fa24badd96bee3d8aebaf42b"
+        ],
+        "restored.png": [
+          "00:01",
+          24984,
+          "5bbc2d6c91c5e167c4b0176f65f7bd3f744525a26f07e54eb07c56cb60c28f12"
+        ]
+      }
+    },
+    "balanced": {
+      "sha256": "36a395b9d10f23bcdbcfe166e117e0a9b32f5597e970a4f12bc686afd9b37a22",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "quality": "balanced",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Transit\nIowa\nObservation only\n1.32 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "restoredJournalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "bytes": 16405329,
+      "views": {
+        "exterior.png": [
+          "00:00",
+          29084,
+          "02a33c83d46d1c403bc0677d2c4a8be443f7a0545ccb6b261cc0ab872ba0b5c2"
+        ],
+        "moving.png": [
+          "00:01",
+          29084,
+          "f13d51a1cde57c45fd3a144ecfcb13050998ff5e9d502c311e956585de0f4fe2"
+        ],
+        "beam.png": [
+          "00:01 / 05:30",
+          29084,
+          "866e91ecccb8abc3b22d403f1510a5504e00fa1d838fca50ff2b884c6b557d49"
+        ],
+        "quarter.png": [
+          "00:01 / 05:30",
+          29084,
+          "f4daebfb1f7aca21fba2e96f1c545a85adcd0cbe42cf2c1dd7485b8767a0b2a9"
+        ],
+        "starboard.png": [
+          "00:01 / 05:30",
+          29084,
+          "d37f211a6c1ae36f758b7b18394033c20c9b35f847d7c61ce1e6ae9de8399a67"
+        ],
+        "starboard-high.png": [
+          "00:01 / 05:30",
+          29084,
+          "fbffa934d39aeaaee37c69d2233f833cd7ef379cd50d0d5a2b43753faafbeb6a"
+        ],
+        "returned.png": [
+          "00:01",
+          29084,
+          "91c77f08748f33713a3aa9ac30f6acf227fb36b21ed6b5c25d6a006cb9c06418"
+        ],
+        "restored.png": [
+          "00:01",
+          29084,
+          "30d7c9141f093c275b7133214c90ffc0fa68203139bd34efc93fd8ae83d08ed2"
+        ]
+      }
+    },
+    "economy": {
+      "sha256": "36a395b9d10f23bcdbcfe166e117e0a9b32f5597e970a4f12bc686afd9b37a22",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 100,
+      "quality": "economy",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Transit\nIowa\nObservation only\n1.32 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "restoredJournalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "bytes": 16405329,
+      "views": {
+        "exterior.png": [
+          "00:00",
+          18572,
+          "b204d2f99a9d23ec2dfe5b9f330ad20dff861835e11421428d1a078626625741"
+        ],
+        "moving.png": [
+          "00:01",
+          18572,
+          "109986deaa7ae610accbf793612c5ab3341a57fa7749d3949fa206a72b8556bd"
+        ],
+        "beam.png": [
+          "00:01 / 05:30",
+          29084,
+          "65fbfed97e2985842d6d1a0c2ae4ed2cccd143bbfccb7ddee5e2aecfddab48e8"
+        ],
+        "quarter.png": [
+          "00:01 / 05:30",
+          29084,
+          "c29a28ea39e8caf4aee70256919945f62ea25794f0dbacfd16f504c448f9354e"
+        ],
+        "returned.png": [
+          "00:01",
+          18572,
+          "8b22e0727793be301e76e1c1a066189c6689f08513fe11431bb40f84c0298f37"
+        ],
+        "restored.png": [
+          "00:01",
+          18572,
+          "5b7192bbebd54dd5387681438da7b788b893d256a0cb4a627fe30e22555013bd"
+        ]
+      }
+    },
+    "player": {
+      "sha256": "36a395b9d10f23bcdbcfe166e117e0a9b32f5597e970a4f12bc686afd9b37a22",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "quality": "balanced",
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Transit\nIowa\nObservation only\n1.32 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "restoredJournalSha256": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "bytes": 16405329,
+      "views": {
+        "exterior.jpg": [
+          "00:00",
+          29084,
+          "38c4a0c016e8ea2b60535376b0981a000fcf49aaa4ab209b6d4b0533bd09cd44"
+        ],
+        "moving.jpg": [
+          "00:01",
+          29084,
+          "9fe00fbc71be4d4d5c762fb24f62691c2fac22c0dd80c50b83e1cc8f14a65088"
+        ],
+        "beam.jpg": [
+          "00:01 / 05:30",
+          29084,
+          "e2cea66cc5e1a5b657459ffa9de819f820f59031cbda2eff3c0bffc4b1e885a5"
+        ],
+        "quarter.jpg": [
+          "00:01 / 05:30",
+          29084,
+          "3e655fc6bd816b828c68e59e888ce60bb3cd7d31d77d25459982279d7e80bafe"
+        ],
+        "starboard.jpg": [
+          "00:01 / 05:30",
+          29084,
+          "d9caccd5e13c80171f9e9a5fb38461fcad712ea1f6d9cc4415f404a854042307"
+        ],
+        "starboard-high.jpg": [
+          "00:01 / 05:30",
+          29084,
+          "1f1f5e0caf8cf4ca625b248b4791fd87738ab9f730976f24143b3b029e650b02"
+        ],
+        "overhead.jpg": [
+          "00:01 / 05:30",
+          29084,
+          "1b13021353f9a95762f36ce04fedcb43339252adec8a3bc99c6d8ca9337beb50"
+        ],
+        "returned.jpg": [
+          "00:01",
+          29084,
+          "23d801e719c9fcbf41d4f1749739434c72c37d40b3ebaf5d431f2b375eeb0e95"
+        ],
+        "restored.jpg": [
+          "00:01",
+          29084,
+          "95c95c8520ea9e514ebb221d0e498e47aa6800b0bdabc28564a1ac6e704c76db"
+        ]
+      }
+    }
+  },
+  "webp": {
+    "boxes.webp": "6f707db5a39c2f6e258d02ff207c56bc1baf7934a4d19c8ad0752dd9afb37bd8",
+    "first.webp": "db89bbd877cafd8f5b8b50516fc1a09fd2d28e65cc0f2a02b78d25059d3f3d26",
+    "plan.webp": "8fba29c52569e501875cce1e55e04be1a7dc3e21564e0f2301bc518bf075de05",
+    "quarter.webp": "fe5d5422f77a1507558d17213533a50fc5e1731038d1f9613f57b71f9562021f",
+    "racks.webp": "468e80981511c1cbd46fc2c78acff0c8d080da1a4a5e8e159e944607df9ce901",
+    "starboard-high.webp": "d65005e68562eadf25943031dc73c98e6a4255c767720604e1c1e48d0b27ab29",
+    "stern.webp": "2a1bfd90d0aa97fc181aebea684b52d8dda2e943aa204190a71fb364e2dd4daa"
+  },
+  "viewFields": [
+    "game clock",
+    "drawn triangles",
+    "original image SHA-256"
+  ]
+}

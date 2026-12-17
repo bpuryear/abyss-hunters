@@ -1,5 +1,7 @@
 # Iowa's close-in mounts, 1987
 
+For the revised after mount positions and current geometry costs, see [the missile galleries](IOWA_DECK.md).
+
 [Battery and earlier views](IOWA_BATTERY.md) · [Machine-readable checks](evidence/iowa-guard/checks.json) · #215, #3 and #8
 
 Select New patrol → Custom → Coastal drill. Leave Scheduled traffic selected and enter encounter 5 under Advanced. Launch, pause, open the exterior with V and choose **Stations → Contacts → Transit**. Run for one second, pause and enter Photo with P. Start with Beam, zoom in and drag down to look over the bridge. Escape closes Photo. Home returns to Sable.

@@ -2,6 +2,7 @@ import {iowaOutfit} from './iowa-outfit.js'
 import {secondaries} from './iowa-secondaries.js'
 import * as T from 'three'
 import {indexDeck} from './iowa-index.js'
+import {missileGalleries} from './iowa-galleries.js'
 import {guardStations} from './iowa-stations.js'
 import {batteryPose,secondaryPose,guardPose,rigBattery} from './iowa-motion.js'
 import {capitalBridge} from './capital-bridge.js'
@@ -257,6 +258,7 @@ export function capitalDeck(primitives){
   const twins=secondaries(tools,deckY)
   iowaOutfit(tools,deckY)
   const {mounts:guards,finish}=guardStations(primitives,deckY,details)
+  const finishRacks=missileGalleries(primitives,deckY,details)
   const solid=vertexCount()
   for(const detail of details)detail()
   for(const args of lines)rod(...args)
@@ -266,6 +268,7 @@ export function capitalDeck(primitives){
   const mounts=battery.concat(twins)
   smoothChases(geometry,mounts)
   finish(geometry)
+  finishRacks(geometry)
   mounts.push(...guards)
   indexDeck(geometry,mounts,cloth)
   const root=new T.Group()
