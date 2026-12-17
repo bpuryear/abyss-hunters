@@ -1,0 +1,79 @@
+{
+  "sha256": "21117e09a2ed5034886fb5174c4591cfe50f717a9c239077f9e2a2d78c9f779a",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "brief": "War orders\n18 JUN 1984 · 0600 UTC / NORWEGIAN SEA\nHMS Sable · Cdr Reid\n\nEnemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.\n\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nEnemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane.\n\nRequest a report in Contacts and select a ship. Prepare a round at Sable’s Weapons station. Return through either exit within 24 hours.\nVLS · One round per departure. Damages Kelda. W tracks the launch.\nOne heavy round for the operation. Reserve it or spend it on this patrol.\nAccept and sail Back",
+      "orders": {
+        "clock": "00:00",
+        "task": "Sink Kelda\nEast exit · Hold 210 s",
+        "orders": "Orders\nClose\n18 June · 06:00:00 UTC\nSink Kelda\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "contacts": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km\nUpdate Kelda track · 12 s\nConvoy [I]",
+      "heavy": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Resume to prepare\nStand down\nPreparing · 24 s",
+      "cancelled": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTwo hits to sink · Heavy delivers both once per operation\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "prep": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nSingle · Resume to prepare\nStand down\nPreparing · 4 s",
+      "launch": "Weapons\nClose\n5 torpedoes · 1 VLS\nLaunched at Kelda\nTorpedo running · Await report\nKelda · 00:36",
+      "first": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:20\nDamaged\nTraffic\nRoyal Viking Star\nObservation only\n6.95 km\nUpdate Kelda track · 12 s\nConvoy [I]\nWeapons\nClose\n5 torpedoes · 1 VLS\nSelected · Kelda\nDamaged · One more hit will sink her\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "second": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n01:40\nLost\nTraffic\nRoyal Viking Star\nObservation only\n6.72 km\nConvoy [I]\nWeapons\nClose\n4 torpedoes · 1 VLS\nSelected · Kelda\nConfirmed sunk",
+      "result": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nEast exit · Hold 210 s",
+        "orders": "Orders\nClose\n18 June · 06:01:32 UTC\nKelda sunk\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "journal": "912d819a1254019b9fb8c196f6b6ee2a9ff6e1fbcad5aad2cc10feab784f6770",
+      "resumed": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nEast exit · Hold 210 s",
+        "orders": "Orders\nClose\n18 June · 06:01:32 UTC\nKelda sunk\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "brief": "War orders\n18 JUN 1984 · 0600 UTC / NORWEGIAN SEA\nHMS Sable · Cdr Reid\n\nEnemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.\n\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nEnemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane.\n\nRequest a report in Contacts and select a ship. Prepare a round at Sable’s Weapons station. Return through either exit within 24 hours.\nVLS · One round per departure. Damages Kelda. W tracks the launch.\nOne heavy round for the operation. Reserve it or spend it on this patrol.\nAccept and sail Back",
+      "orders": {
+        "clock": "00:00",
+        "task": "Sink Kelda\nEast exit · Hold 210 s",
+        "orders": "Orders\nClose\n18 June · 06:00:00 UTC\nSink Kelda\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "contacts": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km\nUpdate Kelda track · 12 s\nConvoy [I]",
+      "heavy": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Resume to prepare\nStand down\nPreparing · 24 s",
+      "cancelled": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTwo hits to sink · Heavy delivers both once per operation\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "prep": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nSingle · Resume to prepare\nStand down\nPreparing · 4 s",
+      "launch": "Weapons\nClose\n5 torpedoes · 1 VLS\nLaunched at Kelda\nTorpedo running · Await report\nKelda · 00:36",
+      "first": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:20\nDamaged\nTraffic\nRoyal Viking Star\nObservation only\n6.95 km\nUpdate Kelda track · 12 s\nConvoy [I]\nWeapons\nClose\n5 torpedoes · 1 VLS\nSelected · Kelda\nDamaged · One more hit will sink her\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "second": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n01:40\nLost\nTraffic\nRoyal Viking Star\nObservation only\n6.72 km\nConvoy [I]\nWeapons\nClose\n4 torpedoes · 1 VLS\nSelected · Kelda\nConfirmed sunk",
+      "result": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nEast exit · Hold 210 s",
+        "orders": "Orders\nClose\n18 June · 06:01:32 UTC\nKelda sunk\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "journal": "912d819a1254019b9fb8c196f6b6ee2a9ff6e1fbcad5aad2cc10feab784f6770",
+      "resumed": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nEast exit · Hold 210 s",
+        "orders": "Orders\nClose\n18 June · 06:01:32 UTC\nKelda sunk\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79",
+  "heavy": {
+    "width": 1920,
+    "height": 1080,
+    "scale": 100,
+    "brief": "War orders\n18 JUN 1984 · 0600 UTC / NORWEGIAN SEA\nHMS Sable · Cdr Reid\n\nEnemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.\n\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nRequest a report in Contacts and select a ship. Prepare a round at Sable’s Weapons station. Return through either exit within 24 hours.\nVLS unavailable against submarines.\nOne heavy round for the operation. Reserve it or spend it on this patrol.\nAccept and sail Back",
+    "orders": {
+      "clock": "00:00",
+      "task": "Sink Petrel\nEast exit · Hold 210 s",
+      "orders": "Orders\nClose\n18 June · 06:00:00 UTC\nSink Petrel\nEast exit · Hold 210 s\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+    },
+    "ready": "Heavy · Ready to launch",
+    "outcome": "Petrel sunk\nEast exit · Hold 210 s"
+  }
+}

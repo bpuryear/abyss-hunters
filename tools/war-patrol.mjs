@@ -26,7 +26,7 @@ async function play(browser,width,height,scale,heavy=false){
   const use=selector=>p.locator(selector+':visible').press('Enter')
   const paused=()=>p.locator('[data-act=pause].active').isVisible()
   const desk=p.locator('#patrolDesk:visible')
-  const fire='[data-act=fire]'
+  const fire='#weaponDrawer [data-act=fire]'
   const errands=/\b(?:supplies|mail|ferry|passengers|pickup|recorder)\b/i
   async function orders(stage){
     await p.waitForSelector('#game.patrolShell #map:visible')
@@ -45,6 +45,11 @@ async function play(browser,width,height,scale,heavy=false){
     if(await desk.isVisible())return
     await use('#stationsToggle')
     await desk.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+  }
+  const drawer=p.locator('#weaponDrawer:visible')
+  async function weapons(){
+    if(!await drawer.isVisible())await use('#ownWeapons')
+    assert.ok(await drawer.locator('#tubePanel').isVisible())
   }
   async function advance(seconds){
     for(let i=0;i<seconds;i++){
@@ -79,9 +84,11 @@ async function play(browser,width,height,scale,heavy=false){
       }
       await contacts()
       await desk.locator('#unitList button:visible').filter({hasText:/Petrel/i}).press('Enter')
+      await weapons()
       await use('[data-act=prepareHeavy]')
       await p.keyboard.press('n')
       for(let i=0;i<15&&!await paused();i++)await p.clock.fastForward(500)
+      await weapons()
       run.ready=await p.innerText('#tubeNote')
       assert.equal(await p.innerText('#clock'),'01:12')
       await contacts()
@@ -103,44 +110,52 @@ async function play(browser,width,height,scale,heavy=false){
     run.contacts=await desk.innerText()
     assert.match(run.contacts,/Sonar · Kelda reported/i)
     await shot('contacts')
-    const ready=()=>desk.locator(fire+':visible:enabled').count()
+    await weapons()
+    assert.ok(await target.isVisible())
+    const ready=()=>p.locator(fire+':visible:enabled').count()
     assert.equal(await ready(),0)
     await use('[data-act=prepareHeavy]')
-    run.heavy=await desk.innerText()
+    run.heavy=await drawer.innerText()
     assert.match(run.heavy,/Preparing · 24 s/i)
     assert.equal(await ready(),0)
     await use('[data-act=standDown]')
-    run.cancelled=await desk.innerText()
+    run.cancelled=await drawer.innerText()
     assert.equal(await ready(),0)
     assert.equal(await p.innerText('#clock'),'00:12')
-    assert.match(run.cancelled,/Kelda · Sable has 6 torpedoes/i)
+    assert.match(await drawer.locator('#weaponTarget:visible').innerText(),/Kelda/i)
+    assert.match(run.cancelled,/6 torpedoes · 1 VLS/i)
     assert.match(run.cancelled,/Heavy · 24 s/i)
     assert.match(run.cancelled,/Single · 4 s/i)
     for(const stage of ['first','second']){
       await use('[data-act=prepareSingle]')
       assert.equal(await ready(),0)
       if(stage==='first'){
-        run.prep=await desk.innerText()
+        run.prep=await drawer.innerText()
         assert.match(run.prep,/Preparing · 4 s/i)
         await shot('prep')
       }
       await advance(4)
       await contacts()
+      await weapons()
       assert.equal(await ready(),1)
       assert.match(await p.innerText(fire),/Launch · Kelda/i)
       await use(fire)
       assert.match(await p.innerText(fire),/Kelda · 00:36/i)
       if(stage==='first'){
-        run.launch=await desk.innerText()
-        assert.match(run.launch,/Kelda · Sable has 5 torpedoes/i)
+        run.launch=await drawer.innerText()
+        assert.match(await drawer.locator('#weaponTarget:visible').innerText(),/Kelda/i)
+        assert.match(run.launch,/5 torpedoes · 1 VLS/i)
         await shot('launch')
       }
       await advance(36)
       await contacts()
-      run[stage]=await desk.innerText()
+      await weapons()
+      run[stage]=await desk.innerText()+'\n'+await drawer.innerText()
       assert.match(run[stage],stage==='first'?/Damaged/i:/Confirmed sunk/i)
     }
     await use('#deskClose')
+    await use('#ownWeapons')
+    assert.ok(!await drawer.isVisible())
     const result=await orders('result')
     assert.equal(result.clock,'01:32')
     assert.match(result.task,/Kelda sunk/i)

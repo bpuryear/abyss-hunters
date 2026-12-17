@@ -1,12 +1,12 @@
 {
-  "sha256": "c4e9adccf84a8168e93c4f8de3fb937823a8f8027cc74908ec9f3b2f2bfc8760",
+  "sha256": "a27db78d6971b895ef3fa508ffa344240057b2fedd4c5c74bcc942d0b1cdaf14",
   "runs": [
     {
       "kind": "Single",
       "width": 1440,
       "height": 900,
       "scale": 120,
-      "orders": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:56\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.15 km\nSable\nKelda\nConvoy\nConvoy [I]\nKelda · Sable has 5 torpedoes\nTorpedo running · Await report\nUpdate Kelda track · 12 s\nKelda · 00:36",
+      "orders": "Weapons\nClose\n5 torpedoes · 1 VLS\nLaunched at Kelda\nTorpedo running · Await report\nKelda · 00:36",
       "launch": {
         "clock": "00:17",
         "watch": "KELDA\nTorpedo camera",
@@ -801,14 +801,14 @@
         "plan": "Impact · Damaged",
         "trackPixels": 566
       },
-      "outcome": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:19\nDamaged\nTraffic\nRoyal Viking Star\nObservation only\n6.94 km\nSable\nKelda\nConvoy\nConvoy [I]\nKelda · Sable has 5 torpedoes\nDamaged · One more hit will sink her\nUpdate Kelda track · 12 s\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left"
+      "outcome": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:19\nDamaged\nTraffic\nRoyal Viking Star\nObservation only\n6.94 km\nUpdate Kelda track · 12 s\nConvoy [I]\nWeapons\nClose\n5 torpedoes · 1 VLS\nSelected · Kelda\nDamaged · One more hit will sink her\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left"
     },
     {
       "kind": "Vls",
       "width": 1920,
       "height": 1080,
       "scale": 100,
-      "orders": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:52\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.13 km\nSable\nKelda\nConvoy\nConvoy [I]\nKelda · Sable has 6 torpedoes\nVLS in flight · Await report\nUpdate Kelda track · 12 s\nKelda · 00:24",
+      "orders": "Weapons\nClose\n6 torpedoes · 0 VLS\nLaunched at Kelda\nVLS in flight · Await report\nKelda · 00:24",
       "launch": {
         "clock": "00:21",
         "watch": "KELDA\nVLS camera",
@@ -2094,7 +2094,7 @@
         "plan": "Impact · Damaged",
         "trackPixels": 667
       },
-      "outcome": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:27\nDamaged\nTraffic\nRoyal Viking Star\nObservation only\n6.99 km\nSable\nKelda\nConvoy\nConvoy [I]\nKelda · Sable has 6 torpedoes\nDamaged · One more hit will sink her\nUpdate Kelda track · 12 s\nSingle · 4 s\nHeavy · 24 s\nVLS spent"
+      "outcome": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nBoris Chilikin\n02:27\nDamaged\nTraffic\nRoyal Viking Star\nObservation only\n6.99 km\nUpdate Kelda track · 12 s\nConvoy [I]\nWeapons\nClose\n6 torpedoes · 0 VLS\nSelected · Kelda\nDamaged · One more hit will sink her\nSingle · 4 s\nHeavy · 24 s\nVLS spent"
     }
   ],
   "errors": [],

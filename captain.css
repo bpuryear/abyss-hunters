@@ -263,13 +263,43 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
 #game #stage:has(#wakeRun [data-act=trackWeapon]:not([hidden])) #watch[data-mode=event] [data-act=returnSable]{display:none}
 #tubePanel :is([data-act=updateContact],[data-act=preparedContact]){grid-column:1/-1}
 #patrolDesk #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
-#game.single.patrolShell.folded:not(.photo) #patrolDesk[data-page=Contacts]:has(#tubePanel:not([hidden])){
-  width:min(420px,36vw);
-  & #deskBody{gap:5px}
-  & #tubePanel{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  & #tubePanel [data-act=prepareVls]:not([hidden]){grid-column:auto}
-  & #tubePanel:has([data-act=prepareSingle][hidden]) [data-act=prepareVls]{grid-column:1/-1}
-  & #tubePanel button{padding:4px}
-  & #tubePanel small{font-size:.86rem}
-  & #deskBody #cameras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#game.single.patrolShell.folded:not(.photo):has(#boatCommand:not([hidden])){
+  --boat-top:calc(16px + clamp(96px,6rem,110px));
+  & #boatCommand{
+    position:absolute;z-index:4;left:16px;bottom:var(--boat-top);width:400px;
+    color:#fff5e5;font:600 1rem/1.2 var(--display);font-variant-numeric:tabular-nums
+  }
+  & #boatBar{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    background:var(--hud);border-top:2px solid var(--mint);border-bottom:1px solid var(--edge)
+  }
+  & #boatBar #centerSable{display:grid;place-content:center;grid-template-columns:auto auto;gap:2px 6px;color:var(--mint);border-left:0}
+  & #centerSable strong{letter-spacing:.07em}
+  & #centerSable small{grid-column:1/-1}
+  & #top .stations #contactToggle:not([hidden]){display:block}
+  & #patrolDesk[data-page=Contacts] #unitList time::before{content:'Expires in '}
+  & #patrolDesk[data-page=Contacts] #unitList time::after{content:''}
+  & #boatBar #ownSystems small{color:#c5d6db}
+  & #boatBar svg{width:38px;height:20px}
+  & #boatCommand button{
+    background:var(--key);border:1px solid var(--edge);box-shadow:none;color:inherit;
+    font:inherit;min-height:40px;height:auto;padding:7px;white-space:normal
+  }
+  & #boatBar button{border:0;border-left:1px solid var(--edge)}
+  & #boatCommand button:enabled:hover{background:#204451}
+  & #boatBar button[aria-expanded=true]{box-shadow:inset 0 -3px var(--mint)}
+  & #boatBar small{display:block;font-size:.84rem;color:var(--mint);margin-top:3px}
+  & #boatBar .ready small{color:#ffcb79}
+  & #weaponDrawer:not([hidden]){
+    display:grid;gap:8px;background:var(--hud);border:1px solid var(--edge);
+    padding:12px;margin-bottom:6px;max-height:calc(100vh - var(--boat-top) - 192px);overflow:auto
+  }
+  & #weaponDrawer header{display:flex;align-items:center;justify-content:space-between}
+  & #weaponDrawer button:disabled{color:#c8d2d8;opacity:1;background:#101f29;border-color:#354d59}
+  & #weaponTarget{grid-column:1/-1;color:var(--mint)}
+  & #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
+  & #weaponDrawer [data-act=fire]:enabled{background:#763623;border-color:#ec9b74}
+  & #helm.helm-bank.compact .instrument .control-line{bottom:calc(100% + 74px)}
+  &:has(#helm[data-editor]) #weaponDrawer{display:none}
+  & #patrolDesk[data-page=Contacts]{width:min(420px,36vw)}
 }

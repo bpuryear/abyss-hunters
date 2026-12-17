@@ -461,6 +461,30 @@ function crewSound(name,label=crewCaptions[name]){
     showQuickHint()
   },3000)
 }
+function setWeapons(open){
+  $('weaponDrawer').hidden=!open
+  $('ownWeapons').setAttribute('aria-expanded',String(open))
+  $(open?'closeWeapons':'ownWeapons').focus({preventScroll:true})
+}
+$('centerSable').onclick=()=>returnToSable()
+$('ownWeapons').onclick=()=>setWeapons($('weaponDrawer').hidden)
+$('closeWeapons').onclick=()=>setWeapons(false)
+function updateBoatCommand(active){
+  const hub=$('boatCommand')
+  $('contactToggle').hidden=!active
+  if(active){
+    if(hub.hidden){
+      hub.hidden=false
+      $('weaponDrawer').append($('tubePanel'),act('fire'))
+    }
+    updateCell($('ownSystems').lastElementChild,hullState(s)==='Sound'?'Hull '+s.hull+'%':hullState(s))
+  }else if(!hub.hidden){
+    hub.hidden=true
+    $('weaponDrawer').hidden=true
+    $('ownWeapons').setAttribute('aria-expanded','false')
+    $('battle').append($('tubePanel'),act('fire'))
+  }
+}
 function prepareTube(kind){
   if(!s.battle.selected&&kind!=='cancel'){
     if(order(s,'chooseRound',kind))refresh()
@@ -646,7 +670,7 @@ function selectTrack(id,incident=false){
     s.battle.selected=id
     selectedId=id
     wakeCamera=false
-    if(external&&!(station&&director&&shot)){focusId=id;render.cut()}
+    if(external&&!s.battle.career?.war&&!(station&&director&&shot)){focusId=id;render.cut()}
   }else selectedId=id===selectedId?null:id
   refresh()
 }
@@ -1716,6 +1740,7 @@ function refresh(){
   if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake())
+  updateBoatCommand(shell&&!!s.battle?.career?.war)
   updateLaunch(s,$,act,paused)
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
@@ -2291,7 +2316,7 @@ function battleBriefLabel(state){
 }
 function singleOrders(){
   if(s.battle.career){
-    if(s.battle.career.war)return career.record(s)+"<p>Use Stations → Contacts to request a report, select an assigned hostile and prepare a round. Track refreshes one live report in 12 seconds and occupies the watch. You can inspect another ship without changing a prepared order. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
+    if(s.battle.career.war)return career.record(s)+"<p>Use Contacts to request a report and select an assigned hostile. Open Weapons at Sable’s helm to prepare a round. Update track renews one live report in 12 seconds and occupies the watch. You can inspect another ship without changing a prepared order. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
       survey&&optionalSupplies(s)?'Weather report sent to Morrow. Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Delivery to Faslane earns one West Pier assist.':
@@ -2942,7 +2967,12 @@ const actions={
   returnSable:returnToSable,
   center:()=>{if(s.battle)returnToSable();else{map.adjust('center');refresh()}},
   ownCam:returnToSable,
-  foeCam:()=>{if(!canObserve(s.battle.selected||'C04'))return;manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
+  foeCam:()=>{
+    const id=s.battle.selected||'C04'
+    if(!canObserve(id))return
+    if(s.battle.career?.war)return observeMember(id)
+    manualCamera();focusId=id;render?.cut();refresh()
+  },
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
   },
@@ -2950,7 +2980,7 @@ const actions={
     if(!order(s,'updateContact',s.battle.selected))return
     crewSound('crewAck','Tracking '+s.contacts.find(v=>v.id===s.battle.selected).name)
     refresh()
-    $('deskClose').focus()
+    if(!$('patrolDesk').hidden)$('deskClose').focus()
   },
   preparedContact:()=>{
     const id=s.battle.prepared?.id
@@ -3595,6 +3625,11 @@ document.onkeydown=e=>{
       desk.names(members,null,groups)
       return
     }
+    if(e.code==='Escape'&&!$('weaponDrawer').hidden&&(e.target.closest('#boatCommand')||$('patrolDesk').hidden)){
+      e.preventDefault()
+      setWeapons(false)
+      return
+    }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
     if(e.code==='Escape'&&e.target.closest('#depthAhead')){
@@ -3602,7 +3637,7 @@ document.onkeydown=e=>{
       $('toggleAhead').click()
       return
     }
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #helm button, #helm input, #depthAhead button'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
