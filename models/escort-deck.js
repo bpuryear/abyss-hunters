@@ -4,7 +4,7 @@ import {escortGlass,bridgeTrim} from './escort-glass.js'
 export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
   const pale=0xbcc6c1, fog=0x9aaeb1, steel=0x788e98, seam=0x536870
   const tread=0x465b60, iron=0x35484f, soot=0x212d32, glass=0x1d3946
-  const chalk=0xd7d7c3, faded=0x9baba4, ember=0xbb542e, ochre=0xce9648
+  const faded=0x9baba4, ember=0xbb542e
   const sides=[-1,1]
   const p=(x,h,z)=>[x,y+h,z]
   const box=(c,x,h,z,...dims)=>block(c,x,y+h,z,...dims)
@@ -52,11 +52,12 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
     quad(seam,e,d,b,a)
     for(let i=1;i<=4;i++)rod(fog,[s*i,.96,-43+i*.48],[s*i,.09,-42+i*.48],.07)
   }
-  box(steel,0,0,-37,5.5,.82,6.4,.85)
-  box(tread,0,.82,-37,5.75,.16,6.6,.95)
-  near(()=>{
-    for(let j=0;j<5;j++)box(seam,0,.98,-39.3+j*1.14,4.85,.08,.97)
-  })
+  // Low bank of rounded casings just inside the breakwater.
+  box(steel,0,0,-36,6.8,1.24,7.8,.55)
+  for(const x of [-2.55,-.85,.85,2.55]){
+    rod(fog,[x,1.88,-40.2],[x,1.69,-31.8],.83)
+    near(()=>rod(steel,[x,1.88,-40.28],[x,1.88,-40.19],.72))
+  }
   rod(fog,[0,0,-56],[0,3,-56],.105)
 
   tier(fog,tread,[0,5.85,-32,12,2.2],[3.3,5.65,-30,12,2])
@@ -123,6 +124,20 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
   rod(iron,[0,22,-9.1],[0,27.2,-9.1],.135)
   rod(pale,[0,26.8,-9.1],[0,27.24,-9.1],.155)
 
+  // Folded open screen, with the lower frame retained at distance.
+  const screen=(x,h)=>[x,h,-9.1-.30*Math.abs(x)-.24*(h-22.42)]
+  for(const s of sides){
+    rod(iron,screen(0,22.42),screen(s*4.24,22.42),.11)
+    near(()=>{
+      for(const h of [23.52,24.62]){
+        rod(seam,screen(0,h),screen(s*2,h),.075)
+        rod(seam,screen(s*2,h),screen(s*3.84,h),.075)
+      }
+      for(const x of [1,2,3,3.84])
+        rod(steel,screen(s*x,22.42),screen(s*x,24.62),.067)
+    })
+  }
+
   // Raked uptake, salt-faded band and recessed twin exhausts.
   tier(steel,seam,[3.48,3.94,-4.7,6,1.6],[6,3.8,-4.4,6,1.5])
   tier(fog,steel,[6,3.42,-4,5.3,1.5],[12.7,2.8,-1.4,6.2,1.28])
@@ -161,67 +176,46 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
     box(faded,x,3.79,16.4,1.83,.18,3.15,.4)
   }
 
-  tier(steel,tread,[0,5.74,21,37,1.43],[5.89,5.4,22.2,37,1.16])
-  box(fog,0,5.89,29.6,11.25,.27,15.65,1.25)
-  box(0x805444,0,6.16,29.6,10.88,.08,15.18,1.16)
-  box(iron,0,.12,37.05,8.02,5.36,.13)
-  near(()=>{
-    for(let j=0;j<15;j++)box(j%4===0?steel:seam,0,.25+j*.34,37.14,7.59,.29,.09)
-  })
-  box(fog,0,6.24,25.7,6.9,1.55,5.79,.8)
-  box(seam,0,7.79,25.7,7.12,.19,6.04,.87)
-  rod(steel,[0,7.98,25],[0,14.61,26.2],.24)
-  rod(iron,[-3.8,12.93,25.9],[3.8,12.93,25.9],.14)
+  // One continuous roof carries the movable mount and the signal lamp.
+  tier(fog,tread,[0,5.74,21,37,1.43],[3.22,5.4,21.7,37,1.16])
+  box(steel,0,3.22,29.4,11.2,.16,15.6,.84)
+  box(0x805444,0,3.38,29.4,10.92,.1,15.42,.8)
+  box(fog,0,3.48,24.6,6.9,2.18,5.4,.8)
+  box(seam,0,5.66,24.6,7.12,.19,5.64,.87)
+  rod(steel,[0,5.85,24],[0,12.4,25.2],.24)
+  rod(iron,[-3.8,10.93,24.9],[3.8,10.93,24.9],.14)
   for(const s of sides){
-    rod(fog,[s*3,7.98,24],[0,13,25.9],.15)
-    rod(iron,[s*3.75,13,25.9],[s*3.84,22,-9.1],.045)
-    rod(iron,[s*3.75,13,25.9],[s*5,6.24,36],.045)
-    box(iron,s*5.57,3,26,.25,1.82,4.37)
+    rod(fog,[s*3,5.85,23],[0,11,24.9],.15)
+    rod(iron,[s*3.75,11,24.9],[s*3.84,22,-9.1],.045)
+    box(iron,s*5.57,1,26,.32,1.82,4.37)
     near(()=>{
-      for(let j=0;j<5;j++)box(fog,s*5.75,3.18+j*.36,26,.15,.12,4.5)
+      for(let j=0;j<5;j++)box(fog,s*5.75,1.18+j*.36,26,.15,.12,4.5)
+      box(steel,s*5.61,.14,32,.34,2.45,1.86)
+      box(pale,s*5.61,2.59,32,.42,.1,1.96)
     })
-    for(const z of [30,33]){
-      box(seam,s*5.71,.08,z,.18,5.75,.22)
-      near(()=>{
-        box(steel,s*5.86,1,z,.29,2.45,1.86)
-        box(pale,s*5.86,3.45,z,.42,.1,1.96)
-      })
+    for(let i=0;i<=4;i++){
+      const z=23+3*i
+      rod(steel,[s*5.18,3.48,z],[s*5.18,4.48,z],.047)
     }
-    // Paired slashes echo the patrol fleet's painted house mark.
-    for(const z of [30,31.23]){
-      const panel=(h,d)=>p(s*(5.76-h*.057),h,z+d)
-      const a=panel(3.8,.87),b=panel(5.46,0),c=panel(5.46,.61),d=panel(3.8,1.48)
-      if(s===1)quad(chalk,a,b,c,d)
-      else quad(chalk,d,c,b,a)
-    }
-    for(let i=0;i<=6;i++){
-      const z=23+2.1*i
-      rod(steel,[s*5.18,6.2,z],[s*5.18,7.2,z],.047)
-    }
-    for(const h of [6.72,7.2])rod(fog,[s*5.18,h,23],[s*5.18,h,35.6],.045)
+    for(const h of [4,4.48])rod(fog,[s*5.18,h,23],[s*5.18,h,35],.045)
   }
 
-  // Worn service apron. Slight changes of paint and gaps in the ring survive
-  // the low sun better than a continuous bright white decal.
-  const aft=L*.39
-  box(tread,0,0,aft,B*.59,.07,19.5,.72)
+  // Lower partner on the quarterdeck. The sloping mask faces the stern.
+  rod(steel,[0,0,42],[0,.34,42],2.08)
+  rod(iron,[0,.34,42],[0,.53,42],1.85)
+  tier(fog,pale,[.53,1.88,40,44.2,.46],[2.93,1.8,40.05,43.15,.45])
+  tier(pale,faded,[2.93,1.8,40.05,43.15,.45],[3.13,1.61,40.24,42.96,.37],0,false)
+  box(iron,0,.76,44.09,1.52,2.08,.2,0,-.91)
   for(const s of sides){
-    box(faded,s*3.84,.07,aft,.14,.025,18.2)
+    const x=s*.43
+    rod(seam,[x,1.8,43.54],[x,1.84,44.23],.31)
+    rod(steel,[x,1.84,44.23],[x,2.05,48.75],.146)
     near(()=>{
-      for(let i=0;i<8;i++)box(i%3?ochre:faded,s*2.92,.07,aft-8.4+i*2.4,.46,.025,.16)
+      rod(iron,[x,2.04,48.52],[x,2.06,48.82],.177)
+      rod(soot,[x,2.06,48.82],[x,2.06,48.84],.113)
+      rod(seam,[s*1.74,1.97,41.55],[s*1.91,1.97,41.55],.43)
+      rod(faded,[s*1.91,1.97,41.55],[s*1.97,1.97,41.55],.32)
     })
-    box(faded,0,.07,aft+s*8.98,7.64,.026,.16)
-    box(chalk,0,.07,aft+s*5.6,.2,.027,3.4)
   }
-  function mark(i,r){
-    const angle=i*Math.PI/18
-    return p(r*Math.cos(angle),.103,aft+r*Math.sin(angle))
-  }
-  for(let i=0;i<36;i++){
-    if(i===14||i===31)continue
-    quad(i%5?chalk:faded,mark(i,3.37),mark(i,3.14),mark(i+1,3.14),mark(i+1,3.37))
-  }
-  box(faded,0,.07,aft,4,.029,.2)
-  box(faded,0,.07,aft,.2,.032,4)
   return p(0,27.24,-9.1)
 }

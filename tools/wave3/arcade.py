@@ -74,7 +74,7 @@ def shade_recesses():
 
 def save(smooth=()):
     kind = base.name.removesuffix('_top')
-    if kind in ('plinth', 'light_plinth', 'skirt', 'merlin', 'kite', 'skua',
+    if kind in ('plinth', 'light_plinth', 'skirt', 'locker', 'merlin', 'kite', 'skua',
                 'gannet', 'tern', 'osprey', 'fulmar', 'cormorant'):
         shade_recesses()
     base.save(smooth)
@@ -107,6 +107,23 @@ def skirt():
         strip(.231,.163,.121,'384145')
         strip(.249,.231,.134,'b2b8b3')
     return export(1.39,.46)
+
+
+def locker():
+    # Fixed rectangular cabinet below the turntable. Two pairs of doors,
+    # a shadow gap at the foot and narrow, overhanging rain lips.
+    begin('locker', 2.04)
+    box(0, 0, 0, 1.84, 1.44, .083, '343f43', .067)
+    box(0, 0, .08, 1.95, 1.6, .316, '5e6b71', .045)
+    box(0, 0, .395, 2.01, 1.66, .065, '49565c', .048, '829094')
+    for sign in sides:
+        for x in (-.471, .471):
+            box(x, .806*sign, .101, .929, .027, .282, '879399', top='aeb8bb')
+            for dx in (-.32, .32):
+                box(x+dx, .825*sign, .309, .086, .036, .033, '465054', top='aab5b9')
+        for y in (-.397, .397):
+            box(.977*sign, y, .109, .026, .754, .266, '79878d', top='909da2')
+    return export(1.38, .46)
 
 
 def plinth():
@@ -201,3 +218,4 @@ if __name__ == '__main__':
     assert count < 1600
     assert light_plinth() <= 420
     assert skirt() <= 380
+    assert locker() <= 300

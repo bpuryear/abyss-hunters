@@ -38,7 +38,7 @@ cam=sc.camera=b.context.object
 cam.data.type='ORTHO'
 items=['merlin','kite','skua','tern','gannet','osprey','fulmar','cormorant']
 for item in items:
-    base='skirt' if item in ('kite','skua') else 'light_plinth' if item in ('osprey','gannet') else 'plinth'
+    base='locker' if item=='merlin' else 'skirt' if item in ('kite','skua') else 'light_plinth' if item in ('osprey','gannet') else 'plinth'
     objs=[]
     for name,z in ((base,0),(item,.46),(item+'_top',1.51)):
         with b.data.libraries.load(str(parts/(name+'.blend'))) as (src,dst):

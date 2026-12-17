@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {packFleetMesh} from './pack-fleet.mjs'
 
 const props={}
-for(const name of ['lamp','plinth','light_plinth','skirt','pod','brass_lamp','hood_lamp','box_lamp','canvas_pod','enamel','maple']){
+for(const name of ['lamp','plinth','light_plinth','skirt','locker','pod','brass_lamp','hood_lamp','box_lamp','canvas_pod','enamel','maple']){
   const data=readFileSync(join(process.argv[2],name+'.glb'))
   const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(data).buffer,'')
   scene.updateMatrixWorld()

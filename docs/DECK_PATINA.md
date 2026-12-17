@@ -1,5 +1,7 @@
 # Deck fittings in the 1987 patrol
 
+[Subsequent corrections from dated photographs of Krivak I and Iowa](NORWAY_1987.md)
+
 [Compare six patrol views](evidence/deck-patina/patrols.webp) · [Inspect the Blender studies](evidence/deck-patina/studio.webp) · [Check the ship register](evidence/deck-patina/roster.csv)
 
 In **New patrol → Custom → Coastal drill**, set encounter 5 under Advanced and pick a Transit vessel. Follow Transit in Contacts. In exterior view press **P → Mount**. Try Sovremenny and Kashin first, then compare Type 42 with Suffren. The fleet viewer’s **Mount → Flyby** supplies a passing test cue. **Lamp → Dusk → Flyby** shows the searchlight. The game retains the original idle animation and event interface. Build owns live combat, saves and scheduling.

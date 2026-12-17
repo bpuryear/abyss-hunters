@@ -83,7 +83,7 @@ function shaft(soft){
 // glow at the rail. No light, depth pass or geometry is added to the scene.
 function deckBounce(material,site,power,facing){
   const anchor=new T.Vector3(...site.lamp)
-  const scale=site.baseMesh==='light_plinth' ? .82/1.38 : 1
+  const scale=(site.mountScale??1)*(site.baseMesh==='light_plinth' ? .82/1.38 : 1)
   const base=site.mount?new T.Vector4(...site.mount,scale):new T.Vector4(0,0,0,0)
   const sweep=new T.Vector3(0,0,1)
   const previous=material.onBeforeCompile
@@ -187,7 +187,11 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     // The fittings share one opaque draw. Each part has a rigid pivot.
     const parts=[lamp,site.baseMesh??'plinth',cover]
     if(site.figure)parts.push(site.figure+'_top')
-    const g=mergeGeometries(parts.map(geometry))
+    const size=site.mountScale??1
+    const g=mergeGeometries(parts.map((key,i)=>{
+      const part=geometry(key)
+      return i&&size!==1?part.scale(size,size,size):part
+    }))
     const mesh=new T.SkinnedMesh(g,material)
     const indices=new Uint8Array(g.attributes.position.count*4)
     const weights=new Uint8Array(indices.length)
@@ -211,18 +215,18 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     head=bones[0]
     bones[1].position.fromArray(site.mount)
     pod=bones[2]
-    pod.position.set(a,b+.46,c)
+    pod.position.set(a,b+.46*size,c)
     // Keep the four objects in one draw. The upper piece is authored
     // around its own origin, so parent it after the identity bind.
     if(site.figure){
       crest=bones[3]
       pod.add(crest)
-      crest.position.y=1.05
+      crest.position.y=1.05*size
     }
-    home=a<0?1.1:-1.1
-    mountFocus=[a,b+1,c]
+    home=site.mountYaw??(a<0?1.1:-1.1)
+    mountFocus=[a,b+size,c]
     mesh.boundingSphere=new T.Sphere(new T.Vector3(...site.lamp),3)
-    mesh.boundingSphere.union(new T.Sphere(new T.Vector3(...site.mount),crest?3.3:3))
+    mesh.boundingSphere.union(new T.Sphere(new T.Vector3(...site.mount),(crest?3.3:3)*size))
     mesh.userData.fitting=true
     group.add(mesh)
   }else{
