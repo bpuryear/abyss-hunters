@@ -48,11 +48,19 @@ const paint=`
   float seam=yardLine(min(edge.x,edge.y),.014,pixel*.66)*nearPlates;
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
+  #ifdef ABYSS_IOWA
+    // Keep the old steel sheen without outlining a grid at patrol range.
+    seam*=.17;
+    rivet*=.27;
+  #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
   #ifdef SUB_FINISH
     rust*=.07+.48*smoothstep(.57,.94,mottling)*seam;
+  #endif
+  #ifdef ABYSS_IOWA
+    rust*=.33;
   #endif
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
