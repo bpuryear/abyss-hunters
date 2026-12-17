@@ -1,0 +1,111 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "ce0046b3476a97912eb8025490f430082cb51fd1952929a23f76cc56cee4ec7c",
+  "runs": [
+    {
+      "model": "C04",
+      "scenario": 1,
+      "unit": "C04",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Petrel",
+          "status": "Under way · Length 106 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Petrel",
+          "status": "Under way · Length 106 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Petrel",
+          "status": "Under way · Length 106 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Scheduled traffic",
+      "startRow": "◆ Petrel\nVictor III\n3.32 km",
+      "restoredRow": "◆ Petrel\nVictor III\n3.31 km"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

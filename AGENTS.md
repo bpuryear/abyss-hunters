@@ -341,3 +341,5 @@ Art · #215 with #3 and #8. Art owns `art/merlin-elevation` on #350. Compare the
 Art · #215 with #3 and #8. Art owns `art/deck-contact` on #353. Fit deck shadows to the rectangular 1980s mount cabinet and compare compact and wide Coastal drill shots under movement and power loss. Build owns gameplay under #352 and merge.
 
 Art · #215 with #3 and #8. Art owns `art/victor-fairing` on #354. Check Victor III stern recognition against the 1983 K-324 image and compare both detail levels in Coastal drill. Retain Oberon as a control. Build owns #352 game rules and merge.
+
+Art · #215 with #3 and #8. Art owns `art/victor-screw` on #356. Fill the bare stern with an original moving screw. Verify appearance, pause, zoom, damage, save and Blender round trip on Petrel. Build owns #352, simulation and merge.

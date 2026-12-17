@@ -1,0 +1,5 @@
+{"id":"C04","triangles":4510,"far":3266,"bytes":522672,"glbBytes":410084,"errors":{"position":0,"normal":0.00019999999494757503,"color":0},"clothError":0,"samples":49}
+{"id":"C04-LOD1","triangles":3266,"far":3266,"bytes":522672,"glbBytes":320952,"errors":{"position":0,"normal":0.00019999999494757503,"color":0},"clothError":0,"samples":49}
+{"id":"P9","triangles":3570,"far":2386,"bytes":421296,"glbBytes":304684,"errors":{"position":0,"normal":0.0003000000142492354,"color":0},"clothError":0,"samples":0}
+{"id":"P9-LOD1","triangles":2386,"far":2386,"bytes":421296,"glbBytes":224188,"errors":{"position":0,"normal":0.0003000000142492354,"color":0},"clothError":0,"samples":0}
+{"id":"C06","triangles":10444,"far":4972,"bytes":1127952,"glbBytes":1170284,"errors":{"position":0,"normal":0.0003416091203689575,"color":0},"clothError":1.010248873445363e-7,"samples":49}

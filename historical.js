@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {victorScrew} from './models/victor-screw.js'
 import {atlanticRange} from './models/atlantic-range.js'
 import {atlanticStations,atlanticCasing,atlanticTail,victorFairing} from './models/atlantic-hulls.js'
 import {fleetOiler} from './models/fleet-oiler.js'
@@ -603,6 +604,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   range?.install(root,geo)
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
+  if(range&&unit.name==='Victor III')installScrew(root)
   if(mastRig)installMast(root,mastRig)
   if(surfaceRig){
     root.userData.flyPennant=surfaceRig(geo)
@@ -616,4 +618,38 @@ export function historical(unit,year,playerHull=false,flexible=false){
     root.userData.deckHeight=auxiliary?B*.33:capital?8.4:carrier?14.6:4.6
   }
   return root
+}
+
+// One independently turning part under the hull. Capture rotation in model
+// space so the whole ship can still roll, dive and turn in the exterior.
+function installScrew(root){
+  const hull=root.children[0]
+  const material=new T.MeshStandardMaterial({vertexColors:true,metalness:.38,roughness:.47})
+  const screw=new T.Mesh(victorScrew(),material)
+  screw.name='Screw'
+  screw.position.z=51.72
+  screw.userData.fitting=true
+  hull.add(screw)
+  let previous
+  root.userData.resetScrew=()=>{
+    previous=undefined
+    screw.rotation.z=0
+    screw.visible=true
+  }
+  root.userData.spinScrew=(time,speed,loss,ppm)=>{
+    // Use the presentation clock, including its held frames. Integrate
+    // changes in speed without jumping to a new absolute shaft angle.
+    const elapsed=previous===undefined||time<previous?0:time-previous
+    previous=time
+    const power=loss===2?0:loss===1?.45:1
+    const rate=Math.max(-1,Math.min(1,speed/18))
+    screw.rotation.z=(screw.rotation.z+elapsed*rate*power*2*Math.PI)%(2*Math.PI)
+    // Hysteresis around a four-pixel rotor. Keep phase while culled.
+    if(ppm<.55)screw.visible=false
+    else if(ppm>.7)screw.visible=true
+  }
+  hull.geometry.addEventListener('dispose',()=>{
+    screw.geometry.dispose()
+    material.dispose()
+  })
 }
