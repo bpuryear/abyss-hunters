@@ -43,3 +43,34 @@ The offline HTML grew by 54,623 bytes to 11,164,491 bytes. The ocean calls the s
 [Before](evidence/scheduled-fleet/first-before.json) and [after](evidence/scheduled-fleet/first-after.json) use five fresh Node 24 processes per vessel, with the browser and test suite stopped. Run `node tools/fleet-first-use.mjs` and repeat with the earlier checkout path as its argument. Use the same dependencies and vessel specs. This measures historical() after imports and the change in array buffer bytes after collection. It excludes textures, other JS heap use and GPU allocations. First construction is synchronous and cached in ocean.js. The higher initial cost is a potential first-view hitch. Check cold selection on the target computer before expanding the pack.
 
 For ongoing updates run `node tools/iowa-bench.mjs` and `node tools/invincible-bench.mjs`. Times shown are per-frame costs within 60 batches of 24. At close range the two ships mark 424,368 and 64,224 bytes respectively for upload per moving frame. Both settle to zero updates when paused or distant. Actual upload time is unknown.
+
+## Reducing the cost of constructing both ships
+
+Art follow-up for #215 on cbd2e2fe. The first build of each detailed hull expanded positions and paint in JS arrays, rotated each end of each spar separately and normalized three copies of every flat face. Changing only the triangle writes gave inconsistent browser results. A first typed buffer prototype retained 1,440,000 extra bytes per ship. The revised writer sizes buffers to the usual triangle count, grows if a refit needs more and trims unused capacity. It shares each spar rotation between the two end rings and normalizes each unindexed face once. Iowa still smooths the gun barrels afterward.
+
+[Raw timing samples, hashes and journal checks](evidence/scheduled-fleet/construction.json) compare the same machine, dependencies and ship definitions. The earlier integration numbers above came from a different run. Use the paired runs below to judge this change.
+
+| First construction, median elapsed ms | Invincible before → after | Iowa before → after |
+| --- | ---: | ---: |
+| Node 24, five fresh processes per case | 43.4 → 18.3 | 62.5 → 19.6 |
+| Chromium 156, baseline first, nine per case | 48.9 → 33.7 | 60.4 → 37.6 |
+| Chromium 156, optimized first, nine per case | 40.0 → 34.6 | 45.3 → 31.9 |
+| Chromium across both orders, 18 per case | 43.25 → 34.1 | 53.5 → 34.4 |
+
+Browser medians declined by 21% and 36%. Individual samples overlapped and the slowest optimized runs still took 50.2 and 59.6 ms. This measures the CPU work inside historical() after imports in fresh processes on shared Linux hardware. Selection, loading, GPU upload, shaders and rendering are outside the measurement. The change cannot establish native Mac performance or guarantee a hitch-free first frame. Retained attribute and rig buffers stayed at 1,904,560 and 2,574,016 bytes. The offline file grew 266 bytes.
+
+### Verify the appearance
+
+At 1440 × 900 with 120% UI, both scheduled patrols passed movement, pause, Photo, Home, exit and restore. All nine Iowa PNGs and eight Invincible PNGs matched their corresponding baseline bytes, including the deck views and the return to Sable. Both saved journals matched. Position, colour and normal bytes, material settings, rig metadata and draw ranges matched across 22 sampled states and 36 register entries at rest. The baseline and candidate also passed the parity comparison in scratch copies with #379 applied to both. Twelve focused tests passed with #379. On the standalone branch 1,810 tests and the production build passed.
+
+To reproduce, set BASE to a checkout of cbd2e2fe with the same installed dependencies. Use Chromium at /usr/bin/chromium or set CHROME. Stop unrelated benchmarks and replay tools while timing. Run the two patrol commands above with the rig flags on both offline files, changing BUILD and OUT between runs. Use separate browser invocations in each order.
+
+```sh
+node tools/fleet-parity.mjs "$BASE"
+node tools/fleet-first-use.mjs "$BASE"
+node tools/fleet-first-use.mjs
+SAMPLES=9 node tools/fleet-browser-cost.mjs "$BASE"
+SAMPLES=9 node tools/fleet-browser-cost.mjs
+SAMPLES=9 node tools/fleet-browser-cost.mjs
+SAMPLES=9 node tools/fleet-browser-cost.mjs "$BASE"
+```
