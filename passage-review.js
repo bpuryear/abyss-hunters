@@ -39,6 +39,18 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
     const booked=structuredClone(s)
     if(bookExit(booked))bookedFinish=holdWindow(booked,visits,schedule)
   }
+  // Count only consecutive clear ticks immediately before the posted closure.
+  // Arrival alone cannot tell us about an earlier interruption or re-entry.
+  const closure=schedule.windows.find(w=>w.campaign&&w.start>s.time&&w.start<finish)
+  let lostHold=0
+  if(closure&&unlocked(s.battle)){
+    let t=closure.start-1
+    while(t>s.time&&visits[t-s.time]&&!schedule.windows.some(w=>t>=w.start&&t<w.end)){
+      lostHold++
+      t--
+    }
+    if(t===s.time)lostHold+=s.battle.plan.seconds
+  }
   const {traffic,convoy}=s.battle
   let revised
   if(s.battle.ocean111&&!s.battle.exitBooking&&!s.battle.cargo?.reservedLane&&!s.battle.missedPilot&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
@@ -57,11 +69,26 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const minLate=eta?s.time+eta+remaining-1-s.deadline:0
   const late=!!eta&&(minLate>0||
     !!conflict&&s.battle.traffic.opens+s.goal.hold-1>s.deadline)
-  return {distance:Math.hypot(s.goal.x-s.x,s.goal.y-s.y)-s.goal.radius,minLate,revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,bookedFinish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
+  return {distance:Math.hypot(s.goal.x-s.x,s.goal.y-s.y)-s.goal.radius,minLate,revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,bookedFinish,lostHold,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
 }
 
 export function needsPassageReview(s){
   return !!s?.battle?.civilianCrossing||!!(s?.single&&s.battle?.traffic&&s.battle.plan.seconds>0)
+}
+
+function canGuideReturn(s){
+  const b=s.battle,c=b.career
+  return c&&!c.ferry&&!c.legacy&&manualOrders(s)&&!s.result&&!s.repairing&&
+    !b.guided&&!b.waypoint&&s.targetSpeed>0&&!inside(s)
+}
+
+// Use the same two journal orders for the preview and the explicit action.
+export function guideReturn(s,apply){
+  if(!canGuideReturn(s))return false
+  const speed=s.targetSpeed
+  apply(s,'guide')
+  apply(s,'speed',speed)
+  return true
 }
 
 export function comparePassages(s){
@@ -96,7 +123,17 @@ export function comparePassages(s){
     const lost=waterPreview(s,undefined,undefined,s.deadline-s.time).lost
     if(lost)lossAt=s.time+lost
   }
-  return {statement,deadline:s.deadline,lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
+  const alternate=estimate(proposed,s)
+  // Preserve the manual preview and its chart track. Auto raises the speed
+  // order on engagement, so restoring the original speed is a separate order.
+  if(!statement&&s.battle.guided&&canGuideReturn(proposed)&&
+    alternate.entry==='No entry'&&!alternate.schedule.unknown){
+    const boat=structuredClone(proposed)
+    guideReturn(boat,order)
+    const route=estimate(boat,boat,alternate.schedule)
+    alternate.guided={speed:boat.targetSpeed,finish:route.finish,bookedFinish:route.bookedFinish}
+  }
+  return {statement,deadline:s.deadline,lossAt,crew,goal:proposed.goal,current,alternate,speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
 }
 
 function crewTable(s,crew){
@@ -176,7 +213,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     spanSeconds=Math.ceil((end-s.time)/300)*300
   }
   const stamp=t=>provisional?utc(t,true)+' UTC':clock(t)
-  function timing({schedule,lane,required,entry,eta,finish,bookedFinish,late,noWindow}){
+  function timing({schedule,lane,required,entry,eta,finish,bookedFinish,lostHold,guided,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/spanSeconds))
     const bars=windows.map(w=>'<i style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></i>').join('')
@@ -192,7 +229,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     const posted=windows.filter(w=>w.source!=='Convoy').sort((a,b)=>a.start-b.start)
     for(const w of posted){
       if(w.campaign){
-        notes.push(w.source+' · '+utc(w.start)+'–'+utc(w.end)+' UTC · Holds reset')
+        notes.push(w.source+' · '+utc(w.start)+'–'+utc(w.end)+' UTC · Holds reset'+(lostHold&&!(lossAt<=w.start)?' · '+lostHold+' s lost':''))
         continue
       }
       const span=provisional?trafficUTC(w.start,w.end):clock(w.start)+'–'+clock(w.end)
@@ -221,6 +258,11 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     if(booked&&bookedFinish){
       const change=finish&&!(lossAt<=finish)?' · '+delta(bookedFinish-finish):''
       notes.push('● If booked '+utc(bookedFinish,true)+' UTC'+change)
+    }
+    if(guided?.finish&&!(lossAt<=guided.finish)){
+      notes.push('Auto '+guided.speed+' kn · Est. finish '+stamp(guided.finish))
+      if(offer&&guided.bookedFinish&&!(lossAt<=guided.bookedFinish))
+        notes.push('If '+lane.title.replace(' exit','')+' booked · 90 s · '+stamp(guided.bookedFinish))
     }
     return (offer&&!bars&&!pin&&!option?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
@@ -255,9 +297,10 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'
   // Selecting another exit cancels Next event. Keeping or booking does not.
+  const auto=canGuideReturn(s)
   const resume=career&&exits
     ? !paused&&seeking
-      ? `Select ${alternate.lane.title} resumes 1×<br>${offer?'Keep, Book':'Keep'} or Esc resumes Next event at ${rate}×`
+      ? `Select ${alternate.lane.title}${auto?' or Auto':''} resumes 1×<br>${offer?'Keep, Book':'Keep'} or Esc resumes Next event at ${rate}×`
       : `All choices ${paused?'stay paused':'resume '+rate+'×'} · Esc keeps ${current.lane.title}`
     : paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   const keep=`<button data-act="close">Keep ${exits?current.lane.title:'course'}</button>`
@@ -276,13 +319,15 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     ${comparison}
     ${warning}
     ${offer?`<p>Stripes mark traffic. ${pending?(s.battle.patrol204?'After completion or expiry, ':'After the objective, '):''}${pending?'stay':'Stay'} inside for the listed wait.</p>
-    <p>Switching keeps helm orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>`:exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
+    ${alternate.guided?'<p>Switching keeps orders on manual helm. Press Q again for Auto or booking.</p>':
+      `<p>Switching keeps helm orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>`}`:exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
     <p>${unlocked(s.battle)?'Stay':s.battle.patrol204?'After completion or expiry, stay':'After the objective, stay'} inside the selected exit for ${showHolds?'the time shown':s.goal.hold+' s'}. ${current.revised&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Stripes mark traffic.'}</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${unlocked(s.battle)?'':'Finish the objective first. '}${showHolds?'Stay inside for the time shown.':'Stay inside for '+s.goal.hold+'&nbsp;s.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
     </div>
     <footer class="${alternate.noWindow?'miss':''}">
       ${s.battle.exitBooking?portTerms(s):''}<small>${resume}</small>
-      ${offer?keep+change+bookingButton(s):change+keep}</footer>
+      ${offer?keep+change+bookingButton(s):change+keep}
+      ${auto?`<button data-act="guideReturn" style="grid-column:1/-1">Auto to ${current.lane.title} · ${s.targetSpeed} kn</button>`:''}</footer>
   </section>`
 }
 

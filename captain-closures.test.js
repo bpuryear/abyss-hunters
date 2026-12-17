@@ -7,7 +7,7 @@ import {respond} from './combat-watch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {startEncounter} from './planner.js'
 import {order,step} from './sim.js'
-import {comparePassages,passageMarkup} from './passage-review.js'
+import {comparePassages,guideReturn,passageMarkup} from './passage-review.js'
 
 function until(s,time){
   while(!s.result&&s.time<time)step(s)
@@ -280,4 +280,62 @@ test('West requires steering and retains its longer wait when East is booked',()
     assert.equal(s.time,finish)
     assert.equal(s.result,guide?'win':'ceasefire')
   }
+})
+
+test('Reid can compare guided West without changing the manual switch or booking East',()=>{
+  const s=pierReturn(510,true)
+  const {east,west,html}=review(s)
+  assert.equal(east.lostHold,194)
+  assert.match(html,/194 s lost/)
+  assert.match(html,/Auto 9 kn · Est. finish 06:27:07 UTC/)
+  assert.match(html,/If West booked · 90 s · 06:28:25 UTC/)
+  assert.doesNotMatch(html,/fastest|guideReturn|06:09:26|06:45 UTC|ceasefire/i)
+  assert.equal(west.entry,'No entry')
+  assert.equal(west.finish,undefined)
+  assert.deepEqual(west.guided,{speed:9,finish:1627,bookedFinish:1705})
+  assert.equal(guideReturn(s,order),false)
+  const paid=structuredClone(s)
+  assert.ok(order(paid,'bookExit'))
+  const after=review(paid)
+  assert.equal(after.west.guided.finish,1825)
+  assert.equal(after.west.guided.bookedFinish,undefined)
+  assert.doesNotMatch(after.html,/194 s lost|If West booked|06:27:07/)
+  const helm=boat=>[boat.targetHeading,boat.targetSpeed,boat.targetDepth]
+  const before=helm(s)
+  assert.ok(order(s,'selectExit'))
+  assert.deepEqual(helm(s),before)
+  const manual=review(s)
+  assert.equal(manual.west.finish,undefined)
+  assert.match(manual.html,/Auto to West exit · 9 kn/)
+  assert.doesNotMatch(manual.html,/06:27:07|06:28:25/)
+  assert.ok(guideReturn(s,order))
+  assert.equal(s.targetSpeed,9)
+  assert.equal(s.time,510)
+  assert.equal(s.battle.guided,true)
+  const chosen=review(s).west
+  assert.equal(chosen.finish,west.guided.finish)
+  assert.equal(chosen.bookedFinish,west.guided.bookedFinish)
+  while(s.time<1616){step(s);respond(s)}
+  assert.equal(s.battle.plan.seconds,1)
+  while(!s.result&&s.time<1627){step(s);respond(s)}
+  assert.equal(s.result,'win')
+  assert.equal(s.battle.plan.seconds,12)
+})
+
+test('Return preview respects unknown traffic, lost boats and standalone manual helm',()=>{
+  const s=pierReturn(510,true)
+  const routes=comparePassages(s)
+  assert.doesNotMatch(passageMarkup(s,{...routes,lossAt:1627}),/Auto 9 kn|If West booked|194 s lost/)
+  s.battle.convoy.members[0].job='Yielding'
+  assert.equal(review(s).west.guided,undefined)
+  const regional=startEncounter(1987,false,0,true,'ocean172-2','manual')
+  const before=structuredClone(regional)
+  assert.equal(guideReturn(regional,order),false)
+  assert.doesNotMatch(passageMarkup(regional,comparePassages(regional)),/guideReturn|Auto 9 kn/)
+  assert.deepEqual(regional,before)
+  const idle=pierReturn(510,true)
+  assert.ok(order(idle,'selectExit'))
+  order(idle,'speed',0)
+  assert.equal(guideReturn(idle,order),false)
+  assert.doesNotMatch(review(idle).html,/guideReturn/)
 })
