@@ -1742,3 +1742,8 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   #panel #stationReview h3{padding-top:.35rem;margin-top:.35rem}
   #panel #stationReview :is(td,th){padding-block:3px}
 }
+#passageReview .holdTrack .bookedPin{
+  position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);
+  border-radius:50%;background:#145692;border:2px solid #fffcf0;box-shadow:0 0 0 1px #145692
+}
+#passageReview .exitScale{display:flex;justify-content:space-between;font:600 12px/1.1 var(--mono);color:#40504c}

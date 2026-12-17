@@ -1019,3 +1019,11 @@ Start from Reid’s first return on seed 10. Take Pier supplies on 334° at 9 kn
 Run `npm run build && npm run offline && node tools/booking-forecast.mjs`. The [paired runs](evidence/booking-forecast/report.json) at 1440×900 with 120% text and 1920×1080 with 100% start from one checkpoint. Opening Q, escaping and booking leave the stored checkpoint untouched until Save patrol. The booked runs reload before playing through at 32×.
 
 Run `node --test captain-closures.test.js` for the earlier East turn and the West alternative. Booking West increases the hold from 12 to 90 seconds and costs 78 seconds. Run `node tools/posted-closures.mjs` for the [existing restart and radio checks](evidence/booking-forecast/posted.json). A fresh Astra reader picked East, explained the reset and correctly calculated the margin, but needed time to distinguish elapsed from UTC and could not predict Fjord’s arrival. Human comprehension remains open.
+
+### Comparing finishes against a closure
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #1 · #102. On Reid’s saved 06:08:30 departure leg, the [old strip](evidence/booking-forecast/1440-compare.jpg) used the remaining journal capacity. North Haven’s five-minute closure occupied 1.11 CSS pixels at 1440×900 and 1.28 at 1920×1080. Both exits now share a scale based on published intervals and projected finishes before the radio notice. At [1440×900](evidence/exit-time-scale/1440-compare.jpg) and [1920×1080](evidence/exit-time-scale/1920-compare.jpg), the same closure spans 53.33 and 61.33 pixels. The circle marks the booked finish before the closure and the diamond marks the unbooked finish after it.
+
+Run `npm run build && npm run offline && node tools/booking-forecast.mjs` for the [four plays and measurements](evidence/exit-time-scale/report.json). Use `--baseline` and set BUILD to the offline HTML from 623bc99 for the [old readings](evidence/exit-time-scale/before.json). The bookmark, helm and both finish times agree. Run `node tools/posted-closures.mjs` for the [six restart and bulletin runs](evidence/exit-time-scale/posted.json).
+
+An independent Astra reader distinguished both finishes from arrival, predicted the reset and identified the West booking cost. They remained unsure when West becomes available. A human comparison is outstanding.
