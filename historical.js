@@ -9,6 +9,7 @@ import {invincible} from './models/invincible.js'
 import {atlanticStations,atlanticCasing,atlanticTail,victorFairing} from './models/atlantic-hulls.js'
 import {atlanticRange} from './models/atlantic-range.js'
 import {fitPair,installScrews} from './models/atlantic-pair.js'
+import {matsu} from './models/matsu.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
@@ -24,6 +25,7 @@ export function patrolContact(unit,year){
 }
 
 function buildHull(unit,year,playerHull,flexible,atlantic){
+  if(year===1944&&unit.shape==='escort'&&unit.name==='Matsu class')return matsu()
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()

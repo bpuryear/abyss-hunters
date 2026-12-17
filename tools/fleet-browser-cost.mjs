@@ -1,4 +1,5 @@
 // SAMPLES=5 SLOTS=P5,P6 node tools/fleet-browser-cost.mjs [checkout]
+// REGION=1 SLOTS=C06 CONTACT=1 measures the 1944 Japanese escort.
 // CONTACT=1 measures the patrol contact path, including any screw rigs.
 // Wall time for the first CPU construction only. No renderer, uploads or draw.
 import {resolve} from 'node:path'
@@ -7,6 +8,8 @@ import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 
 const root=resolve(process.argv[2]||fileURLToPath(new URL('..',import.meta.url)))
+const region=Number(process.env.REGION??2)
+if(!Number.isInteger(region)||region<0||region>3)throw Error('Invalid region')
 const slots=(process.env.SLOTS||'P5,P6').split(',')
 const count=Number(process.env.SAMPLES||5)
 if(!Number.isSafeInteger(count)||count<1)throw Error('SAMPLES must be a positive integer')
@@ -14,11 +17,11 @@ const {outputFiles}=await build({
   bundle:true,format:'iife',minify:true,write:false,
   stdin:{resolveDir:root,contents:`
     import {${process.env.CONTACT==='1'?'patrolContact':'historical'} as construct} from './historical.js'
-    import {vesselFor} from './regions.js'
+    import {vesselFor,regions} from './regions.js'
     window.measureFleet=id=>{
-      const unit=vesselFor({region:2},id)
+      const unit=vesselFor({region:${region}},id)
       const start=performance.now()
-      const model=construct(unit,1987)
+      const model=construct(unit,regions[${region}].year)
       const wallMs=performance.now()-start
       let triangles=0
       model.traverse(o=>{

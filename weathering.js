@@ -48,6 +48,10 @@ const paint=`
   float seam=yardLine(min(edge.x,edge.y),.014,pixel*.66)*nearPlates;
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
+  #ifdef ABYSS_MATSU
+    seam*=.17;
+    rivet*=.22;
+  #endif
   #ifdef ABYSS_ATLANTIC
     seam*=.21;
     rivet*=.12;
@@ -73,6 +77,9 @@ const paint=`
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
   float salt=yardLine(abs(stain-.43),.085,pixel*.7)*upright;
+  #ifdef ABYSS_MATSU
+    rust*=.36;
+  #endif
   #ifdef ABYSS_R05
     seam*=.12;
     rivet*=.24;
