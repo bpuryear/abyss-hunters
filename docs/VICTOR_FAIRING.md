@@ -1,5 +1,7 @@
 # Victor III · recognition at the stern
 
+See the [animated screw follow-up](VICTOR_SCREW.md) for the current Petrel stern. The captures and budgets below describe the preceding fairing revision.
+
 In **New patrol → Custom → Coastal drill**, leave **Scheduled traffic** selected. Under Advanced set encounter **1**. Choose **Petrel** in Contacts and press **P**. Compare Broadside and Quarter, then zoom out. Watch the space below each end of the fairing as the hull recedes.
 
 ![Before and after in the same paused patrol. Broadside at left and Quarter at right. The revised model is on the bottom row.](evidence/victor-fairing/patrol.webp)

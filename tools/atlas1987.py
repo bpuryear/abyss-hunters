@@ -13,13 +13,14 @@ def rotate(values):
     return np.array(values, dtype=np.float32).reshape(-1, 3)[:, [0, 2, 1]] * [1, -1, 1]
 
 
-def paint(roughness):
+def paint(roughness, metalness=0):
     material = bpy.data.materials.new("Exterior paint")
     material.use_nodes = True
     material.use_backface_culling = True
     tree = material.node_tree
     bsdf = tree.nodes["Principled BSDF"]
     bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metalness
     node = tree.nodes.new("ShaderNodeVertexColor")
     node.layer_name = "Paint"
     node.location = (-550, 300)
@@ -106,6 +107,22 @@ def build(data, path):
             lift.rotation_euler.x = .055*math.sin(math.tau*frame/144)
             lift.keyframe_insert("rotation_euler", frame=frame)
         lift.animation_data.action.name = "Hanging block"
+    screw = data.get("screw")
+    if screw:
+        bronze = paint(screw["roughness"], screw["metalness"])
+        shaft = exterior("Screw", bronze, rotate(screw["position"]), rotate(screw["normal"]),
+                         np.array(screw["color"]).reshape(-1, 3))
+        shaft.parent = hull
+        pivot = Vector(rotate(screw["pivot"])[0])
+        shaft.location = pivot
+        # Game +Z maps to Blender -Y. Bake a full turn for glTF quaternion sampling.
+        for frame in (0, scene.frame_end):
+            shaft.rotation_euler.y = -math.tau * frame / scene.frame_end
+            shaft.keyframe_insert("rotation_euler", index=1, frame=frame)
+        action = shaft.animation_data.action
+        action.name = "Screw revolution"
+        for point in action.fcurves[0].keyframe_points:
+            point.interpolation = 'LINEAR'
     if frames:
         flag = exterior(data["name"]+" pennant", mat, positions[start:], normals[start:],
                         colors[start:], frames)
@@ -122,8 +139,22 @@ def build(data, path):
             view.view_distance = float(np.ptp(positions[:, 1])) * 1.35
             view.view_rotation = Vector((1, .45, .32)).to_track_quat('Z', 'Y')
     bpy.ops.wm.save_as_mainfile(filepath=str(path.with_suffix(".blend")), compress=True)
+    if screw:
+        # Export the reopened file so the GLB checks also cover saved mesh and paint.
+        bpy.ops.wm.open_mainfile(filepath=str(path.with_suffix(".blend")))
+        scene = bpy.context.scene
+        shaft = scene.objects["Screw"]
+        assert shaft.parent == scene.objects[data["name"]]
+        assert scene.render.fps == 24 and scene.frame_end == 48
+        for frame in range(49):
+            scene.frame_set(frame)
+            angle = math.tau * frame / 48
+            assert (shaft.matrix_world.translation - pivot).length < .0001
+            spoke = shaft.matrix_world.to_3x3() @ Vector((1, 0, 0))
+            assert (spoke - Vector((math.cos(angle), 0, math.sin(angle)))).length < .0001
+        scene.frame_set(0)
     bpy.ops.export_scene.gltf(filepath=str(path.with_suffix(".glb")), export_format='GLB',
-                              export_vertex_color='ACTIVE', export_animations=bool(frames),
+                              export_vertex_color='ACTIVE', export_animations=bool(frames or screw),
                               export_animation_mode='SCENE', export_frame_range=True)
 
 

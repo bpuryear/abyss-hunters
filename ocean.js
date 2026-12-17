@@ -1324,6 +1324,7 @@ export function createOcean(canvas){
        const distance=camera.position.distanceTo(m.position)
        const ppm=.5*height*camera.projectionMatrix.elements[5]/Math.max(1,distance)
        m.userData.setHullDetail?.(ppm)
+       m.userData.spinScrew?.(t,c.speed??0,c.loss??0,ppm)
        m.userData.flyPennant?.(s.time+poseFraction,c.speed??0,localStorm(c.y),ppm)
      }
      if(kind==='ship'||(naval||m.userData.setHullDetail)&&kind==='sub'&&!c.depth){
@@ -1596,6 +1597,7 @@ export function createOcean(canvas){
  render.reset=()=>{
    releasePin()
    displayed.heading=null
+   stock.forEach(m=>m.userData.resetScrew?.())
    savedOrbit=null
    followElevation=undefined
    sharedOrbit=false

@@ -153,3 +153,54 @@ test('Atlantic hull detail stays specific to the two 1987 exteriors',()=>{
   const trafalgar=fleets.flat().find(u=>u.name==='Trafalgar')
   assert.equal(historical(trafalgar,1987).userData.setHullDetail,undefined)
 })
+
+test('Petrel carries a separate screw under the stern at both hull detail levels',()=>{
+  const root=historical(units[0],1987),hull=root.children[0],screw=root.getObjectByName('Screw')
+  assert.equal(screw.parent,hull)
+  assert.equal(screw.position.x,0)
+  assert.equal(screw.position.y,0)
+  weatherHull(root)
+  const {position,normal,color}=screw.geometry.attributes
+  assert.ok(position.count/3<1000)
+  assert.equal(screw.geometry.index,null)
+  for(const attr of [position,normal,color])assert.ok(attr.array.every(Number.isFinite))
+  const at=i=>new Vector3().fromBufferAttribute(position,i)
+  for(let i=0;i<position.count;i+=3){
+    const a=at(i),face=at(i+1).sub(a).cross(at(i+2).sub(a))
+    for(let j=i;j<i+3;j++){
+      assert.ok(face.dot(new Vector3().fromBufferAttribute(normal,j))>0,'winding at '+j)
+      const {x,y,z}=at(j)
+      assert.ok(Math.hypot(x,y)<=3.27)
+      assert.ok(z+screw.position.z>50&&z+screw.position.z<units[0].length/2+.05)
+    }
+  }
+  for(const ppm of [1,3]){
+    root.userData.setHullDetail(ppm)
+    assert.equal(root.getObjectByName('Screw'),screw)
+  }
+  let disposed=0
+  for(const part of [screw.geometry,screw.material])part.addEventListener('dispose',()=>disposed++)
+  hull.geometry.dispose()
+  assert.equal(disposed,2)
+  assert.equal(historical(units[1],1987).getObjectByName('Screw'),undefined)
+  assert.equal(historical(units[0],1987,false,true).getObjectByName('Screw'),undefined)
+})
+
+test('Petrel screw follows visual time, speed and loss while keeping phase through zoom',()=>{
+  const root=historical(units[0],1987),screw=root.getObjectByName('Screw')
+  const {spinScrew,resetScrew}=root.userData
+  function check(t,speed,loss,ppm,turns,visible=true){
+    spinScrew(t,speed,loss,ppm)
+    assert.ok(Math.abs(screw.rotation.z-turns*2*Math.PI)<1e-8)
+    assert.equal(screw.visible,visible)
+  }
+  check(10,9,0,3,0)
+  check(10.5,9,0,3,.25)
+  check(10.5,18,0,.6,.25)
+  check(11,0,0,.5,.25,false)
+  check(12,9,1,.6,.475,false)
+  check(13,9,2,.8,.475)
+  check(13.25,-9,0,3,.35)
+  resetScrew()
+  check(0,9,0,3,0)
+})

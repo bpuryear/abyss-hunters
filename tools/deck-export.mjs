@@ -7,7 +7,7 @@ import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {AnimationMixer,Matrix3,Vector3} from 'three'
+import {AnimationMixer,LoopOnce,Matrix3,Matrix4,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
@@ -27,6 +27,20 @@ function sample(id){
     const full=attributes.position.count
     assert.deepEqual(drawRange,{start:0,count:full})
     assert.ok(index.array.subarray(0,full).every((k,i)=>k===i))
+    const screw=root.getObjectByName('Screw')
+    assert.equal(Boolean(screw),id==='C04')
+    const rotor=screw?.geometry.attributes
+    let propeller
+    if(screw){
+      assert.ok(!screw.geometry.index&&screw.material.vertexColors)
+      assert.equal(screw.material.roughness,.47)
+      assert.equal(screw.material.metalness,.38)
+      assert.deepEqual(screw.position.toArray(),[0,0,51.72])
+      assert.equal(screw.rotation.z,0)
+      const {roughness,metalness}=screw.material
+      propeller={pivot:screw.position.toArray(),roughness,metalness}
+      for(const key of ['position','normal','color'])propeller[key]=[...rotor[key].array]
+    }
     root.userData.setHullDetail(1)
     const {start,count}=drawRange
     assert.ok(count>0&&count<full&&count%3===0&&start+count<=index.count)
@@ -34,8 +48,10 @@ function sample(id){
     return [geometry,low].map(({attributes:attr},i)=>{
       const data={name:unit.name,roughness:material.roughness,frames:[]}
       for(const key of ['position','normal','color'])data[key]=[...attr[key].array]
-      return {id:i?id+'-LOD1':id,data,attr,split:attr.position.count,far:count/3,
-        bytes:memory(attributes)+index.array.byteLength}
+      if(rotor)data.screw=propeller
+      const far=(count+(rotor?.position.count||0))/3
+      return {rotor,id:i?id+'-LOD1':id,data,attr,split:attr.position.count,far,
+        bytes:memory(attributes)+index.array.byteLength+(rotor?memory(rotor):0)}
     })
   }
   assert.equal(typeof fly,'function',id+' missing pennant')
@@ -74,33 +90,49 @@ function projection(position,i){
   return [[1,2],[0,2],[0,1]][normal.indexOf(Math.max(...normal))]
 }
 
-async function verify({id,data,attr,split,far,bytes}){
+async function verify({id,data,attr:hull,rotor,split,far,bytes}){
   const file=readFileSync(join(out,id+'.glb'))
   assert.equal(file.toString('ascii',0,4),'glTF')
   assert.equal(file.readUInt32LE(4),2)
   assert.equal(file.readUInt32LE(8),file.length)
   const {scene,animations}=await new GLTFLoader().parseAsync(new Uint8Array(file).buffer,'')
-  assert.equal(animations.length,data.frames.length?1:0)
+  assert.equal(animations.length,(data.frames.length||rotor)?1:0)
   const mixer=new AnimationMixer(scene)
-  if(data.frames.length){
+  if(animations.length){
     assert.equal(animations[0].duration,last/fps)
-    mixer.clipAction(animations[0]).play()
+    const action=mixer.clipAction(animations[0])
+    if(rotor){
+      action.setLoop(LoopOnce,1)
+      action.clampWhenFinished=true // inspect the final pose before wrapping
+    }
+    action.play()
   }
   mixer.update(0)
   scene.updateMatrixWorld(true)
   const v=new Vector3(),errors={position:0,normal:0,color:0}
+  const screw=scene.getObjectByName('Screw')
+  if(rotor){
+    assert.ok(screw?.isMesh&&screw.parent.isMesh)
+    assert.equal(screw.parent.name,data.name.replaceAll(' ','_'))
+  }
   let flag,corners=0
   scene.traverse(o=>{
     if(!o.isMesh)return
+    const attr=o===screw?rotor:hull
     const {attributes,index}=o.geometry
     const cloth=!!o.morphTargetInfluences
     if(cloth)flag=o
-    assert.equal(index.count,cloth?clothCorners:split,id+' changed corner count. Check for duplicate or collapsed faces')
+    const expected=cloth?clothCorners:o===screw?rotor.position.count:split
+    assert.equal(index.count,expected,id+' changed corner count. Check for duplicate or collapsed faces')
     assert.equal(attributes.uv.count,attributes.position.count)
     assert.ok(attributes.uv.array.every(Number.isFinite))
     assert.ok(o.material.vertexColors)
-    assert.ok(Math.abs(o.material.roughness-data.roughness)<.001)
-    const normalMatrix=new Matrix3().getNormalMatrix(o.matrixWorld)
+    const finish=o===screw?data.screw:data
+    assert.ok(Math.abs(o.material.roughness-finish.roughness)<.001)
+    if(o===screw)assert.ok(Math.abs(o.material.metalness-finish.metalness)<.001)
+    // Screw vertices and UVs are in shaft-local space. Check its transform separately.
+    const transform=o===screw?new Matrix4():o.matrixWorld
+    const normalMatrix=new Matrix3().getNormalMatrix(transform)
     let axes
     for(const [i,j] of index.array.entries()){
       const k=cloth?split+i:i
@@ -112,14 +144,26 @@ async function verify({id,data,attr,split,far,bytes}){
       }
       for(const key of Object.keys(errors)){
         v.fromBufferAttribute(attributes[key],j)
-        if(key==='position')v.applyMatrix4(o.matrixWorld)
+        if(key==='position')v.applyMatrix4(transform)
         if(key==='normal')v.applyMatrix3(normalMatrix)
         for(let c=0;c<3;c++)errors[key]=Math.max(errors[key],Math.abs(v.getComponent(c)-attr[key].getComponent(k,c)))
       }
     }
     corners+=index.count
   })
-  assert.equal(corners,attr.position.count)
+  assert.equal(corners,hull.position.count+(rotor?.position.count||0))
+  if(rotor){
+    const identity=new Matrix4()
+    for(let i=0;i<=last;i++){
+      mixer.setTime(i/fps)
+      scene.updateMatrixWorld(true)
+      const pose=new Matrix4().makeRotationZ(2*Math.PI*i/last).setPosition(...data.screw.pivot)
+      for(const [mesh,expected] of [[screw,pose],[screw.parent,identity]]){
+        assert.ok(mesh.matrixWorld.elements.every((x,k)=>Math.abs(x-expected.elements[k])<.0001),
+          id+' '+mesh.name+' pose drift at frame '+i)
+      }
+    }
+  }
   for(const [key,error] of Object.entries(errors))assert.ok(error<.001,id+' '+key+' drift '+error)
   assert.equal(Boolean(flag),Boolean(data.frames.length))
   let clothError=0
@@ -131,7 +175,7 @@ async function verify({id,data,attr,split,far,bytes}){
     }
     assert.ok(clothError<.0001,id+' pennant drift at frame '+i)
   }
-  console.log(JSON.stringify({id,triangles:corners/3,far,bytes,glbBytes:file.length,errors,clothError,samples:data.frames.length}))
+  console.log(JSON.stringify({id,triangles:corners/3,far,bytes,glbBytes:file.length,errors,clothError,samples:rotor?last+1:data.frames.length}))
 }
 
 mkdirSync(out,{recursive:true})
