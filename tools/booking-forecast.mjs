@@ -86,6 +86,43 @@ async function measureEast(page){
   }
   return positions
 }
+// Keep the last chart paint, including its paths under the modal backdrop.
+function observeChart(canvas){
+  const c=canvas.getContext('2d')
+  let start,end
+  for(const method of ['setTransform','moveTo','lineTo','stroke']){
+    const draw=c[method].bind(c)
+    c[method]=(...args)=>{
+      if(method==='setTransform')canvas.tracks={}
+      if(method==='moveTo'){start=args;end=null}
+      if(method==='lineTo')end=args
+      if(method==='stroke'&&end&&['#77e6ff','#b8eeed'].includes(c.strokeStyle))
+        canvas.tracks[c.strokeStyle]={start,end,dash:c.getLineDash()}
+      return draw(...args)
+    }
+  }
+}
+async function checkChart(page,preview){
+  const hint=page.locator('#hintText')
+  const text=await hint.innerText()
+  const tracks=await page.locator('#map').evaluate(canvas=>canvas.tracks)
+  const auto=tracks['#77e6ff']
+  if(!preview){
+    assert.equal(auto,undefined)
+    assert.doesNotMatch(text,/Dashed West Auto/)
+    return
+  }
+  assert.ok(await hint.isVisible())
+  assert.match(text,/Gold manual/)
+  assert.match(text,/Dashed West Auto/)
+  assert.match(text,/Dotted current/i)
+  const current=tracks['#b8eeed']
+  assert.deepEqual(current?.dash,[1,5])
+  assert.deepEqual(auto?.dash,[9,5])
+  assert.deepEqual(auto.start,current.start)
+  assert.ok(auto.end[0]<auto.start[0]&&auto.end[1]<auto.start[1],'West Auto heads northwest from Sable')
+  return {text,auto,current}
+}
 async function checkGuided(page){
   const review=page.locator('#passageReview')
   const east=review.locator('section').first(),west=review.locator('section').last()
@@ -216,6 +253,7 @@ async function play(width,height,scale,choice,time=510,raw=initial){
       'All choices '+(rate?'resume 4×':'stay paused')+' · Esc keeps East exit')
     return p.close()
   }
+  if(guided&&!baseline)await p.locator('#map').evaluate(observeChart)
   run.review=await compare()
   if(cutoff){
     run.time=time
@@ -249,13 +287,30 @@ async function play(width,height,scale,choice,time=510,raw=initial){
     assert.equal(run.before.speed,'9')
     await checkGuided(p)
     assert.doesNotMatch(run.review,/ceasefire|statement|06:45 UTC|09:26/i)
+    if(!baseline){
+      run.chart=await checkChart(p,true)
+      assert.equal(await p.innerText('#passageReview [data-act=confirmPassage]'),'Select West\nManual helm')
+      await press('Escape')
+      await p.clock.fastForward(2000)
+      assert.ok(!await p.isVisible('#panel[open]'))
+      await checkChart(p,false)
+      assert.deepEqual(await paused(),run.before)
+      assert.equal(await slot(),raw)
+      if(choice==='keep')await shot('escape')
+      assert.equal(await compare(),run.review)
+      assert.deepEqual(await checkChart(p,true),run.chart)
+      assert.deepEqual(await paused(),run.before)
+      assert.equal(await slot(),raw)
+    }
     await p.locator('#passageReview [data-act=confirmPassage]').press('Enter')
     await p.clock.fastForward(2000)
+    if(!baseline)await checkChart(p,false)
     run.manual=await paused()
     assert.deepEqual(run.manual,{...run.before,mode:'Sable · Manual helm'})
     assert.equal(await slot(),raw)
     if(choice==='keep')await shot('manual')
     run.manualReview=await compare()
+    if(!baseline)await checkChart(p,false)
     assert.deepEqual(await paused(),run.manual)
     assert.equal(await slot(),raw)
     if(choice==='keep')await shot('manual-review')

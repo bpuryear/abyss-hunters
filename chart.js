@@ -1201,6 +1201,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
       c.save()
       c.lineJoin=c.lineCap='round'
+      if(draft.guidedTrack){
+        const path=draft.guidedTrack.points
+        const end=path.at(-1)
+        const blue='#77e6ff'
+        trace(path,blue,2.5,[9,5])
+        if(end)note(2,X(end.x),Y(end.y),g.name.replace(' exit','').toUpperCase()+' WITH AUTO · '+s.targetSpeed+' KN',sans,blue,{side:gx<x?-1:1})
+      }
       if(!draft.sameCourse)trace(projection.points,'#b8eeed',2,[1,5])
       trace(points.filter(p=>!warning||p.t<warning.t),draft.sameCourse?mint:gold,2.5,[])
       c.restore()
