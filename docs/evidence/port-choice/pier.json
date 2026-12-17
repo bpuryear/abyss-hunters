@@ -1,0 +1,331 @@
+{
+  "baseline": false,
+  "sha256": "af255502dd2d545b434eb9fa1afd19f07ff586162efcb2d8edae7172eb494cac",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "route": "bypass",
+      "take": false,
+      "preview": "West Sound · No deadline for patrol\nManual helm · 338° ordered. No pickup assigned. West exit selected. Hold 12 s at the selected exit. No auto-stop. Q to compare or switch exits.",
+      "Linden": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia West Pier\t24–29 min\t25–30 min",
+      "LindenContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · This course misses West Pier. Deliver to Faslane for one assist.",
+      "West": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia West Pier\t24–29 min\t25–30 min",
+      "WestContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · In range 06:07:50–06:10:05 UTC. Deliver to Faslane for one assist.",
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "West Pier · Optional supplies\nOrders while within 400 m",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nWest Pier · Optional supplies\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "West Pier · Optional supplies\nOrders while within 400 m",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "distance": 239.11873443833954,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          338
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nWest Pier · Optional supplies\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nFree patrol · West Sound\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\nAt departure · Free patrol\nFaslane · 19 June 1984 at 06:29:25 UTC\nReturned to port\nWest Sound patrol complete.\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "result": {
+        "time": 1765,
+        "collectedAt": null
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2219
+          },
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 1765
+          }
+        ],
+        "commandSeconds": 88165,
+        "seaSeconds": 3984,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 0
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 29 min 25 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n1 h 6 min 24 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:29:25 return\n\nWest Sound · No pickup assigned. Optional pickup closed at 06:20 UTC. Sable did not collect the supplies at West Pier.\n\nFree patrol · 29 min 25 s at sea\nView departure\n\nBack to port"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "route": "take",
+      "take": true,
+      "preview": "West Sound · No deadline for patrol\nManual helm · 338° ordered. No pickup assigned. West exit selected. Hold 12 s at the selected exit. No auto-stop. Q to compare or switch exits.",
+      "Linden": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia West Pier\t24–29 min\t25–30 min",
+      "LindenContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · This course misses West Pier. Deliver to Faslane for one assist.",
+      "West": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia West Pier\t24–29 min\t25–30 min",
+      "WestContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · In range 06:07:50–06:10:05 UTC. Deliver to Faslane for one assist.",
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "West Pier · Optional supplies\nOrders while within 400 m",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nWest Pier · Optional supplies\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "Supplies aboard\nReturn via West exit · 12 s",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "distance": 239.11873443833954,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          338
+        ],
+        [
+          512,
+          "takeSupplies",
+          null
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nSupplies aboard\nReturn via West exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nSupplies aboard\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\nAt departure · Free patrol\nFaslane · 19 June 1984 at 06:29:25 UTC\nReturned to port\nPier supplies delivered. One free patrol assist credited.\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "result": {
+        "time": 1765,
+        "collectedAt": 512
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2219
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1765
+          }
+        ],
+        "commandSeconds": 88165,
+        "seaSeconds": 3984,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 29 min 25 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n1 h 6 min 24 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:29:25 return\n\n06:08:32 · Sable took supplies from West Pier on free patrol. Delivered to Faslane on return. One assist credited.\n\nFree patrol assistance · 29 min 25 s at sea\nView return\n\nBack to port"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "route": "bypass",
+      "take": false,
+      "preview": "West Sound · No deadline for patrol\nManual helm · 338° ordered. No pickup assigned. West exit selected. Hold 12 s at the selected exit. No auto-stop. Q to compare or switch exits.",
+      "Linden": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia West Pier\t24–29 min\t25–30 min",
+      "LindenContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · This course misses West Pier. Deliver to Faslane for one assist.",
+      "West": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia West Pier\t24–29 min\t25–30 min",
+      "WestContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · In range 06:07:50–06:10:05 UTC. Deliver to Faslane for one assist.",
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "West Pier · Optional supplies\nOrders while within 400 m",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nWest Pier · Optional supplies\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "West Pier · Optional supplies\nOrders while within 400 m",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "distance": 239.11873443833954,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          338
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nWest Pier · Optional supplies\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nFree patrol · West Sound\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\nAt departure · Free patrol\nFaslane · 19 June 1984 at 06:29:25 UTC\nReturned to port\nWest Sound patrol complete.\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "result": {
+        "time": 1765,
+        "collectedAt": null
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2219
+          },
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 1765
+          }
+        ],
+        "commandSeconds": 88165,
+        "seaSeconds": 3984,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 0
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 29 min 25 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n1 h 6 min 24 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:29:25 return\n\nWest Sound · No pickup assigned. Optional pickup closed at 06:20 UTC. Sable did not collect the supplies at West Pier.\n\nFree patrol · 29 min 25 s at sea\nView departure\n\nBack to port"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "route": "take",
+      "take": true,
+      "preview": "West Sound · No deadline for patrol\nManual helm · 338° ordered. No pickup assigned. West exit selected. Hold 12 s at the selected exit. No auto-stop. Q to compare or switch exits.",
+      "Linden": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia West Pier\t24–29 min\t25–30 min",
+      "LindenContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · This course misses West Pier. Deliver to Faslane for one assist.",
+      "West": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia West Pier\t24–29 min\t25–30 min",
+      "WestContext": "Optional supplies at West Pier · Use Orders within 400 m by 06:20 UTC. At 9 kn · In range 06:07:50–06:10:05 UTC. Deliver to Faslane for one assist.",
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "West Pier · Optional supplies\nOrders while within 400 m",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nWest Pier · Optional supplies\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one free patrol assist.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 32,
+        "task": "Supplies aboard\nReturn via West exit · 12 s",
+        "helm": [
+          338,
+          9,
+          38
+        ]
+      },
+      "distance": 239.11873443833954,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          338
+        ],
+        [
+          512,
+          "takeSupplies",
+          null
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nSupplies aboard\nReturn via West exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen approaching\nAlternate · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nSupplies aboard\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\nAt departure · Free patrol\nFaslane · 19 June 1984 at 06:29:25 UTC\nReturned to port\nPier supplies delivered. One free patrol assist credited.\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "result": {
+        "time": 1765,
+        "collectedAt": 512
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2219
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1765
+          }
+        ],
+        "commandSeconds": 88165,
+        "seaSeconds": 3984,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 29 min 25 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n1 h 6 min 24 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:29:25 return\n\n06:08:32 · Sable took supplies from West Pier on free patrol. Delivered to Faslane on return. One assist credited.\n\nFree patrol assistance · 29 min 25 s at sea\nView return\n\nBack to port"
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

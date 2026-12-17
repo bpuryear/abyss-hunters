@@ -978,3 +978,14 @@ Build with `npm run build && npm run offline`. Run `OUT=results/survey node tool
 Each check changes the save in a second tab while Continue has focus, in both directions at 06:29:59, 06:30:00, 06:34:59 and 06:35:00. It verifies the visible preview, paused chart, helm orders, selected exit, expanded Orders and unchanged journal bytes at 1440×900 with 120% text and 1920×1080 with 100%. The [last second](evidence/survey-resume/1920-survey-2099-B-title.jpg) still offers West. Run `node --test captain-preview.test.js` for voluntary surveys, interrupted West holds and all three passenger outcomes.
 
 Two independent Astra readers each saw one 06:30 preview with the restored outcome. Both identified the result, closure and alternative. Both questioned the units in “wait 05:00”. The revised preview uses “5m”, “4m 59s” and “1s”. A fresh Astra reader looking at the revised 1920×1080 preview expected East to reopen at 06:35 after five in-game minutes, with time stopped until unpause. Human understanding of paused time remains open.
+
+### Free patrol from Faslane
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #5 · #102. Compare the [original return](evidence/port-report/1440-A-first.jpg) with the [revised departure choice](evidence/port-choice/1440-A-first.jpg). Review orders retains focus. Preview free patrol opens [West Sound](evidence/port-choice/1440-take-board.jpg) without accepting a task or advancing the calendar. Return to report restores focus to the button used. A second return or yard delay has no departure choice.
+
+Build with `npm run build && npm run offline`. At 1440×900 with 120% text and 1920×1080 with 100%, run the following checks.
+
+- `node tools/port-report.mjs` checks [24 port visits](evidence/port-choice/report.json) including keyboard navigation, both patrol areas, cancelling Stay in port, returning to the report, opening the assigned preview, reload and unchanged save bytes. Add `--diversion` for [four later returns](evidence/port-choice/diversion.json).
+- `node tools/free-pier.mjs` plays [four second patrols](evidence/port-choice/pier.json) from the same seed 7 return. Both routes reach port at 06:29:25. Taking supplies at 06:08:32 and delivering them earns one assist. Bypassing West Pier earns zero.
+
+A fresh Astra reader still thought the cargo might be assigned after seeing the new button alone. With the explicit optional pickup wording, another reader identified Sable’s missed transfer, Lark’s cancellation and the independent storm. They wondered whether collecting cargo would replace the lost sailing. A separate reader identified [Morrow’s reservation](evidence/port-choice/1440-volunteer.jpg) but was unsure which timestamp marked Sable’s return. These are first impressions. Human discovery remains open.

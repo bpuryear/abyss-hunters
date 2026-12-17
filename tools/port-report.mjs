@@ -91,6 +91,7 @@ function check({text,outcome,next,world},career){
     assert.doesNotMatch(text,/closed|through Thursday|cancelled|Lark took/i)
   }else assert.match(world,/closed/i)
   if(second){
+    if(second.reportedAt)assert.match(outcome,/West exit reserved for Morrow 06:37–06:39 UTC/)
     if(diversion){
       assert.match(world,second.time<2100?/19 June · Diverted traffic has closed East until 06:35 UTC/:/19 June · East reopened at 06:35 UTC/)
       assert.doesNotMatch(world,/will close/)
@@ -111,6 +112,10 @@ function check({text,outcome,next,world},career){
   }else{
     assert.match(outcome,first.responder==='Sable'?/passengers home/i:first.responder==='Lark'?/Lark took/i:/open/i)
     if(first.mission==='ferry'&&first.responder==='Lark')assert.match(outcome,/missed/i)
+    if(next.includes('Next departure')&&first.responder==='Lark'){
+      assert.match(next,/Sable made no transfer, so Lark cancelled its supply run/)
+      assert.match(next,/West Pier pickup is optional/)
+    }
     if(first.yard)assert.match(text,/yard/i)
     assert.match(next,/06:00|06:45/)
   }
@@ -161,8 +166,26 @@ async function play(width,height,scale){
     await unchanged()
     await activate('portBack')
     assert.deepEqual(await read('serviceRecord'),initial)
+    assert.equal(initial.actions.includes('previewFree'),primary==='reviewOrders')
     if(primary==='reviewOrders'){
+      await activate('previewFree')
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.patrol),'explore')
+      for(const [area,name] of [['areaWest','West Sound'],['areaLinden','Linden Roads']]){
+        if(area==='areaLinden')await activate(area)
+        assert.equal(await page.getAttribute('#'+area,'aria-pressed'),'true')
+        assert.ok((await page.innerText('#patrolBrief')).includes(name+' · No deadline for patrol'))
+        assert.match(await page.innerText('#patrolBrief'),/No pickup assigned/)
+        await unchanged()
+      }
+      await activate('stayPort')
+      await activate('keepOrdersAtPort')
+      assert.equal(await page.getAttribute('#areaLinden','aria-pressed'),'true')
+      await unchanged()
+      await activate('backToPort')
+      assert.deepEqual(await read('previewFree'),initial)
       await activate(primary)
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.patrol),
+        career.portReport.responder==='Sable'&&career.portReport.reliefAvailable?'onward':'replacement')
       await unchanged()
       await activate('backToPort')
       assert.deepEqual(await read(primary),initial)

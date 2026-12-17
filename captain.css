@@ -197,3 +197,5 @@
 #portReport h3+p{margin-top:.22rem}
 #portReport footer{padding-top:.9rem;border-top:1px solid var(--rule)}
 #portReport footer button{width:auto;flex:1 0 auto}
+#portNext .portChoices{display:flex;gap:.65rem;margin-top:.75rem}
+#portNext .portChoices button{flex:1}
