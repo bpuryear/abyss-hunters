@@ -206,7 +206,7 @@ await p.setContent(readFileSync('Viewer.html','utf8'))
    assert.deepEqual(mid.dot,end.dot)
    assert.ok(left.dot[0]<mid.dot[0]&&mid.dot[0]<right.dot[0])
    // Port and starboard mounts turn in opposite directions for the same cue.
-   const direction=-Math.sign(sites[id].mount[0])
+   const direction=sites[id].mount[0]<0?1:-1
    assert.ok(direction*(mid.rotation[1]-left.rotation[1])>0,id)
    assert.ok(direction*(right.rotation[1]-mid.rotation[1])>0,id)
    assert.ok(mid.rotation[2]>Math.max(left.rotation[2],right.rotation[2]))

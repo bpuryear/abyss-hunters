@@ -83,7 +83,8 @@ function shaft(soft){
 // glow at the rail. No light, depth pass or geometry is added to the scene.
 function deckBounce(material,site,power,facing){
   const anchor=new T.Vector3(...site.lamp)
-  const base=site.mount?new T.Vector4(...site.mount,site.figure?2:1):new T.Vector4(0,0,0,0)
+  const scale=site.baseMesh==='light_plinth' ? .82/1.38 : 1
+  const base=site.mount?new T.Vector4(...site.mount,scale):new T.Vector4(0,0,0,0)
   const sweep=new T.Vector3(0,0,1)
   const previous=material.onBeforeCompile
   const key=material.customProgramCacheKey()
@@ -110,7 +111,7 @@ function deckBounce(material,site,power,facing){
         #endif
         if(lampSweep.z>0. && deckSurface.w>.95){
           if(deckBase.w>0. && abs(deckSurface.y-deckBase.y)<.09){
-            vec2 p=deckSurface.xz-deckBase.xz;
+            vec2 p=(deckSurface.xz-deckBase.xz)/deckBase.w;
             float radius=length(p);
             if(radius<2.85){
               // Soft occlusion under the moving overhang. The scuffs stay
@@ -122,13 +123,13 @@ function deckBounce(material,site,power,facing){
                 float grain=yardNoise(deckSurface.xz*32.);
                 float mottles=yardNoise(deckSurface.xz*4.);
                 float grit=.56*grain+.44*mottles;
-                float track=1.-smoothstep(.17,.55,abs(radius-1.63)+.19*(mottles-.5));
-                outgoingLight*=1.-fine*track*(.14+.22*(.5-grain));
-                // One narrow, chipped perimeter on even the smallest platform.
-                float line=1.-smoothstep(.013,.035+footprint,abs(radius-1.49));
-                float breaks=smoothstep(.35,.64,grit);
-                vec3 enamel=mix(vec3(.42,.24,.063),vec3(.57,.51,.34),step(.36,min(abs(p.x),abs(p.y))));
-                outgoingLight=mix(outgoingLight,enamel,line*fine*breaks*.62);
+                // Local paint loss follows the footprint and deck grain.
+                // Break up the edge so it never reads as a luminous ring.
+                float edge=abs(radius-1.42)+.23*(mottles-.5);
+                float track=1.-smoothstep(.03,.48,edge);
+                outgoingLight*=1.-fine*track*(.095+.17*(.5-grain));
+                float flakes=(1.-smoothstep(.01,.14,edge))*smoothstep(.59,.78,grit);
+                outgoingLight=mix(outgoingLight,vec3(.205,.165,.13),fine*flakes*.29);
               }
               outgoingLight*=.31+.69*smoothstep(1.31,1.72,radius);
             }
@@ -184,7 +185,7 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
   let head,pod,crest,home,mountFocus
   if(site.mount){
     // The fittings share one opaque draw. Each part has a rigid pivot.
-    const parts=[lamp,'plinth',cover]
+    const parts=[lamp,site.baseMesh??'plinth',cover]
     if(site.figure)parts.push(site.figure+'_top')
     const g=mergeGeometries(parts.map(geometry))
     const mesh=new T.SkinnedMesh(g,material)

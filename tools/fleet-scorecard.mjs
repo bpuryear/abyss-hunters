@@ -34,7 +34,7 @@ for(const unit of navalRegister){
   const site=anchors[id],smoke=plumeTriangles(id)
   const ornament=site?.figure?figures[site.figure].triangles+figures[site.figure+'_top'].triangles:
     site?.mount?outfit[site.coverMesh].triangles:0
-  const extra=site?outfit[site.lightMesh??'lamp'].triangles+34+(site.mount?outfit.plinth.triangles+ornament:0):0
+  const extra=site?outfit[site.lightMesh??'lamp'].triangles+34+(site.mount?outfit[site.baseMesh??'plinth'].triangles+ornament:0):0
   const gear=record.deck??refit[id]
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)

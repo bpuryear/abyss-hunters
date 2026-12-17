@@ -9,11 +9,11 @@ const sites=new Map([
   [norway[9],{focus:[0,9.7,-7.5],distance:14.3,yaw:.35}],
   [norway[7],{lamp:[9.65,24.97,13.35],lightMesh:'box_lamp',distance:8.8,yaw:-.64,focus:[9.65,25.75,13.85]}],
   [norway[1],{lamp:[-8.3,18.12,38.15],lightMesh:'hood_lamp',distance:8.4,yaw:.56,focus:[-8.3,18.95,38.55]}],
-  [norway[5],{lamp:[14.25,27.36,-23.5],mount:[12.5,27.36,-28],lightMesh:'box_lamp',figure:'puffin',beats:2,offset:2.55,
+  [norway[5],{lamp:[14.25,27.36,-23.5],mount:[12.5,27.36,-28],lightMesh:'box_lamp',figure:'merlin',beats:2,offset:2.55,
     distance:8.85,yaw:-.4}],
-  [norway[6],{lamp:[8.7,25.03,-30],mount:[8,25.03,-36],lightMesh:'hood_lamp',figure:'bison',beats:1,
+  [norway[6],{lamp:[8.7,25.03,-30],mount:[8,25.03,-36],lightMesh:'hood_lamp',figure:'merlin',beats:1,
     distance:10.05,yaw:-.59}],
-  [norway[2],{lamp:[-3.8,14.54,-17],mount:[-3,14.54,-21.5],figure:'petrel',beats:3,offset:2.04,distance:8.48,yaw:.14}]
+  [norway[2],{lamp:[-3.8,14.54,-17],mount:[-3,14.54,-21.5],lightMesh:'box_lamp',figure:'skua',beats:3,offset:2.04,distance:8.48,yaw:.14}]
 ])
 for(const site of sites.values()){
   if(!site.lamp)continue
@@ -27,12 +27,12 @@ export const scheduledSite=unit=>sites.get(unit)
 // A separate Photo preset preserves each ship's existing Deck detail view.
 // Aim across the visible side of the pivot, clear of cranes, stays and lamps.
 const angles={
-  perry:-2.6,spruance:-1.59,type42:-2.6,type22:0.86,udaloy:-0.51,
+  perry:2.71,spruance:-1.59,type42:-2.6,type22:0.86,udaloy:-0.51,
   sovremenny:-0.51,nimitz:1.59,forrestal:0.86,kittyhawk:1.25,kiev:0.86,
   kirov:2.6,kresta1:1.59,kresta2:1.59,kynda:-0.51,ticonderoga:-1.59,
   longbeach:0.51,belknap:-1.59,leahy:-2.6,virginia:-1.59,california:-0.86,
   leander:-0.86,type21:-1.25,bristol:2.6,kashin:-0.86,kidd:-1.59,
-  knox:-0.51,garcia:-2.6,brooke:-0.51,adams:-1.25,tarawa:2.6,
+  knox:-2.6,garcia:-2.6,brooke:-0.51,adams:-1.25,tarawa:2.6,
   iwojima:1.59,narvik:-1.25,kortenaer:0.86,bremen:1.59,tromp:1.59,
   suffren:2.2,iroquois:0.86,annapolis:-0.51,stlaurent:-1.25,restigouche:-0.86,
   skram:0.51,juel:-1.25,wielingen:-1.25,hamburg:-2.6,
@@ -43,7 +43,8 @@ const angles={
 const portraits=new Map()
 function frame(site,yaw){
   const [x,y,z]=site.mount
-  portraits.set(site,{focus:[x,y+1.04,z],yaw})
+  const tall=['merlin','cormorant'].includes(site.figure)
+  portraits.set(site,{focus:[x,y+(tall?1.48:1.04),z],distance:tall?7.7:6.65,yaw})
 }
 // The anchor generator imports this module before new sites exist.
 for(const [id,yaw] of Object.entries(angles)){

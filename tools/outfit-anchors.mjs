@@ -30,16 +30,14 @@ function movingBounds(root){
 // platforms with spare space around the existing base. Phase and cadence
 // use the class ID to stay stable when the roster changes.
 const families={
-  tern:'stockholm pohjanmaa',
-  orca:'clemenceau jeanne nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
-  puffin:'belo descubierta type42 type22 leander type21 tromp bremen',
-  bison:'spruance ticonderoga belknap leahy california adams',
-  petrel:'koni nanuchka slava udaloy kiev kirov kresta1 kresta2 kynda',
-  loon:'tourville iroquois annapolis stlaurent restigouche',
-  merlin:'perry knox',
-  kite:'sovremenny kashin',
-  gannet:'suffren leygues',
-  auk:'coutinho estienne hvid bristol garcia brooke narvik kortenaer skram juel wielingen hamburg'
+  merlin:'perry knox spruance ticonderoga belknap leahy california adams nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
+  kite:'sovremenny slava udaloy kiev kirov kresta2',
+  skua:'kashin koni kresta1 kynda nanuchka',
+  gannet:'suffren leygues tourville clemenceau jeanne estienne wielingen bremen hamburg',
+  tern:'stockholm skram juel narvik descubierta',
+  osprey:'pohjanmaa type42 type22 leander type21 bristol',
+  fulmar:'iroquois annapolis stlaurent restigouche belo coutinho hvid garcia brooke',
+  cormorant:'kortenaer tromp'
 }
 
 function locate(unit){
@@ -84,11 +82,18 @@ function locate(unit){
   }
   sites.sort((a,b)=>b.score-a.score)
   // Nanuchka's tall mast puts its clear foredeck below the usual cutoff.
+  // The Perry reference puts the dome over the aft hangar. Knox has
+  // a lower stern platform behind the landing markings. Require a clear,
+  // fully supported centreline site rather than the highest bridge wing.
+  const aft={perry:22.5,knox:54.5}[unit.model]
   const minimum=unit.model==='nanuchka'?3.89:height*.29
   function find(radius,foot,lamp){
     const p=new Vector3()
     for(const {x,y,z,faces} of sites){
-      if(lamp&&(y<minimum||Math.hypot(x-lamp[0],z-lamp[2])<4))continue
+      if(lamp){
+        if(aft!==undefined ? x!==0||z!==aft : y<minimum)continue
+        if(Math.hypot(x-lamp[0],z-lamp[2])<4)continue
+      }
       if(!lamp&&Math.abs(x)<unit.beam*.14)continue
       const clear=new Box3(new Vector3(x-radius,y+.001,z-radius),new Vector3(x+radius,height+1,z+radius))
       if(!lamp){
@@ -110,8 +115,9 @@ function locate(unit){
   }
   const lamp=find(1.05,.38)
   if(!lamp)throw Error('No lamp site on '+unit.model)
-  const eligible=families.tern.split(' ').includes(unit.model)||['Carrier','Escort','Destroyer','Cruiser','Frigate','Corvette'].includes(unit.role)
+  const eligible=['stockholm','pohjanmaa'].includes(unit.model)||['Carrier','Escort','Destroyer','Cruiser','Frigate','Corvette'].includes(unit.role)
   const mount=eligible?find(({parchim:1.99,koni:1.99,slava:1.99,nanuchka:1.99,descubierta:1.89,belo:1.89})[unit.model]??1.65,1.55,lamp):undefined
+  if(aft!==undefined&&!mount)throw Error('Missing aft platform on '+unit.model)
   // Art direction for the fictional deck scenes. Leave legacy paint on
   // older 1987 subjects and give the squarer superstructures a pale case.
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
@@ -126,7 +132,8 @@ function locate(unit){
   const figure=Object.keys(families).find(key=>families[key].split(' ').includes(unit.model))
   if(!figure)throw Error('Choose a deck miniature for '+unit.model)
   const seed=[...unit.model].reduce((n,c)=>(31*n+c.charCodeAt(0))>>>0,0)
-  return {lamp,mount,lightMesh,figure,beats:1+seed%3,offset:(seed%628)/100,weathered:true}
+  const baseMesh=['gannet','osprey'].includes(figure)?'light_plinth':undefined
+  return {lamp,mount,lightMesh,baseMesh,figure,beats:1+seed%3,offset:(seed%628)/100,weathered:true}
 }
 
 const anchors={}

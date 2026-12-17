@@ -1,0 +1,80 @@
+{
+  "base": "22c3f5fd",
+  "integratedMain": "bb5502477e13cd8163fac2340070902bf38ac19a",
+  "vessels": 174,
+  "animatedParts": 909,
+  "foundations": {
+    "plinth": 47,
+    "light_plinth": 15
+  },
+  "rigs": 58,
+  "maxDelta": 6.13865718729345e-07,
+  "allDistantTotalsAndDrawCountsUnchanged": true,
+  "overlaps": {
+    "merlin": {
+      "samples": 67,
+      "maxOverlap": 10,
+      "withOverlap": 67
+    },
+    "kite": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "skua": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "gannet": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "tern": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "osprey": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "fulmar": {
+      "samples": 67,
+      "maxOverlap": 20,
+      "withOverlap": 67
+    },
+    "cormorant": {
+      "samples": 67,
+      "maxOverlap": 28,
+      "withOverlap": 67
+    }
+  },
+  "parts": {
+    "cormorant": "5b3a3be8dc05151611b69b742ab5647e5a41352e2e8ca43f0fec545b56b6b52c",
+    "cormorant_top": "faaec1b8041af52c73d8e2e23168f71648978b4fc821e14718b8856fea82f7a8",
+    "fulmar": "b9eefc9b1a9ef830275460be61cad3c354e5744b01a33d16800af1db1b878e77",
+    "fulmar_top": "5395e737c4bd48f17e9fa4efd4f8b596d3c5a6eef139d27cfade3644e7231a47",
+    "gannet": "e064f0e0c46723f7048fd22905a2dbd1e5447d05fc0ffcf99c0f466ed5b196d2",
+    "gannet_top": "fe87c5fe048ce882e633fac16dceb249f4b84b9b1514e93ae4282a01d3e5aba8",
+    "kite": "a9959b6e0ebbb402d9a672b01f6221c2c989c863bc28662cbfdd434e59866395",
+    "kite_top": "df41abc649bd8c3e4cb1bcdec4700c6f5e3ea4248e5947c07db3ea96a836352d",
+    "light_plinth": "8a4106d0141de412cf652e7bf75028209ebd9ab9f6b3b5c208738589e16de883",
+    "merlin": "63ece954e7012d2920c752b06d5b6f6a2d9196a8f5452e2426e25d5787137f43",
+    "merlin_top": "5024a27d7b5c7a1b9181f0414476017f579eee56442d77c6ba97ac3d86269fad",
+    "osprey": "9121868d5f6546b19b7c5cc1f866b7736e5935ae6055663ef0425ff8e72b4e2b",
+    "osprey_top": "2e5d674b23ee4c63339af7733b1fc000a6352353226eaf4b9e2603450031de44",
+    "plinth": "2ad109b32c501a6fac95ef19359454436cf34643ed975cdc85ac5c7803eff4e0",
+    "skua": "7d510f53f5c58c6b34280be5153370a44d537cc575cbf4caf76510fd8f23772e",
+    "skua_top": "2ccf894c43d15b8755a6d558fc2ebc128196625d125371757d0f32ca0fb0e04f",
+    "tern": "4415f0cfb40463edee9bbfd35f13c15f230dac9defb0b08e3bbd013251bc6fab",
+    "tern_top": "9b761986fb04c75a138cc2837b0b316741930d8a89b28591af9aad2a4a2fd7a0"
+  },
+  "files": {
+    "Abyss.html": "fd0c83797cfd2188184fb16fef6669f8611fc0e6d89bde3f574fd2fb6c518429",
+    "Viewer.html": "f933561849dd54b19126275c1e81880f80160eb6b86c2217b0880a469d480624",
+    "Fleet.blend": "53527e57d1ffbfd1734f0cdd68e0345c14f0023fb5f37158a99ade1760d9a858"
+  }
+}

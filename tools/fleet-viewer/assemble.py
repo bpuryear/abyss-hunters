@@ -120,6 +120,7 @@ anchors=json.loads((base.parents[1]/'models/anchors.json').read_text())
 assert set(anchors)<=set(register)
 def asset_name(site,kind):
     if kind=='lamp': return site.get('lightMesh',kind)
+    if kind=='plinth': return site.get('baseMesh',kind)
     if kind=='pod': return site.get('figure',site.get('coverMesh',kind))
     if kind=='crest': return site['figure']+'_top'
     return kind

@@ -33,7 +33,7 @@ test('Exterior fittings follow the art clock, cull together and release with the
       const ornament=site.figure?figures[site.figure].triangles+figures[site.figure+'_top'].triangles:
         pod?outfit[site.coverMesh].triangles:0
       assert.equal(meshes[0].geometry.index.count/3,outfit[site.lightMesh??'lamp'].triangles+
-        ornament+(pod?outfit.plinth.triangles:0))
+        ornament+(pod?outfit[site.baseMesh??'plinth'].triangles:0))
       assert.equal(meshes[1].geometry.index.count/3,34)
       const pose=()=>[head.rotation.y,pod?.rotation.y]
       const rest=pose()
@@ -154,7 +154,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
   assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
-  assert.deepEqual(covers,new Set(['canvas_pod','bison','puffin','petrel','auk','loon','orca','tern','merlin','kite','gannet']))
+  assert.deepEqual(covers,new Set(['canvas_pod','merlin','kite','skua','gannet','tern','osprey','fulmar','cormorant']))
 })
 
 test('Lamp pose is independent of the cover and returns to its loop on every surface ship',()=>{
@@ -167,7 +167,7 @@ test('Lamp pose is independent of the cover and returns to its loop on every sur
     root.children[0].material.onBeforeCompile(shader)
     const {deckBase,lampSweep}=shader.uniforms
     const base=sites[unit.model].mount
-    assert.deepEqual(deckBase.value.toArray(),base?[...base,sites[unit.model].figure?2:1]:[0,0,0,0])
+    assert.deepEqual(deckBase.value.toArray(),base?[...base,sites[unit.model].baseMesh==='light_plinth' ? .82/1.38 : 1]:[0,0,0,0])
     const pose=()=>[head.rotation.y,pod?.rotation.y]
     animate(3)
     const clock=pose()
@@ -211,7 +211,7 @@ test('Mount view frames only the paired 1987 crossings and each pose restores af
     assert.equal(!!site?.figure,active,id)
     if(!active)continue
     const [x,y,z]=site.mount
-    assert.deepEqual(pin,[x,y+1.04,z])
+    assert.deepEqual(pin,[x,y+(['merlin','cormorant'].includes(site.figure)?1.48:1.04),z])
     assert.ok(Number.isFinite(deckYaw(unit,'mount'))&&deckDistance(unit,'mount')>6)
     const root=navalModel(unit),{animate,detail,setDeckDamage}=root.userData
     const rig=root.getObjectByName('Deck lighting')
@@ -237,7 +237,8 @@ test('Mount view frames only the paired 1987 crossings and each pose restores af
     setDeckDamage(0)
     assert.deepEqual(pose(0),start)
     // A circular bound stays inside the clearance box through every turn.
-    const radius={puffin:1.89,bison:1.99,petrel:1.99}[site.figure]??1.65
+    const radius=1.65
+    const height=['merlin','cormorant'].includes(site.figure)?3.05:2.5
     const {position,skinIndex}=geometry.attributes
     const point=new Vector3()
     for(let j=0;j<=16;j++){
@@ -248,10 +249,10 @@ test('Mount view frames only the paired 1987 crossings and each pose restores af
         if(part<2)continue
         point.fromBufferAttribute(position,i)
         if(part===3)point.applyMatrix4(crest.matrix)
-        assert.ok(Math.hypot(point.x,point.z)<=radius&&point.y>=0&&point.y+.46<2.5,id)
+        assert.ok(Math.hypot(point.x,point.z)<=radius&&point.y>=0&&point.y+.46<height,id)
       }
     }
-    const box=new Box3(new Vector3(x-radius,y+.001,z-radius),new Vector3(x+radius,y+2.5,z+radius))
+    const box=new Box3(new Vector3(x-radius,y+.001,z-radius),new Vector3(x+radius,y+height,z+radius))
     const g=root.children[0].geometry,tri=new Triangle(),index=g.index.array
     for(let i=0;i<index.length;i+=3){
       tri.setFromAttributeAndIndices(g.attributes.position,index[i],index[i+1],index[i+2])
@@ -325,4 +326,14 @@ test('A hull-local art cue follows the correct pivot and yields to manual channe
     rig.children[0].material.dispose()
   }
   assert.deepEqual([lights,paired],[129,58])
+})
+
+test('Perry and Knox use distinct aft platforms and the fleet uses the intended foundation sizes',()=>{
+  assert.deepEqual(sites.perry.mount,[0,11.09,22.5])
+  assert.deepEqual(sites.knox.mount,[0,5.5,54.5])
+  for(const [model,site] of Object.entries(sites)){
+    if(!site.figure)continue
+    assert.equal(site.baseMesh==='light_plinth',['gannet','osprey'].includes(site.figure),model)
+    assert.ok(figures[site.figure].triangles+figures[site.figure+'_top'].triangles<=2100,model)
+  }
 })
