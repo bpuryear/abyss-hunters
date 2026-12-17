@@ -91,7 +91,8 @@ try{
     if(process.env.LOOP_CHECK==='1'){
       // Return to the same player camera at each quarter of a deck loop.
       // The game caps each simulated step, so advance one second at a time.
-      for(const seconds of [3,6,9,12]){
+      // Helsinki’s three-second wash would alias at every quarter.
+      for(const seconds of (id==='helsinki'?[3,4,5,6,9,12]:[3,6,9,12])){
         const target='00:'+String(seconds).padStart(2,'0')
         if((await page.innerText('#clock')).slice(0,5)>target)continue
         await page.click('[data-act=keepPhoto]')

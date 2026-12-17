@@ -3,6 +3,7 @@ import {Vector3,Vector4} from 'three'
 // Deck elevation, half-width, half-length, maximum darkening, local Z offset, optional local X offset.
 // These numbers describe the underside of a load in the exported Y-up rig.
 const loads={
+  atle:['Buoy crane',4,1.39,.81,.54,6.7],
   kondor:['Buoy carriage',2.15,.69,.83,.72,0],
   frosch:['Stores lorry',3.2,1.07,2.31,.8,0],
   piast:['Diving bell',2.6,.93,.93,.72,0],

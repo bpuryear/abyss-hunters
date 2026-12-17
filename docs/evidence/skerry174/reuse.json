@@ -1,0 +1,147 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "software": true,
+  "results": [
+    {
+      "file": "Skerry.html",
+      "bytes": 23967264,
+      "browser": "156.0.8078.79",
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "menuMs": 3087,
+      "medianSwitchHelmMs": 330,
+      "patrols": [
+        {
+          "id": "sacramento",
+          "helmMs": 3071,
+          "heapMiB": 27.79,
+          "backingMiB": 41.06,
+          "navigationToHelmMs": 8168
+        },
+        {
+          "id": "nacken",
+          "helmMs": 744,
+          "heapMiB": 28.34,
+          "backingMiB": 42.43
+        },
+        {
+          "id": "vastergotland",
+          "helmMs": 380,
+          "heapMiB": 28.77,
+          "backingMiB": 43.78
+        },
+        {
+          "id": "stockholm",
+          "helmMs": 347,
+          "heapMiB": 29.03,
+          "backingMiB": 44.63
+        },
+        {
+          "id": "norrkoping",
+          "helmMs": 294,
+          "heapMiB": 29.17,
+          "backingMiB": 45.39
+        },
+        {
+          "id": "atle",
+          "helmMs": 392,
+          "heapMiB": 29.29,
+          "backingMiB": 46.24
+        },
+        {
+          "id": "helsinki",
+          "helmMs": 382,
+          "heapMiB": 29.38,
+          "backingMiB": 46.86
+        },
+        {
+          "id": "turunmaa",
+          "helmMs": 514,
+          "heapMiB": 29.54,
+          "backingMiB": 47.62
+        },
+        {
+          "id": "pohjanmaa",
+          "helmMs": 302,
+          "heapMiB": 29.82,
+          "backingMiB": 48.73
+        },
+        {
+          "id": "wodnik",
+          "helmMs": 311,
+          "heapMiB": 29.91,
+          "backingMiB": 49.45
+        },
+        {
+          "id": "p206f",
+          "helmMs": 311,
+          "heapMiB": 29.99,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "nacken",
+          "helmMs": 276,
+          "heapMiB": 30.03,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "vastergotland",
+          "helmMs": 418,
+          "heapMiB": 30.04,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "stockholm",
+          "helmMs": 482,
+          "heapMiB": 30.07,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "norrkoping",
+          "helmMs": 389,
+          "heapMiB": 30.09,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "atle",
+          "helmMs": 414,
+          "heapMiB": 30.1,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "helsinki",
+          "helmMs": 310,
+          "heapMiB": 30.1,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "turunmaa",
+          "helmMs": 259,
+          "heapMiB": 30.11,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "pohjanmaa",
+          "helmMs": 312,
+          "heapMiB": 30.12,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "wodnik",
+          "helmMs": 305,
+          "heapMiB": 30.12,
+          "backingMiB": 50.28
+        },
+        {
+          "id": "p206f",
+          "helmMs": 303,
+          "heapMiB": 30.13,
+          "backingMiB": 50.28
+        }
+      ]
+    }
+  ],
+  "comparisons": []
+}

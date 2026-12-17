@@ -10,7 +10,7 @@ for(const [id,label,z,height,x=0] of [['tromp','Stores crane and drum pallet',-5
   ['tourville','Tracteur et remorque',0,5.1],
   ['clemenceau','Tracteur',0,16],
   ['ouragan','Well cradle and landing craft',0,7],
-  ['durance','Swing pallet outboard',-10,6],
+  ['durance','Swing pallet outboard',-10,6],['atle','Buoy crane',6.7,4],
   ['frosch','Stores lorry',0,3.2],['kondor','Buoy carriage',0,2.15],
   ['gabriel','Swing the cargo net',9,6.4],
   ['protecteur','Waist travelling stores',0,7],['agosta','Sail loft trolley',0,2.035],

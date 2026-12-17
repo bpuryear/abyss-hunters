@@ -12,7 +12,7 @@ try{
   await p.waitForSelector('#stage[data-loaded]')
   await p.evaluate(()=>document.querySelector('#pause').click())
   const result={}
-  for(const ship of ['kortenaer','tromp','suffren','kaiser','nanuchka','piast','frosch','kondor']){
+  for(const ship of ['kortenaer','tromp','suffren','kaiser','nanuchka','piast','frosch','kondor','atle']){
     const i=await p.evaluate(ship=>{
       const i=fleet.findIndex(v=>v.model===ship)
       fleet[i].button.click()
@@ -57,6 +57,13 @@ try{
       assert.ok(start.pixels>out.pixels,id)
       assert.equal(start.pixels,far.pixels,id)
       assert.equal(out.pixels,back.pixels,id)
+      continue
+    }
+    if(id==='atle'){
+      // The suspended crate moves out over the water and back.
+      assert.notDeepEqual(start.center,out.center,id)
+      assert.ok(far.pixels<out.pixels,JSON.stringify(samples))
+      assert.deepEqual(out.center,back.center,id)
       continue
     }
     if(id==='piast'){

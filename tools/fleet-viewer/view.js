@@ -20,7 +20,9 @@ const mountYaw={
  forrestal:.65,kittyhawk:.65,kiev:.65,kashin:3.14,spruance:1.56,brooke:-1.04,
  knox:-2.6,kresta1:-1.04,bremen:1.05,bristol:1.05,kynda:-.52,longbeach:.52
 }
-const detailSize={parchim:2.85,koni:3.45,kondor:4.15,frosch:5.5,polnocny:4.6,piast:3.85,
+const detailSize={nacken:1.94,vastergotland:2.28,stockholm:3.7,norrkoping:2.56,atle:6.64,
+ helsinki:2.8,turunmaa:3.4,pohjanmaa:4.2,wodnik:3.75,p206f:3.05,
+ parchim:2.85,koni:3.45,kondor:4.15,frosch:5.5,polnocny:4.6,piast:3.85,
  tarantul:2.55,osa:1.92,nanuchka:2.7,zhuk:2.25,stenka:3.9,turya:2.42,
  kaiser:12.6,sliva:6.9,
  belo:2.13,coutinho:3.4,cacine:2.08,gabriel:7.6,
@@ -265,6 +267,9 @@ function render(){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
    if(pose==='detail'&&['kortenaer','stlaurent','leygues','castle'].includes(fleet[id].model))model.rotation.y+=1.43
+   if(pose==='detail'&&fleet[id].model==='norrkoping')model.rotation.y+=1.1
+   if(pose==='detail'&&fleet[id].model==='atle')model.rotation.y+=1.65
+   if(pose==='detail'&&fleet[id].model==='stockholm')model.rotation.y+=2.53
    if(pose==='detail'&&fleet[id].model==='frosch')model.rotation.y-=.61
    if(pose==='detail'&&fleet[id].model==='zhuk')model.rotation.y-=.65
    if(pose==='detail'&&fleet[id].model==='sliva')model.rotation.y=Math.PI-.25
