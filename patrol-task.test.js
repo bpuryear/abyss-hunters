@@ -139,7 +139,7 @@ test('crossing keeps both lane reports accessible when urgent water takes priori
   assert.equal(s.time,860)
   assert.match(view.exception,/Water 66% rising/)
   assert.match(view.orders,/Selected · West exit · Hold 12 s · Convoy · Bergen in circle/)
-  assert.match(view.orders,/Alternate · East exit · Hold 12 s · Closed · 00:29 left/)
+  assert.match(view.orders,/Alternate · East exit · Hold 12 s · Closed · Crossing traffic · 29 s left/)
 })
 
 test('a closed West exit replaces the five-second hold with the traffic state',()=>{
@@ -188,7 +188,7 @@ test('Crew drill keeps blocked work and both route states across a journal resto
     const view=patrolTask(s,'',undefined,forecast(s))
     assert.equal(view.exception,'Water 17% rising · Drive max 5 kn')
     assert.equal(view.next,'East exit · ETA 05:10')
-    assert.match(view.orders,/East exit · Hold 12 s · Closed · 01:00 left/)
+    assert.match(view.orders,/East exit · Hold 12 s · Closed · Crossing traffic · 01:00 left/)
     assert.match(view.orders,/West exit · Hold 12 s · Open/)
     assert.match(view.orders,/Workshop blocked/)
     assert.equal(encodeBattle(s,inputs),raw)

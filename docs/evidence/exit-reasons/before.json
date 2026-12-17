@@ -1,0 +1,518 @@
+{
+  "baseline": false,
+  "beforeExit": true,
+  "sha256": "21117e09a2ed5034886fb5174c4591cfe50f717a9c239077f9e2a2d78c9f779a",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "site": {
+        "name": "West Pier",
+        "x": -1000,
+        "y": 2500,
+        "radius": 400,
+        "cargo": "Supplies",
+        "due": 1200
+      },
+      "distance": 1180.2376966648228,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          323
+        ],
+        [
+          576,
+          "speed",
+          0
+        ],
+        [
+          608,
+          "heading",
+          270
+        ],
+        [
+          608,
+          "speed",
+          4
+        ],
+        [
+          900,
+          "speed",
+          0
+        ]
+      ],
+      "time": 1195,
+      "helm": [
+        270,
+        0,
+        38
+      ],
+      "journal": "685762efd768d027b566e5743f6c1e85d3eb83b072e3037c9aca4542d3daf0c5",
+      "panels": {
+        "late": {
+          "height": 523.96875,
+          "qVisible": true,
+          "compact": "Weather recorder aboard\nHold 12 s at West exit",
+          "status": "Clear now · Bergen nearby"
+        },
+        "closed": {
+          "height": 412.59375,
+          "qVisible": true,
+          "compact": "Weather recorder aboard\nHold 12 s at West exit",
+          "status": "Clear now · Bergen nearby",
+          "compare": "Compare exits\nPaused · 19 June · 06:20:01 UTC\nElapsed 20:01 · Current conditions\nMANUAL COURSE · HOLD 12 S\nWest exit\nETA 09:18:20 UTC\n\nClear now · Bergen nearby\n\n1700 m from the circle edge\n\nNow\n+180 min\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 09:18:31 UTC\n\nOTHER EXIT · HOLD 210 S\nEast exit\n5.86 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+180 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps West exit\nSelect East exit\nKeep West exit"
+        }
+      },
+      "late": "Orders\nClose\n19 June · 06:19:55 UTC\nWeather recorder aboard\nHold 12 s at West exit\nWest Pier out of reach · 1181 m away · Pickup closes at 06:20 UTC. No pier assist. Deliver the recorder for assignment credit.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:01 UTC\nWeather recorder aboard\nHold 12 s at West exit\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1855.2937239132996,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 895,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "f6f6311ddba6d7aa86ff8daae1ec04348fc384b41b3fa993a0d70fb384aaef22",
+      "panels": {
+        "late": {
+          "height": 468.28125,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Closed · 00:09 left",
+          "compare": "Compare exits\nPaused · 19 June · 06:14:55 UTC\nElapsed 14:55 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n5.35 km\n\nClosed · 00:09 left\n\nNo entry on current orders.\n\nNow\n+25 min\n\nTransit · 06:13:30–06:15:04 UTC\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.01 km\n\nConvoy · Bergen in circle\n\nNo entry on current orders.\n\nNow\n+25 min\n\nConvoy est. now–06:15:44 UTC\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        },
+        "reload": {
+          "height": 468.28125,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Closed · 00:09 left"
+        },
+        "closed": {
+          "height": 412.59375,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Closed · 00:03 left"
+        },
+        "clear": {
+          "height": 412.59375,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Traffic clear now",
+          "compare": "Compare exits\nPaused · 19 June · 06:15:04 UTC\nElapsed 15:04 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n5.34 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+20 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.00 km\n\nConvoy · Bergen in circle\n\nNo entry on current orders.\n\nNow\n+20 min\n\nConvoy est. now–06:15:44 UTC\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        }
+      },
+      "late": "Orders\nClose\n19 June · 06:14:55 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark out of reach · 1856 m away · Pickup closes at 06:15 UTC\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:09 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "reload": "Orders\nClose\n19 June · 06:14:55 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark out of reach · 1856 m away · Pickup closes at 06:15 UTC\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:09 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:01 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:03 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "clear": "Orders\nClose\n19 June · 06:15:04 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1496.3376489815075,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 1799,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "6bef269901daa351c680b13481df82f2dc99782a83da24684cc7ea7ebfc4366d",
+      "panels": {
+        "prior": {
+          "height": 412.59375,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Traffic clear now"
+        },
+        "reserved": {
+          "height": 440.4375,
+          "qVisible": true,
+          "compact": "East exit closed\nUse West or wait 05:00",
+          "status": "Closed · North Haven traffic · 05:00 left",
+          "compare": "Compare exits\nPaused · 19 June · 06:30:00 UTC\nElapsed 30:00 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n4.93 km\n\nClosed · North Haven traffic · 05:00 left\n\nNo entry on current orders.\n\nNow\n+10 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nOTHER EXIT · HOLD 210 S\nWest exit\n6.65 km\n\nClear now · Bergen nearby\n\n1682 m from the circle edge\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        }
+      },
+      "prior": "Orders\nClose\n19 June · 06:29:59 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing",
+      "reserved": "Orders\nClose\n19 June · 06:30:00 UTC\nEast exit closed\nUse West or wait 05:00\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · North Haven traffic · 05:00 left\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1386.6198097942972,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 2099,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "859bf8f164b0d95fd80e5ceef8eecb25556009ddd3fbeba70298501b965174a4",
+      "panels": {
+        "ending": {
+          "height": 440.4375,
+          "qVisible": true,
+          "compact": "East exit closed\nUse West or wait 00:01",
+          "status": "Closed · North Haven traffic · 00:01 left"
+        },
+        "reopened": {
+          "height": 384.75,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Traffic clear now",
+          "compare": "Compare exits\nPaused · 19 June · 06:35:00 UTC\nElapsed 35:00 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n4.79 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+10 min\nOTHER EXIT · HOLD 210 S\nWest exit\n6.53 km\n\nClear now · Bergen nearby\n\n1682 m from the circle edge\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        }
+      },
+      "ending": "Orders\nClose\n19 June · 06:34:59 UTC\nEast exit closed\nUse West or wait 00:01\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · North Haven traffic · 00:01 left\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing",
+      "reopened": "Orders\nClose\n19 June · 06:35:00 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "site": {
+        "name": "West Pier",
+        "x": -1000,
+        "y": 2500,
+        "radius": 400,
+        "cargo": "Supplies",
+        "due": 1200
+      },
+      "distance": 1180.2376966648228,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          323
+        ],
+        [
+          576,
+          "speed",
+          0
+        ],
+        [
+          608,
+          "heading",
+          270
+        ],
+        [
+          608,
+          "speed",
+          4
+        ],
+        [
+          900,
+          "speed",
+          0
+        ]
+      ],
+      "time": 1195,
+      "helm": [
+        270,
+        0,
+        38
+      ],
+      "journal": "685762efd768d027b566e5743f6c1e85d3eb83b072e3037c9aca4542d3daf0c5",
+      "panels": {
+        "late": {
+          "height": 440.25,
+          "qVisible": true,
+          "compact": "Weather recorder aboard\nHold 12 s at West exit",
+          "status": "Clear now · Bergen nearby"
+        },
+        "closed": {
+          "height": 347.5,
+          "qVisible": true,
+          "compact": "Weather recorder aboard\nHold 12 s at West exit",
+          "status": "Clear now · Bergen nearby",
+          "compare": "Compare exits\nPaused · 19 June · 06:20:01 UTC\nElapsed 20:01 · Current conditions\nMANUAL COURSE · HOLD 12 S\nWest exit\nETA 09:18:20 UTC\n\nClear now · Bergen nearby\n\n1700 m from the circle edge\n\nNow\n+180 min\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 09:18:31 UTC\n\nOTHER EXIT · HOLD 210 S\nEast exit\n5.86 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+180 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps West exit\nSelect East exit\nKeep West exit"
+        }
+      },
+      "late": "Orders\nClose\n19 June · 06:19:55 UTC\nWeather recorder aboard\nHold 12 s at West exit\nWest Pier out of reach · 1181 m away · Pickup closes at 06:20 UTC. No pier assist. Deliver the recorder for assignment credit.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:01 UTC\nWeather recorder aboard\nHold 12 s at West exit\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1855.2937239132996,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 895,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "f6f6311ddba6d7aa86ff8daae1ec04348fc384b41b3fa993a0d70fb384aaef22",
+      "panels": {
+        "late": {
+          "height": 417.0625,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Closed · 00:09 left",
+          "compare": "Compare exits\nPaused · 19 June · 06:14:55 UTC\nElapsed 14:55 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n5.35 km\n\nClosed · 00:09 left\n\nNo entry on current orders.\n\nNow\n+25 min\n\nTransit · 06:13:30–06:15:04 UTC\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.01 km\n\nConvoy · Bergen in circle\n\nNo entry on current orders.\n\nNow\n+25 min\n\nConvoy est. now–06:15:44 UTC\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        },
+        "reload": {
+          "height": 417.0625,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Closed · 00:09 left"
+        },
+        "closed": {
+          "height": 370.6875,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Closed · 00:03 left"
+        },
+        "clear": {
+          "height": 347.5,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Traffic clear now",
+          "compare": "Compare exits\nPaused · 19 June · 06:15:04 UTC\nElapsed 15:04 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n5.34 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+20 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.00 km\n\nConvoy · Bergen in circle\n\nNo entry on current orders.\n\nNow\n+20 min\n\nConvoy est. now–06:15:44 UTC\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        }
+      },
+      "late": "Orders\nClose\n19 June · 06:14:55 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark out of reach · 1856 m away · Pickup closes at 06:15 UTC\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:09 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "reload": "Orders\nClose\n19 June · 06:14:55 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark out of reach · 1856 m away · Pickup closes at 06:15 UTC\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:09 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:01 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:03 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "clear": "Orders\nClose\n19 June · 06:15:04 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1496.3376489815075,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 1799,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "6bef269901daa351c680b13481df82f2dc99782a83da24684cc7ea7ebfc4366d",
+      "panels": {
+        "prior": {
+          "height": 347.5,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Traffic clear now"
+        },
+        "reserved": {
+          "height": 370.6875,
+          "qVisible": true,
+          "compact": "East exit closed\nUse West or wait 05:00",
+          "status": "Closed · North Haven traffic · 05:00 left",
+          "compare": "Compare exits\nPaused · 19 June · 06:30:00 UTC\nElapsed 30:00 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n4.93 km\n\nClosed · North Haven traffic · 05:00 left\n\nNo entry on current orders.\n\nNow\n+10 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nOTHER EXIT · HOLD 210 S\nWest exit\n6.65 km\n\nClear now · Bergen nearby\n\n1682 m from the circle edge\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        }
+      },
+      "prior": "Orders\nClose\n19 June · 06:29:59 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing",
+      "reserved": "Orders\nClose\n19 June · 06:30:00 UTC\nEast exit closed\nUse West or wait 05:00\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · North Haven traffic · 05:00 left\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1386.6198097942972,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 2099,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "859bf8f164b0d95fd80e5ceef8eecb25556009ddd3fbeba70298501b965174a4",
+      "panels": {
+        "ending": {
+          "height": 370.6875,
+          "qVisible": true,
+          "compact": "East exit closed\nUse West or wait 00:01",
+          "status": "Closed · North Haven traffic · 00:01 left"
+        },
+        "reopened": {
+          "height": 324.3125,
+          "qVisible": true,
+          "compact": "Free patrol · Linden Roads\nReturn via East exit · 12 s",
+          "status": "Traffic clear now",
+          "compare": "Compare exits\nPaused · 19 June · 06:35:00 UTC\nElapsed 35:00 · Current conditions\n\n09:19 · Fjord arrived alone. Exit waits swapped.\n\nMANUAL COURSE · HOLD 12 S\nEast exit\n4.79 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+10 min\nOTHER EXIT · HOLD 210 S\nWest exit\n6.53 km\n\nClear now · Bergen nearby\n\n1682 m from the circle edge\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices resume 1× · Esc keeps East exit\nSelect West exit\nKeep East exit"
+        }
+      },
+      "ending": "Orders\nClose\n19 June · 06:34:59 UTC\nEast exit closed\nUse West or wait 00:01\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · North Haven traffic · 00:01 left\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing",
+      "reopened": "Orders\nClose\n19 June · 06:35:00 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen nearby\nCompare exits [Q]\nBriefing"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
