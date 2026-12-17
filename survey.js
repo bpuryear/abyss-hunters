@@ -45,9 +45,9 @@ export function tickSurvey(s){
   }
   if(!job||s.time<job.until)return false
   b.observation=null
-  const card=nextCard(s,job.station)
+  const card=job.id?s.contacts.find(v=>v.id===job.id&&v.loss!==2&&b.seen164[v.id]===true):nextCard(s,job.station)
   if(!card){
-    b.discovery='All reports received'
+    b.discovery=job.id?'Track update cancelled':'All reports received'
     return false
   }
   if(b.reports166)appendReport(s,job.station,card)
@@ -55,6 +55,6 @@ export function tickSurvey(s){
   b.seen164[card.id]=true
   b.reportUntil??={}
   b.reportUntil[card.id]=s.time+180
-  b.discovery=job.station+' · '+card.name+' reported'
+  b.discovery=job.id?card.name+' · Track updated':job.station+' · '+card.name+' reported'
   return true
 }

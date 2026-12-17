@@ -1,0 +1,33 @@
+// The report watch can revisit one public contact or search for another.
+// Camera and inspection changes never redirect the assigned crew.
+export const updateSeconds=12
+export function canUpdate(s,unit){
+  const b=s.battle
+  return !!(b.career?.war&&!s.result&&unit&&unit.role!=='Traffic'&&unit.kind!=='site'&&
+    unit.loss!==2&&b.seen164[unit.id]===true)
+}
+export function updateContact(s,id){
+  const b=s.battle
+  if(!b||b.observation||id!==b.selected)return false
+  const unit=s.contacts.find(v=>v.id===id)
+  if(!canUpdate(s,unit)||b.reportUntil[id]-s.time<=updateSeconds)return false
+  b.observation={station:'Track',id,until:s.time+updateSeconds}
+  return true
+}
+export function reportCovers(s,v,seconds){
+  const b=s.battle
+  const left=b.reportUntil?.[v.id]-s.time
+  return left>seconds||b.observation?.id===v.id&&b.observation.until-s.time<left
+}
+
+export function stocked(b,kind){
+  if(kind==='vls')return !b.vlsSpent
+  return b.ammo>0&&(kind==='single'||kind==='heavy'&&!b.career.heavySpent)
+}
+
+export function chooseRound(s,kind){
+  const b=s.battle
+  if(!b?.career?.war||s.result||b.prepared||b.pending||!stocked(b,kind))return false
+  b.choice=kind
+  return true
+}

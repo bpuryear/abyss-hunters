@@ -1,3 +1,4 @@
+import {updateContact,chooseRound} from './contact-watch.js'
 import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
@@ -141,6 +142,8 @@ export function order(s,key,value) {
     return true
   }
   if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
+  if(key==='updateContact')return updateContact(s,value)
+  if(key==='chooseRound')return chooseRound(s,value)
   if(key==='survey')return beginSurvey(s,value)
   if(key==='bookExit'){
     if(value!=null||!bookExit(s))return false
