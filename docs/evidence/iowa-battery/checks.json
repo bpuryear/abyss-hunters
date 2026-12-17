@@ -1,0 +1,286 @@
+{
+  "base": "2d53d954",
+  "main": {
+    "sha256": "ea0d5a5761521ecb14ed5072ef706b3adc5132c8fe656b2a2bee959920f63ecf",
+    "bytes": 11103731,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+    "browser": "156.0.8078.79",
+    "triangles": 5864,
+    "calls": 1,
+    "shots": [
+      {
+        "file": "exterior.png",
+        "sha256": "c540e7a04d54afd5a24040b811823a8fd3084a4d03085500486b8a1de3d63017",
+        "clock": "00:00",
+        "eye": [
+          222.84079492649994,
+          32.328669482992616,
+          -155.69630351340345
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "moving.png",
+        "sha256": "0d8d431972385e77558945aaa0206f1592dfa37d156120656fd883e658d40e8a",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "beam.png",
+        "sha256": "3c276a1f04f04a1e385e750624a5eca130b3798241db0810551a968e799174b7",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          214.87985185260789,
+          12.070313599256565,
+          -1.3975721696332357
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "quarter.png",
+        "sha256": "edb1ef94b9a90bce62fb65baf110f23427115b0996e4eaf2183a1587cb50101e",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          195.73049826919714,
+          53.36939186472937,
+          -138.46133811395896
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "returned.png",
+        "sha256": "d54852ea3584d7437f341debd80704bd1933afa0f8b74986288013419c4f424f",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "restored.png",
+        "sha256": "874a1c8113d5a68ebc8ef9fb6b2a06ee42c4f602aa9e07a88f906b15f3806610",
+        "clock": "00:01",
+        "eye": [
+          222.9521387012171,
+          32.220074050511485,
+          -155.55963616864221
+        ],
+        "rifleCount": 0
+      }
+    ]
+  },
+  "desktop": {
+    "sha256": "4c9fb3b922b979179bf5c6b2a7aa9be6c76d1c116e89ad2e32a52ed33c9079d1",
+    "bytes": 11129799,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+    "browser": "156.0.8078.79",
+    "triangles": 19932,
+    "calls": 1,
+    "shots": [
+      {
+        "file": "exterior.png",
+        "sha256": "5c5dcb611b86da69409a594889ee7b37e8235987f7d9947e6fb2fbf4307ca86f",
+        "clock": "00:00",
+        "eye": [
+          222.84079492649994,
+          32.328669482992616,
+          -155.69630351340345
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "moving.png",
+        "sha256": "64293d28f47a4c205d10bec262ad4b02336a4652bedda7e824ae708558b58117",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "beam.png",
+        "sha256": "a10fa2768fc62e565c3a3408f4a0c1c71855918abbc6d1662898deafd060a668",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          214.87985185260789,
+          12.070313599256565,
+          -1.3975721696332357
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "quarter.png",
+        "sha256": "d58253fb56f50266ef6a08ea6f53d2e71cd866c1b8dc897f9e6d6f2ed68c82e9",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          195.73049826919714,
+          53.36939186472937,
+          -138.46133811395896
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "returned.png",
+        "sha256": "300d4e3d77febe69bcd89c1b5d4578cd1d91b52bd8500087bd3864490c8ab037",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "restored.png",
+        "sha256": "9d44faaf0437779917d9e4d40e18fec884906ca30f4ecfce65bc03bd3ea7c6f3",
+        "clock": "00:01",
+        "eye": [
+          222.9521387012171,
+          32.220074050511485,
+          -155.55963616864221
+        ],
+        "rifleCount": 9
+      }
+    ]
+  },
+  "laptop": {
+    "sha256": "4c9fb3b922b979179bf5c6b2a7aa9be6c76d1c116e89ad2e32a52ed33c9079d1",
+    "bytes": 11129799,
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+    "browser": "156.0.8078.79",
+    "triangles": 19932,
+    "calls": 1,
+    "shots": [
+      {
+        "file": "exterior.png",
+        "sha256": "d54c3aba7c9a60b09fd5c2292ff1a176dfdb7192f8c9936337b8ef2c169bdf4f",
+        "clock": "00:00",
+        "eye": [
+          222.84079492650005,
+          32.328669482992616,
+          -155.69630351340334
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "moving.png",
+        "sha256": "44370d432adbb1df66e4eda1cf6a1c4c0823f16a54c11eb8de7eb7f7ef8ddc12",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "beam.png",
+        "sha256": "abbffb8091c909163e68494c529ecaaf03087519dc0a7b90469b1739fefbe7b9",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          214.879851852608,
+          12.070313599256565,
+          -1.397572169633122
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "quarter.png",
+        "sha256": "9a5075c69d249c8e0793df11dc6f113ba258f8c9a19796349584f5afa23fb29b",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          195.73049826919714,
+          53.36939186472939,
+          -138.46133811395896
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "returned.png",
+        "sha256": "15c99f6e5858f24543340fe8553e3bbcf3520686632830fdc9707a53219eee12",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9
+      },
+      {
+        "file": "restored.png",
+        "sha256": "e03d2ec47f6675247b89739e89b22894f5456780605177dae8d09ff4985ce9cf",
+        "clock": "00:01",
+        "eye": [
+          222.9521387012171,
+          32.220074050511485,
+          -155.55963616864233
+        ],
+        "rifleCount": 9
+      }
+    ]
+  },
+  "cpuPose": {
+    "node": "v24.22.3",
+    "frames": 1440,
+    "batch": 24,
+    "near": {
+      "triangles": 19932,
+      "positionVersionBumpsPerFrame": 2,
+      "dirtyBytesPerFrame": 320688,
+      "medianBatchMsPerFrame": 0.04920187499999903,
+      "p95BatchMsPerFrame": 0.1497468333333316
+    },
+    "distant": {
+      "triangles": 15744,
+      "positionVersionBumpsPerFrame": 0,
+      "dirtyBytesPerFrame": 0,
+      "medianBatchMsPerFrame": 2.0041666665804314e-05,
+      "p95BatchMsPerFrame": 5.008333333241429e-05
+    },
+    "paused": {
+      "triangles": 19932,
+      "positionVersionBumpsPerFrame": 0,
+      "dirtyBytesPerFrame": 0,
+      "medianBatchMsPerFrame": 2.0875000001770633e-05,
+      "p95BatchMsPerFrame": 2.5875000000989228e-05
+    }
+  },
+  "integration": {
+    "main": "f49b10bc",
+    "sable": "ef765dd8",
+    "iowa": "3ac853ec",
+    "tests": 42,
+    "desktopIowa": true,
+    "compactSable": true
+  },
+  "blender": {
+    "version": "4.3.2",
+    "frames": 577,
+    "rigidMeshes": 13,
+    "maxPositionErrorMetres": 8.833118063978758e-06,
+    "maxNormalDelta": 0.0003677194082254418,
+    "maxVertexPaintDelta": 0,
+    "clearance": "Iowa clearance passed 577 poses"
+  }
+}
