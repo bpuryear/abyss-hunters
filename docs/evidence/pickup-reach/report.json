@@ -1,0 +1,203 @@
+{
+  "baseline": false,
+  "sha256": "5488ef18c8ddfe56da7052e84e9656d6cc4d468b99fbb4b8602cffde3bcbdae1",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "site": {
+        "name": "West Pier",
+        "x": -1000,
+        "y": 2500,
+        "radius": 400,
+        "cargo": "Supplies",
+        "due": 1200
+      },
+      "distance": 1180.2376966648228,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          323
+        ],
+        [
+          576,
+          "speed",
+          0
+        ],
+        [
+          608,
+          "heading",
+          270
+        ],
+        [
+          608,
+          "speed",
+          4
+        ],
+        [
+          900,
+          "speed",
+          0
+        ]
+      ],
+      "time": 1195,
+      "helm": [
+        270,
+        0,
+        38
+      ],
+      "journal": "685762efd768d027b566e5743f6c1e85d3eb83b072e3037c9aca4542d3daf0c5",
+      "late": "Orders\nClose\n19 June · 06:19:55 UTC\nWeather recorder aboard\nHold 12 s at West exit\nWest Pier out of reach · 1181 m away · Pickup closes at 06:20 UTC. No pier assist. Deliver the recorder for assignment credit.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:01 UTC\nWeather recorder aboard\nHold 12 s at West exit\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1855.2937239132996,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 895,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "f6f6311ddba6d7aa86ff8daae1ec04348fc384b41b3fa993a0d70fb384aaef22",
+      "late": "Orders\nClose\n19 June · 06:14:55 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark out of reach · 1856 m away · Pickup closes at 06:15 UTC\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:09 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:01 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:03 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "site": {
+        "name": "West Pier",
+        "x": -1000,
+        "y": 2500,
+        "radius": 400,
+        "cargo": "Supplies",
+        "due": 1200
+      },
+      "distance": 1180.2376966648228,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          323
+        ],
+        [
+          576,
+          "speed",
+          0
+        ],
+        [
+          608,
+          "heading",
+          270
+        ],
+        [
+          608,
+          "speed",
+          4
+        ],
+        [
+          900,
+          "speed",
+          0
+        ]
+      ],
+      "time": 1195,
+      "helm": [
+        270,
+        0,
+        38
+      ],
+      "journal": "685762efd768d027b566e5743f6c1e85d3eb83b072e3037c9aca4542d3daf0c5",
+      "late": "Orders\nClose\n19 June · 06:19:55 UTC\nWeather recorder aboard\nHold 12 s at West exit\nWest Pier out of reach · 1181 m away · Pickup closes at 06:20 UTC. No pier assist. Deliver the recorder for assignment credit.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:01 UTC\nWeather recorder aboard\nHold 12 s at West exit\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 12 s · Clear now · Bergen nearby\nAlternate · East exit · Hold 210 s · Open\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "site": {
+        "name": "Lark",
+        "cargo": "Island mail",
+        "x": 1395,
+        "y": 2500,
+        "radius": 400,
+        "due": 900
+      },
+      "distance": 1855.2937239132996,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          128,
+          "speed",
+          0
+        ]
+      ],
+      "time": 895,
+      "helm": [
+        22,
+        0,
+        38
+      ],
+      "journal": "f6f6311ddba6d7aa86ff8daae1ec04348fc384b41b3fa993a0d70fb384aaef22",
+      "late": "Orders\nClose\n19 June · 06:14:55 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nLark out of reach · 1856 m away · Pickup closes at 06:15 UTC\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:09 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:01 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Closed · 00:03 left\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
