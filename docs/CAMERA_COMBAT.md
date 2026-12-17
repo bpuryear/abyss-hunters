@@ -78,3 +78,16 @@ The warning icon still draws the eye to Compare crew orders, away from the timed
 After `npm run offline`, run `node tools/weapon-camera.mjs --hud` and `node tools/event-interrupt.mjs`. Use LAPTOP=1 with a separate OUT directory for the 1280×720 interruption. FILM=1 captures the first interruption through Playwright's video recorder. The attached recording is a continuous transcode. Browser time is controlled for repeatability. Render delays and pauses are visible.
 
 Add `--drawers` to the interruption run for the torpedo repair overlap. Use LAPTOP=1 for 1280×720 or ZOOM=1 for 1536×864 CSS pixels at 1.25 device scale (1920×1080 output). Both use 120% in-game text. This density test does not exercise browser zoom controls. Set OUT separately for every run. FILM=1 requires the Playwright ffmpeg binary.
+
+## Returning from campaign Settings
+
+[Before](evidence/war-pause/before.json) · [After](evidence/war-pause/after.json) · [Standalone checkpoint test](evidence/war-pause/drill.json)
+
+Continue restored a raider patrol at 00:20 with 16 seconds of preparation left. At 00:22, Escape opened Pause. The replay opened Settings → Help, returned by button or Escape, and sampled five seconds of controlled browser time at 1920×1080. On 2ce79f15 both paths dismissed Pause. Settings had inferred its caller from a standalone Save / Load button. Both Pause menus now identify themselves by screen, and campaign Help describes Save patrol and Leave.
+
+| Rate | Old result after five seconds | New result for both paths | One second after explicit Resume | Save and Continue after Escape |
+| --- | --- | --- | --- | --- |
+| 1× | 00:27, 9 s remaining | 00:22, 14 s remaining | 00:23, 13 s remaining | Paused at 00:22, 14 s remaining |
+| 4× | 00:42, ready | 00:22, 14 s remaining | 00:26, 10 s remaining | Paused at 00:22, 14 s remaining |
+
+All four returns preserved the rate and focused Settings in Pause. The drill retained Save / Load. Run `npm run offline` and `node tools/war-pause.mjs`. For the separate 1440×900 checkpoint comparison run `WIDTH=1440 HEIGHT=900 node tools/pause-recovery.mjs`.

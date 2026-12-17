@@ -179,7 +179,7 @@ export function captainFlow(show,launch,button,home){
     return '<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane<br>'+date(captain,s.time)+' · '+assignment(captain)+'</p>'+(reliefNews(captain)?'<p>'+reliefNews(captain)+'</p>':'')
   }
   function pause(s){
-    show('Patrol paused',record(s)+button('close','Resume')+button('saveCaptain','Save patrol')+button('settings','Settings')+button('leaveCareer','Leave'),'')
+    show('Patrol paused',record(s)+button('close','Resume')+button('saveCaptain','Save patrol')+button('settings','Settings')+button('leaveCareer','Leave'),'',false,'pause')
   }
   function failed(reason,atSea){
     const message=reason==='changed'?'Another tab changed the campaign. The newer save was kept.':reason==='invalid'?'This patrol could not be verified. The previous save was kept.':'Browser storage is unavailable. Check free space and try again.'

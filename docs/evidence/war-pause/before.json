@@ -1,0 +1,319 @@
+{
+  "baseline": true,
+  "runs": [
+    {
+      "rate": 4,
+      "exit": "button",
+      "loaded": {
+        "clock": "00:20",
+        "prep": "Prep 16 s",
+        "rate": "1",
+        "title": null,
+        "focus": "external"
+      },
+      "before": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "4",
+        "title": "Patrol paused",
+        "focus": "close"
+      },
+      "help": "Help\nQuick patrol\n\nPractice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.\n\nReplay Quick tips\n\nHelm\n\nTab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.\n\nChart\n\nTab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.\n\nSave and return\n\nPress Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.",
+      "label": "Close",
+      "returned": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "4",
+        "title": null,
+        "focus": "pause"
+      },
+      "hold": [
+        {
+          "clock": "00:26",
+          "prep": "Prep 10 s",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:30",
+          "prep": "Prep 6 s",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:34",
+          "prep": "Prep 2 s",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:38",
+          "prep": "Ready · Kelda",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:42",
+          "prep": "Ready · Kelda",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        }
+      ]
+    },
+    {
+      "rate": 4,
+      "exit": "Escape",
+      "loaded": {
+        "clock": "00:20",
+        "prep": "Prep 16 s",
+        "rate": "1",
+        "title": null,
+        "focus": "external"
+      },
+      "before": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "4",
+        "title": "Patrol paused",
+        "focus": "close"
+      },
+      "help": "Help\nQuick patrol\n\nPractice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.\n\nReplay Quick tips\n\nHelm\n\nTab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.\n\nChart\n\nTab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.\n\nSave and return\n\nPress Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.",
+      "label": "Close",
+      "returned": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "4",
+        "title": null,
+        "focus": "pause"
+      },
+      "hold": [
+        {
+          "clock": "00:26",
+          "prep": "Prep 10 s",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:30",
+          "prep": "Prep 6 s",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:34",
+          "prep": "Prep 2 s",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:38",
+          "prep": "Ready · Kelda",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:42",
+          "prep": "Ready · Kelda",
+          "rate": "4",
+          "title": null,
+          "focus": "pause"
+        }
+      ]
+    },
+    {
+      "rate": 1,
+      "exit": "button",
+      "loaded": {
+        "clock": "00:20",
+        "prep": "Prep 16 s",
+        "rate": "1",
+        "title": null,
+        "focus": "external"
+      },
+      "before": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "1",
+        "title": "Patrol paused",
+        "focus": "close"
+      },
+      "help": "Help\nQuick patrol\n\nPractice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.\n\nReplay Quick tips\n\nHelm\n\nTab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.\n\nChart\n\nTab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.\n\nSave and return\n\nPress Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.",
+      "label": "Close",
+      "returned": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "1",
+        "title": null,
+        "focus": "pause"
+      },
+      "hold": [
+        {
+          "clock": "00:23",
+          "prep": "Prep 13 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:24",
+          "prep": "Prep 12 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:25",
+          "prep": "Prep 11 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:26",
+          "prep": "Prep 10 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:27",
+          "prep": "Prep 9 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        }
+      ]
+    },
+    {
+      "rate": 1,
+      "exit": "Escape",
+      "loaded": {
+        "clock": "00:20",
+        "prep": "Prep 16 s",
+        "rate": "1",
+        "title": null,
+        "focus": "external"
+      },
+      "before": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "1",
+        "title": "Patrol paused",
+        "focus": "close"
+      },
+      "help": "Help\nQuick patrol\n\nPractice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.\n\nReplay Quick tips\n\nHelm\n\nTab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.\n\nChart\n\nTab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.\n\nSave and return\n\nPress Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.",
+      "label": "Close",
+      "returned": {
+        "clock": "00:22",
+        "prep": "Prep 14 s",
+        "rate": "1",
+        "title": null,
+        "focus": "pause"
+      },
+      "hold": [
+        {
+          "clock": "00:23",
+          "prep": "Prep 13 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:24",
+          "prep": "Prep 12 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:25",
+          "prep": "Prep 11 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:26",
+          "prep": "Prep 10 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        },
+        {
+          "clock": "00:27",
+          "prep": "Prep 9 s",
+          "rate": "1",
+          "title": null,
+          "focus": "pause"
+        }
+      ]
+    },
+    {
+      "rate": null,
+      "exit": "button",
+      "before": {
+        "clock": "00:00",
+        "prep": "",
+        "rate": "1",
+        "title": "Single battle paused",
+        "focus": "close"
+      },
+      "help": "Help\nQuick patrol\n\nPractice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.\n\nReplay Quick tips\n\nHelm\n\nTab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.\n\nChart\n\nTab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.\n\nSave and return\n\nPress Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.",
+      "label": "Back to pause",
+      "returned": {
+        "clock": "00:00",
+        "prep": "",
+        "rate": "1",
+        "title": "Single battle paused",
+        "focus": "settings"
+      },
+      "hold": [
+        {
+          "clock": "00:00",
+          "prep": "",
+          "rate": "1",
+          "title": "Single battle paused",
+          "focus": "settings"
+        },
+        {
+          "clock": "00:00",
+          "prep": "",
+          "rate": "1",
+          "title": "Single battle paused",
+          "focus": "settings"
+        },
+        {
+          "clock": "00:00",
+          "prep": "",
+          "rate": "1",
+          "title": "Single battle paused",
+          "focus": "settings"
+        },
+        {
+          "clock": "00:00",
+          "prep": "",
+          "rate": "1",
+          "title": "Single battle paused",
+          "focus": "settings"
+        },
+        {
+          "clock": "00:00",
+          "prep": "",
+          "rate": "1",
+          "title": "Single battle paused",
+          "focus": "settings"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -2884,8 +2884,8 @@ const actions={
   <p><strong>Navigation.</strong> The green line projects six minutes of current orders. Dots mark one minute each. The chart marks maximum safe depths. In heavy seas stay at least 15 m down. Repairs lock propulsion for 60 seconds. Wider contact circles mean lower confidence.</p>
   <p><strong>Controls.</strong> ${keys.pause} pauses for orders. ${keys.rate} cycles time speed up to 32×. ${keys.view} switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
   settings:()=>{
-    const fromPause=panel.open&&panel.querySelector('[data-act=saveLoad]')
-    showPage('settings',settingsPage(),fromPause?'Back to pause':'Close')
+    const fromPause=panel.open&&panel.dataset.screen==='pause'
+    showPage('settings',settingsPage(!!s?.battle?.career),fromPause?'Back to pause':'Close')
     if(fromPause)panel.querySelector('[data-act=close]').dataset.act='menu'
     bindSettings(panel,prefs,options,()=>adaptive.reset(),()=>{
       displayKeys()
@@ -2902,11 +2902,13 @@ const actions={
     }
   },
   menu:()=>{
-    if(s.battle?.career)return career.pause(s)
-    const fromSettings=panel.open&&panel.querySelector('#volume')
-    const detail=s.single?boatLocation(s)+' · '+clock(s.time)+' elapsed<br>Scenario ID '+s.battle.c.seed+' · '+departure():patrolDetail(s)
-    show(s.single?'Single battle paused':'Patrol paused','<p>'+detail+'</p>'+button('close','Resume')+
-      button('saveLoad','Save / Load')+button('settings','Settings')+button('quit','Leave'),'')
+    const fromSettings=panel.open&&panel.dataset.screen==='settings'
+    if(s.battle?.career)career.pause(s)
+    else{
+      const detail=s.single?boatLocation(s)+' · '+clock(s.time)+' elapsed<br>Scenario ID '+s.battle.c.seed+' · '+departure():patrolDetail(s)
+      show(s.single?'Single battle paused':'Patrol paused','<p>'+detail+'</p>'+button('close','Resume')+
+        button('saveLoad','Save / Load')+button('settings','Settings')+button('quit','Leave'),'',false,'pause')
+    }
     panel.querySelector(fromSettings?'[data-act=settings]':'[data-act=close]').focus()
   },
   saveLoad:saveDesk,loadBattle:previewLoad,
