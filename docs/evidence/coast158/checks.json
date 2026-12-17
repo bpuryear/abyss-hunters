@@ -1,0 +1,837 @@
+{
+  "main": "a31a7b792047e5c50aac511de04f71d210d8d1fd",
+  "hashes": {
+    "Abyss.html": "5fcf1c926712279b13438b947e7f068a933813adb82571a5a50c46227de3f3df",
+    "Viewer.html": "9daba4b38ff9621fc91052f0e7c65899eb7399e290dd5bac5f1ddf9a515d1ce4",
+    "Fleet.blend": "f07b6d5cd8589e06cbc12df0c5cbbf89736cdc31bb18560a2aba366f070df5c4"
+  },
+  "geometry": [
+    {
+      "id": "tarantul",
+      "triangles": 12050,
+      "distant": 4926,
+      "reductionPct": 59.120332,
+      "side": 0.9943545,
+      "top": 1,
+      "sha256": "9db1b78553622d5f56e340c67422ed860787f1c29249a9f5e2dadbd0b7df08cc"
+    },
+    {
+      "id": "osa",
+      "triangles": 9392,
+      "distant": 4228,
+      "reductionPct": 54.9829642,
+      "side": 0.9927942,
+      "top": 1,
+      "sha256": "5e2c321a57ba5056b3d6375699b71b4e4d349b9497ffed5c1769295f0edd08c4"
+    },
+    {
+      "id": "nanuchka",
+      "triangles": 12992,
+      "distant": 5024,
+      "reductionPct": 61.3300493,
+      "side": 0.993808,
+      "top": 1,
+      "sha256": "e7824352c5d1b4620e0a03a18945720e5913c577c90c5f6d4deca2cc0141a4d9"
+    },
+    {
+      "id": "zhuk",
+      "triangles": 7870,
+      "distant": 4238,
+      "reductionPct": 46.1499365,
+      "side": 0.9957082,
+      "top": 1,
+      "sha256": "c93696f8ee802bd7584c25c7ad289f6f9e8ccb1f96ac9506c100f37b6637a28c"
+    },
+    {
+      "id": "stenka",
+      "triangles": 11316,
+      "distant": 6604,
+      "reductionPct": 41.6401555,
+      "side": 0.992554,
+      "top": 0.9986595,
+      "sha256": "0fc1eded09884d450b6ed7b0068a772840b02c5b7702ecd7d319ad3ce9515892"
+    },
+    {
+      "id": "turya",
+      "triangles": 10418,
+      "distant": 5272,
+      "reductionPct": 49.3952774,
+      "side": 0.9927478,
+      "top": 1,
+      "sha256": "4194d3f07094e7d613c6dcede2a9c5c6c9018de18b2cd6bcc38e2900a5c8bc55"
+    }
+  ],
+  "motion": [
+    {
+      "id": "tarantul",
+      "tracks": [
+        "Striped windsock",
+        "Look up at streamer",
+        "Shield eyes"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.529679895047324e-07,
+      "sha256": "e47f55c74b3156b558c589ad503a8282761ec5e77c22f3618a7e443ea246cb31"
+    },
+    {
+      "id": "osa",
+      "tracks": [
+        "Masthead sweep",
+        "Haul on the reel crank"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.5406731988251183e-07,
+      "sha256": "89716c33764e5cf4b26ce715b9dd9a7715bab7279c0f6147238679996751808f"
+    },
+    {
+      "id": "nanuchka",
+      "tracks": [
+        "Lifting fresh stores",
+        "Guide",
+        "Raise"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.7466776159748887e-07,
+      "sha256": "9cb8f603460fa5c5f156b8a26d8b2f1a5889df085d53520b341aa170c167d0fe"
+    },
+    {
+      "id": "zhuk",
+      "tracks": [
+        "Port wiper",
+        "Centre wiper",
+        "Starboard wiper",
+        "Aerial sweep",
+        "Bridge watch with tea"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.365331218981122e-07,
+      "sha256": "d7c6b6542f40b91552ffacccedded3adcc31a31057e00aa09d83e3a728a4cb89"
+    },
+    {
+      "id": "stenka",
+      "tracks": [
+        "Harbour sweep",
+        "Border colours",
+        "Tending the dinghy",
+        "Hoisting signal"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.4882874449049214e-07,
+      "sha256": "7fb258ff80531e2580edacdec498404b70d48f0c30684a00adaaf7a67f1a4620"
+    },
+    {
+      "id": "turya",
+      "tracks": [
+        "White scanner",
+        "Stern colours",
+        "Raise the striped pennant"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.0406162491196203e-06,
+      "sha256": "53e26dcaef4a01780f46ff829e32d612a83736703b07b05e26b408750350f218"
+    }
+  ],
+  "contacts": [
+    {
+      "model": "tarantul",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "0.3542",
+      "clear_m": "0.44",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "osa",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "-0.0000002",
+      "foot_m": "0.3650",
+      "clear_m": "0.49",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "nanuchka",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000000",
+      "foot_m": "0.3542",
+      "clear_m": "0.64",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "nanuchka",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000001",
+      "foot_m": "1.3200",
+      "clear_m": "1.77",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "0"
+    },
+    {
+      "model": "zhuk",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "-0.0000001",
+      "foot_m": "0.3650",
+      "clear_m": "0.56",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "stenka",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.64",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "turya",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3650",
+      "clear_m": "0.38",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    }
+  ],
+  "chart": {
+    "blender": "4.3.2",
+    "file": "Fleet.blend",
+    "bytes": 55750313,
+    "animated_parts": 771,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288.",
+    "vessels": 158,
+    "ships": {
+      "tarantul": {
+        "title": "Tarantul",
+        "year": 1987,
+        "length": 56.1,
+        "mesh": {
+          "vertices": 22678,
+          "faces": 5314,
+          "paint": "Paint",
+          "paint_sha256": "8b89e0e8361d8fdabf53416e44137acba19bfba35b234d393f2fc9e7125b583a",
+          "keys": 0
+        },
+        "parts": {
+          "Tarantul | Deck02": {
+            "vertices": 280,
+            "faces": 64,
+            "paint": "Paint",
+            "paint_sha256": "39d3a7d44b592b7cd1f1af31cb390ec61074b003bba06633578e1c8a2dd640cb",
+            "keys": 0
+          },
+          "Tarantul | Deck01": {
+            "vertices": 718,
+            "faces": 167,
+            "paint": "Paint",
+            "paint_sha256": "6445f2d5a964ee36f1322bd9a535a56deae4bd88d041fe20837019c591c56c67",
+            "keys": 0
+          },
+          "Tarantul | Deck00": {
+            "vertices": 888,
+            "faces": 220,
+            "paint": "Paint",
+            "paint_sha256": "1cf2d2b8842215d69e13ce1b4401284659911426fe83804f5b2be04d80125efe",
+            "keys": 0
+          },
+          "Tarantul | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.5,
+          -688.3236694335938,
+          -745.7032470703125,
+          -720.8761596679688
+        ]
+      },
+      "osa": {
+        "title": "Osa",
+        "year": 1987,
+        "length": 38.6,
+        "mesh": {
+          "vertices": 17428,
+          "faces": 4018,
+          "paint": "Paint",
+          "paint_sha256": "416b0f5a752cb5a6a95eb1d3921253bccbabad4bc8521470f833601b16757641",
+          "keys": 0
+        },
+        "parts": {
+          "Osa | Deck01": {
+            "vertices": 1202,
+            "faces": 269,
+            "paint": "Paint",
+            "paint_sha256": "dc1778d72469bf6e73ae49422d933fecd7d69a0c3ee44be61dc3da6c3c29c41c",
+            "keys": 0
+          },
+          "Osa | Deck00": {
+            "vertices": 120,
+            "faces": 26,
+            "paint": "Paint",
+            "paint_sha256": "3cbeb13d5346125403f4391963b68eff6f25bf8f951382705aba4ca44f385dc8",
+            "keys": 0
+          },
+          "Osa | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.5,
+          -705.8209838867188,
+          -674.4393920898438,
+          -657.9456787109375
+        ]
+      },
+      "nanuchka": {
+        "title": "Nanuchka",
+        "year": 1987,
+        "length": 59.3,
+        "mesh": {
+          "vertices": 24434,
+          "faces": 5721,
+          "paint": "Paint",
+          "paint_sha256": "6ed2742f6e51018f326d58c1f2720a1bcad7ce22df9e9bd269db78fb9aa1e2d2",
+          "keys": 0
+        },
+        "parts": {
+          "Nanuchka | Deck02": {
+            "vertices": 390,
+            "faces": 91,
+            "paint": "Paint",
+            "paint_sha256": "f4cc5d3b9beb8136cbf87cf1d150e49795db839bced93e691dcff491cabae348",
+            "keys": 0
+          },
+          "Nanuchka | Deck01": {
+            "vertices": 390,
+            "faces": 91,
+            "paint": "Paint",
+            "paint_sha256": "b088a657ab64235c7d1c8ee28fd46d035224359b9c6d523a06b7169da9b9319a",
+            "keys": 0
+          },
+          "Nanuchka | Deck00": {
+            "vertices": 634,
+            "faces": 151,
+            "paint": "Paint",
+            "paint_sha256": "7369e122ea7a65cd32d95fc17b76a3cb3d47872d1424f981bf0539a9a63a6cef",
+            "keys": 0
+          },
+          "Nanuchka | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "Nanuchka | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "Nanuchka | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.5,
+          -685.0763549804688,
+          -787.2184448242188,
+          -759.1033935546875
+        ]
+      },
+      "zhuk": {
+        "title": "Zhuk",
+        "year": 1987,
+        "length": 23.8,
+        "mesh": {
+          "vertices": 14894,
+          "faces": 3512,
+          "paint": "Paint",
+          "paint_sha256": "25c59d9816da3fe3191c43b18a679c7e57a65807c8f28edf42b8b37551523c43",
+          "keys": 0
+        },
+        "parts": {
+          "Zhuk | Deck04": {
+            "vertices": 1264,
+            "faces": 282,
+            "paint": "Paint",
+            "paint_sha256": "8781a05a5754029c007a5d6e0b53e9df4a7cb1f5fa4ac48dac634708c8cfaa46",
+            "keys": 0
+          },
+          "Zhuk | Deck03": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "275260105da396b0480c5d90e63342c61e81cb967f501763d136b67e1b0ad175",
+            "keys": 0
+          },
+          "Zhuk | Deck02": {
+            "vertices": 120,
+            "faces": 28,
+            "paint": "Paint",
+            "paint_sha256": "e9af6f48bea7c6c5f36e97eb2fee264ca49d44884390b2fe0da63d8bedc75d61",
+            "keys": 0
+          },
+          "Zhuk | Deck01": {
+            "vertices": 120,
+            "faces": 28,
+            "paint": "Paint",
+            "paint_sha256": "e9af6f48bea7c6c5f36e97eb2fee264ca49d44884390b2fe0da63d8bedc75d61",
+            "keys": 0
+          },
+          "Zhuk | Deck00": {
+            "vertices": 120,
+            "faces": 28,
+            "paint": "Paint",
+            "paint_sha256": "e9af6f48bea7c6c5f36e97eb2fee264ca49d44884390b2fe0da63d8bedc75d61",
+            "keys": 0
+          },
+          "Zhuk | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.5,
+          -720.6319580078125,
+          -612.8527221679688,
+          -601.1693115234375
+        ]
+      },
+      "stenka": {
+        "title": "Stenka",
+        "year": 1987,
+        "length": 39.7,
+        "mesh": {
+          "vertices": 21424,
+          "faces": 5054,
+          "paint": "Paint",
+          "paint_sha256": "d404d35d775c64af4735a46351dfb252edd057229dd6b4443e2c9320e108009f",
+          "keys": 0
+        },
+        "parts": {
+          "Stenka | Deck03": {
+            "vertices": 244,
+            "faces": 58,
+            "paint": "Paint",
+            "paint_sha256": "242c4c72ef55147901e1129687a010b674bd6b01b5588cc3000a456374acd2ea",
+            "keys": 0
+          },
+          "Stenka | Deck02": {
+            "vertices": 528,
+            "faces": 116,
+            "paint": "Paint",
+            "paint_sha256": "faa0567d5592f92f72822f9bb622df62415b8350f0a44700cbe5e940beb54ded",
+            "keys": 0
+          },
+          "Stenka | Deck01": {
+            "vertices": 240,
+            "faces": 60,
+            "paint": "Paint",
+            "paint_sha256": "3c1d5fd40f9739cdcd0a2b8c336cead81296cb8439f1ac44e183b5cbb37b52ca",
+            "keys": 0
+          },
+          "Stenka | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "848991c52f89ddde51b65b78b2c8bf2869f0658eb499c0f677ecc41c5e10dde6",
+            "keys": 0
+          },
+          "Stenka | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.5,
+          -703.7010498046875,
+          -644.5457153320312,
+          -626.2527465820312
+        ]
+      },
+      "turya": {
+        "title": "Turya",
+        "year": 1987,
+        "length": 39.8,
+        "mesh": {
+          "vertices": 19546,
+          "faces": 4564,
+          "paint": "Paint",
+          "paint_sha256": "30eee6c9145bbddb6c166eea56eb0634006e9e8b94c906d0c83955c371137879",
+          "keys": 0
+        },
+        "parts": {
+          "Turya | Deck02": {
+            "vertices": 526,
+            "faces": 123,
+            "paint": "Paint",
+            "paint_sha256": "3eba628cb52cc1cb7b262cadb49d3e8a5d6aafa36a1dad488aeaec6b255d72cd",
+            "keys": 0
+          },
+          "Turya | Deck01": {
+            "vertices": 404,
+            "faces": 98,
+            "paint": "Paint",
+            "paint_sha256": "4e395fe20cc050a91def9a2819a1681609907580409b796c49ac8258d90169e8",
+            "keys": 0
+          },
+          "Turya | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "848991c52f89ddde51b65b78b2c8bf2869f0658eb499c0f677ecc41c5e10dde6",
+            "keys": 0
+          },
+          "Turya | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.5000610351562,
+          -703.0760498046875,
+          -707.4761962890625,
+          -687.83935546875
+        ]
+      }
+    }
+  },
+  "rebuild": [
+    "tarantul all three match",
+    "osa all three match",
+    "nanuchka all three match",
+    "zhuk all three match",
+    "stenka all three match",
+    "turya all three match"
+  ],
+  "clearance": [
+    "tarantul 3 parts, 96 poses clear",
+    "osa 2 parts, 96 poses clear",
+    "nanuchka 3 parts, 96 poses clear",
+    "zhuk 5 parts, 96 poses clear",
+    "stenka 4 parts, 96 poses clear",
+    "turya 3 parts, 96 poses clear"
+  ],
+  "zooms": [
+    {
+      "id": "tarantul",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 56.17630958557129,
+      "deckTriangles": 984,
+      "distance": 389.2452096121092,
+      "start": 0,
+      "count": 36150,
+      "total": 36150
+    },
+    {
+      "id": "tarantul",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 56.17630958557129,
+      "deckTriangles": 984,
+      "distance": 714.5216990557094,
+      "start": 0,
+      "count": 14778,
+      "total": 36150
+    },
+    {
+      "id": "tarantul",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 56.17630958557129,
+      "deckTriangles": 984,
+      "distance": 389.24520961210914,
+      "start": 0,
+      "count": 36150,
+      "total": 36150
+    },
+    {
+      "id": "osa",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 38.67897415161133,
+      "deckTriangles": 732,
+      "distance": 389.2600000127127,
+      "start": 0,
+      "count": 28176,
+      "total": 28176
+    },
+    {
+      "id": "osa",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 38.67897415161133,
+      "deckTriangles": 732,
+      "distance": 714.5800393148694,
+      "start": 0,
+      "count": 12684,
+      "total": 28176
+    },
+    {
+      "id": "osa",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 38.67897415161133,
+      "deckTriangles": 732,
+      "distance": 389.2600000127127,
+      "start": 0,
+      "count": 28176,
+      "total": 28176
+    },
+    {
+      "id": "nanuchka",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 59.423593521118164,
+      "deckTriangles": 748,
+      "distance": 389.2691424850933,
+      "start": 0,
+      "count": 38976,
+      "total": 38976
+    },
+    {
+      "id": "nanuchka",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 59.423593521118164,
+      "deckTriangles": 748,
+      "distance": 714.5674041734821,
+      "start": 0,
+      "count": 15072,
+      "total": 38976
+    },
+    {
+      "id": "nanuchka",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 59.423593521118164,
+      "deckTriangles": 748,
+      "distance": 389.26914248509325,
+      "start": 0,
+      "count": 38976,
+      "total": 38976
+    },
+    {
+      "id": "zhuk",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 23.867941856384277,
+      "deckTriangles": 948,
+      "distance": 590.7485046942204,
+      "start": 0,
+      "count": 23610,
+      "total": 23610
+    },
+    {
+      "id": "zhuk",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 23.867941856384277,
+      "deckTriangles": 948,
+      "distance": 1084.5368895397849,
+      "start": 0,
+      "count": 12714,
+      "total": 23610
+    },
+    {
+      "id": "zhuk",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 23.867941856384277,
+      "deckTriangles": 948,
+      "distance": 590.7485046942204,
+      "start": 0,
+      "count": 23610,
+      "total": 23610
+    },
+    {
+      "id": "stenka",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 39.772390365600586,
+      "deckTriangles": 600,
+      "distance": 389.2653015849256,
+      "start": 0,
+      "count": 33948,
+      "total": 33948
+    },
+    {
+      "id": "stenka",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 39.772390365600586,
+      "deckTriangles": 600,
+      "distance": 714.5745797115544,
+      "start": 0,
+      "count": 19812,
+      "total": 33948
+    },
+    {
+      "id": "stenka",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 39.772390365600586,
+      "deckTriangles": 600,
+      "distance": 389.2653015849256,
+      "start": 0,
+      "count": 33948,
+      "total": 33948
+    },
+    {
+      "id": "turya",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 39.877437591552734,
+      "deckTriangles": 544,
+      "distance": 389.27770779637746,
+      "start": 0,
+      "count": 31254,
+      "total": 31254
+    },
+    {
+      "id": "turya",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 39.877437591552734,
+      "deckTriangles": 544,
+      "distance": 714.59740840641,
+      "start": 0,
+      "count": 15816,
+      "total": 31254
+    },
+    {
+      "id": "turya",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 39.877437591552734,
+      "deckTriangles": 544,
+      "distance": 389.27770779637746,
+      "start": 0,
+      "count": 31254,
+      "total": 31254
+    }
+  ],
+  "restore": [
+    "Restored tarantul 00:01 Tarantul 56.1 m",
+    "Restored osa 00:01 Osa 38.6 m",
+    "Restored nanuchka 00:01 Nanuchka 59.3 m",
+    "Restored zhuk 00:01 Zhuk 23.8 m",
+    "Restored stenka 00:01 Stenka 39.7 m",
+    "Restored turya 00:01 Turya 39.8 m"
+  ],
+  "mount": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "156.0.8078.79",
+    "sha256": "5fcf1c926712279b13438b947e7f068a933813adb82571a5a50c46227de3f3df",
+    "frames": [
+      {
+        "id": "nanuchka",
+        "name": "Nanuchka",
+        "margin": 49.912471483470085,
+        "triangles": 2830,
+        "length": 59.423593521118164,
+        "hierarchy": true,
+        "samples": [
+          {
+            "state": "full",
+            "hash": "cf4c2a97619902e2c4242546735443b272753060ddfff3d82aac110aff7687f5"
+          },
+          {
+            "state": "dim",
+            "hash": "91b949df5e3a6a314fc219a020a2dafd66e94fbf1bea08626d620554cfd8c784"
+          },
+          {
+            "state": "off",
+            "hash": "25a30c3a5169c859c62d4566e90363f50aaf236622f3905cddd393453ae5237b"
+          },
+          {
+            "state": "restored",
+            "hash": "cf4c2a97619902e2c4242546735443b272753060ddfff3d82aac110aff7687f5"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "suite": [
+    "ℹ tests 2243",
+    "ℹ suites 0",
+    "ℹ pass 2243",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 76162.125042"
+  ]
+}

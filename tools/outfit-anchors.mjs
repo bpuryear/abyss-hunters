@@ -33,7 +33,7 @@ const families={
   orca:'clemenceau jeanne nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
   puffin:'belo descubierta type42 type22 leander type21 tromp bremen',
   bison:'spruance ticonderoga belknap leahy california adams',
-  petrel:'slava udaloy kiev kirov kresta1 kresta2 kynda',
+  petrel:'nanuchka slava udaloy kiev kirov kresta1 kresta2 kynda',
   loon:'tourville iroquois annapolis stlaurent restigouche',
   auk:'coutinho estienne hvid leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
 }
@@ -79,10 +79,12 @@ function locate(unit){
     }
   }
   sites.sort((a,b)=>b.score-a.score)
+  // Nanuchka's tall mast puts its clear foredeck below the usual cutoff.
+  const minimum=unit.model==='nanuchka'?3.89:height*.29
   function find(radius,foot,lamp){
     const p=new Vector3()
     for(const {x,y,z,faces} of sites){
-      if(lamp&&(y<height*.29||Math.hypot(x-lamp[0],z-lamp[2])<4))continue
+      if(lamp&&(y<minimum||Math.hypot(x-lamp[0],z-lamp[2])<4))continue
       if(!lamp&&Math.abs(x)<unit.beam*.14)continue
       const clear=new Box3(new Vector3(x-radius,y+.001,z-radius),new Vector3(x+radius,height+1,z+radius))
       if(!lamp){
@@ -105,14 +107,14 @@ function locate(unit){
   const lamp=find(1.05,.38)
   if(!lamp)throw Error('No lamp site on '+unit.model)
   const mount=['Carrier','Escort','Destroyer','Cruiser','Frigate','Corvette'].includes(unit.role)
-    ?find(({slava:1.99,descubierta:1.89,belo:1.89})[unit.model]??1.65,1.55,lamp):undefined
+    ?find(({slava:1.99,nanuchka:1.99,descubierta:1.89,belo:1.89})[unit.model]??1.65,1.55,lamp):undefined
   // Art direction for the fictional deck scenes. Leave legacy paint on
   // older 1987 subjects and give the squarer superstructures a pale case.
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
     'kiev','kirov','ticonderoga','virginia','california','kidd','tarawa','whidbey',
     'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
     'juel','wielingen','zuiderkruis','jeanne','tourville','leygues','durance','castle','hunt','hvid',
-    'clemenceau','slava','estienne','descubierta','belo','coutinho','cacine','kaiser'].includes(unit.model)
+    'clemenceau','slava','estienne','descubierta','belo','coutinho','cacine','kaiser','nanuchka','tarantul','stenka'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
   if(!mount)return {lamp,lightMesh}
   if(unit.year!==1987)return {lamp,mount,lightMesh,coverMesh:'canvas_pod'}

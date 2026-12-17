@@ -12,7 +12,7 @@ try{
   await p.waitForSelector('#stage[data-loaded]')
   await p.evaluate(()=>document.querySelector('#pause').click())
   const result={}
-  for(const ship of ['kortenaer','tromp','suffren','kaiser']){
+  for(const ship of ['kortenaer','tromp','suffren','kaiser','nanuchka']){
     const i=await p.evaluate(ship=>{
       const i=fleet.findIndex(v=>v.model===ship)
       fleet[i].button.click()
@@ -52,6 +52,12 @@ try{
     assert.ok(start.pixels>0&&out.pixels>0,id)
     assert.equal(start.pixels,end.pixels,id)
     assert.deepEqual(start.center,end.center,id)
+    if(id==='nanuchka'){
+      assert.ok(start.pixels>out.pixels,id)
+      assert.equal(start.pixels,far.pixels,id)
+      assert.equal(out.pixels,back.pixels,id)
+      continue
+    }
     if(id==='kaiser'){
       assert.ok(start.pixels>far.pixels,id)
       continue

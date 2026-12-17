@@ -24,7 +24,8 @@ def check(folder, model):
     # These rigs have fixed sockets on the hull, except for the fender.
     # Its ropes run through two moving mitts without piercing the hands.
     supported = model in {'castle', 'island', 'hunt', 'hvid', 'agdlek', 'sierra', 'akula', 'slava', 'estienne',
-                          'belo', 'coutinho', 'cacine', 'gabriel', 'kaiser', 'sliva'}
+                          'belo', 'coutinho', 'cacine', 'gabriel', 'kaiser', 'sliva',
+                          'tarantul', 'osa', 'nanuchka', 'zhuk', 'stenka', 'turya'}
     if supported:
         hull, = [o for o in scene.objects if o.type == 'MESH' and not o.get('fitting')]
         body = surfaces(hull)
