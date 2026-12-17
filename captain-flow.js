@@ -198,10 +198,10 @@ export function captainFlow(show,launch,button,home){
     const waitOnly=second||late||yard
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
-    const sailing=!first.reliefAvailable?'Lark was unavailable. Supplies await pickup at West Pier.'+
+    const sailing=!first.reliefAvailable?'Lark was unavailable. West Pier supply pickup is optional.'+
       (surveyOffered(captain)?'<br>Passengers still waiting. Morrow requests a weather report.':''):
       first.responder==='Sable'?'Your transfer freed Lark to carry the island mail.':
-      first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'Lark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.'
+      first.responder==='Lark'?'Sable made no transfer, so Lark cancelled its supply run to cover the ferry. West Pier pickup is optional.':'Lark is due to cover Morrow at 06:15 UTC. West Pier pickup will be optional.'
     const delivery=second&&(second.volunteeredAt&&second.suppliesAt?
       'Weather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.':
       second.volunteeredAt?
@@ -237,19 +237,27 @@ export function captainFlow(show,launch,button,home){
         <section id="portNext">
           <h3>${nextHeading}</h3>
           <p>${next}</p>
+          ${waitOnly?'':`<div class="portChoices">
+            <button class="sail" id="reviewOrders">Review orders</button>
+            <button id="previewFree">Preview free patrol</button>
+          </div>`}
         </section>
         <section id="portWorld">
           <h3>Elsewhere · North Haven</h3>
           <p>${storm}${diversion?'<br>19 June · '+diversion:''}</p>
         </section>
         <footer>
-          ${waitOnly?(archived?'':'<button class="sail" id="waitAccord">Wait for the '+(yard?'19 June ':'')+'06:45 report</button>'):'<button class="sail" id="reviewOrders">Review orders</button>'}
+          ${waitOnly&&!archived?'<button class="sail" id="waitAccord">Wait for the '+(yard?'19 June ':'')+'06:45 report</button>':''}
           <button id="serviceRecord">Service record</button>
           ${button('home','Title screen')}
         </footer>
       </div>`,'',false,'captain')
     if(waitOnly&&!archived)document.getElementById('waitAccord').onclick=wait
-    if(!waitOnly)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,()=>port('reviewOrders'),wait)
+    if(!waitOnly){
+      const preview=(id,choice)=>secondBoard(show,captain,sailAgain,()=>port(id),wait,choice)
+      document.getElementById('reviewOrders').onclick=()=>preview('reviewOrders')
+      document.getElementById('previewFree').onclick=()=>preview('previewFree','explore')
+    }
     document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,()=>port('serviceRecord'))
     document.getElementById(focus??primary).focus()
   }

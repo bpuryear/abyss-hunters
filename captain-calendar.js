@@ -141,7 +141,7 @@ export const morrowWindow='morrow-window'
 const held={second:morrowDeparture,place:'Morrow',title:'Morrow stayed at Linden Roads',
   detail:'No weather report arrived by 06:20. The passengers are still waiting.'}
 const sailed={second:morrowDeparture,place:'Morrow',title:'Morrow sailed',
-  detail:'With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.'}
+  detail:'Sable’s report let the ferry carry passengers west. West exit reserved for Morrow 06:37–06:39 UTC.'}
 const crossing={second:westStart,place:'West',title:'West reserved for Morrow',
   detail:'The ferry is crossing West. Return holds reset until 06:39 UTC.'}
 const clear={second:westEnd,place:'West',title:'Morrow cleared West',
