@@ -1,0 +1,341 @@
+{
+  "main": "623bc99c13677dc835609d3f4ed86498ca25e5a9",
+  "hashes": {
+    "Abyss.html": "cf041d9426cf2b18ce3c45585bbb8570e6d16e6082e668bcb0c44dcfa5002ab9",
+    "Viewer.html": "56c148bdb35cafebf3f5c7408b776b8ce2eddc6149bcb87522dcfbe93b4d791e",
+    "Tern.blend": "a4e2bcdd37d4b272c4faef1c201bb02b602381a9acab114c38e23f5746922078"
+  },
+  "suite": [
+    "ℹ tests 2320",
+    "ℹ suites 0",
+    "ℹ pass 2320",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 81098.635945"
+  ],
+  "motion": [
+    {
+      "id": "stockholm",
+      "frames": 288,
+      "delta": 4.658425130088517e-07,
+      "bytes": 179136
+    },
+    {
+      "id": "pohjanmaa",
+      "frames": 288,
+      "delta": 6.13865718729345e-07,
+      "bytes": 179136
+    }
+  ],
+  "visits": [
+    "Mounted 62"
+  ],
+  "scrub": {
+    "stockholm": [
+      {
+        "t": 0,
+        "dot": [
+          43,
+          2
+        ],
+        "rotation": [
+          -1.1650108856985586,
+          1.171575557219644,
+          0.23308062680118719
+        ]
+      },
+      {
+        "t": 3,
+        "dot": [
+          81,
+          14
+        ],
+        "rotation": [
+          -1.6594522086623336,
+          1.695151321341658,
+          0.054057435682722005
+        ]
+      },
+      {
+        "t": 9,
+        "dot": [
+          5,
+          14
+        ],
+        "rotation": [
+          -1.0107963267948965,
+          0.8012698463892384,
+          0.03914652817602289
+        ]
+      },
+      {
+        "t": 12,
+        "dot": [
+          43,
+          2
+        ],
+        "rotation": [
+          -1.1650108856985586,
+          1.171575557219644,
+          0.23308062680118719
+        ]
+      }
+    ],
+    "pohjanmaa": [
+      {
+        "t": 0,
+        "dot": [
+          43,
+          2
+        ],
+        "rotation": [
+          -1.1841475207913108,
+          1.171575557219644,
+          0.23308062680118719
+        ]
+      },
+      {
+        "t": 3,
+        "dot": [
+          81,
+          14
+        ],
+        "rotation": [
+          -1.6633879566024472,
+          1.695151321341658,
+          0.05405743568272203
+        ]
+      },
+      {
+        "t": 9,
+        "dot": [
+          5,
+          14
+        ],
+        "rotation": [
+          -1.0107963267948965,
+          0.8012698463892384,
+          0.039146528176022904
+        ]
+      },
+      {
+        "t": 12,
+        "dot": [
+          43,
+          2
+        ],
+        "rotation": [
+          -1.1841475207913108,
+          1.171575557219644,
+          0.23308062680118719
+        ]
+      }
+    ]
+  },
+  "zooms": [
+    {
+      "id": "stockholm",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 50.056453704833984,
+      "deckTriangles": 1736,
+      "distance": 389.16697641220856,
+      "start": 0,
+      "count": 41550,
+      "total": 41550
+    },
+    {
+      "id": "stockholm",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 50.056453704833984,
+      "deckTriangles": 1736,
+      "distance": 714.3936358092951,
+      "start": 0,
+      "count": 22650,
+      "total": 41550
+    },
+    {
+      "id": "stockholm",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 50.056453704833984,
+      "deckTriangles": 1736,
+      "distance": 389.1669764122085,
+      "start": 0,
+      "count": 41550,
+      "total": 41550
+    },
+    {
+      "id": "pohjanmaa",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 78.37177276611328,
+      "deckTriangles": 1540,
+      "distance": 389.1841462699816,
+      "start": 0,
+      "count": 57714,
+      "total": 57714
+    },
+    {
+      "id": "pohjanmaa",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 78.37177276611328,
+      "deckTriangles": 1540,
+      "distance": 714.446760686249,
+      "start": 0,
+      "count": 21327,
+      "total": 57714
+    },
+    {
+      "id": "pohjanmaa",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 78.37177276611328,
+      "deckTriangles": 1540,
+      "distance": 389.1841462699814,
+      "start": 0,
+      "count": 57714,
+      "total": 57714
+    }
+  ],
+  "restored": [
+    "Restored stockholm 00:01 Stockholm 50 m",
+    "Restored pohjanmaa 00:01 Pohjanmaa 78.2 m"
+  ],
+  "contacts": [
+    {
+      "model": "stockholm",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "0.47",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "stockholm",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000001",
+      "foot_m": "1.3200",
+      "clear_m": "1.97",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "1"
+    },
+    {
+      "model": "pohjanmaa",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "0.3542",
+      "clear_m": "0.61",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "pohjanmaa",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "1.3200",
+      "clear_m": "1.61",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    }
+  ],
+  "costs": [
+    {
+      "model": "stockholm",
+      "selection": "transit-stockholm",
+      "name": "Stockholm",
+      "nation": "Sweden",
+      "role": "Coastal",
+      "year": "1987",
+      "region": "Norwegian Sea",
+      "length_m": "50",
+      "beam_m": "7.5",
+      "source_PR": "334",
+      "edition": "new",
+      "owner": "Art",
+      "scheduled_actor": "-",
+      "scheduled_name": "-",
+      "crossing": "Coastal drill",
+      "pin": "-",
+      "before_hull": "-",
+      "hull": "13850",
+      "distant_hull": "7550",
+      "near_draws": "4",
+      "distant_draws": "2",
+      "hull_buffer_bytes": "711324",
+      "hull_gzip_bytes": "63006",
+      "before_side_IoU": "-",
+      "side_IoU": "0.9925757",
+      "top_IoU": "1",
+      "fittings": "1736",
+      "distant_fittings": "1736",
+      "fittings_gzip_bytes": "6220",
+      "independent_motions": "7",
+      "near_total": "18708",
+      "distant_total": "9286",
+      "outfit_triangles": "3122",
+      "mount": "yes",
+      "smoke_triangles": "0"
+    },
+    {
+      "model": "pohjanmaa",
+      "selection": "transit-pohjanmaa",
+      "name": "Pohjanmaa",
+      "nation": "Finland",
+      "role": "Coastal",
+      "year": "1987",
+      "region": "Norwegian Sea",
+      "length_m": "78.2",
+      "beam_m": "11.5",
+      "source_PR": "334",
+      "edition": "new",
+      "owner": "Art",
+      "scheduled_actor": "-",
+      "scheduled_name": "-",
+      "crossing": "Coastal drill",
+      "pin": "-",
+      "before_hull": "-",
+      "hull": "19238",
+      "distant_hull": "7109",
+      "near_draws": "4",
+      "distant_draws": "2",
+      "hull_buffer_bytes": "992388",
+      "hull_gzip_bytes": "92726",
+      "before_side_IoU": "-",
+      "side_IoU": "0.9930598",
+      "top_IoU": "0.9995716",
+      "fittings": "1540",
+      "distant_fittings": "1540",
+      "fittings_gzip_bytes": "2338",
+      "independent_motions": "7",
+      "near_total": "23900",
+      "distant_total": "8649",
+      "outfit_triangles": "3122",
+      "mount": "yes",
+      "smoke_triangles": "0"
+    }
+  ]
+}

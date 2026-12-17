@@ -1,0 +1,98 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "cf041d9426cf2b18ce3c45585bbb8570e6d16e6082e668bcb0c44dcfa5002ab9",
+  "frames": [
+    {
+      "id": "stockholm",
+      "name": "Stockholm",
+      "margin": 72.74250385457538,
+      "triangles": 3088,
+      "length": 50.056453704833984,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "d2ea66fdb27fd9eb7cfc35ee93a6224e4f0a09ae4bfb4a2ea96e7da3aa31a2b8"
+        },
+        {
+          "state": "dim",
+          "hash": "a3b7709661a0bdff5c8754bc2b73681dcd776a7d599604a9c7e822d74388074e"
+        },
+        {
+          "state": "off",
+          "hash": "80d69f7cf5a7a1ddfcec6a1368eee53b1bb499556802bb6bfcf45fd723f69ca0"
+        },
+        {
+          "state": "restored",
+          "hash": "d2ea66fdb27fd9eb7cfc35ee93a6224e4f0a09ae4bfb4a2ea96e7da3aa31a2b8"
+        }
+      ]
+    },
+    {
+      "id": "pohjanmaa",
+      "name": "Pohjanmaa",
+      "margin": 160.30642857631767,
+      "triangles": 3088,
+      "length": 78.37177276611328,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.039146528176022904
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.05405743568272203
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "b726534e4d9bd50ae9c47eca8d27787d82d69433a32bfc9b6fe6aa45d1838f5c"
+        },
+        {
+          "state": "dim",
+          "hash": "1090ed3502268a210bbe82cbf997777c536128f0d50016105bf758c89a313aa4"
+        },
+        {
+          "state": "off",
+          "hash": "a9896ac275b02ce607f586b5ddbf2f981c497b3c230941a10d151851e1033e44"
+        },
+        {
+          "state": "restored",
+          "hash": "b726534e4d9bd50ae9c47eca8d27787d82d69433a32bfc9b6fe6aa45d1838f5c"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

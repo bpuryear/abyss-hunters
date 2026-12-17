@@ -98,6 +98,37 @@ try{
         hierarchy:obj.getObjectByName('crest')?.parent.name==='pod'}
     })
     await p.screenshot({path:out+'/'+id+'.jpg',quality:90})
+    if(process.env.TRACK_CHECK){
+      // Sample the real patrol rig at a frozen game time. Inject a moving
+      // art point without adding contacts to the simulation.
+      const before=await p.textContent('#clock')
+      frame.pass=[]
+      for(const u of [-1,0,1]){
+        const {image,...sample}=await p.evaluate(u=>{
+          const {obj,r,camera,scene}=window.fitting
+          const root=obj.parent.parent.parent
+          const base=obj.getObjectByName('plinth').position
+          const track=base.clone()
+          track.x+=base.x<0?-64:64
+          track.z+=-27+35*u
+          track.y+=5+13*(1-u*u)
+          root.userData.animate(0,{track})
+          r.render(scene,camera)
+          return {u,turn:obj.getObjectByName('pod').rotation.y,lift:obj.getObjectByName('crest').rotation.x,
+            image:r.domElement.toDataURL('image/jpeg',.91)}
+        },u)
+        frame.pass.push(sample)
+        await writeFile(out+'/'+id+'-pass'+u+'.jpg',Buffer.from(image.split(',')[1],'base64'))
+      }
+      const [a,b,c]=frame.pass
+      assert.ok((a.turn-b.turn)*(b.turn-c.turn)>0&&b.lift>Math.max(a.lift,c.lift),id)
+      assert.equal(await p.textContent('#clock'),before)
+      await p.evaluate(()=>{
+        const {obj,r,scene,camera}=window.fitting
+        obj.parent.parent.parent.userData.animate(0)
+        r.render(scene,camera)
+      })
+    }
     if(process.env.CONDITION){
       // Only the captured model is changed. Leave the simulation and save alone.
       frame.samples=[]
