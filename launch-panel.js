@@ -69,7 +69,10 @@ export function updateLaunch(s,$,act,paused){
   }
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
-  else if(prep)note=names[prep.kind]+' · '+(ready?'Ready to launch':paused?'Paused with game':'Preparing')
+  else if(prep){
+    const phase=paused?'Paused with game':'Preparing'
+    note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
+  }
   else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note='Confirmed sunk'

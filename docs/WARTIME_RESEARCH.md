@@ -175,3 +175,25 @@ A reader of the [prior chart](evidence/keep-preparation/1440-Heavy-inspection.jp
 To reproduce, save the offline build from 2d53d95 and run `BUILD=/tmp/chart-before.html OUT=/tmp/before node tools/chart-orders.mjs --baseline`. Run `npm run build && npm run offline` on the revision, then `OUT=/tmp/centered node tools/chart-orders.mjs` and `RESTORED=1 OUT=/tmp/restored node tools/chart-orders.mjs`. Run `OUT=/tmp/inspection node tools/contact-watch.mjs` for the separate live order and camera checks.
 
 The [live replay](evidence/chart-orders/inspection.json) passed at both sizes. Heavy reached Ready at 03:25 and VLS at 03:33 with inventory intact. Switching between the chart and exterior kept the helm in place.
+
+## What happens at zero?
+
+[#365](https://github.com/bpuryear/abyss-hunters/issues/365) follows the chart reading above. The weapon order belongs to Sable while the player inspects Royal Viking Star. The order stays on Kelda. The player must return to Kelda and issue Launch separately.
+
+| First impression | Previous | Revised |
+| --- | --- | --- |
+| Heavy running | [Preparing](evidence/manual-launch/before/1440-Heavy-running.jpg) | [Preparing](evidence/manual-launch/1440-Heavy-running.jpg) |
+| VLS running | [Preparing](evidence/manual-launch/before/1440-Vls-running.jpg) | [Preparing](evidence/manual-launch/1440-Vls-running.jpg) |
+| Heavy paused | [17 s](evidence/manual-launch/before/1440-Heavy-inspection.jpg) | [17 s](evidence/manual-launch/1440-Heavy-inspection.jpg) |
+| VLS paused | [5 s](evidence/manual-launch/before/1920-Vls-inspection.jpg) | [5 s](evidence/manual-launch/1920-Vls-inspection.jpg) |
+| Ready | [Heavy](evidence/manual-launch/before/1440-Heavy-ready.jpg) / [VLS](evidence/manual-launch/before/1920-Vls-ready.jpg) | [Heavy](evidence/manual-launch/1440-Heavy-ready.jpg) / [VLS](evidence/manual-launch/1920-Vls-ready.jpg) |
+
+Before changing wording, separate Astra 6.3 readers saw the running Heavy and VLS orders, paused VLS and both Ready frames. Both Ready readers would select Kelda and look for Launch. The three preparation readers identified the right contact but were unsure whether zero would trigger fire. This repeated the paused Heavy finding in #366. We kept Ready unchanged and added “Manual launch” to the existing preparation status, which also describes the focused order for assistive technology.
+
+The prompts asked who was selected and targeted, what happens at zero and what action was needed. Each reader saw one frame. The running frames used 1440×900 at 120%, paused VLS used 1920×1080 at 100%, and the revised paused Heavy reader saw the centered [paired chart](evidence/manual-launch/centered.jpg). These are first impressions from agents. No human or competitive win is claimed.
+
+All four fresh readers of the revised preparation frames identified Kelda, distinguished Traffic inspection and expected to launch manually when ready. One found the timer easy to miss because the helm countdown sits apart from the progress bar. This remains a readability question for Roadmap.
+
+The [previous replay](evidence/manual-launch/before/report.json) records the original preparation and cancellation behavior. The [revised replay](evidence/manual-launch/report.json) adds a separate branch that waits a second past Ready with six torpedoes and one VLS round, then launches. Heavy spends one torpedo. VLS spends only the vertical round. Reloading the partial order lets the same job complete while inspecting Traffic. The player can then reselect and stand down without spending either weapon. The revised captures use the same build as the launch check.
+
+To repeat, save the offline build from 66e8245 and run `BUILD=/tmp/manual-before.html OUT=/tmp/prior node tools/contact-watch.mjs --prior-cue`. Build the revision with `npm run build && npm run offline`, then run `OUT=/tmp/revised node tools/contact-watch.mjs` and repeat the centered and restored chart checks above.
