@@ -1116,3 +1116,18 @@ The diversion uses the same projected visits to the circle with the booking appl
 One blind Astra reader identified all three finishes but missed the clipped Q instruction at 120% text. A second reader after shortening the cue identified the three times and the Q step. They still wondered how to reopen the comparison after booking East and whether booking West would engage Auto. Q reopens it and booking preserves the helm mode. These were screen readings. Human play and M2 performance remain open.
 
 Rebuild with `npm run build && npm run offline`. Run `OUT=results/divert node tools/booking-forecast.mjs --divert` and `OUT=results/guided node tools/booking-forecast.mjs --guided`. [Diversion](evidence/diversion-forecast/report.json) and [guided returns](evidence/diversion-forecast/guided.json) share a checkpoint and offline build. At 1440×900 with 120% text and 1920×1080 with 100%, all six West finishes matched the table in the game clock and saved campaign. The [receipt](evidence/diversion-forecast/1440-receipt.jpg) retained the estimate through reload and the [arrival](evidence/diversion-forecast/1440-divert-arrival.jpg) followed a second reload. Booking and diversion save hashes matched the [prior runs](evidence/booking-helm/report.json). The two additional manual booking checks stop after reload.
+
+### Sable’s condition after patrol two
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · Return and decide · Resolve the war. Reid collects West Pier supplies at 06:07:39 UTC. The [earlier build](evidence/second-yard/before.json) dropped Sable’s remaining work at Faslane. The [return report](evidence/second-yard/1440-hull-port.jpg) now separates the delivery from the work required to make Sable ready again.
+
+| Decision after taking damage | Return UTC on 19 June | Faslane work | Estimated ready UTC | Assignment credit |
+| --- | --- | --- | --- | --- |
+| Bring the boat back damaged | 06:22:43 | Restore 3 hull points | 07:52:43 | 1 of 1 |
+| Use a repair kit at sea | 06:24:09 | Replace 1 kit | 07:24:09 | 1 of 1 |
+
+Using a kit cost 86 seconds at sea and cut half an hour from the yard estimate. Both crews were in Faslane when the accord took effect at 06:45. [Hull repair](evidence/second-yard/1440-hull-ending.jpg) and [kit replacement](evidence/second-yard/1920-kit-ending.jpg) remain estimates beyond the ceasefire. Neither schedules a third patrol. The yard entry belongs to patrol two alone. The first report, delivery credit and diplomatic outcome are independent of the work. Earlier reports without condition data remain readable and show no retrospective estimate.
+
+Run `npm run build && npm run offline`, then `OUT=results/second-yard node tools/second-yard.mjs`. To compare with 8cb3120, point BUILD at its offline HTML, choose a different OUT and add --baseline. The [browser checks](evidence/second-yard/report.json) start from 21:40 elapsed, play the return at accelerated time and reload in port, during the radio watch and after the accord. Run `node --test captain-second-yard.test.js` for intact, damaged and repaired patrols, invalid saves and midnight rollover.
+
+A blind Astra reader of the [service record](evidence/second-yard/1440-hull-service.jpg) distinguished the delivery credit from the 90-minute repair estimate. They could not identify the damage cause or tell whether to advance time. The report preserves the outstanding work only. Human comprehension remains untested.
