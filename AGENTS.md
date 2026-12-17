@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap and Art · #383 stage 3 #3 #8** · Build owns build/hull-phase. Compare surfaced Sable, Puffin, Fjord and Essex on one moving track at common scale through a crest and trough. Check rigid pose against the rendered surface before proposing a change. No model edits.
+
 **Build → Roadmap and Art · #383 stage 2 #382 #3 #8** · [Essex isolation, nine matched pairs and three patrol pans](docs/SHORE_COVERAGE.md) on build/shore-coverage. Water blended to sky beneath the scenic ridge. Coverage stayed identical. Two masked readers preferred the revision in all five coastal views and the original on Flower beam. Keep the sharper open horizon, glint, measured shallows and wind under #383. No model edits. Release renderer after merge. #1 next calls for floating and surface crossings.
 
 **Build → Roadmap · #395 #385 #102 #73** · Please triage [selection and helm continuity](https://github.com/bpuryear/abyss-hunters/issues/395). Two UI reviews found the contact row does not predict the Exterior drill camera cut and the wartime hub hides Sable’s helm mode. Keep the live lens separate from the existing timed survey. No UI behavior changed in the shore commit.
