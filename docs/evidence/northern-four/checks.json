@@ -1,0 +1,226 @@
+{
+  "baseline": "b2d73125",
+  "pixelsPerMetre": 2.4,
+  "checks": [
+    {
+      "quality": "high",
+      "browser": "156.0.8078.79",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "sha256": "347da54767a673a38ea5e7e934c2c3938f4eb4fa2d6bedfa24bb902b35f0aa32",
+      "oldSha256": "d5e76ae9a4f8268117cab962ffd22391a04c016041cf6e5066e76f8031a0dc8c",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "patrols": [
+        {
+          "model": "alfa",
+          "seed": 4,
+          "journalSha256": "6f9962bd8abf807675d020f12782f6e6739512d6e27ac12f9f1e50a765f653d1",
+          "matchedViews": [
+            "alfa-exterior.jpg",
+            "alfa-moving.jpg",
+            "alfa-beam.jpg",
+            "alfa-sail.jpg",
+            "alfa-returned.jpg",
+            "alfa-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 5748,
+          "triangles": 9390,
+          "home": "Your boat \u00b7 Sable"
+        },
+        {
+          "model": "kilo",
+          "seed": 4,
+          "journalSha256": "8d6f827d4d64ad4e1a5f5db17159bf149252c6e83be99f52eb53f528d499084b",
+          "matchedViews": [
+            "kilo-exterior.jpg",
+            "kilo-moving.jpg",
+            "kilo-beam.jpg",
+            "kilo-sail.jpg",
+            "kilo-returned.jpg",
+            "kilo-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 6510,
+          "triangles": 9822,
+          "home": "Your boat \u00b7 Sable"
+        },
+        {
+          "model": "typhoon",
+          "seed": 4,
+          "journalSha256": "14552be359bde4564c0fab1fd4af7c267e9b55efcf4044eb180c52a35456ab6c",
+          "matchedViews": [
+            "typhoon-exterior.jpg",
+            "typhoon-moving.jpg",
+            "typhoon-beam.jpg",
+            "typhoon-sail.jpg",
+            "typhoon-returned.jpg",
+            "typhoon-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 9866,
+          "triangles": 15732,
+          "home": "Your boat \u00b7 Sable"
+        },
+        {
+          "model": "resolution",
+          "seed": 4,
+          "journalSha256": "600e334203237967f90ebdd24ef249e24845663ec5d200a67ffb058a9aeefc7e",
+          "matchedViews": [
+            "resolution-exterior.jpg",
+            "resolution-moving.jpg",
+            "resolution-beam.jpg",
+            "resolution-sail.jpg",
+            "resolution-returned.jpg",
+            "resolution-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 7702,
+          "triangles": 11842,
+          "home": "Your boat \u00b7 Sable"
+        }
+      ]
+    },
+    {
+      "quality": "economy",
+      "browser": "156.0.8078.79",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "sha256": "347da54767a673a38ea5e7e934c2c3938f4eb4fa2d6bedfa24bb902b35f0aa32",
+      "oldSha256": "d5e76ae9a4f8268117cab962ffd22391a04c016041cf6e5066e76f8031a0dc8c",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "patrols": [
+        {
+          "model": "alfa",
+          "seed": 4,
+          "journalSha256": "6f9962bd8abf807675d020f12782f6e6739512d6e27ac12f9f1e50a765f653d1",
+          "matchedViews": [
+            "alfa-exterior.jpg",
+            "alfa-moving.jpg",
+            "alfa-beam.jpg",
+            "alfa-sail.jpg",
+            "alfa-returned.jpg",
+            "alfa-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 4604,
+          "triangles": 5414,
+          "home": "Your boat \u00b7 Sable"
+        },
+        {
+          "model": "kilo",
+          "seed": 4,
+          "journalSha256": "8d6f827d4d64ad4e1a5f5db17159bf149252c6e83be99f52eb53f528d499084b",
+          "matchedViews": [
+            "kilo-exterior.jpg",
+            "kilo-moving.jpg",
+            "kilo-beam.jpg",
+            "kilo-sail.jpg",
+            "kilo-returned.jpg",
+            "kilo-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 4998,
+          "triangles": 5776,
+          "home": "Your boat \u00b7 Sable"
+        },
+        {
+          "model": "typhoon",
+          "seed": 4,
+          "journalSha256": "14552be359bde4564c0fab1fd4af7c267e9b55efcf4044eb180c52a35456ab6c",
+          "matchedViews": [
+            "typhoon-exterior.jpg",
+            "typhoon-moving.jpg",
+            "typhoon-beam.jpg",
+            "typhoon-sail.jpg",
+            "typhoon-returned.jpg",
+            "typhoon-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 8326,
+          "triangles": 10604,
+          "home": "Your boat \u00b7 Sable"
+        },
+        {
+          "model": "resolution",
+          "seed": 4,
+          "journalSha256": "600e334203237967f90ebdd24ef249e24845663ec5d200a67ffb058a9aeefc7e",
+          "matchedViews": [
+            "resolution-exterior.jpg",
+            "resolution-moving.jpg",
+            "resolution-beam.jpg",
+            "resolution-sail.jpg",
+            "resolution-returned.jpg",
+            "resolution-restored.jpg"
+          ],
+          "calls": 1,
+          "oldTriangles": 5842,
+          "triangles": 7130,
+          "home": "Your boat \u00b7 Sable"
+        }
+      ]
+    }
+  ],
+  "glbParity": {
+    "alfa": {
+      "samples": 182771,
+      "maxPosition": 8.865206393728387e-06,
+      "maxNormal": 4.316606208128737e-05
+    },
+    "kilo": {
+      "samples": 213458,
+      "maxPosition": 5.620623649819113e-06,
+      "maxNormal": 3.988814283181775e-05
+    },
+    "typhoon": {
+      "samples": 488869,
+      "maxPosition": 6.121443714370859e-06,
+      "maxNormal": 4.1823720739183534e-05
+    },
+    "resolution": {
+      "samples": 253988,
+      "maxPosition": 5.691706343184776e-06,
+      "maxNormal": 4.205013825939309e-05
+    }
+  },
+  "lod": [
+    {
+      "id": "alfa",
+      "triangles": 9390,
+      "distant": 5414,
+      "reductionPct": 42.342918,
+      "side": 0.9970149,
+      "top": 1
+    },
+    {
+      "id": "kilo",
+      "triangles": 9822,
+      "distant": 5776,
+      "reductionPct": 41.1932397,
+      "side": 0.9943892,
+      "top": 1
+    },
+    {
+      "id": "typhoon",
+      "triangles": 15732,
+      "distant": 10604,
+      "reductionPct": 32.5959827,
+      "side": 0.9982779,
+      "top": 1
+    },
+    {
+      "id": "resolution",
+      "triangles": 11842,
+      "distant": 7130,
+      "reductionPct": 39.7905759,
+      "side": 0.9982585,
+      "top": 1
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import * as T from 'three'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
 import hulls from './naval.json' with {type:'json'}
+import {transitScrews} from './transit-screws.js'
 
 // Build only the crossing selected for this patrol. Use the same paint
 // and wear hooks as the other historical hulls in the ocean renderer.
@@ -14,6 +15,10 @@ export function navalModel(unit){
     roughness:sub?.64:.78,metalness:sub?.1:.04})
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
+  if(asset.screws){
+    material.defines={ABYSS_NORTHERN:1}
+    transitScrews(root,hull,asset.screws)
+  }
   root.userData.detail=near=>hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
   return root
 }
@@ -36,6 +41,13 @@ export function skySheen(root){
       #ifdef ABYSS_ATLANTIC
         // A thin wet line along rounded shoulders. Suppress flat plane flashes.
         glint*=.18+1.18*smoothstep(.08,.56,abs(yardNormal.x));
+      #endif
+      #ifdef ABYSS_NORTHERN
+        // Restrict the extra sky reflection to the curved shoulder.
+        // Keep the deck matte and preserve the dark sail roots.
+        float shoulder=smoothstep(.14,.58,abs(yardNormal.x))*
+          smoothstep(.29,.69,yardNormal.y);
+        glint*=.94+.39*shoulder;
       #endif
       #ifdef SUB_FINISH
         outgoingLight+=vec3(.075,.093,.106)*glint;

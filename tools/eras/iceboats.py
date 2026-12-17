@@ -1,8 +1,10 @@
 """Late Cold War exterior studies. Blender metres, bow +Y, surfaced at Z=0."""
 import sys
+sys.dont_write_bytecode = True
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from yard import *
+import alfa_fit, kilo_fit, resolution_fit, typhoon_fit
 
 coal, edge, shadow, salt = '28353e', '566873', '101a21', 'c2c8ba'
 bronze = '987450'
@@ -31,6 +33,15 @@ def curve(x,p):
     return copysign(abs(x)**p,x)
 
 
+def centreline(y):
+    # Fair Kilo's lower shaft into the afterbody over the last four frames.
+    # A centred shaft at midships height exposed 1.19 m of the screw.
+    if draw is kilo:
+        t = max(0,min(1,(-y-16)/14))
+        return axis-1.92*t*t*(3-2*t)
+    return axis
+
+
 def body(stations, exponent, paint, belly):
     # Stations run from the tail to the stem. Keel flattens on the ice boat.
     rows = []
@@ -39,7 +50,7 @@ def body(stations, exponent, paint, belly):
         for i in range(56):
             a = tau*i/56
             row.append((r*beam*curve(sin(a),exponent), y,
-                        axis+r*height*curve(cos(a),exponent)))
+                        centreline(y)+r*height*curve(cos(a),exponent)))
         rows.append(row)
 
     def color(i,j):
@@ -134,37 +145,18 @@ def walk(a,b,w,z):
         stripe(-w+.14,y,z+.018,w-.14,y,.045,shadow)
 
 
-def sail(y,z,w,d,h,levels,color,masts):
+def sail(y,z,w,d,h,levels,color,details):
     # A curved brow and a tighter run aft. Levels define height, breadth,
     # half-length and longitudinal offset relative to the bridge centre.
     rows = []
     for t,r,l,o in levels:
         rows.append([(w*r*curve(cos(a),.69)*(1+.15*sin(a)),
                       y+d*(l*curve(sin(a),.69)+o),z+h*t) for a in (i*tau/32 for i in range(32))])
-    skin(rows,lambda i,j: edge if j==len(rows)-2 else color,coal)
-    top = z+h
-    for i in range(2,14):
-        p,q = V(rows[-3][i]),V(rows[-3][i+1])
-        def at(f,t):
-            v = p.lerp(q,f)
-            return (v.x*1.016,y+(v.y-y)*1.012,v.z+t)
-        add([at(.06,.04),at(.94,.04),at(.94,.48),at(.06,.48)],shadow)
-        add([at(.11,.33),at(.89,.33),at(.89,.44),at(.11,.44)],'6995a4')
-    box(0,y+d*.34,top,1.5,1.8,.16,edge,.37,shadow)
-    for s in sides:
-        x = s*.63
-        rod((x,y+d*.34-.72,top+.16),(x,y+d*.34+.63,top+.16),.055,ash)
-        post(x,y+d*.34+.61,top+.16,.087,.29,orange if s<0 else '58c692')
-    for off,x,r,k in masts:
-        yy = y+d*off
-        post(x,yy,top-.7,r*1.42,.95,edge)
-        post(x,yy,top+.24,r,k,steel,10,.81)
-        post(x,yy,top+k,r*1.12,.52,shadow)
-        post(x,yy,top+k+.52,r,.11,salt)
-        if r>.25:
-            box(x,yy,top+k+.6,2.1,.42,.32,edge,.14,ash)
-        else:
-            post(x,yy,top+k+.6,.042,1.15,edge,5)
+    if details is resolution_fit:
+        skin(rows,details.paint,details.brow)
+    else:
+        skin(rows,lambda i,j: edge if j==len(rows)-2 else color,coal)
+    details.fit(rows,z+h)
 
 
 def fin(x,y,z,span,chord,sweep,vertical=False):
@@ -180,30 +172,50 @@ def fin(x,y,z,span,chord,sweep,vertical=False):
     skin(rows,lambda i,j: edge if i in (0,15) else coal)
 
 
-def screw(x,y,r):
-    rod((x,y+4,axis),(x,y,axis),r*.27,coal,16,.55)
-    for i in range(7):
+def screw(x,y,r,axis):
+    # The stern bearing stays on the boat. The detachable hub and blades
+    # share a pivot on the shaft. All winding and detail here is game art.
+    center = y+r*.42
+    rod((x,y+4,axis),(x,center+.23*r,axis),r*.24,coal,16,.67)
+    rod((x,center+.31*r,axis),(x,center+.216*r,axis),r*.186,edge,16)
+    screws.append((x,center,r,axis))
+
+
+def rotor(x,y,r,axis):
+    # Use the museum screw's broad flukes on Resolution, narrower blades
+    # in the twin ducts. Handedness and the number of turns are visual.
+    count,skew,width = {'alfa':(5,.43,.44),'kilo':(6,.33,.36),
+                        'typhoon':(7,.34,.33),'resolution':(7,.64,.39)}[base.name]
+    hand = -1 if x<0 else 1
+    rows = []
+    for depth,rad in [(-.33,.032),(-.28,.111),(-.15,.194),(.04,.208),(.216,.165)]:
+        rows.append([(x+r*rad*cos(tau*i/24),y+r*depth,axis+r*rad*sin(tau*i/24))
+                     for i in reversed(range(24))])
+    skin(rows,'9e7f56',bronze)
+    for blade in range(count):
         rows = []
-        for a,b,w in [(.13,0,.12),(.54,.2,.21),(.83,.42,.18),(.98,.61,.1),(1,.74,.025)]:
-            u = i*tau/7+b
+        for u,w,b,pitch in [(.15,.5,0,.078),(.27,.75,-.07,.107),(.42,1,-.12,.139),
+                (.63,.99,.03,.147),(.81,.8,.33,.115),(.94,.46,.72,.065),(.989,.18,.94,.028),(1,.033,1,.006)]:
             row = []
-            for j in range(8):
-                v = tau*j/8
-                t = w*cos(v)
-                row.append((x+r*(a*cos(u)-t*sin(u)),y+r*(.33+.46*t+.03*sin(v)),
-                            axis+r*(a*sin(u)+t*cos(u))))
+            for j in range(10):
+                a = tau*j/10
+                t = cos(a)
+                angle = tau*blade/count+hand*skew*b+t*width*w
+                depth = hand*pitch*t+(.036-.031*u)*sin(a)-.041*u
+                row.append((x+r*u*cos(angle),y+r*depth,axis+r*u*sin(angle)))
             rows.append(row[::-1])
-        skin(rows,bronze,bronze)
+        skin(rows,lambda i,j: 'b19469' if i<5 else bronze,bronze)
 
 
 def tail(y,span,chord,up,down,radius):
+    axis = centreline(y)
     fin(0,y,axis,up,chord*1.23,1.9,True)
     fin(0,y,axis,-down,chord,1.2,True)
     for sign in sides:
         fin(0,y,axis,span*sign,chord,1.23)
         if twin:
             x = sign*5.7
-            rod((x,y+12,axis),(x,y-9,axis),3.24,coal,24,.41)
+            rod((x,y+12,axis),(x,-84.5,axis),3.24,coal,24,.27)
             # Deep annular shrouds at the twin sterns.
             for i in range(40):
                 def point(j,r,t):
@@ -215,9 +227,9 @@ def tail(y,span,chord,up,down,radius):
             for s in sides:
                 rod((x,-84.5,axis),(x+s*(radius+.25),-84.5,axis),.33,coal,8)
                 rod((x,-84.5,axis),(x,-84.5,axis+s*(radius+.25)),.33,coal,8)
-            screw(x,-base.L,radius)
+            screw(x,-base.L,radius,axis)
     if not twin:
-        screw(0,-base.L,radius)
+        screw(0,-base.L,radius,axis)
 
 
 def typhoon():
@@ -230,15 +242,15 @@ def typhoon():
     walk(-35,52,1.27,4.5)
     for sign in sides:
         for i in range(10):
-            x,y = sign*4.08,-3+5.35*i
+            x,y = sign*4.08,-1.1+5.35*i
             box(x,y,4.49,4.37,5,.06,shadow,.66)
             box(x,y,4.55,4.13,4.79,.05,'404c55',.57)
             stripe(x-1.44,y,4.62,x+1.44,y,.08,edge)
-    hatch(51,4.5,1.04)
-    hatch(-33,4.5,1)
-    sail(-18,4.5,3.42,10.6,10.4,[(-.4,2.35,2.32,-.45),(.09,2.08,1.9,-.46),
+    hatch(52,4.5,1.04)
+    hatch(-48,3.84,1)
+    sail(-18,4.5,3.42,10.6,10.4,[(-.4,2.35,2.19,-.45),(.09,2.08,1.81,-.46),
          (.23,1.73,1.49,-.23),(.29,1.39,1.27,-.12),(.34,1.05,1.08,-.03),(.49,1,1,0),(.9,.97,.98,0),(.98,.97,.98,0),
-         (1,.93,.95,0)],'2d3c48',[(.07,.66,.15,4),(-.1,-.3,.19,3.1),(-.37,.5,.38,2),(-.59,0,.12,4.8)])
+         (1,.93,.95,0)],'2d3c48',typhoon_fit)
     tail(-76,12.2,8.4,10.6,7.7,3.5)
 
 
@@ -253,16 +265,10 @@ def kilo():
     hatch(15.4,3.94,.69,False)
     sail(5,3.94,1.54,7.65,5.83,[(-.25,1.27,1.17,-.06),(.1,1.1,1.05,0),
         (.74,1,1,0),(.86,1,.98,0),(.983,1,.98,0),(1,.96,.95,0)],'354650',
-        [(.05,0,.13,3.6),(-.18,.36,.12,2.4),(-.41,-.22,.32,1.7),(-.69,0,.12,3)])
+        kilo_fit)
     for s in sides:
-        for z in (5.16,7.48):
-            box(s*1.61,5.97,z,.085,.78,.69,ash,.03)
-            box(s*1.66,5.97,z+.08,.071,.61,.53,shadow,.027)
-        for i in range(7):
-            box(s*1.56,3.23+i*.32,5.28,.08,.14,.65,shadow)
-        rod((s*1.7,2.74,4.98),(s*1.7,8.31,4.98),.062,edge)
         fin(0,24,-1,s*6.7,2.93,.88)
-    tail(-30,5.93,3.52,6.2,4.53,2.44)
+    tail(-30,5.93,3.52,8.12,2.61,2.44)
 
 
 def alfa():
@@ -276,7 +282,7 @@ def alfa():
     sail(9,2.08,1.61,5.35,5.2,[(-.34,2.25,3,-.63),(.04,1.84,2.45,-.48),
         (.17,1.41,1.85,-.29),(.39,1.15,1.42,-.2),(.68,1,1.1,-.14),
         (.855,.87,.88,-.09),(.977,.87,.88,-.09),(1,.78,.8,-.1)],'394a53',
-        [(.02,.19,.15,2.8),(-.31,-.14,.23,1.5),(-.58,.12,.09,3.17)])
+        alfa_fit)
     for s in sides:
         fin(0,26,-2.53,s*6.42,2.38,.65)
     tail(-33,6.75,4.5,7,4.5,2.8)
@@ -300,23 +306,43 @@ def resolution():
     hatch(13,2.49,.69,False)
     sail(23.4,2.49,1.36,7.5,6.54,[(-.47,1.52,1.29,-.04),(.1,1.1,1.04,0),
          (.46,1,1,0),(.88,.96,.96,0),(.985,.96,.96,0),(1,.91,.94,0)],coal,
-         [(.11,-.26,.16,4.13),(-.11,.3,.13,3.43),(-.27,-.24,.14,1.76),(-.52,0,.26,2.33)])
+         resolution_fit)
     tail(-55,7.32,5.56,7.88,4.83,3.3)
 
 
-def export():
-    mesh = bpy.data.meshes.new(base.name)
-    mesh.from_pydata(base.v,[],base.f)
+def build_mesh(name, first, end, pivot):
+    mesh = bpy.data.meshes.new(name)
+    v,f,c = first
+    v1,f1,c1 = end
+    points = [V(p)-pivot for p in base.v[v:v1]]
+    mesh.from_pydata(points,[],[tuple(i-v for i in face) for face in base.f[f:f1]])
     mesh.update()
     paint = mesh.color_attributes.new(name='Paint',type='BYTE_COLOR',domain='CORNER')
-    paint.data.foreach_set('color_srgb',base.colors)
+    paint.data.foreach_set('color_srgb',base.colors[c:c1])
     uv = mesh.uv_layers.new(name='Tile 4m')
     for face in mesh.polygons:
-        face.use_smooth = face.index in smooth
+        face.use_smooth = face.index+f in smooth
         k = max(range(3),key=lambda i:abs(face.normal[i]))
         for j in face.loop_indices:
-            p = base.v[mesh.loops[j].vertex_index]
+            p = base.v[v+mesh.loops[j].vertex_index]
             uv.data[j].uv = [p[i]/4 for i in range(3) if k!=i]
+    return mesh
+
+
+def offset():
+    return len(base.v),len(base.f),len(base.colors)
+
+
+def export():
+    start = (0,0,0)
+    end = offset()
+    parts = []
+    for x,y,r,shaft in screws:
+        first = offset()
+        rotor(x,y,r,shaft)
+        parts.append((first,offset(),V((x,y,shaft))))
+    # Keep the existing single-object fleet contact sheet input.
+    mesh = build_mesh(base.name,start,offset(),V((0,0,0)))
     obj = bpy.data.objects.new(base.name,mesh)
     bpy.context.collection.objects.link(obj)
     mat = bpy.data.materials.new('Weathered marine finish')
@@ -341,7 +367,31 @@ def export():
     assert len(mesh.loop_triangles)<22000
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(base.out/(base.name+'.blend')),compress=True)
-    bpy.ops.export_scene.gltf(filepath=str(base.out/(base.name+'.glb')),export_vertex_color='ACTIVE',export_animations=False)
+    obj.data = build_mesh(base.name+' body',start,end,V((0,0,0)))
+    obj.data.materials.append(mat)
+    bpy.data.meshes.remove(mesh)
+    scene = bpy.context.scene
+    scene.frame_start,scene.frame_end,scene.render.fps = 0,192,24
+    for first,last,pivot in parts:
+        name = ('Port' if pivot.x<0 else 'Starboard' if pivot.x>0 else 'Main')+'Screw'
+        child = bpy.data.objects.new(name,build_mesh(name,first,last,pivot))
+        bpy.context.collection.objects.link(child)
+        child.parent = obj
+        child.location = pivot
+        child.data.materials.append(mat)
+        turns = {'typhoon':3,'alfa':6,'kilo':4,'resolution':3}[base.name]
+        child['turns'] = -turns if pivot.x<0 else turns
+        # Blender +Y maps to game -Z. Sample as a continuous quaternion track.
+        for frame in (0,192):
+            child.rotation_euler.y = -child['turns']*tau*frame/192
+            child.keyframe_insert('rotation_euler',index=1,frame=frame)
+        for point in child.animation_data.action.fcurves[0].keyframe_points:
+            point.interpolation = 'LINEAR'
+    scene.frame_set(0)
+    bpy.ops.wm.save_as_mainfile(filepath=str(base.out/(base.name+'-rig.blend')),compress=True)
+    bpy.ops.export_scene.gltf(filepath=str(base.out/(base.name+'.glb')),export_vertex_color='ACTIVE',
+                              export_animation_mode='SCENE',export_anim_scene_split_object=False,
+                              export_frame_range=True,export_extras=True)
 
 
 for draw,length,beam,height,draft in [(typhoon,175,11.5,8,12),(kilo,72.6,4.95,4.95,6.2),
@@ -350,5 +400,6 @@ for draw,length,beam,height,draft in [(typhoon,175,11.5,8,12),(kilo,72.6,4.95,4.
     axis = height-draft
     twin = draw==typhoon
     smooth = set()
+    screws = []
     draw()
     export()

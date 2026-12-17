@@ -53,10 +53,14 @@ for(const unit of navalRegister){
   if(process.argv[2]){
     const data=readFileSync(join(process.argv[2],unit.model+'.glb'))
     const json=JSON.parse(data.toString('utf8',20,20+data.readUInt32LE(12)))
-    assert.equal(json.meshes.length,1)
-    const [prim]=json.meshes[0].primitives
-    for(const k of ['TEXCOORD_0','NORMAL','COLOR_0','POSITION'])assert.ok(k in prim.attributes)
-    assert.equal(json.accessors[prim.indices].count,g.index.count)
+    assert.equal(json.meshes.length,1+(model.userData.screws?.length??0))
+    let count=0
+    for(const mesh of json.meshes){
+      const [prim]=mesh.primitives
+      for(const k of ['TEXCOORD_0','NORMAL','COLOR_0','POSITION'])assert.ok(k in prim.attributes)
+      count+=json.accessors[prim.indices].count
+    }
+    assert.equal(count,g.index.count)
     row.sha256=createHash('sha256').update(data).digest('hex')
   }
   rows.push(row)
