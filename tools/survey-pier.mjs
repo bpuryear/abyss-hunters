@@ -4,21 +4,23 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {createHash} from 'node:crypto'
 import {captainKey,loadCaptain,nextCaptain,saveCaptain} from '../captain-save.js'
-import {startCareerPatrol} from '../captain-patrol.js'
+import {prepareDeparture} from '../captain-flow.js'
 import {record} from '../single-check.js'
 import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
 
 import {serviceLedger} from '../captain-review.js'
 
-const out=process.env.OUT||'/tmp/survey-pier'
+const volunteer=process.argv.includes('--volunteer')
+const mission=volunteer?'explore':'survey'
+const out=process.env.OUT||(volunteer?'/tmp/vol-pier':'/tmp/survey-pier')
 const {port}=JSON.parse(await readFile('docs/evidence/morrow-history/report.json'))
 const decode=value=>loadCaptain({getItem:key=>key===captainKey?value:null})
 function approach(){
   let raw=port
   const storage={getItem:()=>raw,setItem:(key,value)=>{raw=value}}
-  const career=nextCaptain(loadCaptain(storage).career,'survey')
-  const s=startCareerPatrol('survey',false,8,true),inputs=[[0,'ocean207-2',0,'manual']]
+  const career=nextCaptain(loadCaptain(storage).career,mission,volunteer)
+  const {state:s,inputs}=prepareDeparture(career)
   function helm(key,value){
     order(s,key,value)
     record(inputs,s,key,value)
@@ -26,8 +28,9 @@ function approach(){
   function advance(to){
     while(!s.result&&s.time<to){step(s);respond(s)}
   }
-  helm('heading',22)
+  if(!volunteer)helm('heading',22)
   advance(480)
+  if(volunteer)helm('volunteerSurvey')
   helm('speed',0)
   advance(550)
   assert.equal(s.battle.career.survey.at,549)
@@ -42,7 +45,7 @@ const first=decode(port).career
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
+const report={mission,sha256:createHash('sha256').update(body).digest('hex'),errors:[],runs:[],passed:false}
 let browser
 
 async function play(width,height,scale,route){
@@ -102,7 +105,7 @@ async function play(width,height,scale,route){
     await enter('[data-act=saveCaptain]')
     await p.getByText('Patrol saved',{exact:true}).waitFor()
     const raw=await slot(),{career,replay}=decode(raw)
-    assert.equal(career.mission,'survey')
+    assert.equal(career.mission,mission)
     assert.deepEqual(career.portReport,first.portReport)
     assert.equal(serviceLedger(career).followupAssists,0)
     assert.equal(replay.state.time,before.time)
@@ -129,9 +132,11 @@ async function play(width,height,scale,route){
     assert.deepEqual(run.approach.helm,[255,9,38])
     await shot('approach')
     await orders('offer',true)
+    assert.match(run.offer,/Weather report sent/)
     assert.match(run.offer,/West Pier · In range/)
     assert.match(run.offer,/06:20 UTC/)
-    assert.match(run.offer,/West Pier assist/)
+    assert.match(run.offer,/Optional · Take supplies/)
+    assert.match(run.offer,/Deliver to Faslane for one West Pier assist/)
     if(take)await enter(button)
     else await press('Escape')
     assert.ok(!await p.isVisible('#patrolDesk'))
@@ -142,16 +147,21 @@ async function play(width,height,scale,route){
     assert.ok(run.distance<=400)
     run.inputs=inputs
     assert.deepEqual(inputs.filter(row=>row[1]==='takeSupplies'),take?[[960,'takeSupplies',null]]:[])
+    assert.deepEqual(inputs.filter(row=>row[1]==='volunteerSurvey'),volunteer?[[480,'volunteerSurvey',null]]:[])
+    assert.equal(state.battle.career.survey.volunteeredAt,volunteer?480:undefined)
     assert.equal(state.battle.career.survey.at,549)
     assert.equal(state.battle.career.suppliesAt,take?960:undefined)
     await shot('resumed')
     await orders('restored',!take)
+    if(take)assert.match(run.restored,/Deliver supplies to Faslane for one West Pier assist/)
+    else assert.equal(run.restored,run.offer)
     await press('Escape')
     // Manual helm to East exit. The survey has no Auto control.
     await setHelm('heading',43)
     await setHelm('speed',16)
     await advance(1216)
     await orders('closed',false)
+    assert.match(run.closed,take?/Report sent · Supplies aboard/:/Weather report sent/)
     await press('Escape')
     await advance('port')
     run.returned=await p.innerText('#panel[open]')
@@ -161,13 +171,16 @@ async function play(width,height,scale,route){
     assert.deepEqual(saved.career.portReport,first.portReport)
     run.result=saved.career.secondReport
     run.ledger=serviceLedger(saved.career)
+    assert.equal(run.result.volunteeredAt,volunteer?480:undefined)
     assert.equal(run.result.reportedAt,549)
     assert.equal(run.result.suppliesAt,take?960:undefined)
     assert.equal(run.result.time,1627)
-    assert.equal(run.ledger.assigned,1)
-    assert.equal(run.ledger.completed,1)
-    assert.equal(run.ledger.assisted,0)
+    assert.equal(run.ledger.assigned,Number(!volunteer))
+    assert.equal(run.ledger.completed,Number(!volunteer))
+    assert.equal(run.ledger.assisted,Number(volunteer))
     assert.equal(run.ledger.followupAssists,Number(take))
+    assert.match(run.returned,/Weather report sent to Morrow/)
+    assert.equal(run.returned.includes('West Pier supplies delivered'),take)
     assert.equal(run.returned.includes('West Pier assist'),take)
     const settled=await slot()
     for(let visit=0;visit<2;visit++){
@@ -180,9 +193,12 @@ async function play(width,height,scale,route){
       const record=await p.innerText('#captainReview')
       if(!visit)run.record=record
       else assert.equal(record,run.record)
-      for(const attr of ['data-completed','data-assigned'])assert.equal(await p.getAttribute('#reviewTotals',attr),'1')
+      for(const attr of ['data-completed','data-assigned'])assert.equal(await p.getAttribute('#reviewTotals',attr),String(Number(!volunteer)))
+      assert.equal(await p.getAttribute('#reviewTotals','data-assisted'),String(Number(volunteer)))
+      if(volunteer)assert.match(record,/None assigned/)
       assert.equal(await p.getAttribute('#reviewTotals','data-followups'),String(Number(take)))
       assert.equal(record.includes('West Pier assists'),take)
+      assert.equal(record.includes('Delivered to Faslane'),take)
       assert.equal(await slot(),settled)
       if(visit)await shot('record')
     }

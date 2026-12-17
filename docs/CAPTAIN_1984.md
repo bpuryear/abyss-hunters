@@ -929,3 +929,15 @@ Using Lark’s starting position put the first assigned West return 14 seconds b
 An independent Astra reader given the West Sound screen correctly identified the missed pickup, delivery requirement, both return ranges and risk of the East closure. They were unsure what Island mail requires before selecting it. Human understanding remains open.
 
 Build with `npm run build && npm run offline`. Run `node tools/free-mail.mjs` for [eight browser runs](evidence/mail-estimates/report.json) and `node tools/captain-estimates.mjs --course` for [24 previews](evidence/mail-estimates/courses.json) at 1440×900/120% and 1920×1080/100%. Both decisions at 06:08:32 led to the same East return at 06:21:07. Only delivery added an assist. Previewing kept the port save unchanged.
+
+### From volunteering to a second request
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #5 · #6 · #9 · #102. Start a new free patrol from the [June 18 port save](evidence/morrow-history/report.json) with Morrow waiting. Volunteer for the weather survey and send the report at Linden Roads. If time remains, West Pier now [offers supplies in Orders](evidence/volunteer-pier/1440-bypass-offer.jpg). Collect within 400 m through 06:20 UTC. Sailing past leaves the survey credit intact. Returning with supplies earns a separate West Pier assist. Cargo still aboard at ceasefire earns none.
+
+Run `npm run build && npm run offline`, then `node tools/survey-pier.mjs --volunteer`. The [paired runs](evidence/volunteer-pier/report.json) restore a simulated approach at 06:16, 161 m from the pier, after volunteering at 06:08 and reporting at 06:09:09. In Chromium the player takes supplies or passes, saves, reloads, manually sails East and checks the service record twice. [Passing](evidence/volunteer-pier/1920-bypass-record.jpg) and [delivering](evidence/volunteer-pier/1440-take-record.jpg) both returned at 06:27:07. Pickup itself consumed no simulated time. Both routes had already made the detour.
+
+Run `node --test captain-survey-pier.test.js captain-survey-pier-history.test.js` for the direct return, delivery, ceasefire at sea, replay, altered saves, timeline and headlines. The departure event `pier-after-volunteer-report` keeps earlier voyages on their original rules. Both [archived volunteer saves](evidence/volunteer-survey/report.json) still sent the report and refused the new pickup at the same position.
+
+One independent Astra reader recognized the completed report, four remaining minutes and delivery requirement. They were unsure about pickup time and the value of an assist. Human discovery remains open.
+
+For the [assigned comparison](evidence/volunteer-pier/assigned.json) run `node tools/survey-pier.mjs` without the flag. The same pickup and return earned one assignment instead of a free patrol assist. Separately, `node tools/captain-volunteer.mjs` [plays the invitation from departure](evidence/volunteer-pier/depart.json). Morrow sailed after the report and stayed when the player ignored the request. Both comparisons ran at 1440×900 with 120% text and 1920×1080 with 100% text on the same offline build.

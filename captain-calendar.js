@@ -62,6 +62,8 @@ export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1
 export const pierSite={name:'West Pier',x:-1000,y:2500,radius:400,cargo:'Supplies',due:pickupDue('replacement')}
 // Only the replacement morning without a survey or recorder request has
 // a spare pier pickup for a free captain. Preserve already-sailed journals.
+// New free patrols can also answer the pier after volunteering for Morrow.
+export const volunteerPierWindow='pier-after-volunteer-report'
 export const freePierWindow='west-pier-volunteer'
 export const offersFreePier=(seed,replacement)=>seed===7&&replacement
 export const collectedFreePier=c=>c.mission==='explore'&&c.events.includes(freePierWindow)&&
@@ -71,7 +73,8 @@ export function optionalSupplies(s){
   const c=s.battle?.career
   if(s.result||s.time>pierSite.due)return
   if(c?.freePier&&!c.pickup)return pierSite
-  if(c?.mission==='survey'&&c.morrowWindow&&!c.legacy&&c.survey.at&&!c.suppliesAt){
+  if(c?.survey?.at&&c.morrowWindow&&!c.legacy&&!c.suppliesAt&&
+    (c.mission==='survey'||c.volunteerPier&&c.survey.volunteeredAt)){
     // Even full speed with a favourable current covers less than 16 m per tick.
     const reach=pierSite.radius+(pierSite.due-s.time)*16
     if(Math.hypot(s.x-pierSite.x,s.y-pierSite.y)<=reach)return pierSite

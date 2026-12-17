@@ -18,7 +18,7 @@ export function freePickupJob(career){
 
 export function pierFollowupAt(career){
   const result=career.secondReport??career.ending
-  if(career.mission==='survey'&&result?.reportedAt!=null||
+  if((career.mission==='survey'||career.mission==='explore'&&result?.volunteeredAt)&&result?.reportedAt!=null||
     career.mission==='recovery'&&result?.collectedAt!=null)return result.suppliesAt
 }
 
