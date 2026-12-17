@@ -8,7 +8,7 @@ import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
 import {statementNotice} from './captain-watch.js'
-import {campaignStamp,utc,ceasefireAt} from './captain-calendar.js'
+import {campaignStamp,trafficUTC,utc,ceasefireAt} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
 import {holdWindow,passageWindows,projectHold} from './passage-window.js'
@@ -50,7 +50,8 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
     revised={hold,minLate,finish:projectHold(changed,schedule,restartSpeed).finish}
   }
   const arrived=inside(s)
-  const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main')
+  const publicClock=career&&!career.ferry&&!career.legacy&&!statementNotice(s)
+  const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main',publicClock?trafficUTC:undefined)
   const conflict=transitConflict(s,eta)
   const remaining=s.goal.hold-s.battle.plan.seconds
   const minLate=eta?s.time+eta+remaining-1-s.deadline:0
@@ -150,16 +151,33 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     if(minLate)return '≥'+minLate+' s late'
     if(route.schedule.unknown)return 'uncertain'
     if(pending)return 'wait applies after the assignment'
-    return finish?'ends '+clock(finish):'no full hold'
+    return finish?'ends '+stamp(finish):'no full hold'
   }
+  // The journal ceiling isn't a useful time scale. Use the same span for
+  // both exits and leave open-ended traffic striped to the right edge.
+  const booked=provisional&&offer&&!pending&&current.bookedFinish&&!(lossAt<=current.bookedFinish)
+  let spanSeconds=Math.max(1,s.deadline-s.time)
+  if(provisional){
+    let end=s.time+600
+    for(const route of [current,alternate]){
+      if(!pending&&route.finish)end=Math.max(end,route.finish)
+      for(const w of route.schedule.windows)end=Math.max(end,w.end>s.deadline?w.start:w.end)
+    }
+    if(booked)end=Math.max(end,current.bookedFinish)
+    spanSeconds=Math.ceil((end-s.time)/300)*300
+  }
+  const stamp=t=>provisional?utc(t,true)+' UTC':clock(t)
   function timing({schedule,lane,required,entry,eta,finish,bookedFinish,late,noWindow}){
     const {windows,unknown,delay}=schedule
-    const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
+    const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/spanSeconds))
     const bars=windows.map(w=>'<i style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></i>').join('')
     const pin=!pending&&finish?'<b style="left:'+pct(finish)+'%"></b>':''
-    const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+'</span>'
+    const option=booked&&bookedFinish?'<span class="bookedPin" style="left:'+pct(bookedFinish)+'%"></span>':''
+    const scale=provisional?'<span class="exitScale"><span>Now</span><span>+'+spanSeconds/60+' min</span></span>':''
+    const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+option+'</span>'+scale
     const convoy=windows.filter(w=>w.source==='Convoy')
-    const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':clock(w.start))+'–'+(w.end>s.deadline?'limit':clock(w.end)))
+    const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':provisional?utc(w.start,true):clock(w.start))+
+      (w.end>s.deadline&&provisional?' · end unknown':'–'+(w.end>s.deadline?'limit':stamp(w.end))))
     // Every scheduled stripe needs a readable time, including the second
     // interval when the live strip already reports an earlier closure.
     const posted=windows.filter(w=>w.source!=='Convoy').sort((a,b)=>a.start-b.start)
@@ -168,11 +186,11 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
         notes.push(w.source+' · '+utc(w.start)+'–'+utc(w.end)+' UTC · Holds reset')
         continue
       }
-      const span=clock(w.start)+'–'+clock(w.end)
+      const span=provisional?trafficUTC(w.start,w.end):clock(w.start)+'–'+clock(w.end)
       if(!lane.text.includes(span)||posted.length>1&&lane.text.includes('Tern + transit'))
         notes.push(w.source+' · '+span)
     }
-    if(delay)notes.unshift(delay.name+' may yield at '+clock(delay.start))
+    if(delay)notes.unshift(delay.name+' may yield at '+stamp(delay.start))
     if(unknown)notes.push('Convoy timing uncertain')
     if(eta&&entry!=='On station'){
       const arrival=s.time+eta
@@ -191,11 +209,11 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
         else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+utc(finish,true)+' UTC':''))
       }
     }
-    if(provisional&&offer&&!pending&&bookedFinish&&!(lossAt<=bookedFinish)){
+    if(booked&&bookedFinish){
       const change=finish&&!(lossAt<=finish)?' · '+delta(bookedFinish-finish):''
-      notes.push('If booked '+utc(bookedFinish,true)+' UTC'+change)
+      notes.push('● If booked '+utc(bookedFinish,true)+' UTC'+change)
     }
-    return (offer&&!bars&&!pin?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
+    return (offer&&!bars&&!pin&&!option?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
@@ -205,7 +223,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     const compact=offer&&!crew.length
     return `<section${compact?' class="compactExit"':''}>
     ${compact?'':'<div>'+label+(showHolds&&!offer?' · Hold '+route.required+' s':'')+(route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':'')+'</div>'}
-    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?(exits?exitDistance(route.distance):'No ETA'):'ETA '+entry}</b></strong>
+    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?(exits?exitDistance(route.distance):'No ETA'):'ETA '+(provisional?stamp(s.time+route.eta):entry)}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}

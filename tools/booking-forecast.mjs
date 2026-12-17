@@ -9,6 +9,7 @@ import {record} from '../single-check.js'
 import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
 
+const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'/tmp/booking-play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const {slots,startSlot}=JSON.parse(await readFile('docs/evidence/recorder-recovery/reid.json'))
@@ -34,7 +35,46 @@ const raw=checkpoint(slots[startSlot])
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={browser:browser.version(),sha256:hash(body),checkpoint:hash(raw),runs:[],errors:[],passed:false}
+const report={baseline,browser:browser.version(),sha256:hash(body),checkpoint:hash(raw),runs:[],errors:[],passed:false}
+async function measureEast(page){
+  const east=page.locator('#passageReview section').first()
+  const text=await east.innerText()
+  assert.match(text,/East exit/)
+  assert.match(text,/North Haven · 06:30–06:35 UTC/)
+  assert.match(text,/Estimated finish 06:38:29 UTC/)
+  assert.match(text,/If booked 06:28:15 UTC · 10 min 14 s earlier/)
+  const positions=await east.evaluate(section=>{
+    const track=section.querySelector('.holdTrack')
+    const bounds=track.getBoundingClientRect()
+    const range=element=>{
+      const {left,right,width}=element.getBoundingClientRect()
+      return {left:left-bounds.left,right:right-bounds.left,width}
+    }
+    // North Haven lasts five minutes, longer than the earlier traffic.
+    const [closure]=Array.from(track.querySelectorAll('i'),range).sort((a,b)=>b.width-a.width)
+    const booked=track.querySelector('.bookedPin')
+    const visible=element=>{
+      const {left,right,top,bottom}=element.getBoundingClientRect()
+      return [top+1,bottom-1].every(y=>element.contains(document.elementFromPoint((left+right)/2,y)))
+    }
+    const line=Array.from(section.querySelectorAll('p')).find(p=>p.innerText.includes('If booked'))
+    const buttons=section.closest('#passageReview').querySelectorAll('footer button')
+    return {track:bounds.width,closure,unbooked:range(track.querySelector('b:not(.bookedPin)')),
+      booked:booked?range(booked):null,lineVisible:visible(line),buttonsVisible:Array.from(buttons,visible)}
+  })
+  assert.ok(positions.lineVisible)
+  assert.deepEqual(positions.buttonsVisible,[true,true,true])
+  if(baseline)assert.equal(positions.booked,null)
+  else{
+    assert.match(text,/ETA 06:26:46 UTC/)
+    assert.match(text,/Traffic 06:14:19–06:16:05 UTC/)
+    const {closure,booked,unbooked}=positions
+    assert.ok(closure.width>30)
+    assert.ok(booked?.width>0&&booked.right<closure.left)
+    assert.ok(unbooked.width>0&&unbooked.left>closure.right)
+  }
+  return positions
+}
 async function play(width,height,scale,choice){
   const run={width,height,scale,choice},url='http://localhost/play'
   report.runs.push(run)
@@ -64,8 +104,7 @@ async function play(width,height,scale,choice){
   assert.equal(await p.innerText('#panelTitle'),'Compare exits')
   run.review=await p.innerText('#panel[open] #passageReview')
   if(choice==='keep')await shot('compare')
-  assert.match(run.review,/Estimated finish 06:38:29 UTC/)
-  assert.match(run.review,/If booked 06:28:15 UTC · 10 min 14 s earlier/)
+  run.east=await measureEast(p)
   assert.deepEqual(await paused(),run.before)
   assert.equal(await slot(),raw)
   if(choice==='keep')await press('Escape')

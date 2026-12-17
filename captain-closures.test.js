@@ -218,3 +218,19 @@ test('No booking ETA for a closed offer, uncertain crossing, missing entry or pr
   assert.ok(west.schedule.unknown)
   assert.doesNotMatch(html,/If booked/)
 })
+
+test('Reid compares both exits against one UTC scale without using the journal limit',()=>{
+  const s=pierReturn(510,true)
+  const {html}=review(s)
+  assert.equal(html.match(/\+30 min/g)?.length,2)
+  assert.match(html,/ETA 06:26:46 UTC/)
+  assert.match(html,/Traffic 06:14:19–06:16:05 UTC/)
+  assert.match(html,/Convoy est. 06:12:09–06:12:42 UTC/)
+  assert.equal(html.match(/class="bookedPin"/g)?.length,1)
+  assert.doesNotMatch(html,/06:45 UTC|1440:00|ceasefire|statement/i)
+  const longer=structuredClone(s)
+  longer.deadline*=2
+  assert.equal(review(longer).html,html)
+  assert.ok(order(s,'bookExit'))
+  assert.doesNotMatch(review(s).html,/bookedPin|If booked/)
+})
