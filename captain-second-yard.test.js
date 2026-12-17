@@ -48,7 +48,7 @@ for(const [condition,dive,repair,yard] of [
 ]){
   test('West Pier delivery survives return, wait and accord with Sable '+condition,()=>{
     const {storage,first,time}=westPierReturn(dive,repair)
-    const report={time,collectedAt:459}
+    const report={time,exit:'East',collectedAt:459}
     if(yard)report.yard=yard
     function reload(){
       const slot=loadCaptain(storage)
@@ -74,6 +74,11 @@ for(const [condition,dive,repair,yard] of [
 test('Invalid second yard work cannot replace the port save',()=>{
   const {storage}=westPierReturn(true,false)
   const {career,raw}=loadCaptain(storage)
+  for(const exit of [null,0,"East exit","Unknown",{}]){
+    const invalid={...career,secondReport:{...career.secondReport,exit}}
+    assert.deepEqual(waitCaptain(invalid,raw,storage),{ok:false,reason:"invalid"})
+    assert.equal(storage.getItem(),raw)
+  }
   for(const yard of [null,{points:0,kits:0},{points:-1,kits:1},{points:101,kits:0},
     {points:0.5,kits:0},{points:0,kits:3},{points:3},{points:3,kits:0,ready:true}]){
     const invalid={...career,secondReport:{...career.secondReport,yard}}

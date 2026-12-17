@@ -65,6 +65,8 @@ export function yardSummary(report,day=18){
     (day===19?'Estimated ready ':'Ready ')+when.getUTCDate()+' June at '+when.toISOString().slice(11,19)+' UTC.'
 }
 
+const via=report=>report.exit?' via '+report.exit+' exit':''
+
 function firstPatrol(report,entry,hasFollowUp,interactive=true){
   const {responder,at,time,reliefAvailable}=report
   const transfer=hasFollowUp||at===null?'Morrow’s passengers were still waiting when Sable returned.':ferryCredit(report)
@@ -75,7 +77,7 @@ function firstPatrol(report,entry,hasFollowUp,interactive=true){
     'Lark cancelled her supply run.'
   return `<section>
     <h3>Patrol 1 · 18 June · ${firstDuty(report)}</h3>
-    <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
+    <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return${via(report)}</p>
     <p>${transfer} ${consequence}</p>
     ${report.yard?`<p>${yardSummary(report)}</p>`:''}
     ${creditLine(entry,1,!interactive?null:at==null?'return':responder==='none'?'notice':'transfer')}
@@ -138,7 +140,7 @@ function secondPatrol(career,entry){
   }
   return `<section>
     <h3>Patrol 2 · 19 June · ${title}</h3>
-    <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return':'06:45 at sea'}</p>
+    <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return'+via(secondReport):'06:45 at sea'}</p>
     <p>${outcome}</p>
     ${secondReport?.yard?`<p>${yardSummary(secondReport,19)}</p>`:''}
     ${creditLine(entry,2,event??(returned?'return':'accord'))}

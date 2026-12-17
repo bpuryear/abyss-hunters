@@ -154,7 +154,7 @@ function firstReturn(storage,mission,heading,reliefAvailable=true){
   assert.equal(saveCaptain(result.career,startCareerPatrol(mission),journal(),result.raw,storage).ok,false)
   const loaded=loadCaptain(storage)
   assert.deepEqual(loaded,{career:result.career,raw:result.raw,inPort:true})
-  assert.deepEqual(loaded.career.portReport,{mission,responder:s.battle.career.ferry.responder,
+  assert.deepEqual(loaded.career.portReport,{mission,exit:s.goal.name.split(' ')[0],responder:s.battle.career.ferry.responder,
     at:s.battle.career.ferry.at,time:s.time,reliefAvailable})
   assert.equal(loaded.career.calendar,new Date(Date.parse(c.departure)+s.time*1000).toISOString().replace('.000Z','Z'))
   return loaded
@@ -198,7 +198,7 @@ for(const [first,heading,responder,mission,nextHeading,at] of [
   const final=loadCaptain(storage)
   assert.deepEqual(final,{career:returned.career,raw:returned.raw,inPort:true})
   assert.deepEqual(final.career.portReport,c.portReport)
-  assert.deepEqual(final.career.secondReport,{time:live.time,collectedAt:at})
+  assert.deepEqual(final.career.secondReport,{time:live.time,exit:live.goal.name.split(' ')[0],collectedAt:at})
   assert.equal(nextCaptain(final.career,'explore'),null)
   assert.deepEqual(settleCaptain(c,live,saved.raw,storage),{ok:false,reason:'changed'})
   assert.equal(storage.getItem(captainKey),returned.raw)
@@ -212,4 +212,13 @@ test('no relief vessel makes a replacement available without a passenger transfe
   assert.equal(nextCaptain(port.career,'onward'),null)
   assert.ok(nextCaptain(port.career,'replacement'))
   assert.ok(nextCaptain(port.career,'explore'))
+})
+
+test('A bad return exit cannot authorize another departure or overwrite the port record',()=>{
+  const storage=memory()
+  const {raw,career}=firstReturn(storage,'ferry',22)
+  for(const exit of [null,0,'','east','West Pier','East exit',{}]){
+    assert.equal(nextCaptain({...career,portReport:{...career.portReport,exit}},'onward'),null)
+    assert.equal(storage.getItem(captainKey),raw)
+  }
 })

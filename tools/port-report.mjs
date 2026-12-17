@@ -60,7 +60,7 @@ for(const volunteer of [false,true]){
     continue
   }
   const evidence=await fixture(volunteer?'volunteer-pier/report':'survey-pier/returns')
-  assert.deepEqual(loadCaptain(storage).career.secondReport,evidence.runs.find(r=>r.take&&r.result.suppliesAt).result)
+  assert.deepEqual(loadCaptain(storage).career.secondReport,{...evidence.runs.find(r=>r.take&&r.result.suppliesAt).result,exit:'East'})
   cases.push([volunteer?'volunteer':'survey',raw])
 }
 

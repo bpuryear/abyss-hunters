@@ -130,6 +130,7 @@ async function play(mission){
     assert.equal(port.inPort,true)
     const result=run.record=port.career.portReport
     assert.equal(result.time,arrival)
+    assert.equal(result.exit,ferry?'East':'West')
     assert.equal(result.mission,mission)
     assert.equal(result.responder,ferry?'Sable':'Lark')
     assert.equal(result.at,ferry?451:900)
@@ -173,7 +174,7 @@ async function play(mission){
     assert.equal(settled.inPort,true)
     assert.deepEqual(settled.career.portReport,result)
     run.secondReport=settled.career.secondReport
-    assert.deepEqual(run.secondReport,{time:arrival,collectedAt:ferry?447:463})
+    assert.deepEqual(run.secondReport,{time:arrival,collectedAt:ferry?447:463,exit:ferry?'East':'West'})
     await resume(settled.raw)
     assert.equal(await p.innerText('#panel[open]'),final)
     await enter('#serviceRecord')

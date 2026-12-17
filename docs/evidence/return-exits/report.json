@@ -1,0 +1,104 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "1abfe5e16cf91bfef25eedab411963caf1d76e287bc619f2d4ee0f0df521a3d8",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "East",
+      "checkpoint": "6b562f5d40565c16f4871159d7ad625d0e1c9a6044d75e2c87d89714585ca0f6",
+      "arrival": {
+        "time": 1695,
+        "exit": "East",
+        "collectedAt": 459
+      },
+      "record": {
+        "times": "06:00 departure · 06:28:15 return via East exit",
+        "title": "Return to Faslane",
+        "second": 88095,
+        "focus": "East exit"
+      },
+      "reloaded": {
+        "times": "06:00 departure · 06:28:15 return via East exit",
+        "title": "Return to Faslane",
+        "second": 88095,
+        "focus": "East exit"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "East",
+      "checkpoint": "6b562f5d40565c16f4871159d7ad625d0e1c9a6044d75e2c87d89714585ca0f6",
+      "arrival": {
+        "time": 1695,
+        "exit": "East",
+        "collectedAt": 459
+      },
+      "record": {
+        "times": "06:00 departure · 06:28:15 return via East exit",
+        "title": "Return to Faslane",
+        "second": 88095,
+        "focus": "East exit"
+      },
+      "reloaded": {
+        "times": "06:00 departure · 06:28:15 return via East exit",
+        "title": "Return to Faslane",
+        "second": 88095,
+        "focus": "East exit"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "e4aae8200d1c000c47dd49311f8dc5b2267a1d56df251e978c07eb188c7a84f0",
+      "arrival": {
+        "time": 1825,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "record": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit"
+      },
+      "reloaded": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "e4aae8200d1c000c47dd49311f8dc5b2267a1d56df251e978c07eb188c7a84f0",
+      "arrival": {
+        "time": 1825,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "record": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit"
+      },
+      "reloaded": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

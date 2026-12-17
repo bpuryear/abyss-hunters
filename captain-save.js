@@ -28,10 +28,12 @@ function validYard(yard){
     Number.isInteger(yard.points)&&yard.points>=0&&yard.points<=100&&
     Number.isInteger(yard.kits)&&yard.kits>=0&&yard.kits<=2&&yard.points+yard.kits>0
 }
+// Older port reports did not preserve the route. Never infer it from the mission.
+const validExit=exit=>exit===undefined||exit==='East'||exit==='West'
 function validReport(r){
   const yard=r?.yard
-  if(!validYard(yard))return false
-  if(!r||Object.keys(r).length!==(yard?6:5)||!['ferry','free'].includes(r.mission)||
+  if(!validYard(yard)||!validExit(r?.exit))return false
+  if(!r||Object.keys(r).length!==5+Number(!!yard)+Number(!!r.exit)||!['ferry','free'].includes(r.mission)||
      !returnTime(r.time)||typeof r.reliefAvailable!=='boolean')return false
   if(r.at===null)return r.responder==='none'&&r.time<ferryDue
   if(!returnTime(r.at)||r.at>r.time||r.at>ferryDue)return false
@@ -147,8 +149,8 @@ function validCareer(c){
       if(c.events.includes(volunteerPierWindow)&&c.mission==='explore'&&canonical.events.includes(morrowWindow))
         canonical.events.push(volunteerPierWindow)
       if(second){
-        const {yard,...outcome}=second
-        if(!validYard(yard)||!returnTime(second.time)||second.time>nextMorning||
+        const {yard,exit,...outcome}=second
+        if(!validExit(exit)||!validYard(yard)||!returnTime(second.time)||second.time>nextMorning||
           !validOutcome(canonical,second.time,outcome,scheduled))return false
         canonical.secondReport=second
       }
@@ -242,11 +244,12 @@ export function settleCaptain(career,state,expected,storage){
     const c=state.battle.career,time=state.time
     if(!validCareer(career)||career.ending||inPort(career)||state.result!=='win'||!samePatrol(career,state)||!returnTime(time))return invalid()
     let saved={...career,calendar:calendar(career.departure,time)}
+    const exit=state.battle.traffic.diverted?'West':'East'
     if(career.portReport){
-      saved.secondReport={time,...patrolOutcome(c)}
+      saved.secondReport={time,exit,...patrolOutcome(c)}
     }else{
       const {mission,reliefAvailable,ferry}=c
-      saved.portReport={mission,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
+      saved.portReport={mission,exit,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
       if(missedDeparture(saved))saved=lateReturn(saved)
     }
     if(!missedDeparture(saved)){
@@ -289,7 +292,7 @@ export function endCaptain(career,state,expected,storage){
     let ending
     if(state===null){
       if(!career.secondReport&&!career.stayed&&!late)return invalid()
-      const {time,yard,...outcome}=career.secondReport??{collectedAt:null}
+      const {time,yard,exit,...outcome}=career.secondReport??{collectedAt:null}
       ending={location:'port',...outcome}
     }else{
       if(inPort(career)||state.battle.career.legacy||state.result!=='ceasefire'||state.time!==ceasefireAt||!samePatrol(career,state))
