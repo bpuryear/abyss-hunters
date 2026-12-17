@@ -1,0 +1,346 @@
+{
+  "selection": [
+    {
+      "ship": "Invincible",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "sha256": "17a7048fd37640359b10598aef554c8bd5b7c2884b3f924bd898bd9f1b8a3f9c",
+      "priorDraws": 0,
+      "start": 5719.199999999255,
+      "drawMs": 427.30000000074506,
+      "triangles": 17072,
+      "callbackMs": 2576.800000000745
+    },
+    {
+      "ship": "Invincible",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "sha256": "2c1c7ad54e9214f741f530244bfb826d9376d1a96d8e4d77d83e8742bb4f0112",
+      "priorDraws": 0,
+      "start": 4921.699999999255,
+      "drawMs": 408.4000000022352,
+      "triangles": 17072,
+      "callbackMs": 2672.10000000149
+    },
+    {
+      "ship": "Iowa",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "sha256": "2c1c7ad54e9214f741f530244bfb826d9376d1a96d8e4d77d83e8742bb4f0112",
+      "priorDraws": 0,
+      "start": 5562.699999999255,
+      "drawMs": 525.6999999992549,
+      "triangles": 19936,
+      "callbackMs": 2705.39999999851
+    },
+    {
+      "ship": "Iowa",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "sha256": "17a7048fd37640359b10598aef554c8bd5b7c2884b3f924bd898bd9f1b8a3f9c",
+      "priorDraws": 0,
+      "start": 5247.29999999702,
+      "drawMs": 455.1000000014901,
+      "triangles": 19936,
+      "callbackMs": 2559.5
+    }
+  ],
+  "construction": {
+    "before": {
+      "platform": "linux",
+      "arch": "x64",
+      "ships": {
+        "Invincible": {
+          "id": "P5",
+          "triangles": 17072,
+          "samples": [
+            122.4,
+            86.7,
+            165.7,
+            134,
+            161.9
+          ],
+          "wallMs": 134
+        },
+        "Iowa": {
+          "id": "P6",
+          "triangles": 19936,
+          "samples": [
+            111.9,
+            114.9,
+            127,
+            141.6,
+            100.2
+          ],
+          "wallMs": 114.9
+        }
+      },
+      "chromium": "156.0.8078.79"
+    },
+    "after": {
+      "platform": "linux",
+      "arch": "x64",
+      "ships": {
+        "Invincible": {
+          "id": "P5",
+          "triangles": 17072,
+          "samples": [
+            50,
+            103.4,
+            72.6,
+            60.6,
+            50.2
+          ],
+          "wallMs": 60.6
+        },
+        "Iowa": {
+          "id": "P6",
+          "triangles": 19936,
+          "samples": [
+            71.9,
+            65.1,
+            65,
+            83.2,
+            55.9
+          ],
+          "wallMs": 65.1
+        }
+      },
+      "chromium": "156.0.8078.79"
+    },
+    "newFirst": {
+      "platform": "linux",
+      "arch": "x64",
+      "ships": {
+        "Invincible": {
+          "id": "P5",
+          "triangles": 17072,
+          "samples": [
+            64.8,
+            74,
+            72.7,
+            51.9,
+            55.7
+          ],
+          "wallMs": 64.8
+        },
+        "Iowa": {
+          "id": "P6",
+          "triangles": 19936,
+          "samples": [
+            60.6,
+            56.1,
+            48.5,
+            59.4,
+            67.3
+          ],
+          "wallMs": 59.4
+        }
+      },
+      "chromium": "156.0.8078.79"
+    },
+    "oldLast": {
+      "platform": "linux",
+      "arch": "x64",
+      "ships": {
+        "Invincible": {
+          "id": "P5",
+          "triangles": 17072,
+          "samples": [
+            93.5,
+            156.8,
+            212.5,
+            85.7,
+            88.6
+          ],
+          "wallMs": 93.5
+        },
+        "Iowa": {
+          "id": "P6",
+          "triangles": 19936,
+          "samples": [
+            207,
+            99,
+            182.1,
+            259.7,
+            89.8
+          ],
+          "wallMs": 182.1
+        }
+      },
+      "chromium": "156.0.8078.79"
+    }
+  },
+  "patrol": {
+    "iowa": {
+      "before": "17a7048fd37640359b10598aef554c8bd5b7c2884b3f924bd898bd9f1b8a3f9c",
+      "after": "2c1c7ad54e9214f741f530244bfb826d9376d1a96d8e4d77d83e8742bb4f0112",
+      "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+      "contact": "Transit\nIowa\nObservation only\n1.32 km",
+      "home": "Your boat \u00b7 Sable",
+      "frames": {
+        "beam.png": {
+          "before": "fef040da41c18fcfc09b1eec79e723b6b18a468c3325ea92de4ed27f6c8e67f4",
+          "after": "fef040da41c18fcfc09b1eec79e723b6b18a468c3325ea92de4ed27f6c8e67f4"
+        },
+        "exterior.png": {
+          "before": "c851a7164f1aa8448c45f3e68455afb697dbae1d6d651564ef2e597028cc5dbd",
+          "after": "c851a7164f1aa8448c45f3e68455afb697dbae1d6d651564ef2e597028cc5dbd"
+        },
+        "home.png": {
+          "before": "06a55c6c6bd2bcfccb8ac417f8038d9e60aa6ca7ee4eacfb9aa13b5b8a9e2033",
+          "after": "06a55c6c6bd2bcfccb8ac417f8038d9e60aa6ca7ee4eacfb9aa13b5b8a9e2033"
+        },
+        "moving.png": {
+          "before": "d3a252099ff528a978daf0627d36ea272fa1899aa23d93f8710d3ae9e8cffbd4",
+          "after": "d3a252099ff528a978daf0627d36ea272fa1899aa23d93f8710d3ae9e8cffbd4"
+        },
+        "quarter.png": {
+          "before": "18e219774871a14add6f74c1676728f93580de847d2fce6542850b732659a24d",
+          "after": "18e219774871a14add6f74c1676728f93580de847d2fce6542850b732659a24d"
+        },
+        "restored.png": {
+          "before": "621f2d20818dd29c52545763d80a23963bd17c1e0b3959800b98fb8aa26f35b2",
+          "after": "898700cd1a61291b87e498f593c2300e4f33c03ce0211238f0f92510717428b5",
+          "box": [
+            1313,
+            841,
+            1314,
+            842
+          ],
+          "rgb": [
+            [
+              212,
+              172,
+              104
+            ],
+            [
+              220,
+              178,
+              107
+            ]
+          ]
+        },
+        "returned.png": {
+          "before": "e1ff7e1e241bc6c6dc3df455ae3ad2fb04dae5275a5349812be720ce2872b92e",
+          "after": "e1ff7e1e241bc6c6dc3df455ae3ad2fb04dae5275a5349812be720ce2872b92e"
+        }
+      }
+    },
+    "invincible": {
+      "before": "17a7048fd37640359b10598aef554c8bd5b7c2884b3f924bd898bd9f1b8a3f9c",
+      "after": "2c1c7ad54e9214f741f530244bfb826d9376d1a96d8e4d77d83e8742bb4f0112",
+      "journal": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat \u00b7 Sable",
+      "frames": {
+        "beam.png": {
+          "before": "7335a41b1ac6acb447f4b194d23bc5fd9b739b7d35f428b13ccf39c44cdacfab",
+          "after": "7335a41b1ac6acb447f4b194d23bc5fd9b739b7d35f428b13ccf39c44cdacfab"
+        },
+        "deck.png": {
+          "before": "ae1f063c21bdda1ca44f282ffdd6260170972ab99cd2bb9b7674702c178ac149",
+          "after": "ae1f063c21bdda1ca44f282ffdd6260170972ab99cd2bb9b7674702c178ac149"
+        },
+        "exterior.png": {
+          "before": "4994808402684d2b416a34213133099e618e98f42c631e72a53e439542fcd4e2",
+          "after": "08e3fd4e9be0c6bef3d8e1b786e18f11bd93b7580bdf15909d09eade9e57e1ed",
+          "box": [
+            1313,
+            841,
+            1314,
+            842
+          ],
+          "rgb": [
+            [
+              212,
+              172,
+              104
+            ],
+            [
+              220,
+              178,
+              107
+            ]
+          ]
+        },
+        "home.png": {
+          "before": "06a55c6c6bd2bcfccb8ac417f8038d9e60aa6ca7ee4eacfb9aa13b5b8a9e2033",
+          "after": "06a55c6c6bd2bcfccb8ac417f8038d9e60aa6ca7ee4eacfb9aa13b5b8a9e2033"
+        },
+        "moving.png": {
+          "before": "50d77fa0c195f2b3d6390e057e8c8a753bcbdadd10a74bbd13a311afa4c98267",
+          "after": "e6428b5eebdd081980e6e162e18d4389c2d3b286fcfe2d468e914f4eb0afe412",
+          "box": [
+            1313,
+            841,
+            1314,
+            842
+          ],
+          "rgb": [
+            [
+              212,
+              172,
+              104
+            ],
+            [
+              220,
+              178,
+              107
+            ]
+          ]
+        },
+        "quarter.png": {
+          "before": "d9f39c5482ea13296dedacc703aea45f2a7ac398165d5e9746c7152707f3b2fd",
+          "after": "d9f39c5482ea13296dedacc703aea45f2a7ac398165d5e9746c7152707f3b2fd"
+        },
+        "restored.png": {
+          "before": "7581b7912c8445cc18fdb13d6260b6ddd8031c503bdbe9ee0421be69cfba1556",
+          "after": "7ead3911e8d6067884e3f2c6fd9376cea80f49c5aa5543242b3b15d86a61c386",
+          "box": [
+            1313,
+            841,
+            1314,
+            842
+          ],
+          "rgb": [
+            [
+              212,
+              172,
+              104
+            ],
+            [
+              220,
+              178,
+              107
+            ]
+          ]
+        },
+        "returned.png": {
+          "before": "2527280b9a5282ec75e1535720b7a92b6ba806ab43312eaf9176178d4ae39132",
+          "after": "2527280b9a5282ec75e1535720b7a92b6ba806ab43312eaf9176178d4ae39132"
+        }
+      }
+    }
+  }
+}
