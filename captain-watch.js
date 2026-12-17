@@ -70,10 +70,10 @@ export function advanceCareer(s){
   }
 }
 
-export function careerTask(s){
+export function careerTask(s,closureTime=clock){
   const b=s.battle,c=b.career,f=c.ferry
-  if(westReserved(s)&&b.traffic.diverted)return {task:'West exit closed',deadline:'Morrow · '+clock(westEnd-s.time)+' left'}
-  if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-morningTime(s))}
+  if(westReserved(s)&&b.traffic.diverted)return {task:'West exit closed',deadline:'Morrow · '+closureTime(westEnd-s.time)+' left'}
+  if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+closureTime(reopenAt-morningTime(s))}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){
     if(canTakeMail(s))return {mailOffer:true,task:'Lark alongside · Optional mail',deadline:'Orders while within 400 m'}
