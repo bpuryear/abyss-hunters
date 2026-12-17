@@ -8,6 +8,10 @@ import {chromium} from 'playwright-core'
 import {vesselFor} from '../regions.js'
 
 const rig=process.env.RIG==='1'
+const quality=process.env.QUALITY||'balanced'
+assert.ok(['balanced','high','economy'].includes(quality))
+const economy=quality==='economy'
+const native=process.env.NATIVE==='1'
 const scale=Number(process.env.SCALE||100)
 const viewport=process.env.FHD==='1'?{width:1920,height:1080}:
   process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
@@ -17,14 +21,14 @@ const hash=data=>createHash('sha256').update(data).digest('hex')
 const ship=vesselFor({region:2,transit:''},'C05')
 assert.equal(ship.name,'Boris Chilikin')
 const body=await readFile(file),url='http://localhost/play'
-const report={sha256:hash(body),viewport,scale,ship,shots:[],errors:[],passed:false}
+const report={sha256:hash(body),viewport,scale,quality,ship,shots:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
-  args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
+  args:native?[]:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 try{
   report.browser=browser.version()
   const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,quality})}]}
   ]}})
   p.setDefaultTimeout(12000)
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -129,6 +133,10 @@ try{
   await follow()
   const initial=await shot('exterior')
   report.renderer=await p.evaluate(()=>window.renderer)
+  if(native){
+    assert.ok(report.renderer)
+    assert.doesNotMatch(report.renderer,/swiftshader|llvmpipe|softpipe|software|WARP|Microsoft Basic Render|^WebKit WebGL$/i)
+  }
   await press('Space')
   const moving=await shot('moving',false,1000)
   assert.notDeepEqual(moving.position,initial.position)
@@ -162,8 +170,17 @@ try{
   assert.ok(deck.eye[1]>60&&Math.abs(deck.eye[2])<5)
   assert.ok(quarter.eye[2]<-75&&quarter.eye[0]>75)
   if(rig){
-    assert.ok(moving.animated&&moving.moved>0)
-    assert.equal(moving.range.start,0)
+    assert.ok(moving.animated)
+    assert.equal(beam.range.start,0)
+    assert.ok(beam.moved>0)
+    if(economy){
+      assert.ok(moving.range.start>0)
+      assert.equal(moving.moved,0)
+      assert.ok(moving.triangles<beam.triangles/2)
+    }else{
+      assert.ok(moving.moved>0)
+      assert.equal(moving.range.start,0)
+    }
     assert.equal(moving.range.count,moving.triangles*3)
     assert.ok(moving.indexCount>moving.range.count)
   }
@@ -172,8 +189,12 @@ try{
   assert.deepEqual(returned.eye,moving.eye)
   for(const paused of [beam,deck,quarter,stern,returned]){
     assert.deepEqual(paused.position,moving.position)
-    assert.deepEqual(paused.sample,moving.sample)
-    assert.equal(paused.moved,moving.moved)
+    // Economy holds the distant rig in its reference pose. Photo
+    // restores motion at the frozen clock, then returns to that pose.
+    const reference=economy&&paused!==returned?beam:moving
+    assert.deepEqual(paused.range,reference.range)
+    assert.deepEqual(paused.sample,reference.sample)
+    assert.equal(paused.moved,reference.moved)
   }
   await press('Home')
   await tick(1200)

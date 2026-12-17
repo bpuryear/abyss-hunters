@@ -125,3 +125,20 @@ test('Pausing, range and loss stop uploads and returning restores the eight-seco
     assert.deepEqual(pose(),moving)
   }
 })
+
+test('Kelda waterline measurements for the ocean team hold in both ranges',()=>{
+  const model=build()
+  // Local metres. Datum before wave displacement and hull pose.
+  const at=(x,z)=>{
+    const ray=new Raycaster(new Vector3(x,0,z),new Vector3(x?-1:0,0,x?0:-Math.sign(z)))
+    return ray.intersectObject(model)[0].point
+  }
+  for(const near of [false,true]){
+    model.userData.animateDeck(0,12,.5,near,0)
+    assert.ok(Math.abs(at(0,-100).z+75.69)<.02)
+    assert.ok(Math.abs(at(0,100).z-78.80)<.02)
+    for(const [z,x] of [[-75,1.86],[-72,5.16],[-65,8.16],[-56,9.77],[0,10.47],[70,9.21],[78,5.27]])
+      assert.ok(Math.abs(at(20,z).x-x)<.02)
+    assert.deepEqual(model.userData.keldaRig.find(p=>p.name==='Screw').pivot,[0,-4.68,75.25])
+  }
+})
