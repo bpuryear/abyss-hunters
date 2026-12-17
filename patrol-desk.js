@@ -43,6 +43,10 @@ export function mountDesk(game,$,act,onOrders){
     if(opener!==$('map'))opener.setAttribute('aria-expanded','true')
     const outside=game.classList.contains('exterior')
     let controls=groups[name]
+    if(!$('boatCommand').hidden){
+      if(name==='Contacts')controls=['#surveyStations','#unitList','updateContact','#groupWatch','#shipReading','convoyReport']
+      if(name==='Camera'&&!outside)controls=['#cameras']
+    }
     if(name==='Orders'&&game.classList.contains('sealedHelm'))controls=['watchEvent','changeLane','#orderDetails','brief']
     if(game.classList.contains('waypointPatrol')){
       if(name==='Orders')controls=['brief','changeLane','guide','#orderDetails']
@@ -50,10 +54,10 @@ export function mountDesk(game,$,act,onOrders){
     }
     for(const key of controls){
       if(key.startsWith('@')){
-        if(key==='@Camera'&&!outside)continue
+        if(key==='@Camera'&&!outside&&$('boatCommand').hidden)continue
         const row=document.createElement('button')
         // Reserve Camera's place on the chart so later actions stay aligned.
-        if(key==='@Tools'&&!outside)row.className='wide'
+        if(key==='@Tools'&&!outside&&$('boatCommand').hidden)row.className='wide'
         row.textContent=key==='@Tools'?'Chart tools':key.slice(1)
         row.onclick=()=>open(key.slice(1),button)
         body.append(row)
@@ -134,6 +138,8 @@ export function mountDesk(game,$,act,onOrders){
     const i=rows.indexOf(e.target)
     rows[i<0?(step>0?0:rows.length-1):(i+step+rows.length)%rows.length].focus()
   })
+  $('contactToggle').onclick=()=>open('Contacts',$('contactToggle'))
+  $('ownSystems').onclick=()=>open('Systems',$('ownSystems'))
   task.onclick=()=>open('Orders',task)
   stations.onclick=()=>open('Stations',stations)
   $('deskClose').onclick=()=>close()
@@ -147,6 +153,8 @@ export function mountDesk(game,$,act,onOrders){
   game.addEventListener('click',e=>{
     if(!game.classList.contains('patrolShell'))return
     const button=e.target.closest('button')
+    if(e.target.closest('#boatCommand')||button===$('contactToggle'))return
+    if(!$('boatCommand').hidden&&desk.dataset.page==='Contacts'&&e.target.closest('#helm'))return
     if(button?.matches('[data-act=chart],[data-act=external]')&&followsView())return
     // A group opens on pointer release. Ignore its following canvas click.
     if(filter&&e.target===$('map'))return

@@ -103,3 +103,37 @@ The watch spends 12 seconds updating one live report and cannot search during th
 After the offline build, run `OUT=results/contact-watch node tools/contact-watch.mjs`. The [Chromium run record](evidence/contact-watch/report.json) covers 1440×900 at 120% and 1920×1080 at 100%. The script starts from a timed journal, reloads during the update, checks inspection and reselect, and stands down with all six torpedoes. Reports still reveal identity immediately and last 180 seconds. The game does not yet model gradual classification or confidence decay. Human comprehension remains untested.
 
 All 1,767 tests passed. The [patrol regression run](evidence/contact-watch/patrol.json) used the same offline build for both standard round saves and a heavy sinking at 1920×1080.
+
+## Keeping Sable in command
+
+[Cold Waters Operations Manual](https://store.steampowered.com/manual/541210), pp. 15–16 and 21–22 ([PDF mirror](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf)). Above the mini-map, three columns distinguish ownship, selected contact and wire-guided weapon. One click selects a contact. Clicking that same contact again moves the camera. The player can read another vessel’s course beside their own before deciding to follow it.
+
+[Silent Hunter III manual](https://store.steampowered.com/manual/15210), pp. 12–13 and 17–18. Quick Controls keeps speed, direction and depth available across most menus. The periscope’s Target Notepad holds observations for the selected vessel. The manual also distinguishes a requested speed from what a damaged boat can achieve.
+
+Cold Waters separates subjects spatially. Silent Hunter III carries familiar controls between stations. ABYSS can combine both principles by keeping Sable’s orders and ammunition in one stable place while the inspected report changes.
+
+### Three checks for ABYSS
+
+1. At 1440×900 with 120% scaling and 1920×1080 at 100%, inspect a contact while turning and changing depth. Verify that Sable’s current values and orders stay visible and adjustable, and that the report retains the same name and bearing while paused.
+2. Choose a round and begin preparation for A. Inspect protected traffic B. Verify that Sable still owns the inventory, preparation still names A, B offers no launch and reselecting A needs no second preparation.
+3. Save during preparation, reload, launch once and follow the weapon. Return with Home and reopen the chart with V. Verify that the camera returns to Sable, the inventory reflects exactly one launch and the report and weapon labels never replace Sable’s helm readouts.
+
+These are proposed checks based on manual descriptions and the existing ABYSS wartime research. They do not establish player comprehension.
+
+### Proposed HUD playtests for #8 and #102
+
+- [Xbox 112](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) recommends predictable focus and a clear way back. On laptop and desktop, use only the keyboard to inspect a contact, change Sable’s speed and close Contacts. Check that focus returns to the opener and the new speed order persists.
+- [Xbox 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) recommends consistent labels and icons for repeated functions. Prepare a torpedo against A, then inspect B. Ask the player to name the inspected vessel, the target of the pending order and the boat carrying the weapon before acting. Check that inspection leaves the order on A.
+- [Xbox 103](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) calls for redundant cues and warns against color alone. With audio muted and the display in grayscale, compare a valid report, an expired report and protected traffic. Ask which allows a shot and why each blocked case fails, without pressing Launch.
+
+### Sable, Contacts and Weapons on wartime patrols
+
+The [previous Contacts panel](evidence/contact-watch/1920-inspection.jpg) put the inspected vessel, camera destinations, Sable’s stores and launch order in the same stack. The [new helm](evidence/sable-command/1440-helm.jpg) keeps Center, Systems and Weapons above heading, speed and depth. The [report list](evidence/sable-command/1440-expiry.jpg) stays on the right. Updating a track belongs to that list. Closing it leaves the weapon order available. Selecting another report leaves the exterior camera alone. Use Stations → Camera to follow a selected vessel.
+
+**Independent reading** · Two Astra 6.3 agents each saw one frame and the same questions. Both recognized Sable, the inspected traffic and Kelda. The reader of the old 1920×1080 frame questioned how to recenter and why Select and Reselect both appeared. The reader of the [new 1440×900 frame](evidence/sable-command/1440-inspection.jpg) found Center and identified the 24-second heavy preparation. They were unsure whether reselecting resets the timer. Both questioned the East exit line. The open drawer can hide part of Kelda’s chart label. Closing Weapons exposes the chart and leaves the order running. This was a diagnostic across different screen sizes. It does not establish a controlled preference or a human result.
+
+**Repeat the checks** · Run `npm run build`, then `npm run offline`. Run each of `node tools/contact-watch.mjs`, `node tools/war-patrol.mjs` and `node tools/weapon-camera.mjs` with a different OUT directory. The first script starts from a journal 25 seconds before expiry. Check Center, Systems, Escape, report renewal, save and reload, protected traffic and a cancelled weapon. Change speed with Contacts open. Use Camera to observe traffic, center on Sable, then select Kelda. In the [exterior view](evidence/sable-command/1440-exterior.jpg), Sable remains on camera and the order for 10 kn is distinct from the actual 9 kn. The chart and exterior helm bounds must match at a given resolution. The tests use a controlled clock in Linux Chromium. They cannot measure M2 frame rate or prove human comprehension.
+
+All 1,767 automated tests passed. [Helm and camera checks](evidence/sable-command/report.json) passed at 1440×900 with 120% interface size and [1920×1080](evidence/sable-command/1920-exterior.jpg) with 100%. The [patrol checks](evidence/sable-command/patrol.json) passed on that build with matching saved journals after Kelda and a separate heavy round sinking Petrel.
+
+[Weapon camera regression](evidence/sable-command/camera.json) passed on the same offline hash for both torpedo and VLS through reload, impact and camera release.
