@@ -1,0 +1,51 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "5e323a66e1759caec3377d634ba8e6023db27eb0ae3e6284c30d5465407aadc5",
+  "frames": [
+    {
+      "seed": 4,
+      "id": "P5",
+      "name": "Invincible",
+      "subject": "Transit",
+      "file": "4-P5.jpg",
+      "clock": "00:00",
+      "triangles": 3072,
+      "margin": 92.1859078522038,
+      "minimum": 88.68489544292459,
+      "poses": 48,
+      "hierarchy": true
+    },
+    {
+      "seed": 5,
+      "id": "P6",
+      "name": "Iowa",
+      "subject": "Transit",
+      "file": "5-P6.jpg",
+      "clock": "00:00",
+      "triangles": 3184,
+      "margin": 103.57959867042894,
+      "minimum": 103.3455163225542,
+      "poses": 48,
+      "hierarchy": true
+    },
+    {
+      "seed": 4,
+      "id": "C06",
+      "name": "Krivak I",
+      "subject": "Tern",
+      "file": "4-C06.jpg",
+      "clock": "00:00",
+      "triangles": 3180,
+      "margin": 95.95763912109317,
+      "minimum": 95.95763912109317,
+      "poses": 48,
+      "hierarchy": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

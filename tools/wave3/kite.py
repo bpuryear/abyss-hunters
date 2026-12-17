@@ -51,7 +51,7 @@ def pedestal():
                 rod((s*.803, y, z), (s*.817, y, z), .014, sun, 6)
         for z in (.435, .55):
             box(s*.818, -.333, z, .044, .023, .023, shadow)
-        box(s*.839, -.333, .435, .016, .023, .138, paint)
+        box(s*.839, -.333, .43, .016, .03, .148, paint)
         # Grime runs from the bottom dogs onto the skirt.
         for y, length in [(-.392, .043), (-.188, .032)]:
             add([(s*.8, y+dy, .322+dz) for dy, dz in
@@ -70,7 +70,7 @@ def pedestal():
         box(x, -.478, 1.46, .087, .044, .032, grey, top=paint)
     for x in (-.084, .084):
         box(x, -.16, 1.462, .022, .032, .059, shadow)
-    box(0, -.16, 1.513, .19, .032, .021, grey, top=edge)
+    box(0, -.16, 1.513, .20, .040, .021, grey, top=edge)
     for i in range(4):
         box(0, -.957, .376+i*.056, .406, .043, .025, steel, top=grey)
     return export(1.645, 2)

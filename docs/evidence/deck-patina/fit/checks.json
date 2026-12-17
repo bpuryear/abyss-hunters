@@ -1,0 +1,197 @@
+{
+  "base": "bf0a47e8",
+  "combinedMain": "69727eb3ebb8766133a9458562f0ef77d2519ae1",
+  "axisAlignedPanelPairs": {
+    "after": {
+      "cormorant": 0,
+      "cormorant_top": 0,
+      "fulmar": 0,
+      "fulmar_top": 0,
+      "gannet": 0,
+      "gannet_top": 0,
+      "kite": 0,
+      "kite_top": 0,
+      "light_plinth": 0,
+      "merlin": 0,
+      "merlin_top": 0,
+      "osprey": 0,
+      "osprey_top": 0,
+      "plinth": 0,
+      "skirt": 0,
+      "skua": 0,
+      "skua_top": 0,
+      "tern": 0,
+      "tern_top": 0
+    },
+    "afterTotal": 0,
+    "before": {
+      "cormorant": 0,
+      "cormorant_top": 0,
+      "fulmar": 0,
+      "fulmar_top": 0,
+      "gannet": 0,
+      "gannet_top": 4,
+      "kite": 18,
+      "kite_top": 0,
+      "light_plinth": 0,
+      "merlin": 8,
+      "merlin_top": 0,
+      "osprey": 0,
+      "osprey_top": 2,
+      "plinth": 0,
+      "skirt": 0,
+      "skua": 12,
+      "skua_top": 0,
+      "tern": 6,
+      "tern_top": 0
+    },
+    "beforeTotal": 50
+  },
+  "parts": {
+    "cormorant": "cadf2f3c2c8fc05289e943a23b55a75bfb77ca1ec7191ac8260abd9f3139cfe1",
+    "cormorant_top": "3db0c2880513512c569410332fff9020cdc1139e965f2e72a09430e519cedf58",
+    "fulmar": "80da51b9cbe86b21f185a983bd0c4ad3428c0ad09dc41e58ce50a6100a4f487b",
+    "fulmar_top": "354523e76116b4bb1af5777d27005deeba5dc6a1e87da8437446256085a82c8c",
+    "gannet": "eba008f797bf41c104ed8b34dbd9f1242ab34d9439acbf4bd641a12cf28b6492",
+    "gannet_top": "0be6bb150eee5262925a2bb2938948a4b43e4fba6a66180313d9d194fdb73978",
+    "kite": "a45c0713210e5d197143b3f3f6c8c24a7ef9d69cad7076d4a831f4ae79b22864",
+    "kite_top": "63247fbaf23d0a7e2fe5fc78236003b07d86e82f588d6f17359800af32d8a672",
+    "light_plinth": "c7963bc8b6e584321314b9066a995611e4f606bdd079afbbb66fc7325d4e7732",
+    "merlin": "d6d0a9c8550733f334af033d228666bfc9cd02b557a77ccd2b1c6fa4d0516292",
+    "merlin_top": "a4ec0869a6ba5f3b54b0e65e024599b4ed951459011670900cc8a11815e48f92",
+    "osprey": "0028d795ec57ff66faaf26aa7cbfef575a4e44d3e9e12306facaa76fd723a670",
+    "osprey_top": "8dacd4083133b0f90f7fcfcfe5a1569041f245f82c823d46380a571c11acf7b2",
+    "plinth": "62d83abf951889b7642983bd4304ce9d898826ed6b8b20fe4f4fb571fa6a0c0d",
+    "skirt": "31970e9f9ee8ecbfe11ce7ee09fcc4dc4ee3b530b9506ff6bc7314ee34819568",
+    "skua": "b92ec8f6836cf01fc183c62006b8daa14a92ffcee13687401679f0b16bf5b235",
+    "skua_top": "125514ea91d56311e8dbe4824b7b10bd4137d1dffa24d739be2f4625a97bde21",
+    "tern": "a5fbbbd6204da2b973d94dcf72c78a7595cf34be548e513d7f28545089abbf4f",
+    "tern_top": "fe921c28aa9300b3ef344741b6a8d47ca4e29adf39ffd727614ad368615b9a98"
+  },
+  "changed": [
+    "merlin",
+    "kite",
+    "skua",
+    "gannet_top",
+    "tern",
+    "osprey_top"
+  ],
+  "articulation": {
+    "merlin": {
+      "samples": 67,
+      "maxOverlap": 10,
+      "withOverlap": 67
+    },
+    "kite": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "skua": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "gannet": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "tern": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "osprey": {
+      "samples": 67,
+      "maxOverlap": 0,
+      "withOverlap": 0
+    },
+    "fulmar": {
+      "samples": 67,
+      "maxOverlap": 20,
+      "withOverlap": 67
+    },
+    "cormorant": {
+      "samples": 67,
+      "maxOverlap": 28,
+      "withOverlap": 67
+    }
+  },
+  "mounts": 58,
+  "maxMountError": 6.13865718729345e-07,
+  "scheduledHulls": [
+    {
+      "id": "C06",
+      "triangles": 10470,
+      "far": 4958,
+      "bytes": 1130760,
+      "glbBytes": 1173388,
+      "errors": {
+        "position": 0,
+        "normal": 0.0003416091203689575,
+        "color": 0
+      },
+      "clothError": 1.010248873445363e-07,
+      "samples": 49
+    },
+    {
+      "id": "P5",
+      "triangles": 14473,
+      "far": 7038,
+      "bytes": 1563084,
+      "glbBytes": 1521052,
+      "errors": {
+        "position": 0,
+        "normal": 0.0003000000142492354,
+        "color": 0
+      },
+      "clothError": 1.0007514994470057e-07,
+      "samples": 49
+    },
+    {
+      "id": "P6",
+      "triangles": 19998,
+      "far": 15682,
+      "bytes": 2159784,
+      "glbBytes": 2178936,
+      "errors": {
+        "position": 0,
+        "normal": 0.00038084703555796295,
+        "color": 0
+      },
+      "clothError": 1.082189199363981e-07,
+      "samples": 49
+    }
+  ],
+  "scheduledRigs": [
+    {
+      "id": "P6",
+      "frames": 288,
+      "tracks": 4,
+      "delta": 2.8991699245750624e-06,
+      "bytes": 2478680
+    },
+    {
+      "id": "P5",
+      "frames": 288,
+      "tracks": 4,
+      "delta": 1.0681152353697598e-06,
+      "bytes": 1811024
+    },
+    {
+      "id": "C06",
+      "frames": 288,
+      "tracks": 4,
+      "delta": 8.579025281285624e-07,
+      "bytes": 1469668
+    }
+  ],
+  "artifacts": {
+    "Abyss.html": "5e323a66e1759caec3377d634ba8e6023db27eb0ae3e6284c30d5465407aadc5",
+    "Norway.blend": "8c7d98eb4283157a108d165ebc34eea35ea0b62806de4279cfcce83026ec20ea",
+    "C06-rig.glb": "dfa3b7ee1a3d67dec0eb0eea01c312bd8fa9eae6e1c03f82433c0862e5482574",
+    "P5-rig.glb": "5937fc39ed2ad5df721ad69c6597dc4fbf608fb5b9571e9d9e550b9b6a0abaa4",
+    "P6-rig.glb": "e9573abed46bf6ae4025392d8d067cb7f862f80a2ff0ba8858cb21344deb2806"
+  }
+}

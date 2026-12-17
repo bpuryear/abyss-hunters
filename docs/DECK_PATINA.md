@@ -41,3 +41,13 @@ Use the [previous build commands](PERIOD_MOUNTS.md#reproduce) with the following
 WIDE=1 TRACK_CHECK=1 CONDITION=1 OUT=results/wide node tools/mount-patrol.mjs perry sovremenny kashin stockholm suffren type42
 blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/fleet-viewer/mount-studies.py -- "$FLEET_MODELS/props" results/stills
 ```
+
+## Follow-up on the scheduled ships
+
+[Compare the three exports with their game deck views](evidence/deck-patina/fit/review.webp). Use the default Transit vessel in Coastal drill. Encounter 5 has Iowa. Encounter 4 has Invincible and Krivak I. Follow Transit or Tern and select **P → Deck detail**. These are fictional 1987 encounters. The historical Invincible was undergoing a major refit during that year.
+
+An independent review of `bf0a47e8` caught coincident surfaces where the Skua hatch grip meets its supports. A [scan of all 19 Blender pieces](evidence/deck-patina/fit/checks.json) found 50 pairs of overlapping, same-facing rectangular panels across six meshes. The handles, catches, vent plates, shield seams, box lid and sight now have separate surface planes. The count fell to zero, with unchanged triangle counts and 228 fewer bytes of packed JSON. The Blender rebuild rejects this defect before packing. It checks axis-aligned rectangles within each part to micrometre precision. Angled surfaces and overlaps between moving parts require separate checks.
+
+The combined build with main at `69727eb3` passed 2,338 tests, the production build and offline export. The [960 × 600](evidence/deck-patina/fit/small.json) and [1440 × 900](evidence/deck-patina/fit/large.json) patrols checked 48 poses per scheduled ship and return to Sable. The [six optional crossings](evidence/deck-patina/fit/optional.json) cover all revised designs. All 58 fitting GLBs and the three complete scheduled exports passed their animation comparisons. The updated hashes and counts are in the follow-up scan. The earlier review and its images remain as a record of the preceding build.
+
+Run the [scheduled ship export and camera commands](SCHEDULED_LIGHTS.md#reproduce) after the [fleet rebuild](PERIOD_MOUNTS.md#reproduce). To repeat the optional patrols run `TRACK_CHECK=1 node tools/mount-patrol.mjs perry slava koni leygues stockholm type42`.

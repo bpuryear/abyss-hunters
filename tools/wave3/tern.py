@@ -94,7 +94,7 @@ def pedestal():
           for x in (-.178, .178)), mist)
     box(0, -.02, .34, .356, .89, .27, mist, top=steel)
     box(0, -.04, .61, .356, .77, .025, carbon)
-    box(0, -.445, .61, .356, .05, .754, gunmetal)
+    box(0, -.444, .613, .35, .05, .751, gunmetal)
     box(0, -.38, 1.357, .356, .18, .103, mist, top=mist)
     box(0, -.211, 1.44, .356, .158, .02, mist)
     # Thin overhanging rim around the bottom of the shroud.

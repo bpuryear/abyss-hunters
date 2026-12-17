@@ -99,7 +99,7 @@ def sight():
             prev = contours[i-1]
             add([prev[j-1], prev[j], p, loop[j-1]], [light, steel, paint, black][i])
     box(0, .112, .262, .014, .019, .264, steel)
-    box(0, .112, .39, .264, .019, .014, steel)
+    box(0, .112, .39, .264, .013, .014, steel)
 
 
 def crest():

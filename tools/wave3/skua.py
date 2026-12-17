@@ -48,7 +48,7 @@ def pedestal():
         box(s*.815,-.156,.648,.047,.079,.064,slate,top=grey)
 
         for y in (-.261,-.051):
-            box(s*.837,y,.854,.058,.028,.034,iron)
+            box(s*.837,y,.859,.058,.020,.024,iron)
         box(s*.866,-.156,.854,.024,.238,.034,grey,top=light)
 
         # Forward of the lid, a projecting round end cap and raised boss.

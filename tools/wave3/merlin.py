@@ -31,11 +31,11 @@ def cabinet(s, x, y, z, length, height, vent=False):
         plate(.01, y, z+.099, .18, .087, soot)
         plate(.014, y, z+.155, .154, .023, 'd7ad59')
         plate(.014, y, z+.122, .134, .012, worn)
-        for u in (-.095, .095):
+        for u in (-.103, .103):
             plate(.01, y+u, z+.044, .014, .072, '746358')
     for dz in (.114, height-.114):
         box(s*x, y-length/2+.055, z+dz-.033, .038, .038, .066, worn)
-        plate(.009, y+length/2-.09, z+dz-.019, .047, .038, slate)
+        plate(.009, y+length/2-.075, z+dz-.019, .047, .038, slate)
     box(s*x, y, z+height-.031, .055, length-.02, .031, ash, top=worn)
 
 
