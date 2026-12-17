@@ -49,3 +49,28 @@ test('Watch keeps the held time and names the actual exit mode',()=>{
   assert.equal(watchBack(532,false,32,false),'Back to 08:52 · Resume at 32×')
   assert.equal(watchBack(18,false,1,false),'Back to 00:18 · Resume at 1×')
 })
+
+test('only full Watch labels a recorded sinking at its own impact time',()=>{
+  const impact='Kelda · Lost. Counterstrike prevented. Withdraw via East exit.'
+  const confirmed='Kelda · Confirmed sunk. Counterstrike prevented. Withdraw via East exit.'
+  const other='Unidentified vessel inbound · East exit.'
+  const career={war:true,engagements:[{id:'C05',sunkAt:72}]}
+  const state={log:[other,impact,'Kelda · Damaged.'],logTimes:[72,72,40],
+    battle:{career,reports166:[{time:12,name:'Kelda',station:'Sonar'}]},
+    get contacts(){throw Error('Hidden world read')}}
+  const recent=watchEntries(state,192)
+  const full=watchEntries(state,192,[])
+  assert.deepEqual(full.times,[192,72,72,40,12])
+  assert.deepEqual(full.lines,['Kelda · 00:12 Sonar report expired',other,confirmed,'Kelda · Damaged.','Sonar · Kelda reported'])
+  assert.deepEqual(watchEntries(state,71,[]),{times:[40,12],lines:full.lines.slice(3)})
+  assert.deepEqual(recent.lines,['Kelda · report expired',other,impact,'Kelda · Damaged.','Sonar · Kelda reported'])
+  assert.equal(state.log[1],impact)
+  for(const record of [{id:'C04',sunkAt:72},{id:'C05',sunkAt:73},{id:'C05',enemyAt:72}]){
+    career.engagements=[record]
+    assert.deepEqual(watchEntries(state,192,[]).lines.slice(1),recent.lines.slice(1))
+  }
+  career.engagements=[{id:'C05',sunkAt:72}]
+  state.log.splice(1,1)
+  state.logTimes.splice(1,1)
+  assert.deepEqual(watchEntries(state,192,[]).times,[192,72,40,12])
+})

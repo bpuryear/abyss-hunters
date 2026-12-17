@@ -1,3 +1,4 @@
+import {targets} from './war-patrol.js'
 import {crewChanges,crewRows,crewCaption} from './crew-history.js'
 import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
@@ -9,7 +10,16 @@ export function watchEntries(state,last,frames){
   // Full Watch can reconstruct missed decisions from the replay. The live
   // sidebar has no frame history and keeps its bounded log.
   if(!reports&&!frames)return {lines:state.log,times:state.logTimes}
-  const entries=state.log.map((line,i)=>({line,time:state.logTimes[i]}))
+  // Only full Watch has replay frames. Keep the live sidebar and saved log intact.
+  const career=state.battle?.career
+  const warWatch=frames&&career?.war
+  const engagements=warWatch?career.engagements:[]
+  const entries=state.log.map((line,i)=>{
+    const time=state.logTimes[i]
+    if(time>0&&engagements.some(e=>e.sunkAt===time&&line.startsWith(targets[e.id]?.name+' · Lost.')))
+      line=line.replace(' · Lost.',' · Confirmed sunk.')
+    return {line,time}
+  })
   frames?.forEach((frame,i)=>{
     if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})
     // Record the public approach once, regardless of time compression.
@@ -22,7 +32,8 @@ export function watchEntries(state,last,frames){
     // Reports are newest first. A same-tick renewal therefore sorts above
     // its predecessor's expiry, matching the order the crew saw them.
     entries.push({time:r.time,line:r.station+' · '+r.name+' reported'})
-    entries.push({time:r.time+180,line:r.name+' · report expired'})
+    const source=warWatch?clock(r.time)+' '+r.station+' ':''
+    entries.push({time:r.time+180,line:r.name+' · '+source+'report expired'})
   }
   const visible=entries.filter(e=>e.time<=last).sort((a,b)=>b.time-a.time)
   return {lines:visible.map(e=>e.line),times:visible.map(e=>e.time)}
