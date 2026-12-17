@@ -119,7 +119,7 @@ async function play({kind,name,id,expiry,sunk,delay,renew,raw},width,height,scal
   await p.waitForSelector('#allLog:visible')
   run.history=await p.locator('#allLog [data-time]').evaluateAll(rows=>rows.map(r=>[+r.dataset.time,r.innerText]))
   assert.ok(run.history.some(([time,line])=>time===expiry-180&&line==='Sonar · '+name+' reported'))
-  assert.ok(run.history.some(([time,line])=>time===expiry&&line===name+' · report expired'))
+  assert.ok(run.history.some(([time,line])=>time===expiry&&line===name+' · '+(baseline?'':clock(expiry-180)+' Sonar ')+'report expired'))
   await p.close()
 }
 

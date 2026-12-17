@@ -294,3 +294,21 @@ Wartime journals use version 105 for new departures. Version 103 keeps the old s
 Reproduce with `npm run build && npm run offline`, then `node tools/sunk-survey.mjs` for [new patrols](evidence/sunk-survey/results.json) and `node tools/sunk-expiry.mjs` for [legacy patrols](evidence/sunk-survey/legacy.json). Both use offline Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI. Run `node --test war-journal.test.js war-sim.test.js survey.test.js report-events.test.js` to exercise replay and draw boundaries.
 
 All 1,794 automated tests passed. Ten legacy browser runs matched the #372 stop reasons, roster text and event times. The two new browser passes produced identical reports at both sizes. These clock-controlled checks do not measure frame rate.
+
+## What does Lost mean in Watch?
+
+[#1 after #371](https://github.com/bpuryear/abyss-hunters/issues/1) · Ames, Intercept Kelda, seed 7. We reloaded a recorded departure, switched out of Chart and opened Watch with K. Readers saw only the Watch dialog, without the objective or camera. Each round used three different Astra 6.3 readers. Each reader saw just one 1440×900 frame and was asked what happened to Kelda, when, how certain they were and what was ambiguous.
+
+| What the captain saw | Result |
+| --- | --- |
+| Original [01:12](evidence/watch-outcome/before/1440-C.png) and [03:12](evidence/watch-outcome/before/1440-A.png) | Both readers inferred a sinking from the prevented counterstrike. Neither was sure “Lost” confirmed destruction. The [unengaged reader](evidence/watch-outcome/before/1440-B.png) correctly attributed the expiry to the Sonar report. |
+| [First change](evidence/watch-outcome/first/1440-A.png) | “Confirmed sunk” made the outcome explicit at 01:12. At 03:12 a reader questioned which report expired and whether the confirmation still held. |
+| [Final Watch](evidence/watch-outcome/after/1440-A.png) | The 03:12 entry identifies the 00:12 Sonar report. Both readers of the engagement identified confirmation at 01:12. The [unengaged reader](evidence/watch-outcome/after/1440-B.png) correctly withheld judgment on the ship’s fate. |
+
+The final 03:12 reader still wondered why the report expires after a sinking. The 01:12 reader could not tell whether Heavy fired. These are remaining questions for Roadmap. Nine isolated agent readings give no human success rate or competitive ranking.
+
+The wording changes only in full wartime Watch. An impact must match both vessel and recorded confirmation time. No added events, rewritten patrol records or changes to the live sidebar. The expiry names the original station and time regardless of the outcome. A [01:11 control](evidence/watch-outcome/after/1440-D.png) checks for early disclosure. The replay exercises search and keyboard jumps to the original Sonar observation and confirmation, and checks accessible labels and the stored journal after inspection.
+
+Run `npm run build && npm run offline && node tools/watch-outcome.mjs`. For the baseline set BUILD to the offline HTML from b1b34bd and OUT to another directory, then run `node tools/watch-outcome.mjs --baseline`. [Original](evidence/watch-outcome/before/results.json), [first revision](evidence/watch-outcome/first/results.json) and [final](evidence/watch-outcome/after/results.json) each cover four saves at 1440×900 with 120% UI and 1920×1080 with 100% UI. The 62 rows in each run matched in order, timestamp, count, text and accessible label after accounting for the two wording changes. [Filtered desktop view](evidence/watch-outcome/after/1920-A-filter.png). The automated suite passed 1,795 tests.
+
+The same final offline build passed two new survey runs, ten old journal runs and two VLS follow-up runs with the updated Watch checks.

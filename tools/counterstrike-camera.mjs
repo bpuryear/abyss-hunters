@@ -97,7 +97,7 @@ async function play(width,height,scale){
     const resolved=run[name].filter(([,line])=>line.includes('Counterstrike prevented'))
     assert.equal(resolved.length,baseline?0:1)
     if(!baseline)assert.equal(resolved[0][0],84)
-    assert.ok(run[name].some(([time,line])=>time===84&&line.includes('Kelda · Lost')))
+    assert.ok(run[name].some(([time,line])=>time===84&&line.includes(baseline?'Kelda · Lost':'Kelda · Confirmed sunk')))
     await shot(name)
     await press('Escape')
   }
