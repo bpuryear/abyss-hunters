@@ -234,14 +234,18 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
+      let prevented=false
       if(b.career?.war&&v.loss===2){
         const event=b.career.engagements.find(e=>e.id===v.id)
+        // Impacts resolve first, including on the counterstrike tick.
+        prevented=event.enemyAt>=s.time&&!b.career.engagements.some(e=>e!==event&&e.enemyAt>=s.time)
         delete event.enemyAt
         event.sunkAt=s.time
         b.secured??=s.time
       }
       if(!unlocked(b)&&b.cargo?.watchAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
-      log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
+      log(s,report,v.name+' · '+status(v)+'.'+(prevented?' Counterstrike prevented.':'')+
+        (b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
   }
   if(b.cargo){

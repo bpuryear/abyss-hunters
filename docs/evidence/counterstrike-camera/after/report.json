@@ -1,0 +1,246 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "53950a746279961471a6620baa2d06cc975aa91a3fd5523f3ba4f24000511293",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "impact": "MANUAL HELM\nSink Kelda · Counterstrike in 01:06\nSable · Hull sound",
+      "impactWatch": "KELDA\nImpact camera",
+      "impactFit": [
+        333,
+        333
+      ],
+      "chart": "Sink Kelda\nCounterstrike in 01:06",
+      "sunk": "RETURN\nKelda sunk\nSable · Hull sound",
+      "sunkWatch": "KELDA\nImpact camera",
+      "sunkFit": [
+        78,
+        78
+      ],
+      "secured": "Kelda sunk\nEast exit · Hold 210 s",
+      "history": [
+        [
+          84,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          48,
+          "Crew acknowledged · Kelda · Pending."
+        ],
+        [
+          48,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          44,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          44,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          44,
+          "Kelda · Damaged."
+        ],
+        [
+          20,
+          "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "reload": [
+        [
+          84,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          48,
+          "Crew acknowledged · Kelda · Pending."
+        ],
+        [
+          48,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          44,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          44,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          44,
+          "Kelda · Damaged."
+        ],
+        [
+          20,
+          "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "impact": "MANUAL HELM\nSink Kelda · Counterstrike in 01:06\nSable · Hull sound",
+      "impactWatch": "KELDA\nImpact camera",
+      "impactFit": [
+        333,
+        333
+      ],
+      "chart": "Sink Kelda\nCounterstrike in 01:06",
+      "sunk": "RETURN\nKelda sunk\nSable · Hull sound",
+      "sunkWatch": "KELDA\nImpact camera",
+      "sunkFit": [
+        78,
+        78
+      ],
+      "secured": "Kelda sunk\nEast exit · Hold 210 s",
+      "history": [
+        [
+          84,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          48,
+          "Crew acknowledged · Kelda · Pending."
+        ],
+        [
+          48,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          44,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          44,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          44,
+          "Kelda · Damaged."
+        ],
+        [
+          20,
+          "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "reload": [
+        [
+          84,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          48,
+          "Crew acknowledged · Kelda · Pending."
+        ],
+        [
+          48,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          44,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          44,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          44,
+          "Kelda · Damaged."
+        ],
+        [
+          20,
+          "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -595,6 +595,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #dispatch strong{color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
 #dispatch b{margin-left:auto;color:#a8cebf}
 #dispatch.urgent b{color:var(--hot)}
+#game.single.exterior #dispatch.counterstrike span{border-left:3px solid var(--hot);padding:2px 9px;background:#382918;color:#ffce86;font-weight:700;font-size:15px}
 #top [data-act=fold][aria-expanded=true]{border-bottom:2px solid #b9c8ae}
 .exterior.wide #map{width:min(40vw,780px);height:min(max(305px,60%),570px);bottom:54px}
 .exterior.wide #hint{max-width:48%;bottom:52px}

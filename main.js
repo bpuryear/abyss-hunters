@@ -2,6 +2,7 @@ import './captain.css'
 import {weaponTrack} from './weapon-track.js'
 import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
+import {counterstrikeTask} from './captain-watch.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
@@ -1516,7 +1517,8 @@ function refresh(){
     const b=s.battle, list=modules(b.own)
     const water=waterReadout(b.own,s.repairing,b.pumping)
     const dryDamage=water.summary==='All clear'&&s.hull<100
-    const boatStatus=dryDamage?hullState(s):water.summary
+    const soundLabel=b.career?.war?'Hull sound':'All clear'
+    const boatStatus=water.summary==='All clear'?(dryDamage?hullState(s):soundLabel):water.summary
     if(external){
       const watching=$('watch')
       const member=b.convoy?.members.find(v=>v.id===focusId)
@@ -1526,7 +1528,7 @@ function refresh(){
       watching.firstElementChild.textContent=focusId?(b.career?.war?'Observing · ':'Observing AI · ')+subjectName(s,focusId)+range:'Your boat · Sable'
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=(b.career?.war&&watchState==='Lost'?'Confirmed sunk':watchState)+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
-      if(!focusId&&watchState==='All clear'&&s.single)watching.lastElementChild.textContent=''
+      if(!focusId&&watchState===soundLabel&&s.single)watching.lastElementChild.textContent=''
       if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
@@ -1561,7 +1563,7 @@ function refresh(){
     $('battle').classList.toggle('leaking',water.urgent)
     const ownStatus=commandLine&&!water.urgent&&s.repairing?
       'Repair '+s.repairing+'s · '+(b.repairResume?'16 kn queued':'Stay stopped'):boatStatus
-    $('faults').classList.toggle('sound',ownStatus==='All clear')
+    $('faults').classList.toggle('sound',ownStatus===soundLabel)
     const docked=s.single&&b.reports166&&!external
     const nextRepair=repairPlan(b.own,b.priority)
     // Expiry can hide both decisions during a live tick. Capture focus
@@ -1644,7 +1646,9 @@ function refresh(){
       if(!shell){
         const strip=$('dispatch')
         strip.firstElementChild.textContent=b.expiredAt?'Free patrol':b.withdrawnAt!=null?'Withdrawal':b.secured?'Return':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
-        strip.children[1].textContent=objective
+        const warning=counterstrikeTask(s)
+        strip.classList.toggle('counterstrike',!!warning)
+        strip.children[1].textContent=warning?warning.task+' · '+warning.deadline:objective
         strip.lastElementChild.textContent='Sable · '+ownStatus
         strip.classList.toggle('urgent',list.some(m=>m.bad))
       }
