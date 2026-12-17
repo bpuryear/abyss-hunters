@@ -42,6 +42,7 @@ for(const {id,name,diameter,axes} of pair){
     weatherHull(root)
     for(const stage of [1,2,0])root.userData.setDamage(stage)
     assert.equal(root.children.length,1)
+    assert.equal(root.userData.surfaceDraft,id==='P9'?1.15:undefined)
     const hull=root.children[0],g=hull.geometry,full=g.attributes.position.count
     const reduced=g.index.count-full
     assert.ok(full/3<5500&&reduced>0&&reduced<.8*full)
@@ -104,11 +105,13 @@ for(const {id,name,diameter,axes} of pair){
     check(11,9,0,3.49,.5,false)
     check(11.5,9,0,4,.75,false)
     check(11.5,9,0,4.51,.75)
-    check(12,9,1,20,.7)
-    check(13,9,2,20,0)
-    check(14,9,2,20,0)
-    check(14.5,0,0,20,0)
-    check(14.5,-9,0,20,-.25)
+    check(12,9,1,20,.8625)
+    check(13,9,2,20,.8625)
+    check(14,9,2,20,.8625)
+    check(14.5,0,0,20,.8625)
+    check(14.5,-9,0,20,.8625)
+    check(15,-9,0,20,.6125)
+    check(14.5,-9,0,20,-.25) // rewind seeds a fresh visual phase
     const restored=historical(unit,1987)
     restored.userData.spinScrew(14.5,-9,0,20/diameter)
     const phases=model=>model.children[0].children.map(s=>s.rotation.z)

@@ -86,8 +86,10 @@ export function fitPair(tools,unit,stations){
 export function installScrews(root,unit){
   const hull=root.children[0],single=unit.name==='Victor III'
   const rotors=[]
+  if(!single)root.userData.surfaceDraft=1.15
   function add(name,geometry,x,y,z){
     const material=new T.MeshStandardMaterial({vertexColors:true,metalness:.38,roughness:.47})
+    material.defines={ABYSS_ATLANTIC:1}
     const screw=new T.Mesh(geometry,material)
     screw.name=name
     screw.position.set(x,y,z)
@@ -96,12 +98,19 @@ export function installScrews(root,unit){
   }
   if(single)add('Screw',victorScrew(),0,0,51.72)
   else for(const s of [-1,1])add(s<0?'Port':'Starboard',oberonScrew(s),s*2.35,-1.35,42.1)
-  // Display motion uses the patrol clock. A restored contact at the
-  // same speed and second gets the same angle without a new save field.
+  // Seed on selection or rewind. Only advance the elapsed interval so a
+  // hit can slow or stop Petrel without rotating past turns backwards.
+  let previous=0,turns=0
   root.userData.spinScrew=(time,speed,loss,ppm)=>{
     const power=loss===2?0:loss===1?.45:1
     const rate=Math.max(-1,Math.min(1,speed/18))
-    const angle=(time*rate*power%1)*2*Math.PI
+    if(time<previous){
+      previous=0
+      turns=0
+    }
+    turns=(turns+(time-previous)*rate*power)%1
+    previous=time
+    const angle=turns*2*Math.PI
     const diameter=single?6.52:2.582
     for(const [i,rotor] of rotors.entries()){
       rotor.rotation.z=i?-angle:angle

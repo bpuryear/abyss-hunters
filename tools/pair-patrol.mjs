@@ -9,6 +9,8 @@ import {decodeBattle} from '../single-check.js'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
+// NATIVE=1 requires a named hardware renderer. Fail on software fallback.
+const native=process.env.NATIVE==='1'
 const rig=process.env.RIG==='1'
 const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/pair-patrol'
@@ -18,7 +20,7 @@ const body=await readFile(file),url='http://localhost/play'
 const report={sha256:hash(body),viewport,patrols:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
-  args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
+  args:native?[]:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 report.browser=browser.version()
 async function patrol(seed,id,name,label){
   const ship=vesselFor({region:2,transit:''},id)
@@ -116,6 +118,15 @@ async function patrol(seed,id,name,label){
   const initial=await shot('exterior')
   await press('Space')
   const moving=await shot('moving',false,1000)
+  run.renderer=await p.locator('#sea').evaluate(c=>{
+    const gl=c.getContext('webgl2')
+    const info=gl.getExtension('WEBGL_debug_renderer_info')
+    return info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null
+  })
+  if(native){
+    assert.ok(run.renderer,'WebGL renderer unavailable')
+    assert.doesNotMatch(run.renderer,/swiftshader|llvmpipe|softpipe|software|WARP|Microsoft Basic Render/i)
+  }
   assert.notDeepEqual(moving.position,initial.position)
   await press('Space')
   await p.waitForSelector('[data-act=pause].active')
