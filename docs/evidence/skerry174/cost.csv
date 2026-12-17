@@ -145,16 +145,16 @@ kondor,transit-kondor,Kondor,East Germany,Coastal,1987,Norwegian Sea,56.7,7.78,3
 frosch,transit-frosch,Frosch I,East Germany,Landing ship,1987,Norwegian Sea,98,11.1,330,new,Art,-,-,Coastal drill,-,-,19674,6806,4,2,1002540,67981,-,0.9926153,0.997002,3064,3064,7716,7,23952,9870,1214,-,0
 polnocny,transit-polnocny,Północny,Poland,Landing ship,1987,Norwegian Sea,73,9.5,330,new,Art,-,-,Coastal drill,-,-,17936,7092,4,2,909696,73630,-,0.9943069,1,1404,1404,3748,6,20554,8496,1214,-,0
 piast,transit-piast,Piast,Poland,Support,1987,Norwegian Sea,73.4,12,330,new,Art,-,-,Coastal drill,-,-,11016,5894,4,2,568320,56773,-,0.9948122,1,1264,1264,4454,4,13210,7158,930,-,0
-nacken,transit-nacken,Näcken,Sweden,Submarine,1987,Norwegian Sea,49.5,5.7,pending,new,Art,-,-,Coastal drill,-,-,28400,11102,2,2,1154304,103154,-,0.9954853,0.9979906,3572,3572,19443,3,31972,14674,0,-,0
-vastergotland,transit-vastergotland,Västergötland,Sweden,Submarine,1987,Norwegian Sea,48.5,6.1,pending,new,Art,-,-,Coastal drill,-,-,25328,9632,2,2,1093272,106836,-,0.9928923,1,3928,3928,18027,3,29256,13560,0,-,0
-stockholm,transit-stockholm,Stockholm,Sweden,Coastal,1987,Norwegian Sea,50,7.5,pending,new,Art,-,-,Coastal drill,-,-,13850,7550,4,2,711324,63006,-,0.9925757,1,1736,1736,6220,5,16516,9286,930,-,0
-norrkoping,transit-norrkoping,Norrköping,Sweden,Coastal,1987,Norwegian Sea,43.6,7.1,pending,new,Art,-,-,Coastal drill,-,-,11708,6087,4,2,602616,65837,-,0.9947994,1,1860,1860,8398,5,14498,7947,930,-,0
-atle,transit-atle,Atle,Sweden,Support,1987,Norwegian Sea,104.6,23.8,pending,new,Art,-,-,Coastal drill,-,-,13670,6947,4,2,700980,82977,-,0.9942549,0.9996935,1784,1784,7804,6,16384,8731,930,-,0
-helsinki,transit-helsinki,Helsinki,Finland,Coastal,1987,Norwegian Sea,45,8.9,pending,new,Art,-,-,Coastal drill,-,-,11264,4292,4,2,570864,57044,-,0.9950372,1,488,488,2877,4,12682,4780,930,-,0
-turunmaa,transit-turunmaa,Turunmaa,Finland,Coastal,1987,Norwegian Sea,74.1,7.8,pending,new,Art,-,-,Coastal drill,-,-,13194,5248,4,2,670044,61194,-,0.9944167,0.9938755,704,704,4751,4,15112,5952,1214,-,0
-pohjanmaa,transit-pohjanmaa,Pohjanmaa,Finland,Coastal,1987,Norwegian Sea,78.2,11.5,pending,new,Art,-,-,Coastal drill,-,-,19238,7109,4,2,992388,92726,-,0.9930598,0.9995716,1540,1540,2338,5,21708,8649,930,-,0
-wodnik,transit-wodnik,Wodnik,Poland,Support,1987,Norwegian Sea,72.2,11.9,pending,new,Art,-,-,Coastal drill,-,-,12904,5071,4,2,657984,65179,-,0.9929217,1,400,400,2485,5,14518,5471,1214,-,0
-p206f,transit-p206f,Project 206F,Poland,Coastal,1987,Norwegian Sea,58.2,7.72,pending,new,Art,-,-,Coastal drill,-,-,13574,7229,4,2,678852,57296,-,0.9947118,1,1696,1696,9565,4,16484,8925,1214,-,0
+nacken,transit-nacken,Näcken,Sweden,Submarine,1987,Norwegian Sea,49.5,5.7,334,new,Art,-,-,Coastal drill,-,-,28400,11102,2,2,1154304,103154,-,0.9954853,0.9979906,3572,3572,19443,3,31972,14674,0,-,0
+vastergotland,transit-vastergotland,Västergötland,Sweden,Submarine,1987,Norwegian Sea,48.5,6.1,334,new,Art,-,-,Coastal drill,-,-,25328,9632,2,2,1093272,106836,-,0.9928923,1,3928,3928,18027,3,29256,13560,0,-,0
+stockholm,transit-stockholm,Stockholm,Sweden,Coastal,1987,Norwegian Sea,50,7.5,334,new,Art,-,-,Coastal drill,-,-,13850,7550,4,2,711324,63006,-,0.9925757,1,1736,1736,6220,5,16516,9286,930,-,0
+norrkoping,transit-norrkoping,Norrköping,Sweden,Coastal,1987,Norwegian Sea,43.6,7.1,334,new,Art,-,-,Coastal drill,-,-,11708,6087,4,2,602616,65837,-,0.9947994,1,1860,1860,8398,5,14498,7947,930,-,0
+atle,transit-atle,Atle,Sweden,Support,1987,Norwegian Sea,104.6,23.8,334,new,Art,-,-,Coastal drill,-,-,13670,6947,4,2,700980,82977,-,0.9942549,0.9996935,1784,1784,7804,6,16384,8731,930,-,0
+helsinki,transit-helsinki,Helsinki,Finland,Coastal,1987,Norwegian Sea,45,8.9,334,new,Art,-,-,Coastal drill,-,-,11264,4292,4,2,570864,57044,-,0.9950372,1,488,488,2877,4,12682,4780,930,-,0
+turunmaa,transit-turunmaa,Turunmaa,Finland,Coastal,1987,Norwegian Sea,74.1,7.8,334,new,Art,-,-,Coastal drill,-,-,13194,5248,4,2,670044,61194,-,0.9944167,0.9938755,704,704,4751,4,15112,5952,1214,-,0
+pohjanmaa,transit-pohjanmaa,Pohjanmaa,Finland,Coastal,1987,Norwegian Sea,78.2,11.5,334,new,Art,-,-,Coastal drill,-,-,19238,7109,4,2,992388,92726,-,0.9930598,0.9995716,1540,1540,2338,5,21708,8649,930,-,0
+wodnik,transit-wodnik,Wodnik,Poland,Support,1987,Norwegian Sea,72.2,11.9,334,new,Art,-,-,Coastal drill,-,-,12904,5071,4,2,657984,65179,-,0.9929217,1,400,400,2485,5,14518,5471,1214,-,0
+p206f,transit-p206f,Project 206F,Poland,Coastal,1987,Norwegian Sea,58.2,7.72,334,new,Art,-,-,Coastal drill,-,-,13574,7229,4,2,678852,57296,-,0.9947118,1,1696,1696,9565,4,16484,8925,1214,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0
