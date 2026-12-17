@@ -18,7 +18,7 @@ export function atlanticStations({name}){
   ]
 }
 
-export function atlanticCasing({block,quad,tri,closeOnly=draw=>draw()},{name,beam:B,length:L}){
+export function atlanticCasing({block,quad,tri,closeOnly,loft},{name,beam:B,length:L}){
   const broad=name==='Victor III',y=B/2
   const coal=0x111c21,steel=broad?0x37464c:0x435152
   const rim=broad?0x536167:0x646f69,wall=broad?0x29353c:0x354244
@@ -109,13 +109,15 @@ export function atlanticCasing({block,quad,tri,closeOnly=draw=>draw()},{name,bea
     lower=upper
   }
   for(let i=1;i<lower.length-1;i++)tri(coal,lower[0],lower[i+1],lower[i])
-  if(!broad)for(const s of [-1,1]){
-    block(coal,s*1.42,y+deck+3.3,-.079*L,.25,.55,.78,.1)
-    block(s<0?0x85443a:0x356353,s*1.565,y+deck+3.37,-.079*L,.056,.35,.57)
-    block(rim,s*1.47,y+deck+3.85,-.079*L,.34,.064,.87,.09)
-  }
+  if(!broad)closeOnly(()=>{
+    for(const s of [-1,1]){
+      block(coal,s*1.42,y+deck+3.3,-.079*L,.25,.55,.78,.1)
+      block(s<0?0x85443a:0x356353,s*1.565,y+deck+3.37,-.079*L,.056,.35,.57)
+      block(rim,s*1.47,y+deck+3.85,-.079*L,.34,.064,.87,.09)
+    }
+  })
   const crown=broad?victorBridge:oberonBridge
-  crown({block,quad,tri,closeOnly},{beam:B,length:L})
+  crown({block,quad,tri,closeOnly,loft},{beam:B,length:L})
 }
 
 // K-324, 1983. Keep the upper fairing in both index ranges. The nose

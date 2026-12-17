@@ -1,9 +1,9 @@
 // Canadian Oberon. Raised stem over the existing round hull, a low
 // teardrop sonar dome and two deployed planes pivoting from the casing.
-export function oberonBow({quad,tri,block,closeOnly=draw=>draw()},{length}){
+export function oberonBow({quad,tri,block,closeOnly,loft},{length}){
   const casing=0x303d40,edge=0x52605e,shadow=0x10191e,deck=0x162125
   // Walk counterclockwise looking towards the start of each sweep.
-  function sweep(rows,paint){
+  function sweep(rows,keep,paint){
     const first=rows[0],last=rows.at(-1)
     // The stem flares below its lip, so a fan from the lower
     // corner would fold back across the side of the cap.
@@ -15,13 +15,15 @@ export function oberonBow({quad,tri,block,closeOnly=draw=>draw()},{length}){
         else tri(col,center,a,b)
       }
     }
-    for(let k=1;k<rows.length;k++){
-      const a=rows[k-1],b=rows[k]
-      for(let i=0;i<a.length;i++){
-        const j=(i+1)%a.length
-        quad(paint(i,k),a[i],a[j],b[j],b[i])
+    loft(first.length,keep,()=>{
+      for(let k=1;k<rows.length;k++){
+        const a=rows[k-1],b=rows[k]
+        for(let i=0;i<a.length;i++){
+          const j=(i+1)%a.length
+          quad(paint(i,k),a[i],a[j],b[j],b[i])
+        }
       }
-    }
+    })
   }
   // Distance from stem, keel of the fairing, lower and upper
   // half-breadths, height of deck. The last ring nests in the walk.
@@ -38,7 +40,7 @@ export function oberonBow({quad,tri,block,closeOnly=draw=>draw()},{length}){
     return side.concat(side.slice().reverse().map(([x,y])=>[-x,y]))
       .map(([x,y])=>[x,y,z-length/2])
   })
-  sweep(stem,i=>[0x293438,casing,edge,deck,edge,casing,0x293438,shadow][i])
+  sweep(stem,[0,2,4,6,9,12],i=>[0x293438,casing,edge,deck,edge,casing,0x293438,shadow][i])
 
   // Roll the crown down into a dark rubber lip. The end tapers
   // through deck level so there is no exposed transom on the dome.
@@ -56,7 +58,7 @@ export function oberonBow({quad,tri,block,closeOnly=draw=>draw()},{length}){
     return [[w*.9,base-.17],...arch,[-w*.9,base-.17]]
       .map(([x,y])=>[x,y,z-length/2])
   })
-  sweep(dome,i=>i===0||i>=17?shadow:i===1||i===16?0x202c30:0x29363a)
+  sweep(dome,[0,2,5,9,13],i=>i===0||i>=17?shadow:i===1||i===16?0x202c30:0x29363a)
 
   for(const sign of [-1,1]){
     const profile=[[0,0],[.65,.025],[1,.13],[.95,.37],[.29,.95],[.13,1],
@@ -69,7 +71,7 @@ export function oberonBow({quad,tri,block,closeOnly=draw=>draw()},{length}){
       const rib=profile.map(([u,t])=>[sign*x,4.04+u*h,z+t*chord])
       return sign>0?rib:rib.reverse()
     })
-    sweep(sections,(i,k)=>k===2||k===5?edge:k===1?shadow:casing)
+    sweep(sections,[0,2,5],(i,k)=>k===2||k===5?edge:k===1?shadow:casing)
     closeOnly(()=>{
       block(shadow,sign*1.59,3.56,-31.3,.26,.9,1.47,.07)
       block(casing,sign*1.72,3.67,-31.3,.2,.72,1.08,.07)

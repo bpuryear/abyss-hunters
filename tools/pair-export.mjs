@@ -8,7 +8,7 @@ import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {AnimationMixer,LoopOnce,Matrix3,Matrix4,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {historical} from '../historical.js'
+import {patrolContact} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
 const out=resolve(process.argv[2]||'/tmp/pair-assets')
@@ -17,7 +17,7 @@ const fps=24,last=48
 
 function sample(id){
   const unit=vesselFor({region:2},id)
-  const root=historical(unit,1987)
+  const root=patrolContact(unit,1987)
   const {geometry,material}=root.children[0]
   assert.ok(material.vertexColors)
   const {index,drawRange,attributes}=geometry

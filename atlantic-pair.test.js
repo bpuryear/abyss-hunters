@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Box3,Vector3} from 'three'
-import {historical} from './historical.js'
+import {historical,patrolContact} from './historical.js'
 import {vesselFor} from './regions.js'
 import {weatherHull} from './weathering.js'
 
@@ -38,7 +38,7 @@ for(const {id,name,diameter,axes} of pair){
   const unit=vesselFor({region:2},id)
   test(id+' uses the 1987 '+name+' hull at both detail levels',()=>{
     assert.equal(unit.name,name)
-    const root=historical(unit,1987)
+    const root=patrolContact(unit,1987)
     weatherHull(root)
     for(const stage of [1,2,0])root.userData.setDamage(stage)
     assert.equal(root.children.length,1)
@@ -63,12 +63,18 @@ for(const {id,name,diameter,axes} of pair){
       assert.equal(root.children[0].geometry,g)
       assert.deepEqual(g.drawRange,far?{start:full,count:reduced}:{start:0,count:full})
       assert.deepEqual(buffers.map(a=>a.version),versions)
-      if(ppm===2.49)assert.ok(checkGeometry(g).equals(close))
+      if(ppm===2.49){
+        const farBox=checkGeometry(g)
+        // At distance only the upper handrail can change the bounds.
+        assert.ok(farBox.min.equals(close.min))
+        assert.ok(farBox.max.distanceTo(close.max)<.1)
+        assert.ok(reduced/3<2200)
+      }
     }
   })
 
   test(name+' screw geometry stays on its shaft and disposes with the hull',()=>{
-    const hull=historical(unit,1987).children[0]
+    const hull=patrolContact(unit,1987).children[0]
     assert.equal(hull.children.length,axes.length)
     const pending=new Set()
     for(const [i,screw] of hull.children.entries()){
@@ -89,7 +95,7 @@ for(const {id,name,diameter,axes} of pair){
   })
 
   test(name+' screw phase follows patrol time, speed and loss across zoom and reload',()=>{
-    const root=historical(unit,1987)
+    const root=patrolContact(unit,1987)
     function check(t,speed,loss,pixels,turns,visible=true){
       const ppm=pixels/diameter
       root.userData.setHullDetail(ppm)
@@ -112,7 +118,7 @@ for(const {id,name,diameter,axes} of pair){
     check(14.5,-9,0,20,.8625)
     check(15,-9,0,20,.6125)
     check(14.5,-9,0,20,-.25) // rewind seeds a fresh visual phase
-    const restored=historical(unit,1987)
+    const restored=patrolContact(unit,1987)
     restored.userData.spinScrew(14.5,-9,0,20/diameter)
     const phases=model=>model.children[0].children.map(s=>s.rotation.z)
     assert.deepEqual(phases(restored),phases(root))
@@ -126,11 +132,12 @@ test('other periods, Sable and flexible hulls keep their own rig',()=>{
   }
   for(const {id} of pair){
     const unit=vesselFor({region:2},id)
-    unchanged(historical(unit,1944))
+    unchanged(historical(unit,1987))
+    unchanged(patrolContact(unit,1944))
     unchanged(historical(unit,1987,true))
     unchanged(historical(unit,1987,false,true))
   }
   const sable=vesselFor({region:2},'Sable')
-  unchanged(historical(sable,1987))
+  unchanged(patrolContact(sable,1987))
   unchanged(historical(sable,1987,true))
 })

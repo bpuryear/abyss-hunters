@@ -6,7 +6,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {decodeBattle} from '../single-check.js'
-import {historical} from '../historical.js'
+import {patrolContact} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
 // NATIVE=1 requires a named hardware renderer. Fail on software fallback.
@@ -199,7 +199,7 @@ async function patrol(seed,id,name,label){
   assert.equal(restored.triangles,moving.triangles)
   // A reload starts on the saved tick without a fractional frame.
   if(rig){
-    const ref=historical(ship,1987)
+    const ref=patrolContact(ship,1987)
     ref.userData.spinScrew(1,run.speed,0,10)
     for(const shaft of shafts)assert.equal(restored.angles[shaft],ref.getObjectByName(shaft).rotation.z)
   }

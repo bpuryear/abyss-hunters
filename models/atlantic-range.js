@@ -8,6 +8,23 @@ export function atlanticRange(positions,stations,sectors){
     draw()
     skip.push([start,positions.length/3])
   }
+  // A sweep emits one row of quads per span. At distance join selected
+  // rings using their existing corners, preserving each end cap.
+  function loft(width,keep,draw){
+    const start=positions.length/3
+    draw()
+    const stride=width*6
+    const end=positions.length/3
+    if(end-start!==stride*keep.at(-1))throw Error('Unexpected sweep length')
+    skip.push([start,end,indices=>{
+      for(let k=1;k<keep.length;k++){
+        for(let i=start;i<start+stride;i+=6){
+          const a=i+stride*keep[k-1],b=i+stride*(keep[k]-1)
+          indices.push(a,a+1,b+2,a,b+4,b+5)
+        }
+      }
+    }])
+  }
   function install(root,g){
     const full=g.attributes.position.count
     const indices=Array.from({length:full},(_,i)=>i)
@@ -25,8 +42,9 @@ export function atlanticRange(positions,stations,sectors){
       first=last
     }
     let from=first*stride
-    for(const [start,end] of skip){
+    for(const [start,end,reduce] of skip){
       for(let i=from;i<start;i++)indices.push(i)
+      reduce?.(indices)
       from=end
     }
     for(let i=from;i<full;i++)indices.push(i)
@@ -34,7 +52,7 @@ export function atlanticRange(positions,stations,sectors){
     g.setDrawRange(0,full)
     bind(root,g,full,indices.length-full)
   }
-  return {closeOnly,install}
+  return {closeOnly,loft,install}
 }
 
 function bind(root,g,full,reduced){

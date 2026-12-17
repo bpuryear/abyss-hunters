@@ -36,7 +36,7 @@ import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
 import {navalModel,skySheen} from './models/naval.js'
-import {historical} from './historical.js'
+import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
 import {weatherHull} from './weathering.js'
@@ -1002,7 +1002,7 @@ export function createOcean(canvas){
    if(!models.has(key)){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,player=id==='Sable'
-     const m=unit.model?navalModel(unit):historical(unit,year,player,player)
+     const m=unit.model?navalModel(unit):player?historical(unit,year,true,true):patrolContact(unit,year)
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
