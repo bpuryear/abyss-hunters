@@ -173,7 +173,19 @@ export const balticDecks=[
   hull('polnocny','Północny','Poland',73,9.5,'ship',1987,'Landing ship'),
   hull('piast','Piast','Poland',73.4,12,'ship',1987,'Support')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies,...coastalSix,...balticDecks]
+export const balticNorth=[
+  hull('nacken','Näcken','Sweden',49.5,5.7,'sub'),
+  hull('vastergotland','Västergötland','Sweden',48.5,6.1,'sub'),
+  hull('stockholm','Stockholm','Sweden',50,7.5,'ship',1987,'Coastal'),
+  hull('norrkoping','Norrköping','Sweden',43.6,7.1,'ship',1987,'Coastal'),
+  hull('atle','Atle','Sweden',104.6,23.8,'ship',1987,'Support'),
+  hull('helsinki','Helsinki','Finland',45,8.9,'ship',1987,'Coastal'),
+  hull('turunmaa','Turunmaa','Finland',74.1,7.8,'ship',1987,'Coastal'),
+  hull('pohjanmaa','Pohjanmaa','Finland',78.2,11.5,'ship',1987,'Coastal'),
+  hull('wodnik','Wodnik','Poland',72.2,11.9,'ship',1987,'Support'),
+  hull('p206f','Project 206F','Poland',58.2,7.72,'ship',1987,'Coastal')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies,...coastalSix,...balticDecks,...balticNorth]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

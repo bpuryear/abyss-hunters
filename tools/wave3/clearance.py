@@ -26,7 +26,8 @@ def check(folder, model):
     supported = model in {'castle', 'island', 'hunt', 'hvid', 'agdlek', 'sierra', 'akula', 'slava', 'estienne',
                           'belo', 'coutinho', 'cacine', 'gabriel', 'kaiser', 'sliva',
                           'tarantul', 'osa', 'nanuchka', 'zhuk', 'stenka', 'turya',
-                          'parchim', 'koni', 'kondor', 'frosch', 'polnocny', 'piast'}
+                          'parchim', 'koni', 'kondor', 'frosch', 'polnocny', 'piast',
+                          'nacken', 'vastergotland', 'stockholm', 'norrkoping', 'atle', 'helsinki', 'turunmaa', 'pohjanmaa', 'wodnik', 'p206f'}
     if supported:
         hull, = [o for o in scene.objects if o.type == 'MESH' and not o.get('fitting')]
         body = surfaces(hull)

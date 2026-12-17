@@ -115,7 +115,7 @@ function locate(unit){
     'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
     'juel','wielingen','zuiderkruis','jeanne','tourville','leygues','durance','castle','hunt','hvid',
     'clemenceau','slava','estienne','descubierta','belo','coutinho','cacine','kaiser','nanuchka','tarantul','stenka',
-    'parchim','kondor','piast'].includes(unit.model)
+    'parchim','kondor','piast','stockholm','norrkoping','helsinki','pohjanmaa','atle'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
   if(!mount)return {lamp,lightMesh}
   if(unit.year!==1987)return {lamp,mount,lightMesh,coverMesh:'canvas_pod'}

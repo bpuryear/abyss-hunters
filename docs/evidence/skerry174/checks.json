@@ -1,0 +1,1661 @@
+{
+  "main": "97d9605c1fcb0006b5bac9e257a38e23ebb248bc",
+  "hashes": {
+    "Abyss.html": "bab687eb2f6df9c3236b6a72fcea144c926e1cb6393dccedfce628d39db63ef0",
+    "Viewer.html": "9337c823fb7505e2e870e7447773a4abec0da05078901ecc399d5e2dd4ab26db",
+    "Fleet.blend": "d23aff2568c01dad7760665619ba252f41a8aa00c844c01a747977e95640f9e9"
+  },
+  "geometry": [
+    {
+      "id": "nacken",
+      "triangles": 28400,
+      "distant": 11102,
+      "reductionPct": 60.9084507,
+      "side": 0.9954853,
+      "top": 0.9979906,
+      "sha256": "9d76398609540d71bbdbc9dd4033c80615a77bca4eab4ef69fed11576c9d8304"
+    },
+    {
+      "id": "vastergotland",
+      "triangles": 25328,
+      "distant": 9632,
+      "reductionPct": 61.9709413,
+      "side": 0.9928923,
+      "top": 1,
+      "sha256": "d0214ead4751472396ad0df154867c87d01fa6e18073b5ffdd6d8ec20939722e"
+    },
+    {
+      "id": "stockholm",
+      "triangles": 13850,
+      "distant": 7550,
+      "reductionPct": 45.4873646,
+      "side": 0.9925757,
+      "top": 1,
+      "sha256": "b95c21d30e8ee1242c987f86d00304e7898d287a413fe3a695306ae7bb96efee"
+    },
+    {
+      "id": "norrkoping",
+      "triangles": 11708,
+      "distant": 6087,
+      "reductionPct": 48.0099078,
+      "side": 0.9947994,
+      "top": 1,
+      "sha256": "c8c1b0ebe0dfb418673a036b33f3ebaa4802b5b05ef0f280c26bbabbeba9799a"
+    },
+    {
+      "id": "atle",
+      "triangles": 13670,
+      "distant": 6947,
+      "reductionPct": 49.1806876,
+      "side": 0.9942549,
+      "top": 0.9996935,
+      "sha256": "1d9abdbbbacbdcdfc58a37413ede8b3f8f94e3e0719333a22ce6d9a4148feb6d"
+    },
+    {
+      "id": "helsinki",
+      "triangles": 11264,
+      "distant": 4292,
+      "reductionPct": 61.8963068,
+      "side": 0.9950372,
+      "top": 1,
+      "sha256": "e2f96e2ebddb4c01e10ba861e6929fd2c9659f0c3abaf67ce84a80842bbd8b47"
+    },
+    {
+      "id": "turunmaa",
+      "triangles": 13194,
+      "distant": 5248,
+      "reductionPct": 60.2243444,
+      "side": 0.9944167,
+      "top": 0.9938755,
+      "sha256": "14371b5743dbfeeedda354113c344fddd65cde6c6350a42951d793a270b1cbb8"
+    },
+    {
+      "id": "pohjanmaa",
+      "triangles": 19238,
+      "distant": 7109,
+      "reductionPct": 63.0470943,
+      "side": 0.9930598,
+      "top": 0.9995716,
+      "sha256": "3948af88ae8422de19820373b41951a57001464b65a7b5aa4666720cde617a50"
+    },
+    {
+      "id": "wodnik",
+      "triangles": 12904,
+      "distant": 5071,
+      "reductionPct": 60.7021079,
+      "side": 0.9929217,
+      "top": 1,
+      "sha256": "40218edfd119a0e5283ebb049d04b9d069f6cf801f1ea5c61dbd004293dbb1e3"
+    },
+    {
+      "id": "p206f",
+      "triangles": 13574,
+      "distant": 7229,
+      "reductionPct": 46.7437749,
+      "side": 0.9947118,
+      "top": 1,
+      "sha256": "f81f870f14ef19bad587bd57461c59d56c06c37cbcac98b71f1bd2bb7cc616a8"
+    }
+  ],
+  "motion": [
+    {
+      "id": "nacken",
+      "tracks": [
+        "Turning watchkeeper",
+        "Waving mitten",
+        "Laced cork fender"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.5603644197679724e-07,
+      "sha256": "a5fcabc150a2c17c99ff88b3d6adb5dc5b72ea07363b83b3f80b28e2f5762876"
+    },
+    {
+      "id": "vastergotland",
+      "tracks": [
+        "Three-tailed ensign",
+        "Looking along the quay",
+        "Homecoming wave"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.469972034121247e-07,
+      "sha256": "4bdfbb25674400ef568a81e14289979a46e7c6f1501dd8788ced17ceaf017929"
+    },
+    {
+      "id": "stockholm",
+      "tracks": [
+        "Mast bar",
+        "Aft lookout",
+        "Forward lookout",
+        "Four hands on the oar"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.876893076747557e-07,
+      "sha256": "84332f6837965f11f531579219de45381c89dd578ed0a41b682686f175f43b45"
+    },
+    {
+      "id": "norrkoping",
+      "tracks": [
+        "Harbour sweep",
+        "Port slider",
+        "Starboard slider",
+        "Morning watch"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.889219864733829e-07,
+      "sha256": "8b2a6bad3128a9d327d0f98df92e8510ec0f3b8ef794a000108bbb753d9ea773"
+    },
+    {
+      "id": "atle",
+      "tracks": [
+        "Bridge scanner",
+        "After scanner",
+        "Buoy crane",
+        "Signal right",
+        "Signal left"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.9691788846692157e-06,
+      "sha256": "6401d041b49a7667e6bfa2de9efc6346cab3efe8605d9f21b67706c017b288c6"
+    },
+    {
+      "id": "helsinki",
+      "tracks": [
+        "Harbour sweep",
+        "After wash",
+        "Forward wash"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.145047898046616e-07,
+      "sha256": "a2c2faac9513b40ff3944253b723d97ed9d30438574ee0c8241f725b967de840"
+    },
+    {
+      "id": "turunmaa",
+      "tracks": [
+        "Mast rotation",
+        "Steady cap",
+        "Striped windsock"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.177738719379721e-07,
+      "sha256": "3e89da4c13327bcce3325b8de02f55b5e6fbf30664c1215d9840086defa8d541"
+    },
+    {
+      "id": "pohjanmaa",
+      "tracks": [
+        "White yard",
+        "Port shutter",
+        "Starboard shutter",
+        "Stores elevator"
+      ],
+      "samples": 103,
+      "maximumErrorM": 8.641232745696795e-07,
+      "sha256": "005f0c3896c8a9803b2a6c6318b6cecc607c5023fe50f23c942f41b1d3b15bbd"
+    },
+    {
+      "id": "wodnik",
+      "tracks": [
+        "Bridge scanner",
+        "Salute 0",
+        "Salute 1",
+        "Morning colours"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.601584057265741e-07,
+      "sha256": "8ddbde83969c7e1663904eff70a14b9aff7e541b290472d5be75a188b363aaf0"
+    },
+    {
+      "id": "p206f",
+      "tracks": [
+        "Masthead sweep",
+        "Lifebuoy drill",
+        "Wave from the stern"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.971954900201886e-07,
+      "sha256": "94e38018401dfeec6f79ac2f9d717cd41ded6f607a3ee2d778a38a7ef2be75fb"
+    }
+  ],
+  "contacts": [
+    {
+      "model": "stockholm",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "0.47",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "norrkoping",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "0.46",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "atle",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.5",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "helsinki",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.61",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "turunmaa",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000003",
+      "foot_m": "0.3650",
+      "clear_m": "0.47",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "pohjanmaa",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "0.3542",
+      "clear_m": "0.61",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "wodnik",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "-0.0000004",
+      "foot_m": "0.3650",
+      "clear_m": "0.43",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "p206f",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3650",
+      "clear_m": "0.39",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    }
+  ],
+  "chart": {
+    "blender": "4.3.2",
+    "file": "Fleet.blend",
+    "bytes": 61764106,
+    "animated_parts": 849,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288.",
+    "vessels": 174,
+    "ships": {
+      "nacken": {
+        "title": "Näcken",
+        "year": 1987,
+        "length": 49.5,
+        "mesh": {
+          "vertices": 38212,
+          "faces": 11622,
+          "paint": "Paint",
+          "paint_sha256": "ed64df6060b774c025d5aebd51ed9f2c8a32c55d1420bb388daa5ee34487d646",
+          "keys": 0
+        },
+        "parts": {
+          "Näcken | Deck02": {
+            "vertices": 2870,
+            "faces": 621,
+            "paint": "Paint",
+            "paint_sha256": "3e35fd17b10f0bfc163a04c95b2a44a4a792b1f926eae79a5cd88a9543afc68c",
+            "keys": 0
+          },
+          "Näcken | Deck01": {
+            "vertices": 628,
+            "faces": 142,
+            "paint": "Paint",
+            "paint_sha256": "061021a80e37b2aff3197aa480cb7bcb95e8d155b25dd343453c2d1d26e25240",
+            "keys": 0
+          },
+          "Näcken | Deck00": {
+            "vertices": 2984,
+            "faces": 692,
+            "paint": "Paint",
+            "paint_sha256": "41e6dc1f73b4e7c6ad340492a0d1a49e50bc64da93ff75a414315b45e915c022",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          599.5,
+          649.0,
+          -806.6796875,
+          -792.8681640625
+        ]
+      },
+      "vastergotland": {
+        "title": "Västergötland",
+        "year": 1987,
+        "length": 48.5,
+        "mesh": {
+          "vertices": 37206,
+          "faces": 10455,
+          "paint": "Paint",
+          "paint_sha256": "ca140e2ca4356c076e6a68e94e86faed8315b2d1c9bf9b93f4043efbc0bc7356",
+          "keys": 0
+        },
+        "parts": {
+          "Västergötland | Deck02": {
+            "vertices": 656,
+            "faces": 146,
+            "paint": "Paint",
+            "paint_sha256": "4cc7cbb20a089f2af749feb5d19489a2a30041692c04303cec4fae6a975f111c",
+            "keys": 0
+          },
+          "Västergötland | Deck01": {
+            "vertices": 5204,
+            "faces": 1180,
+            "paint": "Paint",
+            "paint_sha256": "d7808f42a49485f98824b395a23d17df88d06ebcb4edc89beea5af4d6f29c9c0",
+            "keys": 0
+          },
+          "Västergötland | Deck00": {
+            "vertices": 1440,
+            "faces": 360,
+            "paint": "Paint",
+            "paint_sha256": "b32537126c8dd52d8a3b4e4112bf5c16cd2cbf720580d713500d1495b4e4bb5b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          599.5,
+          647.9999389648438,
+          -845.5372924804688,
+          -831.0211181640625
+        ]
+      },
+      "stockholm": {
+        "title": "Stockholm",
+        "year": 1987,
+        "length": 50,
+        "mesh": {
+          "vertices": 26176,
+          "faces": 6163,
+          "paint": "Paint",
+          "paint_sha256": "f3a53dec8a028e75cff3f808c1e523e91db02062e6a2f6a14c5500158ea22b8c",
+          "keys": 0
+        },
+        "parts": {
+          "Stockholm | Deck03": {
+            "vertices": 1964,
+            "faces": 454,
+            "paint": "Paint",
+            "paint_sha256": "10cee0ec8e03355d192af7046504d28e0b71ab2a189671b4553da40999d299d5",
+            "keys": 0
+          },
+          "Stockholm | Deck02": {
+            "vertices": 552,
+            "faces": 126,
+            "paint": "Paint",
+            "paint_sha256": "5719485bb532f5f143748e4825be2dfe7d081849a1a359817101489e1788f5d0",
+            "keys": 0
+          },
+          "Stockholm | Deck01": {
+            "vertices": 552,
+            "faces": 126,
+            "paint": "Paint",
+            "paint_sha256": "5719485bb532f5f143748e4825be2dfe7d081849a1a359817101489e1788f5d0",
+            "keys": 0
+          },
+          "Stockholm | Deck00": {
+            "vertices": 144,
+            "faces": 32,
+            "paint": "Paint",
+            "paint_sha256": "1da21f4cbe8218cb6ef2c8bd2c4d067cd8ae22830c79d6a074902a5917480a1d",
+            "keys": 0
+          },
+          "Stockholm | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          599.5,
+          649.5564575195312,
+          -888.0528564453125,
+          -869.878662109375
+        ]
+      },
+      "norrkoping": {
+        "title": "Norrköping",
+        "year": 1987,
+        "length": 43.6,
+        "mesh": {
+          "vertices": 22182,
+          "faces": 5237,
+          "paint": "Paint",
+          "paint_sha256": "b876942361c6ba8bd6741927b443c059f7ebb34c76069b29cb66867b0c53940a",
+          "keys": 0
+        },
+        "parts": {
+          "Norrköping | Deck03": {
+            "vertices": 2666,
+            "faces": 603,
+            "paint": "Paint",
+            "paint_sha256": "80f21d8f2ee6e8ae665520430a3ac3506b39c9f7291bac96bfd60706e356bb06",
+            "keys": 0
+          },
+          "Norrköping | Deck02": {
+            "vertices": 318,
+            "faces": 73,
+            "paint": "Paint",
+            "paint_sha256": "43c1722037519878bdd5655a0963b09a2c8ad1a394ed0230576ba760c7d22cd0",
+            "keys": 0
+          },
+          "Norrköping | Deck01": {
+            "vertices": 318,
+            "faces": 73,
+            "paint": "Paint",
+            "paint_sha256": "43c1722037519878bdd5655a0963b09a2c8ad1a394ed0230576ba760c7d22cd0",
+            "keys": 0
+          },
+          "Norrköping | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "e111f6bf2c0db78d52f5241df9036553b9f3c8d5b313b869ca75a8f00d8d6b8c",
+            "keys": 0
+          },
+          "Norrköping | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          599.5,
+          643.1581420898438,
+          -928.6906127929688,
+          -912.394287109375
+        ]
+      },
+      "atle": {
+        "title": "Atle",
+        "year": 1987,
+        "length": 104.6,
+        "mesh": {
+          "vertices": 25790,
+          "faces": 6060,
+          "paint": "Paint",
+          "paint_sha256": "5c31fb56d881a92f5f18841b8b7d69e98f590d572021bb3a6499efe4a61a3274",
+          "keys": 0
+        },
+        "parts": {
+          "Atle | Deck04": {
+            "vertices": 350,
+            "faces": 83,
+            "paint": "Paint",
+            "paint_sha256": "6d8e538a0a5791fea60c1fb8352787012a1677a4ac6dbe9dfa347be56ec68071",
+            "keys": 0
+          },
+          "Atle | Deck03": {
+            "vertices": 350,
+            "faces": 83,
+            "paint": "Paint",
+            "paint_sha256": "6d8e538a0a5791fea60c1fb8352787012a1677a4ac6dbe9dfa347be56ec68071",
+            "keys": 0
+          },
+          "Atle | Deck02": {
+            "vertices": 2340,
+            "faces": 518,
+            "paint": "Paint",
+            "paint_sha256": "f53349e56c9457f956e7c8f3f908440383d332fb2f26f3b90ab4ff275f341e4b",
+            "keys": 0
+          },
+          "Atle | Deck01": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "5e3af4f79927e72a388917247b5813a4f9a19cf14ee109fd170bca28fc83d9fe",
+            "keys": 0
+          },
+          "Atle | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "5e3af4f79927e72a388917247b5813a4f9a19cf14ee109fd170bca28fc83d9fe",
+            "keys": 0
+          },
+          "Atle | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          599.5,
+          704.342041015625,
+          -1002.631103515625,
+          -953.031982421875
+        ]
+      },
+      "helsinki": {
+        "title": "Helsinki",
+        "year": 1987,
+        "length": 45,
+        "mesh": {
+          "vertices": 20970,
+          "faces": 4853,
+          "paint": "Paint",
+          "paint_sha256": "98213194effbf0c3da7507056b7f4331599664ba738a3da6ec0bb59f98de69d2",
+          "keys": 0
+        },
+        "parts": {
+          "Helsinki | Deck02": {
+            "vertices": 398,
+            "faces": 91,
+            "paint": "Paint",
+            "paint_sha256": "886531f4e1295b50d8c7dda3faecbfa7c50d175ecb7f06fe0c1aab0c402faf69",
+            "keys": 0
+          },
+          "Helsinki | Deck01": {
+            "vertices": 398,
+            "faces": 91,
+            "paint": "Paint",
+            "paint_sha256": "886531f4e1295b50d8c7dda3faecbfa7c50d175ecb7f06fe0c1aab0c402faf69",
+            "keys": 0
+          },
+          "Helsinki | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "4cbebad241199ec6d8d7321ac31ce0722fd9d97db75862aa0ccfb29592519cfe",
+            "keys": 0
+          },
+          "Helsinki | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -492.6336669921875,
+          -924.6890869140625,
+          -904.6361083984375
+        ]
+      },
+      "turunmaa": {
+        "title": "Turunmaa",
+        "year": 1987,
+        "length": 74.1,
+        "mesh": {
+          "vertices": 24620,
+          "faces": 5713,
+          "paint": "Paint",
+          "paint_sha256": "f3060b58c65887597675f2a67daffe560f50a55298758875bfa1c87b94fc0d0d",
+          "keys": 0
+        },
+        "parts": {
+          "Turunmaa | Deck02": {
+            "vertices": 672,
+            "faces": 166,
+            "paint": "Paint",
+            "paint_sha256": "53f2c86b18d22f4d2ca8ad946f55bf657b218ca5d3c7368c59c174e21f989959",
+            "keys": 0
+          },
+          "Turunmaa | Deck01": {
+            "vertices": 260,
+            "faces": 60,
+            "paint": "Paint",
+            "paint_sha256": "1132bdcbcae2dcc775dab5ac303c9781d15cdbf00b63172f60cf44011686dacf",
+            "keys": 0
+          },
+          "Turunmaa | Deck00": {
+            "vertices": 432,
+            "faces": 104,
+            "paint": "Paint",
+            "paint_sha256": "c7dbe5c76518a7455543d65c1df9f40aa1f1055c75da4ba88456b442f728ff58",
+            "keys": 0
+          },
+          "Turunmaa | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -463.5429992675781,
+          -960.44287109375,
+          -938.089111328125
+        ]
+      },
+      "pohjanmaa": {
+        "title": "Pohjanmaa",
+        "year": 1987,
+        "length": 78.2,
+        "mesh": {
+          "vertices": 36540,
+          "faces": 8651,
+          "paint": "Paint",
+          "paint_sha256": "4a127ca7010d67a1e189a48381b95aa3200d6c0844778f02dc87c115d0f44ccf",
+          "keys": 0
+        },
+        "parts": {
+          "Pohjanmaa | Deck03": {
+            "vertices": 1920,
+            "faces": 474,
+            "paint": "Paint",
+            "paint_sha256": "6cff2f95a4915f48f52693db16190714580eb5aeea3467a9cf5515faae89f8f4",
+            "keys": 0
+          },
+          "Pohjanmaa | Deck02": {
+            "vertices": 492,
+            "faces": 118,
+            "paint": "Paint",
+            "paint_sha256": "5287042379f345003385d1bb611b489295daf0692461725259ddc0d95cd1101c",
+            "keys": 0
+          },
+          "Pohjanmaa | Deck01": {
+            "vertices": 492,
+            "faces": 118,
+            "paint": "Paint",
+            "paint_sha256": "5287042379f345003385d1bb611b489295daf0692461725259ddc0d95cd1101c",
+            "keys": 0
+          },
+          "Pohjanmaa | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "28f8341f78f14780a03dd7ecf9ddfba2559696e734254dd3ef55f613346d5639",
+            "keys": 0
+          },
+          "Pohjanmaa | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -459.3282165527344,
+          -1002.6309814453125,
+          -973.8429565429688
+        ]
+      },
+      "wodnik": {
+        "title": "Wodnik",
+        "year": 1987,
+        "length": 72.2,
+        "mesh": {
+          "vertices": 24190,
+          "faces": 5643,
+          "paint": "Paint",
+          "paint_sha256": "eec4a42c563ebdeb43ac9ca026993fab3392acb9ce2f5ecb430da326cbba8078",
+          "keys": 0
+        },
+        "parts": {
+          "Wodnik | Deck03": {
+            "vertices": 384,
+            "faces": 92,
+            "paint": "Paint",
+            "paint_sha256": "6e6faf72ab960f4e4e9e00620d278133f53ba791849f6bd1b25fd1303ef8f3ce",
+            "keys": 0
+          },
+          "Wodnik | Deck02": {
+            "vertices": 126,
+            "faces": 27,
+            "paint": "Paint",
+            "paint_sha256": "049a6f7fc3974eed2429dc2427bfc3ffa76a2e425881c08d097c643eba591eaf",
+            "keys": 0
+          },
+          "Wodnik | Deck01": {
+            "vertices": 126,
+            "faces": 27,
+            "paint": "Paint",
+            "paint_sha256": "049a6f7fc3974eed2429dc2427bfc3ffa76a2e425881c08d097c643eba591eaf",
+            "keys": 0
+          },
+          "Wodnik | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "28f8341f78f14780a03dd7ecf9ddfba2559696e734254dd3ef55f613346d5639",
+            "keys": 0
+          },
+          "Wodnik | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -465.41619873046875,
+          -826.957763671875,
+          -796.3378295898438
+        ]
+      },
+      "p206f": {
+        "title": "Project 206F",
+        "year": 1987,
+        "length": 58.2,
+        "mesh": {
+          "vertices": 24892,
+          "faces": 5659,
+          "paint": "Paint",
+          "paint_sha256": "a7ab6031a5ee98866a25b3b8f42ee9c0c77a92a98064b518afd5c0d61cbff28b",
+          "keys": 0
+        },
+        "parts": {
+          "Project 206F | Deck02": {
+            "vertices": 280,
+            "faces": 64,
+            "paint": "Paint",
+            "paint_sha256": "1e017d9628b182554fa24a01eb758aae42e3f3f3b3fba1bfff4d6fa302e1971a",
+            "keys": 0
+          },
+          "Project 206F | Deck01": {
+            "vertices": 2720,
+            "faces": 616,
+            "paint": "Paint",
+            "paint_sha256": "f4805f34919499365abe94271c10acc0d423e9808edcfa43e582d24c03907913",
+            "keys": 0
+          },
+          "Project 206F | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "275260105da396b0480c5d90e63342c61e81cb967f501763d136b67e1b0ad175",
+            "keys": 0
+          },
+          "Project 206F | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -479.4178161621094,
+          -859.2361450195312,
+          -840.3577880859375
+        ]
+      }
+    }
+  },
+  "rebuild": [
+    "nacken all three match",
+    "vastergotland all three match",
+    "stockholm all three match",
+    "norrkoping all three match",
+    "atle all three match",
+    "helsinki all three match",
+    "turunmaa all three match",
+    "pohjanmaa all three match",
+    "wodnik all three match",
+    "p206f all three match"
+  ],
+  "clearance": [
+    "nacken 3 parts, 96 poses clear",
+    "vastergotland 3 parts, 96 poses clear",
+    "stockholm 4 parts, 96 poses clear",
+    "norrkoping 4 parts, 96 poses clear",
+    "atle 5 parts, 96 poses clear",
+    "helsinki 3 parts, 96 poses clear",
+    "turunmaa 3 parts, 96 poses clear",
+    "pohjanmaa 4 parts, 96 poses clear",
+    "wodnik 4 parts, 96 poses clear",
+    "p206f 3 parts, 96 poses clear"
+  ],
+  "zooms": [
+    {
+      "id": "nacken",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 49.5,
+      "deckTriangles": 3572,
+      "distance": 389.42659607879193,
+      "start": 0,
+      "count": 85200,
+      "total": 85200
+    },
+    {
+      "id": "nacken",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 49.5,
+      "deckTriangles": 3572,
+      "distance": 714.6729409783062,
+      "start": 0,
+      "count": 33306,
+      "total": 85200
+    },
+    {
+      "id": "nacken",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 49.5,
+      "deckTriangles": 3572,
+      "distance": 389.42659607879193,
+      "start": 0,
+      "count": 85200,
+      "total": 85200
+    },
+    {
+      "id": "vastergotland",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 48.5,
+      "deckTriangles": 3928,
+      "distance": 389.525138517808,
+      "start": 0,
+      "count": 75984,
+      "total": 75984
+    },
+    {
+      "id": "vastergotland",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 48.5,
+      "deckTriangles": 3928,
+      "distance": 714.8553826970516,
+      "start": 0,
+      "count": 28896,
+      "total": 75984
+    },
+    {
+      "id": "vastergotland",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 48.5,
+      "deckTriangles": 3928,
+      "distance": 389.52513851780793,
+      "start": 0,
+      "count": 75984,
+      "total": 75984
+    },
+    {
+      "id": "stockholm",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 50.056453704833984,
+      "deckTriangles": 1736,
+      "distance": 389.16697641220856,
+      "start": 0,
+      "count": 41550,
+      "total": 41550
+    },
+    {
+      "id": "stockholm",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 50.056453704833984,
+      "deckTriangles": 1736,
+      "distance": 714.3936358092951,
+      "start": 0,
+      "count": 22650,
+      "total": 41550
+    },
+    {
+      "id": "stockholm",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 50.056453704833984,
+      "deckTriangles": 1736,
+      "distance": 389.1669764122085,
+      "start": 0,
+      "count": 41550,
+      "total": 41550
+    },
+    {
+      "id": "norrkoping",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 43.6581916809082,
+      "deckTriangles": 1860,
+      "distance": 389.1930174729237,
+      "start": 0,
+      "count": 35124,
+      "total": 35124
+    },
+    {
+      "id": "norrkoping",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 43.6581916809082,
+      "deckTriangles": 1860,
+      "distance": 714.4443364501744,
+      "start": 0,
+      "count": 18261,
+      "total": 35124
+    },
+    {
+      "id": "norrkoping",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 43.6581916809082,
+      "deckTriangles": 1860,
+      "distance": 389.19301747292366,
+      "start": 0,
+      "count": 35124,
+      "total": 35124
+    },
+    {
+      "id": "atle",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 104.84209823608398,
+      "deckTriangles": 1784,
+      "distance": 461.0995709416688,
+      "start": 0,
+      "count": 41010,
+      "total": 41010
+    },
+    {
+      "id": "atle",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 104.84209823608398,
+      "deckTriangles": 1784,
+      "distance": 846.4703878876464,
+      "start": 0,
+      "count": 20841,
+      "total": 41010
+    },
+    {
+      "id": "atle",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 104.84209823608398,
+      "deckTriangles": 1784,
+      "distance": 461.09957094166873,
+      "start": 0,
+      "count": 41010,
+      "total": 41010
+    },
+    {
+      "id": "helsinki",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 45.06631851196289,
+      "deckTriangles": 488,
+      "distance": 389.21817774401455,
+      "start": 0,
+      "count": 33792,
+      "total": 33792
+    },
+    {
+      "id": "helsinki",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 45.06631851196289,
+      "deckTriangles": 488,
+      "distance": 714.5103596351868,
+      "start": 0,
+      "count": 12876,
+      "total": 33792
+    },
+    {
+      "id": "helsinki",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 45.06631851196289,
+      "deckTriangles": 488,
+      "distance": 389.21817774401444,
+      "start": 0,
+      "count": 33792,
+      "total": 33792
+    },
+    {
+      "id": "turunmaa",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 74.1569595336914,
+      "deckTriangles": 704,
+      "distance": 389.28089869422826,
+      "start": 0,
+      "count": 39582,
+      "total": 39582
+    },
+    {
+      "id": "turunmaa",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 74.1569595336914,
+      "deckTriangles": 704,
+      "distance": 714.6231971710688,
+      "start": 0,
+      "count": 15744,
+      "total": 39582
+    },
+    {
+      "id": "turunmaa",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 74.1569595336914,
+      "deckTriangles": 704,
+      "distance": 389.2808986942282,
+      "start": 0,
+      "count": 39582,
+      "total": 39582
+    },
+    {
+      "id": "pohjanmaa",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 78.37177276611328,
+      "deckTriangles": 1540,
+      "distance": 389.1841462699816,
+      "start": 0,
+      "count": 57714,
+      "total": 57714
+    },
+    {
+      "id": "pohjanmaa",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 78.37177276611328,
+      "deckTriangles": 1540,
+      "distance": 714.446760686249,
+      "start": 0,
+      "count": 21327,
+      "total": 57714
+    },
+    {
+      "id": "pohjanmaa",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 78.37177276611328,
+      "deckTriangles": 1540,
+      "distance": 389.1841462699814,
+      "start": 0,
+      "count": 57714,
+      "total": 57714
+    },
+    {
+      "id": "wodnik",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 72.28374862670898,
+      "deckTriangles": 400,
+      "distance": 389.17746580370164,
+      "start": 0,
+      "count": 38712,
+      "total": 38712
+    },
+    {
+      "id": "wodnik",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 72.28374862670898,
+      "deckTriangles": 400,
+      "distance": 714.4328257192414,
+      "start": 0,
+      "count": 15213,
+      "total": 38712
+    },
+    {
+      "id": "wodnik",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 72.28374862670898,
+      "deckTriangles": 400,
+      "distance": 389.17746580370164,
+      "start": 0,
+      "count": 38712,
+      "total": 38712
+    },
+    {
+      "id": "p206f",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 58.282182693481445,
+      "deckTriangles": 1696,
+      "distance": 389.30457938018606,
+      "start": 0,
+      "count": 40722,
+      "total": 40722
+    },
+    {
+      "id": "p206f",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 58.282182693481445,
+      "deckTriangles": 1696,
+      "distance": 714.6314535569903,
+      "start": 0,
+      "count": 21687,
+      "total": 40722
+    },
+    {
+      "id": "p206f",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 58.282182693481445,
+      "deckTriangles": 1696,
+      "distance": 389.3045793801858,
+      "start": 0,
+      "count": 40722,
+      "total": 40722
+    }
+  ],
+  "restore": [
+    "Restored nacken 00:02 Näcken 49.5 m",
+    "Restored vastergotland 00:02 Västergötland 48.5 m",
+    "Restored stockholm 00:01 Stockholm 50 m",
+    "Restored norrkoping 00:01 Norrköping 43.6 m",
+    "Restored atle 00:01 Atle 104.6 m",
+    "Restored helsinki 00:01 Helsinki 45 m",
+    "Restored turunmaa 00:01 Turunmaa 74.1 m",
+    "Restored pohjanmaa 00:01 Pohjanmaa 78.2 m",
+    "Restored wodnik 00:01 Wodnik 72.2 m",
+    "Restored p206f 00:01 Project 206F 58.2 m"
+  ],
+  "suite": [
+    "ℹ tests 2313",
+    "ℹ suites 0",
+    "ℹ pass 2313",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 79122.074764"
+  ],
+  "reused": [
+    {
+      "id": "sacramento",
+      "helmMs": 3071,
+      "heapMiB": 27.79,
+      "backingMiB": 41.06,
+      "navigationToHelmMs": 8168
+    },
+    {
+      "id": "nacken",
+      "helmMs": 744,
+      "heapMiB": 28.34,
+      "backingMiB": 42.43
+    },
+    {
+      "id": "vastergotland",
+      "helmMs": 380,
+      "heapMiB": 28.77,
+      "backingMiB": 43.78
+    },
+    {
+      "id": "stockholm",
+      "helmMs": 347,
+      "heapMiB": 29.03,
+      "backingMiB": 44.63
+    },
+    {
+      "id": "norrkoping",
+      "helmMs": 294,
+      "heapMiB": 29.17,
+      "backingMiB": 45.39
+    },
+    {
+      "id": "atle",
+      "helmMs": 392,
+      "heapMiB": 29.29,
+      "backingMiB": 46.24
+    },
+    {
+      "id": "helsinki",
+      "helmMs": 382,
+      "heapMiB": 29.38,
+      "backingMiB": 46.86
+    },
+    {
+      "id": "turunmaa",
+      "helmMs": 514,
+      "heapMiB": 29.54,
+      "backingMiB": 47.62
+    },
+    {
+      "id": "pohjanmaa",
+      "helmMs": 302,
+      "heapMiB": 29.82,
+      "backingMiB": 48.73
+    },
+    {
+      "id": "wodnik",
+      "helmMs": 311,
+      "heapMiB": 29.91,
+      "backingMiB": 49.45
+    },
+    {
+      "id": "p206f",
+      "helmMs": 311,
+      "heapMiB": 29.99,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "nacken",
+      "helmMs": 276,
+      "heapMiB": 30.03,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "vastergotland",
+      "helmMs": 418,
+      "heapMiB": 30.04,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "stockholm",
+      "helmMs": 482,
+      "heapMiB": 30.07,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "norrkoping",
+      "helmMs": 389,
+      "heapMiB": 30.09,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "atle",
+      "helmMs": 414,
+      "heapMiB": 30.1,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "helsinki",
+      "helmMs": 310,
+      "heapMiB": 30.1,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "turunmaa",
+      "helmMs": 259,
+      "heapMiB": 30.11,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "pohjanmaa",
+      "helmMs": 312,
+      "heapMiB": 30.12,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "wodnik",
+      "helmMs": 305,
+      "heapMiB": 30.12,
+      "backingMiB": 50.28
+    },
+    {
+      "id": "p206f",
+      "helmMs": 303,
+      "heapMiB": 30.13,
+      "backingMiB": 50.28
+    }
+  ],
+  "final4": {
+    "nacken": {
+      "beam": "f2d6eeadabb3ffd7c5a810ce118da697a7543a391d44cb8fd82751baa36794a3",
+      "quarter": "47f4f511c0e245ccdc2a46e9c4dd2ced1e45980313e376dc5e579deb5cb9fa55",
+      "detail": "383c2573651f1a4020f8952009b69a3cdd8005c12f4b064207b177b05425d930",
+      "flutter": "f6100de97027f41fdfc6773a8495963082f9d6f3c5d3f9ab757d03ba2f4aaae7",
+      "home": "3b9497cd3312035d95e359dc3360eb2abbbd0f691d40f355a333b2adeda1cd88",
+      "home_vs_atle": {
+        "box": [
+          544,
+          64,
+          577,
+          81
+        ],
+        "maxChannelRMS": 0.08615030470056388
+      }
+    },
+    "vastergotland": {
+      "beam": "daf0667d220f449eed749e61db2a8d7095d3949b35e2560241a674b749d3fc67",
+      "quarter": "a5c0a3547bb58ee7ebfed3322420644e8cd4b91ecca12628ad09d86204a07151",
+      "detail": "233325f96f76f142ef796fc5c43aec24771fa41a585d65b8033ee5507c284515",
+      "flutter": "98ab1a6ee4f25ea6504bd455ccd7fb9b7aaf2747b82710140e5ac82364a0eb68",
+      "home": "c8ea6ea96b77760f3a1aed77327a2fc4e7e28c61867fb49c43329793540c0442",
+      "home_vs_atle": {
+        "box": [
+          544,
+          64,
+          577,
+          81
+        ],
+        "maxChannelRMS": 0.0927773619418492
+      }
+    },
+    "stockholm": {
+      "beam": "885c69871eea265d702a055d510c1aeeb5ecea8843a0977185d8b8e4eeaf1d19",
+      "quarter": "ecdcb15b444ce1d20526cf18475339f57e0835059b8d68e4c1fe450db4446fc3",
+      "detail": "726a4ec052c431301bca1b2a467550b8872c08a19b0fd005c2599c59b6948c19",
+      "flutter": "03b41deda3216df792aec8aa52c85ebc4221a83cc909326491a679e5ef07855c",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "norrkoping": {
+      "beam": "821d66d5fa0a208e3eb6add2449f8f57b8dc9fd20a6399a5ecd5bb8523a908c4",
+      "quarter": "d7f854e65b793e2e1a94242c08b708ab5c51b796a6a7c6dd1c4f5c51bfb26e7f",
+      "detail": "077bebca927fc666ea726319a03b1926c5ff9aa90a644a5a36c4dc3de7965f21",
+      "flutter": "a288c4850636d8856f519c8e2aa27336b2c30951e5062e45d402f5dbb7b6d078",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "atle": {
+      "beam": "0d01215a514c62200b60fea0c024864f3722afe7d504bdc0471ae211d4a1f23b",
+      "quarter": "83203975bcf027d98f099dd75c92dca97b2bab1d53a59c5036bc05b52a3f581c",
+      "detail": "d8271f0d67a7cd7fbfdcaa07aa8a0fa295d5f20b369ed7bd5fc60acc2ebcef66",
+      "flutter": "2825a70d6dcde0920aec893f2cf483e52d1858d69d76dc73935d78777d84ca08",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "helsinki": {
+      "beam": "04f130a38aa12d0801f04cd3a8e107e06d8ad3319a9309d1a558196dbe29df7d",
+      "quarter": "153b7f2cdeddeee3d30f1e27a0d327d90ca5ad4eddaef2df1ff3e1d9074a773c",
+      "detail": "846e4f54537be7e873d63069ab01c9126058b6a3ddf6821854f134637206bcb6",
+      "flutter": "2d0d81421ac9ca99857a991828fb44664be0090a2a0915104255c78b3fae2b02",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "turunmaa": {
+      "beam": "efa0bee8528169a49fe5914380d229235eb514d4778137ac869bfe3cce95fb6f",
+      "quarter": "ec9798f4badf13150175e5cab0f96116dc7521a65409e4010a865f0316d05e2f",
+      "detail": "d855ba2d937899435fd3218518f6dd6bde1bb258306304f8137d036e8edf8444",
+      "flutter": "061596da3d293def6b4fb3e366624c2337b5575cac0d69832b8d86553453d496",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "pohjanmaa": {
+      "beam": "e67b4b76209614de35fe6874a0b64749ddc9f1159be002e6e663337e64988a00",
+      "quarter": "1e8f367f6116ac774343dc33e2e516a6bc92185c5e0b8471312d8dd6b95b9f07",
+      "detail": "ac2ace57f9a5aecd22cca51b3bc1227751d7afdefdc65e4ce509af09bc471815",
+      "flutter": "ba0b1655b3c09c708c79fd4726d05436e727f9e774aeac37c8e02a745aa15cc4",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "wodnik": {
+      "beam": "1264d55a16f567ef209d3bd740a4044160f9bd66f4871e81124302eeec2926b7",
+      "quarter": "2599227563475f5aa2a5799df39b7bd287da126db39dc87d4277b9c9d72f7d30",
+      "detail": "9481732c6a27eb541bacfa1860ca86b0ba94efd2b64fbbafcdc1a44b1c02ec08",
+      "flutter": "6b13cf3e5776bafcbe59f112766676b54b207b44888bc4007ba5a01852e504a6",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "p206f": {
+      "beam": "47fd442e5c89bc0da49fd671617d348aff3d819adcb323ff32521fd432f34738",
+      "quarter": "c23c23e66e58d236dd7ca61a90a7d635f7d13deb3b30a2923bdc4702595b3d7e",
+      "detail": "77b8fce808f939f437d03451474fd89da335dd9eb8f91aae204cbc40595ef801",
+      "flutter": "5ec0e25301927c1ffa3c5926160f83b9bf0eed53d7a4424cc551a40b8263fcd1",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    }
+  },
+  "wide": {
+    "nacken": {
+      "beam": "9a445ea657ce522db4da787659a877048a41d5882a8951868ec21fff1544ae90",
+      "quarter": "962e51a6a7d1d809a4012a9ec2b9dbdbde414e5cd1e315ea8460af1bba71dc0b",
+      "detail": "78e0c64acf81212212342885b1f06d026a19922f10afb2e0db76732360690573",
+      "flutter": "954b89b893c07b66f5e19ad5393844be9e42ca3f024dcfd40c083a291ec099d1",
+      "home": "60450fde0e8e0ce19e8bd41b1844d7f5791ee0260ff627454a5282f0c7d2d03d",
+      "loop-3": "954b89b893c07b66f5e19ad5393844be9e42ca3f024dcfd40c083a291ec099d1",
+      "loop-6": "a72877971bda3b322892d41e11c80c77bc5a823d113518d85438fcebc90452da",
+      "loop-9": "5bb2900758d72c066fb46a5814a0fbfdd75359face8d5a6df635ad19918b05a5",
+      "loop-12": "b41a7dec0825a20bb3a7458ce73490f0742b9e64b9e40e40e6638477cc55ee7e",
+      "home_vs_atle": {
+        "box": [
+          1055,
+          104,
+          1089,
+          129
+        ],
+        "maxChannelRMS": 0.07841504800155656
+      }
+    },
+    "vastergotland": {
+      "beam": "fb80fcca981b22f4193bd79eba8ef58678b824b58e18c478d0814f3bd8c410dc",
+      "quarter": "b6c0022c342b5dbcc0d5b1d470defc4fed58ef90466e22772855cc1fcf7f2274",
+      "detail": "839594a1221888b42f63246c7298129a4db21976d8cd3c0a50cc666802d2abce",
+      "flutter": "bb3e9084c417486779dcb008a15e62ca330a728bf1768a8bf572cd23247763e6",
+      "home": "92d76d09b7246a9fdacb5b873bbb1f655cec40ae8db04ce3588418fd2ce81b30",
+      "loop-3": "bb3e9084c417486779dcb008a15e62ca330a728bf1768a8bf572cd23247763e6",
+      "loop-6": "a0e3e5919a9765f41a26f63ef74c2519aef7d106d6c1d0e643c6591eaf821b03",
+      "loop-9": "17697e5a023dc0a5a5985979fad6cf07ae424b653eb0999912b7f7ab09adc1c3",
+      "loop-12": "4455e4395000bee7b5165232ffbeefab55f6a686ff6277c4c4b9f332b6bc2fcc",
+      "home_vs_atle": {
+        "box": [
+          1055,
+          111,
+          1089,
+          129
+        ],
+        "maxChannelRMS": 0.08128501144995769
+      }
+    },
+    "stockholm": {
+      "beam": "f4ea71847674f576d91338c6844468cfb2ffd480ae5d6e8432dff65243524871",
+      "quarter": "bd1feffb9137c3e58168eed517805b6b0395fcee48ea84979d958c30578cada7",
+      "detail": "9405741f9ada2a189f6277d63596abd0d88eaf1eccf3cd35cd37a143eb0b27d7",
+      "flutter": "bb2840bf4a9a059feb32b529189b1c6b76209b60bd00c37bf606f6e6046dc505",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "bb2840bf4a9a059feb32b529189b1c6b76209b60bd00c37bf606f6e6046dc505",
+      "loop-6": "86fd2df0069d84337ef26c1d0aa1612ecd05567112dfeba9e41d4d588f321a43",
+      "loop-9": "2695c13bbf32c4b18228ce17866d0cdea20e633779f82e4f1f6a9ff2b403096b",
+      "loop-12": "98cbec9ca5e47dfd87e0f5f685dd11e84b4b079bb59bc56f58be6f2e6c07aa97",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "norrkoping": {
+      "beam": "2442cfef9c659d854f83b3a721e80d370d3a5f808cee58236485046aa2b555ad",
+      "quarter": "220b0dd5c6da24e00e2704662d333a2b7564e68a881721af215de28a84235f99",
+      "detail": "86d5cd0fae41a9955de7b551ef038c8adbb5e216be1ac326e09ef678a7e77729",
+      "flutter": "ec07ec45d5172f3271d89552651fe69d2f18f1835524198e55234f73a4e9a9e3",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "ec07ec45d5172f3271d89552651fe69d2f18f1835524198e55234f73a4e9a9e3",
+      "loop-6": "9fbfead3ace936283e284260985e31e8f128ccd03f2fb3343e920de9e82c5ca6",
+      "loop-9": "c27364e913e52f1ceb46c89e8c4f33614353d5b48c6ae3a5b8b0fc824d7d3fe7",
+      "loop-12": "f7acb92ae8709dec14ea43e09c6abb67bae573b5fcf60c3ed85bdb5d133d6e6f",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "atle": {
+      "beam": "5a87a2feaa781290dc50e73bcc6eed1a49cf7b252701ca234a48b9c79b4dfab8",
+      "quarter": "68e4cf0d9d7fce4e272bd3bdd526dac788c71b6f9e92dbc6505d5f210c095e24",
+      "detail": "0ebff10f82db83c3b8fb1d1b853d44aecd55ed1a52d539ae2e45930417f08a6d",
+      "flutter": "3c659bcbadf38473ef9547249490b4f6d5d97beb92dba97f251dca619cd407c6",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "3c659bcbadf38473ef9547249490b4f6d5d97beb92dba97f251dca619cd407c6",
+      "loop-6": "23936551ce90409c3a60fc6a1908c1781147cb0d0bbb8e897331491b54222459",
+      "loop-9": "623da9a8be1f0b1364a1706f7b1e7f2ddd3dab22c4139c8d4b0a8c46bac7a155",
+      "loop-12": "923a30a206464947ddc1cfc6776f334b3b1fe4214c88bee2b0927f3911cbff1e",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "helsinki": {
+      "beam": "1fcc29ea39028e3b3036ba1b816366a2344ef6857f07586a9cc05cfaa5f2259f",
+      "quarter": "5431700ca777b70abf5ef0b5c0f5dd600611911ee2006ea27f18b44222e236d7",
+      "detail": "2b3ce6003118bb9790eb54d2b6c8c14a861373e8fb4835422091dc64029cc320",
+      "flutter": "451b59ef5c3e5a053339a8831a461b0c0278dcc77bec446440418dffe4682ca5",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "451b59ef5c3e5a053339a8831a461b0c0278dcc77bec446440418dffe4682ca5",
+      "loop-4": "49940e77517cd8f2e586edb2e61c1a4eeae2a06b8eb2a4f389e7a515bd684aff",
+      "loop-5": "533f7afb9f3a137471d4e49e82786d696a7800925a99b65d41e61ec97aaca9da",
+      "loop-6": "9490e67c99d795da4542a57559ff850b7e86889009fad79a31e15804aadedc8d",
+      "loop-9": "233752c074044785a957449f1817a6d7cd518b7c4963614d107ac10a6d86e95d",
+      "loop-12": "efebb332e04377071c85c6568a53d7520beefca0361af611f48140cdbb645805",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "turunmaa": {
+      "beam": "87b6aa710c8edeaa853e1dab960d24e13414dcdb35c0b125c058a9afe5e06c8d",
+      "quarter": "f8f78de2efa97828781018ac8eaf63d8e5016a5cf63ce3f988af1432cb6bf9bc",
+      "detail": "554a41ca870ef36bf15a963f53d2a70e3e43a335ccafb8f006f4f7e8062e4e0a",
+      "flutter": "4904a60f3978ce40a1015c7f362b89f82b1e6338fc1f1b20f0f8d28c28db081b",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "4904a60f3978ce40a1015c7f362b89f82b1e6338fc1f1b20f0f8d28c28db081b",
+      "loop-6": "c34b31e210930406035eb1810348f84d65439f5a0d874e6118645ce96a4787be",
+      "loop-9": "518bcd99834e8dc340e9b55c4a74262c927f1fbb9a86155d1e4c41ccc63a1766",
+      "loop-12": "e96ea6d5d06b6f50789665eab333efeaa9beebad5f72d4a0f4be6d936ac9f5e6",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "pohjanmaa": {
+      "beam": "eee7a9698f146f7eda7e183b09501aee1cc4e7ad7fc008dc45ef997c339f63c8",
+      "quarter": "b55f6a237e65471ef85d1e7ec7ccff164449f15cbb0e42263236fd4341978ce7",
+      "detail": "5f8653312f5167617f497e8cbf1222b910335ffb7b56e4054032807c31dd58a0",
+      "flutter": "57323e33bfe007f39c9f5fd3e830ef45821bbeb10250abce79b87cd9680f0232",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "57323e33bfe007f39c9f5fd3e830ef45821bbeb10250abce79b87cd9680f0232",
+      "loop-6": "80d653c9a424bdda90394c48efc5d9cf5022e48a9ecfac706f2ccdd43c941e19",
+      "loop-9": "d8a43f22e29260bf187486e0b1d1dff0c944f4daf49bc84a459210a23b552f83",
+      "loop-12": "5e758efdc576b62f4956472eed28430e0682d306c74171ff985946ccaa6de2df",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "wodnik": {
+      "beam": "13e18ea24349e777029731e6dbaef6fff7fc4c0b39af6ddb2bb92096ebfbacb8",
+      "quarter": "2828739f406d74f468a79d304c194ec96476427171f694a0a60f4d5bd198496e",
+      "detail": "68a2cd08da6f3a0c2ca5bfbbb87157bab61813c94bcd9f9d6c615b182d05e3c7",
+      "flutter": "bbd7f234a5960d340d679f7cc1a90d85041b1977d5992e88fb8bd4a6a952f923",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "bbd7f234a5960d340d679f7cc1a90d85041b1977d5992e88fb8bd4a6a952f923",
+      "loop-6": "a070f5ab2f68a5b58760ff50286746367a6735cc10d94ed0f684b52bde25467e",
+      "loop-9": "234bf1c60159c64750a460af8b5564ef71453ae8131a6894ab6827867f76d1df",
+      "loop-12": "f5428f0d50d6ecd5f161cb145e4502abd28106eeb6782ef371a563a6d42c1eba",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    },
+    "p206f": {
+      "beam": "4bd78d54356004ca77c47fcf126b9b4be4f86af64e17d335ae9a335816f4557a",
+      "quarter": "579d0c44482256b78956e8aa53658d0a1527286fa4b93d3cc23a58e75224119c",
+      "detail": "31357d08301a3b2b70d45b0491d1823e9b95be73b44b2d26a3ceab32bde920f5",
+      "flutter": "b583b5e2d83fdde0bb9929a32e732c8a206c21d3976154ca9ca00d3556b9d80b",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "b583b5e2d83fdde0bb9929a32e732c8a206c21d3976154ca9ca00d3556b9d80b",
+      "loop-6": "bc7b84f0a7efd7bae9a849c6942d70b75083afdd805ad5ae8e29af86b67cd182",
+      "loop-9": "351850ae2d4d544d22c6d12c197accea52b7fe668ea316a1dda4ca08113b529d",
+      "loop-12": "a51394d445f82831adf15646b49ab6819285a83d8a01f9732cdad775287b13d8",
+      "home_vs_atle": {
+        "box": null,
+        "maxChannelRMS": 0.0
+      }
+    }
+  },
+  "viewer": [
+    "Mounted 60"
+  ]
+}

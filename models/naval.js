@@ -40,7 +40,9 @@ const closeViews={
   belo:4.74,coutinho:8.3,cacine:4.35,gabriel:20.5,
   kaiser:28.6,sliva:18.5,
   tarantul:6.65,osa:4.35,nanuchka:6.65,zhuk:7.35,stenka:10.3,turya:5.9,
-  parchim:6.95,koni:8.1,kondor:7.7,frosch:13.45,polnocny:9.85,piast:7.85
+  parchim:6.95,koni:8.1,kondor:7.7,frosch:13.45,polnocny:9.85,piast:7.85,
+  nacken:4.85,vastergotland:4.36,stockholm:7.88,norrkoping:4.55,atle:16.3,
+  helsinki:6.55,turunmaa:6.2,pohjanmaa:10.6,wodnik:9.38,p206f:7.5
 }
 // Relative to the deck preset. Face the workshop doors from astern and
 // look past the foreground upright on the replenishment ship.
@@ -52,7 +54,9 @@ const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.1
   belo:-.59,coutinho:-.31,cacine:.64,gabriel:-.47,
   kaiser:-.3,sliva:2.85,
   tarantul:-.06,osa:-.18,nanuchka:-.08,zhuk:.69,stenka:-.16,turya:-.09,
-  parchim:-.59,koni:-.23,kondor:.19,frosch:1.02,polnocny:-.52,piast:-.07}
+  parchim:-.59,koni:-.23,kondor:.19,frosch:1.02,polnocny:-.52,piast:-.07,
+  nacken:.13,vastergotland:.08,stockholm:2.89,norrkoping:-.59,atle:-1.32,
+  helsinki:-.27,turunmaa:.14,pohjanmaa:-.3,wodnik:-.22,p206f:-.19}
 export function deckYaw(unit,mode){
   if(mode==='mount')return mountView(unit)?.yaw??0
   return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0
