@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {freePierWindow,offersFreePier,recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {volunteerPierWindow,freePierWindow,offersFreePier,recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -75,24 +75,23 @@ function lateReturn(first,waiting=false,ended=false){
   return saved
 }
 function patrolOutcome(c){
-  if(c.suppliesAt!=null)return c.survey?{reportedAt:c.survey.at,suppliesAt:c.suppliesAt}:
-    {collectedAt:c.pickup.at,suppliesAt:c.suppliesAt}
-  if(!c.survey)return {collectedAt:c.pickup?.at??null}
-  const {at,volunteeredAt}=c.survey
-  return volunteeredAt==null?{reportedAt:at??null}:{volunteeredAt,reportedAt:at??null}
+  const outcome=c.survey?{reportedAt:c.survey.at??null}:{collectedAt:c.pickup?.at??null}
+  if(c.survey?.volunteeredAt!=null)outcome.volunteeredAt=c.survey.volunteeredAt
+  if(c.suppliesAt!=null)outcome.suppliesAt=c.suppliesAt
+  return outcome
 }
 function validOutcome({mission,events},time,result,scheduled){
   const {collectedAt,reportedAt,volunteeredAt,suppliesAt}=result
-  const followup=suppliesAt!==undefined
+  const followup=suppliesAt!==undefined,voluntary=volunteeredAt!==undefined
   if(followup){
     if(!returnTime(suppliesAt)||suppliesAt>Math.min(time,pickupDue('replacement')))return false
-    if(mission==='survey'){
+    if(mission==='survey'||voluntary){
+      if(voluntary&&!events.includes(volunteerPierWindow))return false
       if(!scheduled||!events.includes(morrowWindow)||!events.includes('west-pier-replacement')||
         !returnTime(reportedAt)||suppliesAt<=reportedAt)return false
     }else if(mission!=='recovery'||!returnTime(collectedAt)||suppliesAt<collectedAt)return false
   }
-  const voluntary=volunteeredAt!==undefined
-  if(Object.keys(result).length!==(voluntary||followup?3:2))return false
+  if(Object.keys(result).length!==2+Number(voluntary)+Number(followup))return false
   if(voluntary&&(!scheduled||mission!=='explore'||!Number.isInteger(volunteeredAt)||
     volunteeredAt<volunteerFrom||volunteeredAt>Math.min(time,volunteerUntil)))return false
   if(mission==='survey'||voluntary)return reportedAt===null||Number.isInteger(reportedAt)&&
@@ -142,6 +141,8 @@ function validCareer(c){
       if(c.events.includes(freePierWindow)&&c.mission==='explore'&&
         offersFreePier(c.seed,canonical.events.includes('west-pier-replacement')))
         canonical.events.push(freePierWindow)
+      if(c.events.includes(volunteerPierWindow)&&c.mission==='explore'&&canonical.events.includes(morrowWindow))
+        canonical.events.push(volunteerPierWindow)
       if(second){
         const {time}=second
         if(!returnTime(time)||time>nextMorning||!validOutcome(canonical,time,second,scheduled))return false
@@ -181,6 +182,7 @@ export function nextCaptain(career,mission,linden=false){
   if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||inYardAtDeparture(career.portReport)||!available(afterFerryDeadline(career.portReport),mission,career.seed))return null
   const events=secondEvents(career)
   if(linden)events.push(lindenSecond)
+  if(mission==='explore'&&events.includes(morrowWindow))events.push(volunteerPierWindow)
   if(mission==='explore'&&offersFreePier(career.seed,events.includes('west-pier-replacement')))events.push(freePierWindow)
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
     portReport:{...career.portReport},events}
@@ -188,6 +190,7 @@ export function nextCaptain(career,mission,linden=false){
 
 function samePatrol(c,state){
   return state.battle.career?.mission===c.mission&&
+    !!state.battle.career.volunteerPier===c.events.includes(volunteerPierWindow)&&
     !!state.battle.career.freePier===c.events.includes(freePierWindow)&&
     !!state.battle.career.linden===atLinden(c)&&
     !!state.battle.career.morrowWindow===c.events.includes(morrowWindow)&&
@@ -339,7 +342,7 @@ export function loadCaptain(storage){
     if(career.ending)return journal===null?{raw,career,ended:true}:{raw,error:true}
     if(inPort(career))return journal===null?{raw,career,inPort:true}:{raw,error:true}
     if(typeof journal!=='string')return {raw,error:true}
-    const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow),atLinden(career),career.events.includes(freePierWindow))
+    const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow),atLinden(career),career.events.includes(freePierWindow),career.events.includes(volunteerPierWindow))
     if(!replay||!matches(career,replay.state,replay.inputs)||career.calendar!==calendar(career.departure,replay.state.time))
       return {raw,error:true}
     return loss?{career,loss,raw}:{career,replay,raw}

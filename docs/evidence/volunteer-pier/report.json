@@ -1,0 +1,397 @@
+{
+  "mission": "explore",
+  "sha256": "13522f9c87468b8fb83b057870bc588222265cf021a1523cc3c2b5f0ab52df8f",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "route": "bypass",
+      "take": false,
+      "approach": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather report sent\nPier in range · By 06:20 UTC",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:16:00 UTC\nWeather report sent\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one West Pier assist.\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather report sent\nPier in range · By 06:20 UTC",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "distance": 160.99616192429963,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "volunteerSurvey",
+          null
+        ],
+        [
+          480,
+          "speed",
+          0
+        ],
+        [
+          550,
+          "heading",
+          255
+        ],
+        [
+          550,
+          "speed",
+          9
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:16:00 UTC\nWeather report sent\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one West Pier assist.\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nWeather report sent\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:27:07 UTC\n\nFree patrol assist · Weather report sent to Morrow.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1627,
+        "reportedAt": 549,
+        "volunteeredAt": 480
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2197
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1627
+          }
+        ],
+        "commandSeconds": 88027,
+        "seaSeconds": 3824,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 27 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n1 h 3 min 44 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:27:07 return\n\n06:09:09 · Sable sent the weather report. Assist credited on transmission.\n\nFree patrol assistance · 27 min 7 s at sea\nView report\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nBack to port"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "route": "take",
+      "take": true,
+      "approach": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather report sent\nPier in range · By 06:20 UTC",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:16:00 UTC\nWeather report sent\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one West Pier assist.\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Report sent · Supplies aboard\nReturn via East exit · 12 s",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "distance": 160.99616192429963,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "volunteerSurvey",
+          null
+        ],
+        [
+          480,
+          "speed",
+          0
+        ],
+        [
+          550,
+          "heading",
+          255
+        ],
+        [
+          550,
+          "speed",
+          9
+        ],
+        [
+          960,
+          "takeSupplies",
+          null
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:16:00 UTC\nReport sent · Supplies aboard\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nSurvey credited. Deliver supplies to Faslane for one West Pier assist.\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nReport sent · Supplies aboard\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nSurvey credited. Deliver supplies to Faslane for one West Pier assist.\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:27:07 UTC\n\nWeather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1627,
+        "reportedAt": 549,
+        "volunteeredAt": 480,
+        "suppliesAt": 960
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2197
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1627
+          }
+        ],
+        "commandSeconds": 88027,
+        "seaSeconds": 3824,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 1,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 27 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nWest Pier assists\n1\nTime at sea\n1 h 3 min 44 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:27:07 return\n\n06:09:09 · Sable sent the weather report. Assist credited on transmission. 06:16:00 · West Pier supplies aboard. Delivered to Faslane. One West Pier assist credited.\n\nFree patrol assistance · 27 min 7 s at sea\nView report\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nBack to port"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "route": "bypass",
+      "take": false,
+      "approach": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather report sent\nPier in range · By 06:20 UTC",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:16:00 UTC\nWeather report sent\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one West Pier assist.\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather report sent\nPier in range · By 06:20 UTC",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "distance": 160.99616192429963,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "volunteerSurvey",
+          null
+        ],
+        [
+          480,
+          "speed",
+          0
+        ],
+        [
+          550,
+          "heading",
+          255
+        ],
+        [
+          550,
+          "speed",
+          9
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:16:00 UTC\nWeather report sent\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one West Pier assist.\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nWeather report sent\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:27:07 UTC\n\nFree patrol assist · Weather report sent to Morrow.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1627,
+        "reportedAt": 549,
+        "volunteeredAt": 480
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2197
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1627
+          }
+        ],
+        "commandSeconds": 88027,
+        "seaSeconds": 3824,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 27 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n1 h 3 min 44 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:27:07 return\n\n06:09:09 · Sable sent the weather report. Assist credited on transmission.\n\nFree patrol assistance · 27 min 7 s at sea\nView report\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nBack to port"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "route": "take",
+      "take": true,
+      "approach": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather report sent\nPier in range · By 06:20 UTC",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:16:00 UTC\nWeather report sent\nWest Pier · In range\nOptional · Take supplies within 400 m of West Pier by 06:20 UTC. Deliver to Faslane for one West Pier assist.\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTake pier supplies\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 960,
+        "paused": true,
+        "rate": 1,
+        "task": "Report sent · Supplies aboard\nReturn via East exit · 12 s",
+        "helm": [
+          255,
+          9,
+          38
+        ]
+      },
+      "distance": 160.99616192429963,
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          480,
+          "volunteerSurvey",
+          null
+        ],
+        [
+          480,
+          "speed",
+          0
+        ],
+        [
+          550,
+          "heading",
+          255
+        ],
+        [
+          550,
+          "speed",
+          9
+        ],
+        [
+          960,
+          "takeSupplies",
+          null
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:16:00 UTC\nReport sent · Supplies aboard\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nSurvey credited. Deliver supplies to Faslane for one West Pier assist.\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:20:16 UTC\nReport sent · Supplies aboard\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nWest closed 06:37–06:39 UTC · Morrow\nSurvey credited. Deliver supplies to Faslane for one West Pier assist.\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:27:07 UTC\n\nWeather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1627,
+        "reportedAt": 549,
+        "volunteeredAt": 480,
+        "suppliesAt": 960
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 2197
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1627
+          }
+        ],
+        "commandSeconds": 88027,
+        "seaSeconds": 3824,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 1,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 27 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nWest Pier assists\n1\nTime at sea\n1 h 3 min 44 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:27:07 return\n\n06:09:09 · Sable sent the weather report. Assist credited on transmission. 06:16:00 · West Pier supplies aboard. Delivered to Faslane. One West Pier assist credited.\n\nFree patrol assistance · 27 min 7 s at sea\nView report\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nBack to port"
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

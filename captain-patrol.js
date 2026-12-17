@@ -12,7 +12,7 @@ export const approachCourses={
 
 export const freeHeading=linden=>linden?22:338
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false){
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
@@ -40,6 +40,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
   if(mission==='explore'){
     b.career={mission,...service,larkSailing}
     if(freePier&&!larkSailing&&seed===7)b.career.freePier=true
+    if(volunteerPier&&seed===8&&morrowWindow&&!larkSailing)b.career.volunteerPier=true
     if(linden)b.career.linden=true
     b.rival=patrolArea(b.career)
     b.assignmentDue=s.deadline

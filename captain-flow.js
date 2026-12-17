@@ -1,4 +1,4 @@
-import {collectedFreePier,freePierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -16,7 +16,7 @@ function escapeName(name){
 // carry an explicit manual heading order that can be edited before unpausing.
 export function prepareDeparture(c,approach=false){
   const {mission,events,seed}=c
-  const state=startCareerPatrol(mission,events.includes('lark-sailing'),seed,events.includes(morrowWindow),atLinden(c),events.includes(freePierWindow))
+  const state=startCareerPatrol(mission,events.includes('lark-sailing'),seed,events.includes(morrowWindow),atLinden(c),events.includes(freePierWindow),events.includes(volunteerPierWindow))
   const inputs=[[0,'ocean207-2',0,'manual']]
   const free=mission==='free'||mission==='explore'
   if(free||approach){
@@ -39,7 +39,7 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   // with the assignment so the route warning never hides what is aboard.
   const {pickup}=state.battle.career
   const resolved=pickup&&(pickup.at!=null||state.time>=pickup.due)
-  if(state.battle.career.suppliesAt)summary[2]=career.mission==='survey'?'Report sent · Supplies aboard':'Recorder + supplies aboard'
+  if(state.battle.career.suppliesAt)summary[2]=state.battle.career.survey?'Report sent · Supplies aboard':'Recorder + supplies aboard'
   else if(resolved)summary[2]=pickup.maxSpeed?(pickup.at?'Weather recorder aboard':'Recorder signal lost'):(career.mission==='explore'?pickup.cargo:status)+(pickup.at!=null?' aboard':' · Transfer missed')
   if(task===state.goal.name+' closed')watch.push('Closed')
   else if(task.startsWith(status+' · '))summary[2]=task
@@ -190,7 +190,9 @@ export function captainFlow(show,launch,button,home){
       (surveyOffered(captain)?'<br>Passengers still waiting. Morrow requests a weather report.':''):
       first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'Lark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.'
-    const delivery=second&&(second.volunteeredAt?
+    const delivery=second&&(second.volunteeredAt&&second.suppliesAt?
+      'Weather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.':
+      second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'&&second.suppliesAt?'Weather report sent to Morrow. West Pier supplies delivered. One assignment and one West Pier assist credited.':
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
