@@ -119,3 +119,20 @@ An independent Astra reviewer found the selected channel hard to identify on the
 The clock ends at y 71.25. The 11-entry test scrolls to the earliest report by wheel, selects 00:00 by pointer and tabs backward to check focus against the visible row. Back restores focus to Watch. Only the report list needed scrolling at these sizes. At 1280×720 the short list still requires more scrolling.
 
 Run `npm run offline`, `node tools/listen-desk.mjs` and `node tools/watch-bounds.mjs`. To repeat the comparison, use `--baseline` with BUILD pointing to the offline game from 919e745c and a separate OUT folder per run. The Listen replay checks 100% at 1280×720 and 120% at 1440×900. The separate Watch test uses 120% at both sizes.
+
+## Automatic camera and keyboard return
+
+At 4×, a wartime launch from exterior used to leave the automatic camera at 4× until impact. After Home, opening Contacts and pressing W also dropped keyboard focus onto the document body. Two independent Astra code reviews identified these risks. The [5e1cdce1 replay](evidence/camera-return/before.json) reproduced both.
+
+A visible automatic cut now takes the same 1× view as a manual track. A chart launch by itself leaves compression alone. W from the right desk closes it and restores its opener. After selecting Track weapon from the chart, focus stays on the same control through impact and moves to Sable when the control retires.
+
+| Weapon and viewport | Auto on, from 4× | Auto off, from 4× | Reduced motion, auto requested | Impact | Return |
+| --- | --- | --- | --- | --- | --- |
+| [Torpedo, 1440×900, 120%](evidence/camera-return/single.json) | Track at 1× | Sable at 4× | Sable at 4× | 00:52 | 00:58 |
+| [VLS, 1920×1080, 100%](evidence/camera-return/vls.json) | Track at 1× | Sable at 4× | Sable at 4× | 00:44 | 00:50 |
+
+The browser continued a paused patrol with a prepared order, selected 4×, launched, checked the camera, then used Home, Contacts → W, V and Track weapon. It accelerated the flight with T, sampled impact and the fifth second of the report and checked the return at six seconds. The comparison uses the same sixteen controls, their hit targets and orders at every exterior step. Largest movement across the nine measured states per run was zero on the torpedo runs and 0.1875 CSS pixels on the VLS runs. The report window uses game time. These tests say nothing about render speed on the target Mac.
+
+[Before launch cut](evidence/camera-return/old-launch.jpg) · [Revised launch cut](evidence/camera-return/launch.jpg) · [Return to Sable](evidence/camera-return/return.jpg) · [Repeat run](evidence/camera-return/repeat.json)
+
+The first launch screenshots preceded the paused render. The repeat gives the browser 100 ms of controlled time to display the new view without advancing the simulation and leaves the return button untouched after the last tick. The paired screenshots come from that repeat. Run `npm run offline` then `node tools/camera-return.mjs`. Set KINDS=single or KINDS=vls to split the two runs. Set MODES=on for the automatic cut alone. The baseline command is in the script.

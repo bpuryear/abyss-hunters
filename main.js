@@ -450,6 +450,17 @@ function stopDirector(){
   director=false
   shot=null
 }
+// Only a visible tracking cut owns the clock. Chart launches and manual
+// camera settings must leave the player's compression alone.
+function startWeaponView(){
+  if(!inWake()||!s.battle.weapon)return
+  cancelSeek()
+  rate=1
+  focusId=null
+  closeFrame=undefined
+  formation=false
+  render?.cut()
+}
 function manualCamera(){
   const release=wakeCamera||formation||closeFrame
   closeFrame=undefined
@@ -902,6 +913,7 @@ function view(useSea,keepPlot=false){
   }
   if(useSea)endMeasure()
   external=useSea
+  if(switching&&external)startWeaponView()
   scene.invalidate()
   map.setInset(useSea)
   const canvas=$('map')
@@ -3037,14 +3049,12 @@ const actions={
     if(inWake())return returnToSable()
     if(!weaponTrack(s)?.visible||s.result||photo)return
     manualCamera()
-    desk.close(false)
+    const fromDesk=$('patrolDesk').contains(document.activeElement)
     if(!$('weaponDrawer').hidden)setWeapons(false)
-    cancelSeek()
-    rate=1
+    desk.close(fromDesk)
     wakeCamera=true
-    focusId=null
-    if(!external)await actions.external()
-    render?.cut()
+    if(!external)return actions.external()
+    startWeaponView()
     refresh()
   },
   prepareSingle:()=>prepareTube('single'),
@@ -3056,6 +3066,7 @@ const actions={
       if(s.battle.wake?.run){
         wakeCamera=autoCamera()||(station&&director)
         cancelSeek()
+        startWeaponView()
       }
     }
     refresh()
@@ -3144,7 +3155,13 @@ const actions={
   },
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   changeLane:()=>actions.switchLane(),
-  cuts:()=>{prefs.followHits=!prefs.followHits;wakeCamera=autoCamera()&&!!s.battle.wake?.run;options();refresh()},
+  cuts:()=>{
+    prefs.followHits=!prefs.followHits
+    wakeCamera=autoCamera()&&!!s.battle.wake?.run
+    startWeaponView()
+    options()
+    refresh()
+  },
   watchEvent:async()=>{
     if(!s?.single)return
     if(weaponTrack(s)?.visible)return actions.trackWeapon()
