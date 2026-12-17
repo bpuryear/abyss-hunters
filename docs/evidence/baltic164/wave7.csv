@@ -1,12 +1,12 @@
 family,lead_navy,art_branch_match,transit_id,source_pr,register_note
-Parchim I,East Germany,present,transit-parchim,pending,
-Koni,East Germany,present,transit-koni,pending,
-Kondor,East Germany,present,transit-kondor,pending,Use Kondor II first
-Frosch I,East Germany,present,transit-frosch,pending,
-Północny,Poland,present,transit-polnocny,pending,
+Parchim I,East Germany,present,transit-parchim,330,
+Koni,East Germany,present,transit-koni,330,
+Kondor,East Germany,present,transit-kondor,330,Use Kondor II first
+Frosch I,East Germany,present,transit-frosch,330,
+Północny,Poland,present,transit-polnocny,330,
 Project 206F,Poland,open,,,Original form
 Wodnik,Poland,open,,,
-Piast,Poland,present,transit-piast,pending,
+Piast,Poland,present,transit-piast,330,
 Näcken,Sweden,open,,,
 Västergötland,Sweden,open,,,Date check first boat
 Stockholm,Sweden,open,,,
