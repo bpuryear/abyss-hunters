@@ -193,3 +193,16 @@ Three fresh Astra 6.3 readers independently saw four masked pairs. The sheets pr
 All readers cited broken white water at the High Iowa bow. Two found the Economy Iowa wake stripe-like. One also found the Invincible Economy crest too smooth. This distinguishes motion from rest without establishing realistic absolute speed, convincing motion in real time or a competitive win. The shuffled key happened to repeat the moving side for each ship. The four pairs therefore supply limited independent evidence. Keep Invincible’s existing path under #1. No new emitter or model changes.
 
 [Capture logs, clip and sample hashes](evidence/transit-motion/bow/runs.json). Invincible Economy used an earlier capture bundle than the other pairs. Compare only within each pair. Reproduce the original framing with `ANGLES=bow node tools/transit-selection.mjs 4 --motion` and repeat for seed 5. For each clip select frames 0, 8, …, 88, resize to 480×300 and tile three columns by four rows.
+
+### Elevated quarter comparison
+
+Three independent Astra 6.3 readers judged four masked pairs of 12-second sequences at one sample per second. The moving ships displaced 67.71 m for Iowa and 75.55 m for Invincible between the first and last recorded frames. Pinned controls displaced zero. Across 384 matched frame pairs the clocks matched, camera quaternion differences were below 1e-12 and camera separation matched ship separation within 1e-9 m. The [768 frame records and hashes](evidence/transit-motion/quarter/runs.json) identify the build for each pair. Pair 3 uses an earlier bundle and has no Home sample.
+
+| Pair | Ship and detail | Reader 1 | Reader 2 | Reader 3 | Moving |
+| --- | --- | --- | --- | --- | --- |
+| [1A](evidence/transit-motion/quarter/1A.jpg) / [1B](evidence/transit-motion/quarter/1B.jpg) | Iowa Economy | A | A | A | A |
+| [2A](evidence/transit-motion/quarter/2A.jpg) / [2B](evidence/transit-motion/quarter/2B.jpg) | Invincible High | A | A | A | A |
+| [3A](evidence/transit-motion/quarter/3A.jpg) / [3B](evidence/transit-motion/quarter/3B.jpg) | Invincible Economy | B | B | B | B |
+| [4A](evidence/transit-motion/quarter/4A.jpg) / [4B](evidence/transit-motion/quarter/4B.jpg) | Iowa High | A | A | A | A |
+
+Reader 1 gave moderate confidence to pair 1. All other judgments were high or very high. Each reader singled out Iowa High bow spray. Thin hull stripes, repetitive wave bands, rigid tracking and a weak stern wake still limit the sense of speed. Keep the emitter selection unchanged. The same two ships recur, so these are repeated readings of four examples. Smoothness at play speed and perceived mass still need human evaluation. Follow the bow procedure above with `ANGLES=quarter`.
