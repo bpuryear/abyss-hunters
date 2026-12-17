@@ -1,3 +1,5 @@
+import {campaignStamp} from './captain-calendar.js'
+
 // Fictional displacement figures for these two naval contacts, in tonnes.
 // Reports are derived from the simulated engagement, never from saved totals.
 export const targets={
@@ -17,7 +19,13 @@ export function warReport(s){
     if(v.loss===2)sunk.push(v.id)
     else damaged.push(v.id)
   }
-  return {mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
+  // The journal owns the return position. Never derive it from the next assignment.
+  const chart={region:s.battle.relief164,index:s.battle.index,x:s.goal.x,y:s.goal.y}
+  return {chart,stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
 export const tourOver=reports=>reports.length===2||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2
+
+export function warInventory(b){
+  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · Heavy upgrade ${b.career.heavySpent?'spent':'available'}`
+}

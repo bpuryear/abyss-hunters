@@ -1,3 +1,4 @@
+import {warInventory} from './war-patrol.js'
 import {contactStatus,impactLine} from './contact-status.js'
 import './captain.css'
 import {weaponTrack} from './weapon-track.js'
@@ -2382,9 +2383,6 @@ function exitShortcut(){
 }
 function battleBriefLabel(state){
   return eventReadout(state).cargo?'Kelda orders [W]':'Kelda orders'
-}
-function warInventory(b){
-  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · Heavy upgrade ${b.career.heavySpent?'spent':'available'}`
 }
 function singleOrders(){
   if(s.battle.career){

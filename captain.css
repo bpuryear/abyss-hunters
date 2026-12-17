@@ -9,7 +9,7 @@ main#home::before{
 #home #menuLocation{color:#f1b39a}
 main#home nav button:focus-visible{outline-color:#f1b39a}
 
-#panel[data-screen=captain]:has(#captainForm,.warOrders){
+#panel[data-screen=captain]:has(#captainForm){
   --hot:#f1b39a;
   background:#121b21;
   border-color:#596970;
@@ -19,12 +19,6 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & h2{padding-right:4rem;color:#eff0ea}
   & strong{color:#eff0ea}
   & .captainStamp{color:var(--hot);text-transform:uppercase}
-}
-#panel[data-screen=captain] .warOrders{
-  overflow-wrap:anywhere;
-  & p{margin:.9rem 0;line-height:1.5}
-  & small{display:block;font:500 .87rem/1.45 var(--mono);color:#b8c7ce;margin:.75rem 0}
-  & button.sail{margin-top:.4rem}
 }
 #panel[data-screen=captain]{
   width:min(94vw,30rem);
@@ -228,14 +222,63 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
 #portNext .portChoices{display:flex;gap:.65rem;margin-top:.75rem}
 #portNext .portChoices button{flex:1}
 
-#panel[data-screen=captain]:has(.warOrders){width:min(94vw,37rem)}
-#panel .warOrders .warChoices{display:flex;gap:.4rem}
-#panel .warOrders button{background:#1d2b32;color:#d7dfe1;box-shadow:none;border:1px solid #536269}
-#panel .warChoices button{flex:1;white-space:normal}
-#panel .warOrders button[aria-pressed=true]{border-color:#f1b39a;color:#f1b39a;background:#342828}
-#panel .warOrders button:hover{border-color:#fff}
-#panel .warOrders section{border-block-start:1px solid #536269;margin-top:.8rem}
-#panel .warOrders button+button:not([data-war]){margin-top:.5rem}
+/* Orders and the verified return share a single full-screen folio. */
+#panel[data-screen=captain]:has(.warOrders){
+  --brass:#ecc884;--line:#a4b8bd4a;
+  width:100vw;max-width:none;height:100dvh;max-height:none;
+  margin:0;padding:4vh 7vw;border:0;overflow:auto;isolation:isolate;
+  color:#f4f2ea;background:#0a2028;
+  &[open]{display:flex;flex-direction:column;justify-content:safe center}
+  &::before{
+    content:'';position:fixed;inset:0;z-index:-1;
+    background:linear-gradient(90deg,#06131cf7 0%,#06131ceb 30%,#06131c99 50%,#06131c16 77%),
+               linear-gradient(#020b1240,transparent 45%,#020b1299)
+  }
+  & #returnChart{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.78}
+  & .warOrders{
+    width:min(48vw,30rem);flex:none;overflow-wrap:anywhere;
+    font:500 1rem/1.45 var(--display);font-variant-numeric:tabular-nums
+  }
+  & .warStamp{
+    display:flex;align-items:center;gap:1rem;color:var(--brass);
+    font:600 .91rem/1.3 'Barlow Condensed',var(--display);letter-spacing:.11em;text-transform:uppercase
+  }
+  & .warStamp svg{width:5.4rem;height:1.15rem;flex:none;transform:scaleX(-1)}
+  & #panelTitle{font:400 clamp(2.2rem,3.8vw,4rem)/1.15 var(--book);letter-spacing:-.045em;margin:1.2rem 0 1.6rem}
+  & .warRow{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    border-bottom:1px solid var(--line);padding:.78rem 0
+  }
+  & .warRow span{color:var(--brass);text-align:right}
+  & .warRow.total{border-top:1px solid var(--line)}
+  & section .warRow{border:0;padding-bottom:.3rem}
+  & section+section{border-top:1px solid var(--line)}
+  & small{display:block;font-size:.92rem;color:#c6d5d8}
+  & p{margin:.88rem 0}
+  & section p{margin:.3rem 0 .9rem}
+  & .warChoices{display:flex;gap:.5rem;margin-top:1.15rem}
+  & button{
+    color:#e5eded;background:#0c1b24a6;border:1px solid #708389;box-shadow:none;
+    min-height:42px;border-radius:0;white-space:normal
+  }
+  & button[data-war]{flex:1;padding:.55rem .3rem;font-size:.94rem}
+  & button[aria-pressed=true]{color:var(--brass);border-color:var(--brass);box-shadow:inset 0 -3px var(--brass)}
+  & button.sail{
+    display:flex;align-items:center;justify-content:space-between;margin-top:1.3rem;
+    width:100%;background:var(--brass);border:0;color:#121e24;
+    font:600 1.12rem/1.15 'Barlow Condensed',var(--display);text-transform:uppercase;letter-spacing:.08em
+  }
+  & button.sail::after{content:'→';font-family:var(--display)}
+  & .sail+button{background:transparent;border-color:transparent;margin-top:.4rem;padding:.4rem 0;color:#d4dedf;font-size:.92rem}
+  & button:hover{border-color:var(--brass);filter:brightness(1.15)}
+  & button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  @media(max-height:800px){
+    & #panelTitle{margin:.7rem 0}
+    & .warRow{padding:.5rem 0}
+    & p{margin:.6rem 0}
+  }
+  @media(max-width:1000px){& .warOrders{width:min(100%,32rem)}}
+}
 #tubePanel:not([hidden]){
   display:grid;grid-template-columns:1fr 1fr;gap:.35rem;
   border-top:1px solid #6e8b95;padding-top:.45rem;

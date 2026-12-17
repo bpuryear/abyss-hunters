@@ -1,7 +1,8 @@
 // Reconstruct a verified return one second before port, then hand control
 // to the browser. No hand-edited save or injected result.
+import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
-import {readFile,mkdir} from 'node:fs/promises'
+import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
@@ -11,7 +12,7 @@ import {saveWar,loadCaptain} from '../captain-save.js'
 
 const out=process.env.OUT||'results/war-return'
 await mkdir(out,{recursive:true})
-const body=await readFile('dist/Abyss.html')
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
 const state=startCareerPatrol('wolf')
 const inputs=[[0,'ocean207-2',0,'manual']]
@@ -38,45 +39,110 @@ assert.equal(state.battle.plan.seconds,state.goal.hold-1)
 let raw=null
 const storage={getItem:()=>raw,setItem:(_,value)=>raw=value}
 assert.ok(saveWar({name:'Clarke',version:2,seed:7},[],state,inputs,null,storage).ok)
-const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
-try{
-  const errors=[]
-  const p=await browser.newPage({offline:true,viewport:{width:1920,height:1080},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'abyss.captain.1',value:raw}]}
+const initial=raw
+const baseline=process.argv.includes('--baseline')
+const runs=[]
+async function play(browser,width,height,scale){
+  const run={width,height,scale,papers:{},errors:[]}
+  runs.push(run)
+  const recordVideo=process.env.FILM==='1'&&width===1440?{dir:out,size:{width,height}}:undefined
+  const p=await browser.newPage({offline:true,recordVideo,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'abyss.captain.1',value:initial},{name:'options',value:JSON.stringify({scale})}]}
   ]}})
-  p.setDefaultTimeout(7000)
-  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(60000)
+  p.on('pageerror',e=>run.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  async function saved(){
+    const value=await p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
+    return loadCaptain({getItem:()=>value})
+  }
+  async function capture(stage,selector='#panel'){
+    const panel=p.locator(selector)
+    await panel.waitFor()
+    if(recordVideo)await p.waitForTimeout(1400)
+    await p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:88})
+    const paper=await panel.evaluate(el=>{
+      const a=document.activeElement
+      const {left,right,top,bottom}=a.getBoundingClientRect()
+      const visible=(el.closest('#patrolDesk')??el).contains(a)&&left>=0&&top>=0&&right<=innerWidth&&bottom<=innerHeight&&
+        a.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))
+      return {text:el.innerText,focus:a.id||a.dataset.war||a.dataset.act||a.tagName,visible,
+        overflowX:el.scrollWidth-el.clientWidth,overflowY:el.scrollHeight-el.clientHeight}
+    })
+    run.papers[stage]=paper
+    if(!baseline){
+      assert.equal(paper.overflowX,0,stage)
+      assert.ok(paper.visible,stage)
+      assert.equal(paper.overflowY,0,stage)
+      if(stage.startsWith('port'))assert.equal(paper.focus,'nextWar')
+      if(stage==='next-orders')assert.equal(paper.focus,'raider')
+    }
+    return paper.text
+  }
   await p.goto(url)
   await p.click('#continueCareer')
   await p.click('[data-act=pause]:visible')
   await p.waitForSelector('#nextWar')
-  const report=await p.innerText('#panel')
-  assert.match(report,/3,200 t confirmed/)
-  await p.screenshot({path:out+'/1920-port.jpg',quality:85})
+  const report=await capture('port')
+  for(const field of [/Clarke/i,/Faslane/i,/18 Jun/i,/Petrel/i,/3,200 t confirmed/i])assert.match(report,field)
+  const port=await saved()
+  assert.equal(port.reports.length,1)
+  assert.deepEqual(port.reports[0].sunk,['C04'])
+  assert.equal(port.reports[0].heavySpent,true)
+  run.reports=port.reports
   await p.reload()
   await p.click('#continueCareer')
-  assert.equal(await p.innerText('#panel'),report)
-  await p.click('#nextWar')
+  assert.equal(await capture('port-reloaded'),report)
+  assert.equal((await saved()).raw,port.raw)
+  await p.keyboard.press('Enter')
+  await p.waitForSelector('#sailWar')
   assert.equal(await p.locator('[data-war=wolf]').count(),0)
-  assert.match(await p.innerText('#panel'),/Heavy round expended/)
+  const orders=await capture('next-orders')
+  for(const field of [/Clarke/i,/19 Jun/i,/UTC/,baseline?/Heavy round expended/i:/Heavy upgrade spent/i,/Kelda/i])assert.match(orders,field)
+  assert.equal((await saved()).raw,port.raw)
+  if(!baseline){
+    assert.match(orders,/6 torpedoes · 1 VLS · Heavy upgrade spent/)
+    assert.match(orders,/24 h available/)
+    assert.ok(await p.locator('#panel').evaluate(el=>getComputedStyle(el).backgroundImage.startsWith('url(')))
+    await p.click('[data-war=sweep]')
+    assert.equal((await saved()).raw,port.raw)
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('#nextWar')
+    assert.equal(await p.innerText('#panel'),report)
+    await p.click('#nextWar')
+    assert.equal(await p.innerText('#panel'),orders)
+    run.backPreserved=true
+  }
   await p.click('#sailWar')
   await p.waitForSelector('#map:visible')
-  raw=await p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
-  const next=loadCaptain(storage).replay.state
-  assert.equal(next.battle.career.mission,'raider')
-  assert.equal(next.battle.career.heavySpent,true)
+  const slot=await saved()
+  assert.deepEqual(slot.reports,port.reports)
+  assert.equal(slot.journal.length,2)
+  assert.deepEqual(slot.journal[0],port.journal[0])
+  const next=slot.replay.state
+  run.second=next.battle.career
+  assert.equal(run.second.mission,'raider')
+  assert.equal(run.second.heavySpent,true)
+  assert.deepEqual(run.second.sunk,['C04'])
   assert.equal(next.contacts.some(v=>v.id==='C04'),false)
   await p.click('#patrolTaskNow')
-  const orders=await p.innerText('#orderDetails')
-  for(const field of ['Commander Clarke','19 June','UTC','Heavy upgrade spent','24 h remaining'])assert.ok(orders.includes(field),orders)
-  await p.screenshot({path:out+'/1920-second-orders.jpg',quality:85})
+  const fields=['Commander Clarke','19 June','UTC','Heavy upgrade spent','24 h remaining']
+  const task=await capture('second-orders','#orderDetails')
+  for(const field of fields)assert.ok(task.includes(field),task)
   await p.click('#patrolDesk [data-act=brief]')
-  const brief=await p.innerText('#panel')
-  for(const field of ['Commander Clarke','19 June','UTC','Heavy upgrade spent','24 h remaining'])assert.ok(brief.includes(field),brief)
-  await p.screenshot({path:out+'/1920-second-brief.jpg',quality:85})
+  const brief=await capture('second-brief')
+  for(const field of fields)assert.ok(brief.includes(field),brief)
   await p.keyboard.press('Escape')
   assert.equal(await p.innerText('#clock'),'00:00')
-  assert.deepEqual(errors,[])
-  console.log(report,await p.innerText('#patrolTaskNow'))
-}finally{await browser.close()}
+  assert.deepEqual(run.errors,[])
+  await p.close()
+  if(recordVideo)await p.video().saveAs(out+'/return.webm')
+}
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
+try{
+  await play(browser,1440,900,120)
+  await play(browser,1920,1080,100)
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify({baseline,sha256:createHash('sha256').update(body).digest('hex'),runs},null,2)+'\n')
+}

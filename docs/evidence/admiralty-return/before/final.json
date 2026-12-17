@@ -1,0 +1,177 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "66a8b2e7ae0fcd6aea0e1dc6992b9938c20eca25b69e938b71ddb9a576b9b4cd",
+  "baseline": true,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "victory",
+      "checkpoint": "5a2c04f1b66247190ba569bc4e5387b23a7ebfc947f13b612edc74bcfb62f362",
+      "saved": "19077f5eefed8f09c0e77f8be0c1f558aea6d357e2d4bae5b7a03ef51847889e",
+      "reports": [
+        {
+          "mission": "wolf",
+          "heavySpent": true,
+          "sunk": [
+            "C04"
+          ],
+          "damaged": [],
+          "time": 796,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "mission": "raider",
+          "heavySpent": true,
+          "sunk": [
+            "C05"
+          ],
+          "damaged": [],
+          "time": 789,
+          "exit": "East exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 11600,
+      "text": "Operation report\nCommander Clarke · HMS Sable\n18 JUN · Hunt Petrel · 13m 16s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk.\n\n19 JUN · Intercept Kelda · 13m 9s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk.\n\n11,600 t confirmed · naval displacement\n\nBoth threats eliminated. The convoy route is clear of Petrel and Kelda.\n\nTitle screen",
+      "actions": [
+        {
+          "label": "Title screen",
+          "focused": true,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "19077f5eefed8f09c0e77f8be0c1f558aea6d357e2d4bae5b7a03ef51847889e",
+      "replacedBy": "Reid"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "name": "victory",
+      "checkpoint": "5a2c04f1b66247190ba569bc4e5387b23a7ebfc947f13b612edc74bcfb62f362",
+      "saved": "19077f5eefed8f09c0e77f8be0c1f558aea6d357e2d4bae5b7a03ef51847889e",
+      "reports": [
+        {
+          "mission": "wolf",
+          "heavySpent": true,
+          "sunk": [
+            "C04"
+          ],
+          "damaged": [],
+          "time": 796,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "mission": "raider",
+          "heavySpent": true,
+          "sunk": [
+            "C05"
+          ],
+          "damaged": [],
+          "time": 789,
+          "exit": "East exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 11600,
+      "text": "Operation report\nCommander Clarke · HMS Sable\n18 JUN · Hunt Petrel · 13m 16s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk.\n\n19 JUN · Intercept Kelda · 13m 9s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk.\n\n11,600 t confirmed · naval displacement\n\nBoth threats eliminated. The convoy route is clear of Petrel and Kelda.\n\nTitle screen",
+      "actions": [
+        {
+          "label": "Title screen",
+          "focused": true,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "19077f5eefed8f09c0e77f8be0c1f558aea6d357e2d4bae5b7a03ef51847889e",
+      "replacedBy": "Reid"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "quiet",
+      "checkpoint": "4484254aa8a271886070da7154c03e3f8f0853a86b5b4a1ee810af165759c935",
+      "saved": "68425a702e289b70d567dcc84ae817208d7e798764211d2ea8b59987eb70bff9",
+      "reports": [
+        {
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 749,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 1153,
+          "exit": "West exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 0,
+      "text": "Operation report\nCommander Clarke · HMS Sable\n18 JUN · Free patrol · 12m 29s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 JUN · Free patrol · 19m 13s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nThe operation has ended. Surviving enemy units remain at sea.\n\nTitle screen",
+      "actions": [
+        {
+          "label": "Title screen",
+          "focused": true,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "68425a702e289b70d567dcc84ae817208d7e798764211d2ea8b59987eb70bff9",
+      "replacedBy": "Reid"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "name": "quiet",
+      "checkpoint": "4484254aa8a271886070da7154c03e3f8f0853a86b5b4a1ee810af165759c935",
+      "saved": "68425a702e289b70d567dcc84ae817208d7e798764211d2ea8b59987eb70bff9",
+      "reports": [
+        {
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 749,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 1153,
+          "exit": "West exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 0,
+      "text": "Operation report\nCommander Clarke · HMS Sable\n18 JUN · Free patrol · 12m 29s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 JUN · Free patrol · 19m 13s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nThe operation has ended. Surviving enemy units remain at sea.\n\nTitle screen",
+      "actions": [
+        {
+          "label": "Title screen",
+          "focused": true,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "68425a702e289b70d567dcc84ae817208d7e798764211d2ea8b59987eb70bff9",
+      "replacedBy": "Reid"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
