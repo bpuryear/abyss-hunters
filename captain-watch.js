@@ -1,5 +1,9 @@
+import {warOrders,targets} from './war-patrol.js'
 import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
+
+export const warMissions=Object.keys(warOrders)
+export const warTarget=(mission,id)=>Object.hasOwn(targets,id)&&(mission==='sweep'||warOrders[mission]?.id===id)
 
 const talksAt=ceasefireAt-300
 export function statementNotice(s){
@@ -12,6 +16,7 @@ export function statementNotice(s){
 // actually reached the passenger transfer, independent of the brief.
 export function advanceCareer(s){
   const c=s.battle.career,f=c.ferry
+  if(c.war)return
   const t=morningTime(s)
   if(f&&t===1)return '19 June · 06:00 UTC. Sable is still on first patrol. The next departure has passed.'
   if(f&&t===ceasefireAt)return 'Reykjavík accord ratified. Return to Faslane to record your patrol.'
@@ -75,6 +80,17 @@ export function careerTask(s,closureTime=clock){
   if(westReserved(s)&&b.traffic.diverted)return {task:'West exit closed',deadline:'Morrow · '+closureTime(westEnd-s.time)+' left'}
   if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+closureTime(reopenAt-morningTime(s))}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
+  if(c.war){
+    // Launch warnings and confirmed losses remain public after the live report expires.
+    const danger=c.engagements.find(e=>e.enemyAt>s.time)
+    const home=s.goal.name+' · Hold '+s.goal.hold+' s'
+    if(danger)return {task:'Sink '+targets[danger.id].name,deadline:'Counterstrike in '+clock(danger.enemyAt-s.time)}
+    const sunk=c.engagements.filter(e=>e.sunkAt).map(e=>targets[e.id].name)
+    if(sunk.length)return {task:sunk.join(' and ')+' sunk',deadline:home}
+    if(c.mission!=='sweep')return {task:'Sink '+b.rival,deadline:home}
+    const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)).map(id=>targets[id].name)
+    return {task:hunt.length?'Hunt '+hunt.join(' or '):'Patrol complete',deadline:home}
+  }
   if(!f){
     if(canTakeMail(s))return {mailOffer:true,task:'Lark alongside · Optional mail',deadline:'Orders while within 400 m'}
     if(canVolunteer(s))return {task:'Free patrol · '+patrolArea(c),deadline:'Optional survey · Open Orders'}

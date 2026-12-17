@@ -1,3 +1,31 @@
+/* Retain the break in the cloud over the sail. */
+main#home::before{
+  background:linear-gradient(90deg,#04090ff5,#091119bd 38%,#11192030 76%,#080e1459),
+             linear-gradient(0deg,#03090fed,transparent 58%);
+}
+#home .project{color:#bac5ca}
+#home nav .preferred{color:#f1b39a}
+#home .menuBrief{border-color:#bd765d}
+#home #menuLocation{color:#f1b39a}
+main#home nav button:focus-visible{outline-color:#f1b39a}
+
+#panel[data-screen=captain]:has(#captainForm,.warOrders){
+  --hot:#f1b39a;
+  background:#121b21;
+  border-color:#596970;
+  color:#d7dfe1;
+  & button.sail{background:#b1c1c7;color:#10191e}
+  & :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+  & h2{padding-right:4rem;color:#eff0ea}
+  & strong{color:#eff0ea}
+  & .captainStamp{color:var(--hot);text-transform:uppercase}
+}
+#panel[data-screen=captain] .warOrders{
+  overflow-wrap:anywhere;
+  & p{margin:.9rem 0;line-height:1.5}
+  & small{display:block;font:500 .87rem/1.45 var(--mono);color:#b8c7ce;margin:.75rem 0}
+  & button.sail{margin-top:.4rem}
+}
 #panel[data-screen=captain]{
   width:min(94vw,30rem);
   max-height:calc(100vh - 24px);
@@ -25,10 +53,10 @@
   border-color:#71857c;
 }
 #captainForm .commission{
-  background:var(--stock);
-  color:#1b3433;
+  background:linear-gradient(105deg,#263339,#1c272d);
+  color:#ccd5d7;
   padding:1.3rem;
-  border-block:4px double #5b736b;
+  border-block:1px solid #536269;
   margin:1.1rem 0;
 }
 #captainForm .commission strong{display:block;font:700 1.8rem var(--book);margin:.45rem 0}
@@ -199,3 +227,23 @@
 #portReport footer button{width:auto;flex:1 0 auto}
 #portNext .portChoices{display:flex;gap:.65rem;margin-top:.75rem}
 #portNext .portChoices button{flex:1}
+
+#panel[data-screen=captain]:has(.warOrders){width:min(94vw,37rem)}
+#panel .warOrders .warChoices{display:flex;gap:.4rem}
+#panel .warOrders button{background:#1d2b32;color:#d7dfe1;box-shadow:none;border:1px solid #536269}
+#panel .warChoices button{flex:1;white-space:normal}
+#panel .warOrders button[aria-pressed=true]{border-color:#f1b39a;color:#f1b39a;background:#342828}
+#panel .warOrders button:hover{border-color:#fff}
+#panel .warOrders section{border-block-start:1px solid #536269;margin-top:.8rem}
+#panel .warOrders button+button:not([data-war]){margin-top:.5rem}
+#tubePanel:not([hidden]){
+  display:grid;grid-template-columns:1fr 1fr;gap:.35rem;
+  border-top:1px solid #6e8b95;padding-top:.45rem;
+  font-variant-numeric:tabular-nums
+}
+#tubePanel :is(strong,small,progress,[data-act=standDown]){grid-column:1/-1}
+#tubePanel small{color:#c4d2d7;line-height:1.3}
+#tubePanel progress{width:100%;height:.42rem;accent-color:#e8ab84}
+#patrolDesk #deskBody:has(#tubePanel:not([hidden])) [data-act=fire]:enabled{
+  background:#763623;border-color:#ec9b74;color:#fff4eb;font-weight:700
+}

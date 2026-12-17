@@ -21,12 +21,12 @@ export function updateWake(s,$,act,paused,following){
     result.classList.toggle('miss',!!w.missed)
     const unit=watchView(s).contacts.find(v=>v.id===b.lastEvent)
     const completed=b.secured===w.lastAt&&w.lastAt!=null
-    const outcome=w.missed?'No impact':completed?'Objective complete':unit?status(unit):'Report logged'
+    const outcome=w.missed?'No impact':b.career?.war&&unit?.loss===2?'Sunk · Return via '+s.goal.name:completed?'Objective complete':unit?status(unit):'Report logged'
     // Legacy journals can include a score in w.last. Show only the dated outcome.
     const text=[clock(w.lastAt),unit?.name,outcome].filter(Boolean).join(' · ')
     if(result.textContent!==text)result.textContent=text
   }
-  load.hidden=!w||!!run
+  load.hidden=!w||!!run||!!b.career?.war
   box.hidden=!run
   if(!w)return
   const type=cards[run?.card??w.card]
@@ -36,10 +36,10 @@ export function updateWake(s,$,act,paused,following){
     load.innerHTML='<small>Ammo · '+b.ammo+'</small><strong>'+(b.ammo?type.name+' × '+w.stock[w.card]:'Empty')+'</strong>'
     return
   }
-  const title=type.name+' · Pending'
+  const title=b.career?.war?(b.committedKind==='heavy'?'Heavy':'Single')+' · Torpedo running':type.name+' · Pending'
   if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
   box.style.setProperty('--signal',type.color)
-  $('wakePlan').textContent=s.goal.name
+  $('wakePlan').textContent=b.career?.war?clock(b.pending-s.time)+' to report':s.goal.name
   const visible=watchView(s).contacts.find(v=>v.id===b.committed)
   $('wakeView').textContent=following?'Home · Sable':visible&&b.pending-s.time>2?'Camera · W':''
   if(following){

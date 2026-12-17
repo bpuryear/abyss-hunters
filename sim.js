@@ -1,3 +1,4 @@
+import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
 import {protectFleet} from './coast-motion.js'
@@ -250,6 +251,7 @@ export function order(s,key,value) {
     }
     return
   }
+  if(key==='prepare')return prepare(s,value,report)
   if(s.battle?.duty&&key==='fire')return false
   if (s.battle && key==='fire')return fire(s,report)
   if (key==='divert') {
@@ -639,6 +641,12 @@ export function step(s) {
   s.rescue ??= null
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
+  // Expire the original track even if a new survey reacquires it this tick.
+  const tube=s.battle?.prepared
+  if(tube&&s.battle.reportUntil[tube.id]<=s.time){
+    delete s.battle.prepared
+    report(s,'Report expired. Tube preparation cancelled. Round retained.')
+  }
   if(s.battle?.survey164)tickSurvey(s)
   s.storm=stormAt(s.battle?.c.region,s.battle?.weather,s.time,s.operation)
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')

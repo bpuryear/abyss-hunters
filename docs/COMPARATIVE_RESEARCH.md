@@ -2,6 +2,8 @@
 
 Use this comparison to choose a test for the [sandbox roadmap](ROADMAP.md). The [research register](https://github.com/bpuryear/abyss-hunters/issues/8) tracks follow-up work. Borrow questions from other games and design original interactions for one captain and an automatic crew.
 
+[Wartime patrol research](WARTIME_RESEARCH.md) covers combat orders, evidence for enemy losses, tonnage and visibility at sea.
+
 ## Three decisions
 
 **Where should the player look?** The [Cold Waters study](gap51/cold-waters.md) describes the value of seeing events unfold while retaining control. The [Sea Power preview](gap51/sea-power.md) shows how chart size can vary with context. In Abyss, the [early opening frame](evidence/core182/play/initial.jpg) featured Auto helm. [Manual selection](MANUAL185.md) changed the interaction. Test whether players understand the present objective, the selected exit and their actual course. Keep the existing layout if the new one slows deliberate planning without improving understanding.

@@ -1,3 +1,4 @@
+import {availableOrders,warReport,tourOver} from './war-patrol.js'
 import {encodeBattle,decodeBattle} from './single-check.js'
 import {volunteerPierWindow,freePierWindow,offersFreePier,recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
@@ -364,6 +365,7 @@ export function loadCaptain(storage){
     if(typeof raw!=='string'||raw.length>maxLength)return {raw,error:true}
     const packet=JSON.parse(raw)
     const {career,journal,loss,check}=packet
+    if(career?.version===2&&Object.keys(packet).length===3&&check===checksum(career,journal))return readWar(career,journal,raw)??{raw,error:true}
     if(Object.keys(packet).length!==(loss===undefined?3:4)||!validCareer(career)||check!==checksum(career,journal,loss))
       return {raw,error:true}
     if(loss!==undefined&&(career.ending||inPort(career)||!validLoss(career,loss)))return {raw,error:true}
@@ -375,4 +377,36 @@ export function loadCaptain(storage){
       return {raw,error:true}
     return loss?{career,loss,raw}:{career,replay,raw}
   }catch{return {raw,error:true}}
+}
+
+// A two-patrol war record keeps the original orders and inputs for each day.
+// Rebuild the first day's losses before accepting a second departure.
+function readWar(career,journal,raw){
+  const {name,seed}=career
+  if(!newCaptain(name,'free',seed)||name!==name.trim()||!Array.isArray(journal)||journal.length<1||journal.length>2)return
+  const reports=[],sunk=[]
+  let replay
+  for(const [i,row] of journal.entries()){
+    if(tourOver(reports)||!availableOrders(sunk).includes(row.mission))return
+    replay=decodeBattle(row.log,row.mission,i===1,false,false,false,false,sunk.slice(),!!reports[0]?.heavySpent)
+    if(!replay||replay.state.battle.c.seed!==seed)return
+    if(!replay.state.result){
+      if(i!==journal.length-1)return
+      break
+    }
+    const report=warReport(replay.state)
+    reports.push(report)
+    sunk.push(...report.sunk)
+    replay=null
+  }
+  return {raw,career:{version:2,name,seed},journal,reports,replay}
+}
+export function saveWar(career,previous,state,inputs,expected,storage){
+  try{
+    const journal=[...previous,{mission:state.battle.career.mission,log:encodeBattle(state,inputs)}]
+    const slot=readWar(career,journal)
+    if(!slot||career.version!==2)return invalid()
+    const saved=write(slot.career,journal,expected,storage)
+    return {...slot,...saved}
+  }catch{return invalid()}
 }

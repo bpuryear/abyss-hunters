@@ -1,3 +1,5 @@
+import {warOrders,targets} from './war-patrol.js'
+import {warMissions,warTarget} from './captain-watch.js'
 import {mailSite,recorderSite,ferryDue,campaignSeeds,patrolArea,pierSite,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
@@ -12,14 +14,25 @@ export const approachCourses={
 
 export const freeHeading=linden=>linden?22:338
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true){
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
-  if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
+  if(!warMissions.includes(mission)&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
   const b=s.battle
   b.wake.automatic=true
   b.assigned='patrol'
   s.deadline=86400
+  if(warMissions.includes(mission)){
+    if(!Array.isArray(sunk)||new Set(sunk).size!==sunk.length||sunk.some(id=>!warTarget('sweep',id)))throw Error('Unknown losses')
+    if(typeof heavySpent!=='boolean')throw Error('Unknown heavy inventory')
+    const target=warOrders[mission].id
+    if(sunk.includes(target))throw Error('Target already sunk')
+    s.contacts=s.contacts.filter(v=>!sunk.includes(v.id))
+    b.career={mission,war:true,legacy:true,second:!!larkSailing,sunk:[...sunk],engagements:[],initialHeavySpent:heavySpent,heavySpent}
+    b.rival=target?targets[target].name:'Free hunt'
+    b.assignmentDue=s.deadline
+    return s
+  }
   if(linden&&!['free','explore'].includes(mission))throw Error('Area requires free patrol')
   if(!linden&&['free','replacement','explore','recovery'].includes(mission))switchRoute(s)
   const service=morrowWindow?{morrowWindow:true}:{}

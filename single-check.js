@@ -1,4 +1,5 @@
 import {campaignSeeds,ceasefireAt,replayLimit} from './captain-calendar.js'
+import {warMissions} from './captain-watch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {crossingHull} from './naval-register.js'
 import {bookingDue} from './permit104.js'
@@ -76,7 +77,7 @@ function apply(s,key,value){
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
-  if(key==='survey')return order(s,key,value)
+  if(key==='survey'||key==='prepare')return order(s,key,value)
   if(key==='select'){
     if(s.battle.survey164&&!s.contacts.some(v=>v.id===value&&(v.role==='Traffic'||s.battle.seen164[value]===true)))return false
     if(!s.contacts.some(c=>c.id===value))return false
@@ -91,6 +92,7 @@ function apply(s,key,value){
       if(!Number.isInteger(value)||value< -1||value>2)return false
     }else if(!simple.includes(key)||value!==null)return false
     const accepted=order(s,key,value)
+    if(key==='fire'&&s.battle.career?.war&&!accepted)return false
     if((key==='patch'&&accepted)||(key==='repair'&&s.repairing))respond(s)
   }
   return true
@@ -103,7 +105,7 @@ function checksum(text){
   return n>>>0
 }
 
-export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false,freePier=false,volunteerPier=false){
+export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false,freePier=false,volunteerPier=false,sunk=[],heavySpent=false){
   if(typeof raw!=='string'||raw.length>maxBytes)return null
   try{
     const packet=JSON.parse(raw)
@@ -130,14 +132,16 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
+    const war=warMissions.includes(mission)
     if(mission!==undefined){
-      if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission)||storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission))return null
+      if(!war&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))return null
+      if(storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission)+(war?1:0))return null
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     // A pre-accord journal already beyond the ending keeps the old return rules.
-    if(mission&&!state.battle.career.ferry&&time>=ceasefireAt){
+    if(mission&&!war&&!state.battle.career.ferry&&time>=ceasefireAt){
       if(mission==='survey'||mission==='recovery'||freePier||volunteerPier)return null
       state.battle.career.legacy=true
     }
@@ -177,7 +181,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
       if(bookingDue(state))return null
       patchExpiry=closingPatch(state)
       step(state)
-      if(state.result)return null
+      if(state.result)return war&&state.time===time&&index===inputs.length?{state,inputs}:null
       respond(state)
     }
   }catch{return null}
@@ -265,9 +269,11 @@ function checkpoint(raw,summary){
   return replay
 }
 export function encodeBattle(s,inputs){
-  if(!s.single||s.result)throw Error('No ongoing single battle')
+  if(!s.single||s.result&&!s.battle.career?.war)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=s.battle.career?decodeBattle(raw,s.battle.career.mission,s.battle.career.larkSailing,s.battle.career.morrowWindow,s.battle.career.linden,s.battle.career.freePier,!!s.battle.career.volunteerPier):verified?.raw===raw?verified:decodeBattle(raw)
+  const c=s.battle.career
+  const replay=c?decodeBattle(raw,c.mission,c.second??c.larkSailing,c.morrowWindow,c.linden,c.freePier,!!c.volunteerPier,c.sunk,c.initialHeavySpent):
+    verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
