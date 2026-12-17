@@ -119,6 +119,15 @@ function crewTable(s,crew){
     Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
+// Test the normal offer rules with only the observed arrival removed.
+// This also retires the explanation at the scheduled booking cutoff.
+function earlyBookingClose(s){
+  const b=s.battle,g=b.convoy
+  if(!b.career||b.career.legacy||!g?.arrivedAt||g.arrivedAt>s.time)return ''
+  const otherwise=exitOffer({...s,battle:{...b,convoy:{...g,arrivedAt:undefined}}})
+  return otherwise?'Booking closed · Fjord arrived '+utc(g.arrivedAt,true)+' UTC':''
+}
+
 export function passageMarkup(s,{statement,deadline,current,alternate,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
   if(statement)s={...s,deadline}
   // Before the radio notice the journal bound is not a public deadline.
@@ -228,7 +237,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${!neither&&entry==='No entry'?'<p class="late">No entry'+cutoff+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':' if switched.')+'</p>':''}
+    ${!neither&&entry==='No entry'?'<p class="late">No entry'+cutoff+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':career&&exits?' if switched without steering.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
     ${route.revised&&!neither?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s'+' · '+afterTransfer(route)+'</p>':''}
@@ -236,7 +245,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
   </section>`
   }
   const reservation=pilotReservation(s.battle)
-  const outcome=pilotOutcome(s.battle)
+  const outcome=earlyBookingClose(s)||pilotOutcome(s.battle)
   const held=s.battle.plan.seconds
   const remaining=s.goal.hold-held
   const resetBy=current.schedule.windows.find(w=>w.campaign&&s.time<w.start&&w.start<=s.time+remaining)

@@ -10,12 +10,13 @@ import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
 
 const baseline=process.argv.includes('--baseline')
+const cutoff=process.argv.includes('--cutoff')
 const out=process.env.OUT||'/tmp/booking-play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const {slots,startSlot}=JSON.parse(await readFile('docs/evidence/recorder-recovery/reid.json'))
 const decode=value=>loadCaptain({getItem:key=>key===captainKey?value:null})
 const hash=value=>createHash('sha256').update(value).digest('hex')
-function checkpoint(port){
+function checkpoint(port,time=510,booked=false){
   let raw=port
   const storage={getItem:()=>raw,setItem:(key,value)=>{raw=value}}
   const career=nextCaptain(decode(port).career,'replacement')
@@ -27,15 +28,23 @@ function checkpoint(port){
     order(s,key,value)
     record(inputs,s,key,value)
   }
+  while(!s.result&&s.time<time){
+    if(booked&&s.time===565){
+      assert.ok(order(s,'bookExit'))
+      record(inputs,s,'bookExit')
+    }
+    step(s)
+    respond(s)
+  }
   assert.ok(saveCaptain(career,s,inputs,port,storage).ok)
-  assert.equal(decode(raw).replay.state.time,510)
+  assert.equal(decode(raw).replay.state.time,time)
   return raw
 }
-const raw=checkpoint(slots[startSlot])
+const initial=checkpoint(slots[startSlot])
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,browser:browser.version(),sha256:hash(body),checkpoint:hash(raw),runs:[],errors:[],passed:false}
+const report={baseline,cutoff,browser:browser.version(),sha256:hash(body),checkpoint:hash(initial),runs:[],errors:[],passed:false}
 async function measureEast(page){
   const east=page.locator('#passageReview section').first()
   const text=await east.innerText()
@@ -75,7 +84,27 @@ async function measureEast(page){
   }
   return positions
 }
-async function play(width,height,scale,choice){
+async function checkCutoff(page,review,time,booked){
+  const panel=page.locator('#passageReview')
+  const offer=panel.locator('[data-act=bookExit]')
+  assert.doesNotMatch(review,/ceasefire|statement|06:45 UTC/i)
+  if(time===565){
+    assert.ok(await offer.isVisible()&&await offer.isEnabled())
+    assert.match(review,/Book East exit · 90 s/)
+    assert.match(review,/If booked/)
+    assert.doesNotMatch(review,/Booking closed|Fjord arrived|09:26/)
+    return
+  }
+  assert.equal(await offer.count(),0)
+  assert.doesNotMatch(review,/If booked|Book before/)
+  if(booked){
+    assert.match(review,/East exit booked at 06:09:25 UTC\. Both holds fixed/)
+    assert.match(await panel.locator('section').last().innerText(),/Hold 210 s\s+West exit/i)
+  }
+  if(time===566&&!booked)assert.match(review,/Booking closed · Fjord arrived 06:09:26 UTC/)
+  else assert.doesNotMatch(review,/Booking closed/)
+}
+async function play(width,height,scale,choice,time=510,raw=initial){
   const run={width,height,scale,choice},url='http://localhost/play'
   report.runs.push(run)
   const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
@@ -87,7 +116,7 @@ async function play(width,height,scale,choice){
   const slot=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
   const shot=stage=>p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:90})
   async function paused(){
-    assert.equal(await p.innerText('#clock'),'08:30')
+    assert.equal(await p.innerText('#clock'),new Date(time*1000).toISOString().slice(14,19))
     assert.ok(await p.isVisible('[data-act=pause].active'))
     return {mode:await p.textContent('#helmMode'),heading:await p.inputValue('#heading'),
       speed:await p.inputValue('#speed'),depth:await p.inputValue('#depth')}
@@ -95,14 +124,43 @@ async function play(width,height,scale,choice){
   await p.clock.install({time:start})
   await p.goto(url)
   await p.clock.pauseAt(new Date(+start+60000))
-  await p.locator('#continueCareer:visible').press('Enter')
-  await p.waitForSelector('#game.patrolShell #map:visible')
+  async function restore(){
+    await p.locator('#continueCareer:visible').press('Enter')
+    await p.waitForSelector('#game.patrolShell #map:visible')
+  }
+  async function compare(){
+    await press('q')
+    await p.clock.fastForward(2000)
+    assert.equal(await p.innerText('#panelTitle'),'Compare exits')
+    return p.innerText('#panel[open] #passageReview')
+  }
+  await restore()
   run.before=await paused()
   assert.equal(await slot(),raw)
-  await press('q')
-  await p.clock.fastForward(2000)
-  assert.equal(await p.innerText('#panelTitle'),'Compare exits')
-  run.review=await p.innerText('#panel[open] #passageReview')
+  run.review=await compare()
+  if(cutoff){
+    run.time=time
+    run.checkpoint=hash(raw)
+    for(const stage of ['first','reopened','reloaded']){
+      if(stage==='reloaded'){
+        await p.reload()
+        await restore()
+      }
+      if(stage!=='first')assert.equal(await compare(),run.review)
+      await checkCutoff(p,run.review,time,choice==='booked')
+      assert.deepEqual(await paused(),run.before)
+      assert.equal(await slot(),raw)
+      if(stage!=='reopened')await shot(time+'-'+choice+'-'+stage)
+      await press('Escape')
+      await p.clock.fastForward(2000)
+      assert.ok(!await p.isVisible('#panel[open]'))
+      run[stage]=await paused()
+      assert.deepEqual(run[stage],run.before)
+      assert.equal(await slot(),raw)
+    }
+    run.saved=hash(await slot())
+    return p.close()
+  }
   if(choice==='keep')await shot('compare')
   run.east=await measureEast(p)
   assert.deepEqual(await paused(),run.before)
@@ -123,8 +181,7 @@ async function play(width,height,scale,choice){
     run.booking=decode(saved).replay.state.battle.exitBooking
     assert.equal(run.booking.time,510)
     await p.reload()
-    await p.locator('#continueCareer:visible').press('Enter')
-    await p.waitForSelector('#game.patrolShell #map:visible')
+    await restore()
     assert.equal(await slot(),saved)
     run.reloaded=await paused()
     assert.deepEqual(run.reloaded,run.before)
@@ -146,9 +203,11 @@ async function play(width,height,scale,choice){
   await p.close()
 }
 try{
-  for(const choice of ['book','keep']){
-    await play(1440,900,120,choice)
-    await play(1920,1080,100,choice)
+  const cases=cutoff?[['booked',566],['open',565],['closed',566],['expired',720]]:[['book'],['keep']]
+  for(const [choice,time] of cases){
+    const raw=cutoff?checkpoint(slots[startSlot],time,choice==='booked'):initial
+    await play(1440,900,120,choice,time,raw)
+    await play(1920,1080,100,choice,time,raw)
   }
   assert.deepEqual(report.errors,[])
   report.passed=true

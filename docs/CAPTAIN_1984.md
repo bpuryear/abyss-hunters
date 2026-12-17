@@ -1027,3 +1027,13 @@ Run `node --test captain-closures.test.js` for the earlier East turn and the Wes
 Run `npm run build && npm run offline && node tools/booking-forecast.mjs` for the [four plays and measurements](evidence/exit-time-scale/report.json). Use `--baseline` and set BUILD to the offline HTML from 623bc99 for the [old readings](evidence/exit-time-scale/before.json). The bookmark, helm and both finish times agree. Run `node tools/posted-closures.mjs` for the [six restart and bulletin runs](evidence/exit-time-scale/posted.json).
 
 An independent Astra reader distinguished both finishes from arrival, predicted the reset and identified the West booking cost. They remained unsure when West becomes available. A human comparison is outstanding.
+
+### Why the booking closed early
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7791562218) · #1 · #102. On Reid’s second patrol, the offer is still [open at 06:09:25](evidence/fjord-cutoff/1440-565-open-first.jpg). At [06:09:26](evidence/fjord-cutoff/1440-566-closed-first.jpg), Compare exits explains that Fjord arrived. The explanation expires at 06:12 and never replaces an existing booking receipt. No extra alert appears outside Q.
+
+Build with `npm run build && npm run offline`. Run `node tools/booking-forecast.mjs --cutoff` for the [eight restored comparisons](evidence/fjord-cutoff/report.json). At 1440×900 with 120% text and 1920×1080 with 100%, compare each checkpoint on opening Q, reopening it and reloading the game. The clock stays paused, the helm stays unchanged and the save bytes match. Run without the flag for [the original four returns](evidence/fjord-cutoff/booking.json) and run `node tools/posted-closures.mjs` for [the six bulletin and restart checks](evidence/fjord-cutoff/posted.json).
+
+Run `node --test captain-closures.test.js` for the booking boundary and three simulated West choices from 06:08:30. Selecting West alone releases Auto and retains the helm orders. That course misses West before the accord. With Auto steering West at 9 kn, the 12-second hold finishes at 06:27:07. Booking East before the same manoeuvre fixes West at 210 seconds and delays the return to 06:30:25.
+
+Two independent Astra readers each saw one 06:09:26 screen. The first identified Fjord’s arrival and the need to steer West but wondered whether switching would resume the game. The second recognized the [active East receipt](evidence/fjord-cutoff/1440-566-booked-first.jpg) and distinguished West’s 210-second hold from the unknown travel time. Compare the [expired notice](evidence/fjord-cutoff/1920-720-expired-reloaded.jpg). No human trial yet.
