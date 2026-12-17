@@ -6,6 +6,10 @@ import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {vesselFor} from '../regions.js'
 
+if(process.argv.includes('--motion')){
+  await import('./transit-motion.mjs')
+  process.exit(0)
+}
 const encounter=Number(process.argv[2])
 assert.ok([4,5].includes(encounter))
 const id='P'+(encounter+1)

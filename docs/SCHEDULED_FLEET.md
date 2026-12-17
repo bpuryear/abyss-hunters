@@ -98,3 +98,43 @@ BUILD=dist/Abyss.html node tools/transit-selection.mjs 5
 For construction alone, repeat the fleet-browser-cost commands with SAMPLES=5 in each order. Over ten fresh processes per build and ship, median elapsed construction fell from 128.2 to 62.7 ms for Invincible and 120.95 to 62.8 ms for Iowa. Both orders favored the revision. Absolute times varied widely from Art’s earlier run.
 
 Two more independent Astra readers assessed the 1440×900 Transit stills linked above, one per ship. Both attributed helm orders to Sable and found Home. Both noted the controls did not name Sable. This does not resolve the [Tern first impression](https://github.com/bpuryear/abyss-hunters/issues/381).
+
+## Reading motion from the beam
+
+[#383 stage 1](https://github.com/bpuryear/abyss-hunters/issues/383) on 19e3aeb6. Three fresh Astra 6.3 readers each chose the moving ship in both Economy pairs. Five of six answers rated a cruising ship slow. At this angle a thin line of white water is enough to find motion on inspection. The study gives little confidence that a player will read speed at a glance.
+
+| Coastal drill | Cruise | Held at rest | Draws per frame | Triangles |
+| --- | --- | --- | ---: | ---: |
+| 4 · Invincible · 13.50 kn | [Film](evidence/transit-motion/Invincible-beam-economy-cruise.mp4) · [log](evidence/transit-motion/Invincible-beam-economy-cruise.json) | [Film](evidence/transit-motion/Invincible-beam-economy-rest.mp4) · [log](evidence/transit-motion/Invincible-beam-economy-rest.json) | 4 | 44,615 |
+| 5 · Iowa · 12.10 kn | [Film](evidence/transit-motion/Iowa-beam-economy-cruise.mp4) · [log](evidence/transit-motion/Iowa-beam-economy-cruise.json) | [Film](evidence/transit-motion/Iowa-beam-economy-rest.mp4) · [log](evidence/transit-motion/Iowa-beam-economy-rest.json) | 3 | 37,220 |
+
+Readers saw masked files J and K, shuffled within each pair. They sampled one frame per second across the full clips and examined enlarged waterline sequences. No human trials or continuous playback judgments. Each chosen letter was the moving ship. All six other clips read as stopped. No ties or incorrect picks.
+
+| Reader | J · Invincible | K · Iowa | What carried the decision |
+| --- | --- | --- | --- |
+| 1 | A slow, moderate confidence | A slow, low | Thin stern trail, intermittent foam. Iowa nearly tied at full framing. |
+| 2 | A slow, moderate | B slow, moderate | White bow line and pale stern trail. Both pairs nearly tied at full framing. |
+| 3 | B cruise, high | B slow, moderate | Distant ship sliding left behind Invincible. Faint streak behind Iowa. |
+
+All three found foreground waves competed with the ship. The moving background gives an additional clue in J. These results cannot isolate the wake. Economy bypasses focused spray, so changing its eligibility cannot address these readings. Keep the High decision separate.
+
+### Reproduce the motion pairs
+
+Run from the repository root with Chromium, ffmpeg and the build dependencies installed.
+
+```sh
+ANGLES=beam QUALITY=economy node tools/transit-selection.mjs 4 --motion
+ANGLES=beam QUALITY=economy node tools/transit-selection.mjs 5 --motion
+```
+
+The offline replay uses the public exterior view, a settled follow orbit and the patrol's normal tick interpolation. Each 12 s clip starts at 00:00 and samples through 11.875 s at 8 samples/s, with 1× visual time. The first second has no earlier pose to interpolate. The last visible positions moved 75.55 m and 67.71 m from the start. The rest control pins only the displayed ship to its initial position and heading with zero speed. It does not simulate a stop order, deceleration or drift. Paired camera rotations matched and eye displacement matched hull travel across the 96 samples.
+
+Chromium 156 on Linux SwiftShader, 1440×900 DPR 1. Economy renders the sea at 480×300 internally. Each log records time, camera, subject, draw count and renderer memory counters. The single scene pass used four geometries for Invincible and three for Iowa, one texture each. No focused spray slot was active. Timing includes synchronous JPEG capture and competition for CPU. These numbers cannot establish first-use latency, GPU time, peak memory or M2 frame rate.
+
+Omit ANGLES and QUALITY for the full beam, elevated bow and quarter matrix on High and Economy. CONTROL=1 selects Oliver Hazard Perry. The --expanded flag enables a test-only change to the existing focused emitter for 1987 Invincible and Iowa. No runtime effect or model change ships with this test.
+
+### Patrol and emitter checks
+
+The separate [Invincible](evidence/transit-motion/patrol4.json) and [Iowa](evidence/transit-motion/patrol5.json) runs used the offline game at 1440×900 with 120% UI. Both followed Transit, ran to 00:01, paused, inspected Photo angles, returned to Sable with Home and reloaded the saved patrol. Both resumed at 00:01 and reacquired Transit. Reports include journal hashes and capture digests. Regenerate the local screenshots with `SCALE=120 RIG=1 node tools/invincible-patrol.mjs` and `SCALE=120 BATTERY=1 TWINS=1 node tools/iowa-patrol.mjs`.
+
+[Emitter checks](evidence/transit-motion/controls.json) used beam, FPS=1 for twelve samples, except the 96-sample High Invincible baseline. High Perry (scenario 4, CONTROL=1) and experimental High Invincible both occupied slot zero at five draws. Baseline High Invincible used four draws with no spray. The two Iowa Economy videos each matched their experimental counterpart byte for byte. These sparse checks exercise the switch only. High motion judgments, other perspectives and hardware measurements remain open.
