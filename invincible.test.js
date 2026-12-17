@@ -31,6 +31,11 @@ test('Only the scheduled 1987 Invincible gets this island and air group',()=>{
   for(let i=0;i<normal.count;i++)assert.ok(Math.abs(point(normal,i).length()-1)<1e-5)
   const height=x=>30-new Raycaster(new Vector3(x,30,-98),new Vector3(0,-1,0))
     .intersectObject(model)[0].distance
+  // Look up beneath the hangar overhang, outside the waterline hull.
+  for(const [x,z] of [[7,95],[-7,95],[3,-101],[-3,-101]]){
+    const underside=new Raycaster(new Vector3(x,8,z),new Vector3(0,1,0)).intersectObject(model)[0]
+    assert.ok(Math.abs(underside.point.y-10)<.001)
+  }
   assert.ok(height(-7)>16)
   assert.ok(Math.abs(height(6)-14.6)<.001)
 })

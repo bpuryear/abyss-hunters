@@ -26,6 +26,8 @@ export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
   const panels=[steel,deep,steel,light,0x465156,light,steel,deep,steel]
   for(let i=1;i<sections.length;i++){
     const a=frame(sections[i-1]),b=frame(sections[i])
+    // Close the underside where the hangar projects beyond the hull.
+    quad(deep,a[0],a[9],b[9],b[0])
     panels.forEach((color,j)=>{
       if(color===deep&&b[j][2]<=-69)color=0x687a80
       if(j!==4||!sections[i-1][4])quad(color,a[j],b[j],b[j+1],a[j+1])
