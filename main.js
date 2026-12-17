@@ -1744,7 +1744,8 @@ function refresh(){
   // Report expiry can retire a button while the crew is still on watch.
   if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
     $('weaponTarget').focus()
-  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
+  const canAdvance=paused&&!seeking&&!s.result&&!!s.battle?.assigned
+  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar,canAdvance)
   updateHelm(s,projection)
   updateAhead(s,photo)
   patrolShell(shell,objective,inlineDamage,commandLine,projection)

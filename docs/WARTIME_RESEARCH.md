@@ -209,3 +209,23 @@ The [previous](evidence/moss-hold/before/report.json) and [revised](evidence/mos
 Two independent Astra readers saw one revised frame each. Both understood that West was clear now and East clearance was unknown. The Q reader distinguished arrival from finish but counted a hypothetical immediate-clear finish one second late. The simulation counts the entry tick. Human understanding of that boundary remains untested.
 
 Save an offline build of cc13424 as /tmp/hold-old.html. Run `BUILD=/tmp/hold-old.html OUT=/tmp/moss-before node tools/moss-hold.mjs --baseline`. On the revision run `npm run build && npm run offline`, `OUT=/tmp/moss-after node tools/moss-hold.mjs` and `node --test moss-hold.test.js`.
+
+## Can I repeat Sonar without chasing the button?
+
+[Roadmap observation](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7818361119) · Ames, Intercept Kelda. Start from the 00:00 journal and request four Sonar reports. Stop N after one simulated second, close Contacts, reopen it and continue. Select Kelda after the first report and keep that selection through Petrel at 00:48.
+
+On the [previous build](evidence/station-controls/before/report.json) at 1280×720, Sonar started at [396 px](evidence/station-controls/before/1280-initial.jpg), rose to [374 while running](evidence/station-controls/before/1280-running1.jpg) and reached [316 at the first report](evidence/station-controls/before/1280-report1.jpg). Its original center hit a gap. At 1440×900 that point landed on Kelda. The baseline reacquired the button to finish the run. Its focus checks refer to the roster bounds even though the previous build scrolled the whole desk.
+
+The new Contacts panel grows downward from a fixed top position, with room reserved for the report status. The message below it sets the lower limit. At 720p the roster scrolls and the controls stay visible. An early attempt held the controls still but squeezed labels across the row borders. The replay now checks row height and the focused outline as well as button positions. The separate exterior convoy inspector retains its scrolling desk for the additional ship controls.
+
+| Ames at 1280×720 | Expected action |
+| --- | --- |
+| [Running at 32×](evidence/station-controls/1280-running1.jpg) | N stops the run and pauses the game. |
+| [Reopened at 00:01](evidence/station-controls/1280-reopened.jpg) | N resumes the run to the next event. |
+| [Fourth report](evidence/station-controls/1280-report4.jpg) | Petrel is reported. Kelda remains selected. |
+
+Two independent Astra readers interpreted one frame each. The running reader knew N stopped fast-forwarding but was unsure whether normal speed resumed. The paused reader expected the next Sonar report but questioned the dimmed station buttons. The replay checks actual pause state, early stopping and the next event. Human comprehension remains open.
+
+[Final station replay](evidence/station-controls/report.json) · Each size recorded 21 frames. The largest change in x, y, width or height across Close, Contact log and all four sensor buttons was zero CSS pixels. The initial Sonar point still hit Sonar after every report. Navigation, notifications and the clock stayed clear. All five focused rows were visible when tabbing. The roster had 123 px of overflow at 1280×720 and none at [1440×900 with 120% text](evidence/station-controls/1440-report4.jpg) or [1920×1080](evidence/station-controls/1920-report4.jpg). The fourth report left Kelda selected and Sable's orders unchanged.
+
+Save the offline build from f49b10b and run `BUILD=/tmp/stations-old.html OUT=/tmp/stations-before node tools/contact-watch.mjs --stations --baseline`. On this revision run `npm run build && npm run offline`, then `OUT=/tmp/stat-final node tools/contact-watch.mjs --stations` and `OUT=/tmp/stat-weapons-final node tools/contact-watch.mjs` for the [separate weapon regression](evidence/station-controls/inspection.json).
