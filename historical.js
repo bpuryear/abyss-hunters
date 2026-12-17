@@ -1,5 +1,6 @@
 import * as T from 'three'
 
+import {trafalgarSail} from './models/trafalgar-sail.js'
 import {drawMast,installMast} from './models/mast.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
@@ -27,7 +28,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   function cap(col,a){
     for(let i=1;i<a.length-1;i++)tri(col,a[0],a[i+1],a[i])
   }
-  function block(col,x,y,z,w,h,l,cut=0,rake=0){
+  function block(col,x,y,z,w,h,l,cut=0,rake=0,openBase=false){
     function ring(i){
       const a=w/2,b=l/2,k=Math.min(a*.99,b*.99,cut)
       return (k?[[a-k,-b],[a,-b+k],[a,b-k],[a-k,b],[-a+k,b],[-a,b-k],[-a,-b+k],[-a+k,-b]]:
@@ -35,17 +36,20 @@ export function historical(unit,year,playerHull=false,flexible=false){
     }
     const lo=ring(0),hi=ring(1)
     skin(col,lo,hi)
-    cap(col,hi);cap(col,lo.reverse())
+    cap(col,hi)
+    if(!openBase)cap(col,lo.reverse())
   }
   const up=new T.Vector3(0,1,0)
-  function pole(col,a,b,r=.055){
+  function pole(col,a,b,r=.055,embedded='none'){
     const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
     const ring=v=>Array.from({length:6},(_,i)=>{
       const t=i*Math.PI/3
       return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
     })
     const A=ring(a),D=ring(b)
-    skin(col,A,D);cap(col,D);cap(col,A.reverse())
+    skin(col,A,D)
+    if(embedded!=='both')cap(col,D)
+    if(embedded==='none')cap(col,A.reverse())
   }
   const ink=0x192932,iron=0x37484b,cream=0xe6dcc1,ochre=0xc17a31,oxide=0x873427
   const grey=[0x667778,0x65727b,0x748687,0x7d8281][seed%4]
@@ -61,8 +65,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
     for(const s of [-1,1])pole(iron,[x+2*s,y,z],point,.035)
     block(cream,x,y+h,z+.6,.25,.42,.25)
   }
-  // The skin is unindexed for panel colours. Store smooth normals only for
-  // its lathed surface so fittings and plate edges keep their sharp creases.
+  // The skin is unindexed for panel colours. Store smooth normals on
+  // the hull and fin so fittings and plate edges keep their sharp creases.
   let sailBase
   const smooth=[]
   if(shape==='sub'){
@@ -239,18 +243,24 @@ export function historical(unit,year,playerHull=false,flexible=false){
         else pole(iron,[0,top+.14,z+d],[0,top+height,z+d],.105)
         pole(grey,[0,top+.14,z+d],[0,top+height*.58,z+d],.21)
       }
+    }else if(detailed){
+      const normals=(...values)=>{
+        values.forEach((v,i)=>{smooth[p.length/3+i]=v})
+      }
+      trafalgarSail({tri,quad,skin,cap,pole,normals},L*tower)
+      playerMast(L*tower,y+h+.18,y+h+2.1)
     }else{
       block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
       block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
       if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
-      const animated=detailed||(playerHull&&year===1917&&unit.name==='E class')
+      const animated=playerHull&&year===1917&&unit.name==='E class'
       if(animated)playerMast(L*tower,y+h+.18,y+h+2.1)
       for(let i=animated?1:0;i<(steam?1:3);i++)
         pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
     }
     if(detailed){
       // Contact shading uses the same dimensions as the stepped footing below.
-      sailBase=new T.Vector4(.1845*B,y,L*tower,.0755*L)
+      sailBase=new T.Vector4(1.75,y,L*tower+.18,5.16)
       // Sable's four swept fins share a rounded leading edge and a short
       // contrasting tip. Rotate the same cross section about the long axis.
       for(let k=0;k<4;k++){
@@ -274,16 +284,18 @@ export function historical(unit,year,playerHull=false,flexible=false){
         const a=i*Math.PI/16
         return [r*Math.cos(a),r*Math.sin(a),z]
       })
+      // Omit the closing band buried inside the stern and the ends
+      // of the struts inside its solid hub and rim.
       const rings=[[1.68,39.65],[1.85,39.86],[1.83,41.57],[1.76,41.7],
-        [1.57,41.7],[1.54,41.53],[1.53,39.89],[1.68,39.65]]
+        [1.57,41.7],[1.54,41.53],[1.53,39.89]]
       for(let j=1;j<rings.length;j++){
         const a=ring(...rings[j-1]),b=ring(...rings[j])
-        skin([null,iron,skinColor,0x43535a,0x39444a,shadow,shadow,iron][j],b,a)
+        skin([null,iron,skinColor,0x43535a,0x39444a,shadow,shadow][j],b,a)
       }
       for(let i=0;i<7;i++){
         const angle=i*2*Math.PI/7
         const point=(r,z)=>[Math.cos(angle)*r,Math.sin(angle)*r,z]
-        pole(0x4a5150,point(.75,41.68),point(1.63,41.37),.095)
+        pole(0x4a5150,point(.75,41.68),point(1.63,41.37),.095,'both')
       }
       skin(0x655a46,ring(.67,42.27),ring(.71,42.01))
       skin(iron,ring(.55,42.5),ring(.67,42.27))
@@ -322,15 +334,21 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
       // Stepped coaming, footplates and recessed covers.
       block(iron,0,y-.21,-.074*L,B*.34,.29,L*.589,.64)
-      block(soot,0,y+.08,-.074*L,B*.245,.046,L*.575,.47)
+      block(soot,0,y+.08,-.074*L,B*.245,detailed?.058:.046,L*.575,.47)
+      // The stepped hatches sit flush. Omit their hidden undersides on Sable.
       for(const z of [-.315,-.244,.038,.169]){
-        block(pewter,0,y+.126,z*L,1.78,.067,1.94,.55)
-        block(skinColor,0,y+.193,z*L,1.53,.053,1.69,.49)
+        block(pewter,0,y+.126,z*L,1.78,.067,1.94,.55,0,detailed)
+        block(skinColor,0,y+.193,z*L,1.53,.053,1.69,.49,0,detailed)
         block(iron,0,y+.246,z*L,.18,.089,1.02)
       }
       const center=L*tower
-      block(iron,0,y+.13,center,.369*B,.36,.151*L,.16*B,.144)
-      block(soot,0,y+h-.84,center+.45,.285*B,.69,.1354*L,.134*B,.046)
+      if(detailed){
+        const {x,z,w}=sailBase
+        block(0x253036,0,y+.13,z,2*x,.235,2*w,1.6,.025)
+      }else{
+        block(iron,0,y+.13,center,.369*B,.36,.151*L,.16*B,.144)
+        block(soot,0,y+h-.84,center+.45,.285*B,.69,.1354*L,.134*B,.046)
+      }
       for(const sign of [-1,1]){
         strip(soot,sign,-1,-.89,-.45,.41)
         strip(pewter,sign,-.89,-.834,-.45,.41)
@@ -347,19 +365,21 @@ export function historical(unit,year,playerHull=false,flexible=false){
           const t=.16+i*.268
           patch(stone,sign,t,t+.097,z,z+(i%2?.0034:.0063))
         }
-        // Fictional yard insignia and a contrasting trim stripe around the sail.
-        const wall=(c,v,u,z0,z1,width)=>{
-          const at=(k,z)=>[sign*(.14*B+.031),y+h*k,center+z]
-          if(sign>0)quad(c,at(v,z0),at(u,z1),at(u,z1+width),at(v,z0+width))
-          else quad(c,at(v,z0+width),at(u,z1+width),at(u,z1),at(v,z0))
-        }
-        wall(pewter,.77,.794,-.039*L,-.039*L,.083*L)
-        if(seed%3===2)wall(ochre,.47,.58,-.019*L,-.019*L,.038*L)
-        else for(const dz of (seed%3?[-.005*L]:[-.012*L,.002*L]))wall(stone,.39,.68,dz,dz+.013*L,.006*L)
-        for(let i=0;i<8;i++)wall(iron,.113+i*.071,.143+i*.071,.034*L,.034*L,.008*L)
-        for(let i=0;i<6;i++){
-          const z=center+L*(-.027+i*.011)
-          block(iron,sign*.142*B,y+h-.755,z,.064,.498,.0086*L)
+        if(!detailed){
+          // Fictional yard insignia and a contrasting trim stripe around the sail.
+          const wall=(c,v,u,z0,z1,width)=>{
+            const at=(k,z)=>[sign*(.14*B+.031),y+h*k,center+z]
+            if(sign>0)quad(c,at(v,z0),at(u,z1),at(u,z1+width),at(v,z0+width))
+            else quad(c,at(v,z0+width),at(u,z1+width),at(u,z1),at(v,z0))
+          }
+          wall(pewter,.77,.794,-.039*L,-.039*L,.083*L)
+          if(seed%3===2)wall(ochre,.47,.58,-.019*L,-.019*L,.038*L)
+          else for(const dz of (seed%3?[-.005*L]:[-.012*L,.002*L]))wall(stone,.39,.68,dz,dz+.013*L,.006*L)
+          for(let i=0;i<8;i++)wall(iron,.113+i*.071,.143+i*.071,.034*L,.034*L,.008*L)
+          for(let i=0;i<6;i++){
+            const z=center+L*(-.027+i*.011)
+            block(iron,sign*.142*B,y+h-.755,z,.064,.498,.0086*L)
+          }
         }
         for(let j=0;j<8;j++)block(skinColor,sign*.142*B,y+.091,L*(-.32+j*.071),.126,.066,.054*L)
       }
@@ -551,7 +571,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
   geo.setAttribute('color',new T.Float32BufferAttribute(c,3))
   geo.computeVertexNormals()
   const root=new T.Group()
-  for(const [i,v] of smooth.entries())geo.attributes.normal.setXYZ(i,v.x,v.y,v.z)
+  smooth.forEach((v,i)=>geo.attributes.normal.setXYZ(i,v.x,v.y,v.z))
   if(sailBase)root.userData.sailBase=sailBase
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))

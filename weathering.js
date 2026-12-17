@@ -60,6 +60,19 @@ const paint=`
   vec3 yPaint=diffuseColor.rgb;
   yPaint*=1.+(mottling-.5)*.17+nearPlates*((coating-.5)*.15+
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
+  #ifdef ABYSS_SABLE_FINISH
+    // Small rectangular tile courses on the fin replace the long steel
+    // plate joints. Fade them before a tile falls below a few pixels.
+    if(yardPos.y>sailBase.y+.4 && yardPos.y<11.9 &&
+       abs(yardPos.z-sailBase.z)<sailBase.w && upright>.5){
+      vec2 tile=metal/vec2(.54,.42);
+      vec2 gap=abs(fract(tile+.5)-.5)*vec2(.54,.42);
+      float joint=yardLine(min(gap.x,gap.y),.009,pixel*.65);
+      float detail=1.-smoothstep(.035,.135,pixel);
+      yPaint+=diffuseColor.rgb*(.32*seam-.16*rivet+
+        detail*(.25*(yardHash(floor(tile))-.5)-.28*joint));
+    }
+  #endif
   yPaint=mix(yPaint,vec3(.20,.079,.036),rust);
   yPaint*=1.-.22*tide;
   #ifdef SUB_FINISH

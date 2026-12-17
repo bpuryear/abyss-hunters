@@ -1,0 +1,411 @@
+{
+  "base": "e618d2fb",
+  "before": {
+    "bytes": 11103654,
+    "sha256": "a27db78d6971b895ef3fa508ffa344240057b2fedd4c5c74bcc942d0b1cdaf14"
+  },
+  "after": {
+    "bytes": 11107378,
+    "sha256": "0b7dcee8c1098c19efbd31376c5113ba8d3ac948cccb96a7e23974eec93a3209"
+  },
+  "wartime": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "156.0.8078.79",
+      "state": {
+        "clock": "00:00",
+        "heading": "036\u00b0",
+        "depth": "38 m"
+      },
+      "journalSha256": "2ca501caf431c3dd3dca4bb500c4aabb49f28f8b6dc52cddb2e2e43ad670c51b",
+      "views": [
+        {
+          "file": "patrol.jpg",
+          "eye": [
+            73.08171740295523,
+            12.851377371873056,
+            -50.99161354140663
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "4beb109742e570d3dcb784a501e730473e4bfb7b541046e136dd1f01498cfd8e",
+          "after": "ec947ae4a0ff33b4810ad2e198c2bd900e5d8ecca77310f3ccc6579f3c283a47"
+        },
+        {
+          "file": "beam.jpg",
+          "eye": [
+            96.47476869833073,
+            7.321050194387911,
+            5.9073758342445995e-15
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "d07fa2c882fc053196ac29e12260ba22abb30b07fcf26e28bde3cb9eb898cc98",
+          "after": "5ce51770d353f0bdb9807292f471e583ceb1b33609c9665d7efa8faa45b17085"
+        },
+        {
+          "file": "quarter.jpg",
+          "eye": [
+            50.561652910260115,
+            13.900463658830962,
+            -49.146254929251896
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "00de0fe434eacf7c38c919f011b0c84a97718b92ea6e8e527471c257cd8642e7",
+          "after": "db898a30af552959c814e0dbec13e7ab102d01bb02c5419e3f9d3b2f8584caa9"
+        },
+        {
+          "file": "returned.jpg",
+          "eye": [
+            73.08171740295523,
+            12.851377371873056,
+            -50.99161354140663
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "7bb763e2a6895c92f8d71d670280fee74035dd2ba468ef017ac348a55191c87d",
+          "after": "9d5b346d2f06a0f52ce048599fef613995bfba8e6bc36224e84c95d3b32a2759"
+        },
+        {
+          "file": "resumed.jpg",
+          "eye": [
+            73.08171740295523,
+            12.851377371873056,
+            -50.99161354140663
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "375eaefd642b312485630f476123eec77cf9a0bef35407e9e475254d5271c499",
+          "after": "7afd9cf4612962c6acaf437b1aee408d8954daef11a4c1532dc3569e95fb6060"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "browser": "156.0.8078.79",
+      "state": {
+        "clock": "00:00",
+        "heading": "036\u00b0",
+        "depth": "38 m"
+      },
+      "journalSha256": "2ca501caf431c3dd3dca4bb500c4aabb49f28f8b6dc52cddb2e2e43ad670c51b",
+      "views": [
+        {
+          "file": "patrol.jpg",
+          "eye": [
+            73.08171740295525,
+            12.85137737187306,
+            -50.991613541406636
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "ed06fe0b3c377c640b61743f2b0dc56f6d6ce1385c98916f219b8fb18e9a8eef",
+          "after": "db94d88506265ad0995f952a64d735dbef13233ca29b9a3d0b10d0dc27176b68"
+        },
+        {
+          "file": "beam.jpg",
+          "eye": [
+            96.47476869833076,
+            7.321050194387912,
+            5.907375834244602e-15
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "2fb672354d4f3ecec82c47b746f8ca8ab0347403abfb3f65284e0c3548bbc160",
+          "after": "332691d5da2258dcd2ab666fd5bd07f2643b8803d6d25f05d00b130a08c3072b"
+        },
+        {
+          "file": "quarter.jpg",
+          "eye": [
+            50.56165291026012,
+            13.900463658830965,
+            -49.1462549292519
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "c4bc39463fc505c550d86dcc1964ebd3df69e65402913c47cb4aafd4440fb2b5",
+          "after": "272f2d4aa75512a29361a1f01e252f536c1351b8d3c89dc29c2eb7db42959dca"
+        },
+        {
+          "file": "returned.jpg",
+          "eye": [
+            73.08171740295525,
+            12.85137737187306,
+            -50.991613541406636
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "a8e810c58d53cde97eeb76e9dd2ab48c634ca109f2d7e1dc10134e62616d4cfc",
+          "after": "1f0efa5b7707aec077557afa6d582a84c921d047994093eaceada17bf1dc3e73"
+        },
+        {
+          "file": "resumed.jpg",
+          "eye": [
+            73.08171740295525,
+            12.85137737187306,
+            -50.991613541406636
+          ],
+          "calls": 1,
+          "triangles": 8412,
+          "before": "a349e30173b5c86b1dd491ba67408cc179c0118419645af7e21f6c0417af6890",
+          "after": "14e6ec8c5c63aa01a8b07ede96a2a61b75cd1e6f5bb2b6fe2c10c68c2f41d5e0"
+        }
+      ]
+    }
+  ],
+  "coastal": {
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "build": "0b7dcee8c1098c19efbd31376c5113ba8d3ac948cccb96a7e23974eec93a3209",
+    "browser": "156.0.8078.79",
+    "shots": [
+      {
+        "file": "patrol.jpg",
+        "clock": "00:00 / 05:30",
+        "heading": "036\u00b0",
+        "depth": "38 m",
+        "paused": true,
+        "buffer": [
+          1600,
+          738
+        ],
+        "sha256": "ba702277f386edc572efed59cbed548c87d150740bae9b871c57afcb144c3892",
+        "submitted": {
+          "calls": 0,
+          "triangles": 0
+        }
+      },
+      {
+        "file": "beam.jpg",
+        "clock": "00:00 / 05:30",
+        "heading": "036\u00b0",
+        "depth": "38 m",
+        "paused": true,
+        "buffer": [
+          1600,
+          900
+        ],
+        "sha256": "d27a557b58fa226073b43d19bcfd73d99ac0e53219e57317eaf71a648dd76f9f",
+        "submitted": {
+          "calls": 5,
+          "triangles": 19492
+        }
+      },
+      {
+        "file": "low.jpg",
+        "clock": "00:00 / 05:30",
+        "heading": "036\u00b0",
+        "depth": "38 m",
+        "paused": true,
+        "buffer": [
+          1600,
+          900
+        ],
+        "sha256": "c54e61cb5769a0098708f1d38d2eb4384cfe0b6183576c4562cd37a874a2ca61",
+        "submitted": {
+          "calls": 4,
+          "triangles": 10796
+        }
+      },
+      {
+        "file": "turn.jpg",
+        "clock": "00:04 / 05:30",
+        "heading": "044\u00b0",
+        "depth": "38 m",
+        "paused": true,
+        "buffer": [
+          1600,
+          738
+        ],
+        "sha256": "421c151a7aa6cbd64f716035f11d4f2cd2504bc85d1668edd0f92d5398b24565",
+        "submitted": {
+          "calls": 5,
+          "triangles": 13484
+        }
+      }
+    ],
+    "errors": [],
+    "theatre": "1987 \u00b7 Norwegian Sea \u00b7 Trafalgar",
+    "initial": {
+      "clock": "00:00 / 05:30",
+      "heading": "036\u00b0",
+      "depth": "38 m",
+      "paused": true
+    },
+    "subject": "SABLE",
+    "passed": true
+  },
+  "mast": [
+    {
+      "file": "1987-beam-stowed.jpg",
+      "pose": {
+        "eye": [
+          79.69557584733964,
+          6.9724594198126635,
+          4.87994659338248e-15
+        ],
+        "rotation": [
+          -0.018204142152030842,
+          0.6798366560759403,
+          0.016885134368664952,
+          0.7329431236469472
+        ],
+        "fov": 46,
+        "depth": 38,
+        "submerged": true,
+        "time": 3,
+        "storm": 0.12,
+        "unit": "Trafalgar"
+      },
+      "lens": [
+        0.012338754842609378,
+        15.615983199825376,
+        -12.051054923357945
+      ]
+    },
+    {
+      "file": "1987-beam-raised.jpg",
+      "pose": {
+        "eye": [
+          79.69557584733964,
+          6.9724594198126635,
+          4.87994659338248e-15
+        ],
+        "rotation": [
+          -0.018204142152030842,
+          0.6798366560759403,
+          0.016885134368664952,
+          0.7329431236469472
+        ],
+        "fov": 46,
+        "depth": 38,
+        "submerged": true,
+        "time": 3,
+        "storm": 0.12,
+        "unit": "Trafalgar"
+      },
+      "lens": [
+        0.015875763038922137,
+        19.21598141774483,
+        -12.051621094518822
+      ]
+    },
+    {
+      "file": "1987-side-stowed.jpg",
+      "pose": {
+        "eye": [
+          28,
+          12.6585,
+          -12.049080000000004
+        ],
+        "rotation": [
+          0.008836763998733427,
+          0.7070515621947459,
+          -0.008836763998733429,
+          0.707051562194746
+        ],
+        "fov": 18,
+        "depth": 0,
+        "submerged": false,
+        "time": 3,
+        "storm": 0.12,
+        "unit": "Trafalgar"
+      },
+      "lens": [
+        0.2668057893949178,
+        12.704569352383693,
+        -12.180203352328009
+      ]
+    },
+    {
+      "file": "1987-side-raised.jpg",
+      "pose": {
+        "eye": [
+          28,
+          12.6585,
+          -12.049080000000004
+        ],
+        "rotation": [
+          0.008836763998733427,
+          0.7070515621947459,
+          -0.008836763998733429,
+          0.707051562194746
+        ],
+        "fov": 18,
+        "depth": 0,
+        "submerged": false,
+        "time": 3,
+        "storm": 0.12,
+        "unit": "Trafalgar"
+      },
+      "lens": [
+        0.3432879203677015,
+        16.303558559803932,
+        -12.217981236262197
+      ]
+    },
+    {
+      "file": "1987-waterline-stowed.jpg",
+      "pose": {
+        "eye": [
+          -22.65247584249853,
+          4.171894633959951,
+          -28.507067064189247
+        ],
+        "rotation": [
+          -0.04050857448156654,
+          0.8874525170841905,
+          -0.07950255384056035,
+          -0.4521796426722844
+        ],
+        "fov": 32,
+        "depth": 0,
+        "submerged": false,
+        "time": 3,
+        "storm": 0.12,
+        "unit": "Trafalgar"
+      },
+      "lens": [
+        0.2668057893949178,
+        12.704569352383693,
+        -12.180203352328009
+      ]
+    },
+    {
+      "file": "1987-waterline-raised.jpg",
+      "pose": {
+        "eye": [
+          -22.65247584249853,
+          4.171894633959951,
+          -28.507067064189247
+        ],
+        "rotation": [
+          -0.04050857448156654,
+          0.8874525170841905,
+          -0.07950255384056035,
+          -0.4521796426722844
+        ],
+        "fov": 32,
+        "depth": 0,
+        "submerged": false,
+        "time": 3,
+        "storm": 0.12,
+        "unit": "Trafalgar"
+      },
+      "lens": [
+        0.3432879203677015,
+        16.303558559803932,
+        -12.217981236262197
+      ]
+    }
+  ]
+}
