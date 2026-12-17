@@ -8,7 +8,7 @@ import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
 import {statementNotice} from './captain-watch.js'
-import {campaignStamp,trafficUTC,utc,ceasefireAt} from './captain-calendar.js'
+import {patrolRemaining,campaignStamp,trafficUTC,utc,ceasefireAt} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
 import {holdWindow,passageWindows,projectHold} from './passage-window.js'
@@ -67,7 +67,7 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
     revised={hold,minLate,finish:projectHold(changed,schedule,restartSpeed).finish}
   }
   const arrived=inside(s)
-  const publicClock=career&&!career.ferry&&!career.legacy&&!statementNotice(s)
+  const publicClock=career?.war||career&&!career.ferry&&!career.legacy&&!statementNotice(s)
   const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main',publicClock?trafficUTC:undefined)
   const conflict=transitConflict(s,eta)
   const remaining=s.goal.hold-s.battle.plan.seconds
@@ -180,8 +180,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   // Before the radio notice the journal bound is not a public deadline.
   const career=s.battle.career
   const provisional=career&&!career.ferry&&!career.legacy&&!statement
-  const horizon=provisional?' · Current conditions':statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
-  const cutoff=provisional?'':statement?' before the statement':' by '+clock(s.deadline)
+  const war=career?.war
+  const horizon=war?' · '+patrolRemaining(s):provisional?' · Current conditions':statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
+  const cutoff=war?' before the deadline':provisional?'':statement?' before the statement':' by '+clock(s.deadline)
   const exits=manualOrders(s)
   const pending=!unlocked(s.battle)
   const offer=exitOffer(s)
@@ -222,7 +223,8 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
     if(booked)end=Math.max(end,current.bookedFinish)
     spanSeconds=Math.ceil((end-s.time)/300)*300
   }
-  const stamp=t=>provisional?utc(t,true)+' UTC':clock(t)
+  const useUTC=war||provisional
+  const stamp=t=>useUTC?utc(t,true)+' UTC':clock(t)
   function timing({schedule,lane,required,entry,eta,finish,bookedFinish,lostHold,guided,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/spanSeconds))
@@ -232,7 +234,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
     const scale=provisional?'<span class="exitScale"><span>Now</span><span>+'+spanSeconds/60+' min</span></span>':''
     const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+option+'</span>'+scale
     const convoy=windows.filter(w=>w.source==='Convoy')
-    const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':provisional?utc(w.start,true):clock(w.start))+
+    const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':useUTC?utc(w.start,true):clock(w.start))+
       (w.end>s.deadline&&provisional?' · end unknown':'–'+(w.end>s.deadline?'limit':stamp(w.end))))
     // Every scheduled stripe needs a readable time, including the second
     // interval when the live strip already reports an earlier closure.
@@ -242,7 +244,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
         notes.push(w.source+' · '+utc(w.start)+'–'+utc(w.end)+' UTC · Holds reset'+(lostHold&&!(lossAt<=w.start)?' · '+lostHold+' s lost':''))
         continue
       }
-      const span=provisional?trafficUTC(w.start,w.end):clock(w.start)+'–'+clock(w.end)
+      const span=useUTC?trafficUTC(w.start,w.end):clock(w.start)+'–'+clock(w.end)
       if(!lane.text.includes(span)||posted.length>1&&lane.text.includes('Tern + transit'))
         notes.push(w.source+' · '+span)
     }
@@ -260,7 +262,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
       else if(!pending){
         const margin=s.deadline-finish
-        if(provisional)notes.push('◆ Estimated finish '+utc(finish,true)+' UTC')
+        if(useUTC)notes.push('◆ Estimated finish '+utc(finish,true)+' UTC')
         else if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
         else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+utc(finish,true)+' UTC':''))
       }
@@ -287,7 +289,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
     const compact=offer&&!crew.length
     return `<section${compact?' class="compactExit"':''}>
     ${compact?'':'<div>'+label+(showHolds&&!offer?' · Hold '+route.required+' s':'')+(route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':'')+'</div>'}
-    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?(exits?exitDistance(route.distance):'No ETA'):'ETA '+(provisional?stamp(s.time+route.eta):entry)}</b></strong>
+    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?(exits?exitDistance(route.distance):'No ETA'):'ETA '+(useUTC?stamp(s.time+route.eta):entry)}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
@@ -347,6 +349,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
 }
 
 export function reviewTime(s,provisional=false){
+  if(s.battle.career?.war)return 'Paused · '+campaignStamp(s)+'<br>Elapsed '+clock(s.time)
   return s.battle.career?'Paused · '+campaignStamp(s)+(provisional?'<br>Elapsed ':'<br>Elapsed mm:ss · ')+clock(s.time):'Paused '+clock(s.time)
 }
 

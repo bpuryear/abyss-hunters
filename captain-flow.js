@@ -374,5 +374,5 @@ export function captainFlow(show,launch,button,home){
     if(captain.ending)return retrospective(show,captain,home)
     port()
   }
-  return {create,resume,refresh,pause,save,result,record}
+  return {create,resume,refresh,pause,save,result,record,get commander(){return captain.name}}
 }

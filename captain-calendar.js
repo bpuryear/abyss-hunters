@@ -1,5 +1,13 @@
 // Elapsed seconds from the second departure, 19 June 1984 at 06:00 UTC.
 export const nextMorning=86400
+
+export function duration(seconds){
+  const hours=Math.floor(seconds/3600),minutes=Math.floor(seconds/60)%60
+  return [hours&&hours+' h',minutes&&minutes+' min',seconds%60&&seconds%60+' s'].filter(Boolean).join(' ')||'0 min'
+}
+
+export const patrolRemaining=s=>duration(Math.max(0,s.deadline-s.time))+' remaining'
+
 export const missedDeparture=career=>career.portReport?.time>nextMorning
 // Fictional campaign pacing. Faslane restores the first patrol's missing
 // hull points and stores in sequence during the overnight stop.

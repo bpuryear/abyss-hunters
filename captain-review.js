@@ -1,4 +1,4 @@
-import {utc,recorderWindow,reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
+import {duration,utc,recorderWindow,reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
 import {pierFollowupAt,uncollectedOffer,offerOutcome,freePickupJob,showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -18,11 +18,6 @@ export function ferryCredit({mission,responder}){
   if(responder==='Sable')return (assigned?'Ferry request complete. ':'')+'You brought Morrow’s passengers home.'
   if(responder==='Lark')return (assigned?'Transfer missed. ':'')+'Lark took Morrow’s passengers.'
   return 'Morrow’s request remains open.'
-}
-
-function duration(seconds){
-  const hours=Math.floor(seconds/3600),minutes=Math.floor(seconds/60)%60
-  return [hours&&hours+' h',minutes&&minutes+' min',seconds%60&&seconds%60+' s'].filter(Boolean).join(' ')||'0 min'
 }
 
 // Rebuild credit from this checkpoint. Nothing carries across an earlier load.

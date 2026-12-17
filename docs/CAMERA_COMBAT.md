@@ -154,3 +154,21 @@ One fresh Astra 6.3 reader identified the ready order, previous damage and subse
 Run `npm run offline` then `node tools/impact-status.mjs`. Set `WIDTH=1280 HEIGHT=720` for the [laptop](evidence/impact-status/laptop-0056.jpg) pass. Use `BUILD=/path/to/b2d73125.html` with `--baseline` for the old display. The test loads a deterministic 00:51 journal, advances in Chromium, prepares and launches the second round through the controls, checks both history views and compares the 01:32 save byte for byte with a separate simulation replay before and after reload. [Before](evidence/impact-status/old.json), [1440×900](evidence/impact-status/final.json) and [1280×720](evidence/impact-status/laptop.json) all produced the same packet hash at 120% text.
 
 The same offline build passed [eight Watch cases](evidence/impact-status/watch-outcome.json) and [ten report expiry cases](evidence/impact-status/sunk-expiry.json) at 1440×900 and 1920×1080. Run `node tools/watch-outcome.mjs` and `node tools/sunk-expiry.mjs`. These cover live expiry, simultaneous delivery, renewal and expiry following a confirmed loss.
+
+## Wartime stations and return orders
+
+On #385, an order should tell the player what Sable can do now. The briefing opens with the commander, mission, weapons aboard, selected exit and uninterrupted hold. The compact Orders drawer repeats the captain and inventory. The [second patrol drawer](evidence/station-time/after/1920-second-orders.jpg) and [briefing](evidence/station-time/after/1920-second-brief.jpg) show Clarke, 19 June UTC and the heavy upgrade spent on the first patrol. The saved patrol returned through Faslane, reloaded the same report and sailed without Petrel.
+
+| Station at departure | Before | Revised | Panel change at 1440 / 1920, CSS px |
+| --- | --- | --- | --- |
+| [Briefing](evidence/station-time/before/1440-brief.jpg) | 24 hours buried in instructions | [24 h remaining beside the command record](evidence/station-time/after/1440-brief.jpg) | Top moved up 92 / 131. Height grew by the same amount |
+| [Damage](evidence/station-time/before/1440-damage.jpg) | 86400s left | [24 h remaining beside the hold](evidence/station-time/after/1440-damage.jpg) | No change |
+| [Compare exits](evidence/station-time/before/1440-changeLane.jpg) | Limit 1440:00 | [24 h remaining and UTC traffic windows](evidence/station-time/after/1440-changeLane.jpg) | Top moved down 32 / 24. Height grew 29 / 23 |
+
+The first revision still covered part of the clock. The final exit panel clears it by 8.75 / 8 px and keeps the chart preview. Helm rectangles were identical in the [baseline](evidence/station-time/before/results.json) and [revised measurements](evidence/station-time/after/results.json). All 30 enabled button centers were reachable. The clock stayed at 00:00 and Escape returned focus to the originating control in all six station visits. These are instrumented offline Chromium runs at 1440×900 with 120% text and 1920×1080 with 100% text.
+
+Build with `npm run offline`. Run `node tools/station-time.mjs` and `node tools/war-return.mjs`. For the comparison, set `BUILD` to an offline build of 98690532 and append `--baseline` to the station test. The [Watch replay](evidence/station-time/watch.json) uses `node tools/watch-outcome.mjs`. [Saved preparation](evidence/station-time/preparation.json) was checked with `node tools/war-pause.mjs` before the final CSS correction to the position of Compare exits.
+
+`node tools/observing-helm.mjs --stations` checks [Tern and Oberon](evidence/station-time/observing.json). Heading → Right → Escape changed Sable’s order from 036° to 037° without changing camera subject, speed, depth or pause state. The station test also checks Leave → Cancel and follows Fjord through Photo → Escape from the wartime chart. The two coastal drills have no convoy, so the Fjord check uses the wartime patrol.
+
+These checks cover the at-sea screens above. They leave the common frame for Faslane, next orders and the final report open, along with human review and Mac performance.

@@ -14,7 +14,7 @@ const report={sha256:createHash('sha256').update(body).digest('hex'),runs:[],err
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-async function play(width,height,scale){
+async function play(width,height,scale,seed=4){
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
   ]}})
@@ -37,7 +37,7 @@ async function play(width,height,scale){
   })
   for(const s of ['#newPatrol','[data-act=planner]','[data-mission=drill]','#advancedPlan'])await use(s)
   assert.equal(await p.inputValue('#transitHull'),'')
-  await p.fill('#encounterNumber','4')
+  await p.fill('#encounterNumber',String(seed))
   await use('#advancedPlan')
   await use('[data-act=launchPlan]')
   await p.waitForSelector('#game.patrolShell')
@@ -47,6 +47,26 @@ async function play(width,height,scale){
   if(!await p.isVisible('#game.exterior #sea'))await press('v')
   await use('#stationsToggle')
   await p.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+  if(process.argv.includes('--stations')){
+    // Verify the helm still belongs to Sable when the camera follows another vessel.
+    const row=p.locator(seed===4?'#unitList [data-unit=C06]':'#unitList [data-unit=P9]')
+    run.contact=await row.innerText()
+    assert.match(run.contact,seed===4?/Tern/:/Oberon/)
+    await row.press('Enter')
+    if(await p.isVisible('#patrolDesk'))await press('Escape')
+    await tick(1200)
+    run.start=await read()
+    assert.match(run.start.view,seed===4?/Tern/:/Transit/)
+    await use('#headingEdit')
+    await press('ArrowRight')
+    await press('Escape')
+    run.after=await read()
+    assert.deepEqual(run.after,{...run.start,orders:[37,9,38]})
+    await shot(seed+'-heading')
+    console.log(width,run.after.view)
+    await p.close()
+    return
+  }
   await use('#unitList [data-unit=C06]')
   if(await p.isVisible('#patrolDesk'))await press('Escape')
   await tick(1200)
@@ -126,9 +146,16 @@ async function play(width,height,scale){
 }
 try{
   report.browser=browser.version()
-  await play(1440,900,120)
-  await play(1920,1080,100)
-  assert.deepEqual(report.runs[0].packet,report.runs[1].packet)
+  if(process.argv.includes('--stations')){
+    for(const seed of [4,53]){
+      await play(1440,900,120,seed)
+      await play(1920,1080,100,seed)
+    }
+  }else{
+    await play(1440,900,120)
+    await play(1920,1080,100)
+    assert.deepEqual(report.runs[0].packet,report.runs[1].packet)
+  }
   assert.deepEqual(report.errors,[])
 }finally{
   await browser.close()

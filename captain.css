@@ -323,3 +323,59 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   &:has(#helm[data-editor]) #weaponDrawer{display:none}
   & #patrolDesk[data-page=Contacts]{width:min(420px,36vw)}
 }
+
+/* The three wartime stations share a frame. Keep the route chart exposed
+   beside Compare exits and the interactive cutaway inside Damage control. */
+#panel.warStation[open]{
+  --station-edge:#425e68;
+  background:#101f29;color:#e6eeef;border:1px solid var(--station-edge);
+  border-top:3px solid #8ed8c9;box-shadow:0 16px 48px #0009;
+  font:500 1rem/1.45 var(--display);font-variant-numeric:tabular-nums;
+  & > #panelTitle{
+    margin:0;padding:0 0 10px;font:650 1.14rem/1.25 var(--display);color:#f4f8f8;
+    border-bottom:1px solid var(--station-edge);outline:none
+  }
+  &:has(#damageSheet) > #panelTitle{padding:12px 16px;border:0}
+  &.battleBrief{padding:20px 24px;inset:0;margin:auto}
+  & .briefBody{padding-inline:0}
+  & .warBrief{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    color:#b9cfd9;font-size:.92rem
+  }
+  & .warBrief strong{color:#8ed8c9;font:600 .96rem var(--mono)}
+  & .warInstructions{
+    display:grid;grid-template-columns:auto 1fr;gap:8px 20px;
+    margin:0;padding:14px 16px;background:#192f3c;border-left:3px solid #8ed8c9
+  }
+  & dt{color:#9cdbce;font-weight:600}
+  & dd{margin:0}
+  & dd:first-of-type{font-weight:700;color:#fff}
+  &.battleBrief #patrolHelp{background:#192f3c;border-color:#648f96;color:#dfedef}
+  &.battleBrief #patrolHelp summary:hover{background:#28434f}
+  @media(min-width:1152px){
+    &:has(#passageReview){
+      top:calc(32px + 2.5rem);max-height:calc(100dvh - 40px - 2.5rem)
+    }
+  }
+  & #passageReview{
+    & header{padding-top:8px;color:#9edacd;line-height:1.45}
+    & :is(section,.arrivalDelta,footer){border-color:var(--station-edge)}
+    & :is(section b,section div,.waitComparison,.arrivalDelta div,footer small){color:#dce9ed}
+    & .waitComparison thead{background:#27434e}
+    & .selectedWait{background:#1b3541;color:#a6eada}
+    & .late,& .holdCost{color:#ffbd95;background:transparent}
+    & .holdNote{color:#98e2ce}
+    & .holdTrack{background:#374e5b}
+    & .holdTrack b{background:#8ed8c9}
+    & :is(.compactExit strong,section div)::before{border-color:#96dfd1}
+    & section:nth-of-type(2) :is(strong,div)::before{border-color:#f1c181}
+    & footer{background:#101f29}
+  }
+  &.battleBrief > [data-act=close], & > [data-act=close], & #passageReview footer button{
+    font:600 .9rem/1.25 var(--display);color:#edf6f7;background:#1b3442;
+    border:1px solid #66838d;box-shadow:none;
+    &:hover{background:#2a4959}
+  }
+  & #passageReview footer button[data-act=bookExit]{border-color:#8ed8c9;color:#a6eada}
+  & :is(button,summary,.routeReadings):focus-visible{outline:2px solid #ffcf88;outline-offset:-3px}
+}

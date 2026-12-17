@@ -3,7 +3,7 @@ import './captain.css'
 import {weaponTrack} from './weapon-track.js'
 import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
-import {counterstrikeTask} from './captain-watch.js'
+import {careerTask,counterstrikeTask} from './captain-watch.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
@@ -110,7 +110,7 @@ import './settings.css'
 import './settings-access.css'
 import {patrolTask} from './patrol-task.js'
 import {quickHints} from './quick-hints.js'
-import {pickupBlocker,optionalSupplies,canTakeSupplies,optionalMail,canTakeMail,canVolunteer,surveyWindowOpen,surveyBlocker} from './captain-calendar.js'
+import {patrolRemaining,pickupBlocker,optionalSupplies,canTakeSupplies,optionalMail,canTakeMail,canVolunteer,surveyWindowOpen,surveyBlocker} from './captain-calendar.js'
 import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
@@ -1074,12 +1074,14 @@ const pageTitles={
   settings:'Settings',
 }
 function stylePanel(screen,paper){
+  const warStation=s?.battle?.career?.war&&['battleOrders','compareExits','damageControl'].includes(screen)
+  panel.classList.toggle('warStation',!!warStation)
   panel.dataset.screen=screen
   panel.classList.toggle('battleBrief',screen==='battleOrders')
   panel.classList.toggle('folioPage',screen==='theatres')
   panel.classList.toggle('war',screen==='northLine'||screen==='breakwater')
   panel.classList.toggle('dispatch-book',screen==='soundPassage')
-  panel.classList.toggle('paper',paper||!!s?.result)
+  panel.classList.toggle('paper',!warStation&&(paper||!!s?.result))
 }
 function showPage(screen,html,back){
   const paper=screen!=='settings'&&screen!=='newOperation'
@@ -1349,7 +1351,9 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('patrolTaskNow').firstElementChild,values.task)
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   const details=$('orderDetails')
-  updateCell(details,values.orders)
+  const orders=s.battle.career?.war?
+    `Commander ${career.commander} · HMS Sable\n${warInventory(s.battle)}\n${patrolRemaining(s)}\n${values.orders}`:values.orders
+  updateCell(details,orders)
   const offered=canTakeSupplies(s)?'takeSupplies':canTakeMail(s)?'takeMail':canVolunteer(s)?'volunteerSurvey':null
   if(offered&&volunteer.dataset.act!==offered){
     volunteer.dataset.act=offered
@@ -2366,9 +2370,27 @@ function exitShortcut(){
 function battleBriefLabel(state){
   return eventReadout(state).cargo?'Kelda orders [W]':'Kelda orders'
 }
+function warInventory(b){
+  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · Heavy upgrade ${b.career.heavySpent?'spent':'available'}`
+}
 function singleOrders(){
   if(s.battle.career){
-    if(s.battle.career.war)return career.record(s)+"<p>Use Contacts to request a report and select an assigned hostile. Open Weapons at Sable’s helm to prepare a round. Update track renews one live report in 12 seconds and occupies the watch. You can inspect another ship without changing a prepared order. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.</p><p>Return via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.</p>"
+    if(s.battle.career.war){
+      const b=s.battle
+      const {task,optionalTargets}=careerTask(s)
+      return `<div class="warBrief">
+        ${career.record(s)}
+        <strong>${patrolRemaining(s)}</strong>
+      </div>
+      <dl class="warInstructions">
+        <dt>Objective</dt><dd>${task}${optionalTargets?' · '+optionalTargets:''}</dd>
+        <dt>Weapons</dt><dd>${warInventory(b)}</dd>
+        <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
+      </dl>
+      <p>Request a report in Contacts and select an assigned hostile. Reports expire after three minutes. Updating a track occupies the watch for 12 seconds.</p>
+      <p>Prepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.</p>
+      <p>Two single hits or one heavy hit sink a vessel. The heavy upgrade is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.</p>`
+    }
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
       survey&&optionalSupplies(s)?'Weather report sent to Morrow. Optional · Take supplies in Orders within 400 m of West Pier by 06:20 UTC. Delivery to Faslane earns one West Pier assist.':
@@ -3118,7 +3140,7 @@ const actions={
   supportDeck:()=>actions.damage('support'),
   damage:(deck='main',backToRoutes)=>{
     if(!s.single)return
-    show('Damage control',damageSheet(s,false,deck),backToRoutes?'Back to comparison':'Back to helm')
+    show('Damage control',damageSheet(s,false,deck),backToRoutes?'Back to comparison':'Back to helm',false,'damageControl')
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const sheet=$('damageSheet')
     if(backToRoutes){
