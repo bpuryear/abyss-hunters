@@ -131,8 +131,8 @@ belo,transit-belo,João Belo,Portugal,Frigate,1987,Norwegian Sea,102.7,11.8,320,
 coutinho,transit-coutinho,João Coutinho,Portugal,Corvette,1987,Norwegian Sea,81,10.3,320,new,Art,-,-,Coastal drill,-,-,11442,5907,4,2,594636,60041,-,0.9941672,0.9997578,464,464,3257,6,14240,6371,2334,yes,0
 cacine,transit-cacine,Cacine,Portugal,Patrol,1987,Norwegian Sea,44,7.7,320,new,Art,-,-,Coastal drill,-,-,9692,2872,4,2,497112,45058,-,0.994302,1,808,808,5973,4,11430,3680,930,-,0
 gabriel,transit-gabriel,São Gabriel,Portugal,Oiler,1987,Norwegian Sea,146,18.3,320,new,Art,-,-,Coastal drill,-,-,13396,6940,4,2,676680,57327,-,0.9950256,1,1284,1284,5131,4,15894,8224,1214,-,0
-kaiser,transit-kaiser,Henry J. Kaiser,US,Oiler,1987,Norwegian Sea,206.5,29.7,pending,new,Art,-,-,Coastal drill,-,-,19462,7406,4,2,997428,69508,-,0.9932097,1,1472,1472,6326,5,21864,8878,930,-,0
-sliva,transit-sliva,Sliva,USSR,Tug,1987,Norwegian Sea,69.2,15.4,pending,new,Art,-,-,Coastal drill,-,-,16134,6514,4,2,816612,77379,-,0.9933495,1,5860,1756,6988,6,23208,8270,1214,-,0
+kaiser,transit-kaiser,Henry J. Kaiser,US,Oiler,1987,Norwegian Sea,206.5,29.7,323,new,Art,-,-,Coastal drill,-,-,19462,7406,4,2,997428,69508,-,0.9932097,1,1472,1472,6326,5,21864,8878,930,-,0
+sliva,transit-sliva,Sliva,USSR,Tug,1987,Norwegian Sea,69.2,15.4,323,new,Art,-,-,Coastal drill,-,-,16134,6514,4,2,816612,77379,-,0.9933495,1,5860,1756,6988,6,23208,8270,1214,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0
