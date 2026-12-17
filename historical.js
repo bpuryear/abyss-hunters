@@ -3,6 +3,7 @@ import * as T from 'three'
 
 import {trafalgarSail} from './models/trafalgar-sail.js'
 import {drawMast,installMast} from './models/mast.js'
+import {invincible} from './models/invincible.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
@@ -52,6 +53,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
     if(embedded!=='both')cap(col,D)
     if(embedded==='none')cap(col,A.reverse())
   }
+  if(year===1987&&shape==='carrier'&&unit.name==='Invincible')
+    return invincible(unit,{block,pole,quad,tri},p,c)
   const ink=0x192932,iron=0x37484b,cream=0xe6dcc1,ochre=0xc17a31,oxide=0x873427
   const grey=[0x667778,0x65727b,0x748687,0x7d8281][seed%4]
   const light=old?0xa9b2a9:0xb4c2c4

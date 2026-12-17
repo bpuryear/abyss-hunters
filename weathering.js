@@ -65,6 +65,11 @@ const paint=`
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
   float salt=yardLine(abs(stain-.43),.085,pixel*.7)*upright;
+  #ifdef ABYSS_R05
+    seam*=.12;
+    rivet*=.24;
+    rust*=.3;
+  #endif
   vec3 yPaint=diffuseColor.rgb;
   yPaint*=1.+(mottling-.5)*.17+nearPlates*((coating-.5)*.15+
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
