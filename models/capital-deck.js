@@ -1,7 +1,7 @@
 import {iowaOutfit} from './iowa-outfit.js'
 import {secondaries} from './iowa-secondaries.js'
 import * as T from 'three'
-import {batteryPose,rigBattery} from './iowa-motion.js'
+import {batteryPose,secondaryPose,rigBattery} from './iowa-motion.js'
 import {capitalBridge} from './capital-bridge.js'
 import {capitalTop} from './capital-tops.js'
 import {capitalStacks} from './capital-stacks.js'
@@ -189,7 +189,7 @@ function outfit(tools,details){
     }
     for(const [x,z] of [[8,-81],[10.6,-68],[11.7,-43],[12.6,56],[11.2,79],[8,125]]){
       paint(0x655d52,x*s,z,1.64,2.9,.026)
-      block(ink,x*s,y,z,1.26,.17,2.45,.22)
+      block(ink,x*s,y,z,1.26,.17,2.45)
       for(const d of [-.62,.62]){
         pole(slate,[x*s,y+.17,z+d],[x*s,y+.77,z+d],.29)
         pole(edge,[x*s,y+.77,z+d],[x*s,y+.92,z+d],.38)
@@ -198,7 +198,7 @@ function outfit(tools,details){
     for(const [x,z] of [[7.5,-87],[9.7,-58],[11.65,73.7],[6.8,81],[3.5,126]]){
       paint(0x60594f,x*s,z,3.14,4.58,.028)
       block(slate,x*s,y,z,2.4,1.28,3.84,.25)
-      block(edge,x*s,y+1.28,z,2.61,.19,4.02,.26)
+      block(edge,x*s,y+1.28,z,2.61,.19,4.02)
       for(let j=0;j<4;j++){
         const a=z-s*1.49,b=z+s*1.49,h=y+.38+j*.225,u=s*(x+1.22)
         quad(ink,[u,h,a],[u,h+.134,a],[u,h+.134,b],[u,h,b])
@@ -212,6 +212,22 @@ function outfit(tools,details){
     block(slate,s*3.58,y+.08,-94,1.79,.55,2.51,.36)
     pole(steel,[s*3.58,y+.62,-94],[s*3.58,y+1.5,-94],.72)
     pole(ink,[s*3.58,y+1.5,-94],[s*3.58,y+1.68,-94],.84)
+  }
+}
+
+// Smooth just the long exterior tapers. Preserve the planar crowns,
+// dark bores, and the pleats in the main battery sleeves.
+function smoothChases(geometry,mounts){
+  const {position:p,normal:n}=geometry.attributes
+  for(const {rifles} of mounts)for(const {pivot:[x,y,z],ranges} of rifles){
+    const root=rifles.length===2?.42:3.46
+    for(const [start,end] of ranges)for(let i=start;i<end;i++){
+      const dx=p.getX(i)-x,dy=p.getY(i)-y,nz=n.getZ(i)
+      if(Math.abs(p.getZ(i)-z)<root||Math.abs(nz)>.5)continue
+      if(n.getX(i)*dx+n.getY(i)*dy<=0)continue
+      const k=Math.sqrt(1-nz*nz)/Math.hypot(dx,dy)
+      n.setXYZ(i,dx*k,dy*k,nz)
+    }
   }
 }
 
@@ -250,7 +266,7 @@ export function capitalDeck(primitives,p,c){
   outfit(tools,details)
   const tie=capitalBridge(tools,deckY)
   capitalStacks(tools,deckY)
-  secondaries(tools,deckY)
+  const twins=secondaries(tools,deckY)
   iowaOutfit(tools,deckY)
   const solid=vertexCount()
   for(const detail of details)detail()
@@ -260,19 +276,22 @@ export function capitalDeck(primitives,p,c){
   geometry.setAttribute('position',new T.Float32BufferAttribute(p,3).setUsage(T.DynamicDrawUsage))
   geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))
   geometry.computeVertexNormals()
+  const mounts=battery.concat(twins)
+  smoothChases(geometry,mounts)
   geometry.attributes.normal.setUsage(T.DynamicDrawUsage)
   const root=new T.Group()
   root.add(new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   const fly=pennantMotion(geometry,tie,solid)
   root.children[0].material.defines={ABYSS_IOWA:1}
-  const pose=rigBattery(geometry,battery)
+  const pose=rigBattery(geometry,mounts)
+  root.userData.secondaries=twins
   root.userData.battery=battery
   let last
-  root.userData.poseBattery=angles=>{
+  root.userData.poseBattery=(angles,paired=secondaryPose(0))=>{
     last=undefined
     for(const attr of [geometry.attributes.position,geometry.attributes.normal])
       attr.clearUpdateRanges()
-    pose(angles)
+    pose(angles.concat(paired))
   }
   root.userData.animateDeck=(time,speed,storm,near,loss)=>{
     // An out-of-range contact holds the same pose regardless of the
@@ -281,7 +300,7 @@ export function capitalDeck(primitives,p,c){
     if(key===last)return
     last=key
     fly(key??0,speed,storm)
-    pose(batteryPose(key??0))
+    pose(batteryPose(key??0).concat(secondaryPose(key??0)))
     if(!near)geometry.setDrawRange(0,solid)
   }
   return root

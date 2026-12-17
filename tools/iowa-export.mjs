@@ -9,18 +9,18 @@ import {AnimationMixer,LoopOnce,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {historical} from '../historical.js'
 import {later} from '../fleet-late.js'
-import {batteryPose} from '../models/iowa-motion.js'
+import {batteryPose,secondaryPose} from '../models/iowa-motion.js'
 
 const output=resolve(process.argv[2]||'/tmp/iowa-blender')
 const path=join(output,'Iowa-1987')
 const script=fileURLToPath(new URL('./iowa-export.py',import.meta.url))
 const model=historical(later[0][6],1987)
-const {battery,poseBattery}=model.userData
+const {battery,secondaries,poseBattery}=model.userData
 const {geometry,material}=model.children[0]
 assert(!geometry.index && material.vertexColors)
 const {position,normal,color}=geometry.attributes
 const fps=24, duration=24
-const frames=Array.from({length:duration*fps+1},(_,frame)=>batteryPose(frame/fps))
+const frames=Array.from({length:duration*fps+1},(_,frame)=>batteryPose(frame/fps).concat(secondaryPose(frame/fps)))
 
 // Every input triangle must belong to exactly one rigid part. The remaining
 // triangles stay in the hull, including the fixed barbettes.
@@ -39,10 +39,11 @@ function part(name,parent,{pivot,ranges},angles){
   return {name,parent,pivot,corners,angles}
 }
 assert.equal(battery.length,3)
-battery.forEach((turret,i)=>{
-  const name='Turret'+(i+1)
+assert.equal(secondaries.length,6)
+battery.concat(secondaries).forEach((turret,i)=>{
+  const name=i<3?'Turret'+(i+1):'Twin'+(i-2)
   parts.push(part(name,'Hull',turret,frames.map(frame=>frame[i].yaw)))
-  assert.equal(turret.rifles.length,3)
+  assert.equal(turret.rifles.length,i<3?3:2)
   turret.rifles.forEach((rifle,j)=>{
     parts.push(part('Rifle'+(i+1)+'_'+(j+1),name,rifle,frames.map(frame=>frame[i].pitch[j])))
   })
@@ -78,7 +79,7 @@ for(const {name,parent,corners} of parts){
 const got=new Vector3(),want=new Vector3()
 let maxError=0,maxNormalError=0,maxPaintError=0
 for(const [frame,pose] of frames.entries()){
-  poseBattery(pose)
+  poseBattery(pose.slice(0,3),pose.slice(3))
   mixer.setTime(frame/fps)
   scene.updateMatrixWorld()
   for(const {name,parent,corners} of parts){

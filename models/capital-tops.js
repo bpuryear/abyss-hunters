@@ -72,7 +72,7 @@ export function capitalTop({quad,tri,block,rail,vertexCount,battery},z,y,r,sign,
     for(const [d,size,col,fold] of [
       [7.64,1.35,0x202728,.095],[8.19,1.23,0x353c3d,.12],
       [8.3,1.14,0x151e23,.09],[8.77,1.09,0x384043,.10],
-      [9.29,.98,0x1a2024,.04],[9.43,.965,shadow],[9.47,.92,edge],
+      [9.39,.98,0x1a2024,.04],[9.47,.92,edge],
       [13.47,.745,0x929fa3],[13.68,.565,edge],[23.8,.418,0x94a2a9],
       [23.97,.476,steel],[24.49,.476,0x829096],[24.56,.43,edge]]){
       const next=circle(d,size,fold)

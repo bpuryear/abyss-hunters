@@ -1,4 +1,5 @@
 // BUILD=dist/Abyss.html BATTERY=1 OUT=results/iowa-patrol node tools/iowa-patrol.mjs
+// Add TWINS=1 to require the secondary battery, CLOSE=1 for two closer Photo views.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -7,6 +8,7 @@ import {chromium} from 'playwright-core'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
+const twins=process.env.TWINS==='1'
 const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/iowa-patrol'
 const file=pathToFileURL(process.env.BUILD||'dist/Abyss.html')
@@ -24,7 +26,7 @@ try{
   p.setDefaultTimeout(12000)
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
-  await p.addInitScript(length=>{
+  await p.addInitScript(({length,twins})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -45,6 +47,13 @@ try{
             position:root.position.toArray(),length:box.max.z-box.min.z,rifles:[]}
           // Read one vertex per barrel in hull space, independent of waves and camera motion.
           const points=root.children[0].geometry.attributes.position
+          if(twins){
+            const vertex=i=>[points.getX(i),points.getY(i),points.getZ(i)]
+            window.hull.twins=(root.userData.secondaries??[]).map(t=>({
+              pivot:t.pivot,corner:vertex(t.ranges[0][0]),
+              muzzles:t.rifles.map(r=>vertex(r.ranges.at(-1)[1]-1))
+            }))
+          }
           for(const house of root.userData.battery??[]){
             for(const rifle of house.rifles){
               const i=rifle.ranges[0][1]-1
@@ -57,7 +66,7 @@ try{
         return result
       }
     })
-  },ship.length)
+  },{length:ship.length,twins})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -117,11 +126,11 @@ try{
   const clock=await p.textContent('#clock')
   assert.equal(clock,'00:01')
   await press('p')
-  const angle=async(name,zoom)=>{
+  const angle=async(name,zoom,label=name)=>{
     await p.selectOption('#orbit',name)
     await tick(1200)
     await p.locator('#sea').dispatchEvent('wheel',{deltaY:zoom})
-    return shot(name,true)
+    return shot(label,true)
   }
   const beam=await angle('beam',-390)
   const quarter=await angle('quarter',-110)
@@ -134,10 +143,45 @@ try{
     assert.deepEqual(quarter.rifles,beam.rifles)
   }
   assert.deepEqual(beam.position,quarter.position)
+  if(twins){
+    assert.equal(initial.twins.length,6)
+    assert.equal(moving.twins.length,6)
+    assert.equal(new Set(initial.twins.map(t=>t.pivot.join())).size,6)
+    assert.equal(new Set(initial.twins.flatMap(t=>t.muzzles.map(v=>v.join()))).size,12)
+    initial.twins.forEach(({pivot,corner,muzzles},i)=>{
+      const next=moving.twins[i]
+      assert.equal(muzzles.length,2)
+      assert.equal(next.muzzles.length,2)
+      // Yaw alone can move both muzzles in X/Z. Require vertical travel too.
+      const radius=v=>Math.hypot(v[0]-pivot[0],v[2]-pivot[2])
+      assert.deepEqual(next.pivot,pivot)
+      assert.ok(Math.abs(radius(corner)-radius(next.corner))<1e-5,`Housing ${i} drifted off axis`)
+      assert.equal(next.corner[1],corner[1])
+      assert.notDeepEqual(next.corner,corner,`Stationary housing ${i}`)
+      muzzles.forEach((v,j)=>assert.notEqual(next.muzzles[j][1],v[1],`Fixed elevation ${i}/${j}`))
+    })
+    assert.deepEqual(beam.twins,moving.twins)
+    assert.deepEqual(quarter.twins,moving.twins)
+  }
+  if(process.env.CLOSE==='1'){
+    const close=await angle('beam',-800,'starboard')
+    assert.ok(close.eye[0]>0&&close.eye[0]<beam.eye[0]&&Math.abs(close.eye[2])<5)
+    await p.mouse.move(viewport.width/2,viewport.height/2)
+    await p.mouse.down()
+    await p.mouse.move(viewport.width/2,viewport.height/2+70)
+    await p.mouse.up()
+    const high=await shot('starboard-high',true)
+    assert.ok(high.eye[1]>60&&Math.abs(high.eye[2])<5)
+    for(const draw of [close,high]){
+      assert.deepEqual(draw.rifles,beam.rifles)
+      if(twins)assert.deepEqual(draw.twins,beam.twins)
+    }
+  }
   await press('Escape')
   const returned=await shot('returned')
   assert.deepEqual(returned.eye,moving.eye)
   assert.deepEqual(returned.rifles,beam.rifles)
+  if(twins)assert.deepEqual(returned.twins,moving.twins)
   await press('Home')
   await tick(1200)
   report.home=await p.textContent('#watch span')
@@ -162,7 +206,7 @@ try{
   const restored=await shot('restored')
   assert.equal(restored.triangles,moving.triangles)
   // A reload starts on the saved tick without a fractional frame.
-  if(initial.rifles.length){
+  if(initial.rifles.length||twins){
     const ref=historical(ship,1987),data=ref.userData
     data.animateDeck(1,0,0,true,0)
     const p=ref.children[0].geometry.attributes.position
@@ -171,6 +215,13 @@ try{
       return [p.getX(i),p.getY(i),p.getZ(i)]
     }))
     assert.deepEqual(restored.rifles,savedPose)
+    if(twins){
+      const vertex=i=>[p.getX(i),p.getY(i),p.getZ(i)]
+      assert.deepEqual(restored.twins,data.secondaries.map(t=>({
+        pivot:t.pivot,corner:vertex(t.ranges[0][0]),
+        muzzles:t.rifles.map(r=>vertex(r.ranges.at(-1)[1]-1))
+      })))
+    }
   }
   assert.equal(await journal(),saved)
   // Optional continuous 1x clip, using the ordinary exterior camera.

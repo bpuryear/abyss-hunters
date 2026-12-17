@@ -12,6 +12,20 @@ export function batteryPose(seconds){
   })
 }
 
+// Each side trains outboard, with the after pair looking astern.
+// Stagger the two tubes slightly as the houses change elevation.
+export function secondaryPose(seconds){
+  const phase=(seconds%24)*Math.PI/12
+  return [-1,1].flatMap(side=>[0,1,2].map(i=>{
+    const t=phase-i*.61+side*.45
+    const spread=.36+.16*Math.sin(t)
+    return {
+      yaw:-side*(i===2?Math.PI-spread:spread),
+      pitch:[0,1].map(j=>.27+.16*Math.cos(2*t-j*.38))
+    }
+  }))
+}
+
 // Each vertex belongs to exactly one moving part or the fixed hull.
 // Keep only the moving spans in rest space. The same spans supply the
 // Blender hierarchy and the game's single unindexed hull draw.

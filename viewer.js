@@ -72,6 +72,8 @@ export function drydock(host,unit,year){
     renderer.shadowMap.type=T.PCFSoftShadowMap
     scene=new T.Scene()
     const model=historical(unit,year)
+    // Show the same resting directions as the opening patrol frame.
+    if(model.userData.secondaries)model.userData.animateDeck(0,0,0,true,0)
     scene.add(model)
     weatherHull(model)
     model.userData.setDamage(0)

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {Raycaster,Vector3} from 'three'
 import {historical} from './historical.js'
 import {fleets,vesselFor} from './regions.js'
-import {batteryPose} from './models/iowa-motion.js'
+import {batteryPose,secondaryPose} from './models/iowa-motion.js'
 import {weatherHull} from './weathering.js'
 
 const ship=vesselFor({region:2},'P6')
@@ -86,4 +86,47 @@ test('Battery movement is rigid, independent per rifle and deterministic through
   animateDeck(14,11,.4,true,2)
   assert.equal(p.version,damaged)
   assert.deepEqual(batteryPose(0),batteryPose(24))
+})
+
+test('Each twin has two recessed muzzles and two channels cut into the roof',()=>{
+  const boat=build(),{secondaries}=boat.userData
+  assert.equal(secondaries.length,6)
+  for(const {pivot,rifles} of secondaries){
+    assert.equal(rifles.length,2)
+    for(const {pivot:[x,y,z]} of rifles){
+      const ray=dx=>new Raycaster(new Vector3(x+dx,y,z-4.6),new Vector3(0,0,1))
+        .intersectObject(boat)[0].distance
+      assert.ok(Math.abs(ray(.108)-.52)<1e-4)
+      assert.ok(Math.abs(ray(.012)-ray(.108)-.32)<1e-4)
+      const down=u=>new Raycaster(new Vector3(u,pivot[1]+3.5,pivot[2]-.53),new Vector3(0,-1,0))
+        .intersectObject(boat)[0].distance
+      assert.ok(Math.abs(down(x)-down(pivot[0])-.2)<1e-4)
+    }
+  }
+})
+
+test('Twins train outboard, point aft at the stern and accept independent elevation cues',()=>{
+  const boat=build(),{secondaries,poseBattery,animateDeck}=boat.userData
+  const p=boat.children[0].geometry.attributes.position
+  const tips=()=>secondaries.flatMap(t=>t.rifles.map(r=>vector(p,r.ranges[0][1]-1)))
+  assert.deepEqual(secondaryPose(24),secondaryPose(0))
+  animateDeck(0,0,0,true,0)
+  const rest=tips()
+  for(const [i,{pivot:[x,,z]}] of secondaries.entries()){
+    for(const pt of rest.slice(2*i,2*i+2)){
+      assert.ok((pt.x-x)*Math.sign(x)>0)
+      assert.ok((pt.z-z)*Math.sign(z)>4)
+    }
+  }
+  for(let i=0;i<12;i++){
+    const poses=secondaryPose(0)
+    poses[Math.floor(i/2)].pitch[i%2]+=.1
+    poseBattery(batteryPose(0),poses)
+    tips().forEach((tip,j)=>{
+      if(i===j)assert.ok(tip.y-rest[j].y>.3)
+      else assert.deepEqual(tip,rest[j])
+    })
+  }
+  animateDeck(0,0,0,true,0)
+  assert.deepEqual(tips(),rest)
 })
