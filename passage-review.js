@@ -348,13 +348,16 @@ export function portTerms(s){
     const lane=b.traffic[key],selected=key===offer.lane
     return `<tr${selected?' class="selectedWait"':''}><th scope="row">${lane.name.replace(' exit','')}${selected?' · selected':''}</th><td>${lane.hold} s</td><td>${selected?90:210} s</td></tr>`
   }
+  const terms=b.career&&!s.repairing
+    ? 'Booking fixes both waits. '+(b.guided?'Auto stays on.':'Helm stays manual.')+' You can switch, but only book once.'
+    : 'Both waits become fixed. Arrival may vary.'+(s.repairing?' Switch exits after repair.':' You can switch exits.')
   return `<div class="portTerms" id="bookingTerms">
     <table class="waitComparison" aria-label="Required time inside each exit">
       <thead><tr><th scope="col">Exit</th><th scope="col">Now</th><th scope="col">If you book ${offer.lane==='main'?'East':'West'}</th></tr></thead>
       <tbody>${row('main')}${row('alternate')}</tbody>
     </table>
     <span>Book before ${b.career?utc(offer.until,offer.until%60!==0)+' UTC':clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
-    <span>Both waits become fixed. Arrival may vary.${s.repairing?' Switch exits after repair.':' You can switch exits.'}</span>
+    <span>${terms}</span>
   </div>`
 }
 
