@@ -18,11 +18,26 @@ for(const seed of campaignSeeds)test('Route selection and direct travel match sa
   }
 })
 
-test('The departure current determines whether a long East hold overlaps the diversion',()=>{
-  assert.deepEqual(patrolEstimate('replacement',10).east,{low:26,high:39,delayed:true,selected:false})
-  assert.deepEqual(patrolEstimate('replacement',7).east,{low:24,high:29,delayed:false,selected:false})
-  assert.equal(patrolEstimate('replacement',10).west.delayed,false)
-})
+for(const [seed,at,east,west] of [[7,462,1457,1764],[8,449,1550,1761],[10,459,1787,1627]]){
+  test('West Pier · automatic transfer at 334° and immediate turn · seed '+seed,()=>{
+    const plan=patrolEstimate('replacement',seed)
+    for(const [exit,time] of [['east',east],['west',west]]){
+      const s=startCareerPatrol('replacement',false,seed)
+      order(s,'heading',334)
+      while(s.time<at){step(s);respond(s)}
+      assert.equal(s.battle.career.pickup.at,at)
+      if(exit==='east')order(s,'selectExit')
+      order(s,'guide')
+      order(s,'speed',9)
+      while(!s.result&&s.time<2700){step(s);respond(s)}
+      assert.equal(s.result,'win')
+      assert.equal(s.time,time)
+      assert.equal(s.goal.name.toLowerCase(),exit+' exit')
+      assert.ok(time>=plan[exit].low*60&&time<=plan[exit].high*60)
+      assert.equal(plan[exit].delayed,false)
+    }
+  })
+}
 
 test('Survey adds a minute at the same site, free patrol skips the stop',()=>{
   const survey=patrolEstimate('survey',8),ferry=patrolEstimate('ferry',8)
@@ -180,19 +195,23 @@ for(const linden of [false,true])test('West Pier is an alternative to '+(linden?
   const plan=patrolEstimate('explore',7,linden,true)
   const usual=patrolEstimate('explore',7,linden)
   assert.equal(usual.pier,undefined)
+  // The alternate area changes selection only. Sweep the whole voluntary
+  // transfer window once when reproducing the 272-return comparison.
+  const pickups=process.env.ALL_PIER_TICKS&&!linden?Array.from({length:136},(_,i)=>470+i):[470,512,605]
   assert.equal(plan.speed,9)
   for(const exit of ['east','west']){
     assert.deepEqual(plan[exit],usual[exit])
-    assert.deepEqual(plan.pier[exit],{...patrolEstimate('replacement',7)[exit],selected:usual[exit].selected})
-    for(const pickup of [false,true]){
+    assert.equal(plan.pier[exit].selected,usual[exit].selected)
+    for(const pickup of [null,...pickups]){
       const s=startCareerPatrol('explore',false,7,false,linden,true)
       function advance(until){
         while(!s.result&&s.time<until){step(s);respond(s)}
       }
       if(pickup){
         order(s,'heading',338)
-        advance(512)
+        advance(pickup)
         assert.ok(order(s,'takeSupplies'))
+        assert.equal(s.battle.career.pickup.at,pickup)
       }else if(linden){
         order(s,'heading',22)
         advance(528)

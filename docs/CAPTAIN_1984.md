@@ -989,3 +989,18 @@ Build with `npm run build && npm run offline`. At 1440×900 with 120% text and 1
 - `node tools/free-pier.mjs` plays [four second patrols](evidence/port-choice/pier.json) from the same seed 7 return. Both routes reach port at 06:29:25. Taking supplies at 06:08:32 and delivering them earns one assist. Bypassing West Pier earns zero.
 
 A fresh Astra reader still thought the cargo might be assigned after seeing the new button alone. With the explicit optional pickup wording, another reader identified Sable’s missed transfer, Lark’s cancellation and the independent storm. They wondered whether collecting cargo would replace the lost sailing. A separate reader identified [Morrow’s reservation](evidence/port-choice/1440-volunteer.jpg) but was unsure which timestamp marked Sable’s return. These are first impressions. Human discovery remains open.
+
+### West Pier transfer timing
+
+[#1](https://github.com/bpuryear/abyss-hunters/issues/1) · #223 · #5 · #102. The old [free patrol board](evidence/port-choice/1440-take-board.jpg) used the centre of West Pier. At the first opportunity on 338°, Sable could take supplies and return East at 06:23:55, five seconds before the lower bound. A [voluntary pickup](evidence/pier-timing/1440-pier-explore.jpg) now uses the whole time in range. An [assigned pickup](evidence/pier-timing/1440-morrow-replacement.jpg) uses first contact on the indicated 334° course.
+
+| Pickup at 9 kn | East estimate | East elapsed | West estimate | West elapsed |
+|---|---|---|---|---|
+| Free · seed 7 | 23–29 min | 23:55–25:12 | 26–30 min | 29:25–29:26 |
+| Assigned · seed 7 | 24–28 min | 24:17 | 26–30 min | 29:24 |
+| Assigned · seed 8 | 25–29 min | 25:50 | 26–30 min | 29:21 |
+| Assigned · seed 10 | 26–30 min | 29:47 | 27–31 min | 27:07 |
+
+Run `ALL_PIER_TICKS=1 node --test captain-estimates.test.js` to turn for home immediately at 9 kn after each pickup from second 470 through 605. An [independent simulation](evidence/pier-timing/returns.json) recorded all 272 returns. The seed 10 East arrival leaves only 13 seconds before the diversion. Delaying the turn, slowing or taking a different course can push a return outside the displayed range.
+
+Run `npm run build && npm run offline`, then `node tools/captain-estimates.mjs --course` for [assigned and free previews](evidence/pier-timing/board.json) and `node tools/free-pier.mjs` for [four played patrols](evidence/pier-timing/pier.json). A fresh Astra reader correctly identified both estimates, the voluntary pickup window and manual helm. They questioned whether a delayed return would include the wait for East, and how passing the pier differs from stopping for cargo on the same track. Human interpretation remains open.

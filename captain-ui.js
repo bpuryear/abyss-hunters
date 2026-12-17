@@ -62,8 +62,12 @@ export function campaignExits(seed){
 // Project only the opening helm orders, through the public pickup deadline.
 // Lark moves while Sable turns out of port. The pier stays put.
 export function pickupApproach(seed,linden,mail,visit){
+  return transferWindow(seed,mail,freeHeading(linden),visit,linden)
+}
+
+function transferWindow(seed,mail,heading,visit,linden=mail){
   const s=startCareerPatrol('explore',mail,seed,false,linden,!mail)
-  s.targetHeading=freeHeading(linden)
+  s.targetHeading=heading
   const due=mail?mailSite(0).due:pierSite.due
   let window
   forecast(s,false,(t,x,y)=>{
@@ -113,23 +117,26 @@ export function patrolEstimate(choice,seed,linden=false,freePier=false,freeMail=
   })
   const estimate={speed:s.speed,...exits(task)}
   if(choice==='recovery'||career.survey)estimate.pier={...exits(task,pierSite),minutes:Math.ceil(leg(task,pierSite)/60)}
-  if(career.freePier)estimate.pier=exits(pierSite)
-  if(career.larkSailing||choice==='onward'){
-    // On 022° the assigned transfer is automatic at first contact. A free
-    // patrol can turn for home at any point in the same moving window.
-    let mail
-    pickupApproach(seed,true,true,(elapsed,x,y)=>{
-      if(mail&&choice==='onward')return
+  const mail=choice==='onward'||career.larkSailing
+  if(mail||choice==='replacement'||career.freePier){
+    // The transfer can happen before the site centre. Assigned pickups
+    // happen on first contact. Free captains can turn on any eligible tick.
+    const assigned=choice!=='explore'
+    const heading=assigned?approachCourses[choice].heading:freeHeading(mail)
+    let pickup
+    transferWindow(seed,mail,heading,(elapsed,x,y)=>{
+      if(pickup&&assigned)return
       const candidate=exits({elapsed,x,y})
-      if(!mail)mail=candidate
+      if(!pickup)pickup=candidate
       else for(const side of ['east','west']){
-        mail[side].low=Math.min(mail[side].low,candidate[side].low)
-        mail[side].high=Math.max(mail[side].high,candidate[side].high)
-        mail[side].delayed||=candidate[side].delayed
+        pickup[side].low=Math.min(pickup[side].low,candidate[side].low)
+        pickup[side].high=Math.max(pickup[side].high,candidate[side].high)
+        pickup[side].delayed||=candidate[side].delayed
       }
     })
-    if(choice==='onward')Object.assign(estimate,mail)
-    else estimate.mail=mail
+    if(assigned)Object.assign(estimate,pickup)
+    else if(mail)estimate.mail=pickup
+    else estimate.pier=pickup
   }
   return estimate
 }
@@ -147,12 +154,12 @@ function estimateText(choice,linden,{east,west,speed,pier,mail},volunteer){
       <tbody>
         ${row(base,{east,west})}
         ${volunteer?row('Report only',volunteer)+row('Report + pier',volunteer.pier):
-          row(mail?'Via Lark (022°)':recovery||survey?'+ West Pier':'Via West Pier',optional)}
+          row(mail?'Via Lark (022°)':recovery||survey?'+ West Pier':'Via West Pier (338°)',optional)}
       </tbody>
     </table>`
   }
   const line=(label,r)=>`<span${r.selected?' class="chosenExit"':''}>${label} · ${r.low}–${r.high} min${r.delayed?' · May wait':''}</span>`
-  const via=choice==='onward'?'Via Lark (022°)':linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':'Via pickup'
+  const via=choice==='onward'?'Via Lark (022°)':choice==='replacement'?'Via West Pier (334°)':linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':'Via pickup'
   return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
