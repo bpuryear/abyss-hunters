@@ -3609,6 +3609,13 @@ document.onkeydown=e=>{
     e.code===prefs.keys.rate?'rate':{KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
+// A container query can hide the focused speed button before resize fires.
+// Transfer focus only when the other selector actually replaced it.
+$('top').addEventListener('focusout',({target,relatedTarget})=>{
+  if(relatedTarget||!target.matches('[data-rate],[data-act=rate]')||target.getClientRects().length)return
+  const next=target.hasAttribute('data-rate')?act('rate'):$('top').querySelector('[data-rate].active')
+  if(next?.getClientRects().length)next.focus({preventScroll:true})
+})
 window.onresize=()=>{scene.invalidate();if(s)refresh()}
 window.addEventListener('pagehide',event=>{
   // A cached page already retains the live simulation.

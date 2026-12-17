@@ -1747,3 +1747,30 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   border-radius:50%;background:#145692;border:2px solid #fffcf0;box-shadow:0 0 0 1px #145692
 }
 #passageReview .exitScale{display:flex;justify-content:space-between;font:600 12px/1.1 var(--mono);color:#40504c}
+/* Let the actual space after the station controls choose the rate selector. */
+#game.single:not(.patrolShell) #top{
+  & .timer{
+    container:timeBar / inline-size;
+    flex:1 0 0;
+    justify-content:flex-end;
+    white-space:nowrap;
+  }
+  & .timer>*{flex:none}
+  & [data-act=rate]{min-width:3.5rem;font-variant-numeric:tabular-nums}
+}
+@container timeBar (width < max(32rem, 540px)){
+  #game.single:not(.patrolShell) #top .timer .rates{display:none}
+  #game.single:not(.patrolShell) #top .timer [data-act=rate]{display:block}
+}
+@media(max-width:1410px){
+  #game.single:not(.patrolShell) #top .nameplate svg{display:none}
+}
+@media(max-width:1279px){
+  #game.single:not(.patrolShell) #top{
+    gap:4px;padding-inline:6px;
+    & .nameplate,& #weather{display:none}
+    & .stations button:not([data-act=damage],[data-act=supportDeck]),& .timer button{padding-inline:4px}
+    & .timer{margin-left:auto}
+    & #clock{padding-inline:4px;margin-right:1px}
+  }
+}
