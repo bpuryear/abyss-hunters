@@ -7,6 +7,8 @@ import {scheduledSite} from './models/scheduled-deck.js'
 import {deckFocus,deckDistance,deckYaw} from './models/naval.js'
 import {weatherHull} from './weathering.js'
 
+// Extra clearance above the cheeks for the moving radome at maximum lift.
+const domeRadius=.76
 const scheduled=['P5','P6','C06','P7','C05']
 test('Deck detail stays on the seven scheduled exteriors across changes of period and traffic',()=>{
   assert.deepEqual(fleets.flat().filter(scheduledSite).map(v=>v.name),['Victor III','Boris Chilikin','Krivak I','Invincible','Iowa','Fort Grange','Oberon'])
@@ -39,10 +41,10 @@ for(const id of scheduled){
     const pads=mount?[[lamp,.96,.5],[mount,1.98*scale,1.4*scale]]:[[lamp,.96,.5]]
     const clearances=pads.map(([[x,y,z],r])=>
       new Box3(new Vector3(x-r,y+.001,z-r),new Vector3(x+r,y+2.5*(r>1?scale:1),z+r)))
-    // Only the vertical radome projects above the lower swept box.
+    // Only the tilting radome projects above the lower swept box.
     if(figure==='merlin'){
       const [x,y,z]=mount
-      clearances.push(new Box3(new Vector3(x-.6,y+2.5,z-.6),new Vector3(x+.6,y+3.05,z+.6)))
+      clearances.push(new Box3(new Vector3(x-domeRadius,y+2.5,z-domeRadius),new Vector3(x+domeRadius,y+3.05,z+domeRadius)))
     }
     for(let i=0;i<position.count;i+=3){
       const tri=new Triangle().setFromAttributeAndIndices(position,i,i+1,i+2)
@@ -146,10 +148,29 @@ for(const [id,figure,beats] of [['P5','merlin',2],['P6','merlin',1],['C06','skua
         point.fromBufferAttribute(solid.geometry.attributes.position,i)
         if(part===3)point.applyMatrix4(crest.matrix)
         point.divideScalar(scale)
-        const limit=point.y+.46>=2.5 ? .6 : 1.98
+        const limit=point.y+.46>=2.5 ? domeRadius : 1.98
         assert.ok(Math.hypot(point.x,point.z)<=limit)
         assert.ok(point.y>=0&&point.y+.46<(figure==='merlin'?3.05:2.5))
       }
+    }
+    if(figure==='merlin'){
+      // Check the packed skin, not just the rotation of an empty pivot.
+      // At fixed yaw, the crown swings aft as the barrel tips rise.
+      const tip=new Vector3(),crown=new Vector3()
+      const position=solid.geometry.attributes.position
+      let top=-1,muzzle=-1
+      for(let i=0;i<position.count;i++){
+        if(skinIndex.getX(i)!==3)continue
+        if(position.getY(i)>1.45)top=i
+        if(position.getZ(i)<-1.58)muzzle=i
+      }
+      assert.ok(top>=0&&muzzle>=0,'dome and barrel tips belong to the moving part')
+      pose(0,{turn:0,lift:-1})
+      solid.getVertexPosition(top,crown)
+      solid.getVertexPosition(muzzle,tip)
+      pose(0,{turn:0,lift:1})
+      assert.ok(solid.getVertexPosition(top,point).distanceTo(crown)>.45)
+      assert.ok(solid.getVertexPosition(muzzle,point).y-tip.y>.5)
     }
     const rest=pose(0)
     let maxima=0

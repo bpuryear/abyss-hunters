@@ -1,5 +1,8 @@
 // BUILD=dist/Abyss.html OUT=results/mounts node tools/mount-patrol.mjs [model ...]
 // CONDITION=1 also checks a reversible, renderer-only condition override at fixed time.
+// REEL=1 streams a four-second flyby per selected model to FFmpeg.
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
@@ -98,25 +101,41 @@ try{
         hierarchy:obj.getObjectByName('crest')?.parent.name==='pod'}
     })
     await p.screenshot({path:out+'/'+id+'.jpg',quality:90})
-    if(process.env.TRACK_CHECK){
+    if(process.env.TRACK_CHECK||process.env.REEL){
       // Sample the real patrol rig at a frozen game time. Inject a moving
       // art point without adding contacts to the simulation.
       const before=await p.textContent('#clock')
       frame.pass=[]
+      const renderPass=u=>p.evaluate(u=>{
+        const {obj,r,camera,scene}=window.fitting
+        const root=obj.parent.parent.parent
+        const base=obj.getObjectByName('plinth').position
+        const track=base.clone()
+        track.x+=base.x<0?-64:64
+        track.z+=-27+35*u
+        track.y+=5+13*(1-u*u)
+        root.userData.animate(0,{track})
+        r.render(scene,camera)
+        return {u,turn:obj.getObjectByName('pod').rotation.y,lift:obj.getObjectByName('crest').rotation.x,
+          image:r.domElement.toDataURL('image/jpeg',.91)}
+      },u)
+      if(process.env.REEL){
+        const encoder=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','12',
+          '-vcodec','mjpeg','-i','pipe:0','-an','-vf','scale=960:600,crop=544:496',
+          '-c:v','libwebp_anim','-q:v','80','-loop','0',out+'/'+id+'.webp'],{stdio:['pipe','ignore','inherit']})
+        const closed=once(encoder,'close')
+        try{
+          for(let i=0;i<48;i++){
+            const {image}=await renderPass(-Math.cos(i*Math.PI/24))
+            if(!encoder.stdin.write(Buffer.from(image.split(',')[1],'base64')))await once(encoder.stdin,'drain')
+          }
+        }finally{
+          encoder.stdin.end()
+          assert.equal((await closed)[0],0)
+        }
+      }
       for(const u of [-1,0,1]){
-        const {image,...sample}=await p.evaluate(u=>{
-          const {obj,r,camera,scene}=window.fitting
-          const root=obj.parent.parent.parent
-          const base=obj.getObjectByName('plinth').position
-          const track=base.clone()
-          track.x+=base.x<0?-64:64
-          track.z+=-27+35*u
-          track.y+=5+13*(1-u*u)
-          root.userData.animate(0,{track})
-          r.render(scene,camera)
-          return {u,turn:obj.getObjectByName('pod').rotation.y,lift:obj.getObjectByName('crest').rotation.x,
-            image:r.domElement.toDataURL('image/jpeg',.91)}
-        },u)
+        const {image,...sample}=await renderPass(u)
         frame.pass.push(sample)
         await writeFile(out+'/'+id+'-pass'+u+'.jpg',Buffer.from(image.split(',')[1],'base64'))
       }
