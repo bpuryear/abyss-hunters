@@ -23,7 +23,7 @@ export function updateLaunch(s,$,act,paused){
   const ready=prep&&prep.readyAt<=s.time
   const same=prep&&prep.id===v?.id
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
-  fire.hidden=!prep&&!flight
+  fire.hidden=!flight&&!same
   fire.disabled=!ready||!same||!available(s,v,prep.kind)
   fire.classList.remove('observationOnly')
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
@@ -39,14 +39,17 @@ export function updateLaunch(s,$,act,paused){
     'Update '+v.name+' track · '+updateSeconds+' s')
   const subject=v?.role==='Traffic'?'Traffic':v?.name
   const label=target?.name??subject
-  text($('tubeStatus'),(label?label+' · ':'')+'Sable has '+b.ammo+' torpedoes')
+  text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
+  text($('weaponTarget'),flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected')
+  text($('ownWeapons').lastElementChild,flight?'In flight':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  $('ownWeapons').classList.toggle('ready',!!ready)
   const inventory=!v&&!prep&&!flight
   const eligible=available(s,v)||available(s,v,'vls')
   for(const kind of Object.keys(names)){
     const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
     const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
     const offered=inventory?stocked(b,kind):available(s,v,kind)
-    button.hidden=!!prep||!!flight||!inventory&&!eligible&&kind!=='vls'
+    button.hidden=!!prep||!!flight||!inventory&&!eligible
     button.disabled=!offered||!enough
     const chosen=kind===b.choice
     button.classList.toggle('magazineChoice',chosen)
@@ -55,7 +58,7 @@ export function updateLaunch(s,$,act,paused){
     button.title=costs[kind]
     const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s · 1 left'):
       kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s'
-    text(button,offered&&!enough?names[kind]+' · Track too short':(chosen?'◆ ':'')+caption)
+    text(button,offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
   }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')
@@ -66,12 +69,12 @@ export function updateLaunch(s,$,act,paused){
   }
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
-  else if(prep)note=names[prep.kind]+' · '+(!same?'Inspecting '+(subject??'no contact')+' · Order still on '+target.name:ready?'Ready to launch':paused?'Resume to prepare':'Crew preparing')
+  else if(prep)note=names[prep.kind]+' · '+(!same?'Inspecting '+(subject??'no contact'):ready?'Ready to launch':paused?'Resume to prepare':'Crew preparing')
   else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note='Confirmed sunk'
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
-  else if(left<=24&&!job&&left>updateSeconds)note='Update track to keep it live during preparation.'
+  else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
   else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'

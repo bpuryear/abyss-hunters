@@ -23,13 +23,18 @@ async function play(browser,kind,prep,flight,width,height,scale){
   const tick=ms=>p.clock.fastForward(ms)
   const desk=p.locator('#patrolDesk:visible')
   const paused=()=>p.locator('[data-act=pause].active').isVisible()
-  const fire='[data-act=fire]',track='[data-act=trackWeapon]'
+  const fire='#weaponDrawer [data-act=fire]',track='[data-act=trackWeapon]'
   const shot=name=>p.screenshot({path:out+'/'+kind+'-'+name+'.jpg',quality:90})
   const launched=12+prep,weapon=kind==='Vls'?'VLS':'Torpedo'
   async function contacts(){
     if(await desk.isVisible())return
     await use('#stationsToggle')
     await desk.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+  }
+  const drawer=p.locator('#weaponDrawer:visible')
+  async function weapons(){
+    if(!await drawer.isVisible())await use('#ownWeapons')
+    assert.ok(await drawer.locator('#tubePanel').isVisible())
   }
   async function advance(seconds){
     for(let i=0;i<seconds;i++){
@@ -106,14 +111,16 @@ async function play(browser,kind,prep,flight,width,height,scale){
     await contacts()
     await desk.locator('#unitList button:visible').filter({hasText:/Kelda/i}).press('Enter')
     assert.match(await desk.innerText(),/Sonar · Kelda reported/i)
+    await weapons()
     await use('[data-act=prepare'+kind+']')
     assert.match(await p.innerText(fire),new RegExp('Preparing · '+prep+' s'))
     await advance(prep)
-    await contacts()
+    await weapons()
     assert.match(await p.innerText(fire),/Launch · Kelda/i)
     await use(fire)
-    run.orders=await desk.innerText()
+    run.orders=await drawer.innerText()
     assert.match(await p.innerText(fire),new RegExp('Kelda · 00:'+flight))
+    await use('#ownWeapons')
     await use(track)
     await p.waitForSelector('#game.exterior #sea:visible')
     await advance(1)
@@ -134,9 +141,10 @@ async function play(browser,kind,prep,flight,width,height,scale){
     await use('#continueCareer')
     assert.deepEqual(await sample('resumed',5,false),chart)
     assert.equal(await journal(),saved)
-    await contacts()
+    await weapons()
     assert.match(await p.innerText(fire),new RegExp('Kelda · 00:'+(flight-5)))
     await shot('controls')
+    await use('#ownWeapons')
     await use(track)
     await sample('chase',5,true)
     assert.ok(await p.locator('#sea').evaluate(c=>!!c.getContext('webgl2')&&!c.getContext('webgl2').isContextLost()))
@@ -158,9 +166,11 @@ async function play(browser,kind,prep,flight,width,height,scale){
     await press('v')
     await sample('after',flight+1,false)
     await contacts()
-    run.outcome=await desk.innerText()
+    await weapons()
+    run.outcome=await desk.innerText()+'\n'+await drawer.innerText()
     assert.match(run.outcome,/Damaged/i)
     await use('#deskClose')
+    await use('#ownWeapons')
     await flyTo(flight+6)
     assert.equal(await p.locator(track+':visible:enabled').count(),0)
     assert.equal(await journal(),saved)

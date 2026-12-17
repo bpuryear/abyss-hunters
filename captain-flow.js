@@ -110,7 +110,7 @@ export function captainFlow(show,launch,button,home){
       <p>${sunk.length?targets[sunk[0]].name+' is confirmed sunk. The remaining threat is still at sea.':'Enemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.'}</p>
       <div class="warChoices">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
-      <small>Stations → Contacts · Request a report and prepare a round. Return through either exit within 24 hours.</small>
+      <small>Request a report in Contacts and select a ship. Prepare a round at Sable’s Weapons station. Return through either exit within 24 hours.</small>
       <small id="verticalOrder"></small>
       <small>${slot.reports[0]?.heavySpent?'Heavy round expended. Two single hits required.':'One heavy round for the operation. Reserve it or spend it on this patrol.'}</small>
       <button class="sail" id="sailWar">Accept and sail</button>
