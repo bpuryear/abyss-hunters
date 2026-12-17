@@ -231,31 +231,17 @@ function smoothChases(geometry,mounts){
   }
 }
 
-export function capitalDeck(primitives,p,c){
-  const vertexCount=()=>p.length/3
-  const tint=new T.Color(),battery=[]
+export function capitalDeck(primitives){
+  const {vertexCount,vertex}=primitives,battery=[]
   function glazing(low,high,a,b,d,e){
-    p.push(...a,...b,...d,...a,...d,...e)
-    for(const paint of [low,high,high,low,high,low]){
-      tint.setHex(paint)
-      c.push(tint.r,tint.g,tint.b)
-    }
+    vertex(a,low);vertex(b,high);vertex(d,high)
+    vertex(a,low);vertex(d,high);vertex(e,low)
   }
   // Narrow stays and rails meet solid supports. Three open faces are
   // enough to keep them visible from every angle at deck scale.
-  const up=new T.Vector3(0,1,0)
   function rod(col,a,b,r){
     if(r>=.31||Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<r)return primitives.pole(col,a,b,r)
-    const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
-    const ring=v=>[0,1,2].map(i=>{
-      const t=i*2*Math.PI/3
-      return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
-    })
-    const lo=ring(a),hi=ring(b)
-    for(let i=0;i<3;i++){
-      const j=(i+1)%3
-      primitives.quad(col,lo[i],hi[i],hi[j],lo[j])
-    }
+    primitives.rail(col,a,b,r)
   }
   const lines=[],details=[]
   const tools={...primitives,glazing,battery,vertexCount,rail:rod,pole:(col,a,b,r=.055)=>{
@@ -272,13 +258,9 @@ export function capitalDeck(primitives,p,c){
   for(const detail of details)detail()
   for(const args of lines)rod(...args)
   pennant(primitives.quad,tie,true)
-  const geometry=new T.BufferGeometry()
-  geometry.setAttribute('position',new T.Float32BufferAttribute(p,3).setUsage(T.DynamicDrawUsage))
-  geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))
-  geometry.computeVertexNormals()
+  const geometry=primitives.finish()
   const mounts=battery.concat(twins)
   smoothChases(geometry,mounts)
-  geometry.attributes.normal.setUsage(T.DynamicDrawUsage)
   const root=new T.Group()
   root.add(new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   const fly=pennantMotion(geometry,tie,solid)

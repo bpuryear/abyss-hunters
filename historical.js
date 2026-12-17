@@ -1,3 +1,4 @@
+import {deckBuffers} from './models/fleet-faces.js'
 import {capitalDeck} from './models/capital-deck.js'
 import * as T from 'three'
 
@@ -11,11 +12,16 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
-  function tri(col,a,b,d){
+  // Use a typed writer for the two high-detail deck rigs. Triangle
+  // estimates are allocation hints. Refit changes need no count updates.
+  const flight=year===1987&&shape==='carrier'&&unit.name==='Invincible'
+  const battleship=year===1987&&shape==='capital'&&unit.name==='Iowa'
+  const buffers=flight||battleship?deckBuffers(flight?17072:19936):null
+  const tri=buffers?.tri??((col,a,b,d)=>{
     p.push(...a,...b,...d)
     tint.setHex(col)
     for(let i=0;i<3;i++)c.push(tint.r,tint.g,tint.b)
-  }
+  })
   let mastRig
   function playerMast(z,foot,top){
     mastRig=drawMast({p,c,quad,cap},year,z,foot,top)
@@ -41,20 +47,36 @@ export function historical(unit,year,playerHull=false,flexible=false){
     cap(col,hi)
     if(!openBase)cap(col,lo.reverse())
   }
-  const up=new T.Vector3(0,1,0)
-  function pole(col,a,b,r=.055,embedded='none'){
-    const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
-    const ring=v=>Array.from({length:6},(_,i)=>{
-      const t=i*Math.PI/3
-      return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
+  // A spar has the same cross section at both ends. Rotate each offset
+  // once and reuse the two rings after skin() has copied their coordinates.
+  const up=new T.Vector3(0,1,0),offset=new T.Vector3(),q=new T.Quaternion()
+  function tube(sides){
+    const angles=Array.from({length:sides},(_,i)=>{
+      const t=i*2*Math.PI/sides
+      return [Math.cos(t),Math.sin(t)]
     })
-    const A=ring(a),D=ring(b)
-    skin(col,A,D)
-    if(embedded!=='both')cap(col,D)
-    if(embedded==='none')cap(col,A.reverse())
+    const lo=angles.map(()=>[]),hi=angles.map(()=>[])
+    return (col,a,b,r=.055,embedded='none')=>{
+      offset.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize()
+      q.setFromUnitVectors(up,offset)
+      for(let i=0;i<sides;i++){
+        const [x,z]=angles[i]
+        offset.set(r*x,0,r*z).applyQuaternion(q)
+        const l=lo[i],h=hi[i]
+        l[0]=offset.x+a[0];l[1]=offset.y+a[1];l[2]=offset.z+a[2]
+        h[0]=offset.x+b[0];h[1]=offset.y+b[1];h[2]=offset.z+b[2]
+      }
+      skin(col,lo,hi)
+      if(sides===3)return
+      if(embedded!=='both')cap(col,hi)
+      if(embedded==='none')cap(col,lo.reverse())
+    }
   }
-  if(year===1987&&shape==='carrier'&&unit.name==='Invincible')
-    return invincible(unit,{block,pole,quad,tri},p,c)
+  const pole=tube(6)
+  if(buffers){
+    const tools={block,pole,quad,rail:tube(3),...buffers}
+    return flight?invincible(unit,tools):capitalDeck(tools)
+  }
   const ink=0x192932,iron=0x37484b,cream=0xe6dcc1,ochre=0xc17a31,oxide=0x873427
   const grey=[0x667778,0x65727b,0x748687,0x7d8281][seed%4]
   const light=old?0xa9b2a9:0xb4c2c4
@@ -73,8 +95,6 @@ export function historical(unit,year,playerHull=false,flexible=false){
   // the hull and fin so fittings and plate edges keep their sharp creases.
   let sailBase
   const smooth=[]
-  if(year===1987&&shape==='capital'&&unit.name==='Iowa')
-    return capitalDeck({block,pole,quad,tri},p,c)
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'

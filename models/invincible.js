@@ -7,33 +7,13 @@ import {pennant,pennantMotion} from './deck-pennant.js'
 import {islandRig,spinAerials} from './invincible-island.js'
 
 // Match the 210 m patrol contact. The gallery and bridge overhang the hull.
-export function invincible(unit,primitives,p,c){
-  const vertexCount=()=>p.length/3
-  const tint=new T.Color()
+export function invincible(unit,primitives){
+  const {vertexCount,vertex}=primitives
   function gradient(...corners){
-    for(const [point,paint] of corners){
-      p.push(...point)
-      tint.setHex(paint)
-      c.push(tint.r,tint.g,tint.b)
-    }
+    for(const [point,paint] of corners)vertex(point,paint)
   }
   const {length:L,beam:B}=unit
-  const {quad,pole}=primitives,lines=[]
-  // Long railings and struts need silhouettes, with no visible end caps.
-  const up=new T.Vector3(0,1,0)
-  function rail(color,a,b,r){
-    const dir=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
-    const q=new T.Quaternion().setFromUnitVectors(up,dir)
-    const ring=v=>[0,1,2].map(i=>{
-      const t=i*2*Math.PI/3
-      return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
-    })
-    const lo=ring(a),hi=ring(b)
-    for(let i=0;i<3;i++){
-      const j=(i+1)%3
-      quad(color,lo[i],hi[i],hi[j],lo[j])
-    }
-  }
+  const {quad,pole,rail}=primitives,lines=[]
   function spar(color,a,b,r=.055){
     if(r<.1)lines.push([color,a,b,r])
     else pole(color,a,b,r)
@@ -143,11 +123,7 @@ export function invincible(unit,primitives,p,c){
   for(const draw of detail)draw()
   for(const args of lines)rail(...args)
   pennant(quad,tie,false)
-  const geometry=new T.BufferGeometry()
-  geometry.setAttribute('position',new T.Float32BufferAttribute(p,3).setUsage(T.DynamicDrawUsage))
-  geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))
-  geometry.computeVertexNormals()
-  geometry.attributes.normal.setUsage(T.DynamicDrawUsage)
+  const geometry=primitives.finish()
   const root=new T.Group()
   root.add(new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.76})))
   root.children[0].material.defines={ABYSS_R05:1}
