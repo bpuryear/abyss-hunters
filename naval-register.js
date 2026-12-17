@@ -153,7 +153,11 @@ export const portugueseStudies=[
   hull('cacine','Cacine','Portugal',44,7.7,'ship',1987,'Patrol'),
   hull('gabriel','São Gabriel','Portugal',146,18.3,'ship',1987,'Oiler')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies]
+export const supportStudies=[
+  hull('kaiser','Henry J. Kaiser','US',206.5,29.7,'ship',1987,'Oiler'),
+  hull('sliva','Sliva','USSR',69.2,15.4,'ship',1987,'Tug')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

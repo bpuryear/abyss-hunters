@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {navalRegister,crossingHull,waveTwo,northernPatrol,northernSubs,waveSixSurface,portugueseStudies} from './naval-register.js'
+import {navalRegister,crossingHull,waveTwo,northernPatrol,northernSubs,waveSixSurface,portugueseStudies,supportStudies} from './naval-register.js'
 import {startEncounter,planFor} from './planner.js'
 import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
@@ -12,8 +12,8 @@ import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,150)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,123,9])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,152)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,125,9])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -64,7 +64,7 @@ for(const unit of navalRegister){
 }
 
 test('close-up deck scenes keep their complete rigs in economy mode',()=>{
-  for(const unit of [...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies]){
+  for(const unit of [...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies]){
     const root=navalModel(unit)
     const deck=root.getObjectByName('Working deck')
     const {animate,detail}=root.userData
@@ -75,7 +75,14 @@ test('close-up deck scenes keep their complete rigs in economy mode',()=>{
     animate(5.75)
     assert.deepEqual(pose(),near,unit.model)
     assert.ok(deck.visible,unit.model)
-    assert.equal(deck.geometry.drawRange.count,deck.geometry.index.count,unit.model)
+    if(unit.model==='sliva'){
+      const geometry=deck.geometry
+      const end=geometry.drawRange.count
+      assert.ok(end<geometry.index.count*.6)
+      const bones=new Set()
+      for(let i=0;i<end;i++)bones.add(geometry.attributes.skinIndex.getX(geometry.index.getX(i)))
+      assert.equal(bones.size,deck.skeleton.bones.length)
+    }else assert.equal(deck.geometry.drawRange.count,deck.geometry.index.count,unit.model)
     detail(true)
     animate(5.75)
     assert.notDeepEqual(pose(),near,unit.model)
@@ -302,5 +309,23 @@ test('Protecteur keeps all three suspended loads and culls the six reels at dist
   root.userData.detail(true)
   assert.equal(visibleParts().filter(s=>s.startsWith('Cable reel')).length,6)
   assert.equal(g.drawRange.count,g.index.count)
+  root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+})
+
+test('Sliva wire tally follows the moving surface of both drums through a reversal',()=>{
+  const root=navalModel(navalRegister.find(v=>v.model==='sliva'))
+  const drums=['Forward drum','After drum'].map(id=>root.getObjectByName(id))
+  const tally=root.getObjectByName('Wire tally')
+  for(let frame=0;frame<=288;frame++){
+    root.userData.animate(frame/24)
+    const travel=24-tally.position.z
+    assert.ok(travel>=0&&travel<=4)
+    for(const drum of drums){
+      const q=drum.quaternion
+      const angle=2*Math.atan2(q.x,q.w)
+      assert.ok(Math.abs(travel+1.1*angle)<.001)
+      assert.ok(Math.abs(tally.position.y-drum.position.y-1.1)<.001)
+    }
+  }
   root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
 })

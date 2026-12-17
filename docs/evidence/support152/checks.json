@@ -1,0 +1,326 @@
+{
+  "main": "3316202be464946da30d39a207df935da1368672",
+  "hashes": {
+    "Abyss.html": "e2c9e100ef8dcd4abe037ce5cecda8aaf6cbe4aa7f30743291266750ea4a69a7",
+    "Viewer.html": "3c2ca71a8137d84d7fa169a48ece8c0a64f25bb930bf331c8c077707ebf45c1a",
+    "Fleet.blend": "394d3da30450051619595d019c126364339e278bc28f84a2d71467ce84ae200e"
+  },
+  "geometry": [
+    {
+      "id": "kaiser",
+      "triangles": 19462,
+      "distant": 7406,
+      "reductionPct": 61.946357,
+      "side": 0.9932097,
+      "top": 1,
+      "sha256": "1f6f87ecccf13790b707de3639a508d4b00ab3989e7638da12187dcccb200df3"
+    },
+    {
+      "id": "sliva",
+      "triangles": 16134,
+      "distant": 6514,
+      "reductionPct": 59.6256353,
+      "side": 0.9933495,
+      "top": 1,
+      "sha256": "8792ae1c1e9dde1b77c6900d1b60f5bf460550dfe3753765b4c8b5f957915595"
+    }
+  ],
+  "motion": [
+    {
+      "id": "kaiser",
+      "tracks": [
+        "Port hose saddle",
+        "Starboard hose saddle",
+        "Aft wand",
+        "Forward wand"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.0578479481720063e-06,
+      "sha256": "51a36edae565c6ff4d7ebda73cdb45d7964ff1e68431efb0f0452842397c7eea"
+    },
+    {
+      "id": "sliva",
+      "tracks": [
+        "Navigation scanner",
+        "Forward drum",
+        "After drum",
+        "Wire tally",
+        "Winch operator"
+      ],
+      "samples": 103,
+      "maximumErrorM": 9.72560789828383e-07,
+      "sha256": "dee9b556dfbc837432d1614c396fb419544b3bb0f2fbabb1f46c27f659855fe8"
+    }
+  ],
+  "contacts": [
+    {
+      "model": "kaiser",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "1.36",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "sliva",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3650",
+      "clear_m": "0.46",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    }
+  ],
+  "chart": {
+    "blender": "4.3.2",
+    "file": "Fleet.blend",
+    "bytes": 54134906,
+    "animated_parts": 744,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288.",
+    "vessels": 152,
+    "ships": {
+      "kaiser": {
+        "title": "Henry J. Kaiser",
+        "year": 1987,
+        "length": 206.5,
+        "mesh": {
+          "vertices": 36694,
+          "faces": 8616,
+          "paint": "Paint",
+          "paint_sha256": "58f05a3592080230c9b8fbb6b8269402ce80dd7f5ac91ea5460588878f6d5970",
+          "keys": 0
+        },
+        "parts": {
+          "Henry J. Kaiser | Deck03": {
+            "vertices": 108,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "95d94e642860292bd4d8db38036fd41ac664f51f0c923174346b7924752ebbe5",
+            "keys": 0
+          },
+          "Henry J. Kaiser | Deck02": {
+            "vertices": 108,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "95d94e642860292bd4d8db38036fd41ac664f51f0c923174346b7924752ebbe5",
+            "keys": 0
+          },
+          "Henry J. Kaiser | Deck01": {
+            "vertices": 1236,
+            "faces": 280,
+            "paint": "Paint",
+            "paint_sha256": "48f9701fb55883e434db091e7ec1c4c0a0fa367e27f371b56b7d1107ead3f43b",
+            "keys": 0
+          },
+          "Henry J. Kaiser | Deck00": {
+            "vertices": 1236,
+            "faces": 280,
+            "paint": "Paint",
+            "paint_sha256": "48f9701fb55883e434db091e7ec1c4c0a0fa367e27f371b56b7d1107ead3f43b",
+            "keys": 0
+          },
+          "Henry J. Kaiser | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -331.0822448730469,
+          -576.8466796875,
+          -520.7123413085938
+        ]
+      },
+      "sliva": {
+        "title": "Sliva",
+        "year": 1987,
+        "length": 69.2,
+        "mesh": {
+          "vertices": 29992,
+          "faces": 6929,
+          "paint": "Paint",
+          "paint_sha256": "db96ceead9da6566fa75f5c9a8ab35f26394e20604cbd7b5c6d747ad21532379",
+          "keys": 0
+        },
+        "parts": {
+          "Sliva | Deck04": {
+            "vertices": 874,
+            "faces": 207,
+            "paint": "Paint",
+            "paint_sha256": "d134b0581772e25a69f4effa9c1c06ecc239bd2ae18c07d0213e3051d6d1341a",
+            "keys": 0
+          },
+          "Sliva | Deck03": {
+            "vertices": 810,
+            "faces": 165,
+            "paint": "Paint",
+            "paint_sha256": "72e3c54c7401a06ed9068eace9d0e36513f4b503bd07af09c985124269a20377",
+            "keys": 0
+          },
+          "Sliva | Deck02": {
+            "vertices": 4020,
+            "faces": 794,
+            "paint": "Paint",
+            "paint_sha256": "11d521d64031c29cf5bf2d032cd906f521c697f0d8e69c24557eaecbef132d75",
+            "keys": 0
+          },
+          "Sliva | Deck01": {
+            "vertices": 4020,
+            "faces": 794,
+            "paint": "Paint",
+            "paint_sha256": "11d521d64031c29cf5bf2d032cd906f521c697f0d8e69c24557eaecbef132d75",
+            "keys": 0
+          },
+          "Sliva | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "848991c52f89ddde51b65b78b2c8bf2869f0658eb499c0f677ecc41c5e10dde6",
+            "keys": 0
+          },
+          "Sliva | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -173.8999786376953,
+          -104.54583740234375,
+          -595.2442016601562,
+          -561.5946655273438
+        ]
+      }
+    }
+  },
+  "rebuild": [
+    "kaiser all three match",
+    "sliva all three match"
+  ],
+  "clearance": [
+    "kaiser 4 parts, 96 poses clear",
+    "sliva 5 parts, 96 poses clear"
+  ],
+  "zooms": [
+    {
+      "id": "kaiser",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 206.6177520751953,
+      "deckTriangles": 1472,
+      "distance": 430.14275608988345,
+      "start": 0,
+      "count": 58386,
+      "total": 58386
+    },
+    {
+      "id": "kaiser",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 206.6177520751953,
+      "deckTriangles": 1472,
+      "distance": 789.6367076018923,
+      "start": 0,
+      "count": 22218,
+      "total": 58386
+    },
+    {
+      "id": "kaiser",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 206.6177520751953,
+      "deckTriangles": 1472,
+      "distance": 430.14275608988345,
+      "start": 0,
+      "count": 58386,
+      "total": 58386
+    },
+    {
+      "id": "sliva",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 69.3541488647461,
+      "deckTriangles": 5860,
+      "distance": 389.2087641690677,
+      "start": 0,
+      "count": 48402,
+      "total": 48402
+    },
+    {
+      "id": "sliva",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 69.3541488647461,
+      "deckTriangles": 1756,
+      "distance": 714.4877973752109,
+      "start": 0,
+      "count": 19542,
+      "total": 48402
+    },
+    {
+      "id": "sliva",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 69.3541488647461,
+      "deckTriangles": 5860,
+      "distance": 389.2087641690677,
+      "start": 0,
+      "count": 48402,
+      "total": 48402
+    }
+  ],
+  "restore": [
+    "Restored kaiser 00:01 Henry J. Kaiser 206.5 m",
+    "Restored sliva 00:00 Sliva 69.2 m"
+  ],
+  "peak": [
+    "kaiser Observing AI · Henry J. KaiserView 326° NWReturn to Sable [Home]Under way · Length 206.5 m",
+    "Hoist check 00:06"
+  ],
+  "suite": [
+    "ℹ tests 2218",
+    "ℹ suites 0",
+    "ℹ pass 2218",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 48904.082886"
+  ],
+  "afterThreeSeconds": [
+    "Restored kaiser 00:03 Henry J. Kaiser 206.5 m",
+    "Restored sliva 00:03 Sliva 69.2 m"
+  ],
+  "latestMain": {
+    "commit": "a31a7b792047e5c50aac511de04f71d210d8d1fd",
+    "suite": [
+      "ℹ tests 2224",
+      "ℹ suites 0",
+      "ℹ pass 2224",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 37500.134721"
+    ]
+  }
+}

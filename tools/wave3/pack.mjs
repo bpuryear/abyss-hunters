@@ -52,7 +52,9 @@ export async function packDeck(dir,id,cutoff=0,wholeRig=false){
   const geometry=mergeGeometries(parts)
   // Removing small parts alone can leave a marshaller without arms or a
   // helicopter without a tail rotor. These compact crews stay in one draw.
-  if(wholeRig){
+  // On Sliva retain all articulated parts, but omit the small windings and
+  // spokes over the solid drum cores and flanges in the distant draw.
+  if(wholeRig&&id!=='sliva'){
     const packed=packFleetMesh(new Mesh(geometry))
     return {focus,tracks,parking,distant:packed.triangles,...packed}
   }
@@ -66,10 +68,11 @@ export async function packDeck(dir,id,cutoff=0,wholeRig=false){
     const vehicle=tracks[i].radius||tracks[i+1]?.radius
     // Drop the six small cable reels together on the support ship.
     const spanLimit=id==='protecteur'?4:3
-    const keep=!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>spanLimit
-    const span=keep&&cutoff>0?componentSpan(part):null
+    const keep=wholeRig||(!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>spanLimit)
+    const limit=id==='sliva'&&tracks[i].label.endsWith(' drum')?2.12:cutoff
+    const span=keep&&limit>0?componentSpan(part):null
     for(let j=0;j<part.index.count;j+=3){
-      const list=keep&&(!span||span(part.index.getX(j))>cutoff)?large:small
+      const list=keep&&(!span||span(part.index.getX(j))>limit)?large:small
       for(let k=0;k<3;k++)list.push(geometry.index.getX(first++))
     }
   }

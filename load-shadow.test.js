@@ -174,3 +174,29 @@ for(const [id,prefix,count,level] of [
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   })
 }
+
+test('Kaiser hose shadows fade independently and restore after a distant pass',()=>{
+  const root=weatherHull(navalModel(navalRegister.find(v=>v.model==='kaiser')))
+  skySheen(root)
+  const shader={...ShaderLib.standard,uniforms:{}}
+  root.children[0].material.onBeforeCompile(shader)
+  const shade=shader.uniforms.hoseShade.value
+  const {animate,detail}=root.userData
+  animate(0)
+  const low=shade.clone()
+  assert.ok(low.x===low.y&&low.x>0)
+  assert.ok(Math.abs(low.z-13.8)<.001&&low.w===-8)
+  animate(3)
+  assert.ok(shade.x>shade.y&&shade.x<low.x)
+  animate(9)
+  assert.ok(shade.x<shade.y)
+  detail(false)
+  animate(6)
+  assert.deepEqual(shade.toArray(),[0,0,0,0])
+  detail(true)
+  animate(6)
+  assert.ok(shade.x===shade.y&&shade.x>0&&shade.x<low.x/2)
+  animate(12)
+  assert.deepEqual(shade,low)
+  root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+})

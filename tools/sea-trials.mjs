@@ -72,12 +72,22 @@ try{
     await shot('detail')
     await page.click('[data-act=keepPhoto]')
     await page.locator('[data-act=pause]:visible').click()
-    await page.clock.fastForward(1200)
+    // The watch caps an accelerated frame at one second. Advance separately
+    // to inspect the full rise of the hose saddle in the same player camera.
+    const high=process.env.HOIST_CHECK==='1'&&id==='kaiser'
+    if(high){
+      for(let i=0;i<6&&!/^00:06/.test(await page.innerText('#clock'));i++)await page.clock.fastForward(1000)
+    }else await page.clock.fastForward(1200)
     await page.locator('[data-act=pause]:visible').click()
+    if(high){
+      const time=await page.innerText('#clock')
+      console.log('Hoist check',time)
+      assert.match(time,/^00:06/)
+    }
     await page.keyboard.press('p')
     await page.selectOption('#orbit','detail')
-    await shot('flutter')
-    assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+'-flutter.jpg'))
+    await shot(high?'hoist':'flutter')
+    assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+(high?'-hoist.jpg':'-flutter.jpg')))
     await page.keyboard.press('Escape')
     if(process.env.HOME_CHECK==='1'){
       await page.keyboard.press('Home')
