@@ -138,3 +138,21 @@ Omit ANGLES and QUALITY for the full beam, elevated bow and quarter matrix on Hi
 The separate [Invincible](evidence/transit-motion/patrol4.json) and [Iowa](evidence/transit-motion/patrol5.json) runs used the offline game at 1440×900 with 120% UI. Both followed Transit, ran to 00:01, paused, inspected Photo angles, returned to Sable with Home and reloaded the saved patrol. Both resumed at 00:01 and reacquired Transit. Reports include journal hashes and capture digests. Regenerate the local screenshots with `SCALE=120 RIG=1 node tools/invincible-patrol.mjs` and `SCALE=120 BATTERY=1 TWINS=1 node tools/iowa-patrol.mjs`.
 
 [Emitter checks](evidence/transit-motion/controls.json) used beam, FPS=1 for twelve samples, except the 96-sample High Invincible baseline. High Perry (scenario 4, CONTROL=1) and experimental High Invincible both occupied slot zero at five draws. Baseline High Invincible used four draws with no spray. The two Iowa Economy videos each matched their experimental counterpart byte for byte. These sparse checks exercise the switch only. High motion judgments, other perspectives and hardware measurements remain open.
+
+## High motion comparison
+
+The High tests use the same 1× scenario clocks as the Economy pairs above. Each comparison stacks three synchronized 1440×272 waterline crops from 1440×900 captures. **Top** holds the displayed ship at rest. **Middle** shows scheduled traffic. **Bottom** gives the moving ship the existing focused spray slot. The camera and subject matched on every moving frame. The logs include the original full-frame film hashes.
+
+Three fresh Astra 6.3 readers per ship saw the uncropped A/B pair first, with file order shuffled. Each named the bow and rated speed before receiving X/Y, the two moving variants. They sampled frames at one-second intervals over all twelve seconds. These are sampled judgments. Real-time play by human readers remains open.
+
+### Invincible at 13.50 kn
+
+[Comparison](evidence/transit-motion/Invincible-beam-high.mp4) · [96 samples per run](evidence/transit-motion/Invincible-beam-high.json) · [Stern at 6.5 s](evidence/transit-motion/Invincible-stern.png)
+
+| Reader | Faster clip | Preferred cruise | Observation |
+| --- | --- | --- | --- |
+| 1 | A | Y | Thin bow wave and pale wake sufficed. The added crest varied with the sea. |
+| 2 | B | X | Background traffic also helped. The stern trail sometimes appeared disconnected. |
+| 3 | B | X | Less sure of absolute speed. Faint stern gap on both runs. |
+
+All three identified the right-hand bow and rated baseline cruise and rest correctly. All three preferred the added bow effect, with no ties or reported double rim. The separate stern crop shows a patch of lighter water behind a dark gap on both runs, baseline above experimental. No new emitter at the stern. The extra bow spray costs one draw, from four to five. Keep the current broadside path under #1's instruction to skip extra spray where motion already reads clearly.
