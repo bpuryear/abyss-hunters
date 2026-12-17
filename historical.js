@@ -1,6 +1,6 @@
+import {capitalDeck} from './models/capital-deck.js'
 import * as T from 'three'
 
-import {capitalDeck} from './models/capital-deck.js'
 import {drawMast,installMast} from './models/mast.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
