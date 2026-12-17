@@ -15,6 +15,7 @@ const lampYaw={
  type21:1.56,yamato:2.08
 }
 const mountYaw={
+ stockholm:.15,pohjanmaa:1.06,
  skram:2.62,hamburg:1.56,juel:2.54,iroquois:.52,annapolis:-1.56,
  restigouche:-2.66,enterprise:-2.6,suffren:1.24,kortenaer:1.24,nimitz:-1.22,
  forrestal:.65,kittyhawk:.65,kiev:.65,kashin:3.14,spruance:1.56,brooke:-1.04,
@@ -144,8 +145,29 @@ for(const b of years.querySelectorAll('button')){
  }
 }
 const turn=$('#turn'),tilt=$('#tilt'),auto=$('#auto'),preview=$('#preview')
-let manual
+const flyby=$('#flyby'),marker=$('#flyby circle')
+let manual,following=false
+// A looping art cue in the ship frame. The dot shows lateral position
+// and height, including while paused and scrubbing.
+const cue={track:new T.Vector3()}
+function pass(t,origin){
+ const u=Math.sin((t%12)*Math.PI/6)
+ marker.setAttribute('cx',43+38*u)
+ marker.setAttribute('cy',2+12*u*u)
+ const [x,y,z]=origin
+ cue.track.set(x+(x<0?-64:64),y+4+13*(1-u*u),z+(pose==='lamp'?0:-27)+35*u)
+ return cue
+}
+function setFollow(on){
+ following=on
+ if(!on){
+   marker.setAttribute('cx',43)
+   marker.setAttribute('cy',2)
+ }
+ pressed(flyby,on)
+}
 function setManual(active){
+ setFollow(false)
  if(active){
    const value=Number(turn.value)
    manual=pose==='lamp'?{lampTurn:value}:{turn:value}
@@ -157,13 +179,20 @@ function setManual(active){
  pressed(auto,!active)
 }
 turn.oninput=tilt.oninput=()=>{setManual(true);render()}
-auto.onclick=()=>{setManual(!manual);render()}
+auto.onclick=()=>{setManual(!manual&&!following);render()}
+flyby.onclick=()=>{
+ const on=!following
+ setManual(false)
+ setFollow(on)
+ pressed(auto,!on)
+ render()
+}
 const power=$('#power')
 let loss=0
 function setLoss(value){
  loss=value
  power.textContent='Power · '+['Full','Dim','Off'][loss]
- turn.disabled=tilt.disabled=auto.disabled=loss===2
+ turn.disabled=tilt.disabled=auto.disabled=flyby.disabled=loss===2
 }
 power.onclick=()=>{setLoss((loss+1)%3);render()}
 function hasTilt(i){
@@ -176,6 +205,7 @@ function syncPreview(){
  preview.hidden=power.hidden
  const label=pose==='lamp'?'Lamp turn':'Mount turn'
  tilt.hidden=tilt.labels[0].hidden=pose!=='mount'||!selected().every(hasTilt)
+ flyby.hidden=power.hidden||(pose==='mount'&&tilt.hidden)
  if(tilt.hidden)tilt.value=0
  setManual(!!manual&&!preview.hidden&&turn.getAttribute('aria-label')===label)
  turn.setAttribute('aria-label',label)
@@ -262,7 +292,8 @@ function render(){
  model.userData.shadow?.sample()
  model.userData.smoke?.sample(elapsed)
  model.userData.lamps?.setDamage(loss)
- model.userData.lamps?.sample(elapsed,manual)
+ const lights=model.userData.lamps
+ if(lights)lights.sample(elapsed,following?pass(elapsed,pose==='lamp'?lights.focus:lights.mountFocus):manual)
  if(closeUp()){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0

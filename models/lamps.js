@@ -312,25 +312,49 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
   const [x,y,z]=site.lamp
   const phase=(Math.abs(x)*.61+z*.13)%(Math.PI*2)
   const yaw=x<0?Math.PI/2:-Math.PI/2
+  // Art input in the same local coordinates as the Blender deck anchors.
+  // Return to the normal loop if a cue disappears or has no bearing.
+  function bearing(point,origin,neutral){
+    const dx=point.x-origin[0],dz=point.z-origin[2]
+    if(Math.hypot(dx,dz)<1e-6)return
+    const delta=Math.atan2(-dx,-dz)-neutral
+    const wrapped=Math.atan2(Math.sin(delta),Math.cos(delta))
+    // Ease back to neutral behind the rig. A hard wrap here would
+    // jump from one travel stop to the other on a pass behind the ship.
+    const angle=Math.abs(wrapped)
+    return angle<Math.PI/2?wrapped:Math.sign(wrapped)*(Math.PI-angle)
+  }
   function sample(t,pose){
     if(!group.visible)return
     const a=phase+Math.PI*(t%12)/6
-    // Optional art poses are independent. Omitting a channel restores its loop.
+    const point=pose?.track
+    const valid=Number.isFinite(point?.x)&&Number.isFinite(point.y)&&Number.isFinite(point.z)
+    const lampAngle=valid?bearing(point,site.lamp,yaw):undefined
+    // Explicit channels override tracking. With neither, use the art loop.
     const swing=Number.isFinite(pose?.lampTurn)
       ? .56*T.MathUtils.clamp(pose.lampTurn,-1,1)
-      :.56*Math.sin(a)+.06*Math.sin(2*a)
+      :lampAngle===undefined ? .56*Math.sin(a)+.06*Math.sin(2*a)
+      :T.MathUtils.clamp(lampAngle,-.56,.56)
     head.rotation.y=yaw+power.value*swing
     sweep.set(-Math.sin(head.rotation.y),-Math.cos(head.rotation.y),1)
     if(pod){
       const motion=a+(site.offset??0)
-      const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(motion+1.4)
+      const angle=valid?bearing(point,site.mount,home):undefined
+      const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1)
+        :angle===undefined?Math.sin(motion+1.4):T.MathUtils.clamp(angle/.62,-1,1)
       pod.rotation.y=home+.62*turn*power.value
       facing.set(-Math.sin(pod.rotation.y),-Math.cos(pod.rotation.y))
       if(crest){
         // Normalized art channels share the preview clock and power fade.
         // Each class has its own rhythm over the twelve-second loop.
-        const lift=Number.isFinite(pose?.lift)?T.MathUtils.clamp(pose.lift,-1,1):
-          Math.sin(motion*site.beats-.8)
+        let lift
+        if(Number.isFinite(pose?.lift))lift=T.MathUtils.clamp(pose.lift,-1,1)
+        else if(angle===undefined)lift=Math.sin(motion*site.beats-.8)
+        else{
+          const pitch=Math.atan2(point.y-pod.position.y-crest.position.y,
+            Math.hypot(point.x-pod.position.x,point.z-pod.position.z))
+          lift=T.MathUtils.clamp((pitch-.155)/.165,-1,1)
+        }
         crest.rotation.x=.015+(.14+.165*lift)*power.value
       }
     }

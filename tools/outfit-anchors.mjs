@@ -30,6 +30,7 @@ function movingBounds(root){
 // platforms with spare space around the existing base. Phase and cadence
 // use the class ID to stay stable when the roster changes.
 const families={
+  tern:'stockholm pohjanmaa',
   orca:'clemenceau jeanne nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
   puffin:'belo descubierta type42 type22 leander type21 tromp bremen',
   bison:'spruance ticonderoga belknap leahy california adams',
@@ -106,8 +107,8 @@ function locate(unit){
   }
   const lamp=find(1.05,.38)
   if(!lamp)throw Error('No lamp site on '+unit.model)
-  const mount=['Carrier','Escort','Destroyer','Cruiser','Frigate','Corvette'].includes(unit.role)
-    ?find(({parchim:1.99,koni:1.99,slava:1.99,nanuchka:1.99,descubierta:1.89,belo:1.89})[unit.model]??1.65,1.55,lamp):undefined
+  const eligible=families.tern.split(' ').includes(unit.model)||['Carrier','Escort','Destroyer','Cruiser','Frigate','Corvette'].includes(unit.role)
+  const mount=eligible?find(({parchim:1.99,koni:1.99,slava:1.99,nanuchka:1.99,descubierta:1.89,belo:1.89})[unit.model]??1.65,1.55,lamp):undefined
   // Art direction for the fictional deck scenes. Leave legacy paint on
   // older 1987 subjects and give the squarer superstructures a pale case.
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',

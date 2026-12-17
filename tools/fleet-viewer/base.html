@@ -125,7 +125,7 @@ article{background:linear-gradient(#0e213277,transparent 115px)}
 #timeline{flex-wrap:wrap;row-gap:6px}
 #power{min-width:106px;padding:5px 7px;font-size:12px}
 #power[hidden]{display:none}
-#preview :disabled{opacity:.5;cursor:default}
+#preview :disabled,#flyby:disabled{opacity:.5;cursor:default}
 @media(max-width:490px){.note{font-size:10px;color:#d3e1eb}}
 #preview{gap:8px}
 #preview[hidden]{display:none}
@@ -139,13 +139,18 @@ footer section{flex-wrap:wrap;justify-content:center}
 @media(min-width:1300px){#timeline:has(#tilt:not([hidden])) #time{width:min(29%,400px)}}
 #preview:has(#tilt:not([hidden])) input{width:min(20vw,135px)}
 @media(max-width:470px){#preview{gap:4px}#auto{width:62px;padding-inline:4px}}
+#flyby{position:absolute;left:12px;bottom:10px;padding:5px 9px;font-size:12px;background:#0c1b2fe6;color:#e4eef3}
+#flyby[aria-pressed=true]{color:var(--hi);border-color:currentColor}
+#flyby svg{vertical-align:middle;margin-left:7px}
+.fallback #flyby,#flyby[hidden]{display:none}
 </style>
 <header><div class="brand"><svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 29V2M3 4H31L20 11L31 18H3Z"/><path d="M9 5V17M14 5V17" stroke-width="3"/></svg> Fleet register <small>1917–1987 &nbsp; / &nbsp; {{count}} vessels</small></div><section><button id="pause"></button><button id="compare" aria-pressed="false">Compare</button></section></header>
 <nav aria-label="Choose a vessel"><div id="years" role="group" aria-label="Filter vessels by year"><input id="search" type="search" placeholder="Find vessel" aria-label="Find name, nation or type"><button data-year="0" aria-pressed="true">All</button><button data-year="1917" aria-pressed="false">1917</button><button data-year="1943" aria-pressed="false">1943</button><button data-year="1944" aria-pressed="false">1944</button><button data-year="1987" aria-pressed="false">1987</button></div></nav>
-<main><div id="stage"><canvas></canvas><div id="plates"></div></div>
+<main><div id="stage"><canvas></canvas><div id="plates"></div>
+<button hidden id="flyby" aria-pressed="false" title="Follow a simulated pass. Play or scrub the motion timeline.">Flyby<svg width="86" height="18" viewBox="0 0 86 18" aria-hidden="true"><path d="M5 14Q43 -10 81 14" fill="none" stroke="currentColor" stroke-dasharray="2 3" opacity=".65"/><circle cx="43" cy="2" r="2.5" fill="currentColor"/></svg></button></div>
 <div id="timeline"><label for="time">Motion</label><input id="time" aria-label="Animation time in seconds" type="range" min="0" max="12" step=".01" value="0"><output>0.0 / 12 s</output>
 <button id="power" hidden title="Preview deck power at each damage level">Power · Full</button>
 <section id="preview" hidden><label for="turn">Turn</label><input id="turn" type="range" min="-1" max="1" step=".01" value="0" aria-label="Mount turn">
 <label for="tilt" hidden>Tilt</label><input id="tilt" hidden type="range" min="-1" max="1" step=".01" value="0" aria-label="Mount tilt"><button id="auto" aria-pressed="true" title="Restore automatic movement">Auto</button></section></div>
 <div class="note"><span class="desktop">Drag to orbit · Scroll to zoom · Right-drag to pan</span><span class="mobile">Drag to orbit · Pinch to zoom · Two fingers to pan</span></div>
-<footer><section><button id="side">Side</button><button id="quarter">Quarter</button><button id="top">Top</button><button id="detail">Detail</button><button id="lamp" title="Inspect the searchlight">Lamp</button><button id="mount" title="Inspect the decorative mount" hidden>Mount</button><button id="pennant">Pennant</button></section><small id="mode">Single view</small><section><button id="dusk" aria-pressed="false" title="Toggle dusk lighting">Dusk</button><button id="out" aria-label="Zoom out">−</button><span id="zoom"></span><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button></section></footer></main>
+<footer><section><button id="side">Side</button><button id="quarter">Quarter</button><button id="top">Top</button><button id="detail">Detail</button><button id="lamp" title="Inspect the searchlight">Lamp</button><button id="mount" title="Inspect the rotating deck mount" hidden>Mount</button><button id="pennant">Pennant</button></section><small id="mode">Single view</small><section><button id="dusk" aria-pressed="false" title="Toggle dusk lighting">Dusk</button><button id="out" aria-label="Zoom out">−</button><span id="zoom"></span><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button></section></footer></main>

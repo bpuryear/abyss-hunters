@@ -69,7 +69,7 @@ test('Exterior fittings follow the art clock, cull together and release with the
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
     assert.equal(releases,group?4:0)
   }
-  assert.deepEqual([lights,mounts],[129,60])
+  assert.deepEqual([lights,mounts],[129,62])
 })
 
 
@@ -154,7 +154,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
   assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
-  assert.deepEqual(covers,new Set(['canvas_pod','bison','puffin','petrel','auk','loon','orca']))
+  assert.deepEqual(covers,new Set(['canvas_pod','bison','puffin','petrel','auk','loon','orca','tern']))
 })
 
 test('Lamp pose is independent of the cover and returns to its loop on every surface ship',()=>{
@@ -272,5 +272,57 @@ test('Mount view frames only the paired 1987 crossings and each pose restores af
     }
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
-  assert.equal(loops.size,56)
+  assert.equal(loops.size,58)
+})
+
+test('A hull-local art cue follows the correct pivot and yields to manual channels',()=>{
+  let paired=0,lights=0
+  for(const unit of navalRegister.filter(v=>v.kind==='ship')){
+    const root=navalModel(unit)
+    const {animate,setDeckDamage,detail}=root.userData
+    const site=sites[unit.model]
+    const rig=root.getObjectByName('Deck lighting')
+    const lamp=rig.getObjectByName('lamp'),pod=rig.getObjectByName('pod'),upper=rig.getObjectByName('crest')
+    const read=()=>[lamp.rotation.y,pod?.rotation.y,upper?.rotation.x]
+    const look=(track,extra)=>{animate(2,{track,...extra});return read()}
+    const idle=look()
+    const [x,y,z]=site.lamp
+    const side=Math.sign(x)
+    const lightPoint=new Vector3(x+side*10,y,z-2)
+    const aim=look(lightPoint)
+    assert.ok(Math.abs(aim[0]+side*Math.atan2(10,2))<1e-6,unit.model)
+    assert.equal(look(lightPoint,{lampTurn:0})[0],-side*Math.PI/2)
+    assert.equal(look(new Vector3(x,y+2,z))[0],idle[0])
+    assert.deepEqual(look({x,y,z:NaN}),idle)
+    lights++
+    if(upper){
+      const [mx,my,mz]=site.mount
+      const pivot=new Vector3(mx,my+.46+upper.position.y,mz)
+      const home=mx<0?1.1:-1.1
+      for(const u of [-1,0,1]){
+        const yaw=home+u*.51,tilt=.15+u*.12
+        const axis=new Vector3(-Math.sin(yaw),Math.tan(tilt),-Math.cos(yaw)).normalize()
+        const point=pivot.clone().addScaledVector(axis,75)
+        const angles=look(point)
+        const forward=new Vector3(0,0,-1).applyQuaternion(upper.quaternion).applyQuaternion(pod.quaternion)
+        assert.ok(forward.distanceTo(axis)<1e-6,unit.model)
+        assert.equal(look(point,{lift:0})[1],angles[1])
+        assert.equal(look(point,{turn:0})[2],angles[2])
+        assert.deepEqual(look(point),angles)
+        detail(false)
+        assert.deepEqual(look(),angles)
+        detail(true)
+        setDeckDamage(2)
+        assert.deepEqual(look(point),look())
+        setDeckDamage(0)
+        assert.deepEqual(look(point),angles)
+        assert.deepEqual(look(),idle)
+      }
+      assert.deepEqual(look(pivot).slice(1),idle.slice(1))
+      paired++
+    }
+    rig.children[0].geometry.dispose()
+    rig.children[0].material.dispose()
+  }
+  assert.deepEqual([lights,paired],[129,58])
 })
