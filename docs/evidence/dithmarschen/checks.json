@@ -1,0 +1,355 @@
+{
+  "before": {
+    "sha256": "ecbd43e26e86af799d6dba1cea0f3d3957dc478a50e222c134ea4d766ec70fc1",
+    "quality": "high",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "restoredJournalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browser": "156.0.8078.79",
+    "home": "Your boat \u00b7 Sable",
+    "contact": "Kelda\nDithmarschen class\n4.38 km",
+    "views": {
+      "exterior.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "moving.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "beam.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "deck.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "quarter.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "stern.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "returned.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "restored.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      }
+    }
+  },
+  "final": {
+    "sha256": "4a97b78f68ffb620b30dadfde8882709c1f1c3bc951c37d1ee81d3106b06d40f",
+    "quality": "high",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "restoredJournalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browser": "156.0.8078.79",
+    "home": "Your boat \u00b7 Sable",
+    "contact": "Kelda\nDithmarschen class\n4.38 km",
+    "views": {
+      "exterior.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": -610057075
+      },
+      "moving.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "beam.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "deck.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "quarter.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "stern.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "returned.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "restored.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": -832098558
+      }
+    },
+    "changedAtOneSecond": [
+      "Derrick",
+      "ForeGun",
+      "PortBow",
+      "PortFlak",
+      "PortGun",
+      "PortLight",
+      "PortScrew",
+      "StarboardBow",
+      "StarboardFlak",
+      "StarboardGun",
+      "StarboardLight",
+      "StarboardScrew"
+    ],
+    "changedEnteringPhoto": []
+  },
+  "compact-before": {
+    "sha256": "ecbd43e26e86af799d6dba1cea0f3d3957dc478a50e222c134ea4d766ec70fc1",
+    "quality": "economy",
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "journalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "restoredJournalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browser": "156.0.8078.79",
+    "home": "Your boat \u00b7 Sable",
+    "contact": "Kelda\nDithmarschen class\n4.38 km",
+    "views": {
+      "exterior.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "moving.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "beam.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "deck.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "quarter.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "stern.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "returned.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      },
+      "restored.jpg": {
+        "calls": 1,
+        "triangles": 4332
+      }
+    }
+  },
+  "compact-final": {
+    "sha256": "4a97b78f68ffb620b30dadfde8882709c1f1c3bc951c37d1ee81d3106b06d40f",
+    "quality": "economy",
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "journalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "restoredJournalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browser": "156.0.8078.79",
+    "home": "Your boat \u00b7 Sable",
+    "contact": "Kelda\nDithmarschen class\n4.38 km",
+    "views": {
+      "exterior.jpg": {
+        "calls": 1,
+        "triangles": 10368,
+        "signature": -1397428465
+      },
+      "moving.jpg": {
+        "calls": 1,
+        "triangles": 10368,
+        "signature": -1397428465
+      },
+      "beam.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "deck.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "quarter.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "stern.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "returned.jpg": {
+        "calls": 1,
+        "triangles": 10368,
+        "signature": -1397428465
+      },
+      "restored.jpg": {
+        "calls": 1,
+        "triangles": 10368,
+        "signature": -1397428465
+      }
+    },
+    "changedAtOneSecond": [],
+    "changedEnteringPhoto": [
+      "Derrick",
+      "ForeGun",
+      "PortBow",
+      "PortFlak",
+      "PortGun",
+      "PortLight",
+      "PortScrew",
+      "StarboardBow",
+      "StarboardFlak",
+      "StarboardGun",
+      "StarboardLight",
+      "StarboardScrew"
+    ]
+  },
+  "sync": {
+    "sha256": "a1326d4ce7c07f401e8fc56d3f06f9e2c3d672686ca29a3a2e43458a7412f1f9",
+    "quality": "high",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "restoredJournalSha256": "7ca3875464229f84403275eab959da43eee5dedcbb66e6bcfff30dfbfbe7a2ed",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browser": "156.0.8078.79",
+    "home": "Your boat \u00b7 Sable",
+    "contact": "Kelda\nDithmarschen class\n4.38 km",
+    "views": {
+      "exterior.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": -610057075
+      },
+      "moving.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "beam.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "deck.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "quarter.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "stern.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "returned.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": 1498044433
+      },
+      "restored.jpg": {
+        "calls": 1,
+        "triangles": 24636,
+        "signature": -832098558
+      }
+    },
+    "changedAtOneSecond": [
+      "Derrick",
+      "ForeGun",
+      "PortBow",
+      "PortFlak",
+      "PortGun",
+      "PortLight",
+      "PortScrew",
+      "StarboardBow",
+      "StarboardFlak",
+      "StarboardGun",
+      "StarboardLight",
+      "StarboardScrew"
+    ],
+    "changedEnteringPhoto": []
+  },
+  "construction": {
+    "before": {
+      "platform": "linux",
+      "arch": "x64",
+      "ships": {
+        "Dithmarschen class": {
+          "id": "C05",
+          "triangles": 4332,
+          "samples": [
+            19.1,
+            62.2,
+            14.5,
+            12.7,
+            19.8,
+            15.4,
+            24.1
+          ],
+          "wallMs": 19.1
+        }
+      },
+      "chromium": "156.0.8078.79"
+    },
+    "after": {
+      "platform": "linux",
+      "arch": "x64",
+      "ships": {
+        "Dithmarschen class": {
+          "id": "C05",
+          "triangles": 24636,
+          "samples": [
+            29,
+            18,
+            20.5,
+            14.4,
+            16.7,
+            15.6,
+            17.1
+          ],
+          "wallMs": 17.1
+        }
+      },
+      "chromium": "156.0.8078.79"
+    }
+  }
+}
