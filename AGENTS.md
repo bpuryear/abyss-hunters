@@ -329,3 +329,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/escort-mounts` on #336. Compare six 1987 optional crossings against the shared Auk rig, including moving poses, light, culling and Home. Build owns live events, combat, scheduling and merge.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/period-mounts` on #340. Compare late Cold War fittings in patrols and in the Blender fleet. Check aft placement on Perry and Knox, movement, deck support, distant return and Home. Build owns combat and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/deck-patina` on #344. Compare period silhouettes, surface wear and contact shadows in matched patrols, check movement and distant cost. Build owns live cues and merge.

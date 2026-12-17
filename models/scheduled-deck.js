@@ -13,7 +13,7 @@ const sites=new Map([
     distance:8.85,yaw:-.4}],
   [norway[6],{lamp:[8.7,25.03,-30],mount:[8,25.03,-36],lightMesh:'hood_lamp',figure:'merlin',beats:1,
     distance:10.05,yaw:-.59}],
-  [norway[2],{lamp:[-3.8,14.54,-17],mount:[-3,14.54,-21.5],lightMesh:'box_lamp',figure:'skua',beats:3,offset:2.04,distance:8.48,yaw:.14}]
+  [norway[2],{lamp:[-3.8,14.54,-17],mount:[-3,14.54,-21.5],lightMesh:'box_lamp',baseMesh:'skirt',figure:'skua',beats:3,offset:2.04,distance:8.48,yaw:.14}]
 ])
 for(const site of sites.values()){
   if(!site.lamp)continue

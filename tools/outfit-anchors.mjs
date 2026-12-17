@@ -132,7 +132,8 @@ function locate(unit){
   const figure=Object.keys(families).find(key=>families[key].split(' ').includes(unit.model))
   if(!figure)throw Error('Choose a deck miniature for '+unit.model)
   const seed=[...unit.model].reduce((n,c)=>(31*n+c.charCodeAt(0))>>>0,0)
-  const baseMesh=['gannet','osprey'].includes(figure)?'light_plinth':undefined
+  const baseMesh=['gannet','osprey'].includes(figure)?'light_plinth':
+    ['kite','skua'].includes(figure)?'skirt':undefined
   return {lamp,mount,lightMesh,baseMesh,figure,beats:1+seed%3,offset:(seed%628)/100,weathered:true}
 }
 
