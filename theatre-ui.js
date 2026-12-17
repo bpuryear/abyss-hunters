@@ -109,7 +109,7 @@ export function renderUnits(s,focusId,$,act,showSidebar=true){
     const passage=returnState(s)
     task=b.reports166?patrolOrders(s):b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
     const inside=insideExit(s)
-    if(!b.patrol204&&!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
+    if(b.reports166&&!b.patrol204&&!unlocked(b)&&inside)task=assignment.task+'. Finish this first to use the exit.'
     if(['Locked','Closed'].includes(passage)&&inside)
       $('eta').textContent=b.reports166?(passage==='Closed'?'Exit closed':'Step 1 active'):'Hold '+passage.toLowerCase()
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
@@ -246,7 +246,14 @@ export function withdrawal(s){
 }
 
 export function openingOrders(s){
-  const assignment=roster[s.battle.index]
+  const b=s.battle,assignment=roster[b.index]
+  if(s.single&&!unlocked(b)){
+    // A camera or roster selection can point at a different subject.
+    if(!s.result&&!b.duty&&b.assigned===assignment.id&&assignment.id==='C04'&&
+      watchView(s).contacts.some(v=>v.id===b.assigned&&v.loss===1))
+      return 'Petrel damaged. Sink Petrel to unlock the exit hold.'
+    if(!b.patrol204&&!b.reports166&&insideExit(s))return assignment.task+'. Return hold locked until complete.'
+  }
   return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
 }
 
