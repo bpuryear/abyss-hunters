@@ -233,7 +233,7 @@ export function captainFlow(show,launch,button,home){
           <h3>${delivery||passengers}</h3>
           ${local?`<p>${local}</p>`:''}
         </section>
-        ${!second&&first.yard?`<p class="portYard">${yardSummary(first)}</p>`:''}
+        ${(second??first).yard?`<p class="portYard">${yardSummary(second??first,second?19:18)}</p>`:''}
         <section id="portNext">
           <h3>${nextHeading}</h3>
           <p>${next}</p>

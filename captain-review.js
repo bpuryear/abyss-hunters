@@ -55,14 +55,14 @@ function creditLine(entry,patrol,event){
     ${event?`<button id="patrolEvent${patrol}" data-patrol-event="${patrol}" aria-label="View ${event} for patrol ${patrol}">View ${event}</button>`:''}</p>`
 }
 
-export function yardSummary(report){
+export function yardSummary(report,day=18){
   if(!report.yard)return ''
   const {points,kits}=report.yard
   const jobs=[points&&'restore '+points+' hull '+(points===1?'point':'points'),kits&&'replace '+kits+' repair '+(kits===1?'kit':'kits')].filter(Boolean)
   const ready=readyAt(report)
-  const when=new Date(Date.UTC(1984,5,18,6,0,ready))
+  const when=new Date(Date.UTC(1984,5,day,6,0,ready))
   return 'Yard work · '+duration(ready-report.time)+' to '+jobs.join(' and ')+'. '+
-    'Ready '+when.getUTCDate()+' June at '+when.toISOString().slice(11,19)+' UTC.'
+    (day===19?'Estimated ready ':'Ready ')+when.getUTCDate()+' June at '+when.toISOString().slice(11,19)+' UTC.'
 }
 
 function firstPatrol(report,entry,hasFollowUp,interactive=true){
@@ -140,6 +140,7 @@ function secondPatrol(career,entry){
     <h3>Patrol 2 · 19 June · ${title}</h3>
     <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return':'06:45 at sea'}</p>
     <p>${outcome}</p>
+    ${secondReport?.yard?`<p>${yardSummary(secondReport,19)}</p>`:''}
     ${creditLine(entry,2,event??(returned?'return':'accord'))}
   </section>`
 }
