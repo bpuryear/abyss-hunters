@@ -21,6 +21,8 @@ export function createCurrentTrail(scene){
     group.add(object)
   }
   // Original exterior artwork in local camera space.
+  const legacy=new T.Group()
+  group.add(legacy)
   const enamel={value:new T.Vector3()}
   const colors=[new T.Vector3(.17,.65,.58),new T.Vector3(.92,.56,.12),new T.Vector3(.51,.72,.83)]
   const outline=[
@@ -85,7 +87,7 @@ export function createCurrentTrail(scene){
         gl_FragColor=vec4(light,1.);
       }`
   })
-  group.add(new T.Mesh(shell,coating))
+  legacy.add(new T.Mesh(shell,coating))
   // Swept silhouette cutouts, shaded on both sides.
   const shape=new T.Shape()
   shape.moveTo(2.32,.1);shape.lineTo(2.78,.49);shape.lineTo(3.22,.49)
@@ -103,7 +105,7 @@ export function createCurrentTrail(scene){
   for(const key of ['position','normal']){
     edge.setAttribute(key,new T.Float32BufferAttribute(panels.flatMap(p=>Array.from(p.attributes[key].array)),3))
   }
-  group.add(new T.Mesh(edge,coating))
+  legacy.add(new T.Mesh(edge,coating))
   // A single point call carries the bright centre, broad diffused wash,
   // fine bubble rims, and a few flecks drifting through the foreground.
   const bubbles=new T.BufferGeometry()
@@ -171,9 +173,10 @@ export function createCurrentTrail(scene){
       }
       gl_FragColor=vec4(col,brightness*alpha);
     }`,true)
-  return function draw(progress,seconds,card=0){
+  return function draw(progress,seconds,card=0,showModel=true){
     group.visible=progress!=null
     if(!group.visible)return
+    legacy.visible=showModel
     uniforms.clock.value=seconds
     uniforms.phase.value=progress
     enamel.value.copy(colors[card]??colors[0])
