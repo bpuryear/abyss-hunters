@@ -6,6 +6,9 @@ import {krivak} from './models/krivak.js'
 import {trafalgarSail} from './models/trafalgar-sail.js'
 import {drawMast,installMast} from './models/mast.js'
 import {invincible} from './models/invincible.js'
+import {atlanticStations,atlanticCasing,atlanticTail,victorFairing} from './models/atlantic-hulls.js'
+import {atlanticRange} from './models/atlantic-range.js'
+import {fitPair,installScrews} from './models/atlantic-pair.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
@@ -96,13 +99,14 @@ export function historical(unit,year,playerHull=false,flexible=false){
   }
   // The skin is unindexed for panel colours. Store smooth normals on
   // the hull and fin so fittings and plate edges keep their sharp creases.
-  let sailBase
+  let sailBase,range
   const smooth=[]
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'
-    const stations=detailed?sableProfile():old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
-      [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]]
+    const atlantic=!playerHull&&year===1987&&atlanticStations(unit)
+    const stations=atlantic||(detailed?sableProfile():old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
+      [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]])
     // Normalized axial station, radius and derivative. The paint strips
     // below use these same stations, including their original endpoints.
     function sableProfile(){
@@ -132,7 +136,7 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
       rings.push([z,r,slope])
     }
-    let prev,lastNormals
+    let prev,lastNormals,first
     for(const [k,[z,r,slope]] of rings.entries()){
       const normals=[]
       const ring=Array.from({length:sectors},(_,i)=>{
@@ -151,10 +155,13 @@ export function historical(unit,year,playerHull=false,flexible=false){
         smooth.push(lastNormals[i],normals[j],normals[i])
         tri(color,prev[i],ring[j],ring[i])
       }
+      if(k===0)first=ring
       prev=ring
       lastNormals=normals
     }
-    if(detailed)cap(skinColor,prev.reverse())
+    if(atlantic&&unit.name==='Victor III')victorFairing({tri,smooth},unit)
+    if(atlantic)cap(skinColor,first)
+    if(detailed||atlantic)cap(skinColor,prev.reverse())
     const tower=steam?.02:old?-.02:-.14+(seed%5)*.012
     const y=B*.5,h=B*(steam?.35:old?.51:.57)
     if(old){
@@ -272,6 +279,9 @@ export function historical(unit,year,playerHull=false,flexible=false){
         else pole(iron,[0,top+.14,z+d],[0,top+height,z+d],.105)
         pole(grey,[0,top+.14,z+d],[0,top+height*.58,z+d],.21)
       }
+    }else if(atlantic){
+      if(!flexible)range=atlanticRange(p,stations,sectors)
+      atlanticCasing({block,quad,tri,closeOnly:range?.closeOnly},unit)
     }else if(detailed){
       const normals=(...values)=>{
         values.forEach((v,i)=>{smooth[p.length/3+i]=v})
@@ -328,11 +338,14 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
       skin(0x655a46,ring(.67,42.27),ring(.71,42.01))
       skin(iron,ring(.55,42.5),ring(.67,42.27))
+    }else if(atlantic){
+      atlanticTail({quad,tri},unit)
+      fitPair({block,quad,tri,pole,closeOnly:range?.closeOnly},unit,stations)
     }else{
       block(skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
       block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
     }
-    if(!old){
+    if(!old&&!atlantic){
       // Fictional yard finish. Trace the actual faceted plating so the
       // fine raised strips sit flush on the hull at every viewing angle.
       const soot=0x10191d,pewter=0x485256,stone=0xbdbba5
@@ -604,6 +617,11 @@ export function historical(unit,year,playerHull=false,flexible=false){
   if(sailBase)root.userData.sailBase=sailBase
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
+  if(range){
+    root.children[0].material.defines={ABYSS_ATLANTIC:1}
+    range.install(root,geo)
+    installScrews(root,unit)
+  }
   if(mastRig)installMast(root,mastRig)
   return root
 }

@@ -33,6 +33,10 @@ export function skySheen(root){
       float transitRim=pow(1.-clamp(dot(normal,transitEye),0.,1.),3.);
       float wetSky=smoothstep(.01,.65,transitRay.y)*smoothstep(-.2,1.,yardPos.y);
       float glint=wetSky*(.22+.78*transitRim)*(.64+.52*mottling)*(1.-charred);
+      #ifdef ABYSS_ATLANTIC
+        // A thin wet line along rounded shoulders. Suppress flat plane flashes.
+        glint*=.18+1.18*smoothstep(.08,.56,abs(yardNormal.x));
+      #endif
       #ifdef SUB_FINISH
         outgoingLight+=vec3(.075,.093,.106)*glint;
       #else

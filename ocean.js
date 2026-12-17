@@ -910,7 +910,8 @@ export function createOcean(canvas){
  scene.add(rim)
  // Animate the same filtered light field for both vessels at their displayed depths.
  function filteredLight(model,level){
-  for(const mesh of model.children){
+  const meshes=model.userData.spinScrew?[...model.children,...model.children[0].children]:model.children
+  for(const mesh of meshes){
    mesh.material.onBeforeCompile=shader=>{
      if(model.userData.sailBase)shader.uniforms.sailBase={value:model.userData.sailBase}
      shader.uniforms.abyssClock=uniforms.t
@@ -998,7 +999,7 @@ export function createOcean(canvas){
        filteredLight(m,m.userData.level)
      }
      weatherHull(m)
-     if(unit.model)skySheen(m)
+     if(unit.model||m.userData.setHullDetail)skySheen(m)
      if(id==='Sable')m.userData.setGrounding=installGrounding(m,unit)
      scene.add(m)
      models.set(key,m)
@@ -1327,8 +1328,17 @@ export function createOcean(canvas){
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
      m.userData.animateDeck?.(s.time+fraction,c.speed,localStorm(c.y),
        !eco&&m.position.distanceTo(camera.position)<900,c.loss)
+     if(m.userData.setHullDetail){
+       const distance=Math.max(1,camera.position.distanceTo(m.position))
+       const ppm=.5*height*camera.projectionMatrix.elements[5]/distance
+       m.userData.setHullDetail(eco?0:ppm)
+       m.userData.spinScrew(s.time+fraction,c.speed??0,c.loss??0,ppm)
+     }
      if(naval)m.userData.detail(!eco&&m.position.distanceTo(camera.position)<650)
-     if(kind==='ship'||naval&&kind==='sub'&&!c.depth){
+     // The surfaced Canadian transit also displaces water. Keep the
+     // diving contact on its existing depth and sinking animation.
+     const surfaced=m.userData.spinScrew&&c.id!=='C04'&&!c.depth
+     if(kind==='ship'||surfaced||naval&&kind==='sub'&&!c.depth){
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
@@ -1347,7 +1357,7 @@ export function createOcean(canvas){
        const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,localStorm(c.y))
        m.rotation.z=pose.roll
        m.rotation.x=pose.pitch
-       m.position.y+=pose.heave
+       m.position.y+=pose.heave-(surfaced?1.15:0)
      }
      if(c.loss){
        if(kind==='ship'){
