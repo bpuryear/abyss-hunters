@@ -29,16 +29,21 @@ export function observeForecasts(panel){
   observer.observe(readings)
 }
 
+// Booking changes the hold, not the path. Reuse visits to the destination
+// even when the player books the other exit before switching to this one.
+function bookingOutcome(s,visits,schedule,divert=false){
+  if(schedule.unknown||!exitOffer(s))return
+  const booked=structuredClone(s)
+  if(!bookExit(booked)||divert&&!order(booked,'selectExit'))return
+  const finish=holdWindow(booked,visits,schedule)
+  if(finish)return {finish,hold:booked.goal.hold}
+}
+
 function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const {projection,finish,noWindow,eta,visits}=projectHold(s,schedule,restartSpeed)
-  // Booking changes the required hold, not the path. Count the same visits
-  // again so a shorter hold can clear a closure that resets the longer one.
-  let bookedFinish
   const career=s.battle.career
-  if(s===live&&career&&!career.ferry&&!career.legacy&&eta&&!schedule.unknown&&exitOffer(s)){
-    const booked=structuredClone(s)
-    if(bookExit(booked))bookedFinish=holdWindow(booked,visits,schedule)
-  }
+  const bookedFinish=s===live&&career&&!career.ferry&&!career.legacy&&eta
+    ? bookingOutcome(s,visits,schedule)?.finish : undefined
   // Count only consecutive clear ticks immediately before the posted closure.
   // Arrival alone cannot tell us about an earlier interruption or re-entry.
   const closure=schedule.windows.find(w=>w.campaign&&w.start>s.time&&w.start<finish)
@@ -131,10 +136,12 @@ export function comparePassages(s){
     alternate.entry==='No entry'&&!alternate.schedule.unknown){
     const boat=structuredClone(proposed)
     guideReturn(boat,order)
-    const route=estimate(boat,boat,alternate.schedule)
+    const route=projectHold(boat,alternate.schedule)
+    const booking=bookingOutcome(boat,route.visits,alternate.schedule)
+    const diversion=bookingOutcome(s,route.visits,alternate.schedule,true)
     // Only plot the optional turn when its finish is public and achievable.
     if(route.finish&&!(lossAt<=route.finish))guidedTrack=route.projection
-    alternate.guided={speed:boat.targetSpeed,finish:route.finish,bookedFinish:route.bookedFinish}
+    alternate.guided={speed:boat.targetSpeed,finish:route.finish,bookedFinish:booking?.finish,diversion}
   }
   return {statement,deadline:s.deadline,lossAt,crew,goal:proposed.goal,current,alternate,guidedTrack,speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
 }
@@ -266,6 +273,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
       notes.push('Auto '+guided.speed+' kn · Est. finish '+stamp(guided.finish))
       if(offer&&guided.bookedFinish&&!(lossAt<=guided.bookedFinish))
         notes.push('If '+lane.title.replace(' exit','')+' booked · 90 s · '+stamp(guided.bookedFinish))
+      const diversion=guided.diversion
+      if(offer&&diversion&&!(lossAt<=diversion.finish))
+        notes.push('Book '+current.lane.title.replace(' exit','')+' → '+lane.title.replace(' exit','')+' · '+diversion.hold+' s · '+stamp(diversion.finish))
     }
     return (offer&&!bars&&!pin&&!option?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
@@ -323,9 +333,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
     ${neither&&current.revised?'<p>Unbooked waits swap if Fjord arrives alone before your wait begins.</p>':''}
     ${comparison}
     ${warning}
-    ${offer?`<p>Stripes mark traffic. ${pending?(s.battle.patrol204?'After completion or expiry, ':'After the objective, '):''}${pending?'stay':'Stay'} inside for the listed wait.</p>
-    ${alternate.guided?'<p>Switching keeps orders on manual helm. Press Q again for Auto or booking.</p>':
-      `<p>Switching keeps helm orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>`}`:exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
+    ${offer&&alternate.guided&&!pending?`<p>Stay inside. Stripes mark traffic.</p>
+    <p>Select ${alternate.lane.title.replace(' exit','')}, then Q for Auto or booking.</p>`:offer?`<p>Stripes mark traffic. ${pending?(s.battle.patrol204?'After completion or expiry, ':'After the objective, '):''}${pending?'stay':'Stay'} inside for the listed wait.</p>
+    <p>Switching keeps helm orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>`:exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
     <p>${unlocked(s.battle)?'Stay':s.battle.patrol204?'After completion or expiry, stay':'After the objective, stay'} inside the selected exit for ${showHolds?'the time shown':s.goal.hold+' s'}. ${current.revised&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Stripes mark traffic.'}</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${unlocked(s.battle)?'':'Finish the objective first. '}${showHolds?'Stay inside for the time shown.':'Stay inside for '+s.goal.hold+'&nbsp;s.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
     </div>

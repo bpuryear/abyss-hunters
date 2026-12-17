@@ -144,8 +144,10 @@ async function checkGuided(page){
     assert.doesNotMatch(await review.innerText(),/06:27:07|06:28:25|194 s lost/)
     return
   }
+  const cue='Select West, then Q for Auto or booking.'
+  await visibleLine(review.locator('p').filter({hasText:cue}),cue)
   for(const [section,text] of [[east,'194 s lost'],[west,'Auto 9 kn · Est. finish 06:27:07 UTC'],
-    [west,'If West booked · 90 s · 06:28:25 UTC']]){
+    [west,'If West booked · 90 s · 06:28:25 UTC'],[west,'Book East → West · 210 s · 06:30:25 UTC']]){
     const line=section.locator('p').filter({hasText:text})
     await visibleLine(line,text)
   }
@@ -332,9 +334,11 @@ async function play(width,height,scale,choice,time=510,raw=initial){
     assert.equal(run.before.mode,'Sable · Auto · East exit')
     assert.equal(run.before.speed,'9')
     const manualOrders={...run.before,mode:'Sable · Manual helm'}
+    if(!baseline)await checkGuided(p)
     if(manual){
       assert.deepEqual(await action('confirmPassage'),manualOrders)
       run.manualReview=await compare()
+      assert.doesNotMatch(run.manualReview,/Book East → West/)
     }
     const exit=manual?'West':'East'
     const terms=baseline?'Both waits become fixed. Arrival may vary.':
@@ -350,10 +354,12 @@ async function play(width,height,scale,choice,time=510,raw=initial){
       const view=await compare()
       assert.equal(await panel.locator('[data-act=bookExit]').count(),0)
       assert.match(view,/East exit booked at 06:08:30 UTC\. Both holds fixed/)
+      assert.doesNotMatch(view,/Book East → West/)
       assert.match(view,/Hold 210 s\s+West exit/i)
       return view
     }
     run.receipt=await receipt()
+    if(!baseline)assert.match(run.receipt,/Auto 9 kn · Est. finish 06:30:25 UTC/)
     await shot('receipt')
     run.manual=await action('confirmPassage')
     assert.deepEqual(run.manual,manualOrders)
