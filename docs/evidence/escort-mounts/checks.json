@@ -1,0 +1,267 @@
+{
+  "base": "4bbc1e12",
+  "withMain": "847c3ef050cadcae47f35b181646881021f90002",
+  "unchangedCostRows": 168,
+  "budget": [
+    {
+      "model": "perry",
+      "figure": "merlin",
+      "old_near": 17874,
+      "near_total": 18938,
+      "distant_total": 9580,
+      "near_draws": 4,
+      "distant_draws": 2
+    },
+    {
+      "model": "knox",
+      "figure": "merlin",
+      "old_near": 15522,
+      "near_total": 16586,
+      "distant_total": 8178,
+      "near_draws": 5,
+      "distant_draws": 2
+    },
+    {
+      "model": "sovremenny",
+      "figure": "kite",
+      "old_near": 16758,
+      "near_total": 17835,
+      "distant_total": 9821,
+      "near_draws": 4,
+      "distant_draws": 2
+    },
+    {
+      "model": "kashin",
+      "figure": "kite",
+      "old_near": 22718,
+      "near_total": 23795,
+      "distant_total": 10472,
+      "near_draws": 5,
+      "distant_draws": 2
+    },
+    {
+      "model": "suffren",
+      "figure": "gannet",
+      "old_near": 30328,
+      "near_total": 31176,
+      "distant_total": 12777,
+      "near_draws": 4,
+      "distant_draws": 2
+    },
+    {
+      "model": "leygues",
+      "figure": "gannet",
+      "old_near": 12272,
+      "near_total": 13120,
+      "distant_total": 3582,
+      "near_draws": 4,
+      "distant_draws": 2
+    }
+  ],
+  "rigPlayback": [
+    {
+      "id": "perry",
+      "frames": 288,
+      "delta": 4.4158018286388767e-07,
+      "bytes": 197908
+    },
+    {
+      "id": "knox",
+      "frames": 288,
+      "delta": 5.17365018215532e-07,
+      "bytes": 197904
+    },
+    {
+      "id": "sovremenny",
+      "frames": 288,
+      "delta": 5.651840351283965e-07,
+      "bytes": 202008
+    },
+    {
+      "id": "kashin",
+      "frames": 288,
+      "delta": 4.776918552940046e-07,
+      "bytes": 201988
+    },
+    {
+      "id": "suffren",
+      "frames": 288,
+      "delta": 4.810668484400704e-07,
+      "bytes": 184092
+    },
+    {
+      "id": "leygues",
+      "frames": 288,
+      "delta": 4.3885706324520157e-07,
+      "bytes": 184092
+    }
+  ],
+  "support": [
+    {
+      "model": "perry",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "0.3542",
+      "clear_m": "0.65",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "perry",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "1.3200",
+      "clear_m": "1.71",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "0"
+    },
+    {
+      "model": "sovremenny",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3542",
+      "clear_m": "0.57",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "sovremenny",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "1.3200",
+      "clear_m": "1.65",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    },
+    {
+      "model": "kashin",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000005",
+      "foot_m": "0.3650",
+      "clear_m": "0.72",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "kashin",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "1.3200",
+      "clear_m": "1.71",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "0"
+    },
+    {
+      "model": "knox",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "0.3650",
+      "clear_m": "0.52",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "knox",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "1.3200",
+      "clear_m": "1.58",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    },
+    {
+      "model": "suffren",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3542",
+      "clear_m": "0.41",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "suffren",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "1.3200",
+      "clear_m": "1.7",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "0"
+    },
+    {
+      "model": "leygues",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.59",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "leygues",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "1.3200",
+      "clear_m": "1.62",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    }
+  ],
+  "fleet": {
+    "blender": "4.3.2",
+    "bytes": 62398661,
+    "animated_parts": 909,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288."
+  },
+  "vessels": 174,
+  "files": {
+    "Viewer.html": "04a525a43a136d4ddf7728e0885bfbfa6c05c10f90c2d230d75f688661e8f725",
+    "Abyss.html": "7ed1698fdbadd6e487edd56f6102272fea340b8e55e87db22227f638c19220ee",
+    "Fleet.blend": "bcd185713391464cc3fe617559c46e6985a9b51f0bbac555b465525a77216687",
+    "Escorts.blend": "90397d851ba82f50c14e2564110742a0c33e19e5e99f1fff1b1f72fd7b2d7645"
+  },
+  "parts": {
+    "gannet": "ad726a241dc8a668e23c4ade91c72315c03c6ddf58466c32b8fa857ac1d9c89c",
+    "gannet_top": "6077dad958594be09024133adb9a8d78c01accf4f755573c613097761d49fe15",
+    "kite": "6611daef4c98984550cbb2c181b5e0eedf16cc948902ce94f791cc6d635cdce4",
+    "kite_top": "3672aa197ed249e25ae463a81bfc9d4d9511b7932abda11352a946eff69fc98c",
+    "merlin": "e4c76df6bc65dcdca03a9bee7d7d0cc1a6f3d94ab0d99aa23e14b1a9a6539519",
+    "merlin_top": "04130e636c3b2c32ec35c11594c412c20253609dc41edc3342204e28ea7b5003"
+  }
+}

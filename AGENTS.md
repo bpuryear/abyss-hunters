@@ -325,3 +325,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/baltic-north` on #330. [Review the remaining Baltic families](docs/BALTIC_NORTH.md) in optional Coastal drill 4 and 5. Compare both Swedish submarines, working decks, scale, distance transitions, Home and reload. Build owns geography, ordinary scheduling, gameplay and merge.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/tern-pair` on #334. Check Tern's fictional AA rig alongside the searchlight, camera framing, a moving game cue, distance return and damage restoration. Build owns combat, live targets, scheduling and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/escort-mounts` on #336. Compare six 1987 optional crossings against the shared Auk rig, including moving poses, light, culling and Home. Build owns live events, combat, scheduling and merge.

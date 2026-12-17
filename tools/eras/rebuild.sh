@@ -30,11 +30,12 @@ node tools/wave3/pack-refit.mjs "$out"
 node tools/pack-naval.mjs "$out" --yard
 blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave3/outfit.py -- "$out/props"
 blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave3/arcade.py -- "$out/props"
-for script in brass_lamp hood_lamp box_lamp canvas_pod enamel maple
+for script in brass_lamp hood_lamp box_lamp canvas_pod enamel maple puffin bison petrel loon auk orca tern merlin kite gannet
 do
   blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out/props"
 done
 node tools/pack-outfit.mjs "$out/props"
+node tools/pack-deck-pair.mjs "$out/props"
 node tools/outfit-anchors.mjs
 node tools/wave3/check.mjs "$out"
 node tools/check-naval.mjs "$out"

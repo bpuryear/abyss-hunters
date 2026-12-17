@@ -36,7 +36,10 @@ const families={
   bison:'spruance ticonderoga belknap leahy california adams',
   petrel:'koni nanuchka slava udaloy kiev kirov kresta1 kresta2 kynda',
   loon:'tourville iroquois annapolis stlaurent restigouche',
-  auk:'coutinho estienne hvid leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
+  merlin:'perry knox',
+  kite:'sovremenny kashin',
+  gannet:'suffren leygues',
+  auk:'coutinho estienne hvid bristol garcia brooke narvik kortenaer skram juel wielingen hamburg'
 }
 
 function locate(unit){
