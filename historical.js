@@ -1,5 +1,6 @@
 import * as T from 'three'
 
+import {capitalDeck} from './models/capital-deck.js'
 import {drawMast,installMast} from './models/mast.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
@@ -65,6 +66,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
   // its lathed surface so fittings and plate edges keep their sharp creases.
   let sailBase
   const smooth=[]
+  if(year===1987&&shape==='capital'&&unit.name==='Iowa')
+    return capitalDeck({block,pole,quad,tri},p,c)
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'

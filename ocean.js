@@ -1324,6 +1324,8 @@ export function createOcean(canvas){
      }
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
+     m.userData.animateDeck?.(s.time+fraction,c.speed,localStorm(c.y),
+       !eco&&m.position.distanceTo(camera.position)<900,c.loss)
      if(naval)m.userData.detail(!eco&&m.position.distanceTo(camera.position)<650)
      if(kind==='ship'||naval&&kind==='sub'&&!c.depth){
        const index=uniforms.hullCount.value
