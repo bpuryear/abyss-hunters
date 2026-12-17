@@ -16,13 +16,18 @@ const marker='renderer.render(scene,camera)'
 assert.equal(source.split(marker).length,2)
 // Compare only the existing emitter's eligibility. This never edits game files.
 const expanded=process.argv.includes('--expanded')
-const gate="detailed||naval&&kind==='ship'"
+const baseline=process.argv.includes('--baseline')
+assert.ok(!(expanded&&baseline))
+const gate='focusedBreaker(unit,year)'
 assert.equal(source.split(gate).length,2)
-const variant=expanded?source.replace(gate,
-  "detailed||(naval||year===1987&&['Invincible','Iowa'].includes(unit?.name))&&kind==='ship'"):source
-const instrumented=variant.replace(marker,marker+`
-window.stats={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
-  ...renderer.info.memory,slot:uniforms.breakerIndex.value,focus:focus?.id,
+const variant=baseline?source.replace(gate,'naval'):expanded?source.replace(gate,
+  "(naval||year===1987&&['Invincible','Iowa'].includes(unit?.name))"):source
+const instrumented=variant
+  .replace('breaker.begin()', 'breaker.begin();window.sprays=0')
+  .replace('if(breaking)breaker.show', 'if(breaking)window.sprays++;if(breaking)breaker.show')
+  .replace(marker,marker+`
+window.stats={sprays:window.sprays,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+  ...renderer.info.memory,slot:uniforms.breakerIndex.value,focus:focus?.id??null,
   eye:camera.position.toArray(),rotation:camera.quaternion.toArray()}`)
 const probe=`
 import {startEncounter} from './planner.js'
@@ -51,7 +56,7 @@ window.begin=({seed,fps,eco,angle,rest,control})=>{
   draw.cut()
   draw.sample(s)
   const orbit=angle==='bow'?{azimuth:.55,elevation:-.07,zoom:1}:undefined
-  window.frame=n=>{
+  window.frame=(n,home=false)=>{
     const fraction=n%fps/fps
     if(n&&!fraction){
       poses.sample(s)
@@ -63,7 +68,7 @@ window.begin=({seed,fps,eco,angle,rest,control})=>{
     const view={...watchView(pose)}
     if(rest)view.contacts=view.contacts.map(c=>c.id===id?{...c,...start,speed:0}:c)
     const t=clock.advance(n?1000/fps:0,false)
-    draw(view,t,eco,id,0,n/fps,false,false,0,undefined,fraction,orbit,false,poseFraction)
+    draw(view,t,eco,home?null:id,0,n/fps,false,false,0,undefined,fraction,orbit,false,poseFraction)
     return {...window.stats,t,subject:positionOf(view.contacts.find(c=>c.id===id)),
       width:canvas.width,height:canvas.height,jpeg:canvas.toDataURL('image/jpeg',.95).split(',')[1]}
   }
@@ -100,10 +105,10 @@ try{
   const page=await browser.newPage({viewport,offline:true}),errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.addScriptTag({content:bundle.text})
-  const config={seed,fps,eco,angle,rest,control,expanded}
+  const config={seed,fps,eco,angle,rest,control,expanded,baseline}
   const ship=await page.evaluate(c=>window.begin(c),config)
   assert.equal(ship.name,control?'Oliver Hazard Perry':seed===4?'Invincible':'Iowa')
-  const base=[out+'/'+ship.name.replaceAll(' ','_'),angle,quality,state].join('-')+(expanded?'-expanded':'')
+  const base=[out+'/'+ship.name.replaceAll(' ','_'),angle,quality,state].join('-')+(expanded?'-expanded':baseline?'-baseline':'')
   const frames=[]
   const tmp=await mkdtemp(out+'/frames-')
   try{
@@ -116,12 +121,21 @@ try{
       assert.equal(data.height,eco?300:900)
       assert.ok(Math.abs(data.t-n/fps)<1e-9)
       assert.equal(data.subject.speed,rest?0:ship.start.speed)
-      if(rest||eco||!(control||expanded))assert.equal(data.slot,-1)
+      if(rest||eco||!(control||expanded||seed===5&&!baseline))assert.equal(data.slot,-1)
       else assert.ok(data.slot>=0&&data.slot<3)
+      assert.equal(data.sprays,data.slot<0?0:1)
       frames.push({...data,ms})
       await writeFile(tmp+'/'+n+'.jpg',Buffer.from(jpeg,'base64'))
       if(!n)console.log(base,ship.start.speed,data.calls,data.slot,ms)
     }
+    // Return focus to Sable on the next tick, outside the encoded interval.
+    const home=await page.evaluate(n=>{
+      const {focus,slot,sprays,t}=window.frame(n,true)
+      return {focus,slot,sprays,t}
+    },fps*12)
+    assert.equal(home.focus,null)
+    assert.equal(home.slot,-1)
+    assert.equal(home.sprays,0)
     await page.close()
     assert.deepEqual(errors,[])
     const last=frames.at(-1).subject
@@ -130,7 +144,7 @@ try{
     checkMatch(angle+'-'+quality,frames)
     execFileSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',tmp+'/%d.jpg',
       '-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',base+'.mp4'])
-    const log={config,ship,viewport,browser:browser.version(),bundle:createHash('sha256').update(bundle.contents).digest('hex'),distance,frames}
+    const log={config,ship,viewport,browser:browser.version(),bundle:createHash('sha256').update(bundle.contents).digest('hex'),distance,home,frames}
     await writeFile(base+'.json',JSON.stringify(log))
     console.log(base,distance,frames.reduce((a,f)=>a+f.ms,0)/1000)
   }finally{await rm(tmp,{recursive:true})}

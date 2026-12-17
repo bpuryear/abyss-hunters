@@ -28,7 +28,7 @@ import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
 import {bridgeRise,orbitDistance,followPitch,submergedOrbit,transitOrbit} from './scale.js'
-import {bowFoam} from './bow-foam.js'
+import {bowFoam,focusedBreaker} from './bow-foam.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
 import {floatPose,eyeWave,seaShader as swell} from './float.js'
@@ -1357,7 +1357,7 @@ export function createOcean(canvas){
        const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
        // The focused spray is independent of the three waterline slots.
        // Thin the painted rim only if this vessel actually has one.
-       const breaking=(detailed||naval&&kind==='ship'&&focus===c&&!eco)&&!submerged&&!light&&!c.loss&&c.speed>0
+       const breaking=(detailed||focus===c&&kind==='ship'&&!eco&&focusedBreaker(unit,year))&&!submerged&&!light&&!c.loss&&c.speed>0
        if(breaking)breaker.show(m,length,beam,c.speed)
        if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
          if(breaking)uniforms.breakerIndex.value=index

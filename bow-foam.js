@@ -1,6 +1,12 @@
 import * as T from 'three'
 import {seaShader} from './float.js'
 
+// Scheduled Iowa uses the historical hull without a model key. Its thin
+// painted waterline alone read as slow during the #383 cruise comparison.
+export function focusedBreaker(unit,year){
+  return !!unit?.model||year===1987&&unit?.name==='Iowa'
+}
+
 // Both shoulders and the suspended spray share one transparent draw. Positions
 // store surface parameters, so changing ships never rebuilds a vertex buffer.
 function breaker(){

@@ -156,3 +156,25 @@ Three fresh Astra 6.3 readers per ship saw the uncropped A/B pair first, with fi
 | 3 | B | X | Less sure of absolute speed. Faint stern gap on both runs. |
 
 All three identified the right-hand bow and rated baseline cruise and rest correctly. All three preferred the added bow effect, with no ties or reported double rim. The separate stern crop shows a patch of lighter water behind a dark gap on both runs, baseline above experimental. No new emitter at the stern. The extra bow spray costs one draw, from four to five. Keep the current broadside path under #1's instruction to skip extra spray where motion already reads clearly.
+
+### Iowa at 12.10 kn
+
+[Comparison](evidence/transit-motion/Iowa-beam-high.mp4) · [96 samples per run](evidence/transit-motion/Iowa-beam-high.json)
+
+| Reader | Faster clip | Preferred cruise | Observation |
+| --- | --- | --- | --- |
+| 1 | B | X | Baseline slow, possibly cruising. Added crest broke against the hull and tapered aft. |
+| 2 | A | X | Low confidence in baseline speed difference. Added spray read even at reduced size. |
+| 3 | B | Y | Larger baseline frames helped. Added bow spray stood out against a faint stern wake. |
+
+All three identified the right-hand bow and the stationary control correctly. All described the moving baseline as slow. Each preferred the expanded path for cruise. No ties, detached patches or duplicated rims reported. All three found the spray a little bright or concentrated relative to the weak stern wake. That imbalance remains open.
+
+**Decision** · Enable the existing focused effect for 1987 Iowa only among these two ships. It uses one shared batch and the existing painted rim reduction. No extra emitter, shader pass, hull edits or simulation changes. At this angle Iowa went from three draws and 201,408 triangles to four and 204,888. Invincible's experiment went from four and 209,838 to five and 213,318. Perry already used five draws. Each spray run added one geometry and no texture relative to its own baseline. These are scene counters. Hardware timing and peak memory remain unverified.
+
+Use `ANGLES=beam QUALITY=high node tools/transit-selection.mjs 5 --motion` for the shipped Iowa path. Add `--baseline` for the previous gate or `--expanded` for both ships. Substitute 4 for the carrier. For this comparison the archived standalone harness at c133cfa8 used the old gate by default. The current harness also counts spray calls independently of the rim slot and checks that returning the camera to Sable on the next tick clears both.
+
+### Release verification
+
+[Before](evidence/transit-motion/iowa-before.webp) · [After](evidence/transit-motion/iowa-after.webp) · [Game replay](evidence/transit-motion/iowa-after.json) · [Spray checks](evidence/transit-motion/iowa-release.json) · [Perry control](evidence/transit-motion/perry.mp4) and [log](evidence/transit-motion/perry.json)
+
+The offline Iowa patrol at 1440×900, 120% UI matched all six prior ship and camera readings and the saved journal hash through pause, Photo, Home, reload and reacquisition. The separate renderer check at FPS=1 for twelve seconds used one spray call at speed on High. Both the slot and call count cleared when the camera returned to Sable. Rest and Economy had no spray. Both Economy check films matched the earlier FPS=1 films byte for byte. The existing Perry control used five draws and slot zero in all 96 samples. The browser build, offline bundle and 1,889 Node tests passed. Additional bow and quarter comparisons, player trials and M2 performance are still open.
