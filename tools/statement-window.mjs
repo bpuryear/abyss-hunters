@@ -47,7 +47,7 @@ async function play(width,height,scale){
   assert.equal(run.hint,(baseline?'Next 6 min':'Until statement')+' · Course unchanged')
   await shot('compare')
   assert.match(run.review,/06:44:59 UTC/)
-  assert.match(run.review,/Esc keeps paused/)
+  assert.match(run.review,baseline?/Esc keeps paused/:/All choices stay paused · Esc keeps (East|West) exit/)
   if(baseline)assert.match(run.review,/Limit 1440:00/)
   else{
     assert.match(run.review,/Reykjavík statement expected 06:45 UTC · 00:01/)
