@@ -1,5 +1,7 @@
 # Iowa in the Norwegian Sea
 
+For the subsequent close-in mounts, indexed mesh, revised budgets and four additional rigs, see [1987 Iowa refit](IOWA_GUARD.md).
+
 Choose **New patrol → Custom → Coastal drill**. Keep **Scheduled traffic**, use **Advanced** to set encounter **5**, then start. In the exterior, open Stations → Contacts and follow **Transit · Iowa**. Watch all three main turrets turn. Zoom in from above the beam to separate the six twin mounts. Use **P** for the beam and quarter views, **Esc** to return and **Home** to go back to Sable.
 
 ![Iowa during a Coastal drill patrol](evidence/iowa-battery/quarter.webp)

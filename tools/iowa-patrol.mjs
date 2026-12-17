@@ -9,7 +9,11 @@ import {chromium} from 'playwright-core'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
-const twins=process.env.TWINS==='1'
+// GUARDS=1 checks the four rotating close-in mounts and their separate elevation.
+const economy=process.env.QUALITY==='economy'
+const quality=economy?'economy':'balanced'
+const guards=process.env.GUARDS==='1'
+const twins=guards||process.env.TWINS==='1'
 const scale=Number(process.env.SCALE||100)
 const viewport=process.env.DESKTOP==='1'?{width:1920,height:1080}:process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/iowa-patrol'
@@ -18,14 +22,14 @@ const hash=data=>createHash('sha256').update(data).digest('hex')
 const ship=vesselFor({region:2,transit:''},'P6')
 assert.equal(ship.name,'Iowa')
 const body=await readFile(file),url='http://localhost/play'
-const report={sha256:hash(body),viewport,scale,ship,shots:[],errors:[],passed:false}
+const report={sha256:hash(body),viewport,scale,quality,ship,shots:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 try{
   report.browser=browser.version()
   const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,quality})}]}
   ]}})
   p.setDefaultTimeout(45000)
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -56,6 +60,12 @@ try{
             window.hull.twins=(root.userData.secondaries??[]).map(t=>({
               pivot:t.pivot,corner:vertex(t.ranges[0][0]),
               muzzles:t.rifles.map(r=>vertex(r.ranges.at(-1)[1]-1))
+            }))
+          }
+          if(root.userData.guards){
+            const xyz=i=>[points.getX(i),points.getY(i),points.getZ(i)]
+            window.hull.guards=root.userData.guards.map(t=>({
+              base:xyz(t.ranges[0][0]),tip:xyz(t.rifles[0].ranges.at(-1)[1]-1)
             }))
           }
           for(const house of root.userData.battery??[]){
@@ -142,8 +152,14 @@ try{
   assert.ok(quarter.eye[2]<-100&&quarter.eye[0]>100)
   if(initial.rifles.length||process.env.BATTERY==='1'){
     assert.equal(initial.rifles.length,9)
-    initial.rifles.forEach((xyz,i)=>assert.notDeepEqual(moving.rifles[i],xyz))
-    assert.deepEqual(moving.rifles,beam.rifles)
+    if(economy){
+      assert.equal(moving.triangles,initial.triangles)
+      assert.ok(beam.triangles>moving.triangles)
+      assert.deepEqual(moving.rifles,initial.rifles)
+    }else{
+      initial.rifles.forEach((xyz,i)=>assert.notDeepEqual(moving.rifles[i],xyz))
+      assert.deepEqual(moving.rifles,beam.rifles)
+    }
     assert.deepEqual(quarter.rifles,beam.rifles)
   }
   assert.deepEqual(beam.position,quarter.position)
@@ -152,7 +168,10 @@ try{
     assert.equal(moving.twins.length,6)
     assert.equal(new Set(initial.twins.map(t=>t.pivot.join())).size,6)
     assert.equal(new Set(initial.twins.flatMap(t=>t.muzzles.map(v=>v.join()))).size,12)
-    initial.twins.forEach(({pivot,corner,muzzles},i)=>{
+    if(economy){
+      assert.deepEqual(moving.twins,initial.twins)
+      assert.notDeepEqual(beam.twins,moving.twins)
+    }else initial.twins.forEach(({pivot,corner,muzzles},i)=>{
       const next=moving.twins[i]
       assert.equal(muzzles.length,2)
       assert.equal(next.muzzles.length,2)
@@ -164,8 +183,18 @@ try{
       assert.notDeepEqual(next.corner,corner,`Stationary housing ${i}`)
       muzzles.forEach((v,j)=>assert.notEqual(next.muzzles[j][1],v[1],`Fixed elevation ${i}/${j}`))
     })
-    assert.deepEqual(beam.twins,moving.twins)
-    assert.deepEqual(quarter.twins,moving.twins)
+    if(!economy)assert.deepEqual(beam.twins,moving.twins)
+    assert.deepEqual(quarter.twins,beam.twins)
+  }
+  if(guards){
+    assert.equal(initial.guards.length,4)
+    if(economy){
+      assert.deepEqual(moving.guards,initial.guards)
+      assert.notDeepEqual(beam.guards,moving.guards)
+    }else for(const [i,{base,tip}] of initial.guards.entries()){
+      assert.notDeepEqual(moving.guards[i].base,base)
+      assert.notEqual(moving.guards[i].tip[1],tip[1])
+    }
   }
   if(process.env.CLOSE==='1'){
     const close=await angle('beam',-800,'starboard')
@@ -184,8 +213,11 @@ try{
   await press('Escape')
   const returned=await shot('returned')
   assert.deepEqual(returned.eye,moving.eye)
-  assert.deepEqual(returned.rifles,beam.rifles)
+  assert.deepEqual(returned.rifles,moving.rifles)
+  assert.equal(returned.triangles,moving.triangles)
   if(twins)assert.deepEqual(returned.twins,moving.twins)
+  if(guards)for(const shot of report.shots.slice(2))
+    assert.deepEqual(shot.draw.guards,shot.draw===returned?moving.guards:beam.guards,shot.file)
   await press('Home')
   await tick(1200)
   report.home=await p.textContent('#watch span')
@@ -212,7 +244,7 @@ try{
   // A reload starts on the saved tick without a fractional frame.
   if(initial.rifles.length||twins){
     const ref=historical(ship,1987),data=ref.userData
-    data.animateDeck(1,0,0,true,0)
+    data.animateDeck(1,0,0,!economy,0)
     const p=ref.children[0].geometry.attributes.position
     const savedPose=data.battery.flatMap(t=>t.rifles.map(r=>{
       const i=r.ranges[0][1]-1
@@ -221,6 +253,9 @@ try{
     assert.deepEqual(restored.rifles,savedPose)
     if(twins){
       const vertex=i=>[p.getX(i),p.getY(i),p.getZ(i)]
+      if(guards)assert.deepEqual(restored.guards,data.guards.map(t=>({
+        base:vertex(t.ranges[0][0]),tip:vertex(t.rifles[0].ranges.at(-1)[1]-1)
+      })))
       assert.deepEqual(restored.twins,data.secondaries.map(t=>({
         pivot:t.pivot,corner:vertex(t.ranges[0][0]),
         muzzles:t.rifles.map(r=>vertex(r.ranges.at(-1)[1]-1))
@@ -228,6 +263,7 @@ try{
     }
   }
   assert.equal(await journal(),saved)
+  report.restoredJournalSha256=hash(await journal())
   // Optional continuous 1x clip, using the ordinary exterior camera.
   if(process.env.CLIP==='1'){
     await mkdir(out+'/frames',{recursive:true})

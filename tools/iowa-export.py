@@ -82,8 +82,9 @@ def build(data, path):
         parent = part["parent"]
         obj.parent = scene.objects[parent]
         obj.location = pivots[name]-pivots[parent]
-        # Turrets train about vertical Z. Rifles elevate about turret-local X.
+        # All houses turn about Z. Rifles and clusters tilt about local X.
         axis = 2 if parent == "Hull" else 0
+        assert len(part["angles"]) == scene.frame_end + 1, name
         for frame, angle in enumerate(part["angles"]):
             obj.rotation_euler[axis] = angle
             obj.keyframe_insert("rotation_euler", index=axis, frame=frame)
@@ -91,6 +92,7 @@ def build(data, path):
             for point in curve.keyframe_points:
                 point.interpolation = 'LINEAR'
 
+    # Also bake frame zero into the default transforms for static viewers.
     scene.frame_set(0)
     bpy.context.view_layer.objects.active = scene.objects["Hull"]
     for area in bpy.context.screen.areas:
@@ -105,7 +107,8 @@ def build(data, path):
     bpy.ops.wm.save_as_mainfile(filepath=str(path.with_suffix(".blend")), compress=True)
     bpy.ops.export_scene.gltf(filepath=str(path.with_suffix(".glb")), export_format='GLB',
                               export_vertex_color='ACTIVE', export_animation_mode='SCENE',
-                              export_frame_range=True, export_anim_scene_split_object=False)
+                              export_frame_range=True, export_current_frame=True,
+                              export_anim_scene_split_object=False)
 
 
 build(json.load(sys.stdin), Path(sys.argv[sys.argv.index("--")+1]))

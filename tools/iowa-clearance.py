@@ -6,7 +6,13 @@ from mathutils.bvhtree import BVHTree
 scene = bpy.context.scene
 hull = scene.objects["Hull"]
 moving = [obj for obj in scene.objects if obj.type == 'MESH' and obj != hull]
-assert len(moving) == 30
+assert len(moving) == 38
+assert scene.frame_start == 0 and scene.frame_end == 24 * scene.render.fps
+for i in range(1, 5):
+    guard = scene.objects[f"Guard{i}"]
+    cluster = scene.objects[f"Cluster{i}"]
+    assert guard in moving and guard.parent == hull
+    assert cluster in moving and cluster.parent == guard
 
 
 def tree(obj):
@@ -16,7 +22,7 @@ def tree(obj):
 
 
 fixed = tree(hull)
-# Exclude the intended joint between each sleeve and its own gunhouse.
+# Skip only direct joints (sleeve/house or cluster/guard).
 pairs = [(a, b) for a, b in combinations(moving, 2) if a.parent != b and b.parent != a]
 for frame in range(scene.frame_start, scene.frame_end + 1):
     scene.frame_set(frame)
@@ -27,7 +33,8 @@ for frame in range(scene.frame_start, scene.frame_end + 1):
         for index, deck in part.overlap(fixed):
             # Only the circular base may enter the bottom skirt of the
             # corresponding gunhouse. Check in the rotating parent's frame.
-            assert obj.parent == hull, (frame, obj.name, deck)
+            # Guards clear their pedestal entirely. No skirt exception.
+            assert obj.parent == hull and obj.name.startswith(("Turret", "Twin")), (frame, obj.name, deck)
             twin = obj.name.startswith("Twin")
             skirt = [obj.data.vertices[i].co for i in obj.data.polygons[index].vertices]
             assert max(v.z for v in skirt) <= (.02 if twin else .15), (frame, obj.name, deck)

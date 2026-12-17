@@ -1,7 +1,9 @@
 import {iowaOutfit} from './iowa-outfit.js'
 import {secondaries} from './iowa-secondaries.js'
 import * as T from 'three'
-import {batteryPose,secondaryPose,rigBattery} from './iowa-motion.js'
+import {indexDeck} from './iowa-index.js'
+import {guardStations} from './iowa-stations.js'
+import {batteryPose,secondaryPose,guardPose,rigBattery} from './iowa-motion.js'
 import {capitalBridge} from './capital-bridge.js'
 import {capitalTop} from './capital-tops.js'
 import {capitalStacks} from './capital-stacks.js'
@@ -254,26 +256,32 @@ export function capitalDeck(primitives){
   capitalStacks(tools,deckY)
   const twins=secondaries(tools,deckY)
   iowaOutfit(tools,deckY)
+  const {mounts:guards,finish}=guardStations(primitives,deckY,details)
   const solid=vertexCount()
   for(const detail of details)detail()
   for(const args of lines)rod(...args)
+  const cloth=vertexCount()
   pennant(primitives.quad,tie,true)
   const geometry=primitives.finish()
   const mounts=battery.concat(twins)
   smoothChases(geometry,mounts)
+  finish(geometry)
+  mounts.push(...guards)
+  indexDeck(geometry,mounts,cloth)
   const root=new T.Group()
   root.add(new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   const fly=pennantMotion(geometry,tie,solid)
   root.children[0].material.defines={ABYSS_IOWA:1}
   const pose=rigBattery(geometry,mounts)
+  root.userData.guards=guards
   root.userData.secondaries=twins
   root.userData.battery=battery
   let last
-  root.userData.poseBattery=(angles,paired=secondaryPose(0))=>{
+  root.userData.poseBattery=(angles,paired=secondaryPose(0),close=guardPose(0))=>{
     last=undefined
     for(const attr of [geometry.attributes.position,geometry.attributes.normal])
       attr.clearUpdateRanges()
-    pose(angles.concat(paired))
+    pose(angles.concat(paired,close))
   }
   root.userData.animateDeck=(time,speed,storm,near,loss)=>{
     // An out-of-range contact holds the same pose regardless of the
@@ -282,7 +290,7 @@ export function capitalDeck(primitives){
     if(key===last)return
     last=key
     fly(key??0,speed,storm)
-    pose(batteryPose(key??0).concat(secondaryPose(key??0)))
+    pose(batteryPose(key??0).concat(secondaryPose(key??0),guardPose(key??0)))
     if(!near)geometry.setDrawRange(0,solid)
   }
   return root

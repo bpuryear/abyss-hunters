@@ -21,7 +21,8 @@ for(const mode of ['near','distant','paused']){
   const updates=position.version-start
   const floats=[position,normal].flatMap(a=>a.updateRanges).reduce((n,r)=>n+r.count,0)
   result[mode]={
-    triangles:Math.min(g.drawRange.count,position.count)/3,
+    triangles:Math.min(g.drawRange.count,g.index?.count??position.count)/3,
+    vertices:position.count,
     positionVersionBumpsPerFrame:updates/result.frames,
     dirtyBytesPerFrame:updates?floats*4:0,
     medianBatchMsPerFrame:times[Math.floor(times.length*.5)],
