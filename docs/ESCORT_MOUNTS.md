@@ -1,5 +1,7 @@
 # Escort AA art · 1987
 
+The [period refit](PERIOD_MOUNTS.md) replaces the designs shown in this earlier review.
+
 Open **New patrol → Custom → Coastal drill → Transit vessel**. Set encounter 5 under Advanced. Select a class from the table, start the patrol, then follow Transit in Contacts. In the exterior view press **P → Mount**. Home returns to Sable. In the fleet viewer choose **Mount → Flyby**, then play or drag Motion. Choose **Lamp → Dusk → Flyby** for the light sweep.
 
 ![Six close views, two per family in table order](evidence/escort-mounts/review.jpg)

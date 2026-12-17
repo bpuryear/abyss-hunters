@@ -15,9 +15,11 @@ const lampYaw={
  type21:1.56,yamato:2.08
 }
 const mountYaw={
- stockholm:.15,pohjanmaa:1.06,knox:.32,leygues:.75,
- skram:2.62,hamburg:1.56,juel:2.54,iroquois:.52,annapolis:-1.56,
- restigouche:-2.66,enterprise:-2.6,kortenaer:1.24,nimitz:-1.22,
+ type22:-.76,clemenceau:-.9,descubierta:.83,kresta2:.71,
+ stockholm:-.52,pohjanmaa:1.06,knox:-2.6,leygues:.75,
+ perry:1.15,tromp:-.52,narvik:.52,sovremenny:.52,type42:-1.2,
+ skram:2.62,hamburg:1.56,juel:1.8,iroquois:.52,annapolis:-1.56,
+ restigouche:-1.93,enterprise:-2.6,kortenaer:.58,nimitz:-1.22,
  forrestal:.65,kittyhawk:.65,kiev:.65,spruance:1.56,brooke:-1.04,
  kresta1:-1.04,bremen:1.05,bristol:1.05,kynda:-.52,longbeach:.52
 }
@@ -33,7 +35,7 @@ const detailSize={nacken:1.94,vastergotland:2.28,stockholm:3.7,norrkoping:2.56,a
  daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
  restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
  skram:5.1,juel:4.55,wielingen:4.05,hamburg:6.4,zuiderkruis:8.25}
-const mountHeight={kashin:680,longbeach:1375,leander:1375,type21:1375,type42:1375,casablanca:1375,hamburg:990}
+const mountHeight={perry:640,kashin:680,longbeach:1375,leander:1375,type21:1375,type42:690,casablanca:1375,hamburg:990}
 let primary=0,secondary=1,pair=false,pose='quarter',renderer,controls,w,h,token=0
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,5000),loader=new GLTFLoader()
 scene.add(new T.HemisphereLight(0xf6fcff,0x829baa,1.75))

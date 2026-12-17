@@ -56,7 +56,7 @@ function survey(g,site,kind){
   const exposed=r=>directions.every(([c,s])=>hit(c*r,s*r)===2)
   let cm=0
   while(cm<250&&exposed((cm+1)/100))cm++
-  const part=kind==='lamp'?site.lightMesh??'lamp':'plinth'
+  const part=kind==='lamp'?site.lightMesh??'lamp':site.baseMesh??'plinth'
   const foot=footprint(part,.001)
   assert.ok(cm/100>=foot,part+' overhang')
   if(kind==='mount')assert.ok(cm>=155,'incomplete painted perimeter')

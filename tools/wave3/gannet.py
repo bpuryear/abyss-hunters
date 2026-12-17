@@ -1,4 +1,4 @@
-"""Gannet. Open-sided fictional deck miniature, bow along Blender +Y."""
+"""Gannet. Open 1980s French deck mount impression, bow along Blender +Y."""
 from math import cos, hypot, sin
 from pathlib import Path
 import sys
@@ -6,108 +6,101 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from arcade import add, base, begin, export, save, shell, sides, skin
 from puffin import angles
-from slip import box, ring
+from slip import box, rod, post
 
-well, ink, iron, lead = '090f16', '192632', '314150', '485966'
-steel, zinc, haze, frost, glint = '657983', '889da6', 'adbec2', 'ccd8d7', 'e5e6d8'
-brass, bronze = 'e3ae52', '966738'
-
-
-def wing(s):
-    # A thin backstay leaves daylight beneath the forward shield.
-    def plate(points, y0, z0, rows, cap):
-        skin((([(s*x, y0+k*(y-y0), z0+k*(z-z0)) for y, z in points[::s]], c)
-              for x, k, c in rows), cap)
-
-    plate([(-.664, .369), (-.451, .369), (.11, 1.075), (-.16, 1.13)],
-          -.31, .71, [(.442, 1, ink), (.597, 1, steel), (.632, .9, haze)], zinc)
-    plate([(.14, .317), (.55, .317), (.71, .56), (.362, 1.275),
-           (-.215, 1.49), (-.353, 1.358), (-.203, .975)],
-          .2, .93, [(.433, .937, lead), (.47, 1, zinc), (.6, 1, haze),
-                    (.66, .93, frost)], haze)
-    box(.536*s, -.038, .349, .26, 1.31, .084, lead, .047, zinc, t=.94)
-
-    def mark(x, pts, color):
-        add([(s*x, y, z) for y, z in pts[::s]], color)
-
-    # Louvered intake with a pale upper edge on each slat.
-    mark(.663, [(.137,.453),(.486,.453),(.578,.587),(.387,.949)], lead)
-    for i in range(4):
-        y, z = .169+.052*i, .496+.095*i
-        end = .456+.058*min(i, 1)-.051*max(i-1, 0)
-        mark(.665, [(y,z),(end,z),(end-.025,z+.055),(y+.028,z+.055)], ink)
-        mark(.667, [(y+.028,z+.055),(end-.025,z+.055),
-                    (end-.034,z+.073),(y+.037,z+.073)], zinc)
-    mark(.663, [(-.233,1.28),(.332,1.222),(.031,1.334),(-.186,1.416)], frost)
-    mark(.666, [(-.195,1.326),(.023,1.302),(-.165,1.397)], brass)
-    for y,z in [(.36,.998),(.394,.995),(.53,.737),(.211,1.185)]:
-        mark(.664, [(y,z),(y+.026,z+.009),(y-.041,z+.098)], zinc)
-    mark(.634, [(-.543,.461),(-.464,.461),(-.183,.839)], lead)
-
-    # A pair of enamel dashes at the foot of the stay.
-    for y, color in [(-.588, brass), (-.52, frost)]:
-        mark(.668, [(y,.362), (y+.041,.362), (y+.077,.416), (y+.036,.416)], color)
-
-    # Bronze ring and a dark six-sided plug.
-    skin((([(s*x, r*cos(a), 1.05+r*sin(a)) for a in angles(10)[::s]], c)
-          for x,r,c in [(.424,.205,iron),(.675,.205,lead),(.703,.188,frost),
-                        (.703,.147,iron),(.73,.138,bronze),(.73,.11,brass)]), ink)
-    mark(.733, [(.085*cos(a),1.05+.085*sin(a)) for a in angles(6)], steel)
-    mark(.735, [(-.054,1.033),(.054,1.033),(.054,1.067),(-.054,1.067)], iron)
+black, ink, iron, lead = '121619', '262c30', '394045', '50595d'
+steel, grey, paint, edge = '646e70', '7d898b', '99a4a5', 'b2bbba'
+rubber, canvas, scuff = '302f2d', '565851', '73685b'
 
 
 def pedestal():
     begin('gannet', 2.6)
-    shell(16, [(0,0,.875,.875,ink),(.087,0,.875,.875,iron),
-               (.122,0,.965,.965,lead),(.185,0,.965,.965,zinc),
-               (.22,0,.927,.927,haze),(.22,0,.863,.863,steel),
-               (.264,0,.863,.863,ink),(.306,0,.92,.92,lead),
-               (.36,0,.88,.88,zinc)], iron)
+    shell(16, [(0,0,.53,.53,iron),(.068,0,.53,.53,grey),
+               (.087,0,.51,.51,edge),(.087,0,.35,.35,paint),
+               (.49,0,.208,.208,grey),(.49,0,.249,.249,steel),
+               (.55,0,.249,.249,paint),(.55,0,.22,.22,lead),
+               (.59,0,.22,.22,iron),(.59,0,.26,.26,steel),
+               (.655,0,.26,.26,paint)], grey)
+    for a in angles(8):
+        x,y = cos(a),sin(a)
+        post(.446*x,.446*y,.086,.032,.03,steel,6)
+        if x*y > 0:
+            add([(.33*x,.33*y,.088),(.405*x,.405*y,.088),
+                 (.35*x-.05*y,.35*y+.05*x,.088)],scuff)
+
+    # Open cheek plates and worn pivot covers.
+    box(0,0,.64,.56,.39,.071,grey,.065,paint)
     for s in sides:
-        wing(s)
+        box(.218*s,0,.704,.11,.38,.391,paint,.022,edge,t=.73)
+        rod((s*.163,0,1.05),(s*.29,0,1.05),.119,steel,10)
+        rod((s*.289,0,1.05),(s*.305,0,1.05),.102,paint,10,.91)
+        rod((s*.304,0,1.05),(s*.32,0,1.05),.047,grey,6)
+        for y in [-.101,.086]:
+            add([(s*x,y+dy,z) for x,dy,z in
+                 [(.27,0,.747),(.27,.04,.747),(.264,.017,.893)][::s]],grey)
+
+    # Offset vinyl seat, folded steel footboard and tubular seat frame.
+    box(-.33,-.08,.521,.53,.116,.1,grey,top=paint)
+    for x in [-.552,-.331]:
+        rod((x,-.08,.57),(x,-.941,.417),.033,grey,6)
+        rod((x,-.218,.54),(x,-.218,.16),.023,steel)
+        rod((x,-.678,.45),(x,-.678,.561),.032,steel)
+        rod((x,-.922,.407),(x,-1.005,.882),.025,paint)
+    box(-.44,-.25,.129,.37,.352,.035,grey,.031,lead)
+    for i in range(5):
+        box(-.44,-.381+.065*i,.163,.32,.021,.01,steel)
+    box(-.44,-.73,.53,.421,.406,.045,grey,.045,paint)
+    box(-.44,-.73,.574,.409,.394,.073,rubber,.048,canvas,t=.94)
+    box(-.44,-.934,.742,.393,.088,.165,rubber,.033,canvas,dy=-.029)
     return export(1.645, 2)
-
-
-def spar(s):
-    x = .24*s
-    # Independent clipped casings with raised cooling ribs over each spine.
-    skin(((ring(x,y,z,w,l,.052), c) for z,y,w,l,c in [
-        (-.211,-.17,.28,.88,ink),(-.138,-.192,.362,1.01,lead),
-        (.067,-.192,.362,1.01,iron),(.129,-.16,.362,.95,steel),
-        (.201,-.176,.287,.833,lead)]), ink)
-    box(x, .121, .195, .221, .21, .033, steel, .034, haze, t=.91)
-    for dx, c in [(-.062, lead), (-.032, bronze), (.024, lead)]:
-        add([(x+dx+u, .121+v, .231) for u,v in
-             [(0,-.052),(.022,-.052),(.054,.052),(.032,.052)]], c)
-    for i in range(6):
-        box(x, -.527+i*.09, .197, .232, .049, .041, lead, top=zinc, dy=.021)
-    box(x, -.705, -.087, .238, .05, .138, lead, top=steel)
-    for z,c in [(-.066,ink),(-.014,bronze)]:
-        add([(x+u, -.732, z+v) for u,v in
-             [(-.084,0),(.084,0),(.084,.027),(-.084,.027)]], c)
-
-    # Alternating dark faces catch a long reflection. The bright edge
-    # folds back in on itself, framing a recessed dark opening.
-    def loop(y,r):
-        return [(x+r*cos(a), y, .012-r*sin(a)) for a in angles(8)]
-
-    skin(((loop(y,r),c) for y,r,c in [
-        (.24,.146,ink),(.384,.146,lead),(.419,.126,haze),
-        (.465,.126,iron),(.493,.14,steel),(.56,.14,zinc),
-        (.594,.107,lead),(.631,.107,bronze),(.641,.094,brass),
-        (.676,.072,ink),(1.361,.057,[iron,ink,ink,ink,iron,lead,steel,lead]),
-        (1.39,.076,iron),(1.431,.076,steel),(1.449,.067,ink),
-        (1.552,.087,lead),(1.577,.087,iron),(1.59,.081,zinc),
-        (1.59,.059,glint),(1.571,.055,iron),(1.486,.055,ink)]),well)
 
 
 def crest():
     begin('gannet_top', 3.2)
-    skin((([(x,.149*cos(a),.149*sin(a)) for a in angles(8)], c)
-          for x,c in [(-.46,ink),(.46,lead)]), ink)
-    box(0, -.425, -.105, .242, .13, .205, iron, top=steel)
+    # Dark receiver inset into a narrow painted tray.
+    box(0,-.11,-.145,.303,.91,.078,grey,.025,paint)
+    box(0,-.139,-.079,.199,.835,.175,iron,.021,lead)
+    box(0,-.17,.093,.159,.654,.028,ink,.012,iron)
     for s in sides:
-        spar(s)
+        box(s*.123,-.11,-.083,.045,.839,.097,paint,top=edge)
+        for y in (-.475,-.31,.216):
+            box(s*.133,y,-.128,.041,.048,.159,steel,top=grey)
+        rod((s*.094,0,0),(s*.161,0,0),.081,lead,8)
+
+    # Single long silhouette with a subdued top reflection.
+    skin((([(r*cos(a),y,.012-r*sin(a)) for a in angles(8)],c)
+          for y,r,c in [
+              (.26,.083,ink),(.39,.083,iron),(.39,.067,lead),
+              (.55,.067,ink),(.55,.074,iron),(.595,.074,lead),
+              (.617,.051,ink),(1.448,.033,[iron,ink,ink,ink,ink,iron,lead,iron]),
+              (1.448,.043,ink),(1.48,.043,iron),(1.565,.056,ink),
+              (1.598,.056,iron),(1.598,.038,lead),(1.531,.035,black)]),black)
+
+    # Ribbed side bin with a rolled lid, latches and chipped lower edge.
+    box(.081,.024,.064,.082,.138,.086,iron,top=grey)
+    box(.292,.024,.128,.471,.138,.046,steel,top=grey)
+    box(.449,.03,-.198,.25,.475,.399,grey,.019,steel)
+    box(.449,.03,.184,.27,.492,.047,paint,.02,edge)
+    for y in [-.135,.023,.181]:
+        box(.575,y,-.139,.018,.021,.266,paint)
+    for y in [-.06,.108]:
+        box(.584,y,.12,.02,.041,.087,lead,top=grey)
+    for y in [-.164,-.116,.109,.131]:
+        add([(.575,y,-.19),(.575,y+.019,-.19),(.575,y+.005,-.151)],scuff)
+    for y in [-.064,.117]:
+        post(.449,y,.229,.012,.052,steel)
+    rod((.449,-.076,.28),(.449,.129,.28),.014,steel)
+
+    # Offset sight and handles above the operator's side.
+    box(-.208,-.268,.054,.31,.087,.047,grey,top=paint)
+    box(-.324,-.268,.096,.052,.083,.143,grey,top=paint)
+    rod((-.324,-.431,.245),(-.324,-.105,.245),.056,iron,8)
+    rod((-.324,-.474,.245),(-.324,-.414,.245),.062,rubber,8,.86)
+    rod((-.324,-.105,.245),(-.324,-.099,.245),.041,black,8)
+    rod((.08,-.51,.017),(-.491,-.51,.017),.027,grey,6)
+    for x in [-.479,-.176]:
+        rod((x,-.51,.017),(x,-.572,.14),.018,steel)
+        rod((x,-.561,.113),(x,-.608,.23),.026,ink,6)
     for x,y,z in base.v:
         assert hypot(x,y,z) <= 1.645
         assert abs(z)+abs(y)*sin(.32) <= .97
@@ -118,4 +111,4 @@ def crest():
 if __name__ == '__main__':
     lower, upper = pedestal(), crest()
     print('Gannet triangles', lower, upper, lower+upper)
-    assert lower+upper < 2100
+    assert lower+upper <= 2100

@@ -62,7 +62,7 @@ export function deckYaw(unit,mode){
   return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0
 }
 export function deckDistance(unit,mode){
-  if(mode==='mount')return 6.65
+  if(mode==='mount')return mountView(unit)?.distance??6.65
   if(mode==='pennant')return 16.275
   return closeViews[unit.model]??scheduledSite(unit)?.distance??(unit.kind==='sub'?14.7:24.15)
 }

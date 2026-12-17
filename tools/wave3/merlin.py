@@ -1,4 +1,4 @@
-"""Merlin, an original hooded mount miniature. Blender +Y points forward."""
+"""Merlin, a late Cold War US deck mount miniature. Blender +Y points forward."""
 from math import cos, hypot, sin, tau
 from pathlib import Path
 import sys
@@ -6,131 +6,81 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from arcade import add, base, begin, export, save, shell, sides, skin
 from puffin import angles
-from slip import box, ring
+from slip import box, rod
 
-void, soot, iron, navy = '090f17', '1c2832', '313d48', '364d60'
-blue, steel, ash, worn = '526978', '72818b', '939fa2', 'abb6b5'
-mist, bone, chalk, gold = 'bdc6c3', 'd9dbcf', 'e7e7dd', 'ce9a4a'
+void, soot, iron = '0e1115', '23292d', '394045'
+slate, steel, ash, worn = '515c64', '758089', '949fa6', 'abb2b5'
+mist, bone, chalk = 'c8cac6', 'deded5', 'e9e9df'
 
 
-def shoulder(s):
-    outline = [(-.71, .26), (.57, .26), (.57, .72), (.32, .91),
-               (.26, 1.25), (-.26, 1.25), (-.39, .88), (-.71, .75)]
-    skin((([(s*x, y*k, .75+(z-.75)*k) for y, z in outline[::s]], c)
-          for x, k, c in [(.536, .94, navy), (.58, 1, steel),
-                          (.793, 1, worn), (.852, .91, mist)]), ash)
-
-    def mark(x, pts, color):
-        add([(s*x, y, z) for y, z in pts[::s]], color)
-
-    def rect(x, y, z, w, h, c):
-        mark(x, [(y, z), (y+w, z), (y+w, z+h), (y, z+h)], c)
-
-    # Offset sheetwork, with the dark return under each louvre.
-    rect(.855, -.594, .377, .698, .333, navy)
-    rect(.858, -.553, .408, .612, .268, soot)
-    for i in range(3):
-        rect(.861, -.548, .46+i*.085, .602, .037, blue)
-        rect(.862, -.548, .485+i*.085, .602, .015, ash)
-    rect(.855, .184, .396, .25, .046, gold)
-    # Broken stencil 17.
-    def stencil(points, color, x=.855):
-        mark(x, [(.32+s*(y-.32), z) for y, z in points[::s]], color)
-
-    for y, z, w, h in [(.203, .628, .074, .044), (.234, .48, .043, .139),
-                       (.312, .628, .125, .044)]:
-        stencil([(y, z), (y+w, z), (y+w, z+h), (y, z+h)], navy)
-    stencil([(.331, .48), (.377, .48), (.434, .618), (.388, .618)], navy)
-    stencil([(.224, .496), (.27, .515), (.24, .514)], worn, .858)
-    stencil([(.36, .654), (.43, .641), (.412, .653)], ash, .858)
-
-    skin((([(s*x, r*cos(a), 1.05+r*sin(a)) for a in angles(8)[::s]], c)
-          for x, r, c in [(.798, .28, iron), (.878, .28, navy),
-                          (.905, .248, worn), (.905, .164, steel),
-                          (.948, .164, iron), (.967, .138, ash)]), mist)
-    for a in angles(8):
-        mark(.909, [(.21*cos(a)+.024*cos(t), 1.05+.21*sin(a)+.024*sin(t))
-                    for t in angles(5)], iron)
-    rect(.97, -.075, 1.027, .15, .046, blue)
+def cabinet(s, x, y, z, length, height, vent=False):
+    # A folded lip around each door catches light above the recessed seal.
+    box(s*(x-.145), y, z, .29, length, height, steel, .022, worn)
+    def plate(d, center, bottom, w, h, paint):
+        add([(s*(x+d), center+a*w, bottom+b*h)
+             for a,b in [(-.5,0),(.5,0),(.5,1),(-.5,1)][::s]], paint)
+    plate(.002, y, z+.032, length-.076, height-.064, iron)
+    plate(.006, y, z+.043, length-.101, height-.086, ash)
+    if vent:
+        for i in range(5):
+            bottom = z+height-.117-i*.047
+            plate(.009, y, bottom, length-.21, .033, iron)
+            plate(.012, y, bottom+.021, length-.21, .014, worn)
+    for dz in (.114, height-.114):
+        box(s*x, y-length/2+.055, z+dz-.033, .038, .038, .066, worn)
+        plate(.009, y+length/2-.09, z+dz-.019, .047, .038, slate)
+    box(s*x, y, z+height-.031, .055, length-.02, .031, ash, top=worn)
 
 
 def pedestal():
     begin('merlin', 2.6)
-    shell(16, [(0, 0, .89, .89, soot), (.081, 0, .89, .89, iron),
-               (.095, 0, 1, 1, navy), (.187, 0, 1, 1, steel),
-               (.217, 0, .962, .962, mist), (.217, 0, .878, .878, ash),
-               (.273, 0, .878, .878, soot), (.354, 0, .828, .828, blue),
-               (.39, 0, .793, .793, worn)], iron)
+    shell(16, [(0, 0, .82, .82, iron), (.092, 0, .82, .82, steel),
+               (.092, 0, .696, .696, ash), (.173, 0, .696, .696, slate),
+               (.173, 0, .766, .766, iron), (.295, 0, .766, .766, ash)], steel)
+    box(0, -.085, .271, 1.12, 1.024, .177, steel, .075, ash)
+    box(0, -.189, .438, .817, .857, .949, ash, .051, worn)
+    # Mismatched lockers and a ribbed cylindrical housing behind the rack.
+    cabinet(-1, .667, -.136, .365, .83, .762)
+    cabinet(1, .648, -.331, .387, .52, .873, True)
+    cabinet(1, .591, .132, .416, .363, .54)
     for s in sides:
-        shoulder(s)
-    return export(1.645, 2)
-
-
-def cluster():
-    def circle(y, r, n=12, x=0, z=0):
-        return [(x+r*cos(a), y, z-r*sin(a)) for a in angles(n)]
-
-    skin(((circle(y, r), c) for y, r, c in [
-        (.265, .298, soot), (.348, .298, navy), (.392, .268, steel),
-        (.442, .268, iron), (.466, .241, ash), (.584, .241, blue),
-        (.616, .225, steel)]), soot)
-    for y, w in [(.845, .067), (1.333, .093)]:
-        skin(((circle(y+d, r), c) for d, r, c in [
-            (0, .209, soot), (.014, .222, blue),
-            (w, .222, iron), (w+.013, .208, steel)]), soot)
-
-    # Five separate silhouettes with bright bevels and deep dark wells.
-    for i in range(5):
-        t = i*tau/5
-        skin(((circle(y, r, 8, .13*sin(t), .13*cos(t)), c)
-              for y, r, c in [(.59, .065, soot), (1.49, .065, iron),
-                              (1.506, .073, soot), (1.572, .073, blue),
-                              (1.588, .068, worn), (1.588, .049, mist),
-                              (1.573, .046, iron), (1.514, .046, soot)]), void)
+        rod((s*.348, 0, 1.05), (s*.526, 0, 1.05), .148, steel, 8)
+        box(s*.343, -.634, .46, .068, .127, .809, slate, top=ash)
+        for z in (.55, .973):
+            rod((s*.365, -.689, z), (s*.535, -.622, z-.142), .03, iron, 4)
+    rod((0, -.617, .362), (0, -.617, 1.196), .238, steel, 10)
+    for z in (.453, .963, 1.157):
+        rod((0, -.617, z), (0, -.617, z+.043), .253, ash, 10)
+    box(0, -.156, 1.372, .89, .897, .05, steel, .052, worn)
+    # The radome turns with the pedestal and stays upright during elevation.
+    shell(18, [(z, -.129, r, r, c) for z,r,c in [
+        (1.413,.398,slate), (1.448,.398,ash), (1.448,.368,worn),
+        (1.461,.368,steel), (1.477,.385,mist), (1.513,.385,bone),
+        (1.513,.376,mist), (2.164,.376,bone), (2.28,.358,bone),
+        (2.385,.304,bone), (2.468,.221,chalk), (2.522,.116,chalk)]], chalk)
+    return export(1.645, 2.54)
 
 
 def crest():
     begin('merlin_top', 3.2)
-    # Deep overhanging brow and a stepped seam under the roof.
-    def frame(y, w, h, z, k):
-        return [(x, y, z-d) for x, d, _ in ring(0, 0, 0, w, h, k)]
+    def circle(y, r, n=10, x=0, z=0):
+        return [(x+r*cos(a), y, z-r*sin(a)) for a in angles(n)]
 
-    skin(((frame(y, w, h, z, k), c) for y, w, h, z, k, c in [
-        (-.823, .852, .787, .113, .145, navy),
-        (-.749, 1.01, .925, .117, .158, worn),
-        (.226, 1.01, .925, .117, .158, bone),
-        (.292, .913, .841, .118, .145, mist),
-        (.292, .813, .751, .101, .145, navy),
-        (.273, .79, .729, .101, .145, soot)]), iron)
-    skin(((ring(0, y, z, w, l, k), c) for z, y, w, l, k, c in [
-        (.443, -.144, .916, 1.186, .126, iron),
-        (.493, -.133, 1.034, 1.294, .134, blue),
-        (.541, -.133, 1.034, 1.294, .134, mist),
-        (.657, -.179, .839, 1.08, .123, bone),
-        (.681, -.195, .734, .975, .108, chalk)]), bone)
-    box(-.134, -.237, .68, .346, .602, .019, navy, .039, blue)
+    skin(((circle(y,r),c) for y,r,c in [
+        (.097,.194,slate), (.36,.194,steel), (.404,.167,ash),
+        (.44,.167,slate), (.44,.124,iron), (.557,.124,soot)]), iron)
+    for y, w in [(.736,.054), (1.324,.077)]:
+        skin(((circle(y+d,r),c) for d,r,c in [
+            (0,.102,soot), (.01,.113,iron), (w,.113,soot),
+            (w+.008,.102,slate)]), soot)
     for i in range(6):
-        box(-.134, -.475+i*.092, .698, .28, .057, .035, iron, top=ash, dy=.018)
-    box(.193, -.213, .68, .213, .764, .026, worn, .034, chalk)
-    for s in sides:
-        skin((([(s*x, .18*cos(a), .18*sin(a)) for a in angles(8)[::s]], c)
-              for x, c in [(.49, iron), (.59, blue)]), navy)
-    # A recessed-looking rear inspection panel and worn keeper tabs.
-    for y, w, h, c in [(-.826, .331, .244, soot), (-.829, .308, .224, steel),
-                       (-.832, .283, .199, ash)]:
-        add([(x, y, .113+z) for x, z in [(-w, -h), (w, -h), (w, h), (-w, h)]], c)
-    for s in sides:
-        box(.267*s, -.842, .046, .067, .05, .134, iron, top=mist)
-        for z in (-.043, .268):
-            add([(.202*s+.024*cos(a), -.836, z+.024*sin(a)) for a in angles(6)], navy)
-        for y, h in [(-.535, .115), (-.492, .058), (.12, .092)]:
-            add([(.509*s, y+d, z) for d, z in
-                 [(0, .401), (.018, .401-h), (.03, .394)][::s]], worn)
-    for z, w, c in [(.053, .112, navy), (.138, .149, gold)]:
-        add([(-w, -.836, z), (w, -.836, z), (w, -.836, z+.04), (-w, -.836, z+.04)], c)
-    cluster()
-    for x, y, z in base.v:
-        assert hypot(x, y, z) <= 1.645
+        t = i*tau/6
+        skin(((circle(y,r,6,.065*sin(t),.065*cos(t)),c)
+              for y,r,c in [(.545,.029,soot), (1.536,.032,iron),
+                            (1.596,.032,iron),
+                            (1.596,.022,steel), (1.566,.022,soot)]), void)
+    for x,y,z in base.v:
+        assert hypot(x,y,z) <= 1.645
         assert abs(z)+abs(y)*sin(.32) <= .97
     save()
     return sum(len(f)-2 for f in base.f)
@@ -139,4 +89,4 @@ def crest():
 if __name__ == '__main__':
     lower, upper = pedestal(), crest()
     print('Merlin triangles', lower, upper, lower+upper)
-    assert lower+upper <= 2100
+    assert lower+upper <= 1812

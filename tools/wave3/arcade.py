@@ -32,19 +32,49 @@ def export(r, h):
 
 def plinth():
     begin('plinth', 2.76)
-    shell(20, [
-        (0,0,1.32,1.32,deck), (.072,0,1.38,1.38,shade),
-        (.153,0,1.38,1.38,deck), (.19,0,1.34,1.34,ash),
-        (.22,0,1.13,1.13,steel), (.36,0,1.02,1.02,shade),
-        (.39,0,1.02,1.02,surf), (.43,0,1.02,1.02,ink),
-        (.48,0,.96,.96,pale)], deck)
-    for i in range(20):
-        a = (i+.5)*tau/20
-        color = citrus if i%5 in (2,3) else pale
-        add([(r*cos(a)-u*sin(a),r*sin(a)+u*cos(a),z)
-             for r,u,z in [(1.16,-.05,.222),(1.29,-.05,.203),
-                           (1.29,.05,.203),(1.16,.05,.222)]], color)
+    # Worn deck paint, with a narrow shadow where the drum meets the plate.
+    shell(16, [
+        (0,0,1.38,1.38,deck), (.092,0,1.38,1.38,'485356'),
+        (.113,0,1.35,1.35,'899390'), (.113,0,1.02,1.02,'657171'),
+        (.146,0,.96,.96,'384449'), (.48,0,.96,.96,'778384')], deck)
+    for i in range(8):
+        a = i*tau/8
+        def patch(angle, points):
+            return [(r*cos(angle)-u*sin(angle),r*sin(angle)+u*cos(angle),z)
+                    for r,u,z in points]
+
+        # Triangular ribs, with traces of oxide at a few welds.
+        stain = '69594c' if i in (1,4,5) else '424e50'
+        add(patch(a, [(1,-.078,.115),(1.309,-.064,.115),
+                      (1.307,.069,.115),(1,.078,.115)]), stain)
+        rib = [(.93,.105),(1.293,.105),(.93,.456)]
+        left, right = [patch(a, [(r,u,z) for r,z in rib]) for u in (.044,-.044)]
+        add(left[::-1], '596669')
+        add(right, '596669')
+        join(left, right, [shade,'515d60','96a09d'])
+
+        # Square heads in the spaces between ribs.
+        b = a+tau/16
+        def head(w,z):
+            return patch(b, [(1.194+r*w,u*w,z)
+                             for r,u in [(-1,-1),(1,-1),(1,1),(-1,1)]])
+        add(head(.083,.115), '394547')
+        loft([head(.057,.109),head(.049,.173)], '465254',
+             '939a94' if i%3 else '84796b')
     return export(1.39,.48)
+
+def light_plinth():
+    # Open hand-served mounts sit on a smaller stepped welded drum.
+    begin('light_plinth', 1.64)
+    shell(16, [
+        (0,0,.82,.82,deck), (.068,0,.82,.82,'505b5c'),
+        (.096,0,.79,.79,'929b9a'), (.096,0,.63,.63,'657171'),
+        (.121,0,.567,.567,'3d474a'), (.405,0,.567,.567,'747f82'),
+        (.428,0,.599,.599,'4a5356'), (.48,0,.599,.599,'7e8989')], deck)
+    for i in range(8):
+        a=i*tau/8
+        post(.704*cos(a),.704*sin(a),.095,.043,.044,shade,6)
+    return export(.83,.48)
 
 def fin(s):
     # Tapered fairings and long, straight dark tips keep the paired
@@ -90,3 +120,4 @@ def pod():
 if __name__ == '__main__':
     count = plinth()+pod()
     assert count < 1600
+    assert light_plinth() <= 420

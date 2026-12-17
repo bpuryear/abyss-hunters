@@ -327,3 +327,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/tern-pair` on #334. Check Tern's fictional AA rig alongside the searchlight, camera framing, a moving game cue, distance return and damage restoration. Build owns combat, live targets, scheduling and merge.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/escort-mounts` on #336. Compare six 1987 optional crossings against the shared Auk rig, including moving poses, light, culling and Home. Build owns live events, combat, scheduling and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/period-mounts` on #340. Compare late Cold War fittings in patrols and in the Blender fleet. Check aft placement on Perry and Knox, movement, deck support, distant return and Home. Build owns combat and merge.

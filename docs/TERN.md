@@ -1,5 +1,7 @@
 # Tern · twin AA art and searchlight tracking
 
+The [period refit](PERIOD_MOUNTS.md) replaces the designs shown in this earlier review.
+
 In the fleet viewer, choose **Stockholm** or **Pohjanmaa**, then **Mount → Flyby**. Play or drag Motion. The dot shows a looping cue passing the ship. Switch to **Lamp → Dusk → Flyby** to see the light sweep. Turn and Tilt take manual control. Auto resumes the original loop.
 
 ![Stockholm in the interactive viewer](evidence/tern/viewer.jpg)
