@@ -1,0 +1,413 @@
+{
+  "baseline": false,
+  "cutoff": false,
+  "choices": false,
+  "guided": true,
+  "browser": "156.0.8078.79",
+  "sha256": "09586cf6c3d4918cf8ff6608af8d62a1e198f9f447f03253f2f8e63fae58b24d",
+  "checkpoint": "3887133f461b630324531dd8e36f87dbcfe30e3a397d1a7ccb5aafe318b0f3e4",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "choice": "keep",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 06:26:46 UTC\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset · 194 s lost\n\n◆ Estimated finish 06:38:29 UTC\n\n● If booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nAuto 9 kn · Est. finish 06:27:07 UTC\n\nIf West booked · 90 s · 06:28:25 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West\nManual helm\nBook East exit · 90 s",
+      "east": {
+        "track": 322,
+        "closure": {
+          "left": 230.328125,
+          "right": 283.65625,
+          "width": 53.328125
+        },
+        "unbooked": {
+          "left": 313.0343017578125,
+          "right": 328.5906982421875,
+          "width": 15.556396484375
+        },
+        "booked": {
+          "left": 205.65625,
+          "right": 217.65625,
+          "width": 12
+        },
+        "lineVisible": true,
+        "buttonsVisible": [
+          true,
+          true,
+          true
+        ]
+      },
+      "chart": {
+        "text": "Next 6 min · Gold manual · Dashed West Auto · Dotted current",
+        "auto": {
+          "start": [
+            455.14748464955494,
+            800
+          ],
+          "end": [
+            379.76354591012114,
+            583.762690270257
+          ],
+          "dash": [
+            9,
+            5
+          ]
+        },
+        "current": {
+          "start": [
+            455.14748464955494,
+            800
+          ],
+          "end": [
+            566.9057456860523,
+            610.4463094870613
+          ],
+          "dash": [
+            1,
+            5
+          ]
+        }
+      },
+      "manual": {
+        "mode": "Sable · Manual helm",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "manualReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit.\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East exit\nBook West exit · 90 s\nAuto to West exit · 9 kn",
+      "west": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "westReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nWest exit\nETA 06:26:56 UTC\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\n◆ Estimated finish 06:27:07 UTC\n\n● If booked 06:28:25 UTC · 1 min 18 s later\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nAuto 9 kn · Est. finish 06:38:29 UTC\n\nIf East booked · 90 s · 06:28:15 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East\nManual helm\nBook West exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "3887133f461b630324531dd8e36f87dbcfe30e3a397d1a7ccb5aafe318b0f3e4",
+      "clock": "27:07",
+      "calendar": "1984-06-19T06:27:07Z",
+      "arrival": {
+        "time": 1627,
+        "collectedAt": 459
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "choice": "keep",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 06:26:46 UTC\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset · 194 s lost\n\n◆ Estimated finish 06:38:29 UTC\n\n● If booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nAuto 9 kn · Est. finish 06:27:07 UTC\n\nIf West booked · 90 s · 06:28:25 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West\nManual helm\nBook East exit · 90 s",
+      "east": {
+        "track": 370,
+        "closure": {
+          "left": 264.71875,
+          "right": 326.046875,
+          "width": 61.328125
+        },
+        "unbooked": {
+          "left": 361.0030517578125,
+          "right": 376.5594482421875,
+          "width": 15.556396484375
+        },
+        "booked": {
+          "left": 237.265625,
+          "right": 249.265625,
+          "width": 12
+        },
+        "lineVisible": true,
+        "buttonsVisible": [
+          true,
+          true,
+          true
+        ]
+      },
+      "chart": {
+        "text": "Next 6 min · Gold manual · Dashed West Auto · Dotted current",
+        "auto": {
+          "start": [
+            650.2249466179384,
+            979.9999999999999
+          ],
+          "end": [
+            556.2531873674112,
+            710.4439015697725
+          ],
+          "dash": [
+            9,
+            5
+          ]
+        },
+        "current": {
+          "start": [
+            650.2249466179384,
+            979.9999999999999
+          ],
+          "end": [
+            789.5400391428872,
+            743.707043333186
+          ],
+          "dash": [
+            1,
+            5
+          ]
+        }
+      },
+      "manual": {
+        "mode": "Sable · Manual helm",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "manualReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit.\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East exit\nBook West exit · 90 s\nAuto to West exit · 9 kn",
+      "west": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "westReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nWest exit\nETA 06:26:56 UTC\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\n◆ Estimated finish 06:27:07 UTC\n\n● If booked 06:28:25 UTC · 1 min 18 s later\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nAuto 9 kn · Est. finish 06:38:29 UTC\n\nIf East booked · 90 s · 06:28:15 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East\nManual helm\nBook West exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "3887133f461b630324531dd8e36f87dbcfe30e3a397d1a7ccb5aafe318b0f3e4",
+      "clock": "27:07",
+      "calendar": "1984-06-19T06:27:07Z",
+      "arrival": {
+        "time": 1627,
+        "collectedAt": 459
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "choice": "book",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 06:26:46 UTC\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset · 194 s lost\n\n◆ Estimated finish 06:38:29 UTC\n\n● If booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nAuto 9 kn · Est. finish 06:27:07 UTC\n\nIf West booked · 90 s · 06:28:25 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West\nManual helm\nBook East exit · 90 s",
+      "east": {
+        "track": 322,
+        "closure": {
+          "left": 230.328125,
+          "right": 283.65625,
+          "width": 53.328125
+        },
+        "unbooked": {
+          "left": 313.0343017578125,
+          "right": 328.5906982421875,
+          "width": 15.556396484375
+        },
+        "booked": {
+          "left": 205.65625,
+          "right": 217.65625,
+          "width": 12
+        },
+        "lineVisible": true,
+        "buttonsVisible": [
+          true,
+          true,
+          true
+        ]
+      },
+      "chart": {
+        "text": "Next 6 min · Gold manual · Dashed West Auto · Dotted current",
+        "auto": {
+          "start": [
+            455.14748464955494,
+            800
+          ],
+          "end": [
+            379.76354591012114,
+            583.762690270257
+          ],
+          "dash": [
+            9,
+            5
+          ]
+        },
+        "current": {
+          "start": [
+            455.14748464955494,
+            800
+          ],
+          "end": [
+            566.9057456860523,
+            610.4463094870613
+          ],
+          "dash": [
+            1,
+            5
+          ]
+        }
+      },
+      "manual": {
+        "mode": "Sable · Manual helm",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "manualReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit.\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East exit\nBook West exit · 90 s\nAuto to West exit · 9 kn",
+      "west": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "westReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nWest exit\nETA 06:26:56 UTC\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\n◆ Estimated finish 06:27:07 UTC\n\n● If booked 06:28:25 UTC · 1 min 18 s later\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nAuto 9 kn · Est. finish 06:38:29 UTC\n\nIf East booked · 90 s · 06:28:15 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East\nManual helm\nBook West exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "booking": {
+        "lane": "alternate",
+        "time": 510
+      },
+      "reloaded": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "1a6aac4942b76b94e85f4a51c518f202b02e13b2da5e2606c858d51eca98b473",
+      "clock": "28:25",
+      "calendar": "1984-06-19T06:28:25Z",
+      "arrival": {
+        "time": 1705,
+        "collectedAt": 459
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "choice": "book",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 06:26:46 UTC\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset · 194 s lost\n\n◆ Estimated finish 06:38:29 UTC\n\n● If booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nAuto 9 kn · Est. finish 06:27:07 UTC\n\nIf West booked · 90 s · 06:28:25 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West\nManual helm\nBook East exit · 90 s",
+      "east": {
+        "track": 370,
+        "closure": {
+          "left": 264.71875,
+          "right": 326.046875,
+          "width": 61.328125
+        },
+        "unbooked": {
+          "left": 361.0030517578125,
+          "right": 376.5594482421875,
+          "width": 15.556396484375
+        },
+        "booked": {
+          "left": 237.265625,
+          "right": 249.265625,
+          "width": 12
+        },
+        "lineVisible": true,
+        "buttonsVisible": [
+          true,
+          true,
+          true
+        ]
+      },
+      "chart": {
+        "text": "Next 6 min · Gold manual · Dashed West Auto · Dotted current",
+        "auto": {
+          "start": [
+            650.2249466179384,
+            979.9999999999999
+          ],
+          "end": [
+            556.2531873674112,
+            710.4439015697725
+          ],
+          "dash": [
+            9,
+            5
+          ]
+        },
+        "current": {
+          "start": [
+            650.2249466179384,
+            979.9999999999999
+          ],
+          "end": [
+            789.5400391428872,
+            743.707043333186
+          ],
+          "dash": [
+            1,
+            5
+          ]
+        }
+      },
+      "manual": {
+        "mode": "Sable · Manual helm",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "manualReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit.\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East exit\nBook West exit · 90 s\nAuto to West exit · 9 kn",
+      "west": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "westReview": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book West\nEast\t210 s\t210 s\nWest · selected\t12 s\t90 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nWest exit\nETA 06:26:56 UTC\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNow\n+30 min\n\nConvoy est. 06:12:09–06:12:42 UTC\n\n◆ Estimated finish 06:27:07 UTC\n\n● If booked 06:28:25 UTC · 1 min 18 s later\n\nEast exit\n5.38 km\n\nTraffic 06:14:19–06:16:05 UTC\n\nNo entry if switched without steering.\n\nNow\n+30 min\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\nAuto 9 kn · Est. finish 06:38:29 UTC\n\nIf East booked · 90 s · 06:28:15 UTC\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps orders on manual helm. Press Q again for Auto or booking.\n\nAll choices stay paused · Esc keeps West exit\nKeep West exit\nSelect East\nManual helm\nBook West exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "booking": {
+        "lane": "alternate",
+        "time": 510
+      },
+      "reloaded": {
+        "mode": "Sable · Auto · West exit",
+        "heading": "340",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "1a6aac4942b76b94e85f4a51c518f202b02e13b2da5e2606c858d51eca98b473",
+      "clock": "28:25",
+      "calendar": "1984-06-19T06:28:25Z",
+      "arrival": {
+        "time": 1705,
+        "collectedAt": 459
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

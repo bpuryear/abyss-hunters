@@ -1076,3 +1076,17 @@ West counts its first second at 06:26:56 and [finishes](evidence/guided-return/1
 Build with `npm run build && npm run offline`. Run `node tools/booking-forecast.mjs` once each with no flag, with `--guided` and with `--cutoff`. Use a distinct OUT directory each time. For the previous controls use `--guided --baseline` with BUILD pointing at bb55024. Run `node --test captain-closures.test.js` for hold timing, uncertain traffic, loss and unchanged live state.
 
 An Astra reader picked unbooked West but questioned whether the forecast included the hold and where to book. The next revision named the finish, showed the 90 s wait and explained how to reopen Q. A fresh reader then specified the controls and both West times. They questioned the gold course heading northeast. It still shows the orders retained on selection. The conditional Auto estimate has no separate route line. Human discovery and M2 performance remain unverified.
+
+### Which course will the boat follow?
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7814750045) · #1 · #102. In the [earlier chart](evidence/guided-return/1440-compare.jpg) gold headed northeast while the conditional West estimate assumed a turn northwest. The [revised chart](evidence/guided-chart/1440-compare.jpg) shows the next six minutes of each choice.
+
+- **Dotted** follows the current Auto course to East. Booking East changes the wait and retains the course.
+- **Gold** follows the orders left on manual helm after selecting West. Those orders miss West. [Reopening Q](evidence/guided-chart/1440-manual-review.jpg) offers the separate Auto command.
+- **Dashed cyan** shows the turn after explicitly engaging Auto toward West at 9 kn. It uses the positions already computed for the conditional finish. It disappears on [Escape](evidence/guided-chart/1440-escape.jpg) or selection. No extra track appears for an uncertain crossing.
+
+Run `node --test captain-closures.test.js` to compare 72 five-second samples on each route against six minutes of simulated movement. The 216 comparisons use a tolerance of one millionth of a metre in the game coordinates. They check that the displayed prediction matches the simulation.
+
+Build with `npm run build && npm run offline`. Run `OUT=results/guided-chart node tools/booking-forecast.mjs --guided` for the [four West returns](evidence/guided-chart/report.json). The check records actual canvas stroke endpoints and dashes, verifies pause, orders and journal bytes through Escape and reopening, and plays through the booked and unbooked returns. Compare [1920×1080 at 100%](evidence/guided-chart/1920-compare.jpg) with 1440×900 at 120%.
+
+One Astra reader on the first revision thought the dashed route might follow immediately on selection. The final button names manual helm and the chart labels the turn “West with Auto”. A second reader saw only the revised screenshot and distinguished all three paths, including reopening Q for Auto. They were less certain whether booking East retains Auto. No human discovery test yet.

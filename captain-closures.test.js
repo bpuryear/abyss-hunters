@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {passageFrame} from './chart-frame.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {loadCaptain,nextCaptain,saveCaptain} from './captain-save.js'
@@ -287,6 +288,7 @@ test('Reid can compare guided West without changing the manual switch or booking
   const {east,west,html}=review(s)
   assert.equal(east.lostHold,194)
   assert.match(html,/194 s lost/)
+  assert.match(html,/Select West<br>Manual helm/)
   assert.match(html,/Auto 9 kn · Est. finish 06:27:07 UTC/)
   assert.match(html,/If West booked · 90 s · 06:28:25 UTC/)
   assert.doesNotMatch(html,/fastest|guideReturn|06:09:26|06:45 UTC|ceasefire/i)
@@ -338,4 +340,33 @@ test('Return preview respects unknown traffic, lost boats and standalone manual 
   order(idle,'speed',0)
   assert.equal(guideReturn(idle,order),false)
   assert.doesNotMatch(review(idle).html,/guideReturn/)
+})
+
+test('The three chart tracks match six minutes of keeping, selecting, or guiding West',()=>{
+  const s=pierReturn(510,true)
+  const before=structuredClone(s)
+  const {current,alternate,guidedTrack}=comparePassages(s)
+  assert.deepEqual(s,before)
+  const draft={current:current.projection,proposed:alternate.projection,guidedTrack}
+  const frame=passageFrame(s,draft,1080,830)
+  for(const [action,path] of Object.entries(draft)){
+    const boat=structuredClone(s)
+    if(action!=='current')assert.ok(order(boat,'selectExit'))
+    if(action==='guidedTrack')assert.ok(guideReturn(boat,order))
+    assert.equal(path.points.length,72)
+    for(const point of path.points){
+      for(let i=0;i<5;i++){step(boat);respond(boat)}
+      assert.equal(boat.time,s.time+point.t)
+      assert.ok(Math.hypot(boat.x-point.x,boat.y-point.y)<1e-6,action+' at '+point.t)
+      assert.ok(Math.abs(point.x-frame.x)*frame.scale<=540-130)
+      assert.ok(Math.abs(point.y-frame.y)*frame.scale<=415-70)
+    }
+    assert.equal(boat.x<s.x,action==='guidedTrack')
+    assert.ok(boat.y>s.y)
+  }
+  assert.ok(order(s,'selectExit'))
+  assert.equal(comparePassages(s).guidedTrack,undefined)
+  const uncertain=pierReturn(510,true)
+  uncertain.battle.convoy.members[0].job='Yielding'
+  assert.equal(comparePassages(uncertain).guidedTrack,undefined)
 })

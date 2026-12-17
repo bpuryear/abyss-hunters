@@ -1713,7 +1713,10 @@ function refresh(){
     if(draft&&!(external&&draft.goal)){
       // The folded helm's review panel covers the normal chart hint.
       const span=draft.statement?'Until statement':'Next 6 min'
-      $('hintText').textContent=panel.querySelector('.headingKey')?'':draft.sameCourse?span+' · Course unchanged':draft.goal?span+' · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
+      const legend=draft.guidedTrack
+        ? 'Gold manual · Dashed '+draft.goal.name.replace(' exit','')+' Auto · Dotted current'
+        : draft.sameCourse?'Course unchanged':'Gold proposed · Dotted current'
+      $('hintText').textContent=panel.querySelector('.headingKey')?'':draft.goal?span+' · '+legend:'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
     const chartProjection=draft?.statement&&!external?draft.current:commandLine?.station?{...projection,check:commandLine.fix}:projection
@@ -3168,7 +3171,7 @@ const actions={
     const comparison=comparePassages(s)
     if(!comparison)return
     showPage('compareExits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
-    $('passageReview').draft={statement:comparison.statement,sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
+    $('passageReview').draft={statement:comparison.statement,guidedTrack:comparison.guidedTrack,sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{

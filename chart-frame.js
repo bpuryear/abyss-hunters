@@ -27,7 +27,7 @@ export function passageFrame(s,draft,w,h){
   const {traffic:{main,alternate},convoy}=s.battle
   include(main,main.radius)
   include(alternate,alternate.radius)
-  for(const path of [draft?.current,draft?.proposed]){
+  for(const path of [draft?.current,draft?.proposed,draft?.guidedTrack]){
     for(const p of path?.points??[])if(p.t===undefined||p.t<=360)include(p)
   }
   for(const v of convoy?.members??[]){

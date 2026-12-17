@@ -124,6 +124,7 @@ export function comparePassages(s){
     if(lost)lossAt=s.time+lost
   }
   const alternate=estimate(proposed,s)
+  let guidedTrack
   // Preserve the manual preview and its chart track. Auto raises the speed
   // order on engagement, so restoring the original speed is a separate order.
   if(!statement&&s.battle.guided&&canGuideReturn(proposed)&&
@@ -131,9 +132,11 @@ export function comparePassages(s){
     const boat=structuredClone(proposed)
     guideReturn(boat,order)
     const route=estimate(boat,boat,alternate.schedule)
+    // Only plot the optional turn when its finish is public and achievable.
+    if(route.finish&&!(lossAt<=route.finish))guidedTrack=route.projection
     alternate.guided={speed:boat.targetSpeed,finish:route.finish,bookedFinish:route.bookedFinish}
   }
-  return {statement,deadline:s.deadline,lossAt,crew,goal:proposed.goal,current,alternate,speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
+  return {statement,deadline:s.deadline,lossAt,crew,goal:proposed.goal,current,alternate,guidedTrack,speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
 }
 
 function crewTable(s,crew){
@@ -165,7 +168,7 @@ function earlyBookingClose(s){
   return otherwise?'Booking closed · Fjord arrived '+utc(g.arrivedAt,true)+' UTC':''
 }
 
-export function passageMarkup(s,{statement,deadline,current,alternate,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
+export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrack,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
   if(statement)s={...s,deadline}
   // Before the radio notice the journal bound is not a public deadline.
   const career=s.battle.career
@@ -304,7 +307,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
       : `All choices ${paused?'stay paused':'resume '+rate+'×'} · Esc keeps ${current.lane.title}`
     : paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   const keep=`<button data-act="close">Keep ${exits?current.lane.title:'course'}</button>`
-  const change=`<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
+  const change=guidedTrack
+    ? `<button data-act="confirmPassage">Select ${alternate.lane.title.replace(' exit','')}<br>Manual helm</button>`
+    : `<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
     <header>${reviewTime(s,provisional)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
