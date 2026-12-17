@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
 import {patrolTask} from './patrol-task.js'
 import {laneReadout} from './watch-line.js'
-import {comparePassages,passageMarkup,portTerms} from './passage-review.js'
+import {comparePassages,guideReturn,passageMarkup,portTerms} from './passage-review.js'
 import {bookExit} from './return-pilot.js'
+import {order} from './sim.js'
 
 test('First patrol Orders cross midnight and use the second morning for East closures',()=>{
   const s=startCareerPatrol('free')
@@ -70,4 +71,27 @@ test('Compare exits distinguishes a temporary run from the selected speed',()=>{
   assert.equal(hint(run),'Select West exit resumes 1×<br>Keep, Book or Esc resumes Next event at 32×')
   assert.ok(bookExit(s))
   assert.equal(hint(run),'Select West exit resumes 1×<br>Keep or Esc resumes Next event at 32×')
+})
+
+test('Booking keeps the displayed helm mode and orders until the captain switches exits',()=>{
+  for(const east of [false,true])for(const auto of [false,true]){
+    const s=startCareerPatrol('replacement',false,10)
+    if(east)assert.ok(order(s,'selectExit'))
+    if(auto)assert.ok(guideReturn(s,order))
+    const helm=()=>[s.battle.guided,s.targetHeading,s.targetSpeed,s.targetDepth]
+    const before=helm()
+    const terms=portTerms(s)
+    assert.match(terms,/You can switch, but only book once/)
+    assert.equal(terms.includes('Auto stays on.'),auto)
+    assert.equal(terms.includes('Helm stays manual.'),!auto)
+    assert.ok(order(s,'bookExit'))
+    assert.deepEqual(helm(),before)
+    assert.equal(s.goal.hold,90)
+    assert.ok(order(s,'selectExit'))
+    assert.deepEqual(helm(),[false,...before.slice(1)])
+    assert.equal(s.goal.hold,210)
+    assert.equal(order(s,'bookExit'),false)
+    assert.ok(portTerms(s).includes((east?'East':'West')+' exit booked'))
+    assert.doesNotMatch(portTerms(s),/Auto stays on|Helm stays manual/)
+  }
 })
