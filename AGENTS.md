@@ -317,3 +317,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/portugal` on #316. [Compare four 1987 Portuguese crossings](docs/PORTUGAL.md) in Coastal drill encounters 4 and 5. Check silhouette, scale, deck animation, zoom, saves and Home. Build owns simulation, controls and merge.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/fleet-support` on #320. [Compare the oiler and ocean tug](docs/FLEET_SUPPORT.md) in 1987 Coastal drill. Check deck motion and scale through zoom and saved patrol return. Build owns command logic, scheduling and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/coastal-six` on #323. [Compare six coastal hulls](docs/COASTAL_SIX.md) in 1987 Coastal drill 4 and 5. Check broadside recognition, deck animation, Home, distance return and save restoration. Build owns scheduling, simulation, controls and merge.

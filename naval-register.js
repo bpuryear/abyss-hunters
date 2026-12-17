@@ -157,7 +157,15 @@ export const supportStudies=[
   hull('kaiser','Henry J. Kaiser','US',206.5,29.7,'ship',1987,'Oiler'),
   hull('sliva','Sliva','USSR',69.2,15.4,'ship',1987,'Tug')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies]
+export const coastalSix=[
+  hull('tarantul','Tarantul','USSR',56.1,10.2,'ship',1987,'Fast craft'),
+  hull('osa','Osa','USSR',38.6,7.64,'ship',1987,'Fast craft'),
+  hull('nanuchka','Nanuchka','USSR',59.3,11.8,'ship',1987,'Corvette'),
+  hull('zhuk','Zhuk','USSR',23.8,5,'ship',1987,'Patrol'),
+  hull('stenka','Stenka','USSR',39.7,7.64,'ship',1987,'Patrol'),
+  hull('turya','Turya','USSR',39.8,7.6,'ship',1987,'Hydrofoil')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies,...coastalSix]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

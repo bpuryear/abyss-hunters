@@ -38,7 +38,8 @@ const closeViews={
   sierra:4.65,akula:4.32,
   clemenceau:42,slava:20,ouragan:40,estienne:5.8,descubierta:9.7,
   belo:4.74,coutinho:8.3,cacine:4.35,gabriel:20.5,
-  kaiser:28.6,sliva:18.5
+  kaiser:28.6,sliva:18.5,
+  tarantul:6.65,osa:4.35,nanuchka:6.65,zhuk:7.35,stenka:10.3,turya:5.9
 }
 // Relative to the deck preset. Face the workshop doors from astern and
 // look past the foreground upright on the replenishment ship.
@@ -48,7 +49,8 @@ const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.1
   castle:-1.12,hunt:-.72,agdlek:.48,sierra:-.66,akula:.82,
   clemenceau:-.35,slava:-.51,ouragan:-1.04,estienne:.25,descubierta:-.22,
   belo:-.59,coutinho:-.31,cacine:.64,gabriel:-.47,
-  kaiser:-.3,sliva:2.85}
+  kaiser:-.3,sliva:2.85,
+  tarantul:-.06,osa:-.18,nanuchka:-.08,zhuk:.69,stenka:-.16,turya:-.09}
 export function deckYaw(unit,mode){
   if(mode==='mount')return mountView(unit)?.yaw??0
   return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0

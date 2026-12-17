@@ -1,0 +1,16 @@
+first,second,side_iou_96px,side_iou_192px
+tarantul,osa,0.7834225,0.7657296
+tarantul,nanuchka,0.7694887,0.7610822
+tarantul,zhuk,0.7201395,0.7039229
+tarantul,stenka,0.7600716,0.7555804
+tarantul,turya,0.7563764,0.7364273
+osa,nanuchka,0.7013946,0.7032047
+osa,zhuk,0.7909343,0.7986845
+osa,stenka,0.7729779,0.7920426
+osa,turya,0.767358,0.760703
+nanuchka,zhuk,0.6526656,0.6423139
+nanuchka,stenka,0.7048495,0.7032854
+nanuchka,turya,0.6953317,0.6992481
+zhuk,stenka,0.7504604,0.74977
+zhuk,turya,0.7374101,0.7470977
+stenka,turya,0.8211921,0.8024605

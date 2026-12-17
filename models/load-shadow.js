@@ -9,6 +9,7 @@ const loads={
   tourville:['Tracteur et remorque',5.1,1,1.74,.84,0],
   durance:['Swing pallet outboard',6,1.44,1.15,.48,-10],
   gabriel:['Swing the cargo net',6.4,1.54,1.54,.45,9],
+  nanuchka:['Lifting fresh stores',2.8,.49,.55,.78,0],
   agosta:['Sail loft trolley',2.035,.53,.53,.9,0],
   redoutable:['Quayside stores derrick',3.25,.65,.5,.56,0,2.71],
   protecteur:['Waist travelling stores',7,1.61,1.19,.44,0],
@@ -40,6 +41,9 @@ export function loadShadow(id,hull,parts){
   function sample(){
     const q=source.quaternion
     center.set(x,0,z).applyQuaternion(q).add(source.position)
+    // This crate moves vertically. Fade the contact shade as it leaves
+    // its low stop. A disabled patch must stay off during viewer scrubs.
+    if(id==='nanuchka'&&patch.w>0)patch.w=dark/(1+2*Math.max(0,center.y-3.22))
     // Local +X in the deck plane. Both animated transforms are rigid.
     pose.set(center.x,center.z,1-2*q.y*q.y,-2*q.w*q.y)
   }
@@ -80,7 +84,10 @@ export function loadShadow(id,hull,parts){
         #include <opaque_fragment>
       `)
   }
-  return {sample,detail(near){patch.w=near?dark:0}}
+  return {sample,detail(near){
+    patch.w=near?dark:0
+    if(near&&id==='nanuchka')sample()
+  }}
 }
 
 // Each hoist raises two hose loops over the same spot. Their lowest bend

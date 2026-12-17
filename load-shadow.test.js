@@ -200,3 +200,25 @@ test('Kaiser hose shadows fade independently and restore after a distant pass',(
   assert.deepEqual(shade,low)
   root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
 })
+
+test('Nanuchka stores shade weakens on lift and stays off while distant',()=>{
+  const root=weatherHull(navalModel(navalRegister.find(v=>v.model==='nanuchka')))
+  skySheen(root)
+  const shader={...ShaderLib.standard,uniforms:{}}
+  root.children[0].material.onBeforeCompile(shader)
+  const {loadPatch,loadPose}=shader.uniforms
+  const {animate,detail}=root.userData
+  const low=loadPatch.value.w,center=loadPose.value.clone()
+  animate(3)
+  const high=loadPatch.value.w
+  assert.deepEqual(loadPose.value,center)
+  assert.ok(high>0&&high<low*.4)
+  detail(false)
+  animate(4)
+  assert.equal(loadPatch.value.w,0)
+  detail(true)
+  assert.equal(loadPatch.value.w,high)
+  animate(6)
+  assert.equal(loadPatch.value.w,low)
+  root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+})

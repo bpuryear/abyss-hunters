@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {navalRegister,crossingHull,waveTwo,northernPatrol,northernSubs,waveSixSurface,portugueseStudies,supportStudies} from './naval-register.js'
+import {navalRegister,crossingHull,waveTwo,northernPatrol,northernSubs,waveSixSurface,portugueseStudies,supportStudies,coastalSix} from './naval-register.js'
 import {startEncounter,planFor} from './planner.js'
 import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
@@ -12,8 +12,8 @@ import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,152)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,125,9])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,158)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,131,9])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -64,7 +64,7 @@ for(const unit of navalRegister){
 }
 
 test('close-up deck scenes keep their complete rigs in economy mode',()=>{
-  for(const unit of [...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies]){
+  for(const unit of [...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies,...supportStudies,...coastalSix]){
     const root=navalModel(unit)
     const deck=root.getObjectByName('Working deck')
     const {animate,detail}=root.userData

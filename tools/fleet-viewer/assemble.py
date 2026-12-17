@@ -179,7 +179,7 @@ for name,v in register.items():
         stats[name]['parts'][prop.name]=geometry(prop.data)
 sc.frame_set(0)
 columns=[
- (181,[('1917','cavour courbet tegetthoff novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst fletcher b1 gato'),('1987    /    PATROL','castle island hunt cacine')]),
+ (181,[('1917','cavour courbet tegetthoff novara gaa sloop huszar eclass u27'),('1943','bogue z36 tribal river blackswan flower tclass u175 viic'),('1944','cimarron casablanca lst fletcher b1 gato'),('1987    /    PATROL','castle island hunt cacine zhuk stenka osa turya tarantul nanuchka')]),
  (338,[('1944','essex enterprise yamato'),('1987    /    AVIATION','nimitz forrestal kittyhawk kiev clemenceau tarawa iwojima jeanne'),('1987    /    SUPPORT','algol kaiser regent tide gabriel')]),
  (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis durance emory spear yellowstone olna ugra mars kilauea rover whidbey newport ouragan fearless edenton sliva hecla dubna amur')]),
  (264,[('1987    /    CRUISERS','kirov longbeach slava california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tourville tromp wielingen belo')]),
