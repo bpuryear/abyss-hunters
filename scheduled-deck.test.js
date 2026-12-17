@@ -31,14 +31,14 @@ for(const id of scheduled){
   const unit=vesselFor({region:2},id)
   test(unit.name+' carries its fittings on solid deck with room for animation',()=>{
     const hull=historical(unit,1987).children[0]
-    const {lamp,mount,figure}=scheduledSite(unit)
+    const {lamp,mount,figure,mountScale:scale=1}=scheduledSite(unit)
     const {position}=hull.geometry.attributes
     const [a,y,c]=lamp
     if(mount)assert.ok(new Vector3(a,y,c).distanceTo(new Vector3(...mount))>2.46)
     const roof=[],normal=new Vector3()
-    const pads=mount?[[lamp,.96,.5],[mount,1.98,1.4]]:[[lamp,.96,.5]]
+    const pads=mount?[[lamp,.96,.5],[mount,1.98*scale,1.4*scale]]:[[lamp,.96,.5]]
     const clearances=pads.map(([[x,y,z],r])=>
-      new Box3(new Vector3(x-r,y+.001,z-r),new Vector3(x+r,y+2.5,z+r)))
+      new Box3(new Vector3(x-r,y+.001,z-r),new Vector3(x+r,y+2.5*(r>1?scale:1),z+r)))
     // Only the vertical radome projects above the lower swept box.
     if(figure==='merlin'){
       const [x,y,z]=mount
@@ -111,7 +111,10 @@ for(const id of scheduled){
 for(const [id,figure,beats] of [['P5','merlin',2],['P6','merlin',1],['C06','skua',3]]){
   test(vesselFor({region:2},id).name+' '+figure+' keeps its local pivot and independent art channels in one opaque draw',()=>{
     const unit=vesselFor({region:2},id)
+    const {mountScale:scale=1,baseMesh,mount}=scheduledSite(unit)
     assert.equal(scheduledSite(unit).figure,figure)
+    if(id==='C06')assert.ok(mount[0]===0&&mount[2]>0)
+    else assert.equal(baseMesh,'locker')
     const root=weatherHull(historical(unit,1987))
     const {animate,detail,setDamage}=root.userData
     const group=root.getObjectByName('Deck lighting')
@@ -142,6 +145,7 @@ for(const [id,figure,beats] of [['P5','merlin',2],['P6','merlin',1],['C06','skua
         if(part<2)continue
         point.fromBufferAttribute(solid.geometry.attributes.position,i)
         if(part===3)point.applyMatrix4(crest.matrix)
+        point.divideScalar(scale)
         const limit=point.y+.46>=2.5 ? .6 : 1.98
         assert.ok(Math.hypot(point.x,point.z)<=limit)
         assert.ok(point.y>=0&&point.y+.46<(figure==='merlin'?3.05:2.5))
@@ -153,8 +157,9 @@ for(const [id,figure,beats] of [['P5','merlin',2],['P6','merlin',1],['C06','skua
     for(let i=0;i<288;i++){
       const prev=pose((i+287)%288/24)[2]
       const angle=pose(i/24)[2]
+      if(id==='C06')assert.ok(Math.cos(pod.rotation.y)<-.8,'Krivak upper gun faces aft')
       const centre=base.getWorldPosition(pivot)
-      centre.y+=1.51
+      centre.y+=1.51*scale
       assert.ok(crest.getWorldPosition(new Vector3()).distanceTo(centre)<1e-5)
       if(angle>prev&&angle>=pose((i+1)/24)[2])maxima++
     }

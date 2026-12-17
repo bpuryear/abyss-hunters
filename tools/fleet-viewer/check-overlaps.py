@@ -43,7 +43,7 @@ def load(key):
     assert not hits, (key, "coplanar rectangle pairs", len(hits), hits[:5])
     return [v.co.copy() for v in mesh.vertices], [list(p.vertices) for p in mesh.polygons]
 # Standalone studies may contain only a subset of the foundations.
-for key in ('plinth', 'light_plinth', 'skirt'):
+for key in ('plinth', 'light_plinth', 'skirt', 'locker'):
     if (Path(props)/(key+'.blend')).exists():
         load(key)
 result={}

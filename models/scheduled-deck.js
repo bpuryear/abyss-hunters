@@ -9,11 +9,11 @@ const sites=new Map([
   [norway[9],{focus:[0,9.7,-7.5],distance:14.3,yaw:.35}],
   [norway[7],{lamp:[9.65,24.97,13.35],lightMesh:'box_lamp',distance:8.8,yaw:-.64,focus:[9.65,25.75,13.85]}],
   [norway[1],{lamp:[-8.3,18.12,38.15],lightMesh:'hood_lamp',distance:8.4,yaw:.56,focus:[-8.3,18.95,38.55]}],
-  [norway[5],{lamp:[14.25,27.36,-23.5],mount:[12.5,27.36,-28],lightMesh:'box_lamp',figure:'merlin',beats:2,offset:2.55,
+  [norway[5],{lamp:[14.25,27.36,-23.5],mount:[12.5,27.36,-28],lightMesh:'box_lamp',figure:'merlin',baseMesh:'locker',beats:2,offset:2.55,
     distance:8.85,yaw:-.4}],
-  [norway[6],{lamp:[8.7,25.03,-30],mount:[8,25.03,-36],lightMesh:'hood_lamp',figure:'merlin',beats:1,
+  [norway[6],{lamp:[8.7,25.03,-30],mount:[8,25.03,-36],lightMesh:'hood_lamp',figure:'merlin',baseMesh:'locker',beats:1,
     distance:10.05,yaw:-.59}],
-  [norway[2],{lamp:[-3.8,14.54,-17],mount:[-3,14.54,-21.5],lightMesh:'box_lamp',baseMesh:'skirt',figure:'skua',beats:3,offset:2.04,distance:8.48,yaw:.14}]
+  [norway[2],{lamp:[-3.55,8.08,29],mount:[0,8.08,32],mountYaw:Math.PI,mountScale:1.7,lightMesh:'box_lamp',baseMesh:'skirt',figure:'skua',beats:3,offset:2.04,focus:[-1.65,9.18,30.7],distance:12.2,yaw:-.25}]
 ])
 for(const site of sites.values()){
   if(!site.lamp)continue
@@ -43,8 +43,9 @@ const angles={
 const portraits=new Map()
 function frame(site,yaw){
   const [x,y,z]=site.mount
+  const size=site.mountScale??1
   const tall=['merlin','cormorant'].includes(site.figure)
-  portraits.set(site,{focus:[x,y+(tall?1.48:1.04),z],distance:tall?7.7:6.65,yaw})
+  portraits.set(site,{focus:[x,y+(tall?1.48:1.04)*size,z],distance:(tall?7.7:6.65)*size,yaw})
 }
 // The anchor generator imports this module before new sites exist.
 for(const [id,yaw] of Object.entries(angles)){

@@ -333,3 +333,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/deck-patina` on #344. Compare period silhouettes, surface wear and contact shadows in matched patrols, check movement and distant cost. Build owns live cues and merge.
 
 Art · #215 with #3 and #8. Review follow-up on `art/deck-patina` (#347). Check the Skua hatch for coplanar surfaces and replay the scheduled Iowa, Invincible and Krivak I decks in compact and wide patrols. Build retains combat and merge.
+
+Art · #215 with #3 and #8. Art owns `art/norway-1987` on #347. Compare Krivak I with dated stern and bow photographs and the US radome with 1980s images. Check limits, shipboard poses, deck clearance and the Coastal drill camera. Build owns scheduling and merge.
