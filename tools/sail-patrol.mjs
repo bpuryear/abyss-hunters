@@ -1,21 +1,24 @@
 // BUILD=dist/Abyss.html OUT=results/sail-patrol node tools/sail-patrol.mjs
-// SMALL=1 repeats the same patrol at 960 × 600.
+// DESKTOP=1 selects 1920 × 1080. SCALE=120 exercises larger UI text.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 
-const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
+const viewport=process.env.DESKTOP==='1'?{width:1920,height:1080}:process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/sail-patrol',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
-const report={sha256:hash(body),viewport,shots:[],errors:[],passed:false}
+const scale=Number(process.env.SCALE||100)
+const report={sha256:hash(body),viewport,scale,shots:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 try{
   report.browser=browser.version()
-  const p=await browser.newPage({offline:true,viewport})
+  const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+  ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())

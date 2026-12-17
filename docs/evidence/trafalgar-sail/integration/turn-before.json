@@ -1,0 +1,84 @@
+{
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "build": "6800ac4c3322a83168bfb9e44d13c258ef98111a0f8e9744cf5e5ebf2ce8ad17",
+  "browser": "156.0.8078.79",
+  "shots": [
+    {
+      "file": "patrol.jpg",
+      "clock": "00:00 / 05:30",
+      "heading": "036°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        738
+      ],
+      "sha256": "1eacf37b26d9f6d69959c182a12c777676a4bb7a33df0b49f3fe2eb703472dad",
+      "submitted": {
+        "calls": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "file": "beam.jpg",
+      "clock": "00:00 / 05:30",
+      "heading": "036°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        900
+      ],
+      "sha256": "a74c80523389999c91221ccc3fac45dd91783eaa74cc8ff86cac46b905f697e4",
+      "submitted": {
+        "calls": 5,
+        "triangles": 19492
+      }
+    },
+    {
+      "file": "low.jpg",
+      "clock": "00:00 / 05:30",
+      "heading": "036°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        900
+      ],
+      "sha256": "1b92b6aedf934d2b9326fd2e8cbda304e74e9b10fcb0dc632f77c7116b7665e7",
+      "submitted": {
+        "calls": 4,
+        "triangles": 10796
+      }
+    },
+    {
+      "file": "turn.jpg",
+      "clock": "00:04 / 05:30",
+      "heading": "044°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        738
+      ],
+      "sha256": "67ce1aad12151684c3c50266783199e873ddbbd03dff9e1cf2546f008adb8e0a",
+      "submitted": {
+        "calls": 5,
+        "triangles": 13484
+      }
+    }
+  ],
+  "errors": [],
+  "theatre": "1987 · Norwegian Sea · Trafalgar",
+  "initial": {
+    "clock": "00:00 / 05:30",
+    "heading": "036°",
+    "depth": "38 m",
+    "paused": true
+  },
+  "subject": "SABLE",
+  "passed": true
+}

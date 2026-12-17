@@ -50,3 +50,21 @@ node tools/mast-export.mjs results/studio
 blender -b results/studio/Trafalgar-1987.blend --python-exit-code 1 -P tools/sail-portrait.py -- results/studio
 DETAIL=1 blender -b results/studio/Trafalgar-1987.blend --python-exit-code 1 -P tools/sail-portrait.py -- results/studio
 ```
+
+## Integration with the wartime helm
+
+Build paired [Art’s #364](https://github.com/bpuryear/abyss-hunters/pull/364) with 0d6d003 after the Watch changes. The standalone game grew by 3,722 bytes from 11,106,146 to 11,109,868 bytes. No model files were edited during integration.
+
+| View and masked labels | Original | Art revision | Independent reading |
+| --- | --- | --- | --- |
+| Exterior | [L](evidence/trafalgar-sail/integration/before-patrol.jpg) | [R](evidence/trafalgar-sail/integration/after-patrol.jpg) | R. The rounded sail and recesses belong to the hull. Lower hull and stern are difficult to read. |
+| Beam | [R](evidence/trafalgar-sail/integration/before-beam.jpg) | [L](evidence/trafalgar-sail/integration/after-beam.jpg) | R, narrowly. The earlier stripes and bridge gave more scale and identity, though the stripes distracted from the hull. |
+| Bow quarter | [L](evidence/trafalgar-sail/integration/before-quarter.jpg) | [R](evidence/trafalgar-sail/integration/after-quarter.jpg) | R. The old sail looks like a box. The revised openings are hard to see, the join is abrupt and the bow has little room. |
+
+Each pair went to a different Astra 6.3 reviewer without version labels. These are internal comparisons of Sable at 1440×900. We retained the period profile given the stronger exterior and quarter readings and the documented references. Art should consider how the boat reads broadside and the contrast at the stern. These results do not establish a genre win.
+
+In each run, start Reid on Intercept Kelda, inspect Exterior, enter Photo, zoom Beam, drag and zoom Low, leave Photo, switch to Chart, save, reload and return to Exterior. Both versions produced the same journal hash. All ten paired camera positions matched. Each view submitted one hull draw of 8,412 triangles. The offline tests used Chromium software WebGL with a controlled clock. They establish neither native frame rate nor shader cost on an M2.
+
+- 1440×900 at 120% · [Before](evidence/trafalgar-sail/integration/before-1440.json) and [after](evidence/trafalgar-sail/integration/after-1440.json). Run `SCALE=120 OUT=results/sail-1440 node tools/sail-patrol.mjs`.
+- 1920×1080 at 100% · [Before](evidence/trafalgar-sail/integration/before-1920.json) and [after](evidence/trafalgar-sail/integration/after-1920.json). Run `DESKTOP=1 OUT=results/sail-1920 node tools/sail-patrol.mjs`. Set BUILD to the 0d6d003 offline HTML and use separate OUT directories for the baseline.
+- 1600×900 Coastal drill · [Before](evidence/trafalgar-sail/integration/turn-before.json) and [after](evidence/trafalgar-sail/integration/turn-after.json). With Photo closed Sable turned from 036° to 044° over four simulation seconds at 38 m. Submitted draw and triangle counts matched for each sample, including the cached paused frame. All 1,801 automated tests passed.

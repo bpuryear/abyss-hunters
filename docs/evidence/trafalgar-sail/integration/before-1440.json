@@ -1,0 +1,119 @@
+{
+  "sha256": "6800ac4c3322a83168bfb9e44d13c258ef98111a0f8e9744cf5e5ebf2ce8ad17",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "shots": [
+    {
+      "file": "patrol.jpg",
+      "subject": "Your boat · Sable",
+      "clock": "00:00",
+      "heading": "036°",
+      "depth": "38 m",
+      "draw": {
+        "frame": 1,
+        "calls": 1,
+        "triangles": 8412,
+        "eye": [
+          73.08171740295523,
+          12.851377371873056,
+          -50.99161354140663
+        ],
+        "vertices": 25236
+      },
+      "sha256": "ab22f27f2d22f862418a15a837d2518d32a96b1c92ed4118ae3c7d19223a0a40"
+    },
+    {
+      "file": "beam.jpg",
+      "subject": "SABLE",
+      "clock": "00:00",
+      "heading": "036°",
+      "depth": "38 m",
+      "draw": {
+        "frame": 3,
+        "calls": 1,
+        "triangles": 8412,
+        "eye": [
+          96.47476869833073,
+          7.321050194387911,
+          5.9073758342445995e-15
+        ],
+        "vertices": 25236
+      },
+      "sha256": "8d5d1cf1e4f888efaba5081cdcb7bcc07cf015952a7a6c6b3b51215953cf15d6"
+    },
+    {
+      "file": "quarter.jpg",
+      "subject": "SABLE",
+      "clock": "00:00",
+      "heading": "036°",
+      "depth": "38 m",
+      "draw": {
+        "frame": 5,
+        "calls": 1,
+        "triangles": 8412,
+        "eye": [
+          50.561652910260115,
+          13.900463658830962,
+          -49.146254929251896
+        ],
+        "vertices": 25236
+      },
+      "sha256": "693910c572fc055ce119ab70a82a42913cd8a8189f9498b9dd8c98e952755d78"
+    },
+    {
+      "file": "returned.jpg",
+      "subject": "Your boat · Sable",
+      "clock": "00:00",
+      "heading": "036°",
+      "depth": "38 m",
+      "draw": {
+        "frame": 6,
+        "calls": 1,
+        "triangles": 8412,
+        "eye": [
+          73.08171740295523,
+          12.851377371873056,
+          -50.99161354140663
+        ],
+        "vertices": 25236
+      },
+      "sha256": "e381647754826deaf9a96e6631ce4792d2a50b8ce10c751abeba1d7bfd0e39f8"
+    },
+    {
+      "file": "resumed.jpg",
+      "subject": "Your boat · Sable",
+      "clock": "00:00",
+      "heading": "036°",
+      "depth": "38 m",
+      "draw": {
+        "frame": 1,
+        "calls": 1,
+        "triangles": 8412,
+        "eye": [
+          73.08171740295523,
+          12.851377371873056,
+          -50.99161354140663
+        ],
+        "vertices": 25236
+      },
+      "sha256": "f43bb7d8c4268862b6c6bd2b8cf347e7cde1b56e6f5d017e9fd20a1bf1b31cca"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79",
+  "initial": {
+    "clock": "00:00",
+    "heading": "036°",
+    "depth": "38 m"
+  },
+  "restored": {
+    "clock": "00:00",
+    "heading": "036°",
+    "depth": "38 m"
+  },
+  "journalSha256": "c5f08a266ed4dcc080a163bb8e69b34d9b87081ff8b683261bbce6c5bcc5e75a"
+}
