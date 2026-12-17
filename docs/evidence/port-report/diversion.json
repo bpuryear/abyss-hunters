@@ -1,0 +1,72 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "3cc47341c4ede5079fcef7a8793447339e052799c70d3fbb7c3eda79effbe5cb",
+  "runs": [
+    {
+      "id": "closed",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "text": "HMS Sable · Patrol 2\nAt departure · Weather survey\nFaslane · 19 June 1984 at 06:33:18 UTC\nReturned to port\nWeather report sent to Morrow.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · Diverted traffic has closed East until 06:35 UTC.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "outcome": "Weather report sent to Morrow.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.",
+      "next": "Next report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.",
+      "world": "Elsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · Diverted traffic has closed East until 06:35 UTC.",
+      "actions": [
+        "waitAccord",
+        "serviceRecord",
+        ""
+      ],
+      "issues": []
+    },
+    {
+      "id": "reopened",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "text": "HMS Sable · Patrol 2\nAt departure · Free patrol\nFaslane · 19 June 1984 at 06:35:11 UTC\nReturned to port\nWeather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East reopened at 06:35 UTC after the diversion.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "outcome": "Weather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.",
+      "next": "Next report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.",
+      "world": "Elsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East reopened at 06:35 UTC after the diversion.",
+      "actions": [
+        "waitAccord",
+        "serviceRecord",
+        ""
+      ],
+      "issues": []
+    },
+    {
+      "id": "closed",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": "HMS Sable · Patrol 2\nAt departure · Weather survey\nFaslane · 19 June 1984 at 06:33:18 UTC\nReturned to port\nWeather report sent to Morrow.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · Diverted traffic has closed East until 06:35 UTC.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "outcome": "Weather report sent to Morrow.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.",
+      "next": "Next report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.",
+      "world": "Elsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · Diverted traffic has closed East until 06:35 UTC.",
+      "actions": [
+        "waitAccord",
+        "serviceRecord",
+        ""
+      ],
+      "issues": []
+    },
+    {
+      "id": "reopened",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": "HMS Sable · Patrol 2\nAt departure · Free patrol\nFaslane · 19 June 1984 at 06:35:11 UTC\nReturned to port\nWeather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East reopened at 06:35 UTC after the diversion.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "outcome": "Weather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.\n\n19 June · 06:25 UTC · Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.",
+      "next": "Next report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.",
+      "world": "Elsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East reopened at 06:35 UTC after the diversion.",
+      "actions": [
+        "waitAccord",
+        "serviceRecord",
+        ""
+      ],
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

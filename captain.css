@@ -182,3 +182,18 @@
 #returnEstimate tbody th{font-weight:400}
 #patrolBoard:is([data-preview=recovery],[data-preview=survey]) .departureChart{max-width:61vh}
 #patrolBoard[data-preview=explore]:has([data-patrol=survey]) .departureChart{max-width:56vh}
+
+#panel[data-screen=captain]:has(#portReport){width:min(94vw,46rem)}
+#portReport header,#portReport footer{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+#portReport header{justify-content:space-between;color:#bfd2cc;border-top:1px solid var(--rule);padding:.75rem 0}
+#portReport header span{color:#a6efca;font:600 .86rem var(--mono)}
+#portReport h3,#portReport p{margin:0;font-size:1rem;line-height:1.4}
+#portReport section{padding:.85rem 1rem}
+#portReport #portOutcome{background:var(--stock);color:#1b3433;border-block:4px double #5b736b}
+#portReport #portOutcome h3{font:700 1.24rem/1.25 var(--book)}
+#portReport #portNext{background:#101a1a}
+#portNext h3{color:var(--hot)}
+#portReport #portWorld,#portReport .portYard{padding:.85rem 0;color:#bfd2cc}
+#portReport h3+p{margin-top:.22rem}
+#portReport footer{padding-top:.9rem;border-top:1px solid var(--rule)}
+#portReport footer button{width:auto;flex:1 0 auto}
