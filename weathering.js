@@ -54,6 +54,10 @@ const paint=`
     rivet*=.27;
   #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
+  #ifdef ABYSS_KRIVAK
+    seam*=.15;
+    rivet*=.30;
+  #endif
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
   #ifdef SUB_FINISH

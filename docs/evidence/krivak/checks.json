@@ -1,0 +1,1373 @@
+{
+  "branch": "art/krivak-patrol",
+  "base": "b1b34bdf",
+  "runtime": "5d657755",
+  "kit": "706e1fe5",
+  "renderer": "Chromium WebGL2 software, Linux",
+  "tests": 1797,
+  "combined": {
+    "revisions": [
+      "8789422a",
+      "2e122a4d",
+      "5701b810",
+      "5d657755"
+    ],
+    "tests": 50
+  },
+  "cpu": {
+    "base": {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": false,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 403920,
+      "near": {
+        "triangles": 3740,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 1.4208333334172115e-05,
+        "p95BatchMsPerFrame": 0.00017191666666723412
+      },
+      "distant": {
+        "triangles": 3740,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 1.46249999997868e-05,
+        "p95BatchMsPerFrame": 3.0041666666609974e-05
+      },
+      "paused": {
+        "triangles": 3740,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 1.3750000000811724e-05,
+        "p95BatchMsPerFrame": 1.795833333299394e-05
+      }
+    },
+    "release": {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1870560,
+      "near": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.06548887499999978,
+        "p95BatchMsPerFrame": 0.15182395833333354
+      },
+      "distant": {
+        "triangles": 11294,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.087499999940216e-05,
+        "p95BatchMsPerFrame": 2.2125000000983164e-05
+      },
+      "paused": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.170833333536848e-05,
+        "p95BatchMsPerFrame": 3.1333333334752446e-05
+      }
+    }
+  },
+  "exports": {
+    "Krivak-1987": {
+      "triangles": 17320,
+      "frames": 289,
+      "maxErrorMeters": 4.68660764106137e-06,
+      "maxNormalError": 0.00013312458515909184,
+      "maxPaintError": 0.0,
+      "sha256": "4265c91912f7d79c233d238d6ee8e8f0a8a8d13ae0af328171cc4d17c4af7cf9"
+    },
+    "SternTwin": {
+      "triangles": 1714,
+      "frames": 289,
+      "maxErrorMeters": 3.649647176368577e-06,
+      "maxNormalError": 8.193957059928614e-05,
+      "maxPaintError": 0.0,
+      "sha256": "f712250221028c54c7ea010d9bb66b81cc54a5408081c6f8899bbd45f8caae1e"
+    },
+    "MastScreen": {
+      "triangles": 1364,
+      "frames": 289,
+      "maxErrorMeters": 4.859693675640278e-06,
+      "maxNormalError": 7.504650083443133e-05,
+      "maxPaintError": 0.0,
+      "sha256": "c98a9b8350650e95e14b0a19a6ad94a419bee83cef0877376e941d7ef39d6a25"
+    }
+  },
+  "replays": {
+    "base": {
+      "sha256": "defe2e2373465d149a24e91f51af1cea4b8774e0be17324909ac66ae35e92c29",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ship": {
+        "name": "Krivak I",
+        "nation": "USSR",
+        "kind": "ship",
+        "length": 123,
+        "beam": 14,
+        "shape": "escort",
+        "resilience": 1,
+        "caption": "The first ship of the class was named Bditelnyy."
+      },
+      "shots": [
+        {
+          "file": "exterior.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              138.69495989662119,
+              20.45674904789344,
+              -97.05749393034807
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "849b3ea3c151f78b9e3e5db1406b1caa7c50a5715cc481d1cdf1cd5680c24f89"
+        },
+        {
+          "file": "moving.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "426fd9bdad1ffe065da19a9160045d55bfcc985a8988c1b9417478872520804c"
+        },
+        {
+          "file": "beam.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              126.48557534097293,
+              8.072247862359832,
+              -0.9085389692615993
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "ffa476e0cbae9cfa2a16d5dbff9c64ff30bb267a9f7dc699448c123d3ba543ce"
+        },
+        {
+          "file": "deck.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              83.8482000206741,
+              98.2329729848623,
+              -1.514601365129011
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "87ec69e54b548abaab04a36e7945678c8b74c893356e9d571edeb98f8d755f7f"
+        },
+        {
+          "file": "quarter.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              121.90129933563688,
+              33.20474318910498,
+              -86.50037401494434
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "c7ed01d88317d4a83c69d2998a5c7b7ac2f3d0080f56bd45de2d73375efe0a23"
+        },
+        {
+          "file": "stern.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              88.38991599035263,
+              41.47764803808078,
+              82.18418516471844
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "1e960fccd95d8ad8d8e8c28492cb5b916bae478e77cc3a134e611ac31ddb7167"
+        },
+        {
+          "file": "returned.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "855565d8d850fdec6fed6cb856ff8003cb6bfc48cb121e557a02e1813ad1058b"
+        },
+        {
+          "file": "restored.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 3740,
+            "eye": [
+              138.79791655492724,
+              19.979925189340857,
+              -97.00397059979215
+            ],
+            "length": 123.07101440429688
+          },
+          "sha256": "523244e04fe39d0e63e3983457fab07d83a1e0b2da60585ef9eebfdc6031d145"
+        }
+      ],
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "845241884f188c6849c6512d6e1b2588808ca14002c45f0db553aa6a716f8b60"
+    },
+    "trial": {
+      "sha256": "bfb7feb7e86767c26794e377c0b87254c1b315a4e188137f8fec18e98736e5af",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ship": {
+        "name": "Krivak I",
+        "nation": "USSR",
+        "kind": "ship",
+        "length": 123,
+        "beam": 14,
+        "shape": "escort",
+        "resilience": 1,
+        "caption": "The first ship of the class was named Bditelnyy."
+      },
+      "shots": [
+        {
+          "file": "exterior.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              138.69495989662119,
+              20.45674904789344,
+              -97.05749393034807
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "ba67b1654f56845fb0eb33cca894028bf419af68114beb34444c3081ab77b095"
+        },
+        {
+          "file": "moving.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "451d8ec85862b50a47e452dbbe5ab9e93ee5ebef1e07b17cac3fd208d4f03334"
+        },
+        {
+          "file": "beam.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              126.48557534097293,
+              8.072247862359832,
+              -0.9085389692615993
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "a8dbc0ed7e86a378a77d4be5c425842589db98afe12773c8443ec03c3eb36d91"
+        },
+        {
+          "file": "deck.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              83.8482000206741,
+              98.2329729848623,
+              -1.514601365129011
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "b2e96d34790cb3376943ac30cb47a3ddc333cfab7f9d138a92551e696a87fe31"
+        },
+        {
+          "file": "quarter.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              121.90129933563688,
+              33.20474318910498,
+              -86.50037401494434
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "1227d331e45c2a2db697162fd17878fcf2d5e6a40a89607812b93a20d69b90fc"
+        },
+        {
+          "file": "stern.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              88.38991599035263,
+              41.47764803808078,
+              82.18418516471844
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "35f7ff08800a9f2fe897f1c5c8914fb7c8f03a47dad925f992a442a5269d3e39"
+        },
+        {
+          "file": "returned.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "fae82699d5ce3ad55c0ba5eed52621e524b8ecfa442e551673625b31a502bec0"
+        },
+        {
+          "file": "restored.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 14722,
+            "eye": [
+              138.79791655492724,
+              19.979925189340857,
+              -97.00397059979215
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "bd23af7900026b91cc8c01d9a74172d7a8f000f40a38ce4e4110dcf8bb5a30b4"
+        }
+      ],
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "845241884f188c6849c6512d6e1b2588808ca14002c45f0db553aa6a716f8b60"
+    },
+    "tall": {
+      "sha256": "a2c849ed71da64e40c24d75a4eb0857934638fea0d1232a04d38a4fc640dc0b3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ship": {
+        "name": "Krivak I",
+        "nation": "USSR",
+        "kind": "ship",
+        "length": 123,
+        "beam": 14,
+        "shape": "escort",
+        "resilience": 1,
+        "caption": "The first ship of the class was named Bditelnyy."
+      },
+      "shots": [
+        {
+          "file": "exterior.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              138.69495989662119,
+              20.45674904789344,
+              -97.05749393034807
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "f2b74aae6ff73d8efebc94562ce621ba89c5bfd3143b4acf0106291b8e71e923"
+        },
+        {
+          "file": "moving.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "046f04b4a6112cfdd41f6f74523af462ae53febe5b27612f66b22d36fe1391fc"
+        },
+        {
+          "file": "beam.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              126.48557534097293,
+              8.072247862359832,
+              -0.9085389692615993
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "86b7c96ecab99173979a41361517c82f32bf44d3e9916b8ca61bb7153665b1f9"
+        },
+        {
+          "file": "deck.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              83.8482000206741,
+              98.2329729848623,
+              -1.514601365129011
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "88905f1bc2e84dcdfa3e36da158162640618afc57064099482591e6bbad07d5b"
+        },
+        {
+          "file": "quarter.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              121.90129933563688,
+              33.20474318910498,
+              -86.50037401494434
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "f06568f98adfdf9cd118a3f321f9ec1c959e1efc2c94a9347d448d33ce5076a1"
+        },
+        {
+          "file": "stern.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              88.38991599035263,
+              41.47764803808078,
+              82.18418516471844
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "aaf5359eb62d0fe42aabf0fc0192dea6d5431211bbafa63bd7b42de0a045f7e6"
+        },
+        {
+          "file": "returned.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "7b21c7ab7de4e1eec208a7b6fafbab77dd81f0fd89d29298284199347ef70183"
+        },
+        {
+          "file": "restored.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 17934,
+            "eye": [
+              138.79791655492724,
+              19.979925189340857,
+              -97.00397059979215
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "a7b5251c7699f56803668bc9b3d83993ba47b4f95e7db19e851cfe8ef73964fb"
+        }
+      ],
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "845241884f188c6849c6512d6e1b2588808ca14002c45f0db553aa6a716f8b60"
+    },
+    "release": {
+      "sha256": "659c9b2c6ee0dccb159d0950355182cf82bde848fd39a4eca68f8e9da592a9d8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ship": {
+        "name": "Krivak I",
+        "nation": "USSR",
+        "kind": "ship",
+        "length": 123,
+        "beam": 14,
+        "shape": "escort",
+        "resilience": 1,
+        "caption": "The first ship of the class was named Bditelnyy."
+      },
+      "shots": [
+        {
+          "file": "exterior.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.69495989662119,
+              20.45674904789344,
+              -97.05749393034807
+            ],
+            "length": 123.06062316894531,
+            "parts": [
+              {
+                "name": "mount0",
+                "i": 24326,
+                "pivot": [
+                  0,
+                  8.51,
+                  33.1
+                ],
+                "xyz": [
+                  -1.5783655643463135,
+                  8.619999885559082,
+                  35.09577560424805
+                ]
+              },
+              {
+                "name": "rifle00",
+                "i": 27733,
+                "pivot": [
+                  -0.58,
+                  9.88,
+                  34.58
+                ],
+                "xyz": [
+                  -0.3644302785396576,
+                  11.090287208557129,
+                  39.7685546875
+                ]
+              },
+              {
+                "name": "rifle01",
+                "i": 28537,
+                "pivot": [
+                  0.58,
+                  9.88,
+                  34.58
+                ],
+                "xyz": [
+                  0.7953915596008301,
+                  11.083978652954102,
+                  39.7481689453125
+                ]
+              },
+              {
+                "name": "mount1",
+                "i": 29570,
+                "pivot": [
+                  0,
+                  5.029999999999999,
+                  42.4
+                ],
+                "xyz": [
+                  1.2210859060287476,
+                  5.139999866485596,
+                  44.63233184814453
+                ]
+              },
+              {
+                "name": "rifle10",
+                "i": 32900,
+                "pivot": [
+                  -0.58,
+                  6.3999999999999995,
+                  43.879999999999995
+                ],
+                "xyz": [
+                  -1.9038279056549072,
+                  7.504368782043457,
+                  48.84218215942383
+                ]
+              },
+              {
+                "name": "rifle11",
+                "i": 33704,
+                "pivot": [
+                  0.58,
+                  6.3999999999999995,
+                  43.879999999999995
+                ],
+                "xyz": [
+                  -0.7680913209915161,
+                  7.399421691894531,
+                  49.079139709472656
+                ]
+              },
+              {
+                "name": "screen",
+                "i": 23250,
+                "pivot": [
+                  0,
+                  28.32,
+                  -9.1
+                ],
+                "xyz": [
+                  4.082630634307861,
+                  29.03251838684082,
+                  -10.566496849060059
+                ]
+              }
+            ]
+          },
+          "sha256": "b2d01b641b4e7281825ccffed396614852ff5f7d500d391ee66093073a7a716f"
+        },
+        {
+          "file": "moving.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531,
+            "parts": [
+              {
+                "name": "mount0",
+                "i": 24326,
+                "pivot": [
+                  0,
+                  8.51,
+                  33.1
+                ],
+                "xyz": [
+                  -1.2017812728881836,
+                  8.619999885559082,
+                  35.3427848815918
+                ]
+              },
+              {
+                "name": "rifle00",
+                "i": 27733,
+                "pivot": [
+                  -0.58,
+                  9.88,
+                  34.58
+                ],
+                "xyz": [
+                  0.8280180096626282,
+                  10.814669609069824,
+                  39.78400802612305
+                ]
+              },
+              {
+                "name": "rifle01",
+                "i": 28537,
+                "pivot": [
+                  0.58,
+                  9.88,
+                  34.58
+                ],
+                "xyz": [
+                  1.9614039659500122,
+                  10.93310832977295,
+                  39.535926818847656
+                ]
+              },
+              {
+                "name": "mount1",
+                "i": 29570,
+                "pivot": [
+                  0,
+                  5.029999999999999,
+                  42.4
+                ],
+                "xyz": [
+                  1.5986140966415405,
+                  5.139999866485596,
+                  44.37959289550781
+                ]
+              },
+              {
+                "name": "rifle10",
+                "i": 32900,
+                "pivot": [
+                  -0.58,
+                  6.3999999999999995,
+                  43.879999999999995
+                ],
+                "xyz": [
+                  -0.7276665568351746,
+                  7.5842509269714355,
+                  49.06047058105469
+                ]
+              },
+              {
+                "name": "rifle11",
+                "i": 33704,
+                "pivot": [
+                  0.58,
+                  6.3999999999999995,
+                  43.879999999999995
+                ],
+                "xyz": [
+                  0.4323459267616272,
+                  7.612212657928467,
+                  49.06404495239258
+                ]
+              },
+              {
+                "name": "screen",
+                "i": 23250,
+                "pivot": [
+                  0,
+                  28.32,
+                  -9.1
+                ],
+                "xyz": [
+                  0.771291971206665,
+                  29.03251838684082,
+                  -13.36890983581543
+                ]
+              }
+            ]
+          },
+          "sha256": "f8290a601ed187bcaa3815173f18c4dab314fe022c5be3a5f59e17bc3b7a9ad9"
+        },
+        {
+          "file": "beam.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              126.48557534097293,
+              8.072247862359832,
+              -0.9085389692615993
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "0e28ddfed79251cd640a8a46485ec1e8953ce51169dec2d820d7b52a553aea07"
+        },
+        {
+          "file": "deck.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              83.8482000206741,
+              98.2329729848623,
+              -1.514601365129011
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "368b645d9b3b8c64e80890741fd735316517298c3c48109dc04b907facb25492"
+        },
+        {
+          "file": "quarter.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              121.90129933563688,
+              33.20474318910498,
+              -86.50037401494434
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "e1fd950a4e7b03913777db36d053aa1734c6a0490e793e6d289e6c517fc49f1e"
+        },
+        {
+          "file": "stern.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              88.38991599035263,
+              41.47764803808078,
+              82.18418516471844
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "da53483b5558cc608bb0b9bf95e700ae5d5451eaeae782222b8b40492a2ea536"
+        },
+        {
+          "file": "returned.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.16244920198054,
+              19.846580390625665,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "a45224aa30ce3b02d51ec57ae5a2d0610d476adf3e6ee11055f26160b4c9024d"
+        },
+        {
+          "file": "restored.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.79791655492724,
+              19.979925189340857,
+              -97.00397059979215
+            ],
+            "length": 123.06062316894531,
+            "parts": [
+              {
+                "name": "mount0",
+                "i": 24428,
+                "pivot": [
+                  0,
+                  8.51,
+                  33.1
+                ],
+                "xyz": [
+                  1.941497802734375,
+                  8.619999885559082,
+                  34.74467086791992
+                ]
+              },
+              {
+                "name": "rifle00",
+                "i": 27733,
+                "pivot": [
+                  -0.58,
+                  9.88,
+                  34.58
+                ],
+                "xyz": [
+                  0.71906578540802,
+                  10.858595848083496,
+                  39.788551330566406
+                ]
+              },
+              {
+                "name": "rifle01",
+                "i": 28537,
+                "pivot": [
+                  0.58,
+                  9.88,
+                  34.58
+                ],
+                "xyz": [
+                  1.8564345836639404,
+                  10.96830940246582,
+                  39.55949783325195
+                ]
+              },
+              {
+                "name": "mount1",
+                "i": 29570,
+                "pivot": [
+                  0,
+                  5.029999999999999,
+                  42.4
+                ],
+                "xyz": [
+                  1.5610698461532593,
+                  5.139999866485596,
+                  44.409332275390625
+                ]
+              },
+              {
+                "name": "rifle10",
+                "i": 32900,
+                "pivot": [
+                  -0.58,
+                  6.3999999999999995,
+                  43.879999999999995
+                ],
+                "xyz": [
+                  -0.8528135418891907,
+                  7.5986647605896,
+                  49.04228210449219
+                ]
+              },
+              {
+                "name": "rifle11",
+                "i": 33704,
+                "pivot": [
+                  0.58,
+                  6.3999999999999995,
+                  43.879999999999995
+                ],
+                "xyz": [
+                  0.3068350553512573,
+                  7.6121907234191895,
+                  49.071006774902344
+                ]
+              },
+              {
+                "name": "screen",
+                "i": 23250,
+                "pivot": [
+                  0,
+                  28.32,
+                  -9.1
+                ],
+                "xyz": [
+                  1.2132893800735474,
+                  29.03251838684082,
+                  -13.26490306854248
+                ]
+              }
+            ]
+          },
+          "sha256": "a8b825f02bef4a2f9125ada0d928071128192fb59672d1acc1470fd9b294ea1f"
+        }
+      ],
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "845241884f188c6849c6512d6e1b2588808ca14002c45f0db553aa6a716f8b60"
+    },
+    "compact": {
+      "sha256": "659c9b2c6ee0dccb159d0950355182cf82bde848fd39a4eca68f8e9da592a9d8",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "ship": {
+        "name": "Krivak I",
+        "nation": "USSR",
+        "kind": "ship",
+        "length": 123,
+        "beam": 14,
+        "shape": "escort",
+        "resilience": 1,
+        "caption": "The first ship of the class was named Bditelnyy."
+      },
+      "shots": [
+        {
+          "file": "exterior.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.69495989662119,
+              20.45674904789344,
+              -97.05749393034807
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "819aac92f1acab858500615043e66a3e3071849d5ff0c188e0e3daed544aa59c"
+        },
+        {
+          "file": "moving.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.16244920198054,
+              19.84658039062568,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "65bd76027704fc25475fed539c902d335c47989c291719c7e617d472d509133e"
+        },
+        {
+          "file": "beam.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              126.48557534097293,
+              8.072247862359832,
+              -0.9085389692615993
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "23af08fb6c8329074fbee6dc13331151eff1a9a4842fc2bee24d34ddc4856e2e"
+        },
+        {
+          "file": "deck.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              83.8482000206741,
+              98.23297298486233,
+              -1.514601365129011
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "fc5bdf6be0dc1af65068033c782fa3f8335d7aaaf5bed54b58d3fc6265d9495f"
+        },
+        {
+          "file": "quarter.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              121.90129933563688,
+              33.20474318910498,
+              -86.50037401494434
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "1815bb76ef03c2bb59a23ed9331c8e84db6e0f7dfcb9d2714a3429d715bacb62"
+        },
+        {
+          "file": "stern.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              88.38991599035263,
+              41.477648038080794,
+              82.18418516471844
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "0f155ace95a5eb9337b494d7ca132dabc80b79b3c44d1fd709177c361c911513"
+        },
+        {
+          "file": "returned.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.16244920198054,
+              19.84658039062568,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "a4273565209ba6e248fecd40b84ff8b23b6d2c13107b7684320cb30b99052007"
+        },
+        {
+          "file": "restored.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.79791655492724,
+              19.979925189340857,
+              -97.00397059979215
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "546b75a5cd7772c5fc58ba24b0360e705b3024cfd0dd79d7cdc0a6e9271a1e7c"
+        }
+      ],
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "845241884f188c6849c6512d6e1b2588808ca14002c45f0db553aa6a716f8b60",
+      "end": "00:07"
+    },
+    "combined-play": {
+      "sha256": "17a7048fd37640359b10598aef554c8bd5b7c2884b3f924bd898bd9f1b8a3f9c",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "ship": {
+        "name": "Krivak I",
+        "nation": "USSR",
+        "kind": "ship",
+        "length": 123,
+        "beam": 14,
+        "shape": "escort",
+        "resilience": 1,
+        "caption": "The first ship of the class was named Bditelnyy."
+      },
+      "shots": [
+        {
+          "file": "exterior.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.69495989662119,
+              20.45674904789344,
+              -97.05749393034807
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "48951a6ba4e7b05cbc997e7c62231ac68a919bdb796288533307cd7d8e79666d"
+        },
+        {
+          "file": "moving.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.16244920198054,
+              19.84658039062568,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "c095c63ce3726bd038c343ae09fd3b3fda24a2b3417308205f82373bd188ecb8"
+        },
+        {
+          "file": "beam.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              126.48557534097293,
+              8.072247862359832,
+              -0.9085389692615993
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "23af08fb6c8329074fbee6dc13331151eff1a9a4842fc2bee24d34ddc4856e2e"
+        },
+        {
+          "file": "deck.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              83.8482000206741,
+              98.23297298486233,
+              -1.514601365129011
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "fc5bdf6be0dc1af65068033c782fa3f8335d7aaaf5bed54b58d3fc6265d9495f"
+        },
+        {
+          "file": "quarter.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              121.90129933563688,
+              33.20474318910498,
+              -86.50037401494434
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "1815bb76ef03c2bb59a23ed9331c8e84db6e0f7dfcb9d2714a3429d715bacb62"
+        },
+        {
+          "file": "stern.png",
+          "subject": "Tern",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              88.38991599035263,
+              41.477648038080794,
+              82.18418516471844
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "0f155ace95a5eb9337b494d7ca132dabc80b79b3c44d1fd709177c361c911513"
+        },
+        {
+          "file": "returned.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.16244920198054,
+              19.84658039062568,
+              -97.90513480805137
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "a4273565209ba6e248fecd40b84ff8b23b6d2c13107b7684320cb30b99052007"
+        },
+        {
+          "file": "restored.png",
+          "subject": "Observing AI \u00b7 Tern",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 17320,
+            "eye": [
+              138.79791655492724,
+              19.979925189340857,
+              -97.00397059979215
+            ],
+            "length": 123.06062316894531
+          },
+          "sha256": "546b75a5cd7772c5fc58ba24b0360e705b3024cfd0dd79d7cdc0a6e9271a1e7c"
+        }
+      ],
+      "errors": [],
+      "passed": true,
+      "browser": "156.0.8078.79",
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "home": "Your boat \u00b7 Sable",
+      "journalSha256": "845241884f188c6849c6512d6e1b2588808ca14002c45f0db553aa6a716f8b60"
+    }
+  },
+  "clearanceFrames": 289
+}

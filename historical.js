@@ -1,5 +1,6 @@
 import {capitalDeck} from './models/capital-deck.js'
 import * as T from 'three'
+import {krivak} from './models/krivak.js'
 
 import {trafalgarSail} from './models/trafalgar-sail.js'
 import {drawMast,installMast} from './models/mast.js'
@@ -62,6 +63,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const trade=liner||cargo||tanker
   const paint=trade?(liner?ink:seed%2?0x3b4845:0x394653):grey
   const wall=trade?cream:light,deck=old?0x746959:0x47565b
+  if(year===1987&&shape==='escort'&&unit.name==='Krivak I')
+    return krivak(unit,{tri,quad,pole,block},p,c)
   function mast(x,y,z,h){
     const point=[x,y+h,z+.6]
     pole(grey,[x,y,z],point,.2)
