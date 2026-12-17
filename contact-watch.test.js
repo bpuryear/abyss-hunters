@@ -23,6 +23,7 @@ function patrol(){
   function verify(){
     const copy=decodeBattle(encodeBattle(s,inputs),'raider')
     assert.deepEqual(copy.state,s)
+    return copy.state
   }
   issue('chooseRound','heavy')
   assert.equal(b.prepared,undefined)
@@ -97,3 +98,31 @@ test('a late or stale request grants no extra time and the unspent choice surviv
   verify()
   assert.equal(order(startCareerPatrol('ferry'),'chooseRound','single'),false)
 })
+
+for(const [kind,seconds] of [['vls',8],['heavy',24]]){
+  test(kind+' becomes ready and expires on schedule while inspecting Traffic after reload',()=>{
+    const {s,b,issue,wait,verify}=patrol()
+    const traffic=s.contacts.find(v=>v.role==='Traffic')
+    const expiry=b.reportUntil.C05
+    wait(expiry-s.time-seconds-2)
+    issue('prepare',kind)
+    const readyAt=s.time+seconds
+    issue('select',traffic.id)
+    wait(seconds-1)
+    const restored=verify(),watch=restored.battle
+    assert.notEqual(watch.cue,'tubeReady')
+    assert.deepEqual(watch.prepared,{id:'C05',kind,readyAt})
+    step(restored)
+    assert.equal(watch.cue,'tubeReady')
+    assert.equal(watch.selected,traffic.id)
+    assert.equal(order(restored,'fire'),false)
+    step(restored)
+    assert.equal(watch.prepared.id,'C05')
+    step(restored)
+    assert.equal(restored.time,expiry)
+    assert.equal(watch.prepared,undefined)
+    assert.equal(watch.selected,traffic.id)
+    assert.equal(watch.ammo,6)
+    assert.ok(!watch.vlsSpent&&!watch.career.heavySpent)
+  })
+}

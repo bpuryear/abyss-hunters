@@ -493,8 +493,7 @@ function prepareTube(kind){
   if(!order(s,'prepare',kind))return
   sound.cue(kind==='cancel'?'crewCancel':'tubePrep')
   refresh()
-  const next=act(kind==='cancel'?'prepareSingle':'standDown')
-  if(!next.hidden)next.focus()
+  $('weaponTarget').focus()
 }
 function processCrew(){
   if(!s.single)return
@@ -1742,6 +1741,9 @@ function refresh(){
   updateWake(s,$,act,paused,inWake())
   updateBoatCommand(shell&&!!s.battle?.career?.war)
   updateLaunch(s,$,act,paused)
+  // Report expiry can retire a button while the crew is still on watch.
+  if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
+    $('weaponTarget').focus()
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
@@ -2986,7 +2988,8 @@ const actions={
     const id=s.battle.prepared?.id
     if(id&&s.battle.seen164[id]){
       selectTrack(id)
-      act('standDown').focus()
+      // A second activation must not cancel or launch the original order.
+      $('weaponTarget').focus()
     }
   },
   prepareVls:()=>prepareTube('vls'),
