@@ -337,3 +337,5 @@ Art · #215 with #3 and #8. Review follow-up on `art/deck-patina` (#347). Check 
 Art · #215 with #3 and #8. Art owns `art/norway-1987` on #347. Compare Krivak I with dated stern and bow photographs and the US radome with 1980s images. Check limits, shipboard poses, deck clearance and the Coastal drill camera. Build owns scheduling and merge.
 
 Art · #215 with #3 and #8. Art owns `art/merlin-elevation` on #350. Compare the US dome and barrel movement through a patrol flyby and inspect close-view clearance on the scheduled and selectable ships. Build retains live events and merge.
+
+Art · #215 with #3 and #8. Art owns `art/deck-contact` on #353. Fit deck shadows to the rectangular 1980s mount cabinet and compare compact and wide Coastal drill shots under movement and power loss. Build owns gameplay under #352 and merge.

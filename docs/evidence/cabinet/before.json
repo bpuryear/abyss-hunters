@@ -1,0 +1,98 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "7576bd0e3ba9a932a77f3f591bdf479644b8b50f1b68ec0bbbf6c2bb6be1f227",
+  "frames": [
+    {
+      "id": "kashin",
+      "name": "Kashin",
+      "margin": 65.66176668751103,
+      "triangles": 3464,
+      "length": 144.05364227294922,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "24ac4fe9f36e1383aaa327930fc6d93d98947f8d3e6f2c0a95651d947f18bfb7"
+        },
+        {
+          "state": "dim",
+          "hash": "0a73581a55ec52c351ce76ce603e96618fa3a3eebf9644965d9cdfc1790a6a09"
+        },
+        {
+          "state": "off",
+          "hash": "69257d54690c6efb8058af4bace915c286d6120fca73fbceb1a7e6c5f8bf8326"
+        },
+        {
+          "state": "restored",
+          "hash": "24ac4fe9f36e1383aaa327930fc6d93d98947f8d3e6f2c0a95651d947f18bfb7"
+        }
+      ]
+    },
+    {
+      "id": "knox",
+      "name": "Knox",
+      "margin": 53.331644499751064,
+      "triangles": 3324,
+      "length": 133.57528686523438,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": -0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": -1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": -1.695151321341658,
+          "lift": 0.05405743568272202
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "cfc4c5512a93a2ec1c06390211b37d82c4ae898efd7e0921d8ccbeed77f95d09"
+        },
+        {
+          "state": "dim",
+          "hash": "5c6fb6228a7ca903d0fbe609f8c8833c4152a21907fb70b511079fcc11a7fc6a"
+        },
+        {
+          "state": "off",
+          "hash": "7cad46aa8854d92945fec5764d61f94b91dfd7dd897cc1a040e946ec8f2cab73"
+        },
+        {
+          "state": "restored",
+          "hash": "cfc4c5512a93a2ec1c06390211b37d82c4ae898efd7e0921d8ccbeed77f95d09"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,6 +1,6 @@
 # Merlin · 1987 close-in mount
 
-[In-game comparison](evidence/merlin/compare.webp) · [Iowa and Invincible](evidence/merlin/scheduled.webp) · [Previous study](NORWAY_1987.md)
+[In-game comparison](evidence/merlin/compare.webp) · [Iowa and Invincible](evidence/merlin/scheduled.webp) · [Previous study](NORWAY_1987.md) · [Follow-up on the cabinet shadow](CABINET.md)
 
 ![Knox in Coastal drill, showing the radome and barrel cluster moving together](evidence/merlin/knox.webp)
 

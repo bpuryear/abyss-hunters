@@ -85,6 +85,9 @@ function deckBounce(material,site,power,facing){
   const anchor=new T.Vector3(...site.lamp)
   const scale=(site.mountScale??1)*(site.baseMesh==='light_plinth' ? .82/1.38 : 1)
   const base=site.mount?new T.Vector4(...site.mount,scale):new T.Vector4(0,0,0,0)
+  // Half extents and corner cut of the fixed foot in wave3/arcade.py.
+  // Share the hull program across rectangular cabinets and round plinths.
+  const cabinet=site.baseMesh==='locker'?new T.Vector3(.92,.72,.067):new T.Vector3()
   const sweep=new T.Vector3(0,0,1)
   const previous=material.onBeforeCompile
   const key=material.customProgramCacheKey()
@@ -93,13 +96,14 @@ function deckBounce(material,site,power,facing){
     previous.call(this,shader,renderer)
     shader.uniforms.lampSite={value:anchor}
     shader.uniforms.deckBase={value:base}
+    shader.uniforms.deckCabinet={value:cabinet}
     shader.uniforms.deckFacing={value:facing}
     shader.uniforms.lampSweep={value:sweep}
     shader.uniforms.lampPower=power
     const header='varying vec4 deckSurface;\n'
     shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\ndeckSurface=vec4(position,normal.y);')
-    shader.fragmentShader=yardNoise+header+'uniform vec2 deckFacing;uniform vec3 lampSite,lampSweep;uniform vec4 deckBase;uniform float lampPower;\n'+
+    shader.fragmentShader=yardNoise+header+'uniform vec2 deckFacing;uniform vec3 lampSite,lampSweep,deckCabinet;uniform vec4 deckBase;uniform float lampPower;\n'+
       shader.fragmentShader.replace('#include <opaque_fragment>',`
         // Compute the footprint before branching. Fade subpixel markings in
         // both the unweathered glTF viewer and the game's painted hull.
@@ -118,20 +122,33 @@ function deckBounce(material,site,power,facing){
               // fixed to the deck when the fitting turns or loses power.
               float reach=dot(p,deckFacing);
               float under=dot(p,p)-.42*reach*reach;
-              outgoingLight*=1.-.31*(1.-smoothstep(1.,4.6,under));
+              float wear=radius-1.42;
+              float contact;
+              if(deckCabinet.x>0.){
+                // The fixed, chamfered cabinet stays aligned with the deck.
+                // Follow the foot closely, then soften under the wider sill.
+                vec2 q=abs(p)-deckCabinet.xy;
+                float gap=max(max(q.x,q.y),.707107*(q.x+q.y+deckCabinet.z));
+                contact=.27+.73*smoothstep(-.025,.24,gap);
+                outgoingLight*=.84+.16*smoothstep(.4,3.35,under);
+                wear=(gap-.095)*2.;
+              }else{
+                outgoingLight*=1.-.31*(1.-smoothstep(1.,4.6,under));
+                contact=.31+.69*smoothstep(1.31,1.72,radius);
+              }
               if(fine>0.){
                 float grain=yardNoise(deckSurface.xz*32.);
                 float mottles=yardNoise(deckSurface.xz*4.);
                 float grit=.56*grain+.44*mottles;
                 // Local paint loss follows the footprint and deck grain.
                 // Break up the edge so it never reads as a luminous ring.
-                float edge=abs(radius-1.42)+.23*(mottles-.5);
+                float edge=abs(wear)+.23*(mottles-.5);
                 float track=1.-smoothstep(.03,.48,edge);
                 outgoingLight*=1.-fine*track*(.095+.17*(.5-grain));
                 float flakes=(1.-smoothstep(.01,.14,edge))*smoothstep(.59,.78,grit);
                 outgoingLight=mix(outgoingLight,vec3(.205,.165,.13),fine*flakes*.29);
               }
-              outgoingLight*=.31+.69*smoothstep(1.31,1.72,radius);
+              outgoingLight*=contact;
             }
           }
           if(abs(deckSurface.y-lampSite.y)<.09){

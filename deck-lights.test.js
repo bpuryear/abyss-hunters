@@ -165,7 +165,8 @@ test('Lamp pose is independent of the cover and returns to its loop on every sur
     const head=group.getObjectByName('lamp'),pod=group.getObjectByName('pod')
     const shader={...ShaderLib.standard,uniforms:{}}
     root.children[0].material.onBeforeCompile(shader)
-    const {deckBase,lampSweep}=shader.uniforms
+    const {deckBase,deckCabinet,lampSweep}=shader.uniforms
+    assert.equal(deckCabinet.value.x>0,sites[unit.model].baseMesh==='locker',unit.model)
     const base=sites[unit.model].mount
     assert.deepEqual(deckBase.value.toArray(),base?[...base,sites[unit.model].baseMesh==='light_plinth' ? .82/1.38 : 1]:[0,0,0,0])
     const pose=()=>[head.rotation.y,pod?.rotation.y]
@@ -338,4 +339,26 @@ test('Perry and Knox use distinct aft platforms and the fleet uses the intended 
     assert.equal(site.baseMesh==='skirt',['kite','skua'].includes(site.figure),model)
     assert.ok(figures[site.figure].triangles+figures[site.figure+'_top'].triangles<=2100,model)
   }
+})
+
+test('Cabinet contact follows the eight bottom corners of the packed Blender mesh',()=>{
+  const root=navalModel(navalRegister.find(v=>v.model==='perry'))
+  const shader={...ShaderLib.standard,uniforms:{}}
+  root.children[0].material.onBeforeCompile(shader)
+  const {x,y,z:cut}=shader.uniforms.deckCabinet.value
+  const {position,skinIndex}=root.getObjectByName('Deck lighting').children[0].geometry.attributes
+  const corners=new Set()
+  const key=(a,b)=>[a,b].map(v=>Math.round(v*1000)).join(',')
+  for(let i=0;i<position.count;i++){
+    if(skinIndex.getX(i)===1&&Math.abs(position.getY(i))<.001)
+      corners.add(key(position.getX(i),position.getZ(i)))
+  }
+  const expected=new Set()
+  for(const a of [-1,1])for(const b of [-1,1]){
+    expected.add(key(a*x,b*(y-cut)))
+    expected.add(key(a*(x-cut),b*y))
+  }
+  assert.equal(expected.size,8)
+  assert.deepEqual(corners,expected)
+  root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
 })

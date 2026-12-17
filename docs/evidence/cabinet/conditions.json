@@ -1,0 +1,141 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "0758f21b20ea2cb5bee621ab5281c4dfe8206186b989ce0974e1f0af0ca294fe",
+  "frames": [
+    {
+      "id": "nimitz",
+      "name": "Nimitz",
+      "margin": 70.51031508165931,
+      "triangles": 3040,
+      "length": 333.12567138671875,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": -0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": -1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": -1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "3482996147a36c32c5b2e3798696980746206b6d09fba6d724e6eecdb024e32f"
+        },
+        {
+          "state": "dim",
+          "hash": "fcfd5be6f9a33e0dab388f344581e50cfcdea7e350f8ad0d8073aedf8aa55005"
+        },
+        {
+          "state": "off",
+          "hash": "248b8c5896fa059ae36dbc911c9fe116191561c528efb204e6ea1e77fcb3ec1a"
+        },
+        {
+          "state": "restored",
+          "hash": "3482996147a36c32c5b2e3798696980746206b6d09fba6d724e6eecdb024e32f"
+        }
+      ]
+    },
+    {
+      "id": "kashin",
+      "name": "Kashin",
+      "margin": 65.66176668751103,
+      "triangles": 3464,
+      "length": 144.05364227294922,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": 0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": 1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": 1.695151321341658,
+          "lift": 0.054057435682722005
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "24ac4fe9f36e1383aaa327930fc6d93d98947f8d3e6f2c0a95651d947f18bfb7"
+        },
+        {
+          "state": "dim",
+          "hash": "0a73581a55ec52c351ce76ce603e96618fa3a3eebf9644965d9cdfc1790a6a09"
+        },
+        {
+          "state": "off",
+          "hash": "69257d54690c6efb8058af4bace915c286d6120fca73fbceb1a7e6c5f8bf8326"
+        },
+        {
+          "state": "restored",
+          "hash": "24ac4fe9f36e1383aaa327930fc6d93d98947f8d3e6f2c0a95651d947f18bfb7"
+        }
+      ]
+    },
+    {
+      "id": "knox",
+      "name": "Knox",
+      "margin": 53.331644499751064,
+      "triangles": 3324,
+      "length": 133.57528686523438,
+      "hierarchy": true,
+      "pass": [
+        {
+          "u": -1,
+          "turn": -0.8012698463892384,
+          "lift": 0.03914652817602289
+        },
+        {
+          "u": 0,
+          "turn": -1.171575557219644,
+          "lift": 0.23308062680118719
+        },
+        {
+          "u": 1,
+          "turn": -1.695151321341658,
+          "lift": 0.05405743568272202
+        }
+      ],
+      "samples": [
+        {
+          "state": "full",
+          "hash": "54070832ac2d893ac72b0976a7abf4ec22818f67aa4441f9ac30fb50c1f3a006"
+        },
+        {
+          "state": "dim",
+          "hash": "9a324ad1852af663e4fc3997b62c6fe3bdf2865d70ffadfa4188aa884e2b92e7"
+        },
+        {
+          "state": "off",
+          "hash": "c58e3e3c9791b9abb59de1c4b4029ca290489ac3564b3aaed8b2796aec73355a"
+        },
+        {
+          "state": "restored",
+          "hash": "54070832ac2d893ac72b0976a7abf4ec22818f67aa4441f9ac30fb50c1f3a006"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
