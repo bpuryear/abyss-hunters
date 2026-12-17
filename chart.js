@@ -1,3 +1,5 @@
+import {weaponTrack} from './weapon-track.js'
+import {weaponTrail,weaponMarker} from './chart-weapon.js'
 import {utc,eastReserved,westReserved,morrowPosition,optionalSupplies,optionalMail,mailSite,canVolunteer,surveySite} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
@@ -298,20 +300,20 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     label('N',0,-r-9)
     c.restore()
   }
-  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft,independent=false){
-    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft,independent)
+  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft,independent=false,fraction=0){
+    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft,independent,fraction)
     // The modal borrows the chart. Keep manual framing and follow modes intact.
     const previous={focus,zoom,follow,scale,overview,hover,hits,waypointSlot}
     try{
       follow=false
       hover=null
       zoom=.32
-      paint(s,selectedId,projection,convoyFocus,draft,independent)
+      paint(s,selectedId,projection,convoyFocus,draft,independent,fraction)
     }finally{
       ;({focus,zoom,follow,scale,overview,hover,hits,waypointSlot}=previous)
     }
   }
-  function paint(s,selectedId,projection,convoyFocus,draft,independent){
+  function paint(s,selectedId,projection,convoyFocus,draft,independent,fraction){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
     if(drag&&(w!==canvas.clientWidth||h!==canvas.clientHeight))cancelDrag()
@@ -320,7 +322,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
     smallInset=mini
     historical=chartRegion(s)!==undefined
-    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft,independent)
+    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft,independent,fraction)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
@@ -647,7 +649,17 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       notes.push(item)
       return item
     }
+    const weapon=!draft&&weaponTrack(s,fraction)
     function finishLabels(){
+      if(weapon?.visible){
+        const mark=weaponMarker(c,weapon,X,Y,mini,x,y)
+        if(layout){
+          reserve(mark.x,mark.y,mark.radius)
+          note(1,mark.x,mark.y,mark.text,mono,mark.color,{
+            gap:mark.radius+12,start:mark.radius,side:mark.x<x?-1:1,required:true
+          })
+        }
+      }
       if(layout){
         notes.sort((a,b)=>a.priority-b.priority)
         const collapse=edge&&!savedChart&&!draft&&!physical&&!paired&&!plotting()&&!measure?.active
@@ -1016,6 +1028,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
     c.textAlign='center'
+    if(weapon?.visible)weaponTrail(c,weapon,X,Y)
     for(const draw of bankLabels)draw()
     if(warning){
       const a=X(warning.x),b=Y(warning.y)

@@ -247,3 +247,17 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
 #patrolDesk #deskBody:has(#tubePanel:not([hidden])) [data-act=fire]:enabled{
   background:#763623;border-color:#ec9b74;color:#fff4eb;font-weight:700
 }
+#tubePanel [data-act=prepareVls]{grid-column:1/-1}
+#game #wakeRun:has([data-act=trackWeapon]:not([hidden])){
+  z-index:7;gap:12px;white-space:nowrap;pointer-events:auto;padding:4px 8px;
+  border-top:2px solid var(--signal);background:#081216f5
+}
+#game #wakeRun [data-act=trackWeapon]{
+  color:#f1f6f8;font:600 14px var(--display);padding:5px 10px;
+  background:#19313b;border:1px solid #688896;min-height:29px
+}
+#game #wakeRun [data-act=trackWeapon]:is(:hover,:focus-visible){border-color:var(--signal)}
+#game.folded:not(.exterior) #stage #wakeRun:has([data-act=trackWeapon]){
+  width:fit-content;max-width:calc(100% - 24px)
+}
+#game #stage:has(#wakeRun [data-act=trackWeapon]:not([hidden])) #watch[data-mode=event] [data-act=returnSable]{display:none}

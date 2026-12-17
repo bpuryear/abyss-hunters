@@ -34,7 +34,7 @@ export function eventReadout(s){
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}
-  if(b.pending)return {title:'Torpedo in water',text:v.name+' · '+clock(b.pending-s.time),id}
+  if(b.pending)return {title:b.committedKind==='vls'?'VLS in flight':'Torpedo in water',text:v.name+' · '+clock(b.pending-s.time),id}
   if(b.wake?.missed)return {title:'Contact lost',text:v.name+' · Miss',id}
   return {title:'Impact · '+clock(v.hit),text:v.name+' · '+(v.loss===2?'Lost':'Damaged'),id}
 }

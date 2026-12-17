@@ -26,11 +26,13 @@ function scene(){
   return {s,wake,draw,finish}
 }
 
-test('pending strip contains no input or score elements',()=>{
+test('pending strip permits only the optional camera control and no score elements',()=>{
   const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
   const panel=html.match(/<section id="wakeRun"[^>]*>([\s\S]*?)<\/section>/)[1]
   assert.match(panel,/id="wakeTitle" role="status"/)
-  assert.doesNotMatch(panel,/button|input|beat|pulse|practice|notes|track|meter|progress/i)
+  const camera='<button data-act="trackWeapon" hidden>Track weapon [W]</button>'
+  assert.ok(panel.includes(camera))
+  assert.doesNotMatch(panel.replace(camera,''),/button|input|beat|pulse|practice|notes|track|meter|progress/i)
 })
 
 test('pause, old timing windows and camera changes leave a single pending status',()=>{

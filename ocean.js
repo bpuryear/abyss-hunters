@@ -6,6 +6,9 @@ import {showAtlanticLife} from './models/patrol-life.js'
 import {pod} from './models/pod.js'
 import {shoal} from './models/shoal.js'
 import {pinView,pinnedView} from './stationary-view.js'
+import {weaponTrack} from './weapon-track.js'
+import {weaponEffects} from './weapon-effects.js'
+import {chaseWeapon} from './weapon-camera.js'
 import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
 import {regionalBed} from './regional-bed.js'
@@ -1053,6 +1056,8 @@ export function createOcean(canvas){
  const insert=new T.Group()
  scene.add(insert)
  const drawTrail=createCurrentTrail(insert)
+ const bubbles=insert.getObjectByProperty('isPoints',true)
+ const updateWeaponEffects=weaponEffects(scene)
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
@@ -1189,7 +1194,21 @@ export function createOcean(canvas){
    const lift=region?submergedLift(s.depth,boat.userData.bottom,clearance):0
    // The same animated artwork is visible in free orbit and the event camera.
    const run=b?.wake?.run
-   if(run){
+   const track=weaponTrack(s,fraction)
+   const chase=inWake&&track?.visible?track:null
+   bubbles.visible=!(track?.type==='vls'&&track.depth<0)
+   if(track?.visible){
+     locate(insert.position,track)
+     insert.rotation.set(T.MathUtils.degToRad(track.pitch),T.MathUtils.degToRad(s.heading-track.heading),0,'YXZ')
+     drawTrail(track.impact?null:track.progress,track.elapsed,track.type==='vls'?1:run?.card)
+     if(chase){
+       const contact=s.contacts.find(c=>c.id===track.targetId)
+       const length=vesselFor(b.c,contact.id)?.length??120
+       chaseWeapon(camera.position,origin,insert,track,contact,length,(w-sidebar-chartWidth)/h)
+       boat.visible=Math.hypot(origin.x,origin.z)<=1900
+     }
+   }else if(run&&!track){
+     insert.rotation.set(0,0,0)
      const seconds=s.time-run.start+fraction
      const frame=departureFilm(seconds,(vesselFor(b.c,'Sable')?.length??85)/2,s.depth,lift)
      insert.position.set(0,frame.y,frame.z)
@@ -1200,6 +1219,7 @@ export function createOcean(canvas){
        camera.position.set(frame.x,frame.y+frame.up,frame.z+frame.back)
      }
    }else drawTrail(null,0)
+   updateWeaponEffects(track,insert.position,depth,height,insert.rotation)
    underwater.position.copy(origin)
    // A formation spans kilometres. Increase the water coverage and far
    // plane for this downward view only, keeping all hulls at world scale.
@@ -1218,7 +1238,7 @@ export function createOcean(canvas){
    }
    // Avoid losing the boat indefinitely under time compression.
    if(anchor&&(!render.followBoat||focus||Math.hypot(s.x-anchor.startX,s.y-anchor.startY)>500))releasePin()
-   const held=anchor&&pinnedView(anchor,s)
+   const held=!chase&&anchor&&pinnedView(anchor,s)
    if(held)camera.position.copy(held.eye)
    sky.position.copy(origin)
    waterMesh.position.set(origin.x,0,origin.z)
@@ -1263,8 +1283,8 @@ export function createOcean(canvas){
      if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
      // A perspective far plane measures axial depth, so at wide angles
      // ships beyond the finite water grid could appear above its edge.
-     const pivot=group||focus||s
-     if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
+     const pivot=chase||group||focus||s
+     if(bluewater&&(chase||focus!==c)&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
      const detailed=civilian&&showCrossing(year,c.id,focus===c&&!group&&!inWake,eco)
      const naval=vesselFor(b?.c,c.id)?.model
      let m=contacts.get(c.id)
@@ -1332,14 +1352,14 @@ export function createOcean(canvas){
        m.rotation.x-=Math.min(.55,descent(c)*.025)
      }
    }
-   foam(b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
+   foam(b?.weapon?.type==='vls'?null:b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
    let shake=0
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]
      const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
      const ownFlash=effects[0](boat,b&&s,s,b?.strain?(b.impactAt??-100):b?.lastOwn,depth,t,height,b?.own,history,fraction)
      const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
-     shake=(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
+     shake=chase?0:(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
    }
    displayed.x=s.x;displayed.y=s.y;displayed.depth=s.depth;displayed.heading=s.heading
    if(held){

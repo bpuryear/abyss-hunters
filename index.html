@@ -72,7 +72,7 @@
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map" role="region" aria-label="Patrol chart" aria-description="Arrow keys pan the full chart. Plus and minus zoom."></canvas><span id="profileMark" aria-hidden="true" hidden></span>
 <div id="wakeResult" role="status" hidden></div>
 <section id="wakeRun" hidden>
-<strong id="wakeTitle" role="status"></strong><span id="wakePlan"></span><span id="wakeView"></span>
+<strong id="wakeTitle" role="status"></strong><span id="wakePlan"></span><span id="wakeView"></span><button data-act="trackWeapon" hidden>Track weapon [W]</button>
 </section>
 <section id="chartReading" hidden aria-label="Live ship report">
 <button id="openReading" title="Inspect ship and recent activity"><strong></strong><span></span><small></small></button>
@@ -162,6 +162,7 @@
 <progress id="tubeMeter" aria-label="Crew progress" hidden></progress>
 <button data-act="prepareSingle">Single · 4 s</button>
 <button data-act="prepareHeavy">Heavy · 24 s</button>
+<button data-act="prepareVls" title="Vertical launch · One hit in 24 s · Reloads in port">VLS · 8 s</button>
 <button data-act="standDown">Stand down</button>
 </section>
 <button data-act="fire">Fire torpedo</button>
