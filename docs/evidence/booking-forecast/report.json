@@ -1,0 +1,133 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "0c210d2f2bb2225981054016f17c8cf8f54c0ced9a7add8c8b41ff8db822213b",
+  "checkpoint": "3887133f461b630324531dd8e36f87dbcfe30e3a397d1a7ccb5aafe318b0f3e4",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "choice": "book",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 26:46\n\nTraffic 14:19–16:05\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\n◆ Estimated finish 06:38:29 UTC\n\nIf booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched.\n\nConvoy est. 12:09–12:42\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders and releases Auto helm.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "booking": {
+        "lane": "main",
+        "time": 510
+      },
+      "reloaded": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "c77063dedc36f2b612382e0661e417b421b822679965f23ca3b5475e56cea045",
+      "clock": "28:15",
+      "calendar": "1984-06-19T06:28:15Z",
+      "arrival": {
+        "time": 1695,
+        "collectedAt": 459
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "choice": "book",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 26:46\n\nTraffic 14:19–16:05\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\n◆ Estimated finish 06:38:29 UTC\n\nIf booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched.\n\nConvoy est. 12:09–12:42\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders and releases Auto helm.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "booking": {
+        "lane": "main",
+        "time": 510
+      },
+      "reloaded": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "c77063dedc36f2b612382e0661e417b421b822679965f23ca3b5475e56cea045",
+      "clock": "28:15",
+      "calendar": "1984-06-19T06:28:15Z",
+      "arrival": {
+        "time": 1695,
+        "collectedAt": 459
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "choice": "keep",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 26:46\n\nTraffic 14:19–16:05\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\n◆ Estimated finish 06:38:29 UTC\n\nIf booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched.\n\nConvoy est. 12:09–12:42\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders and releases Auto helm.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "3887133f461b630324531dd8e36f87dbcfe30e3a397d1a7ccb5aafe318b0f3e4",
+      "clock": "38:29",
+      "calendar": "1984-06-19T06:38:29Z",
+      "arrival": {
+        "time": 2309,
+        "collectedAt": 459
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "choice": "keep",
+      "before": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:08:30 UTC\nElapsed 08:30 · Current conditions\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:12 UTC or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\nEast exit\nETA 26:46\n\nTraffic 14:19–16:05\n\nNorth Haven · 06:30–06:35 UTC · Holds reset\n\n◆ Estimated finish 06:38:29 UTC\n\nIf booked 06:28:15 UTC · 10 min 14 s earlier\n\nWest exit\n5.62 km\n\nClear now · Bergen approaching\n\n963 m from the circle edge\n\nNo entry if switched.\n\nConvoy est. 12:09–12:42\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders and releases Auto helm.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "after": {
+        "mode": "Sable · Auto · East exit",
+        "heading": "36",
+        "speed": "9",
+        "depth": "38"
+      },
+      "saved": "3887133f461b630324531dd8e36f87dbcfe30e3a397d1a7ccb5aafe318b0f3e4",
+      "clock": "38:29",
+      "calendar": "1984-06-19T06:38:29Z",
+      "arrival": {
+        "time": 2309,
+        "collectedAt": 459
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

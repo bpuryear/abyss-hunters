@@ -160,3 +160,61 @@ for(const depart of [1800,1850])test('West survey return across the statement bu
   }
   assert.deepEqual(restored,s)
 })
+
+function pierReturn(time,east){
+  const s=startCareerPatrol('replacement',false,10)
+  order(s,'heading',334)
+  while(s.time<time){step(s);respond(s)}
+  assert.equal(s.battle.career.pickup.at,459)
+  if(east)order(s,'selectExit')
+  order(s,'guide')
+  order(s,'speed',9)
+  return s
+}
+
+for(const [turn,east,keep,book,label] of [
+  [459,true,1787,1667,'06:27:47 UTC · 2 min 0 s earlier'],
+  [510,true,2309,1695,'06:28:15 UTC · 10 min 14 s earlier'],
+  [510,false,1627,1705,'06:28:25 UTC · 1 min 18 s later']
+])test('Compare booking '+(east?'East':'West')+' after West Pier at '+turn,()=>{
+  const s=pierReturn(turn,east)
+  const comparison=review(s)
+  const selected=east?comparison.east:comparison.west
+  assert.equal(selected.finish,keep)
+  assert.equal(selected.bookedFinish,book)
+  assert.equal((east?comparison.west:comparison.east).bookedFinish,undefined)
+  assert.ok(comparison.html.includes('If booked '+label))
+  assert.doesNotMatch(comparison.html,/ceasefire|statement|06:45 UTC/i)
+  const booked=structuredClone(s)
+  assert.ok(order(booked,'bookExit'))
+  const receipt=review(booked)
+  assert.doesNotMatch(receipt.html,/If booked/)
+  assert.equal((east?receipt.east:receipt.west).finish,book)
+  for(const [state,time] of [[s,keep],[booked,book]]){
+    while(!state.result&&state.time<2700){
+      step(state)
+      respond(state)
+      if(state.time===1799)assert.equal(state.battle.plan.seconds,194)
+      if(state.time===1800)assert.equal(state.battle.plan.seconds,0)
+    }
+    assert.equal(state.result,'win')
+    assert.equal(state.time,time)
+  }
+})
+
+test('No booking ETA for a closed offer, uncertain crossing, missing entry or projected loss',()=>{
+  const expired=pierReturn(650,true)
+  assert.equal(order(structuredClone(expired),'bookExit'),false)
+  assert.doesNotMatch(review(expired).html,/If booked/)
+  const stopped=pierReturn(510,true)
+  order(stopped,'speed',0)
+  assert.doesNotMatch(review(stopped).html,/If booked/)
+  const s=pierReturn(510,true)
+  const routes=comparePassages(s)
+  assert.doesNotMatch(passageMarkup(s,{...routes,lossAt:1695}),/If booked/)
+  const uncertain=pierReturn(510,false)
+  uncertain.battle.convoy.members[0].job='Yielding'
+  const {west,html}=review(uncertain)
+  assert.ok(west.schedule.unknown)
+  assert.doesNotMatch(html,/If booked/)
+})
