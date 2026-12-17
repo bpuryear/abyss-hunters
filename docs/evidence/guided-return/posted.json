@@ -1,0 +1,286 @@
+{
+  "baseline": false,
+  "previous": false,
+  "browser": "156.0.8078.79",
+  "sha256": "d7fbdd0bfd1fd7b5510301fa47f0db1ce570e13dc6d66d9d3d7f9fbff3530702",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "wait": 1850,
+      "before": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "39:59",
+        "review": "Paused · 19 June · 06:39:59 UTC\nElapsed 39:59 · Current conditions\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 06:41:56 UTC\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nNow\n+10 min\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:45:25 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.17 km\n\nTraffic clear now\n\nNo entry if switched without steering.\n\nNow\n+10 min\n\nAuto 16 kn · Est. finish 06:49:34 UTC\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "after": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "40:00",
+        "review": "Paused · 19 June · 06:40:00 UTC\nElapsed mm:ss · 40:00\nReykjavík statement expected 06:45 UTC · 05:00\nForecast through 44:59 elapsed\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 41:56\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nHold at least 26 s late\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.17 km\n\nTraffic clear now\n\nNo entry before the statement if switched without steering.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Until statement · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "clock": "45:00",
+      "calendar": "1984-06-19T06:45:00Z",
+      "ending": {
+        "location": "sea",
+        "reportedAt": 549
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "wait": 1850,
+      "before": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "39:59",
+        "review": "Paused · 19 June · 06:39:59 UTC\nElapsed 39:59 · Current conditions\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 06:41:56 UTC\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nNow\n+10 min\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:45:25 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.17 km\n\nTraffic clear now\n\nNo entry if switched without steering.\n\nNow\n+10 min\n\nAuto 16 kn · Est. finish 06:49:34 UTC\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "after": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "40:00",
+        "review": "Paused · 19 June · 06:40:00 UTC\nElapsed mm:ss · 40:00\nReykjavík statement expected 06:45 UTC · 05:00\nForecast through 44:59 elapsed\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 41:56\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nHold at least 26 s late\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.17 km\n\nTraffic clear now\n\nNo entry before the statement if switched without steering.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Until statement · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "316",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "clock": "45:00",
+      "calendar": "1984-06-19T06:45:00Z",
+      "ending": {
+        "location": "sea",
+        "reportedAt": 549
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "wait": 1800,
+      "before": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "39:59",
+        "review": "Paused · 19 June · 06:39:59 UTC\nElapsed 39:59 · Current conditions\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 06:41:08 UTC\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nNow\n+10 min\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:44:37 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.45 km\n\nTraffic clear now\n\nNo entry if switched without steering.\n\nNow\n+10 min\n\nAuto 16 kn · Est. finish 06:50:15 UTC\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "after": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "40:00",
+        "review": "Paused · 19 June · 06:40:00 UTC\nElapsed mm:ss · 40:00\nReykjavík statement expected 06:45 UTC · 05:00\nForecast through 44:59 elapsed\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 41:08\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nConvoy forecast · stays outside\n\n◆ Hold ends 44:37 · 22 s spare\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.45 km\n\nTraffic clear now\n\nNo entry before the statement if switched without steering.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Until statement · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "clock": "44:37",
+      "calendar": "1984-06-19T06:44:37Z",
+      "arrival": {
+        "time": 2677,
+        "reportedAt": 549
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "wait": 1800,
+      "before": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "39:59",
+        "review": "Paused · 19 June · 06:39:59 UTC\nElapsed 39:59 · Current conditions\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 06:41:08 UTC\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nNow\n+10 min\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:44:37 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.45 km\n\nTraffic clear now\n\nNo entry if switched without steering.\n\nNow\n+10 min\n\nAuto 16 kn · Est. finish 06:50:15 UTC\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "after": {
+        "helm": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        },
+        "time": "40:00",
+        "review": "Paused · 19 June · 06:40:00 UTC\nElapsed mm:ss · 40:00\nReykjavík statement expected 06:45 UTC · 05:00\nForecast through 44:59 elapsed\nCURRENT COURSE · HOLD 210 S\nWest exit\nETA 41:08\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nConvoy forecast · stays outside\n\n◆ Hold ends 44:37 · 22 s spare\n\nOTHER EXIT · HOLD 12 S\nEast exit\n4.45 km\n\nTraffic clear now\n\nNo entry before the statement if switched without steering.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Until statement · Gold proposed · Dotted current",
+        "afterEscape": {
+          "mode": "Sable · Auto · West exit",
+          "heading": "315",
+          "speed": "16",
+          "depth": "38"
+        }
+      },
+      "clock": "44:37",
+      "calendar": "1984-06-19T06:44:37Z",
+      "arrival": {
+        "time": 2677,
+        "reportedAt": 549
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "wait": 1350,
+      "before": {
+        "helm": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        },
+        "time": "36:59",
+        "review": "Paused · 19 June · 06:36:59 UTC\nElapsed 36:59 · Current conditions\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nHold 177/210 s\n\nNow\n+10 min\n\nMorrow · 06:37–06:39 UTC · Holds reset · 177 s lost\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:42:29 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n5.02 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSwitching resets 177 s held. Morrow closes the exit in 1 s. Stay inside to restart automatically when clear.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Course unchanged",
+        "afterEscape": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        }
+      },
+      "during": {
+        "helm": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        },
+        "time": "37:15",
+        "review": "Paused · 19 June · 06:37:15 UTC\nElapsed 37:15 · Current conditions\n\n37:00 · West exit · 177 s lost\nTransit traffic. Stay inside for 210 uninterrupted seconds once clear.\n\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClosed · Morrow · 01:45 left\n\nHold blocked\n\nNow\n+10 min\n\nMorrow · 06:37–06:39 UTC · Holds reset\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:42:29 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n5.02 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Course unchanged",
+        "afterEscape": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        }
+      },
+      "clock": "42:29",
+      "calendar": "1984-06-19T06:42:29Z",
+      "arrival": {
+        "time": 2549,
+        "reportedAt": 549
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "wait": 1350,
+      "before": {
+        "helm": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        },
+        "time": "36:59",
+        "review": "Paused · 19 June · 06:36:59 UTC\nElapsed 36:59 · Current conditions\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClear now · Bergen nearby\n\n1687 m from the circle edge\n\nHold 177/210 s\n\nNow\n+10 min\n\nMorrow · 06:37–06:39 UTC · Holds reset · 177 s lost\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:42:29 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n5.02 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSwitching resets 177 s held. Morrow closes the exit in 1 s. Stay inside to restart automatically when clear.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Course unchanged",
+        "afterEscape": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        }
+      },
+      "during": {
+        "helm": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        },
+        "time": "37:15",
+        "review": "Paused · 19 June · 06:37:15 UTC\nElapsed 37:15 · Current conditions\n\n37:00 · West exit · 177 s lost\nTransit traffic. Stay inside for 210 uninterrupted seconds once clear.\n\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClosed · Morrow · 01:45 left\n\nHold blocked\n\nNow\n+10 min\n\nMorrow · 06:37–06:39 UTC · Holds reset\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:42:29 UTC\n\nOTHER EXIT · HOLD 12 S\nEast exit\n5.02 km\n\nTraffic clear now\n\nNo entry on current orders.\n\nNow\n+10 min\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+        "hint": "Next 6 min · Course unchanged",
+        "afterEscape": {
+          "mode": "Sable · Manual helm",
+          "heading": "314",
+          "speed": "0",
+          "depth": "38"
+        }
+      },
+      "clock": "42:29",
+      "calendar": "1984-06-19T06:42:29Z",
+      "arrival": {
+        "time": 2549,
+        "reportedAt": 549
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

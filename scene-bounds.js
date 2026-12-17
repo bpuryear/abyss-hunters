@@ -27,8 +27,8 @@ export function seaFrame(width,height,margins){
 export function observeScene(game,repaint){
   const sea=game.querySelector('#sea'),map=game.querySelector('#map')
   const panels=[...game.querySelectorAll([
-    '#patrolTaskNow','#top .timer','#top .stations','#patrolDesk','#helm','#helm .control-line',
-    '#crewCall','#hint','#clearance','#stats','#wakeRun','#wakeResult','#depthAhead',
+    '#patrolTaskNow','#top .timer','#top .stations','#patrolDesk','#boatBar','#weaponDrawer','#helm','#helm .control-line',
+    '#crewCall','#crewCaption','#hint','#clearance','#stats','#wakeRun','#wakeResult','#depthAhead',
     '#listening','#chartReading','#battle','#map'
   ].join(','))]
   const review=document.getElementById('panel')

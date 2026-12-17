@@ -1,0 +1,382 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "4a16d7988d36769bb8b30b25bca83cdeebfb7608bed051382fadc57c5a43ade5",
+  "runs": [
+    {
+      "mission": "ferry",
+      "next": "onward",
+      "arrival": 1267,
+      "steps": [
+        {
+          "stage": "approach",
+          "clock": "20:00",
+          "time": 1200,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            22,
+            9,
+            38
+          ],
+          "task": "Passengers aboard\nReturn via East exit · 12 s"
+        },
+        {
+          "stage": "approach-resumed",
+          "clock": "20:00",
+          "time": 1200,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            22,
+            9,
+            38
+          ],
+          "task": "Passengers aboard\nReturn via East exit · 12 s"
+        },
+        {
+          "stage": "second",
+          "clock": "00:00",
+          "time": 0,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            36,
+            9,
+            38
+          ],
+          "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left"
+        },
+        {
+          "stage": "second-save",
+          "clock": "00:05",
+          "time": 5,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            22,
+            9,
+            38
+          ],
+          "task": "Reach Lark · 2527 m\nWithin 400 m · 14:55 left"
+        },
+        {
+          "stage": "second-save-resumed",
+          "clock": "00:05",
+          "time": 5,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            22,
+            9,
+            38
+          ],
+          "task": "Reach Lark · 2527 m\nWithin 400 m · 14:55 left"
+        },
+        {
+          "stage": "delivery",
+          "clock": "20:00",
+          "time": 1200,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            22,
+            9,
+            38
+          ],
+          "task": "Island mail aboard\nReturn via East exit · 12 s"
+        },
+        {
+          "stage": "delivery-resumed",
+          "clock": "20:00",
+          "time": 1200,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            22,
+            9,
+            38
+          ],
+          "task": "Island mail aboard\nReturn via East exit · 12 s"
+        }
+      ],
+      "approachInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ]
+      ],
+      "port": "Patrol 1 · Returned to port\n\nFaslane · 18 June 1984 at 06:21:07 UTC\n\nSable brought Morrow’s passengers safely to port.\n\nLark can sail with the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "record": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 451,
+        "time": 1267,
+        "reliefAvailable": true
+      },
+      "portAgain": "Patrol 1 · Returned to port\n\nFaslane · 18 June 1984 at 06:21:07 UTC\n\nSable brought Morrow’s passengers safely to port.\n\nLark can sail with the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "service": "Service record\n\nCommander Sam Reid · Royal Navy\nHMS Sable · Faslane\n\nPatrol 1 · 18 June 1984 · Ferry request\nSable brought Morrow’s passengers safely to port.\n\nBack to port",
+      "preview": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nBack to port\nNORWEGIAN SEA · FICTIONAL CONFLICT\nLark\nWest Sound\nHMS Sable\nWest\nEast\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Sable helped Morrow. Lark is due to sail with the island mail.\n\nPREVIEW ORDERS\nIsland mail\nFree patrol\nMeet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Deliver it to port via the East exit.\n\nLark’s route runs 2.5 km north of departure, from 0.5 km to 1.4 km east.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8 km. Start paused at sea. Press Esc to save.\n\nAccept island mail and sail",
+      "second-saveInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ]
+      ],
+      "secondCareer": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "onward",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-19T06:00:00Z",
+        "calendar": "1984-06-19T06:00:05Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "Sable",
+          "at": 451,
+          "time": 1267,
+          "reliefAvailable": true
+        }
+      },
+      "deliveryInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ]
+      ],
+      "returned": "Patrol 2 · Returned to port\n\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nIsland mail delivered.\n\nThis build ends after two patrols. Your service record is saved.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nService recordTitle screen",
+      "secondReport": {
+        "time": 1267,
+        "collectedAt": 447
+      },
+      "history": "Service record\n\nCommander Sam Reid · Royal Navy\nHMS Sable · Faslane\n\nPatrol 1 · 18 June 1984 · Ferry request\nSable brought Morrow’s passengers safely to port.\n\nPatrol 2 · 19 June 1984 · Island mail\nIsland mail delivered.\n\nBack to port"
+    },
+    {
+      "mission": "free",
+      "next": "replacement",
+      "arrival": 1764,
+      "steps": [
+        {
+          "stage": "approach",
+          "clock": "26:40",
+          "time": 1600,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            335,
+            0,
+            38
+          ],
+          "task": "Returning via West exit\nHold 46 / 210 s"
+        },
+        {
+          "stage": "approach-resumed",
+          "clock": "26:40",
+          "time": 1600,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            335,
+            0,
+            38
+          ],
+          "task": "Returning via West exit\nHold 46 / 210 s"
+        },
+        {
+          "stage": "second",
+          "clock": "00:00",
+          "time": 0,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            36,
+            9,
+            38
+          ],
+          "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left"
+        },
+        {
+          "stage": "second-save",
+          "clock": "00:05",
+          "time": 5,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            335,
+            9,
+            38
+          ],
+          "task": "Reach West Pier · 2678 m\nWithin 400 m · 19:55 left"
+        },
+        {
+          "stage": "second-save-resumed",
+          "clock": "00:05",
+          "time": 5,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            335,
+            9,
+            38
+          ],
+          "task": "Reach West Pier · 2678 m\nWithin 400 m · 19:55 left"
+        },
+        {
+          "stage": "delivery",
+          "clock": "26:40",
+          "time": 1600,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            335,
+            0,
+            38
+          ],
+          "task": "Returning via West exit\nHold 46 / 210 s"
+        },
+        {
+          "stage": "delivery-resumed",
+          "clock": "26:40",
+          "time": 1600,
+          "paused": true,
+          "rate": 1,
+          "helm": [
+            335,
+            0,
+            38
+          ],
+          "task": "Returning via West exit\nHold 46 / 210 s"
+        }
+      ],
+      "approachInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          335
+        ],
+        [
+          1600,
+          "speed",
+          0
+        ]
+      ],
+      "port": "Patrol 1 · Returned to port\n\nFaslane · 18 June 1984 at 06:29:24 UTC\n\nLark took Morrow’s passengers when Sable missed the transfer.\n\nLark’s 19 June sailing is cancelled. Supplies await collection at West Pier.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "record": {
+        "mission": "free",
+        "responder": "Lark",
+        "at": 900,
+        "time": 1764,
+        "reliefAvailable": true
+      },
+      "portAgain": "Patrol 1 · Returned to port\n\nFaslane · 18 June 1984 at 06:29:24 UTC\n\nLark took Morrow’s passengers when Sable missed the transfer.\n\nLark’s 19 June sailing is cancelled. Supplies await collection at West Pier.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "service": "Service record\n\nCommander Sam Reid · Royal Navy\nHMS Sable · Faslane\n\nPatrol 1 · 18 June 1984 · Free patrol\nLark took Morrow’s passengers when Sable missed the transfer.\n\nBack to port",
+      "preview": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nBack to port\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest Pier\nWest Sound\nHMS Sable\nWest\nEast\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark covered Morrow instead of sailing. Supplies remain at West Pier.\n\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Deliver them to port via the West exit.\n\nWest Pier lies 1 km west and 2.5 km north of departure.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8 km. Start paused at sea. Press Esc to save.\n\nAccept pier supplies and sail",
+      "second-saveInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          335
+        ]
+      ],
+      "secondCareer": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "replacement",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-19T06:00:00Z",
+        "calendar": "1984-06-19T06:00:05Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "free",
+          "responder": "Lark",
+          "at": 900,
+          "time": 1764,
+          "reliefAvailable": true
+        }
+      },
+      "deliveryInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          335
+        ],
+        [
+          1600,
+          "speed",
+          0
+        ]
+      ],
+      "returned": "Patrol 2 · Returned to port\n\nFaslane · 19 June 1984 at 06:29:24 UTC\n\nPier supplies delivered.\n\nThis build ends after two patrols. Your service record is saved.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nService recordTitle screen",
+      "secondReport": {
+        "time": 1764,
+        "collectedAt": 463
+      },
+      "history": "Service record\n\nCommander Sam Reid · Royal Navy\nHMS Sable · Faslane\n\nPatrol 1 · 18 June 1984 · Free patrol\nLark took Morrow’s passengers when Sable missed the transfer.\n\nPatrol 2 · 19 June 1984 · Pier supplies\nPier supplies delivered.\n\nBack to port"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

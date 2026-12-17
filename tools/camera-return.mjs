@@ -1,0 +1,160 @@
+// KINDS=single MODES=on BUILD=/tmp/pre-return.html OUT=/tmp/return-before node tools/camera-return.mjs --baseline
+// OUT=results/camera-return node tools/camera-return.mjs
+import {anchors,checkAnchors} from './event-anchors.mjs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {startCareerPatrol} from '../captain-patrol.js'
+import {step,order} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {record} from '../single-check.js'
+import {saveWar,captainKey} from '../captain-save.js'
+import {clock} from '../operations.js'
+
+const baseline=process.argv.includes('--baseline')
+const out=process.env.OUT||'results/camera-return'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const url='http://localhost/play'
+await mkdir(out,{recursive:true})
+
+function fixture(kind){
+  const s=startCareerPatrol('raider')
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    record(inputs,s,key,value)
+    if(key==='select')s.battle.selected=value
+    else assert.ok(order(s,key,value),key)
+  }
+  function until(time){
+    while(s.time<time){
+      assert.ok(!s.result)
+      step(s)
+      respond(s)
+    }
+  }
+  issue('survey','Sonar')
+  until(12)
+  issue('select','C05')
+  issue('prepare',kind)
+  until(kind==='vls'?20:16)
+  const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
+  assert.ok(saveWar({version:2,name:'Lynn',seed:7},[],s,inputs,null,storage).ok)
+  return storage.value
+}
+
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+
+async function play(kind,mode){
+  const vertical=kind==='vls',launch=vertical?20:16,impact=vertical?44:52
+  const viewport=vertical?{width:1920,height:1080}:{width:1440,height:900}
+  const options={scale:vertical?100:120,followHits:mode!=='off',reduceMotion:mode==='reduced'}
+  const name=kind+'-'+mode,run={name,viewport,options,views:[]}
+  report.runs.push(run)
+  const raw=fixture(kind)
+  const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify(options)},{name:captainKey,value:raw}]}
+  ]}})
+  p.setDefaultTimeout(60000)
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const press=k=>p.keyboard.press(k)
+  const use=sel=>p.locator(sel+':visible').press('Enter')
+  const track='[data-act=trackWeapon]'
+  const shot=label=>p.screenshot({path:out+'/'+name+'-'+label+'.jpg',quality:84})
+  const paused=()=>p.isVisible('[data-act=pause].active')
+  async function sample(label,time,event){
+    await p.waitForSelector('#game.exterior #sea:visible')
+    const controls=await anchors(p)
+    const view={label,clock:await p.innerText('#clock'),mode:await p.getAttribute('#watch','data-mode'),
+      subject:await p.innerText('#watch'),tracking:await p.isVisible(track),focus:controls.focus,boxes:controls.boxes}
+    run.views.push(view)
+    console.log(name,label,view.clock,view.mode,view.focus)
+    if(['launch','return'].includes(label))await shot(label)
+    if(!run.start)run.start=controls
+    checkAnchors(run.start,controls,label)
+    assert.equal(view.mode,event?'event':'own',label)
+    assert.equal(view.clock,clock(time))
+    if(event)assert.match(view.subject,/Target · Kelda/i)
+    else assert.match(view.subject,/Your boat · Sable/i)
+    assert.equal(view.tracking,time>=launch&&label!=='ready'&&time<impact+6)
+    assert.ok(!await p.isVisible('[data-act=fold]'))
+  }
+  async function advance(end){
+    while(true){
+      const t=Number((await p.innerText('#clock')).split(':')[1])
+      if(t===end)break
+      assert.ok(t<end)
+      const rate=Number(await p.getAttribute('[data-rate].active','data-rate'))
+      if(await paused())await press('Space')
+      await p.clock.fastForward(Math.min(1000,(end-t)*1000/rate))
+      assert.notEqual(await p.innerText('#clock'),clock(t))
+    }
+    // Once tracking expires, Space belongs to the newly focused Sable button.
+    if(end<impact+6&&!await paused())await press('Space')
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await use('#continueCareer')
+    await press('v')
+    await p.waitForSelector('#game.exterior #sea:visible')
+    await p.clock.fastForward(100)
+    await press('Home')
+    await use('#ownWeapons')
+    await press('t')
+    await press('t')
+    await sample('ready',launch,false)
+    assert.equal(await p.getAttribute('[data-rate].active','data-rate'),'4')
+    await use('#weaponDrawer [data-act=fire]')
+    await p.clock.fastForward(100) // Render the paused cut before taking a shot.
+    await sample('launch',launch,mode==='on')
+    run.launchRate=await p.getAttribute('[data-rate].active','data-rate')
+    console.log(name,'launch rate',run.launchRate)
+    if(!baseline)assert.equal(run.launchRate,mode==='on'?'1':'4')
+    await use('#ownWeapons')
+    if(mode!=='on')await press('w')
+    await sample('tracking',launch,true)
+    await press('Home')
+    await sample('home',launch,false)
+    await use('#contactToggle')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'deskClose')
+    await press('w')
+    await sample('rejoin',launch,true)
+    if(!baseline)assert.equal(run.views.at(-1).focus,'contactToggle')
+    if(baseline){
+      assert.equal(run.launchRate,'4')
+      assert.equal(run.views.at(-1).focus,'BODY')
+      return
+    }
+    await press('v')
+    await p.waitForSelector('#game:not(.exterior) #map:visible')
+    assert.ok(await p.isVisible(track))
+    await use(track)
+    await sample('from-chart',launch,true)
+    for(let i=0;i<3;i++)await press('t')
+    await advance(impact)
+    await sample('impact',impact,true)
+    await advance(impact+5)
+    await sample('last',impact+5,true)
+    await advance(impact+6)
+    await sample('return',impact+6,false)
+    assert.equal(run.views.at(-1).focus,'centerSable')
+    assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),raw)
+  }catch(error){
+    await shot('failure')
+    throw error
+  }finally{await p.close()}
+}
+try{
+  for(const mode of (process.env.MODES||'on,off,reduced').split(','))
+    for(const kind of (process.env.KINDS||'single,vls').split(','))await play(kind,mode)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

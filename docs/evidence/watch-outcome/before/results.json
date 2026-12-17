@@ -1,0 +1,398 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "defe2e2373465d149a24e91f51af1cea4b8774e0be17324909ac66ae35e92c29",
+  "baseline": true,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "code": "A",
+      "time": 192,
+      "fired": true,
+      "entries": [
+        [
+          192,
+          "Kelda · report expired",
+          "Review 03:12 Kelda · report expired"
+        ],
+        [
+          181,
+          "Bergen · Berth reopened. Under way.",
+          "Review 03:01 Bergen · Berth reopened. Under way."
+        ],
+        [
+          119,
+          "Fjord leaves for pilot · Puffin stays with Bergen.",
+          "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen."
+        ],
+        [
+          72,
+          "Unidentified vessel inbound · East exit.",
+          "Review 01:12 Unidentified vessel inbound · East exit."
+        ],
+        [
+          72,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit.",
+          "Review 01:12 Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          36,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing heavy torpedo · Kelda · 24 s.",
+          "Review 00:12 Preparing heavy torpedo · Kelda · 24 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "code": "B",
+      "time": 192,
+      "fired": false,
+      "entries": [
+        [
+          192,
+          "Kelda · report expired",
+          "Review 03:12 Kelda · report expired"
+        ],
+        [
+          181,
+          "Bergen · Berth reopened. Under way.",
+          "Review 03:01 Bergen · Berth reopened. Under way."
+        ],
+        [
+          119,
+          "Fjord leaves for pilot · Puffin stays with Bergen.",
+          "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "code": "C",
+      "time": 72,
+      "fired": true,
+      "entries": [
+        [
+          72,
+          "Unidentified vessel inbound · East exit.",
+          "Review 01:12 Unidentified vessel inbound · East exit."
+        ],
+        [
+          72,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit.",
+          "Review 01:12 Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          36,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing heavy torpedo · Kelda · 24 s.",
+          "Review 00:12 Preparing heavy torpedo · Kelda · 24 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "code": "D",
+      "time": 71,
+      "fired": true,
+      "entries": [
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          36,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing heavy torpedo · Kelda · 24 s.",
+          "Review 00:12 Preparing heavy torpedo · Kelda · 24 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "code": "A",
+      "time": 192,
+      "fired": true,
+      "entries": [
+        [
+          192,
+          "Kelda · report expired",
+          "Review 03:12 Kelda · report expired"
+        ],
+        [
+          181,
+          "Bergen · Berth reopened. Under way.",
+          "Review 03:01 Bergen · Berth reopened. Under way."
+        ],
+        [
+          119,
+          "Fjord leaves for pilot · Puffin stays with Bergen.",
+          "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen."
+        ],
+        [
+          72,
+          "Unidentified vessel inbound · East exit.",
+          "Review 01:12 Unidentified vessel inbound · East exit."
+        ],
+        [
+          72,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit.",
+          "Review 01:12 Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          36,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing heavy torpedo · Kelda · 24 s.",
+          "Review 00:12 Preparing heavy torpedo · Kelda · 24 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "code": "B",
+      "time": 192,
+      "fired": false,
+      "entries": [
+        [
+          192,
+          "Kelda · report expired",
+          "Review 03:12 Kelda · report expired"
+        ],
+        [
+          181,
+          "Bergen · Berth reopened. Under way.",
+          "Review 03:01 Bergen · Berth reopened. Under way."
+        ],
+        [
+          119,
+          "Fjord leaves for pilot · Puffin stays with Bergen.",
+          "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "code": "C",
+      "time": 72,
+      "fired": true,
+      "entries": [
+        [
+          72,
+          "Unidentified vessel inbound · East exit.",
+          "Review 01:12 Unidentified vessel inbound · East exit."
+        ],
+        [
+          72,
+          "Kelda · Lost. Counterstrike prevented. Withdraw via East exit.",
+          "Review 01:12 Kelda · Lost. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          36,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing heavy torpedo · Kelda · 24 s.",
+          "Review 00:12 Preparing heavy torpedo · Kelda · 24 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "code": "D",
+      "time": 71,
+      "fired": true,
+      "entries": [
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop.",
+          "Review 01:00 Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          36,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing heavy torpedo · Kelda · 24 s.",
+          "Review 00:12 Preparing heavy torpedo · Kelda · 24 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started.",
+          "Review 00:00 Patrol started."
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

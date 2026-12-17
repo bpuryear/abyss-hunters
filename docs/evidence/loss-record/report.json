@@ -1,0 +1,432 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "45a1ce832e85437a77ab405f5cd200c6e24b4ad7207daab4254edbf3aee51699",
+  "runs": [
+    {
+      "id": "1440-replacement-empty",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack"
+      ],
+      "shots": [
+        "1440-replacement-empty-loss.jpg",
+        "1440-replacement-empty-record.jpg",
+        "1440-replacement-empty-back.jpg",
+        "1440-replacement-empty-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Back",
+      "loss": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\n\nPatrol 2 · Pier supplies\n\n19 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\nNo standalone results yet. Finish a standalone operation to see its report here.\nClose",
+      "restored": true
+    },
+    {
+      "id": "1440-replacement-populated",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape"
+      ],
+      "shots": [
+        "1440-replacement-populated-loss.jpg",
+        "1440-replacement-populated-record.jpg",
+        "1440-replacement-populated-back.jpg",
+        "1440-replacement-populated-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Escape",
+      "loss": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\n\nPatrol 2 · Pier supplies\n\n19 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\n\nGlass Tide · 10:25 · Delivered · Sound\nSeries 17\n\nClose",
+      "restored": true
+    },
+    {
+      "id": "1920-replacement-empty",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack"
+      ],
+      "shots": [
+        "1920-replacement-empty-loss.jpg",
+        "1920-replacement-empty-record.jpg",
+        "1920-replacement-empty-back.jpg",
+        "1920-replacement-empty-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Back",
+      "loss": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\n\nPatrol 2 · Pier supplies\n\n19 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\nNo standalone results yet. Finish a standalone operation to see its report here.\nClose",
+      "restored": true
+    },
+    {
+      "id": "1920-replacement-populated",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape"
+      ],
+      "shots": [
+        "1920-replacement-populated-loss.jpg",
+        "1920-replacement-populated-record.jpg",
+        "1920-replacement-populated-back.jpg",
+        "1920-replacement-populated-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Escape",
+      "loss": "Command lost\n19 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 2 · Pier supplies\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n19 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\n\nPatrol 2 · Pier supplies\n\n19 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\n\nGlass Tide · 10:25 · Delivered · Sound\nSeries 17\n\nClose",
+      "restored": true
+    },
+    {
+      "id": "1440-free-empty",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack"
+      ],
+      "shots": [
+        "1440-free-empty-loss.jpg",
+        "1440-free-empty-record.jpg",
+        "1440-free-empty-back.jpg",
+        "1440-free-empty-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Back",
+      "loss": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · Free patrol\n\n18 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\nNo standalone results yet. Finish a standalone operation to see its report here.\nClose",
+      "restored": true
+    },
+    {
+      "id": "1440-free-populated",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape"
+      ],
+      "shots": [
+        "1440-free-populated-loss.jpg",
+        "1440-free-populated-record.jpg",
+        "1440-free-populated-back.jpg",
+        "1440-free-populated-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Escape",
+      "loss": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · Free patrol\n\n18 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\n\nGlass Tide · 10:25 · Delivered · Sound\nSeries 17\n\nClose",
+      "restored": true
+    },
+    {
+      "id": "1920-free-empty",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "#lossBack"
+      ],
+      "shots": [
+        "1920-free-empty-loss.jpg",
+        "1920-free-empty-record.jpg",
+        "1920-free-empty-back.jpg",
+        "1920-free-empty-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Back",
+      "loss": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · Free patrol\n\n18 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\nNo standalone results yet. Finish a standalone operation to see its report here.\nClose",
+      "restored": true
+    },
+    {
+      "id": "1920-free-populated",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "storageChecks": [
+        "title",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape",
+        "#lossNew",
+        "#panel [data-act=close]",
+        "#panel [data-act=home]",
+        "#referenceMenu",
+        "#referenceChoices [data-act=records]",
+        "#panel [data-act=close]",
+        "#titleBack",
+        "reload",
+        "#continueCareer",
+        "#lossRecord",
+        "Escape"
+      ],
+      "shots": [
+        "1920-free-populated-loss.jpg",
+        "1920-free-populated-record.jpg",
+        "1920-free-populated-back.jpg",
+        "1920-free-populated-results.jpg"
+      ],
+      "actions": [
+        {
+          "label": "Service record",
+          "visible": true
+        },
+        {
+          "label": "Load earlier save",
+          "visible": true
+        },
+        {
+          "label": "New campaign",
+          "visible": true
+        },
+        {
+          "label": "Title screen",
+          "visible": true
+        }
+      ],
+      "back": "Escape",
+      "loss": "Command lost\n18 June 1984 at 06:05:05 UTC\n\nCommander Sam Reid · HMS Sable\nPatrol 1 · Free patrol\n\nSable was lost. Flooding overwhelmed the crew.\n\nThis command has ended. Continue campaign reopens this report.\n\nService record\nEarlier save\n\n18 June 1984 at 06:00:00 UTC · At sea\nLoading rewinds this patrol and clears the loss.\n\nLoad earlier save\n\nA new campaign replaces this report and the earlier save only when you confirm departure.\n\nNew campaign Title screen",
+      "record": "Service record\nCommander Sam Reid\nRoyal Navy · HMS Sable\nPatrol 1 · Free patrol\n\n18 June 1984 at 06:05:05 UTC\n\nCommand lost at sea.\n\nBack to Command lost",
+      "backFocus": "lossRecord",
+      "results": "Standalone results\nLast ten standalone operations\n\nGlass Tide · 10:25 · Delivered · Sound\nSeries 17\n\nClose",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

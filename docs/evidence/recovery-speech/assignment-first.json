@@ -1,0 +1,82 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "c4129781cebc1031a66321f877b0760fd98ea54c41d8ac3b79cdb5a0d4a338e2",
+  "expected": {
+    "manual": "[99,7,1319,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0],[160,\"bookExit\",null],[1315,\"survey\",\"Visual\"]],2423851953]",
+    "backup": "[99,7,1318,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0],[160,\"bookExit\",null],[1315,\"survey\",\"Visual\"]],568484166]"
+  },
+  "errors": [],
+  "review": "Review 21:59\nActual 38 m\nOrdered 38 m\n0.0 kn　·　036°　·　Water 0%\nLatest",
+  "continueBattle": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Report in 8s\n\nEast exit booked · East open · Assignment due 22:00 · Space to resume",
+  "resumeTab": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Report in 7s\n\nEast exit booked · East open · Assignment expired · Space to resume\n\nThis tab only · Manual save unchanged",
+  "visits": [
+    "Resume tab · 22:00 button. Assignment expired. Sable · Norwegian Sea. 98:00 left. East exit selected · Report in 7 seconds. East exit booked · East open · After loading, Space to resume. Orders · 036° · Speed 0 knots · Depth 38 meters. This tab only · Manual save unchanged",
+    "Manual save · 21:59 button. Assignment due 22:00. Sable · Norwegian Sea. 98:01 left. East exit selected · Report in 8 seconds. East exit booked · East open · After loading, Space to resume. Orders · 036° · Speed 0 knots · Depth 38 meters.",
+    "Resume tab · 22:00 button. Assignment expired. Sable · Norwegian Sea. 98:00 left. East exit selected · Report in 7 seconds. East exit booked · East open · After loading, Space to resume. Orders · 036° · Speed 0 knots · Depth 38 meters. This tab only · Manual save unchanged",
+    "Manual save · 21:59 button. Assignment due 22:00. Sable · Norwegian Sea. 98:01 left. East exit selected · Report in 8 seconds. East exit booked · East open · After loading, Space to resume. Orders · 036° · Speed 0 knots · Depth 38 meters.",
+    "Resume tab · 22:00 button. Assignment expired. Sable · Norwegian Sea. 98:00 left. East exit selected · Report in 7 seconds. East exit booked · East open · After loading, Space to resume. Orders · 036° · Speed 0 knots · Depth 38 meters. This tab only · Manual save unchanged"
+  ],
+  "rows": [
+    [
+      1327,
+      "Visual · Skeld reported"
+    ],
+    [
+      1320,
+      "Assignment expired. Return via either exit or continue patrol."
+    ],
+    [
+      944,
+      "Convoy traffic clear of West exit."
+    ],
+    [
+      904,
+      "East exit · transit clear."
+    ],
+    [
+      855,
+      "Bergen entering West exit."
+    ],
+    [
+      810,
+      "East exit closed for traffic."
+    ],
+    [
+      559,
+      "Fjord reached the pilot station."
+    ],
+    [
+      476,
+      "Traffic · Bergen near West exit"
+    ],
+    [
+      450,
+      "Heavy seas building. Stay at least 15 m below."
+    ],
+    [
+      181,
+      "Bergen · Berth reopened. Under way."
+    ],
+    [
+      160,
+      "East exit booked · East 90 s · West 210 s."
+    ],
+    [
+      119,
+      "Fjord leaves for pilot · Puffin stays with Bergen."
+    ],
+    [
+      60,
+      "Bergen · Berth closed. Slowing to a stop."
+    ],
+    [
+      0,
+      "Patrol started."
+    ]
+  ],
+  "passed": true
+}

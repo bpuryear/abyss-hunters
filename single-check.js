@@ -1,10 +1,13 @@
+import {campaignSeeds,ceasefireAt,replayLimit} from './captain-calendar.js'
+import {warMissions} from './captain-watch.js'
+import {startCareerPatrol} from './captain-patrol.js'
 import {crossingHull} from './naval-register.js'
 import {bookingDue} from './permit104.js'
 // Single battle uses a bounded, deterministic clock. Store player inputs only.
 // Reconstruct through the simulation so saved strings never become UI markup.
 import {isWatch} from './ocean-choice.js'
 import {startEncounter,watches} from './planner.js'
-import {step,order} from './sim.js'
+import {step,order,replaySurveyOrder} from './sim.js'
 import {assignWatch,respond} from './combat-watch.js'
 import {breachHistory} from './breach.js'
 import {closingPatch,reviewFrame} from './review.js'
@@ -21,6 +24,9 @@ const maxInputs=16384,maxBytes=768*1024
 // Extended patrols store 97–100 (original) or 101–104 (civilian shuttle).
 // Base ids 47+ have no legacy form. Strip the offset exactly once.
 const automaticOffset=50
+// Same opening as 103. Only new wartime draws retire confirmed losses.
+// Earlier crews can have recorded selections of those renewed tracks.
+const warSurveyVersion=105
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -68,12 +74,13 @@ export function tryCrewAction(s,inputs,attempt){
 function apply(s,key,value){
   if(key==='crew201')return value===null&&continueCrew(s)
   if(key==='beat'&&s.battle.wake?.automatic)return false
-  if(key==='selectExit'||key==='bookExit')return value===null&&order(s,key)
+  if(key==='volunteerSurvey')return value===null&&replaySurveyOrder(s)
+  if(key==='takeSupplies'||key==='takeMail'||key==='selectExit'||key==='bookExit')return value===null&&order(s,key)
   if(key==='bookWatch'||key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
-  if(key==='survey')return order(s,key,value)
+  if(key==='survey'||key==='prepare'||key==='updateContact'||key==='chooseRound')return order(s,key,value)
   if(key==='select'){
     if(s.battle.survey164&&!s.contacts.some(v=>v.id===value&&(v.role==='Traffic'||s.battle.seen164[value]===true)))return false
     if(!s.contacts.some(c=>c.id===value))return false
@@ -88,6 +95,7 @@ function apply(s,key,value){
       if(!Number.isInteger(value)||value< -1||value>2)return false
     }else if(!simple.includes(key)||value!==null)return false
     const accepted=order(s,key,value)
+    if(key==='fire'&&s.battle.career?.war&&!accepted)return false
     if((key==='patch'&&accepted)||(key==='repair'&&s.repairing))respond(s)
   }
   return true
@@ -100,15 +108,18 @@ function checksum(text){
   return n>>>0
 }
 
-export function decodeBattle(raw){
+export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false,freePier=false,volunteerPier=false,sunk=[],heavySpent=false){
   if(typeof raw!=='string'||raw.length>maxBytes)return null
   try{
     const packet=JSON.parse(raw)
     if(!Array.isArray(packet)||packet.length!==5)return null
     const [storedVersion,seed,time,inputs,check]=packet
     if(!Number.isInteger(storedVersion))return null
-    const automatic=storedVersion>automaticOffset
-    const version=automatic?storedVersion-automaticOffset:storedVersion
+    const war=warMissions.includes(mission)
+    if(storedVersion===warSurveyVersion&&!war)return null
+    const openingVersion=storedVersion===warSurveyVersion?103:storedVersion
+    const automatic=openingVersion>automaticOffset
+    const version=automatic?openingVersion-automaticOffset:openingVersion
     if(version<1||(version>2&&!briefByVersion.has(version))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
@@ -127,10 +138,19 @@ export function decodeBattle(raw){
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
-    if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
+    if(mission!==undefined){
+      if(!war&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))return null
+      if(openingVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission)+(war?1:0))return null
+    }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    if(war&&storedVersion===103)state.battle.career.legacySurvey=true
+    // A pre-accord journal already beyond the ending keeps the old return rules.
+    if(mission&&!war&&!state.battle.career.ferry&&time>=ceasefireAt){
+      if(mission==='survey'||mission==='recovery'||freePier||volunteerPier)return null
+      state.battle.career.legacy=true
+    }
     if(patrol&&state.battle.patrol204!==true)return null
     if(version>=51&&state.battle.convoy?.shuttle207!==true)return null
     if(automatic){
@@ -147,7 +167,7 @@ export function decodeBattle(raw){
     if(version===19&&!state.battle.cargo.revisions)return null
     if(version>=6&&version<13&&state.battle.duty?.mode!==brief)return null
     if(version===5&&state.battle.convoy.front===undefined)return null
-    if(time>=state.deadline)return null
+    if(!mission&&time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
     let index=planned?1:0,previousPose=null,patchExpiry
     for(;;){
@@ -167,7 +187,7 @@ export function decodeBattle(raw){
       if(bookingDue(state))return null
       patchExpiry=closingPatch(state)
       step(state)
-      if(state.result)return null
+      if(state.result)return war&&state.time===time&&index===inputs.length?{state,inputs}:null
       respond(state)
     }
   }catch{return null}
@@ -177,7 +197,8 @@ function packetFor(s,time,inputs){
   const version=s.battle.survey164?(s.battle.convoy?.shuttle207?51:s.battle.patrol204?47:s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
-  const packet=[storedVersion,s.battle.c.seed,time,inputs]
+  const c=s.battle.career
+  const packet=[c?.war&&!c.legacySurvey?warSurveyVersion:storedVersion,s.battle.c.seed,time,inputs]
   packet.push(checksum(JSON.stringify(packet)))
   return JSON.stringify(packet)
 }
@@ -255,9 +276,11 @@ function checkpoint(raw,summary){
   return replay
 }
 export function encodeBattle(s,inputs){
-  if(!s.single||s.result)throw Error('No ongoing single battle')
+  if(!s.single||s.result&&!s.battle.career?.war)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=verified?.raw===raw?verified:decodeBattle(raw)
+  const c=s.battle.career
+  const replay=c?decodeBattle(raw,c.mission,c.second??c.larkSailing,c.morrowWindow,c.linden,c.freePier,!!c.volunteerPier,c.sunk,c.initialHeavySpent):
+    verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
@@ -308,6 +331,7 @@ export function loadBattle(storage){
 }
 
 export function saveBattle(s,inputs,expected,storage){
+  if(s?.battle?.career)return false
   try{
     storage??=globalThis.localStorage
     const raw=encodeBattle(s,inputs)
@@ -342,7 +366,7 @@ function tabFingerprint(s){
   return checksum(JSON.stringify(live))
 }
 export function checkpointTab(s,inputs,storage,{manualJournal,pending}={}){
-  if(!s?.single||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
+  if(!s?.single||s.battle?.career||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
   try{
     storage??=globalThis.sessionStorage
     const raw=packetFor(s,s.time,inputs)

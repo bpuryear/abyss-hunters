@@ -1,3 +1,5 @@
+import {contactStatus} from './contact-status.js'
+import {eastReserved,reopenAt,morningTime,westReserved,westEnd} from './captain-calendar.js'
 import {watchView} from './watch-view.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue} from './cargo.js'
 import {unlocked} from './withdrawal.js'
@@ -33,24 +35,29 @@ export function eventReadout(s){
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}
-  if(b.pending)return {title:'Torpedo in water',text:v.name+' · '+clock(b.pending-s.time),id}
+  if(b.pending)return {title:b.committedKind==='vls'?'VLS in flight':'Torpedo in water',text:v.name+' · '+clock(b.pending-s.time),id}
   if(b.wake?.missed)return {title:'Contact lost',text:v.name+' · Miss',id}
-  return {title:'Impact · '+clock(v.hit),text:v.name+' · '+(v.loss===2?'Lost':'Damaged'),id}
+  const title=(b.prepared?'Last impact · ':'Impact · ')+clock(v.hit)
+  const outcome=b.career?.war?contactStatus(s,v):v.loss===2?'Lost':'Damaged'
+  return {title,text:v.name+' · '+outcome,id}
 }
 
-export function laneReadout(s,lane){
+export function laneReadout(s,lane,span=(start,end)=>clock(start)+'–'+clock(end)){
   s=watchView(s)
   const {sweep,traffic:t}=s.battle
   const crossing=lane==='main'&&occupied(t,s.time)
   const held=escortAt(s,lane)
   const inbound=sweep?.lane===lane&&!sweep.done&&!held
   const title=t[lane].name
+  if(s.battle.blockedLane===lane)return {title,closed:true,text:'Blocked · Clearance unknown'}
+  if(lane==='alternate'&&westReserved(s))return {title,closed:true,text:'Closed · Morrow · '+clock(westEnd-s.time)+' left'}
+  if(lane==='main'&&eastReserved(s))return {title,closed:true,text:'Closed · North Haven traffic · '+clock(reopenAt-morningTime(s))+' left'}
   if(lane==='alternate'&&s.battle.civilianCrossing){
     const member=convoyAtOuter(s)
     // A scheduled departure for Tern says nothing about when civilians clear.
     if(member)return {title,text:'Convoy · '+member.name+(held?' + Tern':' in circle'),closed:true}
     if(held)return {title,text:'Tern · '+clock(sweep.clear-s.time)+' left · no convoy',closed:true}
-    if(inbound)return {title,text:'Tern '+clock(sweep.enter)+'–'+clock(sweep.clear)+' · no convoy',inbound:true}
+    if(inbound)return {title,text:'Tern '+span(sweep.enter,sweep.clear)+' · no convoy',inbound:true}
     if(bergenNear(s)){
       // Compare the last two public fixes. The direction is independent of
       // whether the circle is occupied and makes no promise of future entry.
@@ -74,18 +81,20 @@ export function laneReadout(s,lane){
         const reason=held&&crossing?'Tern + transit':held?'Tern then transit':'Transit then Tern'
         return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
       }
-      return {title,text:'Tern + transit · '+clock(start)+'–'+clock(end),inbound:true}
+      return {title,text:'Tern + transit · '+span(start,end),inbound:true}
     }
   }
   if(held||crossing){
     const end=Math.max(held?sweep.clear:0,crossing?t.opens:0)
-    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Closed'
-    return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
+    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Closed · Crossing traffic'
+    const remaining=end-s.time
+    const timer=!held&&remaining<60?remaining+' s':clock(remaining)
+    return {title,text:reason+' · '+timer+' left',closed:true}
   }
   // Disjoint future closures share one line. Announce the earlier one first.
   if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
-    return {title,text:(s.battle.reports166?'Traffic ':'Clear · closes ')+clock(t.closes)+'–'+clock(t.opens)}
-  if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
+    return {title,text:(s.battle.reports166?'Traffic ':'Clear · closes ')+span(t.closes,t.opens)}
+  if(inbound)return {title,text:'Tern inbound · '+span(sweep.enter,sweep.clear),inbound:true}
   return {title,text:'Open'}
 }
 

@@ -1,0 +1,690 @@
+{
+  "baseline": false,
+  "raw": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]",
+  "sha256": "0c8fb0875b13c41b1b22add55675ae36eae475cc25d275c7428ce8dd65be5997",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 36,
+      "manual": false,
+      "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]"
+        }
+      ],
+      "screen": "1440-36-back.jpg"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 35,
+      "manual": false,
+      "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:35 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:35 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:35 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]"
+        }
+      ],
+      "screen": "1440-35-back.jpg"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 41,
+      "manual": false,
+      "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:41 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:41 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:41 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]"
+        }
+      ],
+      "screen": "1440-41-back.jpg"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 72,
+      "manual": false,
+      "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "01:12 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 2 of 2 · Petrel complete · East exit · 7196 m to circle · hold inside for 12 s",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]"
+        },
+        {
+          "stage": "watch",
+          "clock": "01:12 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 2 of 2 · Petrel complete · East exit · 7196 m to circle · hold inside for 12 s",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]"
+        },
+        {
+          "stage": "back",
+          "clock": "01:12 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 2 of 2 · Petrel complete · East exit · 7196 m to circle · hold inside for 12 s",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]"
+        }
+      ],
+      "screen": "1440-72-back.jpg"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 36,
+      "manual": true,
+      "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Manual helm",
+          "lane": "◆ West exit · ETA 18:43",
+          "orders": [
+            "340",
+            "16",
+            "38"
+          ],
+          "unit": "Tern",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Manual helm",
+          "lane": "◆ West exit · ETA 18:43",
+          "orders": [
+            "340",
+            "16",
+            "38"
+          ],
+          "unit": "Tern",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Manual helm",
+          "lane": "◆ West exit · ETA 18:43",
+          "orders": [
+            "340",
+            "16",
+            "38"
+          ],
+          "unit": "Tern",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]"
+        }
+      ],
+      "screen": "1440-36-manual-back.jpg"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 36,
+      "manual": false,
+      "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],4206594932]"
+        }
+      ],
+      "screen": "1920-36-back.jpg"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 35,
+      "manual": false,
+      "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:35 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:35 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:35 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,35,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1532990029]"
+        }
+      ],
+      "screen": "1920-35-back.jpg"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 41,
+      "manual": false,
+      "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:41 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:41 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:41 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,41,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null]],1207700238]"
+        }
+      ],
+      "screen": "1920-41-back.jpg"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 72,
+      "manual": false,
+      "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "01:12 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 2 of 2 · Petrel complete · East exit · 7196 m to circle · hold inside for 12 s",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]"
+        },
+        {
+          "stage": "watch",
+          "clock": "01:12 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 2 of 2 · Petrel complete · East exit · 7196 m to circle · hold inside for 12 s",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]"
+        },
+        {
+          "stage": "back",
+          "clock": "01:12 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 2 of 2 · Petrel complete · East exit · 7196 m to circle · hold inside for 12 s",
+          "fits": true,
+          "lines": 2,
+          "helm": "Auto · East exit",
+          "lane": "◆ East exit · ETA 15:47",
+          "orders": [
+            "17",
+            "16",
+            "38"
+          ],
+          "unit": "◆ Petrel",
+          "save": "[52,1987,72,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"fire\",null]],1848507332]"
+        }
+      ],
+      "screen": "1920-72-back.jpg"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 36,
+      "manual": true,
+      "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]",
+      "steps": [
+        {
+          "stage": "before",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Manual helm",
+          "lane": "◆ West exit · ETA 18:43",
+          "orders": [
+            "340",
+            "16",
+            "38"
+          ],
+          "unit": "Tern",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]"
+        },
+        {
+          "stage": "watch",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Manual helm",
+          "lane": "◆ West exit · ETA 18:43",
+          "orders": [
+            "340",
+            "16",
+            "38"
+          ],
+          "unit": "Tern",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]"
+        },
+        {
+          "stage": "back",
+          "clock": "00:36 / 22:00",
+          "paused": true,
+          "rate": 4,
+          "oneLine": true,
+          "objective": "Step 1 of 2 · Petrel damaged. Sink Petrel to unlock the exit hold.",
+          "fits": true,
+          "lines": 2,
+          "helm": "Manual helm",
+          "lane": "◆ West exit · ETA 18:43",
+          "orders": [
+            "340",
+            "16",
+            "38"
+          ],
+          "unit": "Tern",
+          "save": "[52,1987,36,[[0,\"ocean\",0],[0,\"guide\",null],[0,\"fire\",null],[36,\"divert\",null],[36,\"guide\",null],[36,\"select\",\"C06\"]],2135993272]"
+        }
+      ],
+      "screen": "1920-36-manual-back.jpg"
+    }
+  ],
+  "passed": true
+}

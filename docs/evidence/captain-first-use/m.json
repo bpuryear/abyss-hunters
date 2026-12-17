@@ -1,0 +1,170 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "scale": 100,
+  "sha256": "159665d96679bf33c94731b23011f0377c43d22562cbe9d2b89f3c511c5e1997",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "slots": {
+    "6c6b75e94ca299742a2fb568c03282cbe473e37d0e0cf9f5334cf17b98439346": "{\"career\":{\"version\":1,\"name\":\"Mackenzie\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"linden-first\"]},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22]],1223451282]\",\"check\":3495486204}",
+    "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00": "{\"career\":{\"version\":1,\"name\":\"Mackenzie\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:04:22Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"linden-first\"]},\"journal\":\"[103,7,262,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22]],2416897464]\",\"check\":4045028021}",
+    "265c1c9e4569ad4d548ce879b843b06699b7e8a5133fc991427b44fcc3b57804": "{\"career\":{\"version\":1,\"name\":\"Mackenzie\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:22:25Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"linden-first\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Sable\",\"at\":451,\"time\":1345,\"reliefAvailable\":true}},\"journal\":null,\"check\":2953156920}"
+  },
+  "steps": [
+    {
+      "name": "000.jpg",
+      "actions": [],
+      "slot": null
+    },
+    {
+      "name": "001.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": null
+    },
+    {
+      "name": "002.jpg",
+      "actions": [
+        {
+          "text": "Mackenzie"
+        },
+        [
+          955,
+          749
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "003.jpg",
+      "actions": [
+        [
+          1340,
+          416
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "004.jpg",
+      "actions": [
+        [
+          1330,
+          458
+        ],
+        [
+          1223,
+          797
+        ]
+      ],
+      "slot": "6c6b75e94ca299742a2fb568c03282cbe473e37d0e0cf9f5334cf17b98439346"
+    },
+    {
+      "name": "005.jpg",
+      "actions": [
+        [
+          1793,
+          39
+        ],
+        [
+          1877,
+          43
+        ],
+        {
+          "wait": 6
+        }
+      ],
+      "slot": "6c6b75e94ca299742a2fb568c03282cbe473e37d0e0cf9f5334cf17b98439346"
+    },
+    {
+      "name": "006.jpg",
+      "actions": [
+        [
+          1848,
+          194
+        ],
+        {
+          "wait": 8
+        },
+        "Escape"
+      ],
+      "slot": "6c6b75e94ca299742a2fb568c03282cbe473e37d0e0cf9f5334cf17b98439346"
+    },
+    {
+      "name": "007.jpg",
+      "actions": [
+        [
+          956,
+          590
+        ]
+      ],
+      "slot": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00"
+    },
+    {
+      "name": "008.jpg",
+      "actions": [
+        "reload"
+      ],
+      "slot": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00"
+    },
+    {
+      "name": "009.jpg",
+      "actions": [
+        "Enter",
+        "q"
+      ],
+      "slot": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00"
+    },
+    {
+      "name": "010.jpg",
+      "actions": [
+        [
+          1840,
+          620
+        ]
+      ],
+      "slot": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00"
+    },
+    {
+      "name": "011.jpg",
+      "actions": [
+        [
+          1788,
+          39
+        ],
+        [
+          1881,
+          40
+        ],
+        [
+          1844,
+          195
+        ],
+        {
+          "wait": 13
+        }
+      ],
+      "slot": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00"
+    },
+    {
+      "name": "012.jpg",
+      "actions": [
+        {
+          "wait": 25
+        }
+      ],
+      "slot": "265c1c9e4569ad4d548ce879b843b06699b7e8a5133fc991427b44fcc3b57804"
+    },
+    {
+      "name": "013.jpg",
+      "actions": [
+        [
+          961,
+          612
+        ]
+      ],
+      "slot": "265c1c9e4569ad4d548ce879b843b06699b7e8a5133fc991427b44fcc3b57804"
+    }
+  ]
+}

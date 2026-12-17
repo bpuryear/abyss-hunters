@@ -7,6 +7,11 @@ export function archivedReportDue(s){
   return b.observation?.until===s.time+1||Object.values(b.reportUntil??{}).includes(s.time+1)
 }
 
+export function confirmedSunk(s,id){
+  const career=s.battle.career
+  return career?.war&&career.engagements.some(e=>e.id===id&&e.sunkAt>0&&e.sunkAt<=s.time)
+}
+
 export function reportEvent(s,archivedDue=false){
   if(archivedDue)return s.battle.discovery||''
   const entries=s.battle?.reports166
@@ -14,7 +19,10 @@ export function reportEvent(s,archivedDue=false){
   const newest=entries[0]
   const received=newest.time===s.time
   const expired=entries.find(r=>r.time===s.time-180)
-  if(!received)return expired?expired.name+' · Report expired':''
-  if(expired?.id===newest.id)return newest.station+' · '+newest.name+' renewed'
-  return (expired?expired.name+' expired · ':'')+newest.station+' · '+newest.name+' reported'
+  if(received&&expired?.id===newest.id)return newest.station+' · '+newest.name+' renewed'
+  // Only a public sinking confirmation retires the expiry interruption.
+  // The ledger and any new delivery on this tick remain independent.
+  const lost=expired&&!confirmedSunk(s,expired.id)
+  if(!received)return lost?expired.name+' · Report expired':''
+  return (lost?expired.name+' expired · ':'')+newest.station+' · '+newest.name+' reported'
 }

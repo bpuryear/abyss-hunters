@@ -1,0 +1,499 @@
+{
+  "baseline": false,
+  "bergen": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]",
+  "browser": "156.0.8078.79",
+  "sha256": "0ce83daf69fd4e2e444f908228b25b7a745fe4960ba366ea52000ab0a199e04d",
+  "runs": [
+    {
+      "id": "paused",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 120,
+      "before": {
+        "ms": 1767225660100,
+        "clock": "08:52",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Paused",
+        "paused": true,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "opened": {
+        "ms": 1767225660100,
+        "clock": "08:52",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": true,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "Back to 08:52 · Stay paused",
+        "reachable": true,
+        "focus": "logClock",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "middle": {
+        "ms": 1767225661100,
+        "clock": "08:52",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": true,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "Back to 08:52 · Stay paused",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "held": {
+        "ms": 1767225662100,
+        "clock": "08:52",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": true,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "Back to 08:52 · Stay paused",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "returned": {
+        "ms": 1767225662100,
+        "clock": "08:52",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Paused",
+        "paused": true,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "after": {
+        "ms": 1767225663100,
+        "clock": "08:52",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Paused",
+        "paused": true,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "32x",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 120,
+      "before": {
+        "ms": 1767225660100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "opened": {
+        "ms": 1767225660100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "Back to 08:52 · Resume at 32×",
+        "reachable": true,
+        "focus": "logClock",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "middle": {
+        "ms": 1767225661100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "Back to 08:52 · Resume at 32×",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "held": {
+        "ms": 1767225662100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "Back to 08:52 · Resume at 32×",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "returned": {
+        "ms": 1767225662100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising · Drive max 5 kn",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "after": {
+        "ms": 1767225662350,
+        "clock": "09:00",
+        "rate": "32×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 20% rising · Drive max 5 kn",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "next",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 120,
+      "before": {
+        "ms": 1767225660100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": true,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising\nNext event · N to stop",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "opened": {
+        "ms": 1767225660100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": true,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising",
+        "back": "Back to 08:52 · Resume to next event",
+        "reachable": true,
+        "focus": "logClock",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "middle": {
+        "ms": 1767225661100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": true,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising",
+        "back": "Back to 08:52 · Resume to next event",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "held": {
+        "ms": 1767225662100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": true,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising",
+        "back": "Back to 08:52 · Resume to next event",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "returned": {
+        "ms": 1767225662100,
+        "clock": "08:52",
+        "rate": "32×",
+        "seeking": true,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 19% rising\nNext event · N to stop",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "after": {
+        "ms": 1767225662350,
+        "clock": "09:00",
+        "rate": "32×",
+        "seeking": true,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "",
+        "hint": "Water 20% rising\nNext event · N to stop",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "quick",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "before": {
+        "ms": 1767225661100,
+        "clock": "00:01",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "Space to pause\nDismiss",
+        "hint": "",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "opened": {
+        "ms": 1767225661100,
+        "clock": "00:01",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "",
+        "back": "Back to 00:01 · Resume at 1×",
+        "reachable": true,
+        "focus": "logClock",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "middle": {
+        "ms": 1767225662100,
+        "clock": "00:01",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "",
+        "back": "Back to 00:01 · Resume at 1×",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "held": {
+        "ms": 1767225663100,
+        "clock": "00:01",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": false,
+        "pause": "",
+        "paused": false,
+        "tip": "",
+        "hint": "",
+        "back": "Back to 00:01 · Resume at 1×",
+        "reachable": true,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "returned": {
+        "ms": 1767225663100,
+        "clock": "00:01",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "Space to pause\nDismiss",
+        "hint": "",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "after": {
+        "ms": 1767225664100,
+        "clock": "00:02",
+        "rate": "1×",
+        "seeking": false,
+        "pauseVisible": true,
+        "pause": "Running",
+        "paused": false,
+        "tip": "Space to pause\nDismiss",
+        "hint": "",
+        "back": "",
+        "reachable": false,
+        "focus": "",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

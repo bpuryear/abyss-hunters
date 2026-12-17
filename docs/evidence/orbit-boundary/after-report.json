@@ -1,0 +1,311 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "raw": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"heading\",37],[0,\"speed\",10],[0,\"depth\",39]],386443104]",
+  "browser": "156.0.8078.79",
+  "sha256": "7ca3752661f03df57925de1376dcb02c9e084cfe7da6bedfee8957f45ae91552",
+  "runs": [
+    {
+      "stage": "start",
+      "angle": "View 274° W",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "first",
+      "angle": "View 298° NW",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "second",
+      "angle": "View 298° NW",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "cancel",
+      "angle": "View 298° NW",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "mouse",
+      "angle": "View 323° NW",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "released",
+      "angle": "View 323° NW",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "continued",
+      "angle": "View 347° N",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "up",
+      "angle": "View 347° N",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "restored",
+      "angle": "View 347° N",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "photo-before",
+      "angle": "View 011° N",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "photo-back",
+      "angle": "View 011° N",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "photo-fresh",
+      "angle": "View 035° NE",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "watch-before",
+      "angle": "View 059° NE",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "watch-back",
+      "angle": "View 059° NE",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "watch-fresh",
+      "angle": "View 083° E",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "chart-before",
+      "angle": "View 107° E",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "chart-back",
+      "angle": "View 107° E",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "chart-fresh",
+      "angle": "View 131° SE",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "photo-exit-before",
+      "angle": "",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00 / 120:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "photo-exit-back",
+      "angle": "View 131° SE",
+      "held": "Held",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "photo-exit-fresh",
+      "angle": "View 155° SE",
+      "held": "Held",
+      "moving": true,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "end",
+      "angle": "View 155° SE",
+      "moving": false,
+      "time": "00:00",
+      "paused": true,
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "secondPreset": "bow",
+  "moves": [
+    {
+      "x": 810,
+      "id": 6
+    },
+    {
+      "x": 430,
+      "id": 5
+    }
+  ],
+  "presetAfterMove": "bow"
+}

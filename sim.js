@@ -1,3 +1,5 @@
+import {updateContact,chooseRound} from './contact-watch.js'
+import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
 import {protectFleet} from './coast-motion.js'
@@ -10,6 +12,7 @@ import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
+import {pierSite,canTakeSupplies,canTakeMail,mailSite,canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
@@ -110,7 +113,37 @@ function offerRescue(s) {
   report(s,'Wren reports six survivors from Runa. Diversion possible.')
 }
 
+// Existing journals could accept a distant offer right up to the cutoff.
+// Replay that choice without relaxing the original time or mission checks.
+export function replaySurveyOrder(s){
+  if(!surveyWindowOpen(s))return false
+  s.battle.career.survey={...surveySite,seconds:0,volunteeredAt:s.time}
+  report(s,'Volunteered for Morrow’s weather survey. Send by 06:20 UTC. Helm and exit unchanged.')
+  return true
+}
+
 export function order(s,key,value) {
+  if(key==='takeSupplies'){
+    if(value!=null||!canTakeSupplies(s))return false
+    if(s.battle.career.freePier){
+      s.battle.career.pickup={...pierSite,at:s.time}
+      report(s,'Supplies aboard from West Pier. Return to Faslane for delivery.')
+      return true
+    }
+    s.battle.career.suppliesAt=s.time
+    report(s,s.battle.career.survey?'West Pier supplies aboard. Survey credited. Return to Faslane for the delivery assist.':
+      'Supplies aboard from West Pier. Return to port to deliver both cargoes.')
+    return true
+  }
+  if(key==='takeMail'){
+    if(value!=null||!canTakeMail(s))return false
+    s.battle.career.pickup={...mailSite(s.time),at:s.time}
+    report(s,'Island mail aboard from Lark. Return to port for delivery.')
+    return true
+  }
+  if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
+  if(key==='updateContact')return updateContact(s,value)
+  if(key==='chooseRound')return chooseRound(s,value)
   if(key==='survey')return beginSurvey(s,value)
   if(key==='bookExit'){
     if(value!=null||!bookExit(s))return false
@@ -221,6 +254,7 @@ export function order(s,key,value) {
     }
     return
   }
+  if(key==='prepare')return prepare(s,value,report)
   if(s.battle?.duty&&key==='fire')return false
   if (s.battle && key==='fire')return fire(s,report)
   if (key==='divert') {
@@ -610,6 +644,12 @@ export function step(s) {
   s.rescue ??= null
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
+  // Expire the original track even if a new survey reacquires it this tick.
+  const tube=s.battle?.prepared
+  if(tube&&s.battle.reportUntil[tube.id]<=s.time){
+    delete s.battle.prepared
+    report(s,'Report expired. Tube preparation cancelled. Round retained.')
+  }
   if(s.battle?.survey164)tickSurvey(s)
   s.storm=stormAt(s.battle?.c.region,s.battle?.weather,s.time,s.operation)
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')

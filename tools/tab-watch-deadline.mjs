@@ -10,7 +10,7 @@ import {encodeBattle,record} from '../single-check.js'
 
 // journal204.test.js, one second before the manual save. Let the UI rotate
 // this checkpoint into the backup so both slots have useful distinct data.
-function journals(){
+function journals(withReport=true){
   const mode='ocean204-2',inputs=[[0,mode,0,'manual']]
   const s=startEncounter(7,false,0,true,mode,'manual')
   s.battle.wake.automatic=true
@@ -26,6 +26,10 @@ function journals(){
   advance(160)
   assert.ok(order(s,'bookExit'))
   record(inputs,s,'bookExit')
+  if(!withReport){
+    advance(1320)
+    return encodeBattle(s,inputs)
+  }
   advance(1315)
   assert.ok(order(s,'survey','Visual'))
   record(inputs,s,'survey','Visual')
@@ -39,15 +43,16 @@ const expected=journals()
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const out=process.env.OUT||'results/tab-watch-deadline'
 await mkdir(out,{recursive:true})
-const url='http://localhost/play',key='abyss.single.1',viewport={width:1152,height:720}
+const url='http://localhost/play',key='abyss.single.1',viewport={width:1440,height:900}
 const speech=process.argv.includes('--speech')
 const browser=await chromium.launch({headless:!speech,executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:[...(speech?['--force-renderer-accessibility=complete']:[]),'--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={viewport,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),expected,errors:[]}
 try{
-  const page=await browser.newPage({viewport,storageState:{cookies:[],origins:[
+  const context=await browser.newContext({viewport,storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:key,value:expected.backup}]}
   ]}})
+  const page=await context.newPage()
   page.on('pageerror',e=>report.errors.push(e.message))
   await page.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const action=name=>page.locator('[data-act='+name+']:visible')
@@ -115,7 +120,7 @@ try{
   ]){
     if(speech){
       if(name==='resumeTab')await page.keyboard.press('Tab')
-      await page.waitForTimeout(3000)
+      await page.waitForTimeout(25000)
       assert.ok(await action(name).evaluate(el=>document.activeElement===el))
     }else await action(name).hover()
     const text=await page.innerText('.menuBrief')
@@ -127,14 +132,63 @@ try{
   }
   if(speech){
     await page.keyboard.press('Shift+Tab')
-    await page.waitForTimeout(3000)
+    await page.waitForTimeout(25000)
     assert.equal(await page.innerText('.menuBrief'),report.continueBattle)
     await page.keyboard.press('Tab')
-    await page.waitForTimeout(3000)
+    await page.waitForTimeout(25000)
     assert.equal(await page.innerText('.menuBrief'),report.resumeTab)
     await unchanged()
     await page.keyboard.press('Enter')
-  }else await action('resumeTab').click()
+  }else{
+    const ax=await page.context().newCDPSession(page)
+    const baseline=process.argv.includes('--original-order')
+    report.visits=[]
+    await page.mouse.move(1,1)
+    await action('resumeTab').focus()
+    for(const keypress of ['', 'Shift+Tab', 'Tab', 'Shift+Tab', 'Tab']){
+      if(keypress)await page.keyboard.press(keypress)
+      const tab=keypress!=='Shift+Tab'
+      const button=action(tab?'resumeTab':'continueBattle')
+      assert.ok(await button.evaluate(el=>el===document.activeElement))
+      const name=await button.textContent()
+      const {nodes}=await ax.send('Accessibility.getFullAXTree')
+      const desc=nodes.find(n=>n.role.value==='button'&&n.name?.value===name)?.description?.value
+      const outcome=tab?'Assignment expired':'Assignment due 22:00'
+      assert.ok(desc?.startsWith(baseline?'Sable · ':outcome+'. Sable · '),desc)
+      assert.equal(desc.split('Assignment ').length,2)
+      for(const fact of [outcome,tab?'Report in 7 seconds':'Report in 8 seconds','After loading, Space to resume',
+        'East exit selected','East exit booked','East open','Speed 0 knots','Depth 38 meters']){
+        assert.equal(desc.split(fact).length,2,desc)
+      }
+      assert.equal(desc.includes('Manual save unchanged'),tab)
+      report.visits.push(name+' button. '+desc)
+      await unchanged()
+    }
+    // A second window replaces the manual save while the tab button has focus.
+    const writer=await page.context().newPage()
+    await writer.route(url,r=>r.fulfill({body:'<title>Writer</title>',contentType:'text/html'}))
+    await writer.goto(url)
+    const same=journals(false)
+    assert.ok(same)
+    for(const journal of [same,expected.manual]){
+      await writer.evaluate(([k,v])=>localStorage.setItem(k,v),[key,journal])
+      await page.waitForFunction(time=>document.querySelector('[data-act=continueBattle]').textContent.includes(time),
+        journal===same?'22:00':'21:59')
+      const manual=await page.textContent('#manualSummary')
+      if(journal===same){
+        assert.match(manual,/^Sable .*Assignment expired/)
+        assert.doesNotMatch(manual,/Report in/)
+      }
+      const text=await page.textContent('#tabSummary')
+      assert.match(text,/Report in 7 seconds/)
+      assert.equal(text.startsWith('Assignment expired.'),!baseline&&journal!==same,text)
+      assert.equal(text.split('Assignment expired').length,2)
+    }
+    await writer.close()
+    await unchanged()
+    assert.ok(await action('resumeTab').evaluate(el=>document.activeElement===el))
+    await page.keyboard.press('Enter')
+  }
   await paused('22:00')
   await unchanged()
   await capture('restored')

@@ -100,3 +100,28 @@ OUT=results/orbit-after node tools/orbit-touch.mjs
 Press P and choose Bow. A second finger moving alone used to switch Bow to Free. Now Bow survives and the original finger still switches to Free on movement. The initial replay read Bow too early on that last step. The saved test waits for each move to reach the canvas. Escape restores the held view. Shift+G releases it. The clock stayed paused at 00:00, orders stayed 037°, 10 kn and 39 m, and the manual save stayed byte-identical.
 
 An [independent desktop replay](evidence/orbit-touch/desktop.json) checked drag, release, wheel, P → Bow → Escape, a one-degree heading edit and V twice. Zoom kept the angle but [cropped the stern slightly](evidence/orbit-touch/zoom.jpg). Entering Photo during a drag kept the orbit indicator active until release.
+
+## Switching views during a drag
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) requires camera and order continuity. In 745cd20 an exterior drag could keep pointer capture across a keyboard transition. Moving toward a control could orbit the boat behind Watch or discard a newly selected Photo preset. The sea canvas now ends the drag and releases capture when giving up control. The next press can start a new orbit.
+
+Load the 00:00 manual checkpoint, then press V and Shift+G. Start a drag and keep the button down. Enter Photo with P, choose Bow, move and press Escape. Move again before releasing. Repeat with K and Escape for Watch and V twice for chart. Finally start a drag *inside* Photo and press Escape before releasing. Start a new drag after each return. The test also exercises two touches, a simultaneous mouse and touch and a single touch cancellation.
+
+[Original replay](evidence/orbit-boundary/before-report.json) · [Revised replay](evidence/orbit-boundary/after-report.json)
+
+| 1440×900 | Original held view → return | Revised held view → return | Next drag |
+| --- | --- | --- | --- |
+| [Photo before](evidence/orbit-boundary/before-bow.jpg) / [after](evidence/orbit-boundary/after-bow.jpg) | 011° → 038°, Free orbit | 011° → 011°, Bow | 035° |
+| [Watch before](evidence/orbit-boundary/before-returned.jpg) / [after](evidence/orbit-boundary/after-returned.jpg) | 086° → 165° | 059° → 059° | 083° |
+| Chart | 213° → 293° | 107° → 107° | 131° |
+| Drag started inside Photo | 317° → 036° | 131° → 131° | 155° |
+
+An [independent 1920×1080 replay](evidence/orbit-boundary/desktop.json) reproduced all four revised returns and the fresh drags. The reviewer found no clipping. The review covered emulated input and framing only.
+
+The same gestures run sequentially, so the original drift changes later starting angles. Compare each return with its own starting angle. On the revised build, cancelling a drag from inside Photo also restored 131° and the next drag reached 155°. All samples retained pause, the saved journal and orders of 037°, 10 kn and 39 m. This is a Chromium input check on Linux. Physical touch hardware, trackpads and M2 frame times remain unverified.
+
+```sh
+BUILD=/path/to/745cd20.html OUT=results/original-orbit node tools/orbit-touch.mjs --baseline
+OUT=results/revised-orbit node tools/orbit-touch.mjs
+OUT=results/desktop-orbit node tools/orbit-touch.mjs --desktop
+```

@@ -1,0 +1,390 @@
+{
+  "sha256": "649804821906f7b3d78ca6920587693faa4602b3c21d952abc8608de828f1ed3",
+  "runs": [
+    {
+      "kind": "Single",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "orders": "Weapons\nClose\n5 torpedoes · 1 VLS\nLaunched at Kelda\nTorpedo running · Await report\nKelda · 00:36",
+      "start": {
+        "boxes": {
+          "#helm": [
+            16,
+            786,
+            400,
+            110
+          ],
+          "#headingEdit": [
+            16,
+            786,
+            133.328125,
+            110
+          ],
+          "#speedEdit": [
+            150.328125,
+            786,
+            132.328125,
+            110
+          ],
+          "#depthEdit": [
+            283.65625,
+            786,
+            132.328125,
+            110
+          ],
+          "#boatBar": [
+            16,
+            729.625,
+            400,
+            56.375
+          ],
+          "#centerSable": [
+            16,
+            731.625,
+            133.328125,
+            53.375
+          ],
+          "#ownWeapons": [
+            282.65625,
+            731.625,
+            133.328125,
+            53.375
+          ],
+          "#ownSystems": [
+            149.328125,
+            731.625,
+            133.328125,
+            53.375
+          ],
+          "#patrolTaskNow": [
+            16,
+            16,
+            204.875,
+            67.1875
+          ],
+          "#clock": [
+            1153.640625,
+            20,
+            88,
+            47.25
+          ],
+          "[data-act=pause]": [
+            1245.640625,
+            23.625,
+            124.046875,
+            40
+          ],
+          "[data-act=rate]": [
+            1373.6875,
+            23.625,
+            46.3125,
+            40
+          ],
+          "#contactToggle": [
+            997.734375,
+            840,
+            109.3125,
+            40
+          ],
+          "[data-act=chart]": [
+            1111.046875,
+            840,
+            95.40625,
+            40
+          ],
+          "[data-act=watchHistory]": [
+            1210.453125,
+            840,
+            103.015625,
+            40
+          ],
+          "#stationsToggle": [
+            1317.46875,
+            840,
+            102.53125,
+            40
+          ]
+        },
+        "blocked": [],
+        "same": true,
+        "focus": "BODY",
+        "visible": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Sink Kelda\nCounterstrike in 01:30"
+      },
+      "launch": {
+        "clock": "00:17",
+        "watch": "KELDA\nTorpedo camera",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:35 to report",
+        "hud": {
+          "boxes": {
+            "#helm": [
+              0,
+              828,
+              1440,
+              72
+            ],
+            "#headingEdit": null,
+            "#speedEdit": null,
+            "#depthEdit": null,
+            "#boatBar": null,
+            "#centerSable": null,
+            "#ownWeapons": null,
+            "#ownSystems": null,
+            "#patrolTaskNow": null,
+            "#clock": [
+              1083.484375,
+              8,
+              126.9375,
+              30
+            ],
+            "[data-act=pause]": [
+              1222.046875,
+              7,
+              35.671875,
+              32
+            ],
+            "[data-act=rate]": [
+              1360.8125,
+              7,
+              67.1875,
+              32
+            ],
+            "#contactToggle": null,
+            "[data-act=chart]": [
+              268.640625,
+              7,
+              71.3125,
+              32
+            ],
+            "[data-act=watchHistory]": [
+              730.046875,
+              7,
+              101.96875,
+              32
+            ],
+            "#stationsToggle": null
+          },
+          "blocked": [
+            "#headingEdit",
+            "#speedEdit",
+            "#depthEdit",
+            "#centerSable",
+            "#ownWeapons",
+            "#ownSystems",
+            "#patrolTaskNow",
+            "#contactToggle",
+            "#stationsToggle"
+          ],
+          "same": true,
+          "focus": "pause",
+          "visible": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "task": "Sink KeldaCounterstrike in 01:30"
+        }
+      }
+    },
+    {
+      "kind": "Vls",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "orders": "Weapons\nClose\n6 torpedoes · 0 VLS\nLaunched at Kelda\nVLS in flight · Await report\nKelda · 00:24",
+      "start": {
+        "boxes": {
+          "#helm": [
+            16,
+            980,
+            400,
+            96
+          ],
+          "#headingEdit": [
+            16,
+            980,
+            133.328125,
+            96
+          ],
+          "#speedEdit": [
+            150.328125,
+            980,
+            132.328125,
+            96
+          ],
+          "#depthEdit": [
+            283.65625,
+            980,
+            132.328125,
+            96
+          ],
+          "#boatBar": [
+            16,
+            929.875,
+            400,
+            50.125
+          ],
+          "#centerSable": [
+            16,
+            931.875,
+            133.328125,
+            47.125
+          ],
+          "#ownWeapons": [
+            282.65625,
+            931.875,
+            133.328125,
+            47.125
+          ],
+          "#ownSystems": [
+            149.328125,
+            931.875,
+            133.328125,
+            47.125
+          ],
+          "#patrolTaskNow": [
+            16,
+            16,
+            175.921875,
+            59.984375
+          ],
+          "#clock": [
+            1664.3125,
+            20.140625,
+            76,
+            39.71875
+          ],
+          "[data-act=pause]": [
+            1744.3125,
+            20,
+            108.75,
+            40
+          ],
+          "[data-act=rate]": [
+            1857.0625,
+            20,
+            42.9375,
+            40
+          ],
+          "#contactToggle": [
+            1528.609375,
+            1020,
+            95.484375,
+            40
+          ],
+          "[data-act=chart]": [
+            1628.09375,
+            1020,
+            83.875,
+            40
+          ],
+          "[data-act=watchHistory]": [
+            1715.96875,
+            1020,
+            90.21875,
+            40
+          ],
+          "#stationsToggle": [
+            1810.1875,
+            1020,
+            89.8125,
+            40
+          ]
+        },
+        "blocked": [],
+        "same": true,
+        "focus": "BODY",
+        "visible": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Sink Kelda\nCounterstrike in 01:30"
+      },
+      "launch": {
+        "clock": "00:21",
+        "watch": "KELDA\nVLS camera",
+        "weapon": "VLS · Kelda",
+        "plan": "00:23 to report",
+        "hud": {
+          "boxes": {
+            "#helm": [
+              0,
+              1008,
+              1920,
+              72
+            ],
+            "#headingEdit": null,
+            "#speedEdit": null,
+            "#depthEdit": null,
+            "#boatBar": null,
+            "#centerSable": null,
+            "#ownWeapons": null,
+            "#ownSystems": null,
+            "#patrolTaskNow": null,
+            "#clock": [
+              1393.328125,
+              8,
+              122.78125,
+              30
+            ],
+            "[data-act=pause]": [
+              1526.296875,
+              7,
+              40.765625,
+              32
+            ],
+            "[data-act=rate]": null,
+            "#contactToggle": null,
+            "[data-act=chart]": [
+              239.1875,
+              7,
+              59.734375,
+              32
+            ],
+            "[data-act=watchHistory]": [
+              627.71875,
+              7,
+              85.265625,
+              32
+            ],
+            "#stationsToggle": null
+          },
+          "blocked": [
+            "#headingEdit",
+            "#speedEdit",
+            "#depthEdit",
+            "#centerSable",
+            "#ownWeapons",
+            "#ownSystems",
+            "#patrolTaskNow",
+            "[data-act=rate]",
+            "#contactToggle",
+            "#stationsToggle"
+          ],
+          "same": true,
+          "focus": "pause",
+          "visible": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "task": "Sink KeldaCounterstrike in 01:30"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

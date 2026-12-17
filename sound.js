@@ -178,6 +178,19 @@ export function createSound() {
     } else if (name === 'save') {
       note(master, 440, .063, 0, .28)
       note(master, 660, .052, .065, .37)
+    } else if (name === 'tubePrep') {
+      burst(master, 360, .54, .38)
+      note(master, 128, .11, 0, .53, 62)
+      note(master, 192, .08, .24, .38, 78)
+    } else if (name === 'tubeReady') {
+      burst(master, 860, .4, .12)
+      note(master, 308, .10, .03, .21, 120)
+      note(master, 246, .08, .16, .23, 105)
+    } else if (name === 'verticalLaunch') {
+      burst(master, 94, 1.6, 1.6)
+      note(master, 56, .24, .01, 1.8, 126, .06)
+      note(master, 153, .09, .12, 1.1, 302, .18)
+      burst(master, 670, .72, 1.7)
     } else if (name === 'departure') {
       // A latch, a rolling mechanical vibration, then a softer second clunk.
       burst(master, 1120, .68, .18)

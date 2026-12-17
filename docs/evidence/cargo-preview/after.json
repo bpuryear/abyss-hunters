@@ -1,0 +1,657 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "4a0183b5bfb480d35d7bd2db3fbe01afcd92a621ad0f30543aa7c1c583003516",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1799,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],61979178]\",\"check\":1016421808}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Island mail aboard\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1799,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],180741589]\",\"check\":374441446}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Transfer missed\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1799,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],61979178]\",\"check\":1016421808}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Island mail aboard\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1799,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:29:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1799,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],180741589]\",\"check\":374441446}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:29:59 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "29:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Transfer missed\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:29:59 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1800,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],3958504309]\",\"check\":3182974267}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 1800,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],4220092400]\",\"check\":2925010839}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1800,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],3958504309]\",\"check\":3182974267}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 1800,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:30:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,1800,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],4220092400]\",\"check\":2925010839}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:30:00 UTC\nEast exit selected · Closed · Use West or wait 05:00 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "30:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 05:00",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:30:00 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2099,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],2999441208]\",\"check\":418587784}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2099,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],4185184251]\",\"check\":3296358620}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2099,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],2999441208]\",\"check\":418587784}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2099,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:34:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2099,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],4185184251]\",\"check\":3296358620}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:34:59 UTC\nEast exit selected · Closed · Use West or wait 00:01 · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "34:59",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "East exit closed\nUse West or wait 00:01",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:34:59 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2100,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],4175669809]\",\"check\":644188727}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Island mail aboard\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 2100,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],3462298332]\",\"check\":645155269}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Transfer missed\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2100,
+      "history": "B",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[500,\\\"speed\\\",0]],4175669809]\",\"check\":644188727}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          500,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": 447,
+      "before": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          22,
+          0,
+          38
+        ],
+        "task": "Island mail aboard\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Island mail\n\nIsland mail aboard. Return to port for delivery.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 2100,
+      "history": "A",
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"onward\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:35:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"lark-sailing\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1247,\"reliefAvailable\":true}},\"journal\":\"[103,7,2100,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],3462298332]\",\"check\":645155269}",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          0
+        ]
+      ],
+      "collectedAt": null,
+      "before": "Commander Sam Reid · HMS Sable · Island mail aboard · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "hint": "Commander Sam Reid · HMS Sable · Island mail · Transfer missed · 19 June 1984 at 06:35:00 UTC\nEast exit selected · Chart paused",
+      "lines": 2,
+      "visible": true,
+      "restored": {
+        "clock": "35:00",
+        "paused": true,
+        "goal": "East exit · ",
+        "helm": [
+          36,
+          0,
+          38
+        ],
+        "task": "Transfer missed\nReturn via East exit · 12 s",
+        "orders": "Commander Sam Reid · Royal Navy\nHMS Sable · Faslane\n19 June 1984 at 06:35:00 UTC · Island mail\n\nTransfer missed. Continue at sea or return to port.\n\nContinue exploring or return by holding inside the circle at East exit for 12 uninterrupted seconds. Traffic resets the hold.\n\nPress Q to compare exits. Changing exits leaves the helm orders unchanged.\n\nHelm and chart controls"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

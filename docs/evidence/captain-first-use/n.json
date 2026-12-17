@@ -1,0 +1,301 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scale": 120,
+  "sha256": "159665d96679bf33c94731b23011f0377c43d22562cbe9d2b89f3c511c5e1997",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "slots": {
+    "92a5aff640ef5826992264b182a34f444189447574c702a7480ef3fb964dcee3": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"]},\"journal\":\"[103,8,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",338]],957902313]\",\"check\":3176423384}",
+    "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:05Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"]},\"journal\":\"[103,8,5,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",338]],3156886020]\",\"check\":2934771870}",
+    "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6": "{\"career\":{\"version\":1,\"name\":\"Nash\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:39:13Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2353,\"reliefAvailable\":false}},\"journal\":null,\"check\":2490155472}"
+  },
+  "steps": [
+    {
+      "name": "000.jpg",
+      "actions": [],
+      "slot": null
+    },
+    {
+      "name": "001.jpg",
+      "actions": [
+        [
+          203,
+          273
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "002.jpg",
+      "actions": [
+        {
+          "text": "Nash"
+        },
+        [
+          513,
+          628
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "003.jpg",
+      "actions": [
+        [
+          964,
+          621
+        ],
+        "8",
+        "Enter"
+      ],
+      "slot": null
+    },
+    {
+      "name": "004.jpg",
+      "actions": [
+        [
+          684,
+          752
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "005.jpg",
+      "actions": [
+        [
+          1171,
+          296
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "006.jpg",
+      "actions": [
+        [
+          1010,
+          755
+        ]
+      ],
+      "slot": "92a5aff640ef5826992264b182a34f444189447574c702a7480ef3fb964dcee3"
+    },
+    {
+      "name": "007.jpg",
+      "actions": [
+        [
+          1396,
+          42
+        ],
+        [
+          1308,
+          42
+        ],
+        {
+          "wait": 5
+        },
+        "Escape"
+      ],
+      "slot": "92a5aff640ef5826992264b182a34f444189447574c702a7480ef3fb964dcee3"
+    },
+    {
+      "name": "008.jpg",
+      "actions": [
+        [
+          701,
+          503
+        ]
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "009.jpg",
+      "actions": [
+        "reload"
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "010.jpg",
+      "actions": [
+        [
+          233,
+          271
+        ],
+        [
+          1397,
+          41
+        ]
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "011.jpg",
+      "actions": [
+        [
+          1129,
+          235
+        ],
+        [
+          1307,
+          45
+        ],
+        {
+          "wait": 33
+        }
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "012.jpg",
+      "actions": [
+        "q"
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "013.jpg",
+      "actions": [
+        "Escape",
+        {
+          "wait": 16
+        },
+        [
+          1291,
+          46
+        ],
+        [
+          208,
+          821
+        ]
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "014.jpg",
+      "actions": [
+        [
+          101,
+          729
+        ],
+        "q"
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "015.jpg",
+      "actions": [
+        [
+          207,
+          808
+        ],
+        [
+          1271,
+          44
+        ],
+        {
+          "wait": 8
+        }
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "016.jpg",
+      "actions": [
+        "q"
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "017.jpg",
+      "actions": [
+        "Escape",
+        [
+          1284,
+          42
+        ],
+        [
+          76,
+          815
+        ]
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "018.jpg",
+      "actions": [
+        [
+          239,
+          727
+        ],
+        [
+          64,
+          814
+        ],
+        [
+          1284,
+          44
+        ],
+        {
+          "wait": 8
+        },
+        "q"
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "019.jpg",
+      "actions": [
+        "Escape",
+        [
+          201,
+          805
+        ],
+        [
+          125,
+          726
+        ],
+        [
+          209,
+          812
+        ],
+        {
+          "wait": 3
+        },
+        "q"
+      ],
+      "slot": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c"
+    },
+    {
+      "name": "020.jpg",
+      "actions": [
+        "Escape",
+        {
+          "wait": 6
+        }
+      ],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    },
+    {
+      "name": "021.jpg",
+      "actions": [
+        [
+          710,
+          591
+        ]
+      ],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    },
+    {
+      "name": "022.jpg",
+      "actions": [
+        [
+          1052,
+          263
+        ]
+      ],
+      "slot": "110c6a138c9a6af20747bb166458ec9c7e0f874f4ed6099dd84aad286500c9a6"
+    }
+  ]
+}

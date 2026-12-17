@@ -1,0 +1,198 @@
+{
+  "sha256": "63a0542244a34a5f6a79a8a384e41674c40852a7df440deebeb7dab32a779937",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 100,
+  "quality": "balanced",
+  "patrols": [
+    {
+      "seed": 1,
+      "id": "C04",
+      "ship": {
+        "name": "Victor III",
+        "nation": "USSR",
+        "kind": "sub",
+        "length": 106,
+        "beam": 11,
+        "shape": "sub",
+        "resilience": 2,
+        "caption": "The first boats of this series entered service in the late 1970s."
+      },
+      "shots": [
+        {
+          "file": "C04-before.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:16",
+          "draw": {
+            "frame": 2,
+            "calls": 2,
+            "triangles": 4610,
+            "eye": [
+              138.7313957479828,
+              21.28769941779292,
+              -96.79763926504302
+            ],
+            "center": [
+              -0.04337944458949904,
+              -0.0362452935040517,
+              0.9971489984328871
+            ],
+            "position": [
+              2966.5835933832195,
+              -3.700000000000003,
+              -1301.2284075616822
+            ],
+            "length": 106,
+            "angles": {
+              "Screw": 2.0943951023931935
+            },
+            "rangeStart": 0,
+            "lod": true
+          },
+          "sha256": "90bc9e07fb18316d08c56f982d72980a9e3b0edfbb4021b3aeb9dd69a3d76dcc"
+        },
+        {
+          "file": "C04-t17.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:17",
+          "draw": {
+            "frame": 4,
+            "calls": 2,
+            "triangles": 4610,
+            "eye": [
+              138.15372322738892,
+              21.258211956684768,
+              -97.62034568612626
+            ],
+            "center": [
+              -0.043207346531317845,
+              -0.03620774057959914,
+              0.9971489459029802
+            ],
+            "position": [
+              2966.5835933832195,
+              -3.700000000000003,
+              -1301.2284075616822
+            ],
+            "length": 106,
+            "angles": {
+              "Screw": 4.188790204786389
+            },
+            "rangeStart": 0,
+            "lod": true
+          },
+          "sha256": "8aefaa13337010b0afcbc6d73abee236dc30f60b6a1d265be408a3bcfac665a4"
+        },
+        {
+          "file": "C04-t18.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:18",
+          "draw": {
+            "frame": 6,
+            "calls": 2,
+            "triangles": 4610,
+            "eye": [
+              139.39471890722075,
+              4.734816257826196,
+              -98.39273514764182
+            ],
+            "center": [
+              -0.03446034185861555,
+              -0.051145521301251606,
+              0.9971524033001178
+            ],
+            "position": [
+              2963.5526167752532,
+              -3.700000000000003,
+              -1296.0147374652415
+            ],
+            "length": 106,
+            "angles": {
+              "Screw": 5.131268000863327
+            },
+            "rangeStart": 0,
+            "lod": true
+          },
+          "sha256": "574bdfcb691240e687d1d2677744d82e1de8f76adcc2ce637e4e100877d1ad0e"
+        },
+        {
+          "file": "C04-t19.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:19",
+          "draw": {
+            "frame": 8,
+            "calls": 2,
+            "triangles": 4610,
+            "eye": [
+              138.67407624144107,
+              2.9951109454749485,
+              -99.07309745791463
+            ],
+            "center": [
+              -0.04312014218721322,
+              -0.03718388116803658,
+              0.9971482683111775
+            ],
+            "position": [
+              2960.5186256187058,
+              -3.700000000000003,
+              -1290.8169454535537
+            ],
+            "length": 106,
+            "angles": {
+              "Screw": 5.602506898901796
+            },
+            "rangeStart": 0,
+            "lod": true
+          },
+          "sha256": "cd933c4bebfe763e40ec15e5dc3b24d4ab991beb1c31de6f4fb2fcf0ea8a180f"
+        },
+        {
+          "file": "C04-t20.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:20",
+          "draw": {
+            "frame": 10,
+            "calls": 2,
+            "triangles": 4610,
+            "eye": [
+              138.27348085931942,
+              2.9927614043638187,
+              -99.62011043287066
+            ],
+            "center": [
+              -0.042790397188802405,
+              -0.03615382045964141,
+              0.9971481927474005
+            ],
+            "position": [
+              2959.000164355342,
+              -3.700000000000003,
+              -1285.9109982732937
+            ],
+            "length": 106,
+            "angles": {
+              "Screw": 6.073745796940264
+            },
+            "rangeStart": 0,
+            "lod": true
+          },
+          "sha256": "d2110d029575ba5224a5fa5b5d27c1317ac233dbb323ac6bbfa57822ec1b6978"
+        }
+      ],
+      "contact": "◆ Petrel\nVictor III\n3.24 km",
+      "rotation": [
+        120,
+        54,
+        27,
+        26.999999999999943
+      ],
+      "home": "Your boat · Sable"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

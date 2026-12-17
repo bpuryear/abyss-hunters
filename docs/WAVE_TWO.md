@@ -44,7 +44,7 @@ Each link opens a 1440 × 900 gameplay sequence reduced to four panels. Broadsid
 
 [Photo log](evidence/wave2/sources.md) · [Carriers and Soviet cruisers](evidence/wave2/decks-review.md) · [US cruisers and escorts](evidence/wave2/west-review.md) · [British and Soviet escorts](evidence/wave2/inshore-review.md) · [Blind scorecard](evidence/wave2/blind.md) · [Recheck](evidence/wave2/recheck.md)
 
-The initial reviews compare studio revisions and inspect four game frames per ship against the [Cold Waters](COLD_VISUALS.md) and [Sea Power](SEA_VISUALS.md) studies. They record weaknesses before final polish. Photos for 22 classes or relatives were viewed in the first pass. A Syrian Petya and a library-labeled Kresta I add two qualified leads. Garcia still lacks a verified view. Period wear, fits and colors are approximate. Reference photographs stay outside the distribution.
+The initial reviews compare studio revisions and inspect four game frames per ship against the [Cold Waters](COLD_VISUALS.md) and [Sea Power](SEA_VISUALS.md) studies. They record weaknesses before final polish. Photos for 22 classes or relatives were viewed in the first pass. A Syrian Petya and a library-labeled Kresta I add two qualified leads. The [integration review](evidence/wave2/sources.md#garcia-integration-review) adds two verified views of Garcia. Period wear, fits and colors are approximate. Reference photographs stay outside the distribution.
 
 An independent blind read favored 10 of the 21 changed studio views, preferred five earlier views and tied six. The other four pairs were identical. Carrier galleries read better with deeper shadow. Virginia, Petya, Kidd, Brooke and Charles F. Adams lost on readability. Keep the revised hull joins and open structures for now. Next try selectively lightening the towers and testing them against both sky and sea. Compare Forrestal with Kitty Hawk at equal distance with deck numbers covered. These judgments are internal. Human recognition and competitor parity remain open.
 
@@ -73,3 +73,31 @@ All 1,554 branch tests passed. We also tested a temporary integration tree again
 A second run on Bristol used seed 4 and recorded 48 distinct frames at a fixed 24 simulation samples per second. The largest red cloth region in a central 480 × 350 crop stayed visible throughout. Its bounding box changed by at most two pixels on either axis between frames. These samples measure continuity with a controlled clock. An independent reviewer saw a continuous ripple across the loop boundary and found the red field flat. In the final seed 5 replay, the central red region remained visible and changed between both detail poses on each of the 25 ships. Recheck in rolling seas and on native devices.
 
 The rebuild creates static hulls and rig pins under `tools/atlantic12/models` and editable animated .blend and .glb pairs under `animated` there. The checker samples every exported clip at 65 times and compares the moving vertices with the game at the same times, with a tolerance of 0.1 mm. All 25 passed. An isolated rebuild reproduced both packed files byte for byte. The tests also step traffic and replay saved journals in two scenarios per ship. The gallery uses seed 5. Longer sea-state comparisons and the release-device performance pass remain open.
+
+## Wartime helm
+
+[PR #218](https://github.com/bpuryear/abyss-hunters/pull/218) brings 25 existing Blender designs forward from d35b8c4a to the controls on 9be23875. [Integration record #215](https://github.com/bpuryear/abyss-hunters/issues/215) · [Build hashes, camera distances and per-class results](evidence/wave2/helm.json).
+
+There are 63 optional crossings in four eras. The added 25 use the Norwegian Sea in 1987 and occupy the player's chosen Transit slot, P5 on scenario 4 or P6 on 5. No additional scheduled substitutions or playable boats. No Sable lens transforms requested. Each has two hull ranges and a removable pennant. Neither combat behavior nor historical gun rigs are part of this step.
+
+![Quarter views in order, Nimitz, Kiev, Kirov, Ticonderoga, Leahy, Bristol, Grisha III and Garcia](evidence/wave2/helm.webp)
+
+* In scenario 5 all 25 passed the 1440 × 900 circuit from Contacts through underway view, Broadside, Quarter, Deck detail, Keep angle, Home and chart. Each of the 25 animated GLBs matched the game over 65 poses to within 0.0000003 m. The original 38 model records were unchanged.
+* A port-side view previously mirrored every drag. Only the preset now mirrors. Keeping a deck view restores its label. Switching away after manual adjustment drops the close pivot. Match scale hides the incompatible preset. The 960 × 600 check reads the actual camera in ship space. After a subject cycle Ticonderoga went from 16.51 m to 274.80 m and Nimitz from 16.49 m to 486.04 m. Escape restored each close view.
+* Both masked readers saw unchanged framing across eight pairs against the earlier replay. One tied all eight. The other preferred the older captures for clarity in six and tied both details. JPEG settings differed, so the clarity loss cannot be attributed to rendering. The pennant dominates the close views, Belknap’s mast clips and faint stern wakes weaken scale. Future detail angles should include class-specific equipment.
+* All 38 previous choices and both scheduled cases reproduced the original 12-second journals byte for byte. Ten scheduled substitutions passed reload. All five ordinary Petrel damage images matched the main build by SHA-256. The offline build grew from 16,402,234 to 22,627,300 bytes. The CPU sample measured 2.69 ms median hull construction over 100 samples. Native frame time, M2 and first visible draw remain open. Linux Chromium used SwiftShader.
+* Production build passed. Of 1,970 tests, 1,969 passed. The same Moss assertion fails without this change on 9be23875. It expects “Possible finish 22:33” and the station now says “Estimated finish 06:22:33 UTC”. Left the station and that test to Build.
+* A separate combination with 790ee3f2 passed the 1920 × 1080 picker, both 960 × 600 deck checks and scenario 4 with Bristol, Garcia and the 1917 U-27. A local trial also included #393 after reconciling models/naval.js and tools/pack-naval.mjs. Preserve both the cloth and screw hooks and both sets of packing metadata. That trial passed 167 targeted tests, a four-boat High replay, deterministic submarine repack and both deck checks. #393 remains independent.
+* Keep #221 on its own branch until this parent lands. The remaining trial-driver overlap concerns compact sizing and Home. Retain the current unconditional Home check and scale options when bringing its compact path forward.
+
+After npm run offline, run the following with Node 24, playwright-core and Chromium. For the damage comparison repeat the last command with BUILD pointing at the saved main HTML and a separate OUT.
+
+```sh
+node --test naval-register.test.js four-eras-*.test.js crossing-identity.test.js
+node tools/wave2/deck-check.mjs
+DESKTOP=1 OUT=results/picker node tools/sea-trials.mjs --picker
+SEED=4 OUT=results/calm node tools/sea-trials.mjs bristol garcia u27
+ships=$(node --input-type=module -e "import {waveTwo} from './naval-register.js'; console.log(waveTwo.map(x=>x.model).join(' '))")
+PROOF=1 SEED=5 OUT=results/wave node tools/sea-trials.mjs $ships
+DAMAGE=1 RIG=1 OUT=results/damage node tools/pair-patrol.mjs
+```

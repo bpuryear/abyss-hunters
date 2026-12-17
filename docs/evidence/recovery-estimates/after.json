@@ -1,0 +1,141 @@
+{
+  "baseline": false,
+  "sha256": "2dfa672749fee8f4506eea961dc4bbcffc3f25215d6e48987b9d2907bef2374c",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "036°",
+        "height": 820,
+        "buttons": 8,
+        "problems": []
+      },
+      "approach": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "323°",
+        "height": 820,
+        "buttons": 8,
+        "problems": []
+      },
+      "free": {
+        "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 23–27 min\nWest · 27–31 min",
+        "rows": [],
+        "height": 809,
+        "buttons": 8,
+        "problems": []
+      },
+      "restored": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "323°",
+        "height": 820,
+        "buttons": 8,
+        "problems": []
+      },
+      "cancelled": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "323°",
+        "height": 820,
+        "buttons": 8,
+        "problems": []
+      },
+      "saveUnchanged": true,
+      "helm": [
+        323,
+        9,
+        38
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "initial": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "036°",
+        "height": 716,
+        "buttons": 8,
+        "problems": []
+      },
+      "approach": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "323°",
+        "height": 716,
+        "buttons": 8,
+        "problems": []
+      },
+      "free": {
+        "estimate": "Direct return at 9 kn · Est. time away incl. holds\nEast · 23–27 min\nWest · 27–31 min",
+        "rows": [],
+        "height": 676,
+        "buttons": 8,
+        "problems": []
+      },
+      "restored": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "323°",
+        "height": 716,
+        "buttons": 8,
+        "problems": []
+      },
+      "cancelled": {
+        "estimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nRecorder only\t29–39 min · May wait\t27–31 min\n+ West Pier\t35–39 min · May wait\t30–34 min",
+        "rows": [
+          "Route\tEast exit\tWest exit",
+          "Recorder only\t29–39 min · May wait\t27–31 min",
+          "+ West Pier\t35–39 min · May wait\t30–34 min"
+        ],
+        "heading": "323°",
+        "height": 716,
+        "buttons": 8,
+        "problems": []
+      },
+      "saveUnchanged": true,
+      "helm": [
+        323,
+        9,
+        38
+      ]
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

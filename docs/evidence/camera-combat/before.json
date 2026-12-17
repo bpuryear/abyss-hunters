@@ -1,0 +1,870 @@
+{
+  "sha256": "a8ca71a02fa0bb143303efc02de85e7e62b305350bc02fe9456d3395e184f376",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [
+        {
+          "label": "paused",
+          "boxes": {
+            "#helm": [
+              16,
+              774,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              774,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              774,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              774,
+              132.328125,
+              110
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1152.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1245.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1373.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "stationsToggle",
+            "chart",
+            "watchHistory",
+            "pause",
+            "rate",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "stationsToggle",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "combat",
+          "boxes": {
+            "#helm": [
+              0,
+              828,
+              1440,
+              72
+            ],
+            "#headingEdit": null,
+            "#speedEdit": null,
+            "#depthEdit": null,
+            "#patrolTaskNow": null,
+            "#clock": [
+              1060.671875,
+              7,
+              149.75,
+              32
+            ],
+            "[data-act=pause]": [
+              1222.046875,
+              7,
+              35.671875,
+              32
+            ],
+            "[data-act=rate]": [
+              1360.8125,
+              7,
+              67.1875,
+              32
+            ],
+            "[data-act=chart]": [
+              268.640625,
+              7,
+              71.3125,
+              32
+            ],
+            "[data-act=watchHistory]": [
+              851.59375,
+              7,
+              101.96875,
+              32
+            ],
+            "#stationsToggle": null
+          },
+          "same": true,
+          "actions": [
+            "menu",
+            "chart",
+            "external",
+            "fold",
+            "combat",
+            "damage",
+            "brief",
+            "watchHistory",
+            "pause",
+            "nextEvent",
+            "rate",
+            "common",
+            "photo",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "ownCam",
+            "foeCam",
+            "guide",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "fire",
+            "loadout",
+            "watchEvent",
+            "changeLane",
+            "helmSize",
+            "BUTTON",
+            "pump",
+            "repair"
+          ],
+          "focus": "BODY",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00 / 05:30",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "return",
+          "boxes": {
+            "#helm": [
+              16,
+              774,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              774,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              774,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              774,
+              132.328125,
+              110
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1152.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1245.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1373.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "stationsToggle",
+            "chart",
+            "watchHistory",
+            "pause",
+            "rate",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "BODY",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "steps": [
+        {
+          "label": "paused",
+          "boxes": {
+            "#helm": [
+              16,
+              968,
+              400,
+              96
+            ],
+            "#headingEdit": [
+              16,
+              968,
+              133.328125,
+              96
+            ],
+            "#speedEdit": [
+              150.328125,
+              968,
+              132.328125,
+              96
+            ],
+            "#depthEdit": [
+              283.65625,
+              968,
+              132.328125,
+              96
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1663.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1744.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1857.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1628.09375,
+              1020,
+              83.875,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1715.96875,
+              1020,
+              90.21875,
+              40
+            ],
+            "#stationsToggle": [
+              1810.1875,
+              1020,
+              89.8125,
+              40
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "stationsToggle",
+            "chart",
+            "watchHistory",
+            "pause",
+            "rate",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "stationsToggle",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "combat",
+          "boxes": {
+            "#helm": [
+              0,
+              1008,
+              1920,
+              72
+            ],
+            "#headingEdit": null,
+            "#speedEdit": null,
+            "#depthEdit": null,
+            "#patrolTaskNow": null,
+            "#clock": [
+              1376.859375,
+              7,
+              139.25,
+              32
+            ],
+            "[data-act=pause]": [
+              1526.296875,
+              7,
+              40.765625,
+              32
+            ],
+            "[data-act=rate]": null,
+            "[data-act=chart]": [
+              239.1875,
+              7,
+              59.734375,
+              32
+            ],
+            "[data-act=watchHistory]": [
+              729.8125,
+              7,
+              85.265625,
+              32
+            ],
+            "#stationsToggle": null
+          },
+          "same": true,
+          "actions": [
+            "menu",
+            "chart",
+            "external",
+            "fold",
+            "combat",
+            "damage",
+            "brief",
+            "watchHistory",
+            "pause",
+            "nextEvent",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "common",
+            "photo",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "ownCam",
+            "foeCam",
+            "guide",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "fire",
+            "loadout",
+            "watchEvent",
+            "changeLane",
+            "helmSize",
+            "BUTTON",
+            "pump",
+            "repair"
+          ],
+          "focus": "BODY",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00 / 05:30",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "return",
+          "boxes": {
+            "#helm": [
+              16,
+              968,
+              400,
+              96
+            ],
+            "#headingEdit": [
+              16,
+              968,
+              133.328125,
+              96
+            ],
+            "#speedEdit": [
+              150.328125,
+              968,
+              132.328125,
+              96
+            ],
+            "#depthEdit": [
+              283.65625,
+              968,
+              132.328125,
+              96
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1663.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1744.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1857.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1628.09375,
+              1020,
+              83.875,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1715.96875,
+              1020,
+              90.21875,
+              40
+            ],
+            "#stationsToggle": [
+              1810.1875,
+              1020,
+              89.8125,
+              40
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "stationsToggle",
+            "chart",
+            "watchHistory",
+            "pause",
+            "rate",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "BODY",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "label": "paused",
+          "boxes": {
+            "#helm": [
+              16,
+              608,
+              400,
+              96
+            ],
+            "#headingEdit": [
+              16,
+              608,
+              133.328125,
+              96
+            ],
+            "#speedEdit": [
+              150.328125,
+              608,
+              132.328125,
+              96
+            ],
+            "#depthEdit": [
+              283.65625,
+              608,
+              132.328125,
+              96
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1023.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1104.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1217.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              988.09375,
+              660,
+              83.875,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1075.96875,
+              660,
+              90.21875,
+              40
+            ],
+            "#stationsToggle": [
+              1170.1875,
+              660,
+              89.8125,
+              40
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "stationsToggle",
+            "chart",
+            "watchHistory",
+            "pause",
+            "rate",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "stationsToggle",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "combat",
+          "boxes": {
+            "#helm": [
+              0,
+              648,
+              1280,
+              72
+            ],
+            "#headingEdit": null,
+            "#speedEdit": null,
+            "#depthEdit": null,
+            "#patrolTaskNow": null,
+            "#clock": [
+              773.90625,
+              7,
+              139.25,
+              32
+            ],
+            "[data-act=pause]": [
+              923.34375,
+              7,
+              34,
+              32
+            ],
+            "[data-act=rate]": null,
+            "[data-act=chart]": [
+              63.15625,
+              7,
+              59.734375,
+              32
+            ],
+            "[data-act=watchHistory]": [
+              553.78125,
+              7,
+              85.265625,
+              32
+            ],
+            "#stationsToggle": null
+          },
+          "same": true,
+          "actions": [
+            "menu",
+            "chart",
+            "external",
+            "fold",
+            "combat",
+            "damage",
+            "brief",
+            "watchHistory",
+            "pause",
+            "nextEvent",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "common",
+            "photo",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "ownCam",
+            "foeCam",
+            "guide",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "BUTTON",
+            "fire",
+            "loadout",
+            "watchEvent",
+            "changeLane",
+            "helmSize",
+            "BUTTON",
+            "pump",
+            "repair"
+          ],
+          "focus": "BODY",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00 / 05:30",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "return",
+          "boxes": {
+            "#helm": [
+              16,
+              608,
+              400,
+              96
+            ],
+            "#headingEdit": [
+              16,
+              608,
+              133.328125,
+              96
+            ],
+            "#speedEdit": [
+              150.328125,
+              608,
+              132.328125,
+              96
+            ],
+            "#depthEdit": [
+              283.65625,
+              608,
+              132.328125,
+              96
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1023.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1104.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1217.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              988.09375,
+              660,
+              83.875,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1075.96875,
+              660,
+              90.21875,
+              40
+            ],
+            "#stationsToggle": [
+              1170.1875,
+              660,
+              89.8125,
+              40
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "stationsToggle",
+            "chart",
+            "watchHistory",
+            "pause",
+            "rate",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "BODY",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

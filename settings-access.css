@@ -36,7 +36,8 @@
       & :is(section,.keyGuide div){border-color:#718187}
       & #settingsScroll{scrollbar-color:white black}
       & #settingsPreview{background:var(--key);color:white;border-color:var(--rule)}
-      & :is(h3,#settingsPreview span:first-child){color:var(--highlight)}
+      & :is(h3,#sampleWarning){color:var(--highlight)}
+      & #previewTitle{color:white}
       & button{border-color:transparent}
       & button[aria-current]{color:var(--highlight);border-color:currentColor;background:#12362e;text-decoration:underline}
     }

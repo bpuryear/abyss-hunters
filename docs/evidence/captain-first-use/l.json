@@ -1,0 +1,264 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scale": 120,
+  "sha256": "159665d96679bf33c94731b23011f0377c43d22562cbe9d2b89f3c511c5e1997",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "slots": {
+    "e1989bef2c679781f55d865d2f782699f283576604924d7a09e21fd8984695ec": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",338]],2349871782]\",\"check\":4194804081}",
+    "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:00:04Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,4,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",338]],2144582818]\",\"check\":3976206845}",
+    "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601": "{\"career\":{\"version\":1,\"name\":\"Loch\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:31:39Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":1899,\"reliefAvailable\":true}},\"journal\":null,\"check\":1118019607}"
+  },
+  "steps": [
+    {
+      "name": "000.jpg",
+      "actions": [],
+      "slot": null
+    },
+    {
+      "name": "001.jpg",
+      "actions": [],
+      "slot": null
+    },
+    {
+      "name": "002.jpg",
+      "actions": [
+        "Enter"
+      ],
+      "slot": null
+    },
+    {
+      "name": "003.jpg",
+      "actions": [
+        {
+          "text": "Loch"
+        },
+        [
+          674,
+          700
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "004.jpg",
+      "actions": [
+        [
+          1175,
+          297
+        ]
+      ],
+      "slot": null
+    },
+    {
+      "name": "005.jpg",
+      "actions": [
+        [
+          1036,
+          763
+        ]
+      ],
+      "slot": "e1989bef2c679781f55d865d2f782699f283576604924d7a09e21fd8984695ec"
+    },
+    {
+      "name": "006.jpg",
+      "actions": [
+        [
+          1394,
+          41
+        ],
+        [
+          1301,
+          42
+        ],
+        {
+          "wait": 4
+        },
+        "Escape"
+      ],
+      "slot": "e1989bef2c679781f55d865d2f782699f283576604924d7a09e21fd8984695ec"
+    },
+    {
+      "name": "007.jpg",
+      "actions": [
+        [
+          710,
+          507
+        ]
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "008.jpg",
+      "actions": [
+        "reload"
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "009.jpg",
+      "actions": [
+        "Enter",
+        [
+          1394,
+          42
+        ]
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "010.jpg",
+      "actions": [
+        [
+          1124,
+          238
+        ],
+        [
+          1290,
+          47
+        ],
+        {
+          "wait": 30
+        }
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "011.jpg",
+      "actions": [
+        "q"
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "012.jpg",
+      "actions": [
+        "Escape",
+        [
+          1282,
+          42
+        ],
+        [
+          83,
+          813
+        ]
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "013.jpg",
+      "actions": [
+        [
+          321,
+          730
+        ],
+        [
+          214,
+          815
+        ]
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "014.jpg",
+      "actions": [
+        [
+          65,
+          817
+        ],
+        [
+          322,
+          730
+        ],
+        "q"
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "015.jpg",
+      "actions": [
+        [
+          65,
+          817
+        ],
+        [
+          1298,
+          39
+        ],
+        {
+          "wait": 16
+        },
+        [
+          1298,
+          39
+        ],
+        "q"
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "016.jpg",
+      "actions": [
+        "Escape",
+        [
+          66,
+          824
+        ],
+        [
+          311,
+          728
+        ],
+        [
+          203,
+          812
+        ],
+        [
+          119,
+          725
+        ],
+        [
+          204,
+          810
+        ],
+        [
+          1295,
+          43
+        ],
+        {
+          "wait": 7
+        },
+        [
+          1295,
+          43
+        ],
+        "q"
+      ],
+      "slot": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766"
+    },
+    {
+      "name": "017.jpg",
+      "actions": [
+        "Escape",
+        [
+          1296,
+          39
+        ],
+        {
+          "wait": 8
+        }
+      ],
+      "slot": "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601"
+    },
+    {
+      "name": "018.jpg",
+      "actions": [
+        [
+          713,
+          558
+        ]
+      ],
+      "slot": "9925256c82d0f967dea3d0874d9168408a3258d92fd8e8e1d630df692686f601"
+    }
+  ]
+}

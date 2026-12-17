@@ -1,0 +1,364 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "a949a2af2819cbf79917e4060f1adf289ae2f12923a045fe4a9f52a263f739a6",
+  "runs": [
+    {
+      "id": "1440-ferry",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mission": "ferry",
+      "name": "Jane Harper",
+      "previews": {
+        "free": {
+          "brief": "West Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.",
+          "sail": "Sail on free patrol"
+        },
+        "ferry": {
+          "brief": "Arrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.",
+          "sail": "Accept ferry request and sail"
+        }
+      },
+      "appointment": "Royal Navy\nHMS Sable\nTrafalgar class · Faslane\n18 June 1984 · 06:00 UTC\nNorwegian Sea · Fictional conflict\nCaptain’s name\nCommander\nChoose first patrol",
+      "departure": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "orders": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "rate": "1×"
+      },
+      "before": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left",
+        "orders": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "receipt": "Patrol saved\n\nCommander Jane Harper · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Ferry request\n\nResumeTitle screen",
+      "career": {
+        "version": 1,
+        "name": "Jane Harper",
+        "mission": "ferry",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-18T06:00:05Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          10
+        ]
+      ],
+      "title": "Continue campaign\n\nCommander Jane Harper · HMS Sable · Ferry request · 18 June 1984 at 06:00:05 UTC",
+      "restored": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left",
+        "orders": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "resumedCaptain": "Patrol paused\n\nCommander Jane Harper · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Ferry request\n\nResumeSave patrolSettingsLeave",
+      "unchanged": true
+    },
+    {
+      "id": "1440-free",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mission": "free",
+      "name": "Alex Morgan",
+      "previews": {
+        "ferry": {
+          "brief": "Arrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.",
+          "sail": "Accept ferry request and sail"
+        },
+        "free": {
+          "brief": "West Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.",
+          "sail": "Sail on free patrol"
+        }
+      },
+      "appointment": "Royal Navy\nHMS Sable\nTrafalgar class · Faslane\n18 June 1984 · 06:00 UTC\nNorwegian Sea · Fictional conflict\nCaptain’s name\nCommander\nChoose first patrol",
+      "departure": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "orders": "Free patrol · West Sound\nReturn via West exit · 12 s\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · West exit · Hold 12 s · No traffic\nAlternate · East exit · Hold 210 s · Traffic 13:30–15:04\nBooking closes 06:00",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "rate": "1×"
+      },
+      "before": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "orders": "Free patrol · West Sound\nReturn via West exit · 12 s\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · West exit · Hold 12 s · No traffic\nAlternate · East exit · Hold 210 s · Traffic 13:30–15:04\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "receipt": "Patrol saved\n\nCommander Alex Morgan · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Free patrol\n\nResumeTitle screen",
+      "career": {
+        "version": 1,
+        "name": "Alex Morgan",
+        "mission": "free",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-18T06:00:05Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          10
+        ]
+      ],
+      "title": "Continue campaign\n\nCommander Alex Morgan · HMS Sable · Free patrol · 18 June 1984 at 06:00:05 UTC",
+      "restored": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "orders": "Free patrol · West Sound\nReturn via West exit · 12 s\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · West exit · Hold 12 s · No traffic\nAlternate · East exit · Hold 210 s · Traffic 13:30–15:04\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "resumedCaptain": "Patrol paused\n\nCommander Alex Morgan · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Free patrol\n\nResumeSave patrolSettingsLeave",
+      "unchanged": true
+    },
+    {
+      "id": "1920-ferry",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "mission": "ferry",
+      "name": "Jane Harper",
+      "previews": {
+        "free": {
+          "brief": "West Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.",
+          "sail": "Sail on free patrol"
+        },
+        "ferry": {
+          "brief": "Arrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.",
+          "sail": "Accept ferry request and sail"
+        }
+      },
+      "appointment": "Royal Navy\nHMS Sable\nTrafalgar class · Faslane\n18 June 1984 · 06:00 UTC\nNorwegian Sea · Fictional conflict\nCaptain’s name\nCommander\nChoose first patrol",
+      "departure": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "orders": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "rate": "1×"
+      },
+      "before": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left",
+        "orders": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "receipt": "Patrol saved\n\nCommander Jane Harper · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Ferry request\n\nResumeTitle screen",
+      "career": {
+        "version": 1,
+        "name": "Jane Harper",
+        "mission": "ferry",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-18T06:00:05Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          10
+        ]
+      ],
+      "title": "Continue campaign\n\nCommander Jane Harper · HMS Sable · Ferry request · 18 June 1984 at 06:00:05 UTC",
+      "restored": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left",
+        "orders": "Reach Morrow · 2666 m\nWithin 400 m · 14:55 left\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · East exit · Hold 210 s · Traffic 13:30–15:04\nAlternate · West exit · Hold 12 s · No traffic\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "resumedCaptain": "Patrol paused\n\nCommander Jane Harper · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Ferry request\n\nResumeSave patrolSettingsLeave",
+      "unchanged": true
+    },
+    {
+      "id": "1920-free",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "mission": "free",
+      "name": "Alex Morgan",
+      "previews": {
+        "ferry": {
+          "brief": "Arrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.",
+          "sail": "Accept ferry request and sail"
+        },
+        "free": {
+          "brief": "West Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.",
+          "sail": "Sail on free patrol"
+        }
+      },
+      "appointment": "Royal Navy\nHMS Sable\nTrafalgar class · Faslane\n18 June 1984 · 06:00 UTC\nNorwegian Sea · Fictional conflict\nCaptain’s name\nCommander\nChoose first patrol",
+      "departure": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "orders": "Free patrol · West Sound\nReturn via West exit · 12 s\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · West exit · Hold 12 s · No traffic\nAlternate · East exit · Hold 210 s · Traffic 13:30–15:04\nBooking closes 06:00",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "rate": "1×"
+      },
+      "before": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "orders": "Free patrol · West Sound\nReturn via West exit · 12 s\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · West exit · Hold 12 s · No traffic\nAlternate · East exit · Hold 210 s · Traffic 13:30–15:04\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "receipt": "Patrol saved\n\nCommander Alex Morgan · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Free patrol\n\nResumeTitle screen",
+      "career": {
+        "version": 1,
+        "name": "Alex Morgan",
+        "mission": "free",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-18T06:00:05Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "speed",
+          10
+        ]
+      ],
+      "title": "Continue campaign\n\nCommander Alex Morgan · HMS Sable · Free patrol · 18 June 1984 at 06:00:05 UTC",
+      "restored": {
+        "clock": "00:05",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "orders": "Free patrol · West Sound\nReturn via West exit · 12 s\nMorrow · 06:15 UTC\nRoute times · elapsed from departure\nSelected · West exit · Hold 12 s · No traffic\nAlternate · East exit · Hold 210 s · Traffic 13:30–15:04\nBooking closes 06:00",
+        "helm": [
+          36,
+          10,
+          38
+        ],
+        "rate": "1×"
+      },
+      "resumedCaptain": "Patrol paused\n\nCommander Alex Morgan · Royal Navy\nHMS Sable · Faslane\n18 June 1984 at 06:00:05 UTC · Free patrol\n\nResumeSave patrolSettingsLeave",
+      "unchanged": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

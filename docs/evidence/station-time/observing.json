@@ -1,0 +1,119 @@
+{
+  "sha256": "fc00360365239118a52aa9e173955311756e05a182f25cd11c154b174bb2ed57",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "contact": "Tern\nKrivak I\n3.55 km",
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Tern",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "contact": "Transit\nOberon\nObservation only\n1.88 km",
+      "start": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "contact": "Transit\nOberon\nObservation only\n1.88 km",
+      "start": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "after": {
+        "view": "Observing AI · Transit",
+        "clock": "00:00",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          37,
+          9,
+          38
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "156.0.8078.79"
+}

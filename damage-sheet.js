@@ -1,3 +1,4 @@
+import {duration,patrolRemaining} from './captain-calendar.js'
 import {speedLimit,waterMax,pumpRelease} from './speed-limit.js'
 import {wearLimit,waterColumn} from './pressure.js'
 import {damageWatch,respond} from './combat-watch.js'
@@ -305,14 +306,16 @@ function sheetHold(s){
   const closed=occupied||escortAt(s,b.traffic.diverted?'alternate':'main')
   const status=!unlocked(b)?'locked until assignment complete':transit?'traffic blocks hold until '+clock(b.traffic.opens):closed?'occupied · hold resets':
     !inside(s)?'outside circle':h.status
-  const timing=h.margin<0?(-h.margin)+'s short':h.margin+'s before travel or delays'
+  const timing=b.career?.war?duration(Math.abs(h.margin))+(h.margin<0?' short':' for travel and delays'):
+    h.margin<0?(-h.margin)+'s short':h.margin+'s before travel or delays'
+  const budget=b.career?.war?h.needed+' s needed · '+patrolRemaining(s):h.needed+'s needed · '+h.left+'s left'
   const job=s.repairing?'Repair ends ':s.repairs&&(s.hull<100||bays(b.own).length)&&!b.patch?.remaining?'Repair would end ':''
   const end=s.time+(s.repairing||60)
   const gap=job&&repairStop(s)
   const metres=Math.abs(gap)<1?'&lt;1':Math.round(Math.abs(gap))
   const stop=b.repairResume?'<span class="repairStop">16 kn restart queued · Cancel on Main deck</span>':Number.isFinite(gap)?`<span class="repairStop">Repair stop · ${metres} m ${gap>0?'outside':'inside'} circle${s.repairing?' · Set speed after work':''}</span>`:''
   const rule=unlocked(b)?'Repairs count while inside a clear circle.':'No credit before unlock. Repairs can overlap the hold.'
-  return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}
+  return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${budget}</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}
     <div class="holdRule"><span>${rule}</span>${stop}</div></div>`
 }
 

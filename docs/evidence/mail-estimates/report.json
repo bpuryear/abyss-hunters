@@ -1,0 +1,468 @@
+{
+  "focus": false,
+  "baseline": false,
+  "sha256": "5da2f8127a88d032d2fc1e7a24225f7f41d68a8e67efd97f6a5734eaa7dfb297",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": false,
+      "speed": 9,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        448,
+        480,
+        512,
+        544,
+        576,
+        608
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 448,
+          "task": "Lark alongside · Optional mail\nOrders while within 400 m"
+        },
+        {
+          "time": 640,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "97f6e484cd2a0125a9ab0ac392d22b9313ea3d3c7c5e9551aa5d4e353ba5db2c",
+      "assisted": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": false,
+      "speed": 16,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        288,
+        320
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 288,
+          "task": "Lark alongside · Optional mail\nOrders while within 400 m"
+        },
+        {
+          "time": 352,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 576,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "8386995f619d930d048e8a026d89cd94b20456b8e902fbf6a4cfd053f78eada7",
+      "assisted": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": false,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "distance": 109.44729344227912,
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nLark alongside · Optional mail\nLark · 110 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nLark alongside · Optional mail\nLark · 110 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:28 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nLinden Roads patrol complete.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": null
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Mackenzie\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 21 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n43 min 32 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:22:25 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 22 min 25 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:21:07 return\n\nLinden Roads · No pickup assigned. Optional pickup closed at 06:15 UTC. Sable did not collect the island mail from Lark.\n\nFree patrol · 21 min 7 s at sea\nView departure\n\nBack to port"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": true,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "distance": 109.44729344227912,
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nLark alongside · Optional mail\nLark · 110 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Island mail aboard\nReturn via East exit · 210 s",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          512,
+          "takeMail",
+          null
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nIsland mail aboard\nReturn via East exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:28 UTC\nIsland mail aboard\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nIsland mail delivered.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": 512
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 2
+      },
+      "record": "Commander Mackenzie\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 21 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n2\nTime at sea\n43 min 32 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:22:25 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 22 min 25 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:21:07 return\n\n06:08:32 · Sable took island mail from Lark on free patrol. Delivered to Faslane on return. One assist credited.\n\nFree patrol assistance · 21 min 7 s at sea\nView return\n\nBack to port"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": false,
+      "speed": 9,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        448,
+        480,
+        512,
+        544,
+        576,
+        608
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 448,
+          "task": "Lark alongside · Optional mail\nOrders while within 400 m"
+        },
+        {
+          "time": 640,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "97f6e484cd2a0125a9ab0ac392d22b9313ea3d3c7c5e9551aa5d4e353ba5db2c",
+      "assisted": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": false,
+      "speed": 16,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        288,
+        320
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 288,
+          "task": "Lark alongside · Optional mail\nOrders while within 400 m"
+        },
+        {
+          "time": 352,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 576,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "8386995f619d930d048e8a026d89cd94b20456b8e902fbf6a4cfd053f78eada7",
+      "assisted": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": false,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "distance": 109.44729344227912,
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nLark alongside · Optional mail\nLark · 110 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nLark alongside · Optional mail\nLark · 110 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:28 UTC\nFree patrol · Linden Roads\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nLinden Roads patrol complete.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": null
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": false,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 1
+      },
+      "record": "Commander Mackenzie\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 21 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n43 min 32 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:22:25 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 22 min 25 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:21:07 return\n\nLinden Roads · No pickup assigned. Optional pickup closed at 06:15 UTC. Sable did not collect the island mail from Lark.\n\nFree patrol · 21 min 7 s at sea\nView departure\n\nBack to port"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": true,
+      "WestEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nDirect return\t21–25 min\t25–30 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "WestContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · This course misses Lark. Deliver to Faslane for one assist.",
+      "LindenEstimate": "Est. time away at 9 kn · Includes holds, excludes slowing\nRoute\tEast exit\tWest exit\nVia Linden\t21–25 min\t29–33 min\nVia Lark (022°)\t21–25 min\t28–34 min",
+      "LindenContext": "Optional mail from Lark · Use Orders within 400 m by 06:15 UTC. At 9 kn · In range 06:07:27–06:10:08 UTC. Deliver to Faslane for one assist.",
+      "distance": 109.44729344227912,
+      "approach": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark alongside · Optional mail\nOrders while within 400 m",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "offer": "Orders\nClose\n19 June · 06:08:32 UTC\nLark alongside · Optional mail\nLark · 110 m away\nTake mail within 400 m of Lark by 06:15 UTC. Deliver in port for one assist or sail on without it.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nTake island mail\nCompare exits [Q]\nBriefing",
+      "decision": {
+        "time": 512,
+        "paused": true,
+        "rate": 1,
+        "task": "Island mail aboard\nReturn via East exit · 210 s",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "heading",
+          22
+        ],
+        [
+          512,
+          "takeMail",
+          null
+        ]
+      ],
+      "restored": "Orders\nClose\n19 June · 06:08:32 UTC\nIsland mail aboard\nReturn via East exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · Clear now · Bergen approaching\nCompare exits [Q]\nBriefing",
+      "closed": "Orders\nClose\n19 June · 06:15:28 UTC\nIsland mail aboard\nReturn via East exit · 12 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · East exit · Hold 12 s · Open\nAlternate · West exit · Hold 210 s · Convoy · Bergen in circle\nCompare exits [Q]\nBriefing",
+      "returned": "HMS Sable · Patrol 2\n\nFree patrol\nFaslane · 19 June 1984 at 06:21:07 UTC\n\nIsland mail delivered.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1267,
+        "collectedAt": 512
+      },
+      "ledger": {
+        "entries": [
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1345
+          },
+          {
+            "assigned": false,
+            "helped": true,
+            "seconds": 1267
+          }
+        ],
+        "commandSeconds": 87667,
+        "seaSeconds": 2612,
+        "returns": 2,
+        "assigned": 0,
+        "followupAssists": 0,
+        "completed": 0,
+        "assisted": 2
+      },
+      "record": "Commander Mackenzie\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 21 min 7 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\nNone assigned\nFree patrol assists\n2\nTime at sea\n43 min 32 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:22:25 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 22 min 25 s at sea\nView transfer\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:21:07 return\n\n06:08:32 · Sable took island mail from Lark on free patrol. Delivered to Faslane on return. One assist credited.\n\nFree patrol assistance · 21 min 7 s at sea\nView return\n\nBack to port"
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

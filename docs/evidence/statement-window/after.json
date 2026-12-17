@@ -1,0 +1,51 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "e098519f4020a9598e14a2a6e626b2842ad00b9b833d3093ae3e0c7d26f6619d",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "helm": {
+        "mode": "Sable · Manual helm",
+        "heading": "108",
+        "speed": "0",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:44:59 UTC\nElapsed mm:ss · 44:59\nReykjavík statement expected 06:45 UTC · 00:01\nForecast through 44:59 elapsed\nMANUAL COURSE · HOLD 12 S\nWest exit\n4.40 km\n\nClear now · Bergen nearby\n\n1700 m from the circle edge\n\nNo entry before the statement on current orders.\n\nOTHER EXIT · HOLD 210 S\nEast exit\n4.56 km\n\nTraffic clear now\n\nNo entry before the statement on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect East exit\nKeep West exit",
+      "hint": "Until statement · Course unchanged",
+      "afterEscape": {
+        "mode": "Sable · Manual helm",
+        "heading": "108",
+        "speed": "0",
+        "depth": "38"
+      },
+      "calendar": "1984-06-19T06:45:00Z",
+      "ceasefires": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "helm": {
+        "mode": "Sable · Manual helm",
+        "heading": "108",
+        "speed": "0",
+        "depth": "38"
+      },
+      "review": "Paused · 19 June · 06:44:59 UTC\nElapsed mm:ss · 44:59\nReykjavík statement expected 06:45 UTC · 00:01\nForecast through 44:59 elapsed\nMANUAL COURSE · HOLD 12 S\nWest exit\n4.40 km\n\nClear now · Bergen nearby\n\n1700 m from the circle edge\n\nNo entry before the statement on current orders.\n\nOTHER EXIT · HOLD 210 S\nEast exit\n4.56 km\n\nTraffic clear now\n\nNo entry before the statement on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect East exit\nKeep West exit",
+      "hint": "Until statement · Course unchanged",
+      "afterEscape": {
+        "mode": "Sable · Manual helm",
+        "heading": "108",
+        "speed": "0",
+        "depth": "38"
+      },
+      "calendar": "1984-06-19T06:45:00Z",
+      "ceasefires": 1
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

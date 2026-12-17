@@ -1,0 +1,28 @@
+{
+  "sha256": "21117e09a2ed5034886fb5174c4591cfe50f717a9c239077f9e2a2d78c9f779a",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inventory": "Weapons\nClose\n6 torpedoes · 1 VLS\nNo contact selected\nOne torpedo + the only heavy upgrade for both patrols · two hits · Select a live contact\nSingle · 4 s\n◆ Heavy · 24 s\nVLS · 8 s · 1 left",
+      "expiry": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nUse Contacts to update this track before it expires.\nSingle · 4 s\nHeavy · Need >24 s\nVLS · 8 s · 1 left",
+      "inspection": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Inspecting Traffic\nReselect Kelda\nStand down",
+      "protected": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+      "helm": "SABLE\nCenter\nSystems\nHull 100%\nWeapons\nHeavy",
+      "camera": "own"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "inventory": "Weapons\nClose\n6 torpedoes · 1 VLS\nNo contact selected\nOne torpedo + the only heavy upgrade for both patrols · two hits · Select a live contact\nSingle · 4 s\n◆ Heavy · 24 s\nVLS · 8 s · 1 left",
+      "expiry": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nUse Contacts to update this track before it expires.\nSingle · 4 s\nHeavy · Need >24 s\nVLS · 8 s · 1 left",
+      "inspection": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Inspecting Traffic\nReselect Kelda\nStand down",
+      "protected": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+      "helm": "SABLE\nCenter\nSystems\nHull 100%\nWeapons\nHeavy",
+      "camera": "own"
+    }
+  ],
+  "errors": []
+}

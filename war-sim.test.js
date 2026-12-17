@@ -1,0 +1,325 @@
+import {warReport,displacement} from './war-patrol.js'
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {startCareerPatrol} from './captain-patrol.js'
+import {patrolTask} from './patrol-task.js'
+import {careerTask} from './captain-watch.js'
+import {order,step} from './sim.js'
+import {respond} from './combat-watch.js'
+import {available} from './breakwater.js'
+import {encodeBattle,decodeBattle,record} from './single-check.js'
+import {watchView} from './watch-view.js'
+
+function patrol(mission,seed=7,sunk=[],heavySpent=false){
+  const args=[mission,!!sunk.length,seed,false,false,false,false,sunk,heavySpent]
+  const s=startCareerPatrol(...args)
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    record(inputs,s,key,value)
+    if(key==='select')s.battle.selected=value
+    else assert.notEqual(order(s,key,value),false)
+  }
+  function wait(seconds){
+    while(seconds-->0&&!s.result){
+      step(s)
+      if(!s.result)respond(s)
+    }
+  }
+  function identify(id){
+    for(let i=0;i<4&&!s.battle.seen164[id];i++){
+      issue('survey','Sonar')
+      wait(12)
+    }
+    assert.ok(watchView(s).contacts.some(v=>v.id===id))
+    issue('select',id)
+  }
+  function launch(){
+    issue('prepare','single')
+    wait(4)
+    issue('fire')
+  }
+  function reload(){
+    const raw=encodeBattle(s,inputs)
+    const replay=decodeBattle(raw,mission,args[1],...args.slice(3))
+    assert.deepEqual(replay.state,s)
+    assert.deepEqual(replay.inputs,inputs)
+  }
+  return {s,issue,wait,identify,launch,reload,inputs}
+}
+
+for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
+  test(mission+' protects traffic, requires an active report and replays both impacts through return',()=>{
+    const {s,issue,wait,identify,launch,reload}=patrol(mission)
+    assert.equal(careerTask(s).task,mission==='wolf'?'Sink Petrel':'Sink Kelda')
+    assert.doesNotMatch(patrolTask(s).orders,/Optional target|Return at will/)
+    assert.ok(s.contacts.every(v=>!available(s,v)))
+    for(const v of s.contacts)if(v.role!=='Traffic')identify(v.id)
+    assert.deepEqual(s.contacts.filter(v=>available(s,v)).map(v=>v.id),[id])
+    identify(id)
+    launch()
+    wait(15)
+    reload()
+    wait(21)
+    assert.match(careerTask(s).deadline,/Counterstrike/)
+    launch()
+    wait(36)
+    assert.equal(s.battle.secured,s.time)
+    assert.match(careerTask(s).task,/sunk/)
+    assert.ok(s.contacts.every(v=>!available(s,v)))
+    wait(180)
+    assert.match(careerTask(watchView(s)).task,/sunk/)
+    issue('guide')
+    wait(2000)
+    assert.equal(s.result,'win')
+    assert.equal(s.battle.ammo,4)
+    assert.ok(s.battle.lastOwn<0)
+    reload()
+  })
+}
+
+test('a delayed follow-up permits a single counterstrike, even after the report expires',()=>{
+  const {s,issue,wait,identify,launch,reload}=patrol('raider')
+  identify('C05')
+  wait(150)
+  launch()
+  wait(89)
+  assert.equal(s.battle.selected,null)
+  assert.match(careerTask(watchView(s)).deadline,/Counterstrike in 00:01/)
+  assert.ok(s.battle.lastOwn<0)
+  wait(1)
+  assert.equal(s.battle.lastOwn,s.time)
+  assert.equal(available(s,s.contacts.find(v=>v.id==='C05')),false)
+  reload()
+})
+
+test('independent patrol can sink both ships and prior losses stay absent from the next watch',()=>{
+  const {s,issue,wait,identify,launch,reload}=patrol('sweep',8)
+  for(const id of ['C04','C05']){
+    identify(id)
+    for(let i=0;i<2;i++){
+      launch()
+      wait(36)
+    }
+  }
+  assert.equal(s.contacts.filter(v=>v.loss===2).length,2)
+  reload()
+  const next=patrol('sweep',10,['C04'])
+  assert.ok(!next.s.contacts.some(v=>v.id==='C04'))
+  const view=patrolTask(watchView(next.s))
+  assert.equal(view.task,'Free patrol · Return at will')
+  assert.match(view.orders,/Optional target · Kelda/)
+  assert.doesNotMatch(view.orders,/Petrel/)
+  next.identify('C05')
+  next.reload()
+})
+
+test('return remains open without engagement and the war patrol ends at one day',()=>{
+  const {s,issue,wait,reload}=patrol('wolf')
+  issue('selectExit')
+  issue('guide')
+  wait(3000)
+  assert.equal(s.goal.name,'West exit')
+  assert.equal(s.result,'win')
+  assert.equal(s.battle.secured,undefined)
+  reload()
+  const late=patrol('sweep')
+  late.s.time=86399
+  late.wait(1)
+  assert.equal(late.s.result,'loss')
+  assert.match(late.s.reason,/overdue/)
+})
+
+test('heavy preparation waits for explicit launch on the original contact, survives saves and consumes one round',()=>{
+  const {s,issue,wait,identify,reload}=patrol('sweep')
+  const b=s.battle
+  assert.equal(order(s,'prepare','heavy'),false)
+  identify('C05')
+  assert.equal(order(s,'fire'),false)
+  issue('prepare','heavy')
+  assert.equal(order(s,'prepare','single'),false)
+  wait(23)
+  assert.equal(order(s,'fire'),false)
+  reload()
+  wait(1)
+  assert.equal(b.cue,'tubeReady')
+  assert.equal(b.ammo,6)
+  assert.equal(b.career.heavySpent,false)
+  reload()
+  identify('C04')
+  assert.equal(order(s,'fire'),false)
+  assert.equal(b.pending,0)
+  issue('select','C05')
+  issue('fire')
+  assert.equal(b.prepared,undefined)
+  assert.equal(b.career.heavySpent,true)
+  assert.equal(b.ammo,5)
+  reload()
+  wait(36)
+  assert.equal(s.contacts.find(v=>v.id==='C05').loss,2)
+  issue('select','C04')
+  assert.equal(order(s,'prepare','heavy'),false)
+  issue('prepare','single')
+  reload()
+  const next=patrol('wolf',7,['C05'],true)
+  next.identify('C04')
+  assert.equal(order(next.s,'prepare','heavy'),false)
+  next.launch()
+  next.reload()
+})
+
+test('manual cancellation and expiry both retain the heavy upgrade, including same-tick reacquisition',()=>{
+  const {s,issue,wait,identify,reload}=patrol('raider')
+  identify('C05')
+  issue('prepare','heavy')
+  wait(24)
+  issue('prepare','cancel')
+  assert.equal(order(s,'fire'),false)
+  wait(132)
+  issue('prepare','heavy')
+  wait(12)
+  issue('survey','Sonar')
+  wait(12)
+  assert.equal(s.battle.seen164.C05,true)
+  assert.equal(s.battle.prepared,undefined)
+  assert.equal(s.battle.career.heavySpent,false)
+  assert.equal(s.battle.ammo,6)
+  identify('C05')
+  assert.equal(order(s,'fire'),false)
+  issue('prepare','heavy')
+  reload()
+})
+
+test('single preparation cannot launch early or fire on its own, and other modes reject preparation',()=>{
+  const {s,issue,wait,identify,reload}=patrol('wolf')
+  assert.equal(order(startCareerPatrol('explore'),'prepare','single'),false)
+  identify('C04')
+  assert.equal(order(s,'prepare','invalid'),false)
+  issue('prepare','single')
+  wait(3)
+  assert.equal(order(s,'fire'),false)
+  wait(1)
+  assert.equal(s.battle.cue,'tubeReady')
+  wait(5)
+  assert.equal(s.battle.pending,0)
+  assert.equal(s.battle.ammo,6)
+  issue('fire')
+  assert.equal(order(s,'prepare','heavy'),false)
+  assert.equal(order(s,'prepare','cancel'),false)
+  assert.equal(s.battle.ammo,5)
+  reload()
+})
+
+test('Lynn · VLS damage leaves the warning up until the follow-up sinking',()=>{
+  const {s,issue,wait,identify,launch,reload}=patrol('raider')
+  identify('C05')
+  issue('prepare','vls')
+  wait(8)
+  issue('fire')
+  wait(24)
+  assert.equal(s.time,44)
+  assert.deepEqual(careerTask(watchView(s)),{task:'Sink Kelda',deadline:'Counterstrike in 01:06'})
+  launch()
+  wait(35)
+  assert.match(careerTask(s).deadline,/00:27/)
+  reload()
+  wait(1)
+  assert.equal(s.time,84)
+  assert.equal(s.log.filter(line=>line.includes('Counterstrike prevented')).length,1)
+  assert.doesNotMatch(careerTask(s).deadline,/Counterstrike/)
+  reload()
+})
+
+for(const delay of [50,51]){
+  test('Watch credits prevention only through the counterstrike tick · delay '+delay,()=>{
+    const {s,wait,identify,launch,reload}=patrol('raider')
+    identify('C05')
+    launch()
+    wait(delay)
+    launch()
+    wait(36)
+    assert.equal(s.battle.secured,s.time)
+    assert.equal(s.battle.lastOwn===106,delay===51)
+    assert.equal(s.log.some(line=>line.includes('Counterstrike prevented')),delay===50)
+    reload()
+  })
+}
+
+test('a second sinking cannot clear the first contact’s pending counterstrike',()=>{
+  const {s,issue,wait,identify,reload}=patrol('sweep')
+  identify('C04')
+  identify('C05')
+  issue('prepare','vls')
+  wait(8)
+  issue('fire')
+  wait(24)
+  issue('select','C04')
+  issue('prepare','heavy')
+  wait(24)
+  issue('fire')
+  wait(36)
+  assert.equal(s.battle.secured,s.time)
+  assert.deepEqual(careerTask(s),{task:'Sink Kelda',deadline:'Counterstrike in 00:06'})
+  assert.ok(!s.log.some(line=>line.includes('Counterstrike prevented')))
+  wait(6)
+  assert.equal(s.battle.lastOwn,s.time)
+  reload()
+})
+
+test('free patrol leaves engagement optional through departure, exit change and return',()=>{
+  const {s,issue,wait,reload}=patrol('sweep')
+  for(const exit of ['East','West']){
+    if(exit==='West')issue('selectExit')
+    const view=patrolTask(watchView(s))
+    assert.equal(view.task,'Free patrol · Return at will')
+    assert.match(view.orders,/Optional targets · Petrel or Kelda/)
+    assert.ok(view.deadline.startsWith(exit+' exit · Hold '))
+  }
+  issue('guide')
+  wait(3000)
+  assert.equal(s.result,'win')
+  assert.equal(s.battle.ammo,6)
+  assert.deepEqual(s.battle.career.engagements,[])
+  reload()
+})
+
+test('Ames reloads a new survey across Kelda expiry without a new track or duplicate credit',()=>{
+  const {s,identify,issue,wait,inputs:orders}=patrol('raider')
+  identify('C05')
+  issue('prepare','heavy')
+  wait(24)
+  issue('fire')
+  wait(144)
+  issue('survey','Sonar')
+  wait(11)
+  assert.equal(s.time,191)
+  assert.equal(s.battle.reportUntil.C05,192)
+  const raw=encodeBattle(s,orders)
+  assert.equal(JSON.parse(raw)[0],105)
+  assert.equal(decodeBattle(raw),null)
+  assert.equal(decodeBattle(raw,'free'),null)
+  const {state,inputs}=decodeBattle(raw,'raider')
+  step(state)
+  respond(state)
+  const b=state.battle
+  assert.equal(b.selected,null)
+  assert.equal(b.seen164.C05,undefined)
+  assert.equal(b.reportUntil.C05,undefined)
+  assert.deepEqual(b.reports166.map(r=>[r.time,r.name]),[[192,'Tern'],[12,'Kelda']])
+  assert.deepEqual(warReport(state).sunk,['C05'])
+  assert.equal(displacement(warReport(state).sunk),8400)
+  step(state)
+  respond(state)
+  assert.deepEqual(decodeBattle(encodeBattle(state,inputs),'raider').state,state)
+})
+
+test('a damaged survivor remains eligible for a new report',()=>{
+  const {s,identify,launch,issue,wait,reload}=patrol('raider')
+  identify('C05')
+  launch()
+  wait(180-s.time)
+  issue('survey','Sonar')
+  wait(12)
+  assert.equal(s.battle.reportUntil.C05,372)
+  assert.deepEqual(warReport(s).damaged,['C05'])
+  reload()
+})

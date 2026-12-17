@@ -1,0 +1,174 @@
+# Steering while Combat watch is open
+
+In Custom → Coastal drill → Scheduled traffic → Advanced 4, press C in the exterior view. Sable’s helm remains usable. The right drawer contains the existing crew watch and cinematic controls. Press C or Escape to close it. The Chart keeps its own layout. Career and duty retain their existing restrictions on C.
+
+[Uninterrupted 1440×900 recording](evidence/camera-combat/roundtrip.webm) · [Before](evidence/camera-combat/before.json) · [After](evidence/camera-combat/after.json) · [Matched saves](evidence/camera-combat/journal.json)
+
+### Camera layout
+
+The [first regression test](https://github.com/bpuryear/abyss-hunters/commit/0b55354e) failed at the helm. Opening Combat removed the patrol controls, widened the helm to the viewport and lost focus from Stations. On the revised build, all eleven anchors retained their DOM nodes and exactly the same measured positions and dimensions throughout C → C, C → Escape and Stations → Combat → outside dismissal.
+
+| Desktop | Before fix, opened helm | Paused | Combat watch | Largest change after fix |
+| --- | --- | --- | --- | --- |
+| 1440×900 · 120% | 1440×72 | [400×110](evidence/camera-combat/1440-paused.webp) | [400×110](evidence/camera-combat/1440-combat.webp) | 0 px |
+| 1920×1080 · 100% | 1920×72 | [400×96](evidence/camera-combat/1920-paused.webp) | [400×96](evidence/camera-combat/1920-combat.webp) | 0 px |
+| 1280×720 · 100% | 1280×72 | [400×96](evidence/camera-combat/1280-paused.webp) | [400×96](evidence/camera-combat/1280-combat.webp) | 0 px |
+
+### Action checks
+
+| Action | Observed |
+| --- | --- |
+| Open and dismiss | Close receives keyboard focus. C, Escape and a click on empty water return focus to Stations. No unpause or order change. |
+| Next breach | Manual at entry. Pumps stays queued across C → C. Patch replaces it. Manual cancels it. |
+| Cinematic | Off toggle worked at 1440 and 1920. Disabled with reduced motion at 1280. |
+| Photo | Escape returned focus to Patch with its order preserved. |
+| Depth | Opened the editor beside Combat, raised the order from 38 to 39 m and closed the editor. Combat remained available. |
+| Running at 1× | With and without Combat, both saves at 00:01 contained only the initial offshore command, checksum 2823191454. Both reloaded on Sable with orders 036°, 9 kn, 38 m and no queued response. |
+
+Run `npm run offline`, then `node tools/combat-layout.mjs`. Set FILM=1 to record with Playwright's video dependency installed. Use `OUT=results/combat-journal node tools/combat-layout.mjs --journal` for separate live save controls. The browser clock is controlled for reproducibility. The recording documents interactions. It cannot establish frame rate.
+
+### Independent use and limits
+
+Two fresh Astra 6.3 testers used the running game, one per larger viewport. With the drawer open and the clock paused at 00:00, each found the clock, clicked Depth and + once, distinguished 39 m ordered from 38 m actual, selected Pumps and cancelled with Manual. Both reported zero wrong clicks and no camera change. Both relied on “View · Sable” to identify whose depth would change. That cue describes the camera and becomes ambiguous while observing another boat. Keep [#381](https://github.com/bpuryear/abyss-hunters/issues/381) open. These were automated players on a paused drill. Human recognition during live combat is unmeasured.
+
+This is the C round trip in [#385](https://github.com/bpuryear/abyss-hunters/issues/385). Wartime results follow below. Native browser zoom and narrower fallback behavior remain open. Only normal laptop and desktop viewports were exercised.
+
+[Rechecked Tern](evidence/camera-combat/tern.json) with `node tools/observing-helm.mjs` at 1440 and 1920. A heading order on Sable left Tern's record equal to the no-turn control. Home preserved the order and reload restored it. The temporary label remains confined to the comparison script.
+
+## Wartime tracking and damage
+
+In a wartime patrol, press W to follow a visible weapon. The camera follows it through the impact while Sable keeps the helm. Home returns to Sable. C remains unavailable in career and duty. The tracking bar carries the countdown. The clock can show another pending job, and Orders retains the impact time. The gate for legacy camera layouts stays separate.
+
+### Chase and impact
+
+| Reid’s raider patrol | Before | Sable | Tracking | Impact |
+| --- | --- | --- | --- | --- |
+| Torpedo · 1440×900, 120% | [Old layout](evidence/event-helm/Single-old.jpg) | [00:16](evidence/event-helm/Single-start.jpg) | [00:17](evidence/event-helm/Single-launch.jpg) | [00:53](evidence/event-helm/Single-impact.jpg) |
+| VLS · 1920×1080, 100% | [Old layout](evidence/event-helm/Vls-old.jpg) | [00:20](evidence/event-helm/Vls-start.jpg) | [00:21](evidence/event-helm/Vls-launch.jpg) | [00:45](evidence/event-helm/Vls-impact.jpg) |
+
+[Before](evidence/event-helm/before.json) · [After](evidence/event-helm/after.json)
+
+The launch replay starts from a new career and uses Contacts, Sonar, Kelda, Weapons, preparation and explicit launch. It checks the chart track, a save in flight, reload, Home, compressed playback, impact and return to the chart. On a0879e02 both cameras replaced the 400 px helm with a full-width bar. A first fix kept the helm visible but moved the clock 3.53 px when the rate changed. The revised layout reserves the width of the rate and pause buttons.
+
+### When Sable is hit
+
+[Uninterrupted replay](evidence/event-helm/interruption.mp4) · [Navigation regression](evidence/event-helm/drift.json) · [1440×900](evidence/event-helm/interrupt.json) · [1280×720](evidence/event-helm/laptop.json)
+
+| Lynn’s second shot | Warning | Drive breach | Home |
+| --- | --- | --- | --- |
+| Torpedo | [01:49](evidence/event-helm/Single-warning.jpg) | [01:50](evidence/event-helm/Single-damage.jpg) | [Sable](evidence/event-helm/Single-home.jpg) |
+| VLS | [01:45](evidence/event-helm/Vls-warning.jpg) | [01:46](evidence/event-helm/Vls-damage.jpg) | [Sable](evidence/event-helm/Vls-home.jpg) |
+
+The fixture plays a legal first shot and saves at 01:26. The browser launches the second shot while the enemy is still able to respond. An early run kept the helm and clock steady but activating support compressed the navigation buttons, moving Contacts by 48 px. Restricting the old toolbar spacing to its original layout fixed that shift. The interruption check now compares the entire set of sixteen controls and groups. It also compares the saved packet with identical orders advanced to the same second without the camera or Watch.
+
+Two fresh Astra 6.3 playtesters followed different weapons during the interruption. Both identified Sable, found elapsed time, recognized flooding and the five-knot limit, and changed depth from 38 m to an order of 39 m while retaining the weapon view. The torpedo tester reported zero wrong clicks, including a repeat at 120% UI. The VLS tester toggled the depth editor twice while waiting for screenshots. Neither issued an incorrect order. Both found the cause of the hit unclear. The repair estimate and smaller alert text also need review under [#389](https://github.com/bpuryear/abyss-hunters/issues/389). No human comprehension or hardware performance conclusions follow from these trials.
+
+### Distinguishing command from observation
+
+Two independent Astra 6.3 reviews of the interruption identified the same ambiguity. “Kelda / VLS camera” could mean that Kelda owns the camera. The revised label identifies the target explicitly. Sable remains above the player’s helm. This follows [Xbox accessibility guideline 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) on interface context. The [Cold Waters manual, p. 15](https://store.steampowered.com/manual/541210) separates own ship, contact and weapon data. The [Silent Hunter III manual, pp. 12–19](https://store.steampowered.com/manual/15210) describes persistent quick controls across most menus. These are design references. Neither comparison scores our game against recorded competitor play.
+
+Opening Contacts during the repair decision moved the alert over the target label. The warning now fits between Contacts and Weapons, below the camera return button. Both crew choices must pass a pointer hit test. A disabled launch button repeated the countdown when reopening Weapons during tracking. The drawer keeps its progress meter and launch record, leaving the numeric countdown in the camera bar.
+
+[Overlap](evidence/event-helm/covered.jpg) · [After](evidence/event-helm/clear.jpg) · [Desktop measurements](evidence/event-helm/desktop-drawers.json) · [Laptop measurements](evidence/event-helm/laptop-drawers.json)
+
+The warning icon still draws the eye to Compare crew orders, away from the timed repair decision. Consider [Xbox guideline 103](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) when assessing #389.
+
+### Reproduction
+
+After `npm run offline`, run `node tools/weapon-camera.mjs --hud` and `node tools/event-interrupt.mjs`. Use LAPTOP=1 with a separate OUT directory for the 1280×720 interruption. FILM=1 captures the first interruption through Playwright's video recorder. The attached recording is a continuous transcode. Browser time is controlled for repeatability. Render delays and pauses are visible.
+
+Add `--drawers` to the interruption run for the torpedo repair overlap. Use LAPTOP=1 for 1280×720 or ZOOM=1 for 1536×864 CSS pixels at 1.25 device scale (1920×1080 output). Both use 120% in-game text. This density test does not exercise browser zoom controls. Set OUT separately for every run. FILM=1 requires the Playwright ffmpeg binary.
+
+## Returning from campaign Settings
+
+[Before](evidence/war-pause/before.json) · [After](evidence/war-pause/after.json) · [Standalone checkpoint test](evidence/war-pause/drill.json)
+
+Continue restored a raider patrol at 00:20 with 16 seconds of preparation left. At 00:22, Escape opened Pause. The replay opened Settings → Help, returned by button or Escape, and sampled five seconds of controlled browser time at 1920×1080. On 2ce79f15 both paths dismissed Pause. Settings had inferred its caller from a standalone Save / Load button. Both Pause menus now identify themselves by screen, and campaign Help describes Save patrol and Leave.
+
+| Rate | Old result after five seconds | New result for both paths | One second after explicit Resume | Save and Continue after Escape |
+| --- | --- | --- | --- | --- |
+| 1× | 00:27, 9 s remaining | 00:22, 14 s remaining | 00:23, 13 s remaining | Paused at 00:22, 14 s remaining |
+| 4× | 00:42, ready | 00:22, 14 s remaining | 00:26, 10 s remaining | Paused at 00:22, 14 s remaining |
+
+All four returns preserved the rate and focused Settings in Pause. The drill retained Save / Load. Run `npm run offline` and `node tools/war-pause.mjs`. For the separate 1440×900 checkpoint comparison run `WIDTH=1440 HEIGHT=900 node tools/pause-recovery.mjs`.
+
+## Listening from Sable
+
+During a wartime patrol, choose Stations → Listen or press U. The right desk shows Sable’s four sound channels. Mix gets focus. Back, Escape or U returns to the previous page. Without a previous page the button reads Close and focus returns to Stations. The left Weapons drawer stays available. The standalone monitor in other layouts retains its movable dock.
+
+At 01:26 in the raider replay, the old Stations page covered every channel even though Mix received keyboard focus. Camera also covered all four channels in the exterior. On the chart the shorter Camera page left them exposed. The test probes the center of each control, selects Drive and verifies focus and the channel reset on return.
+
+| Entry | Before | After |
+| --- | --- | --- |
+| Stations → Listen at 1280×720 | [Stations covers Mix](evidence/listen-desk/covered.jpg) | [Sound controls](evidence/listen-desk/listen.jpg) |
+| Camera → U at 1440×900, 120% | [Camera covers Mix](evidence/listen-desk/camera.jpg) | [Sound controls](evidence/listen-desk/return.jpg) |
+
+[Baseline](evidence/listen-desk/before.json) · [Control hit tests and navigation](evidence/listen-desk/after.json)
+
+An independent Astra reviewer found the selected channel hard to identify on the first revision. The buttons had the correct pressed state but the desk’s button styling concealed it. The selected channel now has a distinct fill and an underline. The test compares computed styling and pressed state for Mix and [Drive](evidence/listen-desk/drive.jpg). This is a monitor of Sable’s own sound. Contact observation remains in Contacts.
+
+### Watch at 120% text
+
+[Earlier Watch](evidence/listen-desk/watch-covered.png) · [Revised Watch](evidence/listen-desk/watch.png) · [Before measurements](evidence/listen-desk/watch-before.json) · [After measurements](evidence/listen-desk/watch-after.json)
+
+| Chart and exterior | Old panel bounds, y | New panel bounds, y | Navigation begins | Report viewport |
+| --- | --- | --- | --- | --- |
+| 1280×720 | 17.7–702.3 | 112–640 | 656 | 96 px |
+| 1440×900 | 44.7–855.3 | 112–820 | 836 | 247 px |
+
+The clock ends at y 71.25. The 11-entry test scrolls to the earliest report by wheel, selects 00:00 by pointer and tabs backward to check focus against the visible row. Back restores focus to Watch. Only the report list needed scrolling at these sizes. At 1280×720 the short list still requires more scrolling.
+
+Run `npm run offline`, `node tools/listen-desk.mjs` and `node tools/watch-bounds.mjs`. To repeat the comparison, use `--baseline` with BUILD pointing to the offline game from 919e745c and a separate OUT folder per run. The Listen replay checks 100% at 1280×720 and 120% at 1440×900. The separate Watch test uses 120% at both sizes.
+
+## Automatic camera and keyboard return
+
+At 4×, a wartime launch from exterior used to leave the automatic camera at 4× until impact. After Home, opening Contacts and pressing W also dropped keyboard focus onto the document body. Two independent Astra code reviews identified these risks. The [5e1cdce1 replay](evidence/camera-return/before.json) reproduced both.
+
+A visible automatic cut now takes the same 1× view as a manual track. A chart launch by itself leaves compression alone. W from the right desk closes it and restores its opener. After selecting Track weapon from the chart, focus stays on the same control through impact and moves to Sable when the control retires.
+
+| Weapon and viewport | Auto on, from 4× | Auto off, from 4× | Reduced motion, auto requested | Impact | Return |
+| --- | --- | --- | --- | --- | --- |
+| [Torpedo, 1440×900, 120%](evidence/camera-return/single.json) | Track at 1× | Sable at 4× | Sable at 4× | 00:52 | 00:58 |
+| [VLS, 1920×1080, 100%](evidence/camera-return/vls.json) | Track at 1× | Sable at 4× | Sable at 4× | 00:44 | 00:50 |
+
+The browser continued a paused patrol with a prepared order, selected 4×, launched, checked the camera, then used Home, Contacts → W, V and Track weapon. It accelerated the flight with T, sampled impact and the fifth second of the report and checked the return at six seconds. The comparison uses the same sixteen controls, their hit targets and orders at every exterior step. Largest movement across the nine measured states per run was zero on the torpedo runs and 0.1875 CSS pixels on the VLS runs. The report window uses game time. These tests say nothing about render speed on the target Mac.
+
+[Before launch cut](evidence/camera-return/old-launch.jpg) · [Revised launch cut](evidence/camera-return/launch.jpg) · [Return to Sable](evidence/camera-return/return.jpg) · [Repeat run](evidence/camera-return/repeat.json)
+
+The first launch screenshots preceded the paused render. The repeat gives the browser 100 ms of controlled time to display the new view without advancing the simulation and leaves the return button untouched after the last tick. The paired screenshots come from that repeat. Run `npm run offline` then `node tools/camera-return.mjs`. Set KINDS=single or KINDS=vls to split the two runs. Set MODES=on for the automatic cut alone. The baseline command is in the script.
+
+## Public impact reports
+
+In #385 the same torpedo left Kelda “Lost” in Contacts, “Confirmed sunk” in Weapons and “Sunk” in the camera strip. The new display checks the public engagement record and dates a historical event by its own journal time. The original journal keeps “Lost”. A disappearing report alone cannot establish a sinking.
+
+| Patrol time | Previous display | Revised display |
+| --- | --- | --- |
+| 00:52 | Damaged | [Damaged, four seconds to prepare](evidence/impact-status/0052-chart.jpg) |
+| 00:56 | [Impact beside a ready order](evidence/impact-status/old-0056.jpg) | [Last impact 00:52 and a separate launch order](evidence/impact-status/final-0056.jpg) |
+| 01:32 | [Conflicting contact and weapon labels](evidence/impact-status/old-0132.jpg) | [Confirmed sunk](evidence/impact-status/final-0132.jpg) and [both hits in Watch](evidence/impact-status/0132-history.jpg) |
+
+Scrub the Contact log back from [01:32](evidence/impact-status/0132-reports-92.jpg) to [00:52](evidence/impact-status/0132-reports-52.jpg) and [00:12](evidence/impact-status/0132-reports-12.jpg). A later confirmation never appears in an earlier observation. Report expiry applies to the observation. W says “View impact” during the impact window.
+
+One fresh Astra 6.3 reader identified the ready order, previous damage and subsequent sinking from two stills. They could not tell whether W would replay or center the impact. They also flagged the timer, the line to the wreck and the exit hold instruction. The timer now says “Report expires in”. The other ambiguities remain for review. No human usability or M2 result.
+
+Run `npm run offline` then `node tools/impact-status.mjs`. Set `WIDTH=1280 HEIGHT=720` for the [laptop](evidence/impact-status/laptop-0056.jpg) pass. Use `BUILD=/path/to/b2d73125.html` with `--baseline` for the old display. The test loads a deterministic 00:51 journal, advances in Chromium, prepares and launches the second round through the controls, checks both history views and compares the 01:32 save byte for byte with a separate simulation replay before and after reload. [Before](evidence/impact-status/old.json), [1440×900](evidence/impact-status/final.json) and [1280×720](evidence/impact-status/laptop.json) all produced the same packet hash at 120% text.
+
+The same offline build passed [eight Watch cases](evidence/impact-status/watch-outcome.json) and [ten report expiry cases](evidence/impact-status/sunk-expiry.json) at 1440×900 and 1920×1080. Run `node tools/watch-outcome.mjs` and `node tools/sunk-expiry.mjs`. These cover live expiry, simultaneous delivery, renewal and expiry following a confirmed loss.
+
+## Wartime stations and return orders
+
+On #385, an order should tell the player what Sable can do now. The briefing opens with the commander, mission, weapons aboard, selected exit and uninterrupted hold. The compact Orders drawer repeats the captain and inventory. The [second patrol drawer](evidence/station-time/after/1920-second-orders.jpg) and [briefing](evidence/station-time/after/1920-second-brief.jpg) show Clarke, 19 June UTC and the heavy upgrade spent on the first patrol. The saved patrol returned through Faslane, reloaded the same report and sailed without Petrel.
+
+| Station at departure | Before | Revised | Panel change at 1440 / 1920, CSS px |
+| --- | --- | --- | --- |
+| [Briefing](evidence/station-time/before/1440-brief.jpg) | 24 hours buried in instructions | [24 h remaining beside the command record](evidence/station-time/after/1440-brief.jpg) | Top moved up 92 / 131. Height grew by the same amount |
+| [Damage](evidence/station-time/before/1440-damage.jpg) | 86400s left | [24 h remaining beside the hold](evidence/station-time/after/1440-damage.jpg) | No change |
+| [Compare exits](evidence/station-time/before/1440-changeLane.jpg) | Limit 1440:00 | [24 h remaining and UTC traffic windows](evidence/station-time/after/1440-changeLane.jpg) | Top moved down 32 / 24. Height grew 29 / 23 |
+
+The first revision still covered part of the clock. The final exit panel clears it by 8.75 / 8 px and keeps the chart preview. Helm rectangles were identical in the [baseline](evidence/station-time/before/results.json) and [revised measurements](evidence/station-time/after/results.json). All 30 enabled button centers were reachable. The clock stayed at 00:00 and Escape returned focus to the originating control in all six station visits. These are instrumented offline Chromium runs at 1440×900 with 120% text and 1920×1080 with 100% text.
+
+Build with `npm run offline`. Run `node tools/station-time.mjs` and `node tools/war-return.mjs`. For the comparison, set `BUILD` to an offline build of 98690532 and append `--baseline` to the station test. The [Watch replay](evidence/station-time/watch.json) uses `node tools/watch-outcome.mjs`. [Saved preparation](evidence/station-time/preparation.json) was checked with `node tools/war-pause.mjs` before the final CSS correction to the position of Compare exits.
+
+`node tools/observing-helm.mjs --stations` checks [Tern and Oberon](evidence/station-time/observing.json). Heading → Right → Escape changed Sable’s order from 036° to 037° without changing camera subject, speed, depth or pause state. The station test also checks Leave → Cancel and follows Fjord through Photo → Escape from the wartime chart. The two coastal drills have no convoy, so the Fjord check uses the wartime patrol.
+
+These checks cover the at-sea screens above. They leave the common frame for Faslane, next orders and the final report open, along with human review and Mac performance.

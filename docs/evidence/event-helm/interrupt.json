@@ -1,0 +1,1390 @@
+{
+  "baseline": false,
+  "drawers": false,
+  "deviceScaleFactor": 1,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "sha256": "1b92053c7b2539b46c667b23ddb1d25f6adee66199d2466ee0c1a8adb8d00712",
+  "runs": [
+    {
+      "weapon": "Torpedo",
+      "hit": 110,
+      "warning": {
+        "clock": "01:49",
+        "watch": "TARGET · KELDA\nTorpedo camera",
+        "patrolTaskNow": "Sink Kelda\nCounterstrike in 00:01",
+        "dispatch": null,
+        "ownSystems": "Systems\nHull 100%",
+        "report": null,
+        "hintText": null,
+        "wakeTitle": "Torpedo · Kelda",
+        "wakePlan": "00:17 to report",
+        "mode": "event",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "damage": {
+        "clock": "01:50",
+        "watch": "TARGET · KELDA\nTorpedo camera",
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "Torpedo · Kelda",
+        "wakePlan": "00:16 to report",
+        "mode": "event",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "home": {
+        "clock": "01:50",
+        "watch": null,
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "Torpedo · Kelda",
+        "wakePlan": "00:16 to report",
+        "mode": "own",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "history": [
+        [
+          110,
+          "Sable hit. Drive damaged · speed limited. Flooding."
+        ],
+        [
+          90,
+          "Crew acknowledged · Kelda · Pending."
+        ],
+        [
+          90,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          86,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          44,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          44,
+          "Kelda · Damaged."
+        ],
+        [
+          20,
+          "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "chart": {
+        "clock": "01:50",
+        "watch": null,
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "Torpedo · Kelda",
+        "wakePlan": "00:16 to report",
+        "mode": "own"
+      },
+      "exterior": {
+        "clock": "01:50",
+        "watch": null,
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "Torpedo · Kelda",
+        "wakePlan": "00:16 to report",
+        "mode": "own",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "savedHash": "b35810c7ace86ef1129595c57195241a161671315803959186b3923bda8cf4a2",
+      "reload": [
+        [
+          110,
+          "Sable hit. Drive damaged · speed limited. Flooding."
+        ],
+        [
+          90,
+          "Crew acknowledged · Kelda · Pending."
+        ],
+        [
+          90,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          86,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          44,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          44,
+          "Kelda · Damaged."
+        ],
+        [
+          20,
+          "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "resumed": {
+        "clock": "01:50",
+        "watch": "TARGET · KELDA\nTorpedo camera",
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "Torpedo · Kelda",
+        "wakePlan": "00:16 to report",
+        "mode": "event",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      }
+    },
+    {
+      "weapon": "VLS",
+      "hit": 106,
+      "warning": {
+        "clock": "01:45",
+        "watch": "TARGET · KELDA\nVLS camera",
+        "patrolTaskNow": "Sink Kelda\nCounterstrike in 00:01",
+        "dispatch": null,
+        "ownSystems": "Systems\nHull 100%",
+        "report": null,
+        "hintText": null,
+        "wakeTitle": "VLS · Kelda",
+        "wakePlan": "00:13 to report",
+        "mode": "event",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "damage": {
+        "clock": "01:46",
+        "watch": "TARGET · KELDA\nVLS camera",
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "VLS · Kelda",
+        "wakePlan": "00:12 to report",
+        "mode": "event",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "home": {
+        "clock": "01:46",
+        "watch": null,
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "VLS · Kelda",
+        "wakePlan": "00:12 to report",
+        "mode": "own",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "history": [
+        [
+          106,
+          "Sable hit. Drive damaged · speed limited. Flooding."
+        ],
+        [
+          94,
+          "VLS launched · Kelda."
+        ],
+        [
+          94,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          86,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          52,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          52,
+          "Kelda · Damaged."
+        ],
+        [
+          16,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          16,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "chart": {
+        "clock": "01:46",
+        "watch": null,
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "VLS · Kelda",
+        "wakePlan": "00:12 to report",
+        "mode": "own"
+      },
+      "exterior": {
+        "clock": "01:46",
+        "watch": null,
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "VLS · Kelda",
+        "wakePlan": "00:12 to report",
+        "mode": "own",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      },
+      "savedHash": "9cd18e976f462b0475cda11a10be10e52e895ea325e588ca7f7b5f45ad4a6ed3",
+      "reload": [
+        [
+          106,
+          "Sable hit. Drive damaged · speed limited. Flooding."
+        ],
+        [
+          94,
+          "VLS launched · Kelda."
+        ],
+        [
+          94,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          86,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          52,
+          "Unidentified vessel inbound · East exit."
+        ],
+        [
+          52,
+          "Kelda · Damaged."
+        ],
+        [
+          16,
+          "Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          16,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ],
+      "resumed": {
+        "clock": "01:46",
+        "watch": "TARGET · KELDA\nVLS camera",
+        "patrolTaskNow": "Sink Kelda\nEast exit · Hold 210 s",
+        "dispatch": null,
+        "ownSystems": "Systems\nFlooding",
+        "report": null,
+        "hintText": "Water 0% rising · Drive max 5 kn",
+        "wakeTitle": "VLS · Kelda",
+        "wakePlan": "00:12 to report",
+        "mode": "event",
+        "controls": {
+          "boxes": {
+            "#helm": [
+              16,
+              786,
+              400,
+              110
+            ],
+            "#headingEdit": [
+              16,
+              786,
+              133.328125,
+              110
+            ],
+            "#speedEdit": [
+              150.328125,
+              786,
+              132.328125,
+              110
+            ],
+            "#depthEdit": [
+              283.65625,
+              786,
+              132.328125,
+              110
+            ],
+            "#boatBar": [
+              16,
+              729.625,
+              400,
+              56.375
+            ],
+            "#centerSable": [
+              16,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownWeapons": [
+              282.65625,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#ownSystems": [
+              149.328125,
+              731.625,
+              133.328125,
+              53.375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1112.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1204.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1352.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              997.734375,
+              840,
+              109.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1111.046875,
+              840,
+              95.40625,
+              40
+            ],
+            "[data-act=watchHistory]": [
+              1210.453125,
+              840,
+              103.015625,
+              40
+            ],
+            "#stationsToggle": [
+              1317.46875,
+              840,
+              102.53125,
+              40
+            ]
+          },
+          "blocked": [],
+          "same": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

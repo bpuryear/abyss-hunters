@@ -4,9 +4,9 @@
 
 Each button does the single thing it names. Players choose their own orders. Selecting an objective must leave heading, speed and depth alone. Show consequences in forecasts without steering, starting a sequence or choosing a recommended solution. Keyboard shortcuts invoke the same direct controls.
 
-## Standing priority · Sandbox systems first
+## Standing priority · Sandbox Campaign
 
-Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
+Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. The [Sandbox Campaign](https://github.com/bpuryear/abyss-hunters/issues/223) is the core game. Start with a named captain, a playable 1984 patrol and a second departure shaped by its consequences. Follow the [live build order](https://github.com/bpuryear/abyss-hunters/issues/1). Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
 
 A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts an enemy push. Win there to cancel the push, or fight elsewhere and concede a step. Each successful patrol raises its sector by two steps up to +2. Three fully held sectors decide the war. At turn twelve the sum must be positive for Sable to win. Losing Sable ends the campaign immediately. Refit restores the boat and stores but costs a turn and leaves the push uncontested. Once per campaign, a covered refit spends the reserve to prevent the loss of a step. Both refits still advance the calendar.
 
@@ -97,6 +97,14 @@ Direct gives 10–60 extra seconds in the encounter. Tender subtracts 15 seconds
 C opens the dedicated exterior desk. An unattended crew waits for a manual decision by default. The player can give one standing order to start pumps or commit a patch on the next breach. That instruction belongs to the crew, so leaving the desk keeps it active. Taking a conflicting job cancels the instruction. The desk reports the actual current job separately from the next one. The log retains acceptance and cancellation messages.
 
 Cinematic mode starts at Sable, cuts to the public event subject and follows the aftermath before returning home. Sable taking damage temporarily has priority. Clock, crew readiness and camera subject remain on the desk. Manual selection in the roster and the filmed subject can differ. Dragging, zooming, switching scale or choosing a camera transfers control to the player. Camera animation uses interpolated game time. The event itself remains abstract.
+
+### Station camera and reduced motion
+
+[Accessibility check #102](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7784516528) · The station keeps the incident and clock visible when automatic framing is off. Turn off Cinematic or drag to take over. Leaving and reopening the station preserves that choice for this patrol. Enabling Reduce camera motion during a shot stops automatic framing. Clearing the preference makes Cinematic available again. Select it explicitly to follow events. Cancelling a Photo preview returns to the prior camera mode. Keeping the composition selects manual control.
+
+After `npm run build && npm run offline`, run `node tools/station.js`. The browser harness instruments the station’s paired preset and cut request in its own copy of the offline page. The shipped file has no test hooks. Use `BUILD=/path/to/previous/Abyss.html OUT=results/station-before node tools/station.js --baseline` for the earlier behavior.
+
+[Before](evidence/station-motion/before.json) · [After](evidence/station-motion/after.json) · [Reduced motion at 01:15](evidence/station-motion/reduced.png). A blind Astra reader identified the incident, clock and disabled camera toggle from a muted still. The reader also found the speed and crew labels ambiguous. The comparison measures requests and the displayed report. It cannot measure player comfort.
 
 ## Single battle · support crew
 

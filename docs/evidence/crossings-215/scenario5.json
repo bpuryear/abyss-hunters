@@ -1,0 +1,212 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "6c917a5c0672eb184439dd9a2763a07f991ea0aab743223d87046fe9a7de19ac",
+  "runs": [
+    {
+      "model": "scheduled",
+      "scenario": 5,
+      "unit": "P6",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 270 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 270 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Transit",
+          "status": "Under way · Length 270 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Scheduled traffic",
+      "startRow": "Transit\nIowa\nObservation only\n1.32 km",
+      "journal": "[51,5,2,[[0,\"offshore\",0],[0,\"select\",\"P6\"]],1716446672]",
+      "restoredRow": "Transit\nIowa\nObservation only\n1.31 km"
+    },
+    {
+      "model": "losangeles",
+      "scenario": 5,
+      "unit": "P6",
+      "steps": [
+        {
+          "stage": "start",
+          "clock": "00:00",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Los Angeles",
+          "status": "Under way · Length 110 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "before",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Los Angeles",
+          "status": "Under way · Length 110 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "reload",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "external"
+        },
+        {
+          "stage": "restored",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "observer",
+          "label": "Observing AI · Los Angeles",
+          "status": "Under way · Length 110 m",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "home",
+          "clock": "00:02",
+          "paused": true,
+          "outside": true,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "focus": "stationsToggle"
+        },
+        {
+          "stage": "chart",
+          "clock": "00:02",
+          "paused": true,
+          "outside": false,
+          "mode": "own",
+          "label": "Your boat · Sable",
+          "status": "",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        }
+      ],
+      "choice": "Los Angeles · US",
+      "startRow": "Transit\nLos Angeles\nObservation only\n1.53 km",
+      "journal": "[51,5,2,[[0,\"transit-losangeles\",0],[0,\"select\",\"P6\"]],1290747715]",
+      "restoredRow": "Transit\nLos Angeles\nObservation only\n1.52 km"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

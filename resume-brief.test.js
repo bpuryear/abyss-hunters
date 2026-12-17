@@ -80,3 +80,33 @@ test('replacement distinguishes same-second saves by current exit and patrol len
   assert.equal(labels.size,4)
   assert.equal(replacementBrief(startEncounter(7,false,0,true,'ocean160')),null)
 })
+
+test('spoken comparisons lead with distinct outcomes once, retaining jobs and remapped controls',()=>{
+  const make=()=>startEncounter(7,false,0,true,'ocean204-2','manual')
+  const due=make(),expired=make(),complete=make()
+  expired.battle.expiredAt=1320
+  complete.battle.secured=true
+  const states=[[due,'Assignment due 22:00'],[expired,'Assignment expired'],[complete,'Assignment complete']]
+  for(const [s,label] of states){
+    const visible=resumeBrief(s,'P')
+    for(const [peer] of states){
+      const spoken=resumeBrief(s,'P',peer)
+      if(peer===s)assert.deepEqual(spoken,visible)
+      else{
+        assert.equal(spoken.lead,label)
+        assert.equal(spoken.status,'East exit selected')
+        assert.doesNotMatch(spoken.window,/Assignment/)
+        assert.match(spoken.window,/P to resume$/)
+      }
+    }
+    assert.deepEqual(resumeBrief(s,'P',startEncounter(1987,false,0,true,'ocean199-2')),visible)
+    assert.deepEqual(resumeBrief(s,'P'),visible)
+  }
+  const other=structuredClone(expired)
+  expired.battle.observation={until:expired.time+7}
+  for(const [s,peer] of [[other,expired],[expired,other]])assert.deepEqual(resumeBrief(s,'P',peer),resumeBrief(s,'P'))
+  const pending=resumeBrief(expired,'P',due)
+  assert.equal(pending.status,'East exit selected · Report in 7s')
+  assert.equal(pending.lead,'Assignment expired')
+  assert.doesNotMatch(pending.window,/Assignment/)
+})

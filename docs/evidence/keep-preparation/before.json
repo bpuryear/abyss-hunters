@@ -1,0 +1,299 @@
+{
+  "baseline": true,
+  "sha256": "95529abce334da995355d0eb917657931f6e9fc3d8e29cdb53031f8b4037b6d3",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inventory": "Weapons\nClose\n6 torpedoes · 1 VLS\nNo contact selected\nOne torpedo + the only heavy upgrade for both patrols · two hits · Select a live contact\nSingle · 4 s\n◆ Heavy · 24 s\nVLS · 8 s · 1 left",
+      "expiry": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nUse Contacts to update this track before it expires.\nSingle · 4 s\nHeavy · Need >24 s\nVLS · 8 s · 1 left",
+      "Heavy": {
+        "running": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "standDown",
+        "reselected": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:08",
+          "helm": "Heavy",
+          "note": "Prepare Heavy · One torpedo + the only heavy upgrade for both patrols · two hits",
+          "order": "Selected · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:24",
+          "helm": "Prep 1 s",
+          "note": "Heavy · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:25",
+          "helm": "Ready · Kelda",
+          "note": "Heavy · Ready to launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:25",
+          "helm": "Ready · Kelda",
+          "note": "Heavy · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Heavy-inspection": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Inspecting Traffic\nReselect Kelda\nStand down",
+      "Heavy-ready": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Inspecting Traffic\nReselect Kelda\nStand down",
+      "Vls": {
+        "running": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "standDown",
+        "reselected": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:28",
+          "helm": "VLS",
+          "note": "Prepare VLS · One independent round per departure · one hit on a surface ship",
+          "order": "Selected · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:32",
+          "helm": "Prep 1 s",
+          "note": "VLS · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:33",
+          "helm": "Ready · Kelda",
+          "note": "VLS · Ready to launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:33",
+          "helm": "Ready · Kelda",
+          "note": "VLS · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Vls-inspection": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nVLS · Inspecting Traffic\nReselect Kelda\nStand down",
+      "Vls-ready": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nVLS · Inspecting Traffic\nReselect Kelda\nStand down",
+      "protected": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+      "helm": "SABLE\nCenter\nSystems\nHull 100%\nWeapons\nVLS",
+      "camera": "own"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "inventory": "Weapons\nClose\n6 torpedoes · 1 VLS\nNo contact selected\nOne torpedo + the only heavy upgrade for both patrols · two hits · Select a live contact\nSingle · 4 s\n◆ Heavy · 24 s\nVLS · 8 s · 1 left",
+      "expiry": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nUse Contacts to update this track before it expires.\nSingle · 4 s\nHeavy · Need >24 s\nVLS · 8 s · 1 left",
+      "Heavy": {
+        "running": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "standDown",
+        "reselected": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:08",
+          "helm": "Heavy",
+          "note": "Prepare Heavy · One torpedo + the only heavy upgrade for both patrols · two hits",
+          "order": "Selected · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:24",
+          "helm": "Prep 1 s",
+          "note": "Heavy · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:25",
+          "helm": "Ready · Kelda",
+          "note": "Heavy · Ready to launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:25",
+          "helm": "Ready · Kelda",
+          "note": "Heavy · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Heavy-inspection": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Inspecting Traffic\nReselect Kelda\nStand down",
+      "Heavy-ready": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy · Inspecting Traffic\nReselect Kelda\nStand down",
+      "Vls": {
+        "running": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "standDown",
+        "reselected": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:28",
+          "helm": "VLS",
+          "note": "Prepare VLS · One independent round per departure · one hit on a surface ship",
+          "order": "Selected · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:32",
+          "helm": "Prep 1 s",
+          "note": "VLS · Resume to prepare",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:33",
+          "helm": "Ready · Kelda",
+          "note": "VLS · Ready to launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:33",
+          "helm": "Ready · Kelda",
+          "note": "VLS · Inspecting Traffic",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Vls-inspection": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nVLS · Inspecting Traffic\nReselect Kelda\nStand down",
+      "Vls-ready": "Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nVLS · Inspecting Traffic\nReselect Kelda\nStand down",
+      "protected": "Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+      "helm": "SABLE\nCenter\nSystems\nHull 100%\nWeapons\nVLS",
+      "camera": "own"
+    }
+  ],
+  "errors": []
+}

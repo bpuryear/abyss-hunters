@@ -1,0 +1,128 @@
+[
+  {
+    "id": "l",
+    "browser": "156.0.8078.79",
+    "width": 1440,
+    "height": 900,
+    "scale": 120,
+    "steps": 19,
+    "baseline": "6c4f8a70434fa799a3b7eef5cab4b19ef80cbb3eff6a883a678edaf7e1bd74f0",
+    "revised": "101a0e799ba0f9af5a2d20056f987be3fc3383706beddd423bc87e59d3e24211",
+    "checks": [
+      {
+        "focus": "heading",
+        "editor": "heading",
+        "time": "16:04",
+        "paused": true,
+        "orders": [
+          "333",
+          "9",
+          "38"
+        ],
+        "task": "Lark covered Morrow\nReturn via West exit · 210 s",
+        "save": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766",
+        "openedBefore": false,
+        "openedAfter": true
+      },
+      {
+        "focus": "depth",
+        "editor": "depth",
+        "time": "16:04",
+        "paused": true,
+        "orders": [
+          "333",
+          "9",
+          "38"
+        ],
+        "task": "Lark covered Morrow\nReturn via West exit · 210 s",
+        "save": "9171c741905a17d2dd774323b73d13d41a83e9f04df940ab87a9727b486a8766",
+        "openedBefore": false,
+        "openedAfter": true
+      }
+    ]
+  },
+  {
+    "id": "n",
+    "browser": "156.0.8078.79",
+    "width": 1440,
+    "height": 900,
+    "scale": 120,
+    "steps": 23,
+    "baseline": "6c4f8a70434fa799a3b7eef5cab4b19ef80cbb3eff6a883a678edaf7e1bd74f0",
+    "revised": "101a0e799ba0f9af5a2d20056f987be3fc3383706beddd423bc87e59d3e24211",
+    "checks": [
+      {
+        "focus": "speed",
+        "editor": "speed",
+        "time": "26:13",
+        "paused": true,
+        "orders": [
+          "338",
+          "1",
+          "38"
+        ],
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "save": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c",
+        "openedBefore": false,
+        "openedAfter": true
+      },
+      {
+        "focus": "depth",
+        "editor": "depth",
+        "time": "26:13",
+        "paused": true,
+        "orders": [
+          "338",
+          "1",
+          "38"
+        ],
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "save": "aa86d2c85f4aa6c1ebec91810945c6f1aa657edc3082ace290a533529ce4988c",
+        "openedBefore": false,
+        "openedAfter": true
+      }
+    ]
+  },
+  {
+    "id": "m",
+    "browser": "156.0.8078.79",
+    "width": 1920,
+    "height": 1080,
+    "scale": 100,
+    "steps": 14,
+    "baseline": "6c4f8a70434fa799a3b7eef5cab4b19ef80cbb3eff6a883a678edaf7e1bd74f0",
+    "revised": "101a0e799ba0f9af5a2d20056f987be3fc3383706beddd423bc87e59d3e24211",
+    "checks": [
+      {
+        "focus": "speed",
+        "editor": "speed",
+        "time": "04:22",
+        "paused": true,
+        "orders": [
+          "22",
+          "9",
+          "38"
+        ],
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s",
+        "save": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00",
+        "openedBefore": false,
+        "openedAfter": true
+      },
+      {
+        "focus": "depth",
+        "editor": "depth",
+        "time": "04:22",
+        "paused": true,
+        "orders": [
+          "22",
+          "9",
+          "38"
+        ],
+        "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s",
+        "save": "0b072e7ca2ec80af59ac2274553f5b4a0e46d12c08c01f2035e83341fa60da00",
+        "openedBefore": false,
+        "openedAfter": true
+      }
+    ]
+  }
+]

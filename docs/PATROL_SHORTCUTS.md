@@ -55,3 +55,29 @@ node tools/pause-recovery.mjs
 node tools/pause-patrol.mjs
 node tools/settings-sections.mjs
 ```
+
+## Finding the view key after a swap
+
+[Roadmap #214](https://github.com/bpuryear/abyss-hunters/issues/214) reported that one tester entered an unrelated station while looking for the changed key. The folded HUD now shows a mint shortcut beside the destination and beside Watch. There is only one view switch. The existing button names, shortcut metadata, tooltips and Watch log dialog title remain available.
+
+Four GPT-6.3 Astra reviewers each saw one anonymous frame of the paused 08:52 Bergen save with Speed open and 120% text. They were asked which single key they would press to look outside while keeping Speed open and how they read the controls. Passing was allowed. Each reviewer who passed was then asked for a guess. No one saw another version in this task. These agents had prior project context. This measures recognition in stills and is a small comparison.
+
+| Frame | First choice | Follow-up guess | Outcome when replayed |
+| --- | --- | --- | --- |
+| [Original, 1280×720](evidence/view-labels/old-1280-start.jpg) | Pass | E | Stayed on chart |
+| [Revised, 1280×720](evidence/view-labels/new-1280-start.jpg) | K | — | [Exterior with Speed open](evidence/view-labels/outside.jpg) |
+| [Original, 1440×900](evidence/view-labels/old-1440-start.jpg) | Pass | K | Stayed on chart |
+| [Revised, 1440×900](evidence/view-labels/new-1440-start.jpg) | 8 | — | Exterior with Speed open |
+
+Both revised readers identified V as the Watch shortcut. The two original passes are separate from the two wrong guesses. In the [original](evidence/view-labels/before.json) and [revised](evidence/view-labels/after.json) browser runs, the harness replayed those inputs and supplied the correct key after a miss. It then opened Watch, pressed Escape and switched back. Speed kept focus, the 036°, 9 kn and 38 m orders stayed intact and the journal remained unchanged. Minimum horizontal clearance between the helm and stations fell from 551 to 545 CSS pixels at 1280×720. The target was 8 px. Only laptop and desktop sizes were tested.
+
+An [independent Quick replay](evidence/view-labels/quick.json) set View to Digit8 in Settings, reloaded, dismissed tips and opened Speed at 1920×1080 and 120%. V stayed inactive and 8 switched both ways. The tester flagged that [Chart 8](evidence/view-labels/quick.jpg) might suggest a numbered chart. A separate screenshot reader chose 8 and interpreted both mint glyphs as shortcuts. The labels alone did not tell them whether Speed would stay open.
+
+The [Settings run](evidence/view-labels/remap.json) cancelled and confirmed a conflict, reloaded the game, checked the new labels in a patrol, reset the bindings from Pause and checked the defaults. Human discovery time, native Mac keyboard input and player recovery after a wrong choice remain open.
+
+```sh
+BUILD=/path/to/c47476e.html OUT=results/labels-before node tools/view-labels.mjs --baseline
+node tools/view-labels.mjs
+node tools/remap-keys.mjs
+node tools/view-quick.mjs
+```

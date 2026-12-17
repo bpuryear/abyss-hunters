@@ -17,7 +17,7 @@ test('earlier transit is visible through closure and yields to later Tern on ope
     assert.equal(laneReadout(s,'main').text,'Clear · closes 01:40–02:30')
     assert.equal(laneReadout(s,'alternate').text,'Open')
     s.time=100
-    assert.equal(laneReadout(s,'main').text,'Closed · 00:50 left')
+    assert.equal(laneReadout(s,'main').text,'Closed · Crossing traffic · 50 s left')
     s.time=150
     assert.equal(laneReadout(s,'main').text,'Tern inbound · 02:50–03:40')
   }
@@ -72,4 +72,18 @@ test('compact return preserves both exits and yields to timing and reset warning
     assert.equal(updateWatchLine(s,get,get,true,{},undefined,{lane,seconds:6,time:0,detail:'Left circle'}),undefined)
     assert.match(summary.heading.textContent,/6 s lost/)
   }
+})
+
+test('Tern overlapping a crossing blocks the lane through the later deadline',()=>{
+  const s=separateWindows('ocean')
+  s.battle.sweep={lane:'main',enter:120,clear:180}
+  const ship=s.contacts.find(v=>v.id==='C06')
+  s.time=110
+  assert.equal(laneReadout(s,'main').text,'Transit then Tern · 01:10 left')
+  const {x,y}=s.battle.traffic.main
+  Object.assign(ship,{x,y})
+  s.time=120
+  assert.equal(laneReadout(s,'main').text,'Tern + transit · 01:00 left')
+  s.time=150
+  assert.equal(laneReadout(s,'main').text,'Tern holds · 00:30 left')
 })

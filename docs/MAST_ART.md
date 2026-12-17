@@ -4,6 +4,8 @@ The original four boats had fixed rods and no camera anchor. The foremost fittin
 
 The default patrol shows the stowed artwork. Build still owns station controls, timing, save state and camera integration. This branch changes no simulation dimensions, controls, shared ocean code or NPC models. All offsets are artistic choices for the game's existing meshes.
 
+[Updated Trafalgar sail and matched mast views](TRAFALGAR_SAIL.md) · The original comparisons below document the first mast pass.
+
 ## Build handoff
 
 Use the existing player root returned by `historical(unit,year,true,true)`. Each mesh has one non-rendering child named `MastLens`. The transform below is relative to the player root in game metres. Local +X is starboard, +Y up and −Z forward. Rotation is the identity quaternion [0,0,0,1], scale [1,1,1] and X is always 0. Only Y changes.

@@ -1,0 +1,152 @@
+import {warOrders,targets} from './war-patrol.js'
+import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {clock} from './operations.js'
+
+export const warMissions=Object.keys(warOrders)
+export const warTarget=(mission,id)=>Object.hasOwn(targets,id)&&(mission==='sweep'||warOrders[mission]?.id===id)
+
+const talksAt=ceasefireAt-300
+export function statementNotice(s){
+  const t=morningTime(s)
+  if(s.battle.career.legacy||t<talksAt||t>=ceasefireAt)return ''
+  return 'Reykjavík statement expected '+utc(ceasefireAt)+' UTC · '+clock(ceasefireAt-t)
+}
+
+// A captain can help on a free patrol. The responder depends on who
+// actually reached the passenger transfer, independent of the brief.
+export function advanceCareer(s){
+  const c=s.battle.career,f=c.ferry
+  if(c.war)return
+  const t=morningTime(s)
+  if(f&&t===1)return '19 June · 06:00 UTC. Sable is still on first patrol. The next departure has passed.'
+  if(f&&t===ceasefireAt)return 'Reykjavík accord ratified. Return to Faslane to record your patrol.'
+  if(!c.legacy){
+    if(t===diversionAt-120)return 'North Haven diversion. East exit closes 06:30–06:35 UTC. West remains available.'
+    if(t===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
+    if(t===reopenAt)return 'North Haven traffic clear. East exit reopened.'
+    if(t===talksAt)return 'Reykjavík talks resume. Joint statement expected at '+utc(ceasefireAt)+' UTC.'
+  }
+  if(!f){
+    if(s.time===volunteerFrom&&canVolunteer(s))
+      return '06:03 UTC · Morrow requests local weather. Volunteer in Orders or continue free patrol.'
+    if(c.morrowWindow){
+      const event=morrowSchedule(c.survey?.at).find(e=>e.second===s.time)
+      if(event)return event.title+'. '+event.detail
+    }
+    if(c.survey){
+      const site=c.survey
+      if(site.at||s.time>site.due)return
+      const previous=site.seconds
+      const inside=Math.hypot(s.x-site.x,s.y-site.y)<=site.radius
+      site.seconds=inside&&s.speed<=4?previous+1:0
+      if(site.seconds===surveySeconds){
+        site.at=s.time
+        return 'Weather report sent to Morrow. Survey complete.'
+      }
+      if(s.time===site.due)return 'Weather window closed. No report sent. Continue at sea or return.'
+      if(previous&&!site.seconds)return 'Weather survey reset. Stay inside the circle at 4 kn or less.'
+      return
+    }
+    const p=c.pickup
+    if(!p||p.at||s.time>p.due)return
+    if(c.mission==='onward')p.x=mailSite(s.time).x
+    if(Math.hypot(s.x-p.x,s.y-p.y)<=p.radius&&(!p.maxSpeed||s.speed<=p.maxSpeed)){
+      p.at=s.time
+      if(p.maxSpeed)return 'Weather recorder aboard. Return to port for delivery.'
+      return p.cargo+' aboard from '+p.name+'. Return to port.'
+    }
+    if(s.time===p.due&&p.maxSpeed)return 'Recorder signal lost. Continue at sea or return to port.'
+    if(s.time===p.due)return p.name+' transfer window closed. Continue at sea or return to port.'
+    return
+  }
+  if(!f.responder&&s.time<=f.due&&Math.hypot(s.x-f.x,s.y-f.y)<=f.radius){
+    f.responder='Sable'
+    f.at=s.time
+    return 'Morrow passengers transferred to Sable. '+(c.reliefAvailable?'Lark keeps her sailing.':'Lark remains unavailable.')
+  }
+  if(!f.responder&&s.time===f.due){
+    f.responder=reliefResponder(c.reliefAvailable)
+    f.at=s.time
+    return c.reliefAvailable?'Lark took Morrow’s passengers. Her next sailing is cancelled.':'Morrow still needs assistance. No relief vessel available.'
+  }
+  if(s.time===1200){
+    c.stormAt=s.time
+    return 'Storm closes North Haven. Patrol exits unaffected.'
+  }
+}
+
+// Public launch warnings outlive the contact report and the camera shot.
+export function counterstrikeTask(s){
+  const c=s.battle.career
+  const danger=c?.war&&c.engagements.find(e=>e.enemyAt>s.time)
+  if(danger)return {task:'Sink '+targets[danger.id].name,deadline:'Counterstrike in '+clock(danger.enemyAt-s.time)}
+}
+
+export function careerTask(s,closureTime=clock){
+  const b=s.battle,c=b.career,f=c.ferry
+  if(westReserved(s)&&b.traffic.diverted)return {routeOnly:true,task:'West exit closed',deadline:'Morrow · '+closureTime(westEnd-s.time)+' left'}
+  if(eastReserved(s)&&!b.traffic.diverted)return {routeOnly:true,task:'East exit closed',deadline:'Use West or wait '+closureTime(reopenAt-morningTime(s))}
+  if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
+  if(c.war){
+    // Launch warnings and confirmed losses remain public after the live report expires.
+    const danger=counterstrikeTask(s)
+    const home=s.goal.name+' · Hold '+s.goal.hold+' s'
+    if(danger)return danger
+    const sunk=c.engagements.filter(e=>e.sunkAt).map(e=>targets[e.id].name)
+    if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}
+    if(c.mission!=='sweep')return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
+    const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)).map(id=>targets[id].name)
+    if(!hunt.length)return {task:'Patrol complete',routeOnly:true,deadline:home}
+    return {task:'Free patrol · Return at will',routeOnly:true,deadline:home,
+      optionalTargets:(hunt.length===1?'Optional target · ':'Optional targets · ')+hunt.join(' or ')}
+  }
+  // The compact objective needs a destination. Orders has a row for it.
+  const returnOrder={routeOnly:true,deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}
+  if(!f){
+    if(canTakeMail(s))return {mailOffer:true,task:'Lark alongside · Optional mail',deadline:'Orders while within 400 m'}
+    if(canVolunteer(s))return {task:'Free patrol · '+patrolArea(c),deadline:'Optional survey · Open Orders'}
+    if(surveyWindowOpen(s))return {task:'Free patrol · '+patrolArea(c),deadline:'Survey out of reach · Continue patrol'}
+    if(c.survey){
+      const {x,y,radius,due,seconds,at}=c.survey
+      if(c.suppliesAt)return {task:'Report sent · Supplies aboard',...returnOrder}
+      const pier=optionalSupplies(s)
+      if(pier){
+        const near=canTakeSupplies(s),meters=Math.ceil(Math.hypot(s.x-pier.x,s.y-pier.y))
+        return {task:'Weather report sent',pierOffer:near?'In range':meters+' m away',
+          deadline:near?'Pier in range · By 06:20 UTC':'Optional pier · '+meters+' m'}
+      }
+      if(at||s.time>=due)return {task:at?'Weather report sent':'Survey expired',
+        ...returnOrder}
+      const distance=Math.ceil(Math.hypot(s.x-x,s.y-y))
+      return {task:distance>radius?'Linden survey · '+distance+' m':s.speed>4?'Slow to 4 kn or less':'Survey · '+seconds+' / '+surveySeconds+' s',
+        deadline:'Within 500 m · ≤4 kn · '+clock(due-s.time)+' left'}
+    }
+    const p=c.pickup
+    if(c.suppliesAt)return {task:'Recorder + supplies aboard',...returnOrder}
+    const pier=optionalSupplies(s)
+    if(pier){
+      const near=canTakeSupplies(s),meters=Math.ceil(Math.hypot(s.x-pier.x,s.y-pier.y))
+      if(c.freePier){
+        if(near)return {task:'West Pier · Optional supplies',deadline:'Orders while within 400 m',pierOffer:'In range'}
+        return {task:'Free patrol · '+patrolArea(c),...returnOrder,pierOffer:meters+' m away'}
+      }
+      return {task:'Weather recorder aboard',pierOffer:near?'In range':meters+' m away',
+        deadline:near?'Pier in range · By 06:20 UTC':'Optional pier · '+meters+' m'}
+    }
+    if(p?.maxSpeed&&p.at)return {task:'Weather recorder aboard',routeOnly:true,deadline:'Hold '+s.goal.hold+' s at '+s.goal.name}
+    if(p?.maxSpeed&&s.time<p.due){
+      const d=Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))
+      return {task:d>p.radius?'Recorder · '+d+' m':'Slow to '+p.maxSpeed+' kn or less',
+        deadline:'Within '+p.radius+' m · ≤'+p.maxSpeed+' kn · '+clock(p.due-s.time)+' left'}
+    }
+    if(p&&!p.at&&s.time<p.due)return {task:'Reach '+p.name+' · '+Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))+' m',
+      deadline:'Within 400 m · '+clock(p.due-s.time)+' left'}
+    return {task:p?(p.at?p.cargo+' aboard':p.maxSpeed?'Recorder signal lost':'Transfer missed'):'Free patrol · '+patrolArea(c),
+      ...returnOrder}
+  }
+  const distance=Math.ceil(Math.hypot(s.x-f.x,s.y-f.y))
+  if(!f.responder&&c.mission==='ferry')
+    return {task:'Reach Morrow · '+distance+' m',deadline:'Within 400 m · '+clock(f.due-s.time)+' left'}
+  return {task:f.responder==='Sable'?'Passengers aboard':f.responder==='Lark'?'Lark covered Morrow':c.mission==='free'?'Free patrol · '+patrolArea(c):'Free patrol',
+    ...returnOrder}
+}

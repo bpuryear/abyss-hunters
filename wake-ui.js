@@ -1,3 +1,5 @@
+import {contactStatus} from './contact-status.js'
+import {weaponTrack} from './weapon-track.js'
 import {status} from './breakwater.js'
 import {clock} from './operations.js'
 import {cards} from './resonance.js'
@@ -16,17 +18,43 @@ export function updateWake(s,$,act,paused,following){
   const b=s.battle,w=b?.wake,run=w?.run
   const load=act('loadout'),box=$('wakeRun')
   const result=$('wakeResult')
+  const track=weaponTrack(s)
+  const follow=act('trackWeapon')
+  follow.hidden=!track?.visible
+  if(track){
+    const vertical=track.type==='vls'
+    load.hidden=result.hidden=true
+    box.hidden=false
+    box.style.setProperty('--signal',vertical?'#ffb16b':'#74e7ff')
+    const target=track.visible?track.targetName:'Report expired'
+    const title=(vertical?'VLS':'Torpedo')+' · '+target
+    if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
+    const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
+    const stamp=clock(track.end)
+    const impact=b.prepared?'Last impact '+stamp:'Impact'
+    $('wakePlan').textContent=!track.impact?clock(track.end-s.time)+' to report':
+      !subject?'Report logged':subject.loss===2?contactStatus(s,subject)+' · '+stamp:
+      impact+' · '+contactStatus(s,subject)
+    $('wakeView').textContent=''
+    follow.textContent=following?'Return to Sable [Home]':track.impact?'View impact [W]':'Track weapon [W]'
+    if(following){
+      $('watch').firstElementChild.textContent=track.visible?'Target · '+target:target
+      $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':'Torpedo camera'
+      $('watch').classList.remove('urgent')
+    }
+    return
+  }
   result.hidden=!w?.last||!!run||$('sea').hidden||s.time-w.lastAt>=5
   if(!result.hidden){
     result.classList.toggle('miss',!!w.missed)
     const unit=watchView(s).contacts.find(v=>v.id===b.lastEvent)
     const completed=b.secured===w.lastAt&&w.lastAt!=null
-    const outcome=w.missed?'No impact':completed?'Objective complete':unit?status(unit):'Report logged'
+    const outcome=w.missed?'No impact':b.career?.war&&unit?.loss===2?contactStatus(s,unit):completed?'Objective complete':unit?status(unit):'Report logged'
     // Legacy journals can include a score in w.last. Show only the dated outcome.
     const text=[clock(w.lastAt),unit?.name,outcome].filter(Boolean).join(' · ')
     if(result.textContent!==text)result.textContent=text
   }
-  load.hidden=!w||!!run
+  load.hidden=!w||!!run||!!b.career?.war
   box.hidden=!run
   if(!w)return
   const type=cards[run?.card??w.card]
@@ -36,10 +64,10 @@ export function updateWake(s,$,act,paused,following){
     load.innerHTML='<small>Ammo · '+b.ammo+'</small><strong>'+(b.ammo?type.name+' × '+w.stock[w.card]:'Empty')+'</strong>'
     return
   }
-  const title=type.name+' · Pending'
+  const title=b.career?.war?(b.committedKind==='heavy'?'Heavy':'Single')+' · Torpedo running':type.name+' · Pending'
   if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
   box.style.setProperty('--signal',type.color)
-  $('wakePlan').textContent=s.goal.name
+  $('wakePlan').textContent=b.career?.war?clock(b.pending-s.time)+' to report':s.goal.name
   const visible=watchView(s).contacts.find(v=>v.id===b.committed)
   $('wakeView').textContent=following?'Home · Sable':visible&&b.pending-s.time>2?'Camera · W':''
   if(following){

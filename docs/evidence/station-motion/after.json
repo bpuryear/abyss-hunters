@@ -1,0 +1,80 @@
+{
+  "pass": true,
+  "baseline": false,
+  "sha256": "eb28fd7c5ba12995392f1023673a235c8b79fca83dee0fbe850bf055fc8448cb",
+  "runs": [
+    {
+      "id": "1440-reduced-first",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · Reduced motion",
+      "moves": [],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth.",
+      "afterControls": [
+        "beam"
+      ]
+    },
+    {
+      "id": "1440-reduced-return",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · Reduced motion",
+      "moves": [],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth.",
+      "afterControls": [
+        "beam"
+      ]
+    },
+    {
+      "id": "1440-normal-first",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · On",
+      "moves": [
+        "beam"
+      ],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth.",
+      "afterControls": [
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "id": "1440-normal-return",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · Off",
+      "moves": [],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth.",
+      "afterControls": [
+        "beam"
+      ]
+    },
+    {
+      "id": "1920-normal-first",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "clock": "01:15 / 05:30",
+      "title": "Sable hit",
+      "button": "Cinematic · On",
+      "moves": [
+        "beam"
+      ],
+      "history": "REPORTS · 3 AT 01:15\nNewest first\nPumps on · crew assigned\nPumps running. Limited to 4 kn. Leaks remain.\nSable hit. Helm damaged · slow turns. Flooding.\nPatrol started.\nSelect a report to review depth."
+    }
+  ]
+}

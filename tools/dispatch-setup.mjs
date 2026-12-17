@@ -73,7 +73,7 @@ try{
     await p.goto(url)
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     const before=await storage()
-    await p.locator('#newPatrol').press('Enter')
+    if(baseline&&!await p.isVisible('#training'))await p.locator('#newPatrol').press('Enter')
     await enter('#training')
     await enter('#trainingChoices [data-act=dispatchDrill]')
     await dispatch.waitFor()

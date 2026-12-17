@@ -1,3 +1,4 @@
+import {confirmedSunk} from './report-events.js'
 import {appendReport} from './ledger166.js'
 
 // Fictional decks. An ID and patrol seed assign each card a colour.
@@ -7,13 +8,22 @@ const original=['Sonar','Periscope','Visual']
 const extended=[...original,'Radar']
 const deck=s=>s.battle.reports166?extended:original
 
+function eligible(s,card){
+  const b=s.battle
+  if(card.role==='Traffic'||(Object.hasOwn(b.seen164??{},card.id)&&b.seen164[card.id]===true))return false
+  return b.career?.legacySurvey||!confirmedSunk(s,card.id)
+}
+
+export function hasSurveyCard(s){
+  return s.contacts.some(card=>eligible(s,card))
+}
+
 function nextCard(s,station){
-  const seen=s.battle.seen164??{}
   const stations=deck(s)
   const colour=stations.indexOf(station)
   let best,rank=Infinity
   for(const card of s.contacts){
-    if(card.role==='Traffic'||(Object.hasOwn(seen,card.id)&&seen[card.id]===true))continue
+    if(!eligible(s,card))continue
     let key=s.seed>>>0
     for(const ch of card.id)key=(key*31+ch.charCodeAt(0))>>>0
     const score=(key+stations.length-colour)%stations.length
@@ -27,7 +37,7 @@ function nextCard(s,station){
 
 export function beginSurvey(s,station){
   const b=s?.battle
-  if(!b?.survey164||s.result||b.observation||!deck(s).includes(station)||!nextCard(s,station))return false
+  if(!b?.survey164||s.result||b.observation||!deck(s).includes(station)||!hasSurveyCard(s))return false
   b.observation={station,until:s.time+12}
   return true
 }
@@ -45,9 +55,9 @@ export function tickSurvey(s){
   }
   if(!job||s.time<job.until)return false
   b.observation=null
-  const card=nextCard(s,job.station)
+  const card=job.id?s.contacts.find(v=>v.id===job.id&&v.loss!==2&&b.seen164[v.id]===true):nextCard(s,job.station)
   if(!card){
-    b.discovery='All reports received'
+    b.discovery=job.id?'Track update cancelled':'All reports received'
     return false
   }
   if(b.reports166)appendReport(s,job.station,card)
@@ -55,6 +65,6 @@ export function tickSurvey(s){
   b.seen164[card.id]=true
   b.reportUntil??={}
   b.reportUntil[card.id]=s.time+180
-  b.discovery=job.station+' · '+card.name+' reported'
+  b.discovery=job.id?card.name+' · Track updated':job.station+' · '+card.name+' reported'
   return true
 }

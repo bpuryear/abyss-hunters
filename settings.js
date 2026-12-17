@@ -11,7 +11,7 @@ function section(name,body){
   const id='settings-'+name.toLowerCase()
   return '<section id="'+id+'" aria-labelledby="'+id+'-title"><h3 tabindex="-1" id="'+id+'-title">'+name+'</h3>'+body+'</section>'
 }
-export function settingsPage(){
+export function settingsPage(campaign=false){
   const links=sections.map(name=>{
     const key=name.toLowerCase()
     return '<button data-section="'+key+'" aria-controls="settings-'+key+'">'+name+'</button>'
@@ -44,9 +44,13 @@ export function settingsPage(){
       ${toggle('highContrast','High contrast')}
       ${toggle('reduceMotion','Reduce camera motion')}
       <p id="motionNote"></p>
-      ${toggle('captions','Crew captions')}
-      <p>Open ocean shows crew cues when the status line is free, even with sound muted.</p>
-      <div id="settingsPreview" aria-label="Preview"><span>03:24</span><span id="sampleCaption">Crew · Order acknowledged</span></div>`)}
+      <label>Crew captions<input id="captions" type="checkbox" aria-describedby="captionHelp"></label>
+      <p id="captionHelp">Captions last 3 seconds, even when muted. Warnings stay visible.</p>
+      <div id="settingsPreview" role="group" aria-labelledby="previewTitle">
+        <span id="previewTitle">Preview</span>
+        <span id="sampleWarning">Water 45% · Draining</span>
+        <span id="sampleCaption">Crew · Order acknowledged</span>
+      </div>`)}
     ${section('Help',`
       <h4>Quick patrol</h4>
       <p>Practice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.</p>
@@ -54,7 +58,7 @@ export function settingsPage(){
       <p id="tipStatus" role="status"></p>
       <h4>Helm</h4><p>Tab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.</p>
       <h4>Chart</h4><p>Tab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.</p>
-      <h4>Save and return</h4><p>Press Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.</p>`)}
+      <h4>Save and return</h4><p>Press Escape to open Pause. ${campaign?'Choose Save patrol to keep your progress. Choose Leave to save and leave or return to the title without saving. Continue campaign restores your last save.':'Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.'}</p>`)}
     </div>
   </div>`
 }
@@ -115,7 +119,7 @@ export function bindSettings(panel,prefs,apply,resetQuality,applyKeys){
       prefs[key]=el.checked
       preview()
       apply()
-      if(key==='captions'&&el.checked)get('settingsPreview').scrollIntoView({block:'nearest'})
+      if(key==='captions')get('settingsPreview').scrollIntoView({block:'nearest'})
     }
   }
   const quality=get('quality'),scale=get('scale'),volume=get('volume')

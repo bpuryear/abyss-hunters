@@ -595,6 +595,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #dispatch strong{color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
 #dispatch b{margin-left:auto;color:#a8cebf}
 #dispatch.urgent b{color:var(--hot)}
+#game.single.exterior #dispatch.counterstrike span{border-left:3px solid var(--hot);padding:2px 9px;background:#382918;color:#ffce86;font-weight:700;font-size:15px}
 #top [data-act=fold][aria-expanded=true]{border-bottom:2px solid #b9c8ae}
 .exterior.wide #map{width:min(40vw,780px);height:min(max(305px,60%),570px);bottom:54px}
 .exterior.wide #hint{max-width:48%;bottom:52px}
@@ -857,7 +858,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   #game.single:not(.folded):not(.exterior){grid-template-columns:minmax(0,1fr) clamp(19rem,23vw,390px)}
   #game.single #top button{white-space:nowrap}
   #game.single #clock{white-space:nowrap;font-size:min(.95rem,16px)}
-  #game.single #top:has([data-act=supportDeck]:not([hidden])){
+  #game.single:where(:not(.patrolShell)) #top:has([data-act=supportDeck]:not([hidden])){
     gap:7px;
     & .timer{margin-left:auto}
     & .timer button{padding-inline:6px}
@@ -866,7 +867,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 @media(min-width:1211px) and (max-width:1450px){
   #game.single #top .rates button{padding-inline:5px;min-width:32px}
   #game.single #top .timer button{padding-inline:7px}
-  #game.single #top:has([data-act=supportDeck]:not([hidden])){
+  #game.single:where(:not(.patrolShell)) #top:has([data-act=supportDeck]:not([hidden])){
     & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:6px}
     & .rates button{min-width:30px;padding-inline:4px}
     & #clock{padding-inline:6px;margin-right:1px}
@@ -1250,7 +1251,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 
 #home{
   display:flex;flex-direction:column;justify-content:space-between;min-height:0;
-  padding:clamp(24px,9vh,110px) 5vw 4vh var(--edge);gap:24px
+  padding:clamp(24px,5vh,110px) 5vw 4vh var(--edge);gap:24px
 }
 #home::before{background:linear-gradient(90deg,#030c16e6,#04111e99 38%,transparent 69%),linear-gradient(0deg,#030c16da,transparent 50%)}
 #home .title,#home footer{position:relative;inset:auto;transform:none}
@@ -1266,7 +1267,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   display:block;text-align:left;line-height:1.35;letter-spacing:.018em;
   min-height:clamp(35px,6vh,76px);padding-right:1em
 }
-#home #saveChoices button{line-height:clamp(35px,6vh,76px)}
+#home nav:has(#mainChoices:not([hidden])) button{min-height:clamp(34px,4.8vh,60px)}
 #home #trainingChoices button,#home #campaignChoices button,#home #titleBack{min-height:clamp(34px,5.1vh,60px)}
 #home #titleBack{font-size:.86em;border-top:1px solid #acbfd55e;margin-top:.45em}
 #home nav button:focus-visible{outline:2px solid #f5d496;outline-offset:3px}
@@ -1277,6 +1278,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #menuLocation{font:500 1em/1.5 var(--mono);color:#ffe1a6}
 #menuRecap,#menuOrders{font-weight:500;color:white}
 #menuConditions,#menuHint{margin-top:.2em}
+#home nav:has(#continueCareer.preferred) #menuHint{white-space:pre-line}
 #tabNotice,#backupNotice{display:none;color:#ffe1a6}
 #home nav:has([data-act=continueBattle].preferred) #backupNotice:not(:empty){display:block}
 #home nav:has([data-act=resumeTab].preferred) #tabNotice{display:block}
@@ -1740,4 +1742,36 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   #panel[data-screen=stationOrders] #stationReview p{margin:.38rem 0;line-height:1.25}
   #panel #stationReview h3{padding-top:.35rem;margin-top:.35rem}
   #panel #stationReview :is(td,th){padding-block:3px}
+}
+#passageReview .holdTrack .bookedPin{
+  position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);
+  border-radius:50%;background:#145692;border:2px solid #fffcf0;box-shadow:0 0 0 1px #145692
+}
+#passageReview .exitScale{display:flex;justify-content:space-between;font:600 12px/1.1 var(--mono);color:#40504c}
+/* Let the actual space after the station controls choose the rate selector. */
+#game.single:not(.patrolShell) #top{
+  & .timer{
+    container:timeBar / inline-size;
+    flex:1 0 0;
+    justify-content:flex-end;
+    white-space:nowrap;
+  }
+  & .timer>*{flex:none}
+  & [data-act=rate]{min-width:3.5rem;font-variant-numeric:tabular-nums}
+}
+@container timeBar (width < max(32rem, 540px)){
+  #game.single:not(.patrolShell) #top .timer .rates{display:none}
+  #game.single:not(.patrolShell) #top .timer [data-act=rate]{display:block}
+}
+@media(max-width:1410px){
+  #game.single:not(.patrolShell) #top .nameplate svg{display:none}
+}
+@media(max-width:1279px){
+  #game.single:not(.patrolShell) #top{
+    gap:4px;padding-inline:6px;
+    & .nameplate,& #weather{display:none}
+    & .stations button:not([data-act=damage],[data-act=supportDeck]),& .timer button{padding-inline:4px}
+    & .timer{margin-left:auto}
+    & #clock{padding-inline:4px;margin-right:1px}
+  }
 }

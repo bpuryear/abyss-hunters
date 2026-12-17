@@ -1,0 +1,24 @@
+{
+  "sha256": "4719c95b7b3cf0e93af5851bbbdd794a9fdbf9648c80ae43152f39300491da87",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inventory": "Sable has 6 torpedoes\nOne torpedo + the only heavy upgrade for both patrols · two hits · Select a live contact\nSingle · 4 s\n◆ Heavy · 24 s\nVLS · 8 s · 1 left",
+      "expiry": "Kelda · Sable has 6 torpedoes\nUpdate track to keep it live during preparation.\nUpdate Kelda track · 12 s\nSingle · 4 s\nHeavy · Track too short\nVLS · 8 s · 1 left",
+      "inspection": "Kelda · Sable has 6 torpedoes\nHeavy · Inspecting Traffic · Order still on Kelda\nReselect Kelda\nStand down",
+      "protected": "Traffic · Sable has 6 torpedoes\nProtected traffic · Hold fire\nVLS · Hold fire"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "inventory": "Sable has 6 torpedoes\nOne torpedo + the only heavy upgrade for both patrols · two hits · Select a live contact\nSingle · 4 s\n◆ Heavy · 24 s\nVLS · 8 s · 1 left",
+      "expiry": "Kelda · Sable has 6 torpedoes\nUpdate track to keep it live during preparation.\nUpdate Kelda track · 12 s\nSingle · 4 s\nHeavy · Track too short\nVLS · 8 s · 1 left",
+      "inspection": "Kelda · Sable has 6 torpedoes\nHeavy · Inspecting Traffic · Order still on Kelda\nReselect Kelda\nStand down",
+      "protected": "Traffic · Sable has 6 torpedoes\nProtected traffic · Hold fire\nVLS · Hold fire"
+    }
+  ],
+  "errors": []
+}

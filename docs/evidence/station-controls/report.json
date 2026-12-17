@@ -1,0 +1,4018 @@
+{
+  "baseline": false,
+  "sha256": "4ee987104d728921c84d07e713e4b57d6d4e140845ada968eb34ce4330a1d526",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "failures": [],
+      "initial": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:00",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.25 km"
+      },
+      "busy1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:00",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.25 km",
+        "active": "Sonar"
+      },
+      "running1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "stopped": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "reopened": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "report1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km",
+        "originalHit": "Sonar"
+      },
+      "selected": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C05",
+        "inside": true,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km"
+      },
+      "busy2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km",
+        "active": "Sonar"
+      },
+      "running2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:13",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:59\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.17 km",
+        "active": "Sonar"
+      },
+      "report2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 6,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:24",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Tern reported",
+        "hint": "PAUSED · Sonar · Tern reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:48\n17.60 km\nTern\nKrivak I\n03:00\n14.58 km\nTraffic\nRoyal Viking Star\nObservation only\n7.11 km",
+        "originalHit": "Sonar"
+      },
+      "busy3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 6,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:24",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Tern reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:48\n17.60 km\nTern\nKrivak I\n03:00\n14.58 km\nTraffic\nRoyal Viking Star\nObservation only\n7.11 km",
+        "active": "Sonar"
+      },
+      "running3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 6,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:25",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:47\n17.60 km\nTern\nKrivak I\n02:59\n14.57 km\nTraffic\nRoyal Viking Star\nObservation only\n7.10 km",
+        "active": "Sonar"
+      },
+      "report3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 64,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:36",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Skeld reported",
+        "hint": "PAUSED · Sonar · Skeld reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:36\n17.61 km\nSkeld\nKola wharf\n03:00\n15.24 km\nTern\nKrivak I\n02:48\n14.48 km\nTraffic\nRoyal Viking Star\nObservation only\n7.04 km",
+        "originalHit": "Sonar"
+      },
+      "busy4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 64,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:36",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Skeld reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:36\n17.61 km\nSkeld\nKola wharf\n03:00\n15.24 km\nTern\nKrivak I\n02:48\n14.48 km\nTraffic\nRoyal Viking Star\nObservation only\n7.04 km",
+        "active": "Sonar"
+      },
+      "running4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 64,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:37",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:35\n17.61 km\nSkeld\nKola wharf\n02:59\n15.24 km\nTern\nKrivak I\n02:47\n14.47 km\nTraffic\nRoyal Viking Star\nObservation only\n7.03 km",
+        "active": "Sonar"
+      },
+      "report4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 123,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km",
+        "originalHit": "Sonar"
+      },
+      "tab1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 123,
+        "focus": "C04",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 123,
+        "focus": "C05",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 5,
+        "overflow": 123,
+        "focus": "C07",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 120,
+        "overflow": 123,
+        "focus": "C06",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab5": {
+        "buttons": {
+          "deskClose": {
+            "x": 1182.0625,
+            "y": 125,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1142.25,
+            "y": 177,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 857,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1057,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 857,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1057,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 122,
+        "overflow": 123,
+        "focus": "P8",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "failures": [],
+      "initial": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:00",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.25 km"
+      },
+      "busy1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:00",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.25 km",
+        "active": "Sonar"
+      },
+      "running1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "stopped": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "reopened": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "report1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km",
+        "originalHit": "Sonar"
+      },
+      "selected": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C05",
+        "inside": true,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km"
+      },
+      "busy2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km",
+        "active": "Sonar"
+      },
+      "running2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:13",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:59\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.17 km",
+        "active": "Sonar"
+      },
+      "report2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:24",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Tern reported",
+        "hint": "PAUSED · Sonar · Tern reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:48\n17.60 km\nTern\nKrivak I\n03:00\n14.58 km\nTraffic\nRoyal Viking Star\nObservation only\n7.11 km",
+        "originalHit": "Sonar"
+      },
+      "busy3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:24",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Tern reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:48\n17.60 km\nTern\nKrivak I\n03:00\n14.58 km\nTraffic\nRoyal Viking Star\nObservation only\n7.11 km",
+        "active": "Sonar"
+      },
+      "running3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:25",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:47\n17.60 km\nTern\nKrivak I\n02:59\n14.57 km\nTraffic\nRoyal Viking Star\nObservation only\n7.10 km",
+        "active": "Sonar"
+      },
+      "report3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:36",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Skeld reported",
+        "hint": "PAUSED · Sonar · Skeld reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:36\n17.61 km\nSkeld\nKola wharf\n03:00\n15.24 km\nTern\nKrivak I\n02:48\n14.48 km\nTraffic\nRoyal Viking Star\nObservation only\n7.04 km",
+        "originalHit": "Sonar"
+      },
+      "busy4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:36",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Skeld reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:36\n17.61 km\nSkeld\nKola wharf\n03:00\n15.24 km\nTern\nKrivak I\n02:48\n14.48 km\nTraffic\nRoyal Viking Star\nObservation only\n7.04 km",
+        "active": "Sonar"
+      },
+      "running4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:37",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:35\n17.61 km\nSkeld\nKola wharf\n02:59\n15.24 km\nTern\nKrivak I\n02:47\n14.47 km\nTraffic\nRoyal Viking Star\nObservation only\n7.03 km",
+        "active": "Sonar"
+      },
+      "report4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km",
+        "originalHit": "Sonar"
+      },
+      "tab1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C04",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C05",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C07",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C06",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab5": {
+        "buttons": {
+          "deskClose": {
+            "x": 1333.515625,
+            "y": 125,
+            "width": 77.484375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1285.734375,
+            "y": 177,
+            "width": 125.265625,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1017,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1217,
+            "y": 219,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1017,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1217,
+            "y": 261,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "P8",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "failures": [],
+      "initial": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:00",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.25 km"
+      },
+      "busy1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:00",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.25 km",
+        "active": "Sonar"
+      },
+      "running1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "stopped": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "reopened": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:01",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Traffic\nRoyal Viking Star\nObservation only\n7.24 km",
+        "active": "Sonar"
+      },
+      "report1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km",
+        "originalHit": "Sonar"
+      },
+      "selected": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C05",
+        "inside": true,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km"
+      },
+      "busy2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:12",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Kelda reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n03:00\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.18 km",
+        "active": "Sonar"
+      },
+      "running2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:13",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:59\n17.60 km\nTraffic\nRoyal Viking Star\nObservation only\n7.17 km",
+        "active": "Sonar"
+      },
+      "report2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:24",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Tern reported",
+        "hint": "PAUSED · Sonar · Tern reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:48\n17.60 km\nTern\nKrivak I\n03:00\n14.58 km\nTraffic\nRoyal Viking Star\nObservation only\n7.11 km",
+        "originalHit": "Sonar"
+      },
+      "busy3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:24",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Tern reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:48\n17.60 km\nTern\nKrivak I\n03:00\n14.58 km\nTraffic\nRoyal Viking Star\nObservation only\n7.11 km",
+        "active": "Sonar"
+      },
+      "running3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:25",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:47\n17.60 km\nTern\nKrivak I\n02:59\n14.57 km\nTraffic\nRoyal Viking Star\nObservation only\n7.10 km",
+        "active": "Sonar"
+      },
+      "report3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:36",
+        "station": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Skeld reported",
+        "hint": "PAUSED · Sonar · Skeld reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:36\n17.61 km\nSkeld\nKola wharf\n03:00\n15.24 km\nTern\nKrivak I\n02:48\n14.48 km\nTraffic\nRoyal Viking Star\nObservation only\n7.04 km",
+        "originalHit": "Sonar"
+      },
+      "busy4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:36",
+        "station": "Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · N to advance",
+        "hint": "PAUSED · Sonar · Skeld reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:36\n17.61 km\nSkeld\nKola wharf\n03:00\n15.24 km\nTern\nKrivak I\n02:48\n14.48 km\nTraffic\nRoyal Viking Star\nObservation only\n7.04 km",
+        "active": "Sonar"
+      },
+      "running4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": false,
+        "time": "00:37",
+        "station": "Watch\n11 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar",
+        "hint": "32× · Running to next event · N to stop",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Kelda\nBoris Chilikin\n02:35\n17.61 km\nSkeld\nKola wharf\n02:59\n15.24 km\nTern\nKrivak I\n02:47\n14.47 km\nTraffic\nRoyal Viking Star\nObservation only\n7.03 km",
+        "active": "Sonar"
+      },
+      "report4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "deskClose",
+        "inside": false,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km",
+        "originalHit": "Sonar"
+      },
+      "tab1": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C04",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab2": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C05",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab3": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C07",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab4": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "C06",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      },
+      "tab5": {
+        "buttons": {
+          "deskClose": {
+            "x": 1822.0625,
+            "y": 341,
+            "width": 68.9375,
+            "height": 40,
+            "visible": true
+          },
+          "openReports": {
+            "x": 1782.25,
+            "y": 393,
+            "width": 108.75,
+            "height": 36,
+            "visible": true
+          },
+          "Sonar": {
+            "x": 1497,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Periscope": {
+            "x": 1697,
+            "y": 435,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Visual": {
+            "x": 1497,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          },
+          "Radar": {
+            "x": 1697,
+            "y": 477,
+            "width": 194,
+            "height": 36,
+            "visible": true
+          }
+        },
+        "clear": true,
+        "fits": true,
+        "scroll": 0,
+        "overflow": 0,
+        "focus": "P8",
+        "inside": true,
+        "paused": true,
+        "time": "00:48",
+        "station": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Petrel reported",
+        "hint": "PAUSED · Sonar · Petrel reported",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "selected": "C05",
+        "rows": "Petrel\nVictor III\n03:00\n12.95 km\nKelda\nBoris Chilikin\n02:24\n17.61 km\nSkeld\nKola wharf\n02:48\n15.22 km\nTern\nKrivak I\n02:36\n14.37 km\nTraffic\nRoyal Viking Star\nObservation only\n6.97 km"
+      }
+    }
+  ],
+  "errors": []
+}

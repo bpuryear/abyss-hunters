@@ -1,0 +1,307 @@
+{
+  "baseline": false,
+  "sha256": "95dfe5f69ad0d63ac6151c9cd96ad74f9167b670d63326e58060870a186dcd2a",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [
+        {
+          "stage": "restore",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "external",
+          "ring": true,
+          "rect": {
+            "x": 1068.1875,
+            "y": 787.046875,
+            "width": 355.8125,
+            "height": 40.953125,
+            "top": 787.046875,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1068.1875
+          },
+          "measure": "false",
+          "distance": ""
+        },
+        {
+          "stage": "markA",
+          "hint": "Water 12% rising\nMark A · Enter or click · Esc ends",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": false,
+          "rect": {
+            "x": 1115.484375,
+            "y": 762.09375,
+            "width": 308.515625,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1115.484375
+          },
+          "measure": "true",
+          "distance": "Choose start"
+        },
+        {
+          "stage": "markB",
+          "hint": "Water 12% rising\nMark B · Enter or click · Esc ends",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": false,
+          "rect": {
+            "x": 1116.015625,
+            "y": 762.09375,
+            "width": 307.984375,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1116.015625
+          },
+          "measure": "true",
+          "distance": "Choose end"
+        },
+        {
+          "stage": "placed",
+          "hint": "Water 12% rising\nMeasure again · Enter or click · Esc ends",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": false,
+          "rect": {
+            "x": 1049.15625,
+            "y": 762.09375,
+            "width": 374.84375,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1049.15625
+          },
+          "measure": "true",
+          "distance": "6.48 km"
+        },
+        {
+          "stage": "ended",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": true,
+          "rect": {
+            "x": 1068.1875,
+            "y": 787.046875,
+            "width": 355.8125,
+            "height": 40.953125,
+            "top": 787.046875,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1068.1875
+          },
+          "measure": "false",
+          "distance": "6.48 km"
+        },
+        {
+          "stage": "seek",
+          "hint": "Water 12% rising\nNext event · N to stop",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": true,
+          "rect": {
+            "x": 1209.71875,
+            "y": 762.09375,
+            "width": 214.28125,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1209.71875
+          },
+          "measure": "false",
+          "distance": "6.48 km"
+        },
+        {
+          "stage": "event",
+          "hint": "Water 17% rising\nBergen near West exit · Compare exits",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": true,
+          "rect": {
+            "x": 1060.203125,
+            "y": 762.09375,
+            "width": 363.796875,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1060.203125
+          },
+          "measure": "false",
+          "distance": "6.48 km"
+        },
+        {
+          "stage": "watch",
+          "hint": "Water 17% rising\nBergen near West exit · Compare exits",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "logClock",
+          "ring": true,
+          "rect": {
+            "x": 1060.203125,
+            "y": 762.09375,
+            "width": 363.796875,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1060.203125
+          },
+          "measure": "false",
+          "distance": "6.48 km"
+        },
+        {
+          "stage": "back",
+          "hint": "Water 17% rising\nBergen near West exit · Compare exits",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": true,
+          "rect": {
+            "x": 1060.203125,
+            "y": 762.09375,
+            "width": 363.796875,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1060.203125
+          },
+          "measure": "false",
+          "distance": "6.48 km"
+        },
+        {
+          "stage": "settled",
+          "hint": "Water 17% rising\nBergen near West exit · Compare exits",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "ring": true,
+          "rect": {
+            "x": 1060.203125,
+            "y": 762.09375,
+            "width": 363.796875,
+            "height": 65.90625,
+            "top": 762.09375,
+            "right": 1424,
+            "bottom": 828,
+            "left": 1060.203125
+          },
+          "measure": "false",
+          "distance": "6.48 km"
+        }
+      ],
+      "history": "Heavy seas building. Stay at least 15 m below.\nDrive patch window closed\nSable hit. Drive damaged · speed limited. Flooding.\nBergen · Berth reopened. Under way.\nBergen · Berth closed. Slowing to a stop.\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "losses": []
+}

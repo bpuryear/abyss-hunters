@@ -1,0 +1,382 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "986416409f2be4d25e5a0c91188f958edc9d543ba50822bfb69f6fdebb0a60f1",
+  "runs": [
+    {
+      "id": "1440-7",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 7,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:12:42Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"none\",\"at\":null,\"time\":762,\"reliefAvailable\":true}},\"journal\":null,\"check\":3509777633}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:12:42 UTC\n\nMorrow’s request remains open.\n\nLark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.\n\nStorm forecast for North Haven at 06:20 UTC.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 545.140625,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n12 min 42 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n12 min 42 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:12:42 return\n\nMorrow’s passengers were still waiting when Sable returned. Sable returned before the ferry deadline.\n\nAssignment incomplete · 12 min 42 s at sea\nView return\n\nBack to port",
+          "focus": "portBack",
+          "width": 1152,
+          "height": 510.140625,
+          "issues": []
+        },
+        "orders": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · 06:15 UTC · Lark will cover the ferry and cancel its supply run.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 752.09375,
+          "issues": []
+        },
+        "reopened": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · 06:15 UTC · Lark will cover the ferry and cancel its supply run.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 752.09375,
+          "issues": []
+        },
+        "radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\n18 June · 06:15 UTC · Lark took Morrow’s passengers and cancelled her supply run.\n\nHMS Sable remained in port. The West Pier pickup window closed at 06:20.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "",
+          "width": 490,
+          "height": 573.4375,
+          "issues": []
+        },
+        "ending": {
+          "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n12 min 42 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:12:42 return\n\nMorrow’s passengers were still waiting when Sable returned. Sable returned before the ferry deadline.\n\nAssignment incomplete · 12 min 42 s at sea\nView return\n\n18 June · 06:15 UTC · Lark took Morrow’s passengers and cancelled her supply run.\n\n19 June · Faslane · Sable remained in port. The West Pier pickup window closed at 06:20.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen",
+          "focus": "reviewHome",
+          "width": 1152,
+          "height": 796.5625,
+          "issues": []
+        },
+        "rewound": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · 06:15 UTC · Lark will cover the ferry and cancel its supply run.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 752.09375,
+          "issues": []
+        }
+      },
+      "choices": [
+        "explore",
+        "replacement"
+      ],
+      "departure": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "replacement",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-19T06:00:00Z",
+        "calendar": "1984-06-19T06:00:00Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "ferry-deadline-in-port",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "none",
+          "at": null,
+          "time": 762,
+          "reliefAvailable": true
+        }
+      },
+      "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+      "restored": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left"
+    },
+    {
+      "id": "1920-7",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 7,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:12:42Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"none\",\"at\":null,\"time\":762,\"reliefAvailable\":true}},\"journal\":null,\"check\":3509777633}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:12:42 UTC\n\nMorrow’s request remains open.\n\nLark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.\n\nStorm forecast for North Haven at 06:20 UTC.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 456.28125,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n12 min 42 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n12 min 42 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:12:42 return\n\nMorrow’s passengers were still waiting when Sable returned. Sable returned before the ferry deadline.\n\nAssignment incomplete · 12 min 42 s at sea\nView return\n\nBack to port",
+          "focus": "portBack",
+          "width": 960,
+          "height": 427.828125,
+          "issues": []
+        },
+        "orders": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · 06:15 UTC · Lark will cover the ferry and cancel its supply run.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 628.390625,
+          "issues": []
+        },
+        "reopened": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · 06:15 UTC · Lark will cover the ferry and cancel its supply run.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 628.390625,
+          "issues": []
+        },
+        "radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\n18 June · 06:15 UTC · Lark took Morrow’s passengers and cancelled her supply run.\n\nHMS Sable remained in port. The West Pier pickup window closed at 06:20.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "",
+          "width": 490,
+          "height": 479.859375,
+          "issues": []
+        },
+        "ending": {
+          "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n12 min 42 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:12:42 return\n\nMorrow’s passengers were still waiting when Sable returned. Sable returned before the ferry deadline.\n\nAssignment incomplete · 12 min 42 s at sea\nView return\n\n18 June · 06:15 UTC · Lark took Morrow’s passengers and cancelled her supply run.\n\n19 June · Faslane · Sable remained in port. The West Pier pickup window closed at 06:20.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen",
+          "focus": "reviewHome",
+          "width": 960,
+          "height": 667.859375,
+          "issues": []
+        },
+        "rewound": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · 06:15 UTC · Lark will cover the ferry and cancel its supply run.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 24–29 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 628.390625,
+          "issues": []
+        }
+      },
+      "choices": [
+        "explore",
+        "replacement"
+      ],
+      "departure": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "replacement",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-19T06:00:00Z",
+        "calendar": "1984-06-19T06:00:00Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "ferry-deadline-in-port",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "none",
+          "at": null,
+          "time": 762,
+          "reliefAvailable": true
+        }
+      },
+      "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+      "restored": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left"
+    },
+    {
+      "id": "1440-8",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 8,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:13:52Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"none\",\"at\":null,\"time\":832,\"reliefAvailable\":false}},\"journal\":null,\"check\":4118289964}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:13:52 UTC\n\nMorrow’s request remains open.\n\nLark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.\nPassengers still waiting. Morrow requests a weather report.\n\nStorm forecast for North Haven at 06:20 UTC.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 601.734375,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n13 min 52 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n13 min 52 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:13:52 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nAssignment incomplete · 13 min 52 s at sea\nView return\n\nBack to port",
+          "focus": "portBack",
+          "width": 1152,
+          "height": 510.140625,
+          "issues": []
+        },
+        "orders": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Morrow’s request remains open.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Lark unavailable from departure · Supplies at West Pier.\n\nPassengers still waiting · Weather report requested.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nWeather survey\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWithout a weather report, Morrow will stay at Linden Roads.\n\nEast exit 7.4 km, West 8.3 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 784.640625,
+          "issues": []
+        },
+        "reopened": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Morrow’s request remains open.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Lark unavailable from departure · Supplies at West Pier.\n\nPassengers still waiting · Weather report requested.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nWeather survey\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWithout a weather report, Morrow will stay at Linden Roads.\n\nEast exit 7.4 km, West 8.3 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 784.640625,
+          "issues": []
+        },
+        "radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\n18 June · 06:15 UTC · No relief vessel reached Morrow.\n\nHMS Sable remained in port. The West Pier pickup window closed at 06:20.\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "",
+          "width": 490,
+          "height": 676.9375,
+          "issues": []
+        },
+        "ending": {
+          "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n13 min 52 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:13:52 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nAssignment incomplete · 13 min 52 s at sea\nView return\n\n18 June · 06:15 UTC · No relief vessel reached Morrow.\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\n19 June · Faslane · Sable remained in port. The West Pier pickup window closed at 06:20.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen",
+          "focus": "reviewHome",
+          "width": 1152,
+          "height": 854.296875,
+          "issues": []
+        },
+        "rewound": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Morrow’s request remains open.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Lark unavailable from departure · Supplies at West Pier.\n\nPassengers still waiting · Weather report requested.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nWeather survey\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWithout a weather report, Morrow will stay at Linden Roads.\n\nEast exit 7.4 km, West 8.3 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 784.640625,
+          "issues": []
+        }
+      },
+      "choices": [
+        "explore",
+        "replacement",
+        "survey"
+      ],
+      "departure": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "replacement",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-19T06:00:00Z",
+        "calendar": "1984-06-19T06:00:00Z",
+        "seed": 8,
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast",
+          "ferry-deadline-in-port",
+          "west-pier-replacement",
+          "morrow-window",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "none",
+          "at": null,
+          "time": 832,
+          "reliefAvailable": false
+        }
+      },
+      "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+      "restored": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left"
+    },
+    {
+      "id": "1920-8",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 8,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:13:52Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"none\",\"at\":null,\"time\":832,\"reliefAvailable\":false}},\"journal\":null,\"check\":4118289964}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:13:52 UTC\n\nMorrow’s request remains open.\n\nLark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.\nPassengers still waiting. Morrow requests a weather report.\n\nStorm forecast for North Haven at 06:20 UTC.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 479.859375,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n13 min 52 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n13 min 52 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:13:52 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nAssignment incomplete · 13 min 52 s at sea\nView return\n\nBack to port",
+          "focus": "portBack",
+          "width": 960,
+          "height": 427.828125,
+          "issues": []
+        },
+        "orders": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Morrow’s request remains open.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Lark unavailable from departure · Supplies at West Pier.\n\nPassengers still waiting · Weather report requested.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nWeather survey\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWithout a weather report, Morrow will stay at Linden Roads.\n\nEast exit 7.4 km, West 8.3 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 655.5,
+          "issues": []
+        },
+        "reopened": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Morrow’s request remains open.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Lark unavailable from departure · Supplies at West Pier.\n\nPassengers still waiting · Weather report requested.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nWeather survey\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWithout a weather report, Morrow will stay at Linden Roads.\n\nEast exit 7.4 km, West 8.3 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 655.5,
+          "issues": []
+        },
+        "radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\n18 June · 06:15 UTC · No relief vessel reached Morrow.\n\nHMS Sable remained in port. The West Pier pickup window closed at 06:20.\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "",
+          "width": 490,
+          "height": 542.53125,
+          "issues": []
+        },
+        "ending": {
+          "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n13 min 52 s\nCommand review\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:13:52 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nAssignment incomplete · 13 min 52 s at sea\nView return\n\n18 June · 06:15 UTC · No relief vessel reached Morrow.\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\n19 June · Faslane · Sable remained in port. The West Pier pickup window closed at 06:20.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen",
+          "focus": "reviewHome",
+          "width": 960,
+          "height": 716,
+          "issues": []
+        },
+        "rewound": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Morrow’s request remains open.\n\n18 June 06:20 · Storm forecast for North Haven.\n\n19 June 06:00 · Lark unavailable from departure · Supplies at West Pier.\n\nPassengers still waiting · Weather report requested.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 26–30 min\nWest · 25–30 min\nPREVIEW ORDERS\nPier supplies\nWeather survey\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nWithout a weather report, Morrow will stay at Linden Roads.\n\nEast exit 7.4 km, West 8.3 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 655.5,
+          "issues": []
+        }
+      },
+      "choices": [
+        "explore",
+        "replacement",
+        "survey"
+      ],
+      "departure": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "replacement",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-19T06:00:00Z",
+        "calendar": "1984-06-19T06:00:00Z",
+        "seed": 8,
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast",
+          "ferry-deadline-in-port",
+          "west-pier-replacement",
+          "morrow-window",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "none",
+          "at": null,
+          "time": 832,
+          "reliefAvailable": false
+        }
+      },
+      "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+      "restored": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left"
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

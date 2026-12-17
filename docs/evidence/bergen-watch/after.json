@@ -1,0 +1,249 @@
+{
+  "baseline": false,
+  "sha256": "1b34c4539e2531e79c7dd8386812c5ee88375c59c6aa21912b9e44f39612b964",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [],
+      "early": {
+        "before": {
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "event": {
+        "before": {
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, current"
+      },
+      "later": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, 00:11 earlier, patrol held at 08:52"
+      },
+      "reload": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, 00:11 earlier, patrol held at 08:52"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [],
+      "early": {
+        "before": {
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "event": {
+        "before": {
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, current"
+      },
+      "later": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, 00:11 earlier, patrol held at 08:52"
+      },
+      "reload": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, 00:11 earlier, patrol held at 08:52"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "steps": [],
+      "early": {
+        "before": {
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "event": {
+        "before": {
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, current"
+      },
+      "later": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, 00:11 earlier, patrol held at 08:52"
+      },
+      "reload": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]"
+        },
+        "entries": [
+          {
+            "time": 521,
+            "text": "Traffic · Bergen near West exit"
+          }
+        ],
+        "count": "1 of 7",
+        "review": "08:41, 00:11 earlier, patrol held at 08:52"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": []
+}

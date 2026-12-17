@@ -36,3 +36,40 @@ WIDTH=1280 OUT=results/crew-large node tools/crewdesk108.mjs
 WIDTH=960 OUT=results/crew-small node tools/crewdesk108.mjs
 npm test
 ```
+
+### Speed during a held event
+
+For #102 and #214, restore Petrel's impact at 00:36, open Watch with K, then press Escape. Before pressing Space the player should know which speed will resume. [Before](evidence/held-time/before.jpg) at 1440×900 and 120%, 32× began at x=1508. Now the time bar uses the existing cycle button when the row of six speeds would crowd the clock. [Watch at 32×](evidence/held-time/120-32-watch.jpg) and [back at 4×](evidence/held-time/120-4-back.jpg) show the selected rate alongside the deadline.
+
+| Interface at 120% | Previous bar width | New width | Selector |
+|---|---:|---:|---|
+| 1280×720 | 1356 | 1280 | Cycle |
+| 1366×768 | 1551 | 1366 | Cycle |
+| 1440×900 | 1551 | 1440 | Cycle |
+| 1920×1080 | 1920 | 1920 | Six buttons |
+
+At 100% all four retained six buttons. Clock text stayed at 15.2 px and 16 px respectively for 100% and 120%. The [baseline](evidence/held-time/before.json) on 847c3ef used keyboard fallback for 13 unreachable mouse targets. The [replay](evidence/held-time/report.json) passed 60/60 mouse and 60/60 keyboard selections including the return to 1440. All six Watch round trips held 00:36 through Escape. Space reached 00:37 and 00:40 after one simulated browser second at 1× and 4×, and 00:44 after 250 ms at 32× with reduced motion.
+
+The first fix intermittently lost focus to the page when the browser hid a button before resize fired. Transferring focus when the hidden button loses it passed [20 switches](evidence/held-time/resize.json) at 32×. [Next event](evidence/held-time/seeking.jpg) used temporary 32× and paused at 02:12 at 1×. With cinematic motion enabled, manual 32× slowed to 1× during [Aftermath](evidence/held-time/aftermath.jpg) at 00:41 with play continuing. Both [transitions](evidence/held-time/transitions.json) retained 1× when widened.
+
+Two separate Astra readers each saw one screenshot. One expected Space to resume at 4× after Escape. The other recognized a 32× run until the next event and N to stop early. Both questioned whether damaging Petrel completed the hunt while auto helm steered east. Refer that ambiguity to #2. These are agent impressions. Human comprehension, Safari and M2 performance remain unverified.
+
+Run with Linux Chromium and Playwright after npm run build. For the historical comparison supply BUILD pointing to the earlier HTML and add --baseline to the first replay. Each run records the build hash, input packet and browser version.
+
+```sh
+OUT=results/held node tools/held-time.mjs
+OUT=results/held-focus node tools/held-time.mjs --resize
+OUT=results/held-events node tools/held-time.mjs --transitions
+```
+
+### Petrel damage and assignment credit
+
+[#2](https://github.com/bpuryear/abyss-hunters/issues/2#issuecomment-7814354705) · #102 · #22. The [old objective](evidence/petrel-credit/before.jpg) repeated the opening order after impact. The replacement uses the publicly visible assigned record. It leaves the helm destination, event banner and Watch history alone.
+
+- [00:35](evidence/petrel-credit/1440-35-back.jpg) · Auto is already steering toward East. Petrel is under way.
+- [00:36](evidence/petrel-credit/1440-36-back.jpg) and [00:41](evidence/petrel-credit/1440-41-back.jpg) · The impact damages Petrel. Step 1 says sinking Petrel unlocks the exit hold. [Tern selected with manual helm and West](evidence/petrel-credit/1440-36-manual-back.jpg) retains that objective.
+- [01:12](evidence/petrel-credit/1440-72-back.jpg) · A separate branch fires again at 00:36. Step 2 replaces the hint on completion. In a controlled clear circle the hold remains zero at 01:11, earns one second at 01:12 and completes at 01:23. The circle placement is a unit fixture only.
+
+Five independent Astra sessions saw the same 1440×900 still immediately after Escape. Each was asked what had been accomplished, why the boat was heading east and what to do next. All five identified damage, Auto's destination and the remaining requirement to sink Petrel before the hold. Several inferred that Tern influenced the choice of route. The screen does not establish that motive. The prompt named east. This measures interpretation of one image within a single model family. Human play and unaided discovery remain open.
+
+Rebuild with `npm run build && npm run offline`. Run `node --test petrel-credit.test.js` for credit, disclosure and withdrawal guards. Run `node tools/held-time.mjs --assignment` for the [Watch returns](evidence/petrel-credit/after.json). Supply BUILD pointing to the offline HTML from 12ffeb8 and add --baseline for the [previous wording](evidence/petrel-credit/before.json). These runs use 1440×900 at 120% and 1920×1080 at 100%, following the owner's desktop and laptop scope. Run without flags to repeat the held speed checks.

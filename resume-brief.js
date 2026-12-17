@@ -2,9 +2,14 @@ import {clock} from './operations.js'
 import {occupied} from './traffic.js'
 import {supportState,workrooms} from './support.js'
 
+function assignmentLabel(b){
+  if(!b?.patrol204)return ''
+  return b.expiredAt?'Assignment expired':b.secured?'Assignment complete':'Assignment due '+clock(b.assignmentDue)
+}
+
 // The input journal also contains rejected commands. Show standing orders
 // from the reconstructed boat, never the last attempted button press.
-export function resumeBrief(s,pauseKey='Space'){
+export function resumeBrief(s,pauseKey='Space',compareWith=null){
   const b=s.battle
   if(!b?.survey164)return null
   const t=b.traffic
@@ -29,16 +34,19 @@ export function resumeBrief(s,pauseKey='Space'){
   jobs.sort((a,b)=>a.seconds-b.seconds)
   const heading=String(Math.round(s.targetHeading)%360).padStart(3,'0')
   const selected=s.goal.name+' selected'
-  const assignment=!b.patrol204?'':
-    b.expiredAt?'Assignment expired':b.secured?'Assignment complete':'Assignment due '+clock(b.assignmentDue)
-  const activity=jobs.length?jobs.map(job=>job.text).join(' · '):assignment||b.weather
+  // Only spoken save choices supply a peer. Keep shared outcomes behind
+  // pending work, which may be the only difference between the checkpoints.
+  const assignment=assignmentLabel(b),peer=assignmentLabel(compareWith?.battle)
+  const lead=assignment&&peer&&assignment!==peer
+  const activity=jobs.length?jobs.map(job=>job.text).join(' · '):lead?'':assignment||b.weather
   // The work line may already hold three jobs. Keep the local deadline
   // alongside traffic when work is pending, separate from patrol time left.
   const booking=b.exitBooking?t[b.exitBooking.lane].name+' booked':''
-  const window=[booking,east,!booking&&'Chart paused',jobs.length>0&&assignment,pauseKey+' to resume']
+  const window=[booking,east,!booking&&'Chart paused',jobs.length>0&&!lead&&assignment,pauseKey+' to resume']
   return {
     orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m'+(b.wake?.run?' · Result pending':''),
-    status:selected+' · '+activity,
+    ...(lead&&{lead:assignment}),
+    status:[selected,activity].filter(Boolean).join(' · '),
     booking,
     window:window.filter(Boolean).join(' · ')
   }

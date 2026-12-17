@@ -8,9 +8,9 @@ The owner accepts breaking changes to old saves. Change simulation rules and sta
 
 Give players direct controls for each order. Never add a guide button that chooses a solution, performs a sequence or takes over the boat. Keep previews and comparisons free of orders.
 
-## Standing priority · Sandbox systems first
+## Standing priority · Sandbox Campaign
 
-Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
+Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. The [Sandbox Campaign](https://github.com/bpuryear/abyss-hunters/issues/223) is the core game. Start with a named captain, a playable 1984 patrol and a second departure shaped by its consequences. Follow the [live build order](https://github.com/bpuryear/abyss-hunters/issues/1). Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
 
 Autonomously develop PROJECT ABYSS into the definitive modern submarine warfare simulation and spiritual successor to Cold Waters, Silent Hunter, Silent Waters, and Sea Power.
 

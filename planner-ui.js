@@ -29,6 +29,11 @@ const missions={
   drill:['Coastal drill','Introductory','Hunt Petrel and return through either exit on a short coastal route.']
 }
 
+function transitLabel({name,role,nation}){
+  const includesRole=name.toLowerCase().endsWith(' '+role.toLowerCase())
+  return (includesRole?[name,nation]:[name,role,nation]).join(' · ')
+}
+
 export function chooseEncounter(show,launch){
   let region=2,mission='battle',long=false
   let chosenOuter=false,watch=0,chosenHelm
@@ -71,7 +76,7 @@ export function chooseEncounter(show,launch){
             <select id="transitHull">
               <option value="">Scheduled traffic</option>
               ${[1987,1917,1943,1944].map(year=>'<optgroup label="'+year+' · '+regions.find(r=>r.year===year).name+'">'+
-                navalRegister.filter(v=>v.year===year).map(v=>'<option value="transit-'+v.model+'">'+v.name+' · '+v.role+' · '+v.nation+'</option>').join('')+'</optgroup>').join('')}
+                navalRegister.filter(v=>v.year===year).map(v=>'<option value="transit-'+v.model+'">'+transitLabel(v)+'</option>').join('')+'</optgroup>').join('')}
             </select>
           </label>
           <dl>
@@ -236,7 +241,7 @@ export function chooseEncounter(show,launch){
     get('#crossingChoice').hidden=mission!=='drill'
     get('#planDifficulty').textContent=difficulty
     get('#planStart').textContent=paused?'Paused chart':'Live exterior'
-    get('#planFacts').textContent='Sable · '+regions[areaIndex()].year
+    get('#planFacts').textContent='Sable · '+regions[transitRegion(mode())].year
     if(sheet.hidden)map.textContent=location()
     for(const el of root.querySelectorAll('[data-helm]'))el.setAttribute('aria-pressed',String(el.dataset.helm===(helm??(outer?'auto':'manual'))))
     get('#crewScope').textContent=[

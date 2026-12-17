@@ -1,0 +1,301 @@
+{
+  "reference": "9be23875",
+  "game": {
+    "bytes": 22627300,
+    "sha256": "f381905e892f28353057d0246786a60cd25e09914ea257a897b34fdf1e6f4568"
+  },
+  "previous": {
+    "bytes": 16402234,
+    "sha256": "fc00360365239118a52aa9e173955311756e05a182f25cd11c154b174bb2ed57"
+  },
+  "admiralty": {
+    "bytes": 22715065,
+    "sha256": "80ed4717d44db72f0f14feb82f35460fefe0a9f087d0112dd80ffa3dd5a523f6"
+  },
+  "localCombined": {
+    "bytes": 22992288,
+    "sha256": "ba6d9bc61d983939c3eecc7a88a87e0d5b139147652e3c40a0d16148148e395d"
+  },
+  "runtime": "156.0.8078.79",
+  "renderer": "SwiftShader",
+  "seed": 5,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "legacyDamageMatchingShots": [
+    "C04-before.jpg",
+    "C04-t17.jpg",
+    "C04-t18.jpg",
+    "C04-t19.jpg",
+    "C04-t20.jpg"
+  ],
+  "deck": [
+    "ticonderoga detail [ -20.09, 26.17, 32.58 ] 16.51 m",
+    "ticonderoga reopened [ -20.09, 26.17, 32.58 ] 16.51 m",
+    "ticonderoga drag [ -17.01, 26.17, 27.66 ] 16.51 m",
+    "ticonderoga wheel [ -24.37, 27, 30.88 ] 21.19 m",
+    "ticonderoga returned [ -242.62, 50.65, -96.68 ] 274.80 m",
+    "ticonderoga escape [ -20.09, 26.17, 32.58 ] 16.51 m",
+    "ticonderoga matched [ -249.62, 56.35, -0.02 ] 249.85 m",
+    "nimitz detail [ 47.57, 49.82, 20.6 ] 16.49 m",
+    "nimitz reopened [ 47.57, 49.82, 20.6 ] 16.49 m",
+    "nimitz drag [ 48.72, 49.82, 26.29 ] 16.49 m",
+    "nimitz wheel [ 51.85, 50.66, 18.89 ] 21.17 m",
+    "nimitz returned [ 466.91, 94.86, -186.04 ] 486.04 m",
+    "nimitz escape [ 47.57, 49.82, 20.6 ] 16.49 m",
+    "nimitz matched [ -249.53, 56.71, 0.01 ] 283.46 m"
+  ],
+  "bench": {
+    "node": "v24.22.3",
+    "os": "linux",
+    "arch": "x64",
+    "unpackMs": {
+      "samples": 100,
+      "median": 2.686213,
+      "p95": 6.789239
+    },
+    "movingMs": {
+      "samples": 100,
+      "median": 0.010521,
+      "p95": 0.023714
+    },
+    "pausedMs": {
+      "samples": 100,
+      "median": 6e-06,
+      "p95": 1.1e-05
+    },
+    "distantMs": {
+      "samples": 100,
+      "median": 7e-06,
+      "p95": 1.2e-05
+    }
+  },
+  "passes": [
+    {
+      "id": "nimitz",
+      "triangles": 17152,
+      "distant": 14468,
+      "reductionPct": 15.6483209,
+      "side": 0.9999019,
+      "top": 1,
+      "clipMaxErrorMetres": 2.949485285041786e-07
+    },
+    {
+      "id": "forrestal",
+      "triangles": 17018,
+      "distant": 14334,
+      "reductionPct": 15.771536,
+      "side": 0.9995101,
+      "top": 1,
+      "clipMaxErrorMetres": 2.949485285041786e-07
+    },
+    {
+      "id": "kittyhawk",
+      "triangles": 17680,
+      "distant": 14960,
+      "reductionPct": 15.3846154,
+      "side": 0.9998353,
+      "top": 1,
+      "clipMaxErrorMetres": 2.949485285041786e-07
+    },
+    {
+      "id": "kiev",
+      "triangles": 18182,
+      "distant": 17138,
+      "reductionPct": 5.7419426,
+      "side": 0.9996809,
+      "top": 1,
+      "clipMaxErrorMetres": 2.949485285041786e-07
+    },
+    {
+      "id": "kirov",
+      "triangles": 24322,
+      "distant": 15270,
+      "reductionPct": 37.2173341,
+      "side": 0.9993507,
+      "top": 1,
+      "clipMaxErrorMetres": 2.949485285041786e-07
+    },
+    {
+      "id": "kresta1",
+      "triangles": 18590,
+      "distant": 11942,
+      "reductionPct": 35.7611619,
+      "side": 0.9992026,
+      "top": 0.9999249,
+      "clipMaxErrorMetres": 2.034827620905927e-07
+    },
+    {
+      "id": "kresta2",
+      "triangles": 18462,
+      "distant": 11846,
+      "reductionPct": 35.8357708,
+      "side": 0.9977443,
+      "top": 1,
+      "clipMaxErrorMetres": 2.0608339157722153e-07
+    },
+    {
+      "id": "kynda",
+      "triangles": 13662,
+      "distant": 9426,
+      "reductionPct": 31.0057093,
+      "side": 0.9990845,
+      "top": 1,
+      "clipMaxErrorMetres": 1.8553213206811992e-07
+    },
+    {
+      "id": "ticonderoga",
+      "triangles": 16866,
+      "distant": 11418,
+      "reductionPct": 32.301672,
+      "side": 0.9976976,
+      "top": 1,
+      "clipMaxErrorMetres": 2.2492203478510105e-07
+    },
+    {
+      "id": "longbeach",
+      "triangles": 17122,
+      "distant": 10644,
+      "reductionPct": 37.8343651,
+      "side": 0.9982439,
+      "top": 1,
+      "clipMaxErrorMetres": 2.8581463538902235e-07
+    },
+    {
+      "id": "belknap",
+      "triangles": 13694,
+      "distant": 8250,
+      "reductionPct": 39.7546371,
+      "side": 0.9976517,
+      "top": 0.9998573,
+      "clipMaxErrorMetres": 2.167395951706237e-07
+    },
+    {
+      "id": "leahy",
+      "triangles": 13130,
+      "distant": 8340,
+      "reductionPct": 36.4813404,
+      "side": 0.997445,
+      "top": 1,
+      "clipMaxErrorMetres": 2.1128463542763883e-07
+    },
+    {
+      "id": "virginia",
+      "triangles": 14570,
+      "distant": 8654,
+      "reductionPct": 40.6039808,
+      "side": 0.9983023,
+      "top": 1,
+      "clipMaxErrorMetres": 2.314552984136285e-07
+    },
+    {
+      "id": "california",
+      "triangles": 15312,
+      "distant": 9270,
+      "reductionPct": 39.4592476,
+      "side": 0.9984912,
+      "top": 1,
+      "clipMaxErrorMetres": 2.3627596086377421e-07
+    },
+    {
+      "id": "leander",
+      "triangles": 16446,
+      "distant": 8374,
+      "reductionPct": 49.0818436,
+      "side": 0.9952255,
+      "top": 0.9998689,
+      "clipMaxErrorMetres": 1.4905999992276705e-07
+    },
+    {
+      "id": "type21",
+      "triangles": 15518,
+      "distant": 7366,
+      "reductionPct": 52.5325429,
+      "side": 0.9977928,
+      "top": 1,
+      "clipMaxErrorMetres": 1.5216806119453107e-07
+    },
+    {
+      "id": "bristol",
+      "triangles": 20766,
+      "distant": 10874,
+      "reductionPct": 47.6355581,
+      "side": 0.9976516,
+      "top": 1,
+      "clipMaxErrorMetres": 2.0088214772680423e-07
+    },
+    {
+      "id": "kashin",
+      "triangles": 19284,
+      "distant": 10312,
+      "reductionPct": 46.5256171,
+      "side": 0.9969703,
+      "top": 1,
+      "clipMaxErrorMetres": 1.8724473324650164e-07
+    },
+    {
+      "id": "grisha",
+      "triangles": 12742,
+      "distant": 8006,
+      "reductionPct": 37.1684194,
+      "side": 0.9979183,
+      "top": 1,
+      "clipMaxErrorMetres": 1.4905999992276705e-07
+    },
+    {
+      "id": "petya",
+      "triangles": 12710,
+      "distant": 6614,
+      "reductionPct": 47.9622345,
+      "side": 0.9920797,
+      "top": 1,
+      "clipMaxErrorMetres": 1.4905999992276705e-07
+    },
+    {
+      "id": "kidd",
+      "triangles": 16088,
+      "distant": 11148,
+      "reductionPct": 30.7061164,
+      "side": 0.9980255,
+      "top": 1,
+      "clipMaxErrorMetres": 2.2314599329144718e-07
+    },
+    {
+      "id": "knox",
+      "triangles": 12088,
+      "distant": 8018,
+      "reductionPct": 33.6697551,
+      "side": 0.9975841,
+      "top": 0.9989673,
+      "clipMaxErrorMetres": 1.7360733388903942e-07
+    },
+    {
+      "id": "garcia",
+      "triangles": 11724,
+      "distant": 7684,
+      "reductionPct": 34.4592289,
+      "side": 0.9970808,
+      "top": 0.9986188,
+      "clipMaxErrorMetres": 1.6421972488131555e-07
+    },
+    {
+      "id": "brooke",
+      "triangles": 10740,
+      "distant": 6968,
+      "reductionPct": 35.1210428,
+      "side": 0.9976531,
+      "top": 0.9986175,
+      "clipMaxErrorMetres": 1.6421972488131555e-07
+    },
+    {
+      "id": "adams",
+      "triangles": 12664,
+      "distant": 8536,
+      "reductionPct": 32.5963361,
+      "side": 0.9975026,
+      "top": 1,
+      "clipMaxErrorMetres": 1.7322675248876784e-07
+    }
+  ]
+}

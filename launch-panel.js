@@ -1,0 +1,87 @@
+import {contactStatus} from './contact-status.js'
+import {targets} from './war-patrol.js'
+import {available,prepSeconds} from './breakwater.js'
+import {clock} from './operations.js'
+import {canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
+
+const names={single:'Single',heavy:'Heavy',vls:'VLS'}
+const costs={
+  single:'One torpedo · one hit',
+  heavy:'One torpedo + the only heavy upgrade for both patrols · two hits',
+  vls:'One independent round per departure · one hit on a surface ship'
+}
+const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
+
+// A magazine choice spends nothing. Inspection and a crew order can
+// refer to different ships, but a launch must match the original order.
+export function updateLaunch(s,$,act,paused,following){
+  const b=s.battle,panel=$('tubePanel')
+  panel.hidden=!b?.career?.war
+  if(panel.hidden)return
+  const v=s.contacts.find(v=>v.id===b.selected)
+  const prep=b.prepared,flight=b.committed
+  const target=targets[flight??prep?.id??v?.id]
+  const ready=prep&&prep.readyAt<=s.time
+  const same=prep&&prep.id===v?.id
+  const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
+  // The tracking bar already shows the report countdown during a chase.
+  fire.hidden=flight?following:!same
+  fire.disabled=!ready||!same||!available(s,v,prep.kind)
+  fire.classList.remove('observationOnly')
+  if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
+  else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
+  back.hidden=!prep||same
+  if(!back.hidden)text(back,'Select '+target.name+' in Contacts')
+  const left=b.reportUntil?.[v?.id]-s.time
+  const job=b.observation
+  track.hidden=!canUpdate(s,v)&&!job?.id
+  track.disabled=!!job||left<=updateSeconds
+  if(!track.hidden)text(track,job?.id?'Updating '+s.contacts.find(u=>u.id===job.id).name+' · '+(job.until-s.time)+' s':
+    job?'Watch busy · '+(job.until-s.time)+' s':left<=updateSeconds?'Too late to update · Request a new report after expiry':
+    'Update '+v.name+' track · '+updateSeconds+' s')
+  const subject=v?.role==='Traffic'?'Traffic':v?.name
+  const label=target?.name??subject
+  text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
+  text($('weaponTarget'),flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected')
+  text($('ownWeapons').lastElementChild,flight?'In flight':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  $('ownWeapons').classList.toggle('ready',!!ready)
+  const inventory=!v&&!prep&&!flight
+  const eligible=available(s,v)||available(s,v,'vls')
+  for(const kind of Object.keys(names)){
+    const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
+    const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
+    const offered=inventory?stocked(b,kind):available(s,v,kind)
+    button.hidden=!!prep||!!flight||!inventory&&!eligible
+    button.disabled=!offered||!enough
+    const chosen=kind===b.choice
+    button.classList.toggle('magazineChoice',chosen)
+    if(inventory)button.setAttribute('aria-pressed',String(chosen))
+    else button.removeAttribute('aria-pressed')
+    button.title=costs[kind]
+    const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s · 1 left'):
+      kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s'
+    text(button,offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
+  }
+  act('standDown').hidden=!prep
+  const meter=$('tubeMeter')
+  meter.hidden=!prep&&!flight
+  if(!meter.hidden){
+    meter.max=flight?b.pending-b.departure:prepSeconds[prep.kind]
+    meter.value=meter.max-Math.max(0,(flight?b.pending:prep.readyAt)-s.time)
+  }
+  let note
+  if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
+  else if(prep){
+    const phase=paused?'Paused with game':'Preparing'
+    note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
+  }
+  else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
+  else if(v.role==='Traffic')note='Protected traffic · Hold fire'
+  else if(v.loss===2)note=contactStatus(s,v)
+  else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
+  else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
+  else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
+  else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
+  else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'
+  text($('tubeNote'),note)
+}

@@ -1,0 +1,1010 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "02e433a6d70641dfb3dc45512b9c15543dceb7fbd27bb77d8a5acfdccf791560",
+  "runs": [
+    {
+      "id": "1440-7-ferry",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 7,
+      "heading": 22,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow · Pickup\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nArrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected. Hold 210 s at the selected exit.\n\nIf Sable stays away, Lark may cover the ferry and cancel its supply run.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8.1 km. Start paused. Q compares exits. Esc to save.\n\nAccept ferry request and sail",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "ferry",
+        "distances": "East exit 6.7 km, West 8.1 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 65.0999984741211,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 91.19999694824219,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 451,
+        "time": 1247,
+        "reliefAvailable": true
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:20:47 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "onward",
+        "explore"
+      ],
+      "brief": "Meet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "onward",
+        "distances": "East exit 6.7 km, West 8.1 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 65.0999984741211,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 91.19999694824219,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1440-8-ferry",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 8,
+      "heading": 22,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow · Pickup\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nArrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected. Hold 12 s at the selected exit.\n\nLark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.3 km. Start paused. Q compares exits. Esc to save.\n\nAccept ferry request and sail",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "ferry",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 12,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 447,
+        "time": 1311,
+        "reliefAvailable": false
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:21:51 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nLark unavailable since departure. West Pier needs supplies moved on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "replacement",
+        "explore"
+      ],
+      "brief": "Collect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "replacement",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1440-10-ferry",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 10,
+      "heading": 22,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow · Pickup\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nArrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected. Hold 210 s at the selected exit.\n\nIf Sable stays away, Lark may cover the ferry and cancel its supply run.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.5 km. Start paused. Q compares exits. Esc to save.\n\nAccept ferry request and sail",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "ferry",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 457,
+        "time": 1528,
+        "reliefAvailable": true
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:25:28 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "onward",
+        "explore"
+      ],
+      "brief": "Meet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "onward",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1440-8-free",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 8,
+      "heading": 36,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow\nWest Sound\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nWest Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC. Hold 210 s at the selected exit.\n\nLark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.3 km. Start paused. Q compares exits. Esc to save.\n\nSail on free patrol",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "free",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "free",
+        "responder": "none",
+        "at": 900,
+        "time": 2197,
+        "reliefAvailable": false
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Free patrol · Transfer optional\nFaslane · 18 June 1984 at 06:36:37 UTC\n\nMorrow’s request remains open.\n\nLark unavailable. On 19 June, Morrow needs a weather report and West Pier needs supplies moved.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "replacement",
+        "survey",
+        "explore"
+      ],
+      "brief": "Collect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "replacement",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1440-10-free",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 10,
+      "heading": 36,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow\nWest Sound\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nWest Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC. Hold 12 s at the selected exit.\n\nIf Sable stays away, Lark may cover the ferry and cancel its supply run.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.5 km. Start paused. Q compares exits. Esc to save.\n\nSail on free patrol",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "free",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 12,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "free",
+        "responder": "Lark",
+        "at": 900,
+        "time": 2011,
+        "reliefAvailable": true
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Free patrol · Transfer optional\nFaslane · 18 June 1984 at 06:33:31 UTC\n\nLark took Morrow’s passengers.\n\nLark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "replacement",
+        "explore"
+      ],
+      "brief": "Collect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "replacement",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 12,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1920-7-ferry",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 7,
+      "heading": 22,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow · Pickup\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nArrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected. Hold 210 s at the selected exit.\n\nIf Sable stays away, Lark may cover the ferry and cancel its supply run.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8.1 km. Start paused. Q compares exits. Esc to save.\n\nAccept ferry request and sail",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "ferry",
+        "distances": "East exit 6.7 km, West 8.1 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 65.0999984741211,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 91.19999694824219,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 451,
+        "time": 1247,
+        "reliefAvailable": true
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:20:47 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "onward",
+        "explore"
+      ],
+      "brief": "Meet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "onward",
+        "distances": "East exit 6.7 km, West 8.1 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 65.0999984741211,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 91.19999694824219,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1920-8-ferry",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 8,
+      "heading": 22,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow · Pickup\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nArrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected. Hold 12 s at the selected exit.\n\nLark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.3 km. Start paused. Q compares exits. Esc to save.\n\nAccept ferry request and sail",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "ferry",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 12,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 447,
+        "time": 1311,
+        "reliefAvailable": false
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:21:51 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nLark unavailable since departure. West Pier needs supplies moved on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "replacement",
+        "explore"
+      ],
+      "brief": "Collect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "replacement",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1920-10-ferry",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 10,
+      "heading": 22,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow · Pickup\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nArrive by 06:15 UTC\nCome within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected. Hold 210 s at the selected exit.\n\nIf Sable stays away, Lark may cover the ferry and cancel its supply run.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.5 km. Start paused. Q compares exits. Esc to save.\n\nAccept ferry request and sail",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Morrow · 2693 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "ferry",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "ferry",
+        "responder": "Sable",
+        "at": 457,
+        "time": 1528,
+        "reliefAvailable": true
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 18 June 1984 at 06:25:28 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "onward",
+        "explore"
+      ],
+      "brief": "Meet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach Lark · 2550 m\nWithin 400 m · 15:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "onward",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": false
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": true
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1920-8-free",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 8,
+      "heading": 36,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow\nWest Sound\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nWest Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC. Hold 210 s at the selected exit.\n\nLark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.3 km. Start paused. Q compares exits. Esc to save.\n\nSail on free patrol",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "free",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "free",
+        "responder": "none",
+        "at": 900,
+        "time": 2197,
+        "reliefAvailable": false
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Free patrol · Transfer optional\nFaslane · 18 June 1984 at 06:36:37 UTC\n\nMorrow’s request remains open.\n\nLark unavailable. On 19 June, Morrow needs a weather report and West Pier needs supplies moved.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "replacement",
+        "survey",
+        "explore"
+      ],
+      "brief": "Collect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 210 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "replacement",
+        "distances": "East exit 7.4 km, West 8.3 km.",
+        "hold": 210,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 60.29999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.4000015258789,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-unavailable",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ]
+      }
+    },
+    {
+      "id": "1920-10-free",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 10,
+      "heading": 36,
+      "options": [
+        [
+          "7",
+          "7 · Lark available"
+        ],
+        [
+          "8",
+          "8 · Lark unavailable"
+        ],
+        [
+          "10",
+          "10 · Lark available"
+        ]
+      ],
+      "preview": "Commander Sam Reid\nRoyal Navy · HMS Sable\nEdit name\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nMorrow\nWest Sound\nHMS Sable\nNorth Haven\nN\nSCHEMATIC · NOT TO SCALE\n18 June 1984 · 06:00 UTC\n\n06:00 · Ferry Morrow requests a passenger transfer at Linden Roads.\n\n06:20 · Storm forecast for North Haven.\n\nPREVIEW ORDERS\nFerry request\nFree patrol\nWest Sound · No deadline\nExplore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC. Hold 12 s at the selected exit.\n\nIf Sable stays away, Lark may cover the ferry and cancel its supply run.\n\nTotal patrol · 15–35 min · East exit 7.4 km, West 8.5 km. Start paused. Q compares exits. Esc to save.\n\nSail on free patrol",
+      "first": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Free patrol · West Sound\nReturn via West exit · 12 s",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "free",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 12,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-18T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast"
+        ]
+      },
+      "result": {
+        "mission": "free",
+        "responder": "Lark",
+        "at": 900,
+        "time": 2011,
+        "reliefAvailable": true
+      },
+      "port": "HMS Sable · Patrol 1\n\nAt departure · Free patrol · Transfer optional\nFaslane · 18 June 1984 at 06:33:31 UTC\n\nLark took Morrow’s passengers.\n\nLark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "offers": [
+        "replacement",
+        "explore"
+      ],
+      "brief": "Collect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit.",
+      "second": {
+        "clock": "00:00",
+        "paused": true,
+        "task": "Reach West Pier · 2693 m\nWithin 400 m · 20:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ],
+        "mission": "replacement",
+        "distances": "East exit 7.4 km, West 8.5 km.",
+        "hold": 12,
+        "exits": {
+          "West exit": {
+            "x": 207,
+            "y": 56.79999923706055,
+            "selected": true
+          },
+          "East exit": {
+            "x": 320.3999938964844,
+            "y": 76.30000305175781,
+            "selected": false
+          }
+        },
+        "calendar": "1984-06-19T06:00:00Z",
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "west-pier-replacement",
+          "north-haven-closed"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

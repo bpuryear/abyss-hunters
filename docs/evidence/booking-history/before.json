@@ -1,0 +1,298 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "5488ef18c8ddfe56da7052e84e9656d6cc4d468b99fbb4b8602cffde3bcbdae1",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "b8e940fe384c0ae4134d4890568c653c6fad6c39f44f8d7aef884a1278000b47",
+      "choice": "unbooked",
+      "arrival": {
+        "time": 1627,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "07989dbc5496eb197f20d848c8d0400d0cebc78bace77b427fb11256af7bbc9b",
+      "record": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "88436fbcd79b005c00950d1daa35158ed06c23e6af778fd5d8a5877a29847cd3",
+      "reloaded": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "b8e940fe384c0ae4134d4890568c653c6fad6c39f44f8d7aef884a1278000b47",
+      "choice": "unbooked",
+      "arrival": {
+        "time": 1627,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "07989dbc5496eb197f20d848c8d0400d0cebc78bace77b427fb11256af7bbc9b",
+      "record": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "88436fbcd79b005c00950d1daa35158ed06c23e6af778fd5d8a5877a29847cd3",
+      "reloaded": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "8cbd2c67ebb0fa91cb978056927febef0cf1794248c211454d7692d9ebd7fd17",
+      "choice": "West-510",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "417eb14da498a7e9d40391e85f1b72a672cf3ca25eea88a577a665bcdf32cca7",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "927189132753e5d09ba0a913972e5a879428527582289fa65025ef4649f6bcd6",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "8cbd2c67ebb0fa91cb978056927febef0cf1794248c211454d7692d9ebd7fd17",
+      "choice": "West-510",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "417eb14da498a7e9d40391e85f1b72a672cf3ca25eea88a577a665bcdf32cca7",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "927189132753e5d09ba0a913972e5a879428527582289fa65025ef4649f6bcd6",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "ea116a98b56136bf84834cc8bc2b63017e1841972f22abe98a7858efcdc0fe5d",
+      "choice": "West-540",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "417eb14da498a7e9d40391e85f1b72a672cf3ca25eea88a577a665bcdf32cca7",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "927189132753e5d09ba0a913972e5a879428527582289fa65025ef4649f6bcd6",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "ea116a98b56136bf84834cc8bc2b63017e1841972f22abe98a7858efcdc0fe5d",
+      "choice": "West-540",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "417eb14da498a7e9d40391e85f1b72a672cf3ca25eea88a577a665bcdf32cca7",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "927189132753e5d09ba0a913972e5a879428527582289fa65025ef4649f6bcd6",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "e9417d1a8300a133b1df37dad3599bea4382c122769e2a67827c24e8c4f3adbd",
+      "choice": "East-510",
+      "arrival": {
+        "time": 1825,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "343cd91c275107f83e6eb624f9affd2dc1fae2d030350fe7c8883f27f78bf021",
+      "record": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "4c3644c20749f48cedb0a0dab883d4ab6ae48f93bbb8893c8c802ab83d407274",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "e9417d1a8300a133b1df37dad3599bea4382c122769e2a67827c24e8c4f3adbd",
+      "choice": "East-510",
+      "arrival": {
+        "time": 1825,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "343cd91c275107f83e6eb624f9affd2dc1fae2d030350fe7c8883f27f78bf021",
+      "record": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "4c3644c20749f48cedb0a0dab883d4ab6ae48f93bbb8893c8c802ab83d407274",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "094517c08b21ca872f6f08437d9bf333f92a0558026ebe4280598b06ce932e43",
+      "choice": "East-540",
+      "arrival": {
+        "time": 1830,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "43b97e693fbac8935523b9db7c5d72b20c83bc8f62b392036f4b9d343c2b30b9",
+      "record": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "9c51fef3aefd5b3c1391b2086906a93e692720acfd8a7aedfe75c9718c283167",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "094517c08b21ca872f6f08437d9bf333f92a0558026ebe4280598b06ce932e43",
+      "choice": "East-540",
+      "arrival": {
+        "time": 1830,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "43b97e693fbac8935523b9db7c5d72b20c83bc8f62b392036f4b9d343c2b30b9",
+      "record": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": []
+      },
+      "accordHash": "9c51fef3aefd5b3c1391b2086906a93e692720acfd8a7aedfe75c9718c283167",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": []
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

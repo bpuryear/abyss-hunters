@@ -1,3 +1,5 @@
+import {contactStatus} from './contact-status.js'
+import {careerTask} from './captain-watch.js'
 import {inside as insideExit} from './battle.js'
 import {watchView} from './watch-view.js'
 import {holdClock} from './hold-clock.js'
@@ -10,7 +12,7 @@ import {sailingBoard,regionBrief} from './weather-board.js'
 import {operationMap} from './warMap.js'
 import {blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
-import {roster,status,available,patrolWindow} from './breakwater.js'
+import {roster,available,patrolWindow} from './breakwater.js'
 import {clock} from './operations.js'
 import {hullState} from './campaign.js'
 
@@ -108,7 +110,7 @@ export function renderUnits(s,focusId,$,act,showSidebar=true){
     const passage=returnState(s)
     task=b.reports166?patrolOrders(s):b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
     const inside=insideExit(s)
-    if(!b.patrol204&&!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
+    if(b.reports166&&!b.patrol204&&!unlocked(b)&&inside)task=assignment.task+'. Finish this first to use the exit.'
     if(['Locked','Closed'].includes(passage)&&inside)
       $('eta').textContent=b.reports166?(passage==='Closed'?'Exit closed':'Step 1 active'):'Hold '+passage.toLowerCase()
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
@@ -143,7 +145,7 @@ export function renderUnits(s,focusId,$,act,showSidebar=true){
 function updateUnitList(s,focusId,$,act,selected){
   const b=s.battle
   $('progress').hidden=true
-  $('count').textContent=b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
+  $('count').textContent=b.career?'Public reports':b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
   let keepVisible
   if(box.children.length!==s.contacts.length||s.contacts.some((v,i)=>box.children[i].dataset.unit!==v.id)){
@@ -160,7 +162,8 @@ function updateUnitList(s,focusId,$,act,selected){
       }
       const row=box.ownerDocument.createElement('button')
       row.dataset.unit=v.id
-      row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time><small></small>'
+      const note=v.role==='Traffic'?'<em>Observation only</em>':''
+      row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time>'+note+'<small></small>'
       return row
     })
     for(const row of previous.values()){
@@ -186,8 +189,8 @@ function updateUnitList(s,focusId,$,act,selected){
     const name=b.reports166&&v.role==='Traffic'?'Traffic':(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
     const role=vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
-    const detail=b.offshore&&!v.loss?distance:status(v)
-    const title=b.offshore?name+' · '+status(v)+' · '+distance:''
+    const detail=b.offshore&&!v.loss?distance:contactStatus(s,v)
+    const title=b.offshore?name+' · '+contactStatus(s,v)+' · '+distance:''
     const timer=row.children[2]
     const left=b.reportUntil?.[v.id]-s.time
     timer.hidden=!(left>0)
@@ -208,6 +211,8 @@ function updateUnitList(s,focusId,$,act,selected){
     if(row.getAttribute('aria-pressed')!==pressed)row.setAttribute('aria-pressed',pressed)
   })
   keepVisible?.scrollIntoView({block:'nearest'})
+  // Contacts carries this explanation on the row. Keep other status text.
+  act('fire').classList.toggle('observationOnly',!b.pending&&selected?.role==='Traffic')
   act('foeCam').disabled=!selected
   if(!selected){
     act('foeCam').textContent=b.reports166?'Contact':'No contact selected'
@@ -224,7 +229,7 @@ function updateUnitList(s,focusId,$,act,selected){
   button.disabled=!available(s,selected)
   button.textContent=b.pending?subjectName(s,b.committed)+' · '+clock(b.pending-s.time):
     selected.role==='Traffic'?(b.reports166?'Traffic · observation only':'Transit · observation only'):
-    selected.loss===2?selected.name+' · '+status(selected):
+    selected.loss===2?selected.name+' · '+contactStatus(s,selected):
     selected.kind==='site'?(b.index===2?periodOrder(b.c)+' · Skeld':'Dark Coast only'):
     !b.ammo?'Torpedoes depleted':button.disabled?'Secondary objective disabled':'Fire torpedo · '+selected.name+' · '+b.ammo+' left'
 }
@@ -242,13 +247,21 @@ export function withdrawal(s){
 }
 
 export function openingOrders(s){
-  const assignment=roster[s.battle.index]
+  const b=s.battle,assignment=roster[b.index]
+  if(s.single&&!unlocked(b)){
+    // A camera or roster selection can point at a different subject.
+    if(!s.result&&!b.duty&&b.assigned===assignment.id&&assignment.id==='C04'&&
+      watchView(s).contacts.some(v=>v.id===b.assigned&&v.loss===1))
+      return 'Petrel damaged. Sink Petrel to unlock the exit hold.'
+    if(!b.patrol204&&!b.reports166&&insideExit(s))return assignment.task+'. Return hold locked until complete.'
+  }
   return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
 }
 
 // Keep the same priorities in the chart, folded strip and exterior.
 // A deadline warning or a locked exit takes precedence over routine text.
 export function patrolOrders(s){
+  if(s.battle.career)return careerTask(s).task
   if(s.battle.expiredAt)return 'Optional return · '+withdrawal(s)
   if(s.battle.patrol204&&!unlocked(s.battle)){
     const task=roster[s.battle.index].task+' by '+clock(s.battle.assignmentDue)

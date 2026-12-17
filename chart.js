@@ -1,3 +1,6 @@
+import {weaponTrack} from './weapon-track.js'
+import {weaponTrail,weaponMarker} from './chart-weapon.js'
+import {utc,eastReserved,westReserved,morrowPosition,optionalSupplies,optionalMail,mailSite,canVolunteer,surveySite} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -297,20 +300,20 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     label('N',0,-r-9)
     c.restore()
   }
-  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft,independent=false){
-    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft,independent)
+  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft,independent=false,fraction=0){
+    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft,independent,fraction)
     // The modal borrows the chart. Keep manual framing and follow modes intact.
     const previous={focus,zoom,follow,scale,overview,hover,hits,waypointSlot}
     try{
       follow=false
       hover=null
       zoom=.32
-      paint(s,selectedId,projection,convoyFocus,draft,independent)
+      paint(s,selectedId,projection,convoyFocus,draft,independent,fraction)
     }finally{
       ;({focus,zoom,follow,scale,overview,hover,hits,waypointSlot}=previous)
     }
   }
-  function paint(s,selectedId,projection,convoyFocus,draft,independent){
+  function paint(s,selectedId,projection,convoyFocus,draft,independent,fraction){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
     if(drag&&(w!==canvas.clientWidth||h!==canvas.clientHeight))cancelDrag()
@@ -319,7 +322,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
     smallInset=mini
     historical=chartRegion(s)!==undefined
-    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft,independent)
+    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft,independent,fraction)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
@@ -444,8 +447,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const layout=s.single&&!mini&&!overview
     const edge=canvas.closest?.('.patrolShell:not(.exterior)')
     const hud=readBlocks()
-    // Long detours around Stations must expire when its panel closes.
+    // Expire caption detours when either drawer changes.
     const deskOpen=hud.some(b=>b.panel==='patrolDesk')
+    const weaponsOpen=hud.some(b=>b.panel==='weaponDrawer')
     let base=h-(edge?157:48)
     for(const b of hud){
       if(b.left<225&&b.right>14&&b.top>h/2)base=Math.min(base,b.top-14)
@@ -642,9 +646,21 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry,marker})
     }
     function note(priority,x,y,text,font,color,options){
-      notes.push({priority,x,y,color,lines:[[text,font]],...options})
+      const item={priority,x,y,color,lines:[[text,font]],...options}
+      notes.push(item)
+      return item
     }
+    const weapon=!draft&&weaponTrack(s,fraction)
     function finishLabels(){
+      if(weapon?.visible){
+        const mark=weaponMarker(c,weapon,X,Y,mini,x,y)
+        if(layout){
+          reserve(mark.x,mark.y,mark.radius)
+          note(1,mark.x,mark.y,mark.text,mono,mark.color,{
+            gap:mark.radius+12,start:mark.radius,side:mark.x<x?-1:1,required:true
+          })
+        }
+      }
       if(layout){
         notes.sort((a,b)=>a.priority-b.priority)
         const collapse=edge&&!savedChart&&!draft&&!physical&&!paired&&!plotting()&&!measure?.active
@@ -786,8 +802,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A filtered chart may have a sweep event but no published escort.
     // Do not infer its position from a route line or gate decorations.
     const ship=s.battle?.sweep&&s.contacts.find(v=>v.id==='C06')
-    const northClosed=traffic&&(occupied(traffic,s.time)||ship&&escortAt(s,'main'))
-    const outerClosed=outerShip||ship&&escortAt(s,'alternate')
+    const northClosed=traffic&&(eastReserved(s)||occupied(traffic,s.time)||ship&&escortAt(s,'main'))
+    const outerClosed=westReserved(s)||outerShip||ship&&escortAt(s,'alternate')
     const northClosure=!s.battle?.civilianCrossing?'':northClosed?' · CLOSED':' · CLEAR NOW'
     const outerClosure=!s.battle?.civilianCrossing?'':outerClosed?' · CLOSED':' · CLEAR NOW'
     // The watch strip already reports both passages. Prioritize their names
@@ -868,27 +884,70 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       line(x0,y0,x1,y1,tint)
       c.restore()
     }
-    // A future return is a landmark until the player orders a route.
-    const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
-    const stationInk=later?cream:gold
+    // On manual wartime patrols even an unlocked exit cannot steer the boat.
+    const later=s.single&&(s.battle.career?.war||!unlocked(s.battle))&&!s.battle.guided&&!wp&&!draft?.goal
+    const career=s.battle?.career,pickup=career?.pickup
+    const pier=optionalSupplies(s),mail=optionalMail(s),optional=pier||mail||canVolunteer(s)
+    const transfer=pier??mail??(optional?surveySite:career?.ferry??career?.survey??pickup)
+    const pending=transfer&&!transfer.responder&&!transfer.at&&(pier||mail||s.time<transfer.due)
+    const collecting=pending&&!optional&&career.mission!=='free'&&!s.battle.plan.seconds
+    const stationInk=(later&&!career?.war)||collecting?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
       if(!brake)routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
-    }else if(!draft?.goal&&!later){
-      routeLeg(x,y,gx,gy,[7,5],gold)
+    }else if(!draft?.goal&&!later&&draft?.heading===undefined){
+      // During heading review the gold line represents only the proposed
+      // motion. A straight link to the marker can look like extra range.
+      routeLeg(x,y,collecting?X(transfer.x):gx,collecting?Y(transfer.y):gy,[7,5],gold)
     }
     c.lineWidth=1.6
-    circle(gx,gy,radius,gold,'#efad2c19')
+    const gateInk=collecting?cream:gold
+    circle(gx,gy,radius,gateInk,collecting?'#f3ebd311':'#efad2c19')
     for(let i=-1;i<=1;i+=2){
-      line(gx+i*(radius-5),gy,gx+i*(radius+5),gy,gold)
-      line(gx,gy+i*(radius-5),gx,gy+i*(radius+5),gold)
+      line(gx+i*(radius-5),gy,gx+i*(radius+5),gy,gateInk)
+      line(gx,gy+i*(radius-5),gx,gy+i*(radius+5),gateInk)
     }
     c.lineWidth=1
-    circle(gx,gy,2,gold,gold)
+    circle(gx,gy,2,gateInk,gateInk)
+    const ferry=morrowPosition(s)
+    if(ferry){
+      const fx=X(ferry.x),fy=Y(ferry.y)
+      circle(fx,fy,6,mint,'#10242b')
+      line(fx+3,fy+4,fx-5,fy-6,mint)
+      if(layout)note(0,fx,fy,'MORROW',small,mint,{gap:12,start:6,required:true})
+    }
+    // The crossing continues after collection and on an unassigned patrol.
+    if((career?.larkSailing||career?.mission==='onward')&&s.time<=mailSite(0).due){
+      const site=mailSite(s.time),lx=X(site.x),ly=Y(site.y)
+      line(lx,ly,lx+10,ly,mint)
+      line(lx+6,ly-3,lx+10,ly,mint)
+      line(lx+6,ly+3,lx+10,ly,mint)
+      if(layout&&!mail&&(!pickup||pickup.at))note(0,lx,ly,'LARK',small,mint,{gap:14,start:4})
+    }
+    if(pending){
+      const u=X(transfer.x),v=Y(transfer.y),r=transfer.radius*scale
+      const color=collecting?gold:mint
+      circle(u,v,r,color,collecting?'#ffce772b':'#82dfcf19')
+      circle(u,v,3,color,color)
+      if(layout){
+        reserve(u,v,Math.min(62,r)+4)
+        const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
+        const caption=pier?'WEST PIER · OPTIONAL':mail?'LARK · OPTIONAL MAIL':optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
+        const tag=note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
+        // The enlarged Sable glyph can cover the transfer point. Keep both
+        // positions true and put the missing spatial cue in its existing label.
+        if((mail||pier)&&Math.hypot(u-x,v-y)<=(physical?own.length*scale/2:15)+11){
+          const dx=transfer.x-s.x,dy=transfer.y-s.y,d=Math.hypot(dx,dy)
+          const point=['N','NE','E','SE','S','SW','W','NW'][(8+Math.round(Math.atan2(dx,dy)*4/Math.PI))%8]
+          const range=Math.ceil(d)+' m'+(d?' '+point:'')
+          tag.lines.push([range+(d<=transfer.radius?' · IN RANGE':' · OUTSIDE'),small,cream])
+        }
+      }
+    }
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,stationLabel(g)+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,stationLabel(g)+(collecting?' · RETURN':'')+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
@@ -970,6 +1029,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
     c.textAlign='center'
+    if(weapon?.visible)weaponTrail(c,weapon,X,Y)
     for(const draw of bankLabels)draw()
     if(warning){
       const a=X(warning.x),b=Y(warning.y)
@@ -981,7 +1041,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const compact=historical&&!physical&&w<740
     const labels=[]
     for(const v of s.contacts){
-      const trafficName=s.battle?.reports166&&v.role==='Traffic'?vesselFor(s.battle.c,v.id)?.name:null
+      const trafficName=(s.battle?.reports166||s.battle?.c?.transit)&&v.role==='Traffic'?vesselFor(s.battle.c,v.id)?.name:null
       const callout=(trafficName??v.name).toUpperCase()
       let a=X(v.x)
       const b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
@@ -1079,11 +1139,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         let slot
         if(!draft?.goal&&!savedChart&&!physical){
           slot=captionSlots.get(v)
-          if(slot?.scale!==scale||slot.deskOpen&&!deskOpen){
-            slot={scale}
+          if(slot?.scale!==scale||slot.deskOpen!==deskOpen||slot.weaponsOpen!==weaponsOpen){
+            slot={scale,deskOpen,weaponsOpen}
             captionSlots.set(v,slot)
           }
-          slot.deskOpen=deskOpen
         }
         note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,slot,side:a<x?-1:1,gap:Math.max(27,dx+10)})
       }
@@ -1155,6 +1214,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
       c.save()
       c.lineJoin=c.lineCap='round'
+      if(draft.guidedTrack){
+        const path=draft.guidedTrack.points
+        const end=path.at(-1)
+        const blue='#77e6ff'
+        trace(path,blue,2.5,[9,5])
+        if(end)note(2,X(end.x),Y(end.y),g.name.replace(' exit','').toUpperCase()+' WITH AUTO · '+s.targetSpeed+' KN',sans,blue,{side:gx<x?-1:1})
+      }
       if(!draft.sameCourse)trace(projection.points,'#b8eeed',2,[1,5])
       trace(points.filter(p=>!warning||p.t<warning.t),draft.sameCourse?mint:gold,2.5,[])
       c.restore()

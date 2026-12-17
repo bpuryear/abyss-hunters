@@ -31,7 +31,7 @@ const paint=`
   float pixel=max(.001,max(length(dFdx(metal)),length(dFdy(metal))));
   float nearPlates=1.-smoothstep(.09,.72,pixel);
   float nearSpecks=1.-smoothstep(.012,.09,pixel);
-  #ifdef ABYSS_SABLE_FINISH
+  #if defined(ABYSS_SABLE_FINISH) || defined(ABYSS_ATLANTIC)
     // A normal-dependent longitudinal offset shears vertical joints as
     // the flank rolls into the crown. Keep stations fixed along the hull.
     metal+=vec2(yardLength*.411,.51);
@@ -52,18 +52,52 @@ const paint=`
   #endif
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
+  #ifdef ABYSS_ATLANTIC
+    seam*=.21;
+    rivet*=.12;
+  #endif
+  #ifdef ABYSS_IOWA
+    // Keep the old steel sheen without outlining a grid at patrol range.
+    seam*=.17;
+    rivet*=.27;
+  #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
+  #ifdef ABYSS_KRIVAK
+    seam*=.15;
+    rivet*=.30;
+  #endif
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
   #ifdef SUB_FINISH
     rust*=.07+.48*smoothstep(.57,.94,mottling)*seam;
   #endif
+  #ifdef ABYSS_IOWA
+    rust*=.33;
+  #endif
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
   float salt=yardLine(abs(stain-.43),.085,pixel*.7)*upright;
+  #ifdef ABYSS_R05
+    seam*=.12;
+    rivet*=.24;
+    rust*=.3;
+  #endif
   vec3 yPaint=diffuseColor.rgb;
   yPaint*=1.+(mottling-.5)*.17+nearPlates*((coating-.5)*.15+
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
+  #ifdef ABYSS_SABLE_FINISH
+    // Small rectangular tile courses on the fin replace the long steel
+    // plate joints. Fade them before a tile falls below a few pixels.
+    if(yardPos.y>sailBase.y+.4 && yardPos.y<11.9 &&
+       abs(yardPos.z-sailBase.z)<sailBase.w && upright>.5){
+      vec2 tile=metal/vec2(.54,.42);
+      vec2 gap=abs(fract(tile+.5)-.5)*vec2(.54,.42);
+      float joint=yardLine(min(gap.x,gap.y),.009,pixel*.65);
+      float detail=1.-smoothstep(.035,.135,pixel);
+      yPaint+=diffuseColor.rgb*(.32*seam-.16*rivet+
+        detail*(.25*(yardHash(floor(tile))-.5)-.28*joint));
+    }
+  #endif
   yPaint=mix(yPaint,vec3(.20,.079,.036),rust);
   yPaint*=1.-.22*tide;
   #ifdef SUB_FINISH

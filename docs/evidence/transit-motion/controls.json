@@ -1,0 +1,288 @@
+[
+  {
+    "ship": {
+      "id": "P5",
+      "name": "Invincible",
+      "start": {
+        "x": -1325.3684210526317,
+        "y": 1086,
+        "depth": 0,
+        "heading": 90,
+        "speed": 13.504615509273375
+      }
+    },
+    "config": {
+      "seed": 4,
+      "fps": 1,
+      "eco": false,
+      "angle": "beam",
+      "rest": false,
+      "control": false,
+      "expanded": true
+    },
+    "bundle": "aca1386760cd87ec2c123e000c80ebd98eb0fb664def96dd1f86703b8bcfbb8f",
+    "film": "Invincible-beam-high-cruise-expanded",
+    "sha256": "dd685b978c6ec5f886c105db4db1ba38b63c5ec2ca0d80d7864d26177bf57150",
+    "samples": 12,
+    "calls": [
+      5
+    ],
+    "slot": [
+      0
+    ],
+    "geometries": [
+      5
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      213318
+    ]
+  },
+  {
+    "ship": {
+      "id": "P6",
+      "name": "Iowa",
+      "start": {
+        "x": -750.1132075471698,
+        "y": 1087,
+        "depth": 0,
+        "heading": 90,
+        "speed": 12.103193145103495
+      }
+    },
+    "config": {
+      "seed": 5,
+      "fps": 1,
+      "eco": true,
+      "angle": "beam",
+      "rest": false,
+      "control": false,
+      "expanded": true
+    },
+    "bundle": "aca1386760cd87ec2c123e000c80ebd98eb0fb664def96dd1f86703b8bcfbb8f",
+    "film": "Iowa-beam-economy-cruise-expanded",
+    "sha256": "7635d4db72e78d5fcff264911639b66dd53342f74c353931e36dba3d2480f49d",
+    "samples": 12,
+    "calls": [
+      3
+    ],
+    "slot": [
+      -1
+    ],
+    "geometries": [
+      3
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      37220
+    ]
+  },
+  {
+    "ship": {
+      "id": "P6",
+      "name": "Iowa",
+      "start": {
+        "x": -750.1132075471698,
+        "y": 1087,
+        "depth": 0,
+        "heading": 90,
+        "speed": 12.103193145103495
+      }
+    },
+    "config": {
+      "seed": 5,
+      "fps": 1,
+      "eco": true,
+      "angle": "beam",
+      "rest": false,
+      "control": false,
+      "expanded": false
+    },
+    "bundle": "9ade588b4e84f98496eccc060eb48cd6736934fdaed7802e3aa8596512fefa30",
+    "film": "Iowa-beam-economy-cruise",
+    "sha256": "7635d4db72e78d5fcff264911639b66dd53342f74c353931e36dba3d2480f49d",
+    "samples": 12,
+    "calls": [
+      3
+    ],
+    "slot": [
+      -1
+    ],
+    "geometries": [
+      3
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      37220
+    ]
+  },
+  {
+    "ship": {
+      "id": "P6",
+      "name": "Iowa",
+      "start": {
+        "x": -750.1132075471698,
+        "y": 1087,
+        "depth": 0,
+        "heading": 90,
+        "speed": 12.103193145103495
+      }
+    },
+    "config": {
+      "seed": 5,
+      "fps": 1,
+      "eco": true,
+      "angle": "beam",
+      "rest": true,
+      "control": false,
+      "expanded": true
+    },
+    "bundle": "aca1386760cd87ec2c123e000c80ebd98eb0fb664def96dd1f86703b8bcfbb8f",
+    "film": "Iowa-beam-economy-rest-expanded",
+    "sha256": "c95f5e9fa09e73090d6a962163be53c9bfe261cccec36a89c9048ef67f7f465a",
+    "samples": 12,
+    "calls": [
+      3
+    ],
+    "slot": [
+      -1
+    ],
+    "geometries": [
+      3
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      37220
+    ]
+  },
+  {
+    "ship": {
+      "id": "P6",
+      "name": "Iowa",
+      "start": {
+        "x": -750.1132075471698,
+        "y": 1087,
+        "depth": 0,
+        "heading": 90,
+        "speed": 12.103193145103495
+      }
+    },
+    "config": {
+      "seed": 5,
+      "fps": 1,
+      "eco": true,
+      "angle": "beam",
+      "rest": true,
+      "control": false,
+      "expanded": false
+    },
+    "bundle": "9ade588b4e84f98496eccc060eb48cd6736934fdaed7802e3aa8596512fefa30",
+    "film": "Iowa-beam-economy-rest",
+    "sha256": "c95f5e9fa09e73090d6a962163be53c9bfe261cccec36a89c9048ef67f7f465a",
+    "samples": 12,
+    "calls": [
+      3
+    ],
+    "slot": [
+      -1
+    ],
+    "geometries": [
+      3
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      37220
+    ]
+  },
+  {
+    "ship": {
+      "id": "P5",
+      "name": "Oliver Hazard Perry",
+      "start": {
+        "x": -1567.9259259259259,
+        "y": 1086,
+        "depth": 0,
+        "heading": 90,
+        "speed": 15.838746584950254
+      }
+    },
+    "config": {
+      "seed": 4,
+      "fps": 1,
+      "eco": false,
+      "angle": "beam",
+      "rest": false,
+      "control": true,
+      "expanded": false
+    },
+    "bundle": "9ade588b4e84f98496eccc060eb48cd6736934fdaed7802e3aa8596512fefa30",
+    "film": "Oliver_Hazard_Perry-beam-high-cruise",
+    "sha256": "98e55276c3dd43333bb2fca893d4c08c37007db2d83dc34bdbe1c6cd95c27f38",
+    "samples": 12,
+    "calls": [
+      5
+    ],
+    "slot": [
+      0
+    ],
+    "geometries": [
+      5
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      210962
+    ]
+  },
+  {
+    "ship": {
+      "id": "P5",
+      "name": "Invincible",
+      "start": {
+        "x": -1325.3684210526317,
+        "y": 1086,
+        "depth": 0,
+        "heading": 90,
+        "speed": 13.504615509273375
+      }
+    },
+    "config": {
+      "seed": 4,
+      "fps": 8,
+      "eco": false,
+      "angle": "beam",
+      "rest": false,
+      "control": false
+    },
+    "bundle": "a4f0356af8b34f0295b48a559f3e6f807e53375484759b25d23e3234f21e83f4",
+    "film": "Invincible-beam-high-cruise",
+    "sha256": "6034f358b88fa1c9037a1758bd7bc787d0621e3de681267247830a2de3a753c2",
+    "samples": 96,
+    "calls": [
+      4
+    ],
+    "slot": [
+      -1
+    ],
+    "geometries": [
+      4
+    ],
+    "textures": [
+      1
+    ],
+    "triangles": [
+      209838
+    ]
+  }
+]

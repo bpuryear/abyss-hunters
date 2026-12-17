@@ -71,7 +71,7 @@ export function shotAt(s){
   if(left>=-9)return {id,angle:'beam',title:'Aftermath',stamp}
   if(left>=-12)return {id:null,angle:'low',title:'Return',stamp}
 }
-export function renderWatch(s,$,act,auto,focusId){
+export function renderWatch(s,$,act,auto,focusId,reduced=false){
   const b=s.battle,job=b.watchJob??'hold',busy=!!s.repairing||!!b.patch?.remaining
   $('watchCrew').textContent=crewReadout(s)
   $('kits').textContent=s.repairs+' kit'+(s.repairs===1?'':'s')
@@ -83,11 +83,14 @@ export function renderWatch(s,$,act,auto,focusId){
   $('watchPlan').textContent=job==='pump'?'Next breach · pump at 4 kn max':job==='patch'?'Next breach · 1 kit, 30s at 4 kn max':
     busy?'Crew occupied · no order queued':b.pumping?'Pumps on · no order queued':'Manual response to next breach'
   const shot=shotAt(s)
-  $('shotTitle').textContent=auto?(shot?.title??'Standing by'):'Manual camera'
+  $('shotTitle').textContent=shot?.title??'Standing by'
   $('shotEvent').textContent='View · '+(s.battle.convoy?.members.find(v=>v.id===focusId)?.name??s.contacts.find(c=>c.id===focusId)?.name??'Sable')
   $('shotTime').textContent=clock(s.time)
-  act('director').setAttribute('aria-pressed',auto)
-  act('director').textContent=auto?'Cinematic · On':'Cinematic · Off'
+  const toggle=act('director')
+  toggle.disabled=reduced
+  toggle.setAttribute('aria-pressed',auto&&!reduced)
+  toggle.textContent=reduced?'Cinematic · Reduced motion':auto?'Cinematic · On':'Cinematic · Off'
+  toggle.title=reduced?'Reduce camera motion is on. Manual camera controls are available.':'Follow events automatically'
 }
 
 export function shotElapsed(s,shot,fraction){

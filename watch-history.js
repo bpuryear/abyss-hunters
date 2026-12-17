@@ -1,3 +1,4 @@
+import {impactLine} from './contact-status.js'
 import {crewChanges,crewRows,crewCaption} from './crew-history.js'
 import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
@@ -8,15 +9,28 @@ export function watchEntries(state,last,frames){
   const reports=state.battle?.reports166
   // Full Watch can reconstruct missed decisions from the replay. The live
   // sidebar has no frame history and keeps its bounded log.
-  const expired=frames?.filter(f=>f.patchExpiry)
-  if(!reports&&!expired?.length)return {lines:state.log,times:state.logTimes}
-  const entries=state.log.map((line,i)=>({line,time:state.logTimes[i]}))
-  for(const f of expired??[])entries.push({time:f.time,line:f.patchExpiry})
+  if(!reports&&!frames)return {lines:state.log,times:state.logTimes}
+  // Only full Watch has replay frames. Keep the live sidebar and saved log intact.
+  const career=state.battle?.career
+  const warWatch=frames&&career?.war
+  const entries=state.log.map((line,i)=>{
+    const time=state.logTimes[i]
+    return {line:warWatch?impactLine(career,line,time):line,time}
+  })
+  frames?.forEach((frame,i)=>{
+    if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})
+    // Record the public approach once, regardless of time compression.
+    // A gap or a first sighting inside the area cannot date an arrival.
+    const prior=frames[i-1]
+    if(frame.bergenNear&&prior?.bergenNear===false&&prior.time+1===frame.time)
+      entries.push({time:frame.time,line:'Traffic · Bergen near '+state.battle.traffic.alternate.name})
+  })
   for(const r of reports??[]){
     // Reports are newest first. A same-tick renewal therefore sorts above
     // its predecessor's expiry, matching the order the crew saw them.
     entries.push({time:r.time,line:r.station+' · '+r.name+' reported'})
-    entries.push({time:r.time+180,line:r.name+' · report expired'})
+    const source=warWatch?clock(r.time)+' '+r.station+' ':''
+    entries.push({time:r.time+180,line:r.name+' · '+source+'report expired'})
   }
   const visible=entries.filter(e=>e.time<=last).sort((a,b)=>b.time-a.time)
   return {lines:visible.map(e=>e.line),times:visible.map(e=>e.time)}
@@ -44,24 +58,39 @@ export function reportFilter(query){
   }
 }
 
+export function watchBack(time,paused,rate,seeking){
+  const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
+  return 'Back to '+clock(time)+' · '+resume
+}
+
+// Replay records the speed target before accepting commands for that second.
+// Only the newest reading may mention a change still waiting for a sample.
+export function watchSpeed(frame,currentTarget){
+  const actual=frame.speed.toFixed(1)+' kn'
+  if(!Number.isFinite(frame.orderedSpeed))return actual
+  const pending=Number.isFinite(currentTarget)&&currentTarget!==frame.orderedSpeed
+  const target=pending?currentTarget:frame.orderedSpeed
+  if(!pending&&target.toFixed(1)===frame.speed.toFixed(1))return actual
+  return actual+(pending?' · Pending ':' · Order ')+Number(target.toFixed(1))+' kn'
+}
+
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last,frames)
   const changes=crewChanges(frames)
-  const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
   let compact=true,right=true
   show('Watch log',`<section id="watchHistory" data-side="right">
     <div class="logTools"><button data-log-edge>Move left</button><button data-log-size>Expand</button></div>
     <header><b>SABLE</b>　/　<strong id="watchAge"></strong> <span>Paused ${clock(last)} · ${frames[last].depth} m</span></header>
     <div id="depthRecord"></div>
-    <input id="logClock" type="range" min="0" max="${last}" value="${last}" step="1" aria-label="Review elapsed time">
+    <input id="logClock" type="range" min="0" max="${last}" value="${last}" step="1" aria-label="Review elapsed time" aria-describedby="watchDetails">
     <div id="watchReading">
       <output for="logClock"><b></b><span></span><span></span></output>
-      <div class="logDetails"><span></span><button type="button">Latest</button></div>
+      <div class="logDetails"><span id="watchDetails"></span><button type="button">Latest</button></div>
     </div>
     <div class="logMarks"><button data-first></button><button data-end></button></div>
     ${changes.length?`<section id="crewRecord">
-      <div><b></b><button data-prev-crew aria-label="Previous crew change"></button><button data-next-crew aria-label="Next crew change"></button></div>
+      <div><b></b><button data-prev-crew></button><button data-next-crew></button></div>
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
       <small></small>
     </section>`:''}
@@ -72,14 +101,18 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       <input id="reportSearch" type="search" placeholder="Find report  /" aria-label="Find reports by time, source or name" aria-keyshortcuts="/" aria-controls="allLog" autocomplete="off" spellcheck="false">
     </div>
     <div id="allLog" role="group" aria-label="Reports, newest first"></div>
-    <footer>Select a report to review depth. Orders appear one second later.</footer>
+    <footer>Select a report to review depth.</footer>
     </div>
-    </section>`,'Back to '+clock(last)+' · '+resume)
+    </section>`,watchBack(last,paused,rate,seeking))
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('#logClock')
   const age=root.querySelector('#watchAge')
   const graph=root.querySelector('#depthRecord')
-  const short=matchMedia('(max-height:579px)')
+  const crewPanel=root.querySelector('#crewRecord')
+  // Start with reports in crew histories. The timeline and its crew jumps
+  // remain adjacent in Tab order even when a voyage has hundreds of rows.
+  if(crewPanel)graph.before(root.querySelector('.reportPane'))
+  const short=matchMedia(crewPanel?'(max-height:800px)':'(max-height:579px)')
   const plot=()=>{graph.innerHTML=depthStrip(frames,Number(range.value),compact,short.matches)}
   short.addEventListener('change',plot)
   root.closest('dialog').addEventListener('close',()=>short.removeEventListener('change',plot),{once:true})
@@ -101,7 +134,6 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const reports=Array.from(list.children)
   const revisions=[]
   const reportRows=()=>list.querySelectorAll('[data-time]')
-  const crewPanel=root.querySelector('#crewRecord')
   function showCrew(f){
     crewPanel.querySelector("small").textContent=crewCaption(f,state)
     const c=f.crew
@@ -109,30 +141,47 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     crewPanel.querySelector('tbody').innerHTML=c?crewRows(c):'<tr><td colspan="5">No support assignment yet</td></tr>'
     const prev=changes.findLast(t=>t<f.time)
     const next=changes.find(t=>t>f.time)
-    for(const [button,time,label] of [[crewPanel.querySelector('[data-prev-crew]'),prev,'‹ Prev'],[crewPanel.querySelector('[data-next-crew]'),next,'Next ›']]){
+    for(const [button,time,label,name] of [
+      [crewPanel.querySelector('[data-prev-crew]'),prev,'‹ Prev','Previous'],
+      [crewPanel.querySelector('[data-next-crew]'),next,'Next ›','Next']
+    ]){
+      // Move directly to the updated sample before disabling the focused control.
+      if(time==null&&document.activeElement===button)range.focus()
       button.disabled=time==null
       button.textContent=label+(time==null?'':' '+clock(time))
+      button.setAttribute('aria-label',name+' crew change'+(time==null?'':' at '+clock(time)))
       button.onclick=()=>select(time)
     }
   }
   function select(time){
     const f=frames[time]
-    if(crewPanel)showCrew(f)
     range.value=time
     const past=time!==last
     root.toggleAttribute('data-past',past)
     age.textContent=past?clock(last-time)+' earlier':'Current depth'
-    range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current'))
+    // The last frame predates commands accepted at this same second.
+    // Never rewrite the sampled trace or project an order onto an earlier report.
+    const pending=!past&&state.targetDepth!==f.orderedDepth
+    const order=(pending?'Pending ':'Ordered ')+Number((pending?state.targetDepth:f.orderedDepth).toFixed(1))+' m'
+    range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current')+
+      (pending?', '+order:''))
+    if(crewPanel)showCrew(f)
     plot()
     position.textContent=(past?'Review ':'Now ')+clock(time)
     actual.textContent='Actual '+f.depth+' m'
-    ordered.textContent='Ordered '+Number(f.orderedDepth.toFixed(1))+' m'
-    details.textContent=[f.speed.toFixed(1)+' kn',String(f.heading).padStart(3,'0')+'°','Water '+f.water+'%'].join('　·　')
+    ordered.textContent=order
+    details.textContent=[watchSpeed(f,past?undefined:state.targetSpeed),String(f.heading).padStart(3,'0')+'°','Water '+f.water+'%'].join(' · ')
     const {start,reached,changed}=depthInterval(frames,time)
-    first.textContent='First sample '+clock(start)
+    const same=reached===start
+    const sampled=pending?Number(f.orderedDepth.toFixed(1))+' m · ':''
+    first.textContent=sampled+(same?'Reached at first sample · ':'First sample ')+clock(start)
+    // A replacement can collapse both jumps or leave the new order in progress.
+    const unavailable=reached==null&&changed==null
+    if((same||unavailable)&&document.activeElement===end)first.focus()
+    end.hidden=same
     first.onclick=()=>select(start)
     end.textContent=reached!=null?'Reached '+clock(reached):changed!=null?'Replaced '+clock(changed):'Not yet reached'
-    end.disabled=reached==null&&changed==null
+    end.disabled=unavailable
     end.onclick=()=>select(reached??changed)
     markReports(time)
   }
@@ -187,7 +236,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     const match=reportFilter(query)
     // Hold the original list height so filtering cannot move the input.
     if(!query)list.style.height=''
-    else if(!list.style.height)list.style.height=list.getBoundingClientRect().height+'px'
+    else if(!crewPanel&&!list.style.height)list.style.height=list.getBoundingClientRect().height+'px'
     for(const {hit} of revisions)hit.remove()
     let visible=0
     for(const row of reports){
@@ -208,10 +257,6 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       'No matching reports. Press Esc to show all '+reports.length+'.'
     markReports(Number(range.value))
     list.scrollTop=0
-  }
-  // When the crew table fills the panel, bring the matches into view too.
-  if(crewPanel)search.onfocus=()=>{
-    if(getComputedStyle(root).display!=='grid')root.scrollTop=root.scrollHeight
   }
   search.oninput=filter
   // Back and the title sit outside the history section. Handle the whole
@@ -240,7 +285,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   function layout(){
     root.dataset.side=compact?(right?'right':'left'):'wide'
     edge.textContent=right?'Move left':'Move right'
-    edge.disabled=!compact
+    edge.hidden=edge.disabled=!compact
     size.textContent=compact?'Expand':'Compact'
     select(Number(range.value))
   }

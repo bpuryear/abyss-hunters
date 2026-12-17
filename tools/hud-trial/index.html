@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchkeeping · Patrol study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-content:center;background:#081821;color:#fff6e6;font:18px/1.5 system-ui}
+main{width:min(660px,90vw);padding:24px 0}header{letter-spacing:.15em;color:#99dfd2;font-size:14px;font-weight:650}
+h1{font:38px Georgia;margin:16px 0}p{color:#c1d3df}label{display:block;margin:12px 0}
+input,select,button{font:inherit;border:1px solid #728c9a;padding:9px 14px;color:inherit;background:#122d39}
+input{display:block;width:100%;margin-top:4px}button{background:#97e2cd;color:#061923;font-weight:650;border:0;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:3px solid #ffce84;outline-offset:3px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none;opacity:0;pointer-events:none;z-index:-1}
+iframe.live{opacity:1;z-index:5}iframe.interactive{pointer-events:auto}
+</style>
+<main>
+<header>WATCHKEEPING &nbsp; / &nbsp; PATROL STUDY</header>
+<section id="stage">
+<h1>Two patrols, two layouts</h1>
+<p>First, watch two five-second patrols without touching the controls. After each one, describe what you saw. Then try six short tasks. Work unaided and use Shift + F8 to skip a hands-on task.</p>
+<p>Use a desktop browser in full screen. Keep this tab visible. Your answers stay here until you download the session. Leave out names and personal details.</p>
+<form id="setup"><label>Participant slot <select id="slot"></select></label><button>Prepare first patrol</button></form>
+</section>
+</main>
+<script>
+const {builds,saves,hashes,slots,bridge}=/*DATA*/
+const stage=document.querySelector('#stage'),slot=document.querySelector('#slot')
+for(let i=1;i<=10;i++)slot.add(new Option(i,i))
+const instructions={
+  look:'Observe the patrol for five seconds. Leave the controls alone.',
+  history:'Find the 00:12 report in Watch, review that sample and return to the chart.',
+  decline:'Compare the two exits, then return to the chart without booking or changing exits.',
+  speed:'Identify your current speed and your speed order. Press F8 when ready to answer or Shift + F8 to skip.'
+}
+const questions={
+  look:['What is your current task?','What happens next, and when?','Is the clock moving?','Which warnings or restrictions did you notice?'],
+  speed:['What was your current speed?','What speed was ordered?']
+}
+let session,frame,task,started,loading,deadline,exposure
+document.querySelector('#setup').onsubmit=e=>{
+  e.preventDefault()
+  if(innerWidth<1280||innerHeight<720){alert('Use a viewport of at least 1280 × 720.');return}
+  session={slot:+slot.value,hashes,width:innerWidth,height:innerHeight,results:[]}
+  next()
+}
+function download(){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(session,null,2)],{type:'application/json'}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='watchkeeping-'+session.slot+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function stop(problem){
+  clearTimeout(loading)
+  clearTimeout(deadline)
+  stage.hidden=false
+  frame?.remove()
+  frame=null
+  if(problem)session.invalid=problem
+  stage.innerHTML='<h1></h1><p></p><button>Download responses</button>'
+  stage.querySelector('h1').textContent=problem?'Session interrupted':'Session complete'
+  stage.querySelector('p').textContent=problem||'Thank you. Save the results for the facilitator.'
+  stage.querySelector('button').onclick=download
+}
+function next(){
+  const index=session.results.length
+  task=slots[session.slot-1][index]
+  if(!task)return stop()
+  stage.innerHTML='<h1>Patrol '+(index+1)+' of 8</h1><p>'+instructions[task.task]+'</p>'+
+    (['history','decline'].includes(task.task)?'<p>Keep time paused and orders unchanged. Shift + F8 skips this task.</p>':'')+
+    '<button disabled>Preparing…</button>'
+  const button=stage.querySelector('button')
+  frame=document.createElement('iframe')
+  frame.sandbox='allow-scripts'
+  frame.title='Patrol'
+  frame.inert=true
+  const setup={...task,raw:saves[task.save]}
+  const init='<script>window.trial='+JSON.stringify(setup)+';'+bridge+'<\/script>'
+  frame.srcdoc=builds[task.build].replace('</head>',()=>init+'</head>')
+  loading=setTimeout(()=>stop('The patrol did not load.'),30000)
+  document.body.append(frame)
+  button.onclick=()=>{
+    stage.hidden=true
+    frame.inert=task.task==='look'
+    frame.className=task.task==='look'?'live':'live interactive'
+    if(!frame.inert)frame.focus()
+    exposure=null
+    started=performance.now()
+    if(task.task==='look')deadline=setTimeout(()=>{
+      frame.className=''
+      exposure=Math.round(performance.now()-started)
+      frame.contentWindow.postMessage('cut','*')
+    },5000)
+    frame.contentWindow.postMessage('begin','*')
+  }
+}
+addEventListener('message',event=>{
+  if(!frame||event.source!==frame.contentWindow)return
+  const {type,...data}=event.data
+  if(type==='error')return stop(data.message||'Game error')
+  if(type==='ready'){
+    clearTimeout(loading)
+    const button=stage.querySelector('button')
+    button.disabled=false
+    button.textContent='Begin'
+    button.focus()
+    return
+  }
+  if(type!=='finish')return
+  const result={...task,...data,exposureMs:exposure??Math.round(performance.now()-started)}
+  frame.remove()
+  frame=null
+  stage.hidden=false
+  session.results.push(result)
+  if(task.task==='look'&&(exposure<4950||exposure>5250||data.ms<4750||data.ms>5250||
+      (task.running&&data.before.clock===data.after.clock)))return stop('Timing outside tolerance. This session is invalid.')
+  if(data.reason==='skip'||data.reason==='timeout')return next()
+  const fields=questions[task.task]
+  if(!fields)return next()
+  stage.innerHTML='<h1>What did you see?</h1><p>Write “unsure” for anything you missed.</p><form>'+fields.map(q=>'<label>'+q+'<input required autocomplete="off" maxlength="250"></label>').join('')+'<button>Continue</button></form>'
+  const form=stage.querySelector('form')
+  form.querySelector('input').focus()
+  form.onsubmit=e=>{
+    e.preventDefault()
+    result.answers=[...form.querySelectorAll('input')].map(field=>field.value.trim())
+    if(result.answers.every(Boolean))next()
+  }
+})
+function interrupt(){
+  if(!session||session.invalid||session.results.length===8)return
+  stage.hidden=false
+  stop('Keep the trial visible and the window size fixed. This session is invalid.')
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()})
+addEventListener('resize',interrupt)
+</script>
+</html>

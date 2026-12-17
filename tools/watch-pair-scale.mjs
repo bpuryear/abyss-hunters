@@ -9,7 +9,6 @@ import {chromium} from 'playwright-core'
 const fixture='docs/evidence/core85/checkpoint85.txt'
 const [,seed,,inputs]=JSON.parse(await readFile(fixture,'utf8'))
 const raw=JSON.stringify([52,seed,67,inputs.filter(row=>row[0]===0),2558445550])
-const short=process.argv.includes('--short')
 const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/watch-pair-scale'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -17,10 +16,10 @@ const url='http://localhost/play',key='abyss.single.1'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const report={short,baseline,fixture,scale:120,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+const report={baseline,fixture,scale:120,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height] of short?[[760,600],[800,600],[960,540],[900,480],[1024,600],[1152,648]]:[[1152,720],[1440,900]]){
+  for(const [width,height] of [[1280,720],[1440,900]]){
     const viewport={width,height}
     const p=await browser.newPage({viewport,storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:key,value:raw}]}
@@ -107,13 +106,14 @@ try{
     await capture('petrel',names[1],36,true)
     await press('Escape')
     await capture('cleared','reportSearch',36,false)
-    if(short&&!baseline&&width===900){
+    if(!baseline&&width===1280){
       run.resize=[]
       const plot=p.locator('#depthRecord svg')
-      for(const [h,wide] of [[720,false],[480,false],[480,true],[480,false]]){
+      for(const [h,wide] of [[900,false],[720,false],[720,true],[720,false]]){
         await p.setViewportSize({width,height:h})
         if(wide!==(await p.getAttribute('#watchHistory','data-side')==='wide'))await p.click('[data-log-size]')
-        const expected='0 0 '+(wide?720:440)+' '+(h===480?94:126)
+        assert.equal(await p.locator('#crewRecord').count(),0)
+        const expected=wide?'0 0 720 130':'0 0 440 126'
         await p.waitForFunction(v=>document.querySelector('#depthRecord svg').getAttribute('viewBox')===v,expected)
         assert.equal(await p.inputValue('#logClock'),'36')
         await p.locator('#logClock').press('End')

@@ -1,0 +1,374 @@
+{
+  "base": "5604c742",
+  "art": "50dda135",
+  "before": {
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "build": "a8b79dff5d084e779d32bd809db9aa36becfdf0bd41576464ac886b9b24c1484",
+    "bytes": 11105060,
+    "journal": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+    "shots": [
+      {
+        "file": "exterior.png",
+        "time": "00:00",
+        "sha256": "a3a8e5b92e3ae5d9af821937a9dbb041ff41ba62f8b76485eedd69a6a241feb2",
+        "eye": [
+          173.33466785391212,
+          26.00847262589012,
+          -121.05659501508919
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      },
+      {
+        "file": "moving.png",
+        "time": "00:01",
+        "sha256": "6d137cc07459f58f19e525f61a2f256ea72469396721f2cc530f94fbd7838acb",
+        "eye": [
+          172.62968820895674,
+          25.840042995617473,
+          -122.09262168817213
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      },
+      {
+        "file": "beam.png",
+        "time": "00:01 / 05:30",
+        "sha256": "5d09f3c8a3c54791e7ed09e27e6d18f7dfc97fc1066808c3eedf8775a0ff3128",
+        "eye": [
+          194.18082001031757,
+          11.164687717169087,
+          -1.2523451808169739
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      },
+      {
+        "file": "deck.png",
+        "time": "00:01 / 05:30",
+        "sha256": "3e77ef226e738a4ec3df2f81b47af468c9d39402c5c9468737268fc1ee490a76",
+        "eye": [
+          155.91219356911154,
+          119.46222894025777,
+          -0.8635088364765124
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      },
+      {
+        "file": "quarter.png",
+        "time": "00:01 / 05:30",
+        "sha256": "b88fb45582d55ea412c7d59bf333c0e7d226807f1e646d419480eadd73522601",
+        "eye": [
+          152.25428557513328,
+          42.31837816553999,
+          -107.65250628122499
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      },
+      {
+        "file": "returned.png",
+        "time": "00:01",
+        "sha256": "1021b6a8972f180bb272d53a85e9b7ba56828755a3e6aa705f978f73b87d0176",
+        "eye": [
+          172.62968820895674,
+          25.840042995617473,
+          -122.09262168817213
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      },
+      {
+        "file": "restored.png",
+        "time": "00:01",
+        "sha256": "3ac624c9817ec75c4872640f9f7e667d672af3d4fdc60fc775a94092edafe604",
+        "eye": [
+          173.40109815125757,
+          26.0306147104612,
+          -120.9603104570281
+        ],
+        "calls": 1,
+        "triangles": 10624,
+        "rotatingParts": 0
+      }
+    ]
+  },
+  "desktop": {
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "build": "b520fe44dc16a794b3adb5ad8daba9bb8ff5fc7c009cc8ea87d5fe35fbba0763",
+    "bytes": 11132945,
+    "journal": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+    "shots": [
+      {
+        "file": "exterior.png",
+        "time": "00:00",
+        "sha256": "f484ddc11934f882c3285cad63409bc942dd07e4c96252c88c2440561bd03699",
+        "eye": [
+          173.33466785391212,
+          26.00847262589012,
+          -121.05659501508919
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "moving.png",
+        "time": "00:01",
+        "sha256": "0906de4a653fa1aa5521951f854984518edd8482ecf6c73885f4f08245d0d38c",
+        "eye": [
+          172.62968820895674,
+          25.840042995617473,
+          -122.09262168817213
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "beam.png",
+        "time": "00:01 / 05:30",
+        "sha256": "429461b3d4b208b1106cef70a74bd468d8581f26cf88e50738e2a3e583a65955",
+        "eye": [
+          194.18082001031757,
+          11.164687717169087,
+          -1.2523451808169739
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "deck.png",
+        "time": "00:01 / 05:30",
+        "sha256": "e2f908670e7035e0a39ec56906ead807342b66bfc7bfa2118dd8905ebdefb396",
+        "eye": [
+          155.91219356911154,
+          119.46222894025777,
+          -0.8635088364765124
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "quarter.png",
+        "time": "00:01 / 05:30",
+        "sha256": "7e8921a661798fe35b3764c0bbc58401e7b24932f025ea9e7ecea7c9195e8bed",
+        "eye": [
+          152.25428557513328,
+          42.31837816553999,
+          -107.65250628122499
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "returned.png",
+        "time": "00:01",
+        "sha256": "ed58c57e8d322826a60abc8b49359e36e06355ea12e50f39eb1b2d140af39dbc",
+        "eye": [
+          172.62968820895674,
+          25.840042995617473,
+          -122.09262168817213
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "restored.png",
+        "time": "00:01",
+        "sha256": "2506f51bbf103b68676aa81dc0f3ea4ed53acbb993beb0f96d171c9d33427d4f",
+        "eye": [
+          173.40109815125757,
+          26.0306147104612,
+          -120.9603104570281
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      }
+    ]
+  },
+  "compact": {
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "build": "b520fe44dc16a794b3adb5ad8daba9bb8ff5fc7c009cc8ea87d5fe35fbba0763",
+    "bytes": 11132945,
+    "journal": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+    "shots": [
+      {
+        "file": "exterior.png",
+        "time": "00:00",
+        "sha256": "003c0ddfd90dd8ac371f4174a62187bb3da9c7ec4d6b1927e5eeb4e93d9109cf",
+        "eye": [
+          173.33466785391212,
+          26.00847262589012,
+          -121.05659501508919
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "moving.png",
+        "time": "00:01",
+        "sha256": "ca8affb27f2da72cc17e391eb4bc379e378f50f066df59d602fa4cf29317b5b2",
+        "eye": [
+          172.62968820895674,
+          25.840042995617488,
+          -122.09262168817213
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "beam.png",
+        "time": "00:01 / 05:30",
+        "sha256": "16c0390726442fffc3f5bf831d32ad213103fa2c0ef3ab4cd9f87ef789adfa6c",
+        "eye": [
+          194.18082001031757,
+          11.164687717169087,
+          -1.2523451808169739
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "deck.png",
+        "time": "00:01 / 05:30",
+        "sha256": "0d8ec33be52fe355dea641af3703a647a86d0f2a2cd64990334faf24e5f1b8ca",
+        "eye": [
+          155.91219356911154,
+          119.46222894025783,
+          -0.8635088364765124
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "quarter.png",
+        "time": "00:01 / 05:30",
+        "sha256": "f617e562a8c87b8b458f6b875005af0eb40ac626b0d6649af87d59bbf01bf425",
+        "eye": [
+          152.2542855751334,
+          42.318378165540004,
+          -107.65250628122521
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "returned.png",
+        "time": "00:01",
+        "sha256": "6a0c28d1fca5457b252b57f5c4d153c7c2ec88f5d8cf90c55396c50dda7ec4e8",
+        "eye": [
+          172.62968820895674,
+          25.840042995617488,
+          -122.09262168817213
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      },
+      {
+        "file": "restored.png",
+        "time": "00:01",
+        "sha256": "eb6a2ddd2eca5396a2276ea04d34c16a47777df0eb01308cebd6dc1fc29892d4",
+        "eye": [
+          173.40109815125757,
+          26.030614710461215,
+          -120.9603104570281
+        ],
+        "calls": 1,
+        "triangles": 17072,
+        "rotatingParts": 3
+      }
+    ]
+  },
+  "cpu": {
+    "node": "v24.22.3",
+    "frames": 1440,
+    "batch": 24,
+    "near": {
+      "triangles": 17072,
+      "positionVersionBumpsPerFrame": 1,
+      "dirtyBytesPerFrame": 64224,
+      "medianBatchMsPerFrame": 0.007237166666667368,
+      "p95BatchMsPerFrame": 0.05419095833333406
+    },
+    "distant": {
+      "triangles": 11849,
+      "positionVersionBumpsPerFrame": 0,
+      "dirtyBytesPerFrame": 0,
+      "medianBatchMsPerFrame": 5.300000000000674e-05,
+      "p95BatchMsPerFrame": 6.591666666722062e-05
+    },
+    "paused": {
+      "triangles": 17072,
+      "positionVersionBumpsPerFrame": 0,
+      "dirtyBytesPerFrame": 0,
+      "medianBatchMsPerFrame": 3.758333333436781e-05,
+      "p95BatchMsPerFrame": 5.341666666680567e-05
+    }
+  },
+  "export": {
+    "version": "4.3.2",
+    "frames": 289,
+    "fps": 24,
+    "meshes": 7,
+    "maxPositionErrorMetres": 5.500025052245952e-06,
+    "maxNormalDelta": 0.00015741304628982247,
+    "maxPaintError": 0,
+    "clearance": "Three parked objects and three animated parts cleared 289 frames",
+    "glb": "71332165ecae25e7ad25deeb8dd478f07ad45c9f0a54949516e55c5da3220a96"
+  },
+  "integration": [
+    {
+      "main": "10fd64fe",
+      "carrier": "b2b064c8",
+      "iowa": "2e122a4d",
+      "sable": "ef765dd8",
+      "focusedTests": 45,
+      "replays": [
+        "Invincible",
+        "Iowa",
+        "Sable"
+      ]
+    },
+    {
+      "main": "b1b34bdf",
+      "carrier": "50dda135",
+      "iowa": "2e122a4d",
+      "sable": "ef765dd8",
+      "focusedTests": 58,
+      "replays": [
+        "Invincible"
+      ]
+    }
+  ]
+}

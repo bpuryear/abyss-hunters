@@ -1,0 +1,315 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "6f066909323f91a00d8e1a2b1d3a834a4eb65b1d05f96313c3a5c90b4559c6de",
+  "port": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:36:37Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":null,\"check\":2726820094}",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "launch": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",338]],957902313]\",\"check\":1707313479}",
+      "early": "Orders\nClose\nFree patrol · West Sound\nReturn via West exit · 210 s\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nCompare exits [Q]\nBriefing",
+      "request": {
+        "time": 180,
+        "paused": true,
+        "rate": 1,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "checkpoint": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:03:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,180,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22]],601512064]\",\"check\":321818635}",
+      "accepted": {
+        "offer": "Orders\nClose\nFree patrol · West Sound\nLinden Roads · 1765 m away\nStart by 06:19 UTC (16:00 left). Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nVolunteer for weather survey\nCompare exits [Q]\nBriefing",
+        "preview": "LINDEN · OPTIONAL",
+        "decision": {
+          "time": 180,
+          "paused": true,
+          "rate": 1,
+          "task": "Linden survey · 1765 m\nWithin 500 m · ≤4 kn · 17:00 left",
+          "helm": [
+            22,
+            9,
+            38
+          ]
+        },
+        "save": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:03:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,180,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[180,\\\"volunteerSurvey\\\",null]],1694246884]\",\"check\":1984468902}",
+        "restored": "Orders\nClose\nLinden survey · 1765 m\nWithin 500 m · ≤4 kn · 17:00 left\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nCompare exits [Q]\nBriefing",
+        "site": "LINDEN · SURVEY · 06:20 UTC",
+        "before": {
+          "time": 548,
+          "paused": true,
+          "rate": 1,
+          "task": "Survey · 59 / 60 s\nWithin 500 m · ≤4 kn · 10:52 left",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "result": {
+          "time": 549,
+          "paused": true,
+          "rate": 1,
+          "task": "Weather report sent\nReturn via West exit · 210 s",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "weather": [
+          {
+            "time": 549,
+            "line": "Weather report sent to Morrow. Survey complete."
+          }
+        ],
+        "ferry": [
+          {
+            "time": 1500,
+            "line": "Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC."
+          },
+          {
+            "time": 549,
+            "line": "Weather report sent to Morrow. Survey complete."
+          },
+          {
+            "time": 180,
+            "line": "Volunteered for Morrow’s weather survey. Send by 06:20 UTC. Helm and exit unchanged."
+          },
+          {
+            "time": 180,
+            "line": "06:03 UTC · Morrow requests local weather. Volunteer in Orders or continue free patrol."
+          }
+        ],
+        "ending": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false},\"ending\":{\"location\":\"sea\",\"volunteeredAt\":180,\"reportedAt\":549}},\"journal\":null,\"check\":1550504221}",
+        "review": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:45 at sea\n\n06:09:09 · Sable sent the weather report. Assist credited on transmission.\n\nFree patrol assistance · 45 min at sea\nView report\n\n19 June · 06:39 UTC · Morrow cleared West. Sable’s report let the ferry crew sail with the waiting passengers. West reopened.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+        "credit": [
+          "0",
+          "0",
+          "1"
+        ],
+        "link": {
+          "title": "Weather report sent",
+          "second": 86949
+        }
+      },
+      "ignored": {
+        "offer": "Orders\nClose\nFree patrol · West Sound\nLinden Roads · 1765 m away\nStart by 06:19 UTC (16:00 left). Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nVolunteer for weather survey\nCompare exits [Q]\nBriefing",
+        "preview": "LINDEN · OPTIONAL",
+        "decision": {
+          "time": 180,
+          "paused": true,
+          "rate": 1,
+          "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+          "helm": [
+            22,
+            9,
+            38
+          ]
+        },
+        "before": {
+          "time": 548,
+          "paused": true,
+          "rate": 1,
+          "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "result": {
+          "time": 549,
+          "paused": true,
+          "rate": 1,
+          "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "weather": [],
+        "ferry": [
+          {
+            "time": 1500,
+            "line": "Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting."
+          },
+          {
+            "time": 180,
+            "line": "06:03 UTC · Morrow requests local weather. Volunteer in Orders or continue free patrol."
+          }
+        ],
+        "ending": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false},\"ending\":{\"location\":\"sea\",\"collectedAt\":null}},\"journal\":null,\"check\":3084401593}",
+        "review": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:45 at sea\n\nWest Sound · No pickup assigned.\n\nFree patrol · 45 min at sea\nView departure\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+        "credit": [
+          "0",
+          "0",
+          "0"
+        ],
+        "link": {
+          "title": "Second departure",
+          "second": 86400
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "launch": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,0,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",338]],957902313]\",\"check\":1707313479}",
+      "early": "Orders\nClose\nFree patrol · West Sound\nReturn via West exit · 210 s\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nCompare exits [Q]\nBriefing",
+      "request": {
+        "time": 180,
+        "paused": true,
+        "rate": 1,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          9,
+          38
+        ]
+      },
+      "checkpoint": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:03:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,180,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22]],601512064]\",\"check\":321818635}",
+      "accepted": {
+        "offer": "Orders\nClose\nFree patrol · West Sound\nLinden Roads · 1765 m away\nStart by 06:19 UTC (16:00 left). Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nVolunteer for weather survey\nCompare exits [Q]\nBriefing",
+        "preview": "LINDEN · OPTIONAL",
+        "decision": {
+          "time": 180,
+          "paused": true,
+          "rate": 1,
+          "task": "Linden survey · 1765 m\nWithin 500 m · ≤4 kn · 17:00 left",
+          "helm": [
+            22,
+            9,
+            38
+          ]
+        },
+        "save": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:03:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false}},\"journal\":\"[103,8,180,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"heading\\\",22],[180,\\\"volunteerSurvey\\\",null]],1694246884]\",\"check\":1984468902}",
+        "restored": "Orders\nClose\nLinden survey · 1765 m\nWithin 500 m · ≤4 kn · 17:00 left\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nCompare exits [Q]\nBriefing",
+        "site": "LINDEN · SURVEY · 06:20 UTC",
+        "before": {
+          "time": 548,
+          "paused": true,
+          "rate": 1,
+          "task": "Survey · 59 / 60 s\nWithin 500 m · ≤4 kn · 10:52 left",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "result": {
+          "time": 549,
+          "paused": true,
+          "rate": 1,
+          "task": "Weather report sent\nReturn via West exit · 210 s",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "weather": [
+          {
+            "time": 549,
+            "line": "Weather report sent to Morrow. Survey complete."
+          }
+        ],
+        "ferry": [
+          {
+            "time": 1500,
+            "line": "Morrow sailed. With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC."
+          },
+          {
+            "time": 549,
+            "line": "Weather report sent to Morrow. Survey complete."
+          },
+          {
+            "time": 180,
+            "line": "Volunteered for Morrow’s weather survey. Send by 06:20 UTC. Helm and exit unchanged."
+          },
+          {
+            "time": 180,
+            "line": "06:03 UTC · Morrow requests local weather. Volunteer in Orders or continue free patrol."
+          }
+        ],
+        "ending": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false},\"ending\":{\"location\":\"sea\",\"volunteeredAt\":180,\"reportedAt\":549}},\"journal\":null,\"check\":1550504221}",
+        "review": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:45 at sea\n\n06:09:09 · Sable sent the weather report. Assist credited on transmission.\n\nFree patrol assistance · 45 min at sea\nView report\n\n19 June · 06:39 UTC · Morrow cleared West. Sable’s report let the ferry crew sail with the waiting passengers. West reopened.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+        "credit": [
+          "0",
+          "0",
+          "1"
+        ],
+        "link": {
+          "title": "Weather report sent",
+          "second": 86949
+        }
+      },
+      "ignored": {
+        "offer": "Orders\nClose\nFree patrol · West Sound\nLinden Roads · 1765 m away\nStart by 06:19 UTC (16:00 left). Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · No traffic\nAlternate · East exit · Hold 12 s · Traffic 14:31–15:43\nOptional 90 s exit booking by 12:00\nVolunteer for weather survey\nCompare exits [Q]\nBriefing",
+        "preview": "LINDEN · OPTIONAL",
+        "decision": {
+          "time": 180,
+          "paused": true,
+          "rate": 1,
+          "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+          "helm": [
+            22,
+            9,
+            38
+          ]
+        },
+        "before": {
+          "time": 548,
+          "paused": true,
+          "rate": 1,
+          "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "result": {
+          "time": 549,
+          "paused": true,
+          "rate": 1,
+          "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+          "helm": [
+            22,
+            0,
+            38
+          ]
+        },
+        "weather": [],
+        "ferry": [
+          {
+            "time": 1500,
+            "line": "Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting."
+          },
+          {
+            "time": 180,
+            "line": "06:03 UTC · Morrow requests local weather. Volunteer in Orders or continue free patrol."
+          }
+        ],
+        "ending": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"explore\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-19T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":8,\"events\":[\"ferry-request\",\"relief-unavailable\",\"north-haven-forecast\",\"west-pier-replacement\",\"morrow-window\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"none\",\"at\":900,\"time\":2197,\"reliefAvailable\":false},\"ending\":{\"location\":\"sea\",\"collectedAt\":null}},\"journal\":null,\"check\":3084401593}",
+        "review": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Free patrol\n\n06:00 departure · 06:45 at sea\n\nWest Sound · No pickup assigned.\n\nFree patrol · 45 min at sea\nView departure\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+        "credit": [
+          "0",
+          "0",
+          "0"
+        ],
+        "link": {
+          "title": "Second departure",
+          "second": 86400
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

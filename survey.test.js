@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {beginSurvey,tickSurvey} from './survey.js'
+import {beginSurvey,tickSurvey,hasSurveyCard} from './survey.js'
 import {watchView} from './watch-view.js'
 
 function game(){
@@ -93,4 +93,24 @@ test('expired reports leave selection and public traffic consistent and can be r
   s.time+=12
   assert.ok(tickSurvey(s))
   assert.ok(s.battle.seen164[id])
+})
+
+test('only an already published sinking can retire the final missing survey card',()=>{
+  const s=game(),b=s.battle
+  b.seen164={C04:true,C06:true,C07:true}
+  b.reports166=[]
+  s.contacts.find(v=>v.id==='C05').loss=2
+  const event={id:'C05',sunkAt:s.time+1}
+  b.career={war:true,engagements:[event]}
+  assert.equal(hasSurveyCard(s),true)
+  assert.ok(beginSurvey(s,'Sonar'))
+  s.time+=12
+  assert.equal(tickSurvey(s),false)
+  assert.equal(hasSurveyCard(s),false)
+  assert.equal(beginSurvey(s,'Sonar'),false)
+  assert.deepEqual(b.reports166,[])
+  event.sunkAt=s.time
+  assert.equal(hasSurveyCard(s),false)
+  delete event.sunkAt
+  assert.equal(hasSurveyCard(s),true)
 })

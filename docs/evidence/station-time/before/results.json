@@ -1,0 +1,291 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "0002b954bc4f19563df1bb5d920d62452c9d9bfbd36567dc201ad5c8867ca6ba",
+  "baseline": true,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "station": "brief",
+      "before": "brief",
+      "start": "00:00",
+      "text": "Battle orders\n\nCommander Ames · HMS Sable\n18 June · 06:00:00 UTC · Intercept Kelda\n\nUse Contacts to request a report and select an assigned hostile. Open Weapons at Sable’s helm to prepare a round. Update track renews one live report in 12 seconds and occupies the watch. You can inspect another ship without changing a prepared order. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.\n\nReturn via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.\n\nHelm and chart controls\nBack to helm · Paused",
+      "focus": "panelTitle",
+      "panel": {
+        "x": 295,
+        "y": 264.453125,
+        "width": 850,
+        "height": 575.546875
+      },
+      "helm": {
+        "x": 16,
+        "y": 786,
+        "width": 400,
+        "height": 110
+      },
+      "during": "00:00",
+      "actions": [
+        {
+          "name": "close",
+          "reachable": true
+        }
+      ],
+      "after": "brief",
+      "end": "00:00"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "station": "damage",
+      "before": "damage",
+      "start": "00:00",
+      "text": "Damage control\nSable · 00:00\nCrew ready\n2 kits left\nHull 100% · Boat water 0% · dry\nDRIVE\nSound\nHELM\nSound\nTRIM\nSound\nDrive\nSealed · strain 0%\nHelm\nSealed · strain 0%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nNEXT BREACH\nManual\nPumps\nPatch\nManual · No order queued\nEast exit hold · outside circle\n210s needed · 86400s left\n86190s before travel or delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 01:00\nCurrent orders\nMain · Crew ready\n0% dry · sealed\n\nPaused. Forecasts exclude external incidents.\n\nBack to helm",
+      "focus": "close",
+      "panel": {
+        "x": 190,
+        "y": 123.625,
+        "width": 1060,
+        "height": 652.734375
+      },
+      "helm": {
+        "x": 16,
+        "y": 786,
+        "width": 400,
+        "height": 110
+      },
+      "during": "00:00",
+      "actions": [
+        {
+          "name": "DRIVE\nSound",
+          "reachable": true
+        },
+        {
+          "name": "HELM\nSound",
+          "reachable": true
+        },
+        {
+          "name": "TRIM\nSound",
+          "reachable": true
+        },
+        {
+          "name": "Main deck",
+          "reachable": true
+        },
+        {
+          "name": "Support deck",
+          "reachable": true
+        },
+        {
+          "name": "Full cutaway",
+          "reachable": true
+        },
+        {
+          "name": "sheetClock",
+          "reachable": true
+        },
+        {
+          "name": "Manual",
+          "reachable": true
+        },
+        {
+          "name": "Pumps",
+          "reachable": true
+        },
+        {
+          "name": "Patch",
+          "reachable": true
+        },
+        {
+          "name": "close",
+          "reachable": true
+        }
+      ],
+      "after": "damage",
+      "end": "00:00"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "station": "changeLane",
+      "before": "changeLane",
+      "start": "00:00",
+      "text": "Compare exits\nPaused · 18 June · 06:00:00 UTC\nElapsed mm:ss · 00:00 → Limit 1440:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit by 1440:00.\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "focus": "panelTitle",
+      "panel": {
+        "x": 1080,
+        "y": 48,
+        "width": 360,
+        "height": 654.265625
+      },
+      "helm": {
+        "x": 16,
+        "y": 786,
+        "width": 400,
+        "height": 110
+      },
+      "during": "00:00",
+      "actions": [
+        {
+          "name": "close",
+          "reachable": true
+        },
+        {
+          "name": "confirmPassage",
+          "reachable": true
+        },
+        {
+          "name": "bookExit",
+          "reachable": true
+        }
+      ],
+      "after": "changeLane",
+      "end": "00:00"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "station": "brief",
+      "before": "brief",
+      "start": "00:00",
+      "text": "Battle orders\n\nCommander Ames · HMS Sable\n18 June · 06:00:00 UTC · Intercept Kelda\n\nUse Contacts to request a report and select an assigned hostile. Open Weapons at Sable’s helm to prepare a round. Update track renews one live report in 12 seconds and occupies the watch. You can inspect another ship without changing a prepared order. Resume time for the crew, then launch or stand down. Two single hits sink a vessel. One VLS round per departure can damage Kelda. Track the weapon on the chart or press W for its camera. Home returns to Sable. One heavy round can sink it outright and is available only once across both patrols. Reports expire after three minutes. Damage alone does not confirm a sinking.\n\nReturn via either exit within 24 hours. Hold inside the selected circle until clear. Q compares exits.\n\nHelm and chart controls\nBack to helm · Paused",
+      "focus": "panelTitle",
+      "panel": {
+        "x": 535,
+        "y": 505.53125,
+        "width": 850,
+        "height": 424.46875
+      },
+      "helm": {
+        "x": 16,
+        "y": 980,
+        "width": 400,
+        "height": 96
+      },
+      "during": "00:00",
+      "actions": [
+        {
+          "name": "close",
+          "reachable": true
+        }
+      ],
+      "after": "brief",
+      "end": "00:00"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "station": "damage",
+      "before": "damage",
+      "start": "00:00",
+      "text": "Damage control\nSable · 00:00\nCrew ready\n2 kits left\nHull 100% · Boat water 0% · dry\nDRIVE\nSound\nHELM\nSound\nTRIM\nSound\nDrive\nSealed · strain 0%\nHelm\nSealed · strain 0%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nNEXT BREACH\nManual\nPumps\nPatch\nManual · No order queued\nEast exit hold · outside circle\n210s needed · 86400s left\n86190s before travel or delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 01:00\nCurrent orders\nMain · Crew ready\n0% dry · sealed\n\nPaused. Forecasts exclude external incidents.\n\nBack to helm",
+      "focus": "close",
+      "panel": {
+        "x": 430,
+        "y": 213.625,
+        "width": 1060,
+        "height": 652.734375
+      },
+      "helm": {
+        "x": 16,
+        "y": 980,
+        "width": 400,
+        "height": 96
+      },
+      "during": "00:00",
+      "actions": [
+        {
+          "name": "DRIVE\nSound",
+          "reachable": true
+        },
+        {
+          "name": "HELM\nSound",
+          "reachable": true
+        },
+        {
+          "name": "TRIM\nSound",
+          "reachable": true
+        },
+        {
+          "name": "Main deck",
+          "reachable": true
+        },
+        {
+          "name": "Support deck",
+          "reachable": true
+        },
+        {
+          "name": "Full cutaway",
+          "reachable": true
+        },
+        {
+          "name": "sheetClock",
+          "reachable": true
+        },
+        {
+          "name": "Manual",
+          "reachable": true
+        },
+        {
+          "name": "Pumps",
+          "reachable": true
+        },
+        {
+          "name": "Patch",
+          "reachable": true
+        },
+        {
+          "name": "close",
+          "reachable": true
+        }
+      ],
+      "after": "damage",
+      "end": "00:00"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "station": "changeLane",
+      "before": "changeLane",
+      "start": "00:00",
+      "text": "Compare exits\nPaused · 18 June · 06:00:00 UTC\nElapsed mm:ss · 00:00 → Limit 1440:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit by 1440:00.\n\nEast exit\n6.39 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "focus": "panelTitle",
+      "panel": {
+        "x": 1512,
+        "y": 48,
+        "width": 408,
+        "height": 585.015625
+      },
+      "helm": {
+        "x": 16,
+        "y": 980,
+        "width": 400,
+        "height": 96
+      },
+      "during": "00:00",
+      "actions": [
+        {
+          "name": "close",
+          "reachable": true
+        },
+        {
+          "name": "confirmPassage",
+          "reachable": true
+        },
+        {
+          "name": "bookExit",
+          "reachable": true
+        }
+      ],
+      "after": "changeLane",
+      "end": "00:00"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

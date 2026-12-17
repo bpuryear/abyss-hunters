@@ -1,0 +1,167 @@
+{
+  "baseline": true,
+  "sha256": "85245f7d060b5df8703e8b5494c74a98079e1395576ee9209bc0585596071fdf",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "chart": {
+        "count": 1,
+        "inside": false,
+        "visible": false,
+        "row": true,
+        "selected": "true",
+        "focus": "P8",
+        "scroll": 37,
+        "clocks": [
+          "00:48",
+          "01:12",
+          "03:00",
+          "01:36"
+        ],
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "raw": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        "name": "- button \"Traffic Royal Viking Star 6.54 km\":"
+      },
+      "exterior": {
+        "count": 1,
+        "inside": false,
+        "visible": false,
+        "row": true,
+        "selected": "true",
+        "focus": "P8",
+        "scroll": 37,
+        "clocks": [
+          "00:48",
+          "01:12",
+          "03:00",
+          "01:36"
+        ],
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "raw": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        "name": "- button \"Traffic Royal Viking Star 6.54 km\":"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "chart": {
+        "count": 1,
+        "inside": false,
+        "visible": false,
+        "row": true,
+        "selected": "true",
+        "focus": "P8",
+        "scroll": 0,
+        "clocks": [
+          "00:48",
+          "01:12",
+          "03:00",
+          "01:36"
+        ],
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "raw": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        "name": "- button \"Traffic Royal Viking Star 6.54 km\":"
+      },
+      "exterior": {
+        "count": 1,
+        "inside": false,
+        "visible": false,
+        "row": true,
+        "selected": "true",
+        "focus": "P8",
+        "scroll": 0,
+        "clocks": [
+          "00:48",
+          "01:12",
+          "03:00",
+          "01:36"
+        ],
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "raw": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        "name": "- button \"Traffic Royal Viking Star 6.54 km\":"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "chart": {
+        "count": 1,
+        "inside": false,
+        "visible": true,
+        "row": true,
+        "selected": "true",
+        "focus": "P8",
+        "scroll": 0,
+        "clocks": [
+          "00:48",
+          "01:12",
+          "03:00",
+          "01:36"
+        ],
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "raw": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        "name": "- button \"Traffic Royal Viking Star 6.54 km\":"
+      },
+      "exterior": {
+        "count": 1,
+        "inside": false,
+        "visible": true,
+        "row": true,
+        "selected": "true",
+        "focus": "P8",
+        "scroll": 0,
+        "clocks": [
+          "00:48",
+          "01:12",
+          "03:00",
+          "01:36"
+        ],
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "raw": "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        "name": "- button \"Traffic Royal Viking Star 6.54 km\":"
+      }
+    }
+  ],
+  "errors": []
+}

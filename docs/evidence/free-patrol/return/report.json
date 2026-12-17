@@ -1,0 +1,39 @@
+{
+  "sha256": "daac4369c0a5763ad874a4696df864953eeea922925a3a6c9bb29b71a1c1fdc5",
+  "time": 748,
+  "inputs": [
+    [
+      0,
+      "ocean207-2",
+      0,
+      "manual"
+    ],
+    [
+      0,
+      "guide",
+      null
+    ]
+  ],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "port": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 12m 29s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen",
+      "reloaded": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 12m 29s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen",
+      "orders": "War orders\n19 JUN 1984 · 0600 UTC / NORWEGIAN SEA\nHMS Sable · Cdr Park\n\nEnemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.\n\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nRequest a report in Contacts and select a ship. Prepare a round at Sable’s Weapons station. Return through either exit within 24 hours.\nVLS unavailable against submarines.\nOne heavy round for the operation. Reserve it or spend it on this patrol.\nAccept and sail Back",
+      "task": "Sink Kelda\nEast exit · Hold 210 s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "port": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 12m 29s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen",
+      "reloaded": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 12m 29s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen",
+      "orders": "War orders\n19 JUN 1984 · 0600 UTC / NORWEGIAN SEA\nHMS Sable · Cdr Park\n\nEnemy forces are crossing the Norwegian Sea. Faslane has released Sable for offensive patrol.\n\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nRequest a report in Contacts and select a ship. Prepare a round at Sable’s Weapons station. Return through either exit within 24 hours.\nVLS unavailable against submarines.\nOne heavy round for the operation. Reserve it or spend it on this patrol.\nAccept and sail Back",
+      "task": "Sink Kelda\nEast exit · Hold 210 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

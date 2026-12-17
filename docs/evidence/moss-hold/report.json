@@ -1,0 +1,90 @@
+{
+  "baseline": false,
+  "sha256": "63bdaf8767a9d9db9bbb7ee25b6384f04a525442e5affac491e76e433a8f40a2",
+  "seed": {
+    "career": {
+      "version": 2,
+      "name": "Moss",
+      "seed": 7
+    },
+    "journal": [
+      {
+        "mission": "raider",
+        "log": "[103,7,1207,[[0,\"ocean207-2\",0,\"manual\"],[0,\"survey\",\"Sonar\"],[12,\"select\",\"C05\"],[12,\"prepare\",\"heavy\"],[36,\"fire\",null],[72,\"heading\",20],[72,\"bookExit\",null]],4004289785]"
+      }
+    ],
+    "check": 6746652
+  },
+  "events": [
+    {
+      "time": 1208,
+      "goal": "East exit",
+      "hold": 90,
+      "seconds": 0,
+      "report": "Unidentified vessel holds East exit."
+    },
+    {
+      "time": 1264,
+      "goal": "East exit",
+      "hold": 90,
+      "seconds": 0,
+      "report": "Unidentified vessel holds East exit."
+    },
+    {
+      "time": 1377,
+      "goal": "East exit",
+      "hold": 90,
+      "seconds": 1,
+      "report": "Unidentified vessel off station · East exit."
+    }
+  ],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "paused": {
+        "clock": "20:08",
+        "hint": "PAUSED · Unidentified vessel holds East exit.",
+        "heading": "20",
+        "speed": "9",
+        "depth": "38",
+        "orders": "Orders\nClose\n18 June · 06:20:08 UTC\nKelda sunk\nReturn via East exit · Booked · Hold 90 s\nBlocked · Clearance unknown\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTraffic resets exit holds.\nCompare exits [Q]\nBriefing",
+        "review": "Paused · 18 June · 06:20:08 UTC\nElapsed mm:ss · 20:08 → Limit 1440:00\nMANUAL COURSE · HOLD 90 S\nEast exit\nETA 21:04\n\nBlocked · Clearance unknown\n\nOTHER EXIT · HOLD 210 S\nWest exit\n5.07 km\n\nClear now · Bergen moving away\n\n1273 m from the circle edge\n\nNo entry by 1440:00 on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:01:12 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+      },
+      "saved": "641fc56d5f563b22ca09156b91c645c3ae1792c32481f478f54bfb00d6cbff51",
+      "restored": {
+        "clock": "20:08",
+        "hint": "◆ East · Booked · 90 s · 21:04 · Blocked · Clearance unknown",
+        "heading": "20",
+        "speed": "9",
+        "depth": "38",
+        "orders": "Orders\nClose\n18 June · 06:20:08 UTC\nKelda sunk\nReturn via East exit · Booked · Hold 90 s\nBlocked · Clearance unknown\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTraffic resets exit holds.\nCompare exits [Q]\nBriefing",
+        "review": "Paused · 18 June · 06:20:08 UTC\nElapsed mm:ss · 20:08 → Limit 1440:00\nMANUAL COURSE · HOLD 90 S\nEast exit\nETA 21:04\n\nBlocked · Clearance unknown\n\nOTHER EXIT · HOLD 210 S\nWest exit\n5.07 km\n\nClear now · Bergen moving away\n\n1273 m from the circle edge\n\nNo entry by 1440:00 on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:01:12 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "paused": {
+        "clock": "20:08",
+        "hint": "PAUSED · Unidentified vessel holds East exit.",
+        "heading": "20",
+        "speed": "9",
+        "depth": "38",
+        "orders": "Orders\nClose\n18 June · 06:20:08 UTC\nKelda sunk\nReturn via East exit · Booked · Hold 90 s\nBlocked · Clearance unknown\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTraffic resets exit holds.\nCompare exits [Q]\nBriefing",
+        "review": "Paused · 18 June · 06:20:08 UTC\nElapsed mm:ss · 20:08 → Limit 1440:00\nMANUAL COURSE · HOLD 90 S\nEast exit\nETA 21:04\n\nBlocked · Clearance unknown\n\nOTHER EXIT · HOLD 210 S\nWest exit\n5.07 km\n\nClear now · Bergen moving away\n\n1273 m from the circle edge\n\nNo entry by 1440:00 on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:01:12 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+      },
+      "saved": "641fc56d5f563b22ca09156b91c645c3ae1792c32481f478f54bfb00d6cbff51",
+      "restored": {
+        "clock": "20:08",
+        "hint": "◆ East · Booked · 90 s · 21:04 · Blocked · Clearance unknown",
+        "heading": "20",
+        "speed": "9",
+        "depth": "38",
+        "orders": "Orders\nClose\n18 June · 06:20:08 UTC\nKelda sunk\nReturn via East exit · Booked · Hold 90 s\nBlocked · Clearance unknown\nAlternate · West exit · Hold 210 s · Clear now · Bergen moving away\nTraffic resets exit holds.\nCompare exits [Q]\nBriefing",
+        "review": "Paused · 18 June · 06:20:08 UTC\nElapsed mm:ss · 20:08 → Limit 1440:00\nMANUAL COURSE · HOLD 90 S\nEast exit\nETA 21:04\n\nBlocked · Clearance unknown\n\nOTHER EXIT · HOLD 210 S\nWest exit\n5.07 km\n\nClear now · Bergen moving away\n\n1273 m from the circle edge\n\nNo entry by 1440:00 on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:01:12 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+      }
+    }
+  ],
+  "errors": []
+}

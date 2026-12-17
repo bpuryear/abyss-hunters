@@ -1,0 +1,307 @@
+{
+  "slot": 2,
+  "hashes": [
+    "165096824fad2710923c6370b21fb87e74c47812bc9d20fbf933b4d36afe0619",
+    "bc0c0dcac9df242e0324747d7d2e1bc14f8638eaa7afec851d1ad1588bd00a6b"
+  ],
+  "width": 1440,
+  "height": 900,
+  "results": [
+    {
+      "build": 1,
+      "task": "look",
+      "save": "report",
+      "running": true,
+      "reason": "elapsed",
+      "before": {
+        "clock": "02:40",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "02:45",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 4987,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 5001,
+      "answers": [
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK"
+      ]
+    },
+    {
+      "build": 0,
+      "task": "look",
+      "save": "repair",
+      "running": false,
+      "reason": "elapsed",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 5003,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 5000,
+      "answers": [
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK"
+      ]
+    },
+    {
+      "task": "history",
+      "save": "history",
+      "build": 1,
+      "running": false,
+      "reason": "returned",
+      "before": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 2091,
+      "events": [
+        {
+          "action": "opened",
+          "ms": 63
+        },
+        {
+          "action": "sample",
+          "ms": 1729
+        }
+      ],
+      "unchanged": true,
+      "exposureMs": 2103
+    },
+    {
+      "task": "history",
+      "save": "history",
+      "build": 0,
+      "running": false,
+      "reason": "returned",
+      "before": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 1926,
+      "events": [
+        {
+          "action": "opened",
+          "ms": 38
+        },
+        {
+          "action": "sample",
+          "ms": 1610
+        }
+      ],
+      "unchanged": true,
+      "exposureMs": 1943
+    },
+    {
+      "task": "decline",
+      "save": "report",
+      "build": 0,
+      "running": false,
+      "reason": "returned",
+      "before": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 1477,
+      "events": [
+        {
+          "action": "opened",
+          "ms": 359
+        }
+      ],
+      "unchanged": true,
+      "exposureMs": 1509
+    },
+    {
+      "task": "decline",
+      "save": "report",
+      "build": 1,
+      "running": false,
+      "reason": "returned",
+      "before": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 1593,
+      "events": [
+        {
+          "action": "opened",
+          "ms": 299
+        }
+      ],
+      "unchanged": true,
+      "exposureMs": 1613
+    },
+    {
+      "task": "speed",
+      "save": "repair",
+      "build": 1,
+      "running": false,
+      "reason": "answer",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 9,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 17,
+      "answers": [
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK"
+      ]
+    },
+    {
+      "task": "speed",
+      "save": "repair",
+      "build": 0,
+      "running": false,
+      "reason": "answer",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 50,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 73,
+      "answers": [
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK"
+      ]
+    }
+  ]
+}

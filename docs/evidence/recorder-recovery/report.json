@@ -1,0 +1,228 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "afb6cfbd83deebc74d51a798cc36375c46b76594e736de8c366f72f27feb5129",
+  "port": "{\"career\":{\"version\":1,\"name\":\"Reid\",\"mission\":\"free\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:33:31Z\",\"seed\":10,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"free\",\"responder\":\"Lark\",\"at\":900,\"time\":2011,\"reliefAvailable\":true}},\"journal\":null,\"check\":2918662986}",
+  "stop": 576,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "preview": "Commander Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nRecorder · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Lark covered the ferry, cancelling its supply run.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nThe storm tore a weather recorder loose. Ferry duty leaves Lark unavailable. Signal ends after 06:18 UTC.\n\nVia recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min\nPREVIEW ORDERS\nPier supplies\nRecorder recovery\nFree patrol\nCollect by 06:18 UTC\nCome within 300 m of the weather recorder at 2 kn or less. Return via either exit to deliver it. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nRecorder 1.6 km west and 2.5 km north. Supplies stay at West Pier.\n\nEast exit 7.4 km, West 8.5 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept recorder recovery and sail\nStay in port",
+      "chart": "Norwegian Sea. Pickup at Recorder first. West exit selected for return. North Haven closed.",
+      "launch": {
+        "time": 0,
+        "paused": true,
+        "rate": 1,
+        "task": "Recorder · 2969 m\nWithin 300 m · ≤2 kn · 18:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ]
+      },
+      "approach": {
+        "time": 589,
+        "paused": true,
+        "rate": 1,
+        "task": "Slow to 2 kn or less\nWithin 300 m · ≤2 kn · 08:11 left",
+        "helm": [
+          325,
+          0,
+          38
+        ],
+        "inputs": [
+          [
+            0,
+            "ocean207-2",
+            0,
+            "manual"
+          ],
+          [
+            0,
+            "heading",
+            325
+          ],
+          [
+            576,
+            "speed",
+            0
+          ]
+        ],
+        "speed": 2.5,
+        "pickup": {
+          "name": "Recorder",
+          "cargo": "Weather recorder",
+          "x": -1600,
+          "y": 2500,
+          "radius": 300,
+          "due": 1080,
+          "maxSpeed": 2
+        }
+      },
+      "aboard": {
+        "time": 590,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather recorder aboard\nReturn via West exit · 12 s",
+        "helm": [
+          325,
+          0,
+          38
+        ],
+        "inputs": [
+          [
+            0,
+            "ocean207-2",
+            0,
+            "manual"
+          ],
+          [
+            0,
+            "heading",
+            325
+          ],
+          [
+            576,
+            "speed",
+            0
+          ]
+        ],
+        "speed": 2,
+        "pickup": {
+          "name": "Recorder",
+          "cargo": "Weather recorder",
+          "x": -1600,
+          "y": 2500,
+          "radius": 300,
+          "due": 1080,
+          "maxSpeed": 2,
+          "at": 590
+        }
+      },
+      "returned": "HMS Sable · Patrol 2\n\nRecorder recovery\nFaslane · 19 June 1984 at 06:27:55 UTC\n\nWeather recorder delivered.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1675,
+        "collectedAt": 590
+      },
+      "news": [
+        "19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.",
+        "18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.",
+        "18 June · 06:15:00 UTC\nLark covered the ferry\nYour free patrol passed up the transfer. Lark took Morrow’s passengers and cancelled her supply run.",
+        "19 June · 06:20:00 UTC\nWest Pier pickup closes\nSable did not take this assignment.",
+        "19 June · 06:27:55 UTC\nSable delivers weather recorder\nYou brought the weather recorder home to Faslane."
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "preview": "Commander Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nRecorder · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Lark covered the ferry, cancelling its supply run.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nThe storm tore a weather recorder loose. Ferry duty leaves Lark unavailable. Signal ends after 06:18 UTC.\n\nVia recorder (excl. slowing) at 9 kn · Est. time away incl. holds\nEast · 29–39 min · May wait\nWest · 27–31 min\nPREVIEW ORDERS\nPier supplies\nRecorder recovery\nFree patrol\nCollect by 06:18 UTC\nCome within 300 m of the weather recorder at 2 kn or less. Return via either exit to deliver it. West selected. Hold 12 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nRecorder 1.6 km west and 2.5 km north. Supplies stay at West Pier.\n\nEast exit 7.4 km, West 8.5 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept recorder recovery and sail\nStay in port",
+      "chart": "Norwegian Sea. Pickup at Recorder first. West exit selected for return. North Haven closed.",
+      "launch": {
+        "time": 0,
+        "paused": true,
+        "rate": 1,
+        "task": "Recorder · 2969 m\nWithin 300 m · ≤2 kn · 18:00 left",
+        "helm": [
+          36,
+          9,
+          38
+        ]
+      },
+      "approach": {
+        "time": 589,
+        "paused": true,
+        "rate": 1,
+        "task": "Slow to 2 kn or less\nWithin 300 m · ≤2 kn · 08:11 left",
+        "helm": [
+          325,
+          0,
+          38
+        ],
+        "inputs": [
+          [
+            0,
+            "ocean207-2",
+            0,
+            "manual"
+          ],
+          [
+            0,
+            "heading",
+            325
+          ],
+          [
+            576,
+            "speed",
+            0
+          ]
+        ],
+        "speed": 2.5,
+        "pickup": {
+          "name": "Recorder",
+          "cargo": "Weather recorder",
+          "x": -1600,
+          "y": 2500,
+          "radius": 300,
+          "due": 1080,
+          "maxSpeed": 2
+        }
+      },
+      "aboard": {
+        "time": 590,
+        "paused": true,
+        "rate": 1,
+        "task": "Weather recorder aboard\nReturn via West exit · 12 s",
+        "helm": [
+          325,
+          0,
+          38
+        ],
+        "inputs": [
+          [
+            0,
+            "ocean207-2",
+            0,
+            "manual"
+          ],
+          [
+            0,
+            "heading",
+            325
+          ],
+          [
+            576,
+            "speed",
+            0
+          ]
+        ],
+        "speed": 2,
+        "pickup": {
+          "name": "Recorder",
+          "cargo": "Weather recorder",
+          "x": -1600,
+          "y": 2500,
+          "radius": 300,
+          "due": 1080,
+          "maxSpeed": 2,
+          "at": 590
+        }
+      },
+      "returned": "HMS Sable · Patrol 2\n\nRecorder recovery\nFaslane · 19 June 1984 at 06:27:55 UTC\n\nWeather recorder delivered.\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "result": {
+        "time": 1675,
+        "collectedAt": 590
+      },
+      "news": [
+        "19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.",
+        "18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.",
+        "18 June · 06:15:00 UTC\nLark covered the ferry\nYour free patrol passed up the transfer. Lark took Morrow’s passengers and cancelled her supply run.",
+        "19 June · 06:20:00 UTC\nWest Pier pickup closes\nSable did not take this assignment.",
+        "19 June · 06:27:55 UTC\nSable delivers weather recorder\nYou brought the weather recorder home to Faslane."
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

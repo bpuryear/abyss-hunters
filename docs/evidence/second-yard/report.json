@@ -1,0 +1,81 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "a42cd34e170bb55c76a237b415149060be71b0cd5b46f49602f7e4d414552fe6",
+  "runs": [
+    {
+      "id": "1440-hull",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "checkpoint": "f07021fa47c306ca6196f437d7977c83a1e2ce8a3585bcb751b40c2cadad235d",
+      "second": {
+        "time": 1363,
+        "collectedAt": 459,
+        "yard": {
+          "points": 3,
+          "kits": 0
+        }
+      },
+      "port": "HMS Sable · Patrol 2\nAt departure · Pier supplies\nFaslane · 19 June 1984 at 06:22:43 UTC\nReturned to port\nPier supplies delivered.\n\nYard work · 1 h 30 min to restore 3 hull points. Estimated ready 19 June at 07:52:43 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "service": "Service record\nCommander Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 22 min 43 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n56 min 14 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:22:43 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h 30 min to restore 3 hull points. Estimated ready 19 June at 07:52:43 UTC.\n\nAssignment completed · 22 min 43 s at sea\nView return\n\nBack to port",
+      "ending": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n56 min 14 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:22:43 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h 30 min to restore 3 hull points. Estimated ready 19 June at 07:52:43 UTC.\n\nAssignment completed · 22 min 43 s at sea\nView return\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+    },
+    {
+      "id": "1920-hull",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "checkpoint": "f07021fa47c306ca6196f437d7977c83a1e2ce8a3585bcb751b40c2cadad235d",
+      "second": {
+        "time": 1363,
+        "collectedAt": 459,
+        "yard": {
+          "points": 3,
+          "kits": 0
+        }
+      },
+      "port": "HMS Sable · Patrol 2\nAt departure · Pier supplies\nFaslane · 19 June 1984 at 06:22:43 UTC\nReturned to port\nPier supplies delivered.\n\nYard work · 1 h 30 min to restore 3 hull points. Estimated ready 19 June at 07:52:43 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "service": "Service record\nCommander Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 22 min 43 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n56 min 14 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:22:43 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h 30 min to restore 3 hull points. Estimated ready 19 June at 07:52:43 UTC.\n\nAssignment completed · 22 min 43 s at sea\nView return\n\nBack to port",
+      "ending": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n56 min 14 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:22:43 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h 30 min to restore 3 hull points. Estimated ready 19 June at 07:52:43 UTC.\n\nAssignment completed · 22 min 43 s at sea\nView return\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+    },
+    {
+      "id": "1440-kit",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "checkpoint": "bce0b14ddbd3ed9ca83140a844a655ff1407f1d669e65b726cd5b7db77e37d07",
+      "second": {
+        "time": 1449,
+        "collectedAt": 459,
+        "yard": {
+          "points": 0,
+          "kits": 1
+        }
+      },
+      "port": "HMS Sable · Patrol 2\nAt departure · Pier supplies\nFaslane · 19 June 1984 at 06:24:09 UTC\nReturned to port\nPier supplies delivered.\n\nYard work · 1 h to replace 1 repair kit. Estimated ready 19 June at 07:24:09 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "service": "Service record\nCommander Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 24 min 9 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n57 min 40 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:24:09 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h to replace 1 repair kit. Estimated ready 19 June at 07:24:09 UTC.\n\nAssignment completed · 24 min 9 s at sea\nView return\n\nBack to port",
+      "ending": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n57 min 40 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:24:09 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h to replace 1 repair kit. Estimated ready 19 June at 07:24:09 UTC.\n\nAssignment completed · 24 min 9 s at sea\nView return\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+    },
+    {
+      "id": "1920-kit",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "checkpoint": "bce0b14ddbd3ed9ca83140a844a655ff1407f1d669e65b726cd5b7db77e37d07",
+      "second": {
+        "time": 1449,
+        "collectedAt": 459,
+        "yard": {
+          "points": 0,
+          "kits": 1
+        }
+      },
+      "port": "HMS Sable · Patrol 2\nAt departure · Pier supplies\nFaslane · 19 June 1984 at 06:24:09 UTC\nReturned to port\nPier supplies delivered.\n\nYard work · 1 h to replace 1 repair kit. Estimated ready 19 June at 07:24:09 UTC.\n\nNext report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.\n\nElsewhere · North Haven\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n19 June · East will close at 06:30 UTC for diverted traffic.\n\nWait for the 06:45 report\nService record\nTitle screen",
+      "service": "Service record\nCommander Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 24 min 9 s in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n57 min 40 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:24:09 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h to replace 1 repair kit. Estimated ready 19 June at 07:24:09 UTC.\n\nAssignment completed · 24 min 9 s at sea\nView return\n\nBack to port",
+      "ending": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n57 min 40 s\nCommand review\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:33:31 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 33 min 31 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:24:09 return\n\n06:07:39 · Sable collected supplies from West Pier. Cargo delivered to port on return. Recorder recovery declined. Signal lost at 06:18.\n\nYard work · 1 h to replace 1 repair kit. Estimated ready 19 June at 07:24:09 UTC.\n\nAssignment completed · 24 min 9 s at sea\nView return\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -12,7 +12,7 @@ export function depthStrip(frames,selectedTime,compact=false,short=false){
   const x=i=>+(left+(right-left)*i/Math.max(1,last)).toFixed(2)
   const y=d=>+(top+(bottom-top)*Math.max(0,d)/(3*step)).toFixed(2)
   const u=x(pick),v=y(frames[pick].depth)
-  const label='Sable depth history. At '+clock(pick)+', '+frames[pick].depth+' m.'
+  const label='Sable depth history, sampled each second. At '+clock(pick)+', '+frames[pick].depth+' m.'
   const order=frames[pick].orderedDepth
   const ordered=Number.isFinite(order)
   const description=label+(ordered?' Ordered depth '+order+' m.':'')

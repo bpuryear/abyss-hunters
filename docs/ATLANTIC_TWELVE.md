@@ -4,6 +4,8 @@
 
 [Scale study #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [comparisons #8](https://github.com/bpuryear/abyss-hunters/issues/8) · [first wave of the proposed register](https://github.com/bpuryear/abyss-hunters/pull/199)
 
+[Scheduled Iowa and its animated battery](IOWA_BATTERY.md) · Encounter 5 with Scheduled traffic retains a separate exterior from the twelve optional crossings.
+
 ## Try the crossing
 
 Choose New patrol → Custom → Coastal drill. Set [Transit vessel](evidence/atlantic12/setup.jpg) and press Start. In the exterior, open Stations → Contacts, select Transit and close the station. The camera follows the named vessel. Press P for photo mode. Choose Broadside or Quarter, then Escape to leave. V takes you back to the chart. For the captured light, use Advanced → Scenario ID 5 → Review briefing before Start.

@@ -1,0 +1,185 @@
+{
+  "baseline": false,
+  "sha256": "ee5ff8e1df8d528ce750a295c5523f738d03e309ed306fd33086e5519e294534",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inspection": {
+        "page": "Contacts",
+        "selected": "P8",
+        "target": "Order · Kelda",
+        "note": "Heavy · Paused with game"
+      },
+      "open": {
+        "kelda": {
+          "text": "KELDA",
+          "x": 159.05676845220148,
+          "y": 714.4452997620208,
+          "left": 160.05676845220148,
+          "right": 201.65662196782648,
+          "top": 703.4452997620208,
+          "bottom": 714.4452997620208,
+          "hits": [
+            "map"
+          ],
+          "clear": true
+        },
+        "chartWidth": "46.8 km wide",
+        "sable": {
+          "text": "SABLE",
+          "x": 712.4425645072835,
+          "y": 553.8855085242294,
+          "left": 712.4425645072835,
+          "right": 759.6344132621663,
+          "top": 542.8855085242294,
+          "bottom": 553.8855085242294
+        },
+        "clock": "03:08",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "prep": "Prep 17 s",
+        "paused": true,
+        "helmBounds": {
+          "x": 16,
+          "y": 786,
+          "width": 400,
+          "height": 110
+        }
+      },
+      "closed": {
+        "kelda": {
+          "text": "KELDA",
+          "x": 159.05676845220148,
+          "y": 714.4452997620208,
+          "left": 160.05676845220148,
+          "right": 201.65662196782648,
+          "top": 703.4452997620208,
+          "bottom": 714.4452997620208,
+          "hits": [
+            "map"
+          ],
+          "clear": true
+        },
+        "chartWidth": "46.8 km wide",
+        "sable": {
+          "text": "SABLE",
+          "x": 712.4425645072835,
+          "y": 553.8855085242294,
+          "left": 712.4425645072835,
+          "right": 759.6344132621663,
+          "top": 542.8855085242294,
+          "bottom": 553.8855085242294
+        },
+        "clock": "03:08",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "prep": "Prep 17 s",
+        "paused": true,
+        "helmBounds": {
+          "x": 16,
+          "y": 786,
+          "width": 400,
+          "height": 110
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "inspection": {
+        "page": "Contacts",
+        "selected": "P8",
+        "target": "Order · Kelda",
+        "note": "Heavy · Paused with game"
+      },
+      "open": {
+        "kelda": {
+          "text": "KELDA",
+          "x": 288.36950015521643,
+          "y": 862.8204922084756,
+          "left": 289.36950015521643,
+          "right": 330.96935367084143,
+          "top": 851.8204922084756,
+          "bottom": 862.8204922084756,
+          "hits": [
+            "map"
+          ],
+          "clear": true
+        },
+        "chartWidth": "50.9 km wide",
+        "sable": {
+          "text": "SABLE",
+          "x": 956.0545959357898,
+          "y": 659.159747942181,
+          "left": 956.0545959357898,
+          "right": 1003.2464446906727,
+          "top": 648.159747942181,
+          "bottom": 659.159747942181
+        },
+        "clock": "03:08",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "prep": "Prep 17 s",
+        "paused": true,
+        "helmBounds": {
+          "x": 16,
+          "y": 980,
+          "width": 400,
+          "height": 96
+        }
+      },
+      "closed": {
+        "kelda": {
+          "text": "KELDA",
+          "x": 288.36950015521643,
+          "y": 862.8204922084756,
+          "left": 289.36950015521643,
+          "right": 330.96935367084143,
+          "top": 851.8204922084756,
+          "bottom": 862.8204922084756,
+          "hits": [
+            "map"
+          ],
+          "clear": true
+        },
+        "chartWidth": "50.9 km wide",
+        "sable": {
+          "text": "SABLE",
+          "x": 956.0545959357898,
+          "y": 659.159747942181,
+          "left": 956.0545959357898,
+          "right": 1003.2464446906727,
+          "top": 648.159747942181,
+          "bottom": 659.159747942181
+        },
+        "clock": "03:08",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "prep": "Prep 17 s",
+        "paused": true,
+        "helmBounds": {
+          "x": 16,
+          "y": 980,
+          "width": 400,
+          "height": 96
+        }
+      }
+    }
+  ],
+  "errors": []
+}

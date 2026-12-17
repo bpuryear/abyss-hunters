@@ -1,0 +1,639 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "3dfda47afba0a2e1c6c249987519fc36056705746a00f2c588122f921d720889",
+  "runs": [
+    {
+      "id": "A",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was in Faslane.",
+          "second": 89100,
+          "index": 10
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Lark covered the ferry",
+          "stamp": "18 June · 06:15:00 UTC",
+          "detail": "Lark took Morrow’s passengers and cancelled her supply run.",
+          "second": 900,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Return to Faslane",
+          "stamp": "19 June · 06:29:24 UTC",
+          "detail": "You delivered the pier supplies.",
+          "second": 88164,
+          "index": 7
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n1 h 6 min 23 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:29:24 return\n\n06:07:43 · Sable collected supplies from West Pier. Cargo delivered to port on return.\n\nAssignment completed · 29 min 24 s at sea\nView return\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:15:00 UTC\nLark covered the ferry\nYour free patrol passed up the transfer. Lark took Morrow’s passengers and cancelled her supply run.\n19 June · 06:29:24 UTC\nSable delivers pier supplies\nYou brought the pier supplies home to Faslane.\nBack to ceasefire",
+        "storyFocus": "10"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n36 min 59 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n36 min 59 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nBack to port"
+    },
+    {
+      "id": "B",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was at sea with undelivered cargo.",
+          "second": 89100,
+          "index": 9
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Passengers aboard",
+          "stamp": "18 June · 06:07:31 UTC",
+          "detail": "You took Morrow’s passengers, freeing Lark for the mail run.",
+          "second": 451,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Cargo aboard",
+          "stamp": "19 June · 06:07:27 UTC",
+          "detail": "You collected the island mail. Delivery required a return to port.",
+          "second": 86847,
+          "index": 6
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\n1 of 2\nFree patrol assists\n0\nTime at sea\n1 h 5 min 47 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:20:47 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nAssignment completed · 20 min 47 s at sea\nView transfer\n\nPatrol 2 · 19 June · Island mail\n\n06:00 departure · 06:45 at sea\n\n06:07:27 · Sable collected island mail from Lark. Cargo still aboard at the ceasefire. No delivery credited without a return via either exit.\n\nAssignment incomplete · 45 min at sea\nView accord\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:07:31 UTC\nSable takes Morrow’s passengers\nYour transfer freed Lark to carry the island mail.\n19 June · 06:07:27 UTC\nSable collects island mail\nThe island mail remained aboard at the ceasefire. No delivery was credited.\nBack to ceasefire",
+        "storyFocus": "9"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n20 min 47 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n20 min 47 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:20:47 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nAssignment completed · 20 min 47 s at sea\nView transfer\n\nBack to port"
+    },
+    {
+      "id": "C",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was in Faslane.",
+          "second": 89100,
+          "index": 9
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Passengers aboard",
+          "stamp": "18 June · 06:07:31 UTC",
+          "detail": "You took Morrow’s passengers, freeing Lark for the mail run.",
+          "second": 451,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Mail pickup closed",
+          "stamp": "19 June · 06:15:00 UTC",
+          "detail": "Sable remained in port. No pickup assigned.",
+          "second": 87300,
+          "index": 6
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n34 min 13 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:34:13 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 34 min 13 s at sea\nView transfer\n\n19 June · Faslane · Sable remained in port. Lark sailed at 06:00 with the island mail.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:07:31 UTC\nSable takes Morrow’s passengers\nYour transfer freed Lark to carry the island mail.\n19 June · 06:15:00 UTC\nIsland mail pickup closes\nSable remained in port. No pickup assigned.\nBack to ceasefire",
+        "storyFocus": "9"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n34 min 13 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n34 min 13 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:34:13 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 34 min 13 s at sea\nView transfer\n\nBack to port"
+    },
+    {
+      "id": "sent",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was still at sea.",
+          "second": 89100,
+          "index": 13
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "No relief vessel available",
+          "stamp": "18 June · 06:15:00 UTC",
+          "detail": "Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.",
+          "second": 900,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Morrow sailed",
+          "stamp": "19 June · 06:25:00 UTC",
+          "detail": "With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.",
+          "second": 87900,
+          "index": 8
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Weather survey\n\n06:00 departure · 06:45 at sea\n\n06:09:09 · Sable sent Morrow the weather report. Survey credited on transmission.\n\nAssignment completed · 45 min at sea\nView report\n\n19 June · 06:39 UTC · Morrow cleared West. Sable’s report let the ferry crew sail with the waiting passengers. West reopened.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:15:00 UTC\nNo relief vessel available\nPassengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.\n19 June · 06:25:00 UTC\nMorrow sailed\nWith Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\nBack to ceasefire",
+        "storyFocus": "13"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n36 min 37 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n36 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s request remains open. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nBack to port"
+    },
+    {
+      "id": "missed",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was still at sea.",
+          "second": 89100,
+          "index": 11
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "No relief vessel available",
+          "stamp": "18 June · 06:15:00 UTC",
+          "detail": "Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.",
+          "second": 900,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Morrow stayed at Linden Roads",
+          "stamp": "19 June · 06:25:00 UTC",
+          "detail": "No weather report arrived by 06:20. The passengers are still waiting.",
+          "second": 87900,
+          "index": 8
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Weather survey\n\n06:00 departure · 06:45 at sea\n\nNo weather report sent to Morrow.\n\nAssignment incomplete · 45 min at sea\nView deadline\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:15:00 UTC\nNo relief vessel available\nPassengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.\n19 June · 06:25:00 UTC\nMorrow stayed at Linden Roads\nNo weather report arrived by 06:20. The passengers are still waiting.\nBack to ceasefire",
+        "storyFocus": "11"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n36 min 37 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n36 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s request remains open. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nBack to port"
+    },
+    {
+      "id": "A",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was in Faslane.",
+          "second": 89100,
+          "index": 10
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Lark covered the ferry",
+          "stamp": "18 June · 06:15:00 UTC",
+          "detail": "Lark took Morrow’s passengers and cancelled her supply run.",
+          "second": 900,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Return to Faslane",
+          "stamp": "19 June · 06:29:24 UTC",
+          "detail": "You delivered the pier supplies.",
+          "second": 88164,
+          "index": 7
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 2 returns\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n1 h 6 min 23 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nPatrol 2 · 19 June · Pier supplies\n\n06:00 departure · 06:29:24 return\n\n06:07:43 · Sable collected supplies from West Pier. Cargo delivered to port on return.\n\nAssignment completed · 29 min 24 s at sea\nView return\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:15:00 UTC\nLark covered the ferry\nYour free patrol passed up the transfer. Lark took Morrow’s passengers and cancelled her supply run.\n19 June · 06:29:24 UTC\nSable delivers pier supplies\nYou brought the pier supplies home to Faslane.\nBack to ceasefire",
+        "storyFocus": "10"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n36 min 59 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n36 min 59 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:15:00 passengers boarded Lark · 06:36:59 return\n\nLark took Morrow’s passengers. Lark cancelled her supply run.\n\nFree patrol · 36 min 59 s at sea\nView transfer\n\nBack to port"
+    },
+    {
+      "id": "B",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was at sea with undelivered cargo.",
+          "second": 89100,
+          "index": 9
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Passengers aboard",
+          "stamp": "18 June · 06:07:31 UTC",
+          "detail": "You took Morrow’s passengers, freeing Lark for the mail run.",
+          "second": 451,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Cargo aboard",
+          "stamp": "19 June · 06:07:27 UTC",
+          "detail": "You collected the island mail. Delivery required a return to port.",
+          "second": 86847,
+          "index": 6
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\n1 of 2\nFree patrol assists\n0\nTime at sea\n1 h 5 min 47 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:20:47 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nAssignment completed · 20 min 47 s at sea\nView transfer\n\nPatrol 2 · 19 June · Island mail\n\n06:00 departure · 06:45 at sea\n\n06:07:27 · Sable collected island mail from Lark. Cargo still aboard at the ceasefire. No delivery credited without a return via either exit.\n\nAssignment incomplete · 45 min at sea\nView accord\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:07:31 UTC\nSable takes Morrow’s passengers\nYour transfer freed Lark to carry the island mail.\n19 June · 06:07:27 UTC\nSable collects island mail\nThe island mail remained aboard at the ceasefire. No delivery was credited.\nBack to ceasefire",
+        "storyFocus": "9"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n20 min 47 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n20 min 47 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:20:47 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nAssignment completed · 20 min 47 s at sea\nView transfer\n\nBack to port"
+    },
+    {
+      "id": "C",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was in Faslane.",
+          "second": 89100,
+          "index": 9
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Passengers aboard",
+          "stamp": "18 June · 06:07:31 UTC",
+          "detail": "You took Morrow’s passengers, freeing Lark for the mail run.",
+          "second": 451,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Mail pickup closed",
+          "stamp": "19 June · 06:15:00 UTC",
+          "detail": "Sable remained in port. No pickup assigned.",
+          "second": 87300,
+          "index": 6
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In Faslane at ceasefire\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n34 min 13 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:34:13 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 34 min 13 s at sea\nView transfer\n\n19 June · Faslane · Sable remained in port. Lark sailed at 06:00 with the island mail.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:07:31 UTC\nSable takes Morrow’s passengers\nYour transfer freed Lark to carry the island mail.\n19 June · 06:15:00 UTC\nIsland mail pickup closes\nSable remained in port. No pickup assigned.\nBack to ceasefire",
+        "storyFocus": "9"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n34 min 13 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n1\nTime at sea\n34 min 13 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:34:13 return\n\nYou brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nFree patrol assistance · 34 min 13 s at sea\nView transfer\n\nBack to port"
+    },
+    {
+      "id": "sent",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was still at sea.",
+          "second": 89100,
+          "index": 13
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "No relief vessel available",
+          "stamp": "18 June · 06:15:00 UTC",
+          "detail": "Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.",
+          "second": 900,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Morrow sailed",
+          "stamp": "19 June · 06:25:00 UTC",
+          "detail": "With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.",
+          "second": 87900,
+          "index": 8
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Weather survey\n\n06:00 departure · 06:45 at sea\n\n06:09:09 · Sable sent Morrow the weather report. Survey credited on transmission.\n\nAssignment completed · 45 min at sea\nView report\n\n19 June · 06:39 UTC · Morrow cleared West. Sable’s report let the ferry crew sail with the waiting passengers. West reopened.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:15:00 UTC\nNo relief vessel available\nPassengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.\n19 June · 06:25:00 UTC\nMorrow sailed\nWith Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.\nBack to ceasefire",
+        "storyFocus": "13"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n36 min 37 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n36 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s request remains open. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nBack to port"
+    },
+    {
+      "id": "missed",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "frames": [
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Reykjavík accord",
+          "stamp": "19 June · 06:45:00 UTC",
+          "detail": "Both delegations ratified the ceasefire. Sable was still at sea.",
+          "second": 89100,
+          "index": 11
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Storm at North Haven",
+          "stamp": "18 June · 06:20:00 UTC",
+          "detail": "The storm closed the harbor. Traffic would have to divert.",
+          "second": 1200,
+          "index": 2
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "No relief vessel available",
+          "stamp": "18 June · 06:15:00 UTC",
+          "detail": "Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.",
+          "second": 900,
+          "index": 1
+        },
+        {
+          "title": "Campaign timeline",
+          "focus": "eventSeek",
+          "issues": [],
+          "titleText": "Morrow stayed at Linden Roads",
+          "stamp": "19 June · 06:25:00 UTC",
+          "detail": "No weather report arrived by 06:20. The passengers are still waiting.",
+          "second": 87900,
+          "index": 8
+        }
+      ],
+      "review": {
+        "title": "Ceasefire",
+        "focus": "reviewHome",
+        "issues": [],
+        "text": "Ceasefire\nNorwegian Sea · 18–19 June 1984 · 24 h 45 min\n\nAt 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · At sea at ceasefire\n\n24 h 45 min in command\n\n2 patrols · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n1 h 21 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s passengers were still waiting when Sable returned. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nPatrol 2 · 19 June · Weather survey\n\n06:00 departure · 06:45 at sea\n\nNo weather report sent to Morrow.\n\nAssignment incomplete · 45 min at sea\nView deadline\n\n19 June · 06:25 UTC · Morrow stayed at Linden Roads. No weather report arrived by 06:20. The passengers are still waiting.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nFinal headlines\nTitle screen"
+      },
+      "news": {
+        "title": "Final headlines",
+        "focus": "",
+        "issues": [],
+        "text": "Final headlines\nNorwegian Sea · 19 June 1984\nSelect a story to view its map\nBEYOND YOUR COMMAND\n19 June · 06:45:00 UTC\nDelegations agree to ceasefire\nThe Reykjavík accord ended the conflict independently of Sable’s patrols.\n18 June · 06:20:00 UTC\nStorm shuts North Haven\nThe closure diverted traffic to the East exit the next morning.\nFERRY AND ISLAND SERVICES\n18 June · 06:15:00 UTC\nNo relief vessel available\nPassengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.\n19 June · 06:25:00 UTC\nMorrow stayed at Linden Roads\nNo weather report arrived by 06:20. The passengers are still waiting.\nBack to ceasefire",
+        "storyFocus": "11"
+      },
+      "backFocus": "headlines",
+      "earlier": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n36 min 37 s in command\n\n1 patrol · 1 return\n\nAssignments completed\nNone assigned\nFree patrol assists\n0\nTime at sea\n36 min 37 s\nPatrol 1 · 18 June · Free patrol · Transfer optional\n\n06:00 departure · 06:36:37 return\n\nMorrow’s request remains open. Lark was unavailable.\n\nFree patrol · 36 min 37 s at sea\nView notice\n\nBack to port"
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

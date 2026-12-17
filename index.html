@@ -11,22 +11,26 @@
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
 <div class="titleChoices">
+<div id="careerChoices">
+<button id="continueCareer" data-act="continueCareer" data-hint="Return to your captain’s campaign." hidden>Continue campaign</button>
+<button id="newCareer" data-act="newCareer" data-hint="Norwegian Sea · 1984. Command HMS Sable against enemy shipping and submarines.">New campaign</button>
+</div>
 <div id="saveChoices" hidden>
 <button data-act="continueBattle" aria-describedby="manualSummary backupNotice" hidden></button>
 <button data-act="resumeTab" aria-describedby="tabSummary tabNotice" data-hint="Resume the latest interruption on the paused chart." hidden></button>
 <button data-act="resume" hidden></button>
 </div>
 <div id="mainChoices">
-<button id="chooseSave" data-open="saveChoices" data-hint="Compare available checkpoints before returning to sea." hidden>Continue</button>
-<button id="newPatrol" data-open="patrolChoices" data-hint="Choose open ocean, scenario setup or training.">New patrol</button>
-<button id="campaignMenu" data-open="campaignChoices" data-hint="North Line, Breakwater and the Glass Tide patrols.">Campaign</button>
-<button id="referenceMenu" data-open="referenceChoices" data-hint="Browse ships and theatres or review your service record.">Reference</button>
+<button id="chooseSave" data-open="saveChoices" data-hint="Compare single patrol checkpoints before returning to sea." hidden>Continue patrol</button>
+<button id="newPatrol" data-open="patrolChoices" data-hint="Choose Quick for open ocean or Custom to set up a patrol.">Single patrol</button>
+<button id="training" data-open="trainingChoices" data-hint="Practice coastal navigation, crossings and damage control.">Training</button>
+<button id="campaignMenu" data-open="campaignChoices" data-hint="North Line, Breakwater and the Glass Tide patrols.">Operations</button>
+<button id="referenceMenu" data-open="referenceChoices" data-hint="Browse ships, theatres and standalone results.">Reference</button>
 <button data-act="settings" data-hint="Adjust sound, graphics, display and controls.">Settings</button>
 </div>
 <div id="patrolChoices" hidden>
 <button data-act="ocean" data-hint="Open ocean starts live in exterior view. {pause} pauses. {view} opens the chart.">Quick</button>
 <button data-act="planner" data-hint="Choose an assignment, starting speed, exit and repair crew.">Custom</button>
-<button id="training" data-open="trainingChoices" data-hint="Practice coastal navigation, crossings and damage control.">Training</button>
 </div>
 <div id="trainingChoices" hidden>
 <button data-act="single" data-hint="Practice steering toward the East exit. Starts live. {pause} pauses.">Coastal drill</button>
@@ -45,7 +49,7 @@
 </div>
 <div id="referenceChoices" hidden>
 <button data-act="periods" data-hint="Browse historical settings and inspect the ships of each era.">Theatres and ships</button>
-<button data-act="records" data-hint="Review completed patrols and previous results.">Service record</button>
+<button data-act="records" data-hint="Review standalone operations. Campaign records stay with each captain.">Standalone results</button>
 </div>
 <button id="titleBack" data-hint="Return to the previous menu." hidden>Back</button>
 </div>
@@ -59,7 +63,7 @@
 <button data-act="menu" aria-label="Patrol menu" title="Patrol menu (Esc)"><i data-lucide="menu"></i></button>
 <button id="patrolTaskNow" aria-expanded="false" aria-controls="patrolDesk" title="Orders"><strong></strong><span></span></button>
 <div class="nameplate"><svg><use href="#sable"/></svg>SABLE</div>
-<div class="stations"><button id="stationsToggle" aria-controls="patrolDesk" aria-expanded="false">Stations</button><button data-act="chart" title="Switch views (V)">Chart</button><button data-act="external" title="Switch views (V)">Exterior</button><button data-act="fold" title="Toggle sidebar (O)" aria-keyshortcuts="O" aria-expanded="true" hidden>Sidebar</button><button data-act="combat" hidden title="Combat station (C)">Combat [C]</button><button data-act="damage" hidden title="Damage control (D)">Damage [D]<span id="mainStatus" hidden></span></button><button data-act="supportDeck" hidden title="Support deck (Shift+D)"><span id="supportTitle"></span><span id="supportStatus"></span></button><button data-act="listen" hidden aria-controls="listening" aria-expanded="false" aria-keyshortcuts="U" title="Monitor Sable’s machinery, hull and surrounding water (U)">Listen [U]</button><button data-act="brief" title="Open mission briefing and controls">Briefing</button><button data-act="resetView" hidden>Reset view</button><button data-act="pinCamera" aria-pressed="false" aria-keyshortcuts="G" title="Hold the camera in place for up to 500 m (G)" hidden>Fix camera</button><button data-act="holdView" aria-pressed="false" aria-keyshortcuts="Shift+G" title="Follow Sable without turning the view. Drag to change direction (Shift+G)" hidden>Hold view</button><button data-act="watchHistory" title="Watch log and depth history" aria-keyshortcuts="K" hidden>Watch [K]</button></div>
+<div class="stations"><button id="contactToggle" aria-controls="patrolDesk" aria-expanded="false" hidden>Contacts</button><button id="stationsToggle" aria-controls="patrolDesk" aria-expanded="false">Stations</button><button data-act="chart" title="Switch views (V)">Chart<kbd aria-hidden="true"></kbd></button><button data-act="external" title="Switch views (V)">Exterior<kbd aria-hidden="true"></kbd></button><button data-act="fold" title="Toggle sidebar (O)" aria-keyshortcuts="O" aria-expanded="true" hidden>Sidebar</button><button data-act="combat" hidden title="Combat station (C)">Combat [C]</button><button data-act="damage" hidden title="Damage control (D)">Damage [D]<span id="mainStatus" hidden></span></button><button data-act="supportDeck" hidden title="Support deck (Shift+D)"><span id="supportTitle"></span><span id="supportStatus"></span></button><button data-act="listen" hidden aria-controls="listening" aria-expanded="false" aria-keyshortcuts="U" title="Monitor Sable’s machinery, hull and surrounding water (U)">Listen [U]</button><button data-act="brief" title="Open mission briefing and controls">Briefing</button><button data-act="resetView" hidden>Reset view</button><button data-act="pinCamera" aria-pressed="false" aria-keyshortcuts="G" title="Hold the camera in place for up to 500 m (G)" hidden>Fix camera</button><button data-act="holdView" aria-pressed="false" aria-keyshortcuts="Shift+G" title="Follow Sable without turning the view. Drag to change direction (Shift+G)" hidden>Hold view</button><button data-act="watchHistory" title="Watch log and depth history" aria-keyshortcuts="K" hidden>Watch<kbd aria-hidden="true"></kbd></button></div>
 <span id="weather"></span><div class="timer"><span id="clock"></span><span id="nextChange"></span><button data-act="pause" title="Pause or resume (Space)" aria-label="Pause or resume"></button>
 <button data-act="nextEvent" title="Advance at 32× until a watch entry or arrival, then pause (N)" hidden>Next event</button>
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
@@ -68,7 +72,7 @@
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map" role="region" aria-label="Patrol chart" aria-description="Arrow keys pan the full chart. Plus and minus zoom."></canvas><span id="profileMark" aria-hidden="true" hidden></span>
 <div id="wakeResult" role="status" hidden></div>
 <section id="wakeRun" hidden>
-<strong id="wakeTitle" role="status"></strong><span id="wakePlan"></span><span id="wakeView"></span>
+<strong id="wakeTitle" role="status"></strong><span id="wakePlan"></span><span id="wakeView"></span><button data-act="trackWeapon" hidden>Track weapon [W]</button>
 </section>
 <section id="chartReading" hidden aria-label="Live ship report">
 <button id="openReading" title="Inspect ship and recent activity"><strong></strong><span></span><small></small></button>
@@ -85,6 +89,7 @@
 <output id="plotNotice" hidden></output>
 </div>
 <div id="zoom"><button data-act="coast" hidden>Coast</button><button data-act="local" hidden>Patrol</button><button data-act="pair" aria-pressed="false" hidden>Frame both</button><button data-act="hulls" hidden>Close-up</button><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable" aria-label="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
+<div id="crewCaption" role="status"></div>
 <div id="clearance" hidden></div><div id="hint"><span id="hintText"></span><span id="quickHint" hidden><span id="quickTip" role="status"></span><button id="dismissTips" aria-label="Dismiss Quick patrol tips" title="Dismiss tips · Replay in Settings → Help" hidden>Dismiss</button></span><button data-act="compareCrews" hidden>Compare crew orders [D]</button><button data-act="incidentReport" aria-keyshortcuts="I" hidden>Report [I]</button><button id="inspectConvoy" data-act="inspectConvoy" hidden>Follow Bergen</button></div><output id="stats" hidden></output>
 <div id="formationLabels" hidden><button data-ship="G1"><span></span><em></em><small></small></button><button data-ship="G2"><span></span><em></em><small></small></button><button data-ship="G3"><span></span><em></em><small></small></button><div id="seaRuler" hidden><span></span><i></i></div></div>
 <div id="watch" hidden><span></span><small id="lookDirection"></small><strong></strong></div>
@@ -144,6 +149,7 @@
 <div id="race" hidden><span></span><strong></strong></div>
 <div id="traffic" hidden><div></div><button data-act="switchLane"></button></div>
 <div id="unitList" hidden></div>
+<button data-act="updateContact" hidden>Update track</button>
 <div id="report" aria-live="polite"></div>
 <div class="stamp">Sable · Your boat <span id="wet"></span></div>
 <div id="faults"></div><div id="cutaway"></div>
@@ -151,6 +157,17 @@
 <select id="priority"><option value="-1">Crew choice</option>
 <option value="0">Drive</option><option value="1">Helm</option><option value="2">Trim</option></select></label>
 <div id="repairEffect" hidden></div>
+<section id="tubePanel" aria-label="Fire control" hidden>
+<strong id="tubeStatus"></strong>
+<span id="weaponTarget" tabindex="-1" aria-describedby="tubeNote"></span>
+<small id="tubeNote" role="status"></small>
+<button data-act="preparedContact" hidden>Return to prepared contact</button>
+<progress id="tubeMeter" aria-label="Crew progress" hidden></progress>
+<button data-act="prepareSingle">Single · 4 s</button>
+<button data-act="prepareHeavy">Heavy · 24 s</button>
+<button data-act="prepareVls" title="Vertical launch · One hit in 24 s · Reloads in port">VLS · 8 s</button>
+<button data-act="standDown">Stand down</button>
+</section>
 <button data-act="fire">Fire torpedo</button>
 </section></div>
 <div id="choice" hidden><label>Runa · 6 survivors</label><p id="estimate"></p><button data-act="divert">Divert to rescue</button></div>
@@ -182,6 +199,16 @@
 <header><strong id="deskTitle"></strong><button id="deskClose">Close</button></header>
 <div id="deskBody"></div></section>
 <div id="orderDetails"></div>
+<section id="boatCommand" hidden aria-label="Sable command">
+<div id="weaponDrawer" hidden aria-label="Sable weapons" role="region">
+<header>Weapons<button id="closeWeapons">Close</button></header>
+</div>
+<div id="boatBar">
+<button id="centerSable" aria-keyshortcuts="Home" title="Center on Sable (Home)"><svg aria-hidden="true"><use href="#sable"/></svg><strong>SABLE</strong><small>Center</small></button>
+<button id="ownSystems" aria-controls="patrolDesk" aria-expanded="false">Systems<small></small></button>
+<button id="ownWeapons" aria-controls="weaponDrawer" aria-expanded="false">Weapons<small></small></button>
+</div>
+</section>
 <div id="helm"></div>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle"></dialog>

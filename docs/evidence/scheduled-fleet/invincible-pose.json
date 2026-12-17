@@ -1,0 +1,26 @@
+{
+  "node": "v24.22.3",
+  "frames": 1440,
+  "batch": 24,
+  "near": {
+    "triangles": 17072,
+    "positionVersionBumpsPerFrame": 1,
+    "dirtyBytesPerFrame": 64224,
+    "medianBatchMsPerFrame": 0.020176874999999466,
+    "p95BatchMsPerFrame": 0.04484675000000019
+  },
+  "distant": {
+    "triangles": 11849,
+    "positionVersionBumpsPerFrame": 0,
+    "dirtyBytesPerFrame": 0,
+    "medianBatchMsPerFrame": 0.00006708333333331022,
+    "p95BatchMsPerFrame": 0.00008654166666606973
+  },
+  "paused": {
+    "triangles": 17072,
+    "positionVersionBumpsPerFrame": 0,
+    "dirtyBytesPerFrame": 0,
+    "medianBatchMsPerFrame": 0.00006425000000002494,
+    "p95BatchMsPerFrame": 0.0000768750000001243
+  }
+}

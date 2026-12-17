@@ -1,3 +1,5 @@
+import {pickupBlocker,optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
+import {careerTask,statementNotice} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
 import {sealedHelm,waypointControls} from './helm-action.js'
@@ -63,7 +65,8 @@ export function patrolTask(s,objective='',command,projection){
   const reserved=b.exitBooking?.lane??b.cargo?.reservedLane
   const booked=t?.[reserved]
   const booking=booked?booked.name.replace(/ exit$/,'')+' booked · '+booked.hold+' s':''
-  const lanes=t&&{main:laneReadout(s,'main'),alternate:laneReadout(s,'alternate')}
+  const span=b.career?trafficUTC:undefined
+  const lanes=t&&{main:laneReadout(s,'main',span),alternate:laneReadout(s,'alternate',span)}
   const lane=lanes?.[selected]
   const hold=b.plan?.seconds??0
   const short=left<s.goal.hold-hold
@@ -89,17 +92,21 @@ export function patrolTask(s,objective='',command,projection){
     if(open&&lane?.closed&&inside(s))task=s.goal.name+' closed'
     if(hold)task='Hold '+s.goal.name+' · '+hold+'/'+s.goal.hold+' s'
   }
+  const career=b.career&&careerTask(s)
+  if(career)task=career.task
   const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
   const decision=choosing?(s.time<60?'East or West at 01:00':'Orders · '+(review?'Keep East or switch West':'Book East or West')):''
-  const deadline=decision||dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
+  const deadline=career?.deadline||decision||dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
   const work=[]
-  const add=(label,seconds)=>{
-    if(seconds>0&&seconds<=left)work.push({seconds,text:label+' in '+seconds+' s'})
+  const add=(label,seconds,shown=false)=>{
+    if(seconds>0&&seconds<=left)work.push({seconds,shown,text:label+' in '+seconds+' s'})
   }
   if(b.observation)add('Report',b.observation.until-s.time)
-  if(b.pending)add('Impact',b.pending-s.time)
+  // A live weapon has its own countdown on both chart and exterior.
+  // Keep the entry in Orders and let a different job use the clock.
+  if(b.pending)add('Impact',b.pending-s.time,b.weapon?.end===b.pending)
   const i=b.support?.active
   const support=i>=0&&supportState(s,i)
   if(support&&!support.blocked)add(workrooms[i],support.remaining)
@@ -124,10 +131,15 @@ export function patrolTask(s,objective='',command,projection){
   const offer=exitOffer(s)
   const showBoth=!pilot||choosing
   const exits=showBoth?[selected,selected==='main'?'alternate':'main']:[selected]
-  const routes=lanes?exits.map(key=>
-    join([pilot?(key===selected&&pilot.permit?'Booked':''):key===selected?'Selected':'Alternate',
+  const routes=lanes?exits.map(key=>{
+    if(career&&key===selected){
+      const route=join(['Return via '+lanes[key].title,key===reserved&&'Booked','Hold '+t[key].hold+' s'])
+      return route+(lanes[key].closed?'\n':' · ')+lanes[key].text
+    }
+    return join([pilot?(key===selected&&pilot.permit?'Booked':''):key===selected?'Selected':'Alternate',
       lanes[key].title,pilot&&'By '+clock(key==='main'?pilot.northClose:pilot.outerClose),key===reserved&&'Booked',
-      'Hold '+t[key].hold+' s',lanes[key].text])):[]
+      'Hold '+t[key].hold+' s',lanes[key].text])
+  }):[]
   work.sort((a,b)=>a.seconds-b.seconds)
   const leg=waypoints&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
     !pilot&&s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
@@ -135,11 +147,33 @@ export function patrolTask(s,objective='',command,projection){
   const drill=waypoints&&!b.kelda145
   const summary=choosing?join([task,decision]):dispatch?join([dutyText(s),leg]):
     drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n')
+  const optional=canVolunteer(s),mail=optionalMail(s)
+  const morning=career&&morningTime(s)
   const orders=[
+    career&&campaignStamp(s),
     summary,
+    career?.optionalTargets,
     command&&join([command.title,command.text]),
-    join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
-    ...routes, offer&&'Booking closes '+clock(offer.until),
+    optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer||career.pierOffer||career.routeOnly?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
+    b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
+    career&&pickupBlocker(s),
+    career?.pierOffer&&'West Pier · '+career.pierOffer,
+    optionalSupplies(s)&&'Optional · Take supplies within '+pierSite.radius+' m of West Pier by '+utc(pierSite.due)+' UTC. Deliver to Faslane for one '+(b.career.freePier?'free patrol':'West Pier')+' assist.',
+    mail&&'Lark · '+Math.ceil(Math.hypot(s.x-mail.x,s.y-mail.y))+' m away',
+    mail&&'Take mail within '+mail.radius+' m of Lark by '+utc(mail.due)+' UTC. Deliver in port for one assist or sail on without it.',
+    !optional&&surveyWindowOpen(s)&&surveyBlocker(s),
+    optional&&(s.time===volunteerUntil?'Last start now · Finish at 06:20 UTC':'Start by 06:19 UTC ('+clock(volunteerUntil-s.time)+' left). Automatic report due by 06:20 UTC.'),
+    optional&&'Stay within 500 m at 4 kn or less for 60 s. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.',
+    career&&statementNotice(s),
+    b.career?.suppliesAt&&(b.career.survey?'Survey credited. Deliver supplies to Faslane for one West Pier assist.':
+      'Return to Faslane to deliver both cargoes and earn the West Pier assist.'),
+    ...routes,
+    career&&'Traffic resets exit holds.',
+    career&&!b.career.legacy&&morning>=0&&morning<diversionAt&&
+      'Later · East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
+    b.career?.morrowWindow&&b.career.survey?.at&&s.time<westStart&&
+      'Later · West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
+    offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)
@@ -148,11 +182,12 @@ export function patrolTask(s,objective='',command,projection){
   const held=waypoints&&b.bluewater&&!b.civilianCrossing&&support?.blocked&&workrooms[i]+' · Water hold'
   const pilotNext=choosing?'':review?'East review at 02:00':
     pilot&&open&&!s.targetSpeed&&!hold&&!inside(s)&&!s.repairing?'Set speed to depart':''
-  const next=pilotNext||dispatch?.next||convoy?.offer||work[0]?.text||held||forecast||(dispatch||choosing?'':leg)
+  const next=pilotNext||dispatch?.next||convoy?.offer||work.find(job=>!job.shown)?.text||held||forecast||(dispatch||choosing?'':leg)
   // The helm already shows the changing water cap. Keep it in full Orders.
   const alerts=restrictions.filter(line=>{
     if(draining&&limit.cause==='Water'&&line===limitLine)return false
     return water.urgent||line!==progress||!convoy?.waiting
   })
-  return {task,deadline,next,floodWarning:join([flood,fatal]),exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
+  const floodDanger=!!fatal||water.trend==='Rising'
+  return {task,deadline,next,floodDanger,floodWarning:join([flood,fatal]),exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
 }

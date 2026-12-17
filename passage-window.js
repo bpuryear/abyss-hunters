@@ -1,3 +1,4 @@
+import {campaignClosure} from './captain-calendar.js'
 import {watchView} from './watch-view.js'
 import {unlocked} from './withdrawal.js'
 import {forecast} from './sim.js'
@@ -68,14 +69,18 @@ export function civilianWindow(s){
 }
 
 export function passageWindows(s){
-  const {traffic:t,sweep}=watchView(s).battle
+  const {traffic:t,sweep,blockedLane}=watchView(s).battle
   const outer=t.diverted
+  const lane=outer?'alternate':'main'
   const estimate=outer&&s.battle.civilianCrossing?civilianWindow(s):undefined
   const windows=estimate?.windows??[]
+  const closure=campaignClosure(s,outer)
+  if(closure)windows.push(closure)
   if(!outer&&t.opens>s.time)windows.push({start:t.closes,end:t.opens,source:'Transit'})
-  if(sweep&&!sweep.done&&sweep.clear>s.time&&sweep.lane===(outer?'alternate':'main'))
+  if(sweep&&!sweep.done&&sweep.clear>s.time&&sweep.lane===lane)
     windows.push({start:sweep.enter,end:sweep.clear,source:'Tern'})
-  return {windows,outer,delay:estimate?.delay,unknown:outer&&!!s.battle.civilianCrossing&&!estimate?.windows}
+  const convoyUnknown=outer&&!!s.battle.civilianCrossing&&!estimate?.windows
+  return {windows,outer,delay:estimate?.delay,convoyUnknown,unknown:blockedLane===lane||convoyUnknown}
 }
 
 // Count the same post-helm ticks as the passage rule. This tests physical
@@ -101,5 +106,5 @@ export function projectHold(s,schedule,restartSpeed,resumeAt){
   // reports arrival after W1, but passage credit starts inside the circle.
   const first=visits.indexOf(1,1)
   const eta=first<0?undefined:first
-  return {projection,finish,noWindow,eta}
+  return {projection,finish,noWindow,eta,visits}
 }

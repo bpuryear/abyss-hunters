@@ -1,7 +1,18 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {bowFoam} from './bow-foam.js'
+import {bowFoam,focusedBreaker} from './bow-foam.js'
+import {vesselFor} from './regions.js'
+
+test('only the scheduled 1987 Iowa joins the existing focused ship effect',()=>{
+  const scheduled={region:2}
+  const iowa=vesselFor(scheduled,'P6')
+  assert.equal(focusedBreaker(iowa,1987),true)
+  assert.equal(focusedBreaker(iowa,1943),false)
+  assert.equal(focusedBreaker(vesselFor(scheduled,'P5'),1987),false)
+  assert.equal(focusedBreaker(vesselFor({...scheduled,transit:'transit-perry'},'P5'),1987),true)
+  assert.equal(focusedBreaker(undefined,1987),false)
+})
 
 function setup(){
   const scene=new T.Scene()

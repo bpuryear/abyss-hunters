@@ -1,3 +1,5 @@
+import {recordedOutcome} from './contact-status.js'
+import {hasSurveyCard} from './survey.js'
 import './report-desk166.css'
 import {drawReportMap} from './report-map166.js'
 import {reportRows} from './ledger166.js'
@@ -82,7 +84,8 @@ export function mountReports(root,s){
     if(!rows.length)list.textContent=prior?'No reports at this time.':'No reports yet.'
     hits=drawReportMap(canvas,s,sheet,id,at)
     const selected=rows.find(r=>r.id===id)
-    find('footer strong').textContent=selected?selected.name+' · Report history':'Crew reports'
+    const outcome=selected&&recordedOutcome(s,selected.id,at)
+    find('footer strong').textContent=selected?selected.name+' · '+(outcome||'Report history'):'Crew reports'
     history.replaceChildren()
     if(selected){
       for(const entry of written.filter(r=>r.id===id)){
@@ -99,7 +102,7 @@ export function mountReports(root,s){
     request.hidden=prior||!sheet
     hint.hidden=!request.hidden
     hint.textContent=prior?'Choose Now to request a report.':'Choose a station to request a report.'
-    request.disabled=!!b.observation||s.contacts.every(v=>v.role==='Traffic'||b.seen164[v.id]===true)
+    request.disabled=!!b.observation||!hasSurveyCard(s)
     request.textContent=b.observation?'Report in progress':request.disabled?'All contacts current':'Request '+sheet+' · 12 s'
   }
   request.onclick=()=>{

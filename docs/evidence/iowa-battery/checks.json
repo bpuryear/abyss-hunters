@@ -1,0 +1,362 @@
+{
+  "base": "2d53d954",
+  "main": {
+    "sha256": "ea0d5a5761521ecb14ed5072ef706b3adc5132c8fe656b2a2bee959920f63ecf",
+    "bytes": 11103731,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+    "browser": "156.0.8078.79",
+    "triangles": 5864,
+    "calls": 1,
+    "shots": [
+      {
+        "file": "exterior.png",
+        "sha256": "c540e7a04d54afd5a24040b811823a8fd3084a4d03085500486b8a1de3d63017",
+        "clock": "00:00",
+        "eye": [
+          222.84079492649994,
+          32.328669482992616,
+          -155.69630351340345
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "moving.png",
+        "sha256": "0d8d431972385e77558945aaa0206f1592dfa37d156120656fd883e658d40e8a",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "beam.png",
+        "sha256": "3c276a1f04f04a1e385e750624a5eca130b3798241db0810551a968e799174b7",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          214.87985185260789,
+          12.070313599256565,
+          -1.3975721696332357
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "quarter.png",
+        "sha256": "edb1ef94b9a90bce62fb65baf110f23427115b0996e4eaf2183a1587cb50101e",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          195.73049826919714,
+          53.36939186472937,
+          -138.46133811395896
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "returned.png",
+        "sha256": "d54852ea3584d7437f341debd80704bd1933afa0f8b74986288013419c4f424f",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 0
+      },
+      {
+        "file": "restored.png",
+        "sha256": "874a1c8113d5a68ebc8ef9fb6b2a06ee42c4f602aa9e07a88f906b15f3806610",
+        "clock": "00:01",
+        "eye": [
+          222.9521387012171,
+          32.220074050511485,
+          -155.55963616864221
+        ],
+        "rifleCount": 0
+      }
+    ]
+  },
+  "desktop": {
+    "sha256": "fb8a9e4797b9b8465c317a8dcf5ad619d93599d8ca9974721d8fe08d3dcdec75",
+    "bytes": 11131910,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+    "browser": "156.0.8078.79",
+    "triangles": 19936,
+    "calls": 1,
+    "shots": [
+      {
+        "file": "exterior.png",
+        "sha256": "14b65210e5911b30dad57018901b1824f4688dc245e4bfa4c49d378c358434d4",
+        "clock": "00:00",
+        "eye": [
+          222.84079492649994,
+          32.328669482992616,
+          -155.69630351340345
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "moving.png",
+        "sha256": "3b33bfb1b4eec5280befdca0d8e5934667a6ee23fcd52546e4ffa3d1027c7410",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "beam.png",
+        "sha256": "11e83328d678d3961e557d13a88389114119ae1b35612018aa41db12b05a0a33",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          214.87985185260789,
+          12.070313599256565,
+          -1.3975721696332357
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "quarter.png",
+        "sha256": "c7dbb57baa7f91f63441705dfa6612a3524c8353b48a8c19ee493b57678fa239",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          195.73049826919714,
+          53.36939186472937,
+          -138.46133811395896
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "starboard.png",
+        "sha256": "a0bbc21572da60552b1270c2b6a554cf74b70ccf1d0b4644c2ad86c7be5985e1",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          166.49130596854377,
+          10.127048128705127,
+          -1.0825817822212684
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "starboard-high.png",
+        "sha256": "87d42e98a2ff7cddeea31337bd54414ac7de82947ef12bc7351f36344c175089",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          149.29432563687192,
+          77.43572119756604,
+          -0.9467020827238457
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "returned.png",
+        "sha256": "7287638ee789ad56dd295fc3ca82847341344df6566e281da0add1e1c51364cd",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "restored.png",
+        "sha256": "390e904ed07bde6d0abd01f1edaa5f3d94d2863d24c6e14a9cfd5aa40d732601",
+        "clock": "00:01",
+        "eye": [
+          222.9521387012171,
+          32.220074050511485,
+          -155.55963616864221
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      }
+    ]
+  },
+  "laptop": {
+    "sha256": "fb8a9e4797b9b8465c317a8dcf5ad619d93599d8ca9974721d8fe08d3dcdec75",
+    "bytes": 11131910,
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "journal": "1c5e9dc5b6512286c7263b59dcbfd47079e746b4183ba4c17c9b7432f91a57cf",
+    "browser": "156.0.8078.79",
+    "triangles": 19936,
+    "calls": 1,
+    "shots": [
+      {
+        "file": "exterior.png",
+        "sha256": "c29ecf952b4e3dd3661c7c2e2511f70077a6e71147b031c4b73a5b9f70546bbf",
+        "clock": "00:00",
+        "eye": [
+          222.84079492650005,
+          32.328669482992616,
+          -155.69630351340334
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "moving.png",
+        "sha256": "2f3bdd8315641b07424570096a975236b98aa13044b59562148787fbd61a5eba",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "beam.png",
+        "sha256": "69ea56f02c5d2ec8d59e97f28294e1553c20fbcaa8f409d9382446828384d378",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          214.879851852608,
+          12.070313599256565,
+          -1.397572169633122
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "quarter.png",
+        "sha256": "68c776ddbd5b853f287fd9202610603fa533e11d436961cb199783b460ade323",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          195.73049826919714,
+          53.36939186472939,
+          -138.46133811395896
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "starboard.png",
+        "sha256": "651b26a520dfba59fdc89de5d8772bc1052abf4ba461ab9625b83d4d5ee90965",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          166.49130596854377,
+          10.127048128705134,
+          -1.0825817822212684
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "starboard-high.png",
+        "sha256": "f4bf4c7278532b9bb53f4b176aef4cab9e83b257fa8e99884f954c1dd5b67904",
+        "clock": "00:01 / 05:30",
+        "eye": [
+          149.29432563687192,
+          77.43572119756607,
+          -0.9467020827238457
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "returned.png",
+        "sha256": "dffc43918ee6ab7a87ba43debc537b3c244a4ce16d44459c716cfa461869d837",
+        "clock": "00:01",
+        "eye": [
+          221.93723460213005,
+          32.17780558245969,
+          -157.00748990632428
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      },
+      {
+        "file": "restored.png",
+        "sha256": "49ef5bee7c2d065ad11e1e8c60ab15d278995ab5afbd36ba9729e82b9610dbaa",
+        "clock": "00:01",
+        "eye": [
+          222.9521387012171,
+          32.220074050511485,
+          -155.55963616864233
+        ],
+        "rifleCount": 9,
+        "twinMounts": 6,
+        "secondaryRifles": 12
+      }
+    ]
+  },
+  "cpuPose": {
+    "node": "v24.22.3",
+    "frames": 1440,
+    "batch": 24,
+    "near": {
+      "triangles": 19936,
+      "positionVersionBumpsPerFrame": 2,
+      "dirtyBytesPerFrame": 424368,
+      "medianBatchMsPerFrame": 0.06853512499999918,
+      "p95BatchMsPerFrame": 0.10101412500000014
+    },
+    "distant": {
+      "triangles": 15748,
+      "positionVersionBumpsPerFrame": 0,
+      "dirtyBytesPerFrame": 0,
+      "medianBatchMsPerFrame": 2.754166666581644e-05,
+      "p95BatchMsPerFrame": 2.920833333301213e-05
+    },
+    "paused": {
+      "triangles": 19936,
+      "positionVersionBumpsPerFrame": 0,
+      "dirtyBytesPerFrame": 0,
+      "medianBatchMsPerFrame": 2.125000000082385e-05,
+      "p95BatchMsPerFrame": 2.374999999924891e-05
+    }
+  },
+  "integration": {
+    "main": "5604c742",
+    "sable": "ef765dd8",
+    "iowa": "b3b6e6fc",
+    "tests": 54,
+    "desktopIowa": true,
+    "compactSable": true
+  },
+  "blender": {
+    "version": "4.3.2",
+    "frames": 577,
+    "rigidMeshes": 31,
+    "maxPositionErrorMetres": 8.833118063978758e-06,
+    "maxNormalDelta": 0.0003677194082254418,
+    "maxVertexPaintDelta": 0,
+    "clearance": "Iowa clearance passed 577 poses"
+  }
+}

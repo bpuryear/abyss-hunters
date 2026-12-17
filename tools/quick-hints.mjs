@@ -45,7 +45,7 @@ async function capture(stage){
     }
     const tip=visible('#hint #quickHint #quickTip')?q('#quickTip').innerText:
       visible('#quickHint')?getComputedStyle(q('#quickHint'),'::before').content:''
-    return {message:q('#hintText').textContent,focus:f.id||f.dataset.act||f.tagName,ring:f.matches(':focus-visible'),tip,dismiss:hit(dismiss),
+    return {caption:q('#crewCaption')?.innerText,message:q('#hintText').textContent,focus:f.id||f.dataset.act||f.tagName,ring:f.matches(':focus-visible'),tip,dismiss:hit(dismiss),
       visible:visible('#hint #quickHint'),replay:visible('#replayTips'),desk:q('#patrolDesk').hidden?null:q('#patrolDesk').dataset.page,
       progress:JSON.parse(localStorage.getItem('quickHints')),
       checkpoints:[...Object.keys(localStorage),...Object.keys(sessionStorage)].filter(k=>/^abyss\.(single|long\.tab)\./.test(k)),
@@ -150,10 +150,11 @@ async function captionPriority(){
   await p.click('[data-act=pause]:visible')
   const during=await capture('caption')
   assert.ok(!during.visible&&!during.game.paused&&!during.progress.pause)
-  assert.equal(during.message,'Crew · Order acknowledged')
+  assert.equal(during.caption,'Crew · Order acknowledged')
   await p.waitForSelector('#quickHint:visible')
   const after=await capture('caption-clear')
   assert.equal(after.message,'')
+  assert.equal(after.caption,'')
   assert.equal(after.tip,'Space to pause')
   assert.deepEqual(after.game.orders,during.game.orders)
 }

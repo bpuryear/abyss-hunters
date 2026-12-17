@@ -1,0 +1,101 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "losangeles",
+      "triangles": 15168,
+      "distant": 11628,
+      "reductionPct": 23.3386076,
+      "side": 0.9969895,
+      "top": 1
+    },
+    {
+      "id": "sturgeon",
+      "triangles": 16632,
+      "distant": 12168,
+      "reductionPct": 26.8398268,
+      "side": 0.9993758,
+      "top": 1
+    },
+    {
+      "id": "swiftsure",
+      "triangles": 15604,
+      "distant": 11884,
+      "reductionPct": 23.840041,
+      "side": 0.9980375,
+      "top": 1
+    },
+    {
+      "id": "foxtrot",
+      "triangles": 12716,
+      "distant": 6696,
+      "reductionPct": 47.3419314,
+      "side": 0.9935196,
+      "top": 0.9968088
+    },
+    {
+      "id": "tango",
+      "triangles": 11064,
+      "distant": 5876,
+      "reductionPct": 46.8908171,
+      "side": 0.994168,
+      "top": 0.997364
+    },
+    {
+      "id": "oscar",
+      "triangles": 12232,
+      "distant": 8364,
+      "reductionPct": 31.6219751,
+      "side": 0.9980575,
+      "top": 0.9998489
+    },
+    {
+      "id": "perry",
+      "triangles": 14716,
+      "distant": 9236,
+      "reductionPct": 37.23838,
+      "side": 0.9971182,
+      "top": 0.9987645
+    },
+    {
+      "id": "spruance",
+      "triangles": 19572,
+      "distant": 12596,
+      "reductionPct": 35.642755,
+      "side": 0.9983737,
+      "top": 0.9993879
+    },
+    {
+      "id": "type42",
+      "triangles": 18672,
+      "distant": 10995,
+      "reductionPct": 41.1150386,
+      "side": 0.9965072,
+      "top": 1
+    },
+    {
+      "id": "type22",
+      "triangles": 18932,
+      "distant": 11555,
+      "reductionPct": 38.9657722,
+      "side": 0.9968847,
+      "top": 0.9997943
+    },
+    {
+      "id": "udaloy",
+      "triangles": 14312,
+      "distant": 10017,
+      "reductionPct": 30.009782,
+      "side": 0.99864,
+      "top": 0.9999325
+    },
+    {
+      "id": "sovremenny",
+      "triangles": 13744,
+      "distant": 9309,
+      "reductionPct": 32.2686263,
+      "side": 0.9991667,
+      "top": 0.9999309
+    }
+  ]
+}

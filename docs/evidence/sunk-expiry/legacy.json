@@ -1,0 +1,93 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "raw": "[30,145,0,[[0,\"ocean165-3\",0,\"manual\"]],824696890]",
+  "sha256": "a8b79dff5d084e779d32bd809db9aa36becfdf0bd41576464ac886b9b24c1484",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "restore": {
+    "time": "00:00",
+    "next": "East exit · No ETA",
+    "helm": "Sable · Manual helm",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "BUTTON",
+    "stations": "",
+    "notice": ""
+  },
+  "contacts": {
+    "time": "00:00",
+    "next": "East exit · No ETA",
+    "helm": "Sable · Manual helm",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "deskClose",
+    "stations": "Watch\nChoose station\nSonar\nPeriscope\nVisual\nChoose a station for a 12 s report",
+    "notice": ""
+  },
+  "pending": {
+    "time": "00:00",
+    "next": "Report in 12 s",
+    "helm": "Sable · Manual helm",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "deskClose",
+    "stations": "Watch\n12 s\nSonar\nPeriscope\nVisual\nVisual · In progress",
+    "notice": ""
+  },
+  "arrived": {
+    "time": "00:12",
+    "next": "East exit · No ETA",
+    "helm": "Sable · Manual helm",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "stationsToggle",
+    "stations": "",
+    "notice": "PAUSED · Visual · Petrel reported"
+  },
+  "read": {
+    "time": "00:12",
+    "next": "East exit · No ETA",
+    "helm": "Sable · Manual helm",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "deskClose",
+    "stations": "Watch\nChoose station\nSonar\nPeriscope\nVisual\nVisual · Petrel reported",
+    "notice": "PAUSED · Visual · Petrel reported"
+  },
+  "auto": {
+    "time": "00:12",
+    "next": "East exit · ETA 16:29",
+    "helm": "Sable · Auto · East exit",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "patrolTaskNow",
+    "stations": "",
+    "notice": "PAUSED · Visual · Petrel reported"
+  },
+  "stop0": {
+    "time": "03:12",
+    "next": "East exit · ETA 16:29",
+    "helm": "Sable · Auto · East exit",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "patrolTaskNow",
+    "stations": "",
+    "notice": "PAUSED · Petrel · report expired"
+  },
+  "expired": {
+    "time": "03:12",
+    "next": "East exit · ETA 16:29",
+    "helm": "Sable · Auto · East exit",
+    "paused": true,
+    "task": "Hunt Petrel\nPatrol ends 22:00",
+    "focus": "deskClose",
+    "stations": "Watch\nChoose station\nSonar\nPeriscope\nVisual\nPetrel · report expired",
+    "notice": "PAUSED · Petrel · report expired"
+  },
+  "passed": true
+}

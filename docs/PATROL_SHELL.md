@@ -1,6 +1,14 @@
 # Four-corner patrol HUD
 
-For the current 960 px breakpoint, keyboard changes and remaining older layouts, see [Patrol controls](PATROL_DOM.md) and [Open ocean](LIVE_HELM.md). The measurements below describe the first release.
+[Run the live comparison with the original HUD](HUD_TRIAL.md) for the five-second read and paired hands-on tasks.
+
+## Keeping a station open across views
+
+Open Systems from Stations and press V. The same controls stay in place while the chart gives way to the exterior. Press V again to return. Orders works the same way whether opened from Stations or the task. Escape returns focus to the original opener. Clicking the view switch instead of pressing V keeps focus on the button for the return trip.
+
+[Desktop replay and matched captures](#desktop-replay) cover the damaged patrol at 06:55. See [Patrol controls](PATROL_DOM.md) and [Open ocean](LIVE_HELM.md) for earlier changes.
+
+## First release
 
 Build owns the first playable slice of [#102](https://github.com/bpuryear/abyss-hunters/issues/102) on `build/hud-shell`. The comparison uses [the roadmap study](examples/hud-rebuild/README.md), [#2](https://github.com/bpuryear/abyss-hunters/issues/2) and the [#8](https://github.com/bpuryear/abyss-hunters/issues/8) scene measurements. The new default covers desktop regional single patrols from 1100 CSS pixels. The original journal format and simulation are unchanged.
 
@@ -69,4 +77,49 @@ for name in resume-route booking203 tab-watch-deadline inset-exit crossing-watch
 do
   OUT=results/$name node tools/$name.mjs || exit 1
 done
+```
+
+## Desktop replay
+
+Continue the 06:55 journal with a booked return and repair underway. Zoom and pan the chart. Open Stations → Orders, then press V twice, including the first load of the exterior. Escape should focus Stations. Hold the camera with Shift+G outside, return to the chart, open Systems and repeat. Finally open Orders from the task and use the two view buttons. The return switch should have focus after each click, with Escape taking focus back to the task.
+
+| 1440×900 at 120% | [Main at 94d9dea](evidence/station-continuity/before.json) | [With continuity](evidence/station-continuity/after.json) |
+| --- | --- | --- |
+| Systems after V | [Closed](evidence/station-continuity/systems-before.jpg) | [Held exterior](evidence/station-continuity/systems-after.jpg) |
+| Orders after clicking Exterior and Chart | [Closed](evidence/station-continuity/orders-before.jpg) | [Back on chart](evidence/station-continuity/orders-after.jpg) |
+
+The same three routes ran at 1280×720 with 100% text and 1920×1080 with 120% text. The revised build kept the station on all 18 switches. Keyboard focus stayed on Close. All nine return charts matched their starting canvas hashes. The test compares the helm rectangle, orders, paused clock, hold state and stored journal. It checks station button text and availability while open. Both panels fit without scrolling, so these runs do not demonstrate preservation of a nonzero scroll offset.
+
+Independent review found that a pointer switch dismissed the station before the view handler ran. Both dismissal paths now use the same check for an open Orders or Systems station. The desktop replay runs on Linux Chromium with software graphics. It does not measure Mac frame time or human task speed.
+
+```sh
+BUILD=/tmp/94d9dea.html OUT=results/stations-before node tools/station-continuity.mjs --baseline
+npm run build && npm run offline
+OUT=results/stations-after node tools/station-continuity.mjs
+node tools/patrol-shell.mjs
+npm test
+```
+
+An [independent fresh patrol](evidence/station-continuity/fresh.json) at 1440×900 started outside. Tab to the lane button in Orders and press V. The button kept keyboard focus on the chart. Clicking Exterior left Orders open. Escape returned to the task. Systems survived V both ways, then Escape returned to Stations. Camera and Chart tools each closed on V. The focused element passed a center hit test in all 13 samples.
+
+## Alert priority during chart work
+
+Continue the damaged 08:10 journal from the [desktop replay](evidence/urgent-patrol/after.json). Under Stations → Chart tools choose Measure, press Enter, pan right and press Enter again. Escape ends measurement. Press N to advance to the next event. Pressing N again cancels the advance. Try Coast after canceling, then return and let the next event stop the clock at 08:41. Press B to start the pumps.
+
+| 1440×900 at 120% | [Main at 8d24c24](evidence/urgent-patrol/before.json) | [Revised](evidence/urgent-patrol/after.json) |
+| --- | --- | --- |
+| Mark B | [Instructions only](evidence/urgent-patrol/second-before.jpg) | [Water and ruler](evidence/urgent-patrol/second-after.jpg) |
+| Coast | [Hidden](evidence/urgent-patrol/coast-before.jpg) | [Water and speed limit](evidence/urgent-patrol/coast-after.jpg) |
+| 08:41 automatic stop | [Bergen only](evidence/urgent-patrol/event-before.jpg) | [Water and stop reason](evidence/urgent-patrol/event-after.jpg) |
+
+Across 1280×720 at 100%, 1440×900 and 1920×1080 at 120%, seven of eleven samples per display lost the water status on main. All 33 revised samples showed the current state in one or two lines without overlapping the checked controls. Water rose from 12% to 17%. Starting the pumps at 08:41 changed rising to falling and removed the warning glyph. Orders, pause, time, distance, stored journal and the pre-event Watch text matched the baseline. The replay uses a controlled browser clock on Linux Chromium.
+
+Independent review called out a paused event that could otherwise show an instruction to stop time. An [independent pointer replay](evidence/urgent-patrol/pointer.json) measured 6.48 km and checked Watch and Escape after the stop. [Repeating that path on the final build](evidence/urgent-patrol/pointer-final.json) checks the same return. Watch retains the original flooding report but omits the Bergen proximity stop. The live chart explains that stop. Persistent event history remains open under #102.
+
+```sh
+BUILD=/tmp/8d24c24.html OUT=results/urgent-before node tools/urgent-patrol.mjs --baseline
+npm run build && npm run offline
+OUT=results/urgent-after node tools/urgent-patrol.mjs
+OUT=results/crew-desktop node tools/crew-warning.mjs
+npm test
 ```
