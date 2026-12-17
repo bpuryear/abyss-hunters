@@ -3,6 +3,9 @@ import {Vector3,Vector4} from 'three'
 // Deck elevation, half-width, half-length, maximum darkening, local Z offset, optional local X offset.
 // These numbers describe the underside of a load in the exported Y-up rig.
 const loads={
+  kondor:['Buoy carriage',2.15,.69,.83,.72,0],
+  frosch:['Stores lorry',3.2,1.07,2.31,.8,0],
+  piast:['Diving bell',2.6,.93,.93,.72,0],
   clemenceau:['Tracteur',16,1.03,2.16,.81,0],
   ouragan:['Well cradle and landing craft',7,2.26,6.95,.59,0],
   jeanne:['Tracteur et hélicoptère',10.2,1.29,3.24,.7,-.43],
@@ -35,15 +38,16 @@ export function loadShadow(id,hull,parts){
   const source=parts.find(o=>(o.userData.fitting??o.name)===label)
   if(!source)throw Error(id+' missing deck animation '+label)
   const material=hull.material
+  const lowStop={nanuchka:3.22,piast:4.15}[id]
   const patch=new Vector4(height,w,h,dark)
   const pose=new Vector4()
   const center=new Vector3()
   function sample(){
     const q=source.quaternion
     center.set(x,0,z).applyQuaternion(q).add(source.position)
-    // This crate moves vertically. Fade the contact shade as it leaves
+    // Hoisted loads move vertically. Fade the contact shade as it leaves
     // its low stop. A disabled patch must stay off during viewer scrubs.
-    if(id==='nanuchka'&&patch.w>0)patch.w=dark/(1+2*Math.max(0,center.y-3.22))
+    if(lowStop!==undefined&&patch.w>0)patch.w=dark/(1+2*Math.max(0,center.y-lowStop))
     // Local +X in the deck plane. Both animated transforms are rigid.
     pose.set(center.x,center.z,1-2*q.y*q.y,-2*q.w*q.y)
   }
@@ -52,7 +56,10 @@ export function loadShadow(id,hull,parts){
   const key=material.customProgramCacheKey()
   const second=tow[id]
   // Tyre centres in the chassis plane. Mirror both axes for paired wheels.
-  const tyres=id==='clemenceau'?'vec2(1.255,1.39)':id==='ouragan'?'vec2(2.12,2.)':null
+  const tyres={
+    clemenceau:'vec2(1.255,1.39)',ouragan:'vec2(2.12,2.)',
+    kondor:'vec2(.539,.586)',frosch:'vec2(.99,1.24)'
+  }[id]
   material.customProgramCacheKey=()=>key+'|load-shadow'+(second?'|tow':'')+(tyres?'|'+id:'')
   material.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer)
@@ -86,7 +93,7 @@ export function loadShadow(id,hull,parts){
   }
   return {sample,detail(near){
     patch.w=near?dark:0
-    if(near&&id==='nanuchka')sample()
+    if(near&&lowStop!==undefined)sample()
   }}
 }
 

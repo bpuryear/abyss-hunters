@@ -1,6 +1,7 @@
 // SOFTWARE=1 node tools/fleet-startup.mjs before.html [after.html]
 // One page per build. Wall times include Playwright overhead. The first patrol
-// warms up the common assets. Repeating the same five changes tests reuse.
+// warms up the common assets. Repeat a cycle to test reuse after switching classes.
+// FLEET_CYCLE=parchim,koni,kondor,frosch,polnocny,piast selects the Baltic studies.
 import {chromium} from 'playwright-core'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -8,7 +9,8 @@ import {navalRegister} from '../naval-register.js'
 
 const software=process.env.SOFTWARE==='1'
 const viewport={width:1280,height:720}
-const cycle=['rover','olna','algol','wichita','mars']
+const cycle=(process.env.FLEET_CYCLE??'rover,olna,algol,wichita,mars').split(',')
+for(const id of cycle)assert.ok(navalRegister.some(v=>v.year===1987&&v.model===id),'Unknown 1987 model '+id)
 const url='http://localhost/Abyss.html'
 const builds=process.argv.slice(2)
 assert.ok(builds.length,'Pass one or more offline HTML builds')
@@ -93,7 +95,7 @@ async function measure(file){
     }
     const sorted=patrols.slice(1).map(p=>p.helmMs).sort((a,b)=>a-b)
     return {file,bytes:body.length,browser:browser.version(),adapter,menuMs,
-      medianSwitchHelmMs:Math.round((sorted[4]+sorted[5])/2),patrols}
+      medianSwitchHelmMs:Math.round((sorted[cycle.length-1]+sorted[cycle.length])/2),patrols}
   }finally{await browser.close()}
 }
 

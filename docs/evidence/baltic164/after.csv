@@ -1,0 +1,16 @@
+first,second,side_iou_96px,side_iou_192px
+parchim,koni,0.659065,0.6657918
+parchim,kondor,0.5907692,0.6012903
+parchim,frosch,0.6032295,0.5346731
+parchim,polnocny,0.5777538,0.5795424
+parchim,piast,0.5873321,0.5803847
+koni,kondor,0.6834382,0.671251
+koni,frosch,0.6821886,0.6215583
+koni,polnocny,0.688196,0.6756303
+koni,piast,0.606203,0.6170569
+kondor,frosch,0.5581395,0.5064968
+kondor,polnocny,0.5605034,0.5628771
+kondor,piast,0.7206864,0.7435774
+frosch,polnocny,0.7825553,0.7481572
+frosch,piast,0.4891304,0.4585772
+polnocny,piast,0.5110132,0.5199737

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {componentSpan} from './component-span.mjs'
-import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies,northernStudies,frenchSurface,northernPatrol,northernSubs,waveSixSurface,portugueseStudies,supportStudies,coastalSix} from '../naval-register.js'
+import {navalRegister,waveTwo,yardShips,europeanStudies,canadianStudies,northernStudies,frenchSurface,northernPatrol,northernSubs,waveSixSurface,portugueseStudies,supportStudies,coastalSix,balticDecks} from '../naval-register.js'
 
 const yard=process.argv.includes('--yard')
 const entries={}
@@ -19,7 +19,8 @@ const profileLimits={skram:1.5,wielingen:1.65,hamburg:1.35,zuiderkruis:2,
   clemenceau:1.8,slava:3.5,ouragan:3,estienne:.85,descubierta:1.3,
   belo:1.3,coutinho:1,cacine:1,gabriel:1.65,
   kaiser:2.7,sliva:1.3,
-  tarantul:1.1,osa:.85,nanuchka:1.2,zhuk:.65,stenka:.65,turya:.75}
+  tarantul:1.1,osa:.85,nanuchka:1.2,zhuk:.65,stenka:.65,turya:.75,
+  parchim:1.5,koni:1.65,kondor:.85,frosch:1.3,polnocny:1,piast:1.3}
 for(const unit of navalRegister){
   if(yardShips.includes(unit)!==yard)continue
   const path=join(process.argv[2],unit.model+'.glb')
@@ -64,7 +65,7 @@ for(const unit of navalRegister){
   if(yard){
     const trim=[europeanStudies,canadianStudies,northernStudies,frenchSurface].some(group=>group.includes(unit))
     packed.deck=await packDeck(process.argv[2],unit.model,trim ? .4 : 0,
-      northernPatrol.includes(unit)||northernSubs.includes(unit)||waveSixSurface.includes(unit)||portugueseStudies.includes(unit)||supportStudies.includes(unit)||coastalSix.includes(unit))
+      northernPatrol.includes(unit)||northernSubs.includes(unit)||waveSixSurface.includes(unit)||portugueseStudies.includes(unit)||supportStudies.includes(unit)||coastalSix.includes(unit)||balticDecks.includes(unit))
   }
   entries[unit.model]={...packed,distant:large.length/3}
 }

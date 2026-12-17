@@ -20,7 +20,8 @@ const mountYaw={
  forrestal:.65,kittyhawk:.65,kiev:.65,kashin:3.14,spruance:1.56,brooke:-1.04,
  knox:-2.6,kresta1:-1.04,bremen:1.05,bristol:1.05,kynda:-.52,longbeach:.52
 }
-const detailSize={tarantul:2.55,osa:1.92,nanuchka:2.7,zhuk:2.25,stenka:3.9,turya:2.42,
+const detailSize={parchim:2.85,koni:3.45,kondor:4.15,frosch:5.5,polnocny:4.6,piast:3.85,
+ tarantul:2.55,osa:1.92,nanuchka:2.7,zhuk:2.25,stenka:3.9,turya:2.42,
  kaiser:12.6,sliva:6.9,
  belo:2.13,coutinho:3.4,cacine:2.08,gabriel:7.6,
  clemenceau:13,slava:6.2,ouragan:12,estienne:2.55,descubierta:4.5,
@@ -264,6 +265,7 @@ function render(){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
    if(pose==='detail'&&['kortenaer','stlaurent','leygues','castle'].includes(fleet[id].model))model.rotation.y+=1.43
+   if(pose==='detail'&&fleet[id].model==='frosch')model.rotation.y-=.61
    if(pose==='detail'&&fleet[id].model==='zhuk')model.rotation.y-=.65
    if(pose==='detail'&&fleet[id].model==='sliva')model.rotation.y=Math.PI-.25
    if(pose==='detail'&&fleet[id].model==='ouragan')model.rotation.y+=1.25

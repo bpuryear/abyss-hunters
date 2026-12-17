@@ -43,6 +43,18 @@ def bake(base, radius=2.4, samples=24):
     assert 4 * corner == len(base.colors)
 
 
+def waterline_fade(base, strength):
+    """Shade the lower edge of both topsides in the last 16-point hull strip."""
+    # The deck closes the section at face 0. The two spans between the
+    # sheer strake and boot stripe have opposite winding.
+    start = len(base.colors) - 16 * 4 * 4
+    for face, corners in ((2, (1, 2)), (14, (0, 3))):
+        for corner in corners:
+            i = start + 4 * (4 * face + corner)
+            for channel in range(3):
+                base.colors[i + channel] *= strength
+
+
 def soft_patch(base, x, y, z, w, length, center, edge):
     """Opaque paint over a flat deck. Feather to its local colour at the rim."""
     rim = [(x+w*cos(i*pi/8), y+length*sin(i*pi/8), z) for i in range(16)]

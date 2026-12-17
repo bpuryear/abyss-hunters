@@ -11,6 +11,7 @@ for(const [id,label,z,height,x=0] of [['tromp','Stores crane and drum pallet',-5
   ['clemenceau','Tracteur',0,16],
   ['ouragan','Well cradle and landing craft',0,7],
   ['durance','Swing pallet outboard',-10,6],
+  ['frosch','Stores lorry',0,3.2],['kondor','Buoy carriage',0,2.15],
   ['gabriel','Swing the cargo net',9,6.4],
   ['protecteur','Waist travelling stores',0,7],['agosta','Sail loft trolley',0,2.035],
   ['redoutable','Quayside stores derrick',0,3.25,2.71]]){
@@ -41,14 +42,15 @@ for(const [id,label,z,height,x=0] of [['tromp','Stores crane and drum pallet',-5
       assert.ok(Math.hypot(pose.x-expected.x,pose.y-expected.z,pose.z-axis.x,pose.w-axis.z)<1e-6)
       distance=Math.max(distance,Math.hypot(pose.x-start.x,pose.y-start.y))
     }
-    assert.ok(distance>2)
+    assert.ok(distance>(id==='kondor'?1.89:2))
     assert.deepEqual(loadPose.value,start)
     detail(false)
     assert.equal(loadPatch.value.w,0)
-    animate(id==='agosta'?3:6)
+    const advanced=['agosta','frosch'].includes(id)?3:6
+    animate(advanced)
     assert.deepEqual(loadPose.value,start)
     detail(true)
-    animate(id==='agosta'?3:6)
+    animate(advanced)
     assert.equal(loadPatch.value.w,strength)
     assert.notDeepEqual(loadPose.value,start)
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
@@ -82,9 +84,11 @@ test('Agosta keeps both rollers in step with the trolley and hides the whole uni
 })
 
 for(const [id,label,radii,retained] of [
-  // These rigs start two seconds into the stroke, away from their authored origins.
+  // The two French rigs start two seconds into their stroke.
   ['clemenceau','Tracteur',[.48,.48],{originZ:41,travel:17}],
   ['ouragan','Well cradle and landing craft',[.39,.39,.39,.39],{originZ:21,travel:10}],
+  ['frosch','Stores lorry',[.46,.46],{originZ:-11,travel:8,phase:3}],
+  ['kondor','Buoy carriage',[.19,.19],{originZ:20.4,travel:1.9,phase:0,rail:.117}],
   ['jeanne','Tracteur et hélicoptère',[.38,.32,.36,.36]],
   ['tourville','Tracteur et remorque',[.392,.392,.323]]
 ]){
@@ -103,12 +107,12 @@ for(const [id,label,radii,retained] of [
       root.userData.animate(frame/24)
       // Check the authored curve at each 8 Hz key and tyre travel on every frame.
       if(retained&&frame%3===0){
-        const phase=(frame/24+2)*2*Math.PI/12
+        const phase=(frame/24+(retained.phase??2))*2*Math.PI/12
         const expected=start-retained.travel*(1-Math.cos(phase))/2
         assert.ok(Math.abs(body.position.z-expected)<1e-5)
       }
       for(const [k,w] of wheels.entries()){
-        assert.ok(Math.abs(offsets[k].y-radii[k])<1e-5)
+        assert.ok(Math.abs(offsets[k].y-radii[k]-(retained?.rail??0))<1e-5)
         assert.ok(w.position.clone().sub(body.position).distanceTo(offsets[k])<1e-5)
         const angle=(body.position.z-start)/radii[k]
         assert.ok(w.quaternion.angleTo(w.quaternion.clone().setFromAxisAngle(axis,angle))<1e-5)
@@ -138,6 +142,7 @@ for(const [id,label,radii,retained] of [
 // The axle transforms alone cannot detect a tyre modelled off centre or
 // a coarse circular profile. Check both sides against their bearing surface.
 for(const [id,prefix,count,level] of [
+  ['frosch','Lorry axle ',2,3.2],['kondor',/ rollers$/,2,2.267],
   ['clemenceau','Essieu ',2,16],['ouragan','Cradle axle ',4,7.12]
 ]){
   test(id+' keeps the tread within 6 mm of the deck or rails',()=>{
@@ -147,7 +152,7 @@ for(const [id,prefix,count,level] of [
     const {bones}=deck.skeleton
     const tyres=[]
     for(const [index,bone] of bones.entries()){
-      if(!bone.name.startsWith(prefix))continue
+      if(!(typeof prefix==='string'?bone.name.startsWith(prefix):prefix.test(bone.name)))continue
       for(const side of [-1,1]){
         const vertices=[]
         for(let j=0;j<position.count;j++){
@@ -201,24 +206,26 @@ test('Kaiser hose shadows fade independently and restore after a distant pass',(
   root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
 })
 
-test('Nanuchka stores shade weakens on lift and stays off while distant',()=>{
-  const root=weatherHull(navalModel(navalRegister.find(v=>v.model==='nanuchka')))
-  skySheen(root)
-  const shader={...ShaderLib.standard,uniforms:{}}
-  root.children[0].material.onBeforeCompile(shader)
-  const {loadPatch,loadPose}=shader.uniforms
-  const {animate,detail}=root.userData
-  const low=loadPatch.value.w,center=loadPose.value.clone()
-  animate(3)
-  const high=loadPatch.value.w
-  assert.deepEqual(loadPose.value,center)
-  assert.ok(high>0&&high<low*.4)
-  detail(false)
-  animate(4)
-  assert.equal(loadPatch.value.w,0)
-  detail(true)
-  assert.equal(loadPatch.value.w,high)
-  animate(6)
-  assert.equal(loadPatch.value.w,low)
-  root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
-})
+for(const [id,peak] of [['nanuchka',3],['piast',6]]){
+  test(id+' shade weakens on lift and stays off while distant',()=>{
+    const root=weatherHull(navalModel(navalRegister.find(v=>v.model===id)))
+    skySheen(root)
+    const shader={...ShaderLib.standard,uniforms:{}}
+    root.children[0].material.onBeforeCompile(shader)
+    const {loadPatch,loadPose}=shader.uniforms
+    const {animate,detail}=root.userData
+    const low=loadPatch.value.w,center=loadPose.value.clone()
+    animate(peak)
+    const high=loadPatch.value.w
+    assert.deepEqual(loadPose.value,center)
+    assert.ok(high>0&&high<low*.4)
+    detail(false)
+    animate(4)
+    assert.equal(loadPatch.value.w,0)
+    detail(true)
+    assert.equal(loadPatch.value.w,high)
+    animate(peak*2)
+    assert.equal(loadPatch.value.w,low)
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+  })
+}

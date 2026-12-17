@@ -12,7 +12,7 @@ try{
   await p.waitForSelector('#stage[data-loaded]')
   await p.evaluate(()=>document.querySelector('#pause').click())
   const result={}
-  for(const ship of ['kortenaer','tromp','suffren','kaiser','nanuchka']){
+  for(const ship of ['kortenaer','tromp','suffren','kaiser','nanuchka','piast','frosch','kondor']){
     const i=await p.evaluate(ship=>{
       const i=fleet.findIndex(v=>v.model===ship)
       fleet[i].button.click()
@@ -35,14 +35,15 @@ try{
       const samples=[0,3,6,9,12].map(t=>{
         time.value=t
         const before=capture(false),after=capture(true)
-        let pixels=0,x=0,y=0
+        let pixels=0,x=0,y=0,peak=0
         for(let j=0;j<before.length;j+=4){
           if(before[j+1]-after[j+1]<5)continue
+          peak=Math.max(peak,before[j+1]-after[j+1])
           pixels++
           x+=j/4%width
           y+=Math.floor(j/4/width)
         }
-        return {t,pixels,center:pixels?[Math.round(x/pixels),Math.round(y/pixels)]:null}
+        return {t,pixels,peak,center:pixels?[Math.round(x/pixels),Math.round(y/pixels)]:null}
       })
       return {width,height,samples}
     },i)
@@ -58,12 +59,20 @@ try{
       assert.equal(out.pixels,back.pixels,id)
       continue
     }
+    if(id==='piast'){
+      // Lifting the bell reveals more of the deck below. Compare the
+      // strongest visible darkening rather than the area it uncovers.
+      assert.ok(start.peak>out.peak&&out.peak>far.peak,JSON.stringify(samples))
+      assert.equal(out.peak,back.peak,id)
+      assert.equal(start.peak,end.peak,id)
+      continue
+    }
     if(id==='kaiser'){
       assert.ok(start.pixels>far.pixels,id)
       continue
     }
     assert.notDeepEqual(start.center,out.center,id)
-    if(id==='kortenaer')continue
+    if(['kortenaer','kondor','frosch'].includes(id))continue
     assert.ok(start.pixels>out.pixels&&out.pixels>far.pixels,id)
     assert.equal(out.pixels,back.pixels,id)
     assert.deepEqual(out.center,back.center,id)
