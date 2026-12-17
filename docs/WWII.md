@@ -4,7 +4,7 @@ The 1943 North Atlantic and 1944 Pacific rosters each pair nine vessel designs w
 
 ## Art scale and evidence
 
-Lengths and beams are approximate metre values for broad rendering categories. Dimensions differ across production groups and measurement conventions. Carrier beam refers to the hull. Some classes now have dedicated models, including the [Matsu escort](MATSU.md). Treat all figures and capsule histories as provisional pending a curator pass.
+Lengths and beams are approximate metre values for broad rendering categories. Dimensions differ across production groups and measurement conventions. Carrier beam refers to the hull. Some classes now have dedicated models, including the [Matsu escort](MATSU.md) and [Dithmarschen fleet oiler](DITHMARSCHEN.md). Treat all figures and capsule histories as provisional pending a curator pass.
 
 The [community WW2 Ships sample](https://github.com/IseNour/ww2-ships/blob/d3f8ada3807945ae58d6a88e8a626206e6deaa81/database/data/ships.json) was consulted directly. It lists Tirpitz, Hornet CV-12, Wasp CV-18, New Jersey and North Carolina. These entries supplied rough dimensions for the Bismarck, Essex, Iowa and North Carolina classes and supported the American commissioning years. This is a small third-party dataset with uncertain provenance.
 
