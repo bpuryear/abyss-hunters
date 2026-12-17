@@ -1,4 +1,4 @@
-import {collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -176,19 +176,16 @@ export function captainFlow(show,launch,button,home){
     expected=saved.raw
     awaitNews()
   }
-  function port(){
+  function port(focus){
     const first=captain.portReport,second=captain.secondReport
     const late=missedDeparture(captain)
     const yard=inYardAtDeparture(first)
     const waitOnly=second||late||yard
-    const yardPlan=!second&&first.yard?yardSummary(first)+'</p><p><b>19 June · 06:00 UTC</b> · '+
-      (yard?'Sable will miss this departure. No later sailing this morning.':
-        'Next departure. Preview orders without advancing time. Sailing skips the wait.')+'</p><p>':''
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
-    const sailing=!first.reliefAvailable?'Lark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.'+
+    const sailing=!first.reliefAvailable?'Lark was unavailable. Supplies await pickup at West Pier.'+
       (surveyOffered(captain)?'<br>Passengers still waiting. Morrow requests a weather report.':''):
-      first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
+      first.responder==='Sable'?'Your transfer freed Lark to carry the island mail.':
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'Lark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.'
     const delivery=second&&(second.volunteeredAt&&second.suppliesAt?
       'Weather report sent to Morrow. West Pier supplies delivered. One free patrol assist and one West Pier assist credited.':
@@ -200,19 +197,46 @@ export function captainFlow(show,launch,button,home){
       second.suppliesAt?'Weather recorder and pier supplies delivered. One assignment and one West Pier assist credited.':
       captain.mission==='recovery'?(second.collectedAt?'Weather recorder delivered.':'Returned without the weather recorder.'):
       second.collectedAt?(captain.mission==='explore'?'Island mail':assignment(captain))+' delivered.':captain.mission==='explore'?(captain.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' patrol complete.':'Returned without cargo.')
+    const next=late?'Still at sea for the 19 June 06:00 departure. No further sailing this morning.':
+      second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):
+      yard?'Yard work rules out the 19 June 06:00 departure. No later sailing this morning.':
+      sailing+(recoveryOffered(captain)?(first.time<1200?' A storm could dislodge the weather recorder.':' The storm also left a weather recorder adrift.'):'')
+    const local=yard&&first.responder==='Sable'&&first.reliefAvailable?
+      'Your transfer freed Lark to carry the island mail on 19 June.':ferryUpdate(captain)||reliefNews(captain)
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
-    show('HMS Sable · Patrol '+(second?2:1),
-      '<p>'+(second?assignment(captain):first.yard?firstDuty(first):'At departure · '+firstDuty(first))+
-      (yardPlan?'<br>Returned to Faslane · ':'<br>Faslane · ')+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
-      yardPlan+
-      (reliefNews(captain)?reliefNews(captain)+'</p><p>':'')+
-      (ferryUpdate(captain)?ferryUpdate(captain)+'</p><p>':'')+
-      (late?'Still at sea for the 19 June 06:00 departure. No further sailing before the accord.':second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
-      (waitOnly?(archived?'':'<button id="waitAccord">Wait for the '+(yard?'19 June ':'')+'06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
-      '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
+    const diversion=second&&(second.time<diversionAt?'East will close at '+utc(diversionAt)+' UTC for diverted traffic.':
+      second.time<reopenAt?'Diverted traffic has closed East until '+utc(reopenAt)+' UTC.':'East reopened at '+utc(reopenAt)+' UTC after the diversion.')
+    const nextHeading=archived?'Archive':waitOnly?'Next report':'Next departure · 19 June · 06:00 UTC'
+    const primary=archived?'serviceRecord':waitOnly?'waitAccord':'reviewOrders'
+    show('HMS Sable · Patrol '+(second?2:1),`
+      <div id="portReport">
+        <header>
+          <div>At departure · ${second?assignment(captain):firstDuty(first)}<br>Faslane · ${date(captain,(second??first).time)}</div>
+          <span>Returned to port</span>
+        </header>
+        <section id="portOutcome">
+          <h3>${delivery||passengers}</h3>
+          ${local?`<p>${local}</p>`:''}
+        </section>
+        ${!second&&first.yard?`<p class="portYard">${yardSummary(first)}</p>`:''}
+        <section id="portNext">
+          <h3>${nextHeading}</h3>
+          <p>${next}</p>
+        </section>
+        <section id="portWorld">
+          <h3>Elsewhere · North Haven</h3>
+          <p>${storm}${diversion?'<br>19 June · '+diversion:''}</p>
+        </section>
+        <footer>
+          ${waitOnly?(archived?'':'<button class="sail" id="waitAccord">Wait for the '+(yard?'19 June ':'')+'06:45 report</button>'):'<button class="sail" id="reviewOrders">Review orders</button>'}
+          <button id="serviceRecord">Service record</button>
+          ${button('home','Title screen')}
+        </footer>
+      </div>`,'',false,'captain')
     if(waitOnly&&!archived)document.getElementById('waitAccord').onclick=wait
-    if(!waitOnly)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
-    document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,port)
+    if(!waitOnly)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,()=>port('reviewOrders'),wait)
+    document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,()=>port('serviceRecord'))
+    document.getElementById(focus??primary).focus()
   }
   function lost(slot){
     const {career:c,loss,raw}=slot
