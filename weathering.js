@@ -58,6 +58,10 @@ const paint=`
     rivet*=.27;
   #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
+  #ifdef ABYSS_FORT
+    seam*=.19;
+    rivet*=.22;
+  #endif
   #ifdef ABYSS_KRIVAK
     seam*=.15;
     rivet*=.30;
@@ -70,6 +74,9 @@ const paint=`
   #ifdef ABYSS_IOWA
     rust*=.33;
   #endif
+  #ifdef ABYSS_FORT
+    rust*=.34;
+  #endif
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
   float salt=yardLine(abs(stain-.43),.085,pixel*.7)*upright;
@@ -81,6 +88,17 @@ const paint=`
   vec3 yPaint=diffuseColor.rgb;
   yPaint*=1.+(mottling-.5)*.17+nearPlates*((coating-.5)*.15+
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
+  #ifdef ABYSS_FORT
+    // Cool shelter under the davits, dirt at the bases of the cargo cranes.
+    float boats=(1.-smoothstep(.0,1.7,abs(yardPos.y-14.44)))*
+      (1.-smoothstep(14.,15.,abs(yardPos.z+15.4)))*smoothstep(7.,8.,abs(yardPos.x));
+    vec2 foot=vec2(abs(yardPos.x)-8.26,abs(yardPos.z-19.)-5.92);
+    float crane=(1.-smoothstep(2.2,3.85,length(foot)))*
+      (1.-smoothstep(0.,1.12,abs(yardPos.y-6.)));
+    float shelter=(1.-smoothstep(0.,1.55,abs(yardPos.y-19.12)))*
+      (1.-smoothstep(3.7,6.1,abs(yardPos.z+31.)))*upright;
+    yPaint*=vec3(1.12,1.,.92)*(1.-max(.46*shelter,max(.56*boats,.51*crane)));
+  #endif
   #ifdef ABYSS_SABLE_FINISH
     // Small rectangular tile courses on the fin replace the long steel
     // plate joints. Fade them before a tile falls below a few pixels.
