@@ -1,0 +1,46 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "0758f21b20ea2cb5bee621ab5281c4dfe8206186b989ce0974e1f0af0ca294fe",
+  "frames": [
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "quarter",
+      "file": "1-C04-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3326,
+        "distance": 167.09236810979067,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "beam",
+      "file": "1-C04-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3326,
+        "distance": 193.456454457674,
+        "lod": true,
+        "lamp": false
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

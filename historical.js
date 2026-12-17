@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {atlanticRange} from './models/atlantic-range.js'
-import {atlanticStations,atlanticCasing,atlanticTail} from './models/atlantic-hulls.js'
+import {atlanticStations,atlanticCasing,atlanticTail,victorFairing} from './models/atlantic-hulls.js'
 import {fleetOiler} from './models/fleet-oiler.js'
 import {fortStores} from './models/fort-stores.js'
 import {pennant,pennantMotion} from './models/deck-pennant.js'
@@ -163,6 +163,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
       prev=ring
       lastNormals=normals
     }
+    // Add the smooth tail housing before the first flat-shaded cap.
+    if(atlantic&&unit.name==='Victor III')victorFairing({tri,smooth},unit)
     if(atlantic)cap(skinColor,first)
     if(detailed||atlantic)cap(skinColor,prev.reverse())
     const tower=steam?.02:old?-.02:-.14+(seed%5)*.012

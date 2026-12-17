@@ -1,0 +1,4 @@
+{"id":"C04","triangles":3326,"far":2082,"bytes":391656,"glbBytes":298960,"errors":{"position":0,"normal":0.00019999999494757503,"color":0},"clothError":0,"samples":0}
+{"id":"C04-LOD1","triangles":2082,"far":2082,"bytes":391656,"glbBytes":209832,"errors":{"position":0,"normal":0.00019999999494757503,"color":0},"clothError":0,"samples":0}
+{"id":"P9","triangles":3570,"far":2386,"bytes":421296,"glbBytes":304684,"errors":{"position":0,"normal":0.0003000000142492354,"color":0},"clothError":0,"samples":0}
+{"id":"P9-LOD1","triangles":2386,"far":2386,"bytes":421296,"glbBytes":224188,"errors":{"position":0,"normal":0.0003000000142492354,"color":0},"clothError":0,"samples":0}

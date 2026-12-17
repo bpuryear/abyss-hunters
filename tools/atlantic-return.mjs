@@ -5,6 +5,10 @@ import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
 import {vesselFor} from '../regions.js'
 
+// Optional roster IDs keep a focused art iteration short.
+const targets=[[1,'C04','Victor III'],[53,'P9','Oberon'],[1,'C05','Boris Chilikin'],[1,'P7','Fort Grange']]
+const ids=process.argv.slice(2)
+for(const id of ids)assert.ok(targets.some(row=>row[1]===id),'Unknown roster entry '+id)
 const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/atlantic-return',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -104,6 +108,10 @@ async function inspect(seed,id,name){
         const sample=await p.evaluate(()=>window.drawn)
         assert.equal(sample.geometry,draw.geometry)
         shot[tag]=sample
+        if(tag==='far'){
+          shot.farFile=seed+'-'+id+'-far.jpg'
+          await p.screenshot({path:out+'/'+shot.farFile,quality:95})
+        }
       }
       assert.ok(shot.far.start>0&&shot.far.triangles<draw.triangles)
       assert.equal(shot.back.start,0)
@@ -124,10 +132,7 @@ async function inspect(seed,id,name){
   await p.close()
 }
 try{
-  await inspect(1,'C04','Victor III')
-  await inspect(53,'P9','Oberon')
-  await inspect(1,'C05','Boris Chilikin')
-  await inspect(1,'P7','Fort Grange')
+  for(const target of targets)if(!ids.length||ids.includes(target[1]))await inspect(...target)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

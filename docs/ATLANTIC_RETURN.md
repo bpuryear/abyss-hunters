@@ -1,6 +1,6 @@
 # Four scheduled contacts in the Norwegian Sea
 
-[Art and Build #215](https://github.com/bpuryear/abyss-hunters/issues/215) · [Scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [Earlier three ships](SCHEDULED_LIGHTS.md)
+[Art and Build #215](https://github.com/bpuryear/abyss-hunters/issues/215) · [Scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [Earlier three ships](SCHEDULED_LIGHTS.md) · [Victor III stern revision](VICTOR_FAIRING.md)
 
 Choose **New patrol → Custom → Coastal drill**. Leave **Scheduled traffic** selected. Under Advanced set encounter **1** or **53**. Choose the contact in **Contacts**, press **P** and compare Quarter, Broadside and Deck detail. Exit Photo and press Home for Sable.
 
