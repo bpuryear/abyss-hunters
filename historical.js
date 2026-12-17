@@ -1,3 +1,4 @@
+import {kelda} from './models/kelda.js'
 import {deckBuffers} from './models/fleet-faces.js'
 import {capitalDeck} from './models/capital-deck.js'
 import * as T from 'three'
@@ -27,11 +28,12 @@ function buildHull(unit,year,playerHull,flexible,atlantic){
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
-  // Use a typed writer for the two high-detail deck rigs. Triangle
+  // Use a typed writer for the high-detail deck rigs. Triangle
   // estimates are allocation hints. Refit changes need no count updates.
   const flight=year===1987&&shape==='carrier'&&unit.name==='Invincible'
   const battleship=year===1987&&shape==='capital'&&unit.name==='Iowa'
-  const buffers=flight||battleship?deckBuffers(flight?17072:19936):null
+  const oiler=year===1987&&shape==='tanker'&&unit.name==='Boris Chilikin'
+  const buffers=flight||battleship||oiler?deckBuffers(oiler?26000:flight?17072:19936):null
   const tri=buffers?.tri??((col,a,b,d)=>{
     p.push(...a,...b,...d)
     tint.setHex(col)
@@ -90,6 +92,7 @@ function buildHull(unit,year,playerHull,flexible,atlantic){
   const pole=tube(6)
   if(buffers){
     const tools={block,pole,quad,rail:tube(3),...buffers}
+    if(oiler)return kelda(tools)
     return flight?invincible(unit,tools):capitalDeck(tools)
   }
   const ink=0x192932,iron=0x37484b,cream=0xe6dcc1,ochre=0xc17a31,oxide=0x873427

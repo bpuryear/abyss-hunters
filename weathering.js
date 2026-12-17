@@ -58,7 +58,7 @@ const paint=`
     rivet*=.27;
   #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
-  #ifdef ABYSS_KRIVAK
+  #if defined(ABYSS_KRIVAK) || defined(ABYSS_KELDA)
     seam*=.15;
     rivet*=.30;
   #endif
@@ -69,6 +69,9 @@ const paint=`
   #endif
   #ifdef ABYSS_IOWA
     rust*=.33;
+  #endif
+  #ifdef ABYSS_KELDA
+    rust*=.42;
   #endif
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
@@ -81,6 +84,16 @@ const paint=`
   vec3 yPaint=diffuseColor.rgb;
   yPaint*=1.+(mottling-.5)*.17+nearPlates*((coating-.5)*.15+
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
+  #ifdef ABYSS_KELDA
+    // Fade contact shade away from the feet of the paired posts and
+    // forward edge of the house. Keep the paint underneath the rust.
+    vec2 foot=vec2(abs(yardPos.x)-6.6,min(abs(yardPos.z+6.5),abs(yardPos.z-17.8)));
+    float base=1.-smoothstep(1.3,4.2,length(foot));
+    float house=1.-smoothstep(.0,2.8,abs(yardPos.z-34.));
+    float floorMask=1.-smoothstep(.12,1.2,abs(yardPos.y-6.4));
+    yPaint*=1.-floorMask*max(.46*base,.34*house);
+    yPaint*=vec3(1.08,1.,.91);
+  #endif
   #ifdef ABYSS_SABLE_FINISH
     // Small rectangular tile courses on the fin replace the long steel
     // plate joints. Fade them before a tile falls below a few pixels.
