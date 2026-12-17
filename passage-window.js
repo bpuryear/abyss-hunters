@@ -104,5 +104,5 @@ export function projectHold(s,schedule,restartSpeed,resumeAt){
   // reports arrival after W1, but passage credit starts inside the circle.
   const first=visits.indexOf(1,1)
   const eta=first<0?undefined:first
-  return {projection,finish,noWindow,eta}
+  return {projection,finish,noWindow,eta,visits}
 }

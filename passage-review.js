@@ -1,6 +1,6 @@
 import {exitDistance} from './arrival-status.js'
 import {manualOrders} from './helm-action.js'
-import {exitOffer} from './return-pilot.js'
+import {bookExit,exitOffer} from './return-pilot.js'
 import {pilotReservation,pilotOutcome} from './convoy-impact.js'
 import {unlocked} from './withdrawal.js'
 import {speedLimit} from './speed-limit.js'
@@ -11,7 +11,7 @@ import {statementNotice} from './captain-watch.js'
 import {campaignStamp,utc,ceasefireAt} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
-import {passageWindows,projectHold} from './passage-window.js'
+import {holdWindow,passageWindows,projectHold} from './passage-window.js'
 import {transitConflict} from './traffic.js'
 import {condition,pumpLimit} from './integrity.js'
 
@@ -30,7 +30,15 @@ export function observeForecasts(panel){
 }
 
 function estimate(s,live,schedule=passageWindows(s),restartSpeed){
-  const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
+  const {projection,finish,noWindow,eta,visits}=projectHold(s,schedule,restartSpeed)
+  // Booking changes the required hold, not the path. Count the same visits
+  // again so a shorter hold can clear a closure that resets the longer one.
+  let bookedFinish
+  const career=s.battle.career
+  if(s===live&&career&&!career.ferry&&!career.legacy&&eta&&!schedule.unknown&&exitOffer(s)){
+    const booked=structuredClone(s)
+    if(bookExit(booked))bookedFinish=holdWindow(booked,visits,schedule)
+  }
   const {traffic,convoy}=s.battle
   let revised
   if(s.battle.ocean111&&!s.battle.exitBooking&&!s.battle.cargo?.reservedLane&&!s.battle.missedPilot&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
@@ -48,7 +56,7 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const minLate=eta?s.time+eta+remaining-1-s.deadline:0
   const late=!!eta&&(minLate>0||
     !!conflict&&s.battle.traffic.opens+s.goal.hold-1>s.deadline)
-  return {distance:Math.hypot(s.goal.x-s.x,s.goal.y-s.y)-s.goal.radius,minLate,revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
+  return {distance:Math.hypot(s.goal.x-s.x,s.goal.y-s.y)-s.goal.radius,minLate,revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,bookedFinish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
 }
 
 export function needsPassageReview(s){
@@ -144,7 +152,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
     if(pending)return 'wait applies after the assignment'
     return finish?'ends '+clock(finish):'no full hold'
   }
-  function timing({schedule,lane,required,entry,eta,finish,late,noWindow}){
+  function timing({schedule,lane,required,entry,eta,finish,bookedFinish,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
     const bars=windows.map(w=>'<i style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></i>').join('')
@@ -182,6 +190,10 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
         else if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
         else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+utc(finish,true)+' UTC':''))
       }
+    }
+    if(provisional&&offer&&!pending&&bookedFinish&&!(lossAt<=bookedFinish)){
+      const change=finish&&!(lossAt<=finish)?' · '+delta(bookedFinish-finish):''
+      notes.push('If booked '+utc(bookedFinish,true)+' UTC'+change)
     }
     return (offer&&!bars&&!pin?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }

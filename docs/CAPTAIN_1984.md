@@ -1004,3 +1004,18 @@ A fresh Astra reader still thought the cargo might be assigned after seeing the 
 Run `ALL_PIER_TICKS=1 node --test captain-estimates.test.js` to turn for home immediately at 9 kn after each pickup from second 470 through 605. An [independent simulation](evidence/pier-timing/returns.json) recorded all 272 returns. The seed 10 East arrival leaves only 13 seconds before the diversion. Delaying the turn, slowing or taking a different course can push a return outside the displayed range.
 
 Run `npm run build && npm run offline`, then `node tools/captain-estimates.mjs --course` for [assigned and free previews](evidence/pier-timing/board.json) and `node tools/free-pier.mjs` for [four played patrols](evidence/pier-timing/pier.json). A fresh Astra reader correctly identified both estimates, the voluntary pickup window and manual helm. They questioned whether a delayed return would include the wait for East, and how passing the pier differs from stopping for cargo on the same track. Human interpretation remains open.
+
+### Booking before the diversion
+
+[#1](https://github.com/bpuryear/abyss-hunters/issues/1) · #223 · #102. On the 19 June departure, Q compares the selected exit’s current finish with its finish if booked now. Both estimates use the same projected track and posted closures. A booking fixes the two hold lengths. A course change or new delay can still alter arrival. The panel omits the booked finish when there is no offer, entry, known crossing schedule or surviving projected finish.
+
+Start from Reid’s first return on seed 10. Take Pier supplies on 334° at 9 kn. At 06:08:30 guide East at 9 kn and [compare exits](evidence/booking-forecast/1440-compare.jpg).
+
+| Choice | Required hold | Observed result |
+|---|---|---|
+| Keep East | 210 s | North Haven resets 194 s at 06:30. The full hold restarts at 06:35 and finishes at [06:38:29](evidence/booking-forecast/1440-keep-arrival.jpg). |
+| Book East | 90 s | The hold finishes at [06:28:15](evidence/booking-forecast/1440-book-arrival.jpg), 10 min 14 s earlier. |
+
+Run `npm run build && npm run offline && node tools/booking-forecast.mjs`. The [paired runs](evidence/booking-forecast/report.json) at 1440×900 with 120% text and 1920×1080 with 100% start from one checkpoint. Opening Q, escaping and booking leave the stored checkpoint untouched until Save patrol. The booked runs reload before playing through at 32×.
+
+Run `node --test captain-closures.test.js` for the earlier East turn and the West alternative. Booking West increases the hold from 12 to 90 seconds and costs 78 seconds. Run `node tools/posted-closures.mjs` for the [existing restart and radio checks](evidence/booking-forecast/posted.json). A fresh Astra reader picked East, explained the reset and correctly calculated the margin, but needed time to distinguish elapsed from UTC and could not predict Fjord’s arrival. Human comprehension remains open.
