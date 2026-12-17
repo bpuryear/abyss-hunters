@@ -5,6 +5,7 @@ import {krivak} from './models/krivak.js'
 
 import {trafalgarSail} from './models/trafalgar-sail.js'
 import {drawMast,installMast} from './models/mast.js'
+import {fortGrange} from './models/fort-grange.js'
 import {invincible} from './models/invincible.js'
 import {atlanticStations,atlanticCasing,atlanticTail,victorFairing} from './models/atlantic-hulls.js'
 import {atlanticRange} from './models/atlantic-range.js'
@@ -27,11 +28,12 @@ function buildHull(unit,year,playerHull,flexible,atlantic){
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
-  // Use a typed writer for the two high-detail deck rigs. Triangle
+  // Use a typed writer for the high-detail deck rigs. Triangle
   // estimates are allocation hints. Refit changes need no count updates.
   const flight=year===1987&&shape==='carrier'&&unit.name==='Invincible'
   const battleship=year===1987&&shape==='capital'&&unit.name==='Iowa'
-  const buffers=flight||battleship?deckBuffers(flight?17072:19936):null
+  const stores=year===1987&&shape==='cargo'&&unit.name==='Fort Grange'
+  const buffers=flight||battleship||stores?deckBuffers(stores?20500:flight?17072:19936):null
   const tri=buffers?.tri??((col,a,b,d)=>{
     p.push(...a,...b,...d)
     tint.setHex(col)
@@ -90,6 +92,7 @@ function buildHull(unit,year,playerHull,flexible,atlantic){
   const pole=tube(6)
   if(buffers){
     const tools={block,pole,quad,rail:tube(3),...buffers}
+    if(stores)return fortGrange(tools)
     return flight?invincible(unit,tools):capitalDeck(tools)
   }
   const ink=0x192932,iron=0x37484b,cream=0xe6dcc1,ochre=0xc17a31,oxide=0x873427
