@@ -39,7 +39,8 @@ const closeViews={
   clemenceau:42,slava:20,ouragan:40,estienne:5.8,descubierta:9.7,
   belo:4.74,coutinho:8.3,cacine:4.35,gabriel:20.5,
   kaiser:28.6,sliva:18.5,
-  tarantul:6.65,osa:4.35,nanuchka:6.65,zhuk:7.35,stenka:10.3,turya:5.9
+  tarantul:6.65,osa:4.35,nanuchka:6.65,zhuk:7.35,stenka:10.3,turya:5.9,
+  parchim:6.95,koni:8.1,kondor:7.7,frosch:13.45,polnocny:9.85,piast:7.85
 }
 // Relative to the deck preset. Face the workshop doors from astern and
 // look past the foreground upright on the replenishment ship.
@@ -50,7 +51,8 @@ const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.1
   clemenceau:-.35,slava:-.51,ouragan:-1.04,estienne:.25,descubierta:-.22,
   belo:-.59,coutinho:-.31,cacine:.64,gabriel:-.47,
   kaiser:-.3,sliva:2.85,
-  tarantul:-.06,osa:-.18,nanuchka:-.08,zhuk:.69,stenka:-.16,turya:-.09}
+  tarantul:-.06,osa:-.18,nanuchka:-.08,zhuk:.69,stenka:-.16,turya:-.09,
+  parchim:-.59,koni:-.23,kondor:.19,frosch:1.02,polnocny:-.52,piast:-.07}
 export function deckYaw(unit,mode){
   if(mode==='mount')return mountView(unit)?.yaw??0
   return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0
@@ -77,7 +79,7 @@ export function navalModel(unit){
   const deck=workingDeck(rig)
   material.defines={...material.defines,ABYSS_GALLERY:1}
   // Model-specific load shadows include narrow rollers and tandem tow rigs.
-  if(!['agosta','tourville','jeanne','clemenceau','ouragan'].includes(unit.model)&&rig.tracks.some(t=>t.radius)){
+  if(!['agosta','tourville','jeanne','clemenceau','ouragan','frosch','kondor'].includes(unit.model)&&rig.tracks.some(t=>t.radius)){
     // Bind directly to the animated chassis. Parked positions are exported
     // from the same stations that place the static Blender vehicles.
     const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius&&rig.tracks[i+1]?.radius)

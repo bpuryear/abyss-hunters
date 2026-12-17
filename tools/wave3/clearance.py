@@ -25,7 +25,8 @@ def check(folder, model):
     # Its ropes run through two moving mitts without piercing the hands.
     supported = model in {'castle', 'island', 'hunt', 'hvid', 'agdlek', 'sierra', 'akula', 'slava', 'estienne',
                           'belo', 'coutinho', 'cacine', 'gabriel', 'kaiser', 'sliva',
-                          'tarantul', 'osa', 'nanuchka', 'zhuk', 'stenka', 'turya'}
+                          'tarantul', 'osa', 'nanuchka', 'zhuk', 'stenka', 'turya',
+                          'parchim', 'koni', 'kondor', 'frosch', 'polnocny', 'piast'}
     if supported:
         hull, = [o for o in scene.objects if o.type == 'MESH' and not o.get('fitting')]
         body = surfaces(hull)
@@ -45,6 +46,25 @@ def check(folder, model):
                         if not any(tree.find_nearest(hand.matrix_world @ v.co, .02)[0] is not None
                                    for v in hand.data.vertices):
                             raise ValueError(f'{model} {hand.name} lost the line at frame {frame}')
+                    continue
+                # These bodies ride on independent wheel rigs. Check the
+                # tread against the rails or deck instead of sinking it into
+                # the plating. Runtime tests also check all in-between frames.
+                if model == 'frosch' and name == 'Stores lorry':
+                    axles = [o for o in parts if o['fitting'].startswith('Lorry axle ')]
+                    assert len(axles) == 2
+                    for axle in axles:
+                        if not any(tree.find_nearest(axle.matrix_world @ v.co, .06)[0] is not None
+                                   for v in axle.data.vertices):
+                            raise ValueError(f'{model} chassis lost axle at frame {frame}')
+                    continue
+                if ((model == 'frosch' and name.startswith('Lorry axle ')) or
+                        (model == 'kondor' and name.endswith(' rollers'))):
+                    wheel = next(o for o in parts if o['fitting'] == name)
+                    for side in (-1, 1):
+                        if not any(body.find_nearest(wheel.matrix_world @ v.co, .006)[0] is not None
+                                   for v in wheel.data.vertices if side * v.co.x > 0):
+                            raise ValueError(f'{model} {name} wheel {side} lost contact at frame {frame}')
                     continue
                 if not tree.overlap(body):
                     raise ValueError(f'{model} {name} lost hull contact at frame {frame}')

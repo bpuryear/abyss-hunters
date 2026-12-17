@@ -1,11 +1,14 @@
 // Compare visible fixed hulls at equal apparent length. Ignore livery,
 // animated fittings, underwater geometry and the vessel's absolute size.
 import {Vector3} from 'three'
-import {coastalSix} from '../naval-register.js'
+import {coastalSix,balticDecks} from '../naval-register.js'
 import {navalModel} from '../models/naval.js'
 import {project,compare,ppm} from './mesh-overlap.mjs'
 
-const profiles=coastalSix.map(unit=>{
+const group=process.argv[2]??'coastal'
+if(!['coastal','baltic','both'].includes(group))throw Error('Expected coastal, baltic or both')
+const ships=group==='both'?[...coastalSix,...balticDecks]:group==='baltic'?balticDecks:coastalSix
+const profiles=ships.map(unit=>{
   const root=navalModel(unit)
   root.userData.detail(false)
   const g=root.children[0].geometry

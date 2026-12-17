@@ -1,0 +1,99 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "software": true,
+  "results": [
+    {
+      "file": "Baltic.html",
+      "bytes": 22840123,
+      "browser": "156.0.8078.79",
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "menuMs": 2669,
+      "medianSwitchHelmMs": 684,
+      "patrols": [
+        {
+          "id": "sacramento",
+          "helmMs": 18574,
+          "heapMiB": 26.73,
+          "backingMiB": 39.99,
+          "navigationToHelmMs": 25487
+        },
+        {
+          "id": "parchim",
+          "helmMs": 696,
+          "heapMiB": 27.25,
+          "backingMiB": 40.76
+        },
+        {
+          "id": "koni",
+          "helmMs": 563,
+          "heapMiB": 27.71,
+          "backingMiB": 41.98
+        },
+        {
+          "id": "kondor",
+          "helmMs": 1173,
+          "heapMiB": 27.91,
+          "backingMiB": 42.87
+        },
+        {
+          "id": "frosch",
+          "helmMs": 566,
+          "heapMiB": 28.12,
+          "backingMiB": 44.12
+        },
+        {
+          "id": "polnocny",
+          "helmMs": 1101,
+          "heapMiB": 28.22,
+          "backingMiB": 45.16
+        },
+        {
+          "id": "piast",
+          "helmMs": 827,
+          "heapMiB": 28.39,
+          "backingMiB": 45.83
+        },
+        {
+          "id": "parchim",
+          "helmMs": 501,
+          "heapMiB": 28.48,
+          "backingMiB": 45.83
+        },
+        {
+          "id": "koni",
+          "helmMs": 672,
+          "heapMiB": 28.67,
+          "backingMiB": 45.83
+        },
+        {
+          "id": "kondor",
+          "helmMs": 811,
+          "heapMiB": 28.69,
+          "backingMiB": 45.83
+        },
+        {
+          "id": "frosch",
+          "helmMs": 517,
+          "heapMiB": 28.72,
+          "backingMiB": 45.83
+        },
+        {
+          "id": "polnocny",
+          "helmMs": 541,
+          "heapMiB": 28.74,
+          "backingMiB": 45.83
+        },
+        {
+          "id": "piast",
+          "helmMs": 1008,
+          "heapMiB": 28.77,
+          "backingMiB": 45.83
+        }
+      ]
+    }
+  ],
+  "comparisons": []
+}

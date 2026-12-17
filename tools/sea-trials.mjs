@@ -88,6 +88,24 @@ try{
     await page.selectOption('#orbit','detail')
     await shot(high?'hoist':'flutter')
     assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+(high?'-hoist.jpg':'-flutter.jpg')))
+    if(process.env.LOOP_CHECK==='1'){
+      // Return to the same player camera at each quarter of a deck loop.
+      // The game caps each simulated step, so advance one second at a time.
+      for(const seconds of [3,6,9,12]){
+        const target='00:'+String(seconds).padStart(2,'0')
+        if((await page.innerText('#clock')).slice(0,5)>target)continue
+        await page.click('[data-act=keepPhoto]')
+        await page.locator('[data-act=pause]:visible').click()
+        for(let step=0;step<4&&!(await page.innerText('#clock')).startsWith(target);step++){
+          await page.clock.fastForward(1000)
+        }
+        await page.locator('[data-act=pause]:visible').click()
+        assert.equal((await page.innerText('#clock')).slice(0,5),target,id)
+        await page.keyboard.press('p')
+        await page.selectOption('#orbit','detail')
+        await shot('loop-'+seconds)
+      }
+    }
     await page.keyboard.press('Escape')
     if(process.env.HOME_CHECK==='1'){
       await page.keyboard.press('Home')

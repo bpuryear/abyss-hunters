@@ -1,0 +1,1089 @@
+{
+  "main": "480c4fb91a16fd369c6a6052f29d1291048b4d2c",
+  "hashes": {
+    "Abyss.html": "052d709037c3b21c14382d1f7c3f229c4c0ba66fe744a88f972c87a9ce7fd76a",
+    "Viewer.html": "fe82a0ecd8e5557185205f1355c450f9afc422fbf0b0ade2e70bd7421f4b3ea2",
+    "Fleet.blend": "92f06681f41549424fefc67845c8d1c0dad43f557ce75c64801308ef7470d946"
+  },
+  "geometry": [
+    {
+      "id": "parchim",
+      "triangles": 13616,
+      "distant": 4016,
+      "reductionPct": 70.5052879,
+      "side": 0.9937179,
+      "top": 1,
+      "sha256": "504cab8d39d232ebaa61bb10c7e291d88a6f65f34a138def7743d7c3c2f5607d"
+    },
+    {
+      "id": "koni",
+      "triangles": 16664,
+      "distant": 6185,
+      "reductionPct": 62.8840614,
+      "side": 0.9945903,
+      "top": 0.999832,
+      "sha256": "eacf5669f540d84abf488037cd24af2e97379f14f5239cc7f5c4808cbc91c68c"
+    },
+    {
+      "id": "kondor",
+      "triangles": 14886,
+      "distant": 7783,
+      "reductionPct": 47.7159747,
+      "side": 0.9933472,
+      "top": 1,
+      "sha256": "61e682a5fe4b77be5e575fd1dfd92919d0904056c5a16183662441e2a4848cd6"
+    },
+    {
+      "id": "frosch",
+      "triangles": 19674,
+      "distant": 6806,
+      "reductionPct": 65.4061198,
+      "side": 0.9926153,
+      "top": 0.997002,
+      "sha256": "5415a9fcad1a761d64f984d8db424ea2c0bb4e86e2b44312f865e8a75a431c07"
+    },
+    {
+      "id": "polnocny",
+      "triangles": 17936,
+      "distant": 7092,
+      "reductionPct": 60.4594112,
+      "side": 0.9943069,
+      "top": 1,
+      "sha256": "2530655c08f95f4a632d84aa3fc2385967fe7fc6f81727c14e7cda1eb76d042a"
+    },
+    {
+      "id": "piast",
+      "triangles": 11016,
+      "distant": 5894,
+      "reductionPct": 46.4960058,
+      "side": 0.9948122,
+      "top": 1,
+      "sha256": "d04266313f66e5ce7aa2f95631cbd749d53d5bd2831739b34f575b12d6284d71"
+    }
+  ],
+  "motion": [
+    {
+      "id": "parchim",
+      "tracks": [
+        "Harbour sweep",
+        "After cowl",
+        "Forward cowl",
+        "Wind cups"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.768784782381751e-07,
+      "sha256": "f4ddce63f1fedc8e6906fcf01311978ce308ac0575356e8357f722e43c14e9da"
+    },
+    {
+      "id": "koni",
+      "tracks": [
+        "Lattice crown",
+        "Running up colours",
+        "Aft flag",
+        "Fore flag"
+      ],
+      "samples": 103,
+      "maximumErrorM": 8.135244306512854e-07,
+      "sha256": "683873b958aff161f90639f04d3946b02c44eeb7ef6c2f6aff89d46315c4a55f"
+    },
+    {
+      "id": "kondor",
+      "tracks": [
+        "Harbour scan",
+        "Buoy carriage",
+        "Aft rollers",
+        "Forward rollers",
+        "Stop paddle"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.3385456879445324e-06,
+      "sha256": "6e5751cdf9503f9764461ed924ffd79ad4c5708a4e3e53435de1957395a5f269"
+    },
+    {
+      "id": "frosch",
+      "tracks": [
+        "Harbour sweep",
+        "Baltic colours",
+        "Stores lorry",
+        "Lorry axle -1",
+        "Lorry axle 1",
+        "Guide the driver"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.5656150874066562e-06,
+      "sha256": "913d60907c1446dd9b27360dbbad541d276ac6c7a4e79b3314ac35dd1b5561c6"
+    },
+    {
+      "id": "polnocny",
+      "tracks": [
+        "White scanner",
+        "Polish colours",
+        "After cover",
+        "Forward cover",
+        "Working the hatch lever"
+      ],
+      "samples": 103,
+      "maximumErrorM": 7.778716870116105e-07,
+      "sha256": "a98ac603b38cc99f7c07c6cd3ebe36600b6199bdfebb80fc28ef2b13986a1c10"
+    },
+    {
+      "id": "piast",
+      "tracks": [
+        "Horizon sweep",
+        "Diving bell",
+        "Deck radio"
+      ],
+      "samples": 103,
+      "maximumErrorM": 8.274619447633488e-07,
+      "sha256": "40eff19d471c17ca584e4851696781e767227c54b93e96bbbdea49344e46dc55"
+    }
+  ],
+  "contacts": [
+    {
+      "model": "parchim",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "0.46",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "koni",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "0.3650",
+      "clear_m": "0.49",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "koni",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "1.3200",
+      "clear_m": "1.55",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    },
+    {
+      "model": "kondor",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000004",
+      "foot_m": "0.3542",
+      "clear_m": "0.52",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "frosch",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3650",
+      "clear_m": "0.47",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "polnocny",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "-0.0000004",
+      "foot_m": "0.3650",
+      "clear_m": "0.47",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "piast",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "0.63",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    }
+  ],
+  "chart": {
+    "blender": "4.3.2",
+    "file": "Fleet.blend",
+    "bytes": 58050801,
+    "animated_parts": 805,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288.",
+    "vessels": 164,
+    "ships": {
+      "parchim": {
+        "title": "Parchim I",
+        "year": 1987,
+        "length": 75.2,
+        "mesh": {
+          "vertices": 25498,
+          "faces": 5941,
+          "paint": "Paint",
+          "paint_sha256": "c296c009a8fe6c55d44a48664fc79856e0398c3d904f17ae3d83902d9bc95303",
+          "keys": 0
+        },
+        "parts": {
+          "Parchim I | Deck03": {
+            "vertices": 462,
+            "faces": 97,
+            "paint": "Paint",
+            "paint_sha256": "e06e28e30970cf1dc40ec50944140bd4dc57974a3844c3abd868edd165524f7b",
+            "keys": 0
+          },
+          "Parchim I | Deck02": {
+            "vertices": 592,
+            "faces": 145,
+            "paint": "Paint",
+            "paint_sha256": "ba6cb8696434d750799f6d91f7aef36fddcda8907fdc0256273d12e0fe808334",
+            "keys": 0
+          },
+          "Parchim I | Deck01": {
+            "vertices": 592,
+            "faces": 145,
+            "paint": "Paint",
+            "paint_sha256": "ba6cb8696434d750799f6d91f7aef36fddcda8907fdc0256273d12e0fe808334",
+            "keys": 0
+          },
+          "Parchim I | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "91b738dea5afe56205ddb921ea46f960e5a3d80b6742f46019852ed79d79f7f1",
+            "keys": 0
+          },
+          "Parchim I | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -462.44287109375,
+          -688.6240234375,
+          -663.4554443359375
+        ]
+      },
+      "koni": {
+        "title": "Koni",
+        "year": 1987,
+        "length": 96.4,
+        "mesh": {
+          "vertices": 31610,
+          "faces": 7473,
+          "paint": "Paint",
+          "paint_sha256": "c5bc42184c3d8ccd7312370964ab96283eb8109ef374102b74f736e0ec706d73",
+          "keys": 0
+        },
+        "parts": {
+          "Koni | Deck03": {
+            "vertices": 794,
+            "faces": 225,
+            "paint": "Paint",
+            "paint_sha256": "5410fac0a67824618c64b007d1146b1b74a25afa02d66e810769f9c002161c04",
+            "keys": 0
+          },
+          "Koni | Deck02": {
+            "vertices": 794,
+            "faces": 225,
+            "paint": "Paint",
+            "paint_sha256": "5410fac0a67824618c64b007d1146b1b74a25afa02d66e810769f9c002161c04",
+            "keys": 0
+          },
+          "Koni | Deck01": {
+            "vertices": 474,
+            "faces": 117,
+            "paint": "Paint",
+            "paint_sha256": "44b944a5015340e8119c2827c0053e686fa62c020d302c32ac4f7cacc5baf2a5",
+            "keys": 0
+          },
+          "Koni | Deck00": {
+            "vertices": 1728,
+            "faces": 422,
+            "paint": "Paint",
+            "paint_sha256": "c0c16154b5334afa96c867b0517b07eb11f092aff7488c2ac8f88f31d52276cd",
+            "keys": 0
+          },
+          "Koni | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          },
+          "Koni | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "Koni | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -441.24407958984375,
+          -733.220458984375,
+          -702.0241088867188
+        ]
+      },
+      "kondor": {
+        "title": "Kondor",
+        "year": 1987,
+        "length": 56.7,
+        "mesh": {
+          "vertices": 27182,
+          "faces": 6148,
+          "paint": "Paint",
+          "paint_sha256": "ec457941398056f1240d99711b12357f2a45800b83101192f3ae9f22c6c30a7b",
+          "keys": 0
+        },
+        "parts": {
+          "Kondor | Deck04": {
+            "vertices": 638,
+            "faces": 133,
+            "paint": "Paint",
+            "paint_sha256": "57e68f04d24c8f5018ffcfff6510fcf7d847d29a00dd60c8eb62b6c326affe11",
+            "keys": 0
+          },
+          "Kondor | Deck03": {
+            "vertices": 444,
+            "faces": 88,
+            "paint": "Paint",
+            "paint_sha256": "057a2e96e726b6613cc80f0f58d38cbadc76679905dc79b865bc451b4b46a870",
+            "keys": 0
+          },
+          "Kondor | Deck02": {
+            "vertices": 444,
+            "faces": 88,
+            "paint": "Paint",
+            "paint_sha256": "057a2e96e726b6613cc80f0f58d38cbadc76679905dc79b865bc451b4b46a870",
+            "keys": 0
+          },
+          "Kondor | Deck01": {
+            "vertices": 1680,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "5449b6633583ce2e520cadded39f348b3fb048932b44edcdc89ffdd17db5c465",
+            "keys": 0
+          },
+          "Kondor | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "848991c52f89ddde51b65b78b2c8bf2869f0658eb499c0f677ecc41c5e10dde6",
+            "keys": 0
+          },
+          "Kondor | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -480.92291259765625,
+          -767.7726440429688,
+          -746.620361328125
+        ]
+      },
+      "frosch": {
+        "title": "Frosch I",
+        "year": 1987,
+        "length": 98,
+        "mesh": {
+          "vertices": 36854,
+          "faces": 8590,
+          "paint": "Paint",
+          "paint_sha256": "84a87e51d16fc3fec1a23cab37bb47e023f02b1bc5de72af490a830494c7b0ab",
+          "keys": 0
+        },
+        "parts": {
+          "Frosch I | Deck05": {
+            "vertices": 244,
+            "faces": 58,
+            "paint": "Paint",
+            "paint_sha256": "df54bc4c4aa4656e823c20ab378814f30036c5c0925ac763ecba125304cc851c",
+            "keys": 0
+          },
+          "Frosch I | Deck04": {
+            "vertices": 744,
+            "faces": 144,
+            "paint": "Paint",
+            "paint_sha256": "162bb960d232d4487994680e13273ba304d4b196478a0ca984b85a7ebb8832ae",
+            "keys": 0
+          },
+          "Frosch I | Deck03": {
+            "vertices": 744,
+            "faces": 144,
+            "paint": "Paint",
+            "paint_sha256": "162bb960d232d4487994680e13273ba304d4b196478a0ca984b85a7ebb8832ae",
+            "keys": 0
+          },
+          "Frosch I | Deck02": {
+            "vertices": 3144,
+            "faces": 736,
+            "paint": "Paint",
+            "paint_sha256": "daf13fb4a7c79a85c3f7bf784caef42a9ce4370e05734b897bfb4806288f8b5c",
+            "keys": 0
+          },
+          "Frosch I | Deck01": {
+            "vertices": 544,
+            "faces": 124,
+            "paint": "Paint",
+            "paint_sha256": "e38f4fa60cbd0a4bec302795094fcabe9716ef034d6e28c32a57f359581fd7db",
+            "keys": 0
+          },
+          "Frosch I | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "28f8341f78f14780a03dd7ecf9ddfba2559696e734254dd3ef55f613346d5639",
+            "keys": 0
+          },
+          "Frosch I | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -439.59564208984375,
+          -810.166015625,
+          -781.1725463867188
+        ]
+      },
+      "polnocny": {
+        "title": "Północny",
+        "year": 1987,
+        "length": 73,
+        "mesh": {
+          "vertices": 33420,
+          "faces": 7742,
+          "paint": "Paint",
+          "paint_sha256": "227464eda8b3ad12a1069da91839a630f530dad7fe02349b2f2d32edbe5ac7cc",
+          "keys": 0
+        },
+        "parts": {
+          "Północny | Deck04": {
+            "vertices": 370,
+            "faces": 83,
+            "paint": "Paint",
+            "paint_sha256": "0481088e5fcb634ae2e2df44d2315a7d3710bf78d2a979adf07d844a7876488f",
+            "keys": 0
+          },
+          "Północny | Deck03": {
+            "vertices": 996,
+            "faces": 236,
+            "paint": "Paint",
+            "paint_sha256": "0fd95e0b5349909c6c8d86f7c3f86cb897f1029406f3b687ef2986e5af8c4d25",
+            "keys": 0
+          },
+          "Północny | Deck02": {
+            "vertices": 996,
+            "faces": 236,
+            "paint": "Paint",
+            "paint_sha256": "0fd95e0b5349909c6c8d86f7c3f86cb897f1029406f3b687ef2986e5af8c4d25",
+            "keys": 0
+          },
+          "Północny | Deck01": {
+            "vertices": 192,
+            "faces": 48,
+            "paint": "Paint",
+            "paint_sha256": "e0ae77c026dd084c3cba491ca0a967e77dd6fe98b753480e0600c9ecb9b0cb6f",
+            "keys": 0
+          },
+          "Północny | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "848991c52f89ddde51b65b78b2c8bf2869f0658eb499c0f677ecc41c5e10dde6",
+            "keys": 0
+          },
+          "Północny | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.6998901367188,
+          -462.6809387207031,
+          -849.0938110351562,
+          -823.56591796875
+        ]
+      },
+      "piast": {
+        "title": "Piast",
+        "year": 1987,
+        "length": 73.4,
+        "mesh": {
+          "vertices": 20926,
+          "faces": 4955,
+          "paint": "Paint",
+          "paint_sha256": "3b5a8a8a3f11cdb2bd232d187def895cb1cd9fb5585d7b91ebfe926b954cafab",
+          "keys": 0
+        },
+        "parts": {
+          "Piast | Deck02": {
+            "vertices": 316,
+            "faces": 72,
+            "paint": "Paint",
+            "paint_sha256": "f7074792a01e51fd8ed583204b2d574c91af305dea51950bf1b1d505562ec541",
+            "keys": 0
+          },
+          "Piast | Deck01": {
+            "vertices": 1728,
+            "faces": 346,
+            "paint": "Paint",
+            "paint_sha256": "b544b4fb2640e1b6a2f537cd27bbc5d0123d45e77b1495afdb1996f03c3c1bfe",
+            "keys": 0
+          },
+          "Piast | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "275260105da396b0480c5d90e63342c61e81cb967f501763d136b67e1b0ad175",
+            "keys": 0
+          },
+          "Piast | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -464.2103576660156,
+          -892.7845458984375,
+          -862.4940795898438
+        ]
+      }
+    }
+  },
+  "rebuild": [
+    "parchim all three match",
+    "koni all three match",
+    "kondor all three match",
+    "frosch all three match",
+    "polnocny all three match",
+    "piast all three match"
+  ],
+  "clearance": [
+    "parchim 4 parts, 96 poses clear",
+    "koni 4 parts, 96 poses clear",
+    "kondor 5 parts, 96 poses clear",
+    "frosch 6 parts, 96 poses clear",
+    "polnocny 5 parts, 96 poses clear",
+    "piast 3 parts, 96 poses clear"
+  ],
+  "zooms": [
+    {
+      "id": "parchim",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 75.25706100463867,
+      "deckTriangles": 928,
+      "distance": 389.3444147380232,
+      "start": 0,
+      "count": 40848,
+      "total": 40848
+    },
+    {
+      "id": "parchim",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 75.25706100463867,
+      "deckTriangles": 928,
+      "distance": 714.7395413620976,
+      "start": 0,
+      "count": 12048,
+      "total": 40848
+    },
+    {
+      "id": "parchim",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 75.25706100463867,
+      "deckTriangles": 928,
+      "distance": 389.3444147380232,
+      "start": 0,
+      "count": 40848,
+      "total": 40848
+    },
+    {
+      "id": "koni",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 96.45590209960938,
+      "deckTriangles": 1812,
+      "distance": 424.95863963086714,
+      "start": 0,
+      "count": 49992,
+      "total": 49992
+    },
+    {
+      "id": "koni",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 96.45590209960938,
+      "deckTriangles": 1812,
+      "distance": 780.1182546801974,
+      "start": 0,
+      "count": 18555,
+      "total": 49992
+    },
+    {
+      "id": "koni",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 96.45590209960938,
+      "deckTriangles": 1812,
+      "distance": 424.95863963086714,
+      "start": 0,
+      "count": 49992,
+      "total": 49992
+    },
+    {
+      "id": "kondor",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 56.77707290649414,
+      "deckTriangles": 1940,
+      "distance": 389.27077002485373,
+      "start": 0,
+      "count": 44658,
+      "total": 44658
+    },
+    {
+      "id": "kondor",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 56.77707290649414,
+      "deckTriangles": 1940,
+      "distance": 714.5686005080037,
+      "start": 0,
+      "count": 23349,
+      "total": 44658
+    },
+    {
+      "id": "kondor",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 56.77707290649414,
+      "deckTriangles": 1940,
+      "distance": 389.2707700248537,
+      "start": 0,
+      "count": 44658,
+      "total": 44658
+    },
+    {
+      "id": "frosch",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 98.10432434082031,
+      "deckTriangles": 3064,
+      "distance": 432.01987400586705,
+      "start": 0,
+      "count": 59022,
+      "total": 59022
+    },
+    {
+      "id": "frosch",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 98.10432434082031,
+      "deckTriangles": 3064,
+      "distance": 793.0736295621322,
+      "start": 0,
+      "count": 20418,
+      "total": 59022
+    },
+    {
+      "id": "frosch",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 98.10432434082031,
+      "deckTriangles": 3064,
+      "distance": 432.01987400586705,
+      "start": 0,
+      "count": 59022,
+      "total": 59022
+    },
+    {
+      "id": "polnocny",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 73.30902099609375,
+      "deckTriangles": 1404,
+      "distance": 389.2725597313981,
+      "start": 0,
+      "count": 53808,
+      "total": 53808
+    },
+    {
+      "id": "polnocny",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 73.30902099609375,
+      "deckTriangles": 1404,
+      "distance": 714.6077305256182,
+      "start": 0,
+      "count": 21276,
+      "total": 53808
+    },
+    {
+      "id": "polnocny",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 73.30902099609375,
+      "deckTriangles": 1404,
+      "distance": 389.272559731398,
+      "start": 0,
+      "count": 53808,
+      "total": 53808
+    },
+    {
+      "id": "piast",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 73.48960494995117,
+      "deckTriangles": 1264,
+      "distance": 389.1744929438228,
+      "start": 0,
+      "count": 33048,
+      "total": 33048
+    },
+    {
+      "id": "piast",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 73.48960494995117,
+      "deckTriangles": 1264,
+      "distance": 714.4273068350808,
+      "start": 0,
+      "count": 17682,
+      "total": 33048
+    },
+    {
+      "id": "piast",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 73.48960494995117,
+      "deckTriangles": 1264,
+      "distance": 389.1744929438228,
+      "start": 0,
+      "count": 33048,
+      "total": 33048
+    }
+  ],
+  "restore": [
+    "Restored parchim 00:01 Parchim I 75.2 m",
+    "Restored koni 00:01 Koni 96.4 m",
+    "Restored kondor 00:01 Kondor 56.7 m",
+    "Restored frosch 00:01 Frosch I 98 m",
+    "Restored polnocny 00:01 Północny 73 m",
+    "Restored piast 00:01 Piast 73.4 m"
+  ],
+  "mount": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "156.0.8078.79",
+    "sha256": "052d709037c3b21c14382d1f7c3f229c4c0ba66fe744a88f972c87a9ce7fd76a",
+    "frames": [
+      {
+        "id": "koni",
+        "name": "Koni",
+        "margin": 114.77810413274176,
+        "triangles": 3114,
+        "length": 96.45590209960938,
+        "hierarchy": true,
+        "samples": [
+          {
+            "state": "full",
+            "hash": "9a2d0acd5595483123cb0dfd168852b70d7f863bf9f6f64ac51b87996e1014a6"
+          },
+          {
+            "state": "dim",
+            "hash": "60450e3a13c5313f0c0cd55e9ba054d51a99e9c93d0490c8cb8666e9bd6b1f21"
+          },
+          {
+            "state": "off",
+            "hash": "d93422a5bdf365f7dc4bfb419ad985a7d56e4f335dc85d885354d1db8dddc8a8"
+          },
+          {
+            "state": "restored",
+            "hash": "9a2d0acd5595483123cb0dfd168852b70d7f863bf9f6f64ac51b87996e1014a6"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "suite": [
+    "ℹ tests 2278",
+    "ℹ suites 0",
+    "ℹ pass 2278",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 60575.657498"
+  ],
+  "reused": [
+    {
+      "id": "sacramento",
+      "helmMs": 18574,
+      "heapMiB": 26.73,
+      "backingMiB": 39.99,
+      "navigationToHelmMs": 25487
+    },
+    {
+      "id": "parchim",
+      "helmMs": 696,
+      "heapMiB": 27.25,
+      "backingMiB": 40.76
+    },
+    {
+      "id": "koni",
+      "helmMs": 563,
+      "heapMiB": 27.71,
+      "backingMiB": 41.98
+    },
+    {
+      "id": "kondor",
+      "helmMs": 1173,
+      "heapMiB": 27.91,
+      "backingMiB": 42.87
+    },
+    {
+      "id": "frosch",
+      "helmMs": 566,
+      "heapMiB": 28.12,
+      "backingMiB": 44.12
+    },
+    {
+      "id": "polnocny",
+      "helmMs": 1101,
+      "heapMiB": 28.22,
+      "backingMiB": 45.16
+    },
+    {
+      "id": "piast",
+      "helmMs": 827,
+      "heapMiB": 28.39,
+      "backingMiB": 45.83
+    },
+    {
+      "id": "parchim",
+      "helmMs": 501,
+      "heapMiB": 28.48,
+      "backingMiB": 45.83
+    },
+    {
+      "id": "koni",
+      "helmMs": 672,
+      "heapMiB": 28.67,
+      "backingMiB": 45.83
+    },
+    {
+      "id": "kondor",
+      "helmMs": 811,
+      "heapMiB": 28.69,
+      "backingMiB": 45.83
+    },
+    {
+      "id": "frosch",
+      "helmMs": 517,
+      "heapMiB": 28.72,
+      "backingMiB": 45.83
+    },
+    {
+      "id": "polnocny",
+      "helmMs": 541,
+      "heapMiB": 28.74,
+      "backingMiB": 45.83
+    },
+    {
+      "id": "piast",
+      "helmMs": 1008,
+      "heapMiB": 28.77,
+      "backingMiB": 45.83
+    }
+  ],
+  "final4": {
+    "parchim": {
+      "beam": "47e59a0c4e91a8c2e06f280441dc332baab54e558f45edb21573244b1af7203f",
+      "quarter": "af0137c3cd530e0b570ecfe429f0851c21c9a3e15a1f22bdaa49f1c0ac71e795",
+      "detail": "979f214b1ce94d8b7006dc769a8e15e02c222a8f14643eabf73fadfa1a168da2",
+      "flutter": "f53f44621bb641c36462f912e40c46b1c11afe687cb1d056e30e0a5ba9d8db64",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80"
+    },
+    "koni": {
+      "beam": "0cc90ecccf63adcda7211424277271064a75a2b7e82e7746047448400a83999f",
+      "quarter": "cffa91df94cc1216abe17e7f395c3c9275086c36f07c30963f4bc6b1f43148a8",
+      "detail": "f0231ea0a878e6976414c1a5f4660f06d29ef0935e4c0c961fc81e1c62f921e4",
+      "flutter": "70cea9e4f31aab0439b0729050601d1e5f30569df2a509d18152c511a1fff633",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80"
+    },
+    "kondor": {
+      "beam": "3b691c83b1dec6c43b4c1e57e01fc5b176a5813c7d5944512ae3b3e7d9e778f5",
+      "quarter": "28e4b5b2a55ee1ee4bb72a6ec0a346bc4f4e69640f77953206d573b4e86cd2c7",
+      "detail": "2e6325e8b613555b52fd45509c1fdb9b1babfc31f5856f6a62a8a7daa350045c",
+      "flutter": "62663b0873b2486d8275cb5973629d8ec270f04b848ca9c2e3f5d18dbb6e1482",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80"
+    },
+    "frosch": {
+      "beam": "154e386c2093ec4e85a466580616407df16655dffb55f390c3c7d31d75d90b66",
+      "quarter": "d367f9a2af5af1926b95233e9b0b2b27a6ba2c88541e55ef23fe7260feacaf0f",
+      "detail": "bf5deea9a6292a70cfc98b96cd79646420947a33aaca8f66aaaf785054068693",
+      "flutter": "8b17e0121d686874a19779a0582b6f9a2ef32f9d2b4d739ab77d2ab564dfa1b5",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80"
+    },
+    "polnocny": {
+      "beam": "424f42fec160e8167930d2e3eed46fd332e7bd97690c88e283477a311a4934d6",
+      "quarter": "1c63d1fe50f9eba5a4c193d13348095700b271b5a692fa87efe6810cbe1b7cad",
+      "detail": "f5b67537376314d5e85a752f87c2454d6d8de9bed97a053a1ac364ce68b6a342",
+      "flutter": "1314703f7ff0dc9fbbd9fa606806b2da67c60fd5c98a4ef4a42634be0cde6d5e",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80"
+    },
+    "piast": {
+      "beam": "3d45498806d50359785bbf5820219292f1d00bfd23f8ccaf5fbcd13d4fe2da03",
+      "quarter": "73604f3352557285abaa539d878f45721f264f5f38b8e83fb90cc25be1fe2f27",
+      "detail": "5743da8591a87d0f9b90395597caa6f4eaa3d20375f46c85fa079f66b42c80f2",
+      "flutter": "0a2f4c575ca470d0cd7f148c11893e8bb3c2ed1915a5fed7b39f6807b2ffd2c4",
+      "home": "25be57c6dbb2c0c81988565520d08ba44436ee88386cf782fe0772b3bf6c4a80"
+    }
+  },
+  "wide": {
+    "parchim": {
+      "beam": "8ce6ad05ed415895b04925bb701ad9be1364e3a9979c83be586095d40b11869b",
+      "quarter": "482e0a83026c7731f9d4e7240c72e3eedbe67de460ac6bbdf4ca6354ce1bad88",
+      "detail": "858066b1fa7b4bc9dd187d37edffefc766816995693a419c74f379f1fa47d97e",
+      "flutter": "9ba899decec695ab2f56bdeb71fb0f53866a2a06d8df947b9b0ff9d3e1609651",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "9ba899decec695ab2f56bdeb71fb0f53866a2a06d8df947b9b0ff9d3e1609651",
+      "loop-6": "48bb7e4eeb3b8dbe92e4f7957e4a248a85e72f0a4eb37aeb157496b666ba7313",
+      "loop-9": "db79b9f549a6b2eab0b1fcd3fb7cd2db10cd7566b62591de3fba7345d894b218",
+      "loop-12": "58c71b7415bb31b573f5bb8c1b0f8a4970653e0d3084bfdaaad3854fff4186dd"
+    },
+    "koni": {
+      "beam": "14f5950b9437504f1b7a517507196deda828445ea54c572a941758a5969d9765",
+      "quarter": "6b51f28049da22384a71afc14bae10fb9d5600f69641dd87ea3ee5e1bc37df2b",
+      "detail": "f47c891d07f2d4abba6f8d553622c3e197727f302d918e9cb22c25d8e64901cb",
+      "flutter": "bca81572cb32379ecf0ca814630a1c26c4afbe001b64e75190a77b254588348a",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "bca81572cb32379ecf0ca814630a1c26c4afbe001b64e75190a77b254588348a",
+      "loop-6": "f8739ff6dc57a8d1bd58c4f8c236ca8697c85753a022e6e97a05a8808048ca04",
+      "loop-9": "e8ed4424f55e255d44b939ca8e5cac6bfb5223878caef8336c5afc4937272c6d",
+      "loop-12": "f0859eb30fe09a9809e5afde7099bccfa28031193cdc838aadfe5d6419baed85"
+    },
+    "kondor": {
+      "beam": "01a39791203c37e17c7cac1e2b89625a11e04ae160c609be8c8664f4ed40036a",
+      "quarter": "7dbbcfae02f285752f0aac42f799140cd3a9b161d7423597e70bf74e6240a46c",
+      "detail": "5e1781e5dcb9d289e3b189015afef37623a6a0242777a74f1c9d21188d5c8a9b",
+      "flutter": "38125bb3dee57e962367a1e97748143d604ccdfcf77bd3d4cb4c6f52b99e3b38",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "38125bb3dee57e962367a1e97748143d604ccdfcf77bd3d4cb4c6f52b99e3b38",
+      "loop-6": "3156fed1071a3e1510d9ecb753580d63b9e899ffc37dc5acb165620b9ad9c078",
+      "loop-9": "8da1596fec943c80830007f0f63cc312377fa4b03994cab00ce99e22db1723ad",
+      "loop-12": "b64a1033508ef5cd949c50d28cdcae14dd49f0da8476908e7730c5b42851433b"
+    },
+    "frosch": {
+      "beam": "4378bce3a9b146e1e31c8cce780c07ce1a037db38c600b92fb1921716e463ea1",
+      "quarter": "2dca9af089e6e1944947159292ada886ce6576a6791de1b797469e3af8ab29e3",
+      "detail": "aa6f19480ba36a38a6fb6644391452faafd877da30bbaac92786fce23bc4bcbb",
+      "flutter": "5ea9497ebe1ad4ed008d3cf17596714196407e2cf8bdf04a7fbe614af8c263fd",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "5ea9497ebe1ad4ed008d3cf17596714196407e2cf8bdf04a7fbe614af8c263fd",
+      "loop-6": "081a1bd6fb4695278793eaeffc7d740ba01e5b691d15aa8cc5c531be2d34a6a8",
+      "loop-9": "1f92039cc12b8f097fce8e4aff67909d417a101c73f295919f458dcbbf28f3e6",
+      "loop-12": "b980b13e53b7320f806955a1e3aca55dac0e02d6e46cea23217ef81b6bc275e4"
+    },
+    "polnocny": {
+      "beam": "7c2c6fd1bee159f7ee16750f3744e5d3e1180d69a43ad4f51f84635146582917",
+      "quarter": "e1535b9af3e21c501e79f8cb61e0f9c46177619d710246daa5f1e47d1a13f55a",
+      "detail": "adb00242fddfd4343c8aec17ae505af41564eb847b7ef423b5eda3f4b62948cc",
+      "flutter": "de73c01d76fd1fb5069daf99fe4ba2bf29d6591c6cac9e1b951faea981c0483a",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "de73c01d76fd1fb5069daf99fe4ba2bf29d6591c6cac9e1b951faea981c0483a",
+      "loop-6": "c8b00fc3b797602b460b79e04039f964658ef3ca85d45ec3936820c5c7366886",
+      "loop-9": "32ef3f2044912171118ec76767b800afcdc7bed7649552bff01cc7137d801d7e",
+      "loop-12": "8f701dc1a9fb3131c7c9241e8ca7d61fb416d4fb85b62bdd4cd41db6a13e2194"
+    },
+    "piast": {
+      "beam": "ee037ba5730b7f065b10b1c16646ba50f5c411fc0a4a501d26f3d98e527a449a",
+      "quarter": "8b61862c34b9aaefb956de3a67d9c99cb50ca29166625b627ef9ad7171d1a7f4",
+      "detail": "44794c46223a14dc84b8ec993d6bfa47804359335748960b909d572a7fde5f15",
+      "flutter": "e6d26d0f02424dc165c27447c1c7c899ba8c92d9053c21a801fe4fed888789dd",
+      "home": "a821ba4aa4aecb6404a5c20ffe240ba4165d3cc19074e6a7dc158405ebc46155",
+      "loop-3": "e6d26d0f02424dc165c27447c1c7c899ba8c92d9053c21a801fe4fed888789dd",
+      "loop-6": "9e59bbde1e54f7ec88258e18d24b3410702657b6f0c8eb06e26fcfc14226fb26",
+      "loop-9": "b3bbcf028ef93f16488d236c985ab0ccb7cc31f69e804d28b4257b9fffb7dcb0",
+      "loop-12": "e1a23643d66b2ced9166307be7e3185dad3b584dbf270aa2329bbab12e285a6c"
+    }
+  },
+  "viewer": [
+    "Mounted 60"
+  ]
+}
