@@ -1,0 +1,685 @@
+{
+  "sha256": "2523bb742e92b3845f827a2a54155a5333e2cd8872b5a364733da359fe80d93f",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "patrols": [
+    {
+      "seed": 1,
+      "id": "C04",
+      "ship": {
+        "name": "Victor III",
+        "nation": "USSR",
+        "kind": "sub",
+        "length": 106,
+        "beam": 11,
+        "shape": "sub",
+        "resilience": 2,
+        "caption": "The first boats of this series entered service in the late 1970s."
+      },
+      "shots": [
+        {
+          "file": "C04-exterior.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.67329777643477,
+              21.287401369984167,
+              -96.88085268657187
+            ],
+            "center": [
+              -0.04336205875491214,
+              -0.036240622889308426,
+              0.9971489989012869
+            ],
+            "position": [
+              3014.6017136861865,
+              -3.700000000000003,
+              -1386.7921646159914
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "7343fdba55eb0808f3b5a2882b0e6629e4e6544da1aefb3fee764d9443715c1e"
+        },
+        {
+          "file": "C04-moving.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:01",
+          "draw": {
+            "frame": 6,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.09685222459893,
+              21.252100613373408,
+              -97.70078064747577
+            ],
+            "center": [
+              -0.04319053451376497,
+              -0.036205136143628316,
+              0.9971489338216144
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "efbf315943ad3c594cb45f83650dca7ae78d77169298b8e7b8958491e6f35557"
+        },
+        {
+          "file": "C04-beam.jpg",
+          "subject": "Petrel",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              126.4585725793321,
+              8.48555130357639,
+              -0.8249769888698211
+            ],
+            "center": [
+              -0.06974160464124224,
+              -0.05598533908846905,
+              0.9961327278682045
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "ef79cc065b0458c4c946b987b8bd597087fd35e3e579139fe71649c11048f22b"
+        },
+        {
+          "file": "C04-wide.jpg",
+          "subject": "Petrel",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 9,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              362.5805348485783,
+              17.935671374238286,
+              -2.365364338384552
+            ],
+            "center": [
+              -0.02433813326321728,
+              -0.019471053015443704,
+              0.9987057535802596
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "14b1f0b315c5d75449b464c25fa0150ac72de2ca7e39bbef084063ab9bcd5e2a"
+        },
+        {
+          "file": "C04-near.jpg",
+          "subject": "Petrel",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              126.4585725793321,
+              8.48555130357639,
+              -0.8249769888698211
+            ],
+            "center": [
+              -0.06974160464124224,
+              -0.05598533908846905,
+              0.9961327278682045
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "ef79cc065b0458c4c946b987b8bd597087fd35e3e579139fe71649c11048f22b"
+        },
+        {
+          "file": "C04-deck.jpg",
+          "subject": "Petrel",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 11,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              123.16907896386442,
+              32.52420795314094,
+              -0.8035173402086002
+            ],
+            "center": [
+              -0.06938190944669728,
+              -0.055117932028573624,
+              0.9961528966883787
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "cf25bef855fb07d1bb20e4801b5c903eb8b99294fe4aed7e5b090ca5b2285565"
+        },
+        {
+          "file": "C04-quarter.jpg",
+          "subject": "Petrel",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 13,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              121.79234426039136,
+              34.44424725021869,
+              -86.16542784515923
+            ],
+            "center": [
+              -0.048225852727939555,
+              -0.03444340972148797,
+              0.9968155854826698
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "e3615625440b4dc531de57d0d66509efc6e996c5dcc2fc1a48a3c60cade32226"
+        },
+        {
+          "file": "C04-stern.jpg",
+          "subject": "Petrel",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 14,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              88.25415477768468,
+              40.946997108661805,
+              82.59131532231504
+            ],
+            "center": [
+              -0.048908171833567146,
+              -0.07586032575740538,
+              0.9961610914067385
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "9f2a7ee1a1a14bfe1dd1ab1d281dd0d1286fdc36f270386e04e55081d89e28ea"
+        },
+        {
+          "file": "C04-returned.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:01",
+          "draw": {
+            "frame": 15,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.09697902755147,
+              21.252100613373408,
+              -97.70060141541035
+            ],
+            "center": [
+              -0.04319053451376492,
+              -0.03620513614362984,
+              0.9971489338216145
+            ],
+            "position": [
+              3014.304563090507,
+              -3.700000000000003,
+              -1386.2456397504936
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "ab805063c2ec5e9ab5c50154c1a88b80c5ffb6746376b53592f2fd23a826bebe"
+        },
+        {
+          "file": "C04-restored.jpg",
+          "subject": "Observing AI · Petrel",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.7313957479829,
+              21.28769941779292,
+              -96.79763926504302
+            ],
+            "center": [
+              -0.0433794445894991,
+              -0.03624529350405195,
+              0.9971489984328871
+            ],
+            "position": [
+              3011.630207729395,
+              -3.700000000000003,
+              -1381.3269159610136
+            ],
+            "length": 106,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "3e310da0a01b863ab7beb92ef501f52f1024ff52879cf6d90a05174786e7e9e2"
+        }
+      ],
+      "contact": "◆ Petrel\nVictor III\n3.31 km",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "home": "Your boat · Sable",
+      "speed": 6,
+      "journalSha256": "4f4e58431e530720a78b8b1b198c77a154de7ea872fe15b41c0d0ce818b8003e"
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "ship": {
+        "name": "Oberon",
+        "nation": "Canada",
+        "kind": "sub",
+        "length": 90,
+        "beam": 8,
+        "shape": "sub",
+        "resilience": 1,
+        "caption": "Canada commissioned three British-built boats of this class."
+      },
+      "shots": [
+        {
+          "file": "P9-exterior.jpg",
+          "subject": "Observing AI · Transit",
+          "clock": "00:00",
+          "draw": {
+            "frame": 4,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.67329777643454,
+              21.287401369984167,
+              -96.88085268657119
+            ],
+            "center": [
+              -0.0433620587549133,
+              -0.03624062288930936,
+              0.9971489989012869
+            ],
+            "position": [
+              -1883.175199473856,
+              40.3,
+              -33.494216382026366
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "e2e64d9f9bc4223a11db0b6a1d3f80f962cb5d76d5a36448a3a87a4a5435364d"
+        },
+        {
+          "file": "P9-moving.jpg",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.09697902755147,
+              21.252100613373408,
+              -97.70060141540966
+            ],
+            "center": [
+              -0.043190534513762834,
+              -0.03620513614362935,
+              0.9971489338216144
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "e77142fd3f2c2422fee7f84d38554045160c136f38b753b43c04f7004ae344b8"
+        },
+        {
+          "file": "P9-beam.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 7,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              126.45857257933187,
+              8.485551303576393,
+              -0.824976988869139
+            ],
+            "center": [
+              -0.06974160464123974,
+              -0.055985339088469026,
+              0.9961327278682047
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "6d81352ade468c2d49a8db51d6328126c67000f6716d507c0417d2735c27cfd6"
+        },
+        {
+          "file": "P9-wide.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 8,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              362.58053484857817,
+              17.93567137423829,
+              -2.3653643383836425
+            ],
+            "center": [
+              -0.02433813326321544,
+              -0.01947105301544373,
+              0.9987057535802596
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "3ae7467e9c6f17319347a97b1db1aa07e3b759acbdbb4f1a4068e69a8242d60a"
+        },
+        {
+          "file": "P9-near.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 9,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              126.45857257933187,
+              8.485551303576393,
+              -0.824976988869139
+            ],
+            "center": [
+              -0.06974160464123974,
+              -0.055985339088469026,
+              0.9961327278682047
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "6d81352ade468c2d49a8db51d6328126c67000f6716d507c0417d2735c27cfd6"
+        },
+        {
+          "file": "P9-deck.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 10,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              83.52733951753794,
+              98.5083274711488,
+              -0.5449067756969725
+            ],
+            "center": [
+              -0.06834055252455899,
+              -0.0414823816318276,
+              0.9962070895627575
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "9c734212c0d5549fca99736948ae5913d8303124a0c7a242d2529654a8def56f"
+        },
+        {
+          "file": "P9-quarter.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 12,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              121.79234426039113,
+              34.44424725021868,
+              -86.16542784515832
+            ],
+            "center": [
+              -0.048225852727938605,
+              -0.034443409721488946,
+              0.9968155854826699
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "a9c7113357e1f2206e452add0cd45ee7f69d5e0e00aff543792f080bce30682a"
+        },
+        {
+          "file": "P9-stern.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 13,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              88.25415477768479,
+              40.94699710866179,
+              82.59131532231527
+            ],
+            "center": [
+              -0.048908171833569644,
+              -0.07586032575740452,
+              0.9961610914067385
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "90be706254499ca1f94a71bb09b4732646f99773463c6b11742992385963122e"
+        },
+        {
+          "file": "P9-submerged.jpg",
+          "subject": "Transit",
+          "clock": "00:01 / 05:30",
+          "draw": {
+            "frame": 14,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              91.30023439148772,
+              -16.11433012095484,
+              85.44338233502731
+            ],
+            "center": [
+              -0.049545159488318655,
+              -0.04387601779566971,
+              0.9961144798074785
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "c7157c8592475d3431a8858e7becd8a250513472619fd9ba52c920558c81818b"
+        },
+        {
+          "file": "P9-returned.jpg",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 15,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.09697902755147,
+              21.252100613373408,
+              -97.70060141540966
+            ],
+            "center": [
+              -0.043190534513762834,
+              -0.03620513614362935,
+              0.9971489338216144
+            ],
+            "position": [
+              -1882.4336005623459,
+              40.3,
+              -33.57001992996115
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "04ab0d06bc9d1db646f1e1769a9f5b0010efa86778341fc304423855391a8d76"
+        },
+        {
+          "file": "P9-restored.jpg",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "calls": 1,
+            "triangles": 1992,
+            "eye": [
+              138.7313957479828,
+              21.287699417792915,
+              -96.79763926504302
+            ],
+            "center": [
+              -0.043379444589496156,
+              -0.036245293504052346,
+              0.9971489984328871
+            ],
+            "position": [
+              -1875.7592103587524,
+              40.3,
+              -34.25225186137405
+            ],
+            "length": 90,
+            "angles": {},
+            "rangeStart": 0,
+            "lod": false
+          },
+          "sha256": "9e68ce36f3c88414f6f1795f012dd6e64f1eea038a3fabffaabaaaddab02f047"
+        }
+      ],
+      "contact": "Transit\nOberon\nObservation only\n1.88 km",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "home": "Your boat · Sable",
+      "speed": 17.818589908069033,
+      "journalSha256": "0020bbb40cb60d76a1ebc160d0092db20697ae71a48dfbf8642af574cee40f65"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

@@ -71,3 +71,25 @@ These are research leads for the other 1987 patrol slots, pending prioritization
 
 * **Boris Chilikin class**. Use the [1983 broadside](https://commons.wikimedia.org/wiki/File:Proekt1559V%26Gnevnyy1983.jpg) and the Northern Fleet sister Dnestr’s [amidships](https://commons.wikimedia.org/wiki/File:A_starboard_view_of_the_amidships_section_of_the_Soviet_Boris_Chilikin_class_replenishment_oiler_DNESTR_-_DPLA_-_928badf7fc459bdc5caa3f35c198ddcf.jpeg) and [bow](https://commons.wikimedia.org/wiki/File:A_starboard_view_of_the_bow_of_the_Soviet_Boris_Chilikin_class_replenishment_oiler_DNESTR_-_DPLA_-_8740056bd86027f2e2ffd9686ec17082.jpeg). Keep daylight below the raised catwalk, hanging hose folds between the T frames and a stepped white house well aft. Try restrained hose sway under roll. Two empty forward platforms are visible in the bow photograph. [Class histories](https://russianships.info/eng/support/project_1559.htm) list different fits. Confirm the chosen ship and year before adding deck guns.
 * **RFA Fort Grange A385**. Move the bridge forward in the earlier concept. The [1986 overhead](https://commons.wikimedia.org/wiki/File:RFA_Fort_Grange_(A385)_and_USS_Carl_Vinson_(CVN-70)_at_Pearl_Harbor_1986.JPEG) and [starboard view](https://commons.wikimedia.org/wiki/File:RFA_Fort_Grange_(A385)_at_Pearl_Harbor_1986.JPEG) show three replenishment stations per side, a long slotted gallery with open boats, a grey funnel with two short dark pipes and a separate aft hangar. Preserve circles at both levels. The [RFA history](https://historicalrfa.uk/rfa-fort-grange-ship-information/) identifies the roof as an emergency landing spot and records Norwegian operations in March 1987. Validate by asking a masked reader to distinguish the two auxiliaries in silhouette before adding small fittings.
+
+## Integration after the four-era register
+
+Build compared [1b988b6c](evidence/atlantic-pair/integration/base.json) and [the integration](evidence/atlantic-pair/integration/new.json) with Balanced graphics at 1440×900 and 120% UI. [Economy](evidence/atlantic-pair/integration/eco.json) used 1920×1080 at 100%. These are Chromium SwiftShader checks. Production and offline builds passed along with 1,888 tests. The offline file grew by 19,541 bytes. This brings the two studies from #356 and #358 into scheduled patrols through #384. No new selectable classes, player rigs or camera anchors.
+
+Each run checked movement at 1×, pause, Photo, zoom, Home, chart and reload. The 21 corresponding subjects and clocks matched. Both journal hashes matched across all three runs. Petrel’s camera coordinates matched the earlier 1440 build. Oberon now heaves and rolls, changing relative camera coordinates. At maximum wheel distance (about 363 m) both hulls still used full detail in Photo. The Economy return switched back to the reduced hull with the same shaft angles. The checks do not cover the long-range transition in uninterrupted play.
+
+| Subject | Earlier draws / triangles | New Balanced and Photo | New Economy outside Photo |
+| --- | --- | --- | --- |
+| Petrel | 1 / 1,992 | 2 / 4,610 | 2 / 2,862 |
+| Oberon | 1 / 1,992 | 3 / 5,896 | 3 / 3,346 |
+
+These counts include the screws, which remain visible at this range in Economy. One independent Astra reader per masked pair reviewed the 00:01 stills. Petrel’s reader preferred [Q](evidence/atlantic-pair/integration/Q.jpg) over [R](evidence/atlantic-pair/integration/R.jpg) for the swept sail and raised pod but found the lower hull dark. Oberon’s reader preferred [Z](evidence/atlantic-pair/integration/Z.jpg) over [W](evidence/atlantic-pair/integration/W.jpg) for the surfaced silhouette and white water. Both identified Sable. The Oberon reader flagged potential confusion over whose depth is displayed under [#381](https://github.com/bpuryear/abyss-hunters/issues/381). These still readings do not establish motion quality.
+
+A separate [legacy journal replay](evidence/atlantic-pair/integration/damage.json) began [two seconds before impact](evidence/atlantic-pair/integration/C04-before.jpg). Petrel’s screw advanced 120° in the first game second, 54° across [the damage report](evidence/atlantic-pair/integration/C04-t18.jpg), then 27° per second through [00:20](evidence/atlantic-pair/integration/C04-t20.jpg). Home returned to Sable. Decorative phase after a speed change can differ on reload. Native hardware timing remains open.
+
+```sh
+SCALE=120 BUILD=/path/to/earlier.html OUT=results/base node tools/pair-patrol.mjs
+SCALE=120 RIG=1 OUT=results/new node tools/pair-patrol.mjs
+DESKTOP=1 QUALITY=economy RIG=1 OUT=results/eco node tools/pair-patrol.mjs
+DAMAGE=1 RIG=1 OUT=results/damage node tools/pair-patrol.mjs
+```

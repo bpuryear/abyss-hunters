@@ -1,5 +1,5 @@
 // BUILD=dist/Abyss.html RIG=1 OUT=results/pair-patrol node tools/pair-patrol.mjs
-// SMALL=1 selects laptop size. Omit RIG for the baseline build.
+// DESKTOP=1 selects 1920×1080. SCALE=120 increases UI size. Omit RIG for the baseline build.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -12,12 +12,16 @@ import {vesselFor} from '../regions.js'
 // NATIVE=1 requires a named hardware renderer. Fail on software fallback.
 const native=process.env.NATIVE==='1'
 const rig=process.env.RIG==='1'
-const viewport=process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
+const quality=process.env.QUALITY||'balanced'
+assert.ok(['balanced','high','economy'].includes(quality))
+const scale=Number(process.env.SCALE||100)
+const viewport=process.env.DESKTOP==='1'?{width:1920,height:1080}:
+  process.env.SMALL==='1'?{width:960,height:600}:{width:1440,height:900}
 const out=process.env.OUT||'results/pair-patrol'
 const file=pathToFileURL(process.env.BUILD||'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const body=await readFile(file),url='http://localhost/play'
-const report={sha256:hash(body),viewport,patrols:[],errors:[],passed:false}
+const report={sha256:hash(body),viewport,scale,quality,patrols:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:native?[]:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
@@ -28,7 +32,9 @@ async function patrol(seed,id,name,label){
   const shafts=id==='C04'?['Screw']:['Port','Starboard']
   const run={seed,id,ship,shots:[]}
   report.patrols.push(run)
-  const p=await browser.newPage({offline:true,viewport})
+  const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,quality})}]}
+  ]}})
   p.setDefaultTimeout(120000)
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
@@ -51,6 +57,7 @@ async function patrol(seed,id,name,label){
           const center=root.position.clone().project(camera)
           window.hull={frame,calls:0,triangles:0,eye:eye.toArray(),center:center.toArray(),
             position:root.position.toArray(),length:box.max.z-box.min.z,angles:{},
+            rangeStart:root.children[0].geometry.drawRange.start,
             lod:typeof root.userData.setHullDetail==='function'}
         }
         if(shafts.includes(m.name)&&m.visible&&stats.triangles>triangles){
@@ -85,6 +92,9 @@ async function patrol(seed,id,name,label){
     assert.ok(draw?.triangles>0)
     if(rig){
       assert.ok(draw.lod)
+      if(!photo&&quality==='economy')assert.ok(draw.rangeStart>0)
+      if(photo&&name==='beam')assert.equal(draw.rangeStart,0)
+      assert.equal(draw.calls,1+shafts.length)
       for(const shaft of shafts)assert.ok(Number.isFinite(draw.angles[shaft]),file+' missing '+shaft)
     }
     assert.ok(draw.center.every(x=>Math.abs(x)<1))
@@ -100,6 +110,35 @@ async function patrol(seed,id,name,label){
     assert.ok(run.contact.includes(name),run.contact)
     await row.press('Enter')
     if(await p.isVisible('#patrolDesk'))await press('Escape')
+  }
+  if(process.env.DAMAGE==='1'){
+    // A legacy scenario 1 journal. No outcome or simulated vessel data injected.
+    const raw='[1,1,16,[[0,"offshore",0],[0,"select","C04"],[0,"fire",null]],1588079568]'
+    assert.equal(decodeBattle(raw).state.time,16)
+    await p.evaluate(raw=>localStorage.setItem('abyss.single.1',raw),raw)
+    await p.reload()
+    await use('[data-act=continueBattle]')
+    await p.waitForSelector('#game.patrolShell [data-act=pause].active')
+    await follow()
+    await shot('before')
+    await press('Space')
+    for(const second of [17,18,19,20]){
+      await shot('t'+second,false,1000)
+      assert.equal(await p.textContent('#clock'),'00:'+second)
+    }
+    await press('Space')
+    const degrees=run.shots.map(s=>s.draw.angles.Screw*180/Math.PI)
+    run.rotation=degrees.slice(1).map((angle,i)=>(angle-degrees[i]+360)%360)
+    console.log(run.rotation)
+    assert.ok(Math.abs(run.rotation[0]-120)<.01)
+    assert.ok(Math.abs(run.rotation.at(-1)-27)<.01)
+    assert.match(await p.textContent('#watch'),/Damaged/i)
+    await press('Home')
+    await tick(1200)
+    run.home=await p.textContent('#watch span')
+    assert.match(run.home,/Sable/)
+    await p.close()
+    return
   }
   await use('#newPatrol')
   await use('[data-act=planner]')
@@ -140,6 +179,15 @@ async function patrol(seed,id,name,label){
     return shot(name,true)
   }
   const beam=await angle('beam',-490)
+  // Check the same frozen pose at maximum zoom-out, then return to the beam.
+  await p.locator('#sea').dispatchEvent('wheel',{deltaY:2000})
+  const far=await shot('wide',true)
+  assert.ok(Math.hypot(...far.eye)>Math.hypot(...beam.eye)*1.5)
+  assert.deepEqual(far.angles,beam.angles)
+  await p.locator('#sea').dispatchEvent('wheel',{deltaY:-2000})
+  const near=await shot('near',true)
+  assert.equal(near.triangles,beam.triangles)
+  assert.deepEqual(near.angles,beam.angles)
   async function drag(dx,dy){
     const x=viewport.width/2,y=viewport.height/2
     await p.mouse.move(x,y)
@@ -208,7 +256,7 @@ async function patrol(seed,id,name,label){
 }
 try{
   await patrol(1,'C04','Victor III','Petrel')
-  await patrol(53,'P9','Oberon','Transit')
+  if(process.env.DAMAGE!=='1')await patrol(53,'P9','Oberon','Transit')
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
