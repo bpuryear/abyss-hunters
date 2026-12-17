@@ -17,7 +17,7 @@ export function regionalChart(sheet,job,region=2,choose){
     for(const b of sheet.querySelectorAll('[data-area]'))b.setAttribute('aria-pressed',String(+b.dataset.area===i))
     sheet.querySelector('.areaPaper').innerHTML=atlas(coasts[i],choose?{...regions[i],year:1987}:regions[i],i).replace('</svg>',fix+'</svg>')
     sheet.querySelector('section').innerHTML=`<h3>${regions[i].coast}</h3>
-      ${choose?`<button id="sailArea">${i===region?'Keep':'Use'} ${regions[i].name}</button>`:'<p>Reference only · Norwegian Sea departure</p>'}
+      ${choose?`<button id="sailArea">${i===region?'Keep':'Use'} ${regions[i].name}</button>`:`<p>Reference only · ${regions[region].name} departure</p>`}
       <h3>Modern depths · m</h3>
       ${labels.slice(0,[2,7,4,5][i]).map((s,j)=>`<div><i style="background:${bandColors[j+1]}"></i>${s}</div>`).join('')}
       <div><i style="background:#787879"></i>No data</div>

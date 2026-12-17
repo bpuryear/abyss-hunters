@@ -69,3 +69,20 @@ SEED=4 OUT=results/calm node tools/sea-trials.mjs eclass alfa resolution gaa flo
 ```
 
 All 1,479 tests passed. Two journal round trips per crossing cover movement, selection and restoration. Offline Chromium with software WebGL exercised the 26 new selections, clock advance, Photo angles and chart return. The main review frames predate the additional stock substitutions and distant cutoff refinement. A final smoke pass repeated Perry, Emory, U-27, Flower corvette and Essex plus the three supporting actors above. The full gallery retains those earlier captures for comparison. No native Mac performance result.
+
+## Integration on the wartime helm
+
+Build integrated Art’s ef2ed365 on 51372a17 after confirming that #203 is in both histories. The [38 stable keys and two default departures](../four-eras-reload.test.js) cover the optional crossing slot. The [ten stock substitutions](../four-eras-actors.test.js) use separate patrol saves. All other register entries are crossing only. They remain opt-in to preserve existing schedules and avoid silently changing a saved patrol’s cast. The register adds no playable boats or player camera anchors.
+
+The planner now keeps a modern patrol in 1987 even when using Mediterranean terrain. In a historical Coastal drill the picker, area chart and Orders use the period and region of the selected vessel. The [1917 sloop](evidence/eras/integration/sloop-planner.webp) and [1943 corvette](evidence/eras/integration/flower-planner.webp) retain their names without [repeating the role](evidence/eras/integration/original-flower.webp). A masked reader rated both corvette labels equally clear and identified Sable and Petrel correctly. They were unsure how Transit relates to the hunt and questioned the East hold beside the choice of exits. Transit is a separate public crossing. East is the initially selected route.
+
+Chromium checked all 38 names, years and areas at 1440×900 with 120% UI and 1920×1080 with 100% UI. The selector, chart and Start passed corner hit tests. The save tests cover both default departures and the original twelve ships with journals from 7e09d5f3. All fourteen re-saved byte for byte. Stock cases check slot, class, name, player rig and state equality after reload. All 1,881 tests passed. Offline HTML grew 5,186,935 bytes to 16,374,384. Native M2 performance and human recognition remain open.
+
+```sh
+npm run build && npm run offline
+node --test four-eras-*.test.js naval-register.test.js
+SCALE=120 OUT=results/eras-release node tools/sea-trials.mjs u27 sloop flower essex
+DESKTOP=1 OUT=results/eras-hd node tools/sea-trials.mjs --picker
+```
+
+[Beam and quarter pairs](evidence/eras/integration/views.jpg) show U-27, the Flower sloop, the Flower corvette and Essex in order. Each 1440×900 run checked the area chart, Orders, Transit name and length, clock advance, Photo, Home and chart return. Rough seas obscure part of U-27. The [Essex quarter view](evidence/eras/integration/essex-quarter.jpg) shows a band of haze beneath the coast that can make it look suspended. [Roadmap review #382](https://github.com/bpuryear/abyss-hunters/issues/382). The first automation attempt stalled at the second save confirmation. The final replay handles replacement in its temporary browser and passed all four consecutive drills.

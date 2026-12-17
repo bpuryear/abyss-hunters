@@ -2379,7 +2379,8 @@ function singleOrders(){
     <p>${next} You may switch exits.</p>
     ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare exits before switching.</p>':''}
     <p>${sealedHelm(s)?'Set heading, speed and depth at the helm. Q compares exits without changing orders.':'Auto helm heads straight for the exit. Set speed to zero to wait. Restore speed to leave.'} N advances to the next report. ${keys.view} changes view.</p>`
-  return `<div class="briefLead">Sable · ${regions[s.battle.relief164??2].name} · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
+  const fleetRegion=s.battle.c.region??2
+  return `<div class="briefLead">Sable · ${regions[s.battle.relief164??fleetRegion].name} · ${regions[fleetRegion].year} <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
 ${seaBrief(s)}
