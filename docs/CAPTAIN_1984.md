@@ -1164,3 +1164,23 @@ The test gives Sable 16 m per remaining second, more than the simulation allows 
 An Astra reader of the initial warning could not tell which credit remained or whether 12 seconds was a deadline. After adding the delivery consequence and naming the exit hold, a new reader understood both. They still questioned when nearby traffic could interrupt the hold. Human play remains unverified.
 
 Run `OUT=results/mail-focus node tools/free-mail.mjs --focus` to [leave keyboard focus on the transfer at 32×](evidence/pickup-reach/focus.json). At 608 s take the mail or let Lark move outside the circle. At 609 s a return is still possible. At 897 s the warning replaces the invitation. At 901 s the window has closed. Both decisions reached East at 1,267 s, and only accepting added a mail assist.
+
+### What did I book and where did I return?
+
+[Roadmap’s five Reid cases](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7816125402) · #1 · #223 · #6 · #102. On a new second return, **Service record → View return** still opens on the completed delivery. The [return entry](evidence/booking-history/1440-East-510-record-timeline.jpg) shows West in gold and names the earlier East booking. Step back through the log to the [booking](evidence/booking-history/1440-East-510-record-booking.jpg) to see the reservation and the two fixed holds. Booking earns no credit. The summary and helm have no new text.
+
+| Reservation on 19 June | West return UTC | Assignment credit |
+| --- | --- | --- |
+| None | 06:27:07 | 1 |
+| West at 06:08:30 | 06:28:25 | 1 |
+| West at 06:09:00 | 06:28:25 | 1 |
+| East at 06:08:30 | 06:30:25 | 1 |
+| East at 06:09:00 | 06:30:30 | 1 |
+
+Both East bookings were followed by an immediate turn to West. Delaying the booking also delayed the turn. The five-second difference cannot be attributed to the booking alone. The log records no motive, original destination or continuous track. East’s closure at 06:30 is a separate event. [OpenTTD 14.1](https://github.com/OpenTTD/OpenTTD/blob/14.1/src/timetable_cmd.cpp#L547-L557) provides a useful comparison in its separate handling of scheduled and elapsed time.
+
+Rebuild with `npm run build && npm run offline`. Run `node --test captain-booking-history.test.js` and `OUT=results/booking-history node tools/return-exits.mjs --history`. For the [earlier build](evidence/booking-history/before.json) set BUILD to 34c6ebc’s offline HTML, choose another OUT and add --baseline. Both builds resume the same journals at 1,500 seconds. The [new runs](evidence/booking-history/report.json) check the selected return, each timeline entry, keyboard focus and reloaded accord at 1440×900 with 120% text and 1920×1080 with 100%.
+
+The two West reservations used to produce identical save bytes both in port and after the accord. They now have distinct checksums and one reservation event each. The unbooked journal retains its earlier port and accord bytes. The [original East and West comparisons](evidence/booking-history/returns.json) use the tool without --history. Run `OUT=results/earlier node tools/captain-timeline.mjs` for [five earlier campaigns at both resolutions](evidence/booking-history/older.json).
+
+The first blind Astra reader could not identify who booked East. A second reader identified the captain but guessed the closure forced the switch. After the log explained the fixed holds and missing switch evidence, a fresh reader recovered the two times and exits and declined to infer a cause. These were screenshot readings. Human comprehension remains open.

@@ -1,0 +1,462 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "08d8ea1cd160bcff091c9c02f6b096e79708dfa72d1f04441a9e4f548130146a",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "b8e940fe384c0ae4134d4890568c653c6fad6c39f44f8d7aef884a1278000b47",
+      "choice": "unbooked",
+      "arrival": {
+        "time": 1627,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "07989dbc5496eb197f20d848c8d0400d0cebc78bace77b427fb11256af7bbc9b",
+      "record": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": [],
+        "detail": "Returned via West exit. You delivered the pier supplies."
+      },
+      "accordHash": "88436fbcd79b005c00950d1daa35158ed06c23e6af778fd5d8a5877a29847cd3",
+      "reloaded": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": [],
+        "detail": "Returned via West exit. You delivered the pier supplies."
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "b8e940fe384c0ae4134d4890568c653c6fad6c39f44f8d7aef884a1278000b47",
+      "choice": "unbooked",
+      "arrival": {
+        "time": 1627,
+        "exit": "West",
+        "collectedAt": 459
+      },
+      "portHash": "07989dbc5496eb197f20d848c8d0400d0cebc78bace77b427fb11256af7bbc9b",
+      "record": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": [],
+        "detail": "Returned via West exit. You delivered the pier supplies."
+      },
+      "accordHash": "88436fbcd79b005c00950d1daa35158ed06c23e6af778fd5d8a5877a29847cd3",
+      "reloaded": {
+        "times": "06:00 departure · 06:27:07 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88027,
+        "focus": "West exit",
+        "bookings": [],
+        "detail": "Returned via West exit. You delivered the pier supplies."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "8cbd2c67ebb0fa91cb978056927febef0cf1794248c211454d7692d9ebd7fd17",
+      "choice": "West-510",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "alternate",
+          "time": 510
+        }
+      },
+      "portHash": "07cd559dd52b398fb676ce8985ab6c3db60866ffc7a472f3a1c48ee007ef7af8",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:08:30 UTC. This fixed the hold times."
+      },
+      "accordHash": "cdf8fcaf507c2b2cfa0a474575c6965dd80588fd3be01141577dc237bb4f787f",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:08:30 UTC. This fixed the hold times."
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "8cbd2c67ebb0fa91cb978056927febef0cf1794248c211454d7692d9ebd7fd17",
+      "choice": "West-510",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "alternate",
+          "time": 510
+        }
+      },
+      "portHash": "07cd559dd52b398fb676ce8985ab6c3db60866ffc7a472f3a1c48ee007ef7af8",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:08:30 UTC. This fixed the hold times."
+      },
+      "accordHash": "cdf8fcaf507c2b2cfa0a474575c6965dd80588fd3be01141577dc237bb4f787f",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:08:30 UTC. This fixed the hold times."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "ea116a98b56136bf84834cc8bc2b63017e1841972f22abe98a7858efcdc0fe5d",
+      "choice": "West-540",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "alternate",
+          "time": 540
+        }
+      },
+      "portHash": "5deff11192663f8a96d9e3a34a793d636f1fa8cb88dda1c9beb9bcb47927a2c0",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:09:00 UTC. This fixed the hold times."
+      },
+      "accordHash": "91df16e9806c084937bb6eba2f8992bde28d553610bd7175a123cc06e9b9042c",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:09:00 UTC. This fixed the hold times."
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "ea116a98b56136bf84834cc8bc2b63017e1841972f22abe98a7858efcdc0fe5d",
+      "choice": "West-540",
+      "arrival": {
+        "time": 1705,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "alternate",
+          "time": 540
+        }
+      },
+      "portHash": "5deff11192663f8a96d9e3a34a793d636f1fa8cb88dda1c9beb9bcb47927a2c0",
+      "record": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:09:00 UTC. This fixed the hold times."
+      },
+      "accordHash": "91df16e9806c084937bb6eba2f8992bde28d553610bd7175a123cc06e9b9042c",
+      "reloaded": {
+        "times": "06:00 departure · 06:28:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88105,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "West booked",
+            "focus": "West exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked West at 06:09:00 UTC. This fixed the hold times."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "e9417d1a8300a133b1df37dad3599bea4382c122769e2a67827c24e8c4f3adbd",
+      "choice": "East-510",
+      "arrival": {
+        "time": 1825,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "main",
+          "time": 510
+        }
+      },
+      "portHash": "1b75a2c9d79887eba2553f45386bc81ee881f7f7043be769ec66b9f3d60acde0",
+      "record": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:08:30 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      },
+      "accordHash": "db97857f8e5f8826a0ff5018886dc1680cd90a56eb090883bf6fa81d060358d3",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:08:30 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "e9417d1a8300a133b1df37dad3599bea4382c122769e2a67827c24e8c4f3adbd",
+      "choice": "East-510",
+      "arrival": {
+        "time": 1825,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "main",
+          "time": 510
+        }
+      },
+      "portHash": "1b75a2c9d79887eba2553f45386bc81ee881f7f7043be769ec66b9f3d60acde0",
+      "record": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:08:30 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      },
+      "accordHash": "db97857f8e5f8826a0ff5018886dc1680cd90a56eb090883bf6fa81d060358d3",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:25 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88225,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86910,
+            "date": "19 June · 06:08:30 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:08:30 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "exit": "West",
+      "checkpoint": "094517c08b21ca872f6f08437d9bf333f92a0558026ebe4280598b06ce932e43",
+      "choice": "East-540",
+      "arrival": {
+        "time": 1830,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "main",
+          "time": 540
+        }
+      },
+      "portHash": "ecee894d01b4f11e7e68af7dcad434ab5024e29f484231ac4df294fdddf089c4",
+      "record": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:09:00 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      },
+      "accordHash": "916c5cf633e9466713cfff6575a73a0e06fff0771b9044166b4826385b0af4b1",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:09:00 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "exit": "West",
+      "checkpoint": "094517c08b21ca872f6f08437d9bf333f92a0558026ebe4280598b06ce932e43",
+      "choice": "East-540",
+      "arrival": {
+        "time": 1830,
+        "exit": "West",
+        "collectedAt": 459,
+        "booking": {
+          "lane": "main",
+          "time": 540
+        }
+      },
+      "portHash": "ecee894d01b4f11e7e68af7dcad434ab5024e29f484231ac4df294fdddf089c4",
+      "record": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:09:00 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      },
+      "accordHash": "916c5cf633e9466713cfff6575a73a0e06fff0771b9044166b4826385b0af4b1",
+      "reloaded": {
+        "times": "06:00 departure · 06:30:30 return via West exit",
+        "title": "Return to Faslane",
+        "second": 88230,
+        "focus": "West exit",
+        "bookings": [
+          {
+            "title": "East booked",
+            "focus": "East exit",
+            "second": 86940,
+            "date": "19 June · 06:09:00 UTC"
+          }
+        ],
+        "detail": "Returned via West exit. You delivered the pier supplies. You booked East at 06:09:00 UTC. This fixed the hold times. Switch time and reason unrecorded."
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

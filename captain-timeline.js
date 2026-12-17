@@ -67,8 +67,14 @@ export function serviceHistory(career){
       west:service&&reportedAt&&second>=tomorrow+westStart&&second<tomorrow+westEnd?'closed':'normal',
       east:second>=tomorrow+diversionAt&&second<tomorrow+reopenAt?'closed':'normal'})
   }
+  const booking=second?.booking
+  const reserved=booking?.lane==='main'?'East':'West'
   function returned(report,elapsed,detail,patrol){
     const route=report.exit?'Returned via '+report.exit+' exit. ':''
+    if(report===second&&booking){
+      detail+=' You booked '+reserved+' at '+utc(booking.time,true)+' UTC. This fixed the hold times.'
+      if(report.exit!==reserved)detail+=' Switch time and reason unrecorded.'
+    }
     add(elapsed,ship,'Return to Faslane',route+detail,report.exit??'Faslane',patrol)
   }
   const ship='HMS Sable',world='Elsewhere'
@@ -167,6 +173,11 @@ export function serviceHistory(career){
       freeJob?'You delivered the '+cargo+'. One free patrol assist credited.':
       free?'Free patrol ended in port.':second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.',
       departureLink||missed?undefined:2)
+  }
+  if(booking){
+    const other=reserved==='East'?'West':'East'
+    add(tomorrow+booking.time,ship,reserved+' booked',
+      'Exit holds fixed at 90 s for '+reserved+' and 210 s for '+other+'. Either exit remained available for selection.',reserved)
   }
   if(service)for(const e of morrowSchedule(reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
   const atClosure=stayed||second?.time<=diversionAt||late&&first.time<=tomorrow+diversionAt?'Sable was in Faslane.':'Sable was at sea.'

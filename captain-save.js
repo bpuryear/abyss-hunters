@@ -30,6 +30,15 @@ function validYard(yard){
 }
 // Older port reports did not preserve the route. Never infer it from the mission.
 const validExit=exit=>exit===undefined||exit==='East'||exit==='West'
+// Settled reports have no journal. Check the published cutoff for the
+// saved morning (pilot appointment in planner.js minus five minutes).
+function validBooking(booking,report,seed){
+  if(booking===undefined)return true
+  return !!report.exit&&!!booking&&Object.keys(booking).length===2&&
+    (booking.lane==='main'||booking.lane==='alternate')&&
+    Number.isInteger(booking.time)&&booking.time>=0&&booking.time<report.time&&
+    booking.time<(seed%2?360:720)
+}
 function validReport(r){
   const yard=r?.yard
   if(!validYard(yard)||!validExit(r?.exit))return false
@@ -149,8 +158,9 @@ function validCareer(c){
       if(c.events.includes(volunteerPierWindow)&&c.mission==='explore'&&canonical.events.includes(morrowWindow))
         canonical.events.push(volunteerPierWindow)
       if(second){
-        const {yard,exit,...outcome}=second
-        if(!validExit(exit)||!validYard(yard)||!returnTime(second.time)||second.time>nextMorning||
+        const {yard,exit,booking,...outcome}=second
+        if(!validExit(exit)||!validYard(yard)||!validBooking(booking,second,c.seed)||
+          !returnTime(second.time)||second.time>nextMorning||
           !validOutcome(canonical,second.time,outcome,scheduled))return false
         canonical.secondReport=second
       }
@@ -247,6 +257,16 @@ export function settleCaptain(career,state,expected,storage){
     const exit=state.battle.traffic.diverted?'West':'East'
     if(career.portReport){
       saved.secondReport={time,exit,...patrolOutcome(c)}
+      const {exitBooking,convoy,traffic}=state.battle
+      if(exitBooking!=null){
+        // Only the accepted order fixes both holds. The selected exit may
+        // have changed since then. Fjord can also close the offer early.
+        if(!validBooking(exitBooking,saved.secondReport,saved.seed)||
+          (convoy.arrivedAt!=null&&exitBooking.time>=convoy.arrivedAt)||
+          traffic[exitBooking.lane].hold!==90||
+          traffic[exitBooking.lane==='main'?'alternate':'main'].hold!==210)return invalid()
+        saved.secondReport.booking={...exitBooking}
+      }
     }else{
       const {mission,reliefAvailable,ferry}=c
       saved.portReport={mission,exit,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
@@ -292,7 +312,7 @@ export function endCaptain(career,state,expected,storage){
     let ending
     if(state===null){
       if(!career.secondReport&&!career.stayed&&!late)return invalid()
-      const {time,yard,exit,...outcome}=career.secondReport??{collectedAt:null}
+      const {time,yard,exit,booking,...outcome}=career.secondReport??{collectedAt:null}
       ending={location:'port',...outcome}
     }else{
       if(inPort(career)||state.battle.career.legacy||state.result!=='ceasefire'||state.time!==ceasefireAt||!samePatrol(career,state))
