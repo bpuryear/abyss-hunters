@@ -1,0 +1,543 @@
+{
+  "baseline": "19e3aeb6",
+  "game": "f8d282df",
+  "views": {
+    "main": {
+      "sha256": "63a0542244a34a5f6a79a8a384e41674c40852a7df440deebeb7dab32a779937",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "home": "Your boat \u00b7 Sable",
+      "contact": "Kelda\nBoris Chilikin\n4.38 km",
+      "journalSha256": "096f56108b52008793a0813e4362d7f6eb9cdf26aeba09c79fad5c72d2c6c2a1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "quality": "balanced",
+      "shots": {
+        "exterior.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "moving.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "beam.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "deck.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "quarter.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "stern.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "returned.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        },
+        "restored.jpg": {
+          "triangles": 5344,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 16032
+          }
+        }
+      }
+    },
+    "final": {
+      "sha256": "3151a781f8ac87bfc11fb8d536c06ce63e3a1bac557d1d01188b18b726f68e02",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "home": "Your boat \u00b7 Sable",
+      "contact": "Kelda\nBoris Chilikin\n4.38 km",
+      "journalSha256": "096f56108b52008793a0813e4362d7f6eb9cdf26aeba09c79fad5c72d2c6c2a1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "quality": "balanced",
+      "shots": {
+        "exterior.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "moving.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "beam.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "deck.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "quarter.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "stern.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "returned.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "restored.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        }
+      }
+    },
+    "final-small": {
+      "sha256": "3151a781f8ac87bfc11fb8d536c06ce63e3a1bac557d1d01188b18b726f68e02",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "home": "Your boat \u00b7 Sable",
+      "contact": "Kelda\nBoris Chilikin\n4.38 km",
+      "journalSha256": "096f56108b52008793a0813e4362d7f6eb9cdf26aeba09c79fad5c72d2c6c2a1",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "passed": true,
+      "quality": "balanced",
+      "shots": {
+        "exterior.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "moving.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "beam.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "deck.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "quarter.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "stern.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "returned.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "restored.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        }
+      }
+    },
+    "economy": {
+      "sha256": "3151a781f8ac87bfc11fb8d536c06ce63e3a1bac557d1d01188b18b726f68e02",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "home": "Your boat \u00b7 Sable",
+      "contact": "Kelda\nBoris Chilikin\n4.38 km",
+      "journalSha256": "096f56108b52008793a0813e4362d7f6eb9cdf26aeba09c79fad5c72d2c6c2a1",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "passed": true,
+      "quality": "economy",
+      "shots": {
+        "exterior.jpg": {
+          "triangles": 7754,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 66348,
+            "count": 23262
+          }
+        },
+        "moving.jpg": {
+          "triangles": 7754,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 66348,
+            "count": 23262
+          }
+        },
+        "beam.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.79302737827014,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "deck.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.79302737827014,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "quarter.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.79302737827014,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "stern.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.79302737827014,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "returned.jpg": {
+          "triangles": 7754,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 66348,
+            "count": 23262
+          }
+        },
+        "restored.jpg": {
+          "triangles": 7754,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 66348,
+            "count": 23262
+          }
+        }
+      }
+    },
+    "movie": {
+      "sha256": "3151a781f8ac87bfc11fb8d536c06ce63e3a1bac557d1d01188b18b726f68e02",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "156.0.8078.79",
+      "home": "Your boat \u00b7 Sable",
+      "contact": "Kelda\nBoris Chilikin\n4.38 km",
+      "journalSha256": "096f56108b52008793a0813e4362d7f6eb9cdf26aeba09c79fad5c72d2c6c2a1",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "passed": true,
+      "quality": "balanced",
+      "end": "00:07",
+      "shots": {
+        "exterior.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "moving.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "beam.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "deck.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "quarter.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "stern.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "returned.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 3324,
+          "max": 4.600920404806772,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        },
+        "restored.jpg": {
+          "triangles": 22116,
+          "calls": 1,
+          "moved": 0,
+          "max": 0,
+          "range": {
+            "start": 0,
+            "count": 66348
+          }
+        }
+      }
+    }
+  },
+  "cpuMs": {
+    "old": {
+      "samples": [
+        [
+          56.5,
+          37.9,
+          32.2,
+          14.4
+        ],
+        [
+          20.6,
+          23.8,
+          15.8,
+          16.1
+        ]
+      ],
+      "median": 22.2
+    },
+    "new": {
+      "samples": [
+        [
+          43.7,
+          40.2,
+          28.3,
+          37.3
+        ],
+        [
+          29.6,
+          43.5,
+          40.9,
+          35.5
+        ]
+      ],
+      "median": 38.75
+    }
+  },
+  "exports": [
+    {
+      "triangles": 22116.0,
+      "frames": 193.0,
+      "maxError": 5.187332155405702e-06,
+      "maxNormalError": 0.0004185964265077906,
+      "maxPaintError": 0.0
+    },
+    {
+      "triangles": 7754.0,
+      "frames": 193.0,
+      "maxError": 5.187332155405702e-06,
+      "maxNormalError": 0.0004185964265077906,
+      "maxPaintError": 0.0
+    }
+  ],
+  "clearance": [
+    "C05.blend clearance passed at 193 poses",
+    "C05-LOD1.blend clearance passed at 193 poses"
+  ]
+}
