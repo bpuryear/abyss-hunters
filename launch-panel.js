@@ -13,7 +13,7 @@ const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
-export function updateLaunch(s,$,act,paused){
+export function updateLaunch(s,$,act,paused,following){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
   if(panel.hidden)return
@@ -23,7 +23,8 @@ export function updateLaunch(s,$,act,paused){
   const ready=prep&&prep.readyAt<=s.time
   const same=prep&&prep.id===v?.id
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
-  fire.hidden=!flight&&!same
+  // The tracking bar already shows the report countdown during a chase.
+  fire.hidden=flight?following:!same
   fire.disabled=!ready||!same||!available(s,v,prep.kind)
   fire.classList.remove('observationOnly')
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)

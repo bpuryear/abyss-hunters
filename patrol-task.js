@@ -100,11 +100,13 @@ export function patrolTask(s,objective='',command,projection){
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
   const work=[]
-  const add=(label,seconds)=>{
-    if(seconds>0&&seconds<=left)work.push({seconds,text:label+' in '+seconds+' s'})
+  const add=(label,seconds,shown=false)=>{
+    if(seconds>0&&seconds<=left)work.push({seconds,shown,text:label+' in '+seconds+' s'})
   }
   if(b.observation)add('Report',b.observation.until-s.time)
-  if(b.pending)add('Impact',b.pending-s.time)
+  // A live weapon has its own countdown on both chart and exterior.
+  // Keep the entry in Orders and let a different job use the clock.
+  if(b.pending)add('Impact',b.pending-s.time,b.weapon?.end===b.pending)
   const i=b.support?.active
   const support=i>=0&&supportState(s,i)
   if(support&&!support.blocked)add(workrooms[i],support.remaining)
@@ -180,7 +182,7 @@ export function patrolTask(s,objective='',command,projection){
   const held=waypoints&&b.bluewater&&!b.civilianCrossing&&support?.blocked&&workrooms[i]+' · Water hold'
   const pilotNext=choosing?'':review?'East review at 02:00':
     pilot&&open&&!s.targetSpeed&&!hold&&!inside(s)&&!s.repairing?'Set speed to depart':''
-  const next=pilotNext||dispatch?.next||convoy?.offer||work[0]?.text||held||forecast||(dispatch||choosing?'':leg)
+  const next=pilotNext||dispatch?.next||convoy?.offer||work.find(job=>!job.shown)?.text||held||forecast||(dispatch||choosing?'':leg)
   // The helm already shows the changing water cap. Keep it in full Orders.
   const alerts=restrictions.filter(line=>{
     if(draining&&limit.cause==='Water'&&line===limitLine)return false

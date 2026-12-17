@@ -75,7 +75,7 @@ async function play(width,height,scale){
   async function view(name,camera){
     await p.waitForSelector(camera?'#game.exterior #sea:visible':'#game:not(.exterior) #map:visible')
     await p.clock.fastForward(100)
-    const selector=camera?'#dispatch':'#patrolTaskNow'
+    const selector=camera&&baseline?'#dispatch':'#patrolTaskNow'
     assert.ok(await p.isVisible(selector))
     run[name]=await p.innerText(selector)
     assert.ok(await paused())
@@ -83,8 +83,12 @@ async function play(width,height,scale){
     if(camera){
       run[name+'Watch']=await p.innerText('#watch')
       assert.match(run[name+'Watch'],/KELDA\s+Impact camera/i)
-      assert.match(run[name],baseline?/Sable · All clear/:/Sable · Hull sound/)
-      run[name+'Fit']=await p.locator('#dispatch span').evaluate(el=>[el.scrollWidth,el.clientWidth])
+      if(baseline)assert.match(run[name],/Sable · All clear/)
+      else{
+        assert.ok(await p.isVisible('#ownSystems'))
+        assert.match(await p.innerText('#ownSystems'),/Hull 100%/)
+      }
+      run[name+'Fit']=await p.locator(selector+' span').evaluate(el=>[el.scrollWidth,el.clientWidth])
       const [needed,available]=run[name+'Fit']
       assert.ok(needed<=available,'Camera objective truncated')
     }

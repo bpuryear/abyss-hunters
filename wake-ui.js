@@ -33,7 +33,7 @@ export function updateWake(s,$,act,paused,following){
     $('wakeView').textContent=''
     follow.textContent=following?'Return to Sable [Home]':'Track weapon [W]'
     if(following){
-      $('watch').firstElementChild.textContent=target
+      $('watch').firstElementChild.textContent=track.visible?'Target · '+target:target
       $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':'Torpedo camera'
       $('watch').classList.remove('urgent')
     }

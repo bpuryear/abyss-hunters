@@ -858,7 +858,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   #game.single:not(.folded):not(.exterior){grid-template-columns:minmax(0,1fr) clamp(19rem,23vw,390px)}
   #game.single #top button{white-space:nowrap}
   #game.single #clock{white-space:nowrap;font-size:min(.95rem,16px)}
-  #game.single #top:has([data-act=supportDeck]:not([hidden])){
+  #game.single:where(:not(.patrolShell)) #top:has([data-act=supportDeck]:not([hidden])){
     gap:7px;
     & .timer{margin-left:auto}
     & .timer button{padding-inline:6px}
@@ -867,7 +867,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 @media(min-width:1211px) and (max-width:1450px){
   #game.single #top .rates button{padding-inline:5px;min-width:32px}
   #game.single #top .timer button{padding-inline:7px}
-  #game.single #top:has([data-act=supportDeck]:not([hidden])){
+  #game.single:where(:not(.patrolShell)) #top:has([data-act=supportDeck]:not([hidden])){
     & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:6px}
     & .rates button{min-width:30px;padding-inline:4px}
     & #clock{padding-inline:6px;margin-right:1px}

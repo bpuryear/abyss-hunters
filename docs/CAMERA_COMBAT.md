@@ -31,6 +31,50 @@ Run `npm run offline`, then `node tools/combat-layout.mjs`. Set FILM=1 to record
 
 Two fresh Astra 6.3 testers used the running game, one per larger viewport. With the drawer open and the clock paused at 00:00, each found the clock, clicked Depth and + once, distinguished 39 m ordered from 38 m actual, selected Pumps and cancelled with Manual. Both reported zero wrong clicks and no camera change. Both relied on “View · Sable” to identify whose depth would change. That cue describes the camera and becomes ambiguous while observing another boat. Keep [#381](https://github.com/bpuryear/abyss-hunters/issues/381) open. These were automated players on a paused drill. Human recognition during live combat is unmeasured.
 
-This is the C round trip in [#385](https://github.com/bpuryear/abyss-hunters/issues/385). Natural wartime transitions, alert overlap, interruptions, the event camera layout, user zoom, and narrower fallback behavior still need separate checks. Only normal laptop and desktop viewports were exercised.
+This is the C round trip in [#385](https://github.com/bpuryear/abyss-hunters/issues/385). Wartime results follow below. Native browser zoom and narrower fallback behavior remain open. Only normal laptop and desktop viewports were exercised.
 
 [Rechecked Tern](evidence/camera-combat/tern.json) with `node tools/observing-helm.mjs` at 1440 and 1920. A heading order on Sable left Tern's record equal to the no-turn control. Home preserved the order and reload restored it. The temporary label remains confined to the comparison script.
+
+## Wartime tracking and damage
+
+In a wartime patrol, press W to follow a visible weapon. The camera follows it through the impact while Sable keeps the helm. Home returns to Sable. C remains unavailable in career and duty. The tracking bar carries the countdown. The clock can show another pending job, and Orders retains the impact time. The gate for legacy camera layouts stays separate.
+
+### Chase and impact
+
+| Reid’s raider patrol | Before | Sable | Tracking | Impact |
+| --- | --- | --- | --- | --- |
+| Torpedo · 1440×900, 120% | [Old layout](evidence/event-helm/Single-old.jpg) | [00:16](evidence/event-helm/Single-start.jpg) | [00:17](evidence/event-helm/Single-launch.jpg) | [00:53](evidence/event-helm/Single-impact.jpg) |
+| VLS · 1920×1080, 100% | [Old layout](evidence/event-helm/Vls-old.jpg) | [00:20](evidence/event-helm/Vls-start.jpg) | [00:21](evidence/event-helm/Vls-launch.jpg) | [00:45](evidence/event-helm/Vls-impact.jpg) |
+
+[Before](evidence/event-helm/before.json) · [After](evidence/event-helm/after.json)
+
+The launch replay starts from a new career and uses Contacts, Sonar, Kelda, Weapons, preparation and explicit launch. It checks the chart track, a save in flight, reload, Home, compressed playback, impact and return to the chart. On a0879e02 both cameras replaced the 400 px helm with a full-width bar. A first fix kept the helm visible but moved the clock 3.53 px when the rate changed. The revised layout reserves the width of the rate and pause buttons.
+
+### When Sable is hit
+
+[Uninterrupted replay](evidence/event-helm/interruption.mp4) · [Navigation regression](evidence/event-helm/drift.json) · [1440×900](evidence/event-helm/interrupt.json) · [1280×720](evidence/event-helm/laptop.json)
+
+| Lynn’s second shot | Warning | Drive breach | Home |
+| --- | --- | --- | --- |
+| Torpedo | [01:49](evidence/event-helm/Single-warning.jpg) | [01:50](evidence/event-helm/Single-damage.jpg) | [Sable](evidence/event-helm/Single-home.jpg) |
+| VLS | [01:45](evidence/event-helm/Vls-warning.jpg) | [01:46](evidence/event-helm/Vls-damage.jpg) | [Sable](evidence/event-helm/Vls-home.jpg) |
+
+The fixture plays a legal first shot and saves at 01:26. The browser launches the second shot while the enemy is still able to respond. An early run kept the helm and clock steady but activating support compressed the navigation buttons, moving Contacts by 48 px. Restricting the old toolbar spacing to its original layout fixed that shift. The interruption check now compares the entire set of sixteen controls and groups. It also compares the saved packet with identical orders advanced to the same second without the camera or Watch.
+
+Two fresh Astra 6.3 playtesters followed different weapons during the interruption. Both identified Sable, found elapsed time, recognized flooding and the five-knot limit, and changed depth from 38 m to an order of 39 m while retaining the weapon view. The torpedo tester reported zero wrong clicks, including a repeat at 120% UI. The VLS tester toggled the depth editor twice while waiting for screenshots. Neither issued an incorrect order. Both found the cause of the hit unclear. The repair estimate and smaller alert text also need review under [#389](https://github.com/bpuryear/abyss-hunters/issues/389). No human comprehension or hardware performance conclusions follow from these trials.
+
+### Distinguishing command from observation
+
+Two independent Astra 6.3 reviews of the interruption identified the same ambiguity. “Kelda / VLS camera” could mean that Kelda owns the camera. The revised label identifies the target explicitly. Sable remains above the player’s helm. This follows [Xbox accessibility guideline 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) on interface context. The [Cold Waters manual, p. 15](https://store.steampowered.com/manual/541210) separates own ship, contact and weapon data. The [Silent Hunter III manual, pp. 12–19](https://store.steampowered.com/manual/15210) describes persistent quick controls across most menus. These are design references. Neither comparison scores our game against recorded competitor play.
+
+Opening Contacts during the repair decision moved the alert over the target label. The warning now fits between Contacts and Weapons, below the camera return button. Both crew choices must pass a pointer hit test. A disabled launch button repeated the countdown when reopening Weapons during tracking. The drawer keeps its progress meter and launch record, leaving the numeric countdown in the camera bar.
+
+[Overlap](evidence/event-helm/covered.jpg) · [After](evidence/event-helm/clear.jpg) · [Desktop measurements](evidence/event-helm/desktop-drawers.json) · [Laptop measurements](evidence/event-helm/laptop-drawers.json)
+
+The warning icon still draws the eye to Compare crew orders, away from the timed repair decision. Consider [Xbox guideline 103](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) when assessing #389.
+
+### Reproduction
+
+After `npm run offline`, run `node tools/weapon-camera.mjs --hud` and `node tools/event-interrupt.mjs`. Use LAPTOP=1 with a separate OUT directory for the 1280×720 interruption. FILM=1 captures the first interruption through Playwright's video recorder. The attached recording is a continuous transcode. Browser time is controlled for repeatability. Render delays and pauses are visible.
+
+Add `--drawers` to the interruption run for the torpedo repair overlap. Use LAPTOP=1 for 1280×720 or ZOOM=1 for 1536×864 CSS pixels at 1.25 device scale (1920×1080 output). Both use 120% in-game text. This density test does not exercise browser zoom controls. Set OUT separately for every run. FILM=1 requires the Playwright ffmpeg binary.

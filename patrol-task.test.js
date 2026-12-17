@@ -390,3 +390,14 @@ test('Skip keeps the current leak and breach risk separate from the crew receipt
     }
   }
 })
+
+test('weapon countdown keeps Orders complete without displacing another job at the clock',()=>{
+  const s=startEncounter(4,false,0,true,true)
+  s.battle.pending=5
+  s.battle.observation={until:12,station:'Sonar'}
+  assert.equal(patrolTask(s).next,'Impact in 5 s')
+  s.battle.weapon={start:0,end:5}
+  const view=patrolTask(s)
+  assert.equal(view.next,'Report in 12 s')
+  assert.match(view.orders,/Impact in 5 s/)
+})

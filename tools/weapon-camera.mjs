@@ -2,9 +2,12 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {anchors,checkAnchors} from './event-anchors.mjs'
 import {chromium} from 'playwright-core'
 
 // ROUND_ART=1 also inspect submitted meshes and capture close flight views.
+const hud=process.argv.includes('--hud')
+const baseline=process.argv.includes('--baseline')
 const roundArt=process.env.ROUND_ART==='1'
 const torpedo=['Torpedo Shell','Torpedo Rotor'],vertical=['Vertical Shell','Vertical Port','Vertical Starboard']
 const out=process.env.OUT||'results/weapon-camera',url='http://localhost/play'
@@ -127,6 +130,10 @@ async function play(browser,kind,prep,flight,width,height,scale){
         return count
       },kind==='Vls'?[255,177,107]:[116,231,255])
     console.log(kind,name,state)
+    if(exterior&&hud){
+      state.hud=await anchors(p)
+      if(!baseline)checkAnchors(run.start,state.hud,name)
+    }
     await shot(name)
     assert.ok(await paused())
     assert.equal(state.clock,'00:'+String(launched+elapsed).padStart(2,'0'))
@@ -177,10 +184,21 @@ async function play(browser,kind,prep,flight,width,height,scale){
     run.orders=await drawer.innerText()
     assert.match(await p.innerText(fire),new RegExp('Kelda · 00:'+flight))
     await use('#ownWeapons')
+    if(hud){
+      await press('v')
+      await p.waitForSelector('#game.exterior #sea:visible')
+      await tick(100)
+      await press('Home')
+      await press('c')
+      assert.ok(await p.isHidden('#combatDesk'))
+      run.start=await anchors(p)
+      await shot('start')
+    }
     await use(track)
     await p.waitForSelector('#game.exterior #sea:visible')
     await advance(1)
     await sample('launch',1,true)
+    if(hud&&baseline)return
     if(roundArt){
       if(kind==='Vls'){
         // Reid starts at 38 m, giving a breach at about 1.36 s.
@@ -224,6 +242,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
     await shot('controls')
     await use('#ownWeapons')
     await use(track)
+    if(hud)run.reloaded=await anchors(p)
     await sample('chase',5,true)
     // Reload discards ship interpolation history. Compare the articulated
     // model in its own frame, independent of the moving ship and target.

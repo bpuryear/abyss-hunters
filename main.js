@@ -1510,9 +1510,10 @@ function refresh(){
   }
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
   if(s.operation)instruction=gateOrders(s,remaining)
-  const film=inWake()&&!station
-  const shell=patrolWidth.matches&&patrolLayout(s)&&$('game').classList.contains('folded')&&
-    !film&&!photo&&!s.result
+  // A wartime tracking cut changes the camera, not Sable's command layout.
+  const compact=patrolWidth.matches&&patrolLayout(s)&&$('game').classList.contains('folded')
+  const film=inWake()&&!station&&!(compact&&s.battle.career?.war)
+  const shell=compact&&!film&&!photo&&!s.result
   let objective=instruction
   if(!shell)$('objective').textContent=instruction
   $('helmOrder').hidden=!s.single||!!s.battle.reports166
@@ -1762,7 +1763,9 @@ function refresh(){
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake())
   updateBoatCommand(shell&&!!s.battle?.career?.war)
-  updateLaunch(s,$,act,paused)
+  if(shell&&priorFocus===act('trackWeapon')&&priorFocus.hidden)
+    $(external?'centerSable':'stationsToggle').focus({preventScroll:true})
+  updateLaunch(s,$,act,paused,inWake())
   // Report expiry can retire a button while the crew is still on watch.
   if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
     $('weaponTarget').focus()
@@ -3022,6 +3025,7 @@ const actions={
     if(!weaponTrack(s)?.visible||s.result||photo)return
     manualCamera()
     desk.close(false)
+    if(!$('weaponDrawer').hidden)setWeapons(false)
     cancelSeek()
     rate=1
     wakeCamera=true

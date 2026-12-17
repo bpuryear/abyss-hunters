@@ -264,6 +264,19 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
 #tubePanel :is([data-act=updateContact],[data-act=preparedContact]){grid-column:1/-1}
 #patrolDesk #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
 #game.single.patrolShell.folded:not(.photo):has(#boatCommand:not([hidden])){
+  /* The observation label already names the camera and target. Keep the
+     report countdown and Home action without repeating the subject. */
+  &.exterior #stage:has(#watch[data-mode=event]) #wakeTitle{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+  }
+  /* Leave the camera label clear when Contacts occupies the warning's usual corner. */
+  &.exterior:has(#watch[data-mode=event]):has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){
+    left:50%;right:auto;transform:translateX(-50%);top:76px
+  }
+  /* Hold the clock and its hit targets steady through rate and pause changes. */
+  & #top .timer [data-act=rate]{width:3.5rem}
+  & #top .timer [data-act=pause]{width:7.5rem;justify-content:center}
+  &.exterior #top #patrolTaskNow{min-width:13rem}
   --helm-inset:4px;
   --boat-top:calc(var(--helm-inset) + clamp(96px,6rem,110px));
   & #helm.helm-bank.compact{bottom:var(--helm-inset)}
