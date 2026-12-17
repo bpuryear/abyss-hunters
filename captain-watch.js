@@ -96,7 +96,9 @@ export function careerTask(s,closureTime=clock){
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}
     if(c.mission!=='sweep')return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
     const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)).map(id=>targets[id].name)
-    return {task:hunt.length?'Hunt '+hunt.join(' or '):'Patrol complete',routeOnly:true,deadline:home}
+    if(!hunt.length)return {task:'Patrol complete',routeOnly:true,deadline:home}
+    return {task:'Free patrol · Return at will',routeOnly:true,deadline:home,
+      optionalTargets:(hunt.length===1?'Optional target · ':'Optional targets · ')+hunt.join(' or ')}
   }
   // The compact objective needs a destination. Orders has a row for it.
   const returnOrder={routeOnly:true,deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}

@@ -1,0 +1,200 @@
+{
+  "sha256": "daac4369c0a5763ad874a4696df864953eeea922925a3a6c9bb29b71a1c1fdc5",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "brief": "Search the Norwegian Sea. You may engage either listed enemy vessel or break contact and return.",
+      "start": {
+        "task": "Free patrol · Return at will\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nFree patrol · Return at will\nOptional targets · Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            240,
+            240,
+            23,
+            23
+          ],
+          [
+            240,
+            240,
+            20,
+            20
+          ]
+        ]
+      },
+      "resume": {
+        "task": "Free patrol · Return at will\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nFree patrol · Return at will\nOptional targets · Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            240,
+            240,
+            23,
+            23
+          ],
+          [
+            240,
+            240,
+            20,
+            20
+          ]
+        ]
+      },
+      "stops": [
+        [
+          "00:00",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:00",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:59",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "03:01",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "06:00",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:30",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:56",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "09:19",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "13:30",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "14:15",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:04",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:44",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "21:16",
+          "Returning via East exit\nHold 1 / 12 s"
+        ]
+      ],
+      "port": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 21m 27s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "brief": "Search the Norwegian Sea. You may engage either listed enemy vessel or break contact and return.",
+      "start": {
+        "task": "Free patrol · Return at will\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nFree patrol · Return at will\nOptional targets · Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            200,
+            200,
+            19,
+            19
+          ],
+          [
+            200,
+            200,
+            17,
+            17
+          ]
+        ]
+      },
+      "resume": {
+        "task": "Free patrol · Return at will\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nFree patrol · Return at will\nOptional targets · Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            200,
+            200,
+            19,
+            19
+          ],
+          [
+            200,
+            200,
+            17,
+            17
+          ]
+        ]
+      },
+      "stops": [
+        [
+          "00:00",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:00",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:59",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "03:01",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "06:00",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:30",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:56",
+          "Free patrol · Return at will\nEast exit · Hold 210 s"
+        ],
+        [
+          "09:19",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "13:30",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "14:15",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:04",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:44",
+          "Free patrol · Return at will\nEast exit · Hold 12 s"
+        ],
+        [
+          "21:16",
+          "Returning via East exit\nHold 1 / 12 s"
+        ]
+      ],
+      "port": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 21m 27s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen"
+    }
+  ],
+  "errors": []
+}

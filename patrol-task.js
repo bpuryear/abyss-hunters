@@ -150,6 +150,7 @@ export function patrolTask(s,objective='',command,projection){
   const orders=[
     career&&campaignStamp(s),
     summary,
+    career?.optionalTargets,
     command&&join([command.title,command.text]),
     optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer||career.pierOffer||career.routeOnly?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),

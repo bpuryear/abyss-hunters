@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
+import {patrolTask} from './patrol-task.js'
 import {careerTask} from './captain-watch.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
@@ -48,6 +49,8 @@ function patrol(mission,seed=7,sunk=[],heavySpent=false){
 for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
   test(mission+' protects traffic, requires an active report and replays both impacts through return',()=>{
     const {s,issue,wait,identify,launch,reload}=patrol(mission)
+    assert.equal(careerTask(s).task,mission==='wolf'?'Sink Petrel':'Sink Kelda')
+    assert.doesNotMatch(patrolTask(s).orders,/Optional target|Return at will/)
     assert.ok(s.contacts.every(v=>!available(s,v)))
     for(const v of s.contacts)if(v.role!=='Traffic')identify(v.id)
     assert.deepEqual(s.contacts.filter(v=>available(s,v)).map(v=>v.id),[id])
@@ -101,7 +104,10 @@ test('independent patrol can sink both ships and prior losses stay absent from t
   reload()
   const next=patrol('sweep',10,['C04'])
   assert.ok(!next.s.contacts.some(v=>v.id==='C04'))
-  assert.equal(careerTask(next.s).task,'Hunt Kelda')
+  const view=patrolTask(watchView(next.s))
+  assert.equal(view.task,'Free patrol · Return at will')
+  assert.match(view.orders,/Optional target · Kelda/)
+  assert.doesNotMatch(view.orders,/Petrel/)
   next.identify('C05')
   next.reload()
 })
@@ -255,5 +261,22 @@ test('a second sinking cannot clear the first contact’s pending counterstrike'
   assert.ok(!s.log.some(line=>line.includes('Counterstrike prevented')))
   wait(6)
   assert.equal(s.battle.lastOwn,s.time)
+  reload()
+})
+
+test('free patrol leaves engagement optional through departure, exit change and return',()=>{
+  const {s,issue,wait,reload}=patrol('sweep')
+  for(const exit of ['East','West']){
+    if(exit==='West')issue('selectExit')
+    const view=patrolTask(watchView(s))
+    assert.equal(view.task,'Free patrol · Return at will')
+    assert.match(view.orders,/Optional targets · Petrel or Kelda/)
+    assert.ok(view.deadline.startsWith(exit+' exit · Hold '))
+  }
+  issue('guide')
+  wait(3000)
+  assert.equal(s.result,'win')
+  assert.equal(s.battle.ammo,6)
+  assert.deepEqual(s.battle.career.engagements,[])
   reload()
 })
