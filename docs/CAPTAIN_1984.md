@@ -1055,3 +1055,24 @@ Starting with Reid at 06:09:26 UTC, the [browser check](evidence/exit-choice-tim
 Run `npm run build && npm run offline` followed by `node tools/booking-forecast.mjs --choice`. Check 1440×900 at 120% and 1920×1080 at 100%. Compare heading, speed and depth orders as the window closes, compare journal bytes before saving, then decode the explicit save to check the exit, Auto helm, clock and booking. Repeat `node tools/posted-closures.mjs` for [traffic and hold resets](evidence/exit-choice-time/posted.json) and `node tools/statement-window.mjs` for [the final second](evidence/exit-choice-time/statement.json).
 
 Two Astra readers saw separate stills of the first revision. One identified the retained pause and manual steering. The other predicted the return to 1× but questioned the speed on Escape. Both wanted West's finish time after turning. After adding the run speed, a third reader predicted all three buttons correctly, including 32× on booking. They questioned whether the offer would still be open after keeping East and how the closure amplified the time saving. No human trial. The comparison still forecasts the retained orders. Selecting West does not steer there.
+
+### Guided return after West Pier
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7814586949) · #1 · #102. At 06:08:30 UTC on 19 June, Reid has supplies aboard and Auto set for East at 9 kn. The [previous build](evidence/guided-return/before.json) could replay that order but gave the player no way to restore Auto after selecting West. The [comparison](evidence/guided-return/1440-compare.jpg) now prices the extra turn separately.
+
+| Orders from the same save | Hold | Finish UTC |
+|---|---:|---|
+| Keep East | 210 s | 06:38:29 |
+| Book East | 90 s | 06:28:15 |
+| Select West and retain manual orders | 12 s | No entry |
+| Select West, reopen Q, Auto to West at 9 kn | 12 s | 06:27:07 |
+| Same turn, book West | 90 s | 06:28:25 |
+| Book East first, then turn to West at 9 kn | 210 s | 06:30:25 |
+
+The four returns in the [East](evidence/guided-return/east.json) and [West](evidence/guided-return/west.json) browser reports use the same starting journal. The manual miss and booking East before turning are simulation checks. Selecting West leaves 036°, 9 kn and 38 m on [manual helm](evidence/guided-return/1440-manual-review.jpg). Reopening Q and choosing Auto sets 340° at 9 kn. The [West comparison](evidence/guided-return/1440-west.jpg) then offers Book West. A booking fixes both waits. The booked browser branches save and reload before resuming at 32×.
+
+West counts its first second at 06:26:56 and [finishes](evidence/guided-return/1440-keep-arrival.jpg) eleven seconds later. East starts at 06:26:46. North Haven closes at 06:30, erasing 194 consecutive seconds. East starts again at 06:35. Booking East avoids that interruption. The estimate uses the public traffic schedule and projected time inside the circle. It does not predict Fjord's unpublished arrival. [Cutoff checks](evidence/guided-return/cutoff.json) cover the observed closure and prior booking. Run `node tools/posted-closures.mjs` for the [six traffic and restart checks](evidence/guided-return/posted.json).
+
+Build with `npm run build && npm run offline`. Run `node tools/booking-forecast.mjs` once each with no flag, with `--guided` and with `--cutoff`. Use a distinct OUT directory each time. For the previous controls use `--guided --baseline` with BUILD pointing at bb55024. Run `node --test captain-closures.test.js` for hold timing, uncertain traffic, loss and unchanged live state.
+
+An Astra reader picked unbooked West but questioned whether the forecast included the hold and where to book. The next revision named the finish, showed the 90 s wait and explained how to reopen Q. A fresh reader then specified the controls and both West times. They questioned the gold course heading northeast. It still shows the orders retained on selection. The conditional Auto estimate has no separate route line. Human discovery and M2 performance remain unverified.

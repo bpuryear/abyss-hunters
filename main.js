@@ -39,7 +39,7 @@ import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
-import {bookingButton,portTerms,reviewTime,comparePassages,passageMarkup,needsPassageReview,observeForecasts} from './passage-review.js'
+import {bookingButton,portTerms,reviewTime,guideReturn,comparePassages,passageMarkup,needsPassageReview,observeForecasts} from './passage-review.js'
 import {showMotion} from './motion-reading.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {heatDecision,heatMessage} from './drive.js'
@@ -3180,6 +3180,12 @@ const actions={
       panel.close()
       refresh()
     }
+  },
+  guideReturn:()=>{
+    if(!panel.open||!panel.querySelector('#passageReview [data-act=guideReturn]')||!guideReturn(s,order))return
+    cancelSeek()
+    panel.close()
+    refresh()
   },
   guide:guideOrder,
   course:()=>{

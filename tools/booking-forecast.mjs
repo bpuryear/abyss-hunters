@@ -11,6 +11,7 @@ import {respond} from '../combat-watch.js'
 
 const baseline=process.argv.includes('--baseline')
 const choices=process.argv.includes('--choice')
+const guided=process.argv.includes('--guided')
 const cutoff=process.argv.includes('--cutoff')
 const out=process.env.OUT||'/tmp/booking-play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -45,7 +46,7 @@ const initial=checkpoint(slots[startSlot])
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,cutoff,choices,browser:browser.version(),sha256:hash(body),checkpoint:hash(initial),runs:[],errors:[],passed:false}
+const report={baseline,cutoff,choices,guided,browser:browser.version(),sha256:hash(body),checkpoint:hash(initial),runs:[],errors:[],passed:false}
 async function measureEast(page){
   const east=page.locator('#passageReview section').first()
   const text=await east.innerText()
@@ -74,7 +75,7 @@ async function measureEast(page){
   })
   assert.ok(positions.lineVisible)
   assert.deepEqual(positions.buttonsVisible,[true,true,true])
-  if(baseline)assert.equal(positions.booked,null)
+  if(baseline&&!guided)assert.equal(positions.booked,null)
   else{
     assert.match(text,/ETA 06:26:46 UTC/)
     assert.match(text,/Traffic 06:14:19–06:16:05 UTC/)
@@ -84,6 +85,28 @@ async function measureEast(page){
     assert.ok(unbooked.width>0&&unbooked.left>closure.right)
   }
   return positions
+}
+async function checkGuided(page){
+  const review=page.locator('#passageReview')
+  const east=review.locator('section').first(),west=review.locator('section').last()
+  assert.match(await west.innerText(),/No entry if switched without steering/)
+  if(baseline){
+    assert.doesNotMatch(await review.innerText(),/06:27:07|06:28:25|194 s lost/)
+    return
+  }
+  for(const [section,text] of [[east,'194 s lost'],[west,'Auto 9 kn · Est. finish 06:27:07 UTC'],
+    [west,'If West booked · 90 s · 06:28:25 UTC']]){
+    const line=section.locator('p').filter({hasText:text})
+    assert.equal(await line.count(),1,text)
+    // Test the ends of each rendered line before scrolling or moving focus.
+    assert.ok(await line.evaluate(p=>{
+      const range=document.createRange()
+      range.selectNodeContents(p)
+      const rects=Array.from(range.getClientRects())
+      return rects.length&&rects.every(({left,right,top,bottom})=>
+        [left+1,right-1].every(x=>p.contains(document.elementFromPoint(x,(top+bottom)/2))))
+    }),text)
+  }
 }
 async function checkCutoff(page,review,time,booked){
   const panel=page.locator('#passageReview')
@@ -221,12 +244,49 @@ async function play(width,height,scale,choice,time=510,raw=initial){
   run.east=await measureEast(p)
   assert.deepEqual(await paused(),run.before)
   assert.equal(await slot(),raw)
-  if(choice==='keep')await press('Escape')
+  if(guided){
+    assert.equal(run.before.mode,'Sable · Auto · East exit')
+    assert.equal(run.before.speed,'9')
+    await checkGuided(p)
+    assert.doesNotMatch(run.review,/ceasefire|statement|06:45 UTC|09:26/i)
+    await p.locator('#passageReview [data-act=confirmPassage]').press('Enter')
+    await p.clock.fastForward(2000)
+    run.manual=await paused()
+    assert.deepEqual(run.manual,{...run.before,mode:'Sable · Manual helm'})
+    assert.equal(await slot(),raw)
+    if(choice==='keep')await shot('manual')
+    run.manualReview=await compare()
+    assert.deepEqual(await paused(),run.manual)
+    assert.equal(await slot(),raw)
+    if(choice==='keep')await shot('manual-review')
+    const guide=p.locator('#passageReview [data-act=guideReturn]')
+    if(baseline){
+      assert.equal(await guide.count(),0)
+      return p.close()
+    }
+    assert.equal(await guide.count(),1)
+    assert.equal(await guide.innerText(),'Auto to West exit · 9 kn')
+    assert.ok(await guide.isVisible()&&await guide.isEnabled())
+    await guide.press('Enter')
+    await p.clock.fastForward(2000)
+    run.west=await paused()
+    assert.equal(run.west.mode,'Sable · Auto · West exit')
+    assert.equal(run.west.speed,'9')
+    run.westReview=await compare()
+    if(choice==='keep')await shot('west')
+    assert.deepEqual(await paused(),run.west)
+    assert.equal(await slot(),raw)
+    assert.match(run.westReview,/Book West exit · 90 s/)
+    assert.match(run.westReview,/Estimated finish 06:27:07 UTC/)
+    assert.match(run.westReview,/If booked 06:28:25 UTC/)
+  }
+  if(choice==='keep'&&guided)await p.locator('#passageReview [data-act=close]').press('Enter')
+  else if(choice==='keep')await press('Escape')
   else await p.locator('#panel [data-act=bookExit]').press('Enter')
   await p.clock.fastForward(2000)
   assert.ok(!await p.isVisible('#panel[open]'))
   run.after=await paused()
-  assert.deepEqual(run.after,run.before)
+  assert.deepEqual(run.after,run.west??run.before)
   assert.equal(await slot(),raw)
   await shot(choice)
   if(choice==='book'){
@@ -236,30 +296,32 @@ async function play(width,height,scale,choice,time=510,raw=initial){
     const saved=await slot()
     run.booking=decode(saved).replay.state.battle.exitBooking
     assert.equal(run.booking.time,510)
+    if(guided)assert.equal(run.booking.lane,'alternate')
     await p.reload()
     await restore()
     assert.equal(await slot(),saved)
     run.reloaded=await paused()
-    assert.deepEqual(run.reloaded,run.before)
+    assert.deepEqual(run.reloaded,run.after)
     await shot('reloaded')
   }
   run.saved=hash(await slot())
   await press('Space')
   for(let i=0;i<5;i++)await press('t')
   assert.equal(await p.innerText('#top [data-act=rate]'),'32×')
-  for(let i=0;i<120&&!await p.isVisible('#panel[open]');i++)await p.clock.fastForward(500)
+  for(let i=0;i<120&&!await p.isVisible('#panel[open]');i++)await p.clock.fastForward(guided?1000:500)
   run.clock=await p.innerText('#clock')
   await shot(choice+'-arrival')
   const settled=decode(await slot())
   run.calendar=settled.career.calendar
   run.arrival=settled.career.secondReport
-  assert.equal(run.clock,choice==='keep'?'38:29':'28:15')
-  assert.equal(run.arrival.time,choice==='keep'?2309:1695)
+  const expected=guided?(choice==='keep'?1627:1705):(choice==='keep'?2309:1695)
+  assert.equal(run.clock,new Date(expected*1000).toISOString().slice(14,19))
+  assert.equal(run.arrival.time,expected)
   assert.equal(run.calendar,'1984-06-19T06:'+run.clock+'Z')
   await p.close()
 }
 try{
-  const cases=choices?[['seek-book',510],['seek',566],['seek-escape',566],['live',566],['paused',566]]:
+  const cases=guided?(baseline?[['keep']]:[['keep'],['book']]):choices?[['seek-book',510],['seek',566],['seek-escape',566],['live',566],['paused',566]]:
     cutoff?[['booked',566],['open',565],['closed',566],['expired',720]]:[['book'],['keep']]
   for(const [choice,time] of cases){
     const raw=choices||cutoff?checkpoint(slots[startSlot],time,choice==='booked'):initial
