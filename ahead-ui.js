@@ -67,7 +67,7 @@ export function mountAhead(panel,toggle,refresh,link){
     if(!open){
       opener=shell&&active!==document.body&&!active.closest('#patrolDesk')?active:null
     }else if(panel.contains(active)){
-      const fallback=shell?document.getElementById('stationsToggle'):toggle
+      const fallback=shell?document.getElementById('ownSystems'):toggle
       const target=opener?.getClientRects().length&&!opener.disabled?opener:fallback
       target.focus({preventScroll:true})
     }

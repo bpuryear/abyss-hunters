@@ -95,11 +95,17 @@ async function check(browser,width,height,scale){
     if(await p.isVisible('#game.exterior')!==(view==='exterior'))await press('v')
     await p.clock.fastForward(100)
     await p.waitForSelector(view==='exterior'?'#game.exterior #sea':'#game:not(.exterior) #map')
-    for(const prior of ['Stations','Camera']){
-      await click('#stationsToggle')
-      if(prior==='Camera')await click('#deskBody button:text-is("Camera")')
+    const systems=baseline?'Stations':'Systems',root=baseline?'#stationsToggle':'#ownSystems'
+    for(const prior of [systems,baseline||view==='exterior'?'Camera':'Tools']){
+      const opener=baseline||prior===systems?root:prior==='Camera'?'#cameraToggle':'#chartTools'
+      if(baseline)await click(opener)
+      else{
+        await p.locator(opener).press('Space')
+        assert.ok(await p.isVisible('[data-act=pause].active'))
+      }
+      if(baseline&&prior==='Camera')await click('#deskBody button:text-is("Camera")')
       assert.equal(await page(),prior)
-      if(prior==='Stations')await click(listen)
+      if(prior===systems)await click(listen)
       else await press('u')
       run[prior]={page:await page(),hits:await hits(channels),mix:await focused(channels[0])}
       console.log(width,view,prior,run[prior])
@@ -107,7 +113,7 @@ async function check(browser,width,height,scale){
       if(baseline){
         if(await page())await press('Escape')
         if(await p.isVisible('#listening'))await press('u')
-        if(prior==='Stations'||view==='exterior')assert.deepEqual(run[prior].hits,channels.map(()=>'deskBody'))
+        if(prior===systems||view==='exterior')assert.deepEqual(run[prior].hits,channels.map(()=>'deskBody'))
         continue
       }
       assert.equal(run[prior].page,'Listen')
@@ -120,10 +126,10 @@ async function check(browser,width,height,scale){
       run[prior].chosen=await selected('drive')
       if(prior==='Camera')await shot('drive')
       assert.equal(await p.getAttribute(channels[2],'aria-pressed'),'true')
-      if(prior==='Stations')await click('#deskClose')
+      if(prior===systems)await click('#deskClose')
       else await press('u')
       assert.equal(await page(),prior)
-      assert.ok(await focused(prior==='Stations'?listen:'#deskClose'))
+      assert.ok(await focused(prior===systems?listen:'#deskClose'))
       await press('u')
       assert.ok(await focused(channels[0]))
       assert.equal(await p.getAttribute(channels[0],'aria-pressed'),'true')
@@ -131,7 +137,7 @@ async function check(browser,width,height,scale){
       assert.equal(await page(),prior)
       await press('Escape')
       assert.equal(await page(),null)
-      assert.ok(await focused('#stationsToggle'))
+      assert.ok(await focused(opener))
       run[prior].returns=true
     }
     if(baseline)continue
@@ -140,7 +146,7 @@ async function check(browser,width,height,scale){
     assert.equal(await p.innerText('#deskClose'),'Close')
     await press('u')
     assert.equal(await page(),null)
-    assert.ok(await focused('#stationsToggle'))
+    assert.ok(await focused(root))
     await press('u')
     await press('k')
     assert.ok(await p.isVisible('#allLog'))
@@ -152,7 +158,8 @@ async function check(browser,width,height,scale){
     await p.waitForFunction(()=>document.querySelector('#allLog').scrollTop>0,null,{polling:100})
     run.watchScroll=await p.locator('#allLog').evaluate(el=>el.scrollTop)
     await press('Escape')
-    await click('#ownWeapons')
+    await p.locator('#ownWeapons').press('Space')
+    assert.ok(await p.isVisible('[data-act=pause].active'))
     await click('#contactToggle')
     assert.equal(await page(),'Contacts')
     assert.ok(await p.isVisible('#weaponDrawer'))
@@ -168,6 +175,15 @@ async function check(browser,width,height,scale){
     assert.ok(!await p.isVisible('#weaponDrawer'))
     assert.equal(await p.innerText('#clock'),'01:26')
     run.paired=true
+    if(view==='exterior'){
+      await p.locator('#cameraToggle').focus()
+      await press('v')
+      assert.ok(await focused('[data-act=external]'))
+      await p.locator('#chartTools').focus()
+      await press('v')
+      assert.ok(await focused('[data-act=chart]'))
+      run.viewFocus=true
+    }
   }
   await p.close()
 }

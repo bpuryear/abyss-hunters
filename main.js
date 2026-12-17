@@ -118,7 +118,7 @@ import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
 import {mountHelm,helmMode,helmMotion} from './helm.js'
-import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
+import {createIcons,Radar,Crosshair,Map as ChartMap,Binoculars,BookOpen,Settings,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,patrolSnapshot,unchangedPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,passageResult,previousPassage,gateOrders,schedule} from "./operations.js"
 import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance,waypointRadius} from './sim.js'
@@ -127,7 +127,7 @@ import {chart} from './chart.js'
 import {createSound} from './sound.js'
 
 const $=id=>document.getElementById(id),act=k=>document.querySelector('[data-act="'+k+'"]')
-const icons=()=>createIcons({icons:{FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause}})
+const icons=()=>createIcons({icons:{Radar,Crosshair,Map:ChartMap,Binoculars,BookOpen,Settings,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause}})
 const panel=$('panel'),crewCaption=$('crewCaption')
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
@@ -190,12 +190,12 @@ function updateListening(){
 }
 function toggleListening(open){
   if(!open&&$('patrolDesk').contains($('listening')))return desk.back()
-  if(open&&!$('boatCommand').hidden)desk.listen()
+  if(open&&$('game').classList.contains('patrolShell'))desk.listen()
   listening=open
   if(!open)listenFocus='mix'
   refresh()
   if(listening)$('listening').querySelector('[data-listen='+listenFocus+']').focus({preventScroll:true})
-  else (listenButton.getClientRects().length?listenButton:$('stationsToggle')).focus({preventScroll:true})
+  else (listenButton.getClientRects().length?listenButton:$('ownSystems')).focus({preventScroll:true})
 }
 let seaRequest
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now()
@@ -501,11 +501,11 @@ function setWeapons(open){
   $(open?'closeWeapons':'ownWeapons').focus({preventScroll:true})
 }
 $('centerSable').onclick=()=>returnToSable()
-$('ownWeapons').onclick=()=>setWeapons($('weaponDrawer').hidden)
+$('ownWeapons').onclick=()=>$('boatCommand').hidden?desk.weapons():setWeapons($('weaponDrawer').hidden)
 $('closeWeapons').onclick=()=>setWeapons(false)
 function updateBoatCommand(active){
   const hub=$('boatCommand')
-  $('contactToggle').hidden=!active
+  $('ownWeapons').setAttribute('aria-controls',active?'weaponDrawer':'patrolDesk')
   if(active){
     if(hub.hidden){
       hub.hidden=false
@@ -514,6 +514,7 @@ function updateBoatCommand(active){
     updateCell($('ownSystems').lastElementChild,hullState(s)==='Sound'?'Hull '+s.hull+'%':hullState(s))
   }else if(!hub.hidden){
     hub.hidden=true
+    $('ownWeapons').classList.remove('ready')
     $('weaponDrawer').hidden=true
     $('ownWeapons').setAttribute('aria-expanded','false')
     $('battle').append($('tubePanel'),act('fire'))
@@ -1099,7 +1100,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
       <summary>Helm and chart controls</summary>
       <p><b>Helm</b> · Select Heading or Depth and use the arrows. Enter sets the order. Escape cancels it. Select a speed bell to order it immediately.</p>
       <p><b>Chart</b> · Tab to the chart. Pan with arrows, zoom with + and − and return to Sable with Home. Press Enter to browse names with ↑ and ↓. Enter selects and Escape returns.${s.battle?.reports166?' In Measure, Enter marks the center and Shift+arrows pan in smaller steps.':''}</p>
-      <p><b>Orders</b> · Select the task for Orders. Open Stations for contacts and chart tools. The O and H layout shortcuts have retired.</p>
+      <p><b>Orders</b> · Select the task for Orders. Use Contacts for reports. Camera controls appear in Exterior and Chart tools on the chart. The O and H layout shortcuts have retired.</p>
     </details>`:''
     html='<div class="briefBody">'+html+controls+'</div>'
   }
@@ -1341,6 +1342,10 @@ $('dismissTips').onclick=()=>{
 }
 function patrolShell(active,objective,inlineDamage,commandLine,projection){
   const game=$('game')
+  if(active!==game.classList.contains('patrolShell')){
+    if(active)$('top').querySelector('.timer').append(act('menu'))
+    else $('top').prepend(act('menu'))
+  }
   game.classList.toggle('patrolShell',active)
   if(!active){
     // Photo temporarily covers the station. Preserve its controls and scroll.
@@ -1624,7 +1629,7 @@ function refresh(){
     const expiry=s.single&&shell&&(crewNotice?.text||recentPatchExpiry(s,review))
     const prompt=s.single?updateCrew(s,projection,$,act,expiry):null
     if(choice&&(!prompt||choice.disabled)){
-      const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('stationsToggle'):$('deskClose')
+      const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
       fallback.focus()
     }
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
@@ -1795,8 +1800,13 @@ function refresh(){
   updateWake(s,$,act,paused,inWake())
   updateBoatCommand(shell&&!!s.battle?.career?.war)
   if(shell&&priorFocus===act('trackWeapon')&&priorFocus.hidden)
-    $(external?'centerSable':'stationsToggle').focus({preventScroll:true})
+    $(external?'centerSable':'ownSystems').focus({preventScroll:true})
   updateLaunch(s,$,act,paused,inWake())
+  if(shell&&$('boatCommand').hidden){
+    const note=$('weaponDuty')
+    note.hidden=!act('fire').hidden
+    if(!note.hidden)updateCell(note,s.battle.duty?'Weapons unavailable on this assignment.':'Select a target in Contacts.')
+  }
   // Report expiry can retire a button while the crew is still on watch.
   if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
     $('weaponTarget').focus()
@@ -2267,7 +2277,7 @@ function setPhoto(on,keep=false){
   if(on)act('leavePhoto').focus({preventScroll:true})
   else{
     // A resize can retire the source station while Photo is open.
-    const fallback=$('game').classList.contains('patrolShell')?$('stationsToggle'):act('photo')
+    const fallback=$('game').classList.contains('patrolShell')?$('ownSystems'):act('photo')
     const target=photoOpener!==document.body&&photoOpener?.getClientRects().length&&!photoOpener.disabled
       ?photoOpener:fallback
     photoOpener=null
@@ -3725,7 +3735,7 @@ document.onkeydown=e=>{
       $('toggleAhead').click()
       return
     }
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, #helm button, #helm input, #depthAhead button'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, #ownWeapons, #ownSystems, #cameraToggle, #chartTools, #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

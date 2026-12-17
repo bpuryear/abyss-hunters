@@ -35,7 +35,7 @@ async function test(width,height,scale){
   assert.equal(await time(),clock(0))
   const initial=await helm()
   assert.ok(initial)
-  for(const [station,trigger] of [['brief','#patrolTaskNow'],['damage','#stationsToggle'],['changeLane','#patrolTaskNow']]){
+  for(const [station,trigger] of [['brief','#patrolTaskNow'],['damage','#ownSystems'],['changeLane','#patrolTaskNow']]){
     if(!await p.isVisible('#patrolDesk [data-act='+station+']'))await enter(trigger)
     const button=p.locator('#patrolDesk [data-act='+station+']')
     await button.focus()

@@ -38,15 +38,14 @@ async function play(width,height,scale,journal){
   if(!await p.isVisible('#game.exterior #sea'))await press('v')
   if(journal){
     run.journal=journal
-    await p.locator('#stationsToggle').focus()
-    await press('Space')
+    await use('[data-act=pause]')
     if(journal==='combat')await press('c')
     await tick(1200)
     if(journal==='combat'){
       assert.ok(await p.isVisible('#combatDesk'))
       await press('Escape')
     }
-    await press('Space')
+    await use('[data-act=pause]')
     await p.waitForSelector('[data-act=pause].active')
     const read=()=>p.evaluate(()=>({
       clock:document.querySelector('#clock').innerText,
@@ -78,7 +77,7 @@ async function play(width,height,scale,journal){
     return
   }
   const anchors=['#helm','#headingEdit','#speedEdit','#depthEdit','#patrolTaskNow','#clock',
-    '[data-act=pause]','[data-act=rate]','[data-act=chart]','[data-act=watchHistory]','#stationsToggle']
+    '[data-act=pause]','[data-act=rate]','[data-act=chart]','[data-act=watchHistory]','#ownSystems','#contactToggle','#ownWeapons']
   await p.evaluate(async selectors=>{
     await document.fonts.ready
     window.anchors=selectors.map(sel=>document.querySelector(sel))
@@ -108,7 +107,7 @@ async function play(width,height,scale,journal){
     if(recordVideo)await p.waitForTimeout(450)
     if(label==='combat'||label==='paused')await p.screenshot({path:out+'/'+width+'-'+label+'.png'})
   }
-  await p.locator('#stationsToggle').focus()
+  await p.locator('#ownSystems').focus()
   await sample('paused')
   await press('c')
   await sample('combat')
@@ -118,7 +117,7 @@ async function play(width,height,scale,journal){
     await press('c')
     await press('Escape')
     await sample('escape')
-    await p.click('#stationsToggle')
+    await p.click('#ownSystems')
     await p.click('#deskBody [data-act=combat]')
     await sample('pointer')
     await p.mouse.click(width/2,height/2)
@@ -191,7 +190,7 @@ try{
         if(open){
           assert.equal(step.focus,'deskClose')
           for(const act of ['standhold','standpump','standpatch','director'])assert.equal(step.actions.filter(k=>k===act).length,1)
-        }else assert.equal(step.focus,'stationsToggle')
+        }else assert.equal(step.focus,'ownSystems')
       }
       assert.equal(steps.length,6)
     }

@@ -1,4 +1,4 @@
-#crewCaption,#stationsToggle,#patrolTaskNow,#nextChange,#orderDetails{display:none}
+#top .stations :is(#contactToggle,#ownWeapons,#ownSystems,svg),#cameraToggle,#chartTools,#crewCaption,#patrolTaskNow,#nextChange,#weaponDuty,#orderDetails{display:none}
 #game.photo #patrolDesk,#unitList em{display:none}
 #damageSheet #crewCaption:not(:empty){
   display:block;position:absolute;grid-row:2/3;bottom:8px;justify-self:center;z-index:1;
@@ -9,17 +9,14 @@
 #game:not(.patrolShell) #top [data-act=watchHistory] kbd::before{content:' ['}
 #game:not(.patrolShell) #top [data-act=watchHistory] kbd::after{content:']'}
 #game.single.patrolShell.folded:not(.photo){
-  & #top .stations kbd{
-    display:inline;margin-left:.32em;color:var(--mint);font:800 1em/1 var(--mono)
-  }
   --hud:#091923;--edge:#60828b;--key:#132c37;--mint:#92e9cf;
   position:relative;display:block;color:#fff5e5;font-variant-numeric:tabular-nums;
   & #stage{width:100%;height:100%}
   & #top{display:contents}
-  & #top :is(.nameplate,#weather,.rates,[data-act=menu],[data-act=nextEvent]),
-  & #top .stations button:not(#stationsToggle,[data-act=watchHistory],[data-act=chart],[data-act=external]),
+  & #top :is(.nameplate,#weather,.rates,[data-act=nextEvent]),
+  & #top .stations button:not(#contactToggle,#ownWeapons,#ownSystems,[data-act=watchHistory],[data-act=chart],[data-act=external]),
   & #top .stations .active,& #dispatch,& #stage :is(#zoom,#plotTools,#viewTools,#battle),
-  & #stage #watch[data-mode=own],& #watchLine:has(#crewCall[hidden]),& #watchLine>:not(#crewCall){display:none}
+  & #watchLine:has(#crewCall[hidden]),& #watchLine>:not(#crewCall){display:none}
   & #top button,& #patrolDesk button{
     background:var(--key);border:1px solid var(--edge);box-shadow:none;
     font:600 1rem/1.2 var(--display);height:auto;min-height:40px;padding:6px 12px;color:#fff5e5
@@ -36,7 +33,7 @@
   & #top .timer,& #top .stations{
     position:absolute;z-index:4;right:16px;margin:0;padding:4px;gap:4px;background:var(--hud);display:flex
   }
-  & #top .timer{top:16px;display:grid;grid-template-columns:auto auto auto}
+  & #top .timer{top:16px;display:grid;grid-template-columns:auto auto auto auto}
   & #top .timer #clock{
     background:none;box-shadow:none;color:#fff5e5;
     font:600 1.25rem/1.2 var(--display);font-variant-numeric:tabular-nums;padding:0 8px;margin:0;
@@ -51,17 +48,32 @@
   & #top .timer [data-act=pause]::after{content:'Running'}
   & #top .timer [data-act=pause].active{color:#ffcf88}
   & #top .timer [data-act=pause].active::after{content:'Paused'}
-  & #top .timer [data-act=rate],& #top #stationsToggle{display:block}
+  & #top .timer [data-act=rate]{display:block}
   & #nextChange:not(:empty){display:block;grid-column:1/-1;grid-row:2;padding:3px 8px;text-align:right}
-  & #top .stations{bottom:16px}
-  & #top #stationsToggle{order:4}
-  & #top .stations button[aria-expanded=true]{border-bottom:3px solid var(--mint)}
+  --bank-height:clamp(68px,4rem,88px);
+  & #top .stations{
+    bottom:16px;padding:0;gap:0;background:#0c191f;border:1px solid #51605e;
+    & button:not([hidden],.active){
+      display:grid;justify-items:center;align-content:center;gap:6px;
+      width:clamp(80px,5.25rem,112px);height:var(--bank-height);
+      background:transparent;border:0;border-left:1px solid #37474a;padding:0;
+      font:600 .875rem/1 var(--condensed);text-transform:uppercase;letter-spacing:.055em
+    }
+    & button:not([hidden],.active):hover{background:#203138}
+    & button[aria-expanded=true]{color:#edc67c;box-shadow:inset 0 -3px currentColor}
+    & button svg{display:block;width:25px;height:25px;stroke-width:1.5}
+    & button small{display:none}
+    & #ownWeapons.ready svg{display:none}
+    & #ownWeapons.ready::before{
+      content:'Ready';font:700 .85rem/25px var(--condensed);color:#ffcf88
+    }
+  }
   & #crewCaption:not(:empty){
     display:block;position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);
     background:var(--hud);color:#fff5e5;font:600 1rem/1.3 var(--display);padding:8px 12px;
     text-align:center;max-width:24vw
   }
-  --message-bottom:72px;
+  --message-bottom:calc(var(--bank-height) + 26px);
   & #stage #hint{
     position:absolute;right:16px;left:auto;bottom:var(--message-bottom);top:auto;transform:none;
     width:auto;max-width:360px;white-space:normal;background:var(--hud);color:#ffcf88;
@@ -83,8 +95,20 @@
     & #quickTip{display:none}
     &:has(#quickHint[hidden])::before,& #quickHint::before{content:'Enter · Chart names'}
   }
+  &:not(.exterior) #stage #watch{display:none}
   & #stage #watch{top:96px;left:16px}
-  & #stage #watch[data-mode=own]>:not(#lookDirection){display:none}
+  & #stage #watch[data-mode=own]{padding:0;border:none;background:none}
+  & #stage #watch[data-mode=own]>:not(#lookDirection,#cameraToggle){display:none}
+  & #stage #watch[data-mode=own]:not(.orbiting,[data-camera]) #lookDirection{display:none}
+  & #stage #watch #cameraToggle,&:not(.exterior) #top #chartTools{
+    display:inline-flex;align-items:center;min-height:36px;pointer-events:auto;
+    background:var(--hud);font:600 .94rem var(--condensed);letter-spacing:.05em;text-transform:uppercase;
+    border:1px solid #506369;padding:5px 10px;color:#fff5e5
+  }
+  & #stage #watch:not([data-mode=own]) #cameraToggle{margin-left:8px}
+  &:not(.exterior) #top #chartTools{position:absolute;left:var(--task-left);top:90px;z-index:4}
+  & #stage #watch #cameraToggle:is(:hover,[aria-expanded=true]),
+  & #top #chartTools:is(:hover,[aria-expanded=true]){color:#edc67c;border-color:currentColor}
   &.exterior #stage #watch[data-mode=own]:not([hidden]):has(#lookDirection:not(:empty)):is(.orbiting,[data-camera]){
     display:block;background:var(--hud);border:0;text-shadow:none;
     & #lookDirection{margin:0;padding:0;border:0;font:600 1rem/1.2 var(--display)}
@@ -107,7 +131,7 @@
   /* Keep station headings and Close visible. Let the whole desk scroll on screens
      too short for a header and a usable row. */
   @media (min-height:420px){
-    & #patrolDesk:is([data-page=Stations],[data-page=Combat],[data-page=Camera],[data-page=Names],[data-page=Contacts]){
+    & #patrolDesk:is([data-page=Systems],[data-page=Combat],[data-page=Camera],[data-page=Names],[data-page=Contacts]){
       display:grid;grid-template-rows:auto minmax(0,1fr);overflow:clip;
       & #deskBody{
         overflow:auto;overscroll-behavior:contain;
@@ -115,14 +139,6 @@
         margin:-5px;padding:5px
       }
     }
-  }
-  /* Keep the lower stations in sight and follow the same order as Tab. */
-  & #patrolDesk[data-page=Stations]{
-    width:clamp(340px,20rem,408px);
-    & #deskBody{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content}
-    & #deskBody button{padding-inline:5px;overflow-wrap:anywhere}
-    & .wide,& [data-act=menu]:nth-child(odd of button:not([hidden],.wide)){grid-column:1/-1}
-    & [data-act=menu] svg{margin-right:6px}
   }
   & #patrolDesk:is([data-page=Names],[data-page=Contacts]){
     & #unitList:not([hidden]){display:grid;gap:6px;margin:0}
@@ -163,7 +179,6 @@
       & span{grid-column:1/3}
       & small{grid-column:3}
     }
-    & .observationOnly{display:none}
     & #surveyStations:not([hidden]){display:grid;gap:6px}
     & #deskBody #surveyStations [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     & #surveyStations output:empty{display:none}
@@ -190,6 +205,7 @@
   & #patrolDesk[data-page=Time]{bottom:auto;top:112px}
   & #patrolDesk header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
   & #deskBody{display:grid;gap:6px}
+  & #deskBody #weaponDuty:not([hidden]){display:block;font:500 1rem/1.3 var(--display)}
   & #deskBody :is(#orderDetails,#mainLane,#alternateLane){display:block;white-space:pre-line;line-height:1.45}
   & #deskBody :is(#mainStatus,#supportStatus):not([hidden]){display:block;font-size:.88rem;font-weight:400}
   & #deskBody small,& #deskBody strong{display:block}
@@ -208,7 +224,6 @@
     &:not(.exterior) #depthAhead:not([hidden]){top:96px;bottom:auto}
   }
 }
-#patrolDesk [data-act=menu]::after{content:'Patrol menu'}
 #patrolDesk #weather{display:block;margin-left:0}
 #patrolDesk #groupWatch:not([hidden]){display:grid;gap:4px}
 #patrolDesk #helmColumn:not([hidden]){display:grid;gap:4px}
@@ -270,7 +285,7 @@
     }
     & #watchLine:has(#crewCall:not([hidden])){max-width:calc(50vw - 84px)}
     /* Leave the starting exit marker clear of the open station list. */
-    & #patrolDesk[data-page=Stations],
+    & #patrolDesk[data-page=Systems],
     &.manualOrders #patrolDesk[data-page=Orders]{max-width:calc(50vw - 84px)}
   }
 }

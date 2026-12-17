@@ -84,8 +84,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
   }
   async function contacts(){
     if(await desk.isVisible())return
-    await use('#stationsToggle')
-    await desk.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+    await use('#contactToggle')
   }
   const drawer=p.locator('#weaponDrawer:visible')
   async function weapons(){

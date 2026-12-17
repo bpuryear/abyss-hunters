@@ -255,6 +255,7 @@ export function mountHelm(container,command,{navigation,inWatch}){
       if(key==='heading')alert=s.battle?.guided?'Auto helm':sealedHelm(s)||waypointControls(s)?'Manual helm':''
       if(key==='speed'){
         if(blocked)alert=s.battle?.repairResume?'16 kn queued':''
+        else if(limit.cause==='Drive'&&s.speed>limit.max&&s.targetSpeed>=limit.max)alert='Slowing to '+limit.max+' kn'
         else if(limit.cause)alert=limit.cause+' max '+limit.max+' kn'
       }
       if(key==='depth'){

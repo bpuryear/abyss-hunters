@@ -27,7 +27,6 @@ export function updateLaunch(s,$,act,paused,following){
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
   fire.disabled=!ready||!same||!available(s,v,prep.kind)
-  fire.classList.remove('observationOnly')
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same

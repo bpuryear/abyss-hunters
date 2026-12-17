@@ -45,8 +45,7 @@ async function play(width,height,scale,seed=4){
   await press('Space')
   await p.waitForSelector('[data-act=pause].active')
   if(!await p.isVisible('#game.exterior #sea'))await press('v')
-  await use('#stationsToggle')
-  await p.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+  await use('#contactToggle')
   if(process.argv.includes('--stations')){
     // Verify the helm still belongs to Sable when the camera follows another vessel.
     const row=p.locator(seed===4?'#unitList [data-unit=C06]':'#unitList [data-unit=P9]')

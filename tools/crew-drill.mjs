@@ -116,7 +116,7 @@ async function drill(width,height,scale){
   await chart('restored')
   if(baseline)await press('Shift+d')
   else{
-    await click('#stationsToggle')
+    await click('#ownSystems')
     const stations=await shot('stations')
     stations.damage=await p.innerText('#deskBody [data-act=damage]')
     stations.support=await p.innerText('#deskBody [data-act=supportDeck]')

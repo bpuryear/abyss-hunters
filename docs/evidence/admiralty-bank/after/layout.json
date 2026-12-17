@@ -1,0 +1,2064 @@
+{
+  "sha256": "ec9d505e8e7f86f65e99250c5b42eb8c1dab025584f6a3d0170605b5c3394621",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "reduceMotion": false,
+      "steps": [
+        {
+          "label": "paused",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1098.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1191.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1319.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "combat",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1098.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1191.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1319.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "deskClose",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "deskClose",
+          "visible": true,
+          "page": "Combat",
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "return",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1098.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1191.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1319.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "escape",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1098.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1191.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1319.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "pointer",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1098.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1191.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1319.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "deskClose",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "deskClose",
+          "visible": true,
+          "page": "Combat",
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "outside",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              171.828125,
+              67.1875
+            ],
+            "#clock": [
+              1098.65625,
+              25.59375,
+              88.984375,
+              28.796875
+            ],
+            "[data-act=pause]": [
+              1191.640625,
+              20,
+              124.046875,
+              40
+            ],
+            "[data-act=rate]": [
+              1319.6875,
+              20,
+              46.3125,
+              40
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        }
+      ],
+      "depth": "38",
+      "crew": [
+        "hold",
+        "pump",
+        "patch",
+        "hold"
+      ],
+      "photoReturn": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "reduceMotion": false,
+      "steps": [
+        {
+          "label": "paused",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1613.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1694.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1807.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "combat",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1613.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1694.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1807.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "deskClose",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "deskClose",
+          "visible": true,
+          "page": "Combat",
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "return",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1613.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1694.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1807.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "escape",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1613.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1694.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1807.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "pointer",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1613.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1694.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1807.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "deskClose",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "deskClose",
+          "visible": true,
+          "page": "Combat",
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "outside",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              1613.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1694.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1807.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        }
+      ],
+      "depth": "38",
+      "crew": [
+        "hold",
+        "pump",
+        "patch",
+        "hold"
+      ],
+      "photoReturn": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "reduceMotion": true,
+      "steps": [
+        {
+          "label": "paused",
+          "boxes": {
+            "#helm": [
+              16,
+              592,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              592,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              592,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              592,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              973.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1054.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1167.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1011,
+              635,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1095,
+              635,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1179,
+              635,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              843,
+              635,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              927,
+              635,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "combat",
+          "boxes": {
+            "#helm": [
+              16,
+              592,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              592,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              592,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              592,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              973.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1054.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1167.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1011,
+              635,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1095,
+              635,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1179,
+              635,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              843,
+              635,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              927,
+              635,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "deskClose",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "deskClose",
+          "visible": true,
+          "page": "Combat",
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "return",
+          "boxes": {
+            "#helm": [
+              16,
+              592,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              592,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              592,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              592,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              973.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1054.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1167.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1011,
+              635,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1095,
+              635,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1179,
+              635,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              843,
+              635,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              927,
+              635,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "escape",
+          "boxes": {
+            "#helm": [
+              16,
+              592,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              592,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              592,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              592,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              973.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1054.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1167.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1011,
+              635,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1095,
+              635,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1179,
+              635,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              843,
+              635,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              927,
+              635,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "pointer",
+          "boxes": {
+            "#helm": [
+              16,
+              592,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              592,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              592,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              592,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              973.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1054.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1167.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1011,
+              635,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1095,
+              635,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1179,
+              635,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              843,
+              635,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              927,
+              635,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "deskClose",
+            "director",
+            "standhold",
+            "standpump",
+            "standpatch",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "deskClose",
+          "visible": true,
+          "page": "Combat",
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        },
+        {
+          "label": "outside",
+          "boxes": {
+            "#helm": [
+              16,
+              592,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              592,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              592,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              592,
+              112,
+              112
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              148.390625,
+              59.984375
+            ],
+            "#clock": [
+              973.484375,
+              28,
+              76.828125,
+              24
+            ],
+            "[data-act=pause]": [
+              1054.3125,
+              20,
+              108.75,
+              40
+            ],
+            "[data-act=rate]": [
+              1167.0625,
+              20,
+              42.9375,
+              40
+            ],
+            "[data-act=chart]": [
+              1011,
+              635,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1095,
+              635,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1179,
+              635,
+              84,
+              68
+            ],
+            "#contactToggle": [
+              843,
+              635,
+              84,
+              68
+            ],
+            "#ownWeapons": [
+              927,
+              635,
+              84,
+              68
+            ]
+          },
+          "same": true,
+          "actions": [
+            "patrolTaskNow",
+            "contactToggle",
+            "ownWeapons",
+            "chart",
+            "watchHistory",
+            "ownSystems",
+            "pause",
+            "rate",
+            "menu",
+            "cameraToggle",
+            "headingEdit",
+            "speedEdit",
+            "depthEdit"
+          ],
+          "focus": "ownSystems",
+          "visible": true,
+          "page": null,
+          "paused": true,
+          "clock": "00:00",
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "save": null
+        }
+      ],
+      "depth": "38",
+      "crew": [
+        "hold",
+        "pump",
+        "patch",
+        "hold"
+      ],
+      "photoReturn": true
+    }
+  ],
+  "errors": []
+}

@@ -43,7 +43,7 @@ try{
     const original=await orders()
     const skip=p.locator('#crewCall [data-act=declinePatch]')
     await skip.press(late?'Space':'Enter')
-    assert.ok(await p.locator('#stationsToggle:focus').count())
+    assert.ok(await p.locator('#ownSystems:focus').count())
     for(const view of ['chart','exterior']){
       if(view==='exterior'){
         await press('v')
@@ -71,7 +71,6 @@ try{
     }
     await press('v')
     await p.waitForSelector('#game:not(.exterior) #map:visible')
-    await p.locator('#stationsToggle').press('Enter')
     await p.getByText('Chart tools',{exact:true}).press('Enter')
     await p.locator('[data-act=waypoint]:visible').press('Enter')
     run.plot=await p.innerText('#hintText')

@@ -38,7 +38,7 @@ try{
     await p.focus(origin)
     for(let i=0;i<3;i++)await p.keyboard.down(key)
     await p.keyboard.up(key)
-    assert.ok(await p.isVisible((key==='j'?origin:'#stationsToggle')+':focus'))
+    assert.ok(await p.isVisible((key==='j'?origin:'#ownSystems')+':focus'))
     const after=await state()
     assert.deepEqual(after,{...before,offer:false,job:action==='patch'?'Drive patch · 30s':null})
     assert.equal(await save(),null)

@@ -5,7 +5,7 @@ export async function anchors(page){
   return page.evaluate(()=>{
     const selectors=['#helm','#headingEdit','#speedEdit','#depthEdit','#boatBar','#centerSable',
       '#ownWeapons','#ownSystems','#patrolTaskNow','#clock','[data-act=pause]','[data-act=rate]',
-      '#contactToggle','[data-act=chart]','[data-act=watchHistory]','#stationsToggle']
+      '#contactToggle','[data-act=chart]','[data-act=watchHistory]','[data-act=menu]']
     const nodes=selectors.map(s=>document.querySelector(s))
     window.originalControls??=nodes
     const boxes={},blocked=[]

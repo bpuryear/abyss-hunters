@@ -211,8 +211,6 @@ function updateUnitList(s,focusId,$,act,selected){
     if(row.getAttribute('aria-pressed')!==pressed)row.setAttribute('aria-pressed',pressed)
   })
   keepVisible?.scrollIntoView({block:'nearest'})
-  // Contacts carries this explanation on the row. Keep other status text.
-  act('fire').classList.toggle('observationOnly',!b.pending&&selected?.role==='Traffic')
   act('foeCam').disabled=!selected
   if(!selected){
     act('foeCam').textContent=b.reports166?'Contact':'No contact selected'

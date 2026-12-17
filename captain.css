@@ -285,16 +285,13 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
     color:#fff5e5;font:600 1rem/1.2 var(--display);font-variant-numeric:tabular-nums
   }
   & #boatBar{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    display:grid;
     background:var(--hud);border-top:2px solid var(--mint);border-bottom:1px solid var(--edge)
   }
-  & #boatBar #centerSable{display:grid;place-content:center;grid-template-columns:auto auto;gap:2px 6px;color:var(--mint);border-left:0}
+  & #boatBar #centerSable{display:grid;place-content:center;grid-template-columns:auto auto auto;align-items:center;gap:10px;color:var(--mint);border-left:0}
   & #centerSable strong{letter-spacing:.07em}
-  & #centerSable small{grid-column:1/-1}
-  & #top .stations #contactToggle:not([hidden]){display:block}
   & #patrolDesk[data-page=Contacts] #unitList time::before{content:'Report expires in '}
   & #patrolDesk[data-page=Contacts] #unitList time::after{content:''}
-  & #boatBar #ownSystems small{color:#c5d6db}
   & #boatBar svg{width:38px;height:20px}
   & #boatCommand button{
     background:var(--key);border:1px solid var(--edge);box-shadow:none;color:inherit;
@@ -302,9 +299,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   }
   & #boatBar button{padding-block:3px;border:0;border-left:1px solid var(--edge)}
   & #boatCommand button:enabled:hover{background:#204451}
-  & #boatBar button[aria-expanded=true]{box-shadow:inset 0 -3px var(--mint)}
   & #boatBar small{display:block;font-size:.84rem;color:var(--mint);margin-top:3px}
-  & #boatBar .ready small{color:#ffcb79}
   & #weaponDrawer:not([hidden]){
     display:grid;gap:8px;background:var(--hud);border:1px solid var(--edge);
     padding:12px;margin-bottom:6px;max-height:calc(100vh - var(--boat-top) - 192px);overflow:auto

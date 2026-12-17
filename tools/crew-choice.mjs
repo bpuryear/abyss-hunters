@@ -55,7 +55,7 @@ try{
       await p.waitForSelector('#game.exterior #sea:visible')
     }
     if(!narrow){
-      await p.locator('#stationsToggle').press('Enter')
+      await p.locator('#ownSystems').press('Enter')
       if(!open)await press('Escape')
     }
     const run={name,width,height,scale,key,action,open,nav:open?'Shift+Tab':'Tab',tabs:0}
@@ -93,7 +93,7 @@ try{
     if(!after.paused||after.clock!==before.clock)report.losses.push(name+' pause changed')
     run.activations=await clicks.jsonValue()
     if(run.activations.length!==1||run.activations[0]!==action)report.losses.push(name+' activation count')
-    const destination=baseline&&narrow?'pause':'stationsToggle'
+    const destination=baseline&&narrow?'pause':'ownSystems'
     if(!after.ring||after.focus!==destination||after.desk)report.losses.push(name+' focus not restored to '+destination)
     if(narrow&&after.paused&&!after.actions.length){
       await p.evaluate(()=>document.activeElement.blur())

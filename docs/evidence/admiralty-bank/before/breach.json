@@ -1,0 +1,1215 @@
+{
+  "baseline": true,
+  "sha256": "09a87e792821b6f97303e7e734b30c84131b99be16fcc9924c2a3374d2fbc4c0",
+  "runs": [
+    {
+      "kind": "120-patch-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "choice": "patch",
+      "pointer": true,
+      "offer": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1074,
+            "top": 107,
+            "right": 1424,
+            "bottom": 290.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 404.796875,
+            "bottom": 896
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 710.03125,
+            "right": 404.796875,
+            "bottom": 766.40625
+          },
+          "#wakeRun": {
+            "left": 559.421875,
+            "top": 14,
+            "right": 880.578125,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 193.09375,
+            "bottom": 164.8125
+          },
+          "#ownSystems": {
+            "left": 145.59375,
+            "top": 712.03125,
+            "right": 275.1875,
+            "bottom": 765.40625
+          },
+          "#ownWeapons": {
+            "left": 275.1875,
+            "top": 712.03125,
+            "right": 404.78125,
+            "bottom": 765.40625
+          },
+          "#contactToggle": {
+            "left": 997.734375,
+            "top": 840,
+            "right": 1107.046875,
+            "bottom": 880
+          },
+          "[data-act=chart]": {
+            "left": 1111.046875,
+            "top": 840,
+            "right": 1206.453125,
+            "bottom": 880
+          },
+          "[data-act=watchHistory]": {
+            "left": 1210.453125,
+            "top": 840,
+            "right": 1313.46875,
+            "bottom": 880
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 145.59375,
+            "bottom": 896
+          },
+          "#speedEdit": {
+            "left": 145.59375,
+            "top": 766.40625,
+            "right": 275.1875,
+            "bottom": 896
+          },
+          "#depthEdit": {
+            "left": 275.1875,
+            "top": 766.40625,
+            "right": 404.78125,
+            "bottom": 896
+          },
+          "[data-act=pause]": {
+            "left": 1204.8125,
+            "top": 23.625,
+            "right": 1348.8125,
+            "bottom": 63.625
+          },
+          "[data-act=rate]": {
+            "left": 1352.8125,
+            "top": 23.625,
+            "right": 1420,
+            "bottom": 63.625
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 712.03125,
+            "right": 145.59375,
+            "bottom": 765.40625
+          },
+          "[data-act=patch]": {
+            "left": 1087,
+            "top": 209.546875,
+            "right": 1284.609375,
+            "bottom": 240.546875
+          },
+          "[data-act=declinePatch]": {
+            "left": 1087,
+            "top": 248.546875,
+            "right": 1237.8125,
+            "bottom": 279.546875
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "pause",
+        "clock": "01:50",
+        "crew": "Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "wake": "Torpedo · Kelda",
+        "plan": "00:16 to report",
+        "watch": "TARGET · KELDA\nTorpedo camera"
+      },
+      "assigned": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1074,
+            "top": 107,
+            "right": 1424,
+            "bottom": 195.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 404.796875,
+            "bottom": 896
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 710.03125,
+            "right": 404.796875,
+            "bottom": 766.40625
+          },
+          "#wakeRun": {
+            "left": 559.421875,
+            "top": 14,
+            "right": 880.578125,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 193.09375,
+            "bottom": 164.8125
+          },
+          "#ownSystems": {
+            "left": 145.59375,
+            "top": 712.03125,
+            "right": 275.1875,
+            "bottom": 765.40625
+          },
+          "#ownWeapons": {
+            "left": 275.1875,
+            "top": 712.03125,
+            "right": 404.78125,
+            "bottom": 765.40625
+          },
+          "#contactToggle": {
+            "left": 997.734375,
+            "top": 840,
+            "right": 1107.046875,
+            "bottom": 880
+          },
+          "[data-act=chart]": {
+            "left": 1111.046875,
+            "top": 840,
+            "right": 1206.453125,
+            "bottom": 880
+          },
+          "[data-act=watchHistory]": {
+            "left": 1210.453125,
+            "top": 840,
+            "right": 1313.46875,
+            "bottom": 880
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 145.59375,
+            "bottom": 896
+          },
+          "#speedEdit": {
+            "left": 145.59375,
+            "top": 766.40625,
+            "right": 275.1875,
+            "bottom": 896
+          },
+          "#depthEdit": {
+            "left": 275.1875,
+            "top": 766.40625,
+            "right": 404.78125,
+            "bottom": 896
+          },
+          "[data-act=pause]": {
+            "left": 1204.8125,
+            "top": 23.625,
+            "right": 1348.8125,
+            "bottom": 63.625
+          },
+          "[data-act=rate]": {
+            "left": 1352.8125,
+            "top": 23.625,
+            "right": 1420,
+            "bottom": 63.625
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 712.03125,
+            "right": 145.59375,
+            "bottom": 765.40625
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "stationsToggle",
+        "clock": "01:50",
+        "crew": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nNo entry forecast",
+        "wake": "Torpedo · Kelda",
+        "plan": "00:16 to report",
+        "watch": "TARGET · KELDA\nTorpedo camera"
+      },
+      "savedHash": "5538b0f41bf3c19078f84c02ee132d3de3ffb0bca5ea0d2e19413090476acef8"
+    },
+    {
+      "kind": "120-timeout-keys",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "choice": "timeout",
+      "pointer": false,
+      "offer": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1074,
+            "top": 107,
+            "right": 1424,
+            "bottom": 290.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 404.796875,
+            "bottom": 896
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 710.03125,
+            "right": 404.796875,
+            "bottom": 766.40625
+          },
+          "#wakeRun": {
+            "left": 559.421875,
+            "top": 14,
+            "right": 880.578125,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 193.09375,
+            "bottom": 164.8125
+          },
+          "#ownSystems": {
+            "left": 145.59375,
+            "top": 712.03125,
+            "right": 275.1875,
+            "bottom": 765.40625
+          },
+          "#ownWeapons": {
+            "left": 275.1875,
+            "top": 712.03125,
+            "right": 404.78125,
+            "bottom": 765.40625
+          },
+          "#contactToggle": {
+            "left": 997.734375,
+            "top": 840,
+            "right": 1107.046875,
+            "bottom": 880
+          },
+          "[data-act=chart]": {
+            "left": 1111.046875,
+            "top": 840,
+            "right": 1206.453125,
+            "bottom": 880
+          },
+          "[data-act=watchHistory]": {
+            "left": 1210.453125,
+            "top": 840,
+            "right": 1313.46875,
+            "bottom": 880
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 145.59375,
+            "bottom": 896
+          },
+          "#speedEdit": {
+            "left": 145.59375,
+            "top": 766.40625,
+            "right": 275.1875,
+            "bottom": 896
+          },
+          "#depthEdit": {
+            "left": 275.1875,
+            "top": 766.40625,
+            "right": 404.78125,
+            "bottom": 896
+          },
+          "[data-act=pause]": {
+            "left": 1204.8125,
+            "top": 23.625,
+            "right": 1348.8125,
+            "bottom": 63.625
+          },
+          "[data-act=rate]": {
+            "left": 1352.8125,
+            "top": 23.625,
+            "right": 1420,
+            "bottom": 63.625
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 712.03125,
+            "right": 145.59375,
+            "bottom": 765.40625
+          },
+          "[data-act=patch]": {
+            "left": 1087,
+            "top": 209.546875,
+            "right": 1284.609375,
+            "bottom": 240.546875
+          },
+          "[data-act=declinePatch]": {
+            "left": 1087,
+            "top": 248.546875,
+            "right": 1237.8125,
+            "bottom": 279.546875
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "pause",
+        "clock": "01:50",
+        "crew": "Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "wake": "Torpedo · Kelda",
+        "plan": "00:16 to report",
+        "watch": "TARGET · KELDA\nTorpedo camera"
+      },
+      "last": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1074,
+            "top": 107,
+            "right": 1424,
+            "bottom": 290.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 404.796875,
+            "bottom": 896
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 710.03125,
+            "right": 404.796875,
+            "bottom": 766.40625
+          },
+          "#wakeRun": {
+            "left": 532.125,
+            "top": 14,
+            "right": 907.875,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 192.546875,
+            "bottom": 164.8125
+          },
+          "#ownSystems": {
+            "left": 145.59375,
+            "top": 712.03125,
+            "right": 275.1875,
+            "bottom": 765.40625
+          },
+          "#ownWeapons": {
+            "left": 275.1875,
+            "top": 712.03125,
+            "right": 404.78125,
+            "bottom": 765.40625
+          },
+          "#contactToggle": {
+            "left": 997.734375,
+            "top": 840,
+            "right": 1107.046875,
+            "bottom": 880
+          },
+          "[data-act=chart]": {
+            "left": 1111.046875,
+            "top": 840,
+            "right": 1206.453125,
+            "bottom": 880
+          },
+          "[data-act=watchHistory]": {
+            "left": 1210.453125,
+            "top": 840,
+            "right": 1313.46875,
+            "bottom": 880
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 145.59375,
+            "bottom": 896
+          },
+          "#speedEdit": {
+            "left": 145.59375,
+            "top": 766.40625,
+            "right": 275.1875,
+            "bottom": 896
+          },
+          "#depthEdit": {
+            "left": 275.1875,
+            "top": 766.40625,
+            "right": 404.78125,
+            "bottom": 896
+          },
+          "[data-act=pause]": {
+            "left": 1204.8125,
+            "top": 23.625,
+            "right": 1348.8125,
+            "bottom": 63.625
+          },
+          "[data-act=rate]": {
+            "left": 1352.8125,
+            "top": 23.625,
+            "right": 1420,
+            "bottom": 63.625
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 712.03125,
+            "right": 145.59375,
+            "bottom": 765.40625
+          },
+          "[data-act=patch]": {
+            "left": 1087,
+            "top": 209.546875,
+            "right": 1284.609375,
+            "bottom": 240.546875
+          },
+          "[data-act=declinePatch]": {
+            "left": 1087,
+            "top": 248.546875,
+            "right": 1237.8125,
+            "bottom": 279.546875
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "pause",
+        "clock": "02:07",
+        "crew": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "wake": "Torpedo · Kelda",
+        "plan": "Confirmed sunk · 02:06",
+        "watch": "TARGET · KELDA\nImpact camera"
+      },
+      "timeout": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1074,
+            "top": 107,
+            "right": 1424,
+            "bottom": 155
+          },
+          "#helm": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 404.796875,
+            "bottom": 896
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 710.03125,
+            "right": 404.796875,
+            "bottom": 766.40625
+          },
+          "#wakeRun": {
+            "left": 532.125,
+            "top": 14,
+            "right": 907.875,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 192.546875,
+            "bottom": 164.8125
+          },
+          "#ownSystems": {
+            "left": 145.59375,
+            "top": 712.03125,
+            "right": 275.1875,
+            "bottom": 765.40625
+          },
+          "#ownWeapons": {
+            "left": 275.1875,
+            "top": 712.03125,
+            "right": 404.78125,
+            "bottom": 765.40625
+          },
+          "#contactToggle": {
+            "left": 997.734375,
+            "top": 840,
+            "right": 1107.046875,
+            "bottom": 880
+          },
+          "[data-act=chart]": {
+            "left": 1111.046875,
+            "top": 840,
+            "right": 1206.453125,
+            "bottom": 880
+          },
+          "[data-act=watchHistory]": {
+            "left": 1210.453125,
+            "top": 840,
+            "right": 1313.46875,
+            "bottom": 880
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 766.40625,
+            "right": 145.59375,
+            "bottom": 896
+          },
+          "#speedEdit": {
+            "left": 145.59375,
+            "top": 766.40625,
+            "right": 275.1875,
+            "bottom": 896
+          },
+          "#depthEdit": {
+            "left": 275.1875,
+            "top": 766.40625,
+            "right": 404.78125,
+            "bottom": 896
+          },
+          "[data-act=pause]": {
+            "left": 1204.8125,
+            "top": 23.625,
+            "right": 1348.8125,
+            "bottom": 63.625
+          },
+          "[data-act=rate]": {
+            "left": 1352.8125,
+            "top": 23.625,
+            "right": 1420,
+            "bottom": 63.625
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 712.03125,
+            "right": 145.59375,
+            "bottom": 765.40625
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "stationsToggle",
+        "clock": "02:08",
+        "crew": "Drive patch window closed",
+        "wake": "Torpedo · Kelda",
+        "plan": "Confirmed sunk · 02:06",
+        "watch": "TARGET · KELDA\nImpact camera"
+      },
+      "savedHash": "0cdf3864969b4470d11312d3bf9c7a2786a54f427df0bdccbb3845f9b9465e99"
+    },
+    {
+      "kind": "150-patch-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "choice": "patch",
+      "pointer": false,
+      "offer": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1554,
+            "top": 107,
+            "right": 1904,
+            "bottom": 290.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 877.015625,
+            "right": 412,
+            "bottom": 944
+          },
+          "#wakeRun": {
+            "left": 799.421875,
+            "top": 14,
+            "right": 1120.578125,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 236.890625,
+            "bottom": 182.015625
+          },
+          "#ownSystems": {
+            "left": 148,
+            "top": 879.015625,
+            "right": 280,
+            "bottom": 943
+          },
+          "#ownWeapons": {
+            "left": 280,
+            "top": 879.015625,
+            "right": 412,
+            "bottom": 943
+          },
+          "#contactToggle": {
+            "left": 1400.9375,
+            "top": 1017.203125,
+            "right": 1531.15625,
+            "bottom": 1060
+          },
+          "[data-act=chart]": {
+            "left": 1535.15625,
+            "top": 1017.203125,
+            "right": 1647.96875,
+            "bottom": 1060
+          },
+          "[data-act=watchHistory]": {
+            "left": 1651.96875,
+            "top": 1017.203125,
+            "right": 1774.28125,
+            "bottom": 1060
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 944,
+            "right": 148,
+            "bottom": 1076
+          },
+          "#speedEdit": {
+            "left": 148,
+            "top": 944,
+            "right": 280,
+            "bottom": 1076
+          },
+          "#depthEdit": {
+            "left": 280,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "[data-act=pause]": {
+            "left": 1632,
+            "top": 27.28125,
+            "right": 1812,
+            "bottom": 71.28125
+          },
+          "[data-act=rate]": {
+            "left": 1816,
+            "top": 27.890625,
+            "right": 1900,
+            "bottom": 70.6875
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 879.015625,
+            "right": 148,
+            "bottom": 943
+          },
+          "[data-act=patch]": {
+            "left": 1567,
+            "top": 209.546875,
+            "right": 1764.609375,
+            "bottom": 240.546875
+          },
+          "[data-act=declinePatch]": {
+            "left": 1567,
+            "top": 248.546875,
+            "right": 1717.8125,
+            "bottom": 279.546875
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "pause",
+        "clock": "01:50",
+        "crew": "Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "wake": "Torpedo · Kelda",
+        "plan": "00:16 to report",
+        "watch": "TARGET · KELDA\nTorpedo camera"
+      },
+      "assigned": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1554,
+            "top": 107,
+            "right": 1904,
+            "bottom": 195.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 877.015625,
+            "right": 412,
+            "bottom": 944
+          },
+          "#wakeRun": {
+            "left": 799.421875,
+            "top": 14,
+            "right": 1120.578125,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 236.890625,
+            "bottom": 182.015625
+          },
+          "#ownSystems": {
+            "left": 148,
+            "top": 879.015625,
+            "right": 280,
+            "bottom": 943
+          },
+          "#ownWeapons": {
+            "left": 280,
+            "top": 879.015625,
+            "right": 412,
+            "bottom": 943
+          },
+          "#contactToggle": {
+            "left": 1400.9375,
+            "top": 1017.203125,
+            "right": 1531.15625,
+            "bottom": 1060
+          },
+          "[data-act=chart]": {
+            "left": 1535.15625,
+            "top": 1017.203125,
+            "right": 1647.96875,
+            "bottom": 1060
+          },
+          "[data-act=watchHistory]": {
+            "left": 1651.96875,
+            "top": 1017.203125,
+            "right": 1774.28125,
+            "bottom": 1060
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 944,
+            "right": 148,
+            "bottom": 1076
+          },
+          "#speedEdit": {
+            "left": 148,
+            "top": 944,
+            "right": 280,
+            "bottom": 1076
+          },
+          "#depthEdit": {
+            "left": 280,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "[data-act=pause]": {
+            "left": 1632,
+            "top": 27.28125,
+            "right": 1812,
+            "bottom": 71.28125
+          },
+          "[data-act=rate]": {
+            "left": 1816,
+            "top": 27.890625,
+            "right": 1900,
+            "bottom": 70.6875
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 879.015625,
+            "right": 148,
+            "bottom": 943
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "stationsToggle",
+        "clock": "01:50",
+        "crew": "Drive patch · 30s\n4 kn limit · pumps off · ordered 9 kn\nNo entry forecast",
+        "wake": "Torpedo · Kelda",
+        "plan": "00:16 to report",
+        "watch": "TARGET · KELDA\nTorpedo camera"
+      },
+      "savedHash": "5538b0f41bf3c19078f84c02ee132d3de3ffb0bca5ea0d2e19413090476acef8"
+    },
+    {
+      "kind": "150-timeout-pointer",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "choice": "timeout",
+      "pointer": true,
+      "offer": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1554,
+            "top": 107,
+            "right": 1904,
+            "bottom": 290.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 877.015625,
+            "right": 412,
+            "bottom": 944
+          },
+          "#wakeRun": {
+            "left": 799.421875,
+            "top": 14,
+            "right": 1120.578125,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 236.890625,
+            "bottom": 182.015625
+          },
+          "#ownSystems": {
+            "left": 148,
+            "top": 879.015625,
+            "right": 280,
+            "bottom": 943
+          },
+          "#ownWeapons": {
+            "left": 280,
+            "top": 879.015625,
+            "right": 412,
+            "bottom": 943
+          },
+          "#contactToggle": {
+            "left": 1400.9375,
+            "top": 1017.203125,
+            "right": 1531.15625,
+            "bottom": 1060
+          },
+          "[data-act=chart]": {
+            "left": 1535.15625,
+            "top": 1017.203125,
+            "right": 1647.96875,
+            "bottom": 1060
+          },
+          "[data-act=watchHistory]": {
+            "left": 1651.96875,
+            "top": 1017.203125,
+            "right": 1774.28125,
+            "bottom": 1060
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 944,
+            "right": 148,
+            "bottom": 1076
+          },
+          "#speedEdit": {
+            "left": 148,
+            "top": 944,
+            "right": 280,
+            "bottom": 1076
+          },
+          "#depthEdit": {
+            "left": 280,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "[data-act=pause]": {
+            "left": 1632,
+            "top": 27.28125,
+            "right": 1812,
+            "bottom": 71.28125
+          },
+          "[data-act=rate]": {
+            "left": 1816,
+            "top": 27.890625,
+            "right": 1900,
+            "bottom": 70.6875
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 879.015625,
+            "right": 148,
+            "bottom": 943
+          },
+          "[data-act=patch]": {
+            "left": 1567,
+            "top": 209.546875,
+            "right": 1764.609375,
+            "bottom": 240.546875
+          },
+          "[data-act=declinePatch]": {
+            "left": 1567,
+            "top": 248.546875,
+            "right": 1717.8125,
+            "bottom": 279.546875
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "pause",
+        "clock": "01:50",
+        "crew": "Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "wake": "Torpedo · Kelda",
+        "plan": "00:16 to report",
+        "watch": "TARGET · KELDA\nTorpedo camera"
+      },
+      "last": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1554,
+            "top": 107,
+            "right": 1904,
+            "bottom": 290.546875
+          },
+          "#helm": {
+            "left": 16,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 877.015625,
+            "right": 412,
+            "bottom": 944
+          },
+          "#wakeRun": {
+            "left": 772.125,
+            "top": 14,
+            "right": 1147.875,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 236.09375,
+            "bottom": 182.015625
+          },
+          "#ownSystems": {
+            "left": 148,
+            "top": 879.015625,
+            "right": 280,
+            "bottom": 943
+          },
+          "#ownWeapons": {
+            "left": 280,
+            "top": 879.015625,
+            "right": 412,
+            "bottom": 943
+          },
+          "#contactToggle": {
+            "left": 1400.9375,
+            "top": 1017.203125,
+            "right": 1531.15625,
+            "bottom": 1060
+          },
+          "[data-act=chart]": {
+            "left": 1535.15625,
+            "top": 1017.203125,
+            "right": 1647.96875,
+            "bottom": 1060
+          },
+          "[data-act=watchHistory]": {
+            "left": 1651.96875,
+            "top": 1017.203125,
+            "right": 1774.28125,
+            "bottom": 1060
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 944,
+            "right": 148,
+            "bottom": 1076
+          },
+          "#speedEdit": {
+            "left": 148,
+            "top": 944,
+            "right": 280,
+            "bottom": 1076
+          },
+          "#depthEdit": {
+            "left": 280,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "[data-act=pause]": {
+            "left": 1632,
+            "top": 27.28125,
+            "right": 1812,
+            "bottom": 71.28125
+          },
+          "[data-act=rate]": {
+            "left": 1816,
+            "top": 27.890625,
+            "right": 1900,
+            "bottom": 70.6875
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 879.015625,
+            "right": 148,
+            "bottom": 943
+          },
+          "[data-act=patch]": {
+            "left": 1567,
+            "top": 209.546875,
+            "right": 1764.609375,
+            "bottom": 240.546875
+          },
+          "[data-act=declinePatch]": {
+            "left": 1567,
+            "top": 248.546875,
+            "right": 1717.8125,
+            "bottom": 279.546875
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "pause",
+        "clock": "02:07",
+        "crew": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "wake": "Torpedo · Kelda",
+        "plan": "Confirmed sunk · 02:06",
+        "watch": "TARGET · KELDA\nImpact camera"
+      },
+      "timeout": {
+        "boxes": {
+          "#crewCall": {
+            "left": 1554,
+            "top": 107,
+            "right": 1904,
+            "bottom": 155
+          },
+          "#helm": {
+            "left": 16,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "#boatBar": {
+            "left": 16,
+            "top": 877.015625,
+            "right": 412,
+            "bottom": 944
+          },
+          "#wakeRun": {
+            "left": 772.125,
+            "top": 14,
+            "right": 1147.875,
+            "bottom": 53
+          },
+          "#watch": {
+            "left": 16,
+            "top": 96,
+            "right": 236.09375,
+            "bottom": 182.015625
+          },
+          "#ownSystems": {
+            "left": 148,
+            "top": 879.015625,
+            "right": 280,
+            "bottom": 943
+          },
+          "#ownWeapons": {
+            "left": 280,
+            "top": 879.015625,
+            "right": 412,
+            "bottom": 943
+          },
+          "#contactToggle": {
+            "left": 1400.9375,
+            "top": 1017.203125,
+            "right": 1531.15625,
+            "bottom": 1060
+          },
+          "[data-act=chart]": {
+            "left": 1535.15625,
+            "top": 1017.203125,
+            "right": 1647.96875,
+            "bottom": 1060
+          },
+          "[data-act=watchHistory]": {
+            "left": 1651.96875,
+            "top": 1017.203125,
+            "right": 1774.28125,
+            "bottom": 1060
+          },
+          "#headingEdit": {
+            "left": 16,
+            "top": 944,
+            "right": 148,
+            "bottom": 1076
+          },
+          "#speedEdit": {
+            "left": 148,
+            "top": 944,
+            "right": 280,
+            "bottom": 1076
+          },
+          "#depthEdit": {
+            "left": 280,
+            "top": 944,
+            "right": 412,
+            "bottom": 1076
+          },
+          "[data-act=pause]": {
+            "left": 1632,
+            "top": 27.28125,
+            "right": 1812,
+            "bottom": 71.28125
+          },
+          "[data-act=rate]": {
+            "left": 1816,
+            "top": 27.890625,
+            "right": 1900,
+            "bottom": 70.6875
+          },
+          "#centerSable": {
+            "left": 16,
+            "top": 879.015625,
+            "right": 148,
+            "bottom": 943
+          }
+        },
+        "blocked": [],
+        "overlap": [],
+        "missing": [],
+        "focus": "stationsToggle",
+        "clock": "02:08",
+        "crew": "Drive patch window closed",
+        "wake": "Torpedo · Kelda",
+        "plan": "Confirmed sunk · 02:06",
+        "watch": "TARGET · KELDA\nImpact camera"
+      },
+      "savedHash": "0cdf3864969b4470d11312d3bf9c7a2786a54f427df0bdccbb3845f9b9465e99"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

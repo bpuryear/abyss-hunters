@@ -4,15 +4,17 @@ import {forecast} from './sim.js'
 
 function entryEstimate(s,projection,offer){
   if(offer?.unsafe)return 'Patch blocked · flood risk'
-  if(Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius)return 'Inside circle'
+  const exit=s.goal.name.replace(/ exit$/,'')
+  if(Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius)return 'Inside '+s.goal.name+' circle'
   // Forecast times are offsets. Display both choices on the encounter clock.
-  const eta=f=>f.arrival==null?'—':clock(s.time+f.arrival)
+  const eta=f=>f.arrival==null?null:clock(s.time+f.arrival)
   const current=eta(projection)
-  if(!offer)return current==='—'?'No entry forecast':'Entry '+current
+  const arrival='Estimated arrival at '+exit
+  if(!offer)return current?arrival+' '+current:'No estimated arrival at '+exit
   const patched=eta(forecast(s,true))
-  if(current==='—'&&patched==='—')return 'No entry forecast either way'
-  if(current===patched)return 'Entry '+current+' either way'
-  return 'Entry · Skip '+current+' / Patch '+patched
+  if(!current&&!patched)return 'Neither option has an estimated arrival at '+exit
+  if(current===patched)return arrival+' '+current+' either way'
+  return arrival+' · Skip '+(current??'unknown')+' / Patch '+(patched??'unknown')
 }
 
 export function updateCrew(s,projection,$,act,expiry){
@@ -30,10 +32,10 @@ export function updateCrew(s,projection,$,act,expiry){
   const name=key[0].toUpperCase()+key.slice(1)
   act('patch').hidden=act('declinePatch').hidden=!offer
   act('patch').disabled=!!offer?.unsafe
-  $('crewTask').textContent=name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
+  $('crewTask').textContent='Sable · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
-  $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit:
+  $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':
     p.remaining?cost+' · ordered '+s.targetSpeed+' kn':p.result
   $('crewETA').textContent=entryEstimate(s,projection,offer)
   return offer

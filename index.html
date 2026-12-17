@@ -62,8 +62,16 @@
 <div id="top">
 <button data-act="menu" aria-label="Patrol menu" title="Patrol menu (Esc)"><i data-lucide="menu"></i></button>
 <button id="patrolTaskNow" aria-expanded="false" aria-controls="patrolDesk" title="Orders"><strong></strong><span></span></button>
+<button id="chartTools" aria-expanded="false" aria-controls="patrolDesk">Chart tools</button>
 <div class="nameplate"><svg><use href="#sable"/></svg>SABLE</div>
-<div class="stations"><button id="contactToggle" aria-controls="patrolDesk" aria-expanded="false" hidden>Contacts</button><button id="stationsToggle" aria-controls="patrolDesk" aria-expanded="false">Stations</button><button data-act="chart" title="Switch views (V)">Chart<kbd aria-hidden="true"></kbd></button><button data-act="external" title="Switch views (V)">Exterior<kbd aria-hidden="true"></kbd></button><button data-act="fold" title="Toggle sidebar (O)" aria-keyshortcuts="O" aria-expanded="true" hidden>Sidebar</button><button data-act="combat" hidden title="Combat station (C)">Combat [C]</button><button data-act="damage" hidden title="Damage control (D)">Damage [D]<span id="mainStatus" hidden></span></button><button data-act="supportDeck" hidden title="Support deck (Shift+D)"><span id="supportTitle"></span><span id="supportStatus"></span></button><button data-act="listen" hidden aria-controls="listening" aria-expanded="false" aria-keyshortcuts="U" title="Monitor Sable’s machinery, hull and surrounding water (U)">Listen [U]</button><button data-act="brief" title="Open mission briefing and controls">Briefing</button><button data-act="resetView" hidden>Reset view</button><button data-act="pinCamera" aria-pressed="false" aria-keyshortcuts="G" title="Hold the camera in place for up to 500 m (G)" hidden>Fix camera</button><button data-act="holdView" aria-pressed="false" aria-keyshortcuts="Shift+G" title="Follow Sable without turning the view. Drag to change direction (Shift+G)" hidden>Hold view</button><button data-act="watchHistory" title="Watch log and depth history" aria-keyshortcuts="K" hidden>Watch<kbd aria-hidden="true"></kbd></button></div>
+<div class="stations">
+<button id="contactToggle" aria-controls="patrolDesk" aria-expanded="false"><i aria-hidden="true" data-lucide="radar"></i>Contacts</button>
+<button id="ownWeapons" aria-controls="weaponDrawer" aria-expanded="false"><i aria-hidden="true" data-lucide="crosshair"></i>Weapons<small></small></button>
+<button data-act="chart" title="Switch views (V)"><i aria-hidden="true" data-lucide="map"></i>Chart<kbd aria-hidden="true"></kbd></button>
+<button data-act="external" title="Switch views (V)"><i aria-hidden="true" data-lucide="binoculars"></i>Exterior<kbd aria-hidden="true"></kbd></button>
+<button data-act="watchHistory" title="Watch log and depth history" aria-keyshortcuts="K" hidden><i aria-hidden="true" data-lucide="book-open"></i>Watch<kbd aria-hidden="true"></kbd></button>
+<button id="ownSystems" title="Sable’s systems and crew commands" aria-controls="patrolDesk" aria-expanded="false"><i aria-hidden="true" data-lucide="settings"></i>Systems<small></small></button>
+<button data-act="fold" title="Toggle sidebar (O)" aria-keyshortcuts="O" aria-expanded="true" hidden>Sidebar</button><button data-act="combat" hidden title="Combat station (C)">Combat [C]</button><button data-act="damage" hidden title="Damage control (D)">Damage [D]<span id="mainStatus" hidden></span></button><button data-act="supportDeck" hidden title="Support deck (Shift+D)"><span id="supportTitle"></span><span id="supportStatus"></span></button><button data-act="listen" hidden aria-controls="listening" aria-expanded="false" aria-keyshortcuts="U" title="Monitor Sable’s machinery, hull and surrounding water (U)">Listen [U]</button><button data-act="brief" title="Open mission briefing and controls">Briefing</button><button data-act="resetView" hidden>Reset view</button><button data-act="pinCamera" aria-pressed="false" aria-keyshortcuts="G" title="Hold the camera in place for up to 500 m (G)" hidden>Fix camera</button><button data-act="holdView" aria-pressed="false" aria-keyshortcuts="Shift+G" title="Follow Sable without turning the view. Drag to change direction (Shift+G)" hidden>Hold view</button></div>
 <span id="weather"></span><div class="timer"><span id="clock"></span><span id="nextChange"></span><button data-act="pause" title="Pause or resume (Space)" aria-label="Pause or resume"></button>
 <button data-act="nextEvent" title="Advance at 32× until a watch entry or arrival, then pause (N)" hidden>Next event</button>
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
@@ -92,7 +100,7 @@
 <div id="crewCaption" role="status"></div>
 <div id="clearance" hidden></div><div id="hint"><span id="hintText"></span><span id="quickHint" hidden><span id="quickTip" role="status"></span><button id="dismissTips" aria-label="Dismiss Quick patrol tips" title="Dismiss tips · Replay in Settings → Help" hidden>Dismiss</button></span><button data-act="compareCrews" hidden>Compare crew orders [D]</button><button data-act="incidentReport" aria-keyshortcuts="I" hidden>Report [I]</button><button id="inspectConvoy" data-act="inspectConvoy" hidden>Follow Bergen</button></div><output id="stats" hidden></output>
 <div id="formationLabels" hidden><button data-ship="G1"><span></span><em></em><small></small></button><button data-ship="G2"><span></span><em></em><small></small></button><button data-ship="G3"><span></span><em></em><small></small></button><div id="seaRuler" hidden><span></span><i></i></div></div>
-<div id="watch" hidden><span></span><small id="lookDirection"></small><strong></strong></div>
+<div id="watch" hidden><span></span><small id="lookDirection"></small><button id="cameraToggle" aria-expanded="false" aria-controls="patrolDesk">Camera</button><strong></strong></div>
 <div id="viewTools" hidden>
 <button data-act="backFrame" aria-keyshortcuts="R" hidden>Back to fixed view [R]</button>
 <button data-act="common"  aria-pressed="false" title="Keep one camera distance across vessels" hidden>Match scale</button>
@@ -186,7 +194,7 @@
 </section>
 </aside>
 <div id="watchLine">
-<div id="crewCall" hidden><strong id="crewTask"></strong><span id="crewCost"></span><span id="crewETA" title="Projected circle entry on the encounter clock. A dash means no entry forecast. Excludes future incidents and closures."></span><button data-act="patch">Patch once · 1 kit [J]</button><button data-act="declinePatch" title="Decline this offer and keep the kit for a later breach">Skip this breach</button></div>
+<div id="crewCall" hidden><strong id="crewTask"></strong><span id="crewCost"></span><span id="crewETA" title="Projected circle entry on the encounter clock. Excludes future incidents and closures."></span><button data-act="patch">Patch once · 1 kit [J]</button><button data-act="declinePatch" title="Decline this offer and keep the kit for a later breach">Skip this breach</button></div>
 <section id="eventStrip"><button data-act="loadout" hidden></button><button data-act="watchEvent" title="Watch this event in Exterior (W)"><small></small><strong></strong></button>
 </section><button data-act="cuts" title="Automatically switch the exterior view to events and slow to 1×"></button>
 <div id="mainLane"><small></small><strong></strong></div>
@@ -198,6 +206,7 @@
 <section id="patrolDesk" hidden aria-labelledby="deskTitle">
 <header><strong id="deskTitle"></strong><button id="deskClose">Close</button></header>
 <div id="deskBody"></div></section>
+<div id="weaponDuty" hidden></div>
 <div id="orderDetails"></div>
 <section id="boatCommand" hidden aria-label="Sable command">
 <div id="weaponDrawer" hidden aria-label="Sable weapons" role="region">
@@ -205,8 +214,6 @@
 </div>
 <div id="boatBar">
 <button id="centerSable" aria-keyshortcuts="Home" title="Center on Sable (Home)"><svg aria-hidden="true"><use href="#sable"/></svg><strong>SABLE</strong><small>Center</small></button>
-<button id="ownSystems" aria-controls="patrolDesk" aria-expanded="false">Systems<small></small></button>
-<button id="ownWeapons" aria-controls="weaponDrawer" aria-expanded="false">Weapons<small></small></button>
 </div>
 </section>
 <div id="helm"></div>

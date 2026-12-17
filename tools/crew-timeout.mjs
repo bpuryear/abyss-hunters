@@ -16,7 +16,7 @@ const report={baseline,browser:browser.version(),sha256:createHash('sha256').upd
 async function check(open,target,tools=false){
   const viewport=open?{width:960,height:tools?480:600}:{width:1280,height:720},scale=open?120:100
   const offered=target==='patch'||target==='declinePatch'
-  const expected=offered?(open?'deskClose':'stationsToggle'):target
+  const expected=offered?(open?'deskClose':'ownSystems'):target
   const run={tools,viewport,scale,open,target,expected}
   report.runs.push(run)
   const p=await browser.newPage({viewport,storageState:{cookies:[],origins:[
@@ -60,7 +60,7 @@ async function check(open,target,tools=false){
   assert.ok(start.paused)
   assert.match(start.offer,/Decide in 12s/)
   await p.keyboard.press('Space')
-  if(open)await p.click('#stationsToggle')
+  if(open&&!tools)await p.click('#ownSystems')
   if(tools)await p.getByText('Chart tools',{exact:true}).click()
   // Traverse real Tab stops with simulation time held fixed, without activating the offer.
   for(let i=0;i<40&&!await p.isVisible('[data-act='+target+']:focus');i++)await p.keyboard.press('Tab')
@@ -90,7 +90,7 @@ async function check(open,target,tools=false){
   const next=run.next=await state()
   assert.equal(next.time,'03:16')
   for(const s of [focused,before,after,next]){
-    assert.equal(s.desk,tools?'Tools':open?'Stations':null)
+    assert.equal(s.desk,tools?'Tools':open?'Systems':null)
     assert.equal(s.paused,false)
     assert.deepEqual(s.orders,start.orders)
     assert.deepEqual(s.saves,start.saves)
