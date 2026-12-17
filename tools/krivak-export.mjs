@@ -12,7 +12,6 @@ import {later} from '../fleet-late.js'
 import {krivakPose} from '../models/krivak.js'
 
 const output=resolve(process.argv[2]||'/tmp/krivak-blender')
-const path=join(output,'Krivak-1987')
 const script=fileURLToPath(new URL('./iowa-export.py',import.meta.url))
 const model=historical(later[0][2],1987)
 const {battery,screen,poseBattery}=model.userData
@@ -51,51 +50,77 @@ const corners=[]
 assigned.forEach((used,i)=>{if(!used) corners.push(i)})
 parts.unshift({name:'Hull',pivot:[0,0,0],corners})
 
+// Verification poses mutate the live mesh. Keep one immutable bind pose for all exports.
+const rest={position:[...position.array],color:[...color.array],normal:[...normal.array]}
 mkdirSync(output,{recursive:true})
-execFileSync('blender',['-b','--factory-startup','--python-exit-code','1','-P',script,'--',path],{
-  stdio:['pipe','inherit','inherit'],
-  input:JSON.stringify({fps,parts,roughness:material.roughness,position:[...position.array],
-    color:[...color.array],normal:[...normal.array]})
-})
+await bake('Krivak-1987',parts)
 
-// Reload the exported animation. Blender reindexes the corners across seams
-// but preserves triangle order within each material.
-const buffer=Uint8Array.from(readFileSync(path+'.glb')).buffer
-const {scene,animations}=await new GLTFLoader().parseAsync(buffer,'')
-assert.equal(animations.length,1)
-assert.equal(animations[0].duration,duration)
-const mixer=new AnimationMixer(scene)
-const action=mixer.clipAction(animations[0]).setLoop(LoopOnce,1)
-action.clampWhenFinished=true
-action.play()
-for(const {name,parent,corners} of parts){
-  const node=scene.getObjectByName(name)
-  if(parent) assert.equal(node.parent.name,parent)
-  const {attributes,index}=node.geometry
-  assert.equal(index.count,corners.length)
-  for(const field of ['uv','normal','color']) assert.equal(attributes[field].count,attributes.position.count)
+// Optional reusable assemblies, at the centre of their deck footprints.
+// Extract only the small fixed bearing beneath each moving parent.
+if(process.env.KIT==='1'){
+  for(const [name,height,radius,faces] of [['Upper',.43,1.79,200],['Screen',1.30,.65,40]]){
+    const mount=parts.find(p=>p.name===name)
+    const [x,y,z]=mount.pivot
+    const foot=[]
+    for(let i=0;i<corners.length;i+=3){
+      const tri=corners.slice(i,i+3)
+      if(tri.every(k=>Math.hypot(position.getX(k)-x,position.getZ(k)-z)<radius+.001&&
+          position.getY(k)>=y-height-.001&&position.getY(k)<=y+.001))foot.push(...tri)
+    }
+    assert.equal(foot.length,3*faces)
+    const base={name:'Hull',pivot:[x,y-height,z],corners:foot}
+    await bake(name==='Upper'?'SternTwin':'MastScreen',[base,mount,...parts.filter(p=>p.parent===name)])
+  }
 }
-const got=new Vector3(),want=new Vector3()
-let maxError=0,maxNormalError=0,maxPaintError=0
-for(const [frame,pose] of frames.entries()){
-  poseBattery(pose)
-  mixer.setTime(frame/fps)
-  scene.updateMatrixWorld()
+
+async function bake(filename,parts){
+  const path=join(output,filename)
+  const offset=new Vector3(...parts[0].pivot)
+  execFileSync('blender',['-b','--factory-startup','--python-exit-code','1','-P',script,'--',path],{
+    stdio:['pipe','inherit','inherit'],
+    input:JSON.stringify({fps,parts,roughness:material.roughness,...rest})
+  })
+
+  // Reload the exported animation. Blender reindexes the corners across seams
+  // but preserves triangle order within each material.
+  const buffer=Uint8Array.from(readFileSync(path+'.glb')).buffer
+  const {scene,animations}=await new GLTFLoader().parseAsync(buffer,'')
+  assert.equal(animations.length,1)
+  assert.equal(animations[0].duration,duration)
+  const mixer=new AnimationMixer(scene)
+  const action=mixer.clipAction(animations[0]).setLoop(LoopOnce,1)
+  action.clampWhenFinished=true
+  action.play()
   for(const {name,parent,corners} of parts){
-    if(frame && !parent) continue
-    const {geometry:{index,attributes},matrixWorld}=scene.getObjectByName(name)
-    for(let i=0;i<corners.length;i++){
-      const j=index.getX(i),k=corners[i]
-      got.fromBufferAttribute(attributes.position,j).applyMatrix4(matrixWorld)
-      maxError=Math.max(maxError,got.distanceTo(want.fromBufferAttribute(position,k)))
-      got.fromBufferAttribute(attributes.normal,j).transformDirection(matrixWorld)
-      maxNormalError=Math.max(maxNormalError,got.distanceTo(want.fromBufferAttribute(normal,k)))
-      if(!frame){
-        got.fromBufferAttribute(attributes.color,j)
-        maxPaintError=Math.max(maxPaintError,got.distanceTo(want.fromBufferAttribute(color,k)))
+    const node=scene.getObjectByName(name)
+    if(parent) assert.equal(node.parent.name,parent)
+    const {attributes,index}=node.geometry
+    assert.equal(index.count,corners.length)
+    for(const field of ['uv','normal','color']) assert.equal(attributes[field].count,attributes.position.count)
+  }
+  const got=new Vector3(),want=new Vector3()
+  let maxError=0,maxNormalError=0,maxPaintError=0
+  for(const [frame,pose] of frames.entries()){
+    poseBattery(pose)
+    mixer.setTime(frame/fps)
+    scene.updateMatrixWorld()
+    for(const {name,parent,corners} of parts){
+      if(frame && !parent) continue
+      const {geometry:{index,attributes},matrixWorld}=scene.getObjectByName(name)
+      for(let i=0;i<corners.length;i++){
+        const j=index.getX(i),k=corners[i]
+        got.fromBufferAttribute(attributes.position,j).applyMatrix4(matrixWorld)
+        maxError=Math.max(maxError,got.distanceTo(want.fromBufferAttribute(position,k).sub(offset)))
+        got.fromBufferAttribute(attributes.normal,j).transformDirection(matrixWorld)
+        maxNormalError=Math.max(maxNormalError,got.distanceTo(want.fromBufferAttribute(normal,k)))
+        if(!frame){
+          got.fromBufferAttribute(attributes.color,j)
+          maxPaintError=Math.max(maxPaintError,got.distanceTo(want.fromBufferAttribute(color,k)))
+        }
       }
     }
   }
+  const triangles=parts.reduce((sum,p)=>sum+p.corners.length/3,0)
+  console.log({path,triangles,frames:frames.length,maxError,maxNormalError,maxPaintError})
+  assert(maxError<1e-4 && maxNormalError<1e-3 && maxPaintError<1e-4)
 }
-console.log({triangles:position.count/3,frames:frames.length,maxError,maxNormalError,maxPaintError})
-assert(maxError<1e-4 && maxNormalError<1e-3 && maxPaintError<1e-4)
