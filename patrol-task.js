@@ -1,4 +1,4 @@
-import {optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
+import {pickupBlocker,optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask,statementNotice} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -148,6 +148,7 @@ export function patrolTask(s,objective='',command,projection){
     command&&join([command.title,command.text]),
     optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.mailOffer||career.pierOffer?'':career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
+    career&&pickupBlocker(s),
     career?.pierOffer&&'West Pier · '+career.pierOffer,
     optionalSupplies(s)&&'Optional · Take supplies within '+pierSite.radius+' m of West Pier by '+utc(pierSite.due)+' UTC. Deliver to Faslane for one '+(b.career.freePier?'free patrol':'West Pier')+' assist.',
     mail&&'Lark · '+Math.ceil(Math.hypot(s.x-mail.x,s.y-mail.y))+' m away',

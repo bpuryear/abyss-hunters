@@ -93,13 +93,16 @@ const lark='LARK · OPTIONAL MAIL',pier='WEST PIER · OPTIONAL'
 for(const [mission,caption,action,due] of [
   ['explore',lark,'takeMail',900],['recovery',pier,'takeSupplies',1200]
 ]){
-  test(caption+' shows the inclusive range and deadline until taken or expired',t=>{
+  test(caption+' keeps the inclusive boundary but retires an unreachable pickup',t=>{
     const draw=transferLabels(t,1920,1080)
     const s=startCareerPatrol(mission,mission==='explore',mission==='explore'?7:10)
     if(mission==='recovery')s.battle.career.pickup.at=590
     const site=mission==='explore'?mailSite(due):pierSite
-    Object.assign(s,{time:due,x:site.x,y:site.y+400.01})
+    Object.assign(s,{time:due-1,x:site.x,y:site.y+400.01})
     draw(s,caption,'401 m S · OUTSIDE')
+    s.time=due
+    const labels=draw(s)
+    if(mission==='explore')assert.ok(labels.includes('LARK'))
     s.y=site.y+400
     draw(s,caption,'400 m S · IN RANGE')
     const late=structuredClone(s)

@@ -69,26 +69,48 @@ export const offersFreePier=(seed,replacement)=>seed===7&&replacement
 export const collectedFreePier=c=>c.mission==='explore'&&c.events.includes(freePierWindow)&&
   Number.isInteger((c.secondReport??c.ending)?.collectedAt)
 
-export function optionalSupplies(s){
+function pendingSupplies(s){
   const c=s.battle?.career
   if(s.result||s.time>pierSite.due)return
   if(c?.freePier&&!c.pickup)return pierSite
   if(c?.survey?.at&&c.morrowWindow&&!c.legacy&&!c.suppliesAt&&
     (c.mission==='survey'||c.volunteerPier&&c.survey.volunteeredAt)){
-    // Even full speed with a favourable current covers less than 16 m per tick.
-    const reach=pierSite.radius+(pierSite.due-s.time)*16
-    if(Math.hypot(s.x-pierSite.x,s.y-pierSite.y)<=reach)return pierSite
+    return pierSite
   }
   if(c?.mission==='recovery'&&c.pickup.at&&!c.suppliesAt)return pierSite
+}
+// At 28 kn with the strongest favourable current Sable covers less than
+// 16 m per tick. Lark moves east 1 m per tick, so the circle around her
+// closing position also contains every possible earlier interception.
+function reachable(s,site){
+  const remaining=site.due-s.time
+  const x=site===pierSite?site.x:site.x+remaining
+  return Math.hypot(s.x-x,s.y-site.y)<=site.radius+remaining*16
+}
+
+export function optionalSupplies(s){
+  const site=pendingSupplies(s)
+  if(site&&reachable(s,site))return site
 }
 export function canTakeSupplies(s){
   const p=optionalSupplies(s)
   return !!p&&Math.hypot(s.x-p.x,s.y-p.y)<=p.radius
 }
 export const mailSite=time=>({name:'Lark',cargo:'Island mail',x:500+time,y:2500,radius:400,due:pickupDue('onward')})
-export function optionalMail(s){
+function pendingMail(s){
   const c=s.battle?.career
   if(c?.mission==='explore'&&c.larkSailing&&!c.pickup&&!s.result&&s.time<=pickupDue('onward'))return mailSite(s.time)
+}
+export function optionalMail(s){
+  const site=pendingMail(s)
+  if(site&&reachable(s,site))return site
+}
+export function pickupBlocker(s){
+  const site=pendingSupplies(s)??pendingMail(s)
+  if(!site||reachable(s,site))return ''
+  const distance=Math.ceil(Math.hypot(s.x-site.x,s.y-site.y))
+  const reason=site.name+' out of reach · '+distance+' m away · Pickup closes at '+utc(site.due)+' UTC'
+  return s.battle.career.mission==='recovery'?reason+'. No pier assist. Deliver the recorder for assignment credit.':reason
 }
 export function canTakeMail(s){
   const p=optionalMail(s)

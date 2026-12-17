@@ -68,12 +68,13 @@ test('Lark moves out of range after one tick and a stale mail order fails before
   s.time++
   checkCue(s,false)
   // Even a fraction of a metre outside must read higher than the transfer radius.
-  assert.match(patrolTask(s).orders,/Lark · 401 m away\nTake mail within 400 m of Lark by 06:15 UTC/)
+  assert.match(patrolTask(s).orders,/Lark out of reach · 401 m away · Pickup closes at 06:15 UTC/)
+  assert.doesNotMatch(patrolTask(s).orders,/Take mail/)
   const before=structuredClone(s)
   assert.equal(order(s,'takeMail'),false)
   assert.deepEqual(s,before)
   s.time++
-  assert.doesNotMatch(patrolTask(s).orders,/Lark ·|Take mail/)
+  assert.doesNotMatch(patrolTask(s).orders,/Lark out of reach|Lark ·|Take mail/)
 })
 
 test('Orders retire Lark’s range after accepting at the inclusive deadline',()=>{

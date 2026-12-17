@@ -161,6 +161,11 @@ async function play(width,height,scale,take,speed){
         await p.clock.fastForward(1000)
         await check(t)
       }
+      if(!baseline){
+        await status('unreachable',897,'Too far to collect · Patrol continues')
+        assert.match(run.unreachable.orders,/Lark out of reach/)
+        assert.doesNotMatch(run.unreachable.orders,/Take mail within/)
+      }
       await p.clock.fastForward(125)
       await status('expired',901,'Mail closed · Free patrol continues')
       assert.doesNotMatch(run.expired.orders,/Take mail within|Lark · \d+ m away/)

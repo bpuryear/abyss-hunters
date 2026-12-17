@@ -106,7 +106,8 @@ export function careerTask(s,closureTime=clock){
       return {task:'Weather recorder aboard',pierOffer:near?'In range':meters+' m away',
         deadline:near?'Pier in range · By 06:20 UTC':'Optional pier · '+meters+' m'}
     }
-    if(p?.maxSpeed&&!p.at&&s.time<p.due){
+    if(p?.maxSpeed&&p.at)return {task:'Weather recorder aboard',deadline:'Hold '+s.goal.hold+' s at '+s.goal.name}
+    if(p?.maxSpeed&&s.time<p.due){
       const d=Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))
       return {task:d>p.radius?'Recorder · '+d+' m':'Slow to '+p.maxSpeed+' kn or less',
         deadline:'Within '+p.radius+' m · ≤'+p.maxSpeed+' kn · '+clock(p.due-s.time)+' left'}
