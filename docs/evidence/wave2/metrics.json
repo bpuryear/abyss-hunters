@@ -1,0 +1,280 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "nimitz",
+      "triangles": 17152,
+      "distant": 14468,
+      "reductionPct": 15.6483209,
+      "side": 0.9999019,
+      "top": 1,
+      "sha256": "fbfba5f2afeb30b3b57a562770145cb406fe974ff8d0db7351db301abce673b6",
+      "clipMaxErrorM": 2.949485285041786e-07,
+      "animatedSha256": "807735f0c30c6b6946859ee2d62b8b06208c7527ee588413a1f6dbb823b9b0ab"
+    },
+    {
+      "id": "forrestal",
+      "triangles": 17018,
+      "distant": 14334,
+      "reductionPct": 15.771536,
+      "side": 0.9995101,
+      "top": 1,
+      "sha256": "69aec2d6fdb397b3949ce74fc9221f9b073c834aa5b085acb4ffd379956e7b5c",
+      "clipMaxErrorM": 2.949485285041786e-07,
+      "animatedSha256": "00f26f088394158c1dc57d6dbffe37c252870ba168f522cae2d8159c7147c73c"
+    },
+    {
+      "id": "kittyhawk",
+      "triangles": 17680,
+      "distant": 14960,
+      "reductionPct": 15.3846154,
+      "side": 0.9998353,
+      "top": 1,
+      "sha256": "072b9db8e72993db83740c3a3120c35702e0d3c0fe3454f371ed9f8eb9752bcb",
+      "clipMaxErrorM": 2.949485285041786e-07,
+      "animatedSha256": "05862deeb193c99b564e3e57841bf0b9c85440f58b02b64bbeac0351a9a47946"
+    },
+    {
+      "id": "kiev",
+      "triangles": 18182,
+      "distant": 17138,
+      "reductionPct": 5.7419426,
+      "side": 0.9996809,
+      "top": 1,
+      "sha256": "3e9e7cc92536b013f24d08e0f1ec8bcc34bb68b33bd3163fe93143ccf8b7324a",
+      "clipMaxErrorM": 2.949485285041786e-07,
+      "animatedSha256": "dccf3605f2ccccdc9406595e540fc06a20415320b382227c108440c9c99fbf04"
+    },
+    {
+      "id": "kirov",
+      "triangles": 24322,
+      "distant": 15270,
+      "reductionPct": 37.2173341,
+      "side": 0.9993507,
+      "top": 1,
+      "sha256": "15c917a0acae042f2f427b1b8f73cb93aa3dbe4f4d0af3fc886d1df45170ba36",
+      "clipMaxErrorM": 2.949485285041786e-07,
+      "animatedSha256": "880f1fbd866ac98972f5427b90b6d9c653ec68f7d67972324f91f0a4bddf68b4"
+    },
+    {
+      "id": "kresta1",
+      "triangles": 18590,
+      "distant": 11942,
+      "reductionPct": 35.7611619,
+      "side": 0.9992026,
+      "top": 0.9999249,
+      "sha256": "d42630e4dd56a535e1c4cf1f2e88e02b55f5085255284561a9400f6d645a3f6e",
+      "clipMaxErrorM": 2.034827620905927e-07,
+      "animatedSha256": "b08f9a087d7079337b512cc4299acf07fb8ff4811144bf73c566bd3cfbbf6759"
+    },
+    {
+      "id": "kresta2",
+      "triangles": 18462,
+      "distant": 11846,
+      "reductionPct": 35.8357708,
+      "side": 0.9977443,
+      "top": 1,
+      "sha256": "4995055754364b1790b01a21585c46b26967a5d1a5cf67db57725f6fdfd32f87",
+      "clipMaxErrorM": 2.0608339157722153e-07,
+      "animatedSha256": "6e5e26c318aa3c99423a5f27f0f80b94aa5b22f7117c2513c1483bd502ee4495"
+    },
+    {
+      "id": "kynda",
+      "triangles": 13662,
+      "distant": 9426,
+      "reductionPct": 31.0057093,
+      "side": 0.9990845,
+      "top": 1,
+      "sha256": "52048a66311bf73b2fc33e1892f9f8fb41e1f8b0a90245e3feee9e69d8df61d6",
+      "clipMaxErrorM": 1.8553213206811992e-07,
+      "animatedSha256": "451d4fb7aa0f13d7b4db1fb26cba52f518065f68972fbd3a08deaa472bc51908"
+    },
+    {
+      "id": "ticonderoga",
+      "triangles": 16866,
+      "distant": 11418,
+      "reductionPct": 32.301672,
+      "side": 0.9976976,
+      "top": 1,
+      "sha256": "f3501ab70885b84347b2ed197a92a03140c2836c153000f3700da33177d93b50",
+      "clipMaxErrorM": 2.2492203478510105e-07,
+      "animatedSha256": "e9e21bec8df17ed75f4269085b2bdca2e94fab8ae892c0cff6d763a3db977080"
+    },
+    {
+      "id": "longbeach",
+      "triangles": 17122,
+      "distant": 10644,
+      "reductionPct": 37.8343651,
+      "side": 0.9982439,
+      "top": 1,
+      "sha256": "36a40d65217ba4b6300c0c26490ad43d02d4e64af0aa01201b782ed06b83d9a0",
+      "clipMaxErrorM": 2.8581463538902235e-07,
+      "animatedSha256": "cbdb05e69a0f04ff2962923e9c0906184767551f5b81043dd567f2163e79cca8"
+    },
+    {
+      "id": "belknap",
+      "triangles": 13694,
+      "distant": 8250,
+      "reductionPct": 39.7546371,
+      "side": 0.9976517,
+      "top": 0.9998573,
+      "sha256": "787e0cb1215e7fc3766e521ffd9f954208d510274096a151a5e4d4fe1061194f",
+      "clipMaxErrorM": 2.167395951706237e-07,
+      "animatedSha256": "306cf5663c60eaa1a59d84b99eabdc8530e62de3c10f10d02f59a71fedc2ffd0"
+    },
+    {
+      "id": "leahy",
+      "triangles": 13130,
+      "distant": 8340,
+      "reductionPct": 36.4813404,
+      "side": 0.997445,
+      "top": 1,
+      "sha256": "e60e4acf6a4da3d4842074727e1152233dc6db7ce1f33c78bc3abd39ff6acbce",
+      "clipMaxErrorM": 2.1128463542763883e-07,
+      "animatedSha256": "2fae9be9cd83c2ed5c34220097239035e938519c65ba4468b95315b6a28d1dce"
+    },
+    {
+      "id": "virginia",
+      "triangles": 14570,
+      "distant": 8654,
+      "reductionPct": 40.6039808,
+      "side": 0.9983023,
+      "top": 1,
+      "sha256": "00e85448fd12943958b049056bf13aa94a8bcf455d0b41d3e5dcbac23c21b10a",
+      "clipMaxErrorM": 2.314552984136285e-07,
+      "animatedSha256": "dbcfe18cc3f08bd29f2685a36c604b2aa14ff3e50a8c4dd4a0f4ce1d4b04e3dd"
+    },
+    {
+      "id": "california",
+      "triangles": 15312,
+      "distant": 9270,
+      "reductionPct": 39.4592476,
+      "side": 0.9984912,
+      "top": 1,
+      "sha256": "9c809952e17bf6f8123caf6ef2a765498d76a0501fc29a4b19b001af9710075a",
+      "clipMaxErrorM": 2.3627596086377421e-07,
+      "animatedSha256": "5f4bfa3421b398502e646b15565e737e879f89c1ef66573fd8ab248d587bce0a"
+    },
+    {
+      "id": "leander",
+      "triangles": 16446,
+      "distant": 8374,
+      "reductionPct": 49.0818436,
+      "side": 0.9952255,
+      "top": 0.9998689,
+      "sha256": "235d3f3f0eda6d1a2eba9f52c85800047f1f812ec7e221bdb98faa4c67aaff66",
+      "clipMaxErrorM": 1.4905999992276705e-07,
+      "animatedSha256": "4e95d75ee7c3763a2c76ec395ab2cdcc01594fb680dda8167ddbeb905744f069"
+    },
+    {
+      "id": "type21",
+      "triangles": 15518,
+      "distant": 7366,
+      "reductionPct": 52.5325429,
+      "side": 0.9977928,
+      "top": 1,
+      "sha256": "daac5e5416b04af6358728d029ffa45ef480604cd810840f5b27c5b2a96600d4",
+      "clipMaxErrorM": 1.5216806119453107e-07,
+      "animatedSha256": "88e454c19591a743ef94fdd5986dcfae776124ba46302569f8ba48d1d2abf70b"
+    },
+    {
+      "id": "bristol",
+      "triangles": 20766,
+      "distant": 10874,
+      "reductionPct": 47.6355581,
+      "side": 0.9976516,
+      "top": 1,
+      "sha256": "6b69c6c94e68ebc0101dbdbbf80b061cdd54ef9d2060614825cfd465009e7b44",
+      "clipMaxErrorM": 2.0088214772680423e-07,
+      "animatedSha256": "008bd763e4d9b2fcb07633e22f1897f5d061aaee4d0e52552669939afb6a78d5"
+    },
+    {
+      "id": "kashin",
+      "triangles": 19284,
+      "distant": 10312,
+      "reductionPct": 46.5256171,
+      "side": 0.9969703,
+      "top": 1,
+      "sha256": "98dfe78a1216fa2914e67231a2640a76016da3a6e329488f01c77a5a5eb4c5e6",
+      "clipMaxErrorM": 1.8724473324650164e-07,
+      "animatedSha256": "0ff81dfa3fc6fc2d3c803b6277294f523a14f8f81950a2d83c6dbe5ef3be374e"
+    },
+    {
+      "id": "grisha",
+      "triangles": 12742,
+      "distant": 8006,
+      "reductionPct": 37.1684194,
+      "side": 0.9979183,
+      "top": 1,
+      "sha256": "d5c24e2aeb10ee2d5774f5d26dd92e8ebb5859a72089dd6c5cdbe70f5df099cb",
+      "clipMaxErrorM": 1.4905999992276705e-07,
+      "animatedSha256": "c1a9b85ef5729b086312d661d983f868639ae41004f74fda65d2f0019d58cae4"
+    },
+    {
+      "id": "petya",
+      "triangles": 12710,
+      "distant": 6614,
+      "reductionPct": 47.9622345,
+      "side": 0.9920797,
+      "top": 1,
+      "sha256": "113b5ac5537648faa4f6df4237a23ac74360dd9cff4eecd77fb37be7319677d3",
+      "clipMaxErrorM": 1.4905999992276705e-07,
+      "animatedSha256": "e544918310ef2396c97c913f8b05d1b0fc8fd685e360c809e622047b24e2eed5"
+    },
+    {
+      "id": "kidd",
+      "triangles": 16088,
+      "distant": 11148,
+      "reductionPct": 30.7061164,
+      "side": 0.9980255,
+      "top": 1,
+      "sha256": "fa296f66d99f03a0c0f4f44e968516e74512f63e39adade22e39d1a675e8a15c",
+      "clipMaxErrorM": 2.2314599329144718e-07,
+      "animatedSha256": "827506248c4a258a91b4d5a28d865ed311b26917aa962341495db97b117dfc60"
+    },
+    {
+      "id": "knox",
+      "triangles": 12088,
+      "distant": 8018,
+      "reductionPct": 33.6697551,
+      "side": 0.9975841,
+      "top": 0.9989673,
+      "sha256": "d9504cd5e108a29a482b2e9cbd86876dd8e2419a6ee1d822fd50e92eb12b6ee3",
+      "clipMaxErrorM": 1.7360733388903942e-07,
+      "animatedSha256": "bdbe402cf21550df6adac23de92834e50792d73d52bf35f3f925a50e6447d323"
+    },
+    {
+      "id": "garcia",
+      "triangles": 11724,
+      "distant": 7684,
+      "reductionPct": 34.4592289,
+      "side": 0.9970808,
+      "top": 0.9986188,
+      "sha256": "a71b3bc18bf48550ef525b02afda100676830a27ded0a9441727068d2cd216d7",
+      "clipMaxErrorM": 1.6421972488131555e-07,
+      "animatedSha256": "48a4cb573f825fc547bc73316006f05c91ba5581a9c94f446aad112f7fce1f25"
+    },
+    {
+      "id": "brooke",
+      "triangles": 10740,
+      "distant": 6968,
+      "reductionPct": 35.1210428,
+      "side": 0.9976531,
+      "top": 0.9986175,
+      "sha256": "ddabc5ab1fb5ff89bbfa09721f16bd3f5eff846b234a3d22fd4704a5581b0ae6",
+      "clipMaxErrorM": 1.6421972488131555e-07,
+      "animatedSha256": "c18b869622c769af9037dcb968864c26f45dbf0abd29e98b2e8ac6ce8e01b96d"
+    },
+    {
+      "id": "adams",
+      "triangles": 12664,
+      "distant": 8536,
+      "reductionPct": 32.5963361,
+      "side": 0.9975026,
+      "top": 1,
+      "sha256": "c844367014e01daec7b174b6b36ed1c95ee50de1e07b4ac8a23f1e5c19e63cf7",
+      "clipMaxErrorM": 1.7322675248876784e-07,
+      "animatedSha256": "c00999a95788820adbc46766fa62f6f52af0061448f5ffd169d6b75733b48d89"
+    }
+  ]
+}

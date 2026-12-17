@@ -1,7 +1,10 @@
+import {pennant} from './pennant.js'
 import * as T from 'three'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
 import hulls from './naval.json' with {type:'json'}
+
+export const pennantPin=unit=>hulls[unit?.model]?.pin
 
 // Build only the crossing selected for this patrol. Use the same paint
 // and wear hooks as the other historical hulls in the ocean renderer.
@@ -14,7 +17,16 @@ export function navalModel(unit){
     roughness:sub?.64:.78,metalness:sub?.1:.04})
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
-  root.userData.detail=near=>hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
+  const cloth=asset.pin&&pennant(asset.pin)
+  if(cloth){
+    material.defines={...material.defines,ABYSS_GALLERY:1}
+    root.add(cloth.mesh)
+    root.userData.animate=cloth.sample
+  }
+  root.userData.detail=near=>{
+    hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
+    if(cloth)cloth.mesh.visible=near
+  }
   return root
 }
 

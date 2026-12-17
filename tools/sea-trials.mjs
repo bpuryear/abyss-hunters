@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core'
 import {mkdir,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {regions} from '../regions.js'
-import {navalRegister} from '../naval-register.js'
+import {navalRegister,waveTwo} from '../naval-register.js'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const seed=process.env.SEED||'5'
@@ -83,7 +83,7 @@ try{
     const shot=async tag=>{
      await page.mouse.move(2,2)
      await page.clock.fastForward(1200)
-     await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:90})
+     await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:process.env.PROOF?58:90})
     }
     if(id==='losangeles'||id==='gaa')await shot('setup')
     await page.click('[data-act=launchPlan]')
@@ -115,6 +115,19 @@ try{
     await shot('beam')
     await page.selectOption('#orbit','quarter')
     await shot('quarter')
+    if(waveTwo.includes(ship)){
+      assert.equal(await page.locator('#detailAngle').evaluate(o=>o.hidden),false)
+      await page.selectOption('#orbit','detail')
+      await shot('detail')
+      await page.click('[data-act=keepPhoto]')
+      await page.locator('[data-act=pause]:visible').click()
+      await page.clock.fastForward(360)
+      await page.locator('[data-act=pause]:visible').click()
+      await page.keyboard.press('p')
+      await page.selectOption('#orbit','detail')
+      await shot('flutter')
+      assert.notDeepEqual(await readFile(out+'/'+id+'-detail.jpg'),await readFile(out+'/'+id+'-flutter.jpg'))
+    }
     await page.keyboard.press('Escape')
     await press('Home')
     await page.clock.fastForward(1200)

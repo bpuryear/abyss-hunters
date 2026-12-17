@@ -46,6 +46,10 @@ const paint=`
   plate.x+=.5*mod(floor(plate.y),2.);
   vec2 edge=abs(fract(plate+.5)-.5)*vec2(5.9,1.67);
   float seam=yardLine(min(edge.x,edge.y),.014,pixel*.66)*nearPlates;
+  #ifdef ABYSS_GALLERY
+    // Fine joints on painted upper walls should recede before the waterline plating.
+    seam*=1.-.78*smoothstep(4.,9.,yardPos.y);
+  #endif
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
   #ifdef ABYSS_ATLANTIC
@@ -136,7 +140,7 @@ export function weatherHull(model){
   const length={value:1}
   const materials=new Set()
   model.traverse(mesh=>{
-    if(!mesh.isMesh)return
+    if(!mesh.isMesh||mesh.userData.fabric)return
     if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox()
     const bounds=mesh.geometry.boundingBox
     length.value=Math.max(length.value,bounds.max.z-bounds.min.z)
