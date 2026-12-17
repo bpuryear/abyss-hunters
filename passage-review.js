@@ -254,7 +254,12 @@ export function passageMarkup(s,{statement,deadline,current,alternate,speed,head
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held.'+stay+'</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'
-  const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
+  // Selecting another exit cancels Next event. Keeping or booking does not.
+  const resume=career&&exits
+    ? !paused&&seeking
+      ? `Select ${alternate.lane.title} resumes 1×<br>${offer?'Keep, Book':'Keep'} or Esc resumes Next event at ${rate}×`
+      : `All choices ${paused?'stay paused':'resume '+rate+'×'} · Esc keeps ${current.lane.title}`
+    : paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   const keep=`<button data-act="close">Keep ${exits?current.lane.title:'course'}</button>`
   const change=`<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
   return `<section id="passageReview">

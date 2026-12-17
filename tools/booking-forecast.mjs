@@ -10,6 +10,7 @@ import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
 
 const baseline=process.argv.includes('--baseline')
+const choices=process.argv.includes('--choice')
 const cutoff=process.argv.includes('--cutoff')
 const out=process.env.OUT||'/tmp/booking-play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -44,7 +45,7 @@ const initial=checkpoint(slots[startSlot])
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,cutoff,browser:browser.version(),sha256:hash(body),checkpoint:hash(initial),runs:[],errors:[],passed:false}
+const report={baseline,cutoff,choices,browser:browser.version(),sha256:hash(body),checkpoint:hash(initial),runs:[],errors:[],passed:false}
 async function measureEast(page){
   const east=page.locator('#passageReview section').first()
   const text=await east.innerText()
@@ -118,6 +119,9 @@ async function play(width,height,scale,choice,time=510,raw=initial){
   async function paused(){
     assert.equal(await p.innerText('#clock'),new Date(time*1000).toISOString().slice(14,19))
     assert.ok(await p.isVisible('[data-act=pause].active'))
+    return helm()
+  }
+  async function helm(){
     return {mode:await p.textContent('#helmMode'),heading:await p.inputValue('#heading'),
       speed:await p.inputValue('#speed'),depth:await p.inputValue('#depth')}
   }
@@ -137,6 +141,58 @@ async function play(width,height,scale,choice,time=510,raw=initial){
   await restore()
   run.before=await paused()
   assert.equal(await slot(),raw)
+  if(choices){
+    run.time=time
+    run.checkpoint=hash(raw)
+    const escape=choice==='seek-escape',seek=choice.startsWith('seek')
+    const book=choice==='seek-book',keep=escape||book
+    const rate=keep?32:choice==='paused'?0:seek?1:4
+    const clock=()=>p.innerText('#clock')
+    const speed=()=>p.innerText('#top [data-act=rate]')
+    const seeking=()=>p.locator('[data-act=nextEvent]').evaluate(el=>el.classList.contains('active'))
+    assert.equal(run.before.mode,'Sable · Auto · East exit')
+    if(seek)await press('n')
+    else if(rate)for(const key of ['Space','t','t'])await press(key)
+    run.entryRate=await speed()
+    assert.equal(run.entryRate,(seek?32:rate||1)+'×')
+    assert.equal(await seeking(),seek)
+    run.review=await compare()
+    if(book)assert.match(run.review,/Book East exit · 90 s/)
+    else await checkCutoff(p,run.review,time,false)
+    run.footer=await p.innerText('#passageReview footer small')
+    assert.equal(await clock(),book?'08:30':'09:26')
+    assert.deepEqual(await helm(),run.before)
+    assert.equal(await slot(),raw)
+    await shot(choice+'-dialog')
+    if(escape)await press('Escape')
+    else if(book)await p.locator('#passageReview [data-act=bookExit]').press('Enter')
+    else await p.locator('#passageReview [data-act=confirmPassage]').press('Enter')
+    assert.ok(!await p.isVisible('#panel[open]'))
+    run.after=await helm()
+    assert.deepEqual(run.after,{...run.before,mode:keep?run.before.mode:'Sable · Manual helm'})
+    run.rate=await speed()
+    assert.equal(run.rate,(rate||1)+'×')
+    assert.equal(await seeking(),keep)
+    assert.equal(await p.isVisible('[data-act=pause].active'),!rate)
+    await p.clock.fastForward(1000)
+    run.clock=await clock()
+    await shot(choice+'-after')
+    assert.equal(run.clock,new Date((time+rate)*1000).toISOString().slice(14,19))
+    run.saved=hash(await slot())
+    assert.equal(run.saved,run.checkpoint)
+    await press('Escape')
+    await p.locator('#panel [data-act=saveCaptain]').press('Enter')
+    assert.equal(await p.innerText('#panelTitle'),'Patrol saved')
+    const saved=decode(await slot()).replay.state
+    run.exit=saved.goal.name
+    assert.equal(run.exit,keep?'East exit':'West exit')
+    assert.equal(saved.time,time+rate)
+    assert.equal(saved.battle.guided,keep)
+    if(book)assert.equal(saved.battle.exitBooking.time,time)
+    if(!baseline)assert.equal(run.footer,seek?`Select West exit resumes 1×\n${book?'Keep, Book':'Keep'} or Esc resumes Next event at 32×`:
+      'All choices '+(rate?'resume 4×':'stay paused')+' · Esc keeps East exit')
+    return p.close()
+  }
   run.review=await compare()
   if(cutoff){
     run.time=time
@@ -203,9 +259,10 @@ async function play(width,height,scale,choice,time=510,raw=initial){
   await p.close()
 }
 try{
-  const cases=cutoff?[['booked',566],['open',565],['closed',566],['expired',720]]:[['book'],['keep']]
+  const cases=choices?[['seek-book',510],['seek',566],['seek-escape',566],['live',566],['paused',566]]:
+    cutoff?[['booked',566],['open',565],['closed',566],['expired',720]]:[['book'],['keep']]
   for(const [choice,time] of cases){
-    const raw=cutoff?checkpoint(slots[startSlot],time,choice==='booked'):initial
+    const raw=choices||cutoff?checkpoint(slots[startSlot],time,choice==='booked'):initial
     await play(1440,900,120,choice,time,raw)
     await play(1920,1080,100,choice,time,raw)
   }

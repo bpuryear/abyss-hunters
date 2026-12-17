@@ -77,7 +77,7 @@ async function play(width,height,scale,wait,raw){
     check.review=await p.innerText('#panel[open] #passageReview')
     check.hint=await p.innerText('#hintText')
     await shot(stage)
-    assert.match(check.review,/Esc keeps paused/)
+    assert.match(check.review,(baseline||previous)?/Esc keeps paused/:/All choices stay paused · Esc keeps (East|West) exit/)
     if(!baseline&&!previous)assert.doesNotMatch(check.review,/1440:00/)
     if(restart){
       if(stage==='before')assert.match(check.review,/Hold 177\/210 s/)

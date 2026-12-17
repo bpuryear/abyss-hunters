@@ -44,7 +44,7 @@ test('Linden Roads at 04:22 elapsed still offers the 06:06 UTC booking',()=>{
   const html=passageMarkup(s,comparePassages(s),{paused:false,rate:32})
   assert.match(html,/Paused · 18 June · 06:04:22 UTC/)
   assert.match(html,/Elapsed mm:ss · 04:22 → Limit 1440:00/)
-  assert.match(html,/Esc resumes 32×/)
+  assert.match(html,/All choices resume 32× · Esc keeps East exit/)
   assert.match(html,/Book before 06:06 UTC or Fjord’s arrival/)
   assert.match(patrolTask(s).orders,/exit booking before 06:06 UTC/)
   assert.ok(bookExit(s))
@@ -60,4 +60,14 @@ test('Exit booking ends strictly before the advertised campaign time',()=>{
   assert.equal(portTerms(s),'')
   assert.doesNotMatch(patrolTask(s).orders,/exit booking/)
   assert.equal(bookExit(s),false)
+})
+
+test('Compare exits distinguishes a temporary run from the selected speed',()=>{
+  const s=startCareerPatrol('free',false,7,false,true)
+  const hint=options=>passageMarkup(s,comparePassages(s),options).match(/<footer[^>]*>.*?<small>(.*?)<\/small>/s)[1]
+  assert.equal(hint({paused:true,rate:32}),'All choices stay paused · Esc keeps East exit')
+  const run={paused:false,seeking:true,rate:32}
+  assert.equal(hint(run),'Select West exit resumes 1×<br>Keep, Book or Esc resumes Next event at 32×')
+  assert.ok(bookExit(s))
+  assert.equal(hint(run),'Select West exit resumes 1×<br>Keep or Esc resumes Next event at 32×')
 })

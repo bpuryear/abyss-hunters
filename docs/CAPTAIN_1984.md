@@ -1037,3 +1037,21 @@ Build with `npm run build && npm run offline`. Run `node tools/booking-forecast.
 Run `node --test captain-closures.test.js` for the booking boundary and three simulated West choices from 06:08:30. Selecting West alone releases Auto and retains the helm orders. That course misses West before the accord. With Auto steering West at 9 kn, the 12-second hold finishes at 06:27:07. Booking East before the same manoeuvre fixes West at 210 seconds and delays the return to 06:30:25.
 
 Two independent Astra readers each saw one 06:09:26 screen. The first identified Fjord’s arrival and the need to steer West but wondered whether switching would resume the game. The second recognized the [active East receipt](evidence/fjord-cutoff/1440-566-booked-first.jpg) and distinguished West’s 210-second hold from the unknown travel time. Compare the [expired notice](evidence/fjord-cutoff/1920-720-expired-reloaded.jpg). No human trial yet.
+
+### Does selecting West resume play?
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7814216508) · #1 · #102. The [old comparison](evidence/fjord-cutoff/1440-566-closed-first.jpg) explained Escape alone. The campaign footer now shows what happens to the clock when you choose an exit. The helm and time rules are unchanged.
+
+Starting with Reid at 06:09:26 UTC, the [browser check](evidence/exit-choice-time/report.json) held the comparison open for two seconds, chose an action and advanced the browser clock by one second. The booking case starts earlier at 06:08:30 while the offer is open.
+
+| Before Q | Action | Clock after one second | Exit and helm |
+|---|---|---|---|
+| [Paused](evidence/exit-choice-time/1440-paused-dialog.jpg) | Select West | 06:09:26, still paused | West, manual |
+| 4× | Select West | 06:09:30 | West, manual |
+| [Next event](evidence/exit-choice-time/1440-seek-dialog.jpg) | Select West | 06:09:27 | West, manual |
+| Next event | Escape | 06:09:58 | East, Auto |
+| [Next event before cutoff](evidence/exit-choice-time/1440-seek-book-dialog.jpg) | Book East | 06:09:02 | East, Auto |
+
+Run `npm run build && npm run offline` followed by `node tools/booking-forecast.mjs --choice`. Check 1440×900 at 120% and 1920×1080 at 100%. Compare heading, speed and depth orders as the window closes, compare journal bytes before saving, then decode the explicit save to check the exit, Auto helm, clock and booking. Repeat `node tools/posted-closures.mjs` for [traffic and hold resets](evidence/exit-choice-time/posted.json) and `node tools/statement-window.mjs` for [the final second](evidence/exit-choice-time/statement.json).
+
+Two Astra readers saw separate stills of the first revision. One identified the retained pause and manual steering. The other predicted the return to 1× but questioned the speed on Escape. Both wanted West's finish time after turning. After adding the run speed, a third reader predicted all three buttons correctly, including 32× on booking. They questioned whether the offer would still be open after keeping East and how the closure amplified the time saving. No human trial. The comparison still forecasts the retained orders. Selecting West does not steer there.
