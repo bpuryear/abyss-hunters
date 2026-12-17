@@ -320,3 +320,18 @@ The same final offline build passed two new survey runs, ten old journal runs an
 Press / and type Kelda. Enter reviews the newest match, which at 03:12 is an expired report even when the ship sank at 01:12. Tab and Space visit the remaining matches down to the original 00:12 observation. The two 00:36 rows have separate keyboard stops and share a sample. The first Escape restores the full list and focuses search while leaving 00:12 selected. The second returns focus to Watch on the exterior helm. Across eight runs and 34 report activations, the saved journal, paused live time, 1× rate and helm orders stayed unchanged.
 
 One independent Astra reviewer reading the filtered stills interpreted “Back to 03:12 · Stay paused” as a possible jump within history. Both captures include “Esc clears search”. Retain the time and exit mode required by #214. Roadmap should assess whether naming the destination improves first-use understanding. No change to player copy in this check.
+
+## Giving Sable an order while observing Tern
+
+[#381](https://github.com/bpuryear/abyss-hunters/issues/381) tests the distinction between camera subject and the player’s boat described in [Keeping Sable in command](#keeping-sable-in-command). Two new Astra readers saw the original Tern underway stills from #379 individually. Both expected orders to affect Sable. One reported that the surface ship initially looked controllable. Both used the upper-left camera text and the 38 m depth to resolve ownership.
+
+Two different readers then compared the running game and a temporary label in opposite orders, one pair per resolution. At 1440 the reader favored the explicit boat name. At 1920 the reader found “Manual helm” more explicit about mode and “Sable · Manual” clearer about ownership. Both wanted “Sable · Manual helm” and more information about an order’s effect. They saw steady headings only. A separate live replay checked the two readings during a turn.
+
+| Layout | Current | Temporary comparison | During turn | Back aboard |
+| --- | --- | --- | --- | --- |
+| 1440×900 at 120% | [Flint](evidence/observing-helm/1440-original.webp) | [Granite](evidence/observing-helm/1440-named.webp) | [Current](evidence/observing-helm/1440-turn.webp) · [Named](evidence/observing-helm/1440-turn-named.webp) | [Home](evidence/observing-helm/1440-home.webp) |
+| 1920×1080 at 100% | [Cherry](evidence/observing-helm/1920-original.webp) | [Pear](evidence/observing-helm/1920-named.webp) | [Current](evidence/observing-helm/1920-turn.webp) · [Named](evidence/observing-helm/1920-turn-named.webp) | [Home](evidence/observing-helm/1920-home.webp) |
+
+[Run data](evidence/observing-helm/results.json) from `node tools/observing-helm.mjs` after the offline build on 49c9f922. In Coastal drill 4, select Tern, run to 00:01 and pause. Open Heading, press Right five times and close the editor. At 00:03 Sable read 040° with Order 041° while Tern remained on camera. Home changed only the subject among the readings tested. Tern’s entire contact record matched a separate no-turn simulation at the same tick. Both runs stored exactly one heading command, returned checksum 3965387049 and restored the 041° order after reload.
+
+The longer suggestion extended beyond the heading cell at both sizes (146.6 and 128.3 px of text). “Sable · Manual” fit at 106.3 and 93.0 px without moving any control. Recommend the short wording for further evaluation while observing. These are temporary text substitutions in the test browser, not a released interface change. Automatic steering, assistive technology and human recognition remain untested here.
