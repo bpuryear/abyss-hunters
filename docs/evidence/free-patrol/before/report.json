@@ -1,0 +1,200 @@
+{
+  "sha256": "53950a746279961471a6620baa2d06cc975aa91a3fd5523f3ba4f24000511293",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "brief": "Search the Norwegian Sea. You may engage either listed enemy vessel or break contact and return.",
+      "start": {
+        "task": "Hunt Petrel or Kelda\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nHunt Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            192,
+            192,
+            23,
+            23
+          ],
+          [
+            192,
+            192,
+            20,
+            20
+          ]
+        ]
+      },
+      "resume": {
+        "task": "Hunt Petrel or Kelda\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nHunt Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            192,
+            192,
+            23,
+            23
+          ],
+          [
+            192,
+            192,
+            20,
+            20
+          ]
+        ]
+      },
+      "stops": [
+        [
+          "00:00",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:00",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:59",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "03:01",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "06:00",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:30",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:56",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "09:19",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "13:30",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "14:15",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:04",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:44",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "21:16",
+          "Returning via East exit\nHold 1 / 12 s"
+        ]
+      ],
+      "port": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 21m 27s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "brief": "Search the Norwegian Sea. You may engage either listed enemy vessel or break contact and return.",
+      "start": {
+        "task": "Hunt Petrel or Kelda\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nHunt Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            160,
+            160,
+            19,
+            19
+          ],
+          [
+            160,
+            160,
+            17,
+            17
+          ]
+        ]
+      },
+      "resume": {
+        "task": "Hunt Petrel or Kelda\nEast exit · Hold 210 s",
+        "orders": "18 June · 06:00:00 UTC\nHunt Petrel or Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+        "fit": [
+          [
+            160,
+            160,
+            19,
+            19
+          ],
+          [
+            160,
+            160,
+            17,
+            17
+          ]
+        ]
+      },
+      "stops": [
+        [
+          "00:00",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:00",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "01:59",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "03:01",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "06:00",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:30",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "07:56",
+          "Hunt Petrel or Kelda\nEast exit · Hold 210 s"
+        ],
+        [
+          "09:19",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "13:30",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "14:15",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:04",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "15:44",
+          "Hunt Petrel or Kelda\nEast exit · Hold 12 s"
+        ],
+        [
+          "21:16",
+          "Returning via East exit\nHold 1 / 12 s"
+        ]
+      ],
+      "port": "Faslane · Patrol report\nCommander Park · HMS Sable\n18 JUN · Free patrol · 21m 27s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n0 t confirmed · naval displacement\n\nFaslane has orders for a second patrol. Surviving enemy vessels can sail again.\n\nReview next orders Title screen"
+    }
+  ],
+  "errors": []
+}
