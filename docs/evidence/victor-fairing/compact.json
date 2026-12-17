@@ -1,0 +1,148 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "b245b6c5f9f84ff9038bcc071a207f6f84c71dda2a81b624f9e9ed161dc1f2ff",
+  "frames": [
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "quarter",
+      "file": "1-C04-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3588,
+        "distance": 167.09236810979067,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "beam",
+      "file": "1-C04-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3588,
+        "distance": 193.456454457674,
+        "lod": true,
+        "lamp": false
+      },
+      "far": {
+        "geometry": 169,
+        "start": 10764,
+        "triangles": 2344,
+        "distance": 355.0431810737907,
+        "lod": true,
+        "lamp": false
+      },
+      "farFile": "1-C04-far.jpg",
+      "back": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3588,
+        "distance": 193.456454457674,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "detail",
+      "file": "1-C04-detail.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3588,
+        "distance": 32.355241313222365,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "name": "Oberon",
+      "subject": "Transit",
+      "pose": "quarter",
+      "file": "53-P9-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 141.9875827129823,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "name": "Oberon",
+      "subject": "Transit",
+      "pose": "beam",
+      "file": "53-P9-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 164.57153693245638,
+        "lod": true,
+        "lamp": false
+      },
+      "far": {
+        "geometry": 170,
+        "start": 10710,
+        "triangles": 2386,
+        "distance": 301.7634992993001,
+        "lod": true,
+        "lamp": false
+      },
+      "farFile": "53-P9-far.jpg",
+      "back": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 164.57153693245635,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "name": "Oberon",
+      "subject": "Transit",
+      "pose": "detail",
+      "file": "53-P9-detail.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 23.81720438067109,
+        "lod": true,
+        "lamp": false
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

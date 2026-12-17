@@ -139,21 +139,66 @@ export function atlanticCasing({block,quad,tri,closeOnly=draw=>draw()},{name,bea
   crown({block,quad,tri,closeOnly},{beam:B,length:L})
 }
 
+// K-324, 1983. Keep the upper fairing in both index ranges. The nose
+// is blunt and the tapered end overhangs the rudder towards the stern.
+export function victorFairing({tri,smooth},{beam,length}){
+  const axis=.85*beam,slate=0x344248,seam=0x263338
+  // Axial fraction, radius in metres and paint for the preceding span.
+  const profile=[
+    [.378,0],[.379,.53,slate],[.382,.94,slate],[.389,1.25,slate],
+    [.402,1.41,slate],[.416,1.4,slate],[.417,1.39,seam],
+    [.436,1.17,slate],[.46,.74,slate],[.472,.47,slate],
+    [.475,.39,seam],[.477,.32,seam]
+  ]
+  const sides=12
+  let last
+  for(const [k,[z,r,paint]] of profile.entries()){
+    const [za,ra]=profile[Math.max(0,k-1)]
+    const [zb,rb]=profile[Math.min(k+1,profile.length-1)]
+    const slope=(ra-rb)/((zb-za)*length)
+    const scale=1/Math.hypot(1,slope)
+    const ring=Array.from({length:sides},(_,i)=>{
+      const a=i*2*Math.PI/sides,x=Math.cos(a),y=Math.sin(a)
+      return {p:[r*x,axis+r*y,z*length],n:r?{x:x*scale,y:y*scale,z:slope*scale}:{x:0,y:0,z:-1}}
+    })
+    function facet(a,b,c){
+      tri(paint,a.p,b.p,c.p)
+      smooth.push(a.n,b.n,c.n)
+    }
+    if(last)for(let i=0;i<sides;i++){
+      const j=(i+1)%sides
+      if(ra)facet(last[i],last[j],ring[j])
+      facet(ring[j],ring[i],last[i])
+    }
+    last=ring
+  }
+  // Keep the dark circular end face flat, separate from the rolled flank.
+  for(let i=1;i<sides-1;i++)tri(0x151f24,last[0].p,last[i].p,last[i+1].p)
+}
+
 // Tapered edges replace the shared rectangular tail silhouette.
 export function atlanticTail({quad,tri},{name,beam:B,length:L}){
   const swept=name==='Victor III'
   for(const [x,y] of [[1,0],[0,1],[-1,0],[0,-1]]){
-    const span=B*(x?.675:y>0?(swept?.625:.59):.55)
+    const upper=swept&&y>0
+    const span=B*(upper?.8:x?.675:y>0?.59:.55)
     const section=(r,fore,aft,w)=>{
       const profile=[[0,0],[.68,.04],[1,.22],[.44,.77],[.1,1],[-.1,1],[-.44,.77],[-1,.22],[-.68,.04]]
       return profile.map(([u,t])=>[r*x-y*u*w,r*y+x*u*w,L*(fore+(aft-fore)*t)])
     }
-    let last=section(.11*B,swept?.344:.355,.453,B*(x?.031:.054))
-    for(const [r,fore,aft,w,paint] of [
+    // The upright carries the pod. Bury its crown inside the housing,
+    // leaving clear water below both overhangs.
+    const rows=upper?[
+      [.9,.401,.448,.32,0x37464c],
+      [.95,.401,.448,.31,0x303d43],
+      [1,.402,.445,.28,0x263339]
+    ]:[
       [.9,swept?.397:.374,.448,.16,0x2c393f],
-      [.95,swept?.401:.376,.448,.15,0x52646b],
+      [.95,swept?.401:.376,.448,.15,swept?0x39494f:0x52646b],
       [1,swept?.408:.38,.445,.1,0x263339]
-    ]){
+    ]
+    let last=section(.11*B,upper?.38:swept?.344:.355,.453,B*(x?.031:.054))
+    for(const [r,fore,aft,w,paint] of rows){
       const row=section(span*r,fore,aft,w)
       for(let i=0;i<row.length;i++){
         const j=(i+1)%row.length

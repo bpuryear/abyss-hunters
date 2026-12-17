@@ -80,6 +80,23 @@ for(const unit of units.slice(0,2))test(unit.name+' has a rounded bow, recessed 
   }
 })
 
+test('Victor III fairing projects beyond both ends of the upper rudder at both distances',()=>{
+  const unit=units[0],root=historical(unit,1987),L=unit.length,axis=.85*unit.beam
+  for(const ppm of [3,1]){
+    root.userData.setHullDetail(ppm)
+    const crown=sample(root,[.1,15,.407*L],[0,-1,0]).point.y
+    assert.ok(crown>axis+1.15,'rounded crown at '+ppm+' px/m')
+    const cap=sample(root,[.06,axis+.08,L/2],[0,0,-1])
+    assert.ok(Math.abs(cap.point.z-.477*L)<.001,'closed aft face at '+ppm+' px/m')
+    sample(root,[9,7,.425*L],[-1,0,0]) // Rudder supports the middle.
+    for(const z of [.39*L,.465*L]){
+      sample(root,[9,axis,z],[-1,0,0])
+      const below=new Raycaster(new Vector3(9,7,z),new Vector3(-1,0,0))
+      assert.equal(below.intersectObject(root).length,0,'blocked overhang at '+z+' and '+ppm+' px/m')
+    }
+  }
+})
+
 for(const unit of units.slice(0,2))test(unit.name+' switches hull detail by draw range alone',()=>{
   const root=historical(unit,1987),mesh=root.children[0],g=mesh.geometry
   const {position,normal}=g.attributes,full=position.count
@@ -102,7 +119,9 @@ for(const unit of units.slice(0,2))test(unit.name+' switches hull detail by draw
       const [u,v,w]=ids.map(id=>new Vector3().fromBufferAttribute(normal,id))
       if(u.equals(v)&&u.equals(w))continue
       smooth++
-      assert.ok(face.x*a.x+face.y*a.y>0,'inward hull winding at '+i)
+      const fairing=unit.name==='Victor III'&&a.z>.37*unit.length&&a.y>7
+      const axis=fairing?.85*unit.beam:0
+      assert.ok(face.x*a.x+face.y*(a.y-axis)>0,'inward hull winding at '+i)
       assert.ok([u,v,w].every(n=>face.dot(n)>0),'inverted hull normal at '+i)
     }
     assert.ok(smooth>0)
