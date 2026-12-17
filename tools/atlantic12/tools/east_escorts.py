@@ -1,9 +1,12 @@
 """Two hand-shaped fleet miniatures. Run blender -b -t 1 -P east_escorts.py"""
-import bpy, os, random
+import bpy, bmesh, json, os, random, sys
 from pathlib import Path
 from mathutils import Vector as V
-from math import sin,cos,pi,tau
-OUT=Path(__file__).resolve().parent.parent/'models'
+from math import sin,cos,pi,tau,radians
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from batteries import ak100, ak130
+OUT=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path(__file__).resolve().parent.parent/'models'
 OUT.mkdir(exist_ok=True)
 steel='818e97'
 pale='a6b1b6'
@@ -24,11 +27,17 @@ def face(points,c):
     fs.append(list(range(i,len(vs))))
     cs.append(c)
 
-def loft(rings,c,top=None,caps=True):
+def curved(points,c):
+    smooth.add(len(fs))
+    face(points,c)
+
+
+def loft(rings,c,top=None,caps=True,rounded=False):
     if caps: face(rings[0][::-1],c if isinstance(c,str) else c[0])
     for k,(a,b) in enumerate(zip(rings,rings[1:])):
         for i in range(len(a)):
-            face([a[i-1],a[i],b[i],b[i-1]],c if isinstance(c,str) else c[k])
+            wall=curved if rounded else face
+            wall([a[i-1],a[i],b[i],b[i-1]],c if isinstance(c,str) else c[k])
     if caps: face(rings[-1],top or (c if isinstance(c,str) else c[-1]))
 
 def box(x,y,z,w,l,h,c=steel,cut=0,t=1,dy=0,top=None):
@@ -124,8 +133,20 @@ def hull():
             rod((s*(w-.13),y,z-.44),(s*(w+.04),y,z-.44),.16,shadow,7)
     oval(0,62,-4.35,3.26,12,2.96,shadow,16)
     rail([(i*3,-L,5) for i in range(-2,3)])
-    for y in [54,57,60,63]:
-        box(0,y,7+(y-54)*.036,5.3-(y-54)*.2,2.65,.18,shadow,.24,top=steel)
+    for y in ([57,60,63] if U else [63]):
+        # Two leaves on a common coaming. Follow the rise of the forecastle.
+        start=len(vs)
+        z=7+(y-54)*.036
+        w=2.65-(y-54)*.1
+        box(0,y,z,w*2,2.65,.18,shadow,.24)
+        for s in sides:
+            box(s*w*.49,y,z+.175,w*.94,2.51,.07,steel,.14,top='939fa4')
+            for k in (-.77,.77):
+                box(s*(w-.17),y+k,z+.18,.31,.22,.124,pale)
+                box(s*.24,y+k,z+.24,.25,.092,.07,shadow)
+        for i in range(start,len(vs)):
+            a,b,c=vs[i]
+            vs[i]=(a,b,c+.036*(b-y))
     for s in sides:
         line((s,65,7.73),(s*2.1,73,8.37),.22,rubber)
         post(s,65,7.55,.54,.84,shadow)
@@ -243,12 +264,6 @@ def flight(y,z):
     box(0,y,z+.012,2.75,.44,.04,white)
     for i in [-4,-3,3,4]: box(0,y+i*1.78,z+.011,.24,1,.04,white)
 
-def silhouette(y,z,s,r):
-    post(0,y,z,r*1.13,.53,shadow,14)
-    oval(0,y,z+r*.72,r,r,r*.91,pale,14)
-    for x in ([0] if U else [-.53,.53]):
-        rod((x,y+s*r*.72,z+r*.81),(x,y+s*r*2.88,z+r*1.21),.23,steel,7,.145)
-
 def fittings():
     for s in sides:
         for y in [-39,-31,-23,-15]:
@@ -269,9 +284,18 @@ def fittings():
             if U:
                 box(x,(a+b)/2,z-.68,1.58,b-a,1.57,steel,.12)
                 box(x,b,z-.58,1.4,.16,1.37,shadow)
+                box(x,b+.1,z-.519,1.29,.064,1.25,steel)
+                for k in (-.41,.41):
+                    box(x+k,b+.136,z+.03,.19,.11,.22,edge)
+                box(x,b+.14,z-.27,.39,.08,.115,shadow)
             else:
                 rod((x,a,z),(x,b,z+1.7),.84,pale,9)
-                rod((x,b,z+1.7),(x,b+.17,z+1.72),.77,shadow,9)
+                # Round protective covers, distinct from the rectangular 1155 boxes.
+                for offset,colour in ((.14,shadow),(.195,steel)):
+                    r=.755 if colour==shadow else .68
+                    rod((x,b+offset-.09,z+1.72),(x,b+offset,z+1.73),r,colour,12)
+                box(x,b+.2,z+2.29,.31,.16,.19,pale)
+                box(x,b+.2,z+1.23,.22,.12,.15,shadow)
         for y in [30,37]: box(s*6.5,y,7,3.46,1,1.32,shadow)
         for y in [-37,-21,-10,5,12,26]:
             z=5 if y<0 else 7
@@ -292,8 +316,6 @@ def ship():
     fittings()
     if U:
         tier(0,40,7,8.96,14,2.34,steel,1.66)
-        silhouette(52,7.14,1,2.4)
-        silhouette(43,9.4,1,2.38)
         bridge(24,13.7)
         tier(0,14,13.7,8.9,8,5.15,steel)
         tower(14,18.85,10.86,6.43)
@@ -318,8 +340,6 @@ def ship():
         for s in sides:
             line((s*1.5,13,27),(s*1.5,-11,23),.048,rubber)
     else:
-        silhouette(56,7.34,1,3.28)
-        silhouette(-67,5,-1,3.26)
         tier(0,36,7,8.06,19.5,2.6,steel)
         bridge(21,13.7)
         tier(0,11.3,13.7,8,8,4.4)
@@ -344,6 +364,99 @@ def ship():
             post(0,y,z,2.42,1.47,shadow)
             box(0,y,z+1.38,4,1.34,1.44,pale,.31)
 
+def train():
+    limits.append(len(vs))
+
+
+def elevate(pivot):
+    limits.append(len(vs))
+    pivots.append(pivot)
+
+
+def battery(y,z,sign,keys):
+    first=len(vs)
+    count=len(limits)
+    (ak100 if U else ak130).draw(sys.modules[__name__])
+    assert len(limits)==count+2 and first<limits[-2]<limits[-1]<len(vs)
+    for i in range(first,len(vs)):
+        a,b,c=vs[i]
+        vs[i]=(sign*a,y+sign*b,z+c)
+    limits.append(len(vs))
+    x,v,h=pivots[-1]
+    # glTF is Y-up. Positive Blender X lifts a tube pointing toward the bow.
+    mounts.append(dict(base=[0,z,-y],joint=[sign*x,h,-sign*v],
+                       keys=[[t,a,sign*e] for t,a,e in keys]))
+
+
+def batteries():
+    # Stagger two visual inspection sweeps. Times in seconds, angles in
+    # degrees. These poses have no connection to combat or hidden contacts.
+    if U:
+        battery(52,7.04,1,[[0,0,0],[2,-13,5],[4,-13,5],[8,17,9],[9,17,9],[12,0,0]])
+        battery(43,9.395,1,[[0,0,0],[1,0,0],[3,-11,7],[5,-11,7],[9,14,10],[12,0,0]])
+    else:
+        battery(56,7.08,1,[[0,0,0],[3,18,8],[5,18,8],[9,-13,4],[12,0,0]])
+        battery(-67,4.995,-1,[[0,0,0],[2,0,0],[5,-16,5],[6,-16,5],[10,10,8],[12,0,0]])
+
+
+def separate(ob,part,name,pivot):
+    # Copy the finished paint, UVs and split normals into a rigid part.
+    data=ob.data.copy()
+    bm=bmesh.new()
+    bm.from_mesh(data)
+    group=bm.verts.layers.float['_BATTERY']
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if v[group]!=part],context='VERTS')
+    for v in bm.verts:
+        v.co-=pivot
+    bm.verts.layers.float.remove(group)
+    bm.to_mesh(data)
+    bm.free()
+    node=bpy.data.objects.new(name,data)
+    bpy.context.collection.objects.link(node)
+    node.location=pivot
+    node.select_set(True)
+    return node
+
+
+def animate(ob,name):
+    scene=bpy.context.scene
+    scene.frame_start=0
+    scene.frame_end=288
+    scene.render.fps=24
+    ob.select_set(False)
+    hull=separate(ob,0,ob.name+'Hull',V())
+    for i,mount in enumerate(mounts):
+        x,h,v=mount['base']
+        base=V((x,-v,h))
+        x,h,v=mount['joint']
+        joint=V((x,-v,h))
+        house=separate(ob,1+2*i,'House'+str(i+1),base)
+        house.parent=hull
+        barrel=separate(ob,2+2*i,'Barrel'+str(i+1),base+joint)
+        barrel.parent=house
+        barrel.location=joint
+        for t,a,e in mount['keys']:
+            for part,index,angle in [(house,2,a),(barrel,0,e)]:
+                part.rotation_euler[index]=radians(angle)
+                part.keyframe_insert(data_path='rotation_euler',index=index,frame=t*24)
+        # Horizontal handles at one third give the same smoothstep as patrol.
+        for part in (house,barrel):
+            for f in part.animation_data.action.fcurves:
+                points=f.keyframe_points
+                for j,q in enumerate(points):
+                    q.handle_left_type=q.handle_right_type='FREE'
+                    t,angle=q.co
+                    if j:q.handle_left=((2*t+points[j-1].co.x)/3,angle)
+                    if j+1<len(points):q.handle_right=((2*t+points[j+1].co.x)/3,angle)
+    bpy.context.view_layer.objects.active=hull
+    bpy.data.objects.remove(ob,do_unlink=True)
+    scene.frame_set(0)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/(name+'-rig.blend')),compress=True)
+    bpy.ops.export_scene.gltf(filepath=str(OUT/(name+'-rig.glb')),use_selection=True,
+                             export_vertex_color='ACTIVE',export_animation_mode='SCENE',
+                             export_anim_scene_split_object=False,export_negative_frame='SLIDE')
+
+
 def export(name):
     m=bpy.data.meshes.new(name)
     m.from_pydata(vs,[],fs)
@@ -355,7 +468,8 @@ def export(name):
     paint=m.color_attributes.new(name='Paint',type='BYTE_COLOR',domain='CORNER')
     uv=m.uv_layers.new(name='UVMap')
     for p,c in zip(m.polygons,cs):
-        tint=random.uniform(.963,1.026)
+        p.use_smooth=p.index in smooth
+        tint=random.uniform(.996,1.004) if p.use_smooth else random.uniform(.963,1.026)
         col=[min(1,int(c[i:i+2],16)*tint/255) for i in (0,2,4)]+[1]
         nx,ny,nz=map(abs,p.normal)
         for j in p.loop_indices:
@@ -372,14 +486,29 @@ def export(name):
     bs.inputs['Roughness'].default_value=.74
     tree.links.new(attr.outputs['Color'],bs.inputs['Base Color'])
     m.materials.append(mat)
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.mesh.remove_doubles(threshold=.00001)
-    bpy.ops.object.mode_set(mode='OBJECT')
+    group=m.attributes.new('_BATTERY','FLOAT','POINT')
+    # One drawing mesh for the fleet atlas. Each moving component starts
+    # with a fresh set of vertices, including the two bearing surfaces.
+    for i,(a,b,c) in enumerate(zip(limits[0::3],limits[1::3],limits[2::3])):
+        for j in range(a,c):
+            group.data[j].value=1+2*i+(j>=b)
+    bm=bmesh.new()
+    bm.from_mesh(m)
+    layer=bm.verts.layers.float['_BATTERY']
+    for part in range(5):
+        bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v[layer]==part],dist=.00001)
+    for edge in bm.edges:
+        if edge.is_manifold and edge.calc_face_angle()>radians(44):
+            edge.smooth=False
+    bm.to_mesh(m)
+    bm.free()
+    ob['batteries']=json.dumps(mounts,separators=(',',':'))
     print(name,len(m.loop_triangles))
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT/(name+'.blend')),compress=True)
-    bpy.ops.export_scene.gltf(filepath=str(OUT/(name+'.glb')),export_format='GLB',use_selection=True,export_vertex_color='ACTIVE')
+    bpy.ops.export_scene.gltf(filepath=str(OUT/(name+'.glb')),export_format='GLB',use_selection=True,export_vertex_color='ACTIVE',
+                             export_attributes=True,export_extras=True)
+    animate(ob,name)
     if os.getenv('CHECK_ESCORTS'):
         scene=bpy.context.scene
         scene.render.engine='CYCLES'
@@ -407,5 +536,8 @@ for name in ['udaloy','sovremenny']:
     L=81.5 if U else 78
     random.seed(87)
     vs,fs,cs=[],[],[]
+    limits,pivots,mounts=[],[],[]
+    smooth=set()
     ship()
+    batteries()
     export(name)

@@ -1,0 +1,506 @@
+{
+  "base": "790ee3f21ed1b24d3e8df8a1cff89e41d642a731",
+  "baseHTML": "09a87e792821b6f97303e7e734b30c84131b99be16fcc9924c2a3374d2fbc4c0",
+  "bytesBefore": 16479710,
+  "bytesAfter": 16715007,
+  "posesPerRig": 289,
+  "minimumRoofGapM": 0.487,
+  "measures": [
+    {
+      "model": "udaloy",
+      "samples": 1944103,
+      "maxPosition": 2.3739393733104836e-06,
+      "maxNormal": 0.00029966652648156714,
+      "maxRest": 0.0002987432691161666,
+      "maxRotation": 2.6337885918188536e-05
+    },
+    {
+      "model": "sovremenny",
+      "samples": 3415113,
+      "maxPosition": 4.591456242351702e-06,
+      "maxNormal": 0.00034343503019492827,
+      "maxRest": 0.0003359992229581479,
+      "maxRotation": 2.6277496094472125e-05
+    },
+    {
+      "model": "udaloy",
+      "node": "v24.22.3",
+      "frames": 2160,
+      "medianMs": 0.10905300000013085,
+      "p95Ms": 0.1265800000001036
+    },
+    {
+      "model": "sovremenny",
+      "node": "v24.22.3",
+      "frames": 2160,
+      "medianMs": 0.2092130000000907,
+      "p95Ms": 0.24801099999967846
+    }
+  ],
+  "lod": [
+    {
+      "id": "udaloy",
+      "triangles": 19588,
+      "distant": 12869,
+      "reductionPct": 34.3016132,
+      "side": 0.9985802,
+      "top": 0.9999325
+    },
+    {
+      "id": "sovremenny",
+      "triangles": 21442,
+      "distant": 13701,
+      "reductionPct": 36.1020427,
+      "side": 0.9985922,
+      "top": 0.9999309
+    }
+  ],
+  "patrol": {
+    "sha256": "e2da42711941b708c9e8b5435879b413491f3f5f790b682a6758c42cdddda781",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "patrols": [
+      {
+        "seed": 4,
+        "id": "P5",
+        "ship": {
+          "model": "udaloy",
+          "name": "Udaloy I",
+          "nation": "USSR",
+          "length": 163,
+          "beam": 19.3,
+          "kind": "ship",
+          "year": 1987,
+          "role": "Escort",
+          "shape": "escort"
+        },
+        "shots": [
+          {
+            "file": "udaloy-exterior.jpg",
+            "subject": "Observing AI \u00b7 Udaloy I",
+            "clock": "00:00",
+            "draw": {
+              "frame": 3,
+              "pose": 1768176813,
+              "calls": 1,
+              "triangles": 19588,
+              "eye": [
+                158.85518849259734,
+                23.53109247026672,
+                -110.85413012244226
+              ],
+              "center": [
+                -0.037787149451900676,
+                -0.03136050638446644,
+                0.9975198190766762
+              ],
+              "position": [
+                -1829.395943196612,
+                40.325153219294684,
+                -13.235870271953473
+              ],
+              "full": 19588
+            },
+            "sha256": "f0977b8e2c44ffed834a1ded6f3ab3574c276de356663b858beafa499d830c0e"
+          },
+          {
+            "file": "udaloy-moving.jpg",
+            "subject": "Observing AI \u00b7 Udaloy I",
+            "clock": "00:01",
+            "draw": {
+              "frame": 4,
+              "pose": -1072172868,
+              "calls": 1,
+              "triangles": 19588,
+              "eye": [
+                158.02651008321288,
+                24.686643572413313,
+                -111.77553111656289
+              ],
+              "center": [
+                -0.03763671417134939,
+                -0.03131330024470861,
+                0.9975197677613005
+              ],
+              "position": [
+                -1828.7750696893013,
+                40.326445067750875,
+                -13.223961679526838
+              ],
+              "full": 19588
+            },
+            "sha256": "b96bc030d8fa49526230400b8a936ca1a31c28fcb8d603ac7b74c64b0ec6e28b"
+          },
+          {
+            "file": "udaloy-beam.jpg",
+            "subject": "Udaloy I",
+            "clock": "00:01 / 05:30",
+            "draw": {
+              "frame": 6,
+              "pose": -1072172868,
+              "calls": 1,
+              "triangles": 19588,
+              "eye": [
+                138.47900610556474,
+                9.38694975538277,
+                -0.8737601634043131
+              ],
+              "center": [
+                -0.0636800555950026,
+                -0.05064363915079898,
+                0.9964766703027402
+              ],
+              "position": [
+                -1828.7750696893013,
+                40.326445067750875,
+                -13.223961679526838
+              ],
+              "full": 19588
+            },
+            "sha256": "4855f7194709f778c9c4555e8bcf0edecf0e2f36b874f5f7a06b0e729c56db4d"
+          },
+          {
+            "file": "udaloy-quarter.jpg",
+            "subject": "Udaloy I",
+            "clock": "00:01 / 05:30",
+            "draw": {
+              "frame": 8,
+              "pose": -1072172868,
+              "calls": 1,
+              "triangles": 19588,
+              "eye": [
+                94.7842521305331,
+                28.088503638654256,
+                -67.02866450563283
+              ],
+              "center": [
+                -0.06224554886118249,
+                -0.04370926092745631,
+                0.9958924932715683
+              ],
+              "position": [
+                -1828.7750696893013,
+                40.326445067750875,
+                -13.223961679526838
+              ],
+              "full": 19588
+            },
+            "sha256": "2b790c8723d4706517dd16a7f408dc27248634301c2ff29b827db74c499e7a27"
+          },
+          {
+            "file": "udaloy-returned.jpg",
+            "subject": "Observing AI \u00b7 Udaloy I",
+            "clock": "00:01",
+            "draw": {
+              "frame": 9,
+              "pose": -1072172868,
+              "calls": 1,
+              "triangles": 19588,
+              "eye": [
+                158.02651008321288,
+                24.686643572413313,
+                -111.77553111656289
+              ],
+              "center": [
+                -0.03763671417134939,
+                -0.03131330024470861,
+                0.9975197677613005
+              ],
+              "position": [
+                -1828.7750696893013,
+                40.326445067750875,
+                -13.223961679526838
+              ],
+              "full": 19588
+            },
+            "sha256": "7f12959180d9667fe9debfe87fe3c0f404e151be98bdff7342cbeb8b24a9a9c3"
+          },
+          {
+            "file": "udaloy-restored.jpg",
+            "subject": "Observing AI \u00b7 Udaloy I",
+            "clock": "00:01",
+            "draw": {
+              "frame": 2,
+              "pose": 1754977416,
+              "calls": 1,
+              "triangles": 19588,
+              "eye": [
+                158.87872863627288,
+                23.970173670787634,
+                -110.72856040714422
+              ],
+              "center": [
+                -0.03780216711324584,
+                -0.031489731009859474,
+                0.9975198337781908
+              ],
+              "position": [
+                -1823.1872081235022,
+                40.31471062457993,
+                -13.116784347686405
+              ],
+              "full": 19588
+            },
+            "sha256": "caf653facd7c4f10f05c15e8bb68a98c449e2a57f01e0acb4a82ad428f973ae9"
+          },
+          {
+            "file": "udaloy-economy.jpg",
+            "subject": "Observing AI \u00b7 Udaloy I",
+            "clock": "00:01",
+            "draw": {
+              "frame": 2,
+              "pose": 1045015752,
+              "calls": 1,
+              "triangles": 12869,
+              "eye": [
+                158.87872863627288,
+                23.970173670787634,
+                -110.72856040714422
+              ],
+              "center": [
+                -0.03780216711324584,
+                -0.031489731009859474,
+                0.9975198337781908
+              ],
+              "position": [
+                -1823.1872081235022,
+                40.31471062457993,
+                -13.116784347686405
+              ],
+              "full": 19588
+            },
+            "sha256": "31e74618285cfa51c7b904431c6cb07517a7e51ce21e4804eb4f3f078bd17722"
+          }
+        ],
+        "contact": "Transit\nUdaloy I\nObservation only\n1.82 km",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "home": "Your boat \u00b7 Sable",
+        "speed": 14.917889225360122,
+        "journalSha256": "38d76ba842fbce08fd43eab34c582192e5a24f3c4c15bbc3a26368e73cef28fe"
+      },
+      {
+        "seed": 4,
+        "id": "P5",
+        "ship": {
+          "model": "sovremenny",
+          "name": "Sovremenny",
+          "nation": "USSR",
+          "length": 156,
+          "beam": 17.3,
+          "kind": "ship",
+          "year": 1987,
+          "role": "Escort",
+          "shape": "escort"
+        },
+        "shots": [
+          {
+            "file": "sovremenny-exterior.jpg",
+            "subject": "Observing AI \u00b7 Sovremenny",
+            "clock": "00:00",
+            "draw": {
+              "frame": 3,
+              "pose": -1505207447,
+              "calls": 1,
+              "triangles": 21442,
+              "eye": [
+                152.00135633931654,
+                23.003784071507987,
+                -106.07416507068069
+              ],
+              "center": [
+                -0.039510494100041406,
+                -0.0331630627516568,
+                0.9974049945467452
+              ],
+              "position": [
+                -1844.150819488003,
+                40.293387804712886,
+                -2.5158251507997704
+              ],
+              "full": 21442
+            },
+            "sha256": "d50857569eba008ebc2e6008c8d00ce8dbef09830402d6e55f9c599672a2e43f"
+          },
+          {
+            "file": "sovremenny-moving.jpg",
+            "subject": "Observing AI \u00b7 Sovremenny",
+            "clock": "00:01",
+            "draw": {
+              "frame": 4,
+              "pose": 1301736794,
+              "calls": 1,
+              "triangles": 21442,
+              "eye": [
+                151.26056612586206,
+                23.499781244459584,
+                -107.00837660866887
+              ],
+              "center": [
+                -0.039353941214271826,
+                -0.032884355348069466,
+                0.9974049097212372
+              ],
+              "position": [
+                -1843.5226415864886,
+                40.31301386719454,
+                -2.509223511403434
+              ],
+              "full": 21442
+            },
+            "sha256": "c20150cbd52910edf8eb12c51f81bc9a0986920f97559f3a3cb68d7ba4d0cf8d"
+          },
+          {
+            "file": "sovremenny-beam.jpg",
+            "subject": "Sovremenny",
+            "clock": "00:01 / 05:30",
+            "draw": {
+              "frame": 6,
+              "pose": 1301736794,
+              "calls": 1,
+              "triangles": 21442,
+              "eye": [
+                132.53944669242912,
+                9.026751600433876,
+                -0.8483014904577431
+              ],
+              "center": [
+                -0.06653468251210946,
+                -0.05316515039592273,
+                0.9963147156843372
+              ],
+              "position": [
+                -1843.5226415864886,
+                40.31301386719454,
+                -2.509223511403434
+              ],
+              "full": 21442
+            },
+            "sha256": "8e331b02f6755224f77c190ee2c27ff8e45fa7510f7b653ed08577deac9a2317"
+          },
+          {
+            "file": "sovremenny-quarter.jpg",
+            "subject": "Sovremenny",
+            "clock": "00:01 / 05:30",
+            "draw": {
+              "frame": 8,
+              "pose": 1301736794,
+              "calls": 1,
+              "triangles": 21442,
+              "eye": [
+                90.73694258021533,
+                26.870029995339564,
+                -64.1881822951766
+              ],
+              "center": [
+                -0.06510825525703051,
+                -0.0459419788633169,
+                0.9957054087910985
+              ],
+              "position": [
+                -1843.5226415864886,
+                40.31301386719454,
+                -2.509223511403434
+              ],
+              "full": 21442
+            },
+            "sha256": "2a7daf43cd2135b517c90b13bc0f78e94d6b4efa41a4fadf1e10179512044d8b"
+          },
+          {
+            "file": "sovremenny-returned.jpg",
+            "subject": "Observing AI \u00b7 Sovremenny",
+            "clock": "00:01",
+            "draw": {
+              "frame": 9,
+              "pose": 1301736794,
+              "calls": 1,
+              "triangles": 21442,
+              "eye": [
+                151.26056612586206,
+                23.499781244459584,
+                -107.00837660866887
+              ],
+              "center": [
+                -0.039353941214271826,
+                -0.032884355348069466,
+                0.9974049097212372
+              ],
+              "position": [
+                -1843.5226415864886,
+                40.31301386719454,
+                -2.509223511403434
+              ],
+              "full": 21442
+            },
+            "sha256": "2728faa713d709c615863921f2bf8b269ff5863d92f9e31bd519ebc222e20b39"
+          },
+          {
+            "file": "sovremenny-restored.jpg",
+            "subject": "Observing AI \u00b7 Sovremenny",
+            "clock": "00:01",
+            "draw": {
+              "frame": 2,
+              "pose": -487602495,
+              "calls": 1,
+              "triangles": 21442,
+              "eye": [
+                152.14817826772435,
+                22.31811150778328,
+                -106.00699121142566
+              ],
+              "center": [
+                -0.03952674100539248,
+                -0.03298204821345837,
+                0.997404971056015
+              ],
+              "position": [
+                -1837.8690404728566,
+                40.30817863371581,
+                -2.44980875683558
+              ],
+              "full": 21442
+            },
+            "sha256": "ada66dba07842ab62e0e1cb623a8a0a0cb06c7aead8343dec88d2a33780c2d04"
+          },
+          {
+            "file": "sovremenny-economy.jpg",
+            "subject": "Observing AI \u00b7 Sovremenny",
+            "clock": "00:01",
+            "draw": {
+              "frame": 2,
+              "pose": 1249436117,
+              "calls": 1,
+              "triangles": 13701,
+              "eye": [
+                152.14817826772435,
+                22.31811150778328,
+                -106.00699121142566
+              ],
+              "center": [
+                -0.03952674100539248,
+                -0.03298204821345837,
+                0.997404971056015
+              ],
+              "position": [
+                -1837.8690404728566,
+                40.30817863371581,
+                -2.44980875683558
+              ],
+              "full": 21442
+            },
+            "sha256": "244574a88dcf6838f2018ad33f812780737a26f088a7037741e579f8fe6d1748"
+          }
+        ],
+        "contact": "Transit\nSovremenny\nObservation only\n1.84 km",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "home": "Your boat \u00b7 Sable",
+        "speed": 15.093393804482005,
+        "journalSha256": "a753c0d935b7b5140ae55dd5a55e9fa1a6c0816f73a6d0d8b0df5b0f9fc26da8"
+      }
+    ],
+    "errors": [],
+    "passed": true,
+    "browser": "156.0.8078.79"
+  }
+}
