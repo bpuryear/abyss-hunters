@@ -137,3 +137,22 @@ The [previous Contacts panel](evidence/contact-watch/1920-inspection.jpg) put th
 All 1,767 automated tests passed. [Helm and camera checks](evidence/sable-command/report.json) passed at 1440×900 with 120% interface size and [1920×1080](evidence/sable-command/1920-exterior.jpg) with 100%. The [patrol checks](evidence/sable-command/patrol.json) passed on that build with matching saved journals after Kelda and a separate heavy round sinking Petrel.
 
 [Weapon camera regression](evidence/sable-command/camera.json) passed on the same offline hash for both torpedo and VLS through reload, impact and camera release.
+
+## Keeping a prepared order during inspection
+
+[Roadmap #352](https://github.com/bpuryear/abyss-hunters/issues/352#issuecomment-7817710998) pointed out that reselecting Kelda immediately after preparation starts cannot detect an accidental restart. The new check spends seven seconds on Heavy and three on VLS while retaining the same live report. Contacts shows what the player inspects. Weapons shows the order and crew state. The helm carries the remaining time.
+
+**Reproduced on 12bae92** · After selecting Kelda again, focus moved to Stand down. Holding Enter was safe because repeated keydown events were already blocked. Releasing Enter and pressing it a second time cancelled the order in all four cases. [Baseline run](evidence/keep-preparation/before.json). No timer restart occurred on the first press. The revised interaction places focus on the order summary after selection, preparation or cancellation. Stand down still requires an explicit activation.
+
+| Order | Inspection and reload | After selection | One second left | Ready |
+|---|---|---|---|---|
+| Heavy | 03:08 elapsed | 17 s | 03:24 | 03:25 |
+| VLS | 03:28 elapsed | 5 s | 03:32 | 03:33 |
+
+**Independent readings** · With the first revised wording, the Heavy reader expected 17 seconds, a stationary camera and no expenditure. The VLS reader predicted five seconds with the same camera and inventory but questioned whether selecting Traffic had paused the crew. The final copy says “Paused with game.” Both readers raised the difficulty of locating Kelda on the chart. These were separate Astra readings, with no human or competitive result.
+
+**Reproduce** · Save an offline build of 12bae92. Run the current script with `BUILD=/tmp/prep-before.html OUT=/tmp/prep-before node tools/contact-watch.mjs --baseline`. Build the current checkout with `npm run build && npm run offline` and run `OUT=/tmp/keep-after node tools/contact-watch.mjs`. For the simulation checks run `node --test contact-watch.test.js war-sim.test.js vls.test.js`. The browser uses offline Chromium with a controlled clock at 1440×900 with 120% text and 1920×1080 with 100% text.
+
+A fresh reader of the [final VLS wording](evidence/keep-preparation/1440-Vls-inspection.jpg) predicted that the player must resume the clock for five seconds, with no camera change or ammunition loss on selection. They correctly noted that a still frame cannot prove camera behavior. The browser also reselects from Traffic in the exterior and checks that Sable remains the camera subject.
+
+[Final replay](evidence/keep-preparation/report.json) · Both sizes passed for [Heavy](evidence/keep-preparation/1440-Heavy-inspection.jpg) and [VLS](evidence/keep-preparation/1920-Vls-inspection.jpg). A held key and a separate second Enter retained the order. [Readiness while inspecting Traffic](evidence/keep-preparation/1920-Heavy-ready.jpg) enabled no shot until Kelda was selected. Explicit cancellation retained six torpedoes and one VLS. A separate Heavy replay expired at 03:12 with no meter or active order. The full suite passed 1,774 tests during this change. After the wording refinement, 16 focused tests and both browser replays passed.

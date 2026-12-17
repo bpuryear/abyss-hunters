@@ -29,7 +29,7 @@ export function updateLaunch(s,$,act,paused){
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
-  if(!back.hidden)text(back,'Reselect '+target.name)
+  if(!back.hidden)text(back,'Select '+target.name+' in Contacts')
   const left=b.reportUntil?.[v?.id]-s.time
   const job=b.observation
   track.hidden=!canUpdate(s,v)&&!job?.id
@@ -69,7 +69,7 @@ export function updateLaunch(s,$,act,paused){
   }
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
-  else if(prep)note=names[prep.kind]+' · '+(!same?'Inspecting '+(subject??'no contact'):ready?'Ready to launch':paused?'Resume to prepare':'Crew preparing')
+  else if(prep)note=names[prep.kind]+' · '+(ready?'Ready to launch':paused?'Paused with game':'Preparing')
   else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note='Confirmed sunk'
