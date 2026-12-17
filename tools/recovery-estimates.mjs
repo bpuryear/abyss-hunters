@@ -7,6 +7,7 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 
 const baseline=process.argv.includes('--baseline')
 const survey=process.argv.includes('--survey')
+const priorFree=process.argv.includes('--prior-free')
 const mission=survey?'survey':'recovery'
 const course=survey?'022°':'323°'
 const out=process.env.OUT||'results/'+mission+'-estimates'
@@ -57,7 +58,21 @@ async function play(width,height,scale){
     })
     assert.deepEqual(state.problems,[])
     if(!heading){
-      assert.match(state.estimate,/Direct return/)
+      const linden=stage==='linden'
+      assert.match(state.estimate,linden?/Via Linden/:/Direct return/)
+      if(survey&&!baseline&&!priorFree){
+        assert.equal(state.rows.length,4)
+        assert.equal(state.rows[1],linden?'Via Linden\t22–27 min\t29–33 min':'Direct return\t22–27 min\t25–30 min')
+        assert.equal(state.rows[2],'Report only\t23–28 min\t30–34 min')
+        assert.match(state.rows[3],/Report \+ pier.*35–39 min · May wait.*34–43 min · May wait/)
+        assert.equal(await p.innerText('#returnEstimate thead .chosenExit'),linden?'East exit':'West exit')
+        assert.deepEqual(await p.locator('#returnEstimate tbody .chosenExit').evaluateAll(cells=>cells.map(c=>c.cellIndex)),
+          Array(3).fill(linden?1:2))
+        assert.match(await p.getAttribute('.departureChart','aria-label'),/Optional report.*optional supplies/)
+        assert.match(await p.innerText('#patrolContext'),/06:03 UTC.*Orders.*022°.*lets the ferry sail.*West closes 06:37.*06:39.*resets your hold.*West Pier.*06:20 UTC/)
+        assert.equal(await p.innerText('#sailPatrol'),'Sail on free patrol')
+        return
+      }
       assert.equal(state.rows.length,0)
       return
     }
@@ -96,6 +111,15 @@ async function play(width,height,scale){
     await shot('board')
     await enter('[data-patrol=explore]')
     await preview('free')
+    if(survey){
+      await shot('west')
+      await enter('#areaLinden')
+      await preview('linden')
+      await shot('linden')
+      await enter('#areaWest')
+      await preview('westAgain')
+      assert.deepEqual(run.westAgain,run.free)
+    }
     await enter('[data-patrol='+mission+']')
     await preview('restored',course)
     await enter('#stayPort')
