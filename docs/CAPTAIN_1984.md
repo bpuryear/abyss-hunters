@@ -1100,3 +1100,19 @@ From Reid’s 06:08:30 save, book East and reload. [The receipt](evidence/bookin
 Run `npm run build && npm run offline`, then `OUT=results/booking-helm node tools/booking-forecast.mjs --divert` for [four checks](evidence/booking-helm/report.json) at 1440×900 with 120% text and 1920×1080 with 100%. For [the earlier build](evidence/booking-helm/before.json), supply BUILD pointing to the offline HTML from 2496a5e and add --baseline. Run `node --test captain-clock.test.js` to check Auto and manual bookings at both exits, including rejection of a second booking.
 
 A first Astra reader understood the retained Auto order but wondered if they could book again. A fresh reader of the revised screen identified the one booking, both holds and the need to steer after switching. They could not predict the diverted finish before committing to East. That estimate is available on reopening the comparison after booking. Neither result is a human trial.
+
+### Estimating a diversion before booking
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7815160631) · #1 · #102. At 06:08:30 on Reid’s return, [the previous offer](evidence/booking-helm/1440-offer-East.jpg) gave the West wait after booking East. The [laptop](evidence/diversion-forecast/1440-offer-East.jpg) and [desktop](evidence/diversion-forecast/1920-offer-East.jpg) comparisons now show when that wait would end. These estimates assume an immediate change of course and Auto at 9 kn. Selecting West alone keeps the helm orders and misses the circle.
+
+| West return | Hold | Estimated finish UTC |
+| --- | ---: | ---: |
+| Select West and restore Auto | 12 s | 06:27:07 |
+| Book West and use Auto | 90 s | 06:28:25 |
+| Book East, select West and restore Auto | 210 s | 06:30:25 |
+
+The diversion uses the same projected visits to the circle with the booking applied to a copy of the orders. In the reverse direction, adding two minutes to the booked East finish would give 06:30:15 during North Haven’s closure. The interrupted hold loses 194 seconds. The simulation and estimate both finish at 06:38:29. Run `node --test captain-closures.test.js` to replay that case and check suppression on early closure, unknown traffic and projected loss.
+
+One blind Astra reader identified all three finishes but missed the clipped Q instruction at 120% text. A second reader after shortening the cue identified the three times and the Q step. They still wondered how to reopen the comparison after booking East and whether booking West would engage Auto. Q reopens it and booking preserves the helm mode. These were screen readings. Human play and M2 performance remain open.
+
+Rebuild with `npm run build && npm run offline`. Run `OUT=results/divert node tools/booking-forecast.mjs --divert` and `OUT=results/guided node tools/booking-forecast.mjs --guided`. [Diversion](evidence/diversion-forecast/report.json) and [guided returns](evidence/diversion-forecast/guided.json) share a checkpoint and offline build. At 1440×900 with 120% text and 1920×1080 with 100%, all six West finishes matched the table in the game clock and saved campaign. The [receipt](evidence/diversion-forecast/1440-receipt.jpg) retained the estimate through reload and the [arrival](evidence/diversion-forecast/1440-divert-arrival.jpg) followed a second reload. Booking and diversion save hashes matched the [prior runs](evidence/booking-helm/report.json). The two additional manual booking checks stop after reload.

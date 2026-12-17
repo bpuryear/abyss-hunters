@@ -241,6 +241,7 @@ test('Only an observed early arrival explains a missing booking before the cutof
   const advance=to=>{while(s.time<to){step(s);respond(s)}}
   advance(565)
   const before=review(s).html
+  assert.match(before,/Book East → West/)
   assert.match(before,/Book before 06:12 UTC or Fjord’s arrival/)
   assert.doesNotMatch(before,/Booking closed|06:09:26/)
   const booked=structuredClone(s)
@@ -252,6 +253,7 @@ test('Only an observed early arrival explains a missing booking before the cutof
   advance(566)
   const closed=/Booking closed · Fjord arrived 06:09:26 UTC/
   assert.match(review(s).html,closed)
+  assert.doesNotMatch(review(s).html,/Book East → West/)
   assert.equal(order(structuredClone(s),'bookExit'),false)
   for(const change of [{reports166:false},{exitBooking:{lane:'main',time:565}},{plan:{...s.battle.plan,seconds:1}}]){
     const other=structuredClone(s)
@@ -260,6 +262,7 @@ test('Only an observed early arrival explains a missing booking before the cutof
   }
   advance(719)
   assert.match(review(s).html,closed)
+  assert.doesNotMatch(review(s).html,/Book East → West/)
   advance(720)
   assert.doesNotMatch(review(s).html,/Booking closed|Book before/)
 })
@@ -294,12 +297,15 @@ test('Reid can compare guided West without changing the manual switch or booking
   assert.doesNotMatch(html,/fastest|guideReturn|06:09:26|06:45 UTC|ceasefire/i)
   assert.equal(west.entry,'No entry')
   assert.equal(west.finish,undefined)
-  assert.deepEqual(west.guided,{speed:9,finish:1627,bookedFinish:1705})
+  assert.deepEqual(west.guided,{speed:9,finish:1627,bookedFinish:1705,diversion:{hold:210,finish:1825}})
+  assert.match(html,/Book East → West · 210 s · 06:30:25 UTC/)
   assert.equal(guideReturn(s,order),false)
   const paid=structuredClone(s)
   assert.ok(order(paid,'bookExit'))
   const after=review(paid)
-  assert.equal(after.west.guided.finish,1825)
+  assert.equal(after.west.guided.finish,west.guided.diversion.finish)
+  assert.equal(after.west.guided.diversion,undefined)
+  assert.doesNotMatch(after.html,/Book East → West/)
   assert.equal(after.west.guided.bookedFinish,undefined)
   assert.doesNotMatch(after.html,/194 s lost|If West booked|06:27:07/)
   const helm=boat=>[boat.targetHeading,boat.targetSpeed,boat.targetDepth]
@@ -324,9 +330,28 @@ test('Reid can compare guided West without changing the manual switch or booking
   assert.equal(s.battle.plan.seconds,12)
 })
 
+test('A diversion back East must restart its hold after North Haven',()=>{
+  const s=pierReturn(510,false)
+  const {east,html}=review(s)
+  assert.equal(east.guided.bookedFinish,1695)
+  assert.deepEqual(east.guided.diversion,{hold:210,finish:2309})
+  assert.match(html,/Book West → East · 210 s · 06:38:29 UTC/)
+  assert.ok(order(s,'bookExit'))
+  assert.equal(review(s).east.guided.finish,east.guided.diversion.finish)
+  assert.ok(order(s,'selectExit'))
+  assert.ok(guideReturn(s,order))
+  while(!s.result&&s.time<2310){step(s);respond(s)}
+  assert.equal(s.result,'win')
+  assert.equal(s.time,east.guided.diversion.finish)
+})
+
 test('Return preview respects unknown traffic, lost boats and standalone manual helm',()=>{
   const s=pierReturn(510,true)
   const routes=comparePassages(s)
+  const limited=passageMarkup(s,{...routes,lossAt:1825})
+  assert.match(limited,/06:27:07/)
+  assert.match(limited,/06:28:25/)
+  assert.doesNotMatch(limited,/Book East → West|06:30:25/)
   assert.doesNotMatch(passageMarkup(s,{...routes,lossAt:1627}),/Auto 9 kn|If West booked|194 s lost/)
   s.battle.convoy.members[0].job='Yielding'
   assert.equal(review(s).west.guided,undefined)
