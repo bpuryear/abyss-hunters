@@ -8,14 +8,25 @@ import hulls from './models/naval.json' with {type:'json'}
 const entries=Object.entries(hulls).sort(([a],[b])=>a.localeCompare(b,'en'))
 const catalogue=entries.map(([id,asset])=>[id,stationList(id,asset)])
 
+// Build adds seven escort rigs as a set. Check their anchors separately
+// so the 209 positions on the art branch keep their exact fingerprint.
+const escorts=new Set(['perry','spruance','type22','type42','udaloy','sovremenny','ugra'])
+const fingerprint=rows=>createHash('sha256').update(JSON.stringify(rows)).digest('hex')
+
 test('the reviewed labels stay on the same packed anchors in Blender order',()=>{
-  const manifest=catalogue.flatMap(([id,stations])=>stations.map(({name,part})=>[id,name,part.base??'lift']))
+  const rows=catalogue.flatMap(([id,stations])=>stations.map(({name,part})=>[id,name,part.base??'lift']))
+  const manifest=rows.filter(([id])=>!escorts.has(id))
+  const additions=rows.filter(([id])=>escorts.has(id))
+  if(additions.length){
+    assert.equal(additions.length,35)
+    assert.equal(fingerprint(additions),'6e27f3d3d868039ce3bb0c1cf7a1f29a27086b959d06a511b8571bd91459f141')
+  }
   assert.equal(manifest.length,209)
   const names=new Set(manifest.map(row=>row[1]))
   assert.equal(names.size,46)
   assert.ok(!names.has('Station'))
   // Recheck the plate index against the source before accepting a changed fit.
-  assert.equal(createHash('sha256').update(JSON.stringify(manifest)).digest('hex'),
+  assert.equal(fingerprint(manifest),
     'e25e32c0cfebc099a86e1d8cb728f9a473e1eba24d2dabb516f00d7e6373bd45')
 })
 
@@ -26,6 +37,13 @@ test('the game presets agree with the catalogue and omit stowed Kresta groups',(
     const singles=stations.filter(({name})=>name==='Mk 13'||name==='Mk 22')
     assert.equal(singles[0]?.part,singleMount({model:id}),id)
     assert.equal(singles[1]?.part,singlebMount({model:id}),id)
+    // The combined escort rigs have Fleet Lab labels only. Their
+    // positions do not opt them into the other ships' close cameras.
+    if(escorts.has(id)){
+      assert.equal(akStations(id),undefined,id)
+      assert.equal(twinStations(id),undefined,id)
+      continue
+    }
     assert.deepEqual(byName('AK-630'),akStations(id)?.filter(m=>m.range)??[],id)
     assert.deepEqual(byName('AK-725'),twinStations(id)??[],id)
     assert.deepEqual(byName('40 mm Bofors'),boforsStations(id)??[],id)
