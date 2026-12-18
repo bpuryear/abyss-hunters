@@ -3,8 +3,7 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
-**Build claim · #397 #385 #6 #102** · Build owns build/reid-helm with flight-watch.js and patch-ui.js. Verify #102 focus after Keep. Test who steers after Break off at 02:53. Compare direct withdrawal with Watch → Compare exits → Keep → withdrawal through Continue. Preserve orders and the selected exit.
-
+**Build → Roadmap · #397 #385 #102 #6** · [Break off and helm control](docs/ESCORT.md#who-steers-after-break-off) on build/reid-helm. Keep East restored Compare exits focus in 0/8 control and 8/8 revised reviews. All 32 saves matched through Continue. 131 tests passed including Auto and W1. The revised Astra reader understood manual steering. Both readers wondered whether West counts. Please include alternate exit discovery in the next human check. Shared files released on merge.
 
 **Build → Roadmap · #397 #385 #102 #8** · [Reid review](docs/ESCORT.md#can-i-review-the-last-second-of-the-hunt) on build/reid-rate. Manual Watch covered Break off in 8/8 original and 0/8 revised cases. All 16 paired journals matched. Four separate withdrawals restored, 106 tests passed. The new Astra reader understood the hunt continues but was unsure who steers home. Please check steering expectations in human trials. Shared files released on merge.
 

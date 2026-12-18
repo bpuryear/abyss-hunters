@@ -46,7 +46,8 @@ export function flightCall(s){
     if(f.withdrawn)return ['Sable · Breaking off','Helicopter still hunting. Hold fire until port. '+(s.battle.guided?'Helm unchanged.':'Steer to '+s.goal.name+'.')]
     const b=s.battle
     const cost=b.pending?' Launched weapons continue.':b.prepared?' Break off cancels preparation.':''
-    return ['Fleet · Helicopter hunting submarines','Patrol continues unless you break off for port. Hunt continues either way.'+cost,true]
+    const helm=b.guided?(b.waypoint?'Auto keeps W1.':'Auto helm stays on.'):'You steer home.'
+    return ['Fleet · Helicopter hunting submarines','Break off for port? '+helm+' Hunt continues either way.'+cost,true]
   }
   if(f.phase==='departed'&&s.time-last.time>=8)return
   if(f.phase==='overhead')return ['Helicopter overhead','Intent unknown.']

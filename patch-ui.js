@@ -54,7 +54,6 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
   const observe=act('viewFlight')
   const leave=act('breakOff')
   const compare=act('huntExits')
-  compare.hidden=true
   const receipt=$('crewReceipt')
   receipt.hidden=true
   // Keep the recovery note below the controls. Check the boat now, since
@@ -104,7 +103,7 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     return
   }
   observe.hidden=view.hidden=evade.hidden=true
-  leave.hidden=true
+  leave.hidden=compare.hidden=true
   const show=offer||p?.remaining||s.time-p?.finished<6||notice
   $('crewCall').hidden=!show
   if(!show)return

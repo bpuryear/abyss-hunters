@@ -102,6 +102,21 @@ test('Same flight clock under manual helm and repeated Watch inspection',()=>{
   observed.reload()
 })
 
+for(const [mode,cue] of [['manual','You steer home.'],['direct','Auto helm stays on.'],['waypoint','Auto keeps W1.']]){
+  test('Break off preserves the displayed '+mode+' helm through reload',()=>{
+    const {s,b,issue,until,reload,attack}=patrol()
+    attack()
+    until(173)
+    if(mode!=='manual')issue('waypoint',mode==='direct'?null:[1400,-500])
+    const helm=()=>[s.goal.name,s.targetHeading,s.targetSpeed,s.targetDepth,b.guided,b.waypoint]
+    const before=structuredClone(helm())
+    assert.ok(flightCall(s)[1].includes(cue))
+    issue('breakOff')
+    assert.deepEqual(helm(),before)
+    reload()
+  })
+}
+
 test('Hunt withdrawal at 144 preserves pending Sonar and patch through return',()=>{
   const {s,b,inputs,issue,until,reload,attack}=patrol()
   attack()

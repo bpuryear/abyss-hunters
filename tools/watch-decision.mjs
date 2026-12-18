@@ -11,7 +11,8 @@ import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
 const {BUILD='dist/Abyss.html',OUT='results/watch-decision'}=process.env
 const body=await readFile(BUILD),baseline=process.argv.includes('--baseline')
 const hash=data=>createHash('sha256').update(data).digest('hex')
-const reid=process.argv.includes('--reid')
+const withdraw=process.argv.includes('--withdraw')
+const reid=withdraw||process.argv.includes('--reid')
 const report={baseline,build:hash(body),runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 // Advance the archived flight through patch completion and the Sonar report.
@@ -37,7 +38,7 @@ async function huntJournals(){
   const before=save()
   if(reid){
     await writeFile(OUT+'/before.json',before+'\n')
-    return {before}
+    if(!withdraw)return {before}
   }
   record(inputs,state,'breakOff',null)
   assert.ok(order(state,'breakOff'))
@@ -126,13 +127,78 @@ async function reviewHunt(p,state,row,paused,review){
       assert.equal(layout.helm.overlap,0)
       for(const area of [layout.crew,...layout.buttons]){
         assert.ok(area.visible)
-        if(!baseline||layout.side!=='right')assert.equal(area.overlap,0)
+        if(withdraw||!baseline||layout.side!=='right')assert.equal(area.overlap,0)
       }
     }
     await p.keyboard.press('Escape')
     check.after=await state()
     assert.deepEqual(check.after,row.before)
     assert.equal(await journal(),hunt.before)
+  }
+  if(withdraw){
+    const pointer=view==='chart',button='#crewCall [data-act=breakOff]'
+    const shot=stage=>p.screenshot({path:OUT+'/'+name+'-'+stage+'.jpg',quality:90})
+    if(review){
+      await use('#crewCall [data-act=huntExits]',pointer)
+      const keep='#passageReview [data-act=close]'
+      assert.match(await p.innerText(keep),/Keep East/)
+      assert.match(await p.innerText('#passageReview'),/Helicopter hunt/)
+      await p.clock.fastForward(2000)
+      // The dialog leaves the top layer before its close handler refreshes
+      // the patrol clock and crew. Sample after that handler has run.
+      await p.evaluate(()=>{
+        const panel=document.querySelector('#panel')
+        panel.closedForTest=new Promise(resolve=>panel.addEventListener('close',()=>resolve(),{once:true}))
+      })
+      await use(keep,pointer)
+      await p.evaluate(()=>document.querySelector('#panel').closedForTest)
+      row.kept=await state()
+      if(!baseline)assert.equal(row.kept.focus,'huntExits')
+      assert.equal(row.kept.clock,row.before.clock)
+      assert.equal(row.kept.paused,paused)
+      assert.equal(row.kept.crew,row.before.crew)
+      assert.equal(await journal(),hunt.before)
+      await shot('kept')
+    }
+    if(!baseline)assert.match(row.before.crew,/you steer/i)
+    if(review&&!pointer&&!baseline){
+      await p.keyboard.press('Shift+Tab')
+      if((await state()).focus==='viewFlight')await p.keyboard.press('Shift+Tab')
+      assert.equal((await state()).focus,'breakOff')
+      await p.keyboard.press('Enter')
+    }else await use(button,pointer)
+    row.returned=await state()
+    assert.match(row.returned.crew,/Hold fire until port.*Steer to East/i)
+    assert.ok(!await p.isVisible(button))
+    assert.equal(row.returned.clock,'02:53')
+    if(review)await shot('ordered')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await journal()
+    assert.equal(saved,hunt.expected)
+    row.saved=hash(saved)
+    const orders=raw=>{
+      const {state:s}=loadCaptain({getItem:()=>raw}).replay
+      return [s.goal.name,s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided,s.battle.waypoint]
+    }
+    row.orders=orders(saved)
+    assert.deepEqual(row.orders,orders(hunt.before))
+    await p.reload()
+    await p.locator('#continueCareer').press('Enter')
+    row.restored=await state()
+    assert.ok(row.restored.paused)
+    assert.equal(row.restored.clock,'02:53')
+    assert.equal(row.restored.crew,row.returned.crew)
+    assert.ok(!await p.isVisible(button))
+    assert.equal(await journal(),saved)
+    if(review){
+      assert.equal(row.saved,report.runs.at(-2).saved)
+      await shot('restored')
+    }
+    console.log(name,review,row.orders,row.kept?.focus)
+    return
   }
   await p.clock.fastForward(1000)
   row.returned=await state()
