@@ -16,10 +16,11 @@ const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1]}
 const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1],
   ugra:[0,0,0,0],brooke:[0,0],garcia:[0,0],kidd:[0,0,0,0,1,-1],adams:[0,0,0],knox:[0,0],
+  kresta1:[0,0,-1,1],kresta2:[0,0,-1,1],
   belknap:[0,0,-1,1],leahy:[0,0,-1,1],
   leander:[0,0,-1,1],kashin:[0,0,0,0],grisha:[0,0,0],petya:[0,0],type21:[0,0,-1,1],bristol:[0,0,-1,1,-1,1]}
 const royal=['type21','bristol','leander']
-const soviet=['grisha','petya','kashin']
+const soviet=['grisha','petya','kashin','kresta1','kresta2']
 const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...royal,...soviet]
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
@@ -291,5 +292,5 @@ const result={choices:Object.keys(models).length,animated:navalRegister.length-c
   batteries,mounts:Object.values(sides).flat().length,mixed,
   radar:Object.values(models).filter(m=>m.scanners).length,
   scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
-assert.deepEqual(result,{choices:63,animated:36,cloth:25,screws:4,shafts:5,batteries:22,mounts:86,mixed:15,radar:3,scanners:5})
+assert.deepEqual(result,{choices:63,animated:36,cloth:25,screws:4,shafts:5,batteries:24,mounts:94,mixed:17,radar:3,scanners:5})
 console.log(JSON.stringify({...result,models},null,1))

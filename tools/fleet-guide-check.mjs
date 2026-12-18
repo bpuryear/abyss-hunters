@@ -31,11 +31,12 @@ try{
     await p.fill('#q','')
     await p.selectOption('#era','1987')
     assert.equal(await cards.count(),45)
-    for(const [term,count] of [['Mk 42',3],['Mk42',3],['Mk 10',2],['Mk10',2],['rotating radar',3],['AK-725',2],['AK-726',2],['144.8',1]]){
+    for(const [term,count] of [['Mk 42',3],['Mk42',3],['Mk 10',2],['Mk10',2],['rotating radar',3],['AK-725',4],['Kresta',2],['Volna',2],['Shtorm',1],['AK-726',2],['144.8',1]]){
       await p.fill('#q',term)
       assert.equal(await cards.count(),count,term)
     }
     for(const [term,id,count] of [
+      ['Vice-Admiral Drozd 097 Volna AK-725','kresta1',4],['Admiral Yumashev 688 Shtorm AK-725','kresta2',4],
       ['USS Belknap CG-26 Mk 42 Phalanx','belknap',4],['USS Leahy CG-16 Mk 10 Phalanx','leahy',4],
       ['Ariadne F72 Mk 6 Sea Cat','leander',4],['Smetlivy 717 Volna AK-726','kashin',4],
       ['Amazon F169 Sea Cat','type21',4],['Type 82 D23 Sea Dart','bristol',6],

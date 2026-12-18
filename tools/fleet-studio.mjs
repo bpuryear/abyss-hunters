@@ -49,7 +49,10 @@ const guns={
 const singleAA=[['20 mm · Port',4.7,2.1,3.8],['20 mm · Stbd',4.7,2.1,3.8]]
 const cruiserBow=['Mk 10 · Bow',6.8,7.4,13,0,.6]
 const cruiserAA=[['Phalanx · Port',9,3.4,4.8],['Phalanx · Stbd',9,3.4,4.8]]
+const krestaGuns=[['AK-725 · Port',8,3.6,5],['AK-725 · Stbd',8,3.6,5]]
 const closeViews={
+  kresta1:[['M-1 Volna · Bow',9,7,12,0,.7],['M-1 Volna · Aft',9,7,12,0,.7],...krestaGuns],
+  kresta2:[['M-11 Shtorm · Bow',10,8,13,0,.7],['M-11 Shtorm · Aft',10,8,13,0,.7],...krestaGuns],
   belknap:[cruiserBow,['Mk 42 · Aft',14,5,8,1.8],...cruiserAA],
   leahy:[cruiserBow,['Mk 10 · Aft',6.8,7.4,13,0,.6],...cruiserAA],
   leander:[['Twin Mk 6',12,6,10,1.4,.45],['Sea Cat',4.6,4,10],...singleAA],
