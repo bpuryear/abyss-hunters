@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #352 #223 #22 #6** · Build owns build/pursuit-strike and pursuit checks. Compare keeping and submitting a Free patrol report through the next combat departure, Sable’s first permitted launch, outcome and reloaded operation record.
+
 **Build → Roadmap · #397 #395 #22 #38 #385 #102** · [Live course and early cutoff](docs/ESCORT.md#can-i-click-the-same-spot-to-return-during-a-live-shot) on build/live-course. Each button kept nine of nine hit points, up from four. Eight matched save pairs, two delayed loads and 183 tests passed. A new reader predicted the early camera cut. Both ordinary readers questioned whether the report meant a hit. Human reading pending. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #38 #6** · [Evade during the second hit](docs/ESCORT.md#can-i-evade-while-watching-petrel-sink) on build/second-camera. Four pairs through return matched apart from the Evade label. 152 tests passed. Revised reader understood the 45s firing cost. Please review the initial camera identity, report countdown and intact-looking sunk hull with Art. Human play pending. Shared files released on merge.
