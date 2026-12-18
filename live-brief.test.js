@@ -206,11 +206,11 @@ test('expiry and stand-down describe the released round separately from a fresh 
   until(204)
   assert.doesNotMatch(read(),/stood down|Request a report/)
   until(367)
-  assert.match(read(),/5 s left · Choose a round/)
+  assert.match(read(),/5 s left · Prepare a round in Sable’s Weapons\. Available now ·/)
   until(368)
   assert.match(read(),/4 s left · Track too short/)
   until(372)
-  assert.doesNotMatch(read(),/Track ·|Choose a round/)
+  assert.doesNotMatch(read(),/Track ·|Prepare a round in Sable’s Weapons\. Available now ·/)
 })
 
 for(const kind of ['single','heavy','vls'])test('lens permissions follow Sable’s '+kind+' order through inspection and evasion',()=>{
@@ -265,7 +265,7 @@ for(const mission of ['sweep','raider']){
     assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
     assert.deepEqual(s,before)
     b.selected='C05'
-    assert.match(briefing(s),/Choose a round/)
+    assert.match(briefing(s),/Prepare a round in Sable’s Weapons\. Available now ·/)
     assert.ok(!order(s,'submitSighting','C05'))
     assert.ok(order(s,'updateContact','C05'))
     assert.match(briefing(s),/Sable is updating/)
@@ -301,7 +301,7 @@ for(const mission of ['sweep','raider'])test(mission+' inspection keeps a local 
     b.selected=id
     const before=structuredClone(s)
     assert.match(briefing(s),/Sable’s Kelda sighting is unsent.*Select Kelda in Contacts to send it to Fleet/)
-    assert.doesNotMatch(briefing(s),/choose Send|Choose a round/)
+    assert.doesNotMatch(briefing(s),/choose Send|Prepare a round in Sable’s Weapons\. Available now ·/)
     if(id==='P8')assert.doesNotMatch(briefing(s),/Tern|Royal Viking/)
     assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
     assert.ok(!order(s,'submitSighting','C05'))
@@ -315,7 +315,7 @@ for(const mission of ['sweep','raider'])test(mission+' inspection keeps a local 
   }
   b.selected='C04'
   assert.match(briefing(s),/Selected · Petrel · Sonar.*Select Kelda in Contacts.*unsent/)
-  assert.doesNotMatch(briefing(s),/Request a report|Choose a round/)
+  assert.doesNotMatch(briefing(s),/Request a report|Prepare a round in Sable’s Weapons\. Available now ·/)
   assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
   advance(204)
   assert.doesNotMatch(briefing(s),/unsent|send it to Fleet/)
@@ -327,7 +327,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' preparation keeps the rep
   assert.ok(order(s,'prepare',kind))
   const before=structuredClone(s)
   assert.match(briefing(s),/Preparing.*Launch is manual.*unsent.*Send Kelda sighting/)
-  assert.doesNotMatch(briefing(s),/Choose a round/)
+  assert.doesNotMatch(briefing(s),/Prepare a round in Sable’s Weapons\. Available now ·/)
   assert.deepEqual(s,before)
   b.selected='P8'
   assert.match(briefing(s),/unsent.*Select Kelda in Contacts/)
@@ -358,4 +358,28 @@ for(const file of ['escort-choice/early-before','watch-hunt/before'])test('urgen
   assert.doesNotMatch(warning.lines.join(' '),/unsent|Send Kelda/)
   assert.ok(order(s,'submitSighting','C05'))
   assert.deepEqual(battleAdvice(s),warning)
+})
+
+test('Fleet preparation follows stock, report expiry and the remapped lens control',()=>{
+  const s=savedBattle('sighting/sweep-pursuit'),b=s.battle
+  const read=()=>battleAdvice(s,true,'G').lines.join(' ')
+  b.selected='C05'
+  assert.match(briefing(s),/Available now · Single, Heavy or VLS/)
+  assert.match(read(),/Available now · Single or Heavy\. Leave lens \[G\] to prepare VLS/)
+  b.career.heavySpent=true
+  assert.match(briefing(s),/Available now · Single or VLS/)
+  b.ammo=0
+  assert.match(read(),/Leave lens \[G\] to prepare VLS/)
+  assert.doesNotMatch(read(),/Available now ·/)
+  b.reportUntil.C05=8
+  assert.match(read(),/Track too short/)
+  assert.doesNotMatch(read(),/Leave lens|Resume time/)
+  b.ammo=1
+  b.career.heavySpent=false
+  assert.match(read(),/Available now · Single\./)
+  assert.doesNotMatch(read(),/Heavy|VLS/)
+  b.reportUntil.C05=24
+  assert.match(briefing(s),/Available now · Single or VLS/)
+  b.observation={id:'C05',until:12}
+  assert.match(briefing(s),/Available now · Single, Heavy or VLS/)
 })

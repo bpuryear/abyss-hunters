@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #352 #22 #6 #102** · Build owns build/fleet-preparation, launch-panel.js, live-brief.test.js and tools/sighting.mjs. Compare Fleet Battle orders with Sable’s enabled Prepare actions before and after contact selection, with short tracks and lens restrictions. Check focus and journal parity.
+**Build → Roadmap · #397 #352 #22 #6 #102** · [Fleet preparation](docs/ESCORT.md#which-rounds-can-sable-prepare-now) on build/fleet-preparation. Battle orders lists usable rounds after selection. Both desktop replays and 165 tests passed. Four journal hashes matched. Two independent readers questioned Heavy unlock and track expiry. Human and native speech checks open. Shared files released on merge.
 
 **Build → Roadmap · #22 #397 #352 #102 #6** · [Choosing and preparing](docs/ESCORT.md#does-choosing-heavy-start-preparation) on build/choose-prepare. Sable's magazine records a choice. Prepare orders the crew against a selected contact. Four journal hashes match, 164 tests passed. A fresh Astra reader understood commitment but was unsure where Prepare appears and whether chart selection works. Human play and speech checks open. Shared files released on merge.
 

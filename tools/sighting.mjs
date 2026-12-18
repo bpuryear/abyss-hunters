@@ -14,6 +14,7 @@ const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
 const spend=process.argv.includes('--spend'),oldCost=process.argv.includes('--old-cost')
+const oldBrief=process.argv.includes('--old-brief')
 const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
@@ -56,7 +57,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -117,6 +118,12 @@ async function play(width,height,scale,method){
         assert.match(text,/Fleet accepted Kelda sighting from 00:12/)
         assert.doesNotMatch(text,/unsent|Send Kelda/)
       }
+      return
+    }
+    if(stage==='selectedBrief'){
+      assert.match(text,/Fleet · Kelda · Track · 180 s left/)
+      assert.match(text,oldBrief?/Choose a round/:/Prepare a round in Sable’s Weapons\. Available now · Single, Heavy or VLS/)
+      assert.doesNotMatch(text,/Request a report|Send Kelda|Fleet accepted/)
       return
     }
     if(stage==='inspection'){
@@ -220,6 +227,11 @@ async function play(width,height,scale,method){
     assert.ok(!await p.isVisible('[data-act=standDown]'))
     assert.ok(await p.isEnabled(heavy))
     await use('#deskClose')
+    if(spend&&!oldButtons){
+      assert.equal(await p.locator('#tubePanel :is([data-act=prepareSingle],[data-act=prepareHeavy],[data-act=prepareVls]):visible:enabled').count(),3)
+      await brief('selectedBrief')
+      assert.ok(await p.isEnabled(heavy))
+    }
     await use(heavy)
     await read('ordered')
     assert.match(run.ordered,/Order · Kelda/)

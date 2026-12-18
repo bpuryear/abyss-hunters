@@ -39,7 +39,7 @@ function sightingStatus(s){
 
 // The opening Fleet report is usable without a survey. It cannot be sent
 // back as Sable's observation, even after the captain selects Kelda.
-function idleOrders(s,released){
+function idleOrders(s,released,scoping,scopeKey){
   const b=s.battle
   const lines=[]
   const current=id=>b.seen164?.[id]===true&&b.reportUntil?.[id]>s.time
@@ -55,11 +55,18 @@ function idleOrders(s,released){
   }
   if(usable(v)){
     const left=b.reportUntil[v.id]-s.time
-    const fits=Object.keys(names).some(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
-    const next=!fits?'Track too short. Request a new report after expiry in Contacts.':
-      v===selected?'Choose a round in Sable’s Weapons station.':'Select '+v.name+' in Contacts to prepare a round in Weapons.'
-    const resume=fits?' Resume time once preparation starts.':''
-    lines.push((fleet&&v===kelda?'Fleet · ':'')+v.name+' · Track · '+left+' s left · '+next+resume)
+    const fits=Object.keys(names).filter(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
+    const lens=scoping&&fits.includes('vls')
+    const rounds=fits.filter(kind=>!lens||kind!=='vls').map(kind=>names[kind])
+    let next='Track too short. Request a new report after expiry in Contacts.'
+    if(fits.length&&v!==selected)next='Select '+v.name+' in Contacts to prepare a round in Weapons. Resume time once preparation starts.'
+    else if(fits.length){
+      const list=new Intl.ListFormat('en-GB',{type:'disjunction'}).format(rounds)
+      const prepare=list?'Prepare a round in Sable’s Weapons. Available now · '+list+'. ':''
+      const leave=lens?'Leave lens ['+scopeKey+'] to prepare VLS in Weapons. ':''
+      next=prepare+leave+'Resume time once preparation starts.'
+    }
+    lines.push((fleet&&v===kelda?'Fleet · ':'')+v.name+' · Track · '+left+' s left · '+next)
   }else if(!released)lines.push(...weaponBrief(s))
   const report=sightingStatus(s)
   if(report)lines.push(report)
@@ -206,7 +213,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   const released=releasedOrder(s)
   const idle=!alert&&!lines.length
   if(released)lines.push(released)
-  if(idle)lines.push(...idleOrders(s,released))
+  if(idle)lines.push(...idleOrders(s,released,scoping,scopeKey))
   return {alert,lines}
 }
 

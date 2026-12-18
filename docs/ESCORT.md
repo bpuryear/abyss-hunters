@@ -1757,3 +1757,17 @@ Compare [choice](evidence/choose-prepare/1920-choice.jpg) and [order opportunity
 [Cold Waters, docked and at sea](COLD_WATERS_FIELD_NOTES.md) keeps inspection detail visible beside the available actions. Here, the launch cost stays visible beside the choices and describes the pressed button in inventory. A separate Astra code review caught the Petrel exception. When VLS is incompatible, “Prepare another round” now reflects the immediate crew order. The return-to-contact button is excluded from both the new typography and the three-button test.
 
 The [separate patrol replay](evidence/choose-prepare/patrol.json) passed via `OUT=results/choose-war node tools/war-patrol.mjs` at 1440×900 120% and 1920×1080 100%, including the Heavy branch at 1920.
+
+## Which rounds can Sable prepare now?
+
+With the second patrol paused, select Kelda in Contacts and compare Battle orders with Sable’s Weapons station. The [control](evidence/fleet-preparation/before.jpg) says to choose a round even though the available buttons now order preparation. The [first pass](evidence/fleet-preparation/first-pass.jpg) listed options beside the track. A blind Astra reader preferred the control’s explicit instruction and wondered if Heavy still needed unlocking. The revised briefing keeps a direct instruction and labels the list “Available now”. A saved Heavy preference still requires a separate Prepare order.
+
+A first test failed while inspecting Tern. The player must select Kelda before seeing its preparation list. Tests now cover that distinction, protected traffic, spent Heavy, VLS alone, remapped lens exit and the 4, 8 and 24 second boundaries. At 24 seconds Heavy is excluded unless an update will finish before expiry. At 8 seconds only Single fits without an update. Scope exit is offered for VLS only while the track supports it. The stock and lens boundary checks use simulated states.
+
+Build with `npm run build && npm run offline`. Run `OUT=results/prep-final node tools/sighting.mjs --spend` and `OUT=results/prep-return node tools/sighting.mjs`. For the [control](evidence/fleet-preparation/control.json), point BUILD at offline HTML from 16b3e9d2 and add --old-brief to the spend run with a separate OUT. The browser uses keyboard activation at 1440×900 120% and pointer activation at 1920×1080 150%, with keyboard shortcuts for time and dismissal. No human, native speech or M2 performance result is inferred.
+
+Compare [keyboard Orders](evidence/fleet-preparation/1440-selectedBrief.jpg) with [Weapons](evidence/fleet-preparation/1440-selected.jpg) and [pointer Orders](evidence/fleet-preparation/1920-selectedBrief.jpg) with [Weapons](evidence/fleet-preparation/1920-selected.jpg). A fresh Astra reader identified all three immediate choices, when to resume and how to submit Sable’s sighting. Both readers questioned whether Heavy needed a separate unlock. In this save it is already available. The effect of track expiry also remained unclear. These are open comprehension questions for Roadmap.
+
+The [preparation replay](evidence/fleet-preparation/report.json) checked all three enabled buttons, Escape focus, paused time and saved state across briefing inspection. Both prelaunch and both postlaunch journal hashes match the control. 165 targeted tests passed.
+
+The [campaign replay](evidence/fleet-preparation/return.json) checked the local sighting at 00:12 before and after Fleet acceptance, Continue, departure and the restored second patrol on the same offline build.
