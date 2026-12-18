@@ -115,13 +115,20 @@ for(const unit of navalRegister){
     new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
   // The cases, supporting legs and upper lifelines are individually
-  // shorter than Kirov’s 2.4 m cutoff. Keep the two banks and rail runs.
+  // shorter than Kirov’s 2.4 m cutoff. Keep the two banks and both sets of rail runs.
   if(orlan)for(const side of [-1,1]){
     const local=mesh.matrixWorld.clone().invert()
     marks.push(
       new Box3(new Vector3(side*11.4-1,8.21,-36.8),new Vector3(side*11.4+1,9.68,-32.8)).applyMatrix4(local),
+      // Keep the support below the rounded dome, knee feet and lower posts.
+      new Box3(new Vector3(side*5.99-1.06,15.97,53.3),new Vector3(side*5.99+1.06,19.74,55.47)).applyMatrix4(local),
+      new Box3(new Vector3(side*8.2-.95,11.92,48.28),new Vector3(side*8.2+.95,13,63.8)).applyMatrix4(local),
+      new Box3(new Vector3(side*9.5-2.5,15.96,48.8),new Vector3(side*9.5+2.5,16.78,59.2)).applyMatrix4(local),
       new Box3(new Vector3(side*12.7-2.2,11.97,-51.75),new Vector3(side*12.7+2.2,13.42,-37.4)).applyMatrix4(local))
   }
+  // Port boat chocks, treads and handrails are smaller than the hull limit.
+  if(orlan)marks.push(new Box3(new Vector3(-12.47,8.23,43.18),new Vector3(-9,12.93,51.4))
+    .applyMatrix4(mesh.matrixWorld.clone().invert()))
   // Preserve Drozd’s subdivided side plates, short lifeline spans
   // and cradles under the boats when small fittings disappear.
   if(unit.model==='kresta1')for(const side of [-1,1]){

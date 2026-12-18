@@ -2,6 +2,7 @@
 // node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
 // node tools/wave2/frigate-inspect.mjs kirov.glb prior.glb Compare.html orlan
+// node tools/wave2/frigate-inspect.mjs kirov.glb prior.glb Compare.html orlan-aft
 // node tools/wave2/frigate-inspect.mjs kresta1.glb prior.glb Compare.html drozd
 // node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
@@ -34,7 +35,7 @@ const drozd=group==='drozd'
 const comparison=drozd||group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
 const grozny=group==='grozny'
-const orlan=group==='orlan'
+const orlanAft=group==='orlan-aft',orlan=orlanAft||group==='orlan'
 const kirov=group==='kirov'||orlan,kynda=group==='kynda'||grozny,cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
@@ -202,8 +203,15 @@ function kyndaViews(){
   poses['Aft guns']=[[0,7,46],[-16,9,11]]
   poses['Flight deck']=[[0,3.65,62],[18,22,14]]
 }
-const orlan=${orlan}
+const orlan=${orlan},orlanAft=${orlanAft}
 function kirovViews(){
+  if(orlanAft){
+    // Split the difference between the old outboard seats and the raised pair.
+    poses['Port after pair']=[[-11.6,14,54],[-18,6,4]]
+    poses['Starboard after pair']=[[11.6,14,54],[18,6,4]]
+    poses.Passage=[[11.6,12.7,54],[3.5,.2,14]]
+    poses['Port boat']=[[-10.6,10.23,47.6],[-11,4,-4]]
+  }
   if(orlan){
     // Include the raft bank just aft of the two gun positions.
     poses['Starboard forward AA']=[[13,11,-43.7],[23,9,-4]]
@@ -224,7 +232,7 @@ function kirovViews(){
   for(const side of [-1,1]){
     const label=side<0?'Port':'Starboard'
     if(!orlan||side<0)poses[label+' forward AA']=[[side*13.2,12,-43],[side*12,5,-4]]
-    poses[label+' aft AA']=[[side*13.2,12,54],[side*12,5,4]]
+    if(!orlanAft)poses[label+' aft AA']=[[side*13.2,12,54],[side*12,5,4]]
   }
 }
 function kievViews(){
@@ -466,7 +474,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){

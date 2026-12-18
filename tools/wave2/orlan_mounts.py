@@ -2,7 +2,7 @@
 from slip import *
 import orlan_gallery
 from batteries.rig import place
-from kiev_mounts import CloseIn
+import orlan_after
 
 
 class Single:
@@ -123,36 +123,6 @@ def casings():
         add([row[-1] for row in rows[::-1]],ash)
 
 
-def shelf(s,y):
-    def pt(x,v,z):
-        return (s*x,y+v,z)
-    outline=[(9,-5.4),(14.1,-5.4),(15,-4.5),(15,4.5),(14.1,5.4),(9,5.4)]
-    def level(z):
-        return [pt(x,v,z) for x,v in outline[::s]]
-    loft([level(11.56),level(12)],steel,'a25944')
-    box(s*10.22,y,8.2,2.4,10.4,3.42,steel,.32)
-    for v in (-4.62,-1.55,1.55,4.62):
-        def web(d):
-            return [pt(x,v+d,h) for x,h in
-                    [(11.36,8.25),(11.92,8.25),(14.75,11.61),(11.36,11.61)]][::-s]
-        loft([web(-.105),web(.105)],shade)
-        rod(pt(11.92,v,8.32),pt(14.75,v,11.58),.126,ash,4)
-    # Share a single stanchion at each chamfer.
-    line=list(map(V,level(12)))
-    up=V((0,0,.72))
-    for a,d in zip(line,line[1:]):
-        n=ceil((d-a).length/2.9)
-        for i in range(n):
-            p=a.lerp(d,i/n)
-            rod(p,p+up,.045,ash,3)
-        for u in (up*.5,up):
-            rod(a+u,d+u,.038,pale,3)
-    rod(line[-1],line[-1]+up,.045,ash,3)
-    for v in (-4.45,4.45):
-        box(*pt(11.2,v,12),1.23,.78,.9,ash,.08,pale)
-        box(*pt(11.82,v,12.14),.04,.56,.58,shade)
-
-
 def draw():
     base.limits,base.mounts,base.pivots=[],[],[]
     base.smooth=set()
@@ -172,15 +142,15 @@ def draw():
     casings()
     for s in sides:
         orlan_gallery.draw(s)
-        shelf(s,-54)
+        orlan_after.draw(s)
     occupy(Single,0,-78,8.25,0,-1,.5,22,14)
     occupy(Single,0,-67,12,0,-1,1,19,17)
     for s in sides:
         for y in (43,-54):
             lag=(1 if s>0 else .25)+(.75 if y<0 else 0)
             for i in sides:
-                z=12.62 if y>0 and i<0 else 12
-                occupy(orlan_gallery.Forward if y>0 else CloseIn,s*13.2,y+i*3,z,s,0,lag+.25*i+.125,
+                z=16 if y<0 else 12.62 if i<0 else 12
+                occupy(orlan_gallery.Shrouded,s*(13.2 if y>0 else 10),y+i*3,z,s,0,lag+.25*i+.125,
                        s*(24 if y>0 else -24),19+i)
     smooth.extend(sorted(base.smooth))
     return base.limits,base.mounts
