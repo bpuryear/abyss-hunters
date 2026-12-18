@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['kirov','092',10],['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -98,6 +98,7 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
+  ['kirov',[0,0,-1,-1,-1,-1,1,1,1,1]],
   ['kiev',[0,0,1,0,-1,-1,-1,-1,1,1,1,1]],
   ['forrestal',[1,-1,1,-1,-1,1]],['kittyhawk',[1,-1,1,-1,1,-1]],
   ['cimarron',[0,0,0,-1,-1,-1,-1,0,0,1,1,1,1]],
@@ -186,8 +187,11 @@ test('LST-340 presents the six canvas roofs to the camera from above',()=>{
   }
 })
 
-test('Kiev preserves both painted 051s across the hull knuckle in the reduced draw',()=>{
-  const root=navalModel({model:'kiev'})
+for(const [model,mark,min,max,low,high,width,count] of [
+  ['kiev','051',57,69,3,9,10,186],
+  ['kirov','092',68,82,2.6,8.1,7,234]
+])test(model+' preserves both painted '+mark+'s across the hull knuckle in the reduced draw',()=>{
+  const root=navalModel({model})
   const {geometry:g}=root.children[0]
   const {position:p,color:c}=g.attributes
   for(const full of [true,false]){
@@ -196,14 +200,14 @@ test('Kiev preserves both painted 051s across the hull knuckle in the reduced dr
       const strokes=[],shell=[]
       for(let i=0;i<g.drawRange.count;i+=3){
         const a=g.index.array[i],b=g.index.array[i+1],d=g.index.array[i+2]
-        if(p.getX(a)*side<10)continue
+        if(p.getX(a)*side<width)continue
         const tri=[a,b,d]
-        if(tri.every(j=>p.getZ(j)<-57&&p.getZ(j)>-69&&p.getY(j)>3&&p.getY(j)<9&&c.getX(j)>.7))
+        if(tri.every(j=>p.getZ(j)<-min&&p.getZ(j)>-max&&p.getY(j)>low&&p.getY(j)<high&&c.getX(j)>.7))
           strokes.push(tri)
-        else if(tri.some(j=>p.getZ(j)<-57)&&tri.some(j=>p.getZ(j)>-69)&&tri.some(j=>p.getY(j)<9))
+        else if(tri.some(j=>p.getZ(j)<-min)&&tri.some(j=>p.getZ(j)>-max)&&tri.some(j=>p.getY(j)<high))
           shell.push(tri)
       }
-      assert.equal(strokes.length,186)
+      assert.equal(strokes.length,count,JSON.stringify({side,full,n:strokes.length}))
       // Interpolate the hull at each painted triangle's centre. Projecting
       // only the ends of a long stroke can bury its middle in the plating.
       for(const tri of strokes){

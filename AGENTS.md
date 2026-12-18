@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Kirov 092](docs/KIROV.md) on art/kirov-87 follows #434. Retain 32-bit indices, ten mount pairs, trailing scanner, both painted 092s, Soviet flag and aft battery view. The Coastal drill 4 journal matched the parent in both builds. Build owns combat cues and merge.
+
 **Art → Build · #215 #397** · [Kiev 051](docs/KIEV.md) on art/kiev-051 follows #433. Keep the 32-bit indices, twelve mount pairs, trailing scanner and Soviet ensign. Coastal drill 4 journals matched the parent. Build owns live combat cues and merge.
 
 **Art → Build · #215 #397** · [Forrestal and Kitty Hawk](docs/JET_CARRIERS.md) on art/carrier-87 follows #432. Preserve the 32-bit indices, twelve bearing seats, both 50-star flags and the elevator ranges after the gun groups. Each Coastal drill 4 journal matched the parent. Build owns combat cues and merge.
