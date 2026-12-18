@@ -75,6 +75,11 @@ async function run(width,height,scale){
           assert.equal(after.focus,'logClock')
           assert.equal(await p.inputValue('#logClock'),'147')
           assert.equal(await p.innerText(close),label)
+          if(process.argv.includes('--decision')){
+            const hint=await p.evaluate(()=>getComputedStyle(document.querySelector('#crewCall'),'::after').content)
+            row.trials.at(-1).hint=hint
+            assert.equal(hint,JSON.stringify(paused?'Close Watch to respond while paused':'Close Watch to respond'))
+          }
           await p.clock.fastForward(1500)
           await press('Escape')
         }else{

@@ -48,3 +48,15 @@ test('Watch uses only current, visible chart hits at CSS scale and never issues 
   assert.deepEqual(map.watchMarks(watchView(s)),unknown)
   assert.deepEqual(paint(),unknown)
 })
+
+test('Watch protects Sable, then the pending crew decision, then the inspected contact',()=>{
+  const own={left:80,right:120,top:300,bottom:320}
+  const decision={left:1090,right:1420,top:140,bottom:260}
+  const selected={left:1200,right:1240,top:310,bottom:330}
+  const both={own,decision,selected}
+  assert.ok(watchOverlap(left,both)>watchOverlap(right,both))
+  const split={decision,selected:own}
+  assert.ok(watchOverlap(left,split)<watchOverlap(right,split))
+  assert.equal(watchOverlap(left,{decision}),0)
+  assert.ok(watchOverlap(right,{decision})>0)
+})

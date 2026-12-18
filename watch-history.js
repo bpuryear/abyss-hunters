@@ -113,11 +113,11 @@ export function watchSpeed(frame,currentTarget){
   return actual+(pending?' · Pending ':' · Order ')+Number(target.toFixed(1))+' kn'
 }
 
-// Higher cost for hiding Sable than for hiding the inspected contact.
-export function watchOverlap(panel,{own,selected}){
+// Protect Sable first, then the current decision, then the inspected contact.
+export function watchOverlap(panel,{own,decision,selected}){
   const covered=box=>box&&box.left<panel.right&&box.right>panel.left&&
     box.top<panel.bottom&&box.bottom>panel.top
-  return (covered(own)?2:0)+(covered(selected)?1:0)
+  return (covered(own)?4:0)+(covered(decision)?2:0)+(covered(selected)?1:0)
 }
 
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime,marks){
@@ -363,7 +363,18 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   // move the panel again, and a manual choice survives Expand.
   if(marks){
     const panel=root.closest('dialog')
-    const cost=()=>watchOverlap(panel.getBoundingClientRect(),marks)
+    const {own,selected,crew}=marks
+    if(crew){
+      root.dataset.decision=paused?'paused':'running'
+      const note=document.createElement('span')
+      note.id='watchDecision'
+      note.hidden=true
+      note.textContent=crew.innerText+(paused?' Close Watch to respond while paused.':' Close Watch to respond.')
+      root.append(note)
+      range.setAttribute('aria-describedby','watchDetails watchDecision')
+    }
+    const decision=crew?.getBoundingClientRect()
+    const cost=()=>watchOverlap(panel.getBoundingClientRect(),{own,selected,decision})
     const original=cost()
     if(original){
       root.dataset.side='left'

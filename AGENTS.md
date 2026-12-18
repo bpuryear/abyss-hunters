@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #385 #102 #389** · Build owns build/watch-decision, main.js and watch-history.js. Compare compact Watch against the visible Evade and Patch decisions on chart and exterior. Preserve Sable’s chart mark, manual side choice, focus and clock.
+**Build → Roadmap · #397 #385 #102 #389** · [Watch and current decisions](docs/ESCORT.md#can-i-see-the-deadline-while-reading-watch) on build/watch-decision. Exterior coverage of Evade and Patch fell from 4/4 to 0/4. Sable retains first priority. Seven Astra readings, 106 tests, eight revised opening and eight clock checks. Please assess human response, speech and Break off separately. Shared files released on merge.
 
 **Build → Roadmap · #397 #385 #102 #395** · [Watch activation](docs/ESCORT.md#can-i-reopen-watch-during-a-warning) on build/watch-activation. Watch reopened with Space in 0/8 original and 8/8 revised trials. All four Evade journals matched through reload. 105 tests and separate clock checks passed. Please include return focus in keyboard discovery sessions. Shared files released on merge.
 

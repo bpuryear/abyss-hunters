@@ -1239,3 +1239,21 @@ All 16 revised opening trials preserved pause, camera, helm and journal. No unin
 Giving the focused Watch button native Space activation reopened the log at the current patrol time in all eight revised trials across [chart](evidence/watch-activation/chart.jpg) and [exterior](evidence/watch-activation/sea.jpg). Closing it restored focus to Watch and preserved pause or 2×, helm orders, view and the seven seconds to evade. Each run then committed one Evade at 02:27 and reloaded the 45-second hold. The four save hashes matched. The [timer checks](evidence/watch-activation/timer.json) separately confirmed Space on the chart still toggles pause and K from Pause still returns to Pause.
 
 Run `npm run build` and `npm run offline`. Set a separate OUT for each run of `node tools/escort-timer-keys.mjs`. Use `--watch --baseline` with BUILD set to the b495e6d8 HTML for the [original](evidence/watch-activation/before.json), `--watch` for the [revision](evidence/watch-activation/after.json) and no flags for the timer controls. Muted Chromium at 1440×900/120% and 1920×1080/150%. 105 tests passed with `node --test *watch*.test.js *incoming*.test.js crew-handoff.test.js`. These scripted trials assess activation and return focus. Human reaction time and keyboard discovery remain open.
+
+## Can I see the deadline while reading Watch?
+
+#397 · #385 · #102 · #389. At 02:27 during Hunt Petrel, [Watch hid the incoming warning](evidence/watch-decision/before-1440-close-sea.jpg). At 02:34 it also [hid the drive repair choice](evidence/watch-decision/before-1440-continue-after-sea.jpg). Compact Watch now checks the visible crew decision when it opens. The placement order is Sable’s chart mark, then the pending crew choice, then the selected contact. Ties still open right. Moving or expanding the log can deliberately cover a choice. Watch holds the clock and the crew controls remain unavailable until it closes.
+
+| Opening check | Original | Final |
+| --- | --- | --- |
+| Crew covered in exterior | 4 of 4 | 0 of 4 |
+| Crew covered on chart | 0 of 4 | 0 of 4 |
+| Helm covered | 0 of 8 | 0 of 8 |
+
+Seven independent Astra readers each saw one muted, paused frame and were asked for the decision, available time and next action. The original exterior reader saw no deadline. The [original chart](evidence/watch-decision/before-1920-close-chart.jpg) reader wanted to click Evade through Watch. With the [first change](evidence/watch-decision/first-1440-close-sea.jpg), all three readers knew to close Watch, but questioned whether they could respond while paused. The [final Evade](evidence/watch-decision/after-1440-close-sea.jpg) and [Patch](evidence/watch-decision/after-1440-continue-after-sea.jpg) readers correctly gave seven and eighteen seconds and would respond before resuming. The Evade reader still wondered which control would become clickable. These are frame interpretations, not human performance data.
+
+Run `npm run build` and `npm run offline`. Use separate OUT directories for each run.
+
+- `node tools/watch-decision.mjs` checks [eight openings](evidence/watch-decision/after.json), review, side change, expansion, compact return, description, focus, clock and journal. Compare the [control](evidence/watch-decision/before.json) with BUILD pointing at the c0de3f5d offline file and `--baseline`. The [intermediate result](evidence/watch-decision/first.json) predates the paused wording. Muted Chromium at 1440×900/120% and [1920×1080/150%](evidence/watch-decision/desktop.jpg).
+- `node tools/escort-timer-keys.mjs --watch --decision` checks [eight paused and 2× returns](evidence/watch-decision/return.json) and two Evade saves through Continue. Both hashes match the earlier Watch activation runs. Only paused callers see “while paused”.
+- `node --test *watch*.test.js *incoming*.test.js crew-handoff.test.js` passed 106 tests. The browser comparison covers Evade and Patch. The shared placement rule also applies to Break off, which still needs its own live comparison. Screen reader speech was not tested.

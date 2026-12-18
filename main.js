@@ -2941,7 +2941,10 @@ const actions={
     if(listening&&$('patrolDesk').contains($('listening')))desk.close()
     if(s.single){
       const marks=s.battle?.career?.war&&!external&&!scope.active?map.watchMarks(watchView(s)):null
-      return watchHistory(show,rows,s,review,paused,rate,seeking,time,marks)
+      const crew=$('crewCall')
+      const decision=s.battle?.career?.war&&$('game').classList.contains('patrolShell')&&
+        !crew.hidden&&['evade','breakOff','declinePatch'].some(name=>!act(name).hidden)
+      return watchHistory(show,rows,s,review,paused,rate,seeking,time,decision?{...marks,crew}:marks)
     }
     show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},

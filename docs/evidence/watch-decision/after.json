@@ -1,0 +1,2155 @@
+{
+  "baseline": false,
+  "build": "28445f785ba4a5d82453de4a25055512822f7a48019e092dfdda5fbf03f6f43c",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "close",
+      "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "view": "chart",
+      "before": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable"
+      },
+      "open": {
+        "side": "left",
+        "time": 147,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 252.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 185.734375,
+            "right": 1301.984375,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1309.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 146,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 252.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 185.734375,
+            "right": 1301.984375,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1309.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 252.734375,
+          "overlap": 49257.03125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 185.734375,
+            "right": 1301.984375,
+            "bottom": 216.734375,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1309.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 3224.484375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 146,
+        "panel": {
+          "left": 323,
+          "top": 112,
+          "right": 1117,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 252.734375,
+          "overlap": 6051.578125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 3402.23876953125,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 185.734375,
+            "right": 1301.984375,
+            "bottom": 216.734375,
+            "overlap": 391.375,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1309.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 252.734375,
+          "overlap": 49257.03125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 185.734375,
+            "right": 1301.984375,
+            "bottom": 216.734375,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1309.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 3224.484375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "close",
+      "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "view": "sea",
+      "before": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s"
+      },
+      "open": {
+        "side": "left",
+        "time": 147,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 284.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 217.734375,
+            "right": 1301.984375,
+            "bottom": 248.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 146,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 284.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 217.734375,
+            "right": 1301.984375,
+            "bottom": 248.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 284.734375,
+          "overlap": 50591.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 217.734375,
+            "right": 1301.984375,
+            "bottom": 248.734375,
+            "overlap": 6125.890625,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 146,
+        "panel": {
+          "left": 323,
+          "top": 112,
+          "right": 1117,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 284.734375,
+          "overlap": 6215.515625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 3402.23876953125,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 217.734375,
+            "right": 1301.984375,
+            "bottom": 248.734375,
+            "overlap": 391.375,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 284.734375,
+          "overlap": 50591.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1104.375,
+            "top": 217.734375,
+            "right": 1301.984375,
+            "bottom": 248.734375,
+            "overlap": 6125.890625,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "continue-after",
+      "save": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "view": "chart",
+      "before": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      },
+      "open": {
+        "side": "left",
+        "time": 154,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 153,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 153,
+        "panel": {
+          "left": 323,
+          "top": 112,
+          "right": 1117,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 17118.03125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 3402.23876953125,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 930,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 930,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "continue-after",
+      "save": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "view": "sea",
+      "before": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      },
+      "open": {
+        "side": "left",
+        "time": 154,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 153,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 153,
+        "panel": {
+          "left": 323,
+          "top": 112,
+          "right": 1117,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 17118.03125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 3402.23876953125,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 930,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 930,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 538.28125,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1087,
+            "top": 294.28125,
+            "right": 1284.609375,
+            "bottom": 325.28125,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1087,
+            "top": 333.28125,
+            "right": 1237.8125,
+            "bottom": 364.28125,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1245.8125,
+            "top": 333.28125,
+            "right": 1388.828125,
+            "bottom": 364.28125,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "close",
+      "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "view": "chart",
+      "before": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable"
+      },
+      "open": {
+        "side": "left",
+        "time": 147,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 269.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 202.546875,
+            "right": 1781.984375,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1789.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 146,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 269.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 202.546875,
+            "right": 1781.984375,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1789.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 1434,
+          "top": 133.5,
+          "right": 1910,
+          "bottom": 954.484375
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 269.546875,
+          "overlap": 47616.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 202.546875,
+            "right": 1781.984375,
+            "bottom": 233.546875,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1789.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 3224.484375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 146,
+        "panel": {
+          "left": 563,
+          "top": 127.96875,
+          "right": 1357,
+          "bottom": 960.03125
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 269.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 202.546875,
+            "right": 1781.984375,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1789.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 1434,
+          "top": 133.5,
+          "right": 1910,
+          "bottom": 954.484375
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 269.546875,
+          "overlap": 47616.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 202.546875,
+            "right": 1781.984375,
+            "bottom": 233.546875,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "View Sable",
+            "left": 1789.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 3224.484375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "close",
+      "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "view": "sea",
+      "before": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s"
+      },
+      "open": {
+        "side": "left",
+        "time": 147,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 295.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 228.546875,
+            "right": 1781.984375,
+            "bottom": 259.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 146,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 295.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 228.546875,
+            "right": 1781.984375,
+            "bottom": 259.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 1434,
+          "top": 133.5,
+          "right": 1910,
+          "bottom": 954.484375
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 295.546875,
+          "overlap": 50591.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 228.546875,
+            "right": 1781.984375,
+            "bottom": 259.546875,
+            "overlap": 6125.890625,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 146,
+        "panel": {
+          "left": 563,
+          "top": 127.96875,
+          "right": 1357,
+          "bottom": 960.03125
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 295.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 228.546875,
+            "right": 1781.984375,
+            "bottom": 259.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 146,
+        "panel": {
+          "left": 1434,
+          "top": 133.5,
+          "right": 1910,
+          "bottom": 954.484375
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 295.546875,
+          "overlap": 50591.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Evade · Block fire 45s",
+            "left": 1584.375,
+            "top": 228.546875,
+            "right": 1781.984375,
+            "bottom": 259.546875,
+            "overlap": 6125.890625,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:27",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "continue-after",
+      "save": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "view": "chart",
+      "before": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      },
+      "open": {
+        "side": "left",
+        "time": 154,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 153,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 153,
+        "panel": {
+          "left": 563,
+          "top": 112,
+          "right": 1357,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "continue-after",
+      "save": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "view": "sea",
+      "before": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      },
+      "open": {
+        "side": "left",
+        "time": 154,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 153,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 153,
+        "panel": {
+          "left": 563,
+          "top": 112,
+          "right": 1357,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 153,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 549.09375,
+          "overlap": 139332.8125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Patch once · 1 kit [J]",
+            "left": 1567,
+            "top": 305.09375,
+            "right": 1764.609375,
+            "bottom": 336.09375,
+            "overlap": 6125.890625,
+            "visible": true
+          },
+          {
+            "label": "Skip this breach",
+            "left": 1567,
+            "top": 344.09375,
+            "right": 1717.8125,
+            "bottom": 375.09375,
+            "overlap": 4675.1875,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1725.8125,
+            "top": 344.09375,
+            "right": 1868.828125,
+            "bottom": 375.09375,
+            "overlap": 4433.484375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:34",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

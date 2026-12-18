@@ -361,6 +361,14 @@
   display:block;width:100%;margin-top:.6rem;color:var(--hot);border-color:currentColor
 }
 
+/* Watch is modal. The crew's choices are reminders until it closes. */
+#game.patrolShell:has(+ #panel[open] #watchHistory[data-decision]) #watchLine #crewCall{
+  & button{background:none;border-color:transparent;box-shadow:none;color:#bfdfd3}
+  &::after{content:'Close Watch to respond';flex-basis:100%;color:#ffcf88;font-weight:600}
+}
+
+#game.patrolShell:has(+ #panel[open] #watchHistory[data-decision=paused]) #watchLine #crewCall::after{content:'Close Watch to respond while paused'}
+
 /* Keep the track legend with the decision, above the covered chart edge. */
 #detourPreview .headingKey{
   display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:6px;

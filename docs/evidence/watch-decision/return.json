@@ -1,0 +1,291 @@
+{
+  "baseline": false,
+  "watch": true,
+  "build": "28445f785ba4a5d82453de4a25055512822f7a48019e092dfdda5fbf03f6f43c",
+  "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "trials": [
+        {
+          "label": "Close Watch · Stay paused",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond while paused\""
+        },
+        {
+          "label": "Close Watch · Resume at 2×",
+          "before": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond\""
+        },
+        {
+          "label": "Close Watch · Stay paused",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond while paused\""
+        },
+        {
+          "label": "Close Watch · Resume at 2×",
+          "before": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond\""
+        }
+      ],
+      "evaded": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "trials": [
+        {
+          "label": "Close Watch · Stay paused",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond while paused\""
+        },
+        {
+          "label": "Close Watch · Resume at 2×",
+          "before": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond\""
+        },
+        {
+          "label": "Close Watch · Stay paused",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond while paused\""
+        },
+        {
+          "label": "Close Watch · Resume at 2×",
+          "before": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "watchHistory",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "opened": true,
+          "after": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "logClock",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "hint": "\"Close Watch to respond\""
+        }
+      ],
+      "evaded": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
