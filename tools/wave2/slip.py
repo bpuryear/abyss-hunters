@@ -22,7 +22,7 @@ def rounded(x,y,z,a,b,h,c):
     smooth.extend(range(start,len(base.f)))
     base.colors.extend(([v/255 for v in bytes.fromhex(c)]+[1.])*(2*n+4*n*(len(rings)-1)))
 
-def finish(x,y,z,rig=None):
+def finish(x,y,z,rig=None,size=None):
     save(smooth)
     smooth.clear()
     if rig:
@@ -30,5 +30,5 @@ def finish(x,y,z,rig=None):
         ob=bpy.context.view_layer.objects.active
         ob.select_set(True)
         export_rig(ob,*rig,base.out)
-    size=round(max(2.35,min(4.65,base.L*.041)),3)
+    if size is None:size=round(max(2.35,min(4.65,base.L*.041)),3)
     (base.out/(base.name+'.rig.json')).write_text(json.dumps([x,z,-y,size]))

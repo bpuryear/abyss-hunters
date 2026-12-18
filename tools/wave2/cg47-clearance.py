@@ -9,6 +9,8 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'viic':[(.2,.11)]+[(.17,.07)]*2,
+    'tclass':[(.2,.11)],
     'flower':[(.31,.19)]+[(.18,.09)]*2+[(.22,.16)]+[(.20,.12)]*2,
     # KC 36 sleeves pass through the raked shield about 1.7 m from the axis.
     'z36':[(.27,1.95)]+[(.27,1.70)]*3+[(.22,.18)]*2+[(.20,.12)],

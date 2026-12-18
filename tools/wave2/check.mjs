@@ -21,7 +21,7 @@ for(const unit of flaggedHulls){
   const {scene,animations}=await loader.parseAsync(Uint8Array.from(readFileSync(file)).buffer,'')
   const cloth=scene.children.find(c=>c.morphTargetInfluences)
   assert.equal(animations.length,1)
-  const mounts={flower:6,z36:7,tribal:7,river:5,kresta1:4,kresta2:4,belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:6,kidd:6,adams:3,knox:2,brooke:2,garcia:2}[unit.model]??0
+  const mounts={viic:3,tclass:1,flower:6,z36:7,tribal:7,river:5,kresta1:4,kresta2:4,belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:6,kidd:6,adams:3,knox:2,brooke:2,garcia:2}[unit.model]??0
   const scanner=unit.model==='emory'||unit.model==='yellowstone'
   const duration=mounts||scanner?12:2
   assert.equal(animations[0].duration,duration)

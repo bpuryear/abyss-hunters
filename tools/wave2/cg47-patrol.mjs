@@ -8,12 +8,15 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-const wartime=['tribal','river','z36','flower'].includes(model)
+const boat=model==='viic'||model==='tclass'
+const german=model==='viic'||model==='z36'
+const wartime=boat||['tribal','river','z36','flower'].includes(model)
 const tender=['emory','yellowstone'].includes(model)
 const longEscort=tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
-const royal=wartime&&model!=='z36'||['bristol','type21','leander'].includes(model)
+const royal=wartime&&!german||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(model)
 const escort={
+  viic:['Type VIIC',67.1,6.2,3],tclass:['T class',84,7.8,1],
   flower:['Flower corvette',62.5,10.1,6],z36:['Type 1936A',127,12,7],
   tribal:['Tribal',115,11.13,7],river:['River',91.8,11.2,5],
   emory:['Emory S. Land',196.3,25.9,0],yellowstone:['Yellowstone',196.3,25.9,0],
@@ -30,9 +33,9 @@ assert.ok(escort||['nimitz','ticonderoga'].includes(model))
 if(escort){
   const {crossingHull}=await import('../../naval-register.js')
   assert.deepEqual(crossingHull('transit-'+model),{
-    model,name:escort[0],nation:model==='flower'?'Canada':model==='z36'?'Germany':soviet?'USSR':royal?'UK':'US',
+    model,name:escort[0],nation:model==='flower'?'Canada':german?'Germany':soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
-    kind:'ship',year:wartime?1943:1987,role:wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:tender?'cargo':'escort'
+    kind:boat?'sub':'ship',year:wartime?1943:1987,role:boat?'Submarine':wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:boat?'sub':tender?'cargo':'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
@@ -119,7 +122,7 @@ try{
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     assert.equal(s.cloth===null,far||((tender||wartime)&&before))
     if(escort&&!far&&asset.pin){
-      assert.equal(s.flag,before?'Yard pennant':model==='z36'?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
+      assert.equal(s.flag,before?'Yard pennant':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(['moving','beam','quarter','detail','economy'].includes(name))
