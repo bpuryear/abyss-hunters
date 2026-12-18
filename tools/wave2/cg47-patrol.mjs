@@ -1,5 +1,6 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
 // MODEL=<escort id> selects an escort. Add BEFORE=1 for the parent build.
+// BEFORE_BOFORS=1 checks the four 1944 refits before the Photo preset.
 // SHADOWS=0 checks a refitted cruiser build predating the live deck shadows.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -48,6 +49,7 @@ const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../mode
 // The parent of the lamp change already has the wartime deck refits.
 const parent=process.env.BEFORE==='1'
 const before=parent&&!(signal&&asset.batteries?.length)
+const bofors=(carrier||!!support)&&!before&&process.env.BEFORE_BOFORS!=='1'
 const lamps=signal&&!parent?(model==='flower'?2:1):0
 // California's low halyard remains inside the renderer's culling volume.
 const flagCulledInDetail=!before&&(jets||kiev||['kirov','kynda','longbeach','virginia'].includes(model))
@@ -105,7 +107,9 @@ try{
   }
   const twinRange=!before&&['grisha','kresta1','kresta2'].includes(model)
     ?asset.batteries.at(model==='grisha'?1:-1).range:null
-  await p.addInitScript(({ranges,model,landmarks,twinRange})=>{
+  // Find the closest mount independently of the preset's choice of station.
+  const stations=bofors?asset.batteries.map(({base,range})=>({base,range})):null
+  await p.addInitScript(({ranges,model,landmarks,twinRange,stations})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -151,10 +155,17 @@ try{
           window.ship.receives=m.receiveShadow
           window.ship.triangles=r.info.render.triangles-triangles
           window.ship.mounts=ranges.map(digest)
-          if(twinRange){
+          let subjectRange=twinRange
+          if(stations){
+            const distance=({base})=>Math.hypot(...base.map((v,i)=>v-window.ship.eye[i]))
+            const nearest=stations.reduce((a,b)=>distance(a)<distance(b)?a:b)
+            window.ship.station=stations.indexOf(nearest)
+            if(distance(nearest)<12)subjectRange=nearest.range
+          }
+          if(subjectRange){
             const v=ship.position.clone()
             let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity
-            for(let i=twinRange[0];i<twinRange[2];i++){
+            for(let i=subjectRange[0];i<subjectRange[2];i++){
               v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(m.matrixWorld).project(camera)
               left=Math.min(left,v.x)
               right=Math.max(right,v.x)
@@ -169,7 +180,7 @@ try{
         return result
       }
     })
-  },{ranges,model,landmarks,twinRange})
+  },{ranges,model,landmarks,twinRange,stations})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -217,12 +228,12 @@ try{
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
     const offFlag=name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
-    if(name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
+    if(!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -257,7 +268,22 @@ try{
   }
   const lampOption=p.locator('#orbit #lampAngle[value=lamp]:not([hidden])')
   assert.equal(await lampOption.count(),Number(!!lamps))
-  let detailEye
+  const boforsOption=p.locator('#orbit #boforsAngle[value=bofors]:not([hidden])')
+  assert.equal(await boforsOption.count(),Number(bofors))
+  async function checkBofors(name){
+    await p.selectOption('#orbit','bofors')
+    const view=await frame(name)
+    assert.match(await p.textContent('#clock'),/^00:03( |$)/)
+    assert.deepEqual(view.mounts,moving.mounts)
+    if(view.cloth!==null)assert.equal(view.cloth,moving.cloth)
+    console.log(name,'station',view.station,'bounds',view.bounds)
+    assert.equal(asset.batteries[view.station].joint[1],1.55,'nearest mount is a 40 mm Bofors')
+    const [left,right,bottom,top]=view.bounds
+    assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,'Bofors framing')
+    assert.ok(right-left>.25,'Bofors close-up')
+    return view
+  }
+  let detailEye,boforsView
   for(const angle of ['beam','quarter','detail']){
     await p.selectOption('#orbit',angle)
     if(angle==='beam'||(escort&&angle==='quarter')){
@@ -268,13 +294,17 @@ try{
     if(angle==='detail')detailEye=view.eye
     assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
   }
+  if(bofors)boforsView=await checkBofors('bofors')
   if(lamps){
     await p.selectOption('#orbit','lamp')
     await checkLamp('lamp')
+  }
+  if(lamps||bofors){
     const subject=await p.innerText('#subject')
     await use('[data-act=switchBoat]')
     assert.notEqual(await p.innerText('#subject'),subject)
     assert.equal(await lampOption.count(),0)
+    assert.equal(await boforsOption.count(),0)
     assert.equal(await p.inputValue('#orbit'),'quarter')
     await frame('switched')
   }
@@ -331,9 +361,28 @@ try{
   await key('p')
   await p.selectOption('#orbit','detail')
   assert.deepEqual((await frame('recovered')).parts,flagCulledInDetail?moving.mounts:moving.parts)
+  if(bofors){
+    // The hull pitches under the world-space orbit. Check the recovered
+    // station and its screen framing on Economy, including the toolbar.
+    const restored=await checkBofors('boforsReload')
+    assert.equal(restored.station,boforsView.station)
+    assert.ok(restored.bounds.every((v,i)=>Math.abs(v-boforsView.bounds[i])<.15),'restored Bofors framing')
+  }
   await key('Escape')
   assert.deepEqual((await frame('distant',1200,true)).mounts,initial.mounts)
   assert.equal(await p.textContent('#clock'),'00:03')
+  if(bofors){
+    await key('p')
+    await p.selectOption('#orbit','bofors')
+    await use('[data-act=keepPhoto]')
+    const kept=await frame('boforsKept')
+    assert.equal(kept.station,boforsView.station)
+    assert.ok(kept.bounds,'kept camera stays near the selected mount')
+    assert.deepEqual(kept.mounts,initial.mounts)
+    await key('p')
+    assert.equal(await p.inputValue('#orbit'),'bofors')
+    await key('Escape')
+  }
   if(lamps){
     // Photo borrows High. Keeping its camera restores Economy lighting.
     await key('p')

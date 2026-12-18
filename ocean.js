@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun,sparrowMount,akMount,twinMount,lampMount} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,sparrowMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1027,8 +1027,9 @@ export function createOcean(canvas){
  const snow=marineSnow(uniforms)
  scene.add(snow)
  const detailPoint=new T.Vector3()
+ const closeUps={bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount}
  let deckDetail=false
- const poses={lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={bofors:[.75,.47,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1194,11 +1195,11 @@ export function createOcean(canvas){
    displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
-   const closeUp=deckDetail==='sparrow'||deckDetail==='ak630'||deckDetail==='ak725'||deckDetail==='lamp'
-   const mount=closeUp&&(deckDetail==='lamp'?lampMount(unit):deckDetail==='ak630'?akMount(unit):deckDetail==='ak725'?twinMount(unit):sparrowMount(unit))
+   const closeUp=closeUps[deckDetail]
+   const mount=closeUp?.(unit)
    if(deckDetail&&(!focus||focus.loss||!pennantPin(unit)||(closeUp&&!mount)))deckDetail=false
    const pin=deckDetail&&!group&&!inWake&&!sharedOrbit&&pennantPin(unit)
-   const orbit=pin?rad*(deckDetail==='ak630'||deckDetail==='lamp' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+   const orbit=pin?rad*(deckDetail==='ak630'||deckDetail==='lamp'||deckDetail==='bofors' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
@@ -1221,6 +1222,10 @@ export function createOcean(canvas){
        detailPoint.fromArray(mount.base)
        detailPoint.y+=deckDetail==='ak630'?1:mount.joint[1]-.32
        if(deckDetail==='lamp')detailPoint.y+=.17
+       if(deckDetail==='bofors'){
+         if(mount.side){detailPoint.y+=.19;detailPoint.x+=mount.side*.45}
+         else detailPoint.z-=.45
+       }
        if(deckDetail==='ak725'){
          // Centre between the housing and the muzzle through the full clip.
          if(mount.side)detailPoint.x+=mount.side
@@ -1643,6 +1648,7 @@ export function createOcean(canvas){
    }
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
+ render.hasBofors=unit=>!!boforsMount(unit)
  render.hasLamp=unit=>!!lampMount(unit)
  render.hasAK725=unit=>!!twinMount(unit)
  render.hasAK630=unit=>!!akMount(unit)
@@ -1651,17 +1657,21 @@ export function createOcean(canvas){
  render.preset=(pose,submerged=false,unit=null)=>{
    if(pose==='free')deckDetail=false
    if(!Object.hasOwn(poses,pose))return
-   deckDetail=pose==='detail'||pose==='sparrow'||pose==='ak630'||pose==='ak725'||pose==='lamp'?pose:false
+   deckDetail=pose==='detail'||closeUps[pose]?pose:false
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false
    ;[a,e,r]=(submerged&&!sharedOrbit&&submergedPhotos[pose])||poses[pose]
    // Mirror only the starting angle. Port and starboard then drag alike.
    if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
-   // Leave the entire forward elevator in frame throughout travel.
-   if(deckDetail==='lamp'&&unit?.model==='flower')a=1.13
+   // Look over the bow rail and the inner edges of the twin tubs.
+   if(deckDetail==='bofors'&&unit?.model==='lst'){a=2.36;e=.64;r=78}
+   else if(deckDetail==='bofors'&&unit?.model==='casablanca'){a=.58;e=.67}
+   else if(deckDetail==='bofors'&&unit?.model==='cimarron'){a=.52;e=.64}
+   else if(deckDetail==='lamp'&&unit?.model==='flower')a=1.13
    else if(deckDetail==='ak630'&&unit?.model==='grisha')a=.87
    else if(deckDetail==='ak725'&&unit?.model==='grisha'){a=.61;e=.32}
+   // Leave the entire forward elevator in frame throughout travel.
    else if(deckDetail==='detail'&&(unit?.model==='forrestal'||unit?.model==='kittyhawk')){
      a=1.98;e=.42;r=235
    }else if(deckDetail==='detail'&&unit?.model==='kiev'){

@@ -6,6 +6,7 @@ Undated battery list there includes four twin 20s. Exact May fit, locations,
 reeving, loaded trim and underwater lines inferred. Running rigging stowed.
 """
 from slip import *
+from cvbofors import ready
 from cvskin import paint
 
 D,M,L='202831','617683','acb9bc'
@@ -267,6 +268,7 @@ def draw():
             ('pair',7,56,9,s,0,2.78,6.36),('pair',8,-49,11,s,0,2.73,7.7),
             ('twentyTwin',9,19,12.8,s,0,1.87,10.14),('twentyTwin',10,-11,7.6,s,0,1.91,4.8)]:
             tub(x*s,y,z,r,h,L if y!=-11 else M)
+            if kind=='pair':ready(base,x*s,y,z,r,atan2(y*.047,x*s))
             stations.append((kind,x*s,y,z,dx,dy))
     wing_galleries()
     outfitting()

@@ -3,6 +3,7 @@ inform the galleries, mast and disruptive paint. Heights, fittings and
 distribution of light weapons are reconstructions.
 """
 from slip import *
+from cvbofors import ready
 
 navy, haze, wash, shadow, soot = '364453','96a7b1','bbc6c9','536878','1e2a34'
 
@@ -35,6 +36,7 @@ def batteries():
             box(17*d,y,15.01,6.4,2*r+.38,.84,shadow,.53,deck)
             post(x,y,15.27,r,.73,haze,20)
             tub(x,y,15.97,r,.77,haze,20)
+            if kind=='quad':ready(base,x,y,16,r,pi if x<0 else 0)
             for i in sides:
                 rod((11.9*d,y+1.6*i,9.15),(21*d,y+1.6*i,15.56),.29,shadow,4)
                 rod((17*d,y+1.6*i,12.36),(17*d,y+1.6*i,15.42),.17,steel,4)
@@ -46,6 +48,7 @@ def batteries():
         box(18.2,y,22.03,3.6,4.72,.6,shadow,top=deck)
         post(19.8,y,22.15,2.4,.65,haze,20)
         tub(19.8,y,22.77,2.4,.77,haze,20)
+        ready(base,19.8,y,22.8,2.4,0)
         for i in sides:
             rod((17.7,y+i*1.21,18.93),(21.45,y+i*1.21,22.3),.21,shadow,4)
     return sorted(points, key=lambda p: (('twin','five','quad').index(p[0]), p[2] if p[0]=='twin' else 0))
