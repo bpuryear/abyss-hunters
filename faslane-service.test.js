@@ -217,3 +217,14 @@ test('the convoy log needs a recorded arrival, even when service runs past midni
   assert.equal(report.split('Fjord').length,2)
   assert.match(report,/Convoy log · 18 Jun 06:09:19 UTC/)
 })
+
+test('Sable carries Heavy through service independently of Fleet orders',()=>{
+  const s=startCareerPatrol('sweep')
+  s.result='win'
+  const yard=warReport(s).service
+  assert.match(warService(yard),/6 torpedoes retained.*Weapons → Heavy · 1 launch left · Uses 1 torpedo.*Inspection/s)
+  assert.match(warService({...yard,ammo:0}),/Heavy unused · Needs 1 torpedo/)
+  assert.match(warService({...yard,heavy:true,ammo:0}),/Heavy upgrade spent/)
+  assert.doesNotMatch(warService(yard,true),/Heavy/)
+  assert.doesNotMatch(warService(yard,false,true),/Heavy/)
+})

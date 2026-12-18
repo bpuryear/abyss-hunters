@@ -1,0 +1,118 @@
+{
+  "expiry": false,
+  "jump": false,
+  "navigation": false,
+  "urgent": false,
+  "oldReceipt": false,
+  "paired": false,
+  "oldPreview": false,
+  "outgoing": false,
+  "oldBrief": false,
+  "oldButtons": false,
+  "spend": false,
+  "oldCost": false,
+  "magazine": false,
+  "late": false,
+  "preparing": false,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": false,
+  "inspect": false,
+  "oldOrders": false,
+  "sha256": "201f26225970aacd3d072d1ee40f5e36aa8d1c6dc70e531b7a8639faa13f33d7",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "guide",
+          null
+        ]
+      ],
+      "local": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "accepted": "Fleet accepted Kelda sighting from 00:12",
+      "sent": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nFleet accepted Kelda sighting from 00:12.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "sentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nFleet accepted Kelda sighting from 00:12.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:12:35 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "orders": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nOrders preview\nHMS Sable\nCommander Reid\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nPursue Kelda\nSighted 18 Jun 06:00:12 UTC\nFree patrol\n\nYour sighting replaced Intercept Kelda with this pursuit. Fleet has reacquired the transport. The track expires three minutes after departure. Sink Kelda and return to Faslane. Sinking Petrel earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch left\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "sailedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:00 UTC · Pursue Kelda\n\nReturn deadline · 24 h remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Kelda · Track · 180 s left · Select Kelda in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nFleet’s report cannot be sent back. Update the track in Contacts to send Sable’s own sighting.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "sailed": "Kelda\nSelect only\nFleet · Boris Chilikin\n03:00\n17.60 km",
+      "reloadedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:00 UTC · Pursue Kelda\n\nReturn deadline · 24 h remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Kelda · Track · 180 s left · Select Kelda in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nFleet’s report cannot be sent back. Update the track in Contacts to send Sable’s own sighting.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "reloaded": "Kelda\nSelect only\nFleet · Boris Chilikin\n03:00\n17.60 km"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "guide",
+          null
+        ]
+      ],
+      "local": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "accepted": "Fleet accepted Kelda sighting from 00:12",
+      "sent": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nFleet accepted Kelda sighting from 00:12.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "sentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nFleet accepted Kelda sighting from 00:12.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:12:35 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "orders": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nOrders preview\nHMS Sable\nCommander Reid\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nPursue Kelda\nSighted 18 Jun 06:00:12 UTC\nFree patrol\n\nYour sighting replaced Intercept Kelda with this pursuit. Fleet has reacquired the transport. The track expires three minutes after departure. Sink Kelda and return to Faslane. Sinking Petrel earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch left\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "sailedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:00 UTC · Pursue Kelda\n\nReturn deadline · 24 h remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Kelda · Track · 180 s left · Select Kelda in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nFleet’s report cannot be sent back. Update the track in Contacts to send Sable’s own sighting.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "sailed": "Kelda\nSelect only\nFleet · Boris Chilikin\n03:00\n17.60 km",
+      "reloadedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:00 UTC · Pursue Kelda\n\nReturn deadline · 24 h remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Kelda · Track · 180 s left · Select Kelda in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nFleet’s report cannot be sent back. Update the track in Contacts to send Sable’s own sighting.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "reloaded": "Kelda\nSelect only\nFleet · Boris Chilikin\n03:00\n17.60 km"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

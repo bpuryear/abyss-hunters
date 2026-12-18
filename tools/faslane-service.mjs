@@ -176,6 +176,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     await use('[data-act=pause]')
     await p.waitForSelector('#nextWar')
     run.port=await p.innerText('#panel')
+    if(drive&&!baseline)run.service=await p.innerText('.warService')
     assert.match(run.port,/Fjord reached the pilot station/)
     assert.ok(run.port.includes((6-shots)+' torpedoes retained'))
     if(drive){
@@ -243,7 +244,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     run.task=await p.innerText('#orderDetails')
     await shot('task')
     if(!baseline&&drive){
-      assert.match(run.port,/Choose Heavy in Weapons at sea/)
+      assert.match(run.service,/Weapons → Heavy · 1 launch left · Uses 1 torpedo/)
       assert.match(run.orders,/Weapons → Heavy · 1 launch left/)
       await use('#deskClose')
       await use('#ownWeapons')

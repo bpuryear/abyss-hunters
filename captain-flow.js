@@ -44,6 +44,7 @@ export function warService(service,departure=false,optional=false,repairBays){
   const absent=service.repairs.map(id=>targets[id].name).join(' and ')
   const ship=absent?'<small>'+absent+' under repair · Unavailable '+(departure?'on this patrol':'next patrol')+'</small>':''
   const stores=service.ammo+' torpedo'+(service.ammo===1?'':'es')+' retained'
+  const heavy=!service.heavy&&service.ammo?'Weapons → Heavy · 1 launch left · Uses 1 torpedo':heavyStore(service.heavy,service.ammo)
   const finish=service.returnAt+service.seconds
   // Display elapsed service to the same whole second as the UTC stamps.
   // Retain exact damage and service times for replay and journal validation.
@@ -55,6 +56,7 @@ export function warService(service,departure=false,optional=false,repairBays){
     service.delay?'Service delayed sailing by '+delay:'Scheduled sailing · '+stamp(sail)+' UTC'
   return `<section class="warService">
     <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+elapsed}</strong><span>${departure?elapsed:stores}</span></div>
+    ${departure||optional?'':'<small>'+heavy+'</small>'}
     <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
     ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+timing+'</small>'}
     ${departure?'':'<small>'+schedule+' · '+budget+'</small>'}
@@ -364,7 +366,7 @@ export function captainFlow(show,launch,button,home){
     </section>`
     }).join('')
     const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':
-      (pursuitLead(reports)||'New orders await at Faslane.')+'<small>'+(!last.heavySpent&&last.service?.ammo?'Choose Heavy in Weapons at sea':heavyStore(last.heavySpent,last.service?.ammo))+'.</small>'
+      pursuitLead(reports)||'New orders await at Faslane.'
     const homeButton=button('home','Title screen')
     const actions=standby?
       `<button class="sail" id="reportBack" data-keep-board>Back</button>
@@ -374,6 +376,7 @@ export function captainFlow(show,launch,button,home){
       ${record}
       <div class="warRow total"><strong>${done||standby?'Total enemy tonnage sunk':'Enemy tonnage sunk this patrol'}</strong><span>${total} t confirmed</span></div>
       ${done?convoyLog(first.service):warService(last.service,false,standby,last.repairBays)}
+      ${done||last.service?'':'<small>Sable’s stores · '+heavyStore(last.heavySpent)+'</small>'}
       ${standby?'':'<p>'+next+'</p>'}
       ${actions}`)
     if(standby)document.getElementById('reportBack').onclick=()=>warPort()

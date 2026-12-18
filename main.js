@@ -1400,7 +1400,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   const details=$('orderDetails')
   const orders=s.battle.career?.war?
-    `Commander ${career.commander} · HMS Sable\n${warInventory(s.battle)}\n${patrolRemaining(s)}\n${values.orders}`:values.orders
+    `Commander ${career.commander} · HMS Sable\n${warInventory(s.battle,false,remainingPatrolTargets(s))}\n${patrolRemaining(s)}\n${values.orders}`:values.orders
   updateCell(details,orders)
   const offered=canTakeSupplies(s)?'takeSupplies':canTakeMail(s)?'takeMail':canVolunteer(s)?'volunteerSurvey':null
   if(offered&&volunteer.dataset.act!==offered){

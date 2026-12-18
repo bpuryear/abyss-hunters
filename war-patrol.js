@@ -19,7 +19,7 @@ export function patrolTargets({sunk,service}){
   return Object.keys(targets).filter(id=>!sunk.includes(id)&&!service?.repairs.includes(id))
 }
 export function optionalTargetLine(ids){
-  if(!ids.length)return 'No listed targets'
+  if(!ids.length)return 'No listed targets · Launch disabled'
   return (ids.length===1?'Optional target · ':'Optional targets · ')+ids.map(id=>targets[id].name).join(' or ')
 }
 export function availableOrders(sunk,first){

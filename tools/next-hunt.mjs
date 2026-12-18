@@ -13,7 +13,7 @@ const hash=x=>createHash('sha256').update(x).digest('hex')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
 async function run(name,expected,width,height,scale){
-  const source=name.startsWith('empty')||name==='petrel'?'sable-next-hunt/'+name:'faslane-service/1440-'+name+'-port'
+  const source=name==='retained'?'sable-stores/retained':name.startsWith('empty')||name==='petrel'?'sable-next-hunt/'+name:'faslane-service/1440-'+name+'-port'
   const raw=(await readFile('docs/evidence/'+source+'.json','utf8')).trim()
   const first=loadCaptain({getItem:()=>raw})
   assert.equal(first.reports.length,1)
@@ -31,8 +31,15 @@ async function run(name,expected,width,height,scale){
   try{
     await p.goto(url)
     await use('#continueCareer')
+    row.port=await p.innerText('#panel')
+    if(!baseline&&expected.length){
+      const service=await p.innerText('.warService')
+      assert.ok(service.includes(first.reports[0].heavySpent?'Heavy upgrade spent':'Weapons → Heavy · 1 launch left · Uses 1 torpedo'),service)
+      assert.doesNotMatch(await p.innerText('.warOrders > p:last-of-type'),/Heavy/)
+    }
     await use('#nextWar')
     await use('[data-war=sweep]')
+    if(name==='retained')assert.match(await p.innerText('#panel'),/Heavy unused · No eligible target/)
     row.brief=await p.innerText('#warBrief')
     row.vls=await p.innerText('#verticalOrder')
     row.overflow=await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight)
@@ -72,6 +79,7 @@ async function run(name,expected,width,height,scale){
     await use('#patrolTaskNow')
     row.task=await p.innerText('#patrolTaskNow')
     row.orders=await p.innerText('#orderDetails')
+    if(name==='retained')await shot('orders')
     await use('#patrolDesk [data-act=brief]')
     row.instructions=await p.innerText('#panel')
     row.objective=await p.innerText('.warInstructions dd')
@@ -83,6 +91,8 @@ async function run(name,expected,width,height,scale){
     assert.equal(await p.innerText('#clock'),'00:00')
     assert.equal(await save(),saved)
     if(!baseline){
+      assert.ok(row.orders.includes(row.stock),row.orders+' vs '+row.stock)
+      if(name==='retained')assert.match(row.stock,/Heavy upgrade retained/)
       assert.equal(row.overflow,0)
       assert.equal(row.briefOverflow,0)
       assert.equal(row.weaponFocus,'ownWeapons')
@@ -92,7 +102,7 @@ async function run(name,expected,width,height,scale){
       assert.ok(row.stock.includes(row.vlsEnabled?'1 VLS (Kelda only)':'1 VLS (No surface target)'),row.stock)
       for(const text of [row.brief,row.orders,row.instructions]){
         for(const ship of ['Petrel','Kelda'])assert.equal(text.includes(ship),expected.includes(ship),text)
-        if(!expected.length)assert.match(text,/No listed targets/)
+        if(!expected.length)assert.match(text,/No listed targets · Launch disabled/)
         assert.doesNotMatch(text,/Patrol complete/)
       }
       assert.equal(row.vls.includes('Can damage Kelda'),expected.includes('Kelda'))
@@ -102,6 +112,8 @@ async function run(name,expected,width,height,scale){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
+    await run('retained',[],...size)
+    if(process.argv.includes('--retained'))continue
     for(const [name,targets] of [['empty',[]],['damaged',['Petrel']],['sunk',['Petrel']],['petrel',['Kelda']],['no-fire',['Petrel','Kelda']],['empty-reverse',[]]])await run(name,targets,...size)
   }
   assert.deepEqual(report.errors,[])

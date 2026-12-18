@@ -2006,3 +2006,29 @@ A third independent reader saw the [revised legacy report](evidence/fleet-payoff
 The [current no-fire check](evidence/fleet-payoff/current.json) uses simulation checkpoints before submission and just before returning. It drives the intervening UI in offline Chromium. [Continue](evidence/fleet-payoff/1920-menu.jpg) and the [150% return](evidence/fleet-payoff/1920-port.jpg) both fit. Intercept Kelda remains incomplete. The sighting earns a new option without credit for a sinking.
 
 [Control](evidence/fleet-payoff/control.json) and [revision](evidence/fleet-payoff/report.json) matched across 14 paired cases at 1440×900/120% with keyboard activation and 1920×1080/150% with pointer activation. All reports fit. The 12 departures matched save hashes and reloaded at 00:00. Eight offers yielded six pursuits with 180 seconds and two Hunt Petrel departures without the track. Two terminal cases had no departure. The harness uses archived journals for the unarmed and terminal comparisons. For armed returns it simulates submission with Heavy underway before opening the resulting journal in Chromium. [Petrel sunk](evidence/fleet-payoff/petrel.jpg) keeps pursuit available. [Kelda sunk](evidence/fleet-payoff/kelda.jpg) keeps the receipt and removes pursuit. 441 focused tests passed.
+
+## What can Sable launch after service?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · #352 #22 #6 #102 · [Port](evidence/sable-stores/port.jpg) · [Orders before](evidence/sable-stores/before.jpg) · [Orders after](evidence/sable-stores/after.jpg) · [Weapons](evidence/sable-stores/weapons.jpg)
+
+The earlier first-return test left readers wondering whether the sighting earned Heavy. An independent review also found a conflict at sea. On a [saved return](evidence/sable-stores/retained.json) where Ames spent three Singles, Petrel sank and Kelda went for repairs. The second patrol had no listed target. [Orders called Heavy available](evidence/sable-stores/control.json) in both layouts, while the briefing called it retained and Weapons disabled the launch. Earlier empty-roster tests had spent Heavy.
+
+Sable's service record now groups Heavy with the retained torpedoes. A launch consumes one of those torpedoes. The Fleet paragraph deals only with the next assignment. Older journals without a service record keep their own store line. At sea, Orders uses the same remaining targets as the briefing. A contact's classification still depends on a live report. No new target information comes from the camera.
+
+Two independent Astra readers saw different first-trial screens. The port reader identified the reward, its start time, six torpedoes and one Heavy launch. They questioned whether Heavy would draw from the six. The [Orders reader](evidence/sable-stores/trial.jpg) saw the VLS restriction but wondered whether they could fire torpedoes manually. The revision names the launch cost at port and says launch is disabled when there are no listed targets.
+
+Run `npm run build && npm run offline`, then use the commands below. The archived control used the first service grouping with main.js still at 523b3638. The retained case goes through Standing down and has no service reminder. A separate offline build of 523b3638 can replay the same Orders discrepancy.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/stock-control node tools/next-hunt.mjs --baseline --retained
+OUT=results/stock-next node tools/next-hunt.mjs
+OUT=results/stock-drive node tools/faslane-service.mjs --drive
+OUT=results/stock-current node tools/sighting.mjs
+node --test --test-concurrency=2 faslane-service.test.js reid-yard.test.js war-sim.test.js war-save.test.js sighting.test.js captain-*.test.js live-brief.test.js launch-panel.test.js
+```
+
+A fresh Orders reader now predicted that no launch was possible. They were unsure whether “1 VLS” referred to a round or a launcher. A second port trial clarified the cost but left the number of Heavy uses unclear. The final port reader predicted five torpedoes before launch, four after, and no Heavy launches remaining. They questioned whether the allowance resets on sailing. The [drive checks](evidence/sable-stores/drive.json) verify that the orders preview shows one launch left and that Weapons can select Heavy after reloading. These readings used independent Astra agents and single stills. Human comprehension remains unmeasured.
+
+For a matching save control, use revision 523b3638's loadCaptain, startWarPatrol and saveWar. Load each source journal listed in tools/next-hunt.mjs, start sweep and save the departure with the initial manual input from captain-flow.js. [Expected SHA-256 values](evidence/sable-stores/parent.json) cover the full serialized save. An older comparison in sable-next-hunt/after.json has different second-departure hashes in four of the six older cases. Only the two empty cases matched that historical build.
+
+The final offline build passed all [14 Free patrol departures](evidence/sable-stores/next.json), four drive returns and [two sighting routes](evidence/sable-stores/current.json). Keyboard and pointer checks used 1440×900/120% and 1920×1080/150%. Every Free patrol departure matched the corresponding parent hash, including the eight that differed from the older archive. Orders agreed with the briefing after reload. The [sighting report](evidence/sable-stores/sighting.jpg) kept both the launch cost and Fleet offer visible. The focused suite passed 447 tests before the final cost wording. All 17 service and war save tests were repeated and passed after that edit.
