@@ -335,7 +335,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   /* Hold the clock and its hit targets steady through rate and pause changes. */
   & #top .timer [data-act=rate]{width:3.5rem}
   & #top .timer [data-act=pause]{width:7.5rem;justify-content:center}
-  &.exterior #top #patrolTaskNow{min-width:13rem}
+  &.exterior #top #patrolTaskNow{min-width:15.5rem}
   /* Chart centering belongs to the map. Exterior Home travels with the
      observed subject, leaving Sable's mode above the shared gauges. */
   --boat-top:calc(16px + var(--dial));

@@ -1690,10 +1690,13 @@ function refresh(){
     act('fire').hidden=!!b.duty
     act('fire').disabled=!!b.pending||!b.ammo||!!b.ended
     act('fire').textContent=b.ended?b.rival+' lost · '+b.ammo+' left':b.pending?'Torpedo in water':b.ammo?'Fire torpedo · '+b.ammo+' left':'No torpedoes left'
+    // A chase can retain a ship to return to without currently showing it.
+    const chasing=inWake()
+    const cameraId=chasing?null:focusId
     act('foeCam').disabled=false
     act('foeCam').textContent=b.rival
-    act('foeCam').classList.toggle('active',!!focusId)
-    act('ownCam').classList.toggle('active',!focusId&&!flightCamera)
+    act('foeCam').classList.toggle('active',!!cameraId)
+    act('ownCam').classList.toggle('active',!focusId&&!flightCamera&&!chasing)
     const watched=b.convoy?.members.find(v=>v.id===chartSubject())
     const observing=!!watched
     pairButton.hidden=!watched||!b.bluewater
@@ -1709,7 +1712,7 @@ function refresh(){
     const hullTitle='Follow '+(watched?.name??'Sable')+' at close range'
     if(act('hulls').title!==hullTitle)act('hulls').title=hullTitle
     act('convoy').hidden=!b.convoy
-    act('convoy').classList.toggle('active',!!observing)
+    act('convoy').classList.toggle('active',observing&&!chasing)
     updateGroupWatch(b.convoy,!!observing&&external)
     const effect=docked?chartFaults(b.own,s.hull):ownStatus
     $('faults').textContent=(external&&(observing||b.reports166)?'Sable · ':'')+effect
@@ -1720,7 +1723,7 @@ function refresh(){
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned){
-      objective=renderUnits(s,focusId,$,act,!shell,shell?contactCamera:null)
+      objective=renderUnits(s,cameraId,$,act,!shell,shell?contactCamera:null)
       desk.filterNames()
       if(s.single&&!shell){
         const order=$('helmOrder')
@@ -1736,6 +1739,11 @@ function refresh(){
         strip.lastElementChild.textContent='Sable · '+ownStatus
         strip.classList.toggle('urgent',list.some(m=>m.bad))
       }
+    }
+    for(const button of $('cameras').children){
+      if(button.classList.contains('active')){
+        if(!button.hasAttribute('aria-current'))button.setAttribute('aria-current','true')
+      }else button.removeAttribute('aria-current')
     }
   }
   const registerPanel=act('roster').parentElement
@@ -1841,6 +1849,7 @@ function refresh(){
     $('weaponTarget').focus()
   const canAdvance=paused&&!seeking&&!s.result&&!!s.battle?.assigned
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||flightCamera||inWake()||formation),inWake(),s,inSidebar,canAdvance)
+  desk.cameraTitle()
   // When a camera action retires, keep keyboard focus on camera controls.
   if(shell&&(priorFocus===act('trackWeapon')||priorFocus.dataset?.act==='returnSable'||priorFocus===$('centerSable'))&&
     !priorFocus.getClientRects().length)
@@ -3817,7 +3826,7 @@ document.onkeydown=e=>{
       $('toggleAhead').click()
       return
     }
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, [data-act=trackWeapon], [data-act=returnSable], #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

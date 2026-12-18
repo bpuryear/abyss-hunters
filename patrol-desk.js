@@ -48,6 +48,7 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
     if(parent){
       desk.dataset.page=parent.page
       $('deskTitle').textContent=parent.title
+      cameraTitle()
       body.scrollTop=parent.scroll
     }
     return parent
@@ -74,6 +75,12 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
     if(opener!==$('map'))opener.setAttribute('aria-expanded','false')
     if(focus)opener.focus({preventScroll:true})
     if(desk.dataset.page==='Combat')onCombatClose()
+  }
+  function cameraTitle(){
+    if(desk.hidden||desk.dataset.page!=='Camera')return
+    const watch=$('watch')
+    const title=watch.dataset.mode==='event'?watch.lastElementChild.textContent:'Camera'
+    if($('deskTitle').textContent!==title)$('deskTitle').textContent=title
   }
   function open(name,button){
     if(!desk.hidden&&opener===button&&desk.dataset.page===name)return close()
@@ -102,6 +109,7 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
     desk.hidden=false
     desk.scrollTop=0
     body.scrollTop=0
+    cameraTitle()
     $('deskClose').focus({preventScroll:true})
   }
   function filterNames(){
@@ -205,7 +213,7 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
       close(desk.dataset.page==='Combat'&&document.activeElement===document.body)
     }
   })
-  return {close,back,listen,names,filterNames,followsView,
+  return {close,back,listen,names,filterNames,followsView,cameraTitle,
     contacts(){
       if(desk.hidden||desk.dataset.page!=='Contacts')open('Contacts',$('contactToggle'))
     },

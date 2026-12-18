@@ -9,6 +9,7 @@ import {fixture} from './prepared-order.mjs'
 import {captainKey} from '../captain-save.js'
 import {clock} from '../operations.js'
 
+const prior=process.argv.includes('--prior-controls')
 const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/camera-return'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -16,7 +17,7 @@ const url='http://localhost/play'
 await mkdir(out,{recursive:true})
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const report={baseline,prior,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 
 async function play(kind,mode){
   const vertical=kind==='vls',launch=vertical?20:16,impact=vertical?44:52
@@ -45,7 +46,7 @@ async function play(kind,mode){
     console.log(name,label,view.clock,view.mode,view.focus)
     if(['ready','launch','home','return'].includes(label))await shot(label)
     if(!run.start)run.start=controls
-    checkAnchors(run.start,controls,label)
+    if(!prior)checkAnchors(run.start,controls,label)
     if(!baseline)assert.match(view.owner,/^Sable · Manual$/i)
     if(!baseline)assert.deepEqual(view.home,event?['trackWeapon']:[],label)
     assert.equal(view.mode,event?'event':'own',label)
@@ -55,18 +56,52 @@ async function play(kind,mode){
     assert.equal(view.tracking,time>=launch&&label!=='ready'&&time<impact+6)
     assert.ok(!await p.isVisible('[data-act=fold]'))
   }
+  async function cameras(label,expected){
+    if(!await p.isVisible('#patrolDesk[data-page=Camera]'))await use('#cameraToggle')
+    const current=await p.locator('#cameras button.active').allTextContents()
+    const announced=await p.locator('#cameras [aria-current=true]').allTextContents()
+    const watch=await p.innerText('#watch')
+    const title=await p.innerText('#deskTitle')
+    run.cameras??=[]
+    run.cameras.push({label,current,announced,watch,title})
+    if(label==='tracking')await shot('cameras')
+    if(!prior){
+      const tracking=vertical?'VLS camera':'Torpedo camera'
+      assert.equal(title,label==='tracking'?tracking:label==='impact'?'Impact camera':'Camera')
+      assert.deepEqual(current,expected,label)
+      assert.deepEqual(announced,expected,label)
+    }
+    await press('Escape')
+  }
+  async function activate(selector,expected){
+    await p.locator(selector+':visible').press('Space')
+    const mode=await p.getAttribute('#watch','data-mode')
+    const stopped=await paused()
+    run.activations??=[]
+    run.activations.push({selector,mode,paused:stopped,clock:await p.innerText('#clock')})
+    if(prior){
+      assert.equal(stopped,false)
+      await use('[data-act=pause]')
+      await use(selector)
+    }else{
+      assert.equal(stopped,true)
+      assert.equal(mode,expected)
+    }
+  }
   async function advance(end){
     while(true){
       const t=Number((await p.innerText('#clock')).split(':')[1])
       if(t===end)break
       assert.ok(t<end)
       const rate=Number(await p.getAttribute('[data-rate].active','data-rate'))
-      if(await paused())await press('Space')
+      if(await paused()){
+        await use('[data-act=pause]')
+        await p.locator(track).focus()
+      }
       await p.clock.fastForward(Math.min(1000,(end-t)*1000/rate))
       assert.notEqual(await p.innerText('#clock'),clock(t))
     }
-    // Once tracking expires, Space belongs to the newly focused Camera button.
-    if(end<impact+6&&!await paused())await press('Space')
+    if(end<impact+6&&!await paused())await use('[data-act=pause]')
   }
   try{
     const start=new Date('2026-01-01')
@@ -92,6 +127,18 @@ async function play(kind,mode){
     await use('#ownWeapons')
     if(mode!=='on')await press('w')
     await sample('tracking',launch,true)
+    if(!baseline){
+      await cameras('tracking',[])
+      await activate(track,'own')
+      await cameras('home',['Sable'])
+      await use('#cameraToggle')
+      await use('[data-act=foeCam]')
+      if(await p.isVisible('#patrolDesk'))await press('Escape')
+      await cameras('contact',['Kelda'])
+      await activate('[data-act=returnSable]','own')
+      await activate(track,'event')
+      if(prior)return
+    }
     await press('Home')
     await sample('home',launch,false)
     await use('#contactToggle')
@@ -110,8 +157,10 @@ async function play(kind,mode){
     await use(track)
     await sample('from-chart',launch,true)
     for(let i=0;i<3;i++)await press('t')
+    await use('#cameraToggle')
     await advance(impact)
     await sample('impact',impact,true)
+    await cameras('impact',[])
     await advance(impact+5)
     await sample('last',impact+5,true)
     await advance(impact+6)
