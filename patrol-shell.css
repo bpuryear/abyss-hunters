@@ -458,6 +458,13 @@
   }
 }
 
+#chaseHull{display:none}
+#game.patrolShell.exterior:not(.photo):not(.scoping) #sea:not([hidden]) ~ #chaseHull:not([hidden]){
+  display:block;position:absolute;left:0;top:-16vh;pointer-events:none;
+  background:#091923df;color:#f9edce;padding:4px 8px;white-space:nowrap;
+  font:600 .82rem var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  &::after{content:'';position:absolute;top:100%;left:50%;height:8vh;width:1px;background:currentColor}
+}
 #incomingMark{display:none}
 #game.patrolShell.exterior:not(.photo) #sea:not([hidden]) + #incomingMark:not([hidden]){
   display:block;position:absolute;top:0;left:0;pointer-events:none;

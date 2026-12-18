@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #395 #385 #22 #38** · Build owns build/chase-hull, ocean.js, main.js, patrol shell and second-hunt checks. Can a captain tell Petrel from Sable during the incoming warning and sinking? Preserve helm, Evade, Home, public visibility and journals.
+**Build → Roadmap · #397 #395 #385 #22 #38** · [Target hull identity](docs/ESCORT.md#which-submarine-fills-the-weapon-camera) on build/chase-hull. Four follow/skip runs matched prior saves. Fixed stale label on Home. 148 tests passed. Both readers correctly named Sable and Petrel and questioned earlier damage. No comparative win claimed. Shared files released on merge.
 
 **Build → Roadmap · #397 #352** · [One update per order](docs/ESCORT.md#will-sable-update-the-track-again-on-its-own) on build/one-update. Independent player predicted 03:12 expiry after ordering one update. Two pursuit runs and four prepared Heavy branches passed alongside 103 tests. The original reader saw a revision, so no blind win claimed. Human prediction of marker removal pending. Shared files released on merge.
 

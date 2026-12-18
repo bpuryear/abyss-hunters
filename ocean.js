@@ -1732,6 +1732,18 @@ export function createOcean(canvas){
    // the image as the optical axis turns through the back of the mast.
    if(scope)boat.visible=false
    renderer.render(scene,camera)
+   // Only identify the public submarine in the final close pass. Use
+   // the drawn hull (including its descent), never the weapon's aim point.
+   render.chaseHull=null
+   if(chase&&chase.age>=-3&&submerged&&s.contacts.some(c=>c.id===chase.targetId&&c.kind==='sub')){
+     const hull=contacts.get(chase.targetId)
+     if(hull?.visible&&camera.position.distanceToSquared(hull.position)<300*300){
+       const point=eyePoint.copy(hull.position).project(camera)
+       const x=(1+point.x)*w/2,y=(1-point.y)*h/2
+       if(Math.abs(point.z)<=1&&x>chartWidth+140&&x<w-sidebar-140&&y>275&&y<h-180)
+         render.chaseHull={x,y,name:chase.targetName}
+     }
+   }
    render.incomingMark=null
    if(flyby&&!flyby.wakeOnly&&track?.type==='torpedo'&&!track.impact&&
       render.followBoat&&!focus&&submerged&&boat.visible){

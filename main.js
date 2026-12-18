@@ -1892,6 +1892,8 @@ function refresh(){
   fold.setAttribute('aria-expanded',String(film?filmDetails:!$('game').classList.contains('folded')))
   if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
     fold.focus({preventScroll:true})
+  // Home can change the HUD before the next paused render.
+  if(!inWake())$('chaseHull').hidden=true
   updateWake(s,$,act,paused,inWake(),scope.returnZoom,!external&&seaRequest?.track&&wakeCamera&&!seaRequest.returnBoat)
   updateBoatCommand(shell&&!!s.battle?.career?.war)
   const launchView=!external?'chart':flightCamera?'flight':
@@ -2432,6 +2434,13 @@ function drawSea(wall,force=false){
   }
   render(watchView(pose),visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
   scope.reading(pose.heading)
+  const tag=$('chaseHull'),hull=render.chaseHull
+  tag.hidden=!hull||!inWake()||!patrolLayout(s)
+  if(!tag.hidden){
+    const name='Target · '+hull.name
+    if(tag.textContent!==name)tag.textContent=name
+    tag.style.transform='translate('+Math.round(hull.x)+'px,'+Math.round(hull.y)+'px) translate(-50%,-100%)'
+  }
   const mark=$('incomingMark'),point=render.incomingMark
   mark.hidden=!point||station||photo||!patrolLayout(s)
   if(!mark.hidden){

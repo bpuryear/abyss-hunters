@@ -54,6 +54,21 @@ async function play(width,height,scale,delay,mode='chart'){
     }
     assert.fail('timeout advancing to '+time)
   }
+  async function checkHull(expected){
+    if(!process.argv.includes('--hull'))return
+    const tag=p.locator('#chaseHull')
+    assert.equal(await tag.isVisible(),expected)
+    if(!expected)return
+    assert.equal(await tag.innerText().then(t=>t.toLowerCase()),'target · petrel')
+    assert.ok(await tag.evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return getComputedStyle(el).pointerEvents==='none'&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&
+        ['crewCall','helm','watch','wakeRun'].every(id=>{
+          const b=document.getElementById(id).getBoundingClientRect()
+          return r.right<=b.left||r.left>=b.right||r.bottom<=b.top||r.top>=b.bottom
+        })
+    }))
+  }
   async function capture(stage,time){
     const data=row[stage]={time:await text('#clock'),task:await text('#patrolTaskNow'),
       crew:await p.isVisible('#crewCall')?await text('#crewCall'):'',
@@ -113,6 +128,7 @@ async function play(width,height,scale,delay,mode='chart'){
         await p.waitForSelector('#game.exterior #watch[data-mode=event]')
         await p.clock.fastForward(100)
         assert.ok(await paused())
+        await checkHull(false)
         await shot('launch')
         if(mode==='skip'){
           await p.keyboard.press('Home')
@@ -121,6 +137,7 @@ async function play(width,height,scale,delay,mode='chart'){
           await p.waitForSelector('#game:not(.exterior) #map:visible')
         }
         await advance(130)
+        await checkHull(mode==='follow')
         const alert=await capture('alert',130)
         assert.match(alert.crew,/Incoming torpedo · Sable.*24s.*Launched weapon continues/s)
         assert.match(alert.weapon,/Your torpedo · Petrel.*00:02 to report/s)
@@ -148,6 +165,7 @@ async function play(width,height,scale,delay,mode='chart'){
     assert.match(result.weapon,/Petrel.*Confirmed sunk/s)
     assert.match(result.crew,delay?/Incoming torpedo confirmed|Incoming torpedo · Sable/:/Warning ended/)
     if(camera){
+      await checkHull(mode==='follow')
       assert.match(result.crew,/Evade within 22s/)
       assert.equal(await p.isVisible('#game.exterior #watch[data-mode=event]'),mode==='follow')
       const action=p.locator('[data-act=evade]:visible')
@@ -168,6 +186,7 @@ async function play(width,height,scale,delay,mode='chart'){
         if(film)return
         await p.keyboard.press('Home')
         await p.waitForSelector('#watch[data-mode=own]')
+        await checkHull(false)
         await p.keyboard.press('v')
         await p.waitForSelector('#game:not(.exterior) #map:visible')
       }
