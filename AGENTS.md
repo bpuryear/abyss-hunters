@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Pacific finishes](docs/PACIFIC_FINISH.md) on art/pacific-finish follow #448. Keep mountStart with the four packed models and weathering.js. Preserve scenicSea from main. Build owns live engagement events and merge.
+
 **Art → Build · #215 #397** · [Pacific deck light](docs/BATTERY_LIGHT.md) on art/battery-light follows #447. Carry the view argument from ocean.js into deckSun. Preserve the cruiser map settings and release the selected caster on Economy. Build owns combat state and merge.
 
 **Art → Build · #215 #397** · [Pacific 40 mm stations](docs/BOFORS.md) on art/bofors-44 follow #446. Take the four packed hulls with their Blender generators and Photo hooks. Preserve the 44 battery tracks and the 48-star ensigns. Build owns combat state and merge.
