@@ -1,6 +1,7 @@
 // node tools/wave2/frigate-inspect.mjs brooke.glb garcia.glb Inspect.html
 // node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
+// node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
 // Original GLBs and all viewer code travel together for file:// review.
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
@@ -19,14 +20,16 @@ import {readFile,writeFile} from 'node:fs/promises'
 const [first,second,output,group]=process.argv.slice(2)
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const guided=group==='guided',kresta=group==='kresta'
-const kirov=group==='kirov',cruiser=guided||kresta||kirov
+const kirov=group==='kirov',kynda=group==='kynda',cruiser=guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
 const jets=group==='jets',auxiliaries=group==='auxiliaries'
 const kiev=group==='kiev',jetCarriers=jets||kiev
 const largeShips=flattops||auxiliaries||jetCarriers||kirov
 const convoy=group==='convoy',boats=group==='boats'||pacific
-const [left,right,leftId,rightId]=kirov?
+const [left,right,leftId,rightId]=kynda?
+  ['Groznyy',null,'179']:
+  kirov?
   ['Kirov',null,'092']:
   kiev?
   ['Kiev',null,'051']:
@@ -105,8 +108,8 @@ if(boats){
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
 const tender=${tender},wartime=${wartime}
 const convoy=${convoy},flattops=${flattops},auxiliaries=${auxiliaries}
-const jets=${jets},kiev=${kiev},kirov=${kirov}
-const poses=boats||convoy||flattops||auxiliaries||jets||kiev||kirov?{}:wartime?{
+const jets=${jets},kiev=${kiev},kirov=${kirov},kynda=${kynda}
+const poses=boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?{}:wartime?{
  'Bow quarter':[[0,7,-10],[1,.34,-.76],true],
  'Profile':[[0,11,0],[1,.05,0],true]
 }:tender?{
@@ -127,6 +130,23 @@ const poses=boats||convoy||flattops||auxiliaries||jets||kiev||kirov?{}:wartime?{
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+function kyndaViews(){
+  poses['Bow quarter']=[[0,7,-10],camera.aspect<1?[.27,.72,-1]:[1,.43,-.83],true]
+  poses.Profile=[[0,13,0],[1,.045,0],true]
+  poses['Port quarter']=[[0,7,10],[-1,.46,.8],true]
+  poses.Overhead=[[0,6,0],[-.0001,1,0],true]
+  poses['Hull number']=[[7.7,2.8,-17],[13,1,-2]]
+  poses.Volna=[[0,10,-47],[12,7,-10]]
+  poses['Forward P-35']=[[0,8.9,-34],[-16,11,-14]]
+  poses.Bridge=[[0,13,-20],[18,7,-21]]
+  poses['Port AA']=[[-6.8,10.5,-15.5],[-12,5,4]]
+  poses['Starboard AA']=[[6.8,10.5,-15.5],[12,5,-4]]
+  poses.Masts=[[0,24,-3.6],[40,10,-18]]
+  poses['Torpedo tubes']=[[5,7,0],[12,6,3]]
+  poses['Aft P-35']=[[0,6.6,31],[16,12,13]]
+  poses['Aft guns']=[[0,7,46],[-16,9,11]]
+  poses['Flight deck']=[[0,3.65,62],[18,22,14]]
+}
 function kirovViews(){
   poses['Bow quarter']=[[0,12,-19],camera.aspect<1?[.27,.72,-1]:[1,.45,-.87],true]
   poses.Profile=[[0,18,0],[1,.045,0],true]
@@ -207,7 +227,8 @@ function auxiliaryViews(){
   poses.Ensign=ship?[[0,18,38.5],[5,1,1.5]]:[[0,11.2,85],[7,1,1.5]]
   poses.Stern=ship?[[0,4,39],[-19,8,22]]:[[0,5,65],[-32,12,36]]
 }
-if(kirov)kirovViews()
+if(kynda)kyndaViews()
+else if(kirov)kirovViews()
 else if(kiev)kievViews()
 else if(jets)jetViews()
 else if(auxiliaries)auxiliaryViews()
@@ -342,7 +363,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(kirov){
+  if(kynda){
+    kyndaViews()
+  }else if(kirov){
     kirovViews()
   }else if(kiev){
     kievViews()
@@ -403,7 +426,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of kirov?[
+    for(const [xs,ys,zs] of kynda?[
+      [[-7.9,7.9],[-6,9],[-71.35,71.35]],[[-8,8],[9,17],[-52,46]],[[-6,6],[17,35],[-20,13]]
+    ]:kirov?[
       [[-14.25,14.25],[-11,16],[-126,126]],[[-13,13],[16,31],[-40,56]],[[-10,10],[31,57],[-23,48]]
     ]:kiev?[
       [[-37,25],[-11,22],[-136.5,136.5]],[[0,17],[22,65],[-40,44]]
@@ -593,7 +618,7 @@ header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
-<header><strong>ABYSS　/　${jetCarriers||kirov?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${jetCarriers||kirov||kynda?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}
