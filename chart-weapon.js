@@ -35,29 +35,24 @@ export function weaponTrail(c,t,X,Y){
 
 export function weaponMarker(c,t,X,Y,mini,ownX,ownY){
   const missile=t.type==='vls',color=tint(t)
-  const px=X(t.x),py=Y(t.y)
-  let x=px,y=py
-  c.save()
-  // Keep the actual trail endpoint fixed. While symbols would overlap,
-  // carry the directional glyph on a short leader beside the track.
+  const x=X(t.x),y=Y(t.y)
+  // Keep the centre on the course. Open up the symbol over a hull.
+  let arrow=1
   if(!t.impact&&ownX!=null){
-    const gap=Math.min(Math.hypot(px-ownX,py-ownY),Math.hypot(px-X(t.to.x),py-Y(t.to.y)))
-    const offset=Math.min(mini?22:34,2*((mini?25:38)-gap))
-    if(offset>0){
-      const a=t.heading*Math.PI/180
-      x+=offset*Math.cos(a)
-      y+=offset*Math.sin(a)
-      c.beginPath()
-      c.moveTo(px,py)
-      c.lineTo(x,y)
-      c.lineWidth=1
-      c.strokeStyle=color
-      c.stroke()
-    }
+    const gap=Math.min(Math.hypot(x-ownX,y-ownY),Math.hypot(x-X(t.to.x),y-Y(t.to.y)))
+    arrow=Math.max(0,Math.min(1,(gap-(mini?15:24))/(mini?10:14)))
   }
+  c.save()
   c.translate(x,y)
   if(mini)c.scale(.75,.75)
   c.setLineDash([])
+  if(arrow<1){
+    c.globalAlpha=1-arrow
+    c.beginPath()
+    c.arc(0,0,6,0,Math.PI*2)
+    outline(c,color)
+    c.globalAlpha=arrow
+  }
   c.beginPath()
   if(t.impact){
     // Leave the damaged ship or wreck visible through the centre.
@@ -68,7 +63,7 @@ export function weaponMarker(c,t,X,Y,mini,ownX,ownY){
       c.moveTo(0,radius+3)
       c.lineTo(0,radius+(missile&&i%2===0?12:7))
     }
-  }else{
+  }else if(arrow>0){
     c.rotate(t.heading*Math.PI/180)
     c.moveTo(0,-11)
     c.lineTo(missile?8:4,8)
@@ -78,14 +73,18 @@ export function weaponMarker(c,t,X,Y,mini,ownX,ownY){
     c.fillStyle=color
     c.fill()
   }
+  if(arrow>0)outline(c,t.impact?'#ffe1a0':color)
+  c.restore()
+  const name=missile?'VLS':'TORPEDO'
+  const status=t.impact?'IMPACT':'Report in '+Math.ceil(-t.age)+' s'
+  return {x,y,color,text:name+' · '+status,radius:t.impact?36:14}
+}
+
+function outline(c,color){
   c.strokeStyle=deep
   c.lineWidth=4
   c.stroke()
-  c.strokeStyle=t.impact?'#ffe1a0':color
+  c.strokeStyle=color
   c.lineWidth=2
   c.stroke()
-  c.restore()
-  const name=missile?'VLS':'TORPEDO'
-  const status=t.impact?'IMPACT':Math.ceil(-t.age)+' s'
-  return {x,y,color,text:name+' · '+status,radius:t.impact?36:14}
 }

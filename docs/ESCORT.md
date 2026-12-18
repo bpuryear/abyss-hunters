@@ -2477,3 +2477,21 @@ node --test --test-concurrency=2 *helm*.test.js *scene*.test.js weapon-camera.te
 ```
 
 Both [steering runs](evidence/helm-contrast/turn.json) followed Tern while ordering Sable from 036° to 041°. Home returned the view to Sable and both runs produced the same journal. All 23 targeted tests passed.
+
+## Where is the round on the chart?
+
+#22 #38 #102 #385 #397 · The [inspection readers](CHART_CAPTION_HITS.md#which-ship-am-i-inspecting-during-the-attack) saw a torpedo off course. The old plot displaced the weapon sideways near Sable and Kelda. The ring now sits at the plotted position and fades to a heading arrow as the weapon clears the ship. The chart names the same event as the weapon strip, “Report in 36 s”. A report can arrive without a hit.
+
+The [Cold Waters notes](COLD_WATERS_FIELD_NOTES.md) on consistent identification across views and the separate timer and camera in [Silent Hunter III, pp. 18 and 28](https://store.steampowered.com/manual/15210/) informed the check. Applying [visibility of system status](https://www.nngroup.com/articles/ten-usability-heuristics/) here means the player can read the next event without switching away from Sable. The plotted position remains an estimate.
+
+| Chromium offline, paused at each sample | [a15a45bf](evidence/weapon-position/old.json) | [Revised](evidence/weapon-position/new.json) |
+| --- | --- | --- |
+| Single at launch | [34 px north of course, approximately](evidence/weapon-position/old-1440-single-launch.jpg) | [Ring at Sable](evidence/weapon-position/new-1440-single-launch.jpg) |
+| VLS one second before report | [Offset arrow](evidence/weapon-position/old-1440-vls-approach.jpg) | [Ring at Kelda](evidence/weapon-position/new-1440-vls-approach.jpg) |
+| Marker to dashed course origin | 24 of 28 displaced by 34 CSS px | All 28 within 0.001 CSS px |
+
+Four Astra 6.3 readers each received one unlabeled capture in the table. At launch the first placed the weapon northwest of Sable and questioned the line. The second placed it at Sable and wondered whether its position was live or estimated. Both VLS readers found the report timing and struggled to separate the symbols near Kelda. The ring still overlaps the target on final approach. This small check cannot establish a preference or a genre win.
+
+Rebuild each revision with `npm run build && npm run offline`. Use the current harness with `BUILD=path/to/control.html OUT=results/position-old node tools/weapon-position.mjs --baseline` and `OUT=results/position-new node tools/weapon-position.mjs`. Run `OUT=results/position-inspect node tools/chart-inspection.mjs` and `node --test --test-concurrency=2 chart*.test.js weapon*.test.js wake*.test.js` (91 passed).
+
+Single and VLS each ran through launch, four zoom steps, [midcourse](evidence/weapon-position/1920-single-middle.jpg), approach and impact at 1440×900 using pointer activation and 1920×1080 using keyboard activation. Stored scale values were 120 and 150 respectively, the latter a stress case above the menu range. The harness sets focus and advances the clock. All 32 paired samples matched helm settings, clock and weapon strip. All four resulting saves matched by SHA-256. The [Heavy inspection rerun](evidence/weapon-position/inspection.json) also matched [both earlier saves](evidence/chart-inspection/after.json) through track expiry and restore. No hardware performance claim.

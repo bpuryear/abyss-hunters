@@ -21,7 +21,7 @@ for(const type of ['torpedo','vls'])test(type+' marks the launch point, remainin
   assert.deepEqual(points,[[420,270],[480,270],[380,270],[420,270]])
   const label=type==='vls'?'VLS':'TORPEDO'
   const live=weaponMarker(ctx,track,X,Y)
-  assert.equal(live.text,label+' · 7 s')
+  assert.equal(live.text,label+' · Report in 7 s')
   assert.deepEqual(points[4],[420,270])
   assert.deepEqual(turns,[Math.PI/2])
   points.length=0
@@ -62,7 +62,7 @@ for(const [mission,id,kind,name,target] of [
   assert.notEqual(order(state,'fire'),false)
   const seconds=state.battle.pending-state.time
   const middle=Math.floor(seconds/2)
-  for(const [interval,status] of [[0,seconds+' s'],[middle,(seconds-middle)+' s'],[seconds-middle,'IMPACT']]){
+  for(const [interval,status] of [[0,'Report in '+seconds+' s'],[middle,'Report in '+(seconds-middle)+' s'],[seconds-middle,'IMPACT']]){
     wait(interval)
     const text=labels()
     assert.match(text,/SABLE/)
@@ -76,17 +76,22 @@ for(const [mission,id,kind,name,target] of [
   }
 })
 
-test('a shared chart position retains the actual endpoint and separates the round from Sable or the target',t=>{
+for(const type of ['torpedo','vls'])for(const mini of [false,true])
+test(type+' stays on course over both hulls and between them, mini='+mini,t=>{
   const ctx=chartCanvas(t).getContext('2d'),same=n=>n
-  const track={type:'torpedo',heading:90,from:{x:0,y:0},to:{x:400,y:0},impact:false,age:-5}
-  const lines=[]
-  ctx.moveTo=(x,y)=>lines.push([x,y])
-  for(const x of [0,12,389,400]){
-    const mark=weaponMarker(ctx,{...track,x,y:0},same,same,false,0,0)
-    assert.deepEqual(lines.at(-2),[x,0])
-    assert.ok(Math.hypot(mark.x-x,mark.y)>=30)
+  const track={type,heading:90,from:{x:0,y:0},to:{x:400,y:0},impact:false,age:-5}
+  for(const x of [0,12,20,24,30,38,200,370,380,389,400]){
+    const origins=[],rings=[],turns=[]
+    ctx.translate=(a,b)=>origins.push([a,b])
+    ctx.arc=(a,b)=>rings.push([a,b])
+    ctx.rotate=a=>turns.push(a)
+    const mark=weaponMarker(ctx,{...track,x,y:0},same,same,mini,0,0)
+    assert.deepEqual(origins,[[x,0]])
+    assert.deepEqual([mark.x,mark.y],[x,0])
+    const gap=Math.min(x,400-x)
+    assert.deepEqual(rings,gap<(mini?25:38)?[[0,0]]:[])
+    assert.deepEqual(turns,gap>(mini?15:24)?[Math.PI/2]:[])
   }
-  assert.equal(weaponMarker(ctx,{...track,x:200,y:0},same,same,false,0,0).y,0)
 })
 
 test('a named wreck needs its own public confirmation and visible track',t=>{

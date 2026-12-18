@@ -1,0 +1,575 @@
+{
+  "baseline": false,
+  "sha256": "0490cd119b9d46c128f211c6ff9392996ccd7ebb0ebd4e20960ee95e410f6307",
+  "fixture": "1af72e1bcc4cc23dc2e6eba61bc3cbc586fec92de776bd535b55dd721d25d1aa",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 711.9240287897987,
+            "y": 443.3666657432662,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "TORPEDO · Report in 36 s",
+            "x": 506.61532782716074,
+            "y": 412.85175348208094,
+            "width": 201.59912109375,
+            "color": "#74e7ff"
+          },
+          {
+            "text": "KELDA · 17.6 km",
+            "x": 98.19907639466726,
+            "y": 590.289969058802,
+            "width": 125.99945068359375,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 511.45211732302073,
+            "y": 264.356380856545,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 422.8344131406461,
+            "y": 302.92834416870073,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 646.761648586748,
+            "y": 303.3961541458739,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "ROYAL VIKING STAR",
+            "x": 467.4913263229146,
+            "y": 228.00630769230767,
+            "width": 142.79937744140625,
+            "color": "#a6efca"
+          }
+        ],
+        "time": "03:11",
+        "order": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "selected": "Contacts · Kelda selected",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "traffic": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 711.9240287897987,
+            "y": 443.3666657432662,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "TORPEDO · Report in 36 s",
+            "x": 506.61532782716074,
+            "y": 412.85175348208094,
+            "width": 201.59912109375,
+            "color": "#74e7ff"
+          },
+          {
+            "text": "ROYAL VIKING STAR · 6.1 km",
+            "x": 391.8916559127583,
+            "y": 252.00630769230767,
+            "width": 218.3990478515625,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 475.45211732302073,
+            "y": 288.356380856545,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 422.8344131406461,
+            "y": 326.92834416870073,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 646.761648586748,
+            "y": 303.3961541458739,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "KELDA",
+            "x": 98.19907639466726,
+            "y": 590.289969058802,
+            "width": 41.99981689453125,
+            "color": "#bddeed"
+          }
+        ],
+        "time": "03:11",
+        "order": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "selected": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "target": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 711.9240287897987,
+            "y": 443.3666657432662,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "TORPEDO · Report in 36 s",
+            "x": 506.61532782716074,
+            "y": 412.85175348208094,
+            "width": 201.59912109375,
+            "color": "#74e7ff"
+          },
+          {
+            "text": "KELDA · 17.6 km",
+            "x": 98.19907639466726,
+            "y": 590.289969058802,
+            "width": 125.99945068359375,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 511.45211732302073,
+            "y": 264.356380856545,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 422.8344131406461,
+            "y": 302.92834416870073,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 646.761648586748,
+            "y": 303.3961541458739,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "ROYAL VIKING STAR",
+            "x": 391.8916559127583,
+            "y": 240.00630769230767,
+            "width": 142.79937744140625,
+            "color": "#a6efca"
+          }
+        ],
+        "time": "03:11",
+        "order": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "selected": "Contacts · Kelda selected",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "expired": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 712.0053635400506,
+            "y": 443.2429310089377,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "ROYAL VIKING STAR · 6.1 km",
+            "x": 392.09743332683354,
+            "y": 240.00630769230767,
+            "width": 218.3990478515625,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 511.5368242076513,
+            "y": 264.2351770887269,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 422.84541282284783,
+            "y": 302.90110956749663,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 646.7823609592094,
+            "y": 303.3570585302794,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          }
+        ],
+        "time": "03:12",
+        "order": "Weapons · Heavy torpedo · In water · Track expired",
+        "selected": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "saved": "383fe4f0f12b0ccbdec27f38ca5e8c17374194a55f19d4dc13ff15211b98b4fe",
+      "restored": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 712.0053635400506,
+            "y": 443.2429310089377,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "ROYAL VIKING STAR · 6.1 km",
+            "x": 392.09743332683354,
+            "y": 252.00630769230767,
+            "width": 218.3990478515625,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 475.5368242076513,
+            "y": 288.2351770887269,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 422.84541282284783,
+            "y": 326.90110956749663,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 646.7823609592094,
+            "y": 303.3570585302794,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          }
+        ],
+        "time": "03:12",
+        "order": "Weapons · Heavy torpedo · In water · Track expired",
+        "selected": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 955.5936990176962,
+            "y": 527.7839883597858,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "TORPEDO · Report in 36 s",
+            "x": 749.9730716667459,
+            "y": 497.38366375343867,
+            "width": 201.59912109375,
+            "color": "#74e7ff"
+          },
+          {
+            "text": "KELDA · 17.6 km",
+            "x": 227.4585709800832,
+            "y": 716.736418442771,
+            "width": 125.99945068359375,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 730.204594632654,
+            "y": 313.8106440510045,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 631.7086969372493,
+            "y": 361.4940947597323,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 863.5557388040901,
+            "y": 362.07241103072596,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "ROYAL VIKING STAR",
+            "x": 675.7332248499195,
+            "y": 274.5432307692307,
+            "width": 142.79937744140625,
+            "color": "#a6efca"
+          }
+        ],
+        "time": "03:11",
+        "order": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "selected": "Contacts · Kelda selected",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "traffic": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 955.5936990176962,
+            "y": 527.7839883597858,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "TORPEDO · Report in 36 s",
+            "x": 749.9730716667459,
+            "y": 497.38366375343867,
+            "width": 201.59912109375,
+            "color": "#74e7ff"
+          },
+          {
+            "text": "ROYAL VIKING STAR · 6.1 km",
+            "x": 616.1335544397632,
+            "y": 298.5432307692307,
+            "width": 218.3990478515625,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 730.204594632654,
+            "y": 337.8106440510045,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 631.7086969372493,
+            "y": 385.4940947597323,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 863.5557388040901,
+            "y": 362.07241103072596,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "KELDA",
+            "x": 227.4585709800832,
+            "y": 716.736418442771,
+            "width": 41.99981689453125,
+            "color": "#bddeed"
+          }
+        ],
+        "time": "03:11",
+        "order": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "selected": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "target": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 955.5936990176962,
+            "y": 527.7839883597858,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "TORPEDO · Report in 36 s",
+            "x": 749.9730716667459,
+            "y": 497.38366375343867,
+            "width": 201.59912109375,
+            "color": "#74e7ff"
+          },
+          {
+            "text": "KELDA · 17.6 km",
+            "x": 227.4585709800832,
+            "y": 716.736418442771,
+            "width": 125.99945068359375,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 730.204594632654,
+            "y": 313.8106440510045,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 631.7086969372493,
+            "y": 361.4940947597323,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 863.5557388040901,
+            "y": 362.07241103072596,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "ROYAL VIKING STAR",
+            "x": 616.1335544397632,
+            "y": 286.5432307692307,
+            "width": 142.79937744140625,
+            "color": "#a6efca"
+          }
+        ],
+        "time": "03:11",
+        "order": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "selected": "Contacts · Kelda selected",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "expired": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 955.6942467010783,
+            "y": 527.6310249480568,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "ROYAL VIKING STAR · 6.1 km",
+            "x": 616.387940691809,
+            "y": 286.5432307692307,
+            "width": 218.3990478515625,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 730.3093110175912,
+            "y": 313.66080947189073,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 631.7222949695774,
+            "y": 361.46042678816514,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 863.5813438629597,
+            "y": 362.0240802303454,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          }
+        ],
+        "time": "03:12",
+        "order": "Weapons · Heavy torpedo · In water · Track expired",
+        "selected": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "saved": "383fe4f0f12b0ccbdec27f38ca5e8c17374194a55f19d4dc13ff15211b98b4fe",
+      "restored": {
+        "plot": [
+          {
+            "text": "SABLE",
+            "x": 955.6942467010783,
+            "y": 527.6310249480568,
+            "width": 47.22181701660156,
+            "color": "#a6efca"
+          },
+          {
+            "text": "ROYAL VIKING STAR · 6.1 km",
+            "x": 616.387940691809,
+            "y": 298.5432307692307,
+            "width": 218.3990478515625,
+            "color": "#091923"
+          },
+          {
+            "text": "FJORD · Solo",
+            "x": 730.3093110175912,
+            "y": 337.66080947189073,
+            "width": 93.60003662109375,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 631.7222949695774,
+            "y": 385.46042678816514,
+            "width": 140.40005493164062,
+            "color": "#7ed8df"
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 863.5813438629597,
+            "y": 362.0240802303454,
+            "width": 163.80006408691406,
+            "color": "#7ed8df"
+          }
+        ],
+        "time": "03:12",
+        "order": "Weapons · Heavy torpedo · In water · Track expired",
+        "selected": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
