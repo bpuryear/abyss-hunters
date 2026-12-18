@@ -1,0 +1,38 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "sha256": "2e8ec41477ac44308d1501f4c78549b272c653ec28912f366f1a1fd302be68e4",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "station": "Radar",
+      "journal": "49da96918e117f34958296c0c32b9a5da03c362d2c6c667ebe0e540237188bea",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:12 UTC\nChart and timers paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 59 min 48 s remaining\nReport in 12 s",
+      "next": "Report in 12 s",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 59 min 48 s remaining\n18 June · 06:00:12 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nReport in 12 s",
+      "inspected": "P8",
+      "last": "Report in 1 s",
+      "clock": "00:24",
+      "after": "",
+      "delivery": "Petrel\n00:24\nRadar · Just in\n03:00 left"
+    },
+    {
+      "station": "Track",
+      "journal": "dc3aacb82551ec4c67d521f1c643681ce4c5d6c100757d2c5800c6374f3889cf",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:12 UTC\nChart and timers paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 59 min 48 s remaining\nReport in 12 s",
+      "next": "Report in 12 s",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 59 min 48 s remaining\n18 June · 06:00:12 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nReport in 12 s",
+      "inspected": "P8",
+      "last": "Report in 1 s",
+      "clock": "00:24",
+      "after": "",
+      "delivery": "Kelda\n00:24\nTrack · Just in\n03:00 left"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

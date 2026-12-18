@@ -375,6 +375,44 @@ for(const kind of ['single','heavy','vls'])test(kind+' reports stay separate fro
 
 const preview=s=>warHint({career:{name:'Reid'},replay:{state:s}})
 
+for(const station of ['Sonar','Periscope','Radar','Visual','Track']){
+  test(station+' keeps its own countdown while a neutral is inspected',()=>{
+    const {s,issue,wait,identify,reload}=patrol('raider')
+    if(station==='Track'){
+      identify('C05')
+      issue('updateContact','C05')
+    }else issue('survey',station)
+    issue('select','P8')
+    const label=station==='Track'?'Kelda · Track update':station+' report'
+    for(const seconds of [12,1]){
+      const text=label+' in '+seconds+' s'
+      const view=patrolTask(watchView(s))
+      assert.equal(view.next,text)
+      assert.ok(view.orders.includes(text))
+      assert.ok(preview(s).includes(text))
+      assert.doesNotMatch(preview(s),/Royal Viking Star/)
+      reload()
+      wait(seconds===12?11:1)
+    }
+    assert.equal(s.battle.observation,null)
+    assert.equal(s.battle.reports166[0].station,station)
+    assert.equal(s.battle.selected,'P8')
+    assert.ok(!preview(s).includes(label+' in '))
+    reload()
+  })
+}
+
+test('A withdrawn contact name cannot escape through a pending update',()=>{
+  const {s,issue,identify}=patrol('raider')
+  identify('C05')
+  issue('updateContact','C05')
+  delete s.battle.seen164.C05
+  for(const state of [s,watchView(s)]){
+    assert.equal(patrolTask(state).next,'Track update in 12 s')
+    assert.doesNotMatch(preview(state),/Kelda · Track update/)
+  }
+})
+
 test('Continue distinguishes simultaneous closures from Sable’s booking',()=>{
   const {s,issue,wait,reload}=patrol('raider')
   issue('bookExit')
@@ -391,7 +429,7 @@ test('Continue distinguishes simultaneous closures from Sable’s booking',()=>{
   wait(4)
   assert.doesNotMatch(preview(s),/Crossing traffic/)
   assert.match(preview(s),/Bergen in circle/)
-  assert.match(preview(s),/Report in 8 s/)
+  assert.match(preview(s),/Sonar report in 8 s/)
   reload()
 })
 
@@ -415,7 +453,7 @@ test('West arrival earns nothing while Bergen occupies the circle, including on 
   reload()
   wait(1)
   assert.equal(hud().deadline,'Stay in circle · 1 / 210 s')
-  assert.equal(hud().next,'Report in 11 s')
+  assert.equal(hud().next,'Sonar report in 11 s')
   assert.doesNotMatch(preview(s),/blocked|Bergen/i)
   assert.ok(preview(s).includes(hud().deadline))
   reload()

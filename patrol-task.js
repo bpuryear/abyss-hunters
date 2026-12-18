@@ -64,8 +64,14 @@ export function patrolWork(s){
     if(seconds>0&&seconds<=left)work.push({seconds,shown,text:label+' in '+seconds+' s'})
   }
   if(b.observation){
-    const station=b.career?.war&&b.pending&&b.observation.station
-    add(station?station+' report':'Report',b.observation.until-s.time)
+    const {station,id,until}=b.observation
+    let label='Report'
+    if(b.career?.war&&station){
+      // Inspection can move to another contact while Sable updates this track.
+      const track=station==='Track'&&b.seen164?.[id]===true&&s.contacts.find(v=>v.id===id)
+      label=station==='Track'?join([track?.name,'Track update']):station+' report'
+    }
+    add(label,until-s.time)
   }
   // A live weapon has its own countdown on both chart and exterior.
   // Keep the entry in Orders and let a different job use the clock.

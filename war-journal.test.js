@@ -103,7 +103,7 @@ test('Continue checks the current bytes and never launches a consumed preview tw
   flow.refresh()
   assert.match(resumeButton.dataset.hint,/HMS Sable.*Intercept Kelda/)
   assert.match(resumeButton.dataset.hint,/East exit selected/)
-  assert.match(resumeButton.dataset.hint,/Report in 1 s/)
+  assert.match(resumeButton.dataset.hint,/Sonar report in 1 s/)
   assert.doesNotMatch(resumeButton.dataset.hint,/booked/)
   flow.resume()
   assert.equal(launched[0].state.time,191)
@@ -117,7 +117,7 @@ test('Continue checks the current bytes and never launches a consumed preview tw
   flow.resume()
   assert.equal(launched[2].state.time,193)
   flow.refresh()
-  assert.doesNotMatch(resumeButton.dataset.hint,/Report in/)
+  assert.doesNotMatch(resumeButton.dataset.hint,/report in|Track update in/i)
   for(const value of [null,'{','blocked','getter']){
     raw=pending
     flow.refresh()

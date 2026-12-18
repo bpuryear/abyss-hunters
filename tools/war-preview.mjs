@@ -17,6 +17,8 @@ const trafficControl=process.argv.includes('--traffic-control')
 const compare=process.argv.includes('--compare')
 const returning=compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
+const genericReport=baseline||trafficControl||process.argv.includes('--station-control')
+const observation=seconds=>(genericReport?'Report':'Sonar report')+' in '+seconds+' s'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 await mkdir(out,{recursive:true})
@@ -101,7 +103,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     else assert.doesNotMatch(row.hint,/booked/i)
     if(!flight){
       assert.match(row.hint,/VLS 1 ready/)
-      assert.equal(row.hint.includes('Report in '),pending&&(!baseline||returning))
+      assert.equal(row.hint.includes(observation(damage?2:12)),pending&&(!baseline||returning))
     }
     assert.ok(await hint.evaluate(el=>{
       const range=document.createRange()
@@ -151,10 +153,11 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.equal(row.hint.includes('West exit selected · Hold blocked · Convoy · Bergen in circle'),!trafficControl)
       assert.equal(row.hint.includes('East exit booked for Sable · Closed · Crossing traffic · 4 s left'),booked&&!trafficControl)
       assert.match(row.task,/West exit · Hold blocked/)
-      assert.equal(row.next,'Report in 12 s')
+      assert.equal(row.next,observation(12))
       await p.locator('#patrolTaskNow').press('Enter')
       row.orders=await p.innerText('#orderDetails')
       assert.match(row.orders,/Bergen in circle/)
+      assert.ok(row.orders.includes(row.next))
       assert.equal(row.orders.includes('Booked for Sable'),booked)
       assert.equal(row.orders.includes('Crossing traffic · 4 s left'),booked)
       assert.ok(row.orders.includes(row.hint.split('\n').find(line=>line.startsWith('Return deadline'))))
@@ -180,7 +183,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       if(booked){
         for(let i=0;i<4;i++)await p.clock.fastForward(1000)
         assert.equal(await p.innerText('#clock'),'15:04')
-        assert.equal(await p.innerText('#nextChange'),'Report in 8 s')
+        assert.equal(await p.innerText('#nextChange'),observation(8))
         await p.locator('#patrolTaskNow').press('Enter')
         row.reopened=await p.innerText('#orderDetails')
         assert.match(row.reopened,/Bergen in circle/)
@@ -190,7 +193,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       await p.clock.fastForward(1000)
       row.credited=await p.innerText('#patrolTaskNow')
       assert.match(row.credited,/Stay in circle · 1 \/ 210 s/)
-      assert.equal(await p.innerText('#nextChange'),'Report in 11 s')
+      assert.equal(await p.innerText('#nextChange'),observation(11))
       assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
       await shot('credited')
       return
@@ -207,7 +210,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
         assert.ok(row.hint.includes(credit))
         assert.ok(row.task.includes(credit))
       }
-      assert.equal(row.next,'Report in 12 s')
+      assert.equal(row.next,observation(12))
       await shot('chart')
       if(compare){
         const helm=()=>p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
@@ -269,7 +272,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
     await shot('chart')
     if(pending){
-      assert.equal(row.next,damage?'Report in 2 s':'Report in 12 s')
+      assert.equal(row.next,observation(damage?2:12))
       assert.ok(await p.isVisible('#nextChange'))
       if(!baseline)assert.ok(row.hint.includes(row.next))
     }
@@ -289,12 +292,12 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.match(row.orders,/Stay stopped after repair/)
       assert.match(row.orders,/Workshop in 45 s/)
       assert.match(row.orders,/Repair 60 s/)
-      if(!baseline)assert.match(row.hint,/Report in 2 s · Workshop in 45 s · Repair 60 s · Stay stopped/)
+      if(!baseline)assert.ok(row.hint.includes(observation(2)+' · Workshop in 45 s · Repair 60 s · Stay stopped'))
       await shot('orders')
     }else if(damage){
       row.crew=await p.innerText('#crewCall')
       assert.match(row.crew,/Drive · Decide in 1s/)
-      if(!baseline)assert.match(row.hint,/Drive patch.*1 s.*Report in 2 s/)
+      if(!baseline)assert.ok(row.hint.includes('Drive patch · Decide in 1 s · '+observation(2)))
     }
   }finally{await p.close()}
 }

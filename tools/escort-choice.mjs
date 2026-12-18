@@ -140,7 +140,7 @@ async function play(browser,choice,chart){
     else{
       assert.ok(hint.includes('Depth charges · '+(106-start)+'s'))
       assert.match(hint,/Break off ends attacks this patrol/)
-      if(choice!=='early')assert.match(hint,/Charges in the water[\s\S]*Report in 8 s/)
+      if(choice!=='early')assert.match(hint,/Charges in the water[\s\S]*Sonar report in 8 s/)
       assert.doesNotMatch(hint,/hit Sable|Near miss|Drive patch/)
     }
     await use('#continueCareer')

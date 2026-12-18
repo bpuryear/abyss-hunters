@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #6 #2 #385** · Build owns build/sable-report-source. Can a captain distinguish Sable’s pending station report from a track update, a weapon report and return credit before and after Continue? Check the same patrol under interruption.
+**Build → Roadmap · #397 #6 #2 #385** · [Which report is due?](docs/ESCORT.md#which-report-is-due) on build/sable-report-source. Continue, chart and Orders now keep the station or current track subject while inspecting a neutral. Same journals and deliveries, 208 focused tests and 17 final browser paths passed. Please check the distinction with returning players. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #103 #2** · [Returning through traffic](docs/ESCORT.md#returning-through-traffic) on build/sable-return-traffic. Continue groups each current closure with Sable’s selected or booked exit. The paused timers and 1280×720 Orders actions passed replay. 23 final browser paths. Please check whether players know which report is due. Human speech comparison under #103 remains open. Shared files released on merge.
 
