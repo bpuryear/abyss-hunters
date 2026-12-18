@@ -47,14 +47,14 @@ for(const history of ['damaged','sunk','no-fire']){
     if(history==='no-fire'){
       assert.deepEqual(b.passage.members,['C05','C06'])
       assert.equal(b.flight.phase,'scheduled')
-      checkSave(port,s,opening(),113)
+      checkSave(port,s,opening(),118)
     }else{
       assert.equal(state.battle.passage,null)
       assert.equal(state.battle.flight,null)
       assert.deepEqual(s.contacts.map(v=>v.id).filter(id=>id.startsWith('C')).sort(),['C04','C06','C07'])
       assert.deepEqual(b.passage.members,['C04','C06'])
       assert.equal(b.flight,null)
-      checkSave(port,s,opening(),111)
+      checkSave(port,s,opening(),118)
     }
   })
 }
@@ -96,7 +96,7 @@ test('Petrel hit interrupts once and Tern takes a single crossing step after Con
   assert.equal(b.passage.cause,'C04 hit')
   assert.ok(b.sweep)
   assert.equal(b.passage.releaseAt,120)
-  s=checkSave(port,s,inputs,111)
+  s=checkSave(port,s,inputs,118)
   const tern=s.contacts.find(v=>v.id==='C06'),expected={...tern}
   assert.ok(moveEscort({battle:s.battle,time:89},expected))
   advance(89)
@@ -105,7 +105,7 @@ test('Petrel hit interrupts once and Tern takes a single crossing step after Con
   assert.equal(s.battle.passage.phase,'interrupted')
   assert.equal(s.battle.passage.interrupted,88)
   assert.equal(s.battle.flight,null)
-  checkSave(port,s,inputs,111)
+  checkSave(port,s,inputs,118)
 })
 
 // Sail the first assignment for each seed. The second patrol must inherit
@@ -160,7 +160,7 @@ for(const [seed,release] of [[7,120],[8,150],[10,120]]){
     assert.equal(group.released,release)
     assert.equal(silent.log.some(line=>/Tern|Petrel/.test(line)),false)
     assert.deepEqual(passive.logTimes.filter((_,i)=>passive.log[i]==='Tern at anchor · Petrel continues alone.'),[release])
-    const restored=checkSave(port,passive,inputs,111)
+    const restored=checkSave(port,passive,inputs,118)
     const [petrel,tern]=pair(restored)
     const start=poses([petrel,tern])
     step(restored)
