@@ -2,6 +2,7 @@
 // MODEL=<escort id> selects an escort. Add BEFORE=1 for the parent build.
 // BEFORE_BOFORS=1 checks the four 1944 refits before the Photo preset.
 // LIVE_BOFORS=1 MODEL=lst checks Keep angle in motion instead of save/reload.
+// LIVE_RAILS=1 MODEL=kidd follows both arms through a reversal.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -51,6 +52,7 @@ const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../mode
 const parent=process.env.BEFORE==='1'
 const before=parent&&!(signal&&asset.batteries?.length)
 const bofors=(carrier||!!support)&&!before&&process.env.BEFORE_BOFORS!=='1'
+const rails=['kidd','virginia','ticonderoga'].includes(model)&&!parent
 const lamps=signal&&!parent?(model==='flower'?2:1):0
 // California's low halyard remains inside the renderer's culling volume.
 const flagCulledInDetail=!before&&(jets||kiev||['kirov','kynda','longbeach','virginia'].includes(model))
@@ -79,8 +81,10 @@ if(escort){
 }else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?10:8):0)
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
-const live=process.env.LIVE_BOFORS==='1'
-if(live)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
+const railRun=process.env.LIVE_RAILS==='1'
+if(railRun)assert.ok(rails)
+const live=process.env.LIVE_BOFORS==='1'||railRun
+if(live&&!railRun)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -117,8 +121,8 @@ async function patrol(){
   const twinRange=!before&&['grisha','kresta1','kresta2'].includes(model)
     ?asset.batteries.at(model==='grisha'?1:-1).range:null
   // Find the closest mount independently of the preset's choice of station.
-  const stations=bofors?asset.batteries.map(({base,range})=>({base,range})):null
-  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,live})=>{
+  const stations=bofors||rails?asset.batteries.map(({base,joint,range})=>({base,joint,range})):null
+  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,rails,live})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -169,9 +173,20 @@ async function patrol(){
           let subjectRange=twinRange
           if(stations){
             const distance=({base})=>Math.hypot(...base.map((v,i)=>v-window.ship.eye[i]))
-            const nearest=stations.reduce((a,b)=>distance(a)<distance(b)?a:b)
+            // Kidd's high Phalanx can be nearer the eye while entirely
+            // off screen. Identify the joint closest to the optical axis.
+            function offset({base,joint}){
+              const point=ship.position.clone().fromArray(base)
+              point.x+=joint[0]
+              point.y+=joint[1]
+              point.z+=joint[2]
+              point.applyMatrix4(m.matrixWorld).project(camera)
+              return Math.abs(point.z)<1?Math.hypot(point.x,point.y):Infinity
+            }
+            const metric=rails?offset:distance
+            const nearest=stations.reduce((a,b)=>metric(a)<metric(b)?a:b)
             window.ship.station=stations.indexOf(nearest)
-            if(distance(nearest)<12)subjectRange=nearest.range
+            if(rails?offset(nearest)<.25:distance(nearest)<12)subjectRange=nearest.range
           }
           if(subjectRange){
             const v=ship.position.clone()
@@ -191,7 +206,7 @@ async function patrol(){
         return result
       }
     })
-  },{ranges,model,landmarks,twinRange,stations,live})
+  },{ranges,model,landmarks,twinRange,stations,rails,live})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -224,7 +239,7 @@ async function patrol(){
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
-    const battery=bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
+    const battery=rails&&name.startsWith('mk26')||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
     const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery)
     const count=s.depthDraws-previousDraws
     previousDraws=s.depthDraws
@@ -240,12 +255,12 @@ async function patrol(){
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
     const offFlag=name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
-    if(!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
+    if(!name.startsWith('mk26')&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -278,6 +293,18 @@ async function patrol(){
     assert.deepEqual(view.mounts,name==="lampKept"?initial.mounts:moving.mounts)
     if(view.cloth!==null)assert.equal(view.cloth,moving.cloth)
   }
+  assert.equal(await p.locator('#orbit #mk26Angle[value=mk26]:not([hidden])').count(),Number(rails))
+  async function checkRails(name){
+    await p.selectOption('#orbit','mk26')
+    const view=await frame(name)
+    console.log(name,'station',view.station,'bounds',view.bounds)
+    assert.deepEqual(view.mounts,moving.mounts)
+    assert.equal(view.station,model==='virginia'?0:1)
+    const [left,right,bottom,top]=view.bounds
+    assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,'Mk 26 framing')
+    assert.ok(right-left>.25,'Mk 26 close-up')
+    return view
+  }
   const lampOption=p.locator('#orbit #lampAngle[value=lamp]:not([hidden])')
   assert.equal(await lampOption.count(),Number(!!lamps))
   const boforsOption=p.locator('#orbit #boforsAngle[value=bofors]:not([hidden])')
@@ -294,6 +321,31 @@ async function patrol(){
     assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,'Bofors framing')
     assert.ok(right-left>.25,'Bofors close-up')
     return view
+  }
+  if(railRun){
+    const first=await checkRails('mk26')
+    await use('[data-act=keepPhoto]')
+    await tick()
+    await use('[data-act=pause]')
+    for(let i=1;i<=6;i++){
+      await tick(1000)
+      const s=await p.evaluate(()=>window.ship)
+      const [left,right,bottom,top]=s.bounds
+      console.log('underway',i+3,s.depthDraws,s.samePose,s.bounds.map(x=>x.toFixed(3)))
+      assert.equal(s.station,first.station)
+      assert.ok(s.samePose&&s.hullCasts&&s.receives)
+      assert.equal(s.depthDraws,first.depthDraws+i)
+      assert.ok(left>-.98&&right<.98&&bottom>-.98&&top<.98)
+      if(i===6){
+        const hinge=first.station*2
+        assert.notEqual(s.mounts[hinge],first.mounts[hinge])
+        assert.notEqual(s.mounts[hinge+1],first.mounts[hinge+1])
+        await p.screenshot({path:out+'/underway.jpg',quality:91})
+      }
+    }
+    assert.match(await p.textContent('#clock'),/^00:09( |$)/)
+    assert.deepEqual(errors,[])
+    return
   }
   if(live){
     const first=await checkBofors('bofors')
@@ -377,6 +429,13 @@ async function patrol(){
     assert.deepEqual(zoom.mounts,moving.mounts)
     assert.ok(Math.hypot(...zoom.eye.map((x,i)=>x-detailEye[i]))>.1,'deck zoom moved')
   }
+  if(rails){
+    await checkRails('mk26')
+    await use('[data-act=switchBoat]')
+    assert.equal(await p.locator('#mk26Angle:not([hidden])').count(),0)
+    assert.equal(await p.inputValue('#orbit'),'quarter')
+    await frame('switched')
+  }
   await key('Escape')
   const back=await frame('returned')
   assert.deepEqual(back.parts,moving.parts)
@@ -405,6 +464,7 @@ async function patrol(){
   await key('p')
   await p.selectOption('#orbit','detail')
   assert.deepEqual((await frame('recovered')).parts,flagCulledInDetail?moving.mounts:moving.parts)
+  if(rails)await checkRails('mk26Reload')
   if(bofors){
     // The hull pitches under the world-space orbit. Check the recovered
     // station and its screen framing on Economy, including the toolbar.

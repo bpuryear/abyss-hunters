@@ -8,6 +8,14 @@ import hulls from './naval.json' with {type:'json'}
 
 export const pennantPin=unit=>hulls[unit?.model]?.pin
 
+// Both the CG-47 and Kidd have a gun before the rails. Virginia puts
+// its launchers first. Only the forward group is the Photo subject.
+export function mk26Mount(unit){
+  const model=unit?.model
+  if(model==='virginia')return hulls[model].batteries[0]
+  if(model==='ticonderoga'||model==='kidd')return hulls[model].batteries[1]
+}
+
 // Track the starboard forward launcher from the packed rig, so a change
 // to the sponson in Blender moves the inspection point as well.
 export function sparrowMount(unit){
@@ -73,15 +81,17 @@ export function deckSun(renderer,sun){
   const pose=new T.Matrix4()
   let previous,version
   return (root,point,view)=>{
-    const close=view==='bofors'&&!!boforsStations(root?.userData.naval)
+    const close=view==='bofors'&&!!boforsStations(root?.userData.naval)||
+      view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
     const hull=root?.visible&&(close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
     sun.castShadow=!!hull
     if(hull){
       hull.castShadow=hull.receiveShadow=true
-      if(previous!==hull){
-        // Tighten the existing map for the seat, sights and rail shadows.
-        const w=close?9:34,h=close?7:18
+      // Virginia can switch map scale without changing the selected hull.
+      const w=close?9:34,h=close?7:18
+      const reframe=previous!==hull||shadow.camera.right!==w
+      if(reframe){
         Object.assign(shadow.camera,{left:-w,right:w,top:h,bottom:-h})
         shadow.camera.updateProjectionMatrix()
         shadow.normalBias=close ? .012 : .057
@@ -91,7 +101,7 @@ export function deckSun(renderer,sun){
       // Repaint when a mount moves in place, the hull rocks or focus changes.
       hull.updateWorldMatrix(true,false)
       const positions=hull.geometry.attributes.position
-      if(hull!==previous||positions.version!==version||!pose.equals(hull.matrixWorld)||
+      if(reframe||positions.version!==version||!pose.equals(hull.matrixWorld)||
          !point.equals(sun.target.position)){
         shadow.needsUpdate=true
         pose.copy(hull.matrixWorld)
