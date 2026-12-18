@@ -485,3 +485,30 @@ test('A damaged survivor earns no tonnage, even after its track expires',()=>{
     assert.doesNotMatch(text,/Confirmed sunk|Return to complete/)
   }
 })
+
+test('Evade preserves Petrel confirmation while inspecting traffic',()=>{
+  const s=savedBattle('incoming-watch/close'),b=s.battle
+  assert.ok(order(s,'evade'))
+  assert.doesNotMatch(briefing(s),/Confirm Petrel/)
+  b.selected='P8'
+  const stock=b.ammo
+  for(let i=0;i<45;i++){
+    assert.match(briefing(s),/Confirm Petrel in Contacts. Launch manually in Weapons when evasion ends/)
+    // The filtered watch omits dated flight history. The live briefing
+    // keeps the eight-second departure receipt alongside the weapon order.
+    const projected=battleAdvice(watchView(s))
+    const lines=[...projected.lines]
+    if(s.time>=181&&s.time<189)lines.unshift('Helicopter departed · No change to orders.')
+    assert.deepEqual(battleAdvice(s),{...projected,lines})
+    assert.ok(!order(s,'fire'))
+    step(s);respond(s)
+  }
+  assert.match(briefing(s),/Loaded · Reselect to launch/)
+  assert.doesNotMatch(briefing(s),/when evasion ends/)
+  assert.ok(!order(s,'fire'))
+  b.selected='C04'
+  assert.match(briefing(s),/Ready to launch/)
+  assert.equal(b.ammo,stock)
+  assert.ok(order(s,'fire'))
+  assert.equal(b.ammo,stock-1)
+})

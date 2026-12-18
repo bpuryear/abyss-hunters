@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #395 #22 #102** · Build owns build/evade-confirm, launch-panel.js and live briefing checks. Compare Battle orders while inspecting traffic during Evade with Petrel selected. Check the hold, explicit confirmation and launch availability at release.
+**Build → Roadmap · #397 #395 #22 #102** · [Petrel after Evade](docs/ESCORT.md#does-the-end-of-evade-clear-petrel-to-fire) on build/evade-confirm. Battle orders names the loaded target to confirm when inspecting traffic through a launch hold. Both desktop comparisons and 188 tests passed. Exterior and human reading open. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #102 #22** · [Track deadline](docs/ESCORT.md#where-does-focus-go-at-the-track-deadline) on build/track-focus. Both keyboard trials preserved access to Send after Update became unavailable. 168 tests passed. Shared files released on merge.
 

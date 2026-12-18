@@ -246,8 +246,10 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
       const select=b.selected===id?'then ':'reselect '+targets[id].name+' in Contacts, then '
       const hold=launchHold(s)?' Wait for evasion to end.':''
       lines.push('Close Orders, '+select+'leave lens ['+scopeKey+'].'+hold+' Launch manually in Weapons. Stand down keeps the round.')
-    }else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
-      'Launch is manual in Weapons. Stand down keeps the round.')
+    }else if(launchHold(s)){
+      const confirm=b.selected===id?'':'Confirm '+targets[id].name+' in Contacts. '
+      lines.push(confirm+'Launch manually in Weapons when evasion ends. Stand down keeps the round.')
+    }else lines.push('Launch is manual in Weapons. Stand down keeps the round.')
     if(sighting)lines.push(sighting)
   }
   const released=releasedOrder(s)

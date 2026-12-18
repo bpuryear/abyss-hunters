@@ -1,0 +1,82 @@
+// #397 #22. Inspect traffic during the incoming warning and keep Petrel loaded.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {captainKey} from '../captain-save.js'
+const control=process.argv.includes('--control'),out=process.env.OUT||'results/evade-confirm'
+const url='http://localhost/play',body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const raw=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+const report={control,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+async function play(width,height,scale){
+  const row={width,height,scale}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true})}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
+  const pause='[data-act=pause]',fire='#weaponDrawer [data-act=fire]'
+  async function brief(stage){
+    await use('#patrolTaskNow')
+    await use('#patrolDesk [data-act=brief]')
+    const panel=p.locator('#panel')
+    row[stage]=await panel.innerText()
+    console.log(width,stage,row[stage].slice(0,360))
+    assert.match(row[stage],/Target Petrel · Loaded · Launch suspended/)
+    assert.equal(row[stage].includes('Confirm Petrel in Contacts'),stage==='traffic'&&!control)
+    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight&&el.querySelector('.briefBody').scrollWidth<=el.querySelector('.briefBody').clientWidth))
+    await p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:90})
+    await use('#panel [data-act=close]')
+    await use('#deskClose')
+    assert.equal(await p.innerText('#clock'),'02:27')
+    assert.ok(await p.isVisible(pause+'.active'))
+  }
+  async function sample(){
+    return p.evaluate(()=>({time:document.querySelector('#clock').innerText,
+      helm:['heading','speed','depth'].map(id=>document.getElementById(id).value),
+      target:document.querySelector('#weaponTarget').innerText,stock:document.querySelector('#tubeStatus').innerText}))
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await use('#continueCareer')
+    await use('#crewCall [data-act=evade]')
+    await brief('selected')
+    await use('#contactToggle')
+    await use('[data-unit=P8]')
+    await use('#deskClose')
+    await brief('traffic')
+    await use('#ownWeapons')
+    row.held=await sample()
+    assert.equal(await p.isVisible(fire),false)
+    await use(pause)
+    for(let i=0;i<45;i++){
+      if(await p.isVisible(pause+'.active'))await use(pause)
+      await p.clock.fastForward(1000)
+    }
+    if(!await p.isVisible(pause+'.active'))await use(pause)
+    row.end=await sample()
+    assert.equal(row.end.time,'03:12')
+    assert.equal(await p.isVisible(fire),false)
+    assert.deepEqual(row.end,{...row.held,time:'03:12'})
+    await use('[data-act=preparedContact]')
+    assert.deepEqual(await sample(),row.end)
+    assert.ok(await p.isVisible(fire+':enabled'))
+    await p.screenshot({path:out+'/'+width+'-ready.jpg',quality:90})
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
+  }finally{await p.close()}
+}
+try{
+  for(const size of [[1440,900,120],[1920,1080,150]])await play(...size)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

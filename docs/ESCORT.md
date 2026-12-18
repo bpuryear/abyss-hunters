@@ -2607,3 +2607,13 @@ Build with `npm run build && npm run offline`. Run `node tools/loading-report.mj
 [Control](evidence/track-focus/before.json) and [revision](evidence/track-focus/after.json) matched on timing, track, helm, magazine and launch availability at the deadline. Both revised runs retained six torpedoes and one VLS round through expiry. Offline Chromium at 1440×900/120% and 1920×1080/150% placed focus directly on Update before letting the clock run. Subsequent navigation used actual keys. This checks focus continuity, not discovery by tabbing or speech. 168 targeted tests passed.
 
 Run `npm run build && npm run offline && node tools/track-focus.mjs`. With BUILD pointing to the offline file from c484c3eb, run `OUT=results/focus-before node tools/track-focus.mjs --control` to assert the original failure.
+
+## Does the end of Evade clear Petrel to fire?
+
+#397 #395 #22 #102 · An independent Astra 6.3 review found that Battle orders [gave the same advice](evidence/evade-confirm/old.jpg) with Petrel or traffic selected during Evade. The captain still had to confirm the loaded target. [The revised briefing](evidence/evade-confirm/new.jpg) names Petrel when confirmation is needed. A threatened track expiry still takes precedence. The VLS lens retains its exit instructions.
+
+At 02:27 Reid evaded and reviewed orders with Petrel selected, then inspected traffic and reviewed again. The [control](evidence/evade-confirm/old.json) and [revision](evidence/evade-confirm/new.json) matched except for the confirmation sentence. The clock stayed paused during review. At 03:12 the hold ended with Launch still hidden. [Selecting Petrel](evidence/evade-confirm/ready.jpg) enabled Launch and kept five torpedoes, one VLS round and the same helm orders. Both chart runs preserved the original saved journal.
+
+The simulation test rejects firing throughout the hold and after release while inspecting traffic. A separate launch after confirmation spends one torpedo. The first test expected the filtered map view and Battle orders to be identical. The map omits dated flight history by design. The test now also checks the live helicopter departure receipt at seconds 181 through 188.
+
+Reproduce in offline Chromium with `npm run build && npm run offline && node tools/evade-confirm.mjs`. Use BUILD pointing at 37bcda0f and `OUT=results/evade-old node tools/evade-confirm.mjs --control` for the control. The runs used 1440×900/120% pointer and 1920×1080/150% Enter. Exterior camera and human comprehension were untested in this comparison.
