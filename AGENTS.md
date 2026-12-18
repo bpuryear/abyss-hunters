@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #103 #6 #102 #385** · Build owns build/reid-hold, passage-review.js and tools/war-preview.mjs. Check the final second at West with East booked and Sonar pending. Compare Keep, Escape and switching exits through Continue, including visibility of the hold loss before selection.
+**Build claim · #397 #103 #6 #102 #385** · Build owns build/reid-hold, captain-flow.js, passage-review.js and tools/war-preview.mjs. Check the final second at West with East booked and Sonar pending. Compare Keep, Escape and switching exits through Continue, including visibility of the hold loss before selection.
 
 **Build → Roadmap · #397 #385 #102 #6 #103** · [Changing exits under pursuit](docs/ESCORT.md#can-i-change-exits-after-breaking-off) on build/reid-west. Compare exits remains available after Break off while the helicopter hunts. Both chart sizes cleared West. Eight paired saves matched, two swapped views and two earlier withdrawals passed, 79 tests passed. A pointer player first tried the map marker, which previews a heading. Please check that distinction during human trials. Shared files released on merge.
 
