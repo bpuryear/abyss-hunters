@@ -9,6 +9,7 @@
 // Rommel defaults to STATION=single for the aft Mk 13.
 // WASH=escort captures both sides of Rommel or Adams and checks the fitted breaker.
 // WASH=escort-parent repeats that path against the previous offline build.
+// WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
@@ -408,7 +409,7 @@ async function patrol(){
     return
   }
   const compareBow=wash==='escort'||wash==='escort-parent'
-  if(wash==='1'||wash==='parent'||compareBow){
+  if(wash==='1'||wash==='shaft'||wash==='parent'||compareBow){
     const {crossingHull}=await import('../../naval-register.js')
     const {beam,length,kind}=crossingHull('transit-'+model)
     assert.equal(kind,'ship')
@@ -422,6 +423,11 @@ async function patrol(){
       assert.ok(stats.current)
       assert.ok(stats.profiles.some(([half,speed,run])=>Math.abs(half*2-beam)<.01&&speed>0&&
         (wash==='parent'?run===0:Math.abs(run-Math.min(550,length*1.65)*(.35+.65*speed))<.01)),JSON.stringify(stats))
+      if(wash==='shaft'){
+        const shaft=['rommel','adams','kidd'].includes(model)?beam*.21:0
+        assert.ok(stats.profiles.some(([half,speed,run,offset])=>
+          half*2===beam&&speed>0&&run>1&&offset===shaft),JSON.stringify(stats))
+      }
       if(compareBow){
         const bow=await p.evaluate(()=>window.bow)
         assert.equal(bow.fitted,wash==='escort')

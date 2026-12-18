@@ -12,7 +12,7 @@ The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm 
 
 ### West German destroyers
 
-[Rommel D187](ROMMEL.md) joins the 1987 art register as the 64th transit model. A reviewer distinguished the 1986 Type 103B fit from Adams with the hull numbers covered. The [paint and bow pass](ESCORT_STEEL.md) improved both destroyers in the blind review. Cold Waters still led on materials and sea contact. Next test the stern boil against the February 1987 Adams photograph, keeping the existing speeds and wake length. Obtain a dated port view of the boat bays before building a second 103B. Check each sister’s refit date, aerials and bridge fittings individually. Keep later RAM installations out of the 1987 lineup.
+[Rommel D187](ROMMEL.md) joins the 1987 art register as the 64th transit model. A reviewer distinguished the 1986 Type 103B fit from Adams with the hull numbers covered. The [paint and bow pass](ESCORT_STEEL.md) improved both destroyers in the blind review. Cold Waters still led on materials and sea contact. The [stern wash](PROPELLER_WASH.md) now follows the shafts on Adams, Rommel and Kidd. Check the remaining flat patch on Kidd in rougher seas and at water level. Obtain a dated port view of the boat bays before building a second 103B. Check each sister’s refit date, aerials and bridge fittings individually. Keep later RAM installations out of the 1987 lineup.
 
 ### Soviet escorts and cruisers
 
@@ -32,7 +32,7 @@ The [Kresta gallery pass](KRESTA_WATCH.md) brings all 27 AK-630s in the six-ship
 
 ### Register groups
 
-[Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. All 63 exteriors now have a selectable crossing on this branch. Next focus on existing ships. Start with the five [blind comparison losses](evidence/wave2/blind.md), then compare Forrestal and Kitty Hawk at a common distance with markings obscured. For each family check a moving close view, low and high light, water contact, distant silhouette overlap, unpack time and memory. Preserve earlier revisions and report inconclusive results. Look for dated evidence for Garcia and the four tender families before making individual paint claims.
+[Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. With Rommel, all 64 exteriors have a selectable crossing on this branch. Next focus on existing ships. Start with the five [blind comparison losses](evidence/wave2/blind.md), then compare Forrestal and Kitty Hawk at a common distance with markings obscured. For each family check a moving close view, low and high light, water contact, distant silhouette overlap, unpack time and memory. Preserve earlier revisions and report inconclusive results. Look for dated evidence for Garcia and the four tender families before making individual paint claims.
 
 [Four eras](FOUR_ERAS.md) brings 26 further models from the [proposed register](https://github.com/bpuryear/abyss-hunters/pull/199) into the public crossing. This makes 38 Blender exteriors including the first 12. Ten existing AI slots also use the new art. Track the distant coast seam separately.
 

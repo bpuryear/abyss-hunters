@@ -1,0 +1,52 @@
+1440x900, High. Each pair is #468 then 575545b1. Profile=[half beam, speed fraction, run, optional shaft offset].
+
+adams
+stern 00:03 / 05:30 [ 5, 136, 250 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":7,"triangles":244884}
+stern 00:03 / 05:30 [ 5, 136, 250 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":7,"triangles":244884}
+overhead 00:03 / 05:30 [ 81, 272, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":5,"triangles":219630}
+overhead 00:03 / 05:30 [ 81, 272, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":219630}
+quarter 00:03 / 05:30 [ 137, 132, 151 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":5,"triangles":219630}
+quarter 00:03 / 05:30 [ 137, 132, 151 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":219630}
+quarter9 00:09 / 05:30 [ 138, 132, 150 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":5,"triangles":219630}
+quarter9 00:09 / 05:30 [ 138, 132, 150 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":219630}
+G >= 145 in [65,384) x [383,527) 2.17% 8.29%
+
+rommel
+stern 00:03 / 05:30 [ 5, 136, 250 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":7,"triangles":258434}
+stern 00:03 / 05:30 [ 5, 136, 250 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":7,"triangles":258434}
+overhead 00:03 / 05:30 [ 81, 272, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":5,"triangles":233180}
+overhead 00:03 / 05:30 [ 81, 272, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":233180}
+quarter 00:03 / 05:30 [ 137, 132, 151 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":5,"triangles":233180}
+quarter 00:03 / 05:30 [ 137, 132, 151 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":233180}
+quarter9 00:09 / 05:30 [ 138, 132, 150 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":5,"triangles":233180}
+quarter9 00:09 / 05:30 [ 138, 132, 150 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":233180}
+G >= 145 in [65,384) x [383,527) 2.17% 8.29%
+
+kidd
+stern 00:03 / 05:30 [ 6, 164, 301 ] {"current":true,"profiles":[[8.4,1,283.14]],"calls":7,"triangles":250940}
+stern 00:03 / 05:30 [ 6, 164, 301 ] {"current":true,"profiles":[[8.4,1,283.14,3.528]],"calls":7,"triangles":250940}
+overhead 00:03 / 05:30 [ 96, 327, -3 ] {"current":true,"profiles":[[8.4,1,283.14]],"calls":5,"triangles":225686}
+overhead 00:03 / 05:30 [ 96, 327, -3 ] {"current":true,"profiles":[[8.4,1,283.14,3.528]],"calls":5,"triangles":225686}
+quarter 00:03 / 05:30 [ 165, 159, 182 ] {"current":true,"profiles":[[8.4,1,283.14]],"calls":5,"triangles":225686}
+quarter 00:03 / 05:30 [ 165, 159, 182 ] {"current":true,"profiles":[[8.4,1,283.14,3.528]],"calls":5,"triangles":225686}
+quarter9 00:09 / 05:30 [ 165, 159, 181 ] {"current":true,"profiles":[[8.4,1,283.14]],"calls":5,"triangles":225686}
+quarter9 00:09 / 05:30 [ 165, 159, 181 ] {"current":true,"profiles":[[8.4,1,283.14,3.528]],"calls":5,"triangles":225686}
+G >= 145 in [65,384) x [383,527) 4.27% 17.10%
+
+casablanca
+stern 00:03 / 05:30 [ 4, 150, 274 ] {"current":true,"profiles":[[9.95,1,257.565]],"calls":7,"triangles":270955}
+stern 00:03 / 05:30 [ 4, 150, 274 ] {"current":true,"profiles":[[9.95,1,257.565,0]],"calls":7,"triangles":270955}
+overhead 00:03 / 05:30 [ 84, 299, -4 ] {"current":true,"profiles":[[9.95,1,257.565]],"calls":6,"triangles":244727}
+overhead 00:03 / 05:30 [ 84, 299, -4 ] {"current":true,"profiles":[[9.95,1,257.565,0]],"calls":6,"triangles":244727}
+quarter 00:03 / 05:30 [ 148, 147, 165 ] {"current":true,"profiles":[[9.95,1,257.565]],"calls":7,"triangles":270955}
+quarter 00:03 / 05:30 [ 148, 147, 165 ] {"current":true,"profiles":[[9.95,1,257.565,0]],"calls":7,"triangles":270955}
+quarter9 00:09 / 05:30 [ 150, 145, 165 ] {"current":true,"profiles":[[9.95,1,257.565]],"calls":7,"triangles":270955}
+quarter9 00:09 / 05:30 [ 150, 145, 165 ] {"current":true,"profiles":[[9.95,1,257.565,0]],"calls":7,"triangles":270955}
+G >= 145 in [65,384) x [383,527) 6.34% 6.34%
+All four frames byte-identical
+
+Fleet review 53dda5335798324a69838a44fb8a8355713ebaa8 /dev/shm/latest
+stern 00:03 / 05:30 [ 5, 136, 250 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":7,"triangles":258434}
+overhead 00:03 / 05:30 [ 81, 272, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":233180}
+quarter 00:03 / 05:30 [ 137, 132, 151 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":233180}
+quarter9 00:09 / 05:30 [ 138, 132, 150 ] {"current":true,"profiles":[[7.15,1,219.77999999999997,3.003]],"calls":5,"triangles":233180}

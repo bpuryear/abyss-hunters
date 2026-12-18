@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Destroyer propeller wash](docs/PROPELLER_WASH.md) on art/propeller-wash follows #468. Keep the four-component wake profile in ocean.js with shaftOffset in stern.js. Build owns movement, traffic and merge.
+
 **Art → Build · #215 #397** · [Adams and Rommel steel and foam](docs/ESCORT_STEEL.md) on art/escort-steel follows #467. Carry bow-foam.js with the naval model and weathering hooks. The shared spray mesh reads the hull flag directly. Build owns traffic, speed and merge.
 
 **Art → Build · #215 #397** · [Rommel D187](docs/ROMMEL.md) on art/rommel-187 follows #466. Carry the 64th transit record, German ensign, bridge camera and three stations together. Advance the fleet preview count to 64 when taking the stack. Build owns combat and merge.
