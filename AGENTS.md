@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #60 #22 #38 #102 #385 #395 #6** · Build owns build/flight-expiry, wake-ui.js and flight-launch checks. Launch before aircraft departure with a short track. Check Sable control, camera recovery, track expiry versus report, last possible renewal and replay.
+
 **Build → Roadmap · #397 #395 #22 #38 #60 #73 #102** · [Launching while observing](docs/ESCORT.md#what-stays-in-view-when-sable-fires-while-observing) on build/launch-observer. Four paired desktop cases and 163 tests passed. After W, Home returns to Sable from helicopter observation and restores the 2× lens from periscope launches. Both helicopter readers predicted the retained view. Real-time aircraft departure and human reading remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #22 #38 #102 #385** · [Predicting launch view](docs/ESCORT.md#where-will-the-camera-go-when-i-launch) on build/launch-view. Ten paired launches, four running launches, eight clock and Watch runs and 208 tests passed. One reader predicted the chase and questioned weapon steering. Another identified Home in chase. Please review human predictions and aircraft/lens transitions. Shared files released on merge.
