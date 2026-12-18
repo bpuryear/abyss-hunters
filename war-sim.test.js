@@ -277,7 +277,7 @@ test('free patrol leaves engagement optional through departure, exit change and 
     assert.equal(view.task,'Free patrol · Return at will')
     assert.match(view.orders,/Optional targets · Petrel or Kelda/)
     assert.doesNotMatch(view.orders,/objective incomplete/)
-    assert.equal(view.deadline,'Return · Hold '+exit+' exit circle for '+s.goal.hold+' s')
+    assert.equal(view.deadline,'Return · Hold '+exit+' exit circle · 0 / '+s.goal.hold+' s')
   }
   issue('guide')
   wait(3000)
@@ -342,7 +342,7 @@ for(const west of [false,true])test('wartime return credit follows the selected 
   reload()
   issue('selectExit')
   assert.equal(s.battle.plan.seconds,0)
-  assert.equal(patrolTask(watchView(s)).deadline,'Or return · Hold '+s.goal.name+' circle for '+s.goal.hold+' s')
+  assert.equal(patrolTask(watchView(s)).deadline,'Or return · Hold '+s.goal.name+' circle · 0 / '+s.goal.hold+' s')
   wait(1)
   assert.ok(!s.result)
   reload()
@@ -441,7 +441,7 @@ test('West arrival earns nothing while Bergen occupies the circle, including on 
   issue('selectExit')
   issue('guide')
   wait(854)
-  assert.equal(hud().deadline,'Or return · Hold West exit circle for 210 s')
+  assert.equal(hud().deadline,'Or return · Hold West exit circle · 0 / 210 s')
   wait(1)
   assert.equal(hud().deadline,'West exit · Hold blocked')
   wait(88)
@@ -468,7 +468,7 @@ test('Entry on the inclusive edge is distinct from an earned second and a hidden
   s.y=s.goal.y
   assert.equal(hud().deadline,'East exit · In circle · 0 / 210 s')
   s.x+=.01
-  assert.equal(hud().deadline,'Or return · Hold East exit circle for 210 s')
+  assert.equal(hud().deadline,'Or return · Hold East exit circle · 0 / 210 s')
   s.battle.sweep={lane:'main',holding:true,clear:124,done:false}
   assert.equal(hud().deadline,'East exit · Hold blocked')
   assert.match(hud().orders,/Clearance unknown/)
@@ -477,5 +477,5 @@ test('Entry on the inclusive edge is distinct from an earned second and a hidden
   assert.doesNotMatch(preview(s),/Tern|124/)
   s.battle.sweep.lane='alternate'
   assert.doesNotMatch(preview(s),/Blocked|Tern|124/)
-  assert.equal(hud().deadline,'Or return · Hold East exit circle for 210 s')
+  assert.equal(hud().deadline,'Or return · Hold East exit circle · 0 / 210 s')
 })

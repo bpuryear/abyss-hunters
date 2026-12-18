@@ -80,7 +80,7 @@ async function play(width,height,scale){
     await p.waitForSelector('#allLog:visible')
     assert.ok(await focused(p.locator('#logClock')))
     const panel=p.locator('#panel')
-    assert.equal(await panel.locator('[data-act=close]').innerText(),'Back to '+clock(time)+' · Stay paused')
+    assert.equal(await panel.locator('[data-act=close]').innerText(),(baseline?'Back to '+clock(time):'Close Watch')+' · Stay paused')
     const capture=label=>panel.screenshot({path:out+'/'+width+'-'+code+label+'.png',animations:'disabled'})
     await capture('')
     const rows=p.locator('#allLog [data-time]')

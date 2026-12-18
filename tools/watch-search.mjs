@@ -72,7 +72,7 @@ try{
       assert.equal(state.time,time,stage)
       assert.deepEqual(state.rows,expected,stage)
       if(!prior){
-        assert.equal(state.back,'Back to 03:24 · Stay paused')
+        assert.equal(state.back,backBaseline?'Back to 03:24 · Stay paused':'Close Watch · Stay paused')
         assert.ok(state.backVisible)
         assert.equal(state.reading,time===204?'Now 03:24':'Review 00:12')
         assert.equal(state.age,time===204?'Current depth':'03:12 earlier')

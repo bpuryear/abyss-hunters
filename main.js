@@ -3919,7 +3919,7 @@ document.onvisibilitychange=()=>{
     if(photo)wasPaused=true
     paused=true
     // Hiding the tab changes the exit mode even during a historical review.
-    if(panel.open&&$('watchHistory'))panel.querySelector('[data-act=close]').textContent=watchBack(s.time,paused,rate,seeking)
+    if(panel.open&&$('watchHistory'))panel.querySelector('[data-act=close]').textContent=watchBack(paused,rate,seeking)
     refresh()
   }
 }

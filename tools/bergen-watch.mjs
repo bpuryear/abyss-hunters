@@ -146,7 +146,7 @@ try{
           [r.left+6,r.right-6].every(x=>[r.top+6,r.bottom-6].every(y=>el.contains(document.elementFromPoint(x,y))))
       }),'Back must fit and be reachable')
       run.trials.push(trial)
-      assert.equal(trial.label,'Back to 08:52 · '+(running?'Resume at 32×':'Stay paused'))
+      assert.equal(trial.label,'Close Watch · '+(running?'Resume at 32×':'Stay paused'))
       if(pointer){
         const box=await back.boundingBox()
         await p.mouse.click(box.x+box.width/2,box.y+box.height/2)

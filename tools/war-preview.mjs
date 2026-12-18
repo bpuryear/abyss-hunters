@@ -246,7 +246,10 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
           else{
             assert.ok(task.includes(west?'East exit':'West exit'))
             assert.ok(!task.includes('Stay in circle'))
-            if(!baseline)assert.match(task,/Or return · Hold |Hold blocked/)
+            if(!baseline){
+              const reset=west?'East exit circle · 0 / 12 s':'West exit circle · 0 / 210 s'
+              assert.ok(task.includes('Or return · Hold '+reset))
+            }
           }
           await shot(action)
           assert.deepEqual(await inspection(),row.inspection)

@@ -43,11 +43,11 @@ test('Watch search combines public report words and timestamps in any order',()=
   assert.deepEqual(entries.filter(reportFilter('.*')),[])
 })
 
-test('Watch keeps the held time and names the actual exit mode',()=>{
-  assert.equal(watchBack(532,true,32,false),'Back to 08:52 · Stay paused')
-  assert.equal(watchBack(532,false,32,true),'Back to 08:52 · Resume to next event')
-  assert.equal(watchBack(532,false,32,false),'Back to 08:52 · Resume at 32×')
-  assert.equal(watchBack(18,false,1,false),'Back to 00:18 · Resume at 1×')
+test('Watch names the close action and actual exit mode',()=>{
+  assert.equal(watchBack(true,32,false),'Close Watch · Stay paused')
+  assert.equal(watchBack(false,32,true),'Close Watch · Resume to next event')
+  assert.equal(watchBack(false,32,false),'Close Watch · Resume at 32×')
+  assert.equal(watchBack(false,1,false),'Close Watch · Resume at 1×')
 })
 
 test('only full Watch labels a recorded sinking at its own impact time',()=>{

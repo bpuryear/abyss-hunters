@@ -1,0 +1,29 @@
+{
+  "sha256": "5219887756b47b11c9f7060c8bec1368ad6c2bfb436b0ac1676f9c115e19b1cd",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "observer",
+      "width": 1440,
+      "height": 900,
+      "before": "OBSERVING · TERNVIEW 167° SCAMERA\nReturn to Sable [Home]\nUnder way · Length 123 m",
+      "after": "OBSERVING · TERNVIEW 167° SCAMERA\nReturn to Sable [Home]\nAt anchor · Length 123 m",
+      "arrival": [
+        "Tern at anchor · Petrel continues alone."
+      ],
+      "restored": true
+    },
+    {
+      "name": "chart",
+      "width": 1920,
+      "height": 1080,
+      "arrival": [
+        "Tern at anchor · Petrel continues alone."
+      ],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "date": "19 June 1984 · 06:02:00 UTC",
+  "passed": true
+}

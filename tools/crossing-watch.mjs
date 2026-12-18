@@ -108,7 +108,7 @@ async function check(viewport){
   await capture('review')
   assert.equal(await p.inputValue('#logClock'),'12')
   assert.equal(await p.textContent('#watchAge'),'03:12 earlier')
-  assert.equal(await p.innerText('#panel [data-act=close]'),'Back to 03:24 · Stay paused')
+  assert.equal(await p.innerText('#panel [data-act=close]'),'Close Watch · Stay paused')
   assert.deepEqual(run.history.filter(([,line])=>/^Visual · .* reported$/.test(line)).map(([time])=>time),[204,120,96,72,12])
   await p.keyboard.press('Escape')
   await p.waitForSelector('#allLog',{state:'hidden'})

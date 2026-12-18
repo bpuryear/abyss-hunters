@@ -136,7 +136,7 @@ export function patrolTask(s,objective='',command,projection){
   const incomplete=b.career?.war&&b.career.mission!=='sweep'&&!b.secured
   const returnCue=b.career?.war&&(lane?.closed?s.goal.name+' · Hold blocked':
     inside(s)?s.goal.name+' · In circle · 0 / '+s.goal.hold+' s':
-    (incomplete&&!holdingFire(b)?'Or return':'Return')+' · Hold '+s.goal.name+' circle for '+s.goal.hold+' s')
+    (incomplete&&!holdingFire(b)?'Or return':'Return')+' · Hold '+s.goal.name+' circle · 0 / '+s.goal.hold+' s')
   const career=b.career&&careerTask(s,clock,returnCue)
   if(career)task=career.task
   const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')

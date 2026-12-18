@@ -68,9 +68,9 @@ export function reportFilter(query){
   }
 }
 
-export function watchBack(time,paused,rate,seeking){
+export function watchBack(paused,rate,seeking){
   const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
-  return 'Back to '+clock(time)+' · '+resume
+  return 'Close Watch · '+resume
 }
 
 // Replay records the speed target before accepting commands for that second.
@@ -113,7 +113,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     <div id="allLog" role="group" aria-label="Reports, newest first"></div>
     <footer>Select a report to review depth.</footer>
     </div>
-    </section>`,watchBack(last,paused,rate,seeking))
+    </section>`,watchBack(paused,rate,seeking))
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('#logClock')
   const age=root.querySelector('#watchAge')

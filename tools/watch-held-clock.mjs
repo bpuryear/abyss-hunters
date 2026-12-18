@@ -83,7 +83,7 @@ async function check(id){
   const samples=[opened,middle,held]
   for(const s of samples){
     assert.equal(s.clock,before.clock)
-    assert.equal(s.back,'Back to '+before.clock+' · '+mode)
+    assert.equal(s.back,(baseline?'Back to '+before.clock:'Close Watch')+' · '+mode)
     if(!quick)assert.match(s.hint,/Water 19% rising/)
     assert.ok(s.reachable)
   }
