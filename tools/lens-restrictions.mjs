@@ -177,7 +177,10 @@ async function play(width,height,scale){
     assert.deepEqual(await view(),row.aim)
     assert.match(await p.innerText('#tubeNote'),/Single/i)
     assert.ok(await p.isVisible(action('fire')+':disabled'))
-    if(identity)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Single torpedo')
+    if(identity){
+      assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Kelda')
+      assert.equal(await p.getAttribute('#ownWeapons small','data-round'),'Single torpedo')
+    }
     await shot('single')
     if(await p.isVisible('#deskClose'))await use('#deskClose')
     await use('#closeWeapons')

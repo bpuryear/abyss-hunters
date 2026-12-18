@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #395 #385 #102 #22 #6** · Build owns build/order-continuity, launch-panel, patrol-shell and related tests. Compare the identity of a prepared order through preparation, inspection, evasion, release and expiry with the helm fixed.
+**Build → Roadmap · #397 #395 #385 #102 #22 #6** · [Order continuity](docs/ESCORT.md#can-i-still-see-the-target-while-sable-is-busy) on build/order-continuity. Target and full round name persist through prep and evasion. Twelve desktop runs and 109 tests passed. Full chart reader correctly identified boat, traffic, target and round. Review dense type and Exterior focus vs active view with humans. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #102 #22 #6** · [Vessel and target](docs/ESCORT.md#which-vessel-is-selected-and-which-is-the-target) on build/bank-identity. Contacts names public traffic. Weapons distinguishes the loaded round and its target. Four paired chart saves, two periscope and two late evasion runs plus 109 tests passed. Compact Heavy still needs human review. Shared files released on merge.
 

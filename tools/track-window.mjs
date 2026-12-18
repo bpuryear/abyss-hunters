@@ -59,7 +59,7 @@ async function play(width,height,scale,renew){
         const button=document.getElementById(id),small=button.querySelector('small')
         const r=button.getBoundingClientRect()
         return {text:button.innerText,label:button.getAttribute('aria-label'),
-          detail:getComputedStyle(small,'::before').content,
+          detail:getComputedStyle(small,'::before').content,round:getComputedStyle(small,'::after').content,
           fits:button.scrollWidth<=r.width+1&&button.scrollHeight<=r.height+1&&small.scrollWidth<=small.clientWidth+1,
           box:[r.x,r.y,r.width,r.height]}
       }
@@ -75,6 +75,7 @@ async function play(width,height,scale,renew){
     assert.match(state.contact.detail,/Royal Viking Star/)
     assert.match(state.contact.label,/Traffic.*Royal Viking Star/)
     if(stage==='closed'||renew){
+      assert.match(state.weapon.round,/Heavy torpedo/)
       assert.match(state.weapon.detail,/Target · Kelda/)
       assert.match(state.weapon.label,/Heavy torpedo.*Loaded.*Target Kelda/)
     }else assert.equal(state.weapon.detail,'none')
@@ -109,7 +110,7 @@ async function play(width,height,scale,renew){
       }
       if(r.target==='Order · Kelda'){
         const old=(reselected?'Ready':'Loaded')+' · Kelda'
-        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Heavy ready':'Heavy loaded'))
+        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Ready':'Loaded'))
       }
     }
     assert.deepEqual(r.helm,row.open.helm)

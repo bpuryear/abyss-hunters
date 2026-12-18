@@ -33,6 +33,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   const preparing=panel(s).ownWeapons
   assert.ok(preparing.classList.ordering&&!preparing.classList.ready)
   assert.match(preparing.lastElementChild.textContent,/^Prep \d+ s$/)
+  assert.equal(preparing.lastElementChild.getAttribute('data-detail'),'Target · Kelda')
+  assert.equal(preparing.lastElementChild.getAttribute('data-round'),round)
   until(b.prepared.readyAt)
   assert.equal(preparedSummary(s),round+' · Target Kelda · Loaded · Reselect to launch')
   const loaded=panel(s)
@@ -43,7 +45,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(loaded.ownWeapons.getAttribute('aria-label'),'Weapons · '+round+' · Loaded · Target Kelda')
   assert.equal(loaded.weaponWindow.textContent,'Track · '+(192-s.time)+' s left')
   assert.ok(loaded.ownWeapons.classList.ordering&&!loaded.ownWeapons.classList.ready)
-  assert.equal(loaded.ownWeapons.lastElementChild.textContent,round.split(' ')[0]+' loaded')
+  assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
   assert.match(loaded.tubeNote.textContent,/loaded · Reselect to enable launch/)
   assert.equal(panel(s,true).tubeNote.textContent,kind==='vls'?'VLS loaded · Reselect Kelda, then leave lens [F] to launch in Weapons':loaded.tubeNote.textContent)
@@ -78,7 +80,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(ready.contactToggle.lastElementChild.textContent,'Kelda')
   assert.equal(ready.contactToggle.lastElementChild.getAttribute('data-detail'),undefined)
   assert.equal(ready.ownWeapons.getAttribute('aria-label'),'Weapons · '+round+' · Ready · Target Kelda')
-  assert.equal(ready.ownWeapons.lastElementChild.textContent,round.split(' ')[0]+' ready')
+  assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready')
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)
   // Isolate the crew hold without triggering a second encounter.
   const held=structuredClone(s)
@@ -90,6 +92,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
     assert.match(ui.tubeNote.textContent,/Sable evading .*loaded · Manual launch/)
     assert.ok(ui.tubeMeter.hidden)
     assert.ok(ui.ownWeapons.classList.ordering)
+    assert.equal(ui.ownWeapons.lastElementChild.getAttribute('data-detail'),'Target · Kelda')
+    assert.equal(ui.ownWeapons.lastElementChild.getAttribute('data-round'),round)
     assert.equal(ui.ownWeapons.lastElementChild.textContent,'Hold · 11s')
     assert.ok(ui.fire.disabled&&!ui.ownWeapons.classList.loaded&&!ui.ownWeapons.classList.ready)
   }
@@ -113,6 +117,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   const expired=panel(s)
   assert.equal(expired.contactToggle.lastElementChild.textContent,'Traffic')
   assert.equal(expired.ownWeapons.lastElementChild.getAttribute('data-detail'),undefined)
+  assert.equal(expired.ownWeapons.lastElementChild.getAttribute('data-round'),undefined)
   assert.equal(expired.ownWeapons.getAttribute('aria-label'),undefined)
   assert.ok(expired.weaponWindow.hidden)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)

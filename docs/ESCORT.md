@@ -2405,3 +2405,25 @@ node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js watch-v
 ```
 
 [Control](evidence/bank-identity/control.json) and [revision](evidence/bank-identity/new.json) matched on four save hashes and both station bounds across renewal, expiry and Continue at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Both [periscope](evidence/bank-identity/lens.json) journals matched the previous contact bank runs at the same widths, with 100% and 150% scale in this pass. Both [late evasion](evidence/bank-identity/hold.json) runs matched the earlier evade-clock saves. All 109 targeted tests passed.
+
+## Can I still see the target while Sable is busy?
+
+The [previous button](evidence/bank-identity/1920-renew-closed.jpg) shortened Heavy torpedo to Heavy when loading finished. Before then, and during evasion, it dropped the target entirely. The screen reader label retained it. That made it possible to see a different ship in Contacts with no visible reminder of the order’s destination.
+
+Use the same position for the order target and full round name from preparation until the order ends. Only the state below them changes. Compare [preparation](evidence/order-continuity/1440-Heavy-running.jpg), [inspection after Continue](evidence/order-continuity/1440-Vls-inspection.jpg), [loaded](evidence/order-continuity/1920-renew-closed.jpg), [the last second of evasion](evidence/order-continuity/1920-evade-after-last.jpg) and [release](evidence/order-continuity/1920-evade-after-released.jpg). The hold countdown takes priority over any concurrent preparation countdown. Ready still requires an enabled Launch action.
+
+This applies [recognition over recall](https://www.nngroup.com/articles/ten-usability-heuristics/) to the separate contact and weapon controls discussed above. [Cold Waters at 08:00](https://www.youtube.com/watch?v=e3VSjVYKJyI&t=480s) repeats the same contact identifier across views, as recorded in [our notes](COLD_WATERS_FIELD_NOTES.md). That observation alone says nothing about whether another game retains a prepared order.
+
+An independent Astra 6.3 reader of the [full chart](evidence/order-continuity/1440-renew-closed.jpg) named Sable, Royal Viking Star, Kelda and the heavy torpedo correctly and expected Weapons to open controls. They found the text tightly packed and read the Exterior focus ring as possibly indicating an active view. This was a still reading. Human play, speech and rapid scanning under pressure remain unverified.
+
+```sh
+npm run build && npm run offline
+OUT=results/continuity-chart node tools/track-window.mjs
+OUT=results/continuity-lens node tools/lens-restrictions.mjs --identity
+OUT=results/continuity-hold node tools/launch-hold.mjs --late
+OUT=results/continuity-release node tools/launch-hold.mjs --release
+OUT=results/continuity-inspect node tools/contact-watch.mjs
+node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js watch-view.test.js theatre-ui*.test.js contact-*.test.js helm-*.test.js
+```
+
+All 109 targeted tests passed. The four [chart](evidence/order-continuity/chart.json) saves and button positions, two [late evasion](evidence/order-continuity/hold.json) saves and two [lens](evidence/order-continuity/lens.json) journals matched the bank-identity reports. Both [manual launch](evidence/order-continuity/release.json) saves matched the evade-after branches of [sable-launch-hold](evidence/sable-launch-hold/after.json). The [inspection runs](evidence/order-continuity/inspect.json) exercised Heavy and VLS, save and reload, reselect, launch, stand down and expiry. Chart and evasion ran at 1440×900/120% and 1920×1080/150%. Inspection used 120% and 100% respectively. The lens used 100% and 150%, including [Single preparation](evidence/order-continuity/1440-single.jpg).

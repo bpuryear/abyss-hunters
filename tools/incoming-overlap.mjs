@@ -139,7 +139,7 @@ async function play(browser,choice){
     await use('#continueCareer')
     assert.equal(await p.innerText('#clock'),'02:27')
     if(captions)await checkCaption('continued-warning')
-    assert.equal(await p.innerText('#ownWeapons small'),baseline?'Ready · Petrel':'Single ready')
+    assert.equal(await p.innerText('#ownWeapons small'),baseline?'Ready · Petrel':'Ready')
     if(!baseline)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Petrel')
     await use('#ownWeapons')
     await use('#weaponDrawer [data-act=fire]')

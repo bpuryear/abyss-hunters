@@ -87,6 +87,14 @@
       content:attr(data-detail);display:block;overflow:hidden;text-overflow:ellipsis;
       font-size:clamp(13px,.8rem,17px);line-height:1.1;color:#faf7eb
     }
+    & #ownWeapons small[data-round]{
+      display:flex;flex-direction:column;
+      &::before{order:-2}
+      &::after{
+        content:attr(data-round);order:-1;font-size:clamp(13px,.8rem,17px);
+        line-height:1.1;color:#faf7eb
+      }
+    }
     & #ownWeapons.ready small{color:#ffcf88}
   }
   & #crewCaption:not(:empty){

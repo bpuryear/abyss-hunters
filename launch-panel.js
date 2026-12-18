@@ -274,9 +274,12 @@ function magazineAdvice(s,choice,scoping){
   return choice?names[choice]+' chosen. No weapon prepared. Select a live contact in Contacts.':'Choose a round or inspect a report. No weapon prepared.'
 }
 
-function stationReading(button,reading,detail,label){
+function stationReading(button,reading,detail,label,round){
   const slot=button.lastElementChild
   text(slot,reading)
+  if(round){
+    if(slot.getAttribute('data-round')!==round)slot.setAttribute('data-round',round)
+  }else if(slot.getAttribute('data-round'))slot.removeAttribute('data-round')
   if(detail){
     if(slot.getAttribute('data-detail')!==detail)slot.setAttribute('data-detail',detail)
   }else if(slot.getAttribute('data-detail'))slot.removeAttribute('data-detail')
@@ -366,12 +369,11 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   // The boat cannot fire again even when an earlier shot is still running.
   // The flight strip and drawer keep reporting that shot separately.
   const reading=withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):
-    hold?'Hold · '+hold+'s':prep?ready?names[prep.kind]+(loaded?' loaded':' ready'):'Prep '+(prep.readyAt-s.time)+' s':
+    hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded':'Ready'):'Prep '+(prep.readyAt-s.time)+' s':
     names[choice]||'Standby'
   const round=prep&&!withdrawn&&!flight?weaponName(prep.kind):''
-  const detail=round&&ready&&!hold?'Target · '+label:round
-  const state=ready&&!hold?(loaded?'Loaded':'Ready'):reading
-  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+state+' · Target '+label))
+  const detail=round&&'Target · '+label
+  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+reading+' · Target '+label),round)
   weapons.classList.toggle('ordering',withdrawn||!flight&&!!(prep||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)

@@ -15,6 +15,7 @@ const out=process.env.OUT||'results/launch-hold',url='http://localhost/play'
 const baseline=process.argv.includes('--baseline')
 const tie=process.argv.includes('--tie')
 const late=process.argv.includes('--late')
+const release=process.argv.includes('--release')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const report={baseline,tie,late,sha256:hash(body),runs:[],errors:[],passed:false}
@@ -122,7 +123,11 @@ async function play(width,height,scale,name){
     assert.ok(await p.isVisible('#tubeNote'))
     if(!baseline){
       assert.ok(await p.isVisible('#ownWeapons small'))
-      assert.ok(await p.locator('#ownWeapons').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+      assert.ok(await p.locator('#ownWeapons').evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1))
+      if(info.bank.startsWith('Hold ·')&&s.battle.prepared){
+        assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Petrel')
+        assert.equal(await p.getAttribute('#ownWeapons small','data-round'),'Single torpedo')
+      }
     }
     await shot(stage)
     assert.equal(info.time,clock(s.time))
@@ -281,7 +286,7 @@ async function play(width,height,scale,name){
     assert.ok(!ready.disabled)
     assert.match(ready.note,/Ready to launch/)
     assert.equal(ready.stock,restored.stock)
-    assert.equal(ready.bank,baseline?'Ready · Petrel':'Single ready')
+    assert.equal(ready.bank,baseline?'Ready · Petrel':'Ready')
     if(!baseline)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Petrel')
     await use(fire)
     assert.ok(order(s,'fire'))
@@ -305,7 +310,7 @@ async function play(width,height,scale,name){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]])
-    for(const name of tie?['expire','renew']:late?['close']:['evade-after','close','evade-before','continue-after'])await play(...size,name)
+    for(const name of release?['evade-after']:tie?['expire','renew']:late?['close']:['evade-after','close','evade-before','continue-after'])await play(...size,name)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
