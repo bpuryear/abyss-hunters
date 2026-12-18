@@ -1,0 +1,136 @@
+{
+  "baseline": false,
+  "sha256": "93924cb8572bc4efa7d9b74dd57e7365d217fc6e344d3b2748087196b07fc846",
+  "runs": [
+    {
+      "seed": 10,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "8a15ef66c019d9f13bafdfb9b081a156506e53eda71268bbf2fdad909d38959a",
+      "frames": [
+        {
+          "time": 136,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nView helicopter\nHelicopter overhead · Intent unknown.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:16 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 44 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nHelicopter overhead · Intent unknown.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 144,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nHelicopter departed · Fleet reports recall to another group.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nHelicopter departed · Fleet reports recall to another group.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        },
+        {
+          "time": 150,
+          "crew": "Warning ended\nNo incoming torpedo confirmed.\nHelicopter departed · Fleet reports recall to another group.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nWarning ended · No incoming torpedo confirmed.\n\nHelicopter departed · Fleet reports recall to another group.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        }
+      ],
+      "saved": "b9ca1a7df8c97eaa80978707a76f9feed7ca55fce653f9401faf911a28d3302e",
+      "watch": "Sonar · Warning ended. No incoming torpedo confirmed.\nHelicopter departed · Fleet reports recall to another group.\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nSonar · Petrel reported\nPatrol started."
+    },
+    {
+      "seed": 7,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "7a3c37f6d54e078a4d2d77daf1237a031fa96923f6c7bdf606de17b74a8cb203",
+      "frames": [
+        {
+          "time": 136,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nView helicopter\nHelicopter overhead · Intent unknown.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:16 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 44 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nHelicopter overhead · Intent unknown.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 144,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nFleet · Routine helicopter passage · No change to orders.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 150,
+          "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. Time stays paused in Battle orders.\nEvade · Hold fire 45s\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": true
+        }
+      ],
+      "saved": "53816d54e92137185d7b9d8205240e5df46cbcd2cb0634e1ac102cfbb8c7972d",
+      "watch": "Sonar · Incoming torpedo confirmed. Sable at risk.\nFleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nBergen · Berth closed. Slowing to a stop.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "seed": 10,
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "8a15ef66c019d9f13bafdfb9b081a156506e53eda71268bbf2fdad909d38959a",
+      "frames": [
+        {
+          "time": 136,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nView helicopter\nHelicopter overhead · Intent unknown.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:16 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 44 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nHelicopter overhead · Intent unknown.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 144,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nHelicopter departed · Fleet reports recall to another group.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nHelicopter departed · Fleet reports recall to another group.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        },
+        {
+          "time": 150,
+          "crew": "Warning ended\nNo incoming torpedo confirmed.\nHelicopter departed · Fleet reports recall to another group.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nWarning ended · No incoming torpedo confirmed.\n\nHelicopter departed · Fleet reports recall to another group.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        }
+      ],
+      "saved": "b9ca1a7df8c97eaa80978707a76f9feed7ca55fce653f9401faf911a28d3302e",
+      "watch": "Sonar · Warning ended. No incoming torpedo confirmed.\nHelicopter departed · Fleet reports recall to another group.\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nSonar · Petrel reported\nPatrol started."
+    },
+    {
+      "seed": 7,
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "7a3c37f6d54e078a4d2d77daf1237a031fa96923f6c7bdf606de17b74a8cb203",
+      "frames": [
+        {
+          "time": 136,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nView helicopter\nHelicopter overhead · Intent unknown.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:16 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 44 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nHelicopter overhead · Intent unknown.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 144,
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nFleet · Routine helicopter passage · No change to orders.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 150,
+          "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. Time stays paused in Battle orders.\nEvade · Hold fire 45s\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": true
+        }
+      ],
+      "saved": "53816d54e92137185d7b9d8205240e5df46cbcd2cb0634e1ac102cfbb8c7972d",
+      "watch": "Sonar · Incoming torpedo confirmed. Sable at risk.\nFleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nBergen · Berth closed. Slowing to a stop.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSonar · Kelda reported\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

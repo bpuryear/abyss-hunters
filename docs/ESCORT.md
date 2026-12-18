@@ -3315,3 +3315,22 @@ node --test passage-frame.test.js live-brief.test.js incoming-watch.test.js crew
 ```
 
 At 1440×900/120%, the signed clearance went from −25.7 to +253.9 px. At [1920×1080/150%](evidence/clear-west/desktop.jpg) it stayed +54.2 px. All six [incoming replays](evidence/clear-west/report.json) retained both circle positions and radii, both reports, return focus, clock, Evade receipt and save hash at 4×, 1× and simulated tab hiding. The six [escort and hunt replays](evidence/clear-west/escort.json) matched their prior records. 78 focused tests passed.
+
+### Did Fleet recall the helicopter while Sonar was still listening?
+
+#397 #60 #102 #6 · Wolf, first departure. Find Petrel with Sonar, prepare Single at 01:08 and fire at 01:12. The impact at 01:48 leaves a possible torpedo. With the warning still uncertain, a helicopter arrives at 02:16. At 02:24 Fleet reports routine passage on seeds 7 and 8, or a recall on seed 10. At 02:30 Sonar confirms the torpedo on seed 7 and ends the warning on 8 and 10.
+
+[Before](evidence/possible-flight/before.jpg), the chart and Battle orders omitted the flight while Sonar was uncertain. On seed 10 both omitted the entire eight-second recall, even though Continue and [Watch](evidence/possible-flight/watch.jpg) retained it. The crew now relays the public [recall](evidence/possible-flight/recall.jpg) alongside Sonar. View helicopter is available only while that flight is observable and yields to Sable’s controls on [confirmation](evidence/possible-flight/confirmed.jpg). Evade remains unavailable during uncertainty.
+
+Two independent Astra 6.3 readers each saw one laptop frame at 02:24. Both treated the possible torpedo as unconfirmed. The control reader could only say the aircraft’s presence was unknown. The second identified the departure and Fleet’s reason. No human timing or audio result.
+
+At 1440×900/120% and 1920×1080/150%, the four [muted chart runs](evidence/possible-flight/chart.json) matched the [original](evidence/possible-flight/control.json) on initial journal, saved journal and Watch. Two [optional view runs](evidence/possible-flight/view.json) opened the [helicopter](evidence/possible-flight/overhead.jpg) at 02:16, returned to Sable with Home and to the chart with V. Both matched the chart runs including the briefing, crew, Watch and saved hash. All runs reloaded at 02:30. Seed 8 was checked in Node only. 153 focused tests passed.
+
+```sh
+npm run build && npm run offline
+OUT=results/ps-new node tools/possible-flight.mjs
+OUT=results/ps-camera node tools/possible-flight.mjs --view
+node --test crew-handoff.test.js incoming-watch.test.js flight-watch.test.js flight-pass.test.js live-brief.test.js launch-panel.test.js
+```
+
+For the control use --baseline with BUILD set to the e740cc9c offline file and a separate OUT directory.

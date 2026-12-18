@@ -10,15 +10,11 @@ export function crewCalls(s){
   const escort=escortCall(s)
   let call=incoming?.[2]?incoming:escort??incoming??flight
   let secondary
-  // A confirmed threat owns the controls through the pass. Keep the
-  // published flight assessment visible without adding another decision.
-  if(incoming&&flight&&!flight[2]&&call===incoming&&s.battle.incoming.phase==='confirmed')
-    secondary=flight
-  // After a miss, the launch hold can outlast the entire flight.
-  // Keep both reports visible and give a live decision first place.
-  if(incoming&&flight&&call===incoming&&s.battle.incoming.phase==='miss'){
-    secondary=flight
-    if(flight[2]){
+  // Fleet reports remain public while Sonar is uncertain and after it clears.
+  // Evade owns the controls through the pass. A hunt can take priority afterwards.
+  if(incoming&&flight&&call===incoming){
+    if(!flight[2])secondary=flight
+    else if(s.battle.incoming.phase==='miss'){
       call=flight
       secondary=incoming
     }

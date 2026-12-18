@@ -280,3 +280,40 @@ for(const [seed,contact,fire,report] of [
     }
   })
 }
+
+for(const seed of [7,8,10])test('Sonar uncertainty preserves Fleet reports on Wolf seed '+seed,()=>{
+  const s=startCareerPatrol('wolf',false,seed),ui={},get=id=>ui[id]??={}
+  function until(t){while(s.time<t){step(s);respond(s)}}
+  while(!s.battle.seen164.C04){
+    assert.ok(s.time<48)
+    assert.ok(order(s,'survey','Sonar'))
+    until(s.time+12)
+  }
+  s.battle.selected='C04'
+  until(68)
+  assert.ok(order(s,'prepare','single'))
+  until(72)
+  assert.ok(order(s,'fire'))
+  for(const t of [135,136,143,144,149,150,151,152,158]){
+    until(t)
+    const before=structuredClone(s)
+    updateCrew(s,forecast(s),get,get)
+    const {alert,lines}=battleAdvice(s)
+    const confirmed=t>=150&&seed===7
+    const flight=t<136||seed===10&&t>=152?'':t<144?'Helicopter overhead · Intent unknown.':
+      seed===10?'Helicopter departed · Fleet reports recall to another group.':
+        'Fleet · Routine helicopter passage · No change to orders.'
+    const chart=[ui.crewTask,ui.crewCost,ui.crewReceipt].filter(el=>!el.hidden).map(el=>el.textContent).join(' · ')
+    for(const text of [chart,[alert?.title,...lines].join(' '),warHint({career:{name:'Reid'},replay:{state:s}})]){
+      if(flight)assert.equal(text.split(flight).length,2,text)
+      else assert.doesNotMatch(text,/Helicopter/i)
+      if(t<144)assert.doesNotMatch(text,/recall|routine helicopter/i)
+      if(t<150)assert.match(text,/Possible torpedo/)
+      else if(confirmed)assert.match(text,/Incoming torpedo/)
+      else if(t<158)assert.match(text,/Warning ended/)
+    }
+    assert.equal(!ui.evade.hidden,confirmed)
+    assert.equal(!ui.viewFlight.hidden,!confirmed&&canViewFlight(s))
+    assert.deepEqual(s,before)
+  }
+})
