@@ -1602,3 +1602,38 @@ An independent Astra reader saw the control and first revision without build lab
 Run `npm run build && npm run offline`, then `OUT=results/fb-final node tools/sighting.mjs` and `OUT=results/fb-final node tools/sighting-returns.mjs`. For the [control](evidence/fleet-brief/control.json) run the first script with `BUILD=/path/to/90fd16fd/Abyss.html OUT=results/fb-old` and `--prior-brief`. The [revision](evidence/fleet-brief/report.json) uses keyboard on Free patrol at 1440×900/120% and pointer on Intercept at 1920×1080/150%. Both check focus, elapsed time, stored bytes, the active Fleet track, the unavailable submission and Single preparation availability. 143 targeted tests passed, including delayed acceptance and the last second to request an update.
 
 All ten checkpoint files matched their controls byte for byte. The [return comparison](evidence/fleet-brief/returns.json) preserved Intercept Kelda without the submission and ended the operation after the second accepted sighting without offering a third departure.
+
+## Does W commit Break off?
+
+The focused button owns Space. When Break off already has focus, W opens the live impact and a second W shows Sable. Neither key issues a patrol order. **Space at that point ends the attack.** A player expecting Space to pause could withdraw by mistake. The automated comparison can count commands but cannot tell how often people misread the focus ring during motion.
+
+Ames, seed 7, 00:56. The first hit damaged Kelda at 00:52. A Single is ready and the escort is responding. Compare the [Break off focus](evidence/impact-commit/t-settled.jpg) and [Weapons focus](evidence/impact-commit/t-weapons.jpg) on the same return view. Both routes preserve the helm at 036°, 9 kn, 38 m. The clock remains paused until the explicit resume. At 00:58 the impact control is gone. Save and exit, reload the saved journal and check the objective, weapon availability and clock after Continue.
+
+| Input path | Torpedo · 1440×900/120% | VLS · 1920×1080/150% | Patrol commands added |
+| --- | --- | --- | --- |
+| No camera, no activation | [Idle](evidence/impact-commit/t-idle.json) | [Idle](evidence/impact-commit/v-idle.json) | 0 |
+| No camera, Space on Break off | [Direct](evidence/impact-commit/t-direct.json) | [Direct](evidence/impact-commit/v-direct.json) | 1 withdrawal |
+| Break off focused, rapid W twice | [Rapid](evidence/impact-commit/t-rapid.json) | [Rapid](evidence/impact-commit/v-rapid.json) | 0 |
+| Break off focused, settled W twice, Space | [Settled](evidence/impact-commit/t-settled.json) | [Settled](evidence/impact-commit/v-settled.json) | 1 withdrawal |
+| W from Orders, Tab to Break off during review, W, Enter | [Tab](evidence/impact-commit/t-tab.json) | [Tab](evidence/impact-commit/v-tab.json) | 1 withdrawal |
+| Weapons focused, W twice, Space | [Weapons](evidence/impact-commit/t-weapons.json) | [Weapons](evidence/impact-commit/v-weapons.json) | 0 |
+| Pointer on the camera button both ways, then follow through expiry | [Clicks](evidence/impact-commit/t-pointer.json) | [Clicks](evidence/impact-commit/v-pointer.json) | 0 |
+| Existing Orders and camera check | [Includes chart Space](evidence/impact-commit/t-orders.json) | [Orders](evidence/impact-commit/v-orders.json) | 0 |
+
+The no-camera journals contain six commands before activation and seven after withdrawal. For each weapon, all equivalent branches must match the same journal byte for byte. The withdrawal command is dated 00:56 and leaves the round aboard. Without it, Launch remains available after Continue. Camera clicks move focus to the tracking control. Expiry moves it to Camera. Space after the Weapons return opens the drawer.
+
+An independent Astra reviewer flagged two ways the harness could hide a failure. Locator activation can refocus a button, and inserting a clock advance between rapid inputs can mask a missed toggle. The new checks use native keyboard events after Tab, log trusted targets and control labels, and send rapid W presses without a wait between them. Both rapid runs reached the exterior by the second keydown. This does not test two requests while the renderer is loading or a failed WebGL request. A first pointer test at 1920 used Enter and was rejected by the event check. Both recorded pointer runs require mouse clicks.
+
+Rebuild with `npm run build && npm run offline` and run from the repository root.
+
+```sh
+for mode in idle direct rapid settled tab weapons pointer
+do
+  OUT=results/commit-t-$mode COMMIT_CASE=$mode node tools/impact-status.mjs --pointer
+  OUT=results/commit-v-$mode COMMIT_CASE=$mode WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --vls
+done
+OUT=results/commit-t-orders node tools/impact-status.mjs --focus --pointer
+OUT=results/commit-v-orders WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --focus --vls
+```
+
+108 targeted tests passed. No runtime shortcut change. The next human test should ask what Space will do before activation during motion. Count unintended withdrawals separately from hesitation. No human, speech or M2 measurement here.

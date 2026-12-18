@@ -1,0 +1,157 @@
+{
+  "vertical": true,
+  "priorBrief": false,
+  "scale": 150,
+  "pointer": false,
+  "browser": "156.0.8078.79",
+  "sha256": "1277f3bf4fd41345551d90eacd989e6437601ff0e803746e440582b9288dea60",
+  "baseline": false,
+  "runs": [
+    {
+      "mode": "settled",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "steps": [
+        {
+          "stage": "start",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "follow",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "TARGET · KELDACAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "return",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "activate",
+          "focus": "ownSystems",
+          "time": "00:56",
+          "paused": true,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "last",
+          "focus": "pause",
+          "time": "00:57",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "expiry",
+          "focus": "pause",
+          "time": "00:58",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "continue",
+          "focus": "external",
+          "time": "00:58",
+          "paused": true,
+          "camera": "chart",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "tabs": 8,
+      "inputs": [
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": false,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": true,
+          "track": "Return to Sable [Home]"
+        },
+        {
+          "type": "keydown",
+          "code": "Space",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": true,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "click",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": true,
+          "track": "View impact [W]"
+        }
+      ],
+      "added": [
+        [
+          56,
+          "breakOff",
+          null
+        ]
+      ],
+      "count": 7,
+      "sha256": "61c9e721102becdb6544ebc1e02bd2e7610a1e3d8d6e05e13a60a78ae22e41e1",
+      "weapons": "Sable · Weapons\nClose\nObjective · Return · Hold fire\n6 torpedoes · 0 VLS\nSelected · Kelda\nTrack · 134 s left\nAttack abandoned · Hold fire until port"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

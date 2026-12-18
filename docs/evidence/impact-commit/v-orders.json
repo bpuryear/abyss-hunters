@@ -1,0 +1,84 @@
+{
+  "vertical": true,
+  "priorBrief": false,
+  "scale": 150,
+  "pointer": false,
+  "browser": "156.0.8078.79",
+  "sha256": "1277f3bf4fd41345551d90eacd989e6437601ff0e803746e440582b9288dea60",
+  "baseline": false,
+  "runs": [
+    {
+      "stage": "impact",
+      "focus": "trackWeapon",
+      "time": "00:56",
+      "paused": true,
+      "watch": "TARGET · KELDACAMERA\nImpact camera",
+      "orders": false,
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "stage": "return",
+      "focus": "trackWeapon",
+      "time": "00:56",
+      "paused": true,
+      "watch": "YOUR BOAT · SABLECAMERA",
+      "orders": false,
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "stage": "space",
+      "focus": "trackWeapon",
+      "time": "00:56",
+      "paused": true,
+      "watch": "TARGET · KELDACAMERA\nImpact camera",
+      "orders": false,
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "stage": "last",
+      "focus": "trackWeapon",
+      "time": "00:57",
+      "paused": false,
+      "watch": "TARGET · KELDACAMERA\nImpact camera",
+      "orders": false,
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "stage": "expired",
+      "focus": "cameraToggle",
+      "time": "00:58",
+      "paused": false,
+      "watch": "YOUR BOAT · SABLECAMERA",
+      "orders": false,
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "priorFocus": false,
+  "packetSha256": "3ba6c31028e7f05f7d11cea6841125ca6d1092bd3d1d9cd3e137d2d6c9707a67",
+  "passed": true
+}
