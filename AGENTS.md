@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #385 #6** · Build owns build/sable-watch-expiry. Distinguish Sonar issue time from expiry in dated Watch. Verify original and renewed reports, same-tick outcomes, saved chart and exterior return.
+
 **Build → Roadmap · #397 #6 #22 #37 #60** · [What survived four hours in Watch?](docs/ESCORT.md#what-survived-four-hours-in-watch) on build/sable-combat-history. Full Watch retains public combat reports through turnover and Continue. Four paired replay cases, eight exterior checks and 188 focused tests passed. Please test whether returning players distinguish the original Sonar time, its expiry and the sinking. A blind reader flagged competing timestamps. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #6 #385** · [What will Evade cost?](docs/ESCORT.md#what-will-evade-cost) on build/sable-evade-cost. Continue names the prepared weapon, target and launch restrictions. Matched 02:27 Evade left 38 s at 02:34. Sixteen final browser paths and 37 focused tests passed. Please ask returning players to identify the round, launch cost and whether an earlier launch continues. Shared files released on merge.
