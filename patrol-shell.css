@@ -332,8 +332,14 @@
 
 /* Watch holds play without changing the selected rate or stored pause state.
    Keep elapsed time and the live danger line, hide unavailable input prompts. */
+#watchHold{display:none}
 #game.patrolShell:has(+ #panel[open] #watchHistory){
-  & #top .timer [data-act=pause],
+  & #top .timer #watchHold{
+    display:flex;gap:.5em;align-items:center;padding:0 .65rem;
+    font:600 1rem/1.2 var(--display);color:#ffcf88
+  }
+  & #watchHold::before{content:'';height:.85em;width:.24em;border-inline:.17em solid currentColor}
+  & #top .timer :is([data-act=pause],[data-act=rate]),
   & #stage #hint:has(#quickHint:not([hidden]), #hintText[data-clock-prompt]),
   & #stage .hintDetail{display:none}
 }

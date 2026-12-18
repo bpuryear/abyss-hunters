@@ -1,3 +1,4 @@
+import {holdingFire} from './escort-response.js'
 import {pickupBlocker,optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask,statementNotice} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
@@ -132,8 +133,10 @@ export function patrolTask(s,objective='',command,projection){
   }
   // The selected circle can be closed even with no identified contact.
   // Only the patrol clock can award seconds or declare a return.
-  const returnCue=b.career?.war&&join([s.goal.name,lane?.closed?'Hold blocked':
-    inside(s)?'In circle · 0 / '+s.goal.hold+' s':'Enter circle, hold '+s.goal.hold+' s'])
+  const incomplete=b.career?.war&&b.career.mission!=='sweep'&&!b.secured
+  const returnCue=b.career?.war&&(lane?.closed?s.goal.name+' · Hold blocked':
+    inside(s)?s.goal.name+' · In circle · 0 / '+s.goal.hold+' s':
+    (incomplete&&!holdingFire(b)?'Or return':'Return')+' · Hold '+s.goal.name+' circle for '+s.goal.hold+' s')
   const career=b.career&&careerTask(s,clock,returnCue)
   if(career)task=career.task
   const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
@@ -205,7 +208,7 @@ export function patrolTask(s,objective='',command,projection){
     career&&statementNotice(s),
     b.career?.suppliesAt&&(b.career.survey?'Survey credited. Deliver supplies to Faslane for one West Pier assist.':
       'Return to Faslane to deliver both cargoes and earn the West Pier assist.'),
-    b.career?.war&&b.career.mission!=='sweep'&&!b.secured&&'You may return with the objective incomplete.',
+    incomplete&&'You may return with the objective incomplete.',
     ...routes,
     b.career?.war?'Stay inside the gold circle. Leaving, switching exits or traffic resets the hold.':career&&'Traffic resets exit holds.',
     career&&!b.career.legacy&&morning>=0&&morning<diversionAt&&

@@ -623,3 +623,21 @@ After `npm run offline`, run each with a separate OUT directory.
 A blinded Astra 6.3 reader identified Sable, the Petrel objective and the separation on the exterior Watch capture. The reader found the paused label easy to miss and the exit condition unclear. Human play, multi-formation concurrency and sustained native M2 performance remain open.
 
 [Earlier course](evidence/petrel-passage/prior.mp4) · [Petrel assignment](evidence/petrel-passage/next.mp4). These muted Chromium recordings use a controlled clock, trimmed and transcoded for review. They are unsuitable for judging frame rate. Run the clock script with `--legacy --film` and BUILD set to the 0beaf3f1 HTML for the archived sailing, then `--relief --film` on the new build. Playwright needs FFmpeg for recording. The [old](evidence/petrel-passage/prior.json) and [new](evidence/petrel-passage/next.json) paths share the first journal, second seed, elapsed times and player inputs.
+
+## Can Sable return before sinking Petrel?
+
+[Earlier view](evidence/petrel-passage/observer-watch.jpg) · [Revised view](evidence/sable-watch-clock/petrel.jpg) · [Previous 32× clock](evidence/sable-watch-clock/running-label.jpg) · [Watch holding 32×](evidence/sable-watch-clock/paused.jpg)
+
+At 02:00 on Reid's second patrol, Petrel continues alone. Sable may leave with the assignment incomplete. “Or return” presents that option while the hunt is active. The selected exit and required time remain visible. Changing exits still clears progress, and traffic can block a hold. A warning or earned hold has priority. Once the assigned target is sunk or the captain breaks off, returning is the remaining order.
+
+The patrol clock shows Paused during Watch. Back still names the mode that will resume. The label is informational and adds no keyboard stop. The [control](evidence/sable-watch-clock/before.json) shows how the original multiplier remained visible even when the clock was frozen.
+
+Run `npm run offline` and use a separate OUT directory per command. These are scripted Chromium checks.
+
+- `node tools/watch-held-clock.mjs` checks [pause, 32×, next event and normal play](evidence/sable-watch-clock/modes.json) through two seconds of review and a side change. For the control pass `--baseline` and set BUILD to the f4e2b9db HTML.
+- `node tools/escort-clock.mjs --relief` checks [Petrel on chart and exterior](evidence/sable-watch-clock/petrel.json) at 1440×900 and 1920×1080. Both save the same journal.
+- `node tools/war-preview.mjs --compare` checks [exit changes](evidence/sable-watch-clock/exits.json) one second from return. Repeat with `--outgoing` for [weapon tracking](evidence/sable-watch-clock/weapons.json), including expired contacts.
+
+Three independent Astra 6.3 readers each saw one unlabeled capture. The original and “Return” readers both inferred that Petrel had to sink first. The “Or return” reader identified the choice, the paused clock and the 210-second hold. That reader still found “Back to 02:00” suggestive of rewind and could not tell from outside the circle whether any seconds had accrued. One reader per version gives a direction for further testing. Human comprehension remains unverified.
+
+All 210 targeted tests and 18 Chromium runs passed on the revised code. The eight outgoing weapon runs at 120% and 150% UI scale left at least 179 CSS pixels between the measured controls. The reports share one offline build hash. Native M2 performance and extended play remain untested here.

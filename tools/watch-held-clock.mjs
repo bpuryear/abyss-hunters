@@ -20,7 +20,7 @@ function read(){
   const text=el=>visible(el)?el.innerText:''
   const pause=q('[data-act=pause]'),back=q('#panel[open] [data-act=close]')
   const rect=back?.getBoundingClientRect()
-  return {ms:Date.now(),clock:text(q('#clock')),rate:text(q('[data-act=rate]')),seeking:q('[data-act=nextEvent]').classList.contains('active'),
+  return {ms:Date.now(),clock:text(q('#clock')),heldLabel:text(q('#watchHold')),rate:text(q('[data-act=rate]')),seeking:q('[data-act=nextEvent]').classList.contains('active'),
     pauseVisible:visible(pause),pause:visible(pause)?text(pause)||getComputedStyle(pause,'::after').content.replaceAll('"',''):'',
     paused:pause.classList.contains('active'),tip:text(q('#quickHint')),hint:text(q('#hintText')),
     back:text(back),reachable:!!rect&&back.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)),
@@ -88,7 +88,7 @@ async function check(id){
     assert.ok(s.reachable)
   }
   for(const [field,conflict] of [
-    ['pause',s=>s.pauseVisible],['tip',s=>s.tip],['hint',s=>s.hint.includes('N to stop')]
+    ['rate',s=>s.rate],['heldLabel',s=>s.heldLabel!=='Paused'],['pause',s=>s.pauseVisible],['tip',s=>s.tip],['hint',s=>s.hint.includes('N to stop')]
   ]){
     const bad=samples.find(conflict)
     if(bad)report.losses.push({id,field,value:bad[field]})
@@ -101,6 +101,7 @@ async function check(id){
   await tick(rate===32?250:1000)
   const after=await capture('after')
   for(const s of [before,returned,after]){
+    assert.equal(s.heldLabel,'')
     assert.equal(s.rate,rate+'×')
     assert.equal(s.seeking,seek)
     if(seek)assert.match(s.hint,/N to stop/)

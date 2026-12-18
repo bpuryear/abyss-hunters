@@ -198,7 +198,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       await shot('credited')
       return
     }
-    if(!baseline&&!damage&&!returning)assert.ok(row.task.includes('Enter circle, hold '))
+    if(!baseline&&!damage&&!returning)assert.ok(row.task.includes('Or return · Hold '))
     if(returning){
       const {state:s}=loadCaptain({getItem:()=>raw}).replay
       assert.equal(row.clock,clock(s.time))
@@ -246,7 +246,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
           else{
             assert.ok(task.includes(west?'East exit':'West exit'))
             assert.ok(!task.includes('Stay in circle'))
-            if(!baseline)assert.match(task,/Enter circle, hold |Hold blocked/)
+            if(!baseline)assert.match(task,/Or return · Hold |Hold blocked/)
           }
           await shot(action)
           assert.deepEqual(await inspection(),row.inspection)

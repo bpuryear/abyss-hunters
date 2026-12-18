@@ -53,6 +53,7 @@ for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
     const {s,issue,wait,identify,launch,reload}=patrol(mission)
     assert.equal(careerTask(s).task,mission==='wolf'?'Sink Petrel':'Sink Kelda')
     assert.doesNotMatch(patrolTask(s).orders,/Optional target|Return at will/)
+    assert.match(patrolTask(s).deadline,/^Or return · Hold East exit circle/)
     assert.ok(s.contacts.every(v=>!available(s,v)))
     for(const v of s.contacts)if(v.role!=='Traffic')identify(v.id)
     assert.deepEqual(s.contacts.filter(v=>available(s,v)).map(v=>v.id).sort(),['C04','C05'])
@@ -70,6 +71,7 @@ for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
     assert.deepEqual(s.contacts.filter(v=>available(s,v)).map(v=>v.id),[id==='C04'?'C05':'C04'])
     wait(180)
     assert.match(careerTask(watchView(s)).task,/sunk/)
+    assert.match(patrolTask(watchView(s)).deadline,/^Return · Hold East exit circle/)
     issue('guide')
     wait(2000)
     assert.equal(s.result,'win')
@@ -275,7 +277,7 @@ test('free patrol leaves engagement optional through departure, exit change and 
     assert.equal(view.task,'Free patrol · Return at will')
     assert.match(view.orders,/Optional targets · Petrel or Kelda/)
     assert.doesNotMatch(view.orders,/objective incomplete/)
-    assert.equal(view.deadline,exit+' exit · Enter circle, hold '+s.goal.hold+' s')
+    assert.equal(view.deadline,'Return · Hold '+exit+' exit circle for '+s.goal.hold+' s')
   }
   issue('guide')
   wait(3000)
@@ -340,7 +342,7 @@ for(const west of [false,true])test('wartime return credit follows the selected 
   reload()
   issue('selectExit')
   assert.equal(s.battle.plan.seconds,0)
-  assert.equal(patrolTask(watchView(s)).deadline,s.goal.name+' · Enter circle, hold '+s.goal.hold+' s')
+  assert.equal(patrolTask(watchView(s)).deadline,'Or return · Hold '+s.goal.name+' circle for '+s.goal.hold+' s')
   wait(1)
   assert.ok(!s.result)
   reload()
@@ -439,7 +441,7 @@ test('West arrival earns nothing while Bergen occupies the circle, including on 
   issue('selectExit')
   issue('guide')
   wait(854)
-  assert.equal(hud().deadline,'West exit · Enter circle, hold 210 s')
+  assert.equal(hud().deadline,'Or return · Hold West exit circle for 210 s')
   wait(1)
   assert.equal(hud().deadline,'West exit · Hold blocked')
   wait(88)
@@ -466,7 +468,7 @@ test('Entry on the inclusive edge is distinct from an earned second and a hidden
   s.y=s.goal.y
   assert.equal(hud().deadline,'East exit · In circle · 0 / 210 s')
   s.x+=.01
-  assert.equal(hud().deadline,'East exit · Enter circle, hold 210 s')
+  assert.equal(hud().deadline,'Or return · Hold East exit circle for 210 s')
   s.battle.sweep={lane:'main',holding:true,clear:124,done:false}
   assert.equal(hud().deadline,'East exit · Hold blocked')
   assert.match(hud().orders,/Clearance unknown/)
@@ -475,5 +477,5 @@ test('Entry on the inclusive edge is distinct from an earned second and a hidden
   assert.doesNotMatch(preview(s),/Tern|124/)
   s.battle.sweep.lane='alternate'
   assert.doesNotMatch(preview(s),/Blocked|Tern|124/)
-  assert.equal(hud().deadline,'East exit · Enter circle, hold 210 s')
+  assert.equal(hud().deadline,'Or return · Hold East exit circle for 210 s')
 })
