@@ -18,7 +18,7 @@
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
-// LIVE_PHALANX=Port or Starboard MODEL=kidd or california follows one beam mount and its shadow.
+// LIVE_PHALANX=Port or Starboard MODEL=kidd, california or virginia follows one beam mount and its shadow.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
 // LIVE_KRESTA=1 MODEL=kresta1 or kresta2 keeps the AK-630 angle for six seconds.
 // LIVE_KRESTA=parent captures the same times on the prior four-battery build.
@@ -143,7 +143,7 @@ const galleryRun=Object.hasOwn(galleries,process.env.LIVE_GALLERY)
 if(galleryRun||galleryOnly)assert.ok(aftPair?model==='kirov'&&!before:galleryView==='pairGallery'?hasPair:kiev)
 if(galleryRun)assert.ok(!before&&!railRun)
 const side=process.env.LIVE_PHALANX
-if(side)assert.ok(['kidd','california'].includes(model)&&['Port','Starboard'].includes(side)&&!before&&!railRun)
+if(side)assert.ok(['kidd','california','virginia'].includes(model)&&['Port','Starboard'].includes(side)&&!before&&!railRun)
 const phalanx=side&&'phalanx'+side
 const platformRun=bridgeRun||galleryRun||!!phalanx
 const live=krestaRun||process.env.LIVE_BOFORS==='1'||railRun||platformRun

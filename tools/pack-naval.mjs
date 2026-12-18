@@ -141,6 +141,14 @@ for(const unit of navalRegister){
       new Box3(new Vector3(side*6.45-3.02,6,14.4),new Vector3(side*6.45+3.02,16.1,20.2)).applyMatrix4(local),
       new Box3(new Vector3(side*6.45-3.02,6.06,9),new Vector3(side*6.45+3.02,14,14.3)).applyMatrix4(local))
   }
+  // Virginia’s open platforms need the columns and short stair treads.
+  // Include the stacked raft cases and retain their smaller cradle bars.
+  if(unit.model==='virginia')for(const side of [-1,1]){
+    const local=mesh.matrixWorld.clone().invert()
+    galleries.push(
+      new Box3(new Vector3(side*7.81-2.6,8,1.87),new Vector3(side*7.81+2.6,15.72,10.74)).applyMatrix4(local),
+      new Box3(new Vector3(side*9.48-.79,9,-7.54),new Vector3(side*9.48+.79,12,2.5)).applyMatrix4(local))
+  }
   // Preserve Drozd’s subdivided side plates, short lifeline spans
   // and cradles under the boats when small fittings disappear.
   if(unit.model==='kresta1')for(const side of [-1,1]){
@@ -196,6 +204,13 @@ for(const unit of navalRegister){
     if(unit.model==='rommel'&&group>0){
       // The unbroken trunnions and the slim aft guide define the intermediate silhouette.
       const bucket=Math.max(size.x,size.y,size.z)>.32?large:small
+      bucket.push(idx[i],idx[i+1],idx[i+2])
+      continue
+    }
+    // Virginia's paired Phalanx housings. Drop small treads, handles
+    // and lifting loops together, preserving the full elevating barrels.
+    if(unit.model==='virginia'&&(group===9||group===11)){
+      const bucket=Math.max(size.x,size.y,size.z)>.29?large:small
       bucket.push(idx[i],idx[i+1],idx[i+2])
       continue
     }

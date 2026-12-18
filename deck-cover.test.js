@@ -178,7 +178,7 @@ test('40 mm close-ups share the cruiser map without leaking its direction or sca
 })
 
 test('Moving gun fittings keep their paint boundary across both index ranges',()=>{
-  const enamel=['kidd','rommel','adams','knox','kynda','kashin','kresta1','petya','kresta2','kiev']
+  const enamel=['california','virginia','kidd','rommel','adams','knox','kynda','kashin','kresta1','petya','kresta2','kiev']
   for(const model of ['essex','casablanca','cimarron','lst',...enamel]){
     const {root,shader,material}=transitHull(model)
     const {batteries,vertices,distant}=assets[model]
@@ -209,7 +209,7 @@ test('Moving gun fittings keep their paint boundary across both index ranges',()
     assert.equal(shader.uniforms.yardLoss.value,2)
     assert.match(shader.fragmentShader,/wetSky/)
   }
-  for(const model of ['gato','tribal','nimitz','virginia']){
+  for(const model of ['gato','tribal','nimitz','longbeach']){
     const {material,shader}=transitHull(model)
     assert.equal(material.defines.ABYSS_PACIFIC,undefined)
     assert.equal(shader.uniforms.mountStart,undefined)

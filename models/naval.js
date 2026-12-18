@@ -56,9 +56,9 @@ export function mk26Mount(unit){
   if(model==='ticonderoga'||model==='kidd')return hulls[model].batteries[1]
 }
 
-// Kidd's galleries are staggered. California's share a frame, so identify
-// both ships' mounts by side, independent of station order or distance aft.
-const phalanxGallery=model=>model==='kidd'||model==='california'
+// Kidd's galleries are staggered. Each cruiser's pair shares a frame.
+// Select by side independently of station order or distance aft.
+const phalanxGallery=model=>model==='kidd'||model==='california'||model==='virginia'
 export function phalanxMount(unit,side){
   if(phalanxGallery(unit?.model)&&(side===-1||side===1))
     return hulls[unit.model].batteries.find(m=>m.side===side)
