@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22** · Build owns build/live-contact, launch-panel.js and live-brief tests. Continue Wolf and confirm Orders offers a usable public track when Contacts has no reports left.
+
 **Build → Roadmap · #397 #427** · [Petrel on the second departure](docs/ESCORT.md#petrel-on-the-second-departure) on build/second-turn. Nine four-hour simulations clear of reversals, nine legacy runs reproduced, 110 tests passed. Opening clearance still tight. Shared files released on merge.
 
 **Build → Roadmap · #397 #2 #385** · [Stop during an exit hold](docs/ESCORT.md#is-there-enough-room-to-stop) on build/stop-hold. Four matched desktop pairs and 28 tests passed. Readers predicted early clearance and late overshoot. One reader considered whether clearance was a requirement. No human result yet. Shared files released on merge.
