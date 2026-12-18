@@ -377,11 +377,22 @@ for(const update of [false,true])test('contact first with four seconds left, ren
   }
   until(192)
   assert.equal(s.battle.selected,update?'C05':null)
-  assert.ok(panel(s).orderTrack.hidden)
+  for(const lens of [false,true]){
+    const ui=panel(s,lens)
+    assert.ok(ui.orderTrack.hidden)
+    assert.equal(ui.weaponTarget.textContent,update?'Selected · Kelda':'No contact selected')
+    assert.equal(ui.weaponWindow.hidden,!update)
+    assert.equal(ui.weaponWindow.textContent,update?'Track · 179 s left':'')
+  }
   if(!update){
     assert.ok(order(s,'survey','Sonar'))
     until(204)
     assert.equal(s.battle.reportUntil.C05,384)
+    for(const lens of [false,true]){
+      const ui=panel(s,lens)
+      assert.equal(ui.weaponTarget.textContent,'No contact selected')
+      assert.ok(ui.weaponWindow.hidden&&ui.orderTrack.hidden)
+    }
     assert.equal(s.battle.selected,null)
     assert.ok(!s.battle.prepared)
   }

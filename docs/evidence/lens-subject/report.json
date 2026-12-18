@@ -1,0 +1,755 @@
+{
+  "pan": true,
+  "baseline": false,
+  "sha256": "4acd4a29edb28b42b1ec3a0a024599c75794ba0915e9b5a8657f63d08d745b62",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": false,
+      "panned": true,
+      "input": "pointer",
+      "scope": "F",
+      "initial": "Bearing 036° · 1×",
+      "pick": "No ship here · Try again",
+      "lens": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "reentered": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "13cebf583bbd3ee8302c4f06a7a68f3505d246d936c72ad3155d4b88865d813b",
+      "orders": "8a99c6c85f1cb0a919b2d83b5af81bb9a2f4ebf5617b3d668433ea0e9df1ff7d",
+      "state": "5ecffc4477d8d239c014f521d3c97c38b8eb4b72797b385db4379f356f2c10d4",
+      "continued": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": false,
+      "panned": false,
+      "input": "pointer",
+      "scope": "F",
+      "initial": "Bearing 036° · 1×",
+      "lens": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "reentered": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "13cebf583bbd3ee8302c4f06a7a68f3505d246d936c72ad3155d4b88865d813b",
+      "orders": "8a99c6c85f1cb0a919b2d83b5af81bb9a2f4ebf5617b3d668433ea0e9df1ff7d",
+      "state": "5ecffc4477d8d239c014f521d3c97c38b8eb4b72797b385db4379f356f2c10d4",
+      "continued": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "update": false,
+      "panned": true,
+      "input": "keyboard",
+      "scope": "X",
+      "initial": "Bearing 036° · 1×",
+      "lens": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "reentered": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "13cebf583bbd3ee8302c4f06a7a68f3505d246d936c72ad3155d4b88865d813b",
+      "orders": "8a99c6c85f1cb0a919b2d83b5af81bb9a2f4ebf5617b3d668433ea0e9df1ff7d",
+      "state": "5ecffc4477d8d239c014f521d3c97c38b8eb4b72797b385db4379f356f2c10d4",
+      "continued": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "update": false,
+      "panned": false,
+      "input": "keyboard",
+      "scope": "X",
+      "initial": "Bearing 036° · 1×",
+      "lens": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "reentered": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "13cebf583bbd3ee8302c4f06a7a68f3505d246d936c72ad3155d4b88865d813b",
+      "orders": "8a99c6c85f1cb0a919b2d83b5af81bb9a2f4ebf5617b3d668433ea0e9df1ff7d",
+      "state": "5ecffc4477d8d239c014f521d3c97c38b8eb4b72797b385db4379f356f2c10d4",
+      "continued": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": true,
+      "panned": true,
+      "input": "pointer",
+      "scope": "F",
+      "initial": "Bearing 036° · 1×",
+      "pick": "No ship here · Try again",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [F]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "reentered": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [F]",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "ea35a434021fd2b7a9eda5ab17434b0413d00a96719b3bae2aab6becdc5509a4",
+      "orders": "13273596658e45b655fe5d0a6a7390a69be433abf5ce1d6465c4fc09534fddb4",
+      "state": "0cced4ac0461c09d349162a05e72e3b2d711055d39351dd8a168af495524abc0",
+      "continued": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": true,
+      "panned": false,
+      "input": "pointer",
+      "scope": "F",
+      "initial": "Bearing 036° · 1×",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [F]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "reentered": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [F]",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "ea35a434021fd2b7a9eda5ab17434b0413d00a96719b3bae2aab6becdc5509a4",
+      "orders": "13273596658e45b655fe5d0a6a7390a69be433abf5ce1d6465c4fc09534fddb4",
+      "state": "0cced4ac0461c09d349162a05e72e3b2d711055d39351dd8a168af495524abc0",
+      "continued": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "update": true,
+      "panned": true,
+      "input": "keyboard",
+      "scope": "X",
+      "initial": "Bearing 036° · 1×",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [X]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "reentered": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 096° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [X]",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "ea35a434021fd2b7a9eda5ab17434b0413d00a96719b3bae2aab6becdc5509a4",
+      "orders": "13273596658e45b655fe5d0a6a7390a69be433abf5ce1d6465c4fc09534fddb4",
+      "state": "0cced4ac0461c09d349162a05e72e3b2d711055d39351dd8a168af495524abc0",
+      "continued": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "update": true,
+      "panned": false,
+      "input": "keyboard",
+      "scope": "X",
+      "initial": "Bearing 036° · 1×",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [X]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "reentered": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "reading": "Bearing 036° · 1×",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [X]",
+          "enabled": false
+        }
+      },
+      "commands": [],
+      "sights": [],
+      "save": "ea35a434021fd2b7a9eda5ab17434b0413d00a96719b3bae2aab6becdc5509a4",
+      "orders": "13273596658e45b655fe5d0a6a7390a69be433abf5ce1d6465c4fc09534fddb4",
+      "state": "0cced4ac0461c09d349162a05e72e3b2d711055d39351dd8a168af495524abc0",
+      "continued": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "weaponTarget": "Selected · Kelda",
+        "weaponWindow": "Track · 4 s left",
+        "tubeStatus": "6 torpedoes · 1 VLS",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

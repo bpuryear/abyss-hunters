@@ -1,0 +1,177 @@
+{
+  "pan": false,
+  "baseline": false,
+  "sha256": "4acd4a29edb28b42b1ec3a0a024599c75794ba0915e9b5a8657f63d08d745b62",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": false,
+      "panned": false,
+      "input": "tap",
+      "scope": "F",
+      "lens": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "update": false,
+      "panned": false,
+      "input": "keyboard",
+      "scope": "X",
+      "lens": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Track too short · Request a new report after expiry in Contacts",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": true,
+      "panned": false,
+      "input": "tap",
+      "scope": "F",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [F]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "commands": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "update": true,
+      "panned": false,
+      "input": "keyboard",
+      "scope": "X",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [X]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": "Updating Kelda · 3 s",
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "commands": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
