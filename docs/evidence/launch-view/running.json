@@ -1,0 +1,165 @@
+{
+  "prior": false,
+  "running": true,
+  "sha256": "409b9f7a0cc1420bd163c583277bc6e248cabd2e3324f27325bcf7728ba248de",
+  "runs": [
+    {
+      "id": "1440-vls-auto",
+      "scale": 120,
+      "chart": "VLS · Ready to launch · Chart stays open · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": false,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "VLS · Ready to launch · Camera follows missile",
+      "after": {
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:21",
+        "paused": false,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:21",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      }
+    },
+    {
+      "id": "1440-single-manual",
+      "scale": 120,
+      "chart": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": false,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Single · Ready to launch · View stays put",
+      "after": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:17",
+        "paused": false,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:17",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    },
+    {
+      "id": "1920-vls-auto",
+      "scale": 150,
+      "chart": "VLS · Ready to launch · Chart stays open · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": false,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "VLS · Ready to launch · Camera follows missile",
+      "after": {
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:21",
+        "paused": false,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:21",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      }
+    },
+    {
+      "id": "1920-single-manual",
+      "scale": 150,
+      "chart": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": false,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Single · Ready to launch · View stays put",
+      "after": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:17",
+        "paused": false,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:17",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

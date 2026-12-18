@@ -56,8 +56,15 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
     }
     await p.click('#ownWeapons')
     if(!cancel){
-      // The chart flight strip takes over from the preparation label.
-      assert.ok(!await p.isVisible('#ownWeapons small'))
+      // Sable's station keeps the committed weapon while the chart shows its timer.
+      const station=p.locator('#ownWeapons small')
+      if(baseline)assert.ok(!await station.isVisible())
+      else{
+        assert.ok(await station.isVisible())
+        assert.equal(await station.innerText(),kind==='vls'?'In flight':'In water')
+        assert.equal(await station.getAttribute('data-detail'),'Target · Kelda')
+        assert.equal(await station.getAttribute('data-round'),weapon)
+      }
       run.flight=await p.innerText('#wakeTitle')
       assert.equal(run.flight,(kind==='vls'?'Your VLS':'Your torpedo')+' · Kelda')
       assert.equal(await p.innerText('#wakePlan'),'00:'+(kind==='vls'?24:36)+' to report')

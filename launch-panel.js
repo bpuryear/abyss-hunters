@@ -292,7 +292,7 @@ function stationReading(button,reading,detail,label,round){
 
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
-export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'){
+export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F',launchView='chart'){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
   // Contacts follows inspection. Weapons stays with the crew's order.
@@ -321,7 +321,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   fire.hidden=flight?following:!same
   const leaveLens='Leave lens ['+scopeKey+']'
   fire.disabled=!canLaunch
-  const description=canLaunch&&paused?'tubeNote launchCost':'launchCost'
+  const description=canLaunch?'tubeNote launchCost':'launchCost'
   if(fire.getAttribute?.('aria-describedby')!==description)fire.setAttribute('aria-describedby',description)
   if(flight)fire.textContent='Report in '+clock(b.pending-s.time)
   else if(restricted)fire.textContent='VLS · Review only'
@@ -453,7 +453,11 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
-    if(canLaunch&&paused)note+=' · Launch keeps time paused'
+    if(canLaunch){
+      if(launchView==='follow')note+=prep.kind==='vls'?' · Camera follows missile':' · Camera follows torpedo'
+      else note+=launchView==='chart'?' · Chart stays open':' · View stays put'
+      if(paused)note+=' · Launch keeps time paused'
+    }
   }
   else if(withdrawn){
     // Withdrawal blocks another launch. A shot already away can still hit.

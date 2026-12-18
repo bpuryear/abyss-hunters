@@ -14,6 +14,7 @@ const stations=process.argv.includes('--stations')
 const baseline=process.argv.includes('--baseline')
 const priorReady=baseline||process.argv.includes('--prior-ready')
 const cue=process.argv.includes('--prior-cue')?'':' · Manual launch'
+const chartCue=!cue||process.argv.includes('--prior-view')?'':' · Chart stays open'
 const targetHeading=priorReady||!cue?'Order · Kelda':'Target · Kelda'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const result={baseline,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
@@ -204,7 +205,7 @@ try{
       assert.equal(trial.ready.helm,priorReady?'Ready · Kelda':'Ready')
       if(!priorReady)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Kelda')
       assert.equal(trial.ready.ammo,inventory)
-      if(!baseline)assert.equal(trial.ready.note,name+' · Ready to launch'+(priorReady?'':' · Launch keeps time paused'))
+      if(!baseline)assert.equal(trial.ready.note,name+' · Ready to launch'+(priorReady?'':chartCue+' · Launch keeps time paused'))
       assert.ok(await p.isEnabled(act('fire')))
       // Let the clock run past Ready. Only a separate launch may debit stock.
       await advance(1)

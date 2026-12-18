@@ -424,6 +424,7 @@ const link=profileLink($('map'),$('profileMark'))
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
+const followLaunch=()=>!scope.active&&!flightCamera&&(autoCamera()||(station&&director))
 const inWake=()=>!!(external&&!photo&&(!station||director)&&wakeCamera&&(s?.battle?.weapon?weaponTrack(s)?.visible:s?.battle?.wake?.run&&s.battle.pending-s.time>2))
 function placeStation(){
   const compact=previousFold&&patrolWidth.matches&&patrolLayout(s)
@@ -1893,7 +1894,8 @@ function refresh(){
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake(),scope.returnZoom,!external&&seaRequest?.track&&wakeCamera&&!seaRequest.returnBoat)
   updateBoatCommand(shell&&!!s.battle?.career?.war)
-  updateLaunch(s,$,act,paused,inWake(),scope.active,keys.scope)
+  const launchView=!external?'chart':!photo&&(!station||director)&&followLaunch()?'follow':'keep'
+  updateLaunch(s,$,act,paused,inWake(),scope.active,keys.scope,launchView)
   if(shell&&$('boatCommand').hidden){
     const note=$('weaponDuty')
     note.hidden=!act('fire').hidden
@@ -3261,7 +3263,7 @@ const actions={
     if(order(s,'fire')){
       sound.cue(s.battle.committedKind==='vls'?'verticalLaunch':'departure')
       if(s.battle.wake?.run){
-        wakeCamera=!scope.active&&!flightCamera&&(autoCamera()||(station&&director))
+        wakeCamera=followLaunch()
         cancelSeek()
         startWeaponView()
       }

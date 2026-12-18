@@ -1,0 +1,398 @@
+{
+  "prior": true,
+  "sha256": "9c46d20626bd84d0a0999919805c03dd2db287d37c6f4a531048ec548909e719",
+  "runs": [
+    {
+      "id": "1440-single-auto",
+      "scale": 120,
+      "chart": "Single · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Single · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    },
+    {
+      "id": "1440-vls-auto",
+      "scale": 120,
+      "chart": "VLS · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "VLS · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      }
+    },
+    {
+      "id": "1440-heavy-manual",
+      "scale": 120,
+      "chart": "Heavy · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:36",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Heavy · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:36",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:36",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    },
+    {
+      "id": "1440-vls-reduced",
+      "scale": 120,
+      "chart": "VLS · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "VLS · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      }
+    },
+    {
+      "id": "1440-single-chart",
+      "scale": 120,
+      "chart": "Single · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "chart",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Single · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "chart",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    },
+    {
+      "id": "1920-single-auto",
+      "scale": 150,
+      "chart": "Single · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Single · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    },
+    {
+      "id": "1920-vls-auto",
+      "scale": 150,
+      "chart": "VLS · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "VLS · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      }
+    },
+    {
+      "id": "1920-heavy-manual",
+      "scale": 150,
+      "chart": "Heavy · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:36",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Heavy · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:36",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:36",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    },
+    {
+      "id": "1920-vls-reduced",
+      "scale": 150,
+      "chart": "VLS · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "VLS · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:20",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      }
+    },
+    {
+      "id": "1920-single-chart",
+      "scale": 150,
+      "chart": "Single · Ready to launch · Launch keeps time paused",
+      "before": {
+        "mode": "chart",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "ready": "Single · Ready to launch · Launch keeps time paused",
+      "after": {
+        "mode": "chart",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "home": {
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:16",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

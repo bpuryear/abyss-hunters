@@ -1,0 +1,119 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "409b9f7a0cc1420bd163c583277bc6e248cabd2e3324f27325bcf7728ba248de",
+  "runs": [
+    {
+      "name": "1440-heavy",
+      "scale": 120,
+      "time": 36,
+      "ready": "Heavy · Ready to launch · Chart stays open · Launch keeps time paused",
+      "note": "Heavy torpedo in water · Resume time for report",
+      "timer": "Report in 00:36",
+      "flight": "Your torpedo · Kelda",
+      "lines": [
+        "Heavy torpedo launched · Kelda.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ],
+      "resumed": "Report in 00:35",
+      "running": "Report in 00:35"
+    },
+    {
+      "name": "1440-single",
+      "scale": 120,
+      "time": 16,
+      "ready": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+      "note": "Single torpedo in water · Resume time for report",
+      "timer": "Report in 00:36",
+      "flight": "Your torpedo · Kelda",
+      "lines": [
+        "Single torpedo launched · Kelda.",
+        "Kelda · single torpedo ready. Awaiting launch order."
+      ],
+      "resumed": "Report in 00:35",
+      "running": "Report in 00:35"
+    },
+    {
+      "name": "1440-vls",
+      "scale": 120,
+      "time": 20,
+      "ready": "VLS · Ready to launch · Chart stays open · Launch keeps time paused",
+      "note": "VLS in flight · Resume time for report",
+      "timer": "Report in 00:24",
+      "flight": "Your VLS · Kelda",
+      "lines": [
+        "VLS launched · Kelda.",
+        "Kelda · VLS round ready. Awaiting launch order."
+      ],
+      "resumed": "Report in 00:23",
+      "running": "Report in 00:23"
+    },
+    {
+      "name": "1440-cancel",
+      "scale": 120,
+      "time": 36,
+      "ready": "Heavy · Ready to launch · Chart stays open · Launch keeps time paused",
+      "lines": [
+        "Kelda · Heavy stood down by captain. Round retained.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1920-heavy",
+      "scale": 150,
+      "time": 36,
+      "ready": "Heavy · Ready to launch · Chart stays open · Launch keeps time paused",
+      "note": "Heavy torpedo in water · Resume time for report",
+      "timer": "Report in 00:36",
+      "flight": "Your torpedo · Kelda",
+      "lines": [
+        "Heavy torpedo launched · Kelda.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ],
+      "resumed": "Report in 00:35",
+      "running": "Report in 00:35"
+    },
+    {
+      "name": "1920-single",
+      "scale": 150,
+      "time": 16,
+      "ready": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+      "note": "Single torpedo in water · Resume time for report",
+      "timer": "Report in 00:36",
+      "flight": "Your torpedo · Kelda",
+      "lines": [
+        "Single torpedo launched · Kelda.",
+        "Kelda · single torpedo ready. Awaiting launch order."
+      ],
+      "resumed": "Report in 00:35",
+      "running": "Report in 00:35"
+    },
+    {
+      "name": "1920-vls",
+      "scale": 150,
+      "time": 20,
+      "ready": "VLS · Ready to launch · Chart stays open · Launch keeps time paused",
+      "note": "VLS in flight · Resume time for report",
+      "timer": "Report in 00:24",
+      "flight": "Your VLS · Kelda",
+      "lines": [
+        "VLS launched · Kelda.",
+        "Kelda · VLS round ready. Awaiting launch order."
+      ],
+      "resumed": "Report in 00:23",
+      "running": "Report in 00:23"
+    },
+    {
+      "name": "1920-cancel",
+      "scale": 150,
+      "time": 36,
+      "ready": "Heavy · Ready to launch · Chart stays open · Launch keeps time paused",
+      "lines": [
+        "Kelda · Heavy stood down by captain. Round retained.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -7,7 +7,7 @@ import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
 import {preparedSummary,updateLaunch} from './launch-panel.js'
 
-function panel(s,scoping=false,key,paused=true){
+function panel(s,scoping=false,key,paused=true,view){
   const fields={}
   const element=()=>({attributes:{},getAttribute(k){return this.attributes[k]},
     setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]}})
@@ -15,7 +15,7 @@ function panel(s,scoping=false,key,paused=true){
     return fields[id]??={...element(),lastElementChild:element(),classList:{toggle(key,value){this[key]=value}}}
   }
   const before=structuredClone(s)
-  updateLaunch(s,get,get,paused,false,scoping,key)
+  updateLaunch(s,get,get,paused,false,scoping,key,view)
   assert.deepEqual(s,before)
   return fields
 }
@@ -720,4 +720,28 @@ test('Withdrawal shows damage only after a public hit and keeps launch disabled'
   const ui=panel(s)
   assert.equal(ui.tubeNote.textContent,'Damaged · 00:52 · Hold fire until port')
   assert.ok(ui.fire.disabled)
+})
+
+for(const kind of ['single','heavy','vls'])test(kind+' advertises the launch camera only for a permitted order',()=>{
+  const {s,b,until}=preparedPatrol(kind)
+  const read=(view,paused=true,lens=false)=>panel(s,lens,'F',paused,view)
+  const prediction=/Camera follows|Chart stays open|View stays put/
+  assert.doesNotMatch(read('follow').tubeNote.textContent,prediction)
+  until(b.prepared.readyAt)
+  for(const paused of [true,false]){
+    const auto=read('follow',paused)
+    assert.match(auto.tubeNote.textContent,kind==='vls'?/Camera follows missile/:/Camera follows torpedo/)
+    assert.equal(auto.tubeNote.textContent.includes('Launch keeps time paused'),paused)
+    assert.equal(auto.fire.getAttribute('aria-describedby'),'tubeNote launchCost')
+    assert.match(read('chart',paused).tubeNote.textContent,/Chart stays open/)
+    assert.match(read('keep',paused).tubeNote.textContent,/View stays put/)
+    const lens=read('keep',paused,true)
+    assert.equal(lens.fire.disabled,kind==='vls')
+    assert.equal(prediction.test(lens.tubeNote.textContent),kind!=='vls')
+  }
+  b.selected='P8'
+  assert.doesNotMatch(read('follow').tubeNote.textContent,prediction)
+  b.selected='C05'
+  assert.ok(order(s,'fire'))
+  assert.doesNotMatch(read('follow').tubeNote.textContent,prediction)
 })
