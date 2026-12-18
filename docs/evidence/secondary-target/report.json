@@ -1,0 +1,98 @@
+{
+  "sha256": "9ebcdc43904a7675e8f66c7a910fffdfcff04a057685d631011eac8a7cc3ed60",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "ready": {
+        "time": "00:16",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Order · Kelda · Secondary target",
+        "note": "Single · Ready to launch",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "damaged": {
+        "time": "00:52",
+        "task": "Sink Petrel\nDepth charges in 00:54",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Damaged · One more hit will sink her",
+        "stock": "5 torpedoes · 1 VLS"
+      },
+      "sunk": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      },
+      "restored": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "ready": {
+        "time": "00:16",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Order · Kelda · Secondary target",
+        "note": "Single · Ready to launch",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "damaged": {
+        "time": "00:52",
+        "task": "Sink Petrel\nDepth charges in 00:54",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Damaged · One more hit will sink her",
+        "stock": "5 torpedoes · 1 VLS"
+      },
+      "sunk": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      },
+      "restored": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Hold 210 s",
+        "helm": "Sable · Manual",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

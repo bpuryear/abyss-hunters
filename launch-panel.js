@@ -1,6 +1,7 @@
 import {launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
+import {secondaryTarget} from './captain-watch.js'
 import {targets} from './war-patrol.js'
 import {available,prepSeconds} from './breakwater.js'
 import {clock} from './operations.js'
@@ -27,7 +28,8 @@ export function updateLaunch(s,$,act,paused,following){
   }
   const v=s.contacts.find(v=>v.id===b.selected)
   const prep=b.prepared,flight=b.committed
-  const target=targets[flight??prep?.id??v?.id]
+  const subjectId=flight??prep?.id??v?.id
+  const target=targets[subjectId]
   const ready=prep&&prep.readyAt<=s.time
   const same=prep&&prep.id===v?.id
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
@@ -54,7 +56,9 @@ export function updateLaunch(s,$,act,paused,following){
   const subject=v?.role==='Traffic'?'Traffic':v?.name
   const label=target?.name??subject
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
-  text($('weaponTarget'),flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected')
+  const optional=secondaryTarget(b,subjectId)
+  const heading=flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
+  text($('weaponTarget'),heading+(optional?' · Secondary target':''))
   text($('ownWeapons').lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
   $('ownWeapons').classList.toggle('ready',!!ready&&!hold)
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)

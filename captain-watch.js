@@ -4,7 +4,16 @@ import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponde
 import {clock} from './operations.js'
 
 export const warMissions=Object.keys(warOrders)
+// Completing a named order and being allowed to engage are separate decisions.
 export const warTarget=(mission,id)=>Object.hasOwn(targets,id)&&(mission==='sweep'||warOrders[mission]?.id===id)
+
+// Only the current two-patrol rules permit secondary targets. Replays
+// predating service use their original restrictions.
+export function secondaryTarget(b,id){
+  const mission=b.career.mission
+  return !!(Object.hasOwn(b,'incoming')&&!b.career.legacyStores&&warMissions.includes(mission)&&
+    Object.hasOwn(targets,id)&&!warTarget(mission,id))
+}
 
 const talksAt=ceasefireAt-300
 export function statementNotice(s){
@@ -80,6 +89,10 @@ export function advanceCareer(s){
 export function counterstrikeTask(s){
   const c=s.battle.career
   const danger=c?.war&&c.engagements.find(e=>e.enemyAt>s.time)
+  if(danger&&secondaryTarget(s.battle,danger.id)&&!s.battle.secured){
+    const threat=s.battle.response?'Depth charges':'Counterstrike'
+    return {task:'Sink '+s.battle.rival,deadline:threat+' in '+clock(danger.enemyAt-s.time)}
+  }
   if(danger)return {task:'Sink '+targets[danger.id].name,deadline:'Counterstrike in '+clock(danger.enemyAt-s.time)}
 }
 
@@ -97,9 +110,11 @@ export function careerTask(s,closureTime=clock){
       return {task:'Return · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
     }
     if(danger)return danger
-    const sunk=c.engagements.filter(e=>e.sunkAt).map(e=>targets[e.id].name)
+    const losses=c.engagements.filter(e=>e.sunkAt)
+    if(c.mission!=='sweep'&&!losses.some(e=>warTarget(c.mission,e.id)))
+      return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
+    const sunk=losses.map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}
-    if(c.mission!=='sweep')return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
     const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)&&!c.service?.repairs.includes(id)).map(id=>targets[id].name)
     if(!hunt.length)return {task:'Patrol complete',routeOnly:true,deadline:home}
     return {task:'Free patrol · Return at will',routeOnly:true,deadline:home,

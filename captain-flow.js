@@ -151,8 +151,11 @@ export function captainFlow(show,launch,button,home){
     const buttons=document.querySelectorAll('[data-war]')
     function choose(key){
       for(const el of buttons)el.setAttribute('aria-pressed',String(el.dataset.war===key))
-      document.getElementById('warBrief').textContent=warOrders[key].brief
-      document.getElementById('verticalOrder').textContent=key==='wolf'||!preview.contacts.some(v=>v.id==='C05')?
+      const assignment=warOrders[key]
+      const secondary=assignment.id&&preview.contacts.find(v=>Object.hasOwn(targets,v.id)&&v.id!==assignment.id)
+      document.getElementById('warBrief').textContent=assignment.brief+(secondary?
+        ' Sinking '+targets[secondary.id].name+' earns tonnage only.':'')
+      document.getElementById('verticalOrder').textContent=!preview.contacts.some(v=>v.id==='C05')?
         'VLS unavailable against submarines.':'VLS can damage Kelda. W tracks the launch.'
       document.getElementById('sailWar').onclick=()=>sail(key)
     }
@@ -176,11 +179,15 @@ export function captainFlow(show,launch,button,home){
     const names=ids=>ids.map(id=>targets[id].name).join(' and ')
     const sunk=reports.flatMap(r=>r.sunk)
     const total=displacement(sunk).toLocaleString('en-GB')
-    const record=reports.map((r,i)=>`<section>
-      <div class="warRow"><strong>${18+i} Jun · ${warOrders[r.mission].title}${warOrders[r.mission].id&&!r.sunk.includes(warOrders[r.mission].id)?' incomplete':''}</strong><span>${duration(r.time)}</span></div>
+    const record=reports.map((r,i)=>{
+      const assignment=warOrders[r.mission]
+      const incomplete=assignment.id&&!r.sunk.includes(assignment.id)
+      return `<section>
+      <div class="warRow"><strong>${18+i} Jun · ${assignment.title}${incomplete?' incomplete':''}</strong><span>${duration(r.time)}</span></div>
       <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
-      <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
-    </section>`).join('')
+      <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${incomplete&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
+    </section>`
+    }).join('')
     const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':
       'New orders await at Faslane. Heavy upgrade '+(last.heavySpent?'spent.':'available.')
     show(!last.exit?'Command lost':done?'Operation report':'Patrol report',`<div class="warOrders return">

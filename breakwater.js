@@ -4,7 +4,7 @@ import {holdingFire,escortTick,warnEscort} from './escort-response.js'
 import {advancePassage,interruptPassage} from './escort-passage.js'
 import {stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
-import {advanceCareer,warTarget} from './captain-watch.js'
+import {advanceCareer,secondaryTarget,warTarget} from './captain-watch.js'
 import {moveCargo} from './cargo.js'
 import {advanceFerry} from './ferry.js'
 import {unlocked} from './withdrawal.js'
@@ -119,7 +119,8 @@ export function available(s,v,kind='single'){
   const b=s.battle
   if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
   if(b.career?.war){
-    if(holdingFire(b)||b.seen164[v.id]!==true||!warTarget(b.career.mission,v.id))return false
+    if(holdingFire(b)||b.seen164[v.id]!==true)return false
+    if(!warTarget(b.career.mission,v.id)&&!secondaryTarget(b,v.id))return false
     return stocked(b,kind)&&(kind!=='vls'||v.kind==='ship')
   }
   if(kind==='vls')return false
@@ -261,7 +262,7 @@ export function runTheatre(s,report,finish,random){
         prevented=event.enemyAt>=s.time&&!b.career.engagements.some(e=>e!==event&&e.enemyAt>=s.time)
         delete event.enemyAt
         event.sunkAt=s.time
-        b.secured??=s.time
+        if(warTarget(b.career.mission,v.id))b.secured??=s.time
       }
       if(!unlocked(b)&&b.cargo?.watchAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
       log(s,report,v.name+' · '+status(v)+'.'+(prevented?' Counterstrike prevented.':'')+

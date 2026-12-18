@@ -69,17 +69,17 @@ test('track refresh occupies the watch, survives replay and stays on the chosen 
   verify()
 })
 
-test('an out-of-orders report can be kept current without enabling fire',()=>{
+test('an unlisted escort report can be kept current without enabling fire',()=>{
   const {s,b,issue,wait,verify}=patrol()
-  for(let i=0;i<3&&!b.seen164.C04;i++){
+  for(let i=0;i<3&&!b.seen164.C06;i++){
     issue('survey','Sonar')
     wait(12)
   }
-  issue('select','C04')
-  issue('updateContact','C04')
+  issue('select','C06')
+  issue('updateContact','C06')
   wait(12)
-  assert.equal(b.reportUntil.C04-s.time,180)
-  assert.equal(available(s,s.contacts.find(v=>v.id==='C04')),false)
+  assert.equal(b.reportUntil.C06-s.time,180)
+  assert.equal(available(s,s.contacts.find(v=>v.id==='C06')),false)
   assert.equal(order(s,'prepare','single'),false)
   verify()
 })
