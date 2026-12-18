@@ -40,3 +40,36 @@ test('Hull scale tracks a moving public convoy member until Follow Sable',t=>{
   map.adjust('center',s)
   centered(bergen.id,s)
 })
+
+test('wartime chart keeps its departure origin until the captain moves it or resumes far away',async t=>{
+  const {startCareerPatrol}=await import('./captain-patrol.js')
+  const s=startCareerPatrol('wolf'),canvas=chartCanvas(t)
+  let plotted
+  const map=chart(canvas,p=>plotted=p,null,()=>true)
+  function center(id){
+    map.draw(s,id,{points:[]})
+    const pointer={offsetX:canvas.clientWidth/2,offsetY:canvas.clientHeight/2,pointerId:1}
+    plotted=null
+    canvas.onpointerdown(pointer)
+    canvas.onpointerup(pointer)
+    return plotted
+  }
+  for(const action of ['reset','resume']){
+    map.adjust(action,s)
+    assert.deepEqual(center('C05'),{x:0,y:0})
+    map.navigate('ArrowLeft')
+    const pan=center('C04')
+    assert.ok(pan.x<0)
+    map.setInset(true)
+    assert.deepEqual(center('C05'),{x:0,y:3000})
+    map.setInset(false)
+    assert.deepEqual(center('C05'),pan)
+  }
+  s.y=14500
+  map.adjust('resume',s)
+  assert.deepEqual(center(),{x:s.x,y:s.y})
+  s.y+=100
+  assert.equal(center().y,14500)
+  map.adjust('center',s)
+  assert.equal(center().y,s.y)
+})

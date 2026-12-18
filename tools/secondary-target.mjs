@@ -9,6 +9,7 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {warReport} from '../war-patrol.js'
 
+const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/secondary-target',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -27,6 +28,48 @@ async function play(width,height,scale){
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})}]}
   ]}})
+  // Observe actual map ink, excluding labels that can be moved to avoid panels.
+  await p.addInitScript(()=>{
+    const proto=CanvasRenderingContext2D.prototype,{setTransform,moveTo,arc}=proto
+    proto.setTransform=function(...args){
+      if(this.canvas.id==='map')window.marks={}
+      return setTransform.apply(this,args)
+    }
+    function mark(c,key){
+      const m=c.getTransform(),r=c.canvas.getBoundingClientRect()
+      window.marks[key]=[r.left+m.e*r.width/c.canvas.width,r.top+m.f*r.height/c.canvas.height]
+    }
+    proto.moveTo=function(x,y){
+      if(this.canvas.id==='map'){
+        if(x===-17&&y===-17)mark(this,'selection')
+        if(x===0&&y===this.spoke)mark(this,'impact')
+        this.spoke=null
+      }
+      return moveTo.call(this,x,y)
+    }
+    proto.arc=function(x,y,r,...args){
+      if(this.canvas.id==='map')this.spoke=!x&&!y&&r>=15&&r<=26?r+3:null
+      return arc.call(this,x,y,r,...args)
+    }
+  })
+  async function clearance(stage){
+    await p.clock.fastForward(100)
+    const view=await p.evaluate(()=>{
+      const helm=document.querySelector('#helm').getBoundingClientRect()
+      const top=Math.min(helm.top,document.querySelector('.helmIdentity').getBoundingClientRect().top)
+      const marks=Object.entries(window.marks).map(([key,[x,y]])=>({
+        key,x,y,gap:top-y-(key==='impact'?36:24),hit:document.elementFromPoint(x,y)?.id
+      }))
+      return {top,marks,open:!document.querySelector('#weaponDrawer').hidden}
+    })
+    console.log(stage,view)
+    run[stage]=view
+    if(!baseline)for(const m of view.marks){
+      assert.ok(m.gap>0,stage)
+      assert.equal(m.hit,'map')
+    }
+    return view
+  }
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const use=async selector=>{
@@ -70,6 +113,8 @@ async function play(width,height,scale){
     await use('#contactToggle')
     await use('[data-unit=C05]')
     await sample('selected')
+    const pick=await clearance('pick')
+    assert.ok(pick.marks.some(m=>m.key==='selection'))
     assert.match(run.selected.target,/Kelda · Secondary target/i)
     for(const round of [1,2]){
       await use('[data-act=prepareSingle]')
@@ -78,6 +123,13 @@ async function play(width,height,scale){
       await use('[data-act=fire]')
       await advance(36)
       await sample(round===1?'damaged':'sunk')
+      const open=await clearance('open'+round)
+      assert.ok(open.open&&open.marks.some(m=>m.key==='impact'))
+      await use('#ownWeapons')
+      const closed=await clearance('closed'+round)
+      assert.ok(!closed.open)
+      assert.deepEqual(closed.marks,open.marks)
+      await use('#ownWeapons')
     }
     assert.equal(run.sunk.time,'01:32')
     assert.match(run.damaged.task,/Depth charges in 00:54/i)
@@ -98,6 +150,20 @@ async function play(width,height,scale){
     await use('#continueCareer')
     await sample('restored')
     assert.deepEqual(run.restored.task,run.sunk.task)
+    const map=p.locator('#map')
+    const point=()=>p.evaluate(()=>window.marks.impact)
+    const initial=await point()
+    assert.ok(initial)
+    await map.press('ArrowLeft')
+    const pan=await point()
+    assert.ok(Math.abs(pan[0]-initial[0]-80)<.5)
+    await map.press('Shift+Equal')
+    const zoom=await point()
+    assert.ok(zoom[0]<pan[0])
+    await use('#ownWeapons')
+    await p.clock.fastForward(100)
+    assert.deepEqual(await point(),zoom)
+    run.navigation={initial,pan,zoom}
     return saved
   }catch(e){
     await p.screenshot({path:prefix+'failure.jpg'})

@@ -38,7 +38,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   let repaint,hover,rulerCursor,centerRuler=false,previewFrame,historical=false,overview=false
-  let bluewater=false,smallInset=false,savedChart,tracked
+  let bluewater=false,warPatrol=false,smallInset=false,savedChart,tracked
   function cancelDrag(){
     if(!drag)return
     const {id}=drag
@@ -88,7 +88,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   function localView(){
     zoom=bluewater?.32:1.62
     follow=false
-    focus=bluewater?{x:0,y:3000}:{x:180,y:460}
+    // Centre wartime departures on the patrol origin. The northern bias of
+    // the convoy chart puts southern contacts behind Sable’s helm.
+    focus=bluewater?{x:0,y:warPatrol&&!savedChart?0:3000}:{x:180,y:460}
   }
   const world=({x,y})=>({x:focus.x+(x-w/2)/scale,y:focus.y-(y-h/2)/scale})
   function preview(point,cursor,center=false){
@@ -109,8 +111,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   function adjust(action,state,id){
     if(['frame','pair','hulls'].includes(action))tracked=id
     cancelDrag()
+    if(action==='reset'||action==='resume'){
+      bluewater=!!state?.battle?.bluewater
+      warPatrol=!!state?.battle?.career?.war
+    }
     if(action==='resume'){
-      bluewater=!!state.battle.bluewater
       localView()
       // The default patrol frame covers 40 × 26 km. A long drift can
       // leave Sable outside it. Reframe once, without locking chart follow.
@@ -118,7 +123,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         focus={x:state.x,y:state.y}
       return
     }
-    if(action==='reset')bluewater=!!state?.battle?.bluewater
     waypointSlot=null
     if(action==='coast'){
       follow=false;zoom=.078
