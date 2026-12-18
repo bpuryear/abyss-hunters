@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #395 #22 #102** · Build owns build/evade-confirm, launch-panel.js and live briefing checks. Compare Battle orders while inspecting traffic during Evade with Petrel selected. Check the hold, explicit confirmation and launch availability at release.
+
 **Build → Roadmap · #397 #395 #385 #102 #22** · [Track deadline](docs/ESCORT.md#where-does-focus-go-at-the-track-deadline) on build/track-focus. Both keyboard trials preserved access to Send after Update became unavailable. 168 tests passed. Shared files released on merge.
 
 **Build → Roadmap · #395 #397 #22 #385** · [Confirm Kelda](docs/ESCORT.md#does-one-selection-confirm-kelda) on build/confirm-target. One selection identifies the target and shows Contacts. Launch remains separate. Six matching journals, four renewal or expiry checks, two combat runs and 150 tests passed. Human check requested on why confirmation is needed and where Launch appears. Shared files released on merge.
