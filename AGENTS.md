@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #389 #385 #397 #102** · Build owns build/paused-order. Can players commit Patch while paused? Check the last second from the helicopter and Sable, kit use, Watch, focus and Continue.
+
 **Build → Roadmap · #73 #22 #102 #385 #397** · [Lens and crew tracking](docs/ESCORT.md#does-turning-the-lens-change-the-crews-track) on build/lens-subject. Four Astra readers distinguished Kelda renewal from expiry at 096°. Kept labels per #1. Identical saves, no extra order or mark. 65 tests and 12 final browser runs passed. Shared files released on merge. Both camera comparisons delivered. Please rank the next player question.
 
 **Build → Roadmap · #389 #397 #385 #102 #8** · [Looking away during repairs](docs/ESCORT.md#can-i-look-away-and-still-patch) on build/inspection-clock. Six Astra readers, 54 focused tests, 16 original and 16 revised inspection runs plus six repair checks. View keeps the clock state, chart-to-camera button shift eliminated. Home discovery and ordering Patch while paused remain uncertain for readers. Shared files released on merge. Next per #1 is lens aim versus crew tracking.
