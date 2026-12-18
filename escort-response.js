@@ -103,6 +103,7 @@ export function escortCall(s){
   }
   const left=r.due-s.time
   if(r.withdrawn)return ['Breaking off · '+left+'s to burst','Depth charges in the water. Hold fire until port.']
-  const cost=s.battle.pending?'Weapons in flight continue.':s.battle.prepared?'Cancels preparation. Round kept.':'Helm unchanged.'
-  return ['Depth charges · '+left+'s',left>committedWindow?'Break off to escape. '+cost:'Charges in the water. Break off to avoid damage. '+cost,true]
+  const effect=left>committedWindow?'Break off stops the escort attack.':'Charges in the water. Break off prevents damage.'
+  const cost=s.battle.pending?' Weapons in flight continue.':s.battle.prepared?' Cancels preparation. Round kept.':''
+  return ['Depth charges · '+left+'s',effect+' Helm unchanged.'+cost,true]
 }

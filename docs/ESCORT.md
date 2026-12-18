@@ -1866,3 +1866,21 @@ The original two-line receipt moved Convoy by 21.3125 CSS pixels at 120% and 27.
 Run `npm run build && npm run offline && OUT=results/urgent-fixed node tools/sighting.mjs --urgent`. For the [control](evidence/urgent-receipt/control.json) point BUILD at eab1fb81 offline HTML, change OUT and add --old-receipt. The [chart checks](evidence/urgent-receipt/report.json) use both 1440×900 at 120% and 1920×1080 at 150%, muted with captions on. Each warning uses the same input method at both sizes. Sample nine points on Break off before and after sending and again after Continue. Activate it by Tab and Space or click its original center. Compare journal commands, pause, helm and the surviving weapon countdown.
 
 All four cases showed zero movement on submission. The eight saved journal hashes matched the control. Each withdrawal added one Break off. The [quiet comparison](evidence/urgent-receipt/quiet.json) with --paired retained all four previous save hashes. 124 targeted tests passed. A reader flagged partially covered exit markers while both stations are open and uncertainty about whether early withdrawal ends the depth-charge threat. Camera pose and M2 throughput were outside this check.
+
+## What changes when the escort drops its charges?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [Previous warning](evidence/escort-warning/control.jpg) · [19 seconds left](evidence/escort-warning/early.jpg) · [18 seconds left](evidence/escort-warning/splash.jpg) · [Torpedo away](evidence/escort-warning/outgoing.jpg)
+
+At 01:27, Break off stops the escort attack immediately. One second later the charges are in the water. Breaking off still prevents damage, and the countdown continues. Sable keeps its helm orders either way. Preparation is cancelled with the round kept, and launched weapons continue. The crew call, Battle orders and Continue share the distinction. No simulation or save changes.
+
+The [Cold Waters footage at 13:13](https://www.youtube.com/watch?v=7XfpyI5qEcg&t=793s) keeps corner panels stationary through changing reports. Applying [recognition over recall](https://www.nngroup.com/articles/ten-usability-heuristics/), the warning pairs the consequence and helm state with the decision. A blind Astra 6.3 reader correctly distinguished the two new frames and wondered whether the old one required manual steering to escape. The reader still questioned whether “End attacks” referred to Sable or the enemy and whether charges would detonate. The three frames had no outgoing round. Test that distinction with players during motion. No human, speech, M2 or competitive result claimed.
+
+Rebuild baba5cd8 with `npm run build && npm run offline` and retain its HTML. Rebuild this revision the same way. Use this revision's harness for both.
+
+```sh
+BUILD=/tmp/escort-warning-base.html OUT=results/warning-old node tools/escort-choice.mjs --prior-warning
+OUT=results/warning-new node tools/escort-choice.mjs --warning
+OUT=results/warning-urgent node tools/sighting.mjs --urgent
+```
+
+At splash the [control](evidence/escort-warning/control.json) moved Break off 28 CSS pixels right and 17 down. In the [replay](evidence/escort-warning/report.json) the button kept its bounds and all nine sampled points on the 1440×900 chart at 120% and 1920×1080 exterior at 150%. This covers the pictured text and scales. Different wrapping could still move the button. Early withdrawal, splash and late withdrawal matched all six control save hashes after saving and restoring. The [urgent replay](evidence/escort-warning/urgent.json) matched eight [previous journal hashes](evidence/urgent-receipt/report.json) across Fleet submission and withdrawal. 178 focused tests passed.

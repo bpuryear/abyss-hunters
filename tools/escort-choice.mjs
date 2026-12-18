@@ -11,13 +11,14 @@ import {respond} from '../combat-watch.js'
 import {clock} from '../operations.js'
 
 const baseline=process.argv.includes('--baseline')
-const captions=process.argv.includes('--captions'),control=process.argv.includes('--control')
+const warningCheck=process.argv.includes('--warning'),prior=process.argv.includes('--prior-warning')
+const captions=warningCheck||prior||process.argv.includes('--captions'),control=process.argv.includes('--control')
 const cues={splash:'splashing',withdraw:'missed Sable',continue:'hit Sable'}
 const out=process.env.OUT||'results/escort-choice',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=value=>createHash('sha256').update(value).digest('hex')
-const report={captions,control,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={warningCheck,prior,captions,control,sha256:hash(body),runs:[],errors:[],passed:false}
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 
 function fixture(choice){
@@ -119,6 +120,22 @@ async function play(browser,choice,chart){
     const owner=await p.innerText('#helm .helmIdentity')
     const box=await p.locator('#helm').boundingBox()
     run[phase]={time,crew,owner,box}
+    if((warningCheck||prior)&&['warning','splash'].includes(phase)){
+      const target=await p.locator(button).boundingBox()
+      run[phase].target=target
+      const reachable=await p.locator(button).evaluate((node,box)=>{
+        const points=[.1,.5,.9]
+        return points.every(x=>points.every(y=>node.contains(document.elementFromPoint(
+          box.x+x*box.width,box.y+y*box.height))))
+      },run.warning.target)
+      run[phase].reachable=reachable
+      if(warningCheck){
+        assert.ok(reachable)
+        assert.deepEqual(target,run.warning.target)
+        assert.match(crew,time<88?/Break off stops the escort attack/:/Charges in the water.*Break off prevents damage/s)
+        assert.match(crew,/Helm unchanged/)
+      }
+    }
     console.log(name,phase,time,crew)
     await shot(phase)
     assert.equal(await p.innerText('#clock'),clock(time))
@@ -262,7 +279,7 @@ async function play(browser,choice,chart){
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
 try{
   report.browser=browser.version()
-  for(const chart of [true,false])for(const choice of captions?Object.keys(cues):['early','withdraw','continue'])await play(browser,choice,chart)
+  for(const chart of [true,false])for(const choice of warningCheck||prior?['splash','early','withdraw']:captions?Object.keys(cues):['early','withdraw','continue'])await play(browser,choice,chart)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
