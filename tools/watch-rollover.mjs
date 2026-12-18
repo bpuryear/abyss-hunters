@@ -78,6 +78,13 @@ async function play(width,height,scale,time,checksum,check){
       // Allow subpixel rounding of the font box at 120% scale.
       assert.ok(run.textClearance>-1,'Original report clipped by '+(-run.textClearance)+' px')
     }
+    const columns=await rows.evaluateAll(list=>list.map(el=>{
+      const text=document.createRange()
+      text.selectNodeContents(el)
+      return {left:text.getBoundingClientRect().left,sequence:el.dataset.sequence}
+    }))
+    assert.equal(new Set(columns.map(row=>row.left)).size,1)
+    assert.deepEqual(columns.slice(2,4).map(row=>row.sequence),['2/2','1/2'])
     assert.match(run.filtered[2][1],/Heavy torpedo launched · Kelda/)
     assert.match(run.filtered[3][1],/heavy torpedo ready/)
   }

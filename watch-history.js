@@ -46,6 +46,26 @@ export function watchEntries(state,last,frames){
   return {lines:visible.map(e=>warWatch?impactLine(career,e.line,e.time):e.line),times:visible.map(e=>e.time)}
 }
 
+// Only the combat journal records delivery order. A shared second with
+// inferred traffic, expiry or other reports has no reliable tie-breaker.
+export function reportOrder(times,history){
+  const order=[]
+  if(!history?.length)return order
+  const counts=new Map()
+  for(const {time} of history)counts.set(time,(counts.get(time)??0)+1)
+  for(let start=0;start<times.length;){
+    const time=times[start]
+    let end=start+1
+    while(end<times.length&&times[end]===time)end++
+    const size=end-start
+    if(size>1&&size===counts.get(time)){
+      for(let i=start;i<end;i++)order[i]={position:end-i,size}
+    }
+    start=end
+  }
+  return order
+}
+
 // A delivery may outlive its schedule revision in the rolling patrol log.
 // Keep the revision attached to that report, outside the live message stream.
 export function earlierChange(frames,lines,times,index){
@@ -142,6 +162,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const details=root.querySelector('.logDetails span')
   rows(list,lines,lines.length,times)
   const reports=Array.from(list.children)
+  const sequence=reportOrder(times,state.battle?.combatReports)
   const revisions=[]
   const reportRows=()=>list.querySelectorAll('[data-time]')
   function showCrew(f){
@@ -240,6 +261,11 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       revisions.push({link,hit})
     }
     bindReport(row,time)
+    if(sequence[i]){
+      const {position,size}=sequence[i]
+      row.dataset.sequence=position+'/'+size
+      row.setAttribute('aria-description','Report '+position+' of '+size+' at '+clock(time))
+    }
   }
   function filter(){
     const query=search.value.trim()

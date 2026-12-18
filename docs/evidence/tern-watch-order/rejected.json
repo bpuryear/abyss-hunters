@@ -1,0 +1,55 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "ed396913e2384d40bba887a89e7aea1905d4150f29aa91e4696e2dbdfe4e865c",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 14399,
+      "journal": "d36c34bc49f3bfbb3f976d1816c0d8a7f6133fdb2337e70a1e58f34e95120788",
+      "before": {
+        "clock": "239:59",
+        "paused": true,
+        "rate": "1",
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "exterior": false
+      },
+      "filtered": [
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)",
+          "Review 03:12 Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          72,
+          "Kelda · Confirmed sunk. Counterstrike prevented. Withdraw via East exit.",
+          "Review 01:12 Kelda · Confirmed sunk. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          36,
+          "Heavy torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+          "Review 00:36 Heavy torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike."
+        ],
+        [
+          36,
+          "Kelda · heavy torpedo ready. Awaiting launch order.",
+          "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported",
+          "Review 00:12 Sonar · Kelda reported"
+        ]
+      ],
+      "textClearance": -23.3125
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

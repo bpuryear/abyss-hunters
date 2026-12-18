@@ -117,6 +117,15 @@ async function play(exterior){
       assert.doesNotMatch(await p.innerText('#allLog'),/counterstrike|Escort responding/i)
     }
     await shot('watch')
+    if(atAnchor){
+      const rows=p.locator('#allLog [data-time="505"]:visible')
+      run.sequence=await rows.evaluateAll(list=>list.map(el=>[el.dataset.sequence,el.getAttribute('aria-description'),el.scrollWidth<=el.clientWidth+1]))
+      assert.deepEqual(run.sequence,[4,3,2,1].map(i=>[i+'/4','Report '+i+' of 4 at 08:25',true]))
+      await p.fill('#reportSearch','Tern')
+      assert.deepEqual(await rows.evaluateAll(list=>list.map(el=>el.dataset.sequence)),['4/4','1/4'])
+      await press('Escape')
+      assert.equal(await rows.count(),4)
+    }
     await press('Escape')
     await press('Escape')
     await use('[data-act=leaveCareer]')

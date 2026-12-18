@@ -697,3 +697,19 @@ Run `node --test escort-passage.test.js escort-choice.test.js combat-history.tes
 One independent Astra 6.3 reader of the draft could not tell whether Tern arrived or left. A fresh reader of the revision identified Tern weighing anchor for West, Kelda damaged and no detected depth-charge response. They still had to infer sequence from four lines with the same timestamp. The log uses newest first. This remains a human comprehension question.
 
 After `npm run offline`, run `node tools/escort-clock.mjs --at-anchor` for the [two arrival runs](evidence/tern-duty/arrival.json), `node tools/launch-call.mjs` for [eight launches and cancellations](evidence/tern-duty/launch.json) and `node tools/escort-choice.mjs` for [six response decisions](evidence/tern-duty/choice.json). Use a separate OUT directory for each. All 16 scripted desktop runs shared one offline build. Saves matched between chart and exterior per decision. The 272 targeted tests and Vite build passed. Native M2 performance remains unmeasured.
+
+## Four reports at 08:25
+
+[Before](evidence/tern-duty/watch.jpg) · [After](evidence/tern-watch-order/watch.jpg) · [Earlier patrol after four simulated hours](evidence/tern-watch-order/search.jpg)
+
+The full Watch log keeps the newest report on top. At 08:25 the crew first reported both ships anchored (1/4) and last reported Tern weighing anchor (4/4). The sequence describes report delivery. It cannot establish the interval between physical events. Searching for Tern leaves 4/4 and 1/4 visible, and each button has a description giving the report number and time. Numbering is withheld when the combat journal cannot account for the entire second, including mixed groups with inferred reports. The simulation, journal and current helm are unchanged.
+
+The [first layout](evidence/tern-watch-order/rejected.json) pushed the original Sonar report 23.31 CSS pixels below the list on the archived 239:59 patrol at 1440×900. Compact counts restored the original message to view. An independent Astra 6.3 reader of the compact version correctly read both ends of the sequence. The final layout aligns mixed rows. The browser test checks horizontal alignment, the original visibility threshold, stable search numbering and restoration.
+
+Run `npm run offline` and set a separate OUT for each command.
+
+- `node tools/escort-clock.mjs --at-anchor` checks [the same impact on chart and exterior](evidence/tern-watch-order/berth.json).
+- `node tools/watch-rollover.mjs` checks [four saved patrol reviews](evidence/tern-watch-order/long.json) across 240:00 at 120% and 150% scale.
+- `node tools/launch-call.mjs` checks [launch, cancellation and search](evidence/tern-watch-order/launch.json).
+
+A fresh independent reader of the final capture reconstructed all four reports in order. Both readers distinguished delivery order from precise physical timing. All 171 targeted tests and 14 desktop runs passed. Human and screen reader testing and native M2 performance remain open.

@@ -5,7 +5,7 @@ import {order,step} from './sim.js'
 import {assignWatch,respond} from './combat-watch.js'
 import {reviewFrame,closingPatch} from './review.js'
 import {record,encodeBattle,decodeBattle} from './single-check.js'
-import {watchEntries} from './watch-history.js'
+import {watchEntries,reportOrder} from './watch-history.js'
 import {recordedOutcome} from './contact-status.js'
 import {combatReport,addReport} from './watch-stamps.js'
 
@@ -103,7 +103,18 @@ test('a partial live tick keeps both identical announcements in their original p
   s.time++
   for(let i=0;i<30;i++)addReport(s,'Traffic '+i)
   const prior=structuredClone(s)
-  assert.deepEqual(watchEntries(s,10,[]).lines,['Same','Middle','Same','First'])
+  const {lines,times}=watchEntries(s,10,[])
+  assert.deepEqual(lines,['Same','Middle','Same','First'])
+  assert.deepEqual(reportOrder(times,s.battle.combatReports),[4,3,2,1].map(position=>({position,size:4})))
   assert.deepEqual(watchEntries(s,11).lines,s.log)
   assert.deepEqual(s,prior)
+})
+
+test('Watch leaves ties without a complete combat record unnumbered',()=>{
+  const history=[{time:0},{time:0},{time:3},{time:3},{time:4},{time:5},{time:5}]
+  const times=[5,4,3,3,3,2,2,0,0]
+  assert.deepEqual(reportOrder(times),[])
+  const sequence=reportOrder(times,history)
+  assert.deepEqual(Object.keys(sequence),['7','8'])
+  assert.deepEqual(sequence.slice(7),[{position:2,size:2},{position:1,size:2}])
 })

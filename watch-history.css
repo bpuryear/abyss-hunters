@@ -12,6 +12,13 @@
 #watchHistory #allLog div,#game.single #history div[data-stamp]{display:grid;grid-template-columns:6ch minmax(0,1fr);gap:12px}
 #watchHistory #allLog div{padding:8px 10px;cursor:pointer;font:500 15px/1.36 var(--display)}
 #allLog div[data-stamp]::before,#game.single #history div[data-stamp]::before{content:attr(data-stamp);color:#98cbbc;font:500 13px/1.6 var(--mono)}
+#watchHistory #allLog:has([data-sequence]) div[data-stamp]{
+  grid-template-columns:max-content minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:max-content
+}
+#watchHistory #allLog div[data-sequence]::after{
+  content:attr(data-sequence);font:500 13px/1.6 var(--mono);white-space:nowrap;
+  align-self:start;color:inherit
+}
 #watchHistory #allLog div:hover{background:#2a3a39}
 #watchHistory #reportCount{font:inherit;color:#f5c77b}
 #watchHistory #allLog div.reviewTime{background:#30433e;color:#f4e8cf}

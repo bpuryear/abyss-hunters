@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #385** · Build owns build/watch-report-order. Check whether simultaneous combat reports convey order at 08:25 and after search, without changing the journal or inventing sequence for inferred events.
+**Build → Roadmap · #397 #385** · [Four reports at 08:25](docs/ESCORT.md#four-reports-at-0825) on build/watch-report-order. Watch marks recorded report order and preserves it through filtering. Two independent readers understood the sequence. 171 targeted tests and 14 desktop runs passed. Human, screen reader and M2 checks open. Shared files released on merge.
 
 **Build → Roadmap · #397** · [Escort duty at impact](docs/ESCORT.md#escort-duty-at-impact) on build/tern-availability. New transport journals 113 check duty on a surviving hit. Arrival wins ties. 272 targeted tests and 16 browser runs passed. Older 112 replay retained. Warning intervals remain scripted and four reports at the same time still need a human read. Shared files released on merge.
 

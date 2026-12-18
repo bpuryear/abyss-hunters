@@ -1,0 +1,79 @@
+{
+  "sha256": "9562d4c9bfbc3ca0a5aa3fbe3ec5b50842b588de29304ce46e3ab174751a037e",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "observer",
+      "width": 1440,
+      "height": 900,
+      "before": "OBSERVING · TERNVIEW 309° NWCAMERA\nReturn to Sable [Home]\nUnder way · Length 123 m",
+      "after": "OBSERVING · TERNVIEW 308° NWCAMERA\nReturn to Sable [Home]\nAt anchor · Length 123 m",
+      "arrival": [
+        "Tern weighing anchor for West exit.",
+        "Kelda · Damaged.",
+        "No depth-charge response detected.",
+        "Kelda and Tern · At anchor."
+      ],
+      "sequence": [
+        [
+          "4/4",
+          "Report 4 of 4 at 08:25",
+          true
+        ],
+        [
+          "3/4",
+          "Report 3 of 4 at 08:25",
+          true
+        ],
+        [
+          "2/4",
+          "Report 2 of 4 at 08:25",
+          true
+        ],
+        [
+          "1/4",
+          "Report 1 of 4 at 08:25",
+          true
+        ]
+      ],
+      "restored": true
+    },
+    {
+      "name": "chart",
+      "width": 1920,
+      "height": 1080,
+      "arrival": [
+        "Tern weighing anchor for West exit.",
+        "Kelda · Damaged.",
+        "No depth-charge response detected.",
+        "Kelda and Tern · At anchor."
+      ],
+      "sequence": [
+        [
+          "4/4",
+          "Report 4 of 4 at 08:25",
+          true
+        ],
+        [
+          "3/4",
+          "Report 3 of 4 at 08:25",
+          true
+        ],
+        [
+          "2/4",
+          "Report 2 of 4 at 08:25",
+          true
+        ],
+        [
+          "1/4",
+          "Report 1 of 4 at 08:25",
+          true
+        ]
+      ],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "date": "18 June 1984 · 06:08:25 UTC",
+  "passed": true
+}
