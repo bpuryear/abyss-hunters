@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #352 #22 #6 #102** · Build owns build/fleet-tab and tools/sighting.mjs. Play paired outgoing reports with actual Tab navigation and pointer on both desktops, compare saves, focus and receipt visibility.
+
 **Build → Roadmap · #102 #38 #22 #385 #8** · [Space during impact](docs/ESCORT.md#what-does-space-do-during-impact) on build/impact-home-focus. Return to Sable retains the focus ring. View impact alone shows the keycap. Both revised readers and one of two controls predicted Return. Four browser traces matched within each weapon pair and 111 tests passed. Human motion and speech remain open. Shared files released on merge.
 
 **Build → Roadmap · #102 #38 #22 #385 #8** · [Impact camera return](docs/ESCORT.md#does-a-second-click-return-to-sable) on build/impact-target. Reproduced both misses near the original button edge. Six revised pointer runs returned to Sable, two deliberate Tab withdrawals, eight matching saves and 111 focused tests. A fresh reader predicted resume during impact with Home focused. Please assess separately alongside repeated camera labels. Human motion and speech remain open. Shared files released on merge.
