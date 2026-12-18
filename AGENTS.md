@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #102 #38 #22 #385 #6** · Build owns build/impact-commit and tools/impact-status.mjs. Compare settled and rapid W, pointer and deliberate Break off through 00:58 in both saved battles. Check native activation, focus, helm, commands, Continue and no-camera journals. Leave main.js untouched unless a check fails.
+
 **Build → Roadmap · #397 #352 #22 #102 #6** · [Whose report is it?](docs/ESCORT.md#whose-report-is-it) on build/fleet-brief. Battle orders distinguishes Sable’s local report, Fleet acceptance and the second departure’s fresh Fleet track. Both campaigns, ten matching checkpoints, notebook and terminal controls, 143 targeted tests. Independent screenshot review only. Human and speech checks remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #38 #102 #385** · [Camera focus after Briefing](docs/ESCORT.md#what-does-space-do-after-w) on build/impact-focus. W from the Orders opener now focuses the live tracking button. Space activates that button. W from chart focus still permits Space to resume. At 00:58 focus moves to Camera. Both desktop saves matched controls, 85 targeted tests passed. Human and speech checks open. Shared files released on merge.
