@@ -5,6 +5,7 @@ from slip import *
 from cg47 import lifering
 from frigate_pair import door, vents
 from kidd import launch, companionway
+from cgn9_boats import utility, boat_falls, derrick
 from cruiser_rafts import canisters, long_beach_bank
 from knox_mack import scanner
 from mk16 import asroc
@@ -239,7 +240,13 @@ def draw(z,sheer):
     box(0,35.21,a,6.57,2.55,3.18,ash,.23,deck)
     asroc(-18.94,a)
     caution(-18.94,a+.034,4.24)
-    level(-65.84,-45.6,a,12.87,3.04,.91)
+    level(-65.84,-47.85,a,12.87,3.04,.91)
+    # Notch the forward shoulders for the launch and keep the upper
+    # house seated, including its short projecting nose.
+    box(0,-46.68,a,6.62,2.36,2.88,steel)
+    box(0,-46.525,b-.16,7.08,2.25,.16,pale,top=deck)
+    derrick(a)
+    utility(a)
     box(0,-67.44,b-.23,7.32,2.76,.23,steel,.84,deck)
     for s in sides:
         for x in (1.07,2.55):
@@ -276,7 +283,8 @@ def draw(z,sheer):
             canisters(s,7.75,y,a)
         for y,q in ((-70,-67),(-60.4,-54),(-49,-38),(-30,-27),(29,38),(47,58)):
             rail((s*7.88,y,a),(s*7.88,q,a))
-        for y in (5,-6,-42):
+        boat_falls(s,z)
+        for y in (5,-6):
             start=len(base.v)
             launch(s,y,a+.42)
             for i in range(start,len(base.v)):

@@ -12,6 +12,7 @@
 // WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
+// BOATS=1 MODEL=longbeach captures the starboard boats from the forward Phalanx orbit.
 // HULL_PAINT=1 MODEL=kirov captures a tight bow quarter and a low broadside.
 // CRUISER_LIGHT=1 MODEL=virginia, california or longbeach saves matched 00:03 PNGs.
 // GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda, Kresta I or Kirov.
@@ -135,6 +136,8 @@ const hasPair=Number.isFinite(pairZ)&&!before&&!krestaParent
 const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,pairZ],
   after:['aftPair',-1,54]}
 const galleryOnly=Object.hasOwn(galleries,process.env.GALLERY)
+const boats=process.env.BOATS==='1'
+if(boats)assert.equal(model,'longbeach')
 const hullPaint=process.env.HULL_PAINT==='1'
 if(hullPaint)assert.equal(model,'kirov')
 const [galleryView,gallerySide,galleryZ]=galleries[process.env.GALLERY||process.env.LIVE_GALLERY]??galleries[1]
@@ -160,7 +163,7 @@ try{
 }
 
 async function patrol(){
-  const p=await browser.newPage({offline:true,viewport:{width:1440,height:900},storageState:{cookies:[],
+  const p=await browser.newPage({offline:true,viewport:boats?{width:2600,height:1200}:{width:1440,height:900},storageState:{cookies:[],
     origins:[{origin:new URL(url).origin,localStorage:[{name:'options',value:'{"quality":"high"}'}]}]}})
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
@@ -169,7 +172,8 @@ async function patrol(){
   // Both the upper hoist and the aftermost gun must clear the Photo toolbar.
   const landmarks=[]
   if(hullPaint)landmarks.push([0,10,-126],[0,7,126])
-  if(nuclear&&!before&&!phalanx){
+  if(boats)landmarks.push([6,12,36],[6,12,45],[9.61,9.6,58.27])
+  else if(nuclear&&!before&&!phalanx){
     const mount=asset.batteries[{longbeach:1,california:5,virginia:1}[model]]
     landmarks.push(mount.base,mount.base.map((v,i)=>v+mount.joint[i]))
   }
@@ -408,6 +412,32 @@ async function patrol(){
   const aftOption=p.locator('#aftPairAngle:not([hidden])')
   if(model!=='kirov'||before)assert.equal(await aftOption.count(),0)
   if(aftPair)assert.equal(await aftOption.textContent(),'Aft AK-630 pair')
+  if(boats){
+    // Start at the forward Phalanx (1.38, .22, 119). The wheel scales
+    // radius exponentially up to 224. Drag changes angles by .006 rad/px.
+    for(const [name,dx,dy] of [['boats',21,95],['boats-high',28,144]]){
+      await p.selectOption('#orbit','phalanxStarboard')
+      await tick()
+      await p.mouse.move(550,350)
+      await p.mouse.down()
+      await p.mouse.move(550+dx,350+dy)
+      await p.mouse.up()
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:640})
+      await tick()
+      assert.equal(await p.inputValue('#orbit'),'free')
+      assert.match(await p.textContent('#clock'),/^00:03( |$)/)
+      assert.deepEqual(errors,[])
+      const view=await p.evaluate(()=>window.ship)
+      assert.deepEqual(view.mounts,moving.mounts)
+      assert.equal(view.triangles,asset.triangles)
+      console.log(name,view.eye,view.landmarks)
+      assert.equal(view.landmarks.length,landmarks.length)
+      for(const [x,y,z] of view.landmarks)
+        assert.ok(x>.035&&x<.94&&y<.12&&y>-.92&&Math.abs(z)<1,'inside starboard crop')
+      await p.screenshot({clip:{x:1340,y:515,width:1260,height:685},path:out+'/'+name+'.jpg',timeout:120000,quality:95})
+    }
+    return
+  }
   if(hullPaint){
     // Lower Quarter to expose the bow plating. Beam keeps the waterline
     // nearly level at the closest zoom allowed by the normal orbit.

@@ -145,8 +145,11 @@ for(const unit of navalRegister){
     // Keep the ladder, clipped ledges and the three outboard raft rows.
     const local=mesh.matrixWorld.clone().invert()
     galleries.push(new Box3(new Vector3(-4,10,54),new Vector3(4,20.2,69)).applyMatrix4(local))
-    for(const side of [-1,1])
+    // Preserve the whalers’ knees, davits and motor trunks at distance.
+    for(const side of [-1,1]){
       galleries.push(new Box3(new Vector3(side*8.5-.9,6.72,59),new Vector3(side*8.5+.9,10.7,69.3)).applyMatrix4(local))
+      galleries.push(new Box3(new Vector3(side*9.3-1.6,6.7,50),new Vector3(side*9.3+1.6,11,58.5)).applyMatrix4(local))
+    }
   }
   // Virginia’s open platforms need the columns and short stair treads.
   // Include the stacked raft cases and retain their smaller cradle bars.
