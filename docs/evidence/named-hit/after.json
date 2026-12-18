@@ -1,0 +1,136 @@
+{
+  "baseline": false,
+  "sha256": "ee02a98de538c8813441e1bae404eb0a7ccba88132e8fe9c419f897e5d899fa4",
+  "runs": [
+    {
+      "withdraw": true,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "042bcec07175cebde18cd9d2b9b4fe8bf6001659fbccbd5ff25b38d8dc571d47",
+      "frames": [
+        {
+          "time": 160,
+          "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade ends in 19s.",
+          "drawer": "Sable · Weapons\nClose\nObjective · Return\n4 torpedoes · 1 VLS round\nSelected · Petrel\nTrack · 72 s left\nPetrel damaged at 01:32 · Launches locked until port",
+          "options": 0,
+          "brief": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:40 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 20 s remaining\nObjective\nReturn · Hold fire\nWeapons\n4 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade ends in 19s.\n\nPetrel · Damaged · 01:32 · No tonnage for damage\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nHunt Petrel incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 178,
+          "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade ends in 1s.",
+          "drawer": "Sable · Weapons\nClose\nObjective · Return\n4 torpedoes · 1 VLS round\nSelected · Petrel\nTrack · 54 s left\nPetrel damaged at 01:32 · Launches locked until port",
+          "options": 0,
+          "brief": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:58 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 2 s remaining\nObjective\nReturn · Hold fire\nWeapons\n4 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade ends in 1s.\n\nPetrel · Damaged · 01:32 · No tonnage for damage\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nHunt Petrel incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 179,
+          "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nCompare exits",
+          "drawer": "Sable · Weapons\nClose\nObjective · Return\n4 torpedoes · 1 VLS round\nSelected · Petrel\nTrack · 53 s left\nPetrel damaged at 01:32 · Launches locked until port",
+          "options": 0,
+          "brief": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:59 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 1 s remaining\nObjective\nReturn · Hold fire\nWeapons\n4 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nPetrel · Damaged · 01:32 · No tonnage for damage\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nHunt Petrel incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        }
+      ],
+      "saved": "ae8b06c12d0daf06fd8834dc0a075a145762d93d30fdb00b13bf8d8b830af049",
+      "watch": "Sable · Evade ended. Launches locked until port.\nSable broke off during the hunt. Holding fire until port.\nSonar · Incoming torpedo passed Sable. No new damage.\nFleet · Helicopter hunting submarines.\nKelda stopped. Machinery flooded.\nHelicopter overhead · Intent unknown.\nSable evading · Launches suspended for 45s. Helm unchanged.\nSonar · Incoming torpedo confirmed. Sable at risk.\nDrive patch timed out · Kit kept\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "withdraw": false,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "042bcec07175cebde18cd9d2b9b4fe8bf6001659fbccbd5ff25b38d8dc571d47",
+      "frames": [
+        {
+          "time": 160,
+          "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 19s left",
+          "drawer": "Sable · Weapons\nClose\nObjective · Sink Petrel\n4 torpedoes · 1 VLS round (Kelda only)\nSelected · Petrel\nTrack · 72 s left\nEvade launch hold · No weapon prepared · Launches suspended for 19s\nPrepare Single\n4 s prep\nSink on hit\nPrepare Heavy\n24 s prep\nSink on hit\nVLS · Kelda only",
+          "options": 2,
+          "brief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:40 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 20 s remaining\nObjective\nSink Petrel · Break off leaves order incomplete · No tonnage for damage\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 19s left\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 178,
+          "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 1s left",
+          "drawer": "Sable · Weapons\nClose\nObjective · Sink Petrel\n4 torpedoes · 1 VLS round (Kelda only)\nSelected · Petrel\nTrack · 54 s left\nEvade launch hold · No weapon prepared · Launches suspended for 1s\nPrepare Single\n4 s prep\nSink on hit\nPrepare Heavy\n24 s prep\nSink on hit\nVLS · Kelda only",
+          "options": 2,
+          "brief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:58 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 2 s remaining\nObjective\nSink Petrel · Break off leaves order incomplete · No tonnage for damage\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 1s left\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 179,
+          "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits",
+          "drawer": "Sable · Weapons\nClose\nObjective · Sink Petrel\n4 torpedoes · 1 VLS round (Kelda only)\nSelected · Petrel\nTrack · 53 s left\nDamaged · One more hit sinks Petrel. Heavy spends your only upgrade. Prep waits for resume. Launch manually.\nPrepare Single\n4 s prep\nSink on hit\nPrepare Heavy\n24 s prep\nSink on hit\nVLS · Kelda only",
+          "options": 2,
+          "brief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:59 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 1 s remaining\nObjective\nSink Petrel · Break off leaves order incomplete · No tonnage for damage\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        }
+      ],
+      "saved": "fada5bcaf8bd83338e0fb3c28d98dda7452263048dfe27e3e259ded86a6a7572",
+      "watch": "Sable · Launch hold lifted.\nSonar · Incoming torpedo passed Sable. No new damage.\nFleet · Helicopter hunting submarines.\nKelda stopped. Machinery flooded.\nHelicopter overhead · Intent unknown.\nSable evading · Launches suspended for 45s. Helm unchanged.\nSonar · Incoming torpedo confirmed. Sable at risk.\nDrive patch timed out · Kit kept\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "withdraw": true,
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "042bcec07175cebde18cd9d2b9b4fe8bf6001659fbccbd5ff25b38d8dc571d47",
+      "frames": [
+        {
+          "time": 160,
+          "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade ends in 19s.",
+          "drawer": "Sable · Weapons\nClose\nObjective · Return\n4 torpedoes · 1 VLS round\nSelected · Petrel\nTrack · 72 s left\nPetrel damaged at 01:32 · Launches locked until port",
+          "options": 0,
+          "brief": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:40 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 20 s remaining\nObjective\nReturn · Hold fire\nWeapons\n4 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade ends in 19s.\n\nPetrel · Damaged · 01:32 · No tonnage for damage\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nHunt Petrel incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 178,
+          "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade ends in 1s.",
+          "drawer": "Sable · Weapons\nClose\nObjective · Return\n4 torpedoes · 1 VLS round\nSelected · Petrel\nTrack · 54 s left\nPetrel damaged at 01:32 · Launches locked until port",
+          "options": 0,
+          "brief": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:58 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 2 s remaining\nObjective\nReturn · Hold fire\nWeapons\n4 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade ends in 1s.\n\nPetrel · Damaged · 01:32 · No tonnage for damage\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nHunt Petrel incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 179,
+          "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nCompare exits",
+          "drawer": "Sable · Weapons\nClose\nObjective · Return\n4 torpedoes · 1 VLS round\nSelected · Petrel\nTrack · 53 s left\nPetrel damaged at 01:32 · Launches locked until port",
+          "options": 0,
+          "brief": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:59 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 1 s remaining\nObjective\nReturn · Hold fire\nWeapons\n4 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nPetrel · Damaged · 01:32 · No tonnage for damage\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nHunt Petrel incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        }
+      ],
+      "saved": "ae8b06c12d0daf06fd8834dc0a075a145762d93d30fdb00b13bf8d8b830af049",
+      "watch": "Sable · Evade ended. Launches locked until port.\nSable broke off during the hunt. Holding fire until port.\nSonar · Incoming torpedo passed Sable. No new damage.\nFleet · Helicopter hunting submarines.\nKelda stopped. Machinery flooded.\nHelicopter overhead · Intent unknown.\nSable evading · Launches suspended for 45s. Helm unchanged.\nSonar · Incoming torpedo confirmed. Sable at risk.\nDrive patch timed out · Kit kept\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "withdraw": false,
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "042bcec07175cebde18cd9d2b9b4fe8bf6001659fbccbd5ff25b38d8dc571d47",
+      "frames": [
+        {
+          "time": 160,
+          "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 19s left",
+          "drawer": "Sable · Weapons\nClose\nObjective · Sink Petrel\n4 torpedoes · 1 VLS round (Kelda only)\nSelected · Petrel\nTrack · 72 s left\nEvade launch hold · No weapon prepared · Launches suspended for 19s\nPrepare Single\n4 s prep\nSink on hit\nPrepare Heavy\n24 s prep\nSink on hit\nVLS · Kelda only",
+          "options": 2,
+          "brief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:40 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 20 s remaining\nObjective\nSink Petrel · Break off leaves order incomplete · No tonnage for damage\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 19s left\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 178,
+          "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 1s left",
+          "drawer": "Sable · Weapons\nClose\nObjective · Sink Petrel\n4 torpedoes · 1 VLS round (Kelda only)\nSelected · Petrel\nTrack · 54 s left\nEvade launch hold · No weapon prepared · Launches suspended for 1s\nPrepare Single\n4 s prep\nSink on hit\nPrepare Heavy\n24 s prep\nSink on hit\nVLS · Kelda only",
+          "options": 2,
+          "brief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:58 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 2 s remaining\nObjective\nSink Petrel · Break off leaves order incomplete · No tonnage for damage\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 1s left\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        },
+        {
+          "time": 179,
+          "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits",
+          "drawer": "Sable · Weapons\nClose\nObjective · Sink Petrel\n4 torpedoes · 1 VLS round (Kelda only)\nSelected · Petrel\nTrack · 53 s left\nDamaged · One more hit sinks Petrel. Heavy spends your only upgrade. Prep waits for resume. Launch manually.\nPrepare Single\n4 s prep\nSink on hit\nPrepare Heavy\n24 s prep\nSink on hit\nVLS · Kelda only",
+          "options": 2,
+          "brief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:59 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 1 s remaining\nObjective\nSink Petrel · Break off leaves order incomplete · No tonnage for damage\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×"
+        }
+      ],
+      "saved": "fada5bcaf8bd83338e0fb3c28d98dda7452263048dfe27e3e259ded86a6a7572",
+      "watch": "Sable · Launch hold lifted.\nSonar · Incoming torpedo passed Sable. No new damage.\nFleet · Helicopter hunting submarines.\nKelda stopped. Machinery flooded.\nHelicopter overhead · Intent unknown.\nSable evading · Launches suspended for 45s. Helm unchanged.\nSonar · Incoming torpedo confirmed. Sable at risk.\nDrive patch timed out · Kit kept\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nPetrel · Damaged.\nSonar · Possible torpedo.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -533,7 +533,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(withdrawn){
     // Withdrawal blocks another launch. A shot already away can still hit.
     const outcome=target&&b.seen164?.[v.id]===true&&recordedOutcome(s,v.id,s.time)
-    note=outcome||'Sable'
+    note=outcome?outcome.replace(/^Damaged · /,v.name+' damaged at '):'Sable'
   }
   else if(noTargets)note='No eligible targets · No weapon prepared.'
   else if(inventory&&noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'

@@ -732,7 +732,11 @@ test('Withdrawal shows damage only after a public hit and keeps launch disabled'
   until(52)
   issue('breakOff')
   const ui=panel(s)
-  assert.equal(ui.tubeNote.textContent,'Damaged · 00:52 · Launches locked until port')
+  assert.equal(ui.tubeNote.textContent,'Kelda damaged at 00:52 · Launches locked until port')
+  until(53)
+  assert.equal(panel(s).tubeNote.textContent,ui.tubeNote.textContent)
+  issue('select','C06')
+  assert.equal(panel(s).tubeNote.textContent,'Sable · Launches locked until port')
   assert.ok(ui.fire.disabled)
 })
 

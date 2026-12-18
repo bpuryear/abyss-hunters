@@ -3471,3 +3471,18 @@ node --test --test-concurrency=3 patch*.test.js drive-targets.test.js integrity.
 ```
 
 For the control, point BUILD at the 33140bad offline file and use --baseline with a separate OUT directory.
+
+### Whose damage does Weapons report?
+
+Wolf seed 7, withdrawal at 02:40. At 02:58 one blind reader attributed the [original damage line](evidence/named-hit/before.jpg) to Sable, another correctly inferred Petrel. Both readers of the [named line](evidence/named-hit/after.jpg) identified Petrel, 01:32 as event time, 54 seconds of tracking and port as the unlock condition. All four understood the lock. One Astra reader per variant and desktop size, no timed human or screen reader result.
+
+The [control](evidence/named-hit/control.json) and [revision](evidence/named-hit/after.json) compare 02:40, 02:58 and 02:59 plus continuing the fight at both sizes. The receipt stays fixed as tracking falls from 72 to 54 to 53 seconds. The extra laptop line covers empty chart in this scene. The [larger drawer](evidence/named-hit/desktop.jpg) keeps two lines. [Selection checks](evidence/named-hit/hold.json) cover switching away from Kelda through Continue and a round still away. Muted offline Chromium, pointer at 1440×900/120% and keyboard at 1920×1080/150%.
+
+```sh
+npm run build && npm run offline
+OUT=results/named-after node tools/evade-withdraw.mjs
+OUT=results/named-hold node tools/sable-hold.mjs
+node --test --test-concurrency=3 evade-withdraw.test.js crew-handoff.test.js launch-panel.test.js live-brief.test.js incoming-*.test.js escort-*.test.js flight-*.test.js combat-history.test.js *watch*.test.js war-*.test.js contact-status.test.js
+```
+
+For the withdrawal control set BUILD to the offline file from 8b41ca39 and use a separate OUT.

@@ -43,7 +43,7 @@ async function run(width,height,scale,name){
     await p.goto(url)
     await use('#continueCareer')
     row.kelda=await inspect()
-    assert.match(row.kelda.note,name.endsWith('after')?/in water/:name.includes('ready')?/Damaged · 01:12/:/Confirmed sunk · 02:53/)
+    assert.match(row.kelda.note,name.endsWith('after')?/in water/:name.includes('ready')?(baseline?/Damaged · 01:12/:/Kelda damaged at 01:12/):/Confirmed sunk · 02:53/)
     await shot('kelda')
     if(name.endsWith('after'))return
     await use('#closeWeapons')
