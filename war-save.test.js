@@ -1,4 +1,7 @@
 import test from 'node:test'
+import {readFileSync} from 'node:fs'
+import {patrolTask} from './patrol-task.js'
+import {watchView} from './watch-view.js'
 import assert from 'node:assert/strict'
 import {startWarPatrol} from './captain-patrol.js'
 import {order,step} from './sim.js'
@@ -86,3 +89,39 @@ test('the heavy upgrade is spent for the full tour after one launch',()=>{
   assert.equal(last.reports[1].heavySpent,true)
   assert.deepEqual(last.reports[1].sunk,['C05'])
 })
+
+
+for(const [journal,loss,repair,tonnes] of [['empty','C04','C05',3200],['empty-reverse','C05','C04',8400]]){
+  test('Free patrol after '+loss+' sunk and '+repair+' under repair still requires a return',()=>{
+    let raw=readFileSync(new URL('./docs/evidence/sable-next-hunt/'+journal+'.json',import.meta.url),'utf8').trim()
+    const storage={getItem:()=>raw,setItem:(_,data)=>raw=data}
+    const port=loadCaptain(storage)
+    const [first]=port.reports
+    assert.deepEqual(first.sunk,[loss])
+    assert.deepEqual(first.service.repairs,[repair])
+    assert.deepEqual(availableOrders(first.sunk,first),['sweep'])
+    for(const mission of ['wolf','raider','pursuit'])assert.throws(()=>startWarPatrol(port,mission),/unavailable/)
+    const next=startWarPatrol(port,'sweep')
+    assert.ok(saveWar(port.career,port.journal,next,[[0,'ocean207-2',0,'manual']],raw,storage).ok)
+    const {state:s,inputs}=loadCaptain(storage).replay
+    for(const view of [s,watchView(s)]){
+      const task=patrolTask(view)
+      assert.equal(task.task,'Return to Faslane')
+      assert.match(task.orders,/No listed targets/)
+      assert.doesNotMatch(task.orders,/Petrel|Kelda|Patrol complete/)
+    }
+    record(inputs,s,'guide',null)
+    order(s,'guide')
+    while(!s.result&&s.time<3000){
+      step(s)
+      if(!s.result)respond(s)
+    }
+    assert.equal(s.result,'win')
+    assert.ok(saveWar(port.career,port.journal,s,inputs,raw,storage).ok)
+    const {reports}=loadCaptain(storage)
+    assert.equal(reports.length,2)
+    assert.equal(tourOver(reports),true)
+    assert.deepEqual(reports[1].sunk,[])
+    assert.equal(displacement(reports.flatMap(r=>r.sunk)),tonnes)
+  })
+}

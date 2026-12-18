@@ -1,0 +1,81 @@
+// #397. Restore first-patrol returns, inspect Free patrol, sail and reload.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {captainKey,loadCaptain} from '../captain-save.js'
+
+const baseline=process.argv.includes('--baseline')
+const out=process.env.OUT||'results/next-hunt',url='http://localhost/play'
+await mkdir(out,{recursive:true})
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
+async function run(name,expected,width,height,scale){
+  const source=name.startsWith('empty')||name==='petrel'?'sable-next-hunt/'+name:'faslane-service/1440-'+name+'-port'
+  const raw=(await readFile('docs/evidence/'+source+'.json','utf8')).trim()
+  const first=loadCaptain({getItem:()=>raw})
+  assert.equal(first.reports.length,1)
+  assert.ok(first.reports[0].exit)
+  const row={name,width,height,scale,initial:hash(raw)}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true})}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
+  const shot=stage=>p.screenshot({path:out+'/'+width+'-'+name+'-'+stage+'.jpg',quality:89})
+  const save=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  try{
+    await p.goto(url)
+    await use('#continueCareer')
+    await use('#nextWar')
+    await use('[data-war=sweep]')
+    row.brief=await p.innerText('#warBrief')
+    row.vls=await p.innerText('#verticalOrder')
+    row.overflow=await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight)
+    console.log(name,width,row.brief,row.vls,row.overflow)
+    await shot('board')
+    assert.equal(await save(),raw)
+    await use('#sailWar')
+    await p.waitForSelector('#map:visible')
+    const saved=await save()
+    row.saved=hash(saved)
+    const next=loadCaptain({getItem:()=>saved})
+    assert.deepEqual(next.reports,first.reports)
+    const s=next.replay.state
+    assert.equal(s.battle.career.mission,'sweep')
+    assert.deepEqual(s.contacts.filter(v=>['C04','C05'].includes(v.id)).map(v=>v.name).sort(),[...expected].sort())
+    await p.reload()
+    await use('#continueCareer')
+    await use('#patrolTaskNow')
+    row.task=await p.innerText('#patrolTaskNow')
+    row.orders=await p.innerText('#orderDetails')
+    await use('#patrolDesk [data-act=brief]')
+    row.instructions=await p.innerText('#panel')
+    await shot('brief')
+    assert.equal(await save(),saved)
+    if(!baseline){
+      assert.equal(row.overflow,0)
+      for(const text of [row.brief,row.orders,row.instructions]){
+        for(const ship of ['Petrel','Kelda'])assert.equal(text.includes(ship),expected.includes(ship),text)
+        if(!expected.length)assert.match(text,/No listed targets/)
+        assert.doesNotMatch(text,/Patrol complete/)
+      }
+      assert.equal(row.vls.includes('Can damage Kelda'),expected.includes('Kelda'))
+      if(!expected.length)assert.doesNotMatch(row.instructions,/Prepare a round/)
+    }
+  }finally{await p.close()}
+}
+try{
+  for(const size of [[1440,900,120],[1920,1080,100]]){
+    for(const [name,targets] of [['empty',[]],['damaged',['Petrel']],['sunk',['Petrel']],['petrel',['Kelda']],['no-fire',['Petrel','Kelda']],['empty-reverse',[]]])await run(name,targets,...size)
+  }
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

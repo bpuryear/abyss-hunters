@@ -1,5 +1,5 @@
 import {holdingFire} from './escort-response.js'
-import {warOrders,targets} from './war-patrol.js'
+import {warOrders,targets,patrolTargets,optionalTargetLine} from './war-patrol.js'
 import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
@@ -120,10 +120,9 @@ export function careerTask(s,closureTime=clock){
       return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
     const sunk=losses.map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}
-    const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)&&!c.service?.repairs.includes(id)).map(id=>targets[id].name)
-    if(!hunt.length)return {task:'Patrol complete',routeOnly:true,deadline:home}
-    return {task:'Free patrol · Return at will',routeOnly:true,deadline:home,
-      optionalTargets:(hunt.length===1?'Optional target · ':'Optional targets · ')+hunt.join(' or ')}
+    const hunt=patrolTargets(c)
+    return {task:hunt.length?'Free patrol · Return at will':'Return to Faslane',routeOnly:true,deadline:home,
+      optionalTargets:optionalTargetLine(hunt)}
   }
   // The compact objective needs a destination. Orders has a row for it.
   const returnOrder={routeOnly:true,deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}

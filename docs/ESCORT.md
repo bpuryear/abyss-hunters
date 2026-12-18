@@ -426,3 +426,19 @@ Two independent Astra 6.3 readers saw one damage frame each. Both correctly iden
 The full patrol chart keeps a compact north compass in the same spot with Weapons open or closed. The outer circle formerly extended 30 CSS px behind Weapons. It now ends 8 px above it. The scale crowded the −8 coordinate at both sizes. After a manual pan and zoom at 1440×900 it moved up 110 px and crowded −2. The grid now uses the scale’s actual position. An independent Astra 6.3 reader of an intermediate build also noticed the objective covering the sign on [−12](evidence/sable-compass/old-zoom.jpg). [Final zoom](evidence/sable-compass/1440-zoom.jpg) omits numbers that would cross a panel, retaining the grid lines and ticks. This reduces the number of visible coordinates while stations are open.
 
 Run `npm run offline` and `node tools/secondary-target.mjs`. For the [control](evidence/sable-compass/control.json) add `--baseline` with BUILD pointing at f774962d and use separate OUT directories. [Replays](evidence/sable-compass/hud.json) compare selection, both hits with Weapons open and closed, then pan and zoom after reload. Chart widths, positions of the scale, helm clearance, impact centers and navigation matched at 1440×900 120% and 1920×1080 100%. All four journals matched the [previous save](evidence/sable-chart-clear/sunk.json). The ruler test exercises three helm heights including a scale moved by a nearby contact. These checks do not cover every possible annotation or custom framing.
+
+## Free patrol after the first return
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · #223 · #352 · #6. An independent Astra 6.3 reviewer reproduced two first returns with no listed enemies left to engage. In the [old briefing](evidence/sable-next-hunt/before.jpg) Petrel was sunk and Kelda under repair, yet the captain could engage “either listed enemy vessel”. The chart opened on “Patrol complete” before the boat moved. [Faslane](evidence/sable-next-hunt/after.jpg) and [Battle orders](evidence/sable-next-hunt/1440-empty-brief.jpg) now agree that there are no listed targets and Sable still has to return. The departure list derives only from confirmed losses and service records. It grants no live track.
+
+| First patrol | Next Free patrol |
+| --- | --- |
+| Neither engaged | [Petrel or Kelda](evidence/sable-next-hunt/1920-no-fire-board.jpg) |
+| Kelda damaged or sunk | [Petrel alone](evidence/sable-next-hunt/1440-damaged-board.jpg) |
+| Petrel sunk | [Kelda alone](evidence/sable-next-hunt/1920-petrel-board.jpg) |
+| [Petrel sunk, Kelda repairing](evidence/sable-next-hunt/empty.json) | Return via either exit. Total after docking 3,200 t. |
+| [Kelda sunk, Petrel repairing](evidence/sable-next-hunt/empty-reverse.json) | Return via either exit. Total after docking 8,400 t. |
+
+Run `npm run offline` and `node tools/next-hunt.mjs`. Use a separate OUT with BUILD pointing to 05469624 and `--baseline` for comparison. In 12 paired returns at 1440×900 120% and 1920×1080 100%, the [original](evidence/sable-next-hunt/before.json) and [revised](evidence/sable-next-hunt/after.json) journals matched before and after accepting Free patrol. Both no-target boards lost 17 px of overflow at 1440. Each revised run checked the actual starting roster, reloaded and opened Battle orders. The final two returns to port run in `node --test war-save.test.js` using the saved inputs and simulation.
+
+Two independent Astra 6.3 readers each saw one 1440 board. The control reader identified the contradictory offer. The revised reader understood the return choice but wondered about unlisted enemies. Free patrol remains available with an empty roster. There is no additional combat opportunity in those two cases. Roadmap review remains open on the value of sailing without a target.

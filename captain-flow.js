@@ -2,7 +2,7 @@ import {incomingCall,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {patrolWork} from './patrol-task.js'
 import {patchOffer} from './patch.js'
-import {warOrders,availableOrders,targets,tourOver,displacement,warInventory} from './war-patrol.js'
+import {warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
@@ -216,11 +216,14 @@ export function captainFlow(show,launch,button,home){
     function choose(key){
       for(const el of buttons)el.setAttribute('aria-pressed',String(el.dataset.war===key))
       const assignment=warOrders[key]
-      const secondary=assignment.id&&preview.contacts.find(v=>Object.hasOwn(targets,v.id)&&v.id!==assignment.id)
-      document.getElementById('warBrief').textContent=assignment.brief+(secondary?
-        ' Sinking '+targets[secondary.id].name+' earns tonnage only.':'')
-      document.getElementById('verticalOrder').textContent=!preview.contacts.some(v=>v.id==='C05')?
-        'VLS unavailable against submarines.':'VLS · Surface only. Can damage Kelda. W tracks the launch.'
+      const listed=patrolTargets(preview.battle.career)
+      const secondary=listed.find(id=>id!==assignment.id)
+      document.getElementById('warBrief').textContent=key==='sweep'?
+        optionalTargetLine(listed)+'. '+assignment.brief:
+        assignment.brief+(secondary?' Sinking '+targets[secondary].name+' earns tonnage only.':'')
+      document.getElementById('verticalOrder').textContent=!listed.length?'VLS · No eligible target.':
+        listed.includes('C05')?'VLS · Surface only. Can damage Kelda. W tracks the launch.':
+        'VLS unavailable against submarines.'
       document.getElementById('sailWar').onclick=()=>sail(key)
     }
     for(const el of buttons)el.onclick=()=>choose(el.dataset.war)

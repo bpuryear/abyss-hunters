@@ -10,12 +10,20 @@ export const warOrders={
   wolf:{id:'C04',title:'Hunt Petrel',brief:'An enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.'},
   raider:{id:'C05',title:'Intercept Kelda',brief:'Enemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane.'},
   pursuit:{id:'C05',title:'Pursue Kelda',brief:'Your sighting replaced Intercept Kelda with this pursuit. Fleet has reacquired the transport. The track expires three minutes after departure. Sink Kelda and return to Faslane.'},
-  sweep:{title:'Free patrol',brief:'Search the Norwegian Sea. You may engage either listed enemy vessel or break contact and return.'}
+  sweep:{title:'Free patrol',brief:'Return at will.'}
+}
+// Public departure roster only. A listed vessel still needs a current report.
+export function patrolTargets({sunk,service}){
+  return Object.keys(targets).filter(id=>!sunk.includes(id)&&!service?.repairs.includes(id))
+}
+export function optionalTargetLine(ids){
+  if(!ids.length)return 'No listed targets'
+  return (ids.length===1?'Optional target · ':'Optional targets · ')+ids.map(id=>targets[id].name).join(' or ')
 }
 export function availableOrders(sunk,first){
   const follow=first?.exit&&first.sighting?.id==='C05'
-  const unavailable=sunk.concat(first?.service?.repairs??[])
-  return ['wolf',follow?'pursuit':'raider','sweep'].filter(key=>!unavailable.includes(warOrders[key].id))
+  const listed=patrolTargets({sunk,service:first?.service})
+  return ['wolf',follow?'pursuit':'raider','sweep'].filter(key=>!warOrders[key].id||listed.includes(warOrders[key].id))
 }
 // Fictional overnight service. Use the yard's existing hull and kit rates.
 // Ordinary torpedoes and Heavy are campaign stores. VLS has its own reload.
