@@ -13,7 +13,8 @@ import {clock} from '../operations.js'
 const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
-const oldRows=process.argv.includes('--old-rows'),checkSources=inspect||process.argv.includes('--sources')
+const magazine=process.argv.includes('--magazine')
+const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
 const late=process.argv.includes('--late'),submitAt=late?17:12
 const preparing=process.argv.includes('--preparing')
 const prior=process.argv.includes('--prior-brief')
@@ -53,7 +54,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -152,6 +153,62 @@ async function play(width,height,scale,method){
     assert.match(run[stage],/03:00/)
     await shot(stage)
   }
+  async function weaponsFirst(){
+    await p.goto(url)
+    await resume(0)
+    const heavy='[data-act=prepareHeavy]'
+    const read=async stage=>{
+      assert.equal(await p.innerText('#clock'),'00:00')
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+      run[stage]=await p.innerText('#weaponDrawer')
+      console.log(width,stage,run[stage])
+      await shot(stage)
+      assert.ok(await p.locator('#weaponDrawer').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    }
+    await use('#ownWeapons')
+    await read('inventory')
+    await use(heavy)
+    await read('choice')
+    assert.equal(await p.getAttribute(heavy,'aria-pressed'),'true')
+    for(const text of [run.inventory,run.choice]){
+      assert.match(text,/No contact selected/)
+      assert.equal(text.includes('Fleet'),!oldOrders)
+      if(!oldOrders)assert.match(text,/Select Kelda in Contacts/)
+    }
+    assert.ok(!await p.isVisible('[data-act=standDown]'))
+    assert.equal(await raw(),initial)
+    await use('#contactToggle')
+    await use('#unitList [data-unit=C05]')
+    assert.ok(!await button.isVisible())
+    await read('selected')
+    assert.match(run.selected,/Selected · Kelda/)
+    assert.ok(!await p.isVisible('[data-act=standDown]'))
+    assert.ok(await p.isEnabled(heavy))
+    await use('#deskClose')
+    await use(heavy)
+    await read('ordered')
+    assert.match(run.ordered,/Order · Kelda/)
+    assert.ok(await p.isVisible('[data-act=standDown]'))
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'weaponTarget')
+    await use('#closeWeapons')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const packet=await raw()
+    const {state,inputs}=(await slot()).replay
+    run.commands=inputs.slice(1)
+    assert.deepEqual(run.commands,[[0,'chooseRound','heavy'],[0,'select','C05'],[0,'prepare','heavy']])
+    assert.equal(state.battle.prepared.readyAt,24)
+    assert.equal(state.battle.ammo,6)
+    run.journal=createHash('sha256').update(packet).digest('hex')
+    await p.reload()
+    await resume(0)
+    await use('#ownWeapons')
+    await read('resumed')
+    assert.equal(run.resumed,run.ordered)
+    assert.equal(await raw(),packet)
+  }
   async function sources(){
     const start=new Date('2026-01-01')
     await p.clock.install({time:start})
@@ -229,6 +286,7 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),packet)
   }
   try{
+    if(magazine)return await weaponsFirst()
     if(checkSources)return await sources()
     await p.goto(url)
     await resume(submitAt)

@@ -475,3 +475,31 @@ test('objective and ammunition follow the public confirmation clock, never the i
   s.battle.vlsSpent=true
   assert.equal(panel(s).vlsLimit.textContent,'')
 })
+
+for(const kind of ['single','heavy','vls'])test('Fleet track from Weapons keeps '+kind+' a preference until preparation',()=>{
+  const s=startCareerPatrol('pursuit',true),b=s.battle
+  const read=()=>panel(s).tubeNote.textContent
+  assert.match(read(),/Fleet track.*Select Kelda in Contacts/)
+  assert.ok(order(s,'chooseRound',kind))
+  const name={single:'Single',heavy:'Heavy',vls:'VLS'}[kind]
+  const ui=panel(s)
+  assert.match(ui.tubeNote.textContent,new RegExp('Select Kelda in Contacts.*'+name+' again to prepare'))
+  assert.equal(ui.weaponTarget.textContent,'No contact selected')
+  assert.ok(ui.fire.hidden&&ui.standDown.hidden&&ui.weaponWindow.hidden)
+  assert.ok(!b.selected&&!b.prepared)
+  if(kind==='vls')assert.doesNotMatch(panel(s,true).tubeNote.textContent,/again to prepare/)
+  b.selected='P8'
+  assert.match(read(),/Protected traffic/)
+  b.selected='C05'
+  assert.match(read(),new RegExp('Prepare '+name))
+  assert.ok(!b.prepared)
+  b.selected=null
+  b.reportUntil.C05={single:4,heavy:24,vls:8}[kind]
+  assert.match(read(),new RegExp('too short for '+name))
+  assert.doesNotMatch(read(),/again to prepare/)
+  b.reportUntil.C05=0
+  assert.doesNotMatch(read(),/Fleet|Kelda/)
+  b.reportUntil.C05=180
+  delete b.seen164.C05
+  assert.doesNotMatch(read(),/Fleet|Kelda/)
+})

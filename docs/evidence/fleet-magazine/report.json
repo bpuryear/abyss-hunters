@@ -1,0 +1,76 @@
+{
+  "magazine": true,
+  "late": false,
+  "preparing": false,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": true,
+  "inspect": false,
+  "oldOrders": false,
+  "sha256": "67bf1cb4df44cfae51916df7a80ff42d8ee6f71fea91ba62ce08fd36b207276c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nFleet track · Select Kelda in Contacts. No weapon prepared.\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "choice": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nOne torpedo + the only heavy upgrade for both patrols · two hits · Fleet track · Select Kelda in Contacts, then press Heavy again to prepare.\nSingle · 4 s prep\n◆ Heavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "selected": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nPrepare Heavy · One torpedo + the only heavy upgrade for both patrols · two hits\nSingle · 4 s prep\n◆ Heavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "ordered": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nHeavy · Paused with game · Manual launch\nStand down · Keep round\nPreparing · 24 s",
+      "commands": [
+        [
+          0,
+          "chooseRound",
+          "heavy"
+        ],
+        [
+          0,
+          "select",
+          "C05"
+        ],
+        [
+          0,
+          "prepare",
+          "heavy"
+        ]
+      ],
+      "journal": "6d66c1aa9ecd61e538a88533a47ce499414088b8e5764de11ece849f2361cea3",
+      "resumed": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nHeavy · Paused with game · Manual launch\nStand down · Keep round\nPreparing · 24 s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nFleet track · Select Kelda in Contacts. No weapon prepared.\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "choice": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nOne torpedo + the only heavy upgrade for both patrols · two hits · Fleet track · Select Kelda in Contacts, then press Heavy again to prepare.\nSingle · 4 s prep\n◆ Heavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "selected": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nPrepare Heavy · One torpedo + the only heavy upgrade for both patrols · two hits\nSingle · 4 s prep\n◆ Heavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "ordered": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nHeavy · Paused with game · Manual launch\nStand down · Keep round\nPreparing · 24 s",
+      "commands": [
+        [
+          0,
+          "chooseRound",
+          "heavy"
+        ],
+        [
+          0,
+          "select",
+          "C05"
+        ],
+        [
+          0,
+          "prepare",
+          "heavy"
+        ]
+      ],
+      "journal": "b20870704bc9dc35700aba5fe91eb192e1da7d8f1e8ee0436c6c6358689af91e",
+      "resumed": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nHeavy · Paused with game · Manual launch\nStand down · Keep round\nPreparing · 24 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

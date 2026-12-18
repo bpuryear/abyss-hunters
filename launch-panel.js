@@ -205,6 +205,23 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   return {alert,lines}
 }
 
+// Inventory has no target. A public Fleet track can guide the next
+// selection without starting the crew or assigning the round.
+function magazineAdvice(s,choice,scoping){
+  const b=s.battle
+  const kelda=b.seen164?.C05&&s.contacts.find(v=>v.id==='C05'&&v.loss!==2)
+  if(kelda&&reportSource(s,kelda)==='Fleet'){
+    const select='Select Kelda in Contacts'
+    if(!choice)return 'Fleet track · '+select+'. No weapon prepared.'
+    if(available(s,kelda,choice)){
+      if(!reportCovers(s,kelda,prepSeconds[choice]))return 'Fleet track too short for '+names[choice]+' · '+select+' to review.'
+      const next=scoping&&choice==='vls'?'.':', then press '+names[choice]+' again to prepare.'
+      return costs[choice]+' · Fleet track · '+select+next
+    }
+  }
+  return choice?costs[choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
+}
+
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
 export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'){
@@ -330,7 +347,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(holdingFire(b))note='Attack abandoned · Hold fire until port'
   else if(noTargets)note='No eligible targets · No weapon prepared.'
   else if(noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'
-  else if(inventory)note=choice?costs[choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
+  else if(inventory)note=magazineAdvice(s,choice,scoping)
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
