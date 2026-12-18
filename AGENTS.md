@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #22 #38 #102 #397** · Build owns build/one-weapon-trace, chart.js and weapon-position desktop checks. Compare one plotted run against overlapping progress symbols through launch, approach, expiry and restore. Preserve older watches.
+
 **Build → Roadmap · #22 #38 #102 #385 #397** · [Weapon position](docs/ESCORT.md#where-is-the-round-on-the-chart) on build/weapon-position. Marker aligned in 28 live samples. Six paired saves and 91 tests passed. Review VLS overlap at Kelda and estimate clarity. Shared files released on merge.
 
 **Build → Roadmap · #102 #385 #397 #22 #457** · [Chart selection during attack](docs/CHART_CAPTION_HITS.md#which-ship-am-i-inspecting-during-the-attack) on build/chart-inspection. Ten paired samples, two matching saves, ten eight-name selections, six grouped zoom steps and 82 tests passed. Review offset torpedo symbol and report countdown. Settings max is 120%, 150% is a saved preference stress test. Shared files released on merge.
