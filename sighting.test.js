@@ -1,3 +1,4 @@
+import {sightingRecord} from './captain-flow.js'
 import {reportEvent} from './report-events.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -212,4 +213,15 @@ test('a notebook and a submitted report change only the available lead at the ne
     assert.equal(reportEvent(follow),'Kelda · Report expired')
     assert.deepEqual(slot().reload(sent.replay,sent.journal.slice(0,1)).replay.state,follow)
   }
+})
+
+test('port keeps observation and acceptance distinct across midnight and delayed service',()=>{
+  assert.equal(sightingRecord({observed:12,time:12}),'Kelda sighting accepted · 06:00:12 UTC')
+  const report={observed:12,time:17}
+  assert.equal(sightingRecord(report),'Kelda sighting accepted · 06:00:17 UTC · Observed 06:00:12 UTC')
+  assert.equal(sightingRecord(report,86400+3600.5),'Kelda sighting accepted · 07:00:17 UTC · Observed 07:00:12 UTC')
+  assert.equal(sightingRecord(report,86400+64800-15),
+    'Kelda sighting accepted · 20 Jun 00:00:02 UTC · Observed 23:59:57 UTC')
+  assert.equal(sightingRecord({observed:64801,time:64804}),
+    'Kelda sighting accepted · 19 Jun 00:00:04 UTC · Observed 19 Jun 00:00:01 UTC')
 })

@@ -14,6 +14,7 @@ const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
 const oldRows=process.argv.includes('--old-rows'),checkSources=inspect||process.argv.includes('--sources')
+const late=process.argv.includes('--late'),submitAt=late?17:12
 const preparing=process.argv.includes('--preparing')
 const prior=process.argv.includes('--prior-brief')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -38,6 +39,7 @@ function checkpoints(mission){
   while(s.time<12)tick()
   assert.equal(s.battle.reportUntil.C05,192)
   issue('select','C05')
+  while(s.time<submitAt)tick()
   const initial=checkpoint()
   if(preparing)issue('prepare','single')
   issue('submitSighting','C05')
@@ -51,7 +53,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -86,8 +88,9 @@ async function play(width,height,scale,method){
   const button=p.locator('[data-act=submitSighting]:visible')
   async function checkAccepted(){
     assert.match(await button.innerText(),/accepted/i)
+    if(late)assert.equal((await button.innerText()).includes('Accepted at 00:17'),!oldOrders)
     assert.ok(await button.isDisabled())
-    assert.equal(await p.innerText('#clock'),'00:12')
+    assert.equal(await p.innerText('#clock'),clock(submitAt))
   }
   async function brief(stage){
     const before=await raw(),time=await p.innerText('#clock')
@@ -130,6 +133,7 @@ async function play(width,height,scale,method){
       if(stage==='local')assert.match(text,/Send Kelda sighting to Fleet/)
       else{
         assert.match(text,/Fleet accepted Kelda sighting from 00:12/)
+        if(late)assert.match(text,/Accepted at 00:17/)
         assert.doesNotMatch(text,/Send Kelda|Accepted at 00:12/)
       }
     }
@@ -227,7 +231,7 @@ async function play(width,height,scale,method){
   try{
     if(checkSources)return await sources()
     await p.goto(url)
-    await resume(12)
+    await resume(submitAt)
     if(preparing){
       await use('#ownWeapons')
       await use('[data-act=prepareSingle]')
@@ -251,7 +255,7 @@ async function play(width,height,scale,method){
     await p.waitForSelector('#continueCareer')
     assert.equal(await raw(),accepted)
     await p.reload()
-    await resume(12)
+    await resume(submitAt)
     await brief('sentReload')
     assert.equal(run.sent,run.sentReload)
     await use('#contactToggle')
@@ -270,7 +274,9 @@ async function play(width,height,scale,method){
     run.port=await p.innerText('#panel')
     await shot('port')
     assert.match(run.port,/Kelda/i)
-    assert.match(run.port,/Kelda sighting accepted · 06:00:12 UTC/)
+    assert.ok(run.port.includes('Kelda sighting accepted · 06:'+clock(submitAt)+' UTC'))
+    if(late)assert.equal(run.port.includes('Observed 06:00:12 UTC'),!oldOrders)
+    assert.ok(await p.locator('#panel').evaluate(el=>el.scrollHeight<=el.clientHeight+1))
     if(mission==='raider')assert.match(run.port,/Intercept Kelda incomplete/)
     assert.match(run.port,/0 t confirmed/)
     await store('port',await raw())
@@ -281,7 +287,8 @@ async function play(width,height,scale,method){
     assert.equal(await p.locator('[data-war=raider]').count(),0)
     await use('[data-war=pursuit]')
     run.orders=await p.innerText('#panel')
-    assert.match(run.orders,/From your 06:00:12 report/)
+    if(oldOrders||prior)assert.ok(run.orders.includes('From your 06:'+clock(submitAt)+' report'))
+    else assert.match(run.orders,/Sighted 18 Jun 06:00:12 UTC/)
     assert.match(run.orders,/expires three minutes after departure/)
     assert.ok(await p.locator('#panel').evaluate(el=>el.scrollHeight<=el.clientHeight+1))
     await shot('orders')

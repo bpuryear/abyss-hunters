@@ -19,15 +19,14 @@ const costs={
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
 function sightingLabel(receipt){
-  return receipt?'Fleet accepted Kelda sighting from '+clock(receipt.observed):'Send Kelda sighting to Fleet'
+  if(!receipt)return 'Send Kelda sighting to Fleet'
+  const delay=receipt.time===receipt.observed?'':' · Accepted at '+clock(receipt.time)
+  return 'Fleet accepted Kelda sighting from '+clock(receipt.observed)+delay
 }
 
 function sightingStatus(s){
   const b=s.battle,receipt=b.career.sighting
-  if(receipt){
-    const delay=receipt.time===receipt.observed?'':' · Accepted at '+clock(receipt.time)
-    return sightingLabel(receipt)+delay+'.'
-  }
+  if(receipt)return sightingLabel(receipt)+'.'
   if(!localKeldaReport(s))return ''
   return b.selected==='C05'?'Sable’s report is unsent. In Contacts, choose '+sightingLabel()+'.':
     'Sable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.'

@@ -1,0 +1,182 @@
+[
+  {
+    "route": "new",
+    "file": "sweep-initial.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "07252e7421909f3bca870f48f06546f3a997300fe1aae7c36ad25b69ee766df5",
+    "current": "07252e7421909f3bca870f48f06546f3a997300fe1aae7c36ad25b69ee766df5",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "sweep-accepted.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "bf3844a3802dd74e4a770412888fe7a2d8e16c05da58bae68cee5d76769609c9",
+    "current": "bf3844a3802dd74e4a770412888fe7a2d8e16c05da58bae68cee5d76769609c9",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "sweep-returning.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "dd987ec22e1fd80f8f6d48fc6e899da3a78ab907be2b6fe2c55df50f4f76b765",
+    "current": "dd987ec22e1fd80f8f6d48fc6e899da3a78ab907be2b6fe2c55df50f4f76b765",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "sweep-port.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "6af768a5be8bb2516e14c6a4ec541acd6dad33e7567853a2a558a6c38a5a9038",
+    "current": "6af768a5be8bb2516e14c6a4ec541acd6dad33e7567853a2a558a6c38a5a9038",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "sweep-pursuit.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "4efa522f181fcbb282684d8d9df731a72eb1cb587f6a57596e74b5de1d714a8c",
+    "current": "4efa522f181fcbb282684d8d9df731a72eb1cb587f6a57596e74b5de1d714a8c",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "raider-initial.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "cd84302d22afcaeb9fc22d6f2b7ae6404ca6fd0c5c03ba252c9b0e816391bcd3",
+    "current": "cd84302d22afcaeb9fc22d6f2b7ae6404ca6fd0c5c03ba252c9b0e816391bcd3",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "raider-accepted.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "2663ec1161ffebdf24e2558df03b5d4b41a354faae2af329955add78562c024b",
+    "current": "2663ec1161ffebdf24e2558df03b5d4b41a354faae2af329955add78562c024b",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "raider-returning.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "c4aa16a09da7b8d966ae2f1e1ff1fc3e9217ea6749bf1bb0de6fee92371cdd39",
+    "current": "c4aa16a09da7b8d966ae2f1e1ff1fc3e9217ea6749bf1bb0de6fee92371cdd39",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "raider-port.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "331a63cfabd58b95c53ba43c5e55a21f28ea5b5b36a8aaf691192f7eed3fb2b5",
+    "current": "331a63cfabd58b95c53ba43c5e55a21f28ea5b5b36a8aaf691192f7eed3fb2b5",
+    "matchedInputs": true
+  },
+  {
+    "route": "new",
+    "file": "raider-pursuit.json",
+    "controlVersion": 117,
+    "currentVersion": 117,
+    "control": "ec52329b9b83237d2bd6168bc4e84c0335d8f88a5eae6b87ed4d42455204e9eb",
+    "current": "ec52329b9b83237d2bd6168bc4e84c0335d8f88a5eae6b87ed4d42455204e9eb",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "sweep-initial.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "d65abd83336a71415eaa68955342313fb135dc3359ee64d4f11150fc06ee1580",
+    "current": "3930393efdb81465bdc931ae296a10af07c8560e843b33a6726bf1c25a5823b0",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "sweep-accepted.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "704d57c9df298cf0d9b0800eededda967a0853e4fd19b3e8f6e9b72dc9b6c64f",
+    "current": "7ff7a75549f5728ef2663a1056093b0309dd0a174a2f8efae3765bf46ee8e79f",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "sweep-returning.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "2c7266c30fc8e15c3469313592190a9f5649bc57a7fe5f6e08d49518f76c9ecc",
+    "current": "249ef5617bf4f288d8d0101533d240b9f6c7ffa35f80eba4dc29ed9f0de41630",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "sweep-port.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "c35d9d4be0c078f14ae0d2a5cadb939c527153441927b2f747e6271e2215f784",
+    "current": "444aa068c521c4b4a9e842dafe3cffea0cb42e0efdd285941b9fe046daedbcdc",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "sweep-pursuit.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "1c23ac279a954dacd38f64af0afd8bea8745513e70c151b362bcbc138296884d",
+    "current": "0a5118e09f1040a3bd5d12cefb7a5105f2740ca8c4a7029cdf27a073d3131181",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "raider-initial.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "46991feaa2074b89a8ddc0b12f4b4893ac9a98f2921745695eba5d4242369c62",
+    "current": "3586c7d0f93c100995bbdf78e6a6b31dbac1f8e5a7ffe2973d520a99bac41881",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "raider-accepted.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "38e5b63f399b45a1478009042e865fa017ae2ee3078b190264dbaa6c7421c421",
+    "current": "cc79b6fbd5cba1980c5176c5b18712b87523b827e0d36b7a32ded7e6bb7ff61f",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "raider-returning.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "87f08d1471b7f01330b8b3a597085be01142e83d337ac9d8466af6b33b796c00",
+    "current": "742b2ac31310a7d68e764ef88bb1ef29a5130a4aa3a47cd341506f010ce5e69f",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "raider-port.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "27460806f2630c9db18f832b981e344e2efe81b5c507c5ec473778fa77d0bc87",
+    "current": "80ab9f656acaee1331b25dd952dfd2958a39db05d92d4f0564b7ce58939b025b",
+    "matchedInputs": true
+  },
+  {
+    "route": "same",
+    "file": "raider-pursuit.json",
+    "controlVersion": 106,
+    "currentVersion": 117,
+    "control": "b05ceba5a6c761759c3b685c4cea240558fb5806ab96543757ce0fdaa8940a8a",
+    "current": "c9176724a14a8acd9d04b4bd17c877f1368a9ae2cd14ff5b8cf83b3433b5f9a9",
+    "matchedInputs": true
+  }
+]

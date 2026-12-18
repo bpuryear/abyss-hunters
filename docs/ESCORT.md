@@ -1717,3 +1717,13 @@ do
   OUT=results/cold-$mode COMMIT_CASE=$mode node tools/impact-status.mjs
 done
 ```
+
+## When did Sable see Kelda?
+
+#397 #352 #22 #6 · Reid observed Kelda at 06:00:12 UTC on 18 June and sent the report five seconds later. The [previous order](evidence/dated-sighting/before.jpg) showed only the transmission time beneath the following day's sailing date. [Contacts](evidence/dated-sighting/1440-accepted.jpg) now matches Battle orders on observation and acceptance. [Faslane](evidence/dated-sighting/1920-port.jpg) shows both UTC times when they differ. [Pursue Kelda](evidence/dated-sighting/1440-orders.jpg) identifies the original sighting by date and time. Fleet's new three-minute track starts on departure.
+
+An independent Astra 6.3 reviewer traced the mismatch to the acceptance timestamp. A separate blind Astra reader identified the sailing time and three-minute window in both order captures, and could identify the sighting date and time only in the revision. Human readability and speech remain unchecked.
+
+Run `npm run build && npm run offline`. Use `OUT=results/dated-new node tools/sighting.mjs --late` for [delayed submission](evidence/dated-sighting/report.json). For the [control](evidence/dated-sighting/control.json), set BUILD to the 53b14413 offline HTML, use a separate OUT and append --old-orders. Run `OUT=results/dated-same node tools/sighting.mjs` for [immediate submission](evidence/dated-sighting/immediate.json), then `OUT=results/dated-same node tools/sighting-returns.mjs` for [withheld and terminal reports](evidence/dated-sighting/returns.json).
+
+Offline Chromium ran Free patrol by keyboard at 1440×900 120% and Intercept Kelda by pointer at 1920×1080 150%. Both returned with zero tonnes. Pursuit remained available through Continue. Withholding kept Intercept available and terminal acceptance created no third patrol. [Checkpoint comparisons](evidence/dated-sighting/hashes.json) cover five stages per mission. All ten delayed packets matched the previous build byte for byte. The ten immediate controls in docs/evidence/sighting use journal v106. Their hashes differ from v117, but all loaded and matched on seed, elapsed time and command history. 136 targeted tests passed, including UTC rollover and fractional service delay.

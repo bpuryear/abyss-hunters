@@ -21,9 +21,18 @@ import {startWarPatrol,startCareerPatrol,approachCourses,freeHeading} from './ca
 const warDay=t=>18+Math.floor((21600+t)/nextMorning)
 export const sailingDay=service=>warDay(nextMorning+(service?.delay??0))
 
+const datedUTC=t=>warDay(t)+' Jun '+utc(t,true)+' UTC'
+
+// Patrol entries are headed by the sailing date. Either event can fall
+// after midnight, including when the yard delayed the second departure.
+export function sightingRecord({time,observed},departure=0){
+  const stamp=t=>warDay(departure+t)===warDay(departure)?utc(departure+t,true)+' UTC':datedUTC(departure+t)
+  return 'Kelda sighting accepted · '+stamp(time)+(time===observed?'':' · Observed '+stamp(observed))
+}
+
 function convoyLog(service){
   const t=service?.arrived
-  return t==null?'':'<small>Convoy log · '+warDay(t)+' Jun '+utc(t,true)+' UTC · Fjord reached the pilot station.</small>'
+  return t==null?'':'<small>Convoy log · '+datedUTC(t)+' · Fjord reached the pilot station.</small>'
 }
 
 export function warService(service,departure=false,optional=false,repairBays){
@@ -255,7 +264,7 @@ export function captainFlow(show,launch,button,home){
       ${letterhead((slot.reports.length?'Sail · ':'')+campaignStamp(preview,true),slot.career.name)}
       ${sunk.length?'<p>'+targets[sunk[0]].name+' confirmed sunk on the previous patrol.</p>':''}
       ${warService(slot.reports[0]?.service,true)}
-      <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>From your '+utc(slot.reports[0].sighting.time,true)+' report</small>':'')+'</button>').join('')}</div>
+      <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>Sighted '+datedUTC(slot.reports[0].sighting.observed)+'</small>':'')+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
       <div class="warRow"><strong>Return via either exit</strong><span>${patrolBudget(preview)} available</span></div>
       <p>${warInventory(preview.battle,true)}</p>
@@ -331,7 +340,7 @@ export function captainFlow(show,launch,button,home){
       const status=!assignment.id?'':!assignedLoss?' incomplete':r.exit?' complete':' · Target sunk'
       return `<section>
       <div class="warRow"><strong>${i?sailingDay(reports[0].service):18} Jun · ${assignment.title}${status}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
+      <small>${r.sighting?sightingRecord(r.sighting,i?nextMorning+(first.service?.delay??0):0)+'<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${assignment.id&&!assignedLoss&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`
     }).join('')
