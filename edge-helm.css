@@ -98,4 +98,14 @@
   & [data-bell][aria-pressed=true]{border-color:#e9c889;color:#e9c889}
   & [data-bell][aria-pressed=true] span::before{content:'✓ '}
 }
-#game.patrolShell:not(.exterior):has(#boatCommand:not([hidden])) #helm .helmIdentity{display:none}
+/* Keep the same live helm label on the chart. Center owns only the right
+   end of the bar, leaving the mode separate from the map action. */
+#game.patrolShell:not(.exterior):has(#boatCommand:not([hidden])) #helm.helm-bank.compact{
+  & .helmIdentity{
+    bottom:calc(100% + 1px);height:40px;right:auto;padding-left:10px;gap:8px;
+    background:var(--hud);letter-spacing:.05em
+  }
+  & .helmIdentity::before{width:15px}
+  & .helmIdentity::after{display:none}
+  & .instrument:has([data-helm-edit][aria-expanded=true]) .control-line{bottom:calc(100% + 44px)}
+}

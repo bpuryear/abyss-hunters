@@ -138,16 +138,29 @@ async function play(browser,chart){
     await p.clock.fastForward(100)
     const crew=await p.innerText('#crewCall')
     const owner=await p.innerText('#helm .helmIdentity')
+    const mode=await p.locator('#helm .helmIdentity span').evaluate(el=>{
+      const {left,top,right,bottom}=el.getBoundingClientRect()
+      const clear=[left+1,(left+right)/2,right-1].every(x=>el.contains(document.elementFromPoint(x,(top+bottom)/2)))
+      return {left,top,right,bottom,clear}
+    })
+    const center=await p.locator('#centerSable').boundingBox()
     const box=await p.locator('#helm').boundingBox()
     const panel=await p.locator('#crewCall').boundingBox()
     const timer=await p.locator('#top .timer').boundingBox()
     const gap=panel.y-timer.y-timer.height
-    run[phase]={time,crew,owner,box,gap}
+    run[phase]={time,crew,owner,box,gap,mode,center}
     if(!baseline)assert.ok(gap>=4,'Crew call overlaps timer, gap '+gap)
     console.log(name,phase,time,crew)
     await shot(phase)
     assert.equal(await p.innerText('#clock'),clock(time))
     assert.match(owner,/^Sable · Manual$/i)
+    if(!baseline){
+      assert.ok(mode.clear&&mode.bottom<=box.y,'Sable mode must be visible above the gauges')
+      if(center)assert.ok(mode.right<center.x,'Mode overlaps Center')
+      // Reload always returns to the chart, including after exterior play.
+      assert.equal(!!center,chart||phase==='reload')
+      if(!!center===chart)assert.deepEqual(mode,run.arrival.mode)
+    }
     assert.deepEqual(box,run.arrival.box)
     return crew
   }

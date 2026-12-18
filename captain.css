@@ -336,8 +336,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
     display:grid;
     background:var(--hud);border-top:2px solid var(--mint);border-bottom:1px solid var(--edge)
   }
-  & #boatBar #centerSable{display:grid;place-content:center;grid-template-columns:auto auto auto;align-items:center;gap:10px;color:var(--mint);border-left:0}
-  & #centerSable strong{letter-spacing:.07em}
+  & #boatBar #centerSable{justify-self:end;display:flex;align-items:center;gap:6px;color:var(--mint);border-left:1px solid var(--edge)}
   & #patrolDesk[data-page=Contacts] #unitList time::before{content:'Report expires in '}
   & #patrolDesk[data-page=Contacts] #unitList time::after{content:''}
   & #boatBar svg{width:38px;height:20px}

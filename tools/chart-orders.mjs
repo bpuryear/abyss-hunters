@@ -66,7 +66,10 @@ try{
     result.runs.push(run)
     await use('#continueCareer')
     assert.equal(await p.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize)),16*scale/100)
-    if(!process.env.RESTORED)await use('#centerSable')
+    if(!process.env.RESTORED){
+      if(!baseline&&width===1440)await p.getByRole('button',{name:'Center chart on Sable'}).click()
+      else await use('#centerSable')
+    }
     await use('#ownWeapons')
     if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')
     run.inspection={
@@ -98,6 +101,14 @@ try{
           clock:q('#clock').innerText,helm:['heading','speed','depth'].map(k=>q('#'+k).value),
           prep:q('#ownWeapons small').innerText,paused:!!q('[data-act=pause].active')}
       })
+      if(!baseline){
+        const label=p.locator('#helm .helmIdentity span')
+        run[key].mode=await label.innerText()
+        assert.match(run[key].mode,/^Sable · Manual$/i)
+        const mode=await label.boundingBox(),center=await p.locator('#centerSable').boundingBox()
+        assert.ok(mode&&center&&mode.x+mode.width<center.x)
+        await p.locator('#centerSable').click({trial:true})
+      }
       run[key].helmBounds=await p.locator('#helm').boundingBox()
       console.log(width,key,run[key].kelda)
       await p.screenshot({path:out+'/'+width+'-'+key+'.jpg',quality:92})

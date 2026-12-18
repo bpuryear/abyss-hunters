@@ -306,3 +306,18 @@ An independent Astra 6.3 reader preferred the [revised chart](evidence/owner-cue
 Run `npm run offline`, then `node tools/contact-cues.mjs` for the [camera checks](evidence/owner-cues/cues.json) and `node tools/contact-watch.mjs` for the [order checks](evidence/owner-cues/orders.json). The latter ran on the intermediate build before revising the selected chase text. Its Heavy, VLS and expiry records matched 6a497f06 at 1440×900 and 1920×1080. The camera replay compares pointer and Enter, paused time, helm orders, row names and the speed control at both sizes and both 100% and 120%. The alternative “Leave chase” wording is covered by a row test in `theatre-ui-mutations.test.js`.
 
 A second independent Astra 6.3 reader compared the three chase stills. They predicted Sable as helm owner and the return camera correctly in all three. They preferred “Selected · Return to Sable” when Traffic was already selected and described the earlier highlight as a possible hover state. These readings measure interpretation of stills. The 24 live selections used automated Chromium input. Human performance and native frame timing remain open.
+
+### Steering mode on the chart
+
+[Before](evidence/patch-outcomes/skip.jpg) · [After](evidence/chart-helm-mode/hunt.jpg) · [150%](evidence/chart-helm-mode/large.jpg) · [Neutral inspection](evidence/chart-helm-mode/inspection.jpg)
+
+At 02:23 on 17a736d1 the [old chart](evidence/chart-helm-mode/control.json) returned “Sable · Manual” to a text query even though the element measured 0 × 0. The chart now uses the same live label as the exterior. Center has its own button on the right of the bar. Home and the underlying camera behavior are unchanged. The helm editor opens above the bar.
+
+One masked Astra reader identified Sable in both 02:24 captures. Only the revised one let them identify manual steering. They expected Center to recenter the chart on Sable. The helm still partly covers Kelda in both images at 1440×900 (#404). The [Cold Waters manual p. 15](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf) separates own boat, contacts and weapons. [Silent Hunter III pp. 12–13 and 17–18](https://store.steampowered.com/manual/15210) separates steering from the Target Notepad. We applied that distinction to the helm and chart action. The [Xbox guidance on symbols and shapes](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103#symbols-and-shapes) also favors keeping a text cue alongside the icon.
+
+Run npm run offline and use separate OUT directories for each command.
+
+- [Skip](evidence/chart-helm-mode/final.json) with `node tools/flight-watch.mjs --skip` and [timeout](evidence/chart-helm-mode/large.json) with `node tools/flight-watch.mjs --timeout --wait --large`. Four runs sample three points across the text through the breach, hunt, withdrawal and reload. Chart reload after an exterior save moves the label up 8 px at 100% and 4 px at 150%. The gauges stay fixed. To reproduce the failed control set BUILD to the offline HTML from 17a736d1 and run the Skip check.
+- [Prepared order](evidence/chart-helm-mode/chart.json) with `node tools/chart-orders.mjs`. Center by pointer at 1440×900 120% and Enter at 1920×1080 100%. At 03:08 P8 is selected, Kelda remains the order, preparation stays at 17 seconds and the helm reads 036°, 9 kn and 38 m. The mode and Center remain separate with both drawers open and closed.
+
+113 focused tests passed with `node --test *helm*.test.js *chart*.test.js *escort*.test.js crew-handoff.test.js`. These encounters exercised manual steering. Automatic steering and human prediction rates remain unverified here.

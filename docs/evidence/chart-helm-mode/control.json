@@ -1,0 +1,52 @@
+{
+  "timeout": false,
+  "skip": true,
+  "wait": false,
+  "baseline": false,
+  "sha256": "a2b4984d95788cfb222156ece13aca42f724904b7f19a5add626f44fb7fb2af7",
+  "runs": [
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "arrival": {
+        "time": 143,
+        "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 6.78125,
+        "mode": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "clear": false
+        },
+        "center": {
+          "x": 16,
+          "y": 713.40625,
+          "width": 388.796875,
+          "height": 40
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": false,
+  "browser": "156.0.8078.79"
+}

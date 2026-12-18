@@ -1,0 +1,322 @@
+{
+  "timeout": true,
+  "skip": false,
+  "wait": true,
+  "baseline": false,
+  "sha256": "1d7ea177bd0ae73896c442483ffc9d4c6699c39dd8edbc1d26a42f945a8bc5d9",
+  "runs": [
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "arrival": {
+        "time": 143,
+        "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 7.234375,
+        "mode": {
+          "left": 49,
+          "top": 898,
+          "right": 190.046875,
+          "bottom": 924,
+          "clear": true
+        },
+        "center": {
+          "x": 286.984375,
+          "y": 891,
+          "width": 125.015625,
+          "height": 40
+        }
+      },
+      "expiryFocus": "ownSystems",
+      "hunt": {
+        "time": 144,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nDrive patch timed out · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 7.234375,
+        "mode": {
+          "left": 49,
+          "top": 898,
+          "right": 190.046875,
+          "bottom": 924,
+          "clear": true
+        },
+        "center": {
+          "x": 286.984375,
+          "y": 891,
+          "width": 125.015625,
+          "height": 40
+        },
+        "actionable": true
+      },
+      "buttons": [
+        {
+          "x": 1594.984375,
+          "y": 202.546875,
+          "width": 299.015625,
+          "height": 31
+        },
+        {
+          "x": 1567,
+          "y": 241.546875,
+          "width": 143.015625,
+          "height": 31
+        }
+      ],
+      "cleared": {
+        "time": 150,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 42.421875,
+        "mode": {
+          "left": 49,
+          "top": 898,
+          "right": 190.046875,
+          "bottom": 924,
+          "clear": true
+        },
+        "center": {
+          "x": 286.984375,
+          "y": 891,
+          "width": 125.015625,
+          "height": 40
+        }
+      },
+      "ordered": {
+        "time": 150,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 42.421875,
+        "mode": {
+          "left": 49,
+          "top": 898,
+          "right": 190.046875,
+          "bottom": 924,
+          "clear": true
+        },
+        "center": {
+          "x": 286.984375,
+          "y": 891,
+          "width": 125.015625,
+          "height": 40
+        }
+      },
+      "delivery": "Tern\n02:25\nSonar · 00:05 ago\n02:55 left",
+      "saved": "fb2fa3b6ca11da4fbab0ecf2c5257fca864ef6483a604c1575e75d6d59db3661",
+      "kits": {
+        "before": 2,
+        "restored": 2
+      },
+      "reload": {
+        "time": 150,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 42.421875,
+        "mode": {
+          "left": 49,
+          "top": 898,
+          "right": 190.046875,
+          "bottom": 924,
+          "clear": true
+        },
+        "center": {
+          "x": 286.984375,
+          "y": 891,
+          "width": 125.015625,
+          "height": 40
+        }
+      },
+      "restored": true,
+      "departure": "Helicopter departed\nNo change to orders.",
+      "watch": "Helicopter departed.\nBergen · Berth reopened. Under way.\nKelda stopped. Machinery flooded.\nSable broke off during the hunt. Holding fire until port.\nSonar · Tern reported\nFleet · Helicopter hunting submarines.\nDrive patch timed out · Kit kept\nHelicopter overhead · Intent unknown.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nCrew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "arrival": {
+        "time": 143,
+        "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 7.234375,
+        "mode": {
+          "left": 49,
+          "top": 902,
+          "right": 205.578125,
+          "bottom": 928,
+          "clear": true
+        },
+        "center": null
+      },
+      "expiryFocus": "ownSystems",
+      "hunt": {
+        "time": 144,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nDrive patch timed out · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 7.234375,
+        "mode": {
+          "left": 49,
+          "top": 902,
+          "right": 205.578125,
+          "bottom": 928,
+          "clear": true
+        },
+        "center": null,
+        "actionable": true
+      },
+      "buttons": [
+        {
+          "x": 1594.984375,
+          "y": 202.546875,
+          "width": 299.015625,
+          "height": 31
+        },
+        {
+          "x": 1567,
+          "y": 241.546875,
+          "width": 143.015625,
+          "height": 31
+        }
+      ],
+      "cleared": {
+        "time": 150,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 42.421875,
+        "mode": {
+          "left": 49,
+          "top": 902,
+          "right": 205.578125,
+          "bottom": 928,
+          "clear": true
+        },
+        "center": null
+      },
+      "ordered": {
+        "time": 150,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 42.421875,
+        "mode": {
+          "left": 49,
+          "top": 902,
+          "right": 205.578125,
+          "bottom": 928,
+          "clear": true
+        },
+        "center": null
+      },
+      "delivery": "Tern\n02:25\nSonar · 00:05 ago\n02:55 left",
+      "saved": "fb2fa3b6ca11da4fbab0ecf2c5257fca864ef6483a604c1575e75d6d59db3661",
+      "kits": {
+        "before": 2,
+        "restored": 2
+      },
+      "reload": {
+        "time": 150,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "gap": 42.421875,
+        "mode": {
+          "left": 49,
+          "top": 898,
+          "right": 190.046875,
+          "bottom": 924,
+          "clear": true
+        },
+        "center": {
+          "x": 286.984375,
+          "y": 891,
+          "width": 125.015625,
+          "height": 40
+        }
+      },
+      "restored": true,
+      "departure": "Helicopter departed\nNo change to orders.",
+      "watch": "Helicopter departed.\nBergen · Berth reopened. Under way.\nKelda stopped. Machinery flooded.\nSable broke off during the hunt. Holding fire until port.\nSonar · Tern reported\nFleet · Helicopter hunting submarines.\nDrive patch timed out · Kit kept\nHelicopter overhead · Intent unknown.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nCrew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
