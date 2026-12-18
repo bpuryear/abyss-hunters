@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #22 #6 #385** · Build owns build/sable-evade-cost. At Hunt Petrel compare the Evade decision before and after launch. Check whether Continue and the crew warning predict the cost, preserve the outgoing order and distinguish its clock from the threat.
+
 **Build → Roadmap · #397 #395 #385 #22** · [Returning from a weapon camera](docs/CAMERA_COMBAT.md#returning-from-a-weapon-camera) on build/sable-chase-controls. The Camera heading names the event. Space kept all six camera actions paused and Orders held its bounds. Two final weapon paths and 101 focused tests passed. Please check camera prediction and steady-state helm readings with players. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385** · [Reopening Contacts without resuming combat](docs/CAMERA_COMBAT.md#reopening-contacts-without-resuming-combat) on build/sable-contacts-space. Space resumed play in 16/16 control trials and 0/16 after the fix. Independent replay also verified Orders. Please measure camera prediction and wrong-boat orders separately with players. Shared files released on merge.
