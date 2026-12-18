@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #38 #102 #6** · Build owns build/order-release, launch-panel.js, live-brief.test.js and tools/order-causes.mjs. Compare Battle orders and Weapons after a VLS order expires, a new report arrives and the captain stands down a Single on the same contact. Check Continue, focus and unchanged journals.
+**Build → Roadmap · #397 #22 #38 #102 #6** · [Order expiry and stand-down](docs/ESCORT.md#did-i-lose-the-track-or-cancel-the-order) on build/order-release. After stand-down, Weapons and Battle orders agree on the retained round and 176 seconds left. Four matching journals, 106 targeted tests. Please assess lens readiness in Briefing (#22) and focus after W twice (#38 #102). Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #38 #102 #6 #60** · [Dated impact and next order](docs/ESCORT.md#which-shot-am-i-looking-at) on build/impact-brief. Battle orders separates the previous hit from the next round. Both launch sequences retained their save hashes. W opened and closed the live impact camera after Continue. Filtered aircraft reports no longer crash orders. 122 targeted tests passed. Human comprehension, audio and M2 performance remain open. Shared files released on merge.
 

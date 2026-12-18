@@ -18,18 +18,21 @@ const costs={
 }
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
+function releasedOrder(s){
+  const {orderNotice:notice,prepared,committed}=s.battle
+  if(!notice||prepared||committed||s.time-notice.time>=8)return ''
+  return notice.subject+(notice.expired?' · Previous track expired · Order cancelled':' stood down by captain')+' · Round retained'
+}
+
 // The assigned crew follows the original report even during inspection.
 // Keep ticking seconds outside the live status announcement.
 function orderTrack(s,prep,target,hold,canLaunch){
   const b=s.battle,job=b.observation
   if(!prep){
-    const notice=b.orderNotice
     if(b.committed)return ''
-    if(!notice||s.time-notice.time>=8){
-      if(target&&job?.id===b.selected)return 'Updating '+target.name+' · '+(job.until-s.time)+' s'
-      return ''
-    }
-    return notice.subject+(notice.expired?' · Previous track expired · Order cancelled':' stood down by captain')+' · Round retained'
+    const released=releasedOrder(s)
+    if(released)return released
+    return target&&job?.id===b.selected?'Updating '+target.name+' · '+(job.until-s.time)+' s':''
   }
   const left=b.reportUntil?.[prep.id]-s.time
   if(!(left>0))return ''
@@ -139,7 +142,19 @@ export function battleAdvice(s){
     else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
       'Launch is manual in Weapons. Stand down keeps the round.')
   }
-  return {alert,lines:alert||lines.length?lines:weaponBrief(s)}
+  const released=releasedOrder(s)
+  const idle=!alert&&!lines.length
+  if(released)lines.push(released)
+  if(idle){
+    const v=s.contacts.find(unit=>unit.id===b.selected)
+    const left=b.reportUntil?.[v?.id]-s.time
+    if(left>0&&(available(s,v)||available(s,v,'vls'))){
+      const fits=Object.keys(names).some(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
+      const next=fits?'Choose a round in Sable’s Weapons station.':'Track too short. Request a new report after expiry in Contacts.'
+      lines.push(v.name+' · Track · '+left+' s left · '+next)
+    }else if(!released)lines.push(...weaponBrief(s))
+  }
+  return {alert,lines}
 }
 
 // A magazine choice spends nothing. Inspection and a crew order can

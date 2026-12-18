@@ -177,3 +177,38 @@ test('incoming alert and outgoing report remain separate through Evade',()=>{
   while(s.time<154){step(s);respond(s)}
   assert.match(briefing(s),/missed Sable.*38s left.*Your torpedo · Petrel · Report in 29 s/)
 })
+
+test('expiry and stand-down describe the released round separately from a fresh track',()=>{
+  const s=startCareerPatrol('raider'),b=s.battle
+  function until(t){while(s.time<t){step(s);respond(s)}}
+  function read(){
+    const advice=battleAdvice(s)
+    assert.deepEqual(advice,battleAdvice(watchView(s)))
+    return advice.lines.join(' ')
+  }
+  assert.ok(order(s,'survey','Sonar'))
+  until(12)
+  b.selected='C05'
+  assert.ok(order(s,'prepare','vls'))
+  until(180)
+  assert.ok(order(s,'survey','Sonar'))
+  until(192)
+  assert.match(read(),/Kelda · VLS · Previous track expired · Order cancelled · Round retained/)
+  b.selected='C05'
+  assert.match(read(),/Kelda · Track · 180 s left/)
+  assert.ok(order(s,'prepare','single'))
+  assert.doesNotMatch(read(),/Previous track expired/)
+  until(196)
+  assert.ok(order(s,'prepare','cancel'))
+  assert.match(read(),/Kelda · Single stood down by captain · Round retained Kelda · Track · 176 s left/)
+  until(203)
+  assert.match(read(),/stood down/)
+  until(204)
+  assert.doesNotMatch(read(),/stood down|Request a report/)
+  until(367)
+  assert.match(read(),/5 s left · Choose a round/)
+  until(368)
+  assert.match(read(),/4 s left · Track too short/)
+  until(372)
+  assert.doesNotMatch(read(),/Track ·|Choose a round/)
+})

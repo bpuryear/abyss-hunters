@@ -1,0 +1,50 @@
+{
+  "baseline": false,
+  "sha256": "f0ab36cfcc60fbcfd249890003bfa2a4f33c54c219a1c650f2918dcbbbb9ef20",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "prior": true,
+      "expiredDrawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nChoose a round or inspect a report. No weapon prepared.\nKelda · VLS · Previous track expired · Order cancelled · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "expired": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "live": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "released": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:16 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 44 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "journal": "bafa5e67b45ace80145b34e44fe09b7ea56b35f2ba952beaba9524221fba650c",
+      "restored": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "continued": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:16 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 44 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "watch": [
+        "Kelda · Single stood down by captain. Round retained.",
+        "Kelda · single torpedo ready. Awaiting launch order.",
+        "Preparing single torpedo · Kelda · 4 s.",
+        "Sonar · Kelda reported",
+        "Kelda · VLS cancelled · report expired. Round retained.",
+        "Kelda · Sonar report expired (issued 00:12)"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "prior": true,
+      "expiredDrawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nChoose a round or inspect a report. No weapon prepared.\nKelda · VLS · Previous track expired · Order cancelled · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "expired": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "live": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "released": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:16 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 44 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "journal": "bafa5e67b45ace80145b34e44fe09b7ea56b35f2ba952beaba9524221fba650c",
+      "restored": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "continued": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:16 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 44 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "watch": [
+        "Kelda · Single stood down by captain. Round retained.",
+        "Kelda · single torpedo ready. Awaiting launch order.",
+        "Preparing single torpedo · Kelda · 4 s.",
+        "Sonar · Kelda reported",
+        "Kelda · VLS cancelled · report expired. Round retained.",
+        "Kelda · Sonar report expired (issued 00:12)"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

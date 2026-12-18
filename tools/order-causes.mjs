@@ -9,6 +9,7 @@ import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/order-causes',baseline=process.argv.includes('--baseline')
+const prior=process.argv.includes('--prior-orders')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play',hash=x=>createHash('sha256').update(x).digest('hex')
 await mkdir(out,{recursive:true})
@@ -26,6 +27,8 @@ issue('prepare','vls')
 until(180)
 issue('survey','Sonar')
 until(192)
+const expired={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
+assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,expired).ok)
 issue('select','C05')
 issue('prepare','single')
 until(196)
@@ -34,10 +37,10 @@ assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
 const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale){
-  const row={width,height,scale}
+  const row={width,height,scale,prior}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
-    {name:'options',value:JSON.stringify({scale,muted:true})},{name:captainKey,value:store.raw}
+    {name:'options',value:JSON.stringify({scale,muted:true})},{name:captainKey,value:!baseline?expired.raw:store.raw}
   ]}]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -54,8 +57,38 @@ async function play(width,height,scale){
     }
     return p.innerText('#weaponDrawer')
   }
+  async function brief(stage,raw){
+    await use('#patrolTaskNow')
+    await use('#patrolDesk [data-act=brief]')
+    const text=row[stage]=await p.innerText('#panel')
+    await shot(stage)
+    await p.keyboard.press('Escape')
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
+    await use('#deskClose')
+    assert.equal(await p.innerText('#clock'),stage==='expired'?'03:12':'03:16')
+    assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),raw)
+    if(prior)assert.match(text,/Request a report in Contacts/)
+    else {
+      assert.ok(text.includes(stage==='expired'?'Kelda · VLS · Previous track expired · Order cancelled':'Kelda · Single stood down by captain'))
+      assert.match(text,/Round retained/)
+      if(stage!=='expired'){
+        assert.match(text,/Kelda · Track · 176 s left/)
+        assert.doesNotMatch(text,/Request a report|Previous track expired/)
+      }
+    }
+  }
   try{
     await p.goto(url)
+    if(!baseline){
+      await use('#continueCareer')
+      await use('#ownWeapons')
+      row.expiredDrawer=await p.innerText('#weaponDrawer')
+      assert.match(row.expiredDrawer,/Previous track expired/)
+      await use('#ownWeapons')
+      await brief('expired',expired.raw)
+      await p.evaluate(([key,raw])=>localStorage.setItem(key,raw),[captainKey,store.raw])
+      await p.reload()
+    }
     await use('#continueCareer')
     await use('#ownWeapons')
     assert.match(await p.innerText('#weaponDrawer'),/Launch · Kelda/i)
@@ -64,6 +97,7 @@ async function play(width,height,scale){
     console.log(width,row.live)
     await shot('live')
     await use('#ownWeapons')
+    if(!baseline)await brief('released',store.raw)
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
     await use('[data-act=saveCaptainExit]')
@@ -82,6 +116,7 @@ async function play(width,height,scale){
     assert.equal(row.restored,row.live)
     assert.equal(/Track expired/i.test(row.live),baseline)
     await use('#ownWeapons')
+    if(!baseline){await brief('continued',raw);assert.equal(row.released,row.continued)}
     await p.keyboard.press('k')
     await p.waitForSelector('#allLog:visible')
     row.watch=await p.locator('#allLog [data-time="196"],#allLog [data-time="192"]').allInnerTexts()
@@ -96,7 +131,7 @@ async function play(width,height,scale){
 }
 try{
   await play(1440,900,120)
-  await play(1920,1080,100)
+  await play(1920,1080,150)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
