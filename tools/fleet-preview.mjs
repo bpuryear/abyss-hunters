@@ -6,9 +6,9 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='5a2e348d500619a605a8a17ed102e9211aabd9ab'
+const base='8a061f11c97004e26c9c5e4038822bc48bedf0f6'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='13e7c1e6e7a493373214c17bf0bdad2e4d33df18' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423
+const wave='7bc702077c4223dcf2a902eaafb2cb6f49bc6489' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423 → #424
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
 const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
@@ -32,7 +32,7 @@ function patch(ref,...paths){
     .replaceAll(/^(\+|-)  \$\('subject'\).textContent=subjectName/gm,"$1  $('subject').textContent=flightCamera?'Helicopter':subjectName")
     .replace('     focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]','     flightCamera=false')
     .replaceAll('!focusId&&s.battle?.bluewater','!flightCamera&&!focusId&&s.battle?.bluewater')
-    .replaceAll('const key=[eco,bed','const key=[watchingFlight,b?.flight?.phase,eco,bed')
+    .replaceAll('const key=[eco,bed','const key=[year,travel,scope?.yaw,scope?.stabilize,zoom,depth,s.x,s.y,s.heading,s.storm,watchingFlight,b?.flight?.phase,eco,bed')
     .replace('if(inWake||group)camera','if(inWake||group||watchingFlight)camera')
   apply(input)
 }
@@ -52,9 +52,9 @@ for(const [id,hull] of Object.entries(original)){
   if(id==='emory'||id==='yellowstone'){
     const tender=fleet[id]
     assert(tender.pin&&tender.scanners?.length===1&&!tender.batteries,id)
-  }else if(id==='tribal'||id==='river'){
+  }else if(['tribal','river','flower','z36'].includes(id)){
     const ship=fleet[id]
-    assert(ship.pin&&ship.batteries?.length===(id==='tribal'?7:5),id)
+    assert(ship.pin&&ship.batteries?.length===({tribal:7,river:5,flower:6,z36:7})[id],id)
   }else assert.deepEqual(fleet[id],hull,id)
 }
 for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',7]]){
@@ -155,8 +155,8 @@ if(rebuild){
   }
   author(wave,'wave',[
     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
-    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts','tribal','river'],
-    ['wave2/cg47-clearance','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
+    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts'],
+    ['wave2/cg47-clearance','flower','z36','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
     ['wave2/animate',join(dest,'animated')]
   ])
   author(north,'north',[['eras/iceboats']])

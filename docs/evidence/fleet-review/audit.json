@@ -1,14 +1,14 @@
 {
  "choices": 63,
- "animated": 40,
- "cloth": 29,
+ "animated": 42,
+ "cloth": 31,
  "screws": 4,
  "shafts": 5,
- "batteries": 26,
- "mounts": 106,
- "armament": 104,
- "searchlights": 2,
- "mixed": 19,
+ "batteries": 28,
+ "mounts": 119,
+ "armament": 114,
+ "searchlights": 5,
+ "mixed": 21,
  "sweep": 2,
  "radar": 5,
  "scanners": 7,
@@ -153,8 +153,8 @@
     188
    ],
    "meshBytes": 1184322,
-   "activeUs": 138.802,
-   "quietUs": 0.038
+   "activeUs": 141.112,
+   "quietUs": 0.058
   },
   "spruance": {
    "name": "Spruance",
@@ -196,7 +196,7 @@
     568
    ],
    "meshBytes": 1659120,
-   "activeUs": 167.103,
+   "activeUs": 169.277,
    "quietUs": 0.029
   },
   "type42": {
@@ -234,8 +234,8 @@
     ]
    ],
    "meshBytes": 1464036,
-   "activeUs": 213.845,
-   "quietUs": 0.038
+   "activeUs": 204.524,
+   "quietUs": 0.026
   },
   "type22": {
    "name": "Type 22",
@@ -272,8 +272,8 @@
     ]
    ],
    "meshBytes": 1545036,
-   "activeUs": 174.076,
-   "quietUs": 0.039
+   "activeUs": 180.791,
+   "quietUs": 0.026
   },
   "udaloy": {
    "name": "Udaloy I",
@@ -318,8 +318,8 @@
     ]
    ],
    "meshBytes": 1192176,
-   "activeUs": 132.105,
-   "quietUs": 0.027
+   "activeUs": 128.832,
+   "quietUs": 0.026
   },
   "sovremenny": {
    "name": "Sovremenny",
@@ -364,8 +364,8 @@
     ]
    ],
    "meshBytes": 1283220,
-   "activeUs": 129.874,
-   "quietUs": 0.05
+   "activeUs": 125.306,
+   "quietUs": 0.049
   },
   "alfa": {
    "name": "Alfa",
@@ -384,8 +384,8 @@
    ],
    "bytes": 17046,
    "meshBytes": 346764,
-   "activeUs": 25.568,
-   "quietUs": 0.023
+   "activeUs": 39.032,
+   "quietUs": 0.019
   },
   "kilo": {
    "name": "Kilo",
@@ -404,7 +404,7 @@
    ],
    "bytes": 19908,
    "meshBytes": 362556,
-   "activeUs": 9.158,
+   "activeUs": 9.131,
    "quietUs": 0.019
   },
   "typhoon": {
@@ -424,8 +424,8 @@
    ],
    "bytes": 45594,
    "meshBytes": 623616,
-   "activeUs": 33.113,
-   "quietUs": 0.035
+   "activeUs": 33.913,
+   "quietUs": 0.033
   },
   "resolution": {
    "name": "Resolution",
@@ -444,8 +444,8 @@
    ],
    "bytes": 23688,
    "meshBytes": 453276,
-   "activeUs": 22.76,
-   "quietUs": 0.034
+   "activeUs": 13.788,
+   "quietUs": 0.019
   },
   "emory": {
    "name": "Emory S. Land",
@@ -468,17 +468,17 @@
     200
    ],
    "meshBytes": 3253088,
-   "activeUs": 25.653,
+   "activeUs": 24.951,
    "quietUs": 0.028,
    "deck": {
     "bytes": 6264,
-    "activeUs": 2.763,
-    "quietUs": 0.028
+    "activeUs": 2.65,
+    "quietUs": 0.027
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 13.104,
-    "quietUs": 0.012
+    "activeUs": 22.614,
+    "quietUs": 0.018
    }
   },
   "yellowstone": {
@@ -502,17 +502,17 @@
     200
    ],
    "meshBytes": 3296120,
-   "activeUs": 18.63,
+   "activeUs": 13.37,
    "quietUs": 0.028,
    "deck": {
     "bytes": 6264,
-    "activeUs": 3.038,
+    "activeUs": 2.612,
     "quietUs": 0.028
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 13.21,
-    "quietUs": 0.012
+    "activeUs": 10.069,
+    "quietUs": 0.011
    }
   },
   "ugra": {
@@ -554,8 +554,8 @@
     932
    ],
    "meshBytes": 1316628,
-   "activeUs": 361.792,
-   "quietUs": 0.024
+   "activeUs": 244.997,
+   "quietUs": 0.023
   },
   "edenton": {
    "name": "Edenton",
@@ -618,17 +618,17 @@
     ]
    ],
    "meshBytes": 3549200,
-   "activeUs": 146.248,
-   "quietUs": 0.028,
+   "activeUs": 113.23,
+   "quietUs": 0.05,
    "deck": {
     "bytes": 253548,
-    "activeUs": 95.003,
+    "activeUs": 90.682,
     "quietUs": 0.028
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 10.263,
-    "quietUs": 0.011
+    "activeUs": 9.535,
+    "quietUs": 0.013
    }
   },
   "forrestal": {
@@ -648,8 +648,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 899004,
-   "activeUs": 24.305,
-   "quietUs": 0.018
+   "activeUs": 22.454,
+   "quietUs": 0.019
   },
   "kittyhawk": {
    "name": "Kitty Hawk",
@@ -668,8 +668,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 933024,
-   "activeUs": 9.531,
-   "quietUs": 0.016
+   "activeUs": 9.613,
+   "quietUs": 0.017
   },
   "kiev": {
    "name": "Kiev",
@@ -688,8 +688,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 954852,
-   "activeUs": 9.508,
-   "quietUs": 0.016
+   "activeUs": 9.736,
+   "quietUs": 0.018
   },
   "kirov": {
    "name": "Kirov",
@@ -708,8 +708,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 1297980,
-   "activeUs": 9.561,
-   "quietUs": 0.016
+   "activeUs": 9.663,
+   "quietUs": 0.018
   },
   "kresta1": {
    "name": "Kresta I",
@@ -746,17 +746,17 @@
     ]
    ],
    "meshBytes": 2810288,
-   "activeUs": 264.967,
-   "quietUs": 0.029,
+   "activeUs": 280.236,
+   "quietUs": 0.026,
    "deck": {
     "bytes": 274050,
-    "activeUs": 263.599,
-    "quietUs": 0.023
+    "activeUs": 283.114,
+    "quietUs": 0.02
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 10.205,
-    "quietUs": 0.014
+    "activeUs": 10.17,
+    "quietUs": 0.013
    }
   },
   "kresta2": {
@@ -794,17 +794,17 @@
     ]
    ],
    "meshBytes": 3170720,
-   "activeUs": 265.567,
-   "quietUs": 0.03,
+   "activeUs": 285.183,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 289656,
-    "activeUs": 261.637,
+    "activeUs": 265.733,
     "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.52,
-    "quietUs": 0.014
+    "activeUs": 9.517,
+    "quietUs": 0.013
    }
   },
   "kynda": {
@@ -824,8 +824,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 727140,
-   "activeUs": 9.488,
-   "quietUs": 0.022
+   "activeUs": 11.641,
+   "quietUs": 0.018
   },
   "ticonderoga": {
    "name": "Ticonderoga",
@@ -862,17 +862,17 @@
     ]
    ],
    "meshBytes": 1212644,
-   "activeUs": 99.341,
-   "quietUs": 0.037,
+   "activeUs": 107.092,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 128160,
-    "activeUs": 90.343,
-    "quietUs": 0.018
+    "activeUs": 94.305,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.524,
-    "quietUs": 0.014
+    "activeUs": 9.725,
+    "quietUs": 0.013
    }
   },
   "longbeach": {
@@ -892,8 +892,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 906828,
-   "activeUs": 9.558,
-   "quietUs": 0.023
+   "activeUs": 9.753,
+   "quietUs": 0.018
   },
   "belknap": {
    "name": "Belknap",
@@ -930,16 +930,16 @@
     ]
    ],
    "meshBytes": 2664080,
-   "activeUs": 252.558,
-   "quietUs": 0.029,
+   "activeUs": 276.259,
+   "quietUs": 0.025,
    "deck": {
     "bytes": 287478,
-    "activeUs": 237.606,
+    "activeUs": 254.169,
     "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.482,
+    "activeUs": 10.485,
     "quietUs": 0.014
    }
   },
@@ -978,17 +978,17 @@
     ]
    ],
    "meshBytes": 2573216,
-   "activeUs": 290.389,
-   "quietUs": 0.029,
+   "activeUs": 322.11,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 334872,
-    "activeUs": 276.313,
+    "activeUs": 278.749,
     "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.504,
-    "quietUs": 0.014
+    "activeUs": 9.66,
+    "quietUs": 0.013
    }
   },
   "virginia": {
@@ -1008,8 +1008,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 762924,
-   "activeUs": 9.556,
-   "quietUs": 0.022
+   "activeUs": 9.626,
+   "quietUs": 0.018
   },
   "california": {
    "name": "California",
@@ -1028,8 +1028,8 @@
    ],
    "bytes": 3840,
    "meshBytes": 803376,
-   "activeUs": 9.611,
-   "quietUs": 0.022
+   "activeUs": 9.974,
+   "quietUs": 0.018
   },
   "leander": {
    "name": "Leander",
@@ -1066,17 +1066,17 @@
     ]
    ],
    "meshBytes": 2133848,
-   "activeUs": 299.286,
-   "quietUs": 0.029,
+   "activeUs": 309.847,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 307098,
-    "activeUs": 286.33,
+    "activeUs": 320.441,
     "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.481,
-    "quietUs": 0.014
+    "activeUs": 9.511,
+    "quietUs": 0.013
    }
   },
   "type21": {
@@ -1114,17 +1114,17 @@
     ]
    ],
    "meshBytes": 1783676,
-   "activeUs": 284.307,
-   "quietUs": 0.029,
+   "activeUs": 301.058,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 304236,
-    "activeUs": 272.674,
-    "quietUs": 0.021
+    "activeUs": 296.525,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.552,
-    "quietUs": 0.014
+    "activeUs": 9.489,
+    "quietUs": 0.013
    }
   },
   "bristol": {
@@ -1170,17 +1170,17 @@
     ]
    ],
    "meshBytes": 2317088,
-   "activeUs": 364.662,
-   "quietUs": 0.031,
+   "activeUs": 405.766,
+   "quietUs": 0.026,
    "deck": {
     "bytes": 405846,
-    "activeUs": 373.968,
-    "quietUs": 0.021
+    "activeUs": 378.926,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.714,
-    "quietUs": 0.014
+    "activeUs": 9.847,
+    "quietUs": 0.013
    }
   },
   "kashin": {
@@ -1218,16 +1218,16 @@
     ]
    ],
    "meshBytes": 2568104,
-   "activeUs": 340.328,
-   "quietUs": 0.027,
+   "activeUs": 365.719,
+   "quietUs": 0.022,
    "deck": {
     "bytes": 360666,
-    "activeUs": 323.754,
-    "quietUs": 0.019
+    "activeUs": 342.449,
+    "quietUs": 0.015
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.534,
+    "activeUs": 9.613,
     "quietUs": 0.011
    }
   },
@@ -1262,17 +1262,17 @@
     ]
    ],
    "meshBytes": 1409780,
-   "activeUs": 137.118,
-   "quietUs": 0.029,
+   "activeUs": 148.286,
+   "quietUs": 0.023,
    "deck": {
     "bytes": 152010,
-    "activeUs": 131.377,
-    "quietUs": 0.021
+    "activeUs": 154.887,
+    "quietUs": 0.016
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.564,
-    "quietUs": 0.019
+    "activeUs": 10.769,
+    "quietUs": 0.011
    }
   },
   "petya": {
@@ -1302,17 +1302,17 @@
     ]
    ],
    "meshBytes": 1330244,
-   "activeUs": 170.533,
-   "quietUs": 0.029,
+   "activeUs": 179.794,
+   "quietUs": 0.027,
    "deck": {
     "bytes": 160794,
-    "activeUs": 154.281,
-    "quietUs": 0.021
+    "activeUs": 167.153,
+    "quietUs": 0.02
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.541,
-    "quietUs": 0.014
+    "activeUs": 9.956,
+    "quietUs": 0.013
    }
   },
   "kidd": {
@@ -1358,16 +1358,16 @@
     ]
    ],
    "meshBytes": 1771268,
-   "activeUs": 206.102,
-   "quietUs": 0.029,
+   "activeUs": 223.34,
+   "quietUs": 0.032,
    "deck": {
     "bytes": 229068,
-    "activeUs": 196.638,
-    "quietUs": 0.021
+    "activeUs": 209.285,
+    "quietUs": 0.018
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.72,
+    "activeUs": 10.948,
     "quietUs": 0.014
    }
   },
@@ -1398,17 +1398,17 @@
     ]
    ],
    "meshBytes": 1441568,
-   "activeUs": 146.352,
-   "quietUs": 0.029,
+   "activeUs": 140.323,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 157968,
-    "activeUs": 133.678,
-    "quietUs": 0.021
+    "activeUs": 130.271,
+    "quietUs": 0.018
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.522,
-    "quietUs": 0.014
+    "activeUs": 11.105,
+    "quietUs": 0.013
    }
   },
   "garcia": {
@@ -1438,17 +1438,17 @@
     ]
    ],
    "meshBytes": 1154072,
-   "activeUs": 100.928,
-   "quietUs": 0.029,
+   "activeUs": 100.09,
+   "quietUs": 0.025,
    "deck": {
     "bytes": 116640,
-    "activeUs": 92.786,
-    "quietUs": 0.021
+    "activeUs": 89.676,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.485,
-    "quietUs": 0.013
+    "activeUs": 9.755,
+    "quietUs": 0.014
    }
   },
   "brooke": {
@@ -1478,17 +1478,17 @@
     ]
    ],
    "meshBytes": 1182980,
-   "activeUs": 216.253,
-   "quietUs": 0.03,
+   "activeUs": 127.756,
+   "quietUs": 0.024,
    "deck": {
     "bytes": 153090,
-    "activeUs": 152.667,
-    "quietUs": 0.021
+    "activeUs": 117.573,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 16.789,
-    "quietUs": 0.014
+    "activeUs": 10.202,
+    "quietUs": 0.013
    }
   },
   "adams": {
@@ -1522,16 +1522,16 @@
     ]
    ],
    "meshBytes": 1587164,
-   "activeUs": 237.467,
-   "quietUs": 0.025,
+   "activeUs": 282.719,
+   "quietUs": 0.038,
    "deck": {
     "bytes": 263250,
-    "activeUs": 214.34,
-    "quietUs": 0.022
+    "activeUs": 202.284,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 11.651,
+    "activeUs": 12.844,
     "quietUs": 0.014
    }
   },
@@ -1686,16 +1686,59 @@
    "role": "Destroyer",
    "length": 127,
    "beam": 12,
-   "rig": "static",
-   "parts": 0,
-   "near": 15142,
-   "far": 6560,
+   "rig": "mixed",
+   "parts": 8,
+   "near": 52987,
+   "far": 29809,
    "calls": [
-    1,
+    2,
     1
    ],
-   "bytes": 0,
-   "meshBytes": 774660
+   "bytes": 636558,
+   "searchlights": 1,
+   "distantMounts": [
+    [
+     1372,
+     1016
+    ],
+    [
+     1882,
+     832
+    ],
+    [
+     1882,
+     832
+    ],
+    [
+     1882,
+     832
+    ],
+    [
+     1320,
+     844
+    ],
+    [
+     1320,
+     844
+    ],
+    [
+     504,
+     1324
+    ]
+   ],
+   "meshBytes": 2953988,
+   "activeUs": 647.504,
+   "quietUs": 0.04,
+   "deck": {
+    "bytes": 632718,
+    "activeUs": 597.338,
+    "quietUs": 0.017
+   },
+   "flag": {
+    "bytes": 3840,
+    "activeUs": 9.753,
+    "quietUs": 0.013
+   }
   },
   "flower": {
    "name": "Flower corvette",
@@ -1704,16 +1747,55 @@
    "role": "Corvette",
    "length": 62.5,
    "beam": 10.1,
-   "rig": "static",
-   "parts": 0,
-   "near": 9437,
-   "far": 6924,
+   "rig": "mixed",
+   "parts": 7,
+   "near": 44736,
+   "far": 23150,
    "calls": [
-    1,
+    2,
     1
    ],
-   "bytes": 0,
-   "meshBytes": 489318
+   "bytes": 465864,
+   "searchlights": 2,
+   "distantMounts": [
+    [
+     1502,
+     692
+    ],
+    [
+     512,
+     884
+    ],
+    [
+     512,
+     884
+    ],
+    [
+     800,
+     1064
+    ],
+    [
+     504,
+     1324
+    ],
+    [
+     504,
+     1324
+    ]
+   ],
+   "meshBytes": 2495792,
+   "activeUs": 453.591,
+   "quietUs": 0.023,
+   "deck": {
+    "bytes": 462024,
+    "activeUs": 447.011,
+    "quietUs": 0.017
+   },
+   "flag": {
+    "bytes": 3840,
+    "activeUs": 9.512,
+    "quietUs": 0.013
+   }
   },
   "river": {
    "name": "River",
@@ -1755,17 +1837,17 @@
     ]
    ],
    "meshBytes": 2523524,
-   "activeUs": 401.486,
-   "quietUs": 0.025,
+   "activeUs": 392.486,
+   "quietUs": 0.023,
    "deck": {
     "bytes": 390474,
-    "activeUs": 368.593,
-    "quietUs": 0.021
+    "activeUs": 367.56,
+    "quietUs": 0.018
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.477,
-    "quietUs": 0.014
+    "activeUs": 9.503,
+    "quietUs": 0.013
    }
   },
   "tribal": {
@@ -1816,17 +1898,17 @@
     ]
    ],
    "meshBytes": 3052880,
-   "activeUs": 669.718,
-   "quietUs": 0.025,
+   "activeUs": 661.008,
+   "quietUs": 0.023,
    "deck": {
     "bytes": 669780,
-    "activeUs": 659.367,
-    "quietUs": 0.021
+    "activeUs": 653.164,
+    "quietUs": 0.017
    },
    "flag": {
     "bytes": 3840,
-    "activeUs": 9.798,
-    "quietUs": 0.014
+    "activeUs": 9.768,
+    "quietUs": 0.013
    }
   },
   "b1": {

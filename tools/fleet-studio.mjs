@@ -52,6 +52,12 @@ const cruiserAA=[['Phalanx · Port',9,3.4,4.8],['Phalanx · Stbd',9,3.4,4.8]]
 const krestaGuns=[['AK-725 · Port',8,3.6,5],['AK-725 · Stbd',8,3.6,5]]
 const searchlight=['Searchlight',3.6,1.6,3.2]
 const closeViews={
+  flower:[['4 in · Bow',8,4,7,1.2],...singleAA,['Pom-pom · Aft',5.6,3,4.6,.5],
+    ['Searchlight · Port',3.6,1.6,3.2],['Searchlight · Stbd',3.6,1.6,3.2]],
+  // The first after gun points toward the bow, so reverse its camera and lead.
+  z36:[['Twin 15 cm · Bow',14,6,10,2],['15 cm · Aft 1',12,6,-7,-1.8],
+    ['15 cm · Aft 2',12,6,7,1.8],['15 cm · Aft 3',12,6,7,1.8],
+    ['Twin 37 mm · Port',6.2,3.7,5],['Twin 37 mm · Stbd',6.2,3.7,5],searchlight],
   tribal:[['A · Twin 4.7 in',10,5,9,1.4],['B · Twin 4.7 in',10,5,9,1.4],
     ['X · Twin 4 in',9,4.5,8,1.2],['Y · Twin 4.7 in',10,5,9,1.4],...singleAA,searchlight],
   river:[['4 in · Bow',8,4,7,1.2],['4 in · Aft',8,4,7,1.2],...singleAA,searchlight],

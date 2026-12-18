@@ -78,3 +78,10 @@ Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#424 · Snowberry and Type 1936A with three shuttered lamps
+126 mounts, 70805 interface samples, 70674 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm

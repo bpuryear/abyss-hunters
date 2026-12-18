@@ -1,5 +1,5 @@
 // Run against the matching isolated source tree. Pass --all or any list of hull keys.
-// node tools/fleet-patrol.mjs play/dist/Abyss.html stills tribal river emory yellowstone kresta1 kresta2 belknap leahy leander kashin grisha petya type21 bristol adams knox kidd brooke garcia ugra
+// node tools/fleet-patrol.mjs play/dist/Abyss.html stills flower z36 tribal river emory yellowstone kresta1 kresta2 belknap leahy leander kashin grisha petya type21 bristol adams knox kidd brooke garcia ugra
 import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
@@ -58,7 +58,7 @@ async function patrol(model,label,count,quality='high'){
           return h
         }
         if(m.userData.fabric){
-          window.hull.ensign=m.name===(['petya','grisha','kashin','kresta1','kresta2'].includes(model)?'Soviet ensign':['type21','bristol','leander','tribal','river'].includes(model)?'White Ensign':'U.S. ensign')&&!!material.map&&!!g.attributes.uv
+          window.hull.ensign=m.name===(['petya','grisha','kashin','kresta1','kresta2'].includes(model)?'Soviet ensign':['type21','bristol','leander','tribal','river','flower'].includes(model)?'White Ensign':model==='z36'?'Naval cross':'U.S. ensign')&&!!material.map&&!!g.attributes.uv
           window.hull.cloth=digest(0,a.length/3)
           window.hull.hoist=m.getWorldPosition(m.position.clone()).project(camera).toArray()
         }else{
@@ -227,7 +227,7 @@ async function patrol(model,label,count,quality='high'){
     // Orbit scales with ship length. Leave zoom headroom for CVN-68
     // and use a narrower viewport to reach the far gate on the frigate.
     // The short corvettes hit the zoom cap earlier. Extend the portrait axis.
-    const portrait=['grisha','petya'].includes(model)?1480:model==='river'?1240:960
+    const portrait=model==='flower'?1700:['grisha','petya'].includes(model)?1480:model==='river'?1240:960
     const deltaY=model==='nimitz'?150:820
     const [middle,far]=['emory','yellowstone'].includes(model)?[975,715]:
       ['nimitz','ticonderoga','spruance','kidd','belknap','leahy','kresta1','kresta2'].includes(model)?[908,680]:[800,640]
@@ -286,6 +286,7 @@ const subjects=new Map(Object.entries({
   type42:['Type 42',8],type22:['Type 22',8],
   udaloy:['Udaloy I',12],sovremenny:['Sovremenny',12],
   grisha:['Grisha III',7],petya:['Petya',5],
+  flower:['Flower corvette',13],z36:['Type 1936A',15],
   tribal:['Tribal',15],river:['River',11],
   emory:['Emory S. Land',2],yellowstone:['Yellowstone',2],
   kresta1:['Kresta I',9],kresta2:['Kresta II',9],
@@ -296,7 +297,7 @@ const subjects=new Map(Object.entries({
   brooke:['Brooke',5],garcia:['Garcia',5],ugra:['Ugra',9],
   alfa:['Alfa',1],kilo:['Kilo',1],typhoon:['Typhoon',2],resolution:['Resolution',1]
 }))
-// --all also runs the remaining 8 pennant ships and 23 fixed hulls
+// --all also runs the remaining 8 pennant ships and 21 fixed hulls
 // through movement, pause, High reload and Economy without Photo captures.
 const flags=new Set(('forrestal kittyhawk kiev kirov kynda longbeach virginia '+
   'california').split(' '))

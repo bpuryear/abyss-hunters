@@ -1,0 +1,64 @@
+[
+  {
+    "mode": "smoke (correctness only)",
+    "build": "Abyss.html",
+    "sha256": "ee0dcbcb246375bac31ad488b52e5e145944acd27bfc7b3a7bd425215b171cf9",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "quality": "high",
+    "model": "flower",
+    "label": "Flower corvette",
+    "scenario": "Coastal drill 4, exterior P5",
+    "center": [
+      -0.07572655812555334,
+      -0.07518441299044736,
+      0.9949962529960431
+    ],
+    "clockStart": "00:00",
+    "clockEnd": "00:11",
+    "warmupSeconds": 0,
+    "elapsedMs": 10466.2,
+    "callbacks": 14,
+    "meanFPS": 1.3376392578013032,
+    "worstRollingFPS": 1,
+    "p50Ms": 716.6000000000004,
+    "p95Ms": 866.6999999999989,
+    "p99Ms": 866.6999999999989,
+    "maxMs": 866.6999999999989
+  },
+  {
+    "mode": "smoke (correctness only)",
+    "build": "Abyss.html",
+    "sha256": "ee0dcbcb246375bac31ad488b52e5e145944acd27bfc7b3a7bd425215b171cf9",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "quality": "high",
+    "model": "z36",
+    "label": "Type 1936A",
+    "scenario": "Coastal drill 4, exterior P5",
+    "center": [
+      -0.04308076458733386,
+      -0.03498510521513194,
+      0.9971472347415385
+    ],
+    "clockStart": "00:01",
+    "clockEnd": "00:11",
+    "warmupSeconds": 0,
+    "elapsedMs": 10433,
+    "callbacks": 13,
+    "meanFPS": 1.2460461995590912,
+    "worstRollingFPS": 0,
+    "p50Ms": 783.3999999999996,
+    "p95Ms": 1533.300000000001,
+    "p99Ms": 1533.300000000001,
+    "maxMs": 1533.300000000001
+  }
+]

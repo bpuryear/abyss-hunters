@@ -32,12 +32,19 @@ try{
     await p.selectOption('#era','1943')
     await p.fill('#q','UK White Ensign searchlight 20 mm Oerlikon')
     assert.equal(await cards.count(),2)
-    for(const [term,id,count] of [['Eskimo Two funnels Type 285 twin 4.7-inch','tribal',6],['Tay K232 One funnel Type 271 single 4-inch','river',4]]){
+    await p.fill('#q','searchlight')
+    assert.equal(await cards.count(),4)
+    for(const [term,id,count,lights] of [
+      ['Eskimo Two funnels Type 285 twin 4.7-inch','tribal',6,'1 searchlight'],
+      ['Tay K232 One funnel Type 271 single 4-inch','river',4,'1 searchlight'],
+      ['Canada HMCS Snowberry K166 Oerlikon pom-pom White Ensign','flower',4,'2 searchlights'],
+      ['Germany Type 1936A Z25 twin 15 cm 37 mm naval cross','z36',6,'1 searchlight']
+    ]){
       await p.fill('#q',term)
       assert.equal(await cards.count(),1,term)
       const label=await cards.first().getAttribute('aria-label')
       assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
-      assert.ok(label.includes(count+' mounts · 1 searchlight · Flag'),term)
+      assert.ok(label.includes(count+' mounts · '+lights+' · Flag'),term)
     }
     await p.fill('#q','')
     await p.selectOption('#era','1987')
