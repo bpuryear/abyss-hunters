@@ -1,3 +1,4 @@
+import {launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
 import {targets} from './war-patrol.js'
@@ -32,8 +33,10 @@ export function updateLaunch(s,$,act,paused,following){
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
-  fire.disabled=!ready||!same||!available(s,v,prep.kind)
+  const hold=launchHold(s)
+  fire.disabled=!!hold||!ready||!same||!available(s,v,prep.kind)
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
+  else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
   if(!back.hidden)text(back,'Select '+target.name+' in Contacts')
@@ -52,8 +55,8 @@ export function updateLaunch(s,$,act,paused,following){
   const label=target?.name??subject
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
   text($('weaponTarget'),flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected')
-  text($('ownWeapons').lastElementChild,flight?'In flight':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
-  $('ownWeapons').classList.toggle('ready',!!ready)
+  text($('ownWeapons').lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  $('ownWeapons').classList.toggle('ready',!!ready&&!hold)
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
   for(const kind of Object.keys(names)){
@@ -80,6 +83,7 @@ export function updateLaunch(s,$,act,paused,following){
   }
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
+  else if(hold)note='Evading · Launches suspended for '+hold+'s'
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')

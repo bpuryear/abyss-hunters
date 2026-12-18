@@ -9,7 +9,7 @@ export function launchTrack(s,v){
   // contact is astern. The launch insert remains local to Sable.
   const ahead=vertical?4:48
   const a=vertical?s.heading*Math.PI/180:Math.atan2(v.x-s.x,v.y-s.y)
-  b.weapon={type:vertical?'vls':'torpedo',targetId:v.id,targetName:v.name,
+  b.weapon={...(Object.hasOwn(b,'incoming')?{id:'order-'+s.time}:{}),type:vertical?'vls':'torpedo',targetId:v.id,targetName:v.name,
     start:s.time,end:b.pending,
     from:{x:s.x+ahead*Math.sin(a),y:s.y+ahead*Math.cos(a),depth:Math.max(1,s.depth-(vertical?6:0))}}
 }

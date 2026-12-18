@@ -204,6 +204,13 @@ export function createSound() {
       note(master, 86, .32, .01, 2.2, 37, .044)
       note(pan(master, -.6), 117, .14, .18, 1.7, 48, .08)
       note(pan(master, .54), 92, .11, .37, 2.4, 51, .12)
+    } else if (name === 'incoming') {
+      note(master,365,.13,0,.23,449)
+      note(master,365,.13,.31,.23,449)
+      note(master,480,.11,.62,.32,571)
+    } else if (name === 'torpedoPass') {
+      note(pan(master,-.65),262,.085,0,.73,185)
+      note(pan(master,.65),184,.065,.38,.95,76)
     } else if (name === 'chargeSplash') {
       burst(master,540,.48,.37)
       burst(master,1040,.25,.91)

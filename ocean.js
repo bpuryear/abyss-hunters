@@ -1,3 +1,4 @@
+import {incomingPass} from './incoming-watch.js'
 import {compassHold} from './compass-hold.js'
 import {followTurn} from './follow-turn.js'
 import {shingleBed} from './models/shingle-bed.js'
@@ -1112,6 +1113,12 @@ export function createOcean(canvas){
  const drawRound=chaseRounds(insert,filteredLight)
  const bubbles=insert.getObjectByProperty('isPoints',true)
  const updateWeaponEffects=weaponEffects(scene)
+ let pass
+ function incomingRig(){
+   const root=new T.Group()
+   scene.add(root)
+   return {root,draw:chaseRounds(root,filteredLight),wake:weaponEffects(scene)}
+ }
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
@@ -1276,6 +1283,14 @@ export function createOcean(canvas){
      }
    }else drawTrail(null,0)
    updateWeaponEffects(track,insert.position,depth,height,insert.rotation)
+   const flyby=incomingPass(s,fraction)
+   if(flyby)pass??=incomingRig()
+   if(pass){
+     pass.root.visible=!!flyby
+     if(flyby)locate(pass.root.position,flyby)
+     pass.draw(flyby)
+     pass.wake(flyby,pass.root.position,depth,height,pass.root.rotation)
+   }
    underwater.position.copy(origin)
    // A formation spans kilometres. Increase the water coverage and far
    // plane for this downward view only, keeping all hulls at world scale.

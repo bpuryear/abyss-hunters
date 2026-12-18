@@ -1,0 +1,235 @@
+import test from 'node:test'
+import {incomingPass} from './incoming-watch.js'
+import {watchEntries} from './watch-history.js'
+import {addReport} from './watch-stamps.js'
+import assert from 'node:assert/strict'
+import {startCareerPatrol} from './captain-patrol.js'
+import {order,step} from './sim.js'
+import {respond} from './combat-watch.js'
+import {record,encodeBattle,decodeBattle} from './single-check.js'
+
+const marks=b=>b.own.drive+b.own.helm+b.own.trim
+const helm=s=>[s.targetHeading,s.targetDepth,s.targetSpeed]
+
+function patrol({seed=7,delay=0,legacy=false}={}){
+  const s=startCareerPatrol('wolf',false,seed)
+  const b=s.battle,inputs=[[0,'ocean207-2',0,'manual']]
+  if(legacy)delete b.incoming
+  function until(time){
+    while(s.time<time&&!s.result){
+      step(s)
+      if(!s.result)respond(s)
+    }
+    assert.equal(s.time,time)
+  }
+  function issue(key,value=null){
+    if(key==='select')b.selected=value
+    else assert.equal(order(s,key,value),true,key)
+    record(inputs,s,key,value)
+  }
+  function reject(key){
+    const before=structuredClone(s)
+    assert.equal(order(s,key),false)
+    assert.deepEqual(s,before)
+    assert.throws(()=>encodeBattle(s,[...inputs,[s.time,key,null]]),/did not replay/)
+  }
+  function reload(){
+    const raw=encodeBattle(s,inputs)
+    assert.equal(JSON.parse(raw)[0],legacy?108:109)
+    const replay=decodeBattle(raw,'wolf')
+    assert.deepEqual(replay.inputs,inputs)
+    assert.deepEqual(replay.state,s)
+  }
+  for(let i=0;i<4&&!b.seen164.C04;i++){
+    issue('survey','Sonar')
+    until(s.time+12)
+  }
+  assert.equal(b.seen164.C04,true)
+  issue('select','C04')
+  until(s.time+delay)
+  issue('prepare','single')
+  until(s.time+4)
+  issue('fire')
+  const firstOrder=b.weapon.id
+  const hit=s.time+36
+  until(hit-1)
+  assert.ok(!b.incoming)
+  until(hit)
+  assert.equal(s.contacts.find(v=>v.id==='C04').loss,1)
+  if(!legacy){
+    assert.equal(b.incoming.phase,'possible')
+    assert.equal(b.incoming.orderId,firstOrder)
+  }
+  return {s,b,hit,until,issue,reject,reload}
+}
+
+test('Petrel confirms at +42 and damages Sable once at +66, with distinct replayable IDs',()=>{
+  const {b,hit,until,reject,reload}=patrol()
+  const {id,orderId}=b.incoming
+  assert.ok(id&&orderId)
+  assert.notEqual(id,orderId)
+  reload()
+  until(hit+41)
+  assert.equal(b.incoming.phase,'possible')
+  reject('evade')
+  until(hit+42)
+  assert.equal(b.incoming.phase,'confirmed')
+  reload()
+  until(hit+65)
+  assert.equal(b.incoming.phase,'confirmed')
+  assert.ok(!b.incoming.damageId)
+  assert.ok(b.lastOwn<0)
+  assert.equal(marks(b),0)
+  until(hit+66)
+  assert.equal(b.incoming.phase,'hit')
+  assert.equal(b.lastOwn,hit+66)
+  assert.equal(marks(b),1)
+  const {damageId}=b.incoming
+  assert.ok(damageId)
+  assert.equal(new Set([id,orderId,damageId]).size,3)
+  reject('evade')
+  reload()
+  until(hit+120)
+  assert.deepEqual([b.incoming.id,b.incoming.orderId,b.incoming.damageId],[id,orderId,damageId])
+  assert.equal(marks(b),1)
+  assert.equal(b.lastOwn,hit+66)
+  reload()
+})
+
+test('Evade on confirmation keeps helm and prepared round, blocks firing for exactly 45 seconds',()=>{
+  const {s,b,hit,until,issue,reject,reload}=patrol()
+  issue('prepare','single')
+  until(hit+42)
+  const prepared=structuredClone(b.prepared),targets=helm(s)
+  issue('evade')
+  assert.deepEqual(helm(s),targets)
+  reject('evade')
+  reject('fire')
+  reload()
+  until(hit+66)
+  assert.equal(b.incoming.phase,'miss')
+  assert.ok(!b.incoming.damageId)
+  assert.ok(b.lastOwn<0)
+  assert.equal(marks(b),0)
+  reject('evade')
+  reload()
+  until(hit+86)
+  reject('fire')
+  assert.deepEqual(b.prepared,prepared)
+  assert.equal(b.ammo,5)
+  until(hit+87)
+  issue('fire')
+  assert.equal(b.ammo,4)
+  reload()
+})
+
+for(const offset of [41,42,43]){
+  test('Petrel sinks at +'+offset+' relative to confirmation at +42',()=>{
+    const {b,hit,until,issue,reload}=patrol()
+    issue('prepare','single')
+    until(hit+offset-36)
+    issue('fire')
+    until(hit+42)
+    assert.equal(b.incoming.phase,offset<=42?'ended':'confirmed')
+    until(hit+66)
+    assert.equal(b.career.engagements[0].sunkAt,hit+offset)
+    assert.equal(b.incoming.phase,offset<=42?'ended':'hit')
+    assert.equal(marks(b),offset<=42?0:1)
+    assert.equal(!!b.incoming.damageId,offset>42)
+    reload()
+  })
+}
+
+test('Last-second evasion preserves a launched follow-up even after the incoming miss',()=>{
+  const {b,hit,until,issue,reload}=patrol()
+  issue('prepare','single')
+  until(hit+42)
+  const {orderId}=b.incoming
+  issue('fire')
+  until(hit+65)
+  issue('evade')
+  assert.equal(b.pending,hit+78)
+  assert.ok(b.weapon.id)
+  assert.notEqual(orderId,b.weapon.id)
+  assert.equal(b.incoming.orderId,orderId)
+  reload()
+  until(hit+66)
+  assert.equal(b.incoming.phase,'miss')
+  until(hit+78)
+  assert.equal(b.career.engagements[0].sunkAt,hit+78)
+  assert.equal(marks(b),0)
+  assert.equal(b.ammo,4)
+  reload()
+})
+
+test('Possible contact can end without confirmation, evasion or damage',()=>{
+  const {b,hit,until,reject,reload}=patrol({seed:8})
+  until(hit+41)
+  assert.equal(b.incoming.phase,'possible')
+  reload()
+  until(hit+42)
+  assert.equal(b.incoming.phase,'ended')
+  reject('evade')
+  until(hit+90)
+  assert.ok(!b.incoming.damageId)
+  assert.ok(b.lastOwn<0)
+  assert.equal(marks(b),0)
+  reload()
+})
+
+test('Expired Petrel report leaves an independent warning and evasion window',()=>{
+  const {b,hit,until,issue,reload}=patrol({delay:110})
+  until(hit+42)
+  assert.equal(b.selected,null)
+  assert.equal(b.incoming.phase,'confirmed')
+  reload()
+  issue('evade')
+  until(hit+66)
+  assert.equal(b.incoming.phase,'miss')
+  assert.ok(b.lastOwn<0)
+  reload()
+})
+
+test('Version 108 retains the original +54 counterstrike and rejects Evade',()=>{
+  const {b,hit,until,reject,reload}=patrol({legacy:true})
+  until(hit+42)
+  assert.ok(!Object.hasOwn(b,'incoming'))
+  reject('evade')
+  reload()
+  until(hit+54)
+  assert.equal(b.lastOwn,hit+54)
+  until(hit+66)
+  assert.equal(b.lastOwn,hit+54)
+  assert.equal(marks(b),1)
+  reload()
+})
+
+test('Exterior pass is absent before the close view and cannot change the outcome',()=>{
+  const {s,b,hit,until,issue,reload}=patrol()
+  until(hit+58)
+  assert.equal(incomingPass(s,.99),null)
+  until(hit+59)
+  const initial=structuredClone(s)
+  const path=incomingPass(s,.5)
+  assert.equal(path.type,'torpedo')
+  assert.equal(path.elapsed,.5)
+  assert.deepEqual(s,initial)
+  issue('evade')
+  until(hit+66)
+  const passing=incomingPass(s)
+  assert.ok(passing.depth>s.depth+8)
+  assert.ok(Math.hypot(passing.x-s.x,passing.y-s.y)>15)
+  assert.equal(b.incoming.phase,'miss')
+  reload()
+  until(hit+72)
+  assert.equal(incomingPass(s),null)
+  until(hit+104)
+  const events=b.incoming.history
+  assert.equal(events.length,5)
+  for(let i=0;i<40;i++)addReport(s,'Traffic')
+  const history=watchEntries(s,s.time,[])
+  for(const {time,line} of events){
+    assert.equal(history.lines.filter((l,i)=>l===line&&history.times[i]===time).length,1)
+  }
+  assert.ok(!watchEntries(s,hit+40,[]).lines.includes(events[1].line))
+})

@@ -27,6 +27,9 @@ export function watchEntries(state,last,frames){
       if(!entries.some(e=>e.time===event.time&&e.line===event.line))entries.push(event)
     }
   }
+  if(warWatch)for(const event of state.battle.incoming?.history??[]){
+    if(!entries.some(e=>e.time===event.time&&e.line===event.line))entries.push(event)
+  }
   frames?.forEach((frame,i)=>{
     if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})
     // Record the public approach once, regardless of time compression.

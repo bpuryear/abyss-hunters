@@ -1,3 +1,4 @@
+import {incomingCall} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall} from './escort-response.js'
 import {patchOffer,patchSeconds,patchSpeed} from './patch.js'
@@ -22,7 +23,11 @@ function entryEstimate(s,projection,offer){
 export function updateCrew(s,projection,$,act,expiry){
   const p=s.battle.patch,offer=patchOffer(s)
   const flight=flightCall(s)
-  const call=escortCall(s)??flight
+  const incoming=incomingCall(s)
+  const call=incoming?.[2]?incoming:escortCall(s)??incoming??flight
+  const evade=act('evade')
+  const view=act('viewIncoming')
+  view.hidden=evade.hidden=true
   const leave=act('breakOff')
   if(call&&!offer&&!expiry&&(!p?.remaining||call[2]||flight)){
     $('crewCall').hidden=false
@@ -30,7 +35,9 @@ export function updateCrew(s,projection,$,act,expiry){
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
     $('crewETA').textContent=flight&&s.time-p?.finished<6?p.result:p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
-    leave.hidden=!call[2]
+    view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
+    evade.hidden=call!==incoming||!call[2]
+    leave.hidden=call===incoming||!call[2]
     return
   }
   leave.hidden=true
@@ -47,7 +54,8 @@ export function updateCrew(s,projection,$,act,expiry){
   const name=key[0].toUpperCase()+key.slice(1)
   act('patch').hidden=act('declinePatch').hidden=!offer
   act('patch').disabled=!!offer?.unsafe
-  $('crewTask').textContent='Sable · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
+  const cause=offer&&s.battle.incoming?.phase==='hit'&&s.battle.incoming.at===s.battle.lastOwn?'Torpedo hit · ':''
+  $('crewTask').textContent=cause+'Sable · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
   $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':

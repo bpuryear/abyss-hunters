@@ -26,7 +26,7 @@ const maxInputs=16384,maxBytes=768*1024
 const automaticOffset=50
 // Same opening as 103. Only new wartime draws retire confirmed losses.
 // Earlier crews can have recorded selections of those renewed tracks.
-const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108
+const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -72,7 +72,7 @@ export function tryCrewAction(s,inputs,attempt){
 }
 
 function apply(s,key,value){
-  if(key==='breakOff')return value===null&&order(s,key)
+  if(key==='breakOff'||key==='evade')return value===null&&order(s,key)
   if(key==='crew201')return value===null&&continueCrew(s)
   if(key==='beat'&&s.battle.wake?.automatic)return false
   if(key==='volunteerSurvey')return value===null&&replaySurveyOrder(s)
@@ -117,7 +117,8 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     const [storedVersion,seed,time,inputs,check]=packet
     if(!Number.isInteger(storedVersion))return null
     const war=warMissions.includes(mission)
-    const response=storedVersion===responseVersion||storedVersion===flightVersion
+    const flight=storedVersion===flightVersion||storedVersion===incomingVersion
+    const response=storedVersion===responseVersion||flight
     const passage=storedVersion===passageVersion||response
     const warOpening=storedVersion===warSurveyVersion||passage
     if(warOpening&&!war)return null
@@ -149,7 +150,8 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
     const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
-    if(war&&storedVersion!==flightVersion)delete state.battle.flight
+    if(war&&storedVersion!==incomingVersion)delete state.battle.incoming
+    if(war&&!flight)delete state.battle.flight
     if(war&&!response)delete state.battle.response
     if(war&&storedVersion===103)state.battle.career.legacySurvey=true
     // A pre-accord journal already beyond the ending keeps the old return rules.
@@ -205,7 +207,7 @@ function packetFor(s,time,inputs){
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
   const c=s.battle.career
   // A vacant station after a loss still belongs to the new schedule.
-  const warVersion=Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
+  const warVersion=Object.hasOwn(s.battle,'incoming')?incomingVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
   const packet=[c?.war&&!c.legacySurvey?warVersion:storedVersion,s.battle.c.seed,time,inputs]
   packet.push(checksum(JSON.stringify(packet)))
   return JSON.stringify(packet)

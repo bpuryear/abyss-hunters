@@ -1,3 +1,4 @@
+import {evade} from './incoming-watch.js'
 import {breakOff} from './escort-response.js'
 import {updateContact,chooseRound,localSighting} from './contact-watch.js'
 import {prepare} from './breakwater.js'
@@ -143,6 +144,7 @@ export function order(s,key,value) {
     return true
   }
   if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
+  if(key==='evade')return value==null&&evade(s,report)
   if(key==='breakOff')return value==null&&breakOff(s,report)
   if(key==='submitSighting'){
     const card=localSighting(s,value)

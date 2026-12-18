@@ -2,6 +2,7 @@ import {warInventory} from './war-patrol.js'
 import {contactStatus,impactLine} from './contact-status.js'
 import './captain.css'
 import {weaponTrack} from './weapon-track.js'
+import {launchHold} from './incoming-watch.js'
 import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
 import {careerTask,counterstrikeTask} from './captain-watch.js'
@@ -63,7 +64,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','evade','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -2406,7 +2407,7 @@ function singleOrders(){
       </div>
       <dl class="warInstructions">
         <dt>Objective</dt><dd>${task}${optionalTargets?' · '+optionalTargets:''}</dd>
-        <dt>Weapons</dt><dd>${warInventory(b)}</dd>
+        <dt>Weapons</dt><dd>${warInventory(b)}${launchHold(s)?' · Launch suspended for '+launchHold(s)+'s':''}</dd>
         <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
       </dl>
       <p>Request a report in Contacts and select an assigned hostile. Reports expire after three minutes. Updating a track occupies the watch for 12 seconds.</p>
@@ -3186,6 +3187,16 @@ const actions={
     })
   },
   patch:()=>{if(order(s,'patch')){stopReason='';crewSound('crewStart');processCrew()}refresh()},
+  viewIncoming:async()=>{
+    if(s.battle?.incoming?.phase!=='confirmed')return
+    returnToSable()
+    if(!external)await actions.external()
+  },
+  evade:()=>{
+    if(!order(s,'evade'))return
+    crewSound('crewAck','Evading · Launches suspended')
+    refresh()
+  },
   breakOff:()=>{
     if(!order(s,'breakOff'))return
     crewSound('crewAck','Break off · Hold fire')
@@ -3921,7 +3932,7 @@ function tick(){
     }
     const supportEvent=priorJob>=0&&(s.battle.support.active<0||held!==suspended(s))
     const hunt=s.battle.flight?.phase==='hunt'&&s.battle.flight.history.at(-1).time===s.time
-    if(prefs.assist&&rate>1&&(hunt||s.battle.response?.warning===s.time&&!s.battle.response.outcome)){
+    if(prefs.assist&&rate>1&&(hunt||s.battle.incoming?.confirmed===s.time||s.battle.response?.warning===s.time&&!s.battle.response.outcome)){
       cancelSeek();rate=1;paused=true;acc=0
     }
     if(prefs.assist&&rate>1&&s.single&&(s.battle.lastOwn===s.time||finishing||supportEvent)){

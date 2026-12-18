@@ -95,3 +95,28 @@ The [Cold Waters manual](https://store.steampowered.com/manual/541210) distingui
 An independent Astra 6.3 reader correctly identified the revised assessment and manual orders but could not tell whether withdrawal would stop the hunt. The revised caption says the hunt continues either way. The reader also flagged Kelda near the gauges. Human comprehension, benefit of breaking off, competitive comparisons and M2 timing remain unverified.
 
 Run `node --test flight-watch.test.js escort-choice.test.js` for the absent-player clock, different assignments, overlapping work, launch continuity, log rollover and save boundaries. Run `npm run offline` then `node tools/flight-watch.mjs` for the [desktop replay](evidence/flight-watch/report.json) with [02:15](evidence/flight-watch/before.json) and [02:24](evidence/flight-watch/after.json) journals. Muted Linux Chromium with reduced motion, chart and pointer at 1440×900 120%, exterior and keyboard at 1920×1080 100%. The browser reloads the page during the hunt and plays to departure. Run `node tools/flight-cold.mjs` afterward for the [separate Chromium process check](evidence/flight-watch/cold.json) at 02:24. It verifies manual control, the crew message, the original log and the absence of a premature departure. Native performance remains untested.
+
+## Incoming torpedo
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#37](https://github.com/bpuryear/abyss-hunters/issues/37)
+
+Reid, Hunt Petrel, seed 7. Select Sonar at 00:00, 00:12, 00:24 and 00:36. Select Petrel and prepare Single at 00:48. Launch at 00:52. At 01:28 the first hit opens an uncertain Sonar warning. Prepare another Single at 02:04 and leave it ready. Start both paths at [02:09](evidence/incoming-watch/evade-before.json).
+
+| Crew evidence | Decision and consequence |
+| --- | --- |
+| [Possible torpedo](evidence/incoming-watch/chart-pointer-evade-warning.jpg) | No evasive order yet. An early follow-up sinking can end an uncertain warning. Otherwise the seeded game draw confirms one in three warnings. |
+| [Incoming at 02:10](evidence/incoming-watch/chart-pointer-evade-confirmed.jpg) | Order Evade or keep the launch available. View Sable is optional. Home keeps the focus on Sable. A confirmed threat survives a later sinking or report expiry. |
+| [Miss at 02:34](evidence/incoming-watch/chart-pointer-evade-outcome.jpg) | Evading immediately leaves 21 seconds of launch suspension. The prepared round and helm orders survive. The [saved game](evidence/incoming-watch/evade-after.json) permits launch again at 02:55 with the report still current. |
+| [Hit at 02:34](evidence/incoming-watch/chart-pointer-continue-outcome.jpg) | Continuing here opens one drive breach and the existing 18-second patch decision. [Same loaded tube](evidence/incoming-watch/continue-after.json). No additional 90-second retaliation. |
+
+The fictional decision lasts 24 seconds after confirmation. Launch suspension lasts 45 seconds from the order, never redirects an outgoing weapon and never renews a report. A track can still expire during the hold. The warning, outgoing order and breach have separate identities. Journal 109 replays the draw on the simulation clock. Journal 108 keeps the prior counterstrike.
+
+### Reproduction and limits
+
+Run `node --test incoming-watch.test.js war-sim.test.js audio154.test.js` for both sides of confirmation, one-second boundaries, legacy saves, competing shots, Watch rollover and Web Audio scheduling. Run `npm run offline` then `node tools/incoming-watch.mjs` for [four muted desktop replays](evidence/incoming-watch/report.json). Chart uses 1440×900 at 120% by pointer. Exterior uses 1920×1080 at 100% by keyboard. Both use reduced motion. Launch resumption after restoring the browser save is tested in simulation.
+
+Run `node tools/incoming-film.mjs` with Playwright FFmpeg installed for [a later decision at 02:27](evidence/incoming-watch/close.json). These two muted Linux Chromium captures use View Sable and Home before resuming. Evading here costs another 38 seconds of launch time after the miss. The boat-relative pass uses the existing Art torpedo and screw. It conveys no enemy position or bearing. Film timing reflects software rendering.
+
+[Pass clip](evidence/incoming-watch/pass.mp4) · [Damage clip](evidence/incoming-watch/hit.mp4) · [Miss in Watch](evidence/incoming-watch/pass-watch.jpg) · [Impact in Watch](evidence/incoming-watch/hit-watch.jpg). Clips are excerpts transcoded to H.264 at 12 fps, without changing playback speed. The pass can be hard to see against dark water. The effect and damage sites are separate, so exact contact with the damaged compartment remains unverified.
+
+A fresh Astra reader understood both clocks, the manual helm and the missed attack. They questioned whether the order was accepted when comparing the decision and outcome frames. The [immediate acknowledgement](evidence/incoming-watch/chart-pointer-evade-ordered.jpg) replaces the action. They also wanted a direction on the chart. The crew currently has no public bearing. Roadmap review, audible listening, native timing, human comprehension, and the wider service and second departure comparison remain open.

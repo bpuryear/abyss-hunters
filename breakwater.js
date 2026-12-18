@@ -1,3 +1,4 @@
+import {launchHold,warnIncoming,incomingTick} from './incoming-watch.js'
 import {flightTick} from './flight-watch.js'
 import {holdingFire,escortTick,warnEscort} from './escort-response.js'
 import {advancePassage,interruptPassage} from './escort-passage.js'
@@ -150,7 +151,7 @@ export function prepare(s,kind,report){
 }
 export function commit(s,report){
   const b=s.battle,v=s.contacts.find(v=>v.id===b.selected)
-  if(!available(s,v,b.prepared?.kind))return false
+  if(launchHold(s)||!available(s,v,b.prepared?.kind))return false
   if(b.career?.war){
     const tube=b.prepared
     if(tube?.id!==v.id||tube.readyAt>s.time)return false
@@ -179,6 +180,11 @@ export function commit(s,report){
   }
   const message=b.committedKind==='vls'?'VLS launched · '+v.name+'.':b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
   if(b.career?.war&&!v.loss){
+    if(v.kind==='sub'&&Object.hasOwn(b,'incoming')){
+      b.career.engagements.push({id:v.id,orderId:b.weapon.id})
+      log(s,report,message,'departure')
+      return true
+    }
     b.career.engagements.push({id:v.id,enemyAt:s.time+90})
     log(s,report,message+' Sink '+v.name+' within 90 s to prevent a counterstrike.','departure')
   }else log(s,report,message,'departure')
@@ -247,6 +253,7 @@ export function runTheatre(s,report,finish,random){
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
       if(v.id==='C05'&&v.loss===1)warnEscort(s,report)
+      if(v.kind==='sub'&&v.loss===1)warnIncoming(s,report)
       let prevented=false
       if(b.career?.war&&v.loss===2){
         const event=b.career.engagements.find(e=>e.id===v.id)
@@ -271,12 +278,13 @@ export function runTheatre(s,report,finish,random){
   // Each exposed contact has one chance to retaliate. Resolve simultaneous impacts first.
   escortTick(s,report)
   if(b.flight)flightTick(s,report)
+  const incoming=incomingTick(s,report,random)
   const retaliation=b.career?.war&&b.career.engagements.find(e=>e.enemyAt===s.time)
-  if(retaliation||!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
+  if(incoming||retaliation||!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
     if(retaliation)delete retaliation.enemyAt
-    else b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
-    if(retaliation||threats.length){
+    else if(!incoming)b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
+    if(incoming||retaliation||threats.length){
       b.lastOwn=s.time
       if(b.strain)b.impactAt=s.time
       log(s,report,'Sable hit. '+breach(b.own,random(s)),'breach')
@@ -293,7 +301,8 @@ export function runTheatre(s,report,finish,random){
   }
   if(b.prepared?.readyAt===s.time){
     const v=s.contacts.find(v=>v.id===b.prepared.id)
-    log(s,report,v.name+' · '+roundName(b.prepared.kind)+' ready. Awaiting launch order.','tubeReady')
+    const status=launchHold(s)?'Launch suspended · '+launchHold(s)+'s.':'Awaiting launch order.'
+    log(s,report,v.name+' · '+roundName(b.prepared.kind)+' ready. '+status,'tubeReady')
   }
   // Honor a result on the last second. Expiry does not issue helm orders.
   if(b.career){
