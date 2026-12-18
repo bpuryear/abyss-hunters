@@ -394,6 +394,9 @@ function krestaViews(){
     poses['Port bridge']=[[-4.8,13.5,-21.8],[-15,4,-15]]
     poses.Foredeck=[[0,8,-64],[15,18,-17]]
     poses.Radomes=[[4.4,18.2,-2],[27,4,-10]]
+    poses['Forward radar']=[[0,22.53,-20.41],[9,4.5,-19]]
+    poses['Aft radar']=[[0,19.62,27.85],[9,4.5,19]]
+    poses['Radar back']=[[0,20.38,27.1],[12,4.8,-14]]
     poses['Hull number']=[[8.3,3,-29.32],[16,.6,-1]]
   }
   const yumashev=!drozd&&(comparison||ship)

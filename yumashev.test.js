@@ -34,6 +34,34 @@ test('Yumashev keeps both overhanging wings, four lids per bank and all three pe
 
 for(const near of [true,false]){
   const level=near?'near':'distant'
+  test('Yumashev keeps four open Grom screens with full rims '+level,()=>{
+    const ship=navalModel({model:'kresta2'})
+    ship.userData.detail(near)
+    const c=Math.cos(.17),s=Math.sin(.17)
+    for(const [forward,height,d] of [[20.44,22.92,1],[-27.88,20.01,-1]]){
+      const axis=new Vector3(0,s,-d*c),up=new Vector3(0,c,d*s)
+      const ray=new Raycaster(new Vector3(),axis.clone().negate(),0,1)
+      for(const side of [-1,1]){
+        // Look along the tilted axis, stopping just behind the wire mesh.
+        function hit(out,rise){
+          ray.ray.origin.set(side*(2.76+out),height,-forward)
+            .addScaledVector(up,rise).addScaledVector(axis,.8)
+          return ray.intersectObject(ship.children[0]).length>0
+        }
+        const at=`at ${forward} m on side ${side}`
+        for(const a of [-1.2,-.6,0,.6,1.2])
+          assert.ok(hit(2.085*Math.cos(a),2.085*Math.sin(a)),`rim ${at}, angle ${a}`)
+        for(const rise of [-.414,0,.414])
+          assert.ok(hit(1.34,rise),`wire ${at}, rise ${rise}`)
+        // Intermediate horizontal strands disappear on the reduced mesh.
+        for(const rise of [-.61,-.207,.207,.61])
+          assert.equal(hit(1.34,rise),near,`secondary wire ${at}, rise ${rise}`)
+        for(const rise of [-.51,-.1,.1,.51])
+          assert.ok(!hit(1.34,rise),`opening ${at}, rise ${rise}`)
+      }
+    }
+  })
+
   test('Yumashev retains two pairs of recessed lights on each bridge wing and twelve supported raft cases '+level,()=>{
     const ship=navalModel({model:'kresta2'})
     ship.userData.detail(near)
