@@ -5,7 +5,7 @@ import {dirname,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
 
-const [file,out]=process.argv.slice(2)
+const [file,out,...models]=process.argv.slice(2)
 const body=await readFile(file)
 const assets=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const url='http://localhost/Abyss.html',errors=[]
@@ -38,6 +38,7 @@ async function patrol(model,label,count,quality='high'){
         while(root&&root.userData.naval!==model)root=root.parent
         if(!root||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
         if(window.hull?.frame!==frame)window.hull={frame,position:root.position.toArray(),
+          distance:camera.position.distanceTo(root.position),eye:root.worldToLocal(camera.position.clone()).toArray(),
           center:root.position.clone().project(camera).toArray(),parts:[],triangles:0}
         // Hash each local vertex range independently of ship motion and camera changes.
         const a=g.attributes.position.array,bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
@@ -46,8 +47,21 @@ async function patrol(model,label,count,quality='high'){
           for(let i=start*3;i<end*3;i++)h=Math.imul(h^bits[i],16777619)
           return h
         }
-        if(m.userData.fabric)window.hull.parts.push(digest(0,a.length/3))
-        else{
+        if(m.userData.fabric){
+          window.hull.cloth=digest(0,a.length/3)
+          window.hull.hoist=m.getWorldPosition(m.position.clone()).project(camera).toArray()
+        }else{
+          // Project actual vertices so an in-frame pivot cannot hide a clipped stern.
+          if(window.measureBeam){
+            let left=1,right=-1
+            const v=m.position.clone()
+            for(let i=0;i<a.length;i+=3){
+              const x=v.fromArray(a,i).applyMatrix4(m.matrixWorld).project(camera).x
+              left=Math.min(left,x)
+              right=Math.max(right,x)
+            }
+            window.hull.span=[left,right]
+          }
           window.hull.triangles+=r.info.render.triangles-triangles
           for(const [a,b] of ranges)window.hull.parts.push(digest(a,b))
         }
@@ -70,16 +84,23 @@ async function patrol(model,label,count,quality='high'){
     await row.press('Enter')
     if(await p.isVisible('#patrolDesk'))await key('Escape')
   }
-  async function frame(name,ms=1200){
-    await p.evaluate(()=>window.hull=null)
+  async function frame(name,ms=1200,save=true){
+    await p.evaluate(beam=>{window.hull=null;window.measureBeam=beam},name==='beam')
     await tick(ms)
     const h=await p.evaluate(()=>window.hull)
-    console.log(model,name,await p.textContent('#clock'),h?.triangles,h?.parts)
+    // Keep cloth last regardless of renderer draw order.
+    if(h?.cloth!==undefined)h.parts.push(h.cloth)
+    console.log(model,name,await p.textContent('#clock'),h?.triangles,h?.distance,h?.eye,h?.parts)
     assert.equal(h?.triangles,name==='economy'||quality==='economy'?distant:triangles)
-    assert.ok(h.center.every(v=>Math.abs(v)<1))
-    assert.equal(h.parts.length,name==='economy'&&pin?0:count)
-    assert.ok((await p.textContent(name==='beam'?'#subject':'#watch span')).includes(label))
-    if(['moving','beam','economy'].includes(name))await p.screenshot({path:out+'/'+model+'-'+name+'.jpg',quality:76})
+    if(name==='beam'){
+      console.log(model,'beam span',h.span)
+      assert.ok(h.span[0]>-.975&&h.span[1]<.975&&h.span[1]-h.span[0]>1)
+    }
+    const target=name==='detail'?h.hoist:h.center
+    assert.ok(target.every(v=>Math.abs(v)<1))
+    assert.equal(h.parts.length,name==='economy'?ranges.length:count)
+    assert.ok((await p.textContent(['beam','detail'].includes(name)?'#subject':'#watch span')).includes(label))
+    if(save&&['moving','beam','economy'].includes(name))await p.screenshot({path:out+'/'+model+'-'+name+'.jpg',quality:76})
     return h
   }
   await use('#newPatrol')
@@ -116,7 +137,7 @@ async function patrol(model,label,count,quality='high'){
   }
   await key('Space')
   // The pennant loops in two seconds. Type 42 needs four for both aft mounts.
-  const elapsed=batteries.length?4:1
+  const elapsed=batteries.length?(pin?3:4):1
   for(let i=1;i<elapsed;i++)await tick(1000)
   const moving=await frame('moving',1000)
   assert.notDeepEqual(moving.position,initial.position)
@@ -124,19 +145,22 @@ async function patrol(model,label,count,quality='high'){
   await key('Space')
   await p.waitForSelector('[data-act=pause].active')
   assert.equal(await p.textContent('#clock'),'00:0'+elapsed)
+  const paused=await frame('paused')
+  assert.deepEqual(paused.parts,moving.parts)
   await key('p')
   await p.selectOption('#orbit','beam')
   await tick()
-  await p.locator('#sea').dispatchEvent('wheel',{deltaY:-490})
+  await p.locator('#sea').dispatchEvent('wheel',{deltaY:-360})
   assert.deepEqual((await frame('beam')).parts,moving.parts)
   if(pin){
     await p.selectOption('#orbit','detail')
-    await tick()
-    assert.deepEqual((await p.evaluate(()=>window.hull)).parts,moving.parts)
+    assert.deepEqual((await frame('detail')).parts,moving.parts)
     await p.screenshot({path:out+'/'+model+'-detail.jpg',quality:84})
   }
   await key('Escape')
-  assert.deepEqual((await frame('returned')).parts,moving.parts)
+  const returned=await frame('returned')
+  assert.deepEqual(returned.parts,moving.parts)
+  assert.ok(Math.hypot(...returned.eye.map((v,i)=>v-paused.eye[i]))<1)
   await key('Home')
   await tick()
   assert.match(await p.textContent('#watch span'),/Sable/)
@@ -159,6 +183,24 @@ async function patrol(model,label,count,quality='high'){
   assert.equal(await journal(),saved)
   // playback.js poseBuffer aligns to the current tick on reload. Compare like endpoints below.
   console.log(model,'live to restored distance',Math.hypot(...restored.position.map((x,i)=>x-moving.position[i])))
+  if(pin&&batteries.length){
+    // The two distance gates are independent. Exercise them through normal
+    // follow zoom and viewport changes at the same paused patrol second.
+    await p.locator('#sea').dispatchEvent('wheel',{deltaY:820})
+    for(const [width,height,min,max] of [[908,960,650,900],[680,960,900,Infinity],[1440,900,0,650]]){
+      await p.evaluate(()=>window.hull=null)
+      await p.setViewportSize({width,height})
+      await tick()
+      await tick()
+      const h=await p.evaluate(()=>window.hull)
+      console.log(model,'range',width,h?.distance,h?.triangles,h?.parts,h?.cloth)
+      assert.ok(h.distance>=min&&h.distance<max)
+      assert.equal(h.triangles,min?distant:triangles)
+      assert.equal(h.cloth,min?undefined:moving.cloth)
+      assert.deepEqual(h.parts,(min===900?initial:moving).parts.slice(0,ranges.length))
+    }
+    assert.equal(await journal(),saved)
+  }
   await p.evaluate(()=>localStorage.setItem('options','{"quality":"economy"}'))
   await p.reload()
   await use(resume)
@@ -166,30 +208,39 @@ async function patrol(model,label,count,quality='high'){
   await follow()
   const low=await frame('economy')
   assert.deepEqual(low.position,restored.position)
-  if(!pin)assert.deepEqual(low.parts,initial.parts)
-  else{
-    // A focused deck photo is the exception to Economy's hidden cloth.
+  assert.deepEqual(low.parts,initial.parts.slice(0,ranges.length))
+  if(pin){
+    // Photo restores High even on Economy. Check the full hull and deck close-up.
     await key('p')
-    await p.selectOption('#orbit','detail')
-    await tick()
-    const close=await p.evaluate(()=>window.hull)
-    assert.equal(close.triangles,triangles)
-    assert.deepEqual(close.parts,moving.parts)
+    for(const angle of ['beam','detail']){
+      await p.selectOption('#orbit',angle)
+      assert.deepEqual((await frame(angle,1200,false)).parts,moving.parts)
+    }
     await key('Escape')
-    assert.deepEqual((await frame('economy')).parts,[])
+    const back=await frame('economy')
+    assert.deepEqual(back.parts,low.parts)
+    assert.ok(Math.hypot(...back.eye.map((v,i)=>v-low.eye[i]))<1)
   }
   assert.equal(await p.textContent('#clock'),'00:0'+elapsed)
   assert.equal(await journal(),saved)
   assert.deepEqual(errors,[])
   await p.close()
 }
+// Expected visible parts are independent of the packed records under test.
+const subjects=new Map(Object.entries({
+  ticonderoga:['Ticonderoga',9],nimitz:['Nimitz',1],
+  perry:['Oliver Hazard Perry',4],spruance:['Spruance',8],
+  type42:['Type 42',8],type22:['Type 22',8],
+  udaloy:['Udaloy I',12],sovremenny:['Sovremenny',12],
+  alfa:['Alfa',1],kilo:['Kilo',1],typhoon:['Typhoon',2],resolution:['Resolution',1]
+}))
 try{
-  if(!clip){
-    await patrol('ticonderoga','Ticonderoga',1)
-    await patrol('typhoon','Typhoon',2)
+  const selected=clip?['type42']:models.length?models:['ticonderoga','typhoon','type42']
+  for(const model of selected){
+    assert.ok(subjects.has(model),'Unknown patrol subject '+model)
+    await patrol(model,...subjects.get(model))
   }
-  await patrol('type42','Type 42',8)
-  if(clip)await patrol('type42','Type 42',8,'economy')
+  if(clip)await patrol('type42',...subjects.get('type42'),'economy')
 }finally{
   await browser.close()
 }

@@ -10,7 +10,7 @@ const {navalRegister,waveTwo,crossingHull}=await import(file('naval-register.js'
 const {weatherHull}=await import(file('weathering.js'))
 const {default:hulls}=await import(file('models/naval.json'),{with:{type:'json'}})
 const turns={alfa:[6],kilo:[4],resolution:[3],typhoon:[-3,3]}
-const sides={perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
+const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1]}
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
@@ -112,8 +112,23 @@ function audit(unit){
   assert.equal(geometry.drawRange.count,3*asset.triangles)
   if(pin)assert.ok(cloth.visible)
   const parts=screws??batteries
-  const row={rig:pin?'cloth':screws?'screw':batteries?'battery':'static',parts:parts?.length??Number(!!pin),
+  const row={name:unit.name,year:unit.year,nation:unit.nation,role:unit.role,
+    rig:pin&&parts?'mixed':pin?'cloth':screws?'screw':batteries?'battery':'static',parts:(parts?.length??0)+Number(!!pin),
     near:asset.triangles+(cloth?.geometry.index.count??0)/3,far:asset.distant,calls:[root.children.length,1],bytes:0}
+  // A changed attribute can belong entirely to culled fittings. Check
+  // how many triangles can actually appear at the intermediate distance.
+  if(batteries){
+    const indices=geometry.index.array.subarray(0,3*asset.distant)
+    row.distantMounts=batteries.map(({range:[start,joint,end]})=>{
+      const counts=[0,0]
+      for(let i=0;i<indices.length;i+=3){
+        const a=indices[i]
+        if(a>=start&&a<end)counts[Number(a>=joint)]++
+      }
+      assert.ok(counts.every(n=>n>0),'reduced hull lost a moving part at '+start)
+      return counts
+    })
+  }
   // Count backing stores once. Hull indices and attributes share a buffer.
   const buffers=new Set()
   for(const {geometry:g} of root.children){
@@ -122,52 +137,94 @@ function audit(unit){
   row.meshBytes=[...buffers].reduce((n,b)=>n+b.byteLength,0)
   if(!parts&&!pin)return row
 
-  const attrs=r=>['position','normal'].map(k=>r.children[pin?1:0].geometry.attributes[k])
-  const live=attrs(root),rest=live.map(a=>a.clone()),other=navalModel(unit)
+  const other=navalModel(unit)
+  const clone=attrs=>attrs.map(a=>a.clone())
   const compare=(left,right)=>left.forEach((a,i)=>assert.ok(bytes(a.array).equals(bytes(right[i].array))))
-  const pose=(t,near=true,loss=0,speed=8)=>pin?animate(t):animateDeck(t,speed,0,near,loss)
+  const channels=[]
+  function track(child,sample,start){
+    const attrs=r=>['position','normal'].map(k=>r.children[child].geometry.attributes[k])
+    const live=attrs(root),peer=attrs(other),rest=clone(live)
+    const channel={live,peer,rest,sample,start}
+    channels.push(channel)
+    return channel
+  }
+  const deck=parts&&track(0,t=>animateDeck(t,8,0,true,0),3*(screws?.[0].start??batteries[0].range[0]))
+  const flag=pin&&track(1,animate,0)
+  const pose=(t,near=true,loss=0,speed=8)=>{
+    animateDeck?.(t,speed,0,near,loss)
+    animate?.(t)
+  }
+  const versions=()=>channels.flatMap(c=>c.live.map(a=>a.version))
+  function paused(sample){
+    const before=versions()
+    sample()
+    assert.deepEqual(versions(),before)
+  }
   const t=screws ? .79 : 3.5
   pose(t)
-  compare(attrs(other),rest)
-  const active=live.map(a=>a.clone())
-  if(parts)checkAxes(parts,rest,live,t)
-  else {
-    assert.ok(!bytes(live[0].array).equals(bytes(rest[0].array)))
-    for(let i=0;i<10;i+=2)assert.deepEqual(vector(live[0],i),vector(rest[0],i))
+  for(const c of channels){
+    compare(c.peer,c.rest)
+    c.active=clone(c.live)
+    c.bytes=0
+    for(const a of c.live){
+      const {start}=c,count=a.array.length-start
+      if(c===deck)assert.deepEqual(a.updateRanges,[{start,count}])
+      c.bytes+=count*a.array.BYTES_PER_ELEMENT
+    }
+    row.bytes+=c.bytes
   }
-  const versions=()=>live.map(a=>a.version)
-  const before=versions()
-  pose(t)
-  assert.deepEqual(versions(),before)
-  for(const a of live){
-    const start=3*(screws?.[0].start??batteries?.[0].range[0]??0)
-    if(parts)assert.deepEqual(a.updateRanges,[{start,count:a.array.length-start}])
-    row.bytes+=(a.array.length-start)*a.array.BYTES_PER_ELEMENT
+  if(deck)checkAxes(parts,deck.rest,deck.live,t)
+  if(flag){
+    const [p]=flag.live,[initial]=flag.rest
+    assert.ok(!bytes(p.array).equals(bytes(initial.array)))
+    for(let i=0;i<10;i+=2)assert.deepEqual(vector(p,i),vector(initial,i))
   }
+  paused(()=>pose(t))
+  // Between 650 and 900 m, only the deck still samples the patrol clock.
   detail(false)
+  pose(5)
+  if(deck)checkAxes(parts,deck.rest,deck.live,5)
+  if(flag)compare(flag.live,flag.active)
+  paused(()=>pose(5))
   pose(5,false)
-  compare(live,pin?active:rest)
+  if(deck)compare(deck.live,deck.rest)
+  if(flag)compare(flag.live,flag.active)
   detail(true)
   pose(5)
-  if(parts){
-    pose(5,true,1)
-    compare(live,rest)
+  if(deck){
+    pose(5.25,true,1)
+    compare(deck.live,deck.rest)
+    paused(()=>pose(5.25,true,1))
+    if(flag){
+      other.userData.animate(5.25)
+      compare(flag.live,flag.peer)
+    }
     if(screws){
       pose(5)
       pose(5,true,0,0)
-      compare(live,rest)
+      compare(deck.live,deck.rest)
     }
   }
   pose(t)
-  compare(live,active)
+  for(const c of channels)compare(c.live,c.active)
   const fresh=other.userData
   fresh.detail(true)
-  if(pin)fresh.animate(t)
-  else fresh.animateDeck(t,8,0,true,0)
-  compare(attrs(other),active)
-  row.activeUs=median(pose)
-  row.quietUs=median(()=>pose(t))
-  compare(attrs(other),active)
+  fresh.animateDeck?.(t,8,0,true,0)
+  fresh.animate?.(t)
+  for(const c of channels)compare(c.peer,c.active)
+  function timing(sample){
+    const activeUs=median(sample)
+    sample(t)
+    return {activeUs,quietUs:median(()=>sample(t))}
+  }
+  Object.assign(row,timing(pose))
+  if(deck&&flag){
+    row.deck={bytes:deck.bytes,...timing(deck.sample)}
+    compare(flag.live,flag.active)
+    row.flag={bytes:flag.bytes,...timing(flag.sample)}
+    compare(deck.live,deck.active)
+  }
+  for(const c of channels)compare(c.peer,c.active)
   return row
 }
 
@@ -179,6 +236,9 @@ for(const unit of navalRegister){
   catch(error){console.error(unit.model);throw error}
 }
 const count=rig=>Object.values(models).filter(m=>m.rig===rig).length
-const result={choices:Object.keys(models).length,cloth:count('cloth'),screws:count('screw'),batteries:count('battery')}
-assert.deepEqual(result,{choices:63,cloth:25,screws:4,batteries:6})
+const mixed=count('mixed'),batteries=count('battery')+mixed,cloth=count('cloth')+mixed
+const result={choices:Object.keys(models).length,animated:navalRegister.length-count('static'),
+  cloth,screws:count('screw'),shafts:Object.values(turns).flat().length,
+  batteries,mounts:Object.values(sides).flat().length,mixed}
+assert.deepEqual(result,{choices:63,animated:35,cloth:25,screws:4,shafts:5,batteries:7,mounts:30,mixed:1})
 console.log(JSON.stringify({...result,models}))

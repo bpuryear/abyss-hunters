@@ -1,10 +1,18 @@
 {
  "choices": 63,
+ "animated": 35,
  "cloth": 25,
  "screws": 4,
- "batteries": 6,
+ "shafts": 5,
+ "batteries": 7,
+ "mounts": 30,
+ "mixed": 1,
  "models": {
   "losangeles": {
+   "name": "Los Angeles",
+   "year": 1987,
+   "nation": "US",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 15168,
@@ -17,6 +25,10 @@
    "meshBytes": 654072
   },
   "sturgeon": {
+   "name": "Sturgeon",
+   "year": 1987,
+   "nation": "US",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 16632,
@@ -29,6 +41,10 @@
    "meshBytes": 727464
   },
   "swiftsure": {
+   "name": "Swiftsure",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 15604,
@@ -41,6 +57,10 @@
    "meshBytes": 651264
   },
   "foxtrot": {
+   "name": "Foxtrot",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 12716,
@@ -53,6 +73,10 @@
    "meshBytes": 573000
   },
   "tango": {
+   "name": "Tango",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 11064,
@@ -65,6 +89,10 @@
    "meshBytes": 502296
   },
   "oscar": {
+   "name": "Oscar I",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 12232,
@@ -77,6 +105,10 @@
    "meshBytes": 547176
   },
   "perry": {
+   "name": "Oliver Hazard Perry",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "battery",
    "parts": 2,
    "near": 21999,
@@ -86,11 +118,25 @@
     1
    ],
    "bytes": 123750,
+   "distantMounts": [
+    [
+     1032,
+     596
+    ],
+    [
+     572,
+     164
+    ]
+   ],
    "meshBytes": 1092882,
-   "activeUs": 215.976,
-   "quietUs": 0.063
+   "activeUs": 122.11,
+   "quietUs": 0.04
   },
   "spruance": {
+   "name": "Spruance",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "battery",
    "parts": 4,
    "near": 33524,
@@ -100,11 +146,33 @@
     1
    ],
    "bytes": 241992,
+   "distantMounts": [
+    [
+     724,
+     622
+    ],
+    [
+     724,
+     622
+    ],
+    [
+     572,
+     164
+    ],
+    [
+     572,
+     164
+    ]
+   ],
    "meshBytes": 1646472,
-   "activeUs": 231.91,
+   "activeUs": 169.317,
    "quietUs": 0.03
   },
   "type42": {
+   "name": "Type 42",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Escort",
    "rig": "battery",
    "parts": 4,
    "near": 30542,
@@ -114,11 +182,33 @@
     1
    ],
    "bytes": 283050,
+   "distantMounts": [
+    [
+     1124,
+     796
+    ],
+    [
+     364,
+     1056
+    ],
+    [
+     156,
+     496
+    ],
+    [
+     156,
+     496
+    ]
+   ],
    "meshBytes": 1464036,
-   "activeUs": 254.236,
-   "quietUs": 0.028
+   "activeUs": 235.223,
+   "quietUs": 0.03
   },
   "type22": {
+   "name": "Type 22",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Escort",
    "rig": "battery",
    "parts": 4,
    "near": 31350,
@@ -128,11 +218,33 @@
     1
    ],
    "bytes": 268992,
+   "distantMounts": [
+    [
+     28,
+     296
+    ],
+    [
+     28,
+     296
+    ],
+    [
+     156,
+     496
+    ],
+    [
+     156,
+     496
+    ]
+   ],
    "meshBytes": 1545036,
-   "activeUs": 213.601,
-   "quietUs": 0.026
+   "activeUs": 210.036,
+   "quietUs": 0.03
   },
   "udaloy": {
+   "name": "Udaloy I",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Escort",
    "rig": "battery",
    "parts": 6,
    "near": 24804,
@@ -142,11 +254,41 @@
     1
    ],
    "bytes": 256608,
+   "distantMounts": [
+    [
+     600,
+     476
+    ],
+    [
+     600,
+     476
+    ],
+    [
+     508,
+     136
+    ],
+    [
+     508,
+     136
+    ],
+    [
+     508,
+     136
+    ],
+    [
+     508,
+     136
+    ]
+   ],
    "meshBytes": 1192176,
-   "activeUs": 160.573,
-   "quietUs": 0.026
+   "activeUs": 156.123,
+   "quietUs": 0.031
   },
   "sovremenny": {
+   "name": "Sovremenny",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Escort",
    "rig": "battery",
    "parts": 6,
    "near": 26618,
@@ -156,11 +298,41 @@
     1
    ],
    "bytes": 348318,
+   "distantMounts": [
+    [
+     738,
+     1256
+    ],
+    [
+     738,
+     1256
+    ],
+    [
+     508,
+     136
+    ],
+    [
+     508,
+     136
+    ],
+    [
+     508,
+     136
+    ],
+    [
+     508,
+     136
+    ]
+   ],
    "meshBytes": 1283220,
-   "activeUs": 143.956,
-   "quietUs": 0.03
+   "activeUs": 150.045,
+   "quietUs": 0.031
   },
   "alfa": {
+   "name": "Alfa",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Submarine",
    "rig": "screw",
    "parts": 1,
    "near": 9390,
@@ -171,10 +343,14 @@
    ],
    "bytes": 17046,
    "meshBytes": 346764,
-   "activeUs": 8.973,
-   "quietUs": 0.019
+   "activeUs": 25.514,
+   "quietUs": 0.026
   },
   "kilo": {
+   "name": "Kilo",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Submarine",
    "rig": "screw",
    "parts": 1,
    "near": 9822,
@@ -185,10 +361,14 @@
    ],
    "bytes": 19908,
    "meshBytes": 362556,
-   "activeUs": 8.313,
-   "quietUs": 0.019
+   "activeUs": 9.141,
+   "quietUs": 0.023
   },
   "typhoon": {
+   "name": "Typhoon",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Submarine",
    "rig": "screw",
    "parts": 2,
    "near": 15732,
@@ -199,10 +379,14 @@
    ],
    "bytes": 45594,
    "meshBytes": 623616,
-   "activeUs": 36.398,
-   "quietUs": 0.019
+   "activeUs": 35.229,
+   "quietUs": 0.02
   },
   "resolution": {
+   "name": "Resolution",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Submarine",
    "rig": "screw",
    "parts": 1,
    "near": 11842,
@@ -213,10 +397,14 @@
    ],
    "bytes": 23688,
    "meshBytes": 453276,
-   "activeUs": 14.107,
-   "quietUs": 0.018
+   "activeUs": 12.66,
+   "quietUs": 0.019
   },
   "emory": {
+   "name": "Emory S. Land",
+   "year": 1987,
+   "nation": "US",
+   "role": "Tender",
    "rig": "static",
    "parts": 0,
    "near": 22514,
@@ -229,6 +417,10 @@
    "meshBytes": 1197468
   },
   "yellowstone": {
+   "name": "Yellowstone",
+   "year": 1987,
+   "nation": "US",
+   "role": "Tender",
    "rig": "static",
    "parts": 0,
    "near": 20814,
@@ -241,6 +433,10 @@
    "meshBytes": 1105956
   },
   "ugra": {
+   "name": "Ugra",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Tender",
    "rig": "static",
    "parts": 0,
    "near": 19432,
@@ -253,6 +449,10 @@
    "meshBytes": 1031808
   },
   "edenton": {
+   "name": "Edenton",
+   "year": 1987,
+   "nation": "US",
+   "role": "Tug",
    "rig": "static",
    "parts": 0,
    "near": 12908,
@@ -265,6 +465,10 @@
    "meshBytes": 651720
   },
   "nimitz": {
+   "name": "Nimitz",
+   "year": 1987,
+   "nation": "US",
+   "role": "Carrier",
    "rig": "cloth",
    "parts": 1,
    "near": 17280,
@@ -275,10 +479,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 905280,
-   "activeUs": 18.898,
+   "activeUs": 18.619,
    "quietUs": 0.021
   },
   "forrestal": {
+   "name": "Forrestal",
+   "year": 1987,
+   "nation": "US",
+   "role": "Carrier",
    "rig": "cloth",
    "parts": 1,
    "near": 17146,
@@ -289,10 +497,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 899004,
-   "activeUs": 12.794,
+   "activeUs": 14.211,
    "quietUs": 0.021
   },
   "kittyhawk": {
+   "name": "Kitty Hawk",
+   "year": 1987,
+   "nation": "US",
+   "role": "Carrier",
    "rig": "cloth",
    "parts": 1,
    "near": 17808,
@@ -303,10 +515,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 933024,
-   "activeUs": 9.636,
+   "activeUs": 10.192,
    "quietUs": 0.021
   },
   "kiev": {
+   "name": "Kiev",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Carrier",
    "rig": "cloth",
    "parts": 1,
    "near": 18310,
@@ -317,10 +533,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 954852,
-   "activeUs": 9.631,
-   "quietUs": 0.016
+   "activeUs": 10.18,
+   "quietUs": 0.022
   },
   "kirov": {
+   "name": "Kirov",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 24450,
@@ -331,10 +551,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 1297980,
-   "activeUs": 10.746,
-   "quietUs": 0.016
+   "activeUs": 10.119,
+   "quietUs": 0.017
   },
   "kresta1": {
+   "name": "Kresta I",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 18718,
@@ -345,10 +569,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 994212,
-   "activeUs": 16.85,
-   "quietUs": 0.028
+   "activeUs": 10.375,
+   "quietUs": 0.023
   },
   "kresta2": {
+   "name": "Kresta II",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 18590,
@@ -359,10 +587,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 985044,
-   "activeUs": 9.559,
-   "quietUs": 0.016
+   "activeUs": 10.277,
+   "quietUs": 0.024
   },
   "kynda": {
+   "name": "Kynda",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 13790,
@@ -373,24 +605,60 @@
    ],
    "bytes": 3840,
    "meshBytes": 727140,
-   "activeUs": 9.832,
-   "quietUs": 0.016
+   "activeUs": 10.346,
+   "quietUs": 0.024
   },
   "ticonderoga": {
-   "rig": "cloth",
-   "parts": 1,
-   "near": 16994,
-   "far": 11418,
+   "name": "Ticonderoga",
+   "year": 1987,
+   "nation": "US",
+   "role": "Cruiser",
+   "rig": "mixed",
+   "parts": 5,
+   "near": 24390,
+   "far": 16806,
    "calls": [
     2,
     1
    ],
-   "bytes": 3840,
-   "meshBytes": 855708,
-   "activeUs": 9.657,
-   "quietUs": 0.016
+   "bytes": 132000,
+   "distantMounts": [
+    [
+     608,
+     370
+    ],
+    [
+     132,
+     412
+    ],
+    [
+     132,
+     412
+    ],
+    [
+     608,
+     370
+    ]
+   ],
+   "meshBytes": 1212644,
+   "activeUs": 121.399,
+   "quietUs": 0.031,
+   "deck": {
+    "bytes": 128160,
+    "activeUs": 106.204,
+    "quietUs": 0.029
+   },
+   "flag": {
+    "bytes": 3840,
+    "activeUs": 10.123,
+    "quietUs": 0.014
+   }
   },
   "longbeach": {
+   "name": "Long Beach",
+   "year": 1987,
+   "nation": "US",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 17250,
@@ -401,10 +669,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 906828,
-   "activeUs": 9.554,
-   "quietUs": 0.016
+   "activeUs": 10.141,
+   "quietUs": 0.023
   },
   "belknap": {
+   "name": "Belknap",
+   "year": 1987,
+   "nation": "US",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 13822,
@@ -415,10 +687,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 725748,
-   "activeUs": 9.666,
-   "quietUs": 0.016
+   "activeUs": 10.181,
+   "quietUs": 0.023
   },
   "leahy": {
+   "name": "Leahy",
+   "year": 1987,
+   "nation": "US",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 13258,
@@ -429,10 +705,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 694092,
-   "activeUs": 9.576,
-   "quietUs": 0.016
+   "activeUs": 10.186,
+   "quietUs": 0.023
   },
   "virginia": {
+   "name": "Virginia",
+   "year": 1987,
+   "nation": "US",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 14698,
@@ -443,10 +723,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 762924,
-   "activeUs": 9.551,
-   "quietUs": 0.016
+   "activeUs": 10.141,
+   "quietUs": 0.023
   },
   "california": {
+   "name": "California",
+   "year": 1987,
+   "nation": "US",
+   "role": "Cruiser",
    "rig": "cloth",
    "parts": 1,
    "near": 15440,
@@ -457,10 +741,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 803376,
-   "activeUs": 9.596,
-   "quietUs": 0.016
+   "activeUs": 10.165,
+   "quietUs": 0.023
   },
   "leander": {
+   "name": "Leander",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 16574,
@@ -471,10 +759,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 856692,
-   "activeUs": 9.561,
-   "quietUs": 0.016
+   "activeUs": 10.21,
+   "quietUs": 0.023
   },
   "type21": {
+   "name": "Type 21",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 15646,
@@ -485,10 +777,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 810948,
-   "activeUs": 9.824,
-   "quietUs": 0.016
+   "activeUs": 10.175,
+   "quietUs": 0.023
   },
   "bristol": {
+   "name": "Bristol",
+   "year": 1987,
+   "nation": "UK",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 20894,
@@ -499,10 +795,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 1051620,
-   "activeUs": 9.841,
-   "quietUs": 0.016
+   "activeUs": 10.218,
+   "quietUs": 0.023
   },
   "kashin": {
+   "name": "Kashin",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 19412,
@@ -513,10 +813,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 1007256,
-   "activeUs": 9.803,
-   "quietUs": 0.016
+   "activeUs": 10.153,
+   "quietUs": 0.023
   },
   "grisha": {
+   "name": "Grisha III",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 12870,
@@ -527,10 +831,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 668052,
-   "activeUs": 9.755,
-   "quietUs": 0.017
+   "activeUs": 10.102,
+   "quietUs": 0.023
   },
   "petya": {
+   "name": "Petya",
+   "year": 1987,
+   "nation": "USSR",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 12838,
@@ -541,10 +849,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 665364,
-   "activeUs": 9.75,
-   "quietUs": 0.016
+   "activeUs": 10.093,
+   "quietUs": 0.023
   },
   "kidd": {
+   "name": "Kidd",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 16216,
@@ -555,10 +867,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 854544,
-   "activeUs": 10.325,
-   "quietUs": 0.016
+   "activeUs": 10.315,
+   "quietUs": 0.023
   },
   "knox": {
+   "name": "Knox",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 12216,
@@ -569,10 +885,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 638880,
-   "activeUs": 9.708,
-   "quietUs": 0.016
+   "activeUs": 10.267,
+   "quietUs": 0.023
   },
   "garcia": {
+   "name": "Garcia",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 11852,
@@ -583,10 +903,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 619608,
-   "activeUs": 29.102,
+   "activeUs": 10.228,
    "quietUs": 0.023
   },
   "brooke": {
+   "name": "Brooke",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 10868,
@@ -597,10 +921,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 566040,
-   "activeUs": 12.047,
+   "activeUs": 10.251,
    "quietUs": 0.023
   },
   "adams": {
+   "name": "Charles F. Adams",
+   "year": 1987,
+   "nation": "US",
+   "role": "Escort",
    "rig": "cloth",
    "parts": 1,
    "near": 12792,
@@ -611,10 +939,14 @@
    ],
    "bytes": 3840,
    "meshBytes": 673344,
-   "activeUs": 9.826,
-   "quietUs": 0.022
+   "activeUs": 10.297,
+   "quietUs": 0.023
   },
   "u27": {
+   "name": "U-27",
+   "year": 1917,
+   "nation": "Austria-Hungary",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 10990,
@@ -627,6 +959,10 @@
    "meshBytes": 570612
   },
   "eclass": {
+   "name": "E class",
+   "year": 1917,
+   "nation": "UK",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 13188,
@@ -639,6 +975,10 @@
    "meshBytes": 688248
   },
   "huszar": {
+   "name": "Huszár",
+   "year": 1917,
+   "nation": "Austria-Hungary",
+   "role": "Destroyer",
    "rig": "static",
    "parts": 0,
    "near": 8214,
@@ -651,6 +991,10 @@
    "meshBytes": 398100
   },
   "sloop": {
+   "name": "Flower sloop",
+   "year": 1917,
+   "nation": "UK",
+   "role": "Sloop",
    "rig": "static",
    "parts": 0,
    "near": 9084,
@@ -663,6 +1007,10 @@
    "meshBytes": 446904
   },
   "novara": {
+   "name": "Novara",
+   "year": 1917,
+   "nation": "Austria-Hungary",
+   "role": "Cruiser",
    "rig": "static",
    "parts": 0,
    "near": 14080,
@@ -675,6 +1023,10 @@
    "meshBytes": 690816
   },
   "gaa": {
+   "name": "Gäa",
+   "year": 1917,
+   "nation": "Austria-Hungary",
+   "role": "Tender",
    "rig": "static",
    "parts": 0,
    "near": 13960,
@@ -687,6 +1039,10 @@
    "meshBytes": 692832
   },
   "viic": {
+   "name": "Type VIIC",
+   "year": 1943,
+   "nation": "Germany",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 15554,
@@ -699,6 +1055,10 @@
    "meshBytes": 809964
   },
   "tclass": {
+   "name": "T class",
+   "year": 1943,
+   "nation": "UK",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 14466,
@@ -711,6 +1071,10 @@
    "meshBytes": 753228
   },
   "z36": {
+   "name": "Type 1936A",
+   "year": 1943,
+   "nation": "Germany",
+   "role": "Destroyer",
    "rig": "static",
    "parts": 0,
    "near": 15142,
@@ -723,6 +1087,10 @@
    "meshBytes": 774660
   },
   "flower": {
+   "name": "Flower corvette",
+   "year": 1943,
+   "nation": "Canada",
+   "role": "Corvette",
    "rig": "static",
    "parts": 0,
    "near": 9437,
@@ -735,6 +1103,10 @@
    "meshBytes": 489318
   },
   "river": {
+   "name": "River",
+   "year": 1943,
+   "nation": "UK",
+   "role": "Frigate",
    "rig": "static",
    "parts": 0,
    "near": 11399,
@@ -747,6 +1119,10 @@
    "meshBytes": 587682
   },
   "tribal": {
+   "name": "Tribal",
+   "year": 1943,
+   "nation": "UK",
+   "role": "Destroyer",
    "rig": "static",
    "parts": 0,
    "near": 13389,
@@ -759,6 +1135,10 @@
    "meshBytes": 686214
   },
   "b1": {
+   "name": "Type B1",
+   "year": 1944,
+   "nation": "Japan",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 12212,
@@ -771,6 +1151,10 @@
    "meshBytes": 633816
   },
   "gato": {
+   "name": "Gato",
+   "year": 1944,
+   "nation": "US",
+   "role": "Submarine",
    "rig": "static",
    "parts": 0,
    "near": 12432,
@@ -783,6 +1167,10 @@
    "meshBytes": 647040
   },
   "essex": {
+   "name": "Essex",
+   "year": 1944,
+   "nation": "US",
+   "role": "Carrier",
    "rig": "static",
    "parts": 0,
    "near": 15404,
@@ -795,6 +1183,10 @@
    "meshBytes": 807384
   },
   "casablanca": {
+   "name": "Casablanca",
+   "year": 1944,
+   "nation": "US",
+   "role": "Carrier",
    "rig": "static",
    "parts": 0,
    "near": 11710,
@@ -807,6 +1199,10 @@
    "meshBytes": 607188
   },
   "cimarron": {
+   "name": "Cimarron",
+   "year": 1944,
+   "nation": "US",
+   "role": "Oiler",
    "rig": "static",
    "parts": 0,
    "near": 16868,
@@ -819,6 +1215,10 @@
    "meshBytes": 854760
   },
   "lst": {
+   "name": "LST-1",
+   "year": 1944,
+   "nation": "US",
+   "role": "Landing ship",
    "rig": "static",
    "parts": 0,
    "near": 8236,
