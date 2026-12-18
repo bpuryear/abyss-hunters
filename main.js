@@ -2239,12 +2239,13 @@ function photoSubject(){
   $('boforsAngle').hidden=!bofors
   const available=local&&(waveTwo.includes(unit)||lamp||bofors)
   $('detailAngle').hidden=!available
-  for(const view of ['volna','volnab','ak726','ak726b']){
+  for(const view of render.sovietAngles){
     const option=$(view+'Angle')
     option.hidden=!available||!render.hasSovietMount(unit,view)
     if(option.hidden&&$('orbit').value===view)$('orbit').value='quarter'
   }
   if(available){
+    $('shtormbAngle').textContent=unit.model==='kiev'?'M-11 Shtorm starboard':'M-11 Shtorm aft'
     const stepped=unit.model==='kynda'
     $('volnaAngle').textContent=stepped?'M-1 Volna':'M-1 Volna forward'
     $('ak726Angle').textContent=stepped?'AK-726 upper':'AK-726 forward'

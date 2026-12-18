@@ -184,6 +184,41 @@ def flight(z):
         bomb_thrower(s*5.98,-49,h)
 
 
+def missile_decks(h):
+    # 688 bow view for the low housings. The 657 port quarter shows the
+    # red paint carried up the plinth and waterways, and a ladder abaft
+    # the RBU pair. Locations estimated, less distinct on the after deck.
+    for y in (43,-39):
+        post(0,y,h,2.95,.39,oxide,20)
+        post(0,y,h+.39,3.01,.09,'b26046',20)
+        post(0,y,h+.48,2.66,.22,shade,20)
+    for s in sides:
+        # Low toe plates following the taper just inside the stanchions.
+        for a,b,x,w in [(35,52,7.62,6.09),(-44,-33,6.66,6.66)]:
+            edge=[(x-.07,a),(x+.07,a),(w+.07,b),(w-.07,b)]
+            loft([[(s*u,v,z) for u,v in edge[::s]] for z in (h,h+.24)],
+                 oxide,'b26046')
+        # Lidded lockers on dark plinths.
+        for x,y in [(5.26,36.84),(4.93,-34.13)]:
+            box(s*x,y,h,1.35,2.55,.19,deck)
+            box(s*x,y,h+.19,1.48,2.71,1.02,steel)
+            box(s*x,y,h+1.21,1.56,2.79,.11,pale)
+            box(s*(x+.75),y,h+.87,.06,.33,.12,shade)
+
+        def side(y):
+            return s*(7.81-(y-35)*1.5/17)
+
+        for y in (37.6,39.78,46.8,49.02):
+            x=side(y)
+            rod((x-.04*s,y,h-1.16),(x+.09*s,y,h-1.16),.19,ink,6)
+        for y in (43.83,44.48):
+            box(side(y)+.07*s,y,h-3,.18,.09,3.61,pale)
+        for i in range(9):
+            z=h-2.73+i*.32
+            rod((side(43.83)+.15*s,43.83,z),(side(44.48)+.15*s,44.48,z),
+                .045,ash,3)
+
+
 def draw(z):
     from kresta_masts import pair
     flight(z)
@@ -217,7 +252,9 @@ def draw(z):
             rail((s*w,a,h),(s*w,b,h))
         for y in (-43,-35.55,22):
             door(s*(6.86 if y<0 else 7.83),y,z,s)
-        rail((s*7.77,35,h),(s*6.24,52,h))
+        # Break the lifelines at the side ladder.
+        rail((s*7.77,35,h),(s*7.01,43.56,h))
+        rail((s*6.89,44.75,h),(s*6.24,52,h))
         for y in (-42,-33,-28,23,26,29,32):
             x=s*(6.86 if y<0 else 7.84)
             rod((x,y,z+1.84),(x+s*.13,y,z+1.84),.194,ink,8)
@@ -231,9 +268,7 @@ def draw(z):
         for y in (11,15):
             box(s*4.48,y,z,.18,3.34,2.84,shade)
         rail((s*3.56,-30,h+3),(s*3.56,-24,h+3))
-    for y in (43,-39):
-        post(0,y,h,2.95,.48,steel,20)
-        post(0,y,h+.48,2.66,.22,shade,20)
+    missile_decks(h)
     pin=pair('kresta2',(1,z+6),(-10,h))
     return pin,[('shtorm',0,43,h+.7,0,1),('shtorm',0,-39,h+.7,0,-1),
                 ('ak725',-6,-23,h+.06,-1,0),('ak725',6,-23,h+.06,1,0)]

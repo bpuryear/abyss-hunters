@@ -132,7 +132,6 @@ for key,L,B,D,Z,rise,stern in [
     ('kresta2',79.25,8.45,6,5.87,3.4,.708),
     ('kynda',71.35,7.9,5.3,6.05,2,.639)]:
     if selected and key not in selected:continue
-    base.escort_726=key=='kynda'
     begin(key,2*L)
     if key=='kirov':
         import orlan

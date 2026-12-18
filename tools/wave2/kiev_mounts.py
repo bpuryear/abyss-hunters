@@ -13,7 +13,7 @@ class CloseIn:
         ak630.draw(compact_painter(),pivot_y=.48)
 
 
-def gallery(s,x,y,z,r,reach):
+def gallery(s,x,y,z,r,reach,launcher=False):
     # Shared shelf for a pair, or the deeper single launcher well.
     def point(u,v,h=0):
         return (s*(x+u),y+v,z+h)
@@ -28,8 +28,31 @@ def gallery(s,x,y,z,r,reach):
                     [(10-x,-3.8),(reach-5,-3.8),(reach-.2,-.51),(10-x,-.51)]][::-s]
         loft([web(-.09),web(.09)],shade)
         rod(point(reach-5,d,-3.8),point(reach-.2,d,-.51),.13,steel,4)
-    for a,d in zip(edge,edge[1:]):
-        rail(point(*a),point(*d),.65)
+    if launcher:
+        # Estimated ribbed apron and socket trunk below the two deck covers.
+        # Framing reference only: missilery.info/files/m/shtorm/minsk.jpg.
+        box(*point(-2.3,0,-3.72),6.6,5.45,3.2,shade,.44)
+        box(*point(-2.3,0,-3.59),6.72,5.57,.16,steel,.49)
+        box(*point(reach-.46,0,-1.04),.27,6,.51,shade)
+        box(*point(reach-.43,0,-1.09),.42,6.1,.1,steel)
+        for i in range(-3,4):
+            box(*point(reach-.25,i*.96,-1),.17,.09,.48,steel)
+        # Continuous toe plate with three courses of rail. Share corner
+        # stanchions across the clipped ends of the shelf.
+        for a,d in zip(edge,edge[1:]):
+            p,q=V(point(*a)),V(point(*d))
+            count=ceil((q-p).length/1.65)
+            for i in range(count):
+                post(*p.lerp(q,i/count),.045,.93,ash,3)
+            for h,radius,color in [(.062,.088,steel),(.35,.024,ash),
+                                   (.63,.024,ash),(.93,.036,pale)]:
+                lift=V((0,0,h))
+                rod(p+lift,q+lift,radius,color,4 if color==steel else 3)
+        post(*point(*edge[-1]),.045,.93,ash,3)
+        circle(x,y,z+.009,2.82,.047,'b09682')
+    else:
+        for a,d in zip(edge,edge[1:]):
+            rail(point(*a),point(*d),.65)
     for v in (-r+.7,r-.7):
         box(*point(-1.15,v),.78,.88,1,ash,.06,pale)
         box(*point(-.75,v,.17),.042,.67,.69,shade)
@@ -49,19 +72,29 @@ def draw(H,L,flight):
         keys=[(0,0,0),(delay,0,0),(delay+2.75,yaw,pitch),
               (delay+4,yaw,pitch),(delay+7,-yaw*.8,7),
               (delay+8,-yaw*.8,7),(12,0,0)]
+        if artist is shtorm:
+            # Hold the centreline pair high through the turn. The beam
+            # pair dips while facing outboard, then swings back.
+            if dx:
+                keys.insert(4,(delay+5,yaw,7))
+            else:
+                keys.insert(4,(delay+6.25,-yaw*.8,pitch))
         place(base,artist,x,y,z,dx,dy,keys)
 
     for y,r in [(110,2.86),(94,3.68)]:
         post(0,y,H-.08,r,.28,steel,20)
         circle(0,y,H+.212,r-.23,.078,'e3cd9c')
-    occupy(ak726,0,110,H+.2,0,1,.5,21,14)
-    occupy(shtorm,0,94,H+.2,0,1,1.75,-15,18)
+    # Put the fixed gallery and stern plinth before the paint boundary
+    # so deck wear stays visible beside the moving fittings.
     x=max(18,max(flight(v/L,1) for v in range(-63,-54))+3.45)
-    gallery(1,x,-59,H-2.5,4,4.25)
-    occupy(shtorm,x,-59,H-2.5,1,0,.875,16,16)
+    gallery(1,x,-59,H-2.5,4,4.25,launcher=True)
     post(9,-122,H-.1,2.92,1.24,steel,16,.89)
     post(9,-122,H+1.14,2.83,.21,shade,16)
     circle(9,-122,H+1.36,2.55,.09,'e3cd9c')
+
+    occupy(ak726,0,110,H+.2,0,1,.5,21,14)
+    occupy(shtorm,0,94,H+.2,0,1,1.75,-15,18)
+    occupy(shtorm,x,-59,H-2.5,1,0,.875,16,16)
     occupy(ak726,9,-122,H+1.35,0,-1,2,-22,12)
 
     for s in sides:

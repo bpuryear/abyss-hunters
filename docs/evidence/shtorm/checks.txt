@@ -1,0 +1,197 @@
+Parent cc6de7b1f98e999fbfb8ffc404aad1ea482e03b0
+First 02f7a7b0420961b13cbab0344fc39971b3473fe6
+Refit aced242609344745d5e79f926b51734f9f722378
+First preview c40ad21d Claim target reselection comparison (#395 #397)
+Fleet review 66f585361b6317c0542caf3c9174d4cef716790f
+4709eb0ec3d342b018db7e400c7e8f194b290a9ba5eb6d6452962b50aa4363d3  dist/Abyss.html
+kiev [ '61.00', '67.73', '273.06' ] -9.5 165005 91174
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 109645 62394
+kresta2 289 frames clear {'House1': 0.3170003890991211, 'House2': 0.3170003890991211, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 0.3030022128518311, 'Barrel2': 0.3030022128518311, 'Barrel3': 1.5793058367061419, 'Barrel4': 1.5793058367061419}
+kiev 289 frames clear {'House1': 0.3899993896484375, 'House2': 0.3169994354248047, 'House3': 0.3170003890991211, 'House4': 0.3899993896484375, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.8000001907348633, 'House10': 0.8000001907348633, 'House11': 0.8000001907348633, 'House12': 0.8000001907348633, 'Scanner1': 0.15999984741210938, 'Barrel1': 0.5660032746183207, 'Barrel2': 0.30300279838147914, 'Barrel3': 0.30300144597533135, 'Barrel4': 0.5660032746183207, 'Barrel5': 0.37546308554457547, 'Barrel6': 0.37546308554457547, 'Barrel7': 0.37546308554457547, 'Barrel8': 0.37546491116145997, 'Barrel9': 0.37546308554457547, 'Barrel10': 0.37546308554457547, 'Barrel11': 0.37546308554457547, 'Barrel12': 0.37546491116145997}
+{"model":"kresta2","samples":5752834,"maxPosition":0.0000022818903977552018,"maxNormal":0.00016392588551090135,"maxRest":0.00015150592048624245,"maxRotation":0.00002609519507271679}
+{"model":"kiev","samples":12055635,"maxPosition":0.000005422902128897992,"maxNormal":0.00041893024982164495,"maxRest":0.0004147068889627719,"maxRotation":0.000026124413682050562}
+kiev scanner 9294 vertices, 289 frames, max error 0.000005422902128157347
+kiev 0.000007360454176312786
+kresta2 0.0000051428205724436214
+Control repack of kynda kashin petya
+models/naval.json: OK
+models/deck-cover.json: OK
+Both ships regenerated, naval register and cover identical
+      "id": "kiev",
+      "triangles": 91174,
+      "distant": 53758,
+      "reductionPct": 41.0380152,
+      "side": 0.9921535,
+      "top": 0.9984437
+--
+      "id": "kresta2",
+      "triangles": 62394,
+      "distant": 36014,
+      "reductionPct": 42.2797064,
+      "side": 0.9830508,
+      "top": 0.999263
+kresta2 CPU paired times in ms per 720 poses, rows in parent and refit order
+{"node":"v24.22.3","rows":[[65.331,53.435,47.967,89.376,69.556,92.727,53.793,45.475,45.98,45.346,88.716,43.588,49.469,47.993,45.42,48.313,47.658,46.928,45.452,49.859,53.028,67.658],[98.915,65.244,53.418,96.658,61.122,96.963,68.024,67.92,51.922,57.215,49.208,52.134,53.413,51.448,53.331,50.149,50.371,55.066,52.08,51.304,49.268,52.219]],"medianMs":[48.153000000000006,52.775000000000006]}
+{"node":"v24.22.3","rows":[[56.578,55.998,51.984,51.968,62.879,48.001,51.992,51.999,49.774,51.69,63,48.743,56.007,51.996,51.999,56.003,47.998,52,48.001,56,55.998,55.961],[92.19,52.002,55.99,55.98,57.086,52,51.968,51.334,52,59.989,71.202,72.738,55.899,55.996,55.996,55.995,59.997,63.994,55.998,52,56.001,64.005]],"medianMs":[51.9975,55.996]}
+matched-kresta2
+initial 00:00 60582
+shtorm depth draws 1 hull casts true receives true
+shtorm station 0 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 1 bounds
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 0 bounds
+distant 00:03 34774
+review-kresta2
+initial 00:00 62310
+shtorm depth draws 1 hull casts true receives true
+shtorm station 0 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 1 bounds
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 0 bounds
+distant 00:03 36014
+release-kresta2
+initial 00:00 62394
+shtorm depth draws 1 hull casts true receives true
+shtorm station 0 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 1 bounds
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 0 bounds
+distant 00:03 36014
+kiev CPU paired times in ms per 720 poses, rows in parent and refit order
+{"node":"v24.22.3","rows":[[194.287,134.878,125.355,122.852,135.125,109.027,104.219,101.753,112.898,105.281,130.664,101.959,113.079,109.252,166.912,142.332,154.6,115.856,98.763,131.063,176.453,197.347],[208.166,186.648,170.314,162.788,194.898,110.598,108.115,122.419,126.203,107.578,109.508,110.076,118.953,110.767,155.853,146.255,125.462,130.682,114.592,126.727,187.632,156.332]],"medianMs":[119.354,125.83250000000001]}
+{"node":"v24.22.3","rows":[[137.526,200.262,115.977,110.458,104.001,115.972,103.999,108,101.489,100,99.964,119.995,103.984,108,99.869,99.998,100.004,99.987,100.008,112.559,109.788,103.666],[132.213,115.977,119.996,108,109.093,111.972,108,106.312,103.994,107.997,166.041,107.959,124.008,104.001,107.999,104,107.994,107.998,103.993,103.979,111.834,107.994]],"medianMs":[103.9915,107.9975]}
+matched-kiev
+initial 00:00 89418
+shtorm depth draws 1 hull casts true receives true
+shtorm station 1 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 7e3ff945d5adfd18ca04d431e7a078eb21b37f7654aa7a84017af9f5dd5dc06a
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 1 bounds
+distant 00:03 52166
+review-kiev
+initial 00:00 91090
+shtorm depth draws 1 hull casts true receives true
+shtorm station 1 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 7e3ff945d5adfd18ca04d431e7a078eb21b37f7654aa7a84017af9f5dd5dc06a
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 1 bounds
+distant 00:03 53674
+release-kiev
+initial 00:00 91174
+shtorm depth draws 1 hull casts true receives true
+shtorm station 1 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 7e3ff945d5adfd18ca04d431e7a078eb21b37f7654aa7a84017af9f5dd5dc06a
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 1 bounds
+distant 00:03 53758
+assembly-kiev
+initial 00:00 91174
+shtorm depth draws 1 hull casts true receives true
+shtorm station 1 bounds
+shtormb depth draws 1 hull casts true receives true
+shtormb station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 7e3ff945d5adfd18ca04d431e7a078eb21b37f7654aa7a84017af9f5dd5dc06a
+shtormReload depth draws 1 hull casts true receives true
+shtormReload station 1 bounds
+distant 00:03 54926
+sea-kiev-ak726.log
+underway 4 2 true [ '-0.411', '0.339', '-0.378', '0.401' ]
+underway 5 3 true [ '-0.450', '0.346', '-0.400', '0.383' ]
+underway 6 4 true [ '-0.606', '0.373', '-0.408', '0.372' ]
+underway 7 5 true [ '-0.658', '0.394', '-0.419', '0.357' ]
+underway 8 6 true [ '-0.658', '0.400', '-0.402', '0.372' ]
+underway 9 7 true [ '-0.662', '0.396', '-0.373', '0.395' ]
+sea-kiev-ak726b.log
+underway 4 2 true [ '-0.658', '0.373', '-0.380', '0.410' ]
+underway 5 3 true [ '-0.664', '0.377', '-0.397', '0.394' ]
+underway 6 4 true [ '-0.662', '0.378', '-0.406', '0.386' ]
+underway 7 5 true [ '-0.630', '0.363', '-0.423', '0.376' ]
+underway 8 6 true [ '-0.469', '0.326', '-0.402', '0.399' ]
+underway 9 7 true [ '-0.310', '0.315', '-0.379', '0.418' ]
+sea-kiev-shtorm.log
+underway 4 2 true [ '-0.555', '0.419', '-0.416', '0.572' ]
+underway 5 3 true [ '-0.551', '0.420', '-0.434', '0.564' ]
+underway 6 4 true [ '-0.553', '0.416', '-0.444', '0.547' ]
+underway 7 5 true [ '-0.538', '0.374', '-0.457', '0.528' ]
+underway 8 6 true [ '-0.490', '0.339', '-0.442', '0.551' ]
+underway 9 7 true [ '-0.496', '0.339', '-0.418', '0.462' ]
+sea-kiev-shtormb.log
+underway 4 2 true [ '-0.480', '0.329', '-0.420', '0.537' ]
+underway 5 3 true [ '-0.480', '0.329', '-0.435', '0.509' ]
+underway 6 4 true [ '-0.483', '0.331', '-0.445', '0.429' ]
+underway 7 5 true [ '-0.547', '0.395', '-0.455', '0.420' ]
+underway 8 6 true [ '-0.553', '0.434', '-0.429', '0.451' ]
+underway 9 7 true [ '-0.557', '0.433', '-0.415', '0.468' ]
+sea-kresta2-shtorm.log
+underway 4 2 true [ '-0.542', '0.426', '-0.405', '0.613' ]
+underway 5 3 true [ '-0.548', '0.420', '-0.426', '0.577' ]
+underway 6 4 true [ '-0.549', '0.422', '-0.411', '0.604' ]
+underway 7 5 true [ '-0.565', '0.422', '-0.424', '0.456' ]
+underway 8 6 true [ '-0.561', '0.406', '-0.471', '0.406' ]
+underway 9 7 true [ '-0.521', '0.369', '-0.474', '0.404' ]
+sea-kresta2-shtormb.log
+underway 4 2 true [ '-0.474', '0.323', '-0.465', '0.409' ]
+underway 5 3 true [ '-0.465', '0.333', '-0.459', '0.420' ]
+underway 6 4 true [ '-0.469', '0.332', '-0.420', '0.532' ]
+underway 7 5 true [ '-0.525', '0.365', '-0.397', '0.575' ]
+underway 8 6 true [ '-0.554', '0.404', '-0.411', '0.555' ]
+underway 9 7 true [ '-0.566', '0.392', '-0.423', '0.531' ]
+moss-parent
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1
+ship-focus
+ℹ tests 420
+ℹ pass 420
+ℹ fail 0
+ship-suite
+ℹ tests 2230
+ℹ pass 2229
+ℹ fail 1
+test at moss-hold.test.js:72:1
+initial-main
+ℹ tests 435
+ℹ pass 435
+ℹ fail 0
+final-focus
+ℹ tests 420
+ℹ pass 420
+ℹ fail 0
+final-suite
+ℹ tests 2230
+ℹ pass 2229
+ℹ fail 1
+test at moss-hold.test.js:72:1
+seated-tests
+ℹ tests 435
+ℹ pass 435
+ℹ fail 0
