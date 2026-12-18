@@ -49,7 +49,7 @@ def gallery(s,x,y,z,r,reach,launcher=False):
                 lift=V((0,0,h))
                 rod(p+lift,q+lift,radius,color,4 if color==steel else 3)
         post(*point(*edge[-1]),.045,.93,ash,3)
-        circle(x,y,z+.009,2.82,.074,'d2d3c7')
+        circle(x,y,z+.009,2.82,.047,'b09682')
     else:
         for a,d in zip(edge,edge[1:]):
             rail(point(*a),point(*d),.65)
@@ -84,14 +84,17 @@ def draw(H,L,flight):
     for y,r in [(110,2.86),(94,3.68)]:
         post(0,y,H-.08,r,.28,steel,20)
         circle(0,y,H+.212,r-.23,.078,'e3cd9c')
-    occupy(ak726,0,110,H+.2,0,1,.5,21,14)
-    occupy(shtorm,0,94,H+.2,0,1,1.75,-15,18)
+    # Put the fixed gallery and stern plinth before the paint boundary
+    # so deck wear stays visible beside the moving fittings.
     x=max(18,max(flight(v/L,1) for v in range(-63,-54))+3.45)
     gallery(1,x,-59,H-2.5,4,4.25,launcher=True)
-    occupy(shtorm,x,-59,H-2.5,1,0,.875,16,16)
     post(9,-122,H-.1,2.92,1.24,steel,16,.89)
     post(9,-122,H+1.14,2.83,.21,shade,16)
     circle(9,-122,H+1.36,2.55,.09,'e3cd9c')
+
+    occupy(ak726,0,110,H+.2,0,1,.5,21,14)
+    occupy(shtorm,0,94,H+.2,0,1,1.75,-15,18)
+    occupy(shtorm,x,-59,H-2.5,1,0,.875,16,16)
     occupy(ak726,9,-122,H+1.35,0,-1,2,-22,12)
 
     for s in sides:
