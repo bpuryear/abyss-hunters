@@ -369,8 +369,8 @@ float transitTrail(float along,float astern,float side,float beam,float run,
  // Start over the two shafts of the twin-screw escorts, then fan out behind
  // the narrow transom. Fine white foam decays before the aerated water.
  if(shaft>0.&&astern> -beam){
-   float spread=smoothstep(-.48,1.85,astern/beam);
-   float radius=beam*mix(.63,1.56,spread)+.102*aft;
+   float spread=smoothstep(-.37,1.58,astern/beam);
+   float radius=beam*mix(.68,1.56,spread)+.102*aft;
    float reach=abs(side-shaft*(1.-spread))/radius;
    float edge=reach-.46*fleck;
    float plume=1.-smoothstep(.25,1.,edge);
@@ -379,7 +379,10 @@ float transitTrail(float along,float astern,float side,float beam,float run,
    // short wave with the two longer bands already sampled in chart space.
    float swirl=n(chartPos*.19+vec2(patchiness,-spray)*1.4+vec2(.19,-.13)*t);
    float line=1.-smoothstep(.025,.16,abs(swirl-.51+.35*fleck));
-   float boil=.76+.44*line+.26*swirl+.62*(1.-spread);
+   // Vary the crest across the transom. A uniform pulse saturates the
+   // narrow streaks into a flat white rectangle at quarter distance.
+   float lip=smoothstep(.22,.77,swirl+.26*fleck);
+   float boil=.76+.44*line+.26*swirl+(1.-spread)*(.07+.58*lip);
    float froth=plume*rise*(1.-smoothstep(.025,.72,age));
    churn=max(churn,froth*boil);
    bubbles=max(bubbles,motion*plume*rise*(.52+.45*swirl)*(1.-smoothstep(.19,1.,age)));
