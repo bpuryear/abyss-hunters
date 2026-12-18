@@ -339,7 +339,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   track.disabled=!!job||left<=updateSeconds
   if(!track.hidden)text(track,job?.id?'Updating '+s.contacts.find(u=>u.id===job.id).name+' · '+(job.until-s.time)+' s'+(paused?' · Paused':''):
     job?'Watch busy · '+(job.until-s.time)+' s':left<=updateSeconds?'Too late to update · Request a new report after expiry':
-    'Update '+v.name+' track · '+(paused?updateSeconds+' s after resume':'Takes '+updateSeconds+' s'))
+    'Update '+v.name+' once · '+(paused?updateSeconds+' s after resume':'Takes '+updateSeconds+' s'))
   const subject=v?.role==='Traffic'?'Traffic':v?.name
   const label=target?.name??subject
   const remainingTargets=remainingPatrolTargets(s)

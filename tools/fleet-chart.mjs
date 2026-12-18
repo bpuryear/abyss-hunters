@@ -7,6 +7,8 @@ import {captainKey} from '../captain-save.js'
 import {clock} from '../operations.js'
 
 const prior=process.argv.includes('--prior')
+const one=process.argv.includes('--one-update')
+const old=process.argv.includes('--old-update')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const out=process.env.OUT||'results/fleet-chart',url='http://localhost/play'
@@ -78,6 +80,18 @@ async function play(width,height,scale,path){
       if(path==='renew'){
         await use('#contactToggle')
         await use('[data-unit=C05]')
+        if(one){
+          const button=p.locator('[data-act=updateContact]')
+          row.order=await button.innerText()
+          row.box=await button.boundingBox()
+          assert.equal(row.order,'Update Kelda '+(old?'track':'once')+' · 12 s after resume')
+          assert.ok(await button.evaluate(b=>{
+            const r=b.getBoundingClientRect()
+            return b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1&&
+              [r.top+3,r.bottom-3].every(y=>b.contains(document.elementFromPoint(r.x+r.width/2,y)))
+          }))
+          await shot('order')
+        }
         await act('updateContact')
         await use('#deskClose')
         await advance(11)
@@ -86,6 +100,25 @@ async function play(width,height,scale,path){
         await read(12,'Sable',192)
         await use('#contactToggle')
         assert.match(await p.innerText('[data-unit=C05]'),/Sable.*03:00/s)
+        if(one){
+          await use('#deskClose')
+          await advance(179)
+          await read(179,'Sable',192)
+          await use('#contactToggle')
+          const update=p.locator('[data-act=updateContact]')
+          assert.ok(await update.isEnabled())
+          await use('#deskClose')
+          await advance(180)
+          await read(180,'Sable',192)
+          await use('#contactToggle')
+          assert.ok(await update.isDisabled())
+          assert.match(await update.innerText(),/Too late to update/)
+          await use('#deskClose')
+          await advance(191)
+          await read(191,'Sable',192)
+          await advance(192)
+          await read(192)
+        }
       }else{
         await advance(179)
         await read(179,'Fleet',180)
@@ -98,7 +131,7 @@ async function play(width,height,scale,path){
   finally{await p.close()}
 }
 try{
-  for(const size of [[1440,900,120],[1920,1080,150]])for(const path of ['renew','expire','keep'])await play(...size,path)
+  for(const size of [[1440,900,120],[1920,1080,150]])for(const path of one?['renew']:['renew','expire','keep'])await play(...size,path)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

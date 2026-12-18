@@ -219,7 +219,7 @@ async function play(width,height,scale,renew){
       const selected=await sample('selected')
       assert.equal(row.selection.focus,'weaponTarget')
       assert.equal(row.selection.mode,'own')
-      assert.equal(row.selection.update,priorBank||baseline?'Update Kelda track · 12 s':priorPause?'Update Kelda track · Takes 12 s':'Update Kelda track · 12 s after resume')
+      assert.equal(row.selection.update,priorBank||baseline?'Update Kelda track · 12 s':priorPause?'Update Kelda track · Takes 12 s':'Update Kelda once · 12 s after resume')
       assert.equal(selected.clock,open.clock)
       if(width===1440)await p.mouse.click(point.x,point.y)
       else await p.keyboard.press('Enter')
