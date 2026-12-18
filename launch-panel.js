@@ -59,7 +59,8 @@ function idleOrders(s,released,scoping,scopeKey){
   const kelda=current('C05')&&s.contacts.find(v=>v.id==='C05'&&v.loss!==2)
   const fleet=kelda&&card?.station==='Fleet'
   const usable=v=>v&&(available(s,v)||available(s,v,'vls'))
-  const v=selected&&targets[selected.id]&&current(selected.id)&&usable(selected)?selected:kelda
+  const live=ship=>ship&&targets[ship.id]&&current(ship.id)&&usable(ship)
+  const v=live(selected)?selected:live(kelda)?kelda:s.contacts.find(live)
   if(selected&&selected!==v&&current(selected.id)){
     const source=reportSource(s,selected)
     if(source)lines.push('Selected · '+selected.name+' · '+source)

@@ -13,7 +13,7 @@ const camera=film||process.argv.includes('--camera')
 const reference=camera&&JSON.parse(await readFile('docs/evidence/second-hunt/report.json','utf8'))
 const raw=await readFile(camera?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const out=process.env.OUT||(film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
+const out=process.env.OUT||(process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -111,6 +111,19 @@ async function play(width,height,scale,delay,mode='chart'){
         await advance(t)
       }
       if(!await p.isVisible('#unitList'))await use('#contactToggle')
+      if(process.argv.includes('--orders')){
+        assert.ok(await p.getByRole('button',{name:'Sonar',exact:true}).isDisabled())
+        await close()
+        await use('#patrolTaskNow')
+        await use('#patrolDesk [data-act=brief]')
+        row.orders=await text('#panel')
+        await shot('orders')
+        assert.match(row.orders,/Petrel · Track · 180 s left · Select Petrel in Contacts/i)
+        assert.doesNotMatch(row.orders,/Request a report/i)
+        await p.keyboard.press('Escape')
+        await close()
+        await use('#contactToggle')
+      }
       await use('[data-unit=C04]')
       await use('#ownWeapons')
       assert.match(await text('#weaponDrawer'),/Heavy spent/)
@@ -120,6 +133,13 @@ async function play(width,height,scale,delay,mode='chart'){
       if(t>52&&delay)await advance(88+delay)
       if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
       await act('prepareSingle')
+      if(process.argv.includes('--orders')){
+        await advance(t)
+        assert.ok(await p.locator('[data-act=fire]:visible').isEnabled())
+        row.ready=await text('#weaponDrawer')
+        await shot('ready')
+        return
+      }
       await advance(t)
       if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
       await act('fire')
@@ -228,7 +248,8 @@ async function play(width,height,scale,delay,mode='chart'){
 try{
   if(film)await play(1440,900,120,4,'follow')
   else for(const size of [[1440,900,120],[1920,1080,150]]){
-    if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)
+    if(process.argv.includes('--orders'))await play(...size,0)
+    else if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)
     else for(const delay of [0,4])await play(...size,delay)
   }
   assert.deepEqual(report.errors,[])

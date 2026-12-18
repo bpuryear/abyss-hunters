@@ -512,3 +512,28 @@ test('Evade preserves Petrel confirmation while inspecting traffic',()=>{
   assert.ok(order(s,'fire'))
   assert.equal(b.ammo,stock-1)
 })
+
+test('Wolf · exhausted report desk leads to a public Petrel track without changing Sable’s orders',()=>{
+  const raw=readFileSync(new URL('./docs/evidence/expired-sinking/wolf.json',import.meta.url),'utf8')
+  const s=loadCaptain({getItem:()=>raw}).replay.state
+  for(const until of [24,36,48]){
+    assert.ok(order(s,'survey','Sonar'))
+    while(s.time<until){step(s);respond(s)}
+  }
+  assert.equal(order(s,'survey','Sonar'),false)
+  const before=structuredClone(s)
+  const advice=battleAdvice(s).lines.join(' ')
+  assert.match(advice,/Petrel · Track · 180 s left · Select Petrel in Contacts/)
+  assert.doesNotMatch(advice,/Request a report/)
+  assert.deepEqual(s,before)
+  const b=s.battle
+  b.selected='C06'
+  assert.match(battleAdvice(s).lines.join(' '),/Select Petrel in Contacts/)
+  const expiry=b.reportUntil.C04
+  b.reportUntil.C04=s.time
+  assert.doesNotMatch(battleAdvice(s).lines.join(' '),/Select Petrel in Contacts/)
+  b.reportUntil.C04=expiry
+  b.selected='C04'
+  assert.match(battleAdvice(s).lines.join(' '),/Available now · Single/)
+  assert.ok(order(s,'prepare','single'))
+})
