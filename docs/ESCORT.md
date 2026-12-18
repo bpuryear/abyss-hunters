@@ -1665,3 +1665,13 @@ OUT=results/il-v-orders WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-statu
 ```
 
 For the original use `DIST=/path/to/f44b5395/dist` and `--prior-loading` with the delayed torpedo and refocus VLS cases. All twelve 00:58 save hashes matched the corresponding no-camera control above. Neither focus movement nor the download failure added a patrol action. 108 targeted tests passed. Human prediction during motion, speech and M2 performance remain unverified.
+
+## Who reported each contact?
+
+#397 #352 #22 #102 #6 · Pursue Kelda. At 00:12 the [old watch header](evidence/contact-source/before.jpg) reports Tern and leaves Kelda's source unclear. The [new rows](evidence/contact-source/1440-mixed.jpg) keep Fleet on Kelda and Sonar on Tern. The source comes from the newest live report for that contact. Traffic stays observation only. Selecting Kelda leaves Sable under manual control.
+
+The [pending update](evidence/contact-source/1440-pending.jpg) still credits Fleet. At [00:24](evidence/contact-source/1440-updated.jpg) Sable completes the update, the timer returns to 03:00 and Send becomes available. [Continue](evidence/contact-source/1920-restored.jpg) preserves the source and disabled acceptance receipt. The first wording “Sable update” wrapped at 120%. “Sable” keeps the selected row at 60 CSS pixels at 120% and 123 at 150% through the transition. Class names still wrap at 150%.
+
+An independent Astra 6.3 reader reviewed the two 1440 captures without version labels. They identified Sable and select-only behavior in both, and could attribute Kelda to Fleet only with the new row. They found the unlabeled vessel classes ambiguous in both. This is one screenshot read. Human comprehension, speech output and Mac performance remain untested here.
+
+Run `npm run build && npm run offline && OUT=results/source node tools/sighting.mjs --sources`. For the [control](evidence/contact-source/prior.json) set BUILD to the ccd48f73 offline HTML and add --old-rows. The [new run](evidence/contact-source/report.json) matches both control save hashes and command histories. Keyboard Sweep at 1440×900 120% and pointer Raider at 1920×1080 150% used the saved pursuit fixtures, a controlled clock and offline Chromium. The harness checks row text, accessible names, geometry, submission and restored state. The roster test covers focus, unchanged renders and expiry. All 112 targeted tests passed across theatre-ui-mutations, sighting, live-brief, contact-watch, launch-panel, ledger166, war-save and war-sim.

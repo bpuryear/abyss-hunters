@@ -12,6 +12,7 @@ import {clock} from '../operations.js'
 
 const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
+const oldRows=process.argv.includes('--old-rows'),checkSources=process.argv.includes('--sources')
 const prior=process.argv.includes('--prior-brief')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 function checkpoints(mission){
@@ -46,15 +47,19 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={prior,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={prior,oldRows,checkSources,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
-  const {initial,accepted,returning,inputs,time}=checkpoints(mission)
+  const {initial,accepted,returning,inputs,time}=checkSources
+    ?{initial:(await readFile('docs/evidence/sighting/'+mission+'-pursuit.json','utf8')).trim()}
+    :checkpoints(mission)
   const run={width,height,scale,method,mission,inputs}
   const store=(stage,value)=>writeFile(out+'/'+mission+'-'+stage+'.json',value+'\n')
-  await store('initial',initial)
-  await store('accepted',accepted)
-  await store('returning',returning)
+  if(!checkSources){
+    await store('initial',initial)
+    await store('accepted',accepted)
+    await store('returning',returning)
+  }
   report.runs.push(run)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:initial},{name:'options',value:JSON.stringify({scale})}]}
@@ -122,7 +127,73 @@ async function play(width,height,scale,method){
     assert.match(run[stage],/03:00/)
     await shot(stage)
   }
+  async function sources(){
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await resume(0)
+    const contacts=async()=>{if(!await p.isVisible('#unitList'))await use('#contactToggle')}
+    const row=id=>'#unitList [data-unit='+id+']'
+    async function read(stage,source,expiry){
+      await contacts()
+      const kelda=p.locator(row('C05'))
+      const text=await kelda.innerText()
+      const tern=await p.innerText(row('C06'))
+      const name=await kelda.ariaSnapshot()
+      const geometry=await kelda.evaluate(el=>({
+        height:el.offsetHeight,next:el.nextElementSibling.offsetTop-el.offsetTop
+      }))
+      run[stage]={text,tern,name,geometry}
+      if(stage==='updated')assert.deepEqual(geometry,run.pending.geometry)
+      console.log(width,stage,text,tern)
+      assert.equal(await kelda.locator('time').innerText(),expiry)
+      assert.equal(text.includes(source),!oldRows)
+      assert.equal(name.includes(source),!oldRows)
+      assert.equal(tern.includes('Sonar'),!oldRows)
+      assert.doesNotMatch(await p.innerText(row('P8')),/Fleet|Sonar|Sable/)
+      assert.ok(await kelda.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+      await shot(stage)
+    }
+    async function advance(time){
+      await p.keyboard.press('n')
+      for(let i=0;i<30&&!await p.isVisible('[data-act=pause].active');i++)await p.clock.fastForward(500)
+      assert.equal(await p.innerText('#clock'),clock(time))
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+    }
+    await contacts()
+    const sonar=p.getByRole('button',{name:'Sonar',exact:true})
+    if(method==='pointer')await sonar.click()
+    else await sonar.press('Enter')
+    await advance(12)
+    await read('mixed','Fleet','02:48')
+    await use(row('C05'))
+    assert.ok(!await button.isVisible())
+    await use('[data-act=updateContact]')
+    await read('pending','Fleet','02:48')
+    await advance(24)
+    await read('updated','Sable','03:00')
+    assert.ok(await button.isEnabled())
+    await use('[data-act=submitSighting]')
+    assert.ok(await button.isDisabled())
+    await use('#deskClose')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const packet=await raw(),next=await slot()
+    run.commands=next.replay.inputs.slice(1)
+    assert.deepEqual(run.commands,[[0,'survey','Sonar'],[12,'select','C05'],[12,'updateContact','C05'],[24,'submitSighting','C05']])
+    run.journal=createHash('sha256').update(packet).digest('hex')
+    await p.reload()
+    await resume(24)
+    await read('restored','Sable','03:00')
+    assert.deepEqual(run.restored,run.updated)
+    assert.ok(await button.isDisabled())
+    assert.equal(await raw(),packet)
+  }
   try{
+    if(checkSources)return await sources()
     await p.goto(url)
     await resume(12)
     await brief('local')

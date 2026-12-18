@@ -194,12 +194,17 @@ function updateUnitList(s,focusId,$,act,selected,contactCamera){
   s.contacts.forEach((v,i)=>{
     const row=box.children[i]
     const name=b.reports166&&v.role==='Traffic'?'Traffic':(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
-    const role=vesselFor(b.c,v.id)?.name??v.role
+    const vessel=vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
     const detail=b.offshore&&!v.loss?distance:contactStatus(s,v)
     const title=b.offshore?name+' · '+contactStatus(s,v)+' · '+distance:''
     const timer=row.children[2]
     const left=b.reportUntil?.[v.id]-s.time
+    // The watch header describes the last discovery, which may be a
+    // different ship. Keep each live report's source on its own row.
+    const station=left>0&&b.career?.war&&v.role!=='Traffic'&&b.reports166?.find(r=>r.id===v.id)?.station
+    const source=station==='Track'?'Sable':station
+    const role=source?source+' · '+vessel:vessel
     timer.hidden=!(left>0)
     if(!timer.hidden){
       const value=clock(left)

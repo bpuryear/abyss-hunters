@@ -1,0 +1,143 @@
+{
+  "prior": false,
+  "oldRows": true,
+  "checkSources": true,
+  "sha256": "b57928a15751cf5e0f8023d7e471daed12b33845c60906aa4ef284d3c40def4b",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "mixed": {
+        "text": "Kelda\nSelect only\nBoris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Select only Boris Chilikin 168 seconds until report expires 17.60 km\":\n  - strong: Kelda\n  - text: Select only Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      },
+      "pending": {
+        "text": "Kelda\nSelected\nBoris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Selected Boris Chilikin 168 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      },
+      "updated": {
+        "text": "Kelda\nSelected\nBoris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      },
+      "commands": [
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "updateContact",
+          "C05"
+        ],
+        [
+          24,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "07ce98cdf7e7b54a015d424efe753ef505e758d9a1c612b3ebd8d8ea7345eb43",
+      "restored": {
+        "text": "Kelda\nSelected\nBoris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "mixed": {
+        "text": "Kelda\nSelect only\nBoris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Select only Boris Chilikin 168 seconds until report expires 17.60 km\":\n  - strong: Kelda\n  - text: Select only Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 97,
+          "next": 103
+        }
+      },
+      "pending": {
+        "text": "Kelda\nSelected\nBoris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Selected Boris Chilikin 168 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      },
+      "updated": {
+        "text": "Kelda\nSelected\nBoris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      },
+      "commands": [
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "updateContact",
+          "C05"
+        ],
+        [
+          24,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "ad5a9231a7a2ceaecdf186f7435d8b3c823839478528487ee4f5db180e5df216",
+      "restored": {
+        "text": "Kelda\nSelected\nBoris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nKrivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

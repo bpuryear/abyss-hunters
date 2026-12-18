@@ -1,18 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
-import {step} from './sim.js'
+import {step,order} from './sim.js'
+import {startCareerPatrol} from './captain-patrol.js'
+import {respond} from './combat-watch.js'
 import {status} from './breakwater.js'
 import {renderUnits} from './theatre-ui.js'
 
 // Count every setter call, including replacements with identical text.
-function chart(){
-  const s=startEncounter(1,false,0,true,'ocean')
+function chart(s=startEncounter(1,false,0,true,'ocean')){
   const writes=[]
   function button(){
     const cells=['name','role','time','detail'].map(field=>{
       let text=''
       return {
+        classList:{toggle(){}},setAttribute(key,value){this[key]=value},
         get textContent(){return text},
         set textContent(value){writes.push([row.dataset.unit,field]);text=value}
       }
@@ -154,4 +156,34 @@ test('selection names the current contact without masking camera actions',()=>{
   assert.equal(cue(first),'Select only')
   assert.equal(cue(second),'Selected')
   assert.equal(box.ownerDocument.activeElement,first)
+})
+
+test('a second report leaves the Fleet source attached until Sable completes its own update',()=>{
+  const {s,box,render}=chart(startCareerPatrol('pursuit',true))
+  const row=id=>box.children.find(button=>button.dataset.unit===id)
+  const role=id=>row(id).children[1].textContent
+  const until=time=>{while(s.time<time){step(s);respond(s)}}
+  const kelda=row('C05')
+  assert.match(role('C05'),/^Fleet · /)
+  box.ownerDocument.activeElement=kelda
+  assert.ok(order(s,'survey','Sonar'))
+  until(12)
+  render()
+  assert.match(role('C05'),/^Fleet · /)
+  assert.match(role('C06'),/^Sonar · /)
+  assert.doesNotMatch(role('P8'),/Fleet|Sonar/)
+  s.battle.selected='C05'
+  assert.ok(order(s,'updateContact','C05'))
+  until(23)
+  render()
+  assert.match(role('C05'),/^Fleet · /)
+  until(24)
+  render()
+  assert.match(role('C05'),/^Sable · /)
+  assert.equal(row('C05'),kelda)
+  assert.equal(box.ownerDocument.activeElement,kelda)
+  assert.deepEqual(render(),[])
+  until(204)
+  render()
+  assert.equal(row('C05'),undefined)
 })
