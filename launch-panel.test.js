@@ -256,9 +256,9 @@ test('Weapons shows a live deadline only for an identified target that has not s
   b.selected='C05'
   const initial=panel(s)
   assert.equal(initial.weaponWindow.textContent,'Track · 180 s left')
-  assert.equal(initial.prepareSingle.textContent,'Single · 4 s prep')
-  assert.equal(initial.prepareHeavy.textContent,'Heavy · 24 s prep')
-  assert.equal(initial.prepareVls.textContent,'VLS · 8 s prep · 1 left')
+  assert.equal(initial.prepareSingle.textContent,'Prepare Single\n4 s prep')
+  assert.equal(initial.prepareHeavy.textContent,'Prepare Heavy\n24 s prep')
+  assert.equal(initial.prepareVls.textContent,'Prepare VLS\n8 s prep · 1 left')
   b.selected='P8'
   assert.ok(panel(s).weaponWindow.hidden)
   b.selected='C05'
@@ -315,7 +315,7 @@ for(const [kind,label,at] of [['vls','VLS',184],['single','Single',188],['heavy'
       assert.equal(ui.orderTrack.textContent,update?'Updating Kelda · '+(191-at)+' s':'')
       const lensOnly=key&&kind==='vls'
       const button=ui['prepare'+(kind==='vls'?'Vls':label)]
-      assert.ok(button.textContent.startsWith("◆ "))
+      assert.ok(button.textContent.startsWith(button.disabled?'◆ ':'Prepare '+label))
       assert.equal(button.disabled,!update||!!lensOnly)
       if(!update){
         assert.match(button.textContent,/Need >\d+\u00a0s$/)
@@ -407,7 +407,7 @@ test('Petrel cannot take VLS and the final alternative disappears at four second
   }
   s.battle.selected='C04'
   while(s.time<223){step(s);respond(s)}
-  assert.match(panel(s).tubeNote.textContent,/Choose another round/)
+  assert.match(panel(s).tubeNote.textContent,/Prepare another round/)
   assert.ok(!panel(s).prepareSingle.disabled)
   step(s);respond(s)
   const ui=panel(s,true)
@@ -479,15 +479,15 @@ test('objective and ammunition follow the public confirmation clock, never the i
 for(const kind of ['single','heavy','vls'])test('Fleet track from Weapons keeps '+kind+' a preference until preparation',()=>{
   const s=startCareerPatrol('pursuit',true),b=s.battle
   const read=()=>panel(s).tubeNote.textContent
-  assert.match(read(),/Fleet track.*Select Kelda in Contacts/)
+  assert.match(read(),/Fleet reported Kelda.*Select Kelda in Contacts/)
   assert.ok(order(s,'chooseRound',kind))
   const name={single:'Single',heavy:'Heavy',vls:'VLS'}[kind]
   const ui=panel(s)
-  assert.match(ui.tubeNote.textContent,new RegExp('Select Kelda in Contacts.*'+name+' again to prepare'))
+  assert.match(ui.tubeNote.textContent,new RegExp('No weapon prepared.*Select Kelda in Contacts.*Prepare '+name))
   assert.equal(ui.weaponTarget.textContent,'No contact selected')
   assert.ok(ui.fire.hidden&&ui.standDown.hidden&&ui.weaponWindow.hidden)
   assert.ok(!b.selected&&!b.prepared)
-  if(kind==='vls')assert.doesNotMatch(panel(s,true).tubeNote.textContent,/again to prepare/)
+  if(kind==='vls')assert.doesNotMatch(panel(s,true).tubeNote.textContent,/press Prepare/)
   b.selected='P8'
   assert.match(read(),/Protected traffic/)
   b.selected='C05'
@@ -496,7 +496,7 @@ for(const kind of ['single','heavy','vls'])test('Fleet track from Weapons keeps 
   b.selected=null
   b.reportUntil.C05={single:4,heavy:24,vls:8}[kind]
   assert.match(read(),new RegExp('too short for '+name))
-  assert.doesNotMatch(read(),/again to prepare/)
+  assert.doesNotMatch(read(),/press Prepare/)
   b.reportUntil.C05=0
   assert.doesNotMatch(read(),/Fleet|Kelda/)
   b.reportUntil.C05=180
@@ -513,8 +513,8 @@ for(const [kind,cost] of [
   const stock=()=>[b.ammo,!!b.career.heavySpent,!!b.vlsSpent]
   const initial=stock()
   assert.ok(order(s,'chooseRound',kind))
-  assert.ok(panel(s).tubeNote.textContent.includes(cost))
-  if(kind==='heavy')assert.match(panel(s).tubeNote.textContent,/Once across both patrols/)
+  assert.ok(panel(s).launchCost.textContent.includes(cost))
+  if(kind==='heavy')assert.match(panel(s).launchCost.textContent,/Once across both patrols/)
   b.selected='C05'
   assert.ok(panel(s).tubeNote.textContent.includes(cost))
   if(kind==='heavy')assert.match(panel(s).tubeNote.textContent,/Once across both patrols/)

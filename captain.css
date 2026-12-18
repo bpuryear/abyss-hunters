@@ -383,7 +383,12 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & #weaponSubject{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .5rem;flex-wrap:wrap}
   & #weaponTarget{color:var(--mint)}
   & #weaponWindow{white-space:nowrap}
+  & #tubePanel button:is([data-act=prepareSingle],[data-act=prepareHeavy],[data-act=prepareVls]):enabled{
+    white-space:pre-line;font-size:.86rem;line-height:1.3;font-variant-numeric:tabular-nums
+  }
+  & #tubePanel button:is([data-act=prepareSingle],[data-act=prepareHeavy],[data-act=prepareVls]):enabled::first-line{font-weight:650;font-size:.95rem}
   & #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
+  & #tubePanel .magazineChoice:enabled{box-shadow:inset 4px 0 #f1b39a;background:#302522}
   & #weaponDrawer [data-act=fire]:enabled{background:#763623;border-color:#ec9b74}
   &:not(.exterior) #helm.helm-bank.compact .instrument .control-line{bottom:calc(100% + 74px)}
   &:has(#helm[data-editor]) #weaponDrawer{display:none}

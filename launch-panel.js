@@ -217,14 +217,14 @@ function magazineAdvice(s,choice,scoping){
   const kelda=b.seen164?.C05&&s.contacts.find(v=>v.id==='C05'&&v.loss!==2)
   if(kelda&&reportSource(s,kelda)==='Fleet'){
     const select='Select Kelda in Contacts'
-    if(!choice)return 'Fleet track · '+select+'. No weapon prepared.'
+    if(!choice)return 'Fleet reported Kelda. '+select+'. No weapon prepared.'
     if(available(s,kelda,choice)){
       if(!reportCovers(s,kelda,prepSeconds[choice]))return 'Fleet track too short for '+names[choice]+' · '+select+' to review.'
-      const next=scoping&&choice==='vls'?'.':', then press '+names[choice]+' again to prepare.'
-      return costs[choice]+' · Fleet track · '+select+next
+      const next=scoping&&choice==='vls'?'.':', then press Prepare '+names[choice]+'.'
+      return names[choice]+' chosen. No weapon prepared. Fleet report · '+select+next
     }
   }
-  return choice?costs[choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
+  return choice?names[choice]+' chosen. No weapon prepared. Select a live contact in Contacts.':'Choose a round or inspect a report. No weapon prepared.'
 }
 
 // A magazine choice spends nothing. Inspection and a crew order can
@@ -298,6 +298,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
   const eligible=available(s,v)||available(s,v,'vls')
+  const preview=inventory&&choice&&!hold&&stocked(b,choice)
   let choiceTooShort=false,trackFits=false
   for(const kind of Object.keys(names)){
     const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
@@ -309,10 +310,12 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     const chosen=kind===choice
     if(chosen)choiceTooShort=offered&&!enough
     button.classList.toggle('magazineChoice',chosen)
+    if(preview&&chosen)button.setAttribute('aria-describedby','launchCost')
+    else button.removeAttribute('aria-describedby')
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
     else button.removeAttribute('aria-pressed')
     button.title=noSurface&&kind==='vls'&&!b.vlsSpent?'No eligible surface target':costs[kind]
-    let caption=names[kind]+' · '+prepSeconds[kind]+' s prep'
+    let caption=(inventory?'Choose ':'Prepare ')+names[kind]+'\n'+prepSeconds[kind]+' s prep'
     if(kind==='heavy'&&b.career.heavySpent)caption='Heavy spent'
     if(kind==='vls'){
       if(b.vlsSpent)caption='VLS spent'
@@ -322,12 +325,12 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     }
     const action=scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':
       offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+'\u00a0s':caption
-    text(button,(chosen?'◆ ':'')+action)
+    text(button,(chosen&&button.disabled?'◆ ':'')+action)
   }
   act('standDown').hidden=!prep
   const cost=$('launchCost')
-  cost.hidden=!prep
-  text(cost,prep?launchCost[prep.kind]:'')
+  cost.hidden=!prep&&!preview
+  text(cost,prep?launchCost[prep.kind]:preview?costs[choice]:'')
   const meter=$('tubeMeter')
   meter.hidden=!flight&&(!prep||ready)
   if(!meter.hidden){
@@ -366,7 +369,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   // Test timing before lens restrictions, which only change where VLS can be prepared.
   else if(!trackFits)note=job?'Track too short · Watch busy · '+(job.until-s.time)+' s':
     'Track too short · Request a new report after expiry in Contacts'
-  else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
+  else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Prepare another round'
   else if(choiceTooShort)note=names[b.choice]+' · Track too short'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]

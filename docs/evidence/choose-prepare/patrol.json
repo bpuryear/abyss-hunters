@@ -1,0 +1,79 @@
+{
+  "sha256": "8d933164e2b0f41c0f3bcb1a1db5da7af322a72db0167eec66f8de713bc3d2e8",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "brief": "18 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nEnemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane. Sinking Petrel earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch across both patrols\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "orders": {
+        "clock": "00:00",
+        "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+        "orders": "Orders\nClose\nCommander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n18 June · 06:00:00 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "contacts": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nSonar · Boris Chilikin\n03:00\n17.60 km\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n7.18 km\nUpdate Kelda track · 12 s\nSend Kelda sighting to Fleet\nConvoy [I]",
+      "heavy": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nHeavy · Paused with game · Manual launch\nLaunch uses 1 torpedo + the Heavy upgrade\nStand down · Keep round\nPreparing · 24 s",
+      "cancelled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Heavy stood down by captain · Round retained\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "prep": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nSingle · Paused with game · Manual launch\nLaunch uses 1 torpedo\nStand down · Keep round\nPreparing · 4 s",
+      "launch": "Sable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nLaunched at Kelda\nSingle torpedo in water\nReport in 00:36",
+      "first": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nSonar · Boris Chilikin\n02:20\nDamaged\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.95 km\nUpdate Kelda track · 12 s\nSend Kelda sighting to Fleet\nConvoy [I]\nSable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 140 s left\nDamaged · One more hit will sink her\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "second": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nSonar · Boris Chilikin\n01:40\nConfirmed sunk\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.72 km\nConvoy [I]\nSable · Weapons\nClose\nObjective · Kelda sunk\n4 torpedoes · 1 VLS (No surface target)\nSelected · Kelda\nConfirmed sunk",
+      "result": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "orders": "Orders\nClose\nCommander Reid · HMS Sable\n4 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 58 min 28 s remaining\n18 June · 06:01:32 UTC\nKelda sunk\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "journal": "94b2f1d625d9ffc545713314db5000d40aace202f305b3f70efe0cd96740dd32",
+      "resumed": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "orders": "Orders\nClose\nCommander Reid · HMS Sable\n4 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 58 min 28 s remaining\n18 June · 06:01:32 UTC\nKelda sunk\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "brief": "18 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nEnemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane. Sinking Petrel earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch across both patrols\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "orders": {
+        "clock": "00:00",
+        "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+        "orders": "Orders\nClose\nCommander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n18 June · 06:00:00 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "contacts": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nSonar · Boris Chilikin\n03:00\n17.60 km\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n7.18 km\nUpdate Kelda track · 12 s\nSend Kelda sighting to Fleet\nConvoy [I]",
+      "heavy": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nHeavy · Paused with game · Manual launch\nLaunch uses 1 torpedo + the Heavy upgrade\nStand down · Keep round\nPreparing · 24 s",
+      "cancelled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Heavy stood down by captain · Round retained\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "prep": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nSingle · Paused with game · Manual launch\nLaunch uses 1 torpedo\nStand down · Keep round\nPreparing · 4 s",
+      "launch": "Sable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nLaunched at Kelda\nSingle torpedo in water\nReport in 00:36",
+      "first": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nSonar · Boris Chilikin\n02:20\nDamaged\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.95 km\nUpdate Kelda track · 12 s\nSend Kelda sighting to Fleet\nConvoy [I]\nSable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nSelected · Kelda\nTrack · 140 s left\nDamaged · One more hit will sink her\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "second": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nSonar · Boris Chilikin\n01:40\nConfirmed sunk\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.72 km\nConvoy [I]\nSable · Weapons\nClose\nObjective · Kelda sunk\n4 torpedoes · 1 VLS (No surface target)\nSelected · Kelda\nConfirmed sunk",
+      "result": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "orders": "Orders\nClose\nCommander Reid · HMS Sable\n4 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 58 min 28 s remaining\n18 June · 06:01:32 UTC\nKelda sunk\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      },
+      "journal": "94b2f1d625d9ffc545713314db5000d40aace202f305b3f70efe0cd96740dd32",
+      "resumed": {
+        "clock": "01:32",
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "orders": "Orders\nClose\nCommander Reid · HMS Sable\n4 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 58 min 28 s remaining\n18 June · 06:01:32 UTC\nKelda sunk\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79",
+  "heavy": {
+    "width": 1920,
+    "height": 1080,
+    "scale": 100,
+    "brief": "18 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane. Sinking Kelda earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch across both patrols\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+    "orders": {
+      "clock": "00:00",
+      "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+      "orders": "Orders\nClose\nCommander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n18 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nCompare exits [Q]\nBriefing"
+    },
+    "ready": "Heavy · Ready to launch",
+    "outcome": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s"
+  }
+}

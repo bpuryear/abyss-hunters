@@ -123,8 +123,8 @@ async function play(browser,width,height,scale,heavy=false){
     assert.equal(await p.innerText('#clock'),'00:12')
     assert.match(await drawer.locator('#weaponTarget:visible').innerText(),/Kelda/i)
     assert.match(run.cancelled,/6 torpedoes · 1 VLS/i)
-    assert.match(run.cancelled,/Heavy · 24 s/i)
-    assert.match(run.cancelled,/Single · 4 s/i)
+    assert.match(run.cancelled,/Prepare Heavy\s+24 s prep/i)
+    assert.match(run.cancelled,/Prepare Single\s+4 s prep/i)
     for(const stage of ['first','second']){
       await use('[data-act=prepareSingle]')
       assert.equal(await ready(),0)

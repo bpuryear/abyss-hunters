@@ -14,6 +14,7 @@ const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
 const spend=process.argv.includes('--spend'),oldCost=process.argv.includes('--old-cost')
+const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
 const late=process.argv.includes('--late'),submitAt=late?17:12
@@ -55,7 +56,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -171,8 +172,35 @@ async function play(width,height,scale,method){
     }
     await use('#ownWeapons')
     await read('inventory')
-    await use(heavy)
+    async function actions(stage,verb){
+      const buttons=p.locator('#tubePanel button:is([data-act=prepareSingle],[data-act=prepareHeavy],[data-act=prepareVls]):visible')
+      const names=await buttons.allInnerTexts()
+      assert.equal(names.length,3)
+      const geometry=await buttons.evaluateAll(nodes=>nodes.map(el=>({
+        width:el.clientWidth,height:el.clientHeight,clipped:el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1
+      })))
+      run[stage+'Buttons']={names,geometry,tree:await p.locator(heavy).ariaSnapshot()}
+      assert.ok(geometry.every(b=>!b.clipped))
+      if(!oldButtons)for(const [i,round] of ['Single','Heavy','VLS'].entries()){
+        assert.ok(names[i].startsWith(verb+' '+round+'\n'),names[i])
+        assert.ok((await buttons.nth(i).ariaSnapshot()).includes(verb+' '+round))
+      }
+    }
+    await actions('inventory','Choose')
+    if(method==='keyboard'){
+      for(let i=0;i<12&&!await p.locator(heavy).evaluate(el=>el===document.activeElement);i++)await p.keyboard.press('Tab')
+      assert.ok(await p.locator(heavy).evaluate(el=>el===document.activeElement))
+      await p.keyboard.press('Space')
+    }else await use(heavy)
     await read('choice')
+    await actions('choice','Choose')
+    assert.ok(await p.locator(heavy).evaluate(el=>el===document.activeElement))
+    if(!oldButtons){
+      assert.match(run.choice,/Heavy chosen\. No weapon prepared/)
+      assert.deepEqual(run.inventoryButtons.names,run.choiceButtons.names)
+      assert.equal(await p.getAttribute(heavy,'aria-describedby'),'launchCost')
+      assert.match(run.choiceButtons.tree,/pressed/)
+    }
     assert.equal(await p.getAttribute(heavy,'aria-pressed'),'true')
     for(const text of [run.inventory,run.choice]){
       assert.match(text,/No contact selected/)
@@ -185,6 +213,9 @@ async function play(width,height,scale,method){
     await use('#unitList [data-unit=C05]')
     assert.ok(!await button.isVisible())
     await read('selected')
+    await actions('selected','Prepare')
+    assert.equal(await p.getAttribute(heavy,'aria-pressed'),null)
+    assert.equal(await p.getAttribute(heavy,'aria-describedby'),null)
     assert.match(run.selected,/Selected · Kelda/)
     assert.ok(!await p.isVisible('[data-act=standDown]'))
     assert.ok(await p.isEnabled(heavy))
