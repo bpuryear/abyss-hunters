@@ -60,6 +60,8 @@ try{
   await p.uncheck('#damage')
   assert.equal(await p.textContent('#time'),'8.40 s')
   const stations={
+    viic:['8.8 cm · Bow','20 mm · Upper','20 mm · Lower','Naval cross'],
+    tclass:['4 in · Bow','White Ensign'],
     flower:['4 in · Bow','20 mm · Port','20 mm · Stbd','Pom-pom · Aft',
       'Searchlight · Port','Searchlight · Stbd','White Ensign'],
     z36:['Twin 15 cm · Bow','15 cm · Aft 1','15 cm · Aft 2','15 cm · Aft 3',
@@ -127,7 +129,7 @@ try{
   async function scaleTrial(suffix){
     await p.check('#scale')
     let pixels
-    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','flower','z36','typhoon','u27']){
+    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','flower','z36','viic','tclass','typhoon','u27']){
       await ship.selectOption(id)
       await shot(id+'-scale'+suffix)
       const bar=await p.locator('#bar').boundingBox()

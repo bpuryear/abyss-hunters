@@ -85,3 +85,10 @@ Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#426 · U-569 and HMS Tally-Ho
+130 mounts, 73117 interface samples, 72986 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm

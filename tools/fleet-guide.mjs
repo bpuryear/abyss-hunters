@@ -18,6 +18,8 @@ const plates=[
 ]
 // Recognition cues describe the review models, including inferred fittings.
 const cues={
+  viic:'Based on U-569 on 22 May 1943. An 8.8 cm gun forward and two single 20 mm C/38 guns on separate platforms aft of the bridge. Simplified naval cross flag.',
+  tclass:'HMS Tally-Ho · P317 · May 1943. Stepped bow and one open 4-inch gun mount forward of the bridge. White Ensign.',
   flower:'HMCS Snowberry · K166 · Single 4-inch gun forward, one 20 mm Oerlikon on each side and a single pom-pom aft. Paired searchlights and White Ensign.',
   z36:'Type 1936A · Based on Z25. Twin 15 cm guns at the bow. The first of three single 15 cm guns aft faces forward. Twin 37 mm mounts to port and starboard. Simplified naval cross flag.',
   tribal:'Class study based on HMS Eskimo. Two funnels and Type 285 aerials above the bridge. Twin 4.7-inch guns at A and B forward and Y aft. X carries twin 4-inch guns. Single 20 mm Oerlikons to port and starboard. White Ensign.',
@@ -59,7 +61,10 @@ for(const [sheet,ids] of plates.entries()){
     const {name,nation,year,role,length,beam,near,far,rig,parts,distantMounts,scanners,searchlights=0}=models[id]
     assert.ok(length>0&&beam>0&&length<=350)
     const labels=[]
-    if(distantMounts)labels.push((distantMounts.length-searchlights)+' mounts')
+    if(distantMounts){
+      const count=distantMounts.length-searchlights
+      labels.push(count===1?'1 mount':count+' mounts')
+    }
     if(searchlights)labels.push(searchlights===1?'1 searchlight':searchlights+' searchlights')
     if(scanners)labels.push(scanners===1?'1 rotating radar':scanners+' rotating radars')
     if(rig==='screw')labels.push(parts===2?'Twin screws':'Single screw')
@@ -72,11 +77,11 @@ assert.deepEqual(data.map(d=>d.id).sort(),Object.keys(models).sort())
 assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
-assert.equal(fleet.filter(m=>m.rig!=='static').length,42)
+assert.equal(fleet.filter(m=>m.rig!=='static').length,44)
 assert.equal(fleet.filter(m=>m.rig==='cloth').length,8)
-assert.equal(armed.length,28)
-assert.equal(armed.filter(m=>m.rig==='mixed').length,21)
-assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),119)
+assert.equal(armed.length,30)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,23)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),123)
 assert.deepEqual(armed.filter(m=>m.searchlights).map(m=>m.searchlights).sort(),[1,1,1,2])
 assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,1,1,2,2])
 for(const id of ['emory','yellowstone']){
@@ -85,7 +90,7 @@ for(const id of ['emory','yellowstone']){
   assert.ok(distantScanners[0]>0,id)
 }
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({tribal:7,river:5,flower:6,z36:7,ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
+for(const [id,count] of Object.entries({viic:3,tclass:1,tribal:7,river:5,flower:6,z36:7,ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>

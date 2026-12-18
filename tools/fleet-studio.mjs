@@ -52,7 +52,9 @@ const cruiserAA=[['Phalanx · Port',9,3.4,4.8],['Phalanx · Stbd',9,3.4,4.8]]
 const krestaGuns=[['AK-725 · Port',8,3.6,5],['AK-725 · Stbd',8,3.6,5]]
 const searchlight=['Searchlight',3.6,1.6,3.2]
 const closeViews={
-  flower:[['4 in · Bow',8,4,7,1.2],...singleAA,['Pom-pom · Aft',5.6,3,4.6,.5],
+  viic:[['8.8 cm · Bow',7,3,5,1],['20 mm · Upper',3.4,4.7,3.2,.36],['20 mm · Lower',4.8,.55,3.5,.4]],
+  tclass:[['4 in · Bow',7,5.1,6,1.2]],
+  flower:[['4 in · Bow',7,5.1,6,1.2],...singleAA,['Pom-pom · Aft',5.6,3,4.6,.5],
     ['Searchlight · Port',3.6,1.6,3.2],['Searchlight · Stbd',3.6,1.6,3.2]],
   // The first after gun points toward the bow, so reverse its camera and lead.
   z36:[['Twin 15 cm · Bow',14,6,10,2],['15 cm · Aft 1',12,6,-7,-1.8],
@@ -60,7 +62,7 @@ const closeViews={
     ['Twin 37 mm · Port',6.2,3.7,5],['Twin 37 mm · Stbd',6.2,3.7,5],searchlight],
   tribal:[['A · Twin 4.7 in',10,5,9,1.4],['B · Twin 4.7 in',10,5,9,1.4],
     ['X · Twin 4 in',9,4.5,8,1.2],['Y · Twin 4.7 in',10,5,9,1.4],...singleAA,searchlight],
-  river:[['4 in · Bow',8,4,7,1.2],['4 in · Aft',8,4,7,1.2],...singleAA,searchlight],
+  river:[['4 in · Bow',7,5.1,6,1.2],['4 in · Aft',8,4,7,1.2],...singleAA,searchlight],
   kresta1:[['M-1 Volna · Bow',9,7,12,0,.7],['M-1 Volna · Aft',9,7,12,0,.7],...krestaGuns],
   kresta2:[['M-11 Shtorm · Bow',10,8,13,0,.7],['M-11 Shtorm · Aft',10,8,13,0,.7],...krestaGuns],
   belknap:[cruiserBow,['Mk 42 · Aft',14,5,8,1.8],...cruiserAA],

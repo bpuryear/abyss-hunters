@@ -14,10 +14,11 @@ const turns={alfa:[6],kilo:[4],resolution:[3],typhoon:[-3,3]}
 // #415 (934c76a5) adds the RN pair to the five US escort refits.
 const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1],emory:[-2],yellowstone:[-1]}
 const tenders=['emory','yellowstone']
-// Searchlights occupy the last stations in each wartime battery.
+// Searchlights occupy the last stations in the wartime surface batteries.
 const lamps={tribal:1,river:1,flower:2,z36:1}
-const wartime=Object.keys(lamps)
-const sides={tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
+const boats=['viic','tclass']
+const wartime=[...Object.keys(lamps),...boats]
+const sides={viic:[0,0,0],tclass:[0],tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
   flower:[0,-1,1,0,-1,1],z36:[0,0,0,0,-1,1,0],
   ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1],
@@ -25,9 +26,10 @@ const sides={tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
   kresta1:[0,0,-1,1],kresta2:[0,0,-1,1],
   belknap:[0,0,-1,1],leahy:[0,0,-1,1],
   leander:[0,0,-1,1],kashin:[0,0,0,0],grisha:[0,0,0],petya:[0,0],type21:[0,0,-1,1],bristol:[0,0,-1,1,-1,1]}
-const whiteEnsign=['type21','bristol','leander','tribal','river','flower']
+const whiteEnsign=['type21','bristol','leander','tribal','river','flower','tclass']
+const navalCross=['z36','viic']
 const soviet=['grisha','petya','kashin','kresta1','kresta2']
-const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,'z36',...soviet]
+const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,...navalCross,...soviet]
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
 
@@ -106,7 +108,7 @@ function audit(unit){
   assert.equal(geometry.groups.length,0)
   assert.equal(material.defines.ABYSS_NORTHERN,screws?1:undefined)
   assert.equal(material.defines.ABYSS_GALLERY,pin?1:undefined)
-  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,'z36',...soviet].includes(id)?1:undefined)
+  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,...navalCross,...soviet].includes(id)?1:undefined)
   assert.equal(material.defines.SUB_FINISH,unit.kind==='sub'?1:undefined)
   const shader={...ShaderLib.standard,uniforms:{}}
   material.onBeforeCompile(shader)
@@ -127,8 +129,9 @@ function audit(unit){
   assert.equal(yardLoss.value,0)
   assert.deepEqual([...yardScars.value],[0,0,0])
   if(pin){
+    if(boats.includes(id))assert.equal(pin[3],1.3)
     const ensign=ensigns.includes(id)
-    assert.equal(cloth.name,soviet.includes(id)?'Soviet ensign':whiteEnsign.includes(id)?'White Ensign':id==='z36'?'Naval cross':ensign?'U.S. ensign':'Yard pennant')
+    assert.equal(cloth.name,soviet.includes(id)?'Soviet ensign':whiteEnsign.includes(id)?'White Ensign':navalCross.includes(id)?'Naval cross':ensign?'U.S. ensign':'Yard pennant')
     assert.equal(!!cloth.material.map,ensign)
     assert.equal(cloth.geometry.hasAttribute('uv'),ensign)
     const fabric={...ShaderLib.standard,uniforms:{}}
@@ -146,6 +149,28 @@ function audit(unit){
   detail(false)
   assert.equal(geometry.drawRange.count,3*asset.distant)
   if(pin)assert.ok(!cloth.visible)
+  if(boats.includes(id))assert.ok(batteries[0].base[2]<0,'forward gun must be ahead of midships')
+  if(id==='viic'){
+    const [,upper,lower]=batteries.map(b=>b.base)
+    assert.ok(upper[2]>0&&lower[2]>upper[2])
+    assert.ok(Math.abs(upper[1]-lower[1]-.7)<.001,'expected a 70 cm step between AA platforms')
+  }
+  if(id==='tclass'){
+    // P317 sits on the parallel bridge sides. Isolate the pale strokes
+    // from their dark backing, then read each side from left to right.
+    const visible=new Set(geometry.index.array.subarray(0,geometry.drawRange.count))
+    const p=geometry.attributes.position
+    for(const side of [-1,1]){
+      const counts=[0,0,0,0]
+      for(let i=0;i<p.count;i++){
+        if(Math.abs(side*p.getX(i)-1.466)>.002||Math.abs(p.getY(i)-3.48)>1.15||Math.abs(p.getZ(i)-3.24)>2.2)continue
+        const d=side*(3.24-p.getZ(i))/.169
+        counts[d<-5.5?0:d<2.5?1:d<5.5?2:3]++
+        assert.ok(visible.has(i),'lost P317 marking vertex '+i)
+      }
+      assert.ok(counts.every((n,i)=>n>=[14,22,4,6][i]),'incomplete P317 marking '+counts)
+    }
+  }
   if(id==='flower'){
     // K166 uses wide strokes on both bows and smaller strokes on the transom.
     // Test the reduced index buffer against each letter's full vertex count.
@@ -323,7 +348,7 @@ function audit(unit){
 
 assert.equal(navalRegister.length,63)
 assert.equal(waveTwo.length,25)
-assert.equal(flaggedHulls.length,31)
+assert.equal(flaggedHulls.length,33)
 assert.deepEqual(new Set(flaggedHulls.map(u=>u.model)),new Set([...waveTwo.map(u=>u.model),...tenders,...wartime]))
 const models={}
 for(const unit of navalRegister){
@@ -339,5 +364,5 @@ const result={choices:Object.keys(models).length,animated:navalRegister.length-c
   batteries,mounts,armament:mounts-searchlights,searchlights,mixed,sweep,
   radar:Object.values(models).filter(m=>m.scanners).length,
   scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
-assert.deepEqual(result,{choices:63,animated:42,cloth:31,screws:4,shafts:5,batteries:28,mounts:119,armament:114,searchlights:5,mixed:21,sweep:2,radar:5,scanners:7})
+assert.deepEqual(result,{choices:63,animated:44,cloth:33,screws:4,shafts:5,batteries:30,mounts:123,armament:118,searchlights:5,mixed:23,sweep:2,radar:5,scanners:7})
 console.log(JSON.stringify({...result,models},null,1))

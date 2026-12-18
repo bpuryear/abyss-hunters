@@ -6,9 +6,9 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='8a061f11c97004e26c9c5e4038822bc48bedf0f6'
+const base='a3c65a39c6c51e63871adf626cb58ca55eb84e3b'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='7bc702077c4223dcf2a902eaafb2cb6f49bc6489' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423 → #424
+const wave='2d436a2febb98af556930e5505ef39635563a277' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423 → #424 → #426
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
 const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
@@ -52,9 +52,9 @@ for(const [id,hull] of Object.entries(original)){
   if(id==='emory'||id==='yellowstone'){
     const tender=fleet[id]
     assert(tender.pin&&tender.scanners?.length===1&&!tender.batteries,id)
-  }else if(['tribal','river','flower','z36'].includes(id)){
+  }else if(['tribal','river','flower','z36','viic','tclass'].includes(id)){
     const ship=fleet[id]
-    assert(ship.pin&&ship.batteries?.length===({tribal:7,river:5,flower:6,z36:7})[id],id)
+    assert(ship.pin&&ship.batteries?.length===({tribal:7,river:5,flower:6,z36:7,viic:3,tclass:1})[id],id)
   }else assert.deepEqual(fleet[id],hull,id)
 }
 for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',7]]){
@@ -155,8 +155,8 @@ if(rebuild){
   }
   author(wave,'wave',[
     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
-    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts'],
-    ['wave2/cg47-clearance','flower','z36','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
+    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts'],['wave2/boats43'],
+    ['wave2/cg47-clearance','viic','tclass','flower','z36','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
     ['wave2/animate',join(dest,'animated')]
   ])
   author(north,'north',[['eras/iceboats']])

@@ -35,6 +35,8 @@ try{
     await p.fill('#q','searchlight')
     assert.equal(await cards.count(),4)
     for(const [term,id,count,lights] of [
+      ['Germany U-569 8.8 cm 20 mm C/38 naval cross','viic',3],
+      ['UK HMS Tally-Ho P317 open 4-inch White Ensign','tclass',1],
       ['Eskimo Two funnels Type 285 twin 4.7-inch','tribal',6,'1 searchlight'],
       ['Tay K232 One funnel Type 271 single 4-inch','river',4,'1 searchlight'],
       ['Canada HMCS Snowberry K166 Oerlikon pom-pom White Ensign','flower',4,'2 searchlights'],
@@ -44,7 +46,8 @@ try{
       assert.equal(await cards.count(),1,term)
       const label=await cards.first().getAttribute('aria-label')
       assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
-      assert.ok(label.includes(count+' mounts · '+lights+' · Flag'),term)
+      const mounts=count===1?'1 mount':count+' mounts'
+      assert.ok(label.includes([mounts,lights,'Flag'].filter(Boolean).join(' · ')),term)
     }
     await p.fill('#q','')
     await p.selectOption('#era','1987')

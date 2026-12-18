@@ -1,0 +1,64 @@
+[
+  {
+    "mode": "smoke (correctness only)",
+    "build": "Abyss.html",
+    "sha256": "c9cfc1b59cc888a6e0a1bd226e9b6b313a4945cffefc73dfb7f21f2eebb26872",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "quality": "high",
+    "model": "viic",
+    "label": "Type VIIC",
+    "scenario": "Coastal drill 4, exterior P5",
+    "center": [
+      -0.07023985845667528,
+      -0.07198250418658195,
+      0.9953447979418271
+    ],
+    "clockStart": "00:00",
+    "clockEnd": "00:10",
+    "warmupSeconds": 0,
+    "elapsedMs": 10366.199999999999,
+    "callbacks": 14,
+    "meanFPS": 1.3505431112654591,
+    "worstRollingFPS": 0,
+    "p50Ms": 699.8999999999996,
+    "p95Ms": 1399.8999999999996,
+    "p99Ms": 1399.8999999999996,
+    "maxMs": 1399.8999999999996
+  },
+  {
+    "mode": "smoke (correctness only)",
+    "build": "Abyss.html",
+    "sha256": "c9cfc1b59cc888a6e0a1bd226e9b6b313a4945cffefc73dfb7f21f2eebb26872",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "quality": "high",
+    "model": "tclass",
+    "label": "T class",
+    "scenario": "Coastal drill 4, exterior P5",
+    "center": [
+      -0.055904205141179275,
+      -0.043816701578373224,
+      0.99629523858415
+    ],
+    "clockStart": "00:01",
+    "clockEnd": "00:11",
+    "warmupSeconds": 0,
+    "elapsedMs": 10116.2,
+    "callbacks": 14,
+    "meanFPS": 1.3839188628141001,
+    "worstRollingFPS": 0,
+    "p50Ms": 700,
+    "p95Ms": 1400,
+    "p99Ms": 1400,
+    "maxMs": 1400
+  }
+]
