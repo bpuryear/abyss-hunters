@@ -98,7 +98,7 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
-  ['longbeach',[0,0,-1,1,-1,1]],['california',[0,0,0,0,-1,1]],['virginia',[0,0,0,0,-1,1]],
+  ['longbeach',[0,0,-1,1,0,0]],['california',[0,0,0,0,-1,1]],['virginia',[0,0,0,0,-1,1]],
   ['kynda',[0,0,0,0,0,-1,-1,1,1]],
   ['kirov',[0,0,-1,-1,-1,-1,1,1,1,1]],
   ['kiev',[0,0,1,0,-1,-1,-1,-1,1,1,1,1]],
@@ -290,7 +290,7 @@ for(const model of ['nimitz','forrestal','kittyhawk','kidd','belknap','leahy','l
     root.userData.detail(false)
     const g=root.children[0].geometry,p=g.attributes.position
     const kept=new Set(g.index.array.subarray(0,g.drawRange.count))
-    const mounts=hulls[model].batteries.filter(m=>m.side&&m.joint[0]!==0)
+    const mounts=model==='longbeach'?hulls[model].batteries.slice(4):hulls[model].batteries.filter(m=>m.side&&m.joint[0]!==0)
     assert.equal(mounts.length,['nimitz','forrestal','kittyhawk'].includes(model)?3:2)
     for(const {base:[x,y,z],range:[first]} of mounts){
       const levels=[.09,.84,1.01],found=new Set()

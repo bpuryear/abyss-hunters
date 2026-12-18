@@ -2,11 +2,15 @@
 from slip import *
 
 
-def _phalanx(limits):
+def _phalanx(limits,weathered=False):
     # Adapted from the Atlantic 12 USS King study, 0a05159a.
     body, edge, light = '94a6ac', 'b6c2c3', 'cdd4d1'
     seam, shadow, iron = '637681', '394b56', '192633'
     ivory, chalk = 'fff3dc', 'fff8ea'
+    if weathered:
+        # On the stern pair a narrow worn edge helps separate the cluster
+        # from the dark water behind the barrels at low light.
+        ivory, chalk, shadow = 'ffe8df', 'fff5ee', '4a5962'
 
     def shell(rows, colors, blend=False):
         add(rows[0][::-1], colors[0])
@@ -143,11 +147,12 @@ def _phalanx(limits):
         angle = tau*i/6
         x = .069*cos(angle)
         z = h+.069*sin(angle)
-        rod((x, .785, z), (x, 2.2, z), .026, '17212b', 6)
+        color = '51616a' if weathered and i in (1,2) else '17212b'
+        rod((x, .785, z), (x, 2.2, z), .026, color, 6)
         add([(x+.019*cos(k*tau/6), 2.201, z+.019*sin(k*tau/6))
                for k in reversed(range(6))], '0b141a')
     sleeve(1.437, 1.49, .103, shadow)
-    sleeve(2.085, 2.146, .103, iron)
+    sleeve(2.085, 2.146, .103, seam if weathered else iron)
     return .3, h, 0
 
 

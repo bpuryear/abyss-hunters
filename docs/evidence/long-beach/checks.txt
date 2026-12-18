@@ -1,0 +1,105 @@
+USS Long Beach CGN-9, 4d20d909 against 8e53c77b
+Blender 4.3.2
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Meshes in order of review, dimensions / extent / vertices / triangles
+longbeach [ '23.55', '67.92', '219.96' ] -9.2 130609 70272
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 133968 71924
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 137331 73628
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 137331 73628
+Rebuild three cruisers then compare regenerated and committed fleet and deck-cover blob IDs
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 137331 73628
+virginia [ '20.70', '56.29', '178.16' ] -8.3 98581 52962
+california [ '19.15', '49.85', '181.86' ] -8.1 95550 51998
+f6b171625b4da702c120f1d3401d7f9364274b03
+f6b171625b4da702c120f1d3401d7f9364274b03
+b11b7ff9ff3525f98615567bd416132a554b9eda
+b11b7ff9ff3525f98615567bd416132a554b9eda
+Blender overlap test
+longbeach 289 frames clear {'House1': 2.2960000038146973, 'House2': 2.295999526977539, 'House3': 0.28999996185302734, 'House4': 0.28999996185302734, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.6080028371365327, 'Barrel2': 0.6080013834818359, 'Barrel3': 1.029380574162069, 'Barrel4': 1.029380574162069, 'Barrel5': 0.4490782808359507, 'Barrel6': 0.449085580741019}
+Animation export error
+longbeach 0.000006969551449253597
+CPU parity and animation timings on parent then optimized hull (individual runs)
+{"model":"longbeach","samples":8014259,"maxPosition":0.000004436116929253881,"maxNormal":0.00023426342858467815,"maxRest":0.00022847267820029713,"maxRotation":0.000026169043829434073}
+{"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12655899999981557,"p95Ms":0.17383000000018}
+{"model":"longbeach","samples":8009635,"maxPosition":0.000004479096172036312,"maxNormal":0.00025014877790866,"maxRest":0.00023726618154919438,"maxRotation":0.000026169043829434073}
+{"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.1218429999998989,"p95Ms":0.17384099999981117}
+New tests on parent
+✖ Long Beach Photo selects the two centreline Phalanx instead of the beam guns (2.308156ms)
+✖ Long Beach tracks both Phalanx shadows, restores deck framing and releases the hull (124.848887ms)
+✖ Long Beach keeps the aft pair seated and the raft banks visible near (96.204334ms)
+✖ Long Beach keeps the aft pair seated and the raft banks visible distant (91.054395ms)
+ℹ pass 0
+ℹ fail 4
+final-focus
+ℹ tests 508
+ℹ pass 508
+ℹ fail 0
+ℹ skipped 0
+final-suite
+✖ Moss · without launching, the clear East estimate matches the completed hold (344.148317ms)
+ℹ tests 2287
+ℹ pass 2286
+ℹ fail 1
+ℹ skipped 0
+seated-tests
+ℹ tests 492
+ℹ pass 492
+ℹ fail 0
+ℹ skipped 0
+✓ built in 7.93s
+✓ built in 10.16s
+Packaged offline game SHA256
+652ec7d0722da6f0ecac85c2ec696fcc919b650a4dbf67991384ac85e1ec7505  dist/Abyss.html
+Saved Photo camera in packaged patrol, actor and depth sample
+phalanxStarboard depth draws 1 hull casts true receives true
+phalanxStarboard underway 00:04 2 true
+phalanxStarboard underway 00:05 3 true
+phalanxStarboard underway 00:06 4 true
+phalanxStarboard underway 00:07 5 true
+phalanxStarboard underway 00:08 6 true
+phalanxStarboard underway 00:09 7 true
+phalanxPort depth draws 1 hull casts true receives true
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true
+Pre-optimization and final patrol screenshots, SHA256
+ac5843d6605bc078e6dee4f132e14dfcef7e2ba5a92b579a58564cfcc8e30553  beam.png
+263fbd9bd407e10548cafce56da98b89427eef6e4c757a87180aad90136d3e02  clean.png
+d365592ff0292be88a3d495dc94279b670714274b725c933b552576606d82067  detail.png
+a0e563594c9512e1a9042ea51f8cdafe4bafd99a0a64631724b590a39bf9a1a6  distant.png
+6c9d815bbc81a1c9a71a28354cf043fa5acfe6bcd6176034c6295a5dfe25fc0e  high.png
+feb17aa039f05e91942c53e04821484e35e43eb012e49f03165cdf8b492c0c38  loss1.png
+70bdf73935bd0ce885c0b3f14ee353fea0f70b8a96ead2597c0fa9ed9c7135a9  loss2.png
+de7767db2142ff9b8e126b074c78d97f394435cc1487fe14acce814b1070da97  moving.png
+3a6a269e0e562dc7b390bf46c122c051513adb1da14d49114cbfdd4cd54dbef7  port.png
+f8dd3ce51a730599f75802e0dad238ea66ea0af8529a751356776ddc2d7a27de  quarter.png
+263fbd9bd407e10548cafce56da98b89427eef6e4c757a87180aad90136d3e02  restored.png
+ac5843d6605bc078e6dee4f132e14dfcef7e2ba5a92b579a58564cfcc8e30553  beam.png
+263fbd9bd407e10548cafce56da98b89427eef6e4c757a87180aad90136d3e02  clean.png
+d365592ff0292be88a3d495dc94279b670714274b725c933b552576606d82067  detail.png
+1e049f546f108485929a465bc42ea1bb7d41705a77aba1bdf8a5d2c4d056b4cb  distant.png
+6c9d815bbc81a1c9a71a28354cf043fa5acfe6bcd6176034c6295a5dfe25fc0e  high.png
+feb17aa039f05e91942c53e04821484e35e43eb012e49f03165cdf8b492c0c38  loss1.png
+70bdf73935bd0ce885c0b3f14ee353fea0f70b8a96ead2597c0fa9ed9c7135a9  loss2.png
+de7767db2142ff9b8e126b074c78d97f394435cc1487fe14acce814b1070da97  moving.png
+3a6a269e0e562dc7b390bf46c122c051513adb1da14d49114cbfdd4cd54dbef7  port.png
+f8dd3ce51a730599f75802e0dad238ea66ea0af8529a751356776ddc2d7a27de  quarter.png
+263fbd9bd407e10548cafce56da98b89427eef6e4c757a87180aad90136d3e02  restored.png
+Economy lossless crop y=160..751. 549 changed pixels at x=830..978, y=244..278 in crop, max delta 45.
+Fleet review a231fb8d6754104252894b531a80abd0cf263249
+phalanxStarboard underway 00:04 2 true
+phalanxStarboard underway 00:05 3 true
+phalanxStarboard underway 00:06 4 true
+phalanxStarboard underway 00:07 5 true
+phalanxStarboard underway 00:08 6 true
+phalanxStarboard underway 00:09 7 true
+Comparison clip play and resume
+Phalanx aft
+resumed 3.14 / 12.00 s []
+Model package
+d725a426ee4880efd4e9b0e8ac2c5be5f28fcfbc85b294b6591b27dad191fe45  longbeach.blend
+4f998bf9378e83144bea2473206b2ad2e9a76aba7f3c3918c41e5cfab34323a8  longbeach.glb

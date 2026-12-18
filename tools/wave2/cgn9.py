@@ -5,11 +5,11 @@ from slip import *
 from cg47 import lifering
 from frigate_pair import door, vents
 from kidd import launch, companionway
-from cruiser_rafts import canisters
+from cruiser_rafts import canisters, long_beach_bank
 from knox_mack import scanner
 from mk16 import asroc
 from us_macks import yard, planar, platform, stay, iron
-from nuclear_stores import caution, gallery, abl, harpoon
+from nuclear_stores import caution, abl, harpoon
 
 
 def level(a,b,z,w,h,k=.42):
@@ -118,11 +118,12 @@ def bridge(z):
 
 
 def aftermast(z):
-    y=-59
+    y=-50.5
     for s in sides:
         for j in sides:
             def node(i):
                 return (s*(3.11-.39*i),y+j*(3.63-.51*i),z+3.07*i)
+            box(s*3.11,y+j*3.63,z,.68,.76,.13,shade,.07,steel)
             stay(node(0),node(5),.211,steel)
             for i in range(5):
                 a,b,h=node(i+1)
@@ -138,6 +139,64 @@ def aftermast(z):
         stay((s*4,y,z+8.91),(s*4,-12,29),.036,shade)
         post(s*3.46,y,z+8.91,.46,1.62,steel)
         oval(s*3.46,y,z+10.75,.72,.72,1.05,white)
+
+
+def stepped_house(b,stations):
+    # 21 June 1989, USN 6445400 / 6445401. Both white domes follow
+    # the keel. Estimate the spacing from the deck breaks and ABL lids.
+    low,high=b+.72,b+5.65
+    box(0,-64,b,5.82,8,.52,ash,1.07)
+    box(0,-64,b+.52,6.19,8.34,.2,shade,1.07,deck)
+    level(-60,-46,b,6.62,high-b,.51)
+    aftermast(high)
+    for y,h in ((-64.5,low),(-57.8,high)):
+        circle(0,y,h+.022,1.88,.064,'a4936d')
+        stations.append(('phalanx',0,y,h,0))
+    # The low apron has clipped corners. A clear path on either beam
+    # leads to the upright ladder and the short overhanging roof.
+    for s in sides:
+        rail((0,-68.1,low),(s*1.96,-68.1,low))
+        rail((s*1.96,-68.1,low),(s*3.04,-67.02,low))
+        rail((s*3.04,-67.02,low),(s*3.04,-62.58,low))
+        for i in range(3):
+            box(s*(3.59-.24*i),-61.55,b+.24*i,.24,1.18,.24,steel,0,ash)
+        rail((0,-60.12,high),(s*2.93,-60.12,high))
+        rail((s*2.93,-60.12,high),(s*3.44,-59.61,high))
+        rail((s*3.44,-59.61,high),(s*3.44,-58.94 if s==1 else -54.46,high))
+        if s==1:
+            ladder(3.73,-58.36,b,high-b)
+            for j in sides:
+                y=-58.36+j*.36
+                for h in (.42,2.43,4.7):
+                    rod((3.3,y,b+h),(3.73,y,b+h),.052,steel,5)
+                rod((3.73,y,high+.7),(3.44,-58.36+j*.585,high+.93),.053,pale,5)
+            rail((3.44,-57.77,high),(3.44,-54.46,high))
+        for y in (-59.16,-56.14,-53.24,-49.82,-46.96):
+            rod((s*3.32,y,high-.72),(s*3.52,y,high-.18),.066,shade,4)
+        door(s*3.32,-56.76,b,s)
+        vents(s*3.32,-54.65,b+2.52,s,2.24)
+        box(s*3.32,-51.12,b+.91,.13,2.78,1.45,ash)
+        for j in range(3):
+            box(s*3.42,-52.03+j*.91,b+.99,.09,.84,1.28,steel,.04)
+        # The four end caps are visible outboard of the lattice legs.
+        box(s*6.08,-52.1,b-.22,4.92,3.58,.22,steel,.34,deck)
+        for y in (-53.37,-50.82):
+            stay((s*6.38,y,b-1.76),(s*8.4,y,b-.19),.11,shade)
+        harpoon(s*6.08,-52.1,b,s,covered=True)
+        rail((s*6.54,-65,b),(s*6.54,-54,b))
+        rail((s*6.54,-50.21,b),(s*6.54,-47.92,b))
+        companionway(s*4.87,-69.71,b-3.04,3.87,3.04)
+        # Insulated trunks flank the hatch on the after bulkhead.
+        box(s*2.38,-60.06,low+.15,.52,.22,1.06,ash)
+        rod((s*2.38,-60.17,low+1.21),(s*2.38,-60.17,high-.2),.073,shade,7)
+        for dz in (1.46,3.54):
+            box(s*2.38,-60.14,low+dz,.28,.26,.094,steel)
+    box(0,-60.04,low+.08,1.27,.11,2.14,shade,.045)
+    box(0,-60.11,low+.16,1.07,.08,1.96,steel,.04)
+    for h in (.51,1.73):
+        box(-.52,-60.18,low+h,.19,.09,.093,pale)
+    box(.34,-60.22,low+1.03,.32,.14,.066,deck)
+    box(0,-60.14,low+2.28,1.53,.32,.079,ash)
 
 
 def draw(z,sheer):
@@ -180,9 +239,12 @@ def draw(z,sheer):
     box(0,35.21,a,6.57,2.55,3.18,ash,.23,deck)
     asroc(-18.94,a)
     caution(-18.94,a+.034,4.24)
-    level(-70,-47,a,12.87,3.04,.91)
-    level(-69,-63.3,b,6.22,2.38,.77)
-    aftermast(b)
+    level(-65.84,-45.6,a,12.87,3.04,.91)
+    box(0,-67.44,b-.23,7.32,2.76,.23,steel,.84,deck)
+    for s in sides:
+        for x in (1.07,2.55):
+            stay((s*x,-65.8,a+.2),(s*x,-68.3,b-.22),.17,shade)
+            box(s*x,-67.19,b-.4,.18,2.62,.18,shade)
     # Long Beach has a centred landing line and a broad fork toward
     # the stern. California has the off-axis approach instead.
     for s in sides:
@@ -203,14 +265,14 @@ def draw(z,sheer):
         post(s*3.12,-27.47,a+2.86,1.59,.22,pale,12)
         oval(s*3.12,-27.47,a+3.42,1.23,1.23,1.21,ash)
         abl(s*3.44,-77,z,s)
-        harpoon(s*3.88,-53.51,b,s)
         for y in (-64,-49,-39,-29,-18,5,23,36,56):
             door(s*7.81,y,z,s)
         for y in (-60,-43,-22,-9,11,30,47):
             vents(s*7.81,y,z+1,s,4.2)
         for y in (-67,-36,-14,19,52):
             lifering(s*7.96,y,z+1.54,s)
-        for y in (-66,-63,-25,19,22):
+        long_beach_bank(s,z)
+        for y in (-25,19,22):
             canisters(s,7.75,y,a)
         for y,q in ((-70,-67),(-60.4,-54),(-49,-38),(-30,-27),(29,38),(47,58)):
             rail((s*7.88,y,a),(s*7.88,q,a))
@@ -225,7 +287,7 @@ def draw(z,sheer):
         box(s*6.27,29.4,b-.19,1.91,1.52,.19,steel,.12,deck)
         stay((s*5.26,29.4,a+1),(s*7.09,29.4,b-.17),.144,shade)
         vents(s*5.41,22,a+1,s,3.9)
-        door(s*6.44,-67,a,s)
+        door(s*6.44,-63.76,a,s)
         vents(s*6.44,-59,a+.91,s,4.45)
         for y in (36.49,60):
             box(s*1.62,y+.03,b-2.96 if y<40 else a-3.03,2.91,.13,2.59,shade)
@@ -240,12 +302,5 @@ def draw(z,sheer):
         for y in (-105,-103):
             post(s*3.31,y,z,.45,.81,ash,10)
             post(s*3.31,y,z+.8,.53,.14,shade,10)
-    for s in sides:
-        x=s*9.19
-        box(s*8.33,-52,b-.29,6.89,5.45,.29,pale,.92,deck)
-        for j in sides:
-            stay((s*6.33,-52+j*1.58,a),(s*11.24,-52+j*1.58,b-.25),.21,shade)
-        gallery(s,11.68,-52,b,1.72,.91)
-        circle(x,-52,b+.035,1.92,.07,'99885f')
-        stations.append(('phalanx',x,-52,b,s))
+    stepped_house(b,stations)
     return pin,stations

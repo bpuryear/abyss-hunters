@@ -12,7 +12,7 @@ test('California Photo selects Phalanx stations five and six by beam',()=>{
   assert.equal(port,stations[4])
   assert.equal(starboard,stations[5])
   for(const side of [0,2,-2,undefined])assert.equal(phalanxMount(unit,side),undefined)
-  assert.equal(phalanxMount({model:'longbeach'},1),undefined)
+  assert.equal(phalanxMount({model:'belknap'},1),undefined)
   for(const [side,mount] of [[-1,port],[1,starboard]]){
     assert.equal(mount.side,side)
     assert.deepEqual(mount.base,[side*7.06,15.05,17.3])

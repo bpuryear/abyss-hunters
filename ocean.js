@@ -1301,6 +1301,12 @@ export function createOcean(canvas){
      else if(mount){
        detailPoint.fromArray(mount.base)
        detailPoint.y+=deckDetail==='mk10'||deckDetail==='mk10b'?2.5:deckDetail==='ak630'?1:mount.joint[1]-.32
+       // Leave space for the other step while favouring the selected gun.
+       if(unit.model==='longbeach'&&(deckDetail==='phalanxPort'||deckDetail==='phalanxStarboard')){
+         const other=phalanxMount(unit,deckDetail==='phalanxPort'?1:-1)
+         detailPoint.y+=(other.base[1]-mount.base[1])*.3-(deckDetail==='phalanxStarboard' ? .96 : 0)
+         detailPoint.z+=(other.base[2]-mount.base[2])*.3
+       }
        if(deckDetail==='single'||deckDetail==='singleb')detailPoint.y-=.62
        if(deckDetail==='mk42'||deckDetail==='mk42b')detailPoint.z+=Math.sign(mount.base[2])*1.24
        if(deckDetail==='shtorm'||deckDetail==='shtormb'){
@@ -1779,6 +1785,11 @@ export function createOcean(canvas){
      a=pose==='phalanxPort'?-angle:angle
      e=.30
      r=62
+   }
+   if((pose==='phalanxPort'||pose==='phalanxStarboard')&&unit?.model==='longbeach'){
+     a=pose==='phalanxPort'?-1.28:1.38
+     e=.22
+     r=pose==='phalanxPort'?108:119
    }
    // Kiev carries the second pair on the starboard shelf.
    if(deckDetail==='shtormb'&&unit?.model==='kiev'){a=2.07;e=.25}

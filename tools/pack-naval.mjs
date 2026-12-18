@@ -141,6 +141,13 @@ for(const unit of navalRegister){
       new Box3(new Vector3(side*6.45-3.02,6,14.4),new Vector3(side*6.45+3.02,16.1,20.2)).applyMatrix4(local),
       new Box3(new Vector3(side*6.45-3.02,6.06,9),new Vector3(side*6.45+3.02,14,14.3)).applyMatrix4(local))
   }
+  if(unit.model==='longbeach'){
+    // Keep the ladder, clipped ledges and the three outboard raft rows.
+    const local=mesh.matrixWorld.clone().invert()
+    galleries.push(new Box3(new Vector3(-4,10,54),new Vector3(4,20.2,69)).applyMatrix4(local))
+    for(const side of [-1,1])
+      galleries.push(new Box3(new Vector3(side*8.5-.9,6.72,59),new Vector3(side*8.5+.9,10.7,69.3)).applyMatrix4(local))
+  }
   // Virginia’s open platforms need the columns and short stair treads.
   // Include the stacked raft cases and retain their smaller cradle bars.
   if(unit.model==='virginia')for(const side of [-1,1]){
@@ -159,11 +166,11 @@ for(const unit of navalRegister){
   }
   // The fixed spindles below the carrier's rotating housings are shorter
   // than the hull cutoff. Keep the whole connected seat at each pivot.
-  const seats=unit.model==='rommel'||nuclear||orlan||kynda||carrier?JSON.parse(mesh.userData.batteries).map(({base})=>{
+  const seats=unit.model==='rommel'||nuclear||orlan||kynda||carrier?JSON.parse(mesh.userData.batteries).map(({base},index)=>{
     const bottom=new Vector3(...base)
     // Long Beach's two Mk 10 columns end at a narrow black ring above
     // the usual seat envelope. Retain it through the start of the moving head.
-    const height=unit.model==='longbeach'&&base[0]===0?2.31:1.1
+    const height=unit.model==='longbeach'&&index<2?2.31:1.1
     return new Box3(bottom,bottom.clone().add(new Vector3(0,height,0)))
       .applyMatrix4(mesh.matrixWorld.clone().invert())
   }):null
@@ -190,9 +197,9 @@ for(const unit of navalRegister){
       new Box3(new Vector3(side*4.46-.22,12.47,-19.81),new Vector3(side*4.46+.22,14.6,-19.28)).applyMatrix4(local),
       new Box3(new Vector3(side*8.36-.03,9.25,-19.49),new Vector3(side*8.36+.03,9.95,-12.21)).applyMatrix4(local))
   }
-  // Keep the Mk 26 pedestal, cheeks, arms and stores together. A hull
+  // Keep the Mk 10 and Mk 26 pedestals, cheeks, arms and stores together. A hull
   // cutoff would remove the visible gap-spanning discs on CG-47 and Kidd.
-  const railGroup=unit.model==='virginia'?1:['kidd','ticonderoga'].includes(unit.model)?3:0
+  const railGroup=['virginia','longbeach'].includes(unit.model)?1:['kidd','ticonderoga'].includes(unit.model)?3:0
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
@@ -207,9 +214,9 @@ for(const unit of navalRegister){
       bucket.push(idx[i],idx[i+1],idx[i+2])
       continue
     }
-    // Virginia's paired Phalanx housings. Drop small treads, handles
+    // Virginia and Long Beach Phalanx housings. Drop small treads, handles
     // and lifting loops together, preserving the full elevating barrels.
-    if(unit.model==='virginia'&&(group===9||group===11)){
+    if((unit.model==='virginia'||unit.model==='longbeach')&&(group===9||group===11)){
       const bucket=Math.max(size.x,size.y,size.z)>.29?large:small
       bucket.push(idx[i],idx[i+1],idx[i+2])
       continue

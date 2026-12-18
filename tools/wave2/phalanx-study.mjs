@@ -56,7 +56,12 @@ function focus(){
   orbit.target.fromArray(base)
   orbit.target.y+=bofors?1.34:ak630?1:ak725?1.46:2.3
   const launcher=joint?.[0]===0
-  if(bofors){
+  const tandem=ship.value==='longbeach'
+  if(tandem){
+    // Look across the aft-facing barrels from the starboard quarter.
+    orbit.target.z+=joint[2]
+    camera.position.set(9,3.4,5.2)
+  }else if(bofors){
     // Look across the first trained bearing so the barrels separate in profile.
     if(side){
       orbit.target.x+=.32*side
@@ -80,7 +85,7 @@ function focus(){
   else camera.position.set((launcher?10:8)*side,launcher?3.6:2.4,(launcher?6:-7)*side)
   camera.position.multiplyScalar(Math.max(1,.82/camera.aspect)).add(orbit.target)
   sun.target.position.copy(orbit.target)
-  sun.position.set(24*(side||1),23,ak725?15*(side||1):-12*side).add(orbit.target)
+  sun.position.set(24*(side||1),23,tandem?12:ak725?15*(side||1):-12*side).add(orbit.target)
   if(bofors)sun.position.copy(camera.position).sub(orbit.target).setLength(40).add(orbit.target)
   dirty=true
   orbit.update()
@@ -97,13 +102,15 @@ function change(){
   root.children[0].castShadow=root.children[0].receiveShadow=true
   const carrier=${carriers}
   const batteries=hulls[model].batteries
+  const tandem=model==='longbeach'
   stations=bofors?boforsStations(model):ak725?twinStations(model):ak630?akStations(model).slice().sort((a,b)=>a.side-b.side||a.base[2]-b.base[2])
-    :batteries.filter(m=>m.side&&(carrier||m.joint[0]!==0))
+    :tandem?batteries.slice(4):batteries.filter(m=>m.side&&(carrier||m.joint[0]!==0))
   station.replaceChildren(...stations.map(({side,base,joint},i)=>new Option(
+    tandem?(i===0?'Centreline · aft':'Centreline · forward'):
     (bofors?(i+1)+' · ':carrier?(joint[0]===0?'Mk 29 · ':'Phalanx · '):'')+
     (!side?'Centreline':side>0?'Starboard':'Port')+' · '+(base[1]>(bofors?20:24)?'island':base[2]<0?'forward':'aft')+
     (ak630&&stations.length>2?' '+(i%2+1):'')+(ak630&&!joint?' · stowed':''),i)))
-  station.value=bofors?0:stations.findIndex(m=>(ak630||ak725?m.side!==-1:m.side>0)&&(!carrier||m.joint[0]===0))
+  station.value=bofors||tandem?0:stations.findIndex(m=>(ak630||ak725?m.side!==-1:m.side>0)&&(!carrier||m.joint[0]===0))
   focus()
 }
 function resize(){

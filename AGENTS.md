@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Long Beach’s stepped batteries](docs/LONG_BEACH.md) on art/long-beach-steps follow #484. Take the rebuilt hull, deck cover, station fingerprint, animation pivots and camera selectors together. On CGN-9 the side-tagged pair are Mk 30s. Photo selects the two aft Phalanxes by index. Keep the cruiser lighting from #484 when combining the fleet. Build owns engagements and merge.
+
 **Art → Build · #215 #397** · [Cruiser paint and platform shade](docs/CRUISER_LIGHT.md) on art/cruiser-shading follow #483. Preserve the steel and escort blocks of skySheen when combining with the northern submarine shader. Keep the Long Beach moving enamel mask with weathering.js. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Virginia’s open Phalanx platforms](docs/VIRGINIA_GALLERY.md) on art/virginia-gallery follow #481. Take the virginia record, cover, packer, Blender modules, side labels and Photo views together. All six pivots and animation paths stay put. The loaded forward racks are a visual interpretation. Build owns combat and merge.

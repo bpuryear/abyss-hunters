@@ -1,0 +1,76 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {DirectionalLight,Raycaster,Vector3} from 'three'
+import {deckSun,navalModel,phalanxMount} from './models/naval.js'
+import hulls from './models/naval.json' with {type:'json'}
+
+const unit={model:'longbeach'},stations=hulls.longbeach.batteries
+
+test('Long Beach Photo selects the two centreline Phalanx instead of the beam guns',()=>{
+  const aft=phalanxMount(unit,-1),forward=phalanxMount(unit,1)
+  assert.equal(aft,stations[4])
+  assert.equal(forward,stations[5])
+  for(const mount of [aft,forward]){
+    assert.equal(mount.base[0],0)
+    assert.equal(mount.side??0,0)
+  }
+  assert.ok(aft.base[1]<forward.base[1]&&aft.base[2]>forward.base[2])
+  for(const side of [0,2,-2,undefined])assert.equal(phalanxMount(unit,side),undefined)
+})
+
+test('Long Beach tracks both Phalanx shadows, restores deck framing and releases the hull',()=>{
+  const ship=navalModel(unit),[hull]=ship.children,sun=new DirectionalLight()
+  ship.userData.naval=unit.model
+  const draw=deckSun({shadowMap:{}},sun)
+  for(const [view,index] of [['phalanxPort',4],['phalanxStarboard',5]]){
+    const point=new Vector3(...stations[index].base)
+    draw(ship,point,view)
+    assert.ok(sun.target.position.equals(point))
+    assert.ok(sun.castShadow&&hull.castShadow&&hull.receiveShadow)
+    assert.equal(sun.shadow.camera.right,9)
+  }
+  draw(ship,new Vector3(),'detail')
+  assert.equal(sun.shadow.camera.right,34)
+  draw(null,new Vector3(),false)
+  assert.ok(!sun.castShadow&&!hull.castShadow&&!hull.receiveShadow)
+})
+
+for(const near of [true,false]){
+  test('Long Beach keeps the aft pair seated and the raft banks visible '+(near?'near':'distant'),()=>{
+    const ship=navalModel(unit),[hull]=ship.children
+    ship.userData.detail(near)
+    const g=hull.geometry,p=g.attributes.position,rest=p.array.slice()
+    const visible=new Set(g.index.array.subarray(0,g.drawRange.count))
+    const tips=[]
+    for(const {base:[x,y,z],joint,range:[table,barrel,end]} of stations.slice(4)){
+      assert.deepEqual(joint,[0,2.43,.3])
+      const ray=new Raycaster(new Vector3(x+.12,y+1.06,z+.12),new Vector3(0,-1,0),0,1.1)
+      const hits=ray.intersectObject(hull)
+      for(const h of [0,1,1.01]){
+        assert.ok(hits.some(({face,point})=>(face.a>=table)===(h===1)&&Math.abs(point.y-y-h)<.001),
+          'deck contact at '+z+' relative height '+h)
+      }
+      const tip=[]
+      for(let i=barrel;i<end;i++){
+        if(visible.has(i)&&p.getZ(i)>z+2.19)tip.push(i)
+      }
+      assert.ok(tip.length,'visible muzzle points aft')
+      tips.push(tip)
+    }
+    ship.userData.animateDeck(3,8,0,true,0)
+    for(const tip of tips){
+      assert.ok(tip.every(i=>p.getY(i)>rest[i*3+1]+.2),'barrel rises')
+    }
+    assert.ok(p.getX(tips[0][0])*p.getX(tips[1][0])<0,'independent yaw')
+    ship.userData.animateDeck(12,8,0,true,0)
+    assert.deepEqual(p.array,rest)
+    for(const side of [-1,1]){
+      for(const y of [8.08,9.12,10.16]){
+        for(let i=0;i<5;i++){
+          const ray=new Raycaster(new Vector3(side*10,y,68.1-1.92*i),new Vector3(-side,0,0))
+          assert.ok(ray.intersectObject(hull)[0]?.distance<1.2,'missing raft case')
+        }
+      }
+    }
+  })
+}

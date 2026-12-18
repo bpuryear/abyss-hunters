@@ -38,8 +38,10 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
   // Kiev bow positions 5–6 and 9–10 differ by beam. The island
   // and hull-side placements are independently checked in kiev-gallery.test.js.
   // Kirov’s four raised aft bases are pinned by kirov-after.test.js.
+  assert.deepEqual(rows.filter(([id,name])=>id==='longbeach'&&name==='Phalanx').map(row=>row[2]),
+    [[0,14.1,64.5],[0,19.03,57.8]])
   assert.equal(fingerprint(manifest),
-    '3041d997029b69bfeb7a7956c343d844729c4b6d602b3b4826baca2b0ceeddc8')
+    '8d37b063770acfefb3273427dda207278cbbb4097e3e46be96ca8eef23863e6b')
 })
 
 test('the game presets agree with the catalogue',()=>{

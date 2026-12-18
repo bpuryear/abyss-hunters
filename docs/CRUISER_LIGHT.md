@@ -18,7 +18,7 @@ Each linked sheet shows the previous build above the revision. Each view uses th
 |---|---:|---:|---:|---|
 | [Virginia CGN-38](evidence/cruiser-light/virginia.webp) | 52,962 / 32,138 | 49,209 | 155,656 | The rounded shields, twin arms, fine rails and bands still separate. The deck edge remains a little flat. |
 | [California CGN-36](evidence/cruiser-light/california.webp) | 51,998 / 34,284 | 46,267 | 546,643 | Bow number and vertical wear survive the change. The Phalanx barrels and pedestal stand apart. Both radomes still read mint green. The reviewer saw a compressed baseline. Counts use the lossless rerun. |
-| [Long Beach CGN-9](evidence/cruiser-light/longbeach.webp) | 70,272 / 38,206 | 49,544 | 229,234 | The ladder, bolts and pivots clarify the scale of the launcher. Its broad panels look freshly painted. The [aft station correction](ASSET_ROADMAP.md#us-nuclear-cruisers) is still pending. |
+| [Long Beach CGN-9](evidence/cruiser-light/longbeach.webp) | 70,272 / 38,206 | 49,544 | 229,234 | The ladder, bolts and pivots clarify the scale of the launcher. Its broad panels look freshly painted. The [aft station correction](LONG_BEACH.md) followed this review. |
 
 Two blind internal reviewers saw three shuffled Virginia variants at matched angles. Both preferred the gray to the original turquoise. Neither could separate the extra 52 cm wall probe from the simpler version reliably. It darkened 8,876 broadside pixels and introduced an edge sampling risk, so we dropped it. The first revision still left cyan fittings. Sharing the light correction with neutral enamel and pale markings changed a further 32,150 pixels in Deck detail. A separate reviewer then checked each ship.
 
