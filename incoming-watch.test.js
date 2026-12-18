@@ -184,7 +184,10 @@ test('Possible contact can end without confirmation, evasion or damage',()=>{
   until(hit+42)
   assert.equal(b.incoming.phase,'ended')
   assert.deepEqual(incomingCall(s),['Warning ended','No incoming torpedo confirmed.'])
+  assert.deepEqual(threatCue(s),['sonarEnded','Incoming warning ended'])
   reject('evade')
+  until(hit+43)
+  assert.equal(threatCue(s),undefined)
   until(hit+90)
   assert.ok(!b.incoming.damageId)
   assert.ok(b.lastOwn<0)
@@ -272,6 +275,8 @@ for(const refresh of [false,true])test('Petrel track during launch hold · '+(re
 test('incoming alert survives a simultaneous ready tone without revealing the outcome',()=>{
   for(const evade of [false,true]){
     const {s,b,hit,until,issue,reload}=patrol()
+    assert.deepEqual(threatCue(s),['sonarPossible','Possible incoming torpedo'])
+    until(hit+1)
     assert.equal(threatCue(s),undefined)
     until(hit+38)
     issue('prepare','single')

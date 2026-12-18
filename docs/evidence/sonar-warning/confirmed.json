@@ -1,0 +1,45 @@
+{
+  "sha256": "c0d1d184ecbad30fefb34ee58f04ee6d9ec1b625c4daebc7f2db985f0fdc07a4",
+  "control": false,
+  "runs": [
+    {
+      "name": "ready-on",
+      "fixture": "44ce7529e12db4d428a77eee996a9a98213c12ec098fb38b065c20e3de525f8b",
+      "clock": "02:10",
+      "notes": [
+        308,
+        246,
+        365,
+        365,
+        480
+      ],
+      "caption": "Crew · Incoming torpedo confirmed"
+    },
+    {
+      "name": "ready-off",
+      "fixture": "44ce7529e12db4d428a77eee996a9a98213c12ec098fb38b065c20e3de525f8b",
+      "clock": "02:10",
+      "notes": [
+        308,
+        246,
+        365,
+        365,
+        480
+      ],
+      "caption": ""
+    },
+    {
+      "name": "idle-on",
+      "fixture": "1cc4f4bc9f006250ec9d22e3c4d16f19b278eb7973bf2ddada366efc406024b4",
+      "clock": "02:10",
+      "notes": [
+        365,
+        365,
+        480
+      ],
+      "caption": "Crew · Incoming torpedo confirmed"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

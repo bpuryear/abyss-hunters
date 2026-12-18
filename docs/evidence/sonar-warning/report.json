@@ -1,0 +1,108 @@
+{
+  "sha256": "c0d1d184ecbad30fefb34ee58f04ee6d9ec1b625c4daebc7f2db985f0fdc07a4",
+  "control": false,
+  "runs": [
+    {
+      "name": "possible-on",
+      "fixture": "d14433d6df4a81fc56a875dd84a2ac0beb52b513514ad4fd912e6d5c86cd77d3",
+      "clock": "01:28",
+      "notes": [
+        86,
+        117,
+        92,
+        732,
+        732
+      ],
+      "caption": "Crew · Possible incoming torpedo"
+    },
+    {
+      "name": "possible-off",
+      "fixture": "d14433d6df4a81fc56a875dd84a2ac0beb52b513514ad4fd912e6d5c86cd77d3",
+      "clock": "01:28",
+      "notes": [
+        86,
+        117,
+        92,
+        732,
+        732
+      ],
+      "caption": ""
+    },
+    {
+      "name": "ended-on",
+      "fixture": "b4265193cdc69d7401de9cff56bbacc866cca5daefcb016d392624dfaa527caa",
+      "clock": "02:08",
+      "notes": [
+        86,
+        117,
+        92,
+        612
+      ],
+      "caption": "Crew · Incoming warning ended"
+    },
+    {
+      "name": "ended-off",
+      "fixture": "b4265193cdc69d7401de9cff56bbacc866cca5daefcb016d392624dfaa527caa",
+      "clock": "02:08",
+      "notes": [
+        86,
+        117,
+        92,
+        612
+      ],
+      "caption": ""
+    },
+    {
+      "name": "1920-possible-on",
+      "fixture": "d14433d6df4a81fc56a875dd84a2ac0beb52b513514ad4fd912e6d5c86cd77d3",
+      "clock": "01:28",
+      "notes": [
+        86,
+        117,
+        92,
+        732,
+        732
+      ],
+      "caption": "Crew · Possible incoming torpedo"
+    },
+    {
+      "name": "1920-possible-off",
+      "fixture": "d14433d6df4a81fc56a875dd84a2ac0beb52b513514ad4fd912e6d5c86cd77d3",
+      "clock": "01:28",
+      "notes": [
+        86,
+        117,
+        92,
+        732,
+        732
+      ],
+      "caption": ""
+    },
+    {
+      "name": "1920-ended-on",
+      "fixture": "b4265193cdc69d7401de9cff56bbacc866cca5daefcb016d392624dfaa527caa",
+      "clock": "02:08",
+      "notes": [
+        86,
+        117,
+        92,
+        612
+      ],
+      "caption": "Crew · Incoming warning ended"
+    },
+    {
+      "name": "1920-ended-off",
+      "fixture": "b4265193cdc69d7401de9cff56bbacc866cca5daefcb016d392624dfaa527caa",
+      "clock": "02:08",
+      "notes": [
+        86,
+        117,
+        92,
+        612
+      ],
+      "caption": ""
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -219,6 +219,12 @@ export function createSound() {
       note(master, 86, .32, .01, 2.2, 37, .044)
       note(pan(master, -.6), 117, .14, .18, 1.7, 48, .08)
       note(pan(master, .54), 92, .11, .37, 2.4, 51, .12)
+    } else if (name === 'sonarPossible') {
+      // A short echo above the outgoing impact, distinct from the alarm.
+      note(master,732,.085,.22,.21,706)
+      note(master,732,.052,.48,.23,706)
+    } else if (name === 'sonarEnded') {
+      note(master,612,.076,.22,.39,306,.025)
     } else if (name === 'incoming') {
       note(master,365,.13,0,.23,449)
       note(master,365,.13,.31,.23,449)

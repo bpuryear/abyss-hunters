@@ -36,4 +36,8 @@ export function threatCue({time,battle:b}){
   if(incoming?.at===time&&incoming.phase==='miss')return ['torpedoPass','Torpedo passed Sable']
   if(response?.at===time&&response.outcome==='miss')return ['chargeMiss','Depth charges missed Sable']
   if(response?.splash?.time===time)return ['chargeSplash','Depth charges splashing']
+  // Keep the tentative watch below confirmed threats. A simultaneous
+  // outgoing impact still owns battle.cue and its own report.
+  if(incoming?.phase==='possible'&&incoming.warning===time)return ['sonarPossible','Possible incoming torpedo']
+  if(incoming?.phase==='ended'&&incoming.at===time)return ['sonarEnded','Incoming warning ended']
 }

@@ -89,7 +89,7 @@ test('unchanged targets do not suppress repeated cue envelopes or real-time crea
 
 test('escort splash, muffled miss and breach have distinct cue timing',t=>{
   const {mix,context,voices}=mixer(t)
-  for(const [name,at,offsets] of [['incoming',0,[0,.31,.62]],['torpedoPass',2,[0,.38]],['chargeSplash',1,[.01]],['chargeMiss',3,[.01,.24]],['breach',6,[0,.036]]]){
+  for(const [name,at,offsets] of [['sonarPossible',0,[.22,.48]],['sonarEnded',1,[.22]],['incoming',0,[0,.31,.62]],['torpedoPass',2,[0,.38]],['chargeSplash',1,[.01]],['chargeMiss',3,[.01,.24]],['breach',6,[0,.036]]]){
     voices.length=0
     context.currentTime=at
     mix.cue(name)
