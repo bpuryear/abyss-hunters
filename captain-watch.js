@@ -1,3 +1,4 @@
+import {confirmedSunk} from './report-events.js'
 import {holdingFire} from './escort-response.js'
 import {warOrders,targets,patrolTargets,optionalTargetLine} from './war-patrol.js'
 import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
@@ -13,6 +14,37 @@ export function secondaryTarget(b,id){
   const mission=b.career.mission
   return !!(Object.hasOwn(b,'incoming')&&!b.career.legacyStores&&warMissions.includes(mission)&&
     Object.hasOwn(targets,id)&&!warTarget(mission,id))
+}
+
+// Orders establish eligibility. Only confirmed losses retire a listed target.
+export function remainingPatrolTargets(s){
+  const b=s.battle
+  return patrolTargets(b.career).filter(id=>
+    (warTarget(b.career.mission,id)||secondaryTarget(b,id))&&!confirmedSunk(s,id))
+}
+
+export function weaponBrief(s){
+  const b=s.battle
+  if(holdingFire(b)){
+    const warning=b.flight?.phase==='hunt'?' Helicopter still hunting.':
+      b.response?.withdrawn&&!b.response.outcome?' Depth charges still incoming.':''
+    return ['Attack abandoned · Hold fire until port.'+warning]
+  }
+  const remaining=remainingPatrolTargets(s)
+  if(!remaining.length)return [patrolTargets(b.career).length?
+    'All listed targets confirmed sunk. Return to Faslane.':'No enemy vessels are listed for this patrol.']
+  const surface=remaining.includes('C05')
+  const vls=b.vlsSpent?'VLS spent.':surface?'VLS can damage Kelda once per patrol.':'Petrel · Torpedoes only.'
+  if(!b.ammo&&(!surface||b.vlsSpent))return ['No compatible rounds remain. Return to Faslane.']
+  const lost=patrolTargets(b.career).find(id=>confirmedSunk(s,id))
+  const outcome=lost?targets[lost].name+' confirmed sunk. ':''
+  const torpedoes=!b.ammo?'':b.career.heavySpent?'Two Single hits sink an undamaged vessel. ':
+    'Two Single hits or one Heavy hit sink an undamaged vessel. Heavy is shared across both patrols. '
+  return [
+    outcome+'Request a report in Contacts and select a listed hostile. Reports last three minutes. Updating a track takes 12 seconds.',
+    'Prepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.',
+    torpedoes+vls+' Press W to track a weapon or view its impact. Home returns to Sable.'
+  ]
 }
 
 const talksAt=ceasefireAt-300

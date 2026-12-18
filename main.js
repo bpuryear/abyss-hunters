@@ -1,14 +1,14 @@
 import {threatCue} from './crew-audio.js'
 import {mountScope} from './patrol-scope.js'
 import {canViewFlight} from './flight-pass.js'
-import {warInventory,patrolTargets} from './war-patrol.js'
+import {warInventory} from './war-patrol.js'
 import {contactStatus,impactLine} from './contact-status.js'
 import './captain.css'
 import {weaponTrack} from './weapon-track.js'
 import {launchHold} from './incoming-watch.js'
 import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
-import {careerTask,counterstrikeTask} from './captain-watch.js'
+import {careerTask,counterstrikeTask,weaponBrief} from './captain-watch.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
@@ -2482,7 +2482,6 @@ function singleOrders(){
     if(s.battle.career.war){
       const b=s.battle
       const {task,optionalTargets}=careerTask(s)
-      const listed=patrolTargets(b.career)
       return `<div class="warBrief">
         ${career.record(s)}
         <strong>${patrolRemaining(s)}</strong>
@@ -2492,10 +2491,7 @@ function singleOrders(){
         <dt>Weapons</dt><dd>${warInventory(b)}${launchHold(s)?' · Launch suspended for '+launchHold(s)+'s':''}</dd>
         <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
       </dl>
-      ${!listed.length?'<p>No enemy vessels are listed for this patrol. Return to Faslane via either exit.</p>':`
-      <p>Request a report in Contacts and select a listed hostile. Reports expire after three minutes. Updating a track occupies the watch for 12 seconds.</p>
-      <p>Prepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.</p>
-      <p>Two single hits or one heavy hit sink a vessel. The heavy upgrade is shared across both patrols. ${listed.includes('C05')?'VLS can damage Kelda once per patrol.':'VLS unavailable against submarines.'} Press W to track a weapon or view its impact. Home returns to Sable.</p>`}`
+      ${weaponBrief(s).map(line=>'<p>'+line+'</p>').join('')}`
     }
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':

@@ -1,3 +1,4 @@
+import {holdingFire} from './escort-response.js'
 import {bayNames,openBay} from './integrity.js'
 import {campaignStamp,nextMorning,readyAt} from './captain-calendar.js'
 
@@ -75,7 +76,8 @@ export function heavyStore(spent,ammo){
 
 export function warInventory(b,planning=false){
   let heavy=heavyStore(b.career.heavySpent,b.ammo)
-  if(planning&&b.ammo&&!b.career.heavySpent){
+  if(holdingFire(b)&&!b.career.heavySpent)heavy='Heavy upgrade retained'
+  else if(planning&&b.ammo&&!b.career.heavySpent){
     heavy=patrolTargets(b.career).length?
       'Weapons → Heavy · '+(b.career.second?'1 launch left':'1 launch across both patrols'):
       'Heavy unused · No eligible target'

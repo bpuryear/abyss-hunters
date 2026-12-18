@@ -1424,3 +1424,21 @@ The panel consults departure orders and confirmed losses. A missing track, a hid
 Reproduce with `npm run build && npm run offline`, then `OUT=results/roster-final node tools/next-hunt.mjs`. For the [control](evidence/petrel-magazine/report.json) set BUILD to the offline artifact from 23d29045 and add --baseline. Compare against the [new run](evidence/petrel-magazine/final.json) after Free patrol, reload and opening Weapons. The six saved returns include both orders of sinking and repair, plus separate returns with Kelda damaged or sunk. Inputs use pointer at 1440×900/120% and keyboard at 1920×1080/150%. Run `node --test launch-panel.test.js` for a confirmed Heavy sinking, the historical preference and synthetic time boundaries.
 
 VLS was selectable in 12 of 12 controls and 4 of 12 revised runs, exactly those with Kelda listed. All 12 paired departure save hashes matched. Task, orders and briefing text stayed identical. There was no measured vertical overflow in the revised drawer.
+
+## May I still attack after Break off?
+
+No. Sable keeps her unspent stores. The [previous briefing](evidence/live-brief/old-hold.jpg) still told Reid to prepare and launch with one second left before docking. It read the original sailing orders even after the captain ended attacks. The new briefing checks that decision first. Otherwise Weapons and Briefing use the same public roster, mission permissions and confirmed losses.
+
+| Saved situation | What the captain sees |
+| --- | --- |
+| [Withdrawal at 02:53](evidence/live-brief/hunt.jpg) | Hold fire until port. The helicopter is still hunting. |
+| [Withdrawal at 00:52 on patrol two](evidence/live-brief/abort.jpg) | The early withdrawal cleared the escort response. The upgrade remains aboard. |
+| [Inside East](evidence/live-brief/hold.jpg) | The assignment is incomplete and fire is still barred. |
+| [Kelda sunk during Hunt Petrel](evidence/live-brief/secondary.jpg) | The secondary sinking leaves Petrel as the objective. Only torpedoes can hit Petrel. |
+| [Petrel sunk after Kelda was lost on patrol one](evidence/live-brief/clear.jpg) | All listed targets are confirmed sunk. Return to Faslane. |
+
+An independent Astra reader understood the withdrawal, continuing hunt and need to return. They could not infer the earlier sinking or required hits from the first revision. The next revision names the confirmed loss and restores the two-hit rule for an undamaged vessel. Traffic resets and exit selection remained unclear to that reader. This was a screenshot reading, separate from gameplay tests and human comprehension.
+
+Run `node tools/live-brief-saves.mjs` to regenerate the three second-patrol saves from archived departures using simulation orders, then `npm run build && npm run offline` and `OUT=results/brief-release node tools/live-brief.mjs`. For the [control](evidence/live-brief/before.json) use BUILD pointing at the c8f912f6 offline file, a separate OUT and --baseline. Each [browser run](evidence/live-brief/after.json) starts at Continue, compares Weapons, Orders and Briefing, closes by Escape and checks the paused clock and original save. The runs cover eight situations by pointer at 1440×900/120% and keyboard at 1920×1080/150%. The late withdrawal with depth charges in the water is a separate simulation test in live-brief.test.js.
+
+Across 16 comparisons, saved bytes, elapsed clock and Weapons text matched the control. All six withdrawal screens explained the firing restriction. No revised panel had measured vertical overflow. A fresh Astra reader correctly identified Kelda’s sinking, the Petrel objective, the torpedo restriction and two Single hits for an undamaged vessel. The VLS count still appears well before its restriction. The reader could not establish Petrel’s current damage from this briefing.

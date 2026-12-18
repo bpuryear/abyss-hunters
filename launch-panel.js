@@ -1,9 +1,8 @@
 import {launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
-import {secondaryTarget} from './captain-watch.js'
-import {confirmedSunk} from './report-events.js'
-import {targets,patrolTargets} from './war-patrol.js'
+import {secondaryTarget,remainingPatrolTargets} from './captain-watch.js'
+import {targets} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
@@ -120,7 +119,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   // Only the public orders and confirmed losses can rule out a round here.
   // A saved preference remains in the journal even if it no longer applies.
-  const remainingTargets=inventory?patrolTargets(b.career).filter(id=>!confirmedSunk(s,id)):null
+  const remainingTargets=inventory?remainingPatrolTargets(s):null
   const noSurface=inventory&&!remainingTargets.includes('C05')
   const noTargets=inventory&&!remainingTargets.length
   const choice=(noTargets||noSurface&&b.choice==='vls')?null:b.choice
