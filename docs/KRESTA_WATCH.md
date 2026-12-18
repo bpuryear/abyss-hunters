@@ -1,5 +1,7 @@
 # AK-630s on the two Krestas
 
+The [Drozd gallery revision](DROZD_GALLERY.md) supersedes the two-gun Drozd fit below. This first trial records the six original mounts on the two ships.
+
 Choose **Custom → Coastal drill → Transit → Kresta I or Kresta II** and set encounter 4 in Advanced. Follow Transit in Contacts on High. Pause at 00:03, press P and pick **AK-630**. Use **Keep angle** and resume until 00:09. The camera follows the forward starboard gun on Yumashev. **AK-725** still goes to the larger twin.
 
 ![Matched patrol captures of the two galleries before and after, with both ships underway](evidence/kresta-watch/pair.webp)
