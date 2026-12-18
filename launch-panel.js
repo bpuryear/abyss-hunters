@@ -60,7 +60,7 @@ export function preparedSummary(s){
 
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
-export function updateLaunch(s,$,act,paused,following){
+export function updateLaunch(s,$,act,paused,following,scoping=false){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
   if(panel.hidden){
@@ -77,8 +77,10 @@ export function updateLaunch(s,$,act,paused,following){
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
-  fire.disabled=!canLaunch
+  const restricted=scoping&&prep?.kind==='vls'
+  fire.disabled=!canLaunch||restricted
   if(flight)fire.textContent='Report in '+clock(b.pending-s.time)
+  else if(restricted)fire.textContent='Leave lens for VLS'
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
@@ -121,7 +123,7 @@ export function updateLaunch(s,$,act,paused,following){
     const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
     const offered=inventory?stocked(b,kind):available(s,v,kind)
     button.hidden=!!prep||!!flight||!inventory&&!eligible
-    button.disabled=!offered||!enough
+    button.disabled=!offered||!enough||scoping&&kind==='vls'
     const chosen=kind===b.choice
     button.classList.toggle('magazineChoice',chosen)
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
@@ -129,7 +131,7 @@ export function updateLaunch(s,$,act,paused,following){
     button.title=costs[kind]
     const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s prep · 1 left'):
       kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s prep'
-    text(button,offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
+    text(button,scoping&&kind==='vls'?'Leave lens for VLS':offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
   }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')

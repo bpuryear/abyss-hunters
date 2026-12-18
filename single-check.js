@@ -80,7 +80,7 @@ function apply(s,key,value){
   if(key==='bookWatch'||key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
-  if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
+  if(['waypoint','card','beat','pumpFocus','mast'].includes(key))return order(s,key,value)
   if(key==='survey'||key==='prepare'||key==='updateContact'||key==='submitSighting'||key==='chooseRound')return order(s,key,value)
   if(key==='select'){
     if(s.battle.survey164&&!s.contacts.some(v=>v.id===value&&(v.role==='Traffic'||s.battle.seen164[value]===true)))return false

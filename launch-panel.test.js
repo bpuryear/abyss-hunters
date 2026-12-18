@@ -7,14 +7,14 @@ import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
 import {preparedSummary,updateLaunch} from './launch-panel.js'
 
-function panel(s){
+function panel(s,scoping=false){
   const fields={}
   function get(id){
     return fields[id]??={lastElementChild:{},classList:{toggle(key,value){this[key]=value}},
       setAttribute(){},removeAttribute(){}}
   }
   const before=structuredClone(s)
-  updateLaunch(s,get,get,true,false)
+  updateLaunch(s,get,get,true,false,scoping)
   assert.deepEqual(s,before)
   return fields
 }
@@ -62,6 +62,10 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   b.selected='C05'
   assert.equal(preparedSummary(s),round+' · Target Kelda · Ready to launch')
   const ready=panel(s)
+  const lens=panel(s,true)
+  assert.equal(lens.fire.disabled,kind==="vls")
+  assert.ok(!lens.standDown.hidden)
+  if(kind==="vls")assert.equal(lens.fire.textContent,"Leave lens for VLS")
   assert.ok(ready.ownWeapons.classList.ordering&&ready.ownWeapons.classList.ready)
   assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready · Kelda')
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)

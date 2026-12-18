@@ -29,6 +29,7 @@ import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
 import {full,pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
+import {orderMast,tickMast} from './mast-watch.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
 
@@ -126,6 +127,7 @@ export function replaySurveyOrder(s){
 }
 
 export function order(s,key,value) {
+  if(key==='mast')return orderMast(s,value)
   if(key==='takeSupplies'){
     if(value!=null||!canTakeSupplies(s))return false
     if(s.battle.career.freePier){
@@ -663,6 +665,7 @@ export function step(s) {
   const working=!!s.repairing
   helm(s)
   if(s.battle){
+    tickMast(s)
     damage(s)
     contest(s,combatReport,finish,random,working)
     if(s.battle.relief164!==undefined)protectFleet(s)

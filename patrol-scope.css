@@ -1,0 +1,28 @@
+#mastBank:not([hidden]),#opticalControls{
+  position:absolute;top:var(--tools-top,90px);left:calc(160px + 8rem);z-index:4;
+  display:flex;align-items:center;gap:4px;background:#091923;color:#fff5e5;
+  font:600 .94rem/1.2 var(--display);font-variant-numeric:tabular-nums
+}
+#game.exterior #mastBank{left:auto;right:16px}
+#mastStatus,#scopeReading{padding:0 10px;color:#92e9cf}
+:is(#mastBank,#opticalControls) button{
+  min-width:40px;height:40px;padding:0 10px;font:inherit;color:inherit;
+  background:#132c37;border:1px solid #60828b
+}
+:is(#mastBank,#opticalControls) button:enabled:hover{background:#204451;border-color:#92e9cf}
+#game.scoping :is(#map,#watch,#incomingMark){display:none!important}
+#glass{position:absolute;inset:0;z-index:2;overflow:hidden}
+#lens{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(69vh,62vw);aspect-ratio:1;border-radius:50%;border:2px solid #465453;
+  box-shadow:0 0 0 6px #020709,0 0 0 7px #263333,0 0 0 100vmax #050b0e,inset 0 0 5vh #051114a8;
+  cursor:ew-resize;touch-action:none
+}
+#lens.wash{background:#0a3a46aa}
+#lens::before,#lens::after{
+  content:'';position:absolute;inset:50% 25% auto;height:1px;
+  background:linear-gradient(to right,#071518 48%,transparent 48% 52%,#071518 52%);
+  filter:drop-shadow(0 1px #fff6)
+}
+#lens::after{transform:rotate(90deg) scaleX(.55)}
+#opticalControls{top:16px;left:50%;transform:translateX(-50%);padding:4px}

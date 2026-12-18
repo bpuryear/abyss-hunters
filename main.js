@@ -1,3 +1,4 @@
+import {mountScope} from './patrol-scope.js'
 import {canViewFlight} from './flight-pass.js'
 import {warInventory,patrolTargets} from './war-patrol.js'
 import {contactStatus,impactLine} from './contact-status.js'
@@ -65,7 +66,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','evade','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','evade','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','mast','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -212,6 +213,11 @@ let flightCamera=false,wakeCamera=false,filmDetails=false,captionTimer
 // Director preference belongs to a patrol. Only the open station can use it.
 let station=false,director=false,shot,previousFold=false
 const autoCamera=()=>prefs.followHits&&!prefs.reduceMotion
+const scope=mountScope($,{
+  state:()=>s,order,refresh,sea:()=>render,openSea:()=>actions.external(),
+  chart:()=>view(false),exterior:()=>external,
+  blocked:()=>photo||station||external&&!!(focusId||formation||flightCamera||inWake()||shot)
+})
 function options(){
   document.documentElement.classList.toggle('highContrast',!!prefs.highContrast)
   document.documentElement.classList.toggle('reduceMotion',!!prefs.reduceMotion)
@@ -390,6 +396,7 @@ window.addEventListener('storage',e=>{
 function home(){
   seaRequest=null
   releaseModel()
+  scope.reset()
   s=null;listening=false;listenFocus='mix';panel.close();$('game').hidden=true;$('home').hidden=false
   titlePage='mainChoices'
   career.refresh()
@@ -469,6 +476,7 @@ function startWeaponView(){
   render?.cut()
 }
 function manualCamera(keepFlight=false){
+  scope.close()
   const release=(flightCamera&&!keepFlight)||wakeCamera||formation||closeFrame
   if(!keepFlight)flightCamera=false
   closeFrame=undefined
@@ -917,6 +925,7 @@ const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
 },$('chartReading'),$('listening'),chartMeasure,link,()=>scene.read().blocks)
 let restoreChartFocus=false
 function view(useSea,keepPlot=false){
+  if(!useSea)scope.close()
   const active=document.activeElement
   const prior=active?.closest('#patrolDesk[data-page=Names]')?$('map'):active
   const switching=external!==useSea
@@ -1000,6 +1009,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[],pilotCase=null,crewNotice
 function start(state,restored=null){
+  scope.reset()
   career.dismissPreview()
   quickPatrol=false
   clearCaption()
@@ -1446,6 +1456,7 @@ function cameraControls(){
 }
 let chartTool,chartPaused,weaponPlot,lastPlot=0
 function refresh(){
+  scope.update(s,keys)
   // A held chart press must never turn into a different command on release.
   const tool=measuring?'measure':plotting?'waypoint':'heading'
   if(tool!==chartTool||paused!==chartPaused){
@@ -1837,7 +1848,7 @@ function refresh(){
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake())
   updateBoatCommand(shell&&!!s.battle?.career?.war)
-  updateLaunch(s,$,act,paused,inWake())
+  updateLaunch(s,$,act,paused,inWake(),scope.active)
   if(shell&&$('boatCommand').hidden){
     const note=$('weaponDuty')
     note.hidden=!act('fire').hidden
@@ -2285,6 +2296,7 @@ function boardPrompt(screen,opener,keep,html){
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
+  if(on)scope.close()
   if(on)photoOpener=document.activeElement
   if(on&&shot)render.adoptMotion()
   if(!on&&station&&director)shot=null
@@ -2338,6 +2350,7 @@ function photoAngle(){
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){
   const {sidebar,chart,free,height}=scene.read().sea
+  if(scope.active)render.scope.stabilize=!!prefs.reduceMotion
   render.formation=formation?placeShip:null
   render.seaRuler=placeRuler
   render.nativeWater=prefs.quality==='high'
@@ -2370,6 +2383,7 @@ function drawSea(wall,force=false){
     if(!render.fixedFrame)rejoining=undefined
   }
   render(watchView(pose),visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
+  scope.reading(pose.heading)
   const mark=$('incomingMark'),point=render.incomingMark
   mark.hidden=!point||station||photo||!patrolLayout(s)
   if(!mark.hidden){
@@ -2513,7 +2527,8 @@ function singleOrders(){
   const fleetRegion=s.battle.c.region??2
   return `<div class="briefLead">Sable · ${regions[s.battle.relief164??fleetRegion].name} · ${regions[fleetRegion].year} <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
-${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
+${s.battle.career?.war?'<p><strong>Sable · Periscope</strong> Order scope depth. At 14 m or shallower, raise the mast ('+keys.mast+'). Allow four game seconds. Enter or leave the lens with '+keys.scope+'. Right-drag or use the arrows to pan. Zoom with the wheel or −/+. A dive below 14 m lowers the mast.</p>':''}
+${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.career?.war?'Sonar, Radar or Visual':s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
 ${seaBrief(s)}
 ${watchOffer(s)}
 ${c?.ferry?'<p><strong>'+(c.ferry.at?'Port · '+clock(c.ferry.at):'Timetable')+'</strong> '+ferryReport(c.ferry)+'</p>':''}
@@ -3139,7 +3154,7 @@ const actions={
       $('weaponTarget').focus()
     }
   },
-  prepareVls:()=>prepareTube('vls'),
+  prepareVls:()=>!scope.active&&prepareTube('vls'),
   trackWeapon:async()=>{
     if(inWake())return returnToSable()
     if(!weaponTrack(s)?.visible||s.result||photo)return
@@ -3156,10 +3171,11 @@ const actions={
   prepareHeavy:()=>prepareTube('heavy'),
   standDown:()=>prepareTube('cancel'),
   fire:()=>{
+    if(scope.active&&s.battle.prepared?.kind==='vls')return
     if(order(s,'fire')){
       sound.cue(s.battle.committedKind==='vls'?'verticalLaunch':'departure')
       if(s.battle.wake?.run){
-        wakeCamera=!flightCamera&&(autoCamera()||(station&&director))
+        wakeCamera=!scope.active&&!flightCamera&&(autoCamera()||(station&&director))
         cancelSeek()
         startWeaponView()
       }
@@ -3796,6 +3812,10 @@ document.onkeydown=e=>{
     return
   }
   if(!s||panel.open||s.result)return
+  if(!photo&&!station&&$('weaponDrawer').hidden&&$('patrolDesk').hidden&&!listening&&scope.key(e,prefs.keys)){
+    e.preventDefault()
+    return
+  }
   if(e.target===$('map')&&!external&&!seaRequest&&map.navigate(e.key,e.shiftKey)){
     e.preventDefault()
     return
@@ -3865,6 +3885,7 @@ document.onkeydown=e=>{
     else actions.pair()
     return
   }
+  if(e.code==='KeyG'&&scope.active){e.preventDefault();return}
   if(e.code==='KeyG'&&canHoldView()){
     e.preventDefault()
     if(e.shiftKey)actions.holdView()
@@ -4043,7 +4064,7 @@ function tick(){
       wakeCamera=false
       render?.cut()
     }
-    const event=external&&!flightCamera&&!station&&!weaponTrack(s)&&autoCamera()&&cameraEvent(s)
+    const event=external&&!scope.active&&!flightCamera&&!station&&!weaponTrack(s)&&autoCamera()&&cameraEvent(s)
     if(event&&canObserve(event.id)){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'

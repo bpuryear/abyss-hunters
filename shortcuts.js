@@ -1,7 +1,7 @@
 // Keep station commands, chart navigation and retired layout keys out of
 // the pool. Space remains available for pause and native activation only.
-export const defaultKeys=Object.freeze({pause:'Space',view:'KeyV',log:'KeyK',rate:'KeyT'})
-const names={pause:'Pause or resume',view:'Change view',log:'Watch log',rate:'Cycle time'}
+export const defaultKeys=Object.freeze({pause:'Space',view:'KeyV',log:'KeyK',rate:'KeyT',mast:'KeyE',scope:'KeyF'})
+const names={pause:'Pause or resume',view:'Change view',log:'Watch log',rate:'Cycle time',mast:'Raise or lower mast',scope:'Enter or leave periscope'}
 const actions=Object.keys(defaultKeys)
 const pool=[...'AEFKSTVXZ'].map(k=>'Key'+k).concat([...'1234567890'].map(k=>'Digit'+k))
 const allowed=(action,code)=>pool.includes(code)||action==='pause'&&code==='Space'
@@ -9,6 +9,15 @@ const label=code=>code.replace(/^(Key|Digit)/,'')
 export function readKeys(raw){
   const keys={...defaultKeys}
   if(!raw||typeof raw!=='object')return keys
+  // Older profiles may already use E or F. Keep every saved assignment
+  // and reserve the other new command's default before choosing a free key.
+  if(!('mast' in raw)&&!('scope' in raw)){
+    raw={...raw,mast:defaultKeys.mast,scope:defaultKeys.scope}
+    const used=[raw.pause,raw.view,raw.log,raw.rate]
+    for(const action of ['mast','scope']){
+      if(used.includes(raw[action]))raw[action]=pool.find(code=>!Object.values(raw).includes(code))
+    }
+  }
   for(const action of actions){
     if(!allowed(action,raw[action]))return {...defaultKeys}
     keys[action]=raw[action]

@@ -878,7 +878,8 @@ function surveySpar(scene){
 
 export function createOcean(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
- const scene=new T.Scene(), camera=new T.PerspectiveCamera(46,1,.25,6000)
+ const scene=new T.Scene(), exterior=new T.PerspectiveCamera(46,1,.25,6000)
+ const opticsCamera=exterior.clone(),mastLenses=new WeakMap()
  const uniforms=Object.fromEntries(['water','speed','storm','t','sink'].map(key=>[key,{value:0}]))
  // One reusable noise field. Bilinear sampling interpolates the four corners
  // in hardware while octave frequencies stay independent.
@@ -1056,6 +1057,10 @@ export function createOcean(canvas){
      const year=regions[c.region].year,player=id==='Sable'
      const m=unit.model?navalModel(unit):player?historical(unit,year,true,true):patrolContact(unit,year)
      if(id==='Sable'){
+       // A capability check can prime the cache before this boat is displayed.
+       m.visible=false
+       const glass=m.getObjectByName('MastLens')
+       if(glass&&typeof m.userData.setMast==='function')mastLenses.set(m,glass)
        m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
        m.userData.incomingContact=incomingContact(m,unit.beam)
      }
@@ -1073,6 +1078,10 @@ export function createOcean(canvas){
    }
    return models.get(key)
  }
+ render.hasScope=s=>{
+   const c=s?.battle?.c
+   return !!(regions[c?.region]&&vesselFor(c,'Sable')&&mastLenses.has(periodModel(c,'Sable')))
+ }
  filteredLight(boat,uniforms.water)
  scene.add(boat,sun,ambient)
  scene.fog=new T.FogExp2(0x116276,.004)
@@ -1084,7 +1093,7 @@ export function createOcean(canvas){
  canvas.style.touchAction='none'
  // Touch pointers can get implicit capture even when another pointer owns the orbit.
  canvas.addEventListener('pointerdown',ev=>{
-   if(drag)return
+   if(render.scope||drag)return
    canvas.setPointerCapture(ev.pointerId)
    drag=ev
  })
@@ -1100,7 +1109,7 @@ export function createOcean(canvas){
  render.cancelOrbit=()=>endOrbit()
  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,endOrbit)
  canvas.addEventListener('pointermove',ev=>{
-   if(drag?.pointerId!==ev.pointerId)return
+   if(render.scope||drag?.pointerId!==ev.pointerId)return
    render.onOrbit?.()
    if(!drag)return
    releasePin()
@@ -1112,6 +1121,7 @@ export function createOcean(canvas){
  })
  canvas.addEventListener('wheel',ev=>{
    ev.preventDefault()
+   if(render.scope)return
    render.onOrbit?.(true)
    releasePin()
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
@@ -1141,13 +1151,12 @@ export function createOcean(canvas){
  }
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
- let previousOffset=-1
  const turn=followTurn()
  const compass=compassHold()
  render.holdView=on=>{
    if(on)releasePin()
    const bias=compass.set(on,on&&displayed.heading!=null?{
-     heading:displayed.heading,orbit:az,direction:camera.getWorldDirection(look)
+     heading:displayed.heading,orbit:az,direction:exterior.getWorldDirection(look)
    }:null)
    az+=bias;a+=bias
    cached=''
@@ -1164,9 +1173,10 @@ export function createOcean(canvas){
  }
  render.releasePin=releasePin
  render.togglePin=()=>{
+   if(render.scope)return
    if(anchor)return releasePin()
    if(displayed.heading==null)return
-   anchor=pinView(displayed,camera.position,camera.getWorldDirection(look),camera.view.offsetY)
+   anchor=pinView(displayed,exterior.position,exterior.getWorldDirection(look),exterior.view.offsetY)
    anchor.startX=displayed.x
    anchor.startY=displayed.y
    cached=''
@@ -1177,16 +1187,20 @@ export function createOcean(canvas){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
+   const scope=render.scope&&render.hasScope(s)?render.scope:null
+   const camera=scope?opticsCamera:exterior
+   if(scope)endOrbit()
    const cap=force||frozen?Infinity:render.motionWidth??Infinity
    const scale=renderScale(w,window.devicePixelRatio,eco,cap)
    const light=eco||cap<=640
    const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
    // Keep the orbit pivot in the open water beside the orders panel.
-   const offset=w>720?Math.round((sidebar-chartWidth)/2):0
-   if(canvas.width!==width||canvas.height!==height||offset!==previousOffset||camera.view?.fullWidth!==w||camera.view?.fullHeight!==h){
-     if(canvas.width!==width||canvas.height!==height){cached='';renderer.setSize(width,height,false)}
+   const offset=!scope&&w>720?Math.round((sidebar-chartWidth)/2):0
+   if(canvas.width!==width||canvas.height!==height){cached='';renderer.setSize(width,height,false)}
+   const zoom=scope?T.MathUtils.clamp(scope.zoom,1,6):1
+   if(camera.zoom!==zoom||!camera.view||camera.view.offsetX!==offset||camera.view.fullWidth!==w||camera.view.fullHeight!==h){
+     camera.zoom=zoom
      camera.setViewOffset(w,h,offset,0,w,h)
-     previousOffset=offset
    }
    const dt=Math.max(0,wall-(last??wall))
    const k=1-Math.exp(-10*dt)
@@ -1197,6 +1211,7 @@ export function createOcean(canvas){
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
+   const travel=b?.mast?.travel/4||0
    syncGrounding(boat,s,history,poseFraction)
    boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
    const publicTrack=c=>s.contacts?.includes(c)&&c.confidence>=.85 &&
@@ -1244,7 +1259,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[watchingFlight,b?.flight?.phase,eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[year,travel,scope?.yaw,scope?.stabilize,zoom,depth,s.x,s.y,s.heading,s.storm,watchingFlight,b?.flight?.phase,eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1331,11 +1346,9 @@ export function createOcean(canvas){
        Math.PI/2+s.heading*Math.PI/180).add(origin)
    }
    // Avoid losing the boat indefinitely under time compression.
-   if(anchor&&(!render.followBoat||focus||Math.hypot(s.x-anchor.startX,s.y-anchor.startY)>500))releasePin()
-   const held=!chase&&anchor&&pinnedView(anchor,s)
+   if(!scope&&anchor&&(!render.followBoat||focus||Math.hypot(s.x-anchor.startX,s.y-anchor.startY)>500))releasePin()
+   const held=!scope&&!chase&&anchor&&pinnedView(anchor,s)
    if(held)camera.position.copy(held.eye)
-   sky.position.copy(origin)
-   waterMesh.position.set(origin.x,0,origin.z)
    const heading=(s.heading??0)*Math.PI/180
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
@@ -1348,22 +1361,38 @@ export function createOcean(canvas){
    uniforms.adaptiveShelf.value=light&&!eco
    uniforms.speed.value=s.speed
    uniforms.t.value=t
-   // Only the camera changes medium. Keep the chart and hull datum fixed.
-   waterMesh.geometry=light?sparse:full
-   const surface=depth+(group?0:eyeWave(camera.position,origin,uniforms.seaFrame.value,
-     t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed))
-   let patch=floor(s,camera.position,heading,depth,bed,surface)
-   let submerged=camera.position.y<surface
-   const below=depth-camera.position.y
-   underwater.visible=below>10 && depth-origin.y>14.3
-   sky.visible=waterMesh.visible=!underwater.visible
-   if(group)sky.visible=false
    const own=vesselFor(b?.c,'Sable')
    const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y),s.depth)
    const buoyancy=waveFreedom(clearance)
    boat.rotation.z=float.roll*buoyancy
    boat.rotation.x=float.pitch*buoyancy
    boat.position.y=lift+float.heave*buoyancy
+   boat.userData.setMast?.(travel)
+   if(scope){
+     // Three cameras look down local −Z. A clockwise bearing turns toward +X.
+     const glass=mastLenses.get(boat)
+     glass.getWorldPosition(camera.position)
+     if(scope.stabilize)camera.quaternion.identity()
+     else glass.getWorldQuaternion(camera.quaternion)
+     camera.rotateY(-T.MathUtils.degToRad(scope.yaw))
+     origin.set(0,0,0)
+   }
+   sky.position.copy(origin)
+   waterMesh.position.set(origin.x,0,origin.z)
+   // Only the camera changes medium. Keep the chart and hull datum fixed.
+   waterMesh.geometry=light?sparse:full
+   const surface=depth+(group?0:eyeWave(camera.position,origin,uniforms.seaFrame.value,
+     t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed))
+   // Floor clearance raises a free orbit near terrain. The mast is rigid.
+   const eyeHeight=camera.position.y
+   let patch=floor(s,camera.position,heading,depth,bed,surface)
+   if(scope)camera.position.y=eyeHeight
+   let submerged=camera.position.y<surface
+   render.scopeWash=!!scope&&submerged
+   const below=depth-camera.position.y
+   underwater.visible=below>10 && depth-origin.y>14.3
+   sky.visible=waterMesh.visible=!underwater.visible
+   if(group)sky.visible=false
    const contact=boat.userData.incomingContact
    if(contact){
      shoulder.copy(contact).applyEuler(boat.rotation).add(boat.position)
@@ -1490,7 +1519,7 @@ export function createOcean(canvas){
    displayed.x=s.x;displayed.y=s.y;displayed.depth=s.depth;displayed.heading=s.heading
    if(held){
      camera.lookAt(look.copy(held.direction).add(camera.position))
-   }else{
+   }else if(!scope){
      camera.position.y+=shake*Math.sin(t*79)
      // A vertical jolt can carry the eye through the local surface.
      if(submerged!==(camera.position.y<surface)){
@@ -1611,7 +1640,7 @@ export function createOcean(canvas){
    scene.fog.color.lerp(wetFog,wet)
    const wetHaze=bluewater&&!inWake?optics.haze:Math.max(.0036,optics.haze)
    scene.fog.density=group?.00092/aerial:mix(bluewater?.00115:.00072,wetHaze,wet)
-   const inset=ownLow&&!transit&&render.followBoat?render.bridgeInset:0
+   const inset=!scope&&ownLow&&!transit&&render.followBoat?render.bridgeInset:0
    if(inset)camera.updateMatrixWorld()
    const rise=held?.rise??bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
    if(camera.view.offsetY!==rise)camera.setViewOffset(w,h,offset,rise,w,h)
@@ -1654,6 +1683,9 @@ export function createOcean(canvas){
      dolphins?.hide()
    }
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
+   // The painted glass is fixed facing forward. Keep its casing out of
+   // the image as the optical axis turns through the back of the mast.
+   if(scope)boat.visible=false
    renderer.render(scene,camera)
    render.incomingMark=null
    if(flyby&&!flyby.wakeOnly&&b.incoming.phase==='confirmed'&&track?.type==='torpedo'&&!track.impact&&
@@ -1741,6 +1773,8 @@ export function createOcean(canvas){
  render.sample=s=>{trail.sample(s);turn.sample(s)}
  let kite
  render.reset=()=>{
+   render.scope=null
+   render.scopeWash=false
    kite?.dispose();kite=null
    endOrbit()
    releasePin()

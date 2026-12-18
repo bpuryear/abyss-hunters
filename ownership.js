@@ -61,6 +61,7 @@ function mountSurvey(){
     const b=s?.battle
     panel.hidden=!b?.survey164
     if(panel.hidden)return
+    buttons[1].hidden=!!b.career?.war
     buttons[3].hidden=open.hidden=!b.reports166
     const observation=b.observation
     const remaining=observation?Math.max(0,Math.ceil(observation.until-s.time)):0

@@ -1,0 +1,105 @@
+{
+  "sha256": "6bc5f2366823660a2058d09be699316ee2a99078b7968c99dec80a94b06fc5b6",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "visits": 10,
+      "start": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Stowed"
+      },
+      "travel": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Raising 2/4"
+      },
+      "midSave": "664c3026fa2304b6cbb01c1cc84c6536005ee9d0dd883f949dd89ae1d9e2c600",
+      "restored": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Raising 2/4"
+      },
+      "ready": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Raised"
+      },
+      "lens": "Bearing 036° · 1×",
+      "zoom": "Bearing 036° · 2×",
+      "right": "Bearing 041° · 2×",
+      "finalSave": "976b5437ebb00b69f7a17b08b6ba81b800cfbe8bb513fc4e246f7e34b6a5922a",
+      "pinnedReturns": 10,
+      "dive": "Lowering 2/4"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "visits": 10,
+      "start": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Stowed"
+      },
+      "travel": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Raising 2/4"
+      },
+      "midSave": "664c3026fa2304b6cbb01c1cc84c6536005ee9d0dd883f949dd89ae1d9e2c600",
+      "restored": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Raising 2/4"
+      },
+      "ready": {
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ],
+        "weapon": "WEAPONS\nReady · Kelda",
+        "mast": "Raised"
+      },
+      "lens": "Bearing 036° · 1×",
+      "zoom": "Bearing 036° · 2×",
+      "right": "Bearing 041° · 2×",
+      "finalSave": "976b5437ebb00b69f7a17b08b6ba81b800cfbe8bb513fc4e246f7e34b6a5922a",
+      "pinnedReturns": 10,
+      "dive": "Lowering 2/4"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
