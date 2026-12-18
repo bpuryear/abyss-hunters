@@ -3,6 +3,7 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
+// Append wartime for tribal.glb and river.glb, in that order.
 // Append tender for Emory S. Land and Yellowstone, in that order.
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
@@ -11,8 +12,10 @@ const [first,second,output,group]=process.argv.slice(2)
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const guided=group==='guided',kresta=group==='kresta'
 const cruiser=guided||kresta
-const tender=group==='tender'
-const [left,right,leftId,rightId]=tender?
+const tender=group==='tender',wartime=group==='wartime'
+const [left,right,leftId,rightId]=wartime?
+  ['Tribal','River','Destroyer','Frigate']:
+  tender?
   ['USS Emory S. Land','USS Yellowstone','AS-39','AD-41']:
   kresta?
   ['Vice-Admiral Drozd','Admiral Yumashev','Kresta I · 097','Kresta II · 688']:
@@ -61,8 +64,11 @@ scene.add(fill)
 
 // Whole-ship presets fit the hull and mast separately at a shared scale.
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
-const tender=${tender}
-const poses=tender?{
+const tender=${tender},wartime=${wartime}
+const poses=wartime?{
+ 'Bow quarter':[[0,7,-10],[1,.34,-.76],true],
+ 'Profile':[[0,11,0],[1,.05,0],true]
+}:tender?{
  'Bow quarter':[[0,16,-21],[1,.12,-.75],true],
  'Profile':[[0,19,0],[1,.04,0],true],
  'Port quarter':[[0,13,16],[-1,.54,.7],true],
@@ -80,6 +86,20 @@ const poses=tender?{
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+function wartimeViews(){
+  poses.Foredeck=ship?[[0,5,-31],[14,17,-18]]:[[0,7,-37],[18,20,-23]]
+  poses['Forward gun']=ship?[[0,6.5,-28],[9,4,-6]]:[[0,6.9,-37],[11,5,-7]]
+  poses['B gun']=ship?[[0,9,-13],[14,7,-14]]:[[0,9.5,-30],[-11,5,-7]]
+  const [beam,height,aft]=ship?[4.42,10.5,-11.4]:[4.27,9,-15.2]
+  poses['Port 20 mm']=[[-beam,height,aft],[-4,2,4.5]]
+  poses['Starboard 20 mm']=[[beam,height,aft],[4,2,-4.5]]
+  poses.Searchlight=[[0,ship?8.2:10.4,ship?16:20],[4,2,4]]
+  poses['X gun']=ship?[[0,6,2],[-19,15,9]]:[[0,7.1,33],[10,5,7]]
+  poses['Aft gun']=ship?[[0,6.2,28],[-9,4,6]]:[[0,4.6,40.6],[-11,5,7]]
+  poses['After deck']=ship?[[0,3.5,36],[-15,16,19]]:[[0,4,46],[-17,20,23]]
+  poses.Ensign=ship?[[4.65,20.9,-6],[5.5,1,1]]:[[4.75,24.3,-12.2],[6,1,1]]
+}
+if(wartime)wartimeViews()
 function tenderViews(){
   poses.Foredeck=[[0,14,-78],[24,23,-27]]
   poses.Bridge=[[0,24,ship?-59:-46],[23,9,-32]]
@@ -146,7 +166,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(tender){
+  if(wartime){
+    wartimeViews()
+  }else if(tender){
     tenderViews()
   }else if(kresta){
     krestaViews()
@@ -191,7 +213,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of tender?[
+    for(const [xs,ys,zs] of wartime?[
+      [[-5.6,5.6],[-4,7],[-57.5,57.5]],[[-6,6],[7,16],[-31,33]],[[-5,5],[16,30],[-21,24]]
+    ]:tender?[
       [[-13,13],[-9,17],[-98.15,98.15]],[[-13,13],[17,34],[-62,66]],[[-9,9],[34,50],[-48,30]]
     ]:kresta?[
       [[-9,9],[-7,10],[-80,80]],[[-9,9],[10,18],[-48,43]],[[-8,8],[18,42],[-20,22]]
@@ -217,11 +241,11 @@ function preset(name){
   camera.position.copy(controls.target).add(back)
   controls.update()
   dirty=true
-  for(const b of $('angles').children)b.setAttribute('aria-pressed',b.textContent===name)
+  for(const b of $('angles').children)b.setAttribute('aria-pressed',b.value===name)
 }
 for(const name of Object.keys(poses)){
   const b=document.createElement('button')
-  b.textContent=name
+  b.value=b.textContent=name
   b.onclick=()=>preset(name)
   $('angles').append(b)
 }
@@ -265,7 +289,12 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(steam||royal||coastal||sonar||guided||kresta||tender)preset(selected)
+    if(wartime){
+      // Keep each angle selected across the change from four gun mounts to two.
+      const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
+      for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
+    }
+    if(steam||royal||coastal||sonar||guided||kresta||tender||wartime)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -330,7 +359,7 @@ header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
-<header><strong>ABYSS　/　1980s</strong>
+<header><strong>ABYSS　/　${wartime?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>

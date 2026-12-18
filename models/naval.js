@@ -19,7 +19,7 @@ export function navalModel(unit){
   if(asset.batteries||asset.scanners)deckBatteries(root,hull,asset.batteries??[],asset.scanners)
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
-  const british=['type21','bristol','leander'].includes(unit.model)
+  const british=['type21','bristol','leander','tribal','river'].includes(unit.model)
   const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(unit.model)
   const cloth=asset.pin&&pennant(asset.pin,soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'].includes(unit.model))

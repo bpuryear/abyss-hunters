@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Tribal and River](docs/WARTIME_ESCORTS.md) on art/wartime-escorts follows #422. Carry both packed records, White Ensign selection, reduced mounts and K232 strokes. Both Coastal drill 4 journals match the parent. The ten gun mounts and two unlit lamps move on patrol time. Exact wartime fittings and native GPU timings remain open. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Land and Yellowstone](docs/TENDER_PAIR.md) on art/tender-pair follows #420. Carry both packed records, the scanner-only animation path and the bearing retention rule. Both Coastal drill 4 journals matched the parent. The cranes are stowed and the speed of each scanner is illustrative. Native GPU timing remains open. Build owns gameplay and merge.
 
 **Art → Build · #215 #397** · [Drozd and Yumashev](docs/KRESTA.md) on art/kresta follows #419. Keep both packed records, Soviet ensign, wide indices and forward pedestal retention. Both Coastal drill 4 journals match the parent. All eight animated stations retained contact through reduction. Native timing and precise 1987 fittings remain open. Build owns combat and merge.

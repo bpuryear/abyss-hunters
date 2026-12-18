@@ -54,17 +54,18 @@ for(const unit of navalRegister){
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
+  const wartime=unit.model==='tribal'||unit.model==='river'
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'
-  const cutoff=carrier?2.4:tender?2:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
+  const cutoff=carrier?2.4:tender?2:wartime?1.38:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
   // On the guided cruisers and escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
   // while dropping individual fasteners, grips and links on the reduced hull.
   // The narrowest 20 mm trunnion on Leander spans just over .22 m.
-  const movingLimit=unit.model==='leander' ? .2 : .3
-  const stations=largeEscort||coastal?bearing.array.findIndex(v=>v>0):Infinity
-  if(largeEscort||coastal)assert(stations>0)
+  const movingLimit=wartime ? .14 : unit.model==='leander' ? .2 : .3
+  const stations=largeEscort||coastal||wartime?bearing.array.findIndex(v=>v>0):Infinity
+  if(largeEscort||coastal||wartime)assert(stations>0)
   // The forward launcher pedestal precedes the first moving range.
   // Retain entire fittings crossing its centreline up to the bearing.
   let pedestal
@@ -76,7 +77,9 @@ for(const unit of navalRegister){
   }
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
-  const marks=tender?[
+  const marks=unit.model==='river'?[
+    new Box3(new Vector3(-6,1.45,-29),new Vector3(6,3.7,-21))
+  ]:tender?[
     new Box3(new Vector3(-14,9,-81),new Vector3(14,12.5,-76)),
     new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
@@ -89,7 +92,7 @@ for(const unit of navalRegister){
     // Keep all six mounts intact in the 650–900 m band, where the
     // carrier uses the reduced hull but the bearings still animate.
     const keep=(carrier&&bearing.getX(idx[i])>0)||
-      (tender&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
+      (marks.length&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))
     const limit=idx[i]>=stations?(bearing.getX(idx[i])?movingLimit:0):cutoff
     const antenna=pivot&&(bearing.getX(idx[i])>0||pieces.get(root(idx[i])).distanceToPoint(pivot)<.8)

@@ -24,7 +24,7 @@ test('White Ensign has a white field, St George cross and counterchanged Union c
   }
 })
 
-for(const model of ['type21','bristol','leander']){
+for(const model of ['type21','bristol','leander','tribal','river']){
   test(model+' flies a two-to-one White Ensign with fixed hoist and looping folds',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName('White Ensign')

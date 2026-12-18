@@ -8,11 +8,13 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
+const wartime=['tribal','river'].includes(model)
 const tender=['emory','yellowstone'].includes(model)
 const longEscort=tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
-const royal=['bristol','type21','leander'].includes(model)
+const royal=wartime||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(model)
 const escort={
+  tribal:['Tribal',115,11.13,7],river:['River',91.8,11.2,5],
   emory:['Emory S. Land',196.3,25.9,0],yellowstone:['Yellowstone',196.3,25.9,0],
   kresta1:['Kresta I',156.5,17,4],kresta2:['Kresta II',158.5,16.9,4],
   belknap:['Belknap',166.7,16.8,4],leahy:['Leahy',162.5,16.2,4],
@@ -29,7 +31,7 @@ if(escort){
   assert.deepEqual(crossingHull('transit-'+model),{
     model,name:escort[0],nation:soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
-    kind:'ship',year:1987,role:tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:tender?'cargo':'escort'
+    kind:'ship',year:wartime?1943:1987,role:wartime?model==='tribal'?'Destroyer':'Frigate':tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:tender?'cargo':'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
@@ -110,13 +112,13 @@ try{
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.deepEqual(errors,[])
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
-    assert.equal(s.cloth===null,far||(tender&&before))
+    assert.equal(s.cloth===null,far||((tender||wartime)&&before))
     if(escort&&!far&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(['moving','beam','quarter','detail','economy'].includes(name))
-      await p.screenshot({path:out+'/'+name+'.jpg',quality:91})
+      await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
   await use('#newPatrol')
