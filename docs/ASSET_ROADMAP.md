@@ -52,7 +52,9 @@ The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on
 
 [Long Beach’s two aft platforms](LONG_BEACH.md) now follow the centerline. The higher gun sits forward of the lower one. Both train independently, with the tube racks beside the lattice mast. The June 1989 views leave uncertainty about exact offsets and the 1987 fit.
 
-**Next CGN-9 comparison** · Match the angled launch and davits to the [1989 overhead](https://commons.wikimedia.org/wiki/File:Overhead_view_of_USS_Long_Beach_(CGN-9),_circa_1990.jpg). The boat arrangement and bare after-house walls were the largest discrepancies in blind review. Use the [1987 helicopter view](https://commons.wikimedia.org/wiki/File:DN-ST-88-01860-SH-2_Sea_Sprite_lands_aboard_USS_Long_Beach_(CGN-9),_1987.jpg) for the stern numeral, segmented safety nets and capped deck cylinders.
+[Long Beach’s after boats](CGN9_BOATS.md) follow the 1989 overhead. A whaler hangs below each launcher gallery and a larger open launch sits at an angle on the starboard deck. Confirm the exact boat types and derrick rig if better imagery surfaces.
+
+**Next CGN-9 comparison** · Separate the bridge launches from the aft boats. Check the height of the white cabin, green starboard lower hull, paired gantry and changing occupancy against the [dated bridge photographs](CGN9_BOATS.md#next-comparison). Keep the varied loadouts tied to their dates. Check the bare after-house walls at player height. Use the [1987 helicopter view](https://commons.wikimedia.org/wiki/File:DN-ST-88-01860-SH-2_Sea_Sprite_lands_aboard_USS_Long_Beach_(CGN-9),_1987.jpg) for the stern numeral, segmented safety nets and capped deck cylinders.
 
 ### Register groups
 
