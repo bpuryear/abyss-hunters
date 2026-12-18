@@ -90,10 +90,20 @@ def plating(H,L,flight,plan):
                 n=V((-m.y,m.x))
                 add([face(*t,.062) for t in (a-m-n,b+m-n,b+m+n,a-m+n)][::s],ink)
         paint_faces.update(range(first_stroke,len(base.f)))
-        for j in range(18):
+        if s>0:
+            # The high row starts clear of the raft shelf and breaks above
+            # 051. The lower pairs continue aft beneath the last rack.
+            for h,stations in [
+                (H-2.3,(61,63,65,67,69,71,76.8,79,81.2,84.6,86.8)),
+                (10.57,(53,55,57,59,61,63,65,67.6,70,72.4,74.8,77.2))]:
+                for y in stations:
+                    for d in (y,y+.55):
+                        add([face(d+.212*cos(i*tau/8),h+.212*sin(i*tau/8),.025)
+                             for i in range(8)],ink)
+        for j in range(4 if s>0 else 0,18):
             y=81+1.82*j
             add([face(y+d,h,.031) for d,h in [(0,13.47),(.57,13.47),(.57,13.85),(0,13.85)]][::s],ink)
-        for j in range(13):
+        for j in range(8 if s>0 else 0,13):
             y=65+1.8*j
             add([face(y+d,h,.025) for d,h in [(0,10.42),(.49,10.42),(.49,10.72),(0,10.72)]][::s],ink)
         # Anchor pocket and exposed flukes
@@ -216,7 +226,7 @@ def starboard(H,L,flight):
             box(15.495,d,11.42,.14,1.71,1.24,'536873')
             for h in (11.69,11.96,12.23,12.5):
                 add([(15.58,d+a,h+b) for a,b in [(-.75,0),(.75,0),(.75,.1),(-.75,.1)]],ink)
-    for y in (-68,-53,-41,-25,-13,-10,6,9,20,39,42,55,58,61):
+    for y in (-68,-53,-41,-25,-13,-10,6,9,20,39,42):
         for d in (y,y+1.15):
             rod((15.44,d,12.49),(15.58,d,12.49),.245,ink,6)
     for y in (-39,-9,15,45):

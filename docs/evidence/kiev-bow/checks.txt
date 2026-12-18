@@ -1,0 +1,67 @@
+kiev 289 frames clear {'House1': 0.3899993896484375, 'House2': 0.3169994354248047, 'House3': 0.3170003890991211, 'House4': 0.3899993896484375, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.7999992370605469, 'House10': 0.7999992370605469, 'House11': 0.8000001907348633, 'House12': 0.8000001907348633, 'Scanner1': 0.15999984741210938, 'Barrel1': 0.5660032746183207, 'Barrel2': 0.30300279838147914, 'Barrel3': 0.30300144597533135, 'Barrel4': 0.5660032746183207, 'Barrel5': 0.37546308554457547, 'Barrel6': 0.37546308554457547, 'Barrel7': 0.37546308554457547, 'Barrel8': 0.37546491116145997, 'Barrel9': 0.3754633732782607, 'Barrel10': 0.375464286087113, 'Barrel11': 0.37546308554457547, 'Barrel12': 0.37546491116145997}
+{"model":"kiev","samples":12058525,"maxPosition":0.000005422902128897992,"maxNormal":0.00041893024982164495,"maxRest":0.0004147068889627719,"maxRotation":0.000026124413682050562}
+{"model":"kiev","node":"v24.22.3","frames":2160,"medianMs":0.14874300000019502,"p95Ms":0.20634999999992942}
+kiev scanner 9294 vertices, 289 frames, max error 0.000005422902128157347
+kiev 0.000007360454176312786
+kiev [ '61.00', '67.73', '273.06' ] -9.5 171372 94976
+9097a8177ffb2a2775607938e1109914496b537f
+838aa338dd45d73a842f6a18fc47dd3b982d652128ceab7931312dbb31372e38  dist/Abyss.html
+Starboard bow
+resumed 3.12 / 12.00 s []
+initial 00:00 94976 [
+initial depth draws 0 hull casts false receives false
+moving 00:03 94976 [
+moving depth draws 0 hull casts false receives false
+paused 00:03 94976 [
+paused depth draws 0 hull casts false receives false
+bowGallery 00:03 / 05:30 94976 [
+bowGallery depth draws 1 hull casts true receives true
+bowGallery [
+bowGallery underway 00:04 2 true
+bowGallery underway 00:05 3 true
+bowGallery underway 00:06 4 true
+bowGallery underway 00:07 5 true
+bowGallery underway 00:08 6 true
+bowGallery underway 00:09 7 true
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+ak630 00:03 / 05:30 94976 [
+ak630 depth draws 0 hull casts false receives false
+shtorm depth draws 1 hull casts true receives true
+shtormb depth draws 1 hull casts true receives true
+ak726 depth draws 1 hull casts true receives true
+ak726b depth draws 1 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 7e3ff945d5adfd18ca04d431e7a078eb21b37f7654aa7a84017af9f5dd5dc06a
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+shtormReload depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+ℹ tests 476
+ℹ suites 0
+ℹ pass 476
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16302.027326
+ℹ tests 2255
+ℹ pass 2254
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Fleet review e483ebce856e6e7dbef600a523c1d32668a98d48 /dev/shm/latest
+ℹ tests 460
+ℹ suites 0
+ℹ pass 460
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6813.537813
+bowGallery underway 00:07 5 true
+bowGallery underway 00:08 6 true
+bowGallery underway 00:09 7 true

@@ -34,9 +34,10 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
   const names=new Set(manifest.map(row=>row[1]))
   assert.equal(names.size,46)
   assert.ok(!names.has('Station'))
-  // Recheck the plate index against the source before accepting a changed fit.
+  // Kiev positions 9 and 10 move together in the plate index. The island
+  // and hull-side placements are independently checked in kiev-gallery.test.js.
   assert.equal(fingerprint(manifest),
-    'e25e32c0cfebc099a86e1d8cb728f9a473e1eba24d2dabb516f00d7e6373bd45')
+    'b6cf2c3b72d490b43453c56dfa1a98e8be80ea7733a9d957a97cb88f4bfe9704')
 })
 
 test('the game presets agree with the catalogue',()=>{

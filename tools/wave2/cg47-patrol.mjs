@@ -12,6 +12,7 @@
 // WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
+// GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
 // LIVE_PHALANX=Port or Starboard MODEL=kidd follows one beam mount and its shadow.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
@@ -122,11 +123,13 @@ const rails=cat||mk26||dart||ten||single||steam||!!eastern
 const launcher=eastern?easternViews[0]:steam?'steam':single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
-const galleryOnly=process.env.GALLERY==='1'
+const galleryOnly=['1','bow'].includes(process.env.GALLERY)
+const bowPair=(process.env.GALLERY||process.env.LIVE_GALLERY)==='bow'
+const galleryView=bowPair?'bowGallery':'gallery'
 const hasWing=['rommel','kresta2'].includes(model)&&!before
 const bridgeRun=process.env.LIVE_BRIDGE==='1'
 if(bridgeRun)assert.ok(hasWing&&!railRun)
-const galleryRun=process.env.LIVE_GALLERY==='1'
+const galleryRun=['1','bow'].includes(process.env.LIVE_GALLERY)
 if(galleryRun)assert.ok(kiev&&!before&&!railRun)
 const side=process.env.LIVE_PHALANX
 if(side)assert.ok(model==='kidd'&&['Port','Starboard'].includes(side)&&!before&&!railRun)
@@ -167,7 +170,7 @@ async function patrol(){
     watched.push(i)
   }else if(galleryRun){
     asset.batteries.forEach(({base,joint},i)=>{
-      if(base[0]>0&&Math.abs(base[2]-82.5)<5){
+      if(base[0]>0&&Math.abs(base[2]-(bowPair?-40.7:82.5))<5){
         watched.push(i)
         landmarks.push(base,base.map((v,j)=>v+joint[j]))
       }
@@ -318,7 +321,7 @@ async function patrol(){
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
     const battery=name===phalanx||easternPose(name)||gunView(name)||rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
-    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery||name==='bridge'||name==='gallery'||
+    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery||name==='bridge'||name===galleryView||
       name==='ak630'&&kresta&&!krestaParent)
     const count=s.depthDraws-previousDraws
     previousDraws=s.depthDraws
@@ -326,20 +329,20 @@ async function patrol(){
     assert.equal(count,Number(shadow&&name!=='zoomed'&&name!=='boforsZoom'),name+' shadow draw count')
     assert.equal(s.hullCasts,shadow,name+' hull caster')
     assert.equal(s.receives,shadow,name+' hull receiver')
-    if(landmarks.length&&(galleryRun?name==='gallery':hasWing?name==='bridge':detail&&name!=='zoomed')){
-      console.log(galleryRun?'aft pair':hasWing?'bridge wing':nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
+    if(landmarks.length&&(galleryRun?name===galleryView:hasWing?name==='bridge':detail&&name!=='zoomed')){
+      console.log(galleryRun?galleryView:hasWing?'bridge wing':nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
       for(const [x,y,z] of s.landmarks)
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
-    const offFlag=(name==='bridge'&&model==='rommel')||name==='gallery'||name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
+    const offFlag=(name==='bridge'&&model==='rommel')||name===galleryView||name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
     if(name!==phalanx&&!easternPose(name)&&!gunView(name)&&!name.startsWith(launcher)&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='rommel'?'Bundesmarine ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(!galleryOnly&&(name===phalanx||easternPose(name)||['moving','beam','quarter','detail','bridge','gallery','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
+    if(!galleryOnly&&(name===phalanx||easternPose(name)||['moving','beam','quarter','detail','bridge',galleryView,'sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -368,7 +371,7 @@ async function patrol(){
   await key('p')
   if(galleryOnly){
     assert.ok(kiev)
-    await p.selectOption('#orbit','gallery')
+    await p.selectOption('#orbit',galleryView)
     for(const name of ['gallery','galleryWide']){
       if(name==='galleryWide')await p.locator('#sea').dispatchEvent('wheel',{deltaY:500})
       await tick(1200)
@@ -602,8 +605,9 @@ async function patrol(){
     assert.equal(frame.station,watched[0])
     assert.ok(left>-.94&&right<.94&&bottom>-.8&&top<.94&&right-left>.2,phalanx+' framing')
   }
+  if(galleryRun)assert.equal(await p.locator('#bowGalleryAngle:not([hidden])').count(),1)
   if(phalanx||galleryRun||await wing.count()){
-    const view=phalanx||(galleryRun?'gallery':'bridge')
+    const view=phalanx||(galleryRun?galleryView:'bridge')
     await p.selectOption('#orbit',view)
     const platform=await frame(view)
     checkPhalanx(platform)

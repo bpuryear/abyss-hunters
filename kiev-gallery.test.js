@@ -50,3 +50,28 @@ test('Kiev retains both stepped starboard quarter platforms and gun clearance',(
     }
   }
 })
+
+test('Kiev steps down from the island on starboard and retains the low port pair',()=>{
+  const root=navalModel({model:'kiev'})
+  const g=root.children[0].geometry,p=g.attributes.position
+  const forward=akStations('kiev').filter(m=>m.base[2]<0)
+  const [upper,lower]=forward.filter(m=>m.side===1)
+  assert.deepEqual(upper.base,[10.47,22.44,-38.05])
+  assert.deepEqual(lower.base,[9.91,19.34,-42.47])
+  assert.deepEqual(forward.filter(m=>m.side===-1).map(m=>m.base[1]),[12.25,12.25])
+  // Keep the clipped terrace corners, outboard dome and open hull below
+  // the canisters. The earlier starboard shelf projected over the water.
+  for(const near of [true,false]){
+    root.userData.detail(near)
+    let high=false,low=false,dome=false
+    const visible=new Set(g.index.array.subarray(0,g.drawRange.count))
+    for(const i of visible){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
+      if(x>18&&y>9&&y<14&&z<-70&&z>-85)assert.fail('old starboard shelf')
+      if(Math.abs(x-13.04)<.05&&Math.abs(y-upper.base[1])<.05&&Math.abs(z+38.42)<.05)high=true
+      if(Math.abs(x-14.11)<.05&&Math.abs(y-lower.base[1])<.05&&Math.abs(z+43.6)<.05)low=true
+      if(x>13&&x<15&&Math.abs(z+37.11)<.5&&y>21.64&&y<21.81)dome=true
+    }
+    assert.ok(high&&low&&dome,JSON.stringify({near,high,low,dome}))
+  }
+})

@@ -10,7 +10,7 @@ The [Mk 26](RAIL_WATCH.md), [Sea Cat](SEA_CAT.md) and [Bristol Sea Dart](SEA_DAR
 
 The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm launchers](SINGLE_ARM.md) and five [gun and launcher views on Adams and Knox](STEAM_WATCH.md). Keep the CPU cost and the blind review loss at distance visible. Verify native GPU frame time on the same patrol before widening the close shadow pass.
 
-[Kidd’s two Phalanx cameras](KIDD_GALLERY.md) now follow the staggered 1987 fit. Next check the forward starboard AK-630 shelves on Kiev against the April 1986 bow view. On Groznyy compare the muzzle and spray screen from a higher angle before changing the screen. Preserve the historic pivots and compare the close and distant silhouettes.
+[Kidd’s two Phalanx cameras](KIDD_GALLERY.md) now follow the staggered 1987 fit. [Kiev’s forward starboard pair](KIEV_BOW.md) now sits on two island platforms. Next check the port pair’s stagger and position against the 1987 and 1988 views. On Groznyy compare the muzzle and spray screen from a higher angle before changing the screen. Preserve the historic pivots and compare the close and distant silhouettes.
 
 ### West German destroyers
 

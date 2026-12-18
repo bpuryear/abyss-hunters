@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Kiev’s starboard bow](docs/KIEV_BOW.md) on art/kiev-bow follows #470. Keep the mesh, director retention in tools/pack-naval.mjs, fleet fingerprint and Photo controls together. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Kidd’s Phalanx galleries](docs/KIDD_GALLERY.md) on art/kidd-gallery follow #469. Take the Kidd mesh, both Photo presets and escort paint together. Keep the existing motion keys and game ownership of tracking, firing and merge.
 
 **Art → Build · #215 #397** · [Destroyer propeller wash](docs/PROPELLER_WASH.md) on art/propeller-wash follows #468. Keep the four-component wake profile in ocean.js with shaftOffset in stern.js. Build owns movement, traffic and merge.

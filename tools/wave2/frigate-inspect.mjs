@@ -210,6 +210,8 @@ function kievViews(){
   poses['Bow quarter']=[[0,14,-22],camera.aspect<1?[-.29,.72,-1]:[-1,.54,-.92],true]
   poses.Profile=[[0,20,0],[1,.045,0],true]
   poses.Overhead=[[-4,16,0],[-.0001,1,0],true]
+  poses['Bow pair']=[[11.32,21.21,-40.7],[15,5.4,-12]]
+  poses['Starboard bow']=[[11,15.2,-58.8],[58,13,-29]]
   poses['Aft pair']=[[18.65,12.6,82.5],[17,3,-9]]
   poses['Boat bays']=[[15,10.2,103.5],[23,2,6]]
   poses['Raft banks']=[[15,12,0],[30,3,-20]]
@@ -222,7 +224,7 @@ function kievViews(){
   poses['M-11']=[[0,19,-94],[17,8,-11]]
   poses['Bow gun']=[[0,18,-110],[13,6,-10]]
   poses['Stern lane']=[[-6,16,99],[-14,29,85]]
-  poses['AK-630']=[[18.6,13.4,-74],[5.6,2.2,-4.4]]
+  poses['AK-630']=[[9.91,20.32,-42.47],[5.6,2.2,-4.4]]
   poses['Hull number']=[[15,6.2,-63],[24,2,-4]]
 }
 function jetViews(){
@@ -428,7 +430,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${gallery}?'Aft pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=${gallery}?'Starboard bow':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
