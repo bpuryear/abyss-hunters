@@ -66,7 +66,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.match(panel(urgent).orderTrack.textContent,/Select Kelda, then choose Update in Contacts now · Takes 12 s · Order cancels at expiry/)
   urgent.battle.selected='C05'
   assert.match(panel(urgent).orderTrack.textContent,/To wait longer, choose Update in Contacts now/)
-  assert.equal(panel(urgent).updateContact.textContent,'Update Kelda track · Takes 12 s')
+  assert.equal(panel(urgent).updateContact.textContent,'Update Kelda track · 12 s after resume')
+  assert.equal(panel(urgent,false,'F',false).updateContact.textContent,'Update Kelda track · Takes 12 s')
   urgent.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+14}
   assert.doesNotMatch(panel(urgent).orderTrack.textContent,/To wait longer/)
   urgent.battle.incoming=null
@@ -75,6 +76,9 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.match(panel(urgent).orderTrack.textContent,/Watch busy · 4 s/)
   urgent.battle.observation={station:'Track',id:'C05',until:s.time+12}
   assert.match(panel(urgent).orderTrack.textContent,/Updating Kelda · 12 s$/)
+  assert.equal(panel(urgent).updateContact.textContent,'Updating Kelda · 12 s · Paused')
+  assert.equal(panel(urgent,false,'F',false).updateContact.textContent,'Updating Kelda · 12 s')
+  assert.ok(panel(urgent).updateContact.disabled)
   urgent.battle.observation=null
   urgent.battle.reportUntil.C05--
   assert.match(panel(urgent).orderTrack.textContent,/Too late to update · Order cancels at expiry/)

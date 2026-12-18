@@ -13,6 +13,8 @@ const out=process.env.OUT||'results/track-window',baseline=process.argv.includes
 const priorViews=process.argv.includes('--prior-views')
 const views=priorViews||process.argv.includes('--views')
 const priorIdentity=process.argv.includes('--prior-identity')
+const fast=process.argv.includes('--fast')
+const priorPause=process.argv.includes('--prior-pause')
 const priorBank=process.argv.includes('--prior-bank')
 const targetHeading=baseline||priorBank||priorViews||priorIdentity?'Order · Kelda':'Target · Kelda'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -34,7 +36,7 @@ issue('select','P8')
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
 await writeFile(out+'/start.json',store.raw+'\n')
-const report={baseline,views,priorViews,priorBank,priorIdentity,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={fast,priorPause,baseline,views,priorViews,priorBank,priorIdentity,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale,renew){
   const id=width+'-'+(renew?'renew':'lapse'),row={id,scale}
@@ -217,7 +219,7 @@ async function play(width,height,scale,renew){
       const selected=await sample('selected')
       assert.equal(row.selection.focus,'weaponTarget')
       assert.equal(row.selection.mode,'own')
-      assert.equal(row.selection.update,priorBank||baseline?'Update Kelda track · 12 s':'Update Kelda track · Takes 12 s')
+      assert.equal(row.selection.update,priorBank||baseline?'Update Kelda track · 12 s':priorPause?'Update Kelda track · Takes 12 s':'Update Kelda track · 12 s after resume')
       assert.equal(selected.clock,open.clock)
       if(width===1440)await p.mouse.click(point.x,point.y)
       else await p.keyboard.press('Enter')
@@ -238,6 +240,52 @@ async function play(width,height,scale,renew){
       }
       if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')
       await act('updateContact')
+      if(!baseline&&!priorBank){
+        const button=p.locator('[data-act=updateContact]')
+        const snapshot=()=>p.evaluate(()=>{
+          const q=sel=>document.querySelector(sel)
+          const el=q('[data-act=updateContact]')
+          return {time:q('#clock').innerText,label:el.innerText,disabled:el.disabled,
+            paused:q('[data-act=pause]').classList.contains('active'),focus:document.activeElement.dataset.act||document.activeElement.id,
+            stock:q('#tubeStatus').innerText,track:q('#weaponWindow').innerText,order:q('#orderTrack').innerText,
+            fits:el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1}
+        })
+        row.queued=await snapshot()
+        assert.equal(row.queued.label,'Updating Kelda · 12 s'+(priorPause?'':' · Paused'))
+        assert.ok(row.queued.disabled&&row.queued.paused&&row.queued.fits)
+        assert.equal(row.queued.time,open.clock)
+        assert.equal(row.queued.stock,open.stock)
+        await p.clock.fastForward(15000)
+        assert.deepEqual(await snapshot(),row.queued)
+        await p.screenshot({path:out+'/'+id+'-queued.jpg',quality:90})
+        assert.ok(await button.isVisible())
+        if(fast){
+          await act('rate')
+          await use('[data-rate="4"]')
+          assert.equal(await p.innerText('[data-act=rate]'),'4×')
+          assert.ok((await snapshot()).paused)
+          await act('pause')
+          for(let tick=1;tick<=12;tick++){
+            await p.clock.fastForward(250)
+            const state=await snapshot()
+            console.log(id,tick,state.time,state.label,state.paused)
+            if(tick===4)row.running=state
+            assert.equal(state.stock,open.stock)
+            if(tick<12){
+              assert.equal(state.label,'Updating Kelda · '+(12-tick)+' s')
+              assert.ok(!state.paused)
+            }else{
+              row.finished=state
+              assert.equal(state.time,'03:11')
+              assert.equal(state.track,'Track · 180 s left')
+              assert.ok(!state.disabled)
+              assert.ok(await p.isVisible('[data-act=fire]:enabled'))
+              await p.screenshot({path:out+'/'+id+'-finished.jpg',quality:90})
+            }
+          }
+          return
+        }
+      }
       await use('[data-unit=P8]')
       await use('#deskClose')
     }
@@ -285,7 +333,7 @@ async function play(width,height,scale,renew){
   }finally{await p.close()}
 }
 try{
-  for(const size of [[1440,900,120],[1920,1080,150]])for(const renew of [true,false])await play(...size,renew)
+  for(const size of [[1440,900,120],[1920,1080,150]])for(const renew of fast?[true]:[true,false])await play(...size,renew)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
