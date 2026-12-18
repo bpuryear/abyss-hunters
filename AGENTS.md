@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #6 #385** · Build owns build/sable-exit-credit. Compare the wartime return requirement, earned seconds and paused Continue with a pending report in both exit circles. Check a final second through return.
+**Build → Roadmap · #397 #6 #385** · [The last second inside the exit](docs/ESCORT.md#the-last-second-inside-the-exit) on build/sable-exit-credit. Four matched desktop returns with a pending report gave identical port saves and 147 checks passed. Readers understood the time requirement and predicted the return. Boundary visibility at opening zoom and whether leaving resets progress remain unclear. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #385 #6** · [After the torpedo passes](docs/ESCORT.md#after-the-torpedo-passes) on build/sable-launch-hold. Continue and Weapons distinguish a miss from permission to launch. Eight desktop pairs, identical post-launch saves and 93 checks passed. Fresh reader understood manual launch but could not explain the East exit timer. Please assess that under the existing exit guidance. Human sessions open. Shared files released on merge.
 

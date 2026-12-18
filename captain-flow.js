@@ -9,7 +9,7 @@ import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindo
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {captainKey,loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,secondBoard} from './captain-ui.js'
-import {careerTask,statementNotice} from './captain-watch.js'
+import {careerTask,returnProgress,statementNotice} from './captain-watch.js'
 import {startWarPatrol,startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
 
 // Operation time starts at 06:00 UTC on 18 June.
@@ -135,7 +135,7 @@ function warHint({career,replay,reports}){
   return [
     boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
     s.goal.name+' selected'+booking+' · '+patrolBudget(s)+' remaining · VLS '+vls,
-    threat,withdrawn&&'Hold fire until port',jobs.join(' · ')
+    threat,withdrawn&&'Hold fire until port',returnProgress(s),jobs.join(' · ')
   ].filter(Boolean).join('\n')
 }
 

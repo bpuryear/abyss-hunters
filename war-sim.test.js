@@ -273,7 +273,7 @@ test('free patrol leaves engagement optional through departure, exit change and 
     const view=patrolTask(watchView(s))
     assert.equal(view.task,'Free patrol · Return at will')
     assert.match(view.orders,/Optional targets · Petrel or Kelda/)
-    assert.ok(view.deadline.startsWith(exit+' exit · Hold '))
+    assert.ok(view.deadline.startsWith(exit+' exit · Stay inside '))
   }
   issue('guide')
   wait(3000)
@@ -322,5 +322,24 @@ test('a damaged survivor remains eligible for a new report',()=>{
   wait(12)
   assert.equal(s.battle.reportUntil.C05,372)
   assert.deepEqual(warReport(s).damaged,['C05'])
+  reload()
+})
+
+for(const west of [false,true])test('wartime return credit follows the selected circle through reload · '+(west?'West':'East'),()=>{
+  const {s,issue,wait,reload}=patrol('raider')
+  if(west)issue('selectExit')
+  issue('guide')
+  wait(west?1152:748)
+  issue('survey','Sonar')
+  const earned=west?209:11
+  assert.equal(s.battle.plan.seconds,earned)
+  const view=patrolTask(watchView(s))
+  assert.equal(view.deadline,'Stay in circle · '+earned+' / '+(earned+1)+' s')
+  reload()
+  issue('selectExit')
+  assert.equal(s.battle.plan.seconds,0)
+  assert.doesNotMatch(careerTask(s).deadline,/Stay in circle/)
+  wait(1)
+  assert.ok(!s.result)
   reload()
 })

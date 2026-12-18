@@ -6,10 +6,12 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol} from '../captain-patrol.js'
 import {respond} from '../combat-watch.js'
 import {saveWar,loadCaptain,captainKey} from '../captain-save.js'
-import {order} from '../sim.js'
+import {clock} from '../operations.js'
+import {order,step} from '../sim.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/war-preview',url='http://localhost/play'
+const returning=process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
@@ -22,6 +24,16 @@ function journal(west,pending,booked){
   }
   if(booked)issue('bookExit')
   if(west)issue('selectExit')
+  if(returning){
+    order(state,'guide')
+    record(inputs,state,'guide')
+    assert.ok(state.battle.guided)
+    while(state.time<1500&&!state.result&&state.battle.plan.seconds!==state.goal.hold-1){
+      step(state)
+      respond(state)
+    }
+    assert.equal(state.battle.plan.seconds,state.goal.hold-1)
+  }
   if(pending)issue('survey','Sonar')
   const store={raw:null,getItem(){return this.raw},setItem(_,raw){this.raw=raw}}
   assert.ok(saveWar({name:'Reid',seed:7,version:2},[],state,inputs,null,store).ok)
@@ -71,7 +83,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
     if(booked&&!baseline)assert.match(row.hint,/West exit selected · East exit booked/)
     else assert.doesNotMatch(row.hint,/booked/i)
     assert.match(row.hint,/VLS 1 ready/)
-    assert.equal(row.hint.includes('Report in '),pending&&!baseline)
+    assert.equal(row.hint.includes('Report in '),pending&&(!baseline||returning))
     assert.ok(await hint.evaluate(el=>{
       const range=document.createRange()
       range.selectNodeContents(el)
@@ -86,6 +98,34 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
     row.next=await p.innerText('#nextChange')
     row.clock=await p.innerText('#clock')
     assert.ok(row.task.includes(exit))
+    if(!baseline&&!damage&&!returning)assert.ok(row.task.includes('Stay inside '))
+    if(returning){
+      const {state:s}=loadCaptain({getItem:()=>raw}).replay
+      assert.equal(row.clock,clock(s.time))
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+      assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
+      const credit='Stay in circle · '+s.battle.plan.seconds+' / '+s.goal.hold+' s'
+      console.log(row.task,row.next)
+      if(!baseline){
+        assert.ok(row.hint.includes(credit))
+        assert.ok(row.task.includes(credit))
+      }
+      assert.equal(row.next,'Report in 12 s')
+      await shot('chart')
+      const pause=p.locator('[data-act=pause]:visible')
+      if(width===1440)await pause.click()
+      else await pause.press('Enter')
+      await p.waitForSelector('#nextWar:visible')
+      const saved=await p.evaluate(k=>localStorage.getItem(k),captainKey)
+      row.saved=hash(saved)
+      row.panel=await p.innerText('#panel')
+      console.log(row.panel.slice(0,240))
+      assert.ok(row.panel.includes('Returned via '+exit))
+      assert.match(row.panel,/0 t confirmed/)
+      assert.equal(JSON.parse(JSON.parse(saved).journal[0].log)[2],s.time+1)
+      await shot('port')
+      return
+    }
     assert.equal(row.clock,damage?'02:23':'00:00')
     assert.ok(await p.isVisible('[data-act=pause].active'))
     assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
@@ -118,6 +158,10 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
+    if(returning){
+      for(const west of [false,true])await run(...size,west,true)
+      continue
+    }
     await run(...size,true,true,false,true)
     for(const west of [false,true])for(const pending of [false,true])await run(...size,west,pending)
     await run(...size,false,true,true)
