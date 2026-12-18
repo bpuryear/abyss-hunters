@@ -1,0 +1,312 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "84fdf245ae637c99a474bef6ad2555c3c74a99b76ec81ae44e30f104cbe58997",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "Kelda\nSelected\nBoris Chilikin\n00:01\nConfirmed sunk",
+      "stop": {
+        "time": "03:12",
+        "reason": "PAUSED · Sonar · Tern reported"
+      },
+      "after": {
+        "contacts": "Tern\nSelect only\nKrivak I\n03:00\n17.45 km\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · Sonar report expired (issued 00:12)"
+          ],
+          [
+            181,
+            "Helicopter departed."
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            144,
+            "Fleet · Routine helicopter passage."
+          ],
+          [
+            136,
+            "Helicopter overhead · Intent unknown."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · West exit."
+          ],
+          [
+            72,
+            "Kelda · Confirmed sunk. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Heavy torpedo launched · Kelda."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "reload": {
+        "contacts": "Tern\nSelect only\nKrivak I\n03:00\n17.45 km\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · Sonar report expired (issued 00:12)"
+          ],
+          [
+            181,
+            "Helicopter departed."
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            144,
+            "Fleet · Routine helicopter passage."
+          ],
+          [
+            136,
+            "Helicopter overhead · Intent unknown."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · West exit."
+          ],
+          [
+            72,
+            "Kelda · Confirmed sunk. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Heavy torpedo launched · Kelda."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "remaining": [
+        {
+          "time": "03:24",
+          "reason": "PAUSED · Sonar · Skeld reported"
+        },
+        {
+          "time": "03:36",
+          "reason": "PAUSED · Sonar · Petrel reported"
+        }
+      ],
+      "stations": "All current",
+      "request": "All contacts current"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "Kelda\nSelected\nBoris Chilikin\n00:01\nConfirmed sunk",
+      "stop": {
+        "time": "03:12",
+        "reason": "PAUSED · Sonar · Tern reported"
+      },
+      "after": {
+        "contacts": "Tern\nSelect only\nKrivak I\n03:00\n17.45 km\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · Sonar report expired (issued 00:12)"
+          ],
+          [
+            181,
+            "Helicopter departed."
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            144,
+            "Fleet · Routine helicopter passage."
+          ],
+          [
+            136,
+            "Helicopter overhead · Intent unknown."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · West exit."
+          ],
+          [
+            72,
+            "Kelda · Confirmed sunk. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Heavy torpedo launched · Kelda."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "reload": {
+        "contacts": "Tern\nSelect only\nKrivak I\n03:00\n17.45 km\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.14 km",
+        "history": [
+          [
+            192,
+            "Sonar · Tern reported"
+          ],
+          [
+            192,
+            "Kelda · Sonar report expired (issued 00:12)"
+          ],
+          [
+            181,
+            "Helicopter departed."
+          ],
+          [
+            181,
+            "Bergen · Berth reopened. Under way."
+          ],
+          [
+            144,
+            "Fleet · Routine helicopter passage."
+          ],
+          [
+            136,
+            "Helicopter overhead · Intent unknown."
+          ],
+          [
+            119,
+            "Fjord leaves for pilot · Puffin stays with Bergen."
+          ],
+          [
+            72,
+            "Unidentified vessel inbound · West exit."
+          ],
+          [
+            72,
+            "Kelda · Confirmed sunk. Withdraw via East exit."
+          ],
+          [
+            60,
+            "Bergen · Berth closed. Slowing to a stop."
+          ],
+          [
+            36,
+            "Heavy torpedo launched · Kelda."
+          ],
+          [
+            36,
+            "Kelda · heavy torpedo ready. Awaiting launch order."
+          ],
+          [
+            12,
+            "Preparing heavy torpedo · Kelda · 24 s."
+          ],
+          [
+            12,
+            "Sonar · Kelda reported"
+          ],
+          [
+            0,
+            "Patrol started."
+          ]
+        ]
+      },
+      "remaining": [
+        {
+          "time": "03:24",
+          "reason": "PAUSED · Sonar · Skeld reported"
+        },
+        {
+          "time": "03:36",
+          "reason": "PAUSED · Sonar · Petrel reported"
+        }
+      ],
+      "stations": "All current",
+      "request": "All contacts current"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

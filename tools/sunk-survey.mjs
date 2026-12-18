@@ -44,7 +44,7 @@ function fixture(){
   until(191)
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
   assert.ok(saveWar({version:2,name:'Ames',seed:7},[],s,inputs,null,storage).ok)
-  assert.equal(JSON.parse(JSON.parse(storage.value).journal[0].log)[0],114)
+  assert.equal(JSON.parse(JSON.parse(storage.value).journal[0].log)[0],115)
   return storage.value
 }
 
@@ -135,7 +135,9 @@ async function play(raw,width,height,scale){
   assert.equal(await kelda.count(),0)
   run.stations=await p.innerText('#surveyStations small')
   assert.equal(run.stations,'All current')
-  assert.equal(await p.locator('#surveyStations [role=group] button:visible:disabled').count(),4)
+  const stations=p.locator('#surveyStations [role=group] button:visible')
+  assert.deepEqual(await stations.allTextContents(),['Sonar','Visual','Radar'])
+  assert.equal(await stations.evaluateAll(buttons=>buttons.every(b=>b.disabled)),true)
   await shot('current')
   await use('#openReports')
   await use('[data-sheet=Sonar]')

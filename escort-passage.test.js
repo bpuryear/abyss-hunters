@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],second?113:114)
+    assert.equal(JSON.parse(raw)[0],second?113:115)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)
@@ -259,4 +259,43 @@ test('Tern closes on the moving patrol without jumping to Petrel or duplicating 
   assert.deepEqual(group.petrel.members,['C04'])
   assert.equal(group.petrel.ended,s.time)
   assert.deepEqual(group.members,['C05'])
+})
+
+test('version 114 keeps Tern’s original course through Petrel’s coastal turns',()=>{
+  const raw='[114,7,9000,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],3631833436]'
+  const {state,inputs}=decodeBattle(raw,'raider')
+  assert.ok(!Object.hasOwn(state.battle.passage.petrel,'stationKeeping'))
+  const tern=unit(state,'C06'),petrel=unit(state,'C04')
+  assert.equal(Math.round(Math.hypot(petrel.x+180-tern.x,petrel.y+620-tern.y)),754)
+  assert.equal(encodeBattle(state,inputs),raw)
+})
+
+test('Arrival is observed once by a watch that knows both patrol ships, independently of Kelda',()=>{
+  const {s,tick,issue}=patrol(7,'raider')
+  issue('speed',0)
+  while(s.time<5970)tick()
+  assert.equal(s.battle.passage.petrel.assigned,540)
+  assert.equal(s.battle.passage.petrel.joined,undefined)
+  let expected
+  for(const missing of ['C04','C06',null]){
+    const view=structuredClone(s),b=view.battle
+    b.reportUntil??={}
+    const reveal=id=>{b.seen164[id]=true;b.reportUntil[id]=6100}
+    for(const id of ['C04','C06'])if(id!==missing)reveal(id)
+    step(view)
+    respond(view)
+    assert.equal(b.passage.petrel.joined,5971)
+    assert.ok(!watchView(view).battle.passage)
+    const ships=['C04','C06'].map(id=>pose(unit(view,id)))
+    expected??=ships
+    assert.deepEqual(ships,expected)
+    if(missing)reveal(missing)
+    step(view)
+    respond(view)
+    assert.deepEqual(b.combatReports.filter(e=>e.line.includes('joined Petrel')).map(e=>e.time),missing?[]:[5971])
+  }
+  const group=s.battle.passage
+  interruptPassage(group,s.contacts,{lane:'main'},s.time)
+  assert.equal(advanceRelief(group,s.contacts,null,5971),undefined)
+  assert.equal(group.petrel.joined,undefined)
 })

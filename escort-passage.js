@@ -102,6 +102,14 @@ export function escortDutyNote({career,seen164},event){
   }
 }
 
+// On joining, the pair patrols the open side of the roadstead. The old
+// starboard circuit runs into shoal water and reverses the lead on her escort.
+// Use the same signed turn for the lead and the escort's next-step estimate.
+export function patrolTurn(group){
+  const patrol=group?.petrel
+  return patrol?.joined&&patrol.phase==='under way'?-.3:.3
+}
+
 // Petrel keeps her own patrol course. One request window, even if Kelda
 // reaches port a few seconds too late. Transfer the duty, never the pose.
 export function advanceRelief(group,contacts,sweep,time){
@@ -127,10 +135,14 @@ export function advanceRelief(group,contacts,sweep,time){
   // Close on a parallel station. Ordinary contact motion takes the step.
   // Match Petrel's next step and bleed off the remaining station error
   // over a minute. Aiming at her last position causes repeated overshoot.
-  const course=(petrel.heading+.3)*rad
-  const dx=petrel.speed*Math.sin(course)+(petrel.x+180-tern.x)/(60*metrePerKnot)
-  const dy=petrel.speed*Math.cos(course)+(petrel.y+620-tern.y)/(60*metrePerKnot)
+  const east=petrel.x+180-tern.x,north=petrel.y+620-tern.y
+  const joining=patrol.stationKeeping&&!patrol.joined&&Math.hypot(east,north)<=30
+  if(joining)patrol.joined=time
+  const course=(petrel.heading+patrolTurn(group))*rad
+  const dx=petrel.speed*Math.sin(course)+east/(60*metrePerKnot)
+  const dy=petrel.speed*Math.cos(course)+north/(60*metrePerKnot)
   const turn=(Math.atan2(dx,dy)/rad-tern.heading+540)%360-180
   tern.heading=(tern.heading+Math.max(-1,Math.min(1,turn))+360)%360
   tern.speed=Math.min(tern.speed+.2,12,Math.hypot(dx,dy))
+  if(joining)return 'Fleet · Tern has joined Petrel on patrol.'
 }

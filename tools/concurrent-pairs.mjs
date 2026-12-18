@@ -13,8 +13,8 @@ function tick(s){
   if(!s.result)respond(s)
 }
 
-function pair(seed,transfer){
-  const time=540
+function pair(seed,transfer,joined=false){
+  const time=joined?5971:540
   const career={version:2,name:'Reid',seed}
   const s=startCareerPatrol('raider',false,seed)
   const inputs=[[0,'ocean207-2',0,'manual']]
@@ -36,11 +36,12 @@ function pair(seed,transfer){
     return saved
   }
   issue('speed',0)
-  for(let t=444;t<=480;t+=12){
+  const first=joined?5875:444
+  for(let t=first;t<=first+36;t+=12){
     until(t)
     issue('survey','Sonar')
   }
-  until(515)
+  until(time-25)
   const ids=watchView(s).contacts.map(v=>v.id)
   for(const id of ['C04','C05','C06'])assert.ok(ids.includes(id))
   issue('select','C06')
@@ -52,13 +53,14 @@ function pair(seed,transfer){
   tick(resumed)
   assert.equal(s.time,time)
   assert.deepEqual(resumed,s)
+  if(joined)assert.equal(s.battle.passage.petrel.joined,time)
   const after=save(s,inputs)
   assert.equal(save(resumed,commands).raw,after.raw)
   const date=campaignStamp(s,true)
   for(const [state,log] of [[s,inputs],[resumed,commands]]){
     assert.notEqual(order(state,'guide',null),false)
     record(log,state,'guide',null)
-    while(state.time<3000&&!state.result)tick(state)
+    while(state.time<time+2460&&!state.result)tick(state)
     assert.equal(state.result,'win')
   }
   assert.deepEqual(resumed,s)
@@ -67,6 +69,7 @@ function pair(seed,transfer){
   return {seed,transfer,time,date,before:before.raw,after:after.raw}
 }
 
-export function concurrentPairs(){
+export function concurrentPairs(joined=false){
+  if(joined)return [pair(7,true,true)]
   return [pair(7,true),pair(8,false)]
 }

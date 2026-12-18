@@ -2,7 +2,7 @@ import {combatReport} from './watch-stamps.js'
 import {launchHold,warnIncoming,incomingTick} from './incoming-watch.js'
 import {flightTick} from './flight-watch.js'
 import {holdingFire,escortTick,warnEscort} from './escort-response.js'
-import {advancePassage,advanceRelief,interruptPassage,escortDutyNote} from './escort-passage.js'
+import {advancePassage,advanceRelief,patrolTurn,interruptPassage,escortDutyNote} from './escort-passage.js'
 import {roundNames,stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer,secondaryTarget,warTarget} from './captain-watch.js'
@@ -212,7 +212,7 @@ export function runTheatre(s,report,finish,random){
   const event=advancePassage(group,s.contacts,s.time)
   if(group?.petrel){
     const dispatch=advanceRelief(group,s.contacts,b.sweep,s.time)
-    if(dispatch&&b.seen164.C04&&b.seen164.C05&&b.seen164.C06)log(s,report,dispatch)
+    if(dispatch&&b.seen164.C04&&b.seen164.C06&&(group.petrel.joined===s.time||b.seen164.C05))log(s,report,dispatch)
   }
   if(event==='release'){
     if(b.seen164.C06)log(s,report,b.seen164.C04?'Tern at anchor · Petrel continues alone.':'Tern · At anchor.',null,escortDutyNote(b,event))
@@ -237,7 +237,11 @@ export function runTheatre(s,report,finish,random){
       continue
     }
     if((group?.phase==='under way'||event==='release')&&group.members.includes(v.id))continue
-    if(v.kind==='sub')v.heading=(v.heading+.3)%360
+    if(v.kind==='sub'){
+      const turn=v.id==='C04'?patrolTurn(group):.3
+      v.heading=(v.heading+turn)%360
+      if(v.heading<0)v.heading+=360
+    }
     const a=v.heading*Math.PI/180
     v.x+=Math.sin(a)*v.speed*.514444
     v.y+=Math.cos(a)*v.speed*.514444

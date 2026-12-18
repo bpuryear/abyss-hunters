@@ -6,18 +6,19 @@ import {captainKey} from '../captain-save.js'
 import {clock} from '../operations.js'
 import {dutyPairs} from './duty-pairs.mjs'
 
-const concurrent=process.argv.includes("--concurrent")
-const out=process.env.OUT||(concurrent?"results/concurrent-duty":"results/duty-watch"),url='http://localhost/play'
+const joined=process.argv.includes('--joined')
+const concurrent=joined||process.argv.includes("--concurrent")
+const out=process.env.OUT||(joined?'results/escort-joined':concurrent?"results/concurrent-duty":"results/duty-watch"),url='http://localhost/play'
 const html=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const pairs=concurrent?(await import('./concurrent-pairs.mjs')).concurrentPairs():dutyPairs()
+const pairs=concurrent?(await import('./concurrent-pairs.mjs')).concurrentPairs(joined):dutyPairs()
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const report={sha256:hash(html),browser:browser.version(),runs:[],errors:[]}
 async function run({seed,transfer,time,date,before,after},small){
   const camera=small&&!concurrent
   const width=small?1440:1920,height=small?900:1080,scale=small?120:100
-  const name=[seed,transfer?'transfer':'retained',camera?'camera':small?'laptop':'chart'].join('-')
+  const name=[seed,joined?'joined':transfer?'transfer':'retained',camera?'camera':small?'laptop':'chart'].join('-')
   const row={name,width,height,scale,date,time,before:hash(before)}
   report.runs.push(row)
   const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
@@ -51,11 +52,19 @@ async function run({seed,transfer,time,date,before,after},small){
     await p.waitForSelector('#allLog:visible')
     row.line=await entry.innerText()
     console.log(name,row.line)
-    if(concurrent)assert.match(row.line,transfer?/Kelda reached port.*sail for Petrel/:/still escorting Kelda.*continues alone/)
+    if(joined)assert.match(row.line,/Tern has joined Petrel on patrol/)
+    else if(concurrent)assert.match(row.line,transfer?/Kelda reached port.*sail for Petrel/:/still escorting Kelda.*continues alone/)
     else assert.match(row.line,transfer?/temporary duty with Petrel.*vacant/:/No escort was available for Petrel/)
     assert.ok(await entry.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=el.parentElement.getBoundingClientRect().bottom+1))
     await p.screenshot({path:out+'/'+name+'.jpg',quality:88})
-    await p.fill('#reportSearch',concurrent?(transfer?'sail for Petrel':'continues alone'):transfer?'vacant':'available for Petrel')
+    if(joined){
+      await use('[data-log-edge]')
+      await p.clock.fastForward(500)
+      assert.equal(await p.innerText('[data-log-edge]'),'Move right')
+      await p.screenshot({path:out+'/'+name+'-left.jpg',quality:88})
+      await use('[data-log-edge]')
+    }
+    await p.fill('#reportSearch',joined?'joined Petrel':concurrent?(transfer?'sail for Petrel':'continues alone'):transfer?'vacant':'available for Petrel')
     assert.equal(await p.locator('#allLog [data-time]:visible').count(),1)
     await press('Escape')
     await press('Escape')

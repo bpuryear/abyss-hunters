@@ -947,3 +947,22 @@ Use `npm run offline`, then run each check separately in muted Chromium with sof
 - [Impact](evidence/lens-keys/impact.json) · `node tools/lens-launch.mjs --impact`. Verify the return label after a Photo visit and the same optics after the impact camera ends.
 
 The first independent reader found a disabled control that sounded actionable. It now says VLS · Review only. A second reader located the separate Weapons action and predicted the 2× return. They understood that Stand down retained the round but were unsure about loaded status. It cancels preparation, so another order needs fresh preparation. These were screenshot readings. Human play and native M2 tests remain open.
+
+## When does Tern reach Petrel?
+
+On 18 June 1984, seed 7, the [06:09 dispatch](evidence/escort-station/7-transfer-laptop.jpg) means Tern is leaving port. At [07:39:31 UTC](evidence/escort-station/7-joined-laptop.jpg) the escort reaches its assigned position alongside Petrel. Sable can receive the second report with current sightings of the pair alone. A missing sighting suppresses the report permanently. On [seed 8](evidence/escort-station/8-retained-laptop.jpg) Kelda still needs Tern when Petrel requests cover. No second escort appears.
+
+On the old route, Petrel repeatedly turned away from shoals while Tern tried to catch up. On new first departures, once Tern comes within 30 m of its moving station, the pair turns toward open water at the original patrol turn rate. This is one authored patrol circuit. A sweep or loss can still break the duty.
+
+[Four-hour comparison](evidence/escort-station/bench.json) · Intercept Kelda, Sable stopped. Error measures distance to the assigned offset from Petrel. Sample every simulated second from 6,000 through 14,400 inclusive.
+
+| Seed 7 journal | Mean | 95th percentile | Worst | Least Tern clearance |
+| --- | ---: | ---: | ---: | ---: |
+| 114, preserved | 279.39 m | 975.62 m | 1,035.30 m | 22.06 m |
+| 115, new | 0.13 m | 0.02 m | 17.94 m | 22.06 m |
+
+All four runs matched after reload at 9,000 seconds. The seed 8 track matched version 114 at every step. Reproduce with `node tools/escort-station.mjs` and `node --test escort-passage.test.js`.
+
+After `npm run offline`, run `node tools/duty-watch.mjs --concurrent` for [dispatch and refusal](evidence/escort-station/concurrent.json), then `node tools/duty-watch.mjs --joined` for [arrival](evidence/escort-station/joined.json). Both replay the preceding second, compare the next departure after a guided finish and check the Watch entry through Save and Continue. The browser runs use muted chart play at 1440×900 with 120% UI and 1920×1080 with 100% UI. [Sunk contact survey](evidence/escort-station/sunk.json) uses `node tools/sunk-survey.mjs`. Its old four-button assertion included the hidden wartime Periscope. The check now names all three visible stations and requires each to be disabled when all reports are current.
+
+An independent Astra reader identified Sable as the controlled boat and distinguished dispatch from arrival by elapsed time. The default Watch covered both ships on the laptop chart. [Move left](evidence/escort-station/7-joined-laptop-left.jpg) exposes them beside Skeld. The reader also questioned why the East exit wait changed while the Kelda objective stayed active. Neither point has had human review. Software WebGL results give no native M2 performance evidence.

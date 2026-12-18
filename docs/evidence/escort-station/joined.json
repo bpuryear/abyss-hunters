@@ -1,0 +1,96 @@
+{
+  "sha256": "84fdf245ae637c99a474bef6ad2555c3c74a99b76ec81ae44e30f104cbe58997",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "7-joined-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "18 June 1984 · 07:39:31 UTC",
+      "time": 5971,
+      "before": "2d1b18a16eaef24b746e63bcf1d1766e5fcbfe704d5c1068189d5697ea5ad466",
+      "line": "Fleet · Tern has joined Petrel on patrol.",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "ownSystems": {
+          "x": 1819,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        },
+        "ownWeapons": {
+          "x": 1567,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        }
+      },
+      "after": "51d658b4db9768527af689e1957dd4845490e4e7b2a545cdec0490e36f63ee26",
+      "restored": true
+    },
+    {
+      "name": "7-joined-laptop",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "18 June 1984 · 07:39:31 UTC",
+      "time": 5971,
+      "before": "2d1b18a16eaef24b746e63bcf1d1766e5fcbfe704d5c1068189d5697ea5ad466",
+      "line": "Fleet · Tern has joined Petrel on patrol.",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "ownSystems": {
+          "x": 1322.203125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        },
+        "ownWeapons": {
+          "x": 1019.8125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        }
+      },
+      "after": "51d658b4db9768527af689e1957dd4845490e4e7b2a545cdec0490e36f63ee26",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
