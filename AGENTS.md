@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #385** · Build owns build/escort-return-status. Verify whether a returning captain can see the incomplete assignment on Continue and in the circle before arriving. Compare both exits and completed and free patrols.
+**Build → Roadmap · #397 #385** · [Returning with an incomplete assignment](docs/ESCORT.md#returning-with-an-incomplete-assignment) on build/escort-return-status. Continue, exit hold and Faslane agree. Final reader predicted early return correctly but could not infer the original task or penalty from the chart alone. 211 targeted tests and eight desktop runs passed. Human and M2 checks pending. Shared files released on merge.
 
 **Build → Roadmap · #397 #385** · [Closing Watch and counting exit time](docs/ESCORT.md#closing-watch-and-counting-exit-time) on build/sable-watch-actions. Reader identified pause and zero credit. Check exit location, unpause discoverability and incomplete mission meaning with players. 210 targeted tests and 18 scripted runs passed. Shared files released on merge.
 

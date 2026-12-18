@@ -207,6 +207,8 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       const credit='Stay in circle · '+s.battle.plan.seconds+' / '+s.goal.hold+' s'
       console.log(row.task,row.next)
       if(!baseline){
+        assert.match(row.hint,/Intercept Kelda incomplete/)
+        assert.equal(row.task,'Return with assignment incomplete\n'+exit+' · '+credit)
         assert.ok(row.hint.includes(credit))
         assert.ok(row.task.includes(credit))
       }
@@ -265,6 +267,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       row.panel=await p.innerText('#panel')
       console.log(row.panel.slice(0,240))
       assert.ok(row.panel.includes('Returned via '+exit))
+      assert.match(row.panel,/Intercept Kelda incomplete/)
       assert.match(row.panel,/0 t confirmed/)
       assert.equal(JSON.parse(JSON.parse(saved).journal[0].log)[2],s.time+1)
       await shot('port')

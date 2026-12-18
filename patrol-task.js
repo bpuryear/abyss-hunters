@@ -1,6 +1,6 @@
 import {holdingFire} from './escort-response.js'
 import {pickupBlocker,optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
-import {careerTask,statementNotice} from './captain-watch.js'
+import {careerTask,incompleteAssignment,statementNotice} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
 import {sealedHelm,waypointControls} from './helm-action.js'
@@ -133,7 +133,7 @@ export function patrolTask(s,objective='',command,projection){
   }
   // The selected circle can be closed even with no identified contact.
   // Only the patrol clock can award seconds or declare a return.
-  const incomplete=b.career?.war&&b.career.mission!=='sweep'&&!b.secured
+  const incomplete=incompleteAssignment(b)
   const returnCue=b.career?.war&&(lane?.closed?s.goal.name+' · Hold blocked':
     inside(s)?s.goal.name+' · In circle · 0 / '+s.goal.hold+' s':
     (incomplete&&!holdingFire(b)?'Or return':'Return')+' · Hold '+s.goal.name+' circle · 0 / '+s.goal.hold+' s')

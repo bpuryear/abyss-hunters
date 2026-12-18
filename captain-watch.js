@@ -96,6 +96,10 @@ export function counterstrikeTask(s){
   if(danger)return {task:'Sink '+targets[danger.id].name,deadline:'Counterstrike in '+clock(danger.enemyAt-s.time)}
 }
 
+export function incompleteAssignment(b){
+  return b.career?.war&&b.career.mission!=='sweep'&&!b.secured
+}
+
 export function returnProgress(s){
   const earned=s.battle.plan.seconds
   return earned?'Stay in circle · '+earned+' / '+s.goal.hold+' s':''
@@ -105,7 +109,10 @@ export function careerTask(s,closureTime=clock,returnCue){
   const b=s.battle,c=b.career,f=c.ferry
   if(westReserved(s)&&b.traffic.diverted)return {routeOnly:true,task:'West exit closed',deadline:'Morrow · '+closureTime(westEnd-s.time)+' left'}
   if(eastReserved(s)&&!b.traffic.diverted)return {routeOnly:true,task:'East exit closed',deadline:'Use West or wait '+closureTime(reopenAt-morningTime(s))}
-  if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:c.war?returnProgress(s):'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
+  if(b.plan.seconds){
+    if(incompleteAssignment(b))return {task:'Return with assignment incomplete',deadline:s.goal.name+' · '+returnProgress(s)}
+    return {task:'Returning via '+s.goal.name,deadline:c.war?returnProgress(s):'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
+  }
   if(c.war){
     // Launch warnings and confirmed losses remain public after the live report expires.
     const danger=counterstrikeTask(s)

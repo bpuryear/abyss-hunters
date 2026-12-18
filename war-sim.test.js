@@ -73,6 +73,9 @@ for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
     assert.match(careerTask(watchView(s)).task,/sunk/)
     assert.match(patrolTask(watchView(s)).deadline,/^Return · Hold East exit circle/)
     issue('guide')
+    while(!s.result&&!s.battle.plan.seconds)wait(1)
+    assert.equal(patrolTask(watchView(s)).task,'Returning via '+s.goal.name)
+    assert.doesNotMatch(preview(s),/incomplete/)
     wait(2000)
     assert.equal(s.result,'win')
     assert.equal(s.battle.ammo,4)
@@ -80,6 +83,21 @@ for(const [mission,id] of [['wolf','C04'],['raider','C05']]){
     reload()
   })
 }
+
+test('a secondary sinking earns tonnage without completing Intercept Kelda on return',()=>{
+  const {s,issue,wait,identify,launch,reload}=patrol('raider')
+  identify('C04')
+  for(let i=0;i<2;i++){
+    launch()
+    wait(36)
+  }
+  issue('guide')
+  while(!s.result&&!s.battle.plan.seconds)wait(1)
+  assert.deepEqual(warReport(s).sunk,['C04'])
+  assert.equal(patrolTask(watchView(s)).task,'Return with assignment incomplete')
+  assert.match(preview(s),/Intercept Kelda incomplete/)
+  reload()
+})
 
 test('a delayed follow-up permits a single counterstrike, even after the report expires',()=>{
   const {s,issue,wait,identify,launch,reload}=patrol('raider')
@@ -280,6 +298,9 @@ test('free patrol leaves engagement optional through departure, exit change and 
     assert.equal(view.deadline,'Return · Hold '+exit+' exit circle · 0 / '+s.goal.hold+' s')
   }
   issue('guide')
+  while(!s.result&&!s.battle.plan.seconds)wait(1)
+  assert.equal(patrolTask(watchView(s)).task,'Returning via West exit')
+  assert.doesNotMatch(preview(s),/incomplete/)
   wait(3000)
   assert.equal(s.result,'win')
   assert.equal(s.battle.ammo,6)
@@ -338,10 +359,13 @@ for(const west of [false,true])test('wartime return credit follows the selected 
   const earned=west?209:11
   assert.equal(s.battle.plan.seconds,earned)
   const view=patrolTask(watchView(s))
-  assert.equal(view.deadline,'Stay in circle · '+earned+' / '+(earned+1)+' s')
+  assert.equal(view.task,'Return with assignment incomplete')
+  assert.match(preview(s),/Intercept Kelda incomplete/)
+  assert.equal(view.deadline,s.goal.name+' · Stay in circle · '+earned+' / '+(earned+1)+' s')
   reload()
   issue('selectExit')
   assert.equal(s.battle.plan.seconds,0)
+  assert.doesNotMatch(preview(s),/incomplete/)
   assert.equal(patrolTask(watchView(s)).deadline,'Or return · Hold '+s.goal.name+' circle · 0 / '+s.goal.hold+' s')
   wait(1)
   assert.ok(!s.result)
@@ -454,10 +478,10 @@ test('West arrival earns nothing while Bergen occupies the circle, including on 
   issue('survey','Sonar')
   reload()
   wait(1)
-  assert.equal(hud().deadline,'Stay in circle · 1 / 210 s')
+  assert.equal(hud().deadline,'West exit · Stay in circle · 1 / 210 s')
   assert.equal(hud().next,'Sonar report in 11 s')
   assert.doesNotMatch(preview(s),/blocked|Bergen/i)
-  assert.ok(preview(s).includes(hud().deadline))
+  assert.match(preview(s),/Stay in circle · 1 \/ 210 s/)
   reload()
 })
 
