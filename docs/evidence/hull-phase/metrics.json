@@ -1,0 +1,118 @@
+{
+  "Puffin": {
+    "crest": 1,
+    "trough": 22,
+    "heaveSpanM": 2.7981,
+    "pitchSpanDegrees": 3.8843,
+    "rollSpanDegrees": 7.5751,
+    "peakMeshErrorM": 0.0082,
+    "sideRangesM": [
+      [
+        -1.2113,
+        1.2798
+      ],
+      [
+        -1.134,
+        0.8351
+      ],
+      [
+        -2.0985,
+        0.8945
+      ]
+    ],
+    "peakDatumDifferenceM": [
+      1.0072,
+      0.9655,
+      1.1601,
+      1.1231,
+      0.5793
+    ]
+  },
+  "Fjord": {
+    "crest": 1,
+    "trough": 22,
+    "heaveSpanM": 0.796,
+    "pitchSpanDegrees": 0.7425,
+    "rollSpanDegrees": 1.3845,
+    "peakMeshErrorM": 0.0254,
+    "sideRangesM": [
+      [
+        -0.7817,
+        0.3207
+      ],
+      [
+        -2.1136,
+        2.1123
+      ],
+      [
+        -1.324,
+        1.1627
+      ]
+    ],
+    "peakDatumDifferenceM": [
+      0.6598,
+      1.8872,
+      0.4091,
+      2.1893,
+      1.8259
+    ]
+  },
+  "Essex": {
+    "crest": 1,
+    "trough": 22,
+    "heaveSpanM": 0.1686,
+    "pitchSpanDegrees": 0.4516,
+    "rollSpanDegrees": 0.5243,
+    "peakMeshErrorM": 0.4241,
+    "sideRangesM": [
+      [
+        -1.9476,
+        3.2426
+      ],
+      [
+        -1.6864,
+        2.274
+      ],
+      [
+        -1.3522,
+        1.0709
+      ]
+    ],
+    "peakDatumDifferenceM": [
+      3.1246,
+      2.3641,
+      0.7413,
+      2.2662,
+      2.3295
+    ]
+  },
+  "Sable": {
+    "crest": 1,
+    "trough": 22,
+    "heaveSpanM": 1.8423,
+    "pitchSpanDegrees": 2.0377,
+    "rollSpanDegrees": 3.797,
+    "peakMeshErrorM": 0.0179,
+    "sideRangesM": [
+      [
+        -1.7259,
+        0.8372
+      ],
+      [
+        -1.5329,
+        1.4695
+      ],
+      [
+        -1.6209,
+        1.3936
+      ]
+    ],
+    "peakDatumDifferenceM": [
+      1.6697,
+      1.3935,
+      1.51,
+      1.5248,
+      1.2274
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap and Art · #383 stage 3 #3 #8** · Build owns build/hull-phase. Compare surfaced Sable, Puffin, Fjord and Essex on one moving track at common scale through a crest and trough. Check rigid pose against the rendered surface before proposing a change. No model edits.
+**Build → Roadmap and Art · #383 stage 3 #3 #8** · [Four-hull comparison, motion and static sections](docs/HULL_PHASE.md) on build/hull-phase. Preserve rigid motion. Two visual readers found no definite separation in the sampled views. Keep the 42.4 cm local mesh error at the Essex forward probe and low Sable contrast visible for review. No model or runtime edits. Surface crossings remain next under #1.
 
 **Build → Roadmap and Art · #383 stage 2 #382 #3 #8** · [Essex isolation, nine matched pairs and three patrol pans](docs/SHORE_COVERAGE.md) on build/shore-coverage. Water blended to sky beneath the scenic ridge. Coverage stayed identical. Two masked readers preferred the revision in all five coastal views and the original on Flower beam. Keep the sharper open horizon, glint, measured shallows and wind under #383. No model edits. Release renderer after merge. #1 next calls for floating and surface crossings.
 
