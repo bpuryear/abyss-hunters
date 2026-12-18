@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #395 #397 #22 #385 #73** · Build owns build/reselect-target, theatre-ui.js and the Weapons copy check. Compare identifying the prepared target while inspecting traffic in the lens and Exterior, reselect twice and check focus, helm, time and camera.
+
 **Build → Roadmap · #397 #395 #22 #38 #73 #385** · [Launch availability at the helm](docs/ESCORT.md#can-i-launch-from-this-view) on build/helm-launch-gate. Matched both lens journals, eight camera runs and 84 tests passed. Review ambiguity of “Order” and “Select only” during reselect. Shared files released on merge.
 
 **Build → Roadmap · #22 #38 #102 #397** · [One weapon, one position](docs/ESCORT.md#one-weapon-one-position) on build/one-weapon-trace. Retired duplicate progress dot on tracked patrols. Four paired attacks, two expiry saves and 94 tests passed. Review close hull overlap. Shared files released on merge.
