@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Adams and Knox](docs/STEAM_WATCH.md) on art/steam-refit follow #459. Carry both ship records, the mount finish and three Photo selectors together. Build owns live stores, combat events and merge.
+
 **Art → Build · #215 #397** · [Single-arm launchers](docs/SINGLE_ARM.md) on art/single-arm follow #458. Brooke carries Mk 22, California carries two Mk 13s. Retain the corrected catalogue alongside the two Photo selectors, packed hulls and California cover. Build owns live stores and merge.
 
 **Art → Build · #215 #397** · [Mk 10 cruisers](docs/MK10.md) on art/mk10-watch follow #456. Keep the three hulls and Long Beach deck cover with both Photo selectors. Empty rails are the default. Build owns engagement state and merge.

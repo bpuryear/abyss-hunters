@@ -1,0 +1,125 @@
+Art ab3597be on 11728901   /   joint fleet on main fd88ec47
+24c73095a4f643dc999d9f37d5f5f40eff0a5e8058dfb0afd8ce2b3e2ebf549e  dist/Abyss.html
+knox [ '16.00', '46.93', '133.58' ] -6.1 56359 29608
+adams [ '15.36', '44.95', '133.28' ] -6.4 63267 34550
+adams 289 frames clear {'House1': 0.22100019454956055, 'House2': 0.22099971771240234, 'House3': 0.3940000534057617, 'Barrel1': 1.9907135241600542, 'Barrel2': 1.9907110685002367, 'Barrel3': 0.7190025756548402}
+knox 289 frames clear {'House1': 0.22099971771240234, 'House2': 0.2779998779296875, 'Barrel1': 1.9907135241600542, 'Barrel2': 0.3760014959217431}
+{"model":"adams","samples":5040160,"maxPosition":0.000003123381976606744,"maxNormal":0.00021374095770839083,"maxRest":0.0002105925988675076,"maxRotation":0.00002623161505393324}
+{"model":"knox","samples":3122356,"maxPosition":0.0000038207843180478785,"maxNormal":0.00023995100221908323,"maxRest":0.00022963374639521023,"maxRotation":0.000026241209644233605}
+Packed register and deck cover on rebuild
+identical
+adams, parent and refit CPU ms per 720 poses
+{"node":"v24.22.3","rows":[[73.16,38.072,36.151,37.478,38.459,39.535,36.482,39.321,38.316,44.629,62.625,36.714,57.005,38.497,44.824,105.174,53.758,41.544,42.676,40.329,36.445,34.914],[82.788,56.954,47.402,45.41,43.357,47.186,46.951,48.604,84.708,51.299,45.849,50.228,57.284,44.883,60.542,78.304,65.308,54.084,46.717,48.137,44.792,49.101]],"medianMs":[39.428,48.3705]}
+adams / before
+initial 00:00 31614
+steam depth draws 1 hull casts true receives true
+steam station 2 bounds
+mk42 depth draws 1 hull casts true receives true
+mk42 station 0 bounds
+mk42b depth draws 1 hull casts true receives true
+mk42b station 1 bounds
+journal 501a31a228be4645a93919a52106f56616101448b1cd9fbaa37888b323649fe2
+steamReload depth draws 1 hull casts true receives true
+steamReload station 2 bounds
+distant 00:03 17604
+adams / release
+initial 00:00 34550
+steam depth draws 1 hull casts true receives true
+steam station 2 bounds
+mk42 depth draws 1 hull casts true receives true
+mk42 station 0 bounds
+mk42b depth draws 1 hull casts true receives true
+mk42b station 1 bounds
+journal 501a31a228be4645a93919a52106f56616101448b1cd9fbaa37888b323649fe2
+steamReload depth draws 1 hull casts true receives true
+steamReload station 2 bounds
+distant 00:03 18132
+adams / assembly
+initial 00:00 34550
+steam depth draws 1 hull casts true receives true
+steam station 2 bounds
+mk42 depth draws 1 hull casts true receives true
+mk42 station 0 bounds
+mk42b depth draws 1 hull casts true receives true
+mk42b station 1 bounds
+journal 501a31a228be4645a93919a52106f56616101448b1cd9fbaa37888b323649fe2
+steamReload depth draws 1 hull casts true receives true
+steamReload station 2 bounds
+distant 00:03 18132
+knox, parent and refit CPU ms per 720 poses
+{"node":"v24.22.3","rows":[[161.178,27.917,24.596,22.849,27.824,24.431,27.821,37.99,25.746,32.446,35.585,24.552,28.179,25.923,29.506,27.753,27.229,29.374,27.708,28.643,28.568,24.802],[44.283,32.443,32.547,30.724,32.328,34.372,31.674,36.165,32.977,47.258,37.295,34.515,32.896,33.519,33.077,33.561,34.781,33.362,32.361,37.257,34.861,37.035]],"medianMs":[27.787,33.54]}
+knox / before
+initial 00:00 27764
+steam depth draws 1 hull casts true receives true
+steam station 1 bounds
+mk42 depth draws 1 hull casts true receives true
+mk42 station 0 bounds
+journal 69b5dc4785594b9e49f864a7bdef84b36594299c152c2f2dce00508ab8ca1caf
+steamReload depth draws 1 hull casts true receives true
+steamReload station 1 bounds
+distant 00:03 13610
+knox / release
+initial 00:00 29608
+steam depth draws 1 hull casts true receives true
+steam station 1 bounds
+mk42 depth draws 1 hull casts true receives true
+mk42 station 0 bounds
+journal 69b5dc4785594b9e49f864a7bdef84b36594299c152c2f2dce00508ab8ca1caf
+steamReload depth draws 1 hull casts true receives true
+steamReload station 1 bounds
+distant 00:03 14142
+live-adams-mk42.log
+underway 4 2 true [ '-0.449', '0.371', '-0.332', '0.630' ]
+underway 5 3 true [ '-0.467', '0.362', '-0.404', '0.496' ]
+underway 6 4 true [ '-0.601', '0.378', '-0.394', '0.419' ]
+underway 7 5 true [ '-0.721', '0.398', '-0.360', '0.454' ]
+underway 8 6 true [ '-0.729', '0.415', '-0.313', '0.504' ]
+underway 9 7 true [ '-0.727', '0.419', '-0.319', '0.499' ]
+live-adams-mk42b.log
+underway 4 2 true [ '-0.686', '0.414', '-0.347', '0.536' ]
+underway 5 3 true [ '-0.683', '0.421', '-0.312', '0.570' ]
+underway 6 4 true [ '-0.681', '0.405', '-0.352', '0.458' ]
+underway 7 5 true [ '-0.614', '0.386', '-0.383', '0.430' ]
+underway 8 6 true [ '-0.479', '0.361', '-0.381', '0.434' ]
+underway 9 7 true [ '-0.397', '0.345', '-0.383', '0.430' ]
+live-adams-steam.log
+underway 4 2 true [ '-0.384', '0.378', '-0.655', '0.427' ]
+underway 5 3 true [ '-0.375', '0.393', '-0.567', '0.512' ]
+underway 6 4 true [ '-0.376', '0.390', '-0.640', '0.449' ]
+underway 7 5 true [ '-0.381', '0.380', '-0.702', '0.362' ]
+underway 8 6 true [ '-0.385', '0.374', '-0.718', '0.351' ]
+underway 9 7 true [ '-0.388', '0.368', '-0.719', '0.350' ]
+live-knox-mk42.log
+underway 4 2 true [ '-0.727', '0.418', '-0.331', '0.485' ]
+underway 5 3 true [ '-0.738', '0.401', '-0.404', '0.411' ]
+underway 6 4 true [ '-0.710', '0.388', '-0.393', '0.419' ]
+underway 7 5 true [ '-0.580', '0.384', '-0.360', '0.517' ]
+underway 8 6 true [ '-0.382', '0.368', '-0.314', '0.773' ]
+underway 9 7 true [ '-0.273', '0.359', '-0.320', '0.841' ]
+live-knox-steam.log
+underway 4 2 true [ '-0.496', '0.448', '-0.573', '0.665' ]
+underway 5 3 true [ '-0.487', '0.470', '-0.451', '0.837' ]
+underway 6 4 true [ '-0.489', '0.464', '-0.540', '0.719' ]
+underway 7 5 true [ '-0.415', '0.511', '-0.637', '0.599' ]
+underway 8 6 true [ '-0.458', '0.444', '-0.632', '0.562' ]
+underway 9 7 true [ '-0.449', '0.437', '-0.636', '0.519' ]
+LST Bofors material regression
+live 0 1 true [ 1366008965, -1591685187 ]
+live 1 2 true [ 1366008965, -1591685187 ]
+live 2 3 true [ 1366008965, -1591685187 ]
+live 3 4 true [ 1366008965, -1591685187 ]
+live 4 5 true [ 1366008965, -1591685187 ]
+live 5 6 true [ 1891614203, -1033218897 ]
+ship-focus
+ℹ tests 408
+ℹ pass 408
+ℹ fail 0
+ship-suite
+ℹ tests 2218
+ℹ pass 2217
+ℹ fail 1
+test at moss-hold.test.js:72:1
+seated-tests
+ℹ tests 423
+ℹ pass 423
+ℹ fail 0
