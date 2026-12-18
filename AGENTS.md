@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #60 #22 #102 #6** · Build owns build/brief-break-off, battle advice, main.js, captain styles and crew-brief checks. Compare chart and Battle orders withdrawal during early escort response, imminent burst and helicopter hunt. Keep the two costs distinct from Evade. Verify focus, round, helm, replay and receipts.
+
 **Build → Roadmap · #397 #37 #389 #352 #6** · [What does a full hull reading mean after a hit?](docs/ESCORT.md#what-does-a-full-hull-reading-mean-after-a-hit) on build/return-water. Separated hull integrity from open leaks and water level. Matching saves across three builds. 101 focused tests, 315 captain checks. Human comprehension open. Shared files released on merge.
 
 **Build → Roadmap · #397 #102 #22 #6** · [Can I evade before the clock returns to 4×?](docs/ESCORT.md#can-i-evade-before-the-clock-returns-to-4) on build/live-brief-evade. One maneuver, original return speed, matching journals on both desktop scales. 125 tests, 28 browser paths including controls. Visibility event simulated. Timed human responses remain open. Shared files released on merge.
