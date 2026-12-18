@@ -2211,3 +2211,28 @@ BUILD=/path/to/control/dist/Abyss.html OUT=results/brief-old node tools/brief-re
 OUT=results/brief-new node tools/brief-return.mjs
 node --test --test-concurrency=2 live-brief.test.js resume-brief.test.js watch-history168.test.js crew-*.test.js incoming-*.test.js war-save.test.js launch-panel.test.js
 ```
+
+## Can I see the warning with Helm help open?
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) · [#385](https://github.com/bpuryear/abyss-hunters/issues/385) · [#397](https://github.com/bpuryear/abyss-hunters/issues/397). The 56fb3059 control passed the internal overflow check even when the frame began 14.75 px above the viewport [after impact](evidence/brief-resume/1920-impact.jpg). At 1080p the lower inset reserved 150 px while the height limit allowed only 40 px for both margins. Anchor the decisions using the scaled text size, subtract the actual inset from the height budget and let the wartime briefing widen with the type. The chart remains obscured until the briefing closes.
+
+| Expanded Help, top edge in CSS pixels | [Control](evidence/brief-frame/control.json) | [Height and inset](evidence/brief-frame/height.json) | [Final](evidence/brief-frame/final.json) |
+| --- | ---: | ---: | ---: |
+| 1440×900, 120%, incoming | −16 | 24 | 50 |
+| 1440×900, 120%, impact | −20 | 20 | 36 |
+| 1920×1080, 150%, incoming | −110 | 20 | 64 |
+| 1920×1080, 150%, impact | −110 | 20 | 47 |
+
+The [intermediate layout](evidence/brief-frame/height.jpg) kept the frame onscreen but opening Help still scrolled the impact warning up 36 or 238 px. The [final layout](evidence/brief-frame/1920-help.jpg) kept the body at the top throughout all four comparisons. Ten paired offline Chromium routes matched on focus, time, rate and return destination. At 1440×900 the same pointer coordinates opened and closed Help. At 1920×1080 Tab and Enter reached and operated it. Both footer actions stayed in place and the Help center moved less than one pixel. The six direct resumes preserved Space to pause. All six [withdrawal saves and reloads](evidence/brief-frame/crew.json) matched the [intermediate build](evidence/brief-frame/height-crew.json).
+
+Two independent Astra 6.3 readers saw one unlabeled impact still each. The [control reader](evidence/brief-frame/control.jpg) saw no immediate threat. The [revised reader](evidence/brief-frame/1440-help.jpg) identified the helicopter, hold fire and East exit. Both chose to stay paused. This is a still comparison only. No human, speech, M2 or competitive win claim.
+
+The project's [Cold Waters field notes](COLD_WATERS_FIELD_NOTES.md) distinguish reviewing orders from continuing on course. [Dialog focus](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) and [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) informed the heading and horizontal overflow checks. The margins and stationary controls are local test targets.
+
+Build with `npm run build && npm run offline`. Use 56fb3059 for the control. To reproduce the intermediate result omit only the new width declaration on the wartime briefing.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/frame-old node tools/brief-return.mjs --frame-control
+OUT=results/frame-wide node tools/brief-return.mjs
+OUT=results/frame-wide-crew node tools/crew-brief.mjs
+```

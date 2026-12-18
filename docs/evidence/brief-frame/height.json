@@ -1,0 +1,333 @@
+{
+  "frameControl": false,
+  "prior": false,
+  "baseline": false,
+  "sha256": "84437c029b4ca1f17c4da2a0858f527ca38fd7f0ab5071e495e9435de2b223f2",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "paused",
+      "initial": "Back to Orders · Stay paused",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "resume": "Resume at 1×",
+      "frame": {
+        "initial": {
+          "top": 246.09375,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 722,
+          "y": 771.546875,
+          "actions": [
+            807.09375,
+            807.09375
+          ]
+        },
+        "expanded": {
+          "top": 23.65625,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": true,
+          "visible": true,
+          "x": 722,
+          "y": 771.546875,
+          "actions": [
+            807.09375,
+            807.09375
+          ]
+        },
+        "end": {
+          "top": 246.09375,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 722,
+          "y": 771.546875,
+          "actions": [
+            807.09375,
+            807.09375
+          ]
+        }
+      },
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27",
+      "resumed": "02:28"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "running",
+      "initial": "Back to Orders · Resume at 1×",
+      "label": "Back to Orders · Resume at 1×",
+      "held": "02:27",
+      "resume": null,
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "fast",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Resume at 4×",
+      "held": "02:27",
+      "resume": null,
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "hidden",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "resume": "Resume at 4×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27",
+      "resumed": "02:31"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "impact",
+      "initial": "Back to Orders · Stay paused",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:53",
+      "resume": "Resume at 1×",
+      "frame": {
+        "initial": {
+          "top": 206.484375,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 722,
+          "y": 771.546875,
+          "actions": [
+            807.09375,
+            807.09375
+          ]
+        },
+        "expanded": {
+          "top": 20,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 36,
+          "open": true,
+          "visible": true,
+          "x": 722,
+          "y": 771.5,
+          "actions": [
+            807.09375,
+            807.09375
+          ]
+        },
+        "end": {
+          "top": 206.484375,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 722,
+          "y": 771.546875,
+          "actions": [
+            807.09375,
+            807.09375
+          ]
+        }
+      },
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:53",
+      "resumed": "02:54"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "paused",
+      "initial": "Back to Orders · Stay paused",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "resume": "Resume at 1×",
+      "frame": {
+        "initial": {
+          "top": 164.796875,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 962,
+          "y": 933.4140625,
+          "actions": [
+            974.609375,
+            974.609375
+          ]
+        },
+        "expanded": {
+          "top": 20,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 188,
+          "open": true,
+          "visible": true,
+          "x": 962,
+          "y": 933.9609375,
+          "actions": [
+            974.609375,
+            974.609375
+          ]
+        },
+        "end": {
+          "top": 164.796875,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 962,
+          "y": 933.4140625,
+          "actions": [
+            974.609375,
+            974.609375
+          ]
+        }
+      },
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27",
+      "resumed": "02:28"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "running",
+      "initial": "Back to Orders · Resume at 1×",
+      "label": "Back to Orders · Resume at 1×",
+      "held": "02:27",
+      "resume": null,
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "fast",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Resume at 4×",
+      "held": "02:27",
+      "resume": null,
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "hidden",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "resume": "Resume at 4×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27",
+      "resumed": "02:31"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "impact",
+      "initial": "Back to Orders · Stay paused",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:53",
+      "resume": "Resume at 1×",
+      "frame": {
+        "initial": {
+          "top": 115.25,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 962,
+          "y": 933.4140625,
+          "actions": [
+            974.609375,
+            974.609375
+          ]
+        },
+        "expanded": {
+          "top": 20,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 238,
+          "open": true,
+          "visible": true,
+          "x": 962,
+          "y": 933.5078125,
+          "actions": [
+            974.609375,
+            974.609375
+          ]
+        },
+        "end": {
+          "top": 115.25,
+          "bottom": 20,
+          "overflow": 0,
+          "scroll": 0,
+          "open": false,
+          "visible": true,
+          "x": 962,
+          "y": 933.4140625,
+          "actions": [
+            974.609375,
+            974.609375
+          ]
+        }
+      },
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:53",
+      "resumed": "02:54"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

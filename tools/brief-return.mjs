@@ -6,15 +6,60 @@ import {captainKey} from '../captain-save.js'
 const out=process.env.OUT||'results/brief-return',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const frameControl=process.argv.includes('--frame-control')
 const prior=process.argv.includes('--prior')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 // #102. Read Battle orders without spending the seven-second decision window.
 const incoming=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
 const impact=(await readFile('docs/evidence/withdrawal-credit/wolf-out-end.json','utf8')).trim()
 const resume='#panel [data-act=resumeBriefing]'
+async function checkFrame(p,row){
+  const measure=()=>p.locator('#panel').evaluate(panel=>{
+    const body=panel.querySelector('.briefBody'),summary=body.querySelector('#patrolHelp summary')
+    const frame=panel.getBoundingClientRect(),r=summary.getBoundingClientRect()
+    const controls=[summary,...panel.querySelectorAll(':scope > button:not([hidden])')]
+    const visible=controls.every(el=>{
+      const b=el.getBoundingClientRect()
+      return [b.left+3,b.right-3].every(x=>[b.top+3,b.bottom-3].every(y=>el.contains(document.elementFromPoint(x,y))))
+    })
+    return {top:frame.top,bottom:innerHeight-frame.bottom,overflow:body.scrollWidth-body.clientWidth,
+      scroll:body.scrollTop,open:summary.parentElement.open,visible,x:r.x+r.width/2,y:r.y+r.height/2,
+      actions:controls.slice(1).map(el=>el.getBoundingClientRect().top)}
+  })
+  const initial=await measure()
+  row.frame={initial}
+  assert.equal(initial.scroll,0)
+  if(!initial.visible)await p.locator('#patrolHelp summary').scrollIntoViewIfNeeded()
+  const start=await measure()
+  const toggle=async()=>{
+    if(row.width===1920)await p.keyboard.press('Enter')
+    else await p.mouse.click(start.x,start.y)
+    await p.clock.runFor(80)
+  }
+  if(row.width===1920){
+    for(let n=0;n<10&&!await p.locator('#patrolHelp summary:focus').count();n++)await p.keyboard.press('Tab')
+    assert.ok(await p.locator('#patrolHelp summary:focus').count())
+  }
+  await toggle()
+  const expanded=await measure()
+  row.frame.expanded=expanded
+  if(row.mode==='impact')await p.screenshot({path:out+'/'+row.width+'-help.jpg',quality:89})
+  assert.ok(expanded.open)
+  await toggle()
+  const end=await measure()
+  row.frame.end=end
+  assert.ok(!end.open)
+  if(!frameControl){
+    for(const box of [initial,expanded,end]){
+      assert.ok(box.top>=19&&box.bottom>=19&&box.visible&&box.overflow===0,JSON.stringify(box))
+      assert.ok(Math.abs(box.y-start.y)<=1)
+      assert.deepEqual(box.actions,start.actions)
+    }
+  }
+}
 async function check(width,height,scale){
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:incoming},{name:'options',value:JSON.stringify({scale,muted:true})}]}
@@ -64,6 +109,7 @@ async function check(width,height,scale){
     assert.ok(await p.locator('#panel').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight))
     assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
     await p.screenshot({path:out+'/'+width+'-'+mode+'.jpg',quality:89})
+    if(!prior&&!baseline&&['paused','impact'].includes(mode))await checkFrame(p,row)
     if(mode==='running')await p.keyboard.press('Escape')
     else await use(close)
     row.focus=await p.evaluate(()=>document.activeElement.dataset.act)

@@ -430,7 +430,16 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
     border-bottom:1px solid var(--station-edge);outline:none
   }
   &:has(#damageSheet) > #panelTitle{padding:12px 16px;border:0}
-  &.battleBrief{padding:20px 24px;inset:0;margin:auto}
+  &.battleBrief{width:min(92vw,max(850px,48rem));padding:20px 24px;inset:0;margin:auto}
+  /* Allow enlarged orders to use the lower margin. The same inset must
+     constrain the scrolling body when Help expands towards the title. */
+  @supports selector(details::details-content){
+    &.battleBrief:has(#patrolHelp){
+      --brief-bottom:max(20px,50vh - max(390px,24rem));
+      inset-block-end:var(--brief-bottom);margin-block-end:0;
+      max-height:calc(100dvh - var(--brief-bottom) - 20px)
+    }
+  }
   &.battleBrief:has(> [data-act=resumeBriefing]:not([hidden])){
     display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto minmax(0,1fr) auto;column-gap:12px
   }
