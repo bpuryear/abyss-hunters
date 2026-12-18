@@ -1,6 +1,7 @@
 // node tools/wave2/frigate-inspect.mjs brooke.glb garcia.glb Inspect.html
 // node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
+// node tools/wave2/frigate-inspect.mjs kresta1.glb prior.glb Compare.html drozd
 // node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
 // node tools/wave2/frigate-inspect.mjs --cgn longbeach.glb california.glb virginia.glb Inspect.html
@@ -28,7 +29,8 @@ if(cgn&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb
 const [first,second,output,group]=cgn?[args[1],args[2],args[4]]:args
 const rommel=group==='rommel'
 const steam=rommel||group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
-const comparison=group==='yumashev',gallery=group==='gallery'
+const drozd=group==='drozd'
+const comparison=drozd||group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
 const grozny=group==='grozny'
 const kirov=group==='kirov',kynda=group==='kynda'||grozny,cruiser=cgn||guided||kresta||kirov||kynda
@@ -42,6 +44,8 @@ const [left,right,leftId,rightId]=cgn?
   ['USS Long Beach','USS California','CGN-9','CGN-36']:
   gallery?
   ['Kiev','Kiev','051 · Refit','051 · Prior']:
+  drozd?
+  ['Vice-Admiral Drozd','Vice-Admiral Drozd','097 · Refit','097 · Prior']:
   comparison?
   ['Admiral Yumashev','Admiral Yumashev','688 · Refit','688 · Prior']:
   grozny?
@@ -375,14 +379,21 @@ function guidedViews(){
   poses['Aft mount']=ship?[[0,8.5,57],[-7,8,14]]:[[0,7.8,66.5],[-14,6,11]]
   poses.Stern=ship?[[0,5,68],[24,18,29]]:[[0,8.3,50],[31,29,37]]
 }
-const comparison=${comparison}
+const comparison=${comparison},drozd=${drozd}
 function krestaViews(){
-  if(comparison){
+  if(drozd){
+    poses['AA gallery']=[[6.95,11.68,-10.22],[9.1,4.64,-1.3]]
+    poses['Gallery profile']=[[6.6,9.9,-10.22],[16,2.45,4.5]]
+    poses['Port AA']=[[-6.95,11.68,-10.22],[-9,5,3]]
+    poses['Boat bay']=[[-6.21,8.25,-1.8],[-14,1.1,-3.1]]
+    poses['Launch']=[[6.21,8.47,-1.7],[14,4.2,3.6]]
+    poses['Hull number']=[[8.2,2.8,-28.95],[16,.6,-1]]
+  }else if(comparison){
     poses['Bridge wing']=[[4.8,13.5,-21.8],[15,4,-15]]
     poses['Port bridge']=[[-4.8,13.5,-21.8],[-15,4,-15]]
     poses['Hull number']=[[8.3,3,-29.32],[16,.6,-1]]
   }
-  const yumashev=comparison||ship
+  const yumashev=!drozd&&(comparison||ship)
   // View the launch rails across their training arcs, clear of the hangar roof.
   poses['Forward SAM']=[[0,yumashev?12:11,yumashev?-43:-46],[12,7,-9]]
   poses.Bridge=yumashev?[[0,16,-20],[-29,6,-31]]:[[0,14,-20],[-22,9,-25]]
@@ -392,7 +403,7 @@ function krestaViews(){
     for(const side of [-1,1]){
       const name=side<0?'Port':'Starboard'
       poses[name+' AK-630']=yumashev?[[7.16*side,10,-4.18],[11*side,4,-2.1]]:
-        [[6.21*side,11.68,-10.21],[5.1*side,2.1,-3.2]]
+        [[6.95*side,11.68,-10.22],[9.1*side,4.64,-1.3]]
     }
   }
   const height=yumashev?10.1:9.65,aft=yumashev?23:20
@@ -438,7 +449,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${grozny}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
@@ -614,7 +625,7 @@ function inspect(ships){
       t=t/current.duration*ships[i].duration
     }
     current=ships[i]
-    // The 688 and DDG comparison pairs share dimensions. Preserve even a
+    // The Kresta and DDG comparison pairs share dimensions. Preserve even a
     // hand-rotated orbit so a switch only changes the visible geometry.
     ship=i
     if(cgn){
@@ -679,7 +690,7 @@ Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status'
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}

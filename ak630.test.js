@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {navalModel,akStations,akMount} from './models/naval.js'
 
-for(const [model,count] of Object.entries({kirov:8,kiev:8,kynda:4,grisha:1,kresta1:2,kresta2:4})){
+for(const [model,count] of Object.entries({kirov:8,kiev:8,kynda:4,grisha:1,kresta1:4,kresta2:4})){
   test(model+' retains the AK-630 housing, jacket and seat in both detail levels',()=>{
     const root=navalModel({model})
     const g=root.children[0].geometry,p=g.attributes.position

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['longbeach','CGN-9',6],['california','CGN-36',6],['virginia','CGN-38',6],['kynda','179',9],['kirov','092',10],['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',6],['kresta2','688',8],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['rommel','D187',3],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['longbeach','CGN-9',6],['california','CGN-36',6],['virginia','CGN-38',6],['kynda','179',9],['kirov','092',10],['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',8],['kresta2','688',8],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['rommel','D187',3],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -112,7 +112,7 @@ for(const [model,axes] of [
   ['tribal',[0,0,0,0,-1,1,0]],['river',[0,0,-1,1,0]],
   ['rommel',[0,0,0]],['kidd',[0,0,0,0,1,-1]],['type21',[0,0,-1,1]],['bristol',[0,0,-1,1,-1,1]],
   ['grisha',[0,0,0]],['petya',[0,0]],['leander',[0,0,-1,1]],['kashin',[0,0,0,0]],
-  ['kresta1',[0,0,-1,1,-1,1]],['kresta2',[0,0,-1,1,-1,-1,1,1]],
+  ['kresta1',[0,0,-1,1,-1,-1,1,1]],['kresta2',[0,0,-1,1,-1,-1,1,1]],
   ['belknap',[0,0,-1,1]],['leahy',[0,0,-1,1]]
 ])test(model+' retains all stations in the middle distance band',()=>{
   const root=navalModel({model})

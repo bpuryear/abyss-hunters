@@ -21,7 +21,7 @@ for(const unit of flaggedHulls){
   const {scene,animations}=await loader.parseAsync(Uint8Array.from(readFileSync(file)).buffer,'')
   const cloth=scene.children.find(c=>c.morphTargetInfluences)
   assert.equal(animations.length,1)
-  const mounts={longbeach:6,california:6,virginia:6,kynda:9,kirov:10,kiev:12,forrestal:6,kittyhawk:6,cimarron:13,lst:10,essex:16,casablanca:5,gato:3,b1:2,viic:3,tclass:1,flower:6,z36:7,tribal:7,river:5,kresta1:6,kresta2:8,belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:5,kidd:6,adams:3,rommel:3,knox:2,brooke:2,garcia:2}[unit.model]??0
+  const mounts={longbeach:6,california:6,virginia:6,kynda:9,kirov:10,kiev:12,forrestal:6,kittyhawk:6,cimarron:13,lst:10,essex:16,casablanca:5,gato:3,b1:2,viic:3,tclass:1,flower:6,z36:7,tribal:7,river:5,kresta1:8,kresta2:8,belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:5,kidd:6,adams:3,rommel:3,knox:2,brooke:2,garcia:2}[unit.model]??0
   const scanner=unit.model==='kynda'||unit.model==='kirov'||unit.model==='kiev'||unit.model==='emory'||unit.model==='yellowstone'
   const duration=mounts||scanner?12:2
   assert.equal(animations[0].duration,duration)

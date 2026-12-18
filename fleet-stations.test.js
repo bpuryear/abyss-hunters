@@ -21,7 +21,8 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
     ['rommel','Mk 42',[0,5.96,-42.12]],['rommel','Mk 42',[0,8.1,33]],['rommel','Mk 13',[0,8.1,47]],
   ])
   assert.deepEqual(rows.filter(krestaGun).map(([id,,base])=>[id,...base.map(v=>+v.toFixed(3))]),[
-    ['kresta1',-6.21,10.74,-10.21],['kresta1',6.21,10.74,-10.21],
+    ['kresta1',-6.21,10.74,-8],['kresta1',-6.21,10.74,-12.44],
+    ['kresta1',6.21,10.74,-8],['kresta1',6.21,10.74,-12.44],
     ['kresta2',-7.16,8.87,-1.7],['kresta2',-7.16,8.87,-6.67],
     ['kresta2',7.16,8.87,-1.7],['kresta2',7.16,8.87,-6.67],
   ])
