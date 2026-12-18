@@ -1,0 +1,181 @@
+{
+  "baseline": true,
+  "sha256": "4cf2ec16efd0e7e91df6140a23602f19b71b78bd14ed9db18b4dfcd5b39395f1",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-keep",
+      "scale": 120,
+      "original": "a6001bacd1c8a80fa4e454435bcbcd126e726f5a6a7e3c357bd03b3aa4f3e66e",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nWest exit selected\nEast exit booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s\nSonar report in 12 s",
+      "before": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nReturn with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nClear now · Bergen moving away\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "review": "Paused · 18 June · 06:19:12 UTC\nElapsed 19:12 · Return deadline · 23 h 40 min 48 s remaining\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClear now · Bergen moving away\n\n990 m from the circle edge\n\nHold 209/210 s\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:19:13 UTC\n\nOTHER EXIT · HOLD 90 S\nEast exit\n5.12 km\n\nTraffic clear now\n\nNo entry before the deadline on current orders.\n\nSwitching resets 209 s held. 1 s left if you stay inside while open.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+      "cost": {
+        "text": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+        "visible": true
+      },
+      "after": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "saved": "a6001bacd1c8a80fa4e454435bcbcd126e726f5a6a7e3c357bd03b3aa4f3e66e",
+      "reloadHint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nWest exit selected\nEast exit booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s\nSonar report in 12 s",
+      "reloadOrders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nReturn with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nClear now · Bergen moving away\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "port": "FASLANE · 18 JUNE 1984 · 06:19:13 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n19 min 13 s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:19:13 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen"
+    },
+    {
+      "id": "1440-switch",
+      "scale": 120,
+      "original": "a6001bacd1c8a80fa4e454435bcbcd126e726f5a6a7e3c357bd03b3aa4f3e66e",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nWest exit selected\nEast exit booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s\nSonar report in 12 s",
+      "before": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nReturn with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nClear now · Bergen moving away\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "review": "Paused · 18 June · 06:19:12 UTC\nElapsed 19:12 · Return deadline · 23 h 40 min 48 s remaining\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClear now · Bergen moving away\n\n990 m from the circle edge\n\nHold 209/210 s\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:19:13 UTC\n\nOTHER EXIT · HOLD 90 S\nEast exit\n5.12 km\n\nTraffic clear now\n\nNo entry before the deadline on current orders.\n\nSwitching resets 209 s held. 1 s left if you stay inside while open.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+      "cost": {
+        "text": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+        "visible": true
+      },
+      "after": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 90 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "saved": "24b278373552b630bfaec3a41d7981631cb3b02b5dd5af746a05f6be2b005fe1",
+      "reloadHint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nEast exit selected and booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nSonar report in 12 s",
+      "reloadOrders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Booked for Sable · Hold 90 s\nOpen\nAlternate · West exit · Hold 210 s\nClear now · Bergen moving away\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "next": {
+        "clock": "19:13",
+        "paused": false,
+        "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 90 s",
+        "job": "Sonar report in 11 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1920-keep",
+      "scale": 150,
+      "original": "a6001bacd1c8a80fa4e454435bcbcd126e726f5a6a7e3c357bd03b3aa4f3e66e",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nWest exit selected\nEast exit booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s\nSonar report in 12 s",
+      "before": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nReturn with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nClear now · Bergen moving away\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "review": "Paused · 18 June · 06:19:12 UTC\nElapsed 19:12 · Return deadline · 23 h 40 min 48 s remaining\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClear now · Bergen moving away\n\n990 m from the circle edge\n\nHold 209/210 s\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:19:13 UTC\n\nOTHER EXIT · HOLD 90 S\nEast exit\n5.12 km\n\nTraffic clear now\n\nNo entry before the deadline on current orders.\n\nSwitching resets 209 s held. 1 s left if you stay inside while open.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+      "cost": {
+        "text": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+        "visible": true
+      },
+      "after": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "saved": "a6001bacd1c8a80fa4e454435bcbcd126e726f5a6a7e3c357bd03b3aa4f3e66e",
+      "reloadHint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nWest exit selected\nEast exit booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s\nSonar report in 12 s",
+      "reloadOrders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nReturn with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nClear now · Bergen moving away\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "port": "FASLANE · 18 JUNE 1984 · 06:19:13 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n19 min 13 s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:19:13 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen"
+    },
+    {
+      "id": "1920-switch",
+      "scale": 150,
+      "original": "a6001bacd1c8a80fa4e454435bcbcd126e726f5a6a7e3c357bd03b3aa4f3e66e",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nWest exit selected\nEast exit booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s\nSonar report in 12 s",
+      "before": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nReturn with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nClear now · Bergen moving away\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "review": "Paused · 18 June · 06:19:12 UTC\nElapsed 19:12 · Return deadline · 23 h 40 min 48 s remaining\nMANUAL COURSE · HOLD 210 S\nWest exit\nInside\n\nClear now · Bergen moving away\n\n990 m from the circle edge\n\nHold 209/210 s\n\nConvoy forecast · stays outside\n\n◆ Estimated finish 06:19:13 UTC\n\nOTHER EXIT · HOLD 90 S\nEast exit\n5.12 km\n\nTraffic clear now\n\nNo entry before the deadline on current orders.\n\nSwitching resets 209 s held. 1 s left if you stay inside while open.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps West exit\nSelect East exit\nKeep West exit",
+      "cost": {
+        "text": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+        "visible": true
+      },
+      "after": {
+        "clock": "19:12",
+        "paused": true,
+        "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 90 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      },
+      "saved": "24b278373552b630bfaec3a41d7981631cb3b02b5dd5af746a05f6be2b005fe1",
+      "reloadHint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:19:12 UTC\nChart and timers paused · VLS 1 aboard\nEast exit selected and booked for Sable\nReturn deadline · 23 h 40 min 48 s remaining\nSonar report in 12 s",
+      "reloadOrders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 40 min 48 s remaining\n18 June · 06:19:12 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Booked for Sable · Hold 90 s\nOpen\nAlternate · West exit · Hold 210 s\nClear now · Bergen moving away\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nSonar report in 12 s",
+      "next": {
+        "clock": "19:13",
+        "paused": false,
+        "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 90 s",
+        "job": "Sonar report in 11 s",
+        "helm": [
+          "332",
+          "0",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,93 @@
+{
+  "baseline": false,
+  "sha256": "0c9ca017674bd1494bf8fd9e941d17605943ce7c8b5537be610cee51731658d6",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-east-pending",
+      "scale": 120,
+      "journal": "409595a178cf48fb66bc9b2a6ca9067c0d91ac6329fb036f19c950e30ec2bfee",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:12:28 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 47 min 32 s remaining\nStay in circle · 11 / 12 s to end patrol via East exit\nSonar report in 12 s",
+      "task": "Return with assignment incomplete\nEast exit · Stay in circle · 11 / 12 s",
+      "next": "Sonar report in 12 s",
+      "clock": "12:28",
+      "inspection": {
+        "selected": "P8",
+        "span": "46.8 km wide"
+      },
+      "helm": [
+        "23",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 11 s held. 1 s left if you stay inside while open.",
+      "close": "Return with assignment incomplete\nEast exit · Stay in circle · 11 / 12 s",
+      "confirmPassage": "Sink Kelda\nOr return · Hold West exit circle · 0 / 210 s"
+    },
+    {
+      "id": "1440-west-pending",
+      "scale": 120,
+      "journal": "815197722405052019df0c43d7d07b5dcdd91f244175dc704a7e005473ed13db",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · West exit selected · VLS 1 aboard\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s to end patrol via West exit\nSonar report in 12 s",
+      "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+      "next": "Sonar report in 12 s",
+      "clock": "19:12",
+      "inspection": {
+        "selected": "P8",
+        "span": "46.8 km wide"
+      },
+      "helm": [
+        "332",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+      "close": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+      "confirmPassage": "Sink Kelda\nOr return · Hold East exit circle · 0 / 12 s"
+    },
+    {
+      "id": "1920-east-pending",
+      "scale": 150,
+      "journal": "409595a178cf48fb66bc9b2a6ca9067c0d91ac6329fb036f19c950e30ec2bfee",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:12:28 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 47 min 32 s remaining\nStay in circle · 11 / 12 s to end patrol via East exit\nSonar report in 12 s",
+      "task": "Return with assignment incomplete\nEast exit · Stay in circle · 11 / 12 s",
+      "next": "Sonar report in 12 s",
+      "clock": "12:28",
+      "inspection": {
+        "selected": "P8",
+        "span": "50.9 km wide"
+      },
+      "helm": [
+        "23",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 11 s held. 1 s left if you stay inside while open.",
+      "close": "Return with assignment incomplete\nEast exit · Stay in circle · 11 / 12 s",
+      "confirmPassage": "Sink Kelda\nOr return · Hold West exit circle · 0 / 210 s"
+    },
+    {
+      "id": "1920-west-pending",
+      "scale": 150,
+      "journal": "815197722405052019df0c43d7d07b5dcdd91f244175dc704a7e005473ed13db",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:19:12 UTC\nChart and timers paused · West exit selected · VLS 1 aboard\nReturn deadline · 23 h 40 min 48 s remaining\nStay in circle · 209 / 210 s to end patrol via West exit\nSonar report in 12 s",
+      "task": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+      "next": "Sonar report in 12 s",
+      "clock": "19:12",
+      "inspection": {
+        "selected": "P8",
+        "span": "50.9 km wide"
+      },
+      "helm": [
+        "332",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+      "close": "Return with assignment incomplete\nWest exit · Stay in circle · 209 / 210 s",
+      "confirmPassage": "Sink Kelda\nOr return · Hold East exit circle · 0 / 12 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

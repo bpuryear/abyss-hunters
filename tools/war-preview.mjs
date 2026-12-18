@@ -15,7 +15,8 @@ const out=process.env.OUT||'results/war-preview',url='http://localhost/play'
 const crossing=process.argv.includes('--crossing')
 const trafficControl=process.argv.includes('--traffic-control')
 const compare=process.argv.includes('--compare')
-const returning=compare||process.argv.includes('--return')
+const held=process.argv.includes('--held')
+const returning=held||compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
 const genericReport=baseline||trafficControl||process.argv.includes('--station-control')
 const observation=seconds=>(genericReport?'Report':'Sonar report')+' in '+seconds+' s'
@@ -308,9 +309,136 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     }
   }finally{await p.close()}
 }
+// Book East but nearly complete West. Comparing, saving and resuming must
+// preserve the active hold until the player actually selects another exit.
+async function heldReturn(width,height,scale,switching){
+  const raw=journal(true,true,true)
+  const id=width+'-'+(switching?'switch':'keep')
+  const row={id,scale,original:hash(raw)}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true})}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const shot=stage=>p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
+  const use=async q=>{
+    const button=p.locator(q+':visible')
+    if(width===1920)return button.press('Enter')
+    const {x,y,width:w,height:h}=await button.boundingBox()
+    await p.mouse.click(x+w/2,y+h/2)
+  }
+  const read=()=>p.evaluate(()=>({
+    clock:document.querySelector('#clock').textContent,
+    paused:document.querySelector('#top [data-act=pause]').classList.contains('active'),
+    task:document.querySelector('#patrolTaskNow').innerText,
+    job:document.querySelector('#nextChange').innerText,
+    helm:['heading','speed','depth'].map(k=>document.getElementById(k).value)
+  }))
+  const stored=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  try{
+    await p.clock.install({time:new Date('2026-01-01')})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    await p.focus('#continueCareer')
+    row.hint=await p.innerText('#menuHint')
+    assert.match(row.hint,/West exit selected\nEast exit booked for Sable/)
+    assert.match(row.hint,/Stay in circle · 209 \/ 210 s/)
+    if(!baseline)assert.match(row.hint,/209 \/ 210 s to end patrol via West exit/)
+    await shot('start')
+    await use('#continueCareer')
+    row.before=await read()
+    assert.match(row.before.task,/West exit.*209 \/ 210 s/)
+    assert.equal(row.before.clock,'19:12')
+    assert.equal(row.before.job,'Sonar report in 12 s')
+    assert.ok(row.before.paused)
+    await use('#patrolTaskNow')
+    row.orders=await p.innerText('#orderDetails')
+    await shot('orders')
+    await use('#deskClose')
+    for(const action of ['escape',switching?'confirmPassage':'close']){
+      await p.keyboard.press('q')
+      const panel=p.locator('#panel[open] #passageReview')
+      await panel.waitFor()
+      row.review=await panel.innerText()
+      row.cost=await panel.locator('.holdCost').evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        return {text:el.innerText,visible:[r.top+1,r.bottom-1].every(y=>el.contains(document.elementFromPoint(r.x+r.width/2,y)))}
+      })
+      console.log(id,action,row.cost)
+      assert.match(row.cost.text,/209 s held.*1 s left/)
+      await shot('review')
+      if(!baseline)assert.ok(row.cost.visible)
+      await p.clock.fastForward(3000)
+      if(action==='escape')await p.keyboard.press('Escape')
+      else await use('#passageReview [data-act='+action+']')
+      await panel.waitFor({state:'hidden'})
+      await p.clock.fastForward(50)
+      assert.equal(await stored(),raw)
+      if(action!=='confirmPassage')assert.deepEqual(await read(),row.before)
+    }
+    row.after=await read()
+    if(switching)assert.match(row.after.task,/East exit circle · 0 \/ 90 s/)
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await stored()
+    row.saved=hash(saved)
+    const replay=x=>loadCaptain({getItem:()=>x}).replay
+    const {state:s,inputs}=replay(saved),prior=replay(raw)
+    if(!switching)assert.equal(saved,raw)
+    else assert.deepEqual(inputs,[...prior.inputs,[1152,'selectExit',null]])
+    assert.deepEqual(s.battle.exitBooking,{lane:'main',time:0})
+    assert.equal(s.battle.plan.seconds,switching?0:209)
+    assert.deepEqual(s.battle.observation,prior.state.battle.observation)
+    assert.equal(s.deadline,prior.state.deadline)
+    assert.deepEqual(row.before.helm,row.after.helm)
+    await p.reload()
+    await p.focus('#continueCareer')
+    row.reloadHint=await p.innerText('#menuHint')
+    await shot('continue')
+    await use('#continueCareer')
+    assert.deepEqual(await read(),row.after)
+    await use('#patrolTaskNow')
+    row.reloadOrders=await p.innerText('#orderDetails')
+    for(const text of [row.hint,row.reloadHint,row.orders,row.reloadOrders]){
+      assert.match(text,/Return deadline · 23 h 40 min 48 s remaining/)
+      assert.match(text,/Sonar report in 12 s/)
+    }
+    for(const text of [row.orders,row.reloadOrders]){
+      assert.match(text,/East exit · Booked for Sable · Hold 90 s\nOpen/)
+      assert.match(text,/West exit · Hold 210 s\nClear now · Bergen moving away/)
+    }
+    if(switching){
+      assert.match(row.reloadHint,/East exit selected and booked for Sable/)
+      assert.doesNotMatch(row.reloadHint,/Stay in circle/)
+    }else{
+      assert.equal(row.reloadHint,row.hint)
+      assert.equal(row.reloadOrders,row.orders)
+    }
+    await shot('restored')
+    await use('#deskClose')
+    await use('#top [data-act=pause]')
+    await p.clock.fastForward(1000)
+    if(switching){
+      row.next=await read()
+      assert.equal(row.next.clock,'19:13')
+      assert.equal(row.next.job,'Sonar report in 11 s')
+    }else{
+      row.port=await p.innerText('#panel[open]')
+      assert.match(row.port,/Intercept Kelda incomplete/)
+      assert.match(row.port,/Returned via West exit/)
+      assert.match(row.port,/06:19:13 UTC/)
+    }
+    await shot('next')
+  }catch(e){await shot('failure');throw e}
+  finally{await p.close()}
+}
 try{
   const sizes=process.argv.includes('--laptop')?[[1280,720,100]]:[[1440,900,120],[1920,1080,150]]
   for(const size of sizes){
+    if(held){for(const change of [false,true])await heldReturn(...size,change);continue}
     if(crossing){await run(...size,true,true);await run(...size,true,true,false,true);continue}
     if(process.argv.includes('--outgoing')){
       for(const kind of ['vls','single'])for(const age of [0,1])await run(...size,false,true,false,false,{kind,age})

@@ -1349,3 +1349,19 @@ Use `npm run build && npm run offline` and a distinct OUT directory per run.
 - `node tools/reid-west.mjs` compared [eight controls](evidence/reid-west/old.json) on 510a65ad (BUILD and `--baseline`) with [eight revised cases](evidence/reid-west/new.json). Controls used Q after Break off. All paired journals matched. [Continue](evidence/reid-west/restored.jpg) restored 02:53 paused with manual orders 036°, 9 kn, 38 m and the correct exit. No booking or accrued hold was present.
 - `node tools/reid-west.mjs --swap` [repeated withdrawal then selection](evidence/reid-west/swap.json) with the exterior keyboard at 1440×900/120% and the [pointer chart at 1920×1080/150%](evidence/reid-west/large.jpg). Both matched the original order sequence.
 - `node tools/flight-watch.mjs` checked [two earlier withdrawals](evidence/reid-west/flight.json) at 02:24 through delivery, reload and departure. 79 automated checks passed across crew-handoff, flight-watch, patch-water, passage-frame, passage-review, captain-passage, captain-closures and scene-bounds.
+
+## Which exit ends the patrol?
+
+At 06:19:12 UTC, Reid has East booked for Sable and 209 of 210 seconds earned at West. A Sonar report is due in 12 seconds. A reader of the [original Continue screen](evidence/booked-hold/before.jpg) could not tell which exit governed return. The [revised screen](evidence/booked-hold/after.jpg) names West on the progress line and explains that reaching 210 seconds ends the patrol. A fresh reader predicted that result correctly, with questions about the booking and the incomplete objective.
+
+| Action while paused | After Continue | One running second later |
+| --- | --- | --- |
+| Escape then Keep West | West 209/210, East booked | [Back at Faslane](evidence/booked-hold/port.jpg) at 06:19:13, Kelda incomplete, no confirmed sinking |
+| Escape then Select East | [East selected and booked](evidence/booked-hold/switched.jpg), 0/90 | Still on patrol, Sonar report due in 11 seconds |
+
+The [comparison](evidence/booked-hold/review.jpg) already showed the lost 209 seconds above the action buttons on all three displays. The booking fixes waits. Selecting East leaves Sable stopped at West. [Orders after Continue](evidence/booked-hold/orders.jpg) retains the same traffic and deadline. A third reader correctly predicted the next second on the switched screen and wondered whether the booking controlled steering. These were independent Astra readings of still images. Human play and speech remain open.
+
+Build with `npm run build && npm run offline`. Give each run its own OUT. Use BUILD pointing to the 0b26e8f0 offline file and add `--baseline` for the controls.
+
+- `node tools/war-preview.mjs --held` covers 1440×900/120% pointer and 1920×1080/150% keyboard ([control](evidence/booked-hold/control.json), [revised](evidence/booked-hold/new.json)). Add `--laptop` for 1280×720/100% pointer ([control](evidence/booked-hold/laptop-control.json), [revised](evidence/booked-hold/laptop-new.json)). All six pairs matched on every recorded gameplay field including journal hashes. Only the Continue text changed.
+- `node tools/war-preview.mjs --compare` passed [four unbooked checks](evidence/booked-hold/unreserved.json). `node --test war-sim.test.js patrol-task.test.js captain-passage.test.js passage-review.test.js *hold*.test.js` passed 96 tests.

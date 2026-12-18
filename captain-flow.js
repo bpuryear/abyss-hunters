@@ -178,11 +178,14 @@ export function warHint({career,replay,reports}){
   const holdExplained=escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'||
     flight&&b.flight.phase==='hunt'&&b.flight.withdrawn
   const status=b.plan.seconds&&incompleteAssignment(b)?' incomplete':''
+  // The booked lane can differ from the circle earning return credit.
+  const progress=returnProgress(s)
   return [
     boat+warOrders[b.career.mission].title+status+' · '+campaignStamp(s),
     ...threats,preparedSummary(s),
     ...summary,patrolRemaining(s),
-    withdrawn&&!holdExplained&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
+    withdrawn&&!holdExplained&&'Hold fire until port',
+    progress&&progress+' to end patrol via '+s.goal.name,jobs.join(b.pending?'\n':' · ')
   ].filter(Boolean).join('\n')
 }
 
