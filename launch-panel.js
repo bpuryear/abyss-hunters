@@ -1,8 +1,8 @@
 import {launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
-import {secondaryTarget,remainingPatrolTargets} from './captain-watch.js'
-import {targets} from './war-patrol.js'
+import {secondaryTarget,remainingPatrolTargets,battleObjective} from './captain-watch.js'
+import {targets,vlsLimit} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
@@ -103,6 +103,9 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     'Update '+v.name+' track · '+updateSeconds+' s')
   const subject=v?.role==='Traffic'?'Traffic':v?.name
   const label=target?.name??subject
+  const remainingTargets=remainingPatrolTargets(s)
+  text($('vlsLimit'),vlsLimit(b,remainingTargets))
+  text($('weaponObjective'),'Objective · '+battleObjective(s))
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
   const optional=secondaryTarget(b,subjectId)
   const heading=flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
@@ -119,7 +122,6 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   // Only the public orders and confirmed losses can rule out a round here.
   // A saved preference remains in the journal even if it no longer applies.
-  const remainingTargets=inventory?remainingPatrolTargets(s):null
   const noSurface=inventory&&!remainingTargets.includes('C05')
   const noTargets=inventory&&!remainingTargets.length
   const choice=(noTargets||noSurface&&b.choice==='vls')?null:b.choice

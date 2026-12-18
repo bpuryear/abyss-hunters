@@ -74,13 +74,19 @@ export function heavyStore(spent,ammo){
   return ammo===0?'Heavy unused · Needs 1 torpedo':'Heavy upgrade available'
 }
 
-export function warInventory(b,planning=false){
+export function vlsLimit(b,remaining){
+  if(b.vlsSpent||!remaining)return ''
+  return ' ('+(holdingFire(b)?'Hold fire':remaining.includes('C05')?'Kelda only':'No surface target')+')'
+}
+
+export function warInventory(b,planning=false,remaining){
+  const vls=b.vlsSpent?'VLS spent':'1 VLS'+vlsLimit(b,remaining)
   let heavy=heavyStore(b.career.heavySpent,b.ammo)
-  if(holdingFire(b)&&!b.career.heavySpent)heavy='Heavy upgrade retained'
+  if((holdingFire(b)||remaining?.length===0)&&!b.career.heavySpent)heavy='Heavy upgrade retained'
   else if(planning&&b.ammo&&!b.career.heavySpent){
     heavy=patrolTargets(b.career).length?
       'Weapons → Heavy · '+(b.career.second?'1 launch left':'1 launch across both patrols'):
       'Heavy unused · No eligible target'
   }
-  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · ${heavy}`
+  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${vls} · ${heavy}`
 }

@@ -8,7 +8,7 @@ import {weaponTrack} from './weapon-track.js'
 import {launchHold} from './incoming-watch.js'
 import {updateLaunch} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
-import {careerTask,counterstrikeTask,weaponBrief} from './captain-watch.js'
+import {battleObjective,counterstrikeTask,weaponBrief,remainingPatrolTargets} from './captain-watch.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
@@ -2481,14 +2481,13 @@ function singleOrders(){
   if(s.battle.career){
     if(s.battle.career.war){
       const b=s.battle
-      const {task,optionalTargets}=careerTask(s)
       return `<div class="warBrief">
         ${career.record(s)}
         <strong>${patrolRemaining(s)}</strong>
       </div>
       <dl class="warInstructions">
-        <dt>Objective</dt><dd>${task}${optionalTargets?' · '+optionalTargets:''}</dd>
-        <dt>Weapons</dt><dd>${warInventory(b)}${launchHold(s)?' · Launch suspended for '+launchHold(s)+'s':''}</dd>
+        <dt>Objective</dt><dd>${battleObjective(s)}</dd>
+        <dt>Weapons</dt><dd>${warInventory(b,false,remainingPatrolTargets(s))}${launchHold(s)?' · Launch suspended for '+launchHold(s)+'s':''}</dd>
         <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
       </dl>
       ${weaponBrief(s).map(line=>'<p>'+line+'</p>').join('')}`
@@ -3765,6 +3764,7 @@ document.onclick=e=>{
   }
   const a=target?.dataset.act
   if(!a)return
+  if(target===patrolBrief)target.focus({preventScroll:true})
   if(a==='coast')plotting=false
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}

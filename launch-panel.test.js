@@ -458,3 +458,20 @@ test('after a confirmed Heavy hit on Kelda, VLS stays aboard without a surface t
   assert.match(ui.tubeStatus.textContent,/5 torpedoes · 1 VLS/)
   assert.ok(ui.prepareVls.disabled&&ui.prepareHeavy.disabled&&!ui.prepareSingle.disabled)
 })
+
+test('objective and ammunition follow the public confirmation clock, never the inspected ship',()=>{
+  const s=startCareerPatrol('raider')
+  s.battle.career.engagements.push({id:'C05',sunkAt:42})
+  s.battle.selected='P8'
+  s.time=41
+  const before=panel(s)
+  assert.equal(before.weaponObjective.textContent,'Objective · Sink Kelda')
+  assert.equal(before.vlsLimit.textContent,' (Kelda only)')
+  s.time=42
+  const after=panel(s)
+  assert.equal(after.weaponObjective.textContent,'Objective · Kelda sunk')
+  assert.equal(after.vlsLimit.textContent,' (No surface target)')
+  assert.equal(after.tubeStatus.textContent,before.tubeStatus.textContent)
+  s.battle.vlsSpent=true
+  assert.equal(panel(s).vlsLimit.textContent,'')
+})

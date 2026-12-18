@@ -23,6 +23,11 @@ export function remainingPatrolTargets(s){
     (warTarget(b.career.mission,id)||secondaryTarget(b,id))&&!confirmedSunk(s,id))
 }
 
+export function battleObjective(s){
+  const {task,optionalTargets}=careerTask(s)
+  return optionalTargets?task+' · '+optionalTargets:task
+}
+
 export function weaponBrief(s){
   const b=s.battle
   if(holdingFire(b)){
@@ -154,7 +159,7 @@ export function careerTask(s,closureTime=clock,returnCue){
       return {task:'Return · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
     }
     if(danger)return danger
-    const losses=c.engagements.filter(e=>e.sunkAt)
+    const losses=c.engagements.filter(e=>e.sunkAt>0&&e.sunkAt<=s.time)
     if(c.mission!=='sweep'&&!losses.some(e=>warTarget(c.mission,e.id)))
       return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
     const sunk=losses.map(e=>targets[e.id].name)
