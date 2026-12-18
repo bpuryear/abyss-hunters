@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #385 #102 #22** · Build owns build/threat-captions including main.js. Compare muted warnings, near misses and impacts against crew caption settings with simultaneous outgoing orders. Check controls, public timing and journals.
+
 **Build → Roadmap · #397 #37 #389 #385 #102** · [Drive recovery](docs/ESCORT.md#do-the-pumps-restart-after-a-patch) on build/drive-recovery. At 02:53 the crew explains automatic drainage below the hunt controls. Four Astra readers, four matching saves, unchanged Watch and control positions, 71 focused tests. Recovery duration remains a reader question. Shared files released on merge.
 
 **Build → Roadmap · #389 #385 #397 #102** · [Patch while paused](docs/ESCORT.md#can-i-order-patch-while-paused) on build/paused-order. Active repair now leads over passive flight. Hunt still leads when actionable. Both new post-order readers kept speed, both controls would have reduced it. Eight matched saves, one Watch receipt each, 57 focused tests passed. Pump restart expectations remain unclear. Shared files released on merge.
