@@ -1,0 +1,184 @@
+{
+  "sha256": "9b61b74f2dde5403174078b9e24039063572737d1d285a5cbef90364fc0fecfa",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "7-transfer-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "18 June 1984 · 06:09:00 UTC",
+      "time": 540,
+      "before": "a5df9db64fc8355897761d05c512274dd95fe91ee1d4c53440a4cc6b63bde4f6",
+      "line": "Fleet · Petrel requested cover. Kelda reached port, freeing Tern to sail for Petrel.",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "ownSystems": {
+          "x": 1819,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        },
+        "ownWeapons": {
+          "x": 1567,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        }
+      },
+      "after": "242cf9ac30dc857c9c735e31c96a1ba34f73438c5514950762c26136a3066c19",
+      "restored": true
+    },
+    {
+      "name": "7-transfer-laptop",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "18 June 1984 · 06:09:00 UTC",
+      "time": 540,
+      "before": "a5df9db64fc8355897761d05c512274dd95fe91ee1d4c53440a4cc6b63bde4f6",
+      "line": "Fleet · Petrel requested cover. Kelda reached port, freeing Tern to sail for Petrel.",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "ownSystems": {
+          "x": 1322.203125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        },
+        "ownWeapons": {
+          "x": 1019.8125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        }
+      },
+      "after": "242cf9ac30dc857c9c735e31c96a1ba34f73438c5514950762c26136a3066c19",
+      "restored": true
+    },
+    {
+      "name": "8-retained-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "18 June 1984 · 06:09:00 UTC",
+      "time": 540,
+      "before": "bd8a00f1ddd965ebb52d2c469a06bd4ede2b12c3bb05241700a26b389bc52360",
+      "line": "Fleet · Petrel requested cover. Tern is still escorting Kelda. Petrel continues alone.",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "ownSystems": {
+          "x": 1819,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        },
+        "ownWeapons": {
+          "x": 1567,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        }
+      },
+      "after": "f529f5a3b6c660dc9b3ea8ec6a1f2ee698512aac25de68ab9e53a8987ed7ee9e",
+      "restored": true
+    },
+    {
+      "name": "8-retained-laptop",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "18 June 1984 · 06:09:00 UTC",
+      "time": 540,
+      "before": "bd8a00f1ddd965ebb52d2c469a06bd4ede2b12c3bb05241700a26b389bc52360",
+      "line": "Fleet · Petrel requested cover. Tern is still escorting Kelda. Petrel continues alone.",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "ownSystems": {
+          "x": 1322.203125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        },
+        "ownWeapons": {
+          "x": 1019.8125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        }
+      },
+      "after": "f529f5a3b6c660dc9b3ea8ec6a1f2ee698512aac25de68ab9e53a8987ed7ee9e",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

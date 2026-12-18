@@ -23,7 +23,7 @@ for(const [time,key,value] of journal.slice(1)){
 while(state.time<192){step(state);respond(state)}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],state,journal,null,storage).ok)
 const url='http://localhost/watch'
-const browser=await chromium.launch({args:['--enable-unsafe-swiftshader'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
+const browser=await chromium.launch({args:['--mute-audio','--enable-unsafe-swiftshader'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 try{
   for(const [width,height,scale] of [[1440,900,120],[1280,720,120]]){
     const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
@@ -56,7 +56,7 @@ try{
       const run={width,height,scale,view,...await measure()}
       result.runs.push(run)
       assert.equal(run.focus,'logClock')
-      assert.equal(run.rows,11)
+      assert.equal(run.rows,14)
       if(!baseline){
         assert.ok(run.top>run.clockBottom&&run.bottom<run.navTop,JSON.stringify(run))
         assert.ok(run.searchGutter>=4)

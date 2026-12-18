@@ -113,7 +113,14 @@ export function watchSpeed(frame,currentTarget){
   return actual+(pending?' · Pending ':' · Order ')+Number(target.toFixed(1))+' kn'
 }
 
-export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
+// Higher cost for hiding Sable than for hiding the inspected contact.
+export function watchOverlap(panel,{own,selected}){
+  const covered=box=>box&&box.left<panel.right&&box.right>panel.left&&
+    box.top<panel.bottom&&box.bottom>panel.top
+  return (covered(own)?2:0)+(covered(selected)?1:0)
+}
+
+export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime,marks){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last,frames)
   const changes=crewChanges(frames)
@@ -352,6 +359,19 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const time=Number.isInteger(initialTime)&&initialTime>=0&&initialTime<=last?initialTime:last
   results.textContent='Newest first'
   select(time)
+  // Compare once, with the real report height. Search and review never
+  // move the panel again, and a manual choice survives Expand.
+  if(marks){
+    const panel=root.closest('dialog')
+    const cost=()=>watchOverlap(panel.getBoundingClientRect(),marks)
+    const original=cost()
+    if(original){
+      root.dataset.side='left'
+      right=cost()>=original
+      if(right)root.dataset.side='right'
+      else edge.textContent='Move right'
+    }
+  }
   if(time!==last)list.querySelector('.reviewTime')?.scrollIntoView({block:'nearest'})
   range.focus({preventScroll:true})
 }

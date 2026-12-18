@@ -6,6 +6,7 @@ import {captainKey} from '../captain-save.js'
 import {clock} from '../operations.js'
 import {dutyPairs} from './duty-pairs.mjs'
 
+const baseline=process.argv.includes('--baseline')
 const joined=process.argv.includes('--joined')
 const concurrent=joined||process.argv.includes("--concurrent")
 const out=process.env.OUT||(joined?'results/escort-joined':concurrent?"results/concurrent-duty":"results/duty-watch"),url='http://localhost/play'
@@ -15,6 +16,7 @@ const pairs=concurrent?(await import('./concurrent-pairs.mjs')).concurrentPairs(
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const report={sha256:hash(html),browser:browser.version(),runs:[],errors:[]}
+if(joined)report.baseline=baseline
 async function run({seed,transfer,time,date,before,after},small){
   const camera=small&&!concurrent
   const width=small?1440:1920,height=small?900:1080,scale=small?120:100
@@ -57,15 +59,58 @@ async function run({seed,transfer,time,date,before,after},small){
     else assert.match(row.line,transfer?/temporary duty with Petrel.*vacant/:/No escort was available for Petrel/)
     assert.ok(await entry.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=el.parentElement.getBoundingClientRect().bottom+1))
     await p.screenshot({path:out+'/'+name+'.jpg',quality:88})
+    const query=joined?'joined Petrel':concurrent?(transfer?'sail for Petrel':'continues alone'):transfer?'vacant':'available for Petrel'
+    async function compact(stage){
+      const panel=await p.locator('#panel').boundingBox()
+      const side=panel.x+panel.width/2<width/2?'left':'right'
+      const boxes={},overlaps=[]
+      for(const selector of ['#helm','#boatBar','#helm .helmIdentity','#headingEdit','#speedEdit','#depthEdit','#top .timer','#top .stations','#chartTools','#mastBank']){
+        const box=await p.locator(selector).boundingBox()
+        assert.ok(box,selector)
+        boxes[selector]=box
+        if(panel.x<box.x+box.width&&box.x<panel.x+panel.width&&
+           panel.y<box.y+box.height&&box.y<panel.y+panel.height)overlaps.push(selector)
+      }
+      const reportBox=await entry.boundingBox()
+      const list=await p.locator('#allLog').boundingBox()
+      row[stage]={side,panel,boxes,overlaps,reportBox,list}
+      assert.ok(await entry.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1))
+      for(const box of [panel,list]){
+        assert.ok(reportBox.y>=box.y-1&&reportBox.y+reportBox.height<=box.y+box.height+1)
+      }
+      assert.ok(panel.x>=0&&panel.x+panel.width<=width&&panel.y>=0&&panel.y+panel.height<=height)
+      assert.equal(await p.innerText('[data-log-edge]'),side==='left'?'Move right':'Move left')
+      if(!baseline)assert.deepEqual(overlaps,[],name+' '+stage)
+    }
     if(joined){
+      await compact('default')
+      if(!baseline)assert.equal(row.default.side,'left')
       await use('[data-log-edge]')
       await p.clock.fastForward(500)
-      assert.equal(await p.innerText('[data-log-edge]'),'Move right')
-      await p.screenshot({path:out+'/'+name+'-left.jpg',quality:88})
-      await use('[data-log-edge]')
+      await p.screenshot({path:out+'/'+name+'-moved.jpg',quality:88})
+      await compact('moved')
+      assert.notEqual(row.default.side,row.moved.side)
     }
-    await p.fill('#reportSearch',joined?'joined Petrel':concurrent?(transfer?'sail for Petrel':'continues alone'):transfer?'vacant':'available for Petrel')
+    await p.fill('#reportSearch',query)
     assert.equal(await p.locator('#allLog [data-time]:visible').count(),1)
+    if(joined){
+      for(const stage of ['expanded','compact']){
+        await use('[data-log-size]')
+        await p.clock.fastForward(500)
+        await p.screenshot({path:out+'/'+name+'-'+stage+'.jpg',quality:88})
+        assert.equal(await p.innerText('[data-log-size]'),stage==='expanded'?'Compact':'Expand')
+        assert.equal(await p.inputValue('#reportSearch'),query)
+        assert.equal(await p.locator('#allLog [data-time]:visible').count(),1)
+        assert.ok(await entry.isVisible())
+        if(stage==='expanded')row.expanded=await p.locator('#panel').boundingBox()
+      }
+      await compact('compact')
+      assert.ok(row.expanded.width>row.moved.panel.width)
+      assert.equal(row.compact.panel.width,row.moved.panel.width)
+      assert.equal(row.compact.side,row.moved.side)
+      row.filter=query
+      await p.focus('#reportSearch')
+    }
     await press('Escape')
     await press('Escape')
     if(concurrent){

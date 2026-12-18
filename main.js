@@ -2930,7 +2930,10 @@ const actions={
   watchHistory:()=>actions.log(),
   log:time=>{
     if(listening&&$('patrolDesk').contains($('listening')))desk.close()
-    if(s.single)return watchHistory(show,rows,s,review,paused,rate,seeking,time)
+    if(s.single){
+      const marks=s.battle?.career?.war&&!external&&!scope.active?map.watchMarks(watchView(s)):null
+      return watchHistory(show,rows,s,review,paused,rate,seeking,time,marks)
+    }
     show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},
   common:()=>{

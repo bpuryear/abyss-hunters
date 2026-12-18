@@ -1018,3 +1018,25 @@ On longer Kelda sailings, the first patrol now takes an outer circuit at 05:30 e
 Tern’s entire track matched on every seed. The control on seed 7 deliberately preserves the previous rendezvous and still has nine abrupt turns before Tern joins. The first is at 607 seconds. The new route is specific to the two longer sailings. The minimum clearance at departure merits separate review.
 
 Reproduce with `node tools/solo-check.mjs` and `node tools/escort-station.mjs`. Run `node tools/turn-pairs.mjs`, `npm run offline` and `node tools/turn-play.mjs` for the [Continue comparison](evidence/solo-patrol/report.json). The [frozen 115 checkpoints](../tools/turn-115.json) supplement the original 114 pair. Compare full states and reports, then guide each branch home and compare the next departure. Browser tests use muted software WebGL on the 1440×900 keyboard and [1920×1080 pointer](evidence/solo-patrol/8-116-6548-pointer.jpg) layouts. Human and native M2 tests remain open.
+
+## Can I find Tern while reading Watch?
+
+At 99:31 on Intercept Kelda, Tern joins Petrel. The [previous Watch](evidence/watch-helm/before.jpg) covered both ships. [Laptop](evidence/watch-helm/7-joined-laptop.jpg) and [desktop](evidence/watch-helm/7-joined-chart.jpg) now show the arrival report alongside the selected escort and Sable’s manual helm.
+
+On the wartime chart, compact Watch opens on the side that keeps Sable visible first, then the selected public contact. Ties open right. Only painted contact positions and the chart projection of Sable inform this choice. No private itinerary is read. Opening Watch holds play. Search, moving and expanding preserve the review state. A manual side choice lasts for that opening.
+
+A fresh Astra reader comparing unlabelled laptop captures could locate Tern just north of Petrel off Skeld only with the new placement. They also noticed the tradeoff. The shorter list needs more scrolling and the left panel covers Kelda. [Move right](evidence/watch-helm/7-joined-laptop-moved.jpg) exposes that side again. This comparison covers the selected contact. It does not guarantee visibility of every vessel mentioned in a report.
+
+| Compact Watch overlap | 1440×900 at 120% before | 1920×1080 at 100% before | Both after |
+| --- | ---: | ---: | ---: |
+| Left over helm | 65.6 px | 6.0 px | 0 px |
+| Right over station row | 14.8 px | 0 px | 0 px |
+
+Run `npm run offline` then the following from the repository root.
+
+- `node tools/duty-watch.mjs --joined` checks [initial and moved bounds, expansion, filter and Continue](evidence/watch-helm/final.json). Repeat with `--baseline` and BUILD pointing to the offline file from 704e7d91 to reproduce the [old overlaps](evidence/watch-helm/base.json).
+- `node tools/duty-watch.mjs --concurrent` checks [dispatch and refusal](evidence/watch-helm/control.json) with the same helm and journal checks.
+- `node tools/watch-bounds.mjs` checks [scroll and focus return](evidence/watch-helm/finalbounds.json) on chart and exterior. The older test expected 11 rows. The current encounter already produced 14 on 704e7d91.
+- `node tools/watch-held-clock.mjs` checks [paused, running, next event and quick patrol](evidence/watch-helm/finalclock.json). `node --test watch-position.test.js` checks Sable priority and hidden contacts at double pixel density.
+
+These are software WebGL checks. Human evaluation and native M2 timing remain open.

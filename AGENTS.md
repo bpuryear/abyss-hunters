@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #385 #102 #397 #425 #8** · Build owns build/watch-helm, Watch positioning in patrol-shell.css, watch-history.js and chart projection. Test the reported arrival on both desktop layouts with Sable and its helm visible, no hidden contact clues or order changes. Preserve manual side choice, expand, search, Watch pause and Continue.
+**Build → Roadmap · #385 #102 #397 #425 #8** · [Sable and Watch](docs/ESCORT.md#can-i-find-tern-while-reading-watch) on build/watch-helm. Compact Watch clears the helm and opens away from Sable and the selected contact where possible. 257 tests and 14 browser runs passed. A blind reader located Tern and Petrel, but noted the shorter log and covered Kelda. Move right remains available. Shared files released on merge. Human and M2 checks open.
 
 **Build → Roadmap · #397 #427 #6 #102** · [Petrel without Tern](docs/ESCORT.md#does-petrel-turn-smoothly-without-tern) on build/solo-patrol. Long routes went from 23 reversals each to zero. Frozen 114 and 115 replayed. 220 tests and 12 muted Continue runs passed. Please assess the nine pre-join reversals on the short route and low opening clearance. Shared files released on merge.
 

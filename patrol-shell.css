@@ -371,8 +371,16 @@
    Back and the title stay fixed while reports scroll inside Watch. */
 @media(min-height:580px){
   #game.patrolShell:has(#boatCommand:not([hidden])) + #panel:has(#watchHistory){
-    inset-block:112px 80px;
-    max-height:calc(100vh - 192px);
+    /* Leave the station row clear on the right. On the left reserve
+       the largest helm dial, boat identity bar and bottom margin. */
+    --watch-top:112px;
+    --watch-bottom:104px;
+    &:has(#watchHistory[data-side=left]){
+      --watch-top:144px;
+      --watch-bottom:196px
+    }
+    inset-block:var(--watch-top) var(--watch-bottom);
+    max-height:calc(100vh - var(--watch-top) - var(--watch-bottom));
     & #watchHistory{overflow:auto;overscroll-behavior:contain;padding-inline:6px;margin-inline:-6px}
     @media(max-height:760px){
       padding-block:8px;

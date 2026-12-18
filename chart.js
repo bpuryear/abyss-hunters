@@ -1442,6 +1442,22 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
   }
+  // Watch opens over the chart, without changing its zoom or selection.
+  // Use only the public selection and the most recently painted hit areas.
+  function watchMarks(view){
+    if(canvas.hidden||savedChart||!scale)return
+    const rect=canvas.getBoundingClientRect()
+    if(!rect.width||!rect.height)return
+    function bounds(hit){
+      if(!hit||hit.x<0||hit.x>w||hit.y<0||hit.y>h)return
+      const {x,y,half=0,l=x,r=x,ly=y,hitHeight=12}=hit
+      const pad=Math.max(18,half+3)
+      return {left:rect.left+Math.min(x-pad,l),right:rect.left+Math.max(x+pad,r),
+        top:rect.top+Math.min(y-pad,ly-hitHeight),bottom:rect.top+Math.max(y+pad,ly+hitHeight)}
+    }
+    const id=view.battle.selected
+    return {own:bounds({x:X(view.x),y:Y(view.y)}),selected:bounds(id&&hits.find(hit=>hit.id===id))}
+  }
   const groups=()=>[...new Set(hits.map(hit=>hit.ids).filter(Boolean))]
-  return {draw,adjust,navigate,groups,cancelDrag,setInset,bookmark,subject,repaint:()=>repaint?.()}
+  return {draw,adjust,navigate,groups,watchMarks,cancelDrag,setInset,bookmark,subject,repaint:()=>repaint?.()}
 }
