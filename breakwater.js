@@ -197,7 +197,10 @@ export function commit(s,report){
 export function runTheatre(s,report,finish,random){
   const b=s.battle
   const group=b.passage
-  if(group&&advancePassage(group,s.contacts,s.time)==='arrival'){
+  const event=advancePassage(group,s.contacts,s.time)
+  if(event==='release'){
+    if(b.seen164.C06)log(s,report,b.seen164.C04?'Tern at anchor · Petrel continues alone.':'Tern · At anchor.')
+  }else if(event==='arrival'){
     const seen=s.contacts.filter(v=>group.members.includes(v.id)&&b.seen164[v.id])
     if(seen.length)log(s,report,seen.map(v=>v.name).join(' and ')+' · At anchor.')
   }
@@ -217,7 +220,7 @@ export function runTheatre(s,report,finish,random){
       delete v.atAnchor
       continue
     }
-    if(group?.phase==='under way'&&group.members.includes(v.id))continue
+    if((group?.phase==='under way'||event==='release')&&group.members.includes(v.id))continue
     if(v.kind==='sub')v.heading=(v.heading+.3)%360
     const a=v.heading*Math.PI/180
     v.x+=Math.sin(a)*v.speed*.514444

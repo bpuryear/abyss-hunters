@@ -1,6 +1,6 @@
 import {appendReport} from './ledger166.js'
 import {assignFlight} from './flight-watch.js'
-import {assignPassage} from './escort-passage.js'
+import {assignPassage,assignRelief} from './escort-passage.js'
 import {placeFleet} from './coast-motion.js'
 import {warOrders,targets,availableOrders,tourOver} from './war-patrol.js'
 import {warMissions,warTarget} from './captain-watch.js'
@@ -24,7 +24,7 @@ export function startWarPatrol({reports,career},mission){
   return startCareerPatrol(mission,!!first,career.seed,false,false,false,false,sunk,!!first?.heavySpent,true,first?.service)
 }
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true,service){
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true,service,relief=true){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!warMissions.includes(mission)&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
@@ -53,6 +53,9 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
       b.response=null
       b.passage=assignPassage(s.contacts,seed,!!larkSailing)
       b.flight=assignFlight(b.passage,seed)
+      // Only the transport assignment carries a helicopter. Never put
+      // Tern on two routes, or change a journal already at sea.
+      if(!b.passage&&service&&larkSailing&&relief)b.passage=assignRelief(s.contacts,seed)
       if(b.passage)placeFleet(s)
     }
     if(mission==='pursuit'){

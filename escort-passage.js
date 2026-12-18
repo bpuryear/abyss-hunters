@@ -15,11 +15,40 @@ export function assignPassage(contacts,seed,second){
     bend:x+300,destination:{x:x+east,y:y+(second?-410:490)}}
 }
 
+// A vacant transport assignment frees the existing escort for the next
+// sailing. Petrel continues on patrol when Tern stops at the roadstead.
+export function assignRelief(contacts,seed){
+  const lead=contacts.find(v=>v.id==='C04')
+  const escort=contacts.find(v=>v.id==='C06')
+  if(!lead||!escort)return null
+  const {x,y,heading,speed}=lead
+  Object.assign(escort,{x:x+180,y:y+620,heading,speed})
+  return {id:'Petrel group',assignment:'19-jun-relief',members:[lead.id,escort.id],
+    phase:'under way',departed:0,releaseAt:seed===8?150:120}
+}
+
+function reliefLeg(group,lead,escort,time){
+  const left=group.releaseAt-time
+  // Tern slows through the last 30 seconds. Petrel keeps her speed.
+  escort.speed=lead.speed*Math.max(0,Math.min(1,left/30))
+  for(const ship of [lead,escort]){
+    ship.x+=Math.sin(ship.heading*rad)*ship.speed*metrePerKnot
+    ship.y+=Math.cos(ship.heading*rad)*ship.speed*metrePerKnot
+  }
+  if(left===0){
+    escort.atAnchor=true
+    group.phase='released'
+    group.released=time
+    return 'release'
+  }
+}
+
 // Both ships steer the same legs in parallel lanes. Stop at their own
 // berths, slowing over the final approach. Damage releases ordinary motion.
 export function advancePassage(group,contacts,time){
   if(!group||group.phase!=='under way')return
   const [lead,escort]=group.members.map(id=>contacts.find(v=>v.id===id))
+  if(group.releaseAt)return reliefLeg(group,lead,escort,time)
   const dx=group.destination.x-lead.x,dy=group.destination.y-lead.y
   const remaining=Math.hypot(dx,dy)
   if(lead.x>=group.bend){

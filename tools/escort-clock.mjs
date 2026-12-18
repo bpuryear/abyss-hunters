@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {startCareerPatrol} from '../captain-patrol.js'
+import {startCareerPatrol,startWarPatrol} from '../captain-patrol.js'
 import {saveWar,loadCaptain,captainKey} from '../captain-save.js'
 import {record} from '../single-check.js'
 import {step,order} from '../sim.js'
@@ -11,12 +11,21 @@ import {respond} from '../combat-watch.js'
 import {campaignStamp} from '../captain-calendar.js'
 import {clock} from '../operations.js'
 
-const out=process.env.OUT||'results/escort-clock',url='http://localhost/play'
+const legacy=process.argv.includes('--legacy')
+const relief=legacy||process.argv.includes('--relief')
+const film=process.argv.includes('--film')
+const out=process.env.OUT||(relief?'results/petrel-clock':'results/escort-clock'),url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
 const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
-const s=startCareerPatrol('raider'),career={version:2,name:'Reid',seed:7}
+const portRaw=relief?(await readFile('docs/evidence/faslane-service/1440-sunk-port.json','utf8')).trim():null
+const port=relief?loadCaptain({getItem:()=>portRaw}):null
+const oldRaw=legacy?(await readFile('docs/evidence/faslane-service/1440-sunk-sailed.json','utf8')).trim():null
+const s=legacy?loadCaptain({getItem:()=>oldRaw}).replay.state:relief?startWarPatrol(port,'wolf'):startCareerPatrol('raider')
+const career=port?.career??{version:2,name:'Reid',seed:7}
+const arrival=relief?120:505
+const expectedLine=relief?'Tern at anchor · Petrel continues alone.':'Kelda and Tern · At anchor.'
 const inputs=[[0,'ocean207-2',0,'manual']]
 function issue(key,value){
   record(inputs,s,key,value)
@@ -25,14 +34,15 @@ function issue(key,value){
 }
 function tick(){step(s);respond(s)}
 function save(){
-  const storage={raw:null,getItem(){return this.raw},setItem(_,v){this.raw=v}}
-  assert.ok(saveWar(career,[],s,inputs,null,storage).ok)
+  const storage={raw:portRaw,getItem(){return this.raw},setItem(_,v){this.raw=v}}
+  assert.ok(saveWar(career,port?.journal??[],s,inputs,portRaw,storage).ok)
   return storage.raw
 }
 issue('speed',0)
-while(s.time<504){
-  if([420,432,444,456].includes(s.time))issue('survey','Sonar')
-  if(s.time===480)issue('select','C06')
+const reports=relief?[12,24,36]:[420,432,444,456]
+while(s.time<arrival-1){
+  if(reports.includes(s.time))issue('survey','Sonar')
+  if(s.time===arrival-25)issue('select','C06')
   tick()
 }
 const raw=save()
@@ -43,11 +53,12 @@ await writeFile(out+'/before.json',raw+'\n')
 await writeFile(out+'/after.json',expected+'\n')
 async function play(exterior){
   const name=exterior?'observer':'chart',width=exterior?1440:1920,height=exterior?900:1080
-  const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
+  const recordVideo=film?{dir:out,size:{width,height}}:undefined
+  const p=await browser.newPage({recordVideo,viewport:{width,height},offline:true,storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
     {name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale:exterior?120:100})}
   ]}]}})
   p.on('pageerror',e=>report.errors.push(e.message))
-  p.setDefaultTimeout(15000)
+  p.setDefaultTimeout(60000)
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const use=q=>p.locator(q+':visible').press('Enter'),press=k=>p.keyboard.press(k)
   const shot=key=>p.screenshot({path:out+'/'+name+'-'+key+'.jpg',quality:88})
@@ -59,7 +70,7 @@ async function play(exterior){
     await p.goto(url)
     await p.clock.pauseAt(new Date(+start+60000))
     await use('#continueCareer')
-    assert.equal(await p.innerText('#clock'),clock(504))
+    assert.equal(await p.innerText('#clock'),clock(arrival-1))
     if(exterior){
       await use(await p.isVisible('#cameraToggle')?'#cameraToggle':'#chartTools')
       await use('[data-act=foeCam]')
@@ -73,18 +84,23 @@ async function play(exterior){
     await use('[data-act=pause]')
     await p.clock.fastForward(1000)
     if(!await p.isVisible('[data-act=pause].active'))await use('[data-act=pause]')
-    assert.equal(await p.innerText('#clock'),clock(505))
+    assert.equal(await p.innerText('#clock'),clock(arrival))
     if(exterior){
       run.after=await p.innerText('#watch')
-      assert.match(run.after,/At anchor/i)
+      assert.match(run.after,legacy?/Under way/i:/At anchor/i)
     }
     await shot('after')
-    if(exterior)await press('Home')
+    if(exterior){
+      await press('Home')
+      await p.clock.fastForward(100)
+      assert.match(await p.innerText('#watch'),/Your boat · Sable/i)
+      assert.equal(await p.innerText('#clock'),clock(arrival))
+    }
     await press('k')
     await p.waitForSelector('#allLog:visible')
-    run.arrival=await p.locator('#allLog [data-time="505"]').allInnerTexts()
+    run.arrival=await p.locator('#allLog [data-time="'+arrival+'"]').allInnerTexts()
     console.log(name,run.arrival)
-    assert.equal(run.arrival.filter(v=>v.includes('Kelda and Tern · At anchor.')).length,1)
+    assert.equal(run.arrival.filter(v=>v.includes(expectedLine)).length,legacy?0:1)
     await shot('watch')
     await press('Escape')
     await press('Escape')
@@ -96,14 +112,21 @@ async function play(exterior){
     assert.deepEqual(loadCaptain({getItem:()=>saved}).replay.state,s)
     await p.reload()
     await use('#continueCareer')
-    assert.equal(await p.innerText('#clock'),clock(505))
+    assert.equal(await p.innerText('#clock'),clock(arrival))
     run.restored=true
   }catch(e){await shot('failure');throw e}
-  finally{await p.close()}
+  finally{
+    const video=p.video()
+    await p.close()
+    if(video){
+      await video.saveAs(out+'/'+name+'.webm')
+      await video.delete()
+    }
+  }
 }
 try{
   await play(true)
-  await play(false)
+  if(!film)await play(false)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

@@ -1,0 +1,18 @@
+{
+  "sha256": "048a48632b729c8a44ab4285dec359709190ec1ce03f79e5484c91f04a413d1c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "observer",
+      "width": 1440,
+      "height": 900,
+      "before": "OBSERVING · TERNVIEW 117° SECAMERA\nReturn to Sable [Home]\nUnder way · Length 123 m",
+      "after": "OBSERVING · TERNVIEW 117° SECAMERA\nReturn to Sable [Home]\nUnder way · Length 123 m",
+      "arrival": [],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "date": "19 June 1984 · 06:02:00 UTC",
+  "passed": true
+}
