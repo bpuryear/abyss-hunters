@@ -115,7 +115,7 @@ function orderTrack(s,prep,target,hold,canLaunch){
   const select=canLaunch?'To wait longer, choose':b.selected===prep.id?'Choose':'Select '+target.name+', then choose'
   const action=left<=updateSeconds?'Too late to update':
     job?'Watch busy · '+(job.until-s.time)+' s':
-    select+' Update in Contacts'+(left===updateSeconds+1?' now':'')+' · '+updateSeconds+' s'
+    select+' Update in Contacts'+(left===updateSeconds+1?' now':'')+' · Takes '+updateSeconds+' s'
   return action+' · Order cancels at expiry'
 }
 
@@ -278,6 +278,16 @@ function magazineAdvice(s,choice,scoping){
 export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
+  // Contacts follows inspection. Weapons stays with the crew's order.
+  const v=panel.hidden?null:s.contacts.find(v=>v.id===b.selected)
+  const inspected=v?.role==='Traffic'?'Traffic':v&&b.seen164?.[v.id]===true?v.name:''
+  const contacts=$('contactToggle')
+  if(contacts.lastElementChild.textContent!==inspected){
+    text(contacts.lastElementChild,inspected)
+    contacts.classList.toggle('inspecting',!!inspected)
+    if(inspected)contacts.setAttribute('aria-label','Contacts · '+inspected+' selected')
+    else contacts.removeAttribute('aria-label')
+  }
   if(panel.hidden){
     // Other modes reuse the fire button and its accessible description.
     text($('launchCost'),'')
@@ -287,7 +297,6 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     act('updateContact').hidden=true
     return
   }
-  const v=s.contacts.find(v=>v.id===b.selected)
   const prep=b.prepared,flight=b.committed
   const subjectId=flight??prep?.id??v?.id
   const target=targets[subjectId]
@@ -315,7 +324,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   track.disabled=!!job||left<=updateSeconds
   if(!track.hidden)text(track,job?.id?'Updating '+s.contacts.find(u=>u.id===job.id).name+' · '+(job.until-s.time)+' s':
     job?'Watch busy · '+(job.until-s.time)+' s':left<=updateSeconds?'Too late to update · Request a new report after expiry':
-    'Update '+v.name+' track · '+updateSeconds+' s')
+    'Update '+v.name+' track · Takes '+updateSeconds+' s')
   const subject=v?.role==='Traffic'?'Traffic':v?.name
   const label=target?.name??subject
   const remainingTargets=remainingPatrolTargets(s)

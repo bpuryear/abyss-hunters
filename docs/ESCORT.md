@@ -2360,3 +2360,29 @@ node --test --test-concurrency=2 chart*.test.js report-events.test.js survey.tes
 ```
 
 [Control](evidence/wreck-group/control.json) and [revision](evidence/wreck-group/new.json) passed at both sizes. In the revision, all six zoom steps retained the named wreck. Clicking the bottom line [opened both names](evidence/wreck-group/1920-names.jpg) with Tern still selected. After zooming back, the impact cleared at 02:59 and the expired wreck was absent at 03:12 and after Continue. Both paired journal hashes matched. Production and offline builds and 87 focused tests passed.
+
+## What am I inspecting while Kelda is loaded?
+
+[#395](https://github.com/bpuryear/abyss-hunters/issues/395) · Reid’s [02:59 patrol](evidence/weapon-window/start.json). Sable has a Heavy torpedo loaded for Kelda. The captain is inspecting Royal Viking Star. Closing Contacts used to leave only the order visible in the action bar. Contacts now names the public selection in its existing slot. Weapons keeps the crew’s order. Inspecting Traffic leaves Launch unavailable. [Reselecting Kelda](evidence/contact-bank/1920-renew-selected.jpg) enables a separate Launch action.
+
+| Control | Revision |
+| --- | --- |
+| ![Closed Contacts beside a loaded order](evidence/contact-bank/sand.png) | ![Traffic selected while Kelda remains loaded](evidence/contact-bank/shale.png) |
+
+Two independent Astra readers each saw one unlabelled crop. Only the revised reader identified Traffic. Neither could infer the exact weapon from the buttons alone. Traffic matches the roster category. Use the chart or Contacts for the civilian vessel’s name. Two other readers each saw one full frame. Both identified Sable, Royal Viking Star and Kelda. The control reader interpreted 12 seconds as the time available to start the update. The [revised reader](evidence/contact-bank/1440-renew-open.jpg) understood that the update takes 12 seconds and must start immediately. These observations do not establish human comprehension.
+
+An independent Astra pilot [drafted 051°](evidence/contact-bank/helm.jpg), cancelled, reselected Kelda and closed Contacts. Heading stayed 036°, the clock stayed at 02:59, and Sable retained six torpedoes and one VLS round. The selection and order remained visible while editing the helm.
+
+[Cold Waters, p. 10](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf) separates contact selection and tube indication. [Silent Hunter IV, pp. 9 and 63](https://store.steampowered.com/manual/15200) distinguishes periscope lock, tube selection and firing. Applying [visibility of system status](https://www.nngroup.com/articles/ten-usability-heuristics/#toc-1-visibility-of-system-status-1), we tested reading selection and order together with Contacts closed. Preserving the loaded order across inspection is our own design decision.
+
+Use 6d696ca1 as the control with the current harness.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/contact-bank-old node tools/track-window.mjs --prior-bank
+OUT=results/contact-bank-final node tools/track-window.mjs
+OUT=results/contact-bank-lens node tools/lens-restrictions.mjs
+node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js watch-view.test.js theatre-ui*.test.js contact-*.test.js helm-*.test.js
+```
+
+[Control](evidence/contact-bank/control.json) and [revision](evidence/contact-bank/new.json) ran at 1440×900/120% by pointer and 1920×1080/150% by keyboard. The button bounds and all four paired save hashes matched. Starting the update at 02:59 retained the Heavy order. Waiting until 03:00 made renewal unavailable and released the round at 03:12. [Both periscope checks](evidence/contact-bank/lens.json) preserved [the neutral inspection and VLS order](evidence/contact-bank/lens.jpg) until explicit stand-down. Production and offline builds and 109 focused tests passed. Screen reader and human testing remain open.

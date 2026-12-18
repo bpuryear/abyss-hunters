@@ -9,6 +9,7 @@ import {respond} from '../combat-watch.js'
 import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
 import {record} from '../single-check.js'
 const out=process.env.OUT||'results/track-window',baseline=process.argv.includes('--baseline')
+const priorBank=process.argv.includes('--prior-bank')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/watch',hash=x=>createHash('sha256').update(x).digest('hex')
 await mkdir(out,{recursive:true})
@@ -28,7 +29,7 @@ issue('select','P8')
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
 await writeFile(out+'/start.json',store.raw+'\n')
-const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,priorBank,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale,renew){
   const id=width+'-'+(renew?'renew':'lapse'),row={id,scale}
@@ -56,7 +57,11 @@ async function play(width,height,scale,renew){
     const r=await p.evaluate(()=>{
       const text=q=>document.querySelector(q).innerText
       const drawer=document.querySelector('#weaponDrawer')
-      return {clock:text('#clock'),drawer:drawer.innerText,stock:text('#tubeStatus'),target:text('#weaponTarget'),
+      const button=document.querySelector('#contactToggle'),r=button.getBoundingClientRect()
+      const bank={contact:button.innerText,order:text('#ownWeapons'),box:[r.x,r.y,r.width,r.height],
+        fits:button.scrollWidth<=r.width+1&&button.scrollHeight<=r.height+1,
+        active:button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}
+      return {bank,clock:text('#clock'),drawer:drawer.innerText,stock:text('#tubeStatus'),target:text('#weaponTarget'),
         helm:['heading','speed','depth'].map(id=>document.getElementById(id).value),
         clipped:drawer.scrollHeight>drawer.clientHeight+1}
     })
@@ -65,6 +70,18 @@ async function play(width,height,scale,renew){
     await p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
     assert.equal(r.stock,baseline?'6 torpedoes · 1 VLS':'6 torpedoes · 1 VLS round')
     assert.ok(!r.clipped)
+    assert.ok(r.bank.fits&&r.bank.active)
+    assert.deepEqual(r.bank.box,row.open.bank.box)
+    if(!baseline){
+      const reselected=['selected','repeat'].includes(stage)
+      const name=reselected?'Kelda':'Traffic'
+      if(priorBank)assert.doesNotMatch(r.bank.contact,/Traffic|Kelda/)
+      else{
+        assert.ok(r.bank.contact.includes(name))
+        assert.equal(await p.getAttribute('#contactToggle','aria-label'),'Contacts · '+name+' selected')
+      }
+      if(r.target==='Order · Kelda')assert.ok(r.bank.order.includes((reselected?'Ready':'Loaded')+' · Kelda'))
+    }
     assert.deepEqual(r.helm,row.open.helm)
     return r
   }
@@ -84,6 +101,7 @@ async function play(width,height,scale,renew){
     if(!baseline)assert.match(open.drawer,/Track · 13 s left/)
     assert.ok(!await p.isVisible('[data-act=fire]'))
     if(!baseline)assert.match(open.drawer,/Select Kelda, then choose Update in Contacts now/)
+    if(!baseline&&!priorBank)assert.match(open.drawer,/now · Takes 12 s/)
     if(renew){
       const back=p.locator('[data-act=preparedContact]:visible')
       const rect=await back.boundingBox()
@@ -113,7 +131,7 @@ async function play(width,height,scale,renew){
       const selected=await sample('selected')
       assert.equal(row.selection.focus,'weaponTarget')
       assert.equal(row.selection.mode,'own')
-      assert.equal(row.selection.update,'Update Kelda track · 12 s')
+      assert.equal(row.selection.update,priorBank||baseline?'Update Kelda track · 12 s':'Update Kelda track · Takes 12 s')
       assert.equal(selected.clock,open.clock)
       if(width===1440)await p.mouse.click(point.x,point.y)
       else await p.keyboard.press('Enter')

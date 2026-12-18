@@ -36,6 +36,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   until(b.prepared.readyAt)
   assert.equal(preparedSummary(s),round+' · Target Kelda · Loaded · Reselect to launch')
   const loaded=panel(s)
+  assert.equal(loaded.contactToggle.lastElementChild.textContent,'Traffic')
+  assert.equal(loaded.contactToggle.getAttribute('aria-label'),'Contacts · Traffic selected')
   assert.equal(loaded.weaponWindow.textContent,'Track · '+(192-s.time)+' s left')
   assert.ok(loaded.ownWeapons.classList.ordering&&!loaded.ownWeapons.classList.ready)
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
@@ -46,9 +48,10 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   const urgent=structuredClone(s)
   urgent.battle.reportUntil.C05=s.time+13
   assert.equal(panel(urgent).weaponWindow.textContent,'Track · 13 s left')
-  assert.match(panel(urgent).orderTrack.textContent,/Select Kelda, then choose Update in Contacts now · 12 s · Order cancels at expiry/)
+  assert.match(panel(urgent).orderTrack.textContent,/Select Kelda, then choose Update in Contacts now · Takes 12 s · Order cancels at expiry/)
   urgent.battle.selected='C05'
   assert.match(panel(urgent).orderTrack.textContent,/To wait longer, choose Update in Contacts now/)
+  assert.equal(panel(urgent).updateContact.textContent,'Update Kelda track · Takes 12 s')
   urgent.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+14}
   assert.doesNotMatch(panel(urgent).orderTrack.textContent,/To wait longer/)
   urgent.battle.incoming=null
@@ -69,6 +72,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.ok(!lens.standDown.hidden)
   if(kind==="vls")assert.equal(lens.fire.textContent,"VLS · Review only")
   assert.ok(ready.ownWeapons.classList.ordering&&ready.ownWeapons.classList.ready)
+  assert.equal(ready.contactToggle.lastElementChild.textContent,'Kelda')
   assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready · Kelda')
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)
   // Isolate the crew hold without triggering a second encounter.
@@ -102,6 +106,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   until(b.reportUntil.C05)
   assert.equal(preparedSummary(s),'')
   const expired=panel(s)
+  assert.equal(expired.contactToggle.lastElementChild.textContent,'Traffic')
   assert.ok(expired.weaponWindow.hidden)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)
   assert.ok(!expired.ownWeapons.classList.ordering)
@@ -547,6 +552,20 @@ for(const [kind,cost] of [
   assert.equal(panel(s).launchCost.textContent,'')
 })
 
+test('Contacts cannot name an unreported selection or retain an expired one',()=>{
+  const {s,b,until}=preparedPatrol('single')
+  const fields=panel(s)
+  assert.equal(fields.contactToggle.lastElementChild.textContent,'Kelda')
+  b.selected='C06'
+  assert.equal(panel(s).contactToggle.lastElementChild.textContent,'')
+  b.selected='C05'
+  until(b.reportUntil.C05)
+  updateLaunch(s,id=>fields[id],id=>fields[id],true,false)
+  assert.equal(fields.contactToggle.lastElementChild.textContent,'')
+  assert.ok(!fields.contactToggle.classList.inspecting)
+  assert.equal(fields.contactToggle.getAttribute('aria-label'),undefined)
+})
+
 test('the shared fire control drops an old launch cost when leaving wartime patrols',()=>{
   const {s,b,until}=preparedPatrol('heavy')
   until(b.prepared.readyAt)
@@ -554,6 +573,8 @@ test('the shared fire control drops an old launch cost when leaving wartime patr
   assert.equal(fields.fire.getAttribute('aria-describedby'),'tubeNote launchCost')
   assert.match(fields.launchCost.textContent,/Heavy upgrade/)
   updateLaunch({},id=>fields[id],id=>fields[id],true,false)
+  assert.equal(fields.contactToggle.lastElementChild.textContent,'')
+  assert.equal(fields.contactToggle.getAttribute('aria-label'),undefined)
   assert.equal(fields.launchCost.textContent,'')
   assert.equal(fields.fire.getAttribute('aria-describedby'),'launchCost')
 })
