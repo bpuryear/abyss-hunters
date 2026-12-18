@@ -7,6 +7,9 @@ varying vec3 yardNormal;
 uniform float yardLoss;
 uniform vec3 yardScars;
 uniform float yardLength;
+#ifdef ABYSS_STEEL
+uniform sampler2D deckTop;
+#endif
 
 float yardHash(vec2 p){
   vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -104,6 +107,41 @@ const paint=`
     yPaint+=vec3(.006,.007,.006)*salt*(.3+.7*runoff);
   #else
     yPaint+=vec3(.047,.053,.045)*salt*(.3+.7*runoff);
+  #endif
+  #ifdef ABYSS_STEEL
+  // Packed colours are linear. Isolate midtone gray walls before lighting,
+  // leaving boot topping, antifouling, white markings and canvas alone.
+  vec3 enamel=diffuseColor.rgb;
+  float spread=max(enamel.r,max(enamel.g,enamel.b))-min(enamel.r,min(enamel.g,enamel.b));
+  float steelMask=upright*smoothstep(.055,.145,enamel.g)*
+    (1.-smoothstep(.44,.61,enamel.g))*(1.-smoothstep(.38,.62,spread/max(.05,enamel.g)));
+  // Broad sun bleaching and a few locally renewed sections. Keep the
+  // repaint inside each course and soften its edges at patrol distance.
+  float bleach=yardNoise(metal*vec2(.071,.23));
+  float renewed=smoothstep(.81,.98,yardHash(floor(plate)))*
+    smoothstep(.03,.16+pixel,min(edge.x,edge.y))*nearPlates;
+  float spray=1.-smoothstep(.45,3.9,stain+.68*(bleach-.5));
+  float wash=yardNoise(metal*vec2(1.25,.19));
+  float streak=smoothstep(.63,.91,wash+.18*(runoff-.5)*nearPlates)*
+    (1.-smoothstep(.34,1.3,pixel))*(1.-renewed);
+  // The sky fill is cyan. Return some red to the steel in shade and
+  // let the upper works catch more light than the spray-darkened side.
+  vec3 haze=yPaint*vec3(1.48,1.14,1.05);
+  haze*=1.+.34*(bleach-.5)+.085*smoothstep(5.,13.,yardPos.y)-.14*spray;
+  haze*=1.-streak*vec3(.105,.178,.212)*(.64+.65*spray);
+  haze=mix(haze,enamel*vec3(1.17,.96,.96),.45*renewed);
+  yPaint=mix(yPaint,haze,steelMask);
+  // Red stores top height in eighths of a metre, green local sky
+  // obstruction. Below a roof, shade the deck but avoid casting a high
+  // mast all the way down the ship. Keep the moving mounts out of the bake.
+  float receiver=smoothstep(.74,.96,yardNormal.y)*nearPlates*smoothstep(.1,2.,yardPos.y);
+  if(receiver>0.){
+    vec2 cover=texture2D(deckTop,yardPos.xz/vec2(32.,256.)+.5).rg;
+    float delta=cover.r*31.875-yardPos.y;
+    float canopy=smoothstep(.15,.54,delta)*(1.-.62*smoothstep(5.,15.,delta));
+    float footing=cover.g*smoothstep(-.4,-.08,delta);
+    yPaint*=1.-receiver*max(.55*canopy,.75*footing);
+  }
   #endif
   float charred=0.;
   if(any(greaterThan(yardScars,vec3(0.)))){

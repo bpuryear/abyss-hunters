@@ -1,0 +1,18 @@
+import {decode} from './models/packed.js'
+import {gunzipSync} from 'three/addons/libs/fflate.module.js'
+import maps from './models/deck-cover.json' with {type:'json'}
+import {DataTexture,RGFormat} from 'three'
+for(const [id,src] of Object.entries(maps)){
+ const costs=[]
+ for(let i=0;i<110;i++){
+   const start=performance.now()
+   const data=gunzipSync(decode(src))
+   const tex=new DataTexture(data,128,1024,RGFormat)
+   tex.needsUpdate=true
+   if(i>=10)costs.push(performance.now()-start)
+   if(data.byteLength!==262144)throw Error(id)
+   tex.dispose()
+ }
+ costs.sort((a,b)=>a-b)
+ console.log(id,'compressed bytes',decode(src).length,'median ms',costs[49].toFixed(3),'p95 ms',costs[94].toFixed(3))
+}

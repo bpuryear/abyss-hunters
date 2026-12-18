@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {navalRegister,flaggedHulls} from '../naval-register.js'
+import {bakeCovers,covered} from './deck-cover.mjs'
 import {packMesh} from './pack-mesh.mjs'
 
 // Optional model names rebuild only the selected boats in the packed register.
@@ -157,3 +158,4 @@ for(const unit of navalRegister){
   entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
 }
 writeFileSync('models/naval.json',JSON.stringify(entries,null,1)+'\n')
+if(!selected.size||covered.some(id=>selected.has(id)))bakeCovers(entries)
