@@ -3216,6 +3216,7 @@ const actions={
     if(s.battle?.incoming?.phase!=='confirmed')return
     returnToSable()
     if(!external)await actions.external()
+    if(external&&patrolLayout(s))$('cameraToggle').focus({preventScroll:true})
   },
   evade:()=>{
     if(!order(s,'evade'))return

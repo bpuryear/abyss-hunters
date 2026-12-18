@@ -1,0 +1,156 @@
+// OUT=/tmp/trace-overlap node tools/incoming-overlap.mjs
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {captainKey,loadCaptain} from '../captain-save.js'
+import {step,order} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {clock} from '../operations.js'
+
+const {BUILD='dist/Abyss.html',OUT='results/incoming-overlap'}=process.env
+const body=await readFile(BUILD)
+const raw=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
+const replay=value=>loadCaptain({getItem:()=>value}).replay.state
+const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
+const hash=value=>createHash('sha256').update(value).digest('hex')
+const origin='http://localhost',url=origin+'/play'
+const viewport={width:1440,height:900},options={scale:120,muted:true,reduceMotion:true,quality:'high'}
+const report={sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
+await mkdir(OUT,{recursive:true})
+async function play(browser,choice){
+  const run={choice,views:[]}
+  report.runs.push(run)
+  const s=replay(raw),orders=helm(s),evade=choice==='evade'
+  const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
+    {origin,localStorage:[{name:'options',value:JSON.stringify(options)},{name:captainKey,value:raw}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=selector=>p.locator(selector+':visible').press('Enter')
+  const shot=name=>p.screenshot({path:OUT+'/'+choice+'-'+name+'.jpg',quality:90})
+  const journal=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
+  const pause='[data-act=pause]',escape='#crewCall [data-act=evade]'
+  async function advance(end){
+    while(s.time<end){
+      if(await p.isVisible(pause+'.active'))await use(pause)
+      await p.clock.fastForward(1000)
+      step(s)
+      respond(s)
+    }
+    if(!await p.isVisible(pause+'.active'))await use(pause)
+    assert.equal(await p.innerText('#clock'),clock(end))
+  }
+  async function sample(name,mode){
+    await p.clock.fastForward(100)
+    const view=await p.evaluate(()=>{
+      const q=x=>document.querySelector(x)
+      const controls={}
+      for(const selector of ['#helm','#ownWeapons','#contactToggle','#ownSystems','[data-act=pause]']){
+        const el=q(selector),{x,y,width,height}=el.getBoundingClientRect()
+        controls[selector]={x,y,width,height,hit:el.contains(document.elementFromPoint(x+width/2,y+height/2))}
+      }
+      return {time:q('#clock').innerText,owner:q('#helm .helmIdentity').innerText,
+        weapon:q('#wakeTitle').textContent,plan:q('#wakePlan').textContent,
+        mode:q('#watch').dataset.mode,watch:q('#watch').innerText,crew:q('#crewCall').innerText,controls}
+    })
+    view.viewIncoming=await p.isVisible('[data-act=viewIncoming]')
+    run.views.push({name,...view})
+    console.log(choice,name,view.time,view.mode,view.watch,view.crew)
+    await shot(name)
+    assert.equal(view.time,clock(s.time))
+    assert.match(view.owner,/^Sable · Manual$/i)
+    assert.equal(view.mode,mode)
+    if(mode==='own')assert.match(view.watch,/Your boat · Sable/i)
+    assert.doesNotMatch(view.crew,/Sable · Sable/i)
+    assert.equal(view.weapon,'Torpedo · Petrel')
+    if(mode==='event')assert.match(view.watch,/Target · Petrel/i)
+    if(name==='impact'){
+      if(evade)assert.match(view.crew,/Torpedo missed Sable/)
+      assert.match(view.watch,/Impact camera/i)
+      assert.match(view.plan,/Confirmed sunk · 03:03/)
+    }else{
+      assert.equal(view.plan,clock(183-s.time)+' to report')
+      if(mode==='event')assert.match(view.watch,/Torpedo camera/i)
+    }
+    assert.equal(view.viewIncoming,false)
+    assert.deepEqual(view.controls,run.views[0].controls)
+    for(const [selector,c] of Object.entries(view.controls))if(selector!=='#helm')assert.ok(c.hit,selector)
+    return view
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await use('#continueCareer')
+    assert.equal(await p.innerText('#clock'),'02:27')
+    assert.match(await p.innerText('#ownWeapons small'),/Ready · Petrel/)
+    await use('#ownWeapons')
+    await use('#weaponDrawer [data-act=fire]')
+    assert.ok(order(s,'fire'))
+    if(await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
+    await p.keyboard.press('w')
+    await p.waitForSelector('#game.exterior #sea:visible')
+    await advance(149)
+    const outward=await sample('outward','event')
+    assert.match(outward.crew,/Incoming torpedo · Sable/i)
+    assert.ok(await p.isVisible(escape))
+    await p.keyboard.press('Home')
+    if(evade){
+      await use(escape)
+      assert.ok(order(s,'evade'))
+    }
+    await advance(152)
+    const home=await sample('home','own')
+    assert.match(home.crew,evade?/Sable evading/:/Incoming torpedo · Sable/)
+    await advance(154)
+    const outcome=await sample('outcome','own')
+    assert.match(outcome.crew,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
+    assert.equal(await p.isVisible('#crewCall [data-act=patch]'),!evade)
+    await p.keyboard.press('Escape')
+    if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await journal(),restored=replay(saved)
+    run.saved=hash(saved)
+    assert.deepEqual(restored,s)
+    assert.deepEqual(helm(restored),orders)
+    const {incoming,weapon}=restored.battle
+    run.incoming=incoming
+    run.weapon=weapon
+    assert.equal(incoming.phase,evade?'miss':'hit')
+    assert.equal(incoming.id,'incoming-88')
+    assert.equal(weapon.id,'order-147')
+    assert.equal(weapon.targetName,'Petrel')
+    assert.equal(weapon.end,183)
+    await p.reload()
+    await use('#continueCareer')
+    assert.equal(await journal(),saved)
+    assert.equal(await p.innerText('#crewCall'),outcome.crew)
+    // Run the long interval on chart, then rejoin the same round just before impact.
+    await advance(182)
+    await p.keyboard.press('w')
+    await p.waitForSelector('#game.exterior #sea:visible')
+    await sample('resumed','event')
+    await advance(183)
+    await sample('impact','event')
+    assert.deepEqual(helm(s),orders)
+  }catch(error){
+    run.error=error.message
+    await shot('failure')
+    throw error
+  }finally{await p.close()}
+}
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+  args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
+try{
+  report.browser=browser.version()
+  for(const choice of ['evade','continue'])await play(browser,choice)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(OUT+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

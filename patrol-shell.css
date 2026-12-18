@@ -97,15 +97,15 @@
   }
   &:not(.exterior) #stage #watch{display:none}
   & #stage #watch{top:96px;left:16px}
-  & #stage #watch[data-mode=own]{padding:0;border:none;background:none}
-  & #stage #watch[data-mode=own]>:not(#lookDirection,#cameraToggle){display:none}
+  & #stage #watch[data-mode=own] span{color:var(--mint)}
+  & #stage #watch[data-mode=own]>:not(span,#lookDirection,#cameraToggle){display:none}
   & #stage #watch[data-mode=own]:not(.orbiting,[data-camera]) #lookDirection{display:none}
   & #stage #watch #cameraToggle,&:not(.exterior) #top #chartTools{
     display:inline-flex;align-items:center;min-height:36px;pointer-events:auto;
     background:var(--hud);font:600 .94rem var(--condensed);letter-spacing:.05em;text-transform:uppercase;
     border:1px solid #506369;padding:5px 10px;color:#fff5e5
   }
-  & #stage #watch:not([data-mode=own]) #cameraToggle{margin-left:8px}
+  & #stage #watch #cameraToggle{margin-left:8px}
   &:not(.exterior) #top #chartTools{position:absolute;left:var(--task-left);top:90px;z-index:4}
   & #stage #watch #cameraToggle:is(:hover,[aria-expanded=true]),
   & #top #chartTools:is(:hover,[aria-expanded=true]){color:#edc67c;border-color:currentColor}
@@ -122,6 +122,10 @@
   /* A time-limited crew choice must remain usable alongside the open desk. */
   &:has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){left:16px;right:auto}
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
+  /* Exterior cameras already have Home. Preserve the slot while Evade is
+     actionable so a second click on View Sable cannot order a maneuver. */
+  &.exterior #crewCall [data-act=viewIncoming]{visibility:hidden}
+  &.exterior #crewCall [data-act=evade][hidden]+[data-act=viewIncoming]{display:none}
   & #patrolDesk{
     --desk-bottom:max(var(--desk-min,132px),calc(var(--message-bottom) + var(--message-height,0px) + 8px));
     position:absolute;bottom:var(--desk-bottom);right:16px;z-index:5;width:340px;

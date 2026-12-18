@@ -57,7 +57,7 @@ export function updateCrew(s,projection,$,act,expiry){
   const name=key[0].toUpperCase()+key.slice(1)
   act('patch').hidden=act('declinePatch').hidden=!offer
   act('patch').disabled=!!offer?.unsafe
-  const cause=offer&&s.battle.incoming?.phase==='hit'&&s.battle.incoming.at===s.battle.lastOwn?'Torpedo hit · ':''
+  const cause=offer&&s.battle.incoming?.phase==='hit'&&s.battle.incoming.at===s.battle.lastOwn?'Torpedo hit ':''
   $('crewTask').textContent=cause+'Sable · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit

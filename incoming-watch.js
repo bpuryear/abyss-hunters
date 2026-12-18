@@ -64,7 +64,7 @@ export function incomingCall(s){
   if(r.phase==='confirmed'&&!r.evaded)
     return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.',true]
   if(r.phase==='ended'&&s.time-r.at<8)return ['Warning ended','No incoming torpedo confirmed.']
-  if(launchHold(s))return [r.phase==='miss'?'Torpedo missed · No new damage':'Sable evading · Torpedo incoming',
+  if(launchHold(s))return [r.phase==='miss'?'Torpedo missed Sable · No new damage':'Sable evading · Torpedo incoming',
     'Launches suspended · '+launchHold(s)+'s']
 }
 
