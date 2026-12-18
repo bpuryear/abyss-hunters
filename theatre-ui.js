@@ -89,7 +89,7 @@ export function subjectName(s,id){
   if((s.battle?.reports166||s.battle?.c?.transit)&&contact?.role==='Traffic')return vesselFor(s.battle.c,id)?.name??'Traffic'
   return contact?.name.split(' · ').at(-1)||(s.battle?.survey164&&id&&id!=='Sable'?'Unknown contact':'Sable')
 }
-export function renderUnits(s,focusId,$,act,showSidebar=true){
+export function renderUnits(s,focusId,$,act,showSidebar=true,contactCamera=null){
   s=watchView(s)
   const b=s.battle,selected=s.contacts.find(v=>v.id===b.selected)
   const assignment=roster[b.index]
@@ -139,10 +139,14 @@ export function renderUnits(s,focusId,$,act,showSidebar=true){
     $('phase').textContent=phase
     $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty&&(!b.reports166||b.expiredAt)?phase+' · ':'')+task
   }
-  updateUnitList(s,focusId,$,act,selected)
+  updateUnitList(s,focusId,$,act,selected,contactCamera)
   return objective
 }
-function updateUnitList(s,focusId,$,act,selected){
+const contactActions={
+  member:'View',observe:'Select & view',keep:'Select only',
+  home:'Select & return to Sable',leave:'Select & leave chase'
+}
+function updateUnitList(s,focusId,$,act,selected,contactCamera){
   const b=s.battle
   $('progress').hidden=true
   $('count').textContent=b.career?'Public reports':b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
@@ -163,7 +167,7 @@ function updateUnitList(s,focusId,$,act,selected){
       const row=box.ownerDocument.createElement('button')
       row.dataset.unit=v.id
       const note=v.role==='Traffic'?'<em>Observation only</em>':''
-      row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time>'+note+'<small></small>'
+      row.innerHTML='<div><strong></strong><i></i></div><span></span><time hidden aria-live="off"></time>'+note+'<small></small>'
       return row
     })
     for(const row of previous.values()){
@@ -204,7 +208,10 @@ function updateUnitList(s,focusId,$,act,selected){
       }
     }
     const pressed=String(v.id===b.selected)
-    if(row.firstElementChild.textContent!==name)row.firstElementChild.textContent=name
+    const [label,cue]=row.firstElementChild.children
+    const action=contactCamera?contactActions[contactCamera(v.id)]:''
+    if(label.textContent!==name)label.textContent=name
+    if(cue.textContent!==action)cue.textContent=action
     if(row.children[1].textContent!==role)row.children[1].textContent=role
     if(row.lastElementChild.textContent!==detail)row.lastElementChild.textContent=detail
     if(row.title!==title)row.title=title

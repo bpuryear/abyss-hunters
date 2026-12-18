@@ -5,11 +5,8 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {startCareerPatrol} from '../captain-patrol.js'
-import {step,order} from '../sim.js'
-import {respond} from '../combat-watch.js'
-import {record} from '../single-check.js'
-import {saveWar,captainKey} from '../captain-save.js'
+import {fixture} from './prepared-order.mjs'
+import {captainKey} from '../captain-save.js'
 import {clock} from '../operations.js'
 
 const baseline=process.argv.includes('--baseline')
@@ -17,31 +14,6 @@ const out=process.env.OUT||'results/camera-return'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
 await mkdir(out,{recursive:true})
-
-function fixture(kind){
-  const s=startCareerPatrol('raider')
-  const inputs=[[0,'ocean207-2',0,'manual']]
-  function issue(key,value=null){
-    record(inputs,s,key,value)
-    if(key==='select')s.battle.selected=value
-    else assert.ok(order(s,key,value),key)
-  }
-  function until(time){
-    while(s.time<time){
-      assert.ok(!s.result)
-      step(s)
-      respond(s)
-    }
-  }
-  issue('survey','Sonar')
-  until(12)
-  issue('select','C05')
-  issue('prepare',kind)
-  until(kind==='vls'?20:16)
-  const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
-  assert.ok(saveWar({version:2,name:'Lynn',seed:7},[],s,inputs,null,storage).ok)
-  return storage.value
-}
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}

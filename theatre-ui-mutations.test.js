@@ -21,7 +21,7 @@ function chart(){
     const row={
       scrollIntoView(){this.revealed=true},
       remove(){box.children.splice(box.children.indexOf(this),1)},
-      dataset:{},children:cells,firstElementChild:cells[0],lastElementChild:cells[3],
+      dataset:{},children:cells,firstElementChild:{children:[cells[0],{textContent:""}]},lastElementChild:cells[3],
       get title(){return title},
       set title(value){writes.push([this.dataset.unit,'title']);title=value},
       getAttribute(key){return this[key]??null},

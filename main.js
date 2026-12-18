@@ -696,16 +696,23 @@ function observeMember(id){
   if(!external)return actions.external()
   refresh()
 }
+function contactCamera(id){
+  if(s.battle?.convoy?.members.some(v=>v.id===id))return 'member'
+  if(external&&!s.battle?.career?.war&&!(station&&director&&shot))return 'observe'
+  if(!inWake())return 'keep'
+  return !focusId&&!formation&&!station?'home':'leave'
+}
 function selectTrack(id,incident=false){
   if(incident){cancelSeek();paused=true;rate=1;acc=0;poses.align()}
-  if(s.battle?.convoy?.members.some(v=>v.id===id))return observeMember(id)
+  const camera=contactCamera(id)
+  if(camera==='member')return observeMember(id)
   if(s.battle?.assigned){
     if(!watchView(s).contacts.some(v=>v.id===id))return
     record(inputs,s,'select',id)
     s.battle.selected=id
     selectedId=id
     wakeCamera=false
-    if(external&&!s.battle.career?.war&&!(station&&director&&shot)){focusId=id;render.cut()}
+    if(camera==='observe'){focusId=id;render.cut()}
   }else selectedId=id===selectedId?null:id
   refresh()
 }
@@ -1692,7 +1699,7 @@ function refresh(){
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned){
-      objective=renderUnits(s,focusId,$,act,!shell)
+      objective=renderUnits(s,focusId,$,act,!shell,shell?contactCamera:null)
       desk.filterNames()
       if(s.single&&!shell){
         const order=$('helmOrder')

@@ -255,3 +255,26 @@ Run `npm run offline` and then the following in Linux Chromium. Each report iden
 - [Camera](evidence/one-helm/cameras.json) · `MODES=on node tools/camera-return.mjs` checks torpedo and VLS, Home, chart rejoin, impact, expiry, keyboard focus, stable orders and journal.
 - [Breach](evidence/one-helm/breach.json) · `node tools/breach-bank.mjs` checks patch and timeout by pointer and keyboard at 120% and 150% including reload.
 - [Contacts](evidence/one-helm/contacts.json) · `node tools/contact-watch.mjs` checks report expiry, protected traffic, preparation, speed step and observer return at 1440×900 and 1920×1080.
+
+## Predicting a contact selection
+
+[#395](https://github.com/bpuryear/abyss-hunters/issues/395) keeps the existing one-press policies. The same function supplies the row's action and the handler's decision. Text inside the button also contributes to its accessible name. The vessel name, report timer, protected status and distance remain separate.
+
+| Paused selection | Expected camera | Evidence |
+| --- | --- | --- |
+| Tern in an exterior drill | View Tern. Home returns to Sable. | [Select & view](evidence/one-helm/drill-1440-120-pointer.jpg) |
+| Traffic with Kelda ready | Keep the current view. The order remains Ready · Kelda. The inspected neutral has no enabled launch. | [Select only](evidence/one-helm/war-1440-120-pointer.jpg) |
+| Traffic during a weapon chase from Sable | Leave tracking for Sable. W can rejoin. | [Select & return to Sable](evidence/one-helm/war-1440-120-chase.jpg) |
+
+Two fresh Astra 6.3 readers independently reviewed the three states in opposite orders. Both predicted the camera changes, but both qualified the [chase destination](evidence/one-helm/early-chase.jpg) as probable. The final cue names Sable when the underlying view is Sable. Other underlying views retain “leave chase”. A third fresh reader identified all three final outcomes without that qualification. All three readers expected the order to remain with Kelda. Its persistence was inferred from the named target.
+
+| Internal still checks | Wrong camera predictions | Wrong helm owner predictions |
+| --- | --- | --- |
+| Initial two readers | 0/6, two tentative | 0/6 |
+| Final reader | 0/3 | 0/3 |
+
+These are model predictions. No fresh human trial or human wrong-boat order count is available. A wrong or blocked helm fails the replay independently of predictions.
+
+Rebuild with `npm run offline`. Run `node tools/contact-cues.mjs` for the [input matrix](evidence/one-helm/cues.json) at 1440×900 and 1920×1080, both 100% and 120%. Each size repeats drill and war with click and Enter, then a separate pointer check during the chase. Check paused clock, orders, camera, accessible action, row overflow and speed hit target on each selection. The ready order uses the same journal as the torpedo camera replay. The chase starts only after explicitly returning to the prepared contact and launching.
+
+Run `node tools/observing-helm.mjs` for the [turn and reload](evidence/one-helm/turn.json). Compare Tern against the no-order control while Sable changes heading from 036° to 041°, then verify Home and the saved order. Live lens integration, human errors and native Mac performance remain open.

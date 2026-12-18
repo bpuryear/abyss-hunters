@@ -1,0 +1,113 @@
+// #395. Compare the same paused row by pointer and keyboard without advancing time.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {fixture} from './prepared-order.mjs'
+import {captainKey} from '../captain-save.js'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const out=process.env.OUT||'results/contact-cues',url='http://localhost/play'
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+async function play(width,height,scale,war){
+  const name=[war?'war':'drill',width,scale].join('-'),run={name,checks:[]}
+  report.runs.push(run)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,followHits:true})},{name:captainKey,value:fixture('single')}]}
+  ]}})
+  p.setDefaultTimeout(12000)
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=s=>p.locator(s+':visible').press('Enter'),press=k=>p.keyboard.press(k)
+  const shot=key=>p.screenshot({path:out+'/'+name+'-'+key+'.jpg',quality:88})
+  const read=()=>p.evaluate(()=>({
+    clock:document.querySelector('#clock').innerText,paused:!!document.querySelector('[data-act=pause].active'),
+    orders:['heading','speed','depth'].map(id=>document.getElementById(id).value),
+    mode:document.querySelector('#watch').dataset.mode
+  }))
+  const open=async()=>{if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')}
+  const close=async()=>{if(await p.isVisible('#patrolDesk'))await use('#deskClose')}
+  async function select(id,cue,input,mode){
+    await open()
+    const row=p.locator('#unitList [data-unit='+id+']')
+    assert.equal(await row.locator('i').innerText(),cue)
+    assert.equal(await p.getByRole('button',{name:new RegExp(cue)}).and(row).count(),1)
+    await row.scrollIntoViewIfNeeded()
+    assert.ok(await p.locator('#speedEdit').evaluate(el=>{
+      const {x,y,width,height}=el.getBoundingClientRect()
+      return el.contains(document.elementFromPoint(x+width/2,y+height/2))
+    }),'speed control covered')
+    assert.ok(await row.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'contact row overflow')
+    const before=await read()
+    assert.ok(before.paused)
+    await shot(input)
+    if(input==='keys')await row.press('Enter')
+    else await row.click()
+    const after=await read()
+    run.checks.push({id,cue,input,before,after})
+    assert.deepEqual(after,{...before,mode})
+    assert.equal(await row.getAttribute('aria-pressed'),'true')
+    assert.equal(await p.locator('#helm .helmIdentity').isVisible(),true)
+    assert.match(await p.innerText('#helm .helmIdentity'),/Sable/i)
+    console.log(name,id,cue,input,mode)
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    if(war)await use('#continueCareer')
+    else{
+      for(const s of ['#newPatrol','[data-act=planner]','[data-mission=drill]','#advancedPlan'])await use(s)
+      await p.fill('#encounterNumber','4')
+      await use('#advancedPlan')
+      await use('[data-act=launchPlan]')
+      await p.waitForSelector('#game.patrolShell')
+      await p.clock.fastForward(100)
+      if(!(await read()).paused)await press('Space')
+    }
+    if(!await p.isVisible('#game.exterior #sea'))await press('v')
+    await p.clock.fastForward(100)
+    await press('Home')
+    if(war)await use('#ownWeapons')
+    for(const input of ['pointer','keys']){
+      if(war){
+        const ready=await p.innerText('#ownWeapons small')
+        assert.match(ready,/Ready · Kelda/)
+        await select('P8','Select only',input,'own')
+        assert.equal(await p.innerText('#ownWeapons small'),ready)
+        assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
+        await use('[data-act=preparedContact]')
+      }else{
+        await select('C06','Select & view',input,'observer')
+        assert.match(await p.textContent('#watch span'),/Tern/i)
+        await close()
+        await press('Home')
+        assert.equal((await read()).mode,'own')
+      }
+    }
+    if(war){
+      await close()
+      await use('#weaponDrawer [data-act=fire]')
+      await p.clock.fastForward(100)
+      assert.equal((await read()).mode,'event')
+      await select('P8','Select & return to Sable','chase','own')
+      await close()
+      await press('w')
+      assert.equal((await read()).mode,'event')
+      await press('Home')
+      assert.equal((await read()).mode,'own')
+    }
+  }catch(e){await shot('failure');throw e}
+  finally{await p.close()}
+}
+try{
+  for(const [width,height] of [[1440,900],[1920,1080]])for(const scale of [120,100])
+    for(const war of [false,true])await play(width,height,scale,war)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

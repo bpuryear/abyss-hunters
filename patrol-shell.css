@@ -167,6 +167,12 @@
       font-variant-numeric:tabular-nums;overflow-wrap:anywhere
     }
     & #unitList :is(span,time,small,em){font:500 .875rem/1.25 var(--display);font-variant-numeric:tabular-nums}
+    & #unitList button>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.55em}
+    & #unitList button:has(time[hidden]):not(:has(em))>div{grid-column:1/-1}
+    & #unitList i:not(:empty){
+      white-space:normal;
+      font:500 .875rem/1.25 var(--display);color:#b4d6e4
+    }
     & #unitList span{grid-area:2/1;color:#bdd2da}
     & #unitList time{grid-area:1/2;text-align:right;color:var(--mint)}
     & #unitList time::after{content:' left'}
@@ -174,8 +180,8 @@
     & #unitList small{grid-area:2/2}
     /* Let the vessel name use the space below the observation note. */
     & #unitList button:has(time[hidden]+em){
-      grid-template-columns:auto 1fr auto;
-      & em{display:block;grid-area:1/2/2/4;text-align:right;color:#c5d6db}
+      grid-template-columns:minmax(0,1fr) auto auto;
+      & em{display:block;white-space:nowrap;grid-area:1/2/2/4;text-align:right;color:#c5d6db}
       & span{grid-column:1/3}
       & small{grid-column:3}
     }
