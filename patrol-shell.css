@@ -23,6 +23,8 @@
   }
   & #top button:hover,& #patrolDesk button:hover{background:#204451}
   --task-left:128px;
+  /* Two lines of objective text, padding and a gap before Chart tools. */
+  --tools-top:max(90px,48px + 2.25rem);
   &.exterior{--task-left:16px}
   & #top #patrolTaskNow{
     position:absolute;left:var(--task-left);top:16px;z-index:4;display:grid;gap:4px;
@@ -107,7 +109,7 @@
     border:1px solid #506369;padding:5px 10px;color:#fff5e5
   }
   & #stage #watch #cameraToggle{margin-left:8px}
-  &:not(.exterior) #top #chartTools{position:absolute;left:var(--task-left);top:90px;z-index:4}
+  &:not(.exterior) #top #chartTools{position:absolute;left:var(--task-left);top:var(--tools-top);z-index:4}
   & #stage #watch #cameraToggle:is(:hover,[aria-expanded=true]),
   & #top #chartTools:is(:hover,[aria-expanded=true]){color:#edc67c;border-color:currentColor}
   &.exterior #stage #watch[data-mode=own]:not([hidden]):has(#lookDirection:not(:empty)):is(.orbiting,[data-camera]){
@@ -123,9 +125,9 @@
   }
   /* A time-limited crew choice must remain usable alongside the open desk. */
   &:has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){left:16px;right:auto}
-  /* Chart tools starts at 90px above the desk-side warning. */
+  /* Keep crew choices below the enlarged Chart tools button. */
   &:not(.exterior):has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){
-    top:max(138px,110px + 1.5rem)
+    top:calc(var(--tools-top) + max(48px,20px + 1.5rem))
   }
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
   & #crewCall #crewReceipt{flex-basis:100%;color:#bfdfd3}
@@ -138,6 +140,17 @@
     position:absolute;bottom:var(--desk-bottom);right:16px;z-index:5;width:340px;
     max-height:calc(100% - 112px - var(--desk-bottom));
     overflow:auto;overscroll-behavior:contain;background:var(--hud);border:1px solid var(--edge);padding:12px
+  }
+  & #patrolDesk[data-page=Orders]{
+    max-height:calc(100% - max(112px,40px + 3.5rem) - var(--desk-bottom))
+  }
+  /* Give return terms room to wrap without burying Compare exits. */
+  @media(min-width:1280px){
+    &:has(#boatCommand:not([hidden])) #patrolDesk[data-page=Orders]{
+      width:clamp(340px,22rem,32vw);
+      & #deskBody{grid-template-columns:1.65fr 1fr}
+      & #orderDetails{grid-column:1/-1}
+    }
   }
   /* Keep station headings and Close visible. Let the whole desk scroll on screens
      too short for a header and a usable row. */

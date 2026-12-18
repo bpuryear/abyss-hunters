@@ -101,7 +101,7 @@ export function returnProgress(s){
   return earned?'Stay in circle · '+earned+' / '+s.goal.hold+' s':''
 }
 
-export function careerTask(s,closureTime=clock){
+export function careerTask(s,closureTime=clock,returnCue){
   const b=s.battle,c=b.career,f=c.ferry
   if(westReserved(s)&&b.traffic.diverted)return {routeOnly:true,task:'West exit closed',deadline:'Morrow · '+closureTime(westEnd-s.time)+' left'}
   if(eastReserved(s)&&!b.traffic.diverted)return {routeOnly:true,task:'East exit closed',deadline:'Use West or wait '+closureTime(reopenAt-morningTime(s))}
@@ -109,7 +109,7 @@ export function careerTask(s,closureTime=clock){
   if(c.war){
     // Launch warnings and confirmed losses remain public after the live report expires.
     const danger=counterstrikeTask(s)
-    const home=s.goal.name+' · Stay inside '+s.goal.hold+' s'
+    const home=returnCue??s.goal.name+' · Circle hold '+s.goal.hold+' s'
     if(holdingFire(b)){
       const other=c.engagements.find(e=>e.id!=='C05'&&e.enemyAt>s.time)
       return {task:'Return · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}

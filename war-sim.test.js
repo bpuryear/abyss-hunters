@@ -273,7 +273,8 @@ test('free patrol leaves engagement optional through departure, exit change and 
     const view=patrolTask(watchView(s))
     assert.equal(view.task,'Free patrol · Return at will')
     assert.match(view.orders,/Optional targets · Petrel or Kelda/)
-    assert.ok(view.deadline.startsWith(exit+' exit · Stay inside '))
+    assert.doesNotMatch(view.orders,/objective incomplete/)
+    assert.equal(view.deadline,exit+' exit · Enter circle, hold '+s.goal.hold+' s')
   }
   issue('guide')
   wait(3000)
@@ -338,7 +339,7 @@ for(const west of [false,true])test('wartime return credit follows the selected 
   reload()
   issue('selectExit')
   assert.equal(s.battle.plan.seconds,0)
-  assert.doesNotMatch(careerTask(s).deadline,/Stay in circle/)
+  assert.equal(patrolTask(watchView(s)).deadline,s.goal.name+' · Enter circle, hold '+s.goal.hold+' s')
   wait(1)
   assert.ok(!s.result)
   reload()
@@ -369,4 +370,43 @@ for(const kind of ['single','heavy','vls'])test(kind+' reports stay separate fro
   assert.equal(s.battle.pending,0)
   assert.ok(!patrolTask(s).orders.includes(name+' · '))
   reload()
+})
+
+test('West arrival earns nothing while Bergen occupies the circle, including on reload',()=>{
+  const {s,issue,wait,reload}=patrol('raider')
+  const hud=()=>patrolTask(watchView(s))
+  issue('selectExit')
+  issue('guide')
+  wait(854)
+  assert.equal(hud().deadline,'West exit · Enter circle, hold 210 s')
+  wait(1)
+  assert.equal(hud().deadline,'West exit · Hold blocked')
+  wait(88)
+  assert.ok(Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius)
+  assert.equal(hud().deadline,'West exit · Hold blocked')
+  assert.match(hud().orders,/Bergen in circle/)
+  assert.match(hud().orders,/You may return with the objective incomplete/)
+  assert.equal(s.battle.plan.seconds,0)
+  issue('survey','Sonar')
+  reload()
+  wait(1)
+  assert.equal(hud().deadline,'Stay in circle · 1 / 210 s')
+  assert.equal(hud().next,'Report in 11 s')
+  reload()
+})
+
+test('Entry on the inclusive edge is distinct from an earned second and a hidden closure',()=>{
+  const {s}=patrol('raider')
+  const hud=()=>patrolTask(watchView(s))
+  s.x=s.goal.x+s.goal.radius
+  s.y=s.goal.y
+  assert.equal(hud().deadline,'East exit · In circle · 0 / 210 s')
+  s.x+=.01
+  assert.equal(hud().deadline,'East exit · Enter circle, hold 210 s')
+  s.battle.sweep={lane:'main',holding:true,clear:124,done:false}
+  assert.equal(hud().deadline,'East exit · Hold blocked')
+  assert.match(hud().orders,/Clearance unknown/)
+  assert.doesNotMatch(hud().orders,/Tern|124/)
+  s.battle.sweep.lane='alternate'
+  assert.equal(hud().deadline,'East exit · Enter circle, hold 210 s')
 })

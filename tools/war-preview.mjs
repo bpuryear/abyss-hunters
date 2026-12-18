@@ -12,6 +12,7 @@ import {order,step} from '../sim.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/war-preview',url='http://localhost/play'
+const crossing=process.argv.includes('--crossing')
 const compare=process.argv.includes('--compare')
 const returning=compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
@@ -26,15 +27,19 @@ function journal(west,pending,booked){
   }
   if(booked)issue('bookExit')
   if(west)issue('selectExit')
-  if(returning){
+  if(returning||crossing){
     order(state,'guide')
     record(inputs,state,'guide')
     assert.ok(state.battle.guided)
-    while(state.time<1500&&!state.result&&state.battle.plan.seconds!==state.goal.hold-1){
+    while(state.time<1500&&!state.result&&(crossing?state.time<943:state.battle.plan.seconds!==state.goal.hold-1)){
       step(state)
       respond(state)
     }
-    assert.equal(state.battle.plan.seconds,state.goal.hold-1)
+    assert.equal(state.battle.plan.seconds,crossing?0:state.goal.hold-1)
+    if(compare){
+      state.battle.selected='P8'
+      record(inputs,state,'select','P8')
+    }
   }
   if(pending)issue('survey','Sonar')
   const store={raw:null,getItem(){return this.raw},setItem(_,raw){this.raw=raw}}
@@ -71,7 +76,16 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const shot=stage=>p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
   try{
+    if(crossing)await p.clock.install({time:new Date('2026-01-01')})
+    if(compare)await p.addInitScript(()=>{
+      const proto=CanvasRenderingContext2D.prototype,draw=proto.fillText
+      proto.fillText=function(text,...args){
+        if(this.canvas.id==='map'&&/ (km|m) wide$/.test(text))window.chartSpan=text
+        return draw.call(this,text,...args)
+      }
+    })
     await p.goto(url)
+    if(crossing)await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     const button=p.locator('#continueCareer')
     if(width===1440)await button.hover()
@@ -109,6 +123,9 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       const sonar=(baseline?'Report':'Sonar report')+' in '+(12-age)+' s'
       assert.equal(row.next,sonar)
       assert.ok(row.hint.includes(vls?'VLS spent':baseline?'VLS 1 ready':'VLS 1 aboard'))
+      row.weaponGap=await p.evaluate(()=>document.querySelector('#wakeRun').getBoundingClientRect().left-
+        document.querySelector('#patrolTaskNow').getBoundingClientRect().right)
+      if(!baseline)assert.ok(row.weaponGap>0,'Objective overlaps weapon by '+(-row.weaponGap)+' px')
       row.weapon=await p.innerText('#wakeTitle')
       row.timer=await p.innerText('#wakePlan')
       row.follow=await p.isVisible('[data-act=trackWeapon]')
@@ -127,7 +144,41 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
       return
     }
-    if(!baseline&&!damage&&!returning)assert.ok(row.task.includes('Stay inside '))
+    if(crossing){
+      assert.equal(row.clock,'15:43')
+      assert.match(row.task,/West exit · Hold blocked/)
+      assert.equal(row.next,'Report in 12 s')
+      await p.locator('#patrolTaskNow').press('Enter')
+      row.orders=await p.innerText('#orderDetails')
+      assert.match(row.orders,/Bergen in circle/)
+      assert.match(row.orders,/You may return with the objective incomplete/)
+      // Allow the desk to reserve the measured watch message on the next frame.
+      await p.clock.fastForward(100)
+      row.gaps=await p.evaluate(()=>{
+        const rect=q=>document.querySelector(q).getBoundingClientRect()
+        return {hint:rect('#hint').top-rect('#patrolDesk').bottom,
+          timer:rect('#patrolDesk').top-rect('#nextChange').bottom,
+          tools:rect('#chartTools').top-rect('#patrolTaskNow').bottom}
+      })
+      row.actions=await p.locator('#deskBody button:visible').evaluateAll(els=>els.map(el=>{
+        const r=el.getBoundingClientRect()
+        return [el.dataset.act,[r.top+2,r.bottom-2].every(y=>el.contains(document.elementFromPoint(r.left+r.width/2,y)))]
+      }))
+      await shot('blocked')
+      assert.deepEqual(row.actions,[['changeLane',true],['brief',true]])
+      console.log(row.gaps)
+      assert.ok(Object.values(row.gaps).every(px=>px>=6))
+      await p.locator('#deskClose').press('Enter')
+      await p.locator('[data-act=pause]:visible').press('Enter')
+      await p.clock.fastForward(1000)
+      row.credited=await p.innerText('#patrolTaskNow')
+      assert.match(row.credited,/Stay in circle · 1 \/ 210 s/)
+      assert.equal(await p.innerText('#nextChange'),'Report in 11 s')
+      assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
+      await shot('credited')
+      return
+    }
+    if(!baseline&&!damage&&!returning)assert.ok(row.task.includes('Enter circle, hold '))
     if(returning){
       const {state:s}=loadCaptain({getItem:()=>raw}).replay
       assert.equal(row.clock,clock(s.time))
@@ -143,6 +194,15 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       await shot('chart')
       if(compare){
         const helm=()=>p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
+        async function inspection(){
+          await p.locator('#contactToggle').press('Enter')
+          const selected=await p.getAttribute('#unitList [aria-pressed=true]','data-unit',{timeout:3000})
+          await p.locator('#deskClose').press('Enter')
+          return {selected,span:await p.evaluate(()=>window.chartSpan)}
+        }
+        row.inspection=await inspection()
+        assert.equal(row.inspection.selected,'P8')
+        assert.ok(row.inspection.span)
         row.helm=await helm()
         const review=p.locator('#panel[open] #passageReview')
         for(const action of ['close','confirmPassage']){
@@ -166,8 +226,10 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
           else{
             assert.ok(task.includes(west?'East exit':'West exit'))
             assert.ok(!task.includes('Stay in circle'))
+            if(!baseline)assert.match(task,/Enter circle, hold |Hold blocked/)
           }
           await shot(action)
+          assert.deepEqual(await inspection(),row.inspection)
         }
         return
       }
@@ -221,6 +283,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
+    if(crossing){await run(...size,true,true);continue}
     if(process.argv.includes('--outgoing')){
       for(const kind of ['vls','single'])for(const age of [0,1])await run(...size,false,true,false,false,{kind,age})
       continue

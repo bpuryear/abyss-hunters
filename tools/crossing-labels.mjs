@@ -1,4 +1,5 @@
 // OUT=results/crossing-labels node tools/crossing-labels.mjs
+// OUT=results/desktop-labels node tools/crossing-labels.mjs --desktop
 // Synthetic CSS-pixel stress test, not a game replay or player study.
 // Chart.js uses fixed 14px canvas text. Larger sizes here simulate scaling
 // that text in isolation, without changing zoom, reservations or markers.
@@ -8,14 +9,15 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const drift=process.argv.includes('--drift')
-const out=process.env.OUT||'results/crossing-labels'
+const desktop=process.argv.includes('--desktop')
+const out=process.env.OUT||(desktop?'results/desktop-labels':'results/crossing-labels')
 await mkdir(out,{recursive:true})
 const source=await readFile(process.env.SOURCE||'chart-labels.js')
 const font=await readFile('node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')
-const viewport={width:760,height:460}
+const viewports=desktop?[{width:1440,height:900},{width:1920,height:1080}]:[{width:760,height:460}]
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
 try{
-  const p=await browser.newPage({viewport})
+  const p=await browser.newPage({viewport:viewports[0]})
   await p.route('**/*',route=>{
     const path=new URL(route.request().url()).pathname
     if(path==='/labels.js')return route.fulfill({body:source,contentType:'text/javascript'})
@@ -26,9 +28,16 @@ try{
   const report={description:'Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.',
     westStar:drift?'Moves from (282,236) to (302,246) over 60 intervals in CSS pixels':'Fixed at (282,236)',
     leaderMethod:'Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.',
-    viewport,browser:browser.version(),sha256:createHash('sha256').update(source).digest('hex'),runs:[]}
-  for(const messages of [false,true])for(const scale of [1,1.25,1.5]){
-    const run=await p.evaluate(async({scale,messages,drift})=>{
+    browser:browser.version(),sha256:createHash('sha256').update(source).digest('hex'),runs:[]}
+  if(desktop){
+    report.description='Synthetic fixed zoom. Eight labels, selected KITE 7 crosses GREY TERN at frame 30 of 0–60. Five opaque message rectangles throughout. Coordinates relative to a centered 760 × 460 reference area. Only canvas font size scales.'
+    report.viewports=viewports
+  }else report.viewport=viewports[0]
+  const scales=desktop?[1,1.2,1.5]:[1,1.25,1.5]
+  const messageModes=desktop?[true]:[false,true]
+  for(const viewport of viewports)for(const messages of messageModes)for(const scale of scales){
+    if(desktop&&scale===scales[0])await p.setViewportSize(viewport)
+    const run=await p.evaluate(async({scale,messages,drift,desktop})=>{
       const {paintLabels}=await import('/labels.js')
       const canvas=document.querySelector('canvas')
       const w=canvas.width=innerWidth,h=canvas.height=innerHeight
@@ -40,6 +49,7 @@ try{
       const summary={clip:[],nearPairs:0,excursions:0,geometry:[],endTravel:0,endJump:0,rerouted:0,extraLength:0,maxExtra:0,travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
         leaderPairs:0,leaderPairFrames:0,westStarPairs:0,leaderPairCounts:{},
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
+      if(desktop)Object.assign(summary,{viewport:{width:w,height:h},outOfBounds:0})
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
       const side=([x,y],[u,v],[a,b])=>{
         const area=(u-x)*(b-y)-(v-y)*(a-x)
@@ -75,9 +85,12 @@ try{
         const d=(frame-30)*4
         const marks=[[380+d,220+d/2],[380-d,220+d/2],[305,168],[451,167],[282,236],[474,240],[329,295],[433,296]]
         if(drift)marks[4]=[282+frame/3,236+frame/6]
+        // Translate the whole cluster to preserve the original local crowding.
+        const ox=desktop?w/2-380:0,oy=desktop?h/2-230:0
+        if(desktop)for(const mark of marks){mark[0]+=ox;mark[1]+=oy}
         const blocks=marks.map(([x,y],i)=>({marker:i?{x,y}:undefined,left:x-19,right:x+19,top:y-19,bottom:y+19}))
-        const count=messages?Math.floor(frame/10):0
-        for(let i=0;i<Math.min(5,count);i++)blocks.push({left:526,right:752,top:68+i*38,bottom:102+i*38,opaque:true})
+        const count=desktop?5:messages?Math.floor(frame/10):0
+        for(let i=0;i<Math.min(5,count);i++)blocks.push({left:526+ox,right:752+ox,top:68+i*38+oy,bottom:102+i*38+oy,opaque:true})
         const items=marks.map(([x,y],id)=>({id,x,y,slot:slots[id],hit:{x,y},side:x<w/2?-1:1,
           lines:[[names[id]+' · 2.0 km',font]],color:id?'#99d9d1':'#f9ce76'}))
         c.fillStyle='#17292e'
@@ -110,6 +123,11 @@ try{
           // Actual text bounding rectangle plus the 4px outline in paintLabels.
           const drawn={left:left-m.actualBoundingBoxLeft-2,right:left+m.actualBoundingBoxRight+2,
             top:baseline-m.actualBoundingBoxAscent-2,bottom:baseline+m.actualBoundingBoxDescent+2}
+          if(desktop&&[box,drawn,clickable].some(b=>!(b.left>=0&&b.right<=w&&b.top>=0&&b.bottom<=h))){
+            summary.outOfBounds++
+            row.outOfBounds??=[]
+            row.outOfBounds.push(name)
+          }
           row.overlaps+=[...blocks,...labels].filter(b=>overlap(box,b)).length
           row.inkOverlaps+=[...blocks,...ink].filter(b=>overlap(drawn,b)).length
           row.hitOverlaps+=hits.filter(b=>overlap(clickable,b)).length
@@ -214,22 +232,29 @@ try{
         summary.frames.push(row)
         if(frame>=45&&messages&&scale===1.25)summary.clip.push({frame,marks,png:canvas.toDataURL()})
         if(frame===57&&messages&&scale===1.25)summary.late=canvas.toDataURL()
-        if(frame===58&&messages&&scale===1.5)summary.west=canvas.toDataURL()
+        if(!desktop&&frame===58&&messages&&scale===1.5)summary.west=canvas.toDataURL()
         if(frame===30)summary.crossing=canvas.toDataURL()
       }
       return summary
-    },{scale,messages,drift})
+    },{scale,messages,drift,desktop})
+    if(desktop)assert.deepEqual(run.viewport,viewport)
     const {crossing,late,west,clip,frames,widths,geometry,...totals}=run
     if(clip.length)await writeFile(out+'/clip.json',JSON.stringify({sha256:report.sha256,drift,clip}))
     totals.geometryHash=createHash('sha256').update(JSON.stringify(geometry)).digest('hex')
     if(west)await writeFile(out+'/west.png',Buffer.from(west.split(',')[1],'base64'))
     if(late)await writeFile(out+'/messages-125-late.png',Buffer.from(late.split(',')[1],'base64'))
-    await writeFile(out+'/'+(messages?'messages':'control')+'-'+scale*100+'.png',Buffer.from(crossing.split(',')[1],'base64'))
+    await writeFile(out+'/'+(desktop?viewport.width+'x'+viewport.height+'-':'')+(messages?'messages':'control')+'-'+scale*100+'.png',Buffer.from(crossing.split(',')[1],'base64'))
     report.runs.push({...totals,widths,frames})
     console.log(totals)
   }
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
-  if(!process.argv.includes('--baseline')){
+  if(desktop){
+    for(const run of report.runs){
+      assert.equal(run.outOfBounds,0)
+      assert.equal(run.selectedMissing,0)
+      for(const key of ["missing","overlaps","inkOverlaps","hitOverlaps","markerMoves"])assert.equal(run[key],0,key)
+    }
+  }else if(!process.argv.includes('--baseline')){
     const reference=drift?'leader-edges/moving-before.json':'chart-caption-hits/report.json'
     const previous=JSON.parse(await readFile('docs/evidence/'+reference,'utf8'))
     const comparison=JSON.parse(await readFile('docs/evidence/leader-pairs/comparison.json','utf8'))
