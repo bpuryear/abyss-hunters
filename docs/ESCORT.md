@@ -804,3 +804,21 @@ After `npm run offline`, run these muted, reduced-motion Chromium checks.
 The chart runs skip the camera. Exterior runs inspect the aircraft, compare both repair button rectangles before, during and after inspection and check the paused tick and journal. Both paths continue through a confirmed hunt, exit review, withdrawal, save, reload and departure. The crew handoff tests also run the pending patch across the Fleet dispatch on seeds 7, 8 and 10 for hunt, routine passage and recall.
 
 All 167 focused tests and four browser runs passed. Initial and saved journal hashes matched the corresponding [earlier runs](#comparing-exits-during-the-hunt).
+
+## Flooding at the end of an emergency patch
+
+[Drive breach](evidence/patch-water/breach.jpg) · [One second to decide](evidence/patch-water/offer.jpg) · [Saved patrol](evidence/patch-water/before.json)
+
+At 02:23 in Reid’s first patrol, Sable has 2% water aboard. The crew can seal the Drive breach with a kit, but water continues to enter until the last repair tick. Both choices show **7% water in 30 seconds**. Patching seals the leak at that point. Skipping leaves the water rising. The forecast assumes immediate orders and excludes new hits. The aircraft’s next report stays unknown.
+
+The crew panel uses the same water forecast as Systems. It skips the comparison if the order is unsafe or cannot finish before the patrol ends. The existing cost, arrival estimate and controls stay above it. A reader of the [first draft](evidence/patch-water/draft.jpg) noted that “7% sealed” could describe partial progress. A second independent Astra 6.3 reader correctly identified the water level, the seal and the ongoing leak after explicit labels were added. The preview covers only the next 30 seconds. It gives no time to drain or eventual survival guarantee.
+
+Run `node --test patch-water.test.js` to replay the hit and simulate both orders for 30 ticks. Starting the pumps before deciding changes Skip to 0% holding. Adding a second leak to that test state gives 17% rising for Patch and 2% holding for Skip. That last condition is constructed. It demonstrates why patching one compartment must never promise that every leak will stop.
+
+After `npm run offline`, run the muted desktop comparisons at 1440×900 and 1920×1080.
+
+- `OUT=/tmp/pw-skip node tools/flight-watch.mjs --skip` checks [declining the patch](evidence/patch-water/skip.json).
+- `OUT=/tmp/pw-time node tools/flight-watch.mjs --large --timeout --wait` checks [expiry with a helicopter overhead](evidence/patch-water/timeout.json).
+- `OUT=/tmp/pw-breach node tools/breach-bank.mjs` checks [Patch and timeout while tracking a torpedo bound for Kelda](evidence/patch-water/breach.json), including focus, control visibility and reload.
+
+All 232 focused tests and eight desktop runs passed. Both repair button positions and the saved journal hashes matched the [earlier helicopter runs](#an-aircraft-during-the-patch-decision). Human usability and native M2 performance remain open.

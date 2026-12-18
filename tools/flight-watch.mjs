@@ -190,6 +190,12 @@ async function play(browser,chart){
         assert.ok(await p.isVisible(view))
         const prior=await journal()
         run.patchButtons=await controls()
+        assert.equal(await p.innerText('#waterPatch'),'Patch · 7% water · leaks sealed')
+        assert.equal(await p.innerText('#waterSkip'),'Skip · 7% water · rising')
+        assert.ok(await p.locator('#crewWater').evaluate(el=>[...el.children].every(n=>{
+          const r=n.getBoundingClientRect()
+          return n.scrollWidth<=n.clientWidth+1&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        })))
         assert.ok(await p.locator(view).evaluate(el=>{
           const r=el.getBoundingClientRect()
           return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
@@ -234,6 +240,7 @@ async function play(browser,chart){
     if(decision){
       if(baseline)assert.match(hunt,/Drive patch window closed/)
       else checkReceipt(hunt)
+      assert.ok(!await p.isVisible('#crewWater'))
       assert.ok(!await p.isVisible('#crewCall [data-act=patch]'))
       assert.ok(!await p.isVisible('#crewCall [data-act=declinePatch]'))
       run.hunt.actionable=await p.isVisible(button)

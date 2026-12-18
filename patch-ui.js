@@ -1,3 +1,4 @@
+import {patchWater} from './damage-sheet.js'
 import {crewAssignment} from './integrity.js'
 import {canViewFlight} from './flight-pass.js'
 import {incomingCall} from './incoming-watch.js'
@@ -26,6 +27,12 @@ function entryEstimate(s,projection,offer){
 
 export function updateCrew(s,projection,$,act,notice){
   const p=s.battle.patch,offer=patchOffer(s)
+  const water=patchWater(s,offer)
+  $('crewWater').hidden=!water
+  if(water){
+    $('waterPatch').textContent='Patch · '+water.patch
+    $('waterSkip').textContent='Skip · '+water.skip
+  }
   const flight=flightCall(s)
   const incoming=incomingCall(s)
   let call=incoming?.[2]?incoming:escortCall(s)??incoming??flight

@@ -80,6 +80,18 @@ export function waterPreview(s,action,assignment,seconds=60,access){
   const kits=copy.repairs-Number(repair||action==='patch')
   return {...(b.strain?{hull:copy.hull,limit:speedLimit(copy)}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
+// Compare both immediate orders at the end of the patch, before the
+// following tick starts draining a sealed boat. Never sample future hits.
+export function patchWater(s,offer){
+  if(!offer||offer.unsafe||!s.battle.career?.war||s.deadline-s.time<patchSeconds)return
+  function outcome(action){
+    const preview=waterPreview(s,action,undefined,patchSeconds)
+    if(preview.lost)return 'loss in '+preview.lost+'s'
+    return preview.level+' water · '+(waterReadout(preview.own).leak?preview.trend:'leaks sealed')
+  }
+  return {patch:outcome('patch'),skip:outcome()}
+}
+
 // Both columns assume an immediate order. The pump action toggles in
 // waterPreview, so leave a running pump alone to model continued pumping.
 export function repairOutlook(s){
