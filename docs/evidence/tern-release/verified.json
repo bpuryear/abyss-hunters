@@ -1,0 +1,168 @@
+{
+  "prior": false,
+  "sha256": "9c46d20626bd84d0a0999919805c03dd2db287d37c6f4a531048ec548909e719",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "hit": 120,
+      "clock": "02:00",
+      "lines": [
+        "Tern weighing anchor for East exit.",
+        "Petrel · Damaged.",
+        "Sonar · Possible torpedo.",
+        "Tern at anchor · Petrel continues alone. Kelda under repair · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant."
+      ],
+      "warning": [
+        {
+          "top": 73.6875,
+          "bottom": 5.75
+        }
+      ],
+      "saved": "afa2ce46ebec555c0032f7e27fb26ac98d3575f9218c9b3364451137151a514a",
+      "sweep": {
+        "lane": "main",
+        "enter": 1889,
+        "clear": 2058,
+        "announced": true
+      },
+      "incoming": "incoming-120"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "hit": 119,
+      "clock": "01:59",
+      "lines": [
+        "Tern inbound · East exit.",
+        "Petrel · Damaged.",
+        "Sonar · Possible torpedo.",
+        "Fjord leaves for pilot · Puffin stays with Bergen."
+      ],
+      "warning": [
+        {
+          "top": 73.6875,
+          "bottom": 5.75
+        }
+      ],
+      "saved": "5f045b6f0f81724c5d494c4b160dc447edf20cf76c273a9c516f64320b823974",
+      "sweep": {
+        "lane": "main",
+        "enter": 1886,
+        "clear": 2056,
+        "announced": true
+      },
+      "incoming": "incoming-119"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "hit": 121,
+      "clock": "02:01",
+      "lines": [
+        "Tern weighing anchor for East exit.",
+        "Petrel · Damaged.",
+        "Sonar · Possible torpedo."
+      ],
+      "warning": [
+        {
+          "top": 73.6875,
+          "bottom": 5.75
+        }
+      ],
+      "saved": "f5c2292aad1eea4e8f59485d244be4ffe6c9d7ed2347ecb192ccb38fcccb4142",
+      "sweep": {
+        "lane": "main",
+        "enter": 1890,
+        "clear": 2059,
+        "announced": true
+      },
+      "incoming": "incoming-121"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "hit": 120,
+      "clock": "02:00",
+      "lines": [
+        "Tern weighing anchor for East exit.",
+        "Petrel · Damaged.",
+        "Sonar · Possible torpedo.",
+        "Tern at anchor · Petrel continues alone. Kelda under repair · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant."
+      ],
+      "warning": [
+        {
+          "top": 95.09375,
+          "bottom": 119.53125
+        }
+      ],
+      "saved": "afa2ce46ebec555c0032f7e27fb26ac98d3575f9218c9b3364451137151a514a",
+      "sweep": {
+        "lane": "main",
+        "enter": 1889,
+        "clear": 2058,
+        "announced": true
+      },
+      "incoming": "incoming-120"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "hit": 119,
+      "clock": "01:59",
+      "lines": [
+        "Tern inbound · East exit.",
+        "Petrel · Damaged.",
+        "Sonar · Possible torpedo.",
+        "Fjord leaves for pilot · Puffin stays with Bergen."
+      ],
+      "warning": [
+        {
+          "top": 95.09375,
+          "bottom": 119.53125
+        }
+      ],
+      "saved": "5f045b6f0f81724c5d494c4b160dc447edf20cf76c273a9c516f64320b823974",
+      "sweep": {
+        "lane": "main",
+        "enter": 1886,
+        "clear": 2056,
+        "announced": true
+      },
+      "incoming": "incoming-119"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "hit": 121,
+      "clock": "02:01",
+      "lines": [
+        "Tern weighing anchor for East exit.",
+        "Petrel · Damaged.",
+        "Sonar · Possible torpedo."
+      ],
+      "warning": [
+        {
+          "top": 95.09375,
+          "bottom": 119.53125
+        }
+      ],
+      "saved": "f5c2292aad1eea4e8f59485d244be4ffe6c9d7ed2347ecb192ccb38fcccb4142",
+      "sweep": {
+        "lane": "main",
+        "enter": 1890,
+        "clear": 2059,
+        "announced": true
+      },
+      "incoming": "incoming-121"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -2680,3 +2680,21 @@ Two independent Astra 6.3 readers each saw one 1440×900 frame. The [control rea
 [Four earlier runs](evidence/port-weapons/prior.json) matched [four revised runs](evidence/port-weapons/after.json) in every recorded field except the changed sentence. Each Ames history used pointer at 1440×900/120% and Enter at [1920×1080/150%](evidence/port-weapons/large.jpg). Back restored focus and preserved the original save bytes. Sailing matched each frozen second departure. Both buttons fit, and each preview had zero panel overflow.
 
 [Fourteen patrols](evidence/port-weapons/hunt.json) checked departure, reload, Weapons, Orders and Battle orders. Six had no available target and disabled all three weapon choices. The other eight retained their eligible ships and weapons. All 472 focused tests passed. Rebuild with `npm run build && npm run offline`, then run `node tools/stand-down.mjs` and `node tools/next-hunt.mjs` with separate OUT directories. The earlier run used f350719c and its own stand-down script.
+
+## What does Tern do at relief release?
+
+#397 #6 · Reid’s second patrol, 19 June. Kelda is under repair. Tern escorts Petrel until 02:00 elapsed. We varied the time of a Single hit by one second on either side of release. All three cases assign one East exit crossing. Petrel’s possible torpedo has its own event linked to the outgoing order. There is no simultaneous depth-charge response. This comparison makes no change to which ships can retaliate.
+
+| Petrel damaged | Tern at impact | Next step |
+| --- | --- | --- |
+| [01:59](evidence/tern-release/tern-119.json) | Relief interrupted while under way | Continues to East exit |
+| [02:00](evidence/tern-release/tern-120.json) | Stops at the roadstead before impact on the same tick | Weighs anchor and heads for East exit |
+| [02:01](evidence/tern-release/tern-121.json) | Already at anchor | Weighs anchor and heads for East exit |
+
+The [previous Watch](evidence/tern-release/prior.jpg) said “inbound” even at zero speed. The [first revision](evidence/tern-release/first.jpg) applies the existing weighing-anchor message to released relief duty. Independent Astra 6.3 readers each saw one frame. The first assumed Tern was moving and the second expected departure. Both quoted “No threat” from a longer sonar line clipped by the scroll area. That fragment could be read as an all-clear. The compact report now says “Sonar · Possible torpedo.” The separate crew warning still says “Unconfirmed. Keep watch.”
+
+A third reader saw the [shorter line](evidence/tern-release/compact.jpg) and understood the possible threat but questioned whether it was a separate weapon heading toward Sable. The threat is unconfirmed at this point. Even on one line the text rectangle extended 4.25 CSS pixels past the list on the laptop. The left-side Watch now uses its existing compact row padding at laptop heights. See [1440×900/120%](evidence/tern-release/watch.jpg) and [1920×1080/150%](evidence/tern-release/large.jpg). The [chart and exterior bounds checks](evidence/tern-release/bounds.json) used tools/watch-bounds.mjs with the second size changed to 1920×1080/150% for this run. Scrolling, keyboard navigation and returning focus passed in all four cases.
+
+The [regression tests](../petrel-reassignment.test.js) cover one step after Continue, anonymous Tern, one sweep and damage through 67 seconds after each impact. The anonymous check removes Tern’s identification in a test copy. The desktop checks use unmodified journals. 177 focused tests passed.
+
+[Six baseline](evidence/tern-release/prior.json) and [six final](evidence/tern-release/verified.json) muted Chromium runs resumed one second before impact, advanced through it, opened Watch, saved and reopened Watch. Save hashes, crossing windows and incoming IDs matched. The warning cleared the list bottom by 5.75 CSS pixels on the laptop and 119.53 on the desktop. Earlier journals reconstruct the revised text on replay. Use `npm run build && npm run offline && node tools/tern-release.mjs`. For the earlier build use `BUILD=path/to/74877d65.html OUT=results/tern-base node tools/tern-release.mjs --prior`. No human playtest or M2 measurement here.

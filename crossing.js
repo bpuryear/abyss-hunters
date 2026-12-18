@@ -95,7 +95,9 @@ export function updateCrossing(s){
     }
   }else if(!pass.announced){
     pass.announced=true
-    if(b.passage?.escortDuty==='impact'&&v.atAnchor&&b.seen164?.[v.id])
+    // Relief can end on the impact tick. Tern starts moving next tick.
+    const anchoredDuty=b.passage?.escortDuty==='impact'||b.passage?.phase==='released'
+    if(anchoredDuty&&v.atAnchor&&b.seen164?.[v.id])
       return name+' weighing anchor for '+gate.name+'.'
     return name+' inbound · '+gate.name+'.'
   }

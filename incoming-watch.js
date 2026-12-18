@@ -13,7 +13,7 @@ export function warnIncoming(s,report){
   const b=s.battle
   if(b.incoming!==null)return
   b.incoming={id:'incoming-'+s.time,orderId:b.weapon.id,phase:'possible',warning:s.time,history:[]}
-  announce(s,report,'Sonar · Possible torpedo. No threat confirmed.')
+  announce(s,report,'Sonar · Possible torpedo.')
 }
 
 export function launchHold(s){

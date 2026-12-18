@@ -180,3 +180,43 @@ test('seeing only Tern cannot reveal Petrel at release',()=>{
   assert.equal(s.log[0],'Tern · At anchor.')
   assert.ok(!watchView(s).contacts.some(v=>v.id==='C04'))
 })
+
+for(const hit of [119,120,121])test('Tern switches to one crossing on Petrel impact at '+hit,()=>{
+  const port=archived('faslane-service/1440-damaged-port')
+  const {state:s,inputs}=archived('tern-release/tern-'+hit).replay
+  const b=s.battle,weapon=b.weapon.id
+  assert.equal(s.time,hit-1)
+  assert.equal(b.passage.releaseAt,120)
+  assert.ok(!b.sweep)
+  const unseen=structuredClone(s)
+  delete unseen.battle.seen164.C06
+  for(const state of [s,unseen]){step(state);respond(state)}
+  const reports=state=>state.log.filter((_,i)=>state.logTimes[i]===hit)
+  assert.deepEqual(reports(unseen).filter(line=>/Tern|anchor|inbound/.test(line)),['Unidentified vessel inbound · East exit.'])
+  assert.deepEqual(unseen.battle.sweep,b.sweep)
+  assert.equal(b.passage.phase,hit<120?'interrupted':'released')
+  assert.equal(b.incoming.id,'incoming-'+hit)
+  assert.equal(b.incoming.orderId,weapon)
+  assert.equal(b.response,null)
+  assert.equal(reports(s).filter(line=>line==='Sonar · Possible torpedo.').length,1)
+  assert.equal(reports(s).filter(line=>line.includes('Tern at anchor')).length,Number(hit===120))
+  assert.deepEqual(reports(s).filter(line=>line.includes('East exit')),[
+    hit<120?'Tern inbound · East exit.':'Tern weighing anchor for East exit.'
+  ])
+  const replay=checkSave(port,s,inputs,111)
+  const tern=replay.contacts.find(v=>v.id==='C06'),expected={...tern}
+  assert.equal(!!tern.atAnchor,hit>=120)
+  assert.ok(moveEscort({battle:replay.battle,time:hit+1},expected))
+  const motion=({x,y,heading,speed})=>[x,y,heading,speed]
+  step(replay)
+  respond(replay)
+  assert.equal(tern.atAnchor,undefined)
+  assert.deepEqual(motion(tern),motion(expected))
+  for(let time=hit+2;time<=hit+67;time++){step(replay);respond(replay)}
+  assert.equal(replay.battle.response,null)
+  assert.equal(replay.battle.incoming.id,b.incoming.id)
+  assert.deepEqual(replay.battle.sweep,b.sweep)
+  assert.equal(replay.battle.combatReports.filter(r=>r.line.includes('Sable hit.')).length,
+    Number(replay.battle.incoming.phase==='hit'))
+  checkSave(port,replay,inputs,111)
+})

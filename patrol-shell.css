@@ -436,6 +436,10 @@
        the largest helm dial, boat identity bar and bottom margin. */
     --watch-top:112px;
     --watch-bottom:104px;
+    /* Keep three single-line reports legible above the laptop helm. */
+    @media(max-height:940px){
+      & #watchHistory[data-side=left] #allLog div{padding-block:5px}
+    }
     &:has(#watchHistory[data-side=left]){
       --watch-top:144px;
       --watch-bottom:196px
