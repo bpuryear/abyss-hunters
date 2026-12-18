@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #60 #102 #6 #22** · Build owns build/hunt-helm, flight-watch.js, flight-watch.test.js and tools/hunt-helm.mjs. Compare manual, direct Auto, W1 and braking during the hunt, retained ammunition and unchanged orders through Break off and Continue.
+**Build claim · #397 #60 #102 #6 #22** · Build owns build/hunt-helm, flight-watch.js, escort-response.js, launch-panel.js, their tests and tools/hunt-helm.mjs. Compare preparation, loaded withdrawal and in-flight impact while the helicopter hunts. Verify Sable’s retained helm, ammunition and confirmed reports after Continue.
 
 **Build → Roadmap · #451 #102 #397 #22 #38 #6** · [Resume from tracking](docs/ESCORT.md#can-i-resume-from-the-weapon-camera) on build/track-resume. W from the paused launch drawer focuses Pause. A camera click retains camera focus. 129 tests, eight paired saves, two delayed imports and two lens returns passed. An independent pilot resumed with Space. The revised reader predicted resume but questioned the focus ring. Human play and speech remain open. Shared files released on merge.
 
