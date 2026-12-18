@@ -69,7 +69,7 @@ def rig(meta):
     x,y,z,size=json.loads(meta.read_text())
     design=None
     if name in ('type21','bristol','leander','tribal','river','flower','tclass'):design='whiteEnsign'
-    if name in ('grisha','petya','kashin','kresta1','kresta2','kiev'):design='sovietEnsign'
+    if name in ('grisha','petya','kashin','kresta1','kresta2','kiev','kirov'):design='sovietEnsign'
     if name in ('z36','viic'):design='navalCross'
     if name in ('ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'):design='ensign'
     if name in ('gato','essex','casablanca','cimarron','lst'):design='ensign48'

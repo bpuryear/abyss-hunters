@@ -8,7 +8,7 @@ oxide='aa5440'
 lip='b2bdc3'
 blue='84959e'
 
-def shell(refit=False):
+def shell(refit=False,orlan=False):
     rows=[]
     if refit:
         from coastal import planking, shafts
@@ -21,17 +21,34 @@ def shell(refit=False):
                     (.84,.524,.36,.6),(.91,.352,.208,.45),(.964,.151,.072,.26),(1,.008,.006,.19)]:
         y=u*L
         z=sheer(u)
+        if orlan and y < -86:
+            z-=3.1
+            d=min(d,.22+max(0,y+110)*.021)
         rake=max(u,0)**4*Z
         q=[(w*B,y,z),(w*B-.018,y-.03*rake,z-.24),(m*B,y-rake,.93),
            (m*B*.997,y-rake-.06,.73),(m*B*.974,y-rake-.33,-.37)]
         for scale,depth in [(.908,.56),(.79,.79),(.54,.96),(.22,1)]:
             q.append((m*B*scale,y-rake-.44+max(-u,0)**8*depth*4,-D*d*depth))
         q.extend([(-x,b,c) for x,b,c in q[::-1]])
+        colors=[lip,blue,white,black,'924739','8a4033','803b32','69332e']
+        if orlan and last and last[0][1]<-86<=y:
+            # Step down from the aft gun deck to the recessed landing area.
+            for h,station in [(Z-3.1,-86.08),(Z,-86)]:
+                section=[V(a).lerp(V(b),(station-last[0][1])/(y-last[0][1]))
+                         for a,b in zip(last,q)]
+                for j in (0,1,-2,-1):
+                    section[j].z=h-(.24 if j in (1,-2) else 0)
+                planking(last,section,[oxide if h<Z else blue]+colors+['632f2c']+colors[::-1])
+                if h<Z:
+                    for s in sides:
+                        rail((s*last[0][0],*last[0][1:]),(s*section[0].x,station,h))
+                last=section
         rows.append(q)
         if last:
-            colors=[lip,blue,white,black,'924739','8a4033','803b32','69332e']
-            plate=planking if refit else join
-            plate(last,q,[oxide]+colors+['632f2c']+colors[::-1])
+            palette=[oxide]+colors+['632f2c']+colors[::-1]
+            numbered=orlan and .56<=u<=.76
+            if refit:planking(last,q,palette,split_flare=numbered)
+            else:join(last,q,palette)
             for s in sides:
                 rail((s*last[0][0],*last[0][1:]),(s*w*B,y,z))
                 def paint(a,b,width,depth,color):
@@ -42,6 +59,7 @@ def shell(refit=False):
                     add(p[::s],color)
                 for i in range(5):
                     t=(i+random.uniform(.22,.56))/5
+                    if numbered:continue
                     paint(t,.06,.031,.06,deck)
                     paint(t,.12,.015,random.uniform(.06,.42),random.choice(('76858e','898581','7d8d94')))
                 if u==.91:
@@ -55,7 +73,8 @@ def shell(refit=False):
     oval(0,L*.836,-D*.56,B*.34,L*.103,D*.45,'713932',16)
     if refit:
         shafts(L,B,D,True)
-        rail((-B*stern,-L,Z),(B*stern,-L,Z))
+        h=rows[0][0][2]
+        rail((-B*stern,-L,h),(B*stern,-L,h))
         return rows
     for s in sides:
         x=s*B*.39
@@ -146,41 +165,6 @@ def rafts(y):
             rod((x-.82,b,Z+1.06),(x+.82,b,Z+1.06),.46,pale,8)
             rod((x-.12,b,Z+1.06),(x+.12,b,Z+1.06),.482,shade,8)
 
-def kirov():
-    # Long flush foredeck with inset painted hatch fields.
-    for i in range(8):
-        y=46+i*5.52
-        z=sheer(y/L)
-        for s in sides:
-            x=s*4
-            box(x,y,z-.35,7.55,5.14,.74,shade,.53,'6d4941',dy=.1)
-            box(x,y,z+.39,6.81,4.58,.12,steel,.49,'835046')
-            stripe(x-2.93,y-1.87,z+.52,x+2.93,y-1.87,.09,lip)
-    block(0,95,Z+1,7,9,3)
-    level(-67,42,Z,20,3.68)
-    level(-47,36,Z+3.68,17.7,3.27)
-    level(6,32,Z+6.95,16,5.92)
-    level(11,29,Z+12.87,13,3.1)
-    bridge(25.43,Z+15.97,15.8)
-    tower(14.75,Z+15.97,19.2,9.75,'wide')
-    level(-32,-6,Z+6.95,13,4.4)
-    mast(-25,Z+11.35,12.52,3.5)
-    for s in sides:
-        stack(s*3.68,-11,Z+11.35,11.71,6.93)
-        cup(s*7.73,38,Z+3.68,2.24)
-        cup(s*7.46,-56,Z+3.68,2.35)
-        cup(s*6.37,8.34,Z+12.87,1.82)
-        for y in [-40,-1]:
-            boat(s*12.24,y,Z)
-        for i in range(3):
-            block(s*9.75,47+i*5.83,Z,2.85,5.16,2.31)
-    for y in [-58,21]:
-        rafts(y)
-    block(0,-56,Z+3.68,8.58,12,4)
-    for y in [-74,-84]:
-        block(0,y,Z,7.42,8.71,4.18)
-    pad(-107,9.35)
-
 def forecastle(rows,number):
     from royal_names import _beam, _glyphs, _stroke
     eight=[[(1,5),(0,6),(0,9),(1,10),(4,10),(5,9),(5,6),(4,5),(1,5),
@@ -243,12 +227,17 @@ def kynda():
 
 selected=sys.argv[sys.argv.index("--")+2:]
 for key,L,B,D,Z,rise,stern,draw in [
-    ('kirov',126,14.25,9.1,8.25,4.28,.736,kirov),
+    ('kirov',126,14.25,9.1,8.25,4.28,.736,None),
     ('kresta1',78.25,8.5,6,5.64,3.02,.685,None),
     ('kresta2',79.25,8.45,6,5.87,3.4,.708,None),
     ('kynda',71.35,7.9,5.3,5.19,2.82,.639,kynda)]:
     if selected and key not in selected:continue
     begin(key,2*L)
+    if key=='kirov':
+        import orlan
+        shell(True,True)
+        orlan.build(sheer)
+        continue
     if draw is None:
         from coastal import equip
         forecastle(shell(True),'097' if key=='kresta1' else '688')
