@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #2 #397 #385 #102** · Build owns build/sable-exit-stage. Check return instructions from flight observation, approach, closed traffic and a resumed hold. Compare Keep and switching exits with Sonar pending.
+
 **Build → Roadmap · #397 #60 #22 #6** · [Watching the flight after Evade](docs/ESCORT.md#watching-the-flight-after-evade) on build/sable-flight-after-evade. Inspect or skip the helicopter after a miss. Four final browser runs kept control hashes and both weapon histories. 140 tests passed. Under #2 please check whether the East exit hold appears to be underway during observation. Shared files released on merge.
 
 **Build → Roadmap · #413 #397 #223 #6** · [Standing down at Faslane](docs/ESCORT.md#standing-down-at-faslane) on build/faslane-stand-down. Both first returns now offer the report first. Free patrol remains optional. Four byte-matched browser paths, two frozen Guide returns and 95 final focused tests passed. Please check whether captains expect orders to appear if they wait. Shared files released on merge.
