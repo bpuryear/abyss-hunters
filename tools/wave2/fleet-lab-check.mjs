@@ -43,6 +43,13 @@ try{
   assert.equal(await page.inputValue('#rig'),'5')
   assert.equal(await page.isVisible('#save'),false)
   assert.ok(before.equals(await page.locator('#view').screenshot()),'cancel must restore station')
+  assert.equal(await page.locator('#equipment option').count(),46)
+  await page.selectOption('#equipment','Mk 26')
+  assert.equal(await page.locator('#list button').count(),3)
+  await page.click('[data-model=kidd]')
+  assert.equal(await page.inputValue('#rig'),'1')
+  await capture('Kidd')
+  await page.selectOption('#equipment','')
   await page.selectOption('#era','1944')
   await page.selectOption('#role','Carrier')
   assert.equal(await page.locator('#list button').count(),2)
@@ -54,6 +61,12 @@ try{
   await page.selectOption('#role','')
   await page.setViewportSize({width:390,height:844})
   await capture('Essex')
+  await page.selectOption('#equipment','Sea Cat')
+  assert.equal(await page.locator('#mobile option').count(),3)
+  await page.selectOption('#mobile','type21')
+  assert.equal(await page.inputValue('#rig'),'1')
+  await capture('Amazon')
+  await page.selectOption('#equipment','')
   const rows=[]
   for(const u of navalRegister){
     const h=hulls[u.model]
@@ -123,8 +136,15 @@ try{
       }
     }
     assert.equal(plates.length,rows.reduce((n,r)=>n+r.parts,0))
+    assert.ok(plates.every(p=>!p.label.includes('Station')))
     await writeFile(dir+'/index.json',JSON.stringify(plates,null,2))
     console.log(plates.length,'station captures')
+  }
+  // Navigate as the contact sheet does, including a malformed station link.
+  for(const [hash,ship,selection] of [['tribal/5','Tribal','4'],['type21/2','Type 21','1'],['viic/999','Type VIIC','']]){
+    await page.evaluate(hash=>{location.hash=hash},hash)
+    await page.waitForFunction(ship=>document.querySelector('h1').textContent===ship,ship)
+    assert.equal(await page.inputValue('#rig'),selection)
   }
   assert.deepEqual(errors,[])
 }finally{await browser.close()}

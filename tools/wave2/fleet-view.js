@@ -4,7 +4,7 @@ import {navalRegister} from '../../naval-register.js'
 import {navalModel,skySheen} from '../../models/naval.js'
 import {weatherHull} from '../../weathering.js'
 import hulls from '../../models/naval.json' with {type:'json'}
-import {stationName} from './fleet-stations.js'
+import {stationList,stationEye} from './fleet-stations.js'
 import {fleetTimer} from './fleet-timer.mjs'
 
 const get=id=>document.getElementById(id)
@@ -39,6 +39,15 @@ function start(renderer){
   const roster=[...navalRegister].sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name,'en'))
   const search=get('search'),era=get('era'),role=get('role'),list=get('list'),mobile=get('mobile')
   const rig=get('rig'),play=get('play'),clock=get('clock'),bench=get('bench'),save=get('save')
+  const equipment=get('equipment')
+  const catalogue=new Map(roster.map(({model})=>[model,stationList(model,hulls[model])]))
+  const counts=new Map()
+  for(const stations of catalogue.values()){
+    for(const {name} of stations)counts.set(name,(counts.get(name)??0)+1)
+  }
+  for(const name of [...counts.keys()].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){
+    equipment.add(new Option(name+' ('+counts.get(name)+')',name))
+  }
   const shots=[...document.querySelectorAll('[data-shot]')]
   const views={Quarter:[1,.36,-.62],Beam:[1,0,0],Bow:[0,.016,-1],Plan:[.001,1,0]}
   let unit,root,parts,full=true,t=0,playing=false,dirty=true,run=null,shot='Quarter'
@@ -54,6 +63,7 @@ function start(renderer){
   function filter(){
     const terms=search.value.trim().toLowerCase().split(/\s+/)
     const matches=roster.filter(u=>(!era.value||u.year===+era.value)&&(!role.value||role.value===u.role)
+      &&(!equipment.value||catalogue.get(u.model).some(part=>part.name===equipment.value))
       &&terms.every(x=>[u.name,u.model,u.year,u.role,u.nation].join(' ').toLowerCase().includes(x)))
     get('count').value=matches.length+' / '+roster.length
     mobile.replaceChildren(new Option(matches.length?'Select vessel ('+matches.length+')':'No matches',''))
@@ -70,10 +80,15 @@ function start(renderer){
       mobile.add(new Option(u.name+' · '+u.nation+' '+u.year,u.model))
       if(u===unit)mobile.value=u.model
     }
+    return matches
   }
   for(const y of new Set(roster.map(u=>u.year)))era.add(new Option(y,y))
   for(const r of [...new Set(roster.map(u=>u.role))].sort())role.add(new Option(r,r))
   search.oninput=era.onchange=role.onchange=filter
+  equipment.onchange=()=>{
+    const matches=filter()
+    if(equipment.value&&matches.length)select(matches.includes(unit)?unit:matches[0])
+  }
   mobile.onchange=()=>{if(mobile.value)select(roster.find(u=>u.model===mobile.value))}
   function select(u){
     if(root){
@@ -88,19 +103,9 @@ function start(renderer){
     root=weatherHull(navalModel(u))
     skySheen(root)
     scene.add(root)
-    const data=hulls[u.model]
-    parts=[]
+    parts=catalogue.get(u.model)
     rig.replaceChildren(new Option('Deck details',''))
-    function add(name,part){
-      rig.add(new Option(name,String(parts.length)))
-      parts.push(part)
-    }
-    data.batteries?.forEach((p,i,batteries)=>{
-      const side=p.base[0]>1?' · starboard':p.base[0]<-1?' · port':''
-      add((i+1)+' · '+stationName(u.model,p,i,batteries)+side,p)
-    })
-    data.scanners?.forEach((p,i)=>add('Scanner '+(i+1),p))
-    if(data.lift)add('Aircraft lift',data.lift)
+    parts.forEach(({label},index)=>rig.add(new Option(label,String(index))))
     rig.hidden=!parts.length
     get('identity').textContent=[u.year,u.nation,u.role].join('  ·  ')
     document.querySelector('h1').textContent=u.name
@@ -111,7 +116,9 @@ function start(renderer){
     playing=false
     t=0
     detail(true)
-    focus('Quarter')
+    const index=parts.findIndex(item=>item.name===equipment.value)
+    if(index>=0)rig.value=String(index)
+    focus(index>=0?'Station':'Quarter')
   }
 
   function size(w,h){
@@ -126,13 +133,14 @@ function start(renderer){
   }
   // Frame the real vertices in camera space. A long ship's near bow needs
   // extra room in perspective. A mast or a near sponson can set the limit.
-  function frame(view,part){
+  function frame(view,station){
+    const part=station?.part
     const pos=root.children[0].geometry.attributes.position
     const [lo,hi]=part?[part.range[0],part.range.at(-1)]:[0,pos.count]
     const box=new T.Box3(),p=new T.Vector3()
     for(let i=lo;i<hi;i++)box.expandByPoint(p.fromBufferAttribute(pos,i))
     const center=box.getCenter(new T.Vector3())
-    const eye=new T.Vector3(...(part?[Math.sign(center.x)||1,.67,center.z>0?.8:-.8]:views[view])).normalize()
+    const eye=new T.Vector3(...(part?stationEye(unit.model,+rig.value,station.name,center):views[view])).normalize()
     const right=new T.Vector3().crossVectors(camera.up,eye).normalize()
     const up=new T.Vector3().crossVectors(eye,right)
     const f=Math.tan(camera.fov*Math.PI/360)
@@ -310,10 +318,24 @@ function start(renderer){
     const ms=r.passes.map(p=>(timed?p.gpuP95:p.cpuP95).toFixed(2)).join(' → ')
     stop((!timed?'Diagnostic · ':'')+'Full → reduced · '+(timed?'GPU':'CPU submit')+' p95 '+ms+' ms')
   }
+  // The offline contact sheet links to one-based positions in inspection order.
+  function openPlate(){
+    const [id,number]=location.hash.slice(1).split('/')
+    const target=roster.find(u=>u.model===id)
+    if(!target&&unit)return
+    stop('Comparison cancelled')
+    search.value=role.value=era.value=equipment.value=''
+    filter()
+    select(target??roster.find(u=>u.model==='kirov'))
+    if(target&&Number.isInteger(+number)&&+number>=1&&+number<=parts.length){
+      rig.value=String(+number-1)
+      focus('Station')
+    }
+    list.querySelector('[aria-current=true]').scrollIntoView({block:'center'})
+  }
   resize()
-  filter()
-  select(roster.find(u=>u.model==='kirov'))
-  list.querySelector('[aria-current=true]').scrollIntoView({block:'center'})
+  openPlate()
+  window.addEventListener('hashchange',openPlate)
   let last
   renderer.setAnimationLoop(now=>{
     const dt=last===undefined?0:Math.min(.1,(now-last)/1000)

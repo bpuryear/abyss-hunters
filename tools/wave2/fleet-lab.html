@@ -43,7 +43,7 @@ h1{font-size:clamp(29px,3vw,58px);line-height:1.1;margin:4px 0;letter-spacing:-.
 #hints{bottom:4%;align-items:end}
 #dimensions{text-align:right;line-height:1.65}
 nav,footer,#transport{padding:14px 2.5%;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:9px}
-nav select{max-width:210px}
+nav select{max-width:255px}
 #clock{flex:1;min-width:65px;accent-color:var(--gold);padding:0}
 #play{width:76px}
 #time{width:66px}
@@ -66,9 +66,9 @@ main{flex-direction:column;height:auto;min-height:0}
 aside{width:auto;border:0;padding:10px;gap:7px}aside label,#list{display:none}
 aside .row>*{flex:1}#mobile{display:block;width:100%}
 #stage{min-height:clamp(286px,43dvh,470px)}
-#title{top:16px}#dimensions{font-size:10px}#hints{bottom:14px}
+#title{top:16px}#dimensions{font-size:10px}.close #dimensions,.close #identity{display:none}.close #title>div{max-width:100%}.close h1{font-size:16px}#shot{font-size:11px}#hints{bottom:14px}
 nav,footer,#transport{padding:10px}
-#geometry{width:100%;text-align:left}#rig{max-width:175px}nav .push{margin-left:0}
+#geometry{width:100%;text-align:left}#rig{max-width:calc(100% - 141px)}nav .push{margin-left:0}
 footer div{width:100%}footer button.push{margin-left:0}
 }
 @media(min-width:761px){#mobile{display:none}}
@@ -87,6 +87,7 @@ footer div{width:100%}footer button.push{margin-left:0}
 <select id="era" aria-label="Year"><option value="">All years</option></select>
 <select id="role" aria-label="Role"><option value="">All roles</option></select>
 </div>
+<select id="equipment" aria-label="Deck equipment"><option value="">All equipment</option></select>
 <select id="mobile" aria-label="Vessel"></select>
 <div id="list"></div>
 </aside>
