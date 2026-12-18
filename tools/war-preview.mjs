@@ -13,6 +13,7 @@ import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/war-preview',url='http://localhost/play'
 const crossing=process.argv.includes('--crossing')
+const trafficControl=process.argv.includes('--traffic-control')
 const compare=process.argv.includes('--compare')
 const returning=compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
@@ -31,7 +32,7 @@ function journal(west,pending,booked){
     order(state,'guide')
     record(inputs,state,'guide')
     assert.ok(state.battle.guided)
-    while(state.time<1500&&!state.result&&(crossing?state.time<943:state.battle.plan.seconds!==state.goal.hold-1)){
+    while(state.time<1500&&!state.result&&(crossing?state.time<(booked?900:943):state.battle.plan.seconds!==state.goal.hold-1)){
       step(state)
       respond(state)
     }
@@ -96,7 +97,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     await shot('title')
     assert.ok(row.hint.includes(exit+' selected'))
     assert.doesNotMatch(row.hint,/Tern/i)
-    if(booked&&!baseline)assert.match(row.hint,/West exit selected · East exit booked/)
+    if(booked&&!baseline)assert.match(row.hint,trafficControl?/West exit selected · East exit booked/:/West exit selected.*\nEast exit booked for Sable/)
     else assert.doesNotMatch(row.hint,/booked/i)
     if(!flight){
       assert.match(row.hint,/VLS 1 ready/)
@@ -145,12 +146,18 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       return
     }
     if(crossing){
-      assert.equal(row.clock,'15:43')
+      assert.equal(row.clock,booked?'15:00':'15:43')
+      assert.match(row.hint,trafficControl?/Chart paused/:/Chart and timers paused/)
+      assert.equal(row.hint.includes('West exit selected · Hold blocked · Convoy · Bergen in circle'),!trafficControl)
+      assert.equal(row.hint.includes('East exit booked for Sable · Closed · Crossing traffic · 4 s left'),booked&&!trafficControl)
       assert.match(row.task,/West exit · Hold blocked/)
       assert.equal(row.next,'Report in 12 s')
       await p.locator('#patrolTaskNow').press('Enter')
       row.orders=await p.innerText('#orderDetails')
       assert.match(row.orders,/Bergen in circle/)
+      assert.equal(row.orders.includes('Booked for Sable'),booked)
+      assert.equal(row.orders.includes('Crossing traffic · 4 s left'),booked)
+      assert.ok(row.orders.includes(row.hint.split('\n').find(line=>line.startsWith('Return deadline'))))
       assert.match(row.orders,/You may return with the objective incomplete/)
       // Allow the desk to reserve the measured watch message on the next frame.
       await p.clock.fastForward(100)
@@ -170,6 +177,16 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.ok(Object.values(row.gaps).every(px=>px>=6))
       await p.locator('#deskClose').press('Enter')
       await p.locator('[data-act=pause]:visible').press('Enter')
+      if(booked){
+        for(let i=0;i<4;i++)await p.clock.fastForward(1000)
+        assert.equal(await p.innerText('#clock'),'15:04')
+        assert.equal(await p.innerText('#nextChange'),'Report in 8 s')
+        await p.locator('#patrolTaskNow').press('Enter')
+        row.reopened=await p.innerText('#orderDetails')
+        assert.match(row.reopened,/Bergen in circle/)
+        assert.match(row.reopened,/Booked for Sable · Hold 90 s\nOpen/)
+        return
+      }
       await p.clock.fastForward(1000)
       row.credited=await p.innerText('#patrolTaskNow')
       assert.match(row.credited,/Stay in circle · 1 \/ 210 s/)
@@ -282,8 +299,9 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
   }finally{await p.close()}
 }
 try{
-  for(const size of [[1440,900,120],[1920,1080,150]]){
-    if(crossing){await run(...size,true,true);continue}
+  const sizes=process.argv.includes('--laptop')?[[1280,720,100]]:[[1440,900,120],[1920,1080,150]]
+  for(const size of sizes){
+    if(crossing){await run(...size,true,true);await run(...size,true,true,false,true);continue}
     if(process.argv.includes('--outgoing')){
       for(const kind of ['vls','single'])for(const age of [0,1])await run(...size,false,true,false,false,{kind,age})
       continue

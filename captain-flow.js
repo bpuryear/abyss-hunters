@@ -1,11 +1,12 @@
 import {incomingCall,launchHold} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall,holdingFire} from './escort-response.js'
+import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
 import {patchCause,patchOffer} from './patch.js'
 import {warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
-import {campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
+import {trafficUTC,campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {captainKey,loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
@@ -122,7 +123,23 @@ export function warHint({career,replay,reports}){
   const hold=launchHold(s)
   const withdrawn=holdingFire(b)
   const vls=b.vlsSpent?'spent':hold||withdrawn||b.pending?'1 aboard':'1 ready'
-  const booking=b.exitBooking?' · '+b.traffic[b.exitBooking.lane].name+' booked':''
+  const selected=b.traffic.diverted?'alternate':'main'
+  const reserved=b.exitBooking?.lane
+  // A booking fixes the hold duration. Traffic may still block either circle.
+  const lane=laneReadout(s,selected,trafficUTC)
+  const route=lane.title+' selected'+(reserved===selected?' and booked for Sable':'')
+  const paused='Chart and timers paused'
+  const summary=[]
+  if(!reserved&&!lane.closed)summary.push(paused+' · '+route+' · VLS '+vls)
+  else{
+    summary.push(paused+' · VLS '+vls)
+    const reason=lane.text.replace(/^(Blocked|Closed) · /,'')
+    summary.push(route+(lane.closed?' · Hold blocked · '+reason:''))
+    if(reserved&&reserved!==selected){
+      const other=laneReadout(s,reserved,trafficUTC)
+      summary.push(other.title+' booked for Sable'+(other.closed?' · '+other.text:''))
+    }
+  }
   const offer=patchOffer(s)
   if(offer){
     const seconds=Math.min(offer.left,Math.ceil(s.deadline-s.time))
@@ -154,7 +171,7 @@ export function warHint({career,replay,reports}){
   return [
     boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
     ...threats,
-    'Chart paused · '+s.goal.name+' selected'+booking+' · VLS '+vls,patrolRemaining(s),
+    ...summary,patrolRemaining(s),
     withdrawn&&!holdExplained&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
   ].filter(Boolean).join('\n')
 }

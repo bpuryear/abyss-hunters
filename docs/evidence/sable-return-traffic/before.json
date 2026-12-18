@@ -1,0 +1,113 @@
+{
+  "baseline": false,
+  "sha256": "f0ce84c14bff4e01d765b432011665c60de6f38552606b749dbdc557aeb63799",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-west-pending",
+      "scale": 120,
+      "journal": "b04852b77a572ac64ce594cdd2f08e244806df93970517dfc849a7ac5b42d438",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:15:43 UTC\nChart paused · West exit selected · VLS 1 ready\nReturn deadline · 23 h 44 min 17 s remaining\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold blocked",
+      "next": "Report in 12 s",
+      "clock": "15:43",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 44 min 17 s remaining\n18 June · 06:15:43 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nConvoy · Bergen in circle\nAlternate · East exit · Hold 12 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nReport in 12 s",
+      "gaps": {
+        "hint": 8,
+        "timer": 88.234375,
+        "tools": 8
+      },
+      "actions": [
+        [
+          "changeLane",
+          true
+        ],
+        [
+          "brief",
+          true
+        ]
+      ],
+      "credited": "Returning via West exit\nStay in circle · 1 / 210 s"
+    },
+    {
+      "id": "1440-diverted",
+      "scale": 120,
+      "journal": "38bd69e7ba3a85a39e627577341b7eab6c55d219299e9c49c87d9bcd07d1efae",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:15:00 UTC\nChart paused · West exit selected · East exit booked · VLS 1 ready\nReturn deadline · 23 h 45 min remaining\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold blocked",
+      "next": "Report in 12 s",
+      "clock": "15:00",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 45 min remaining\n18 June · 06:15:00 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nConvoy · Bergen in circle\nAlternate · East exit · Booked for Sable · Hold 90 s\nClosed · Crossing traffic · 4 s left\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nReport in 12 s",
+      "gaps": {
+        "hint": 8,
+        "timer": 60.390625,
+        "tools": 8
+      },
+      "actions": [
+        [
+          "changeLane",
+          true
+        ],
+        [
+          "brief",
+          true
+        ]
+      ],
+      "reopened": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 44 min 56 s remaining\n18 June · 06:15:04 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nConvoy · Bergen in circle\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nReport in 8 s"
+    },
+    {
+      "id": "1920-west-pending",
+      "scale": 150,
+      "journal": "b04852b77a572ac64ce594cdd2f08e244806df93970517dfc849a7ac5b42d438",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:15:43 UTC\nChart paused · West exit selected · VLS 1 ready\nReturn deadline · 23 h 44 min 17 s remaining\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold blocked",
+      "next": "Report in 12 s",
+      "clock": "15:43",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 44 min 17 s remaining\n18 June · 06:15:43 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nConvoy · Bergen in circle\nAlternate · East exit · Hold 12 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nReport in 12 s",
+      "gaps": {
+        "hint": 8,
+        "timer": 150.84375,
+        "tools": 8.015625
+      },
+      "actions": [
+        [
+          "changeLane",
+          true
+        ],
+        [
+          "brief",
+          true
+        ]
+      ],
+      "credited": "Returning via West exit\nStay in circle · 1 / 210 s"
+    },
+    {
+      "id": "1920-diverted",
+      "scale": 150,
+      "journal": "38bd69e7ba3a85a39e627577341b7eab6c55d219299e9c49c87d9bcd07d1efae",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:15:00 UTC\nChart paused · West exit selected · East exit booked · VLS 1 ready\nReturn deadline · 23 h 45 min remaining\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold blocked",
+      "next": "Report in 12 s",
+      "clock": "15:00",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 45 min remaining\n18 June · 06:15:00 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nConvoy · Bergen in circle\nAlternate · East exit · Booked for Sable · Hold 90 s\nClosed · Crossing traffic · 4 s left\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nReport in 12 s",
+      "gaps": {
+        "hint": 8,
+        "timer": 116.046875,
+        "tools": 8.015625
+      },
+      "actions": [
+        [
+          "changeLane",
+          true
+        ],
+        [
+          "brief",
+          true
+        ]
+      ],
+      "reopened": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 44 min 56 s remaining\n18 June · 06:15:04 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via West exit · Hold 210 s\nConvoy · Bergen in circle\nAlternate · East exit · Booked for Sable · Hold 90 s\nOpen\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nReport in 8 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

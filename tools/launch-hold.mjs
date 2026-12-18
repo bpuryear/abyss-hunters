@@ -81,7 +81,7 @@ async function play(width,height,scale,name){
     assert.match(restored.target,/Order · Petrel/)
     assert.match(restored.stock,/5 torpedoes/)
     if(!baseline){
-      assert.match(row.hint,/Chart paused · .* exit selected/)
+      assert.match(row.hint,/Chart and timers paused · .* exit selected/)
       const pattern={'evade-before':/Possible torpedo/,'close':/Incoming torpedo.*Evade within 7s/,'continue-after':/Torpedo hit Sable/,'evade-after':/Torpedo missed Sable/}
       assert.match(row.hint,pattern[name])
     }

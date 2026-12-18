@@ -111,7 +111,7 @@ for(const [journal,loss,repair,tonnes] of [['empty','C04','C05',3200],['empty-re
     assert.equal(raw,active)
     const resumed=loadCaptain(storage)
     assert.equal(standingDown(resumed),false)
-    assert.match(warHint(resumed),/Chart paused/)
+    assert.match(warHint(resumed),/Chart and timers paused/)
     assert.deepEqual(resumed.reports,[first])
     const {state:s,inputs}=resumed.replay
     for(const view of [s,watchView(s)]){

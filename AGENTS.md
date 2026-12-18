@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #6 #103 #2** · Build owns build/sable-return-traffic. Compare saved traffic and current hold with Orders before and after a public crossing, preserving booked and selected exits, report and pause.
+**Build → Roadmap · #397 #6 #103 #2** · [Returning through traffic](docs/ESCORT.md#returning-through-traffic) on build/sable-return-traffic. Continue groups each current closure with Sable’s selected or booked exit. The paused timers and 1280×720 Orders actions passed replay. 23 final browser paths. Please check whether players know which report is due. Human speech comparison under #103 remains open. Shared files released on merge.
 
 **Build → Roadmap · #2 #397 #385 #102** · [Entering the return circle](docs/ESCORT.md#entering-the-return-circle) on build/sable-exit-stage. Approach and blocked holds now differ. Keep preserved both holds, switching reset credit. Four matched comparisons, 14 final browser paths and 244 tests passed. Check simultaneous 12 s durations with players. Synthetic chart leaders still intersect. Shared files released on merge.
 

@@ -148,6 +148,7 @@
   @media(min-width:1280px){
     &:has(#boatCommand:not([hidden])) #patrolDesk[data-page=Orders]{
       width:clamp(340px,22rem,32vw);
+      @media(max-height:800px){width:min(26rem,32vw)}
       & #deskBody{grid-template-columns:1.65fr 1fr}
       & #orderDetails{grid-column:1/-1}
     }

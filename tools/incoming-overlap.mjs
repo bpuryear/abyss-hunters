@@ -186,7 +186,7 @@ async function play(browser,choice){
       }
     }
     if(!baseline){
-      assert.match(run.hint,/Chart paused · .* exit selected/)
+      assert.match(run.hint,/Chart and timers paused · .* exit selected/)
       assert.match(run.hint,/VLS 1 aboard/)
       assert.match(run.hint,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
       if(evade)assert.match(run.hint,/Evade blocks Sable’s launches · 40s left/)

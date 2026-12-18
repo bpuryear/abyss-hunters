@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
 import {patrolTask} from './patrol-task.js'
+import {warHint} from './captain-flow.js'
 import {careerTask} from './captain-watch.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
@@ -372,6 +373,28 @@ for(const kind of ['single','heavy','vls'])test(kind+' reports stay separate fro
   reload()
 })
 
+const preview=s=>warHint({career:{name:'Reid'},replay:{state:s}})
+
+test('Continue distinguishes simultaneous closures from Sable’s booking',()=>{
+  const {s,issue,wait,reload}=patrol('raider')
+  issue('bookExit')
+  assert.match(preview(s),/East exit selected and booked for Sable/)
+  assert.equal(preview(s).match(/East exit/g).length,1)
+  issue('selectExit')
+  issue('guide')
+  wait(900)
+  issue('survey','Sonar')
+  reload()
+  assert.match(preview(s),/Chart and timers paused/)
+  assert.match(preview(s),/West exit selected · Hold blocked · Convoy · Bergen in circle/)
+  assert.match(preview(s),/East exit booked for Sable · Closed · Crossing traffic · 4 s left/)
+  wait(4)
+  assert.doesNotMatch(preview(s),/Crossing traffic/)
+  assert.match(preview(s),/Bergen in circle/)
+  assert.match(preview(s),/Report in 8 s/)
+  reload()
+})
+
 test('West arrival earns nothing while Bergen occupies the circle, including on reload',()=>{
   const {s,issue,wait,reload}=patrol('raider')
   const hud=()=>patrolTask(watchView(s))
@@ -385,6 +408,7 @@ test('West arrival earns nothing while Bergen occupies the circle, including on 
   assert.ok(Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius)
   assert.equal(hud().deadline,'West exit · Hold blocked')
   assert.match(hud().orders,/Bergen in circle/)
+  assert.match(preview(s),/Hold blocked · Convoy · Bergen in circle/)
   assert.match(hud().orders,/You may return with the objective incomplete/)
   assert.equal(s.battle.plan.seconds,0)
   issue('survey','Sonar')
@@ -392,6 +416,8 @@ test('West arrival earns nothing while Bergen occupies the circle, including on 
   wait(1)
   assert.equal(hud().deadline,'Stay in circle · 1 / 210 s')
   assert.equal(hud().next,'Report in 11 s')
+  assert.doesNotMatch(preview(s),/blocked|Bergen/i)
+  assert.ok(preview(s).includes(hud().deadline))
   reload()
 })
 
@@ -407,6 +433,9 @@ test('Entry on the inclusive edge is distinct from an earned second and a hidden
   assert.equal(hud().deadline,'East exit · Hold blocked')
   assert.match(hud().orders,/Clearance unknown/)
   assert.doesNotMatch(hud().orders,/Tern|124/)
+  assert.match(preview(s),/East exit selected · Hold blocked · Clearance unknown/)
+  assert.doesNotMatch(preview(s),/Tern|124/)
   s.battle.sweep.lane='alternate'
+  assert.doesNotMatch(preview(s),/Blocked|Tern|124/)
   assert.equal(hud().deadline,'East exit · Enter circle, hold 210 s')
 })
