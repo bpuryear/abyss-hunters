@@ -5,6 +5,8 @@
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
 **Build → Art and Roadmap · #397 #60 #215** · Build owns build/kite-flight consuming Art PR #401. Check live public helicopter pass, recall, optional view, Home, clock and reload across High and Economy. Art retains all meshes and rigs.
+**Build → Roadmap · #397 #385** · On build/kite-flight, separate test-only follow-up for the reported Moss failures on 73a001e6. Verify pre-106 East, current West, save and switching privacy and the clear UTC finish. No change to route, clock or journal rules.
+
 
 **Build → Roadmap and Art · #397 #223 #5 #9 #6** · [Service and the next sailing](docs/ESCORT.md#service-and-the-next-sailing) on build/faslane-service. Six matched departures, Clarke and Park controls and four ending runs. Torpedo stores and unavailable ships now follow the first return. Independent reader identified both times but questioned the overnight wait and convoy relevance. Keep named off-assignment credit, reserve transfers, wider war and flight integration open. No model changes. Shared files released on merge.
 
