@@ -1,5 +1,6 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
 // MODEL=<escort id> selects an escort. Add BEFORE=1 for the parent build.
+// SHADOWS=0 checks a refitted cruiser build predating the live deck shadows.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile} from 'node:fs/promises'
@@ -103,9 +104,19 @@ try{
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
       const draw=r.renderBufferDirect
+      let depthDraws=0,caster
       r.renderBufferDirect=function(camera,scene,g,material,m){
-        const {frame,triangles}=r.info.render
+        const {frame,triangles,calls}=r.info.render
         const result=draw.apply(this,arguments)
+        // Three resets draw counters before the color pass. Count actual
+        // depth submissions across the entire camera change, including ticks.
+        if(material.isMeshDepthMaterial){
+          if(r.info.render.calls>calls){
+            depthDraws++
+            caster=g.attributes.position.array
+          }
+          return result
+        }
         const ship=m.parent
         if(ship?.userData.naval!==model||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
         // There can be a second Type 1936A on screen. Follow keeps the
@@ -125,6 +136,9 @@ try{
           window.ship.flag=m.name
           window.ship.textured=!!material.map&&!!g.attributes.uv
         }else{
+          window.ship.depthDraws=depthDraws
+          window.ship.hullCasts=m.castShadow&&caster===a
+          window.ship.receives=m.receiveShadow
           window.ship.triangles=r.info.render.triangles-triangles
           window.ship.mounts=ranges.map(digest)
           window.ship.landmarks=landmarks.map(point=>
@@ -153,6 +167,7 @@ try{
     await row.press('Enter')
     if(await p.isVisible('#patrolDesk'))await key('Escape')
   }
+  let previousDraws=0
   async function frame(name,ms=1200,far=false){
     await p.evaluate(()=>window.ship=null)
     await tick(ms)
@@ -160,13 +175,21 @@ try{
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.deepEqual(errors,[])
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
+    const detail=['detail','recovered','zoomed'].includes(name)
+    const shadow=nuclear&&!before&&process.env.SHADOWS!=='0'&&detail
+    const count=s.depthDraws-previousDraws
+    previousDraws=s.depthDraws
+    console.log(name,'depth draws',count,'hull casts',s.hullCasts,'receives',s.receives)
+    assert.equal(count,Number(shadow&&name!=='zoomed'),name+' shadow draw count')
+    assert.equal(s.hullCasts,shadow,name+' hull caster')
+    assert.equal(s.receives,shadow,name+' hull receiver')
     if(landmarks.length&&(name==='detail'||name==='recovered')){
       console.log(nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
       for(const [x,y,z] of s.landmarks)
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
     // At the lift, parked helicopter or aft battery the island and masthead flag are outside the frustum.
-    const offFlag=flagCulledInDetail&&(name==='detail'||name==='recovered')
+    const offFlag=flagCulledInDetail&&detail
     assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&!far&&!offFlag&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
@@ -199,13 +222,22 @@ try{
   const paused=await frame('paused')
   assert.deepEqual(paused.parts,moving.parts)
   await key('p')
+  let detailEye
   for(const angle of ['beam','quarter','detail']){
     await p.selectOption('#orbit',angle)
     if(angle==='beam'||(escort&&angle==='quarter')){
       await tick()
       await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort&&!longEscort?-480:-360})
     }
-    assert.deepEqual((await frame(angle)).parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
+    const view=await frame(angle)
+    if(angle==='detail')detailEye=view.eye
+    assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
+  }
+  if(nuclear&&!before){
+    await p.locator('#sea').dispatchEvent('wheel',{deltaY:-70})
+    const zoom=await frame('zoomed')
+    assert.deepEqual(zoom.mounts,moving.mounts)
+    assert.ok(Math.hypot(...zoom.eye.map((x,i)=>x-detailEye[i]))>.1,'deck zoom moved')
   }
   await key('Escape')
   const back=await frame('returned')
@@ -227,10 +259,11 @@ try{
   console.log('journal',createHash('sha256').update(saved).digest('hex'))
   await p.evaluate(()=>localStorage.setItem('options','{"quality":"economy"}'))
   await p.reload()
+  previousDraws=0
   await use(resume)
   await follow()
   assert.deepEqual((await frame('economy',1200,true)).mounts,initial.mounts)
-  // Deck detail temporarily requests the close mesh even on Economy.
+  // Deck detail borrows high quality for photos even on Economy.
   await key('p')
   await p.selectOption('#orbit','detail')
   assert.deepEqual((await frame('recovered')).parts,flagCulledInDetail?moving.mounts:moving.parts)

@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1019,7 +1019,8 @@ export function createOcean(canvas){
    return models.get(key)
  }
  filteredLight(boat,uniforms.water)
- scene.add(boat,sun,ambient)
+ scene.add(boat,sun,sun.target,ambient)
+ const shadeDeck=deckSun(renderer,sun)
  scene.fog=new T.FogExp2(0x116276,.004)
  const snow=marineSnow(uniforms)
  scene.add(snow)
@@ -1568,6 +1569,7 @@ export function createOcean(canvas){
      fish?.hide()
      dolphins?.hide()
    }
+   shadeDeck(pin&&!light&&!submerged?contacts.get(focus.id):null,detailPoint)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }
