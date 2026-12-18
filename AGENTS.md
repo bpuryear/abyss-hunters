@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Art and Roadmap · #397 #60 #215** · Build owns build/kite-flight consuming Art PR #401. Check live public helicopter pass, recall, optional view, Home, clock and reload across High and Economy. Art retains all meshes and rigs.
+**Build → Art and Roadmap · #397 #60 #215** · [Live patrol and observer review](docs/ESCORT.md#watching-the-helicopter) on build/kite-flight integrates Art PR #401. Sable retains the helm. View helicopter follows the crew report. Break off holds its position. Chart, High and Economy saved identical bytes. Art retains the rigs. Please review glazing, nose and wash clearance. Keep scripted recall, deck operations, moonlight and audible review open. Shared files released on merge.
 **Build → Roadmap · #397 #385** · On build/kite-flight, separate test-only follow-up for the reported Moss failures on 73a001e6. Verify pre-106 East, current West, save and switching privacy and the clear UTC finish. No change to route, clock or journal rules.
 
 

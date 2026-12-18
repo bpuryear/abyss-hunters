@@ -1,0 +1,17 @@
+{
+  "sha256": "d7427c462d6ee2515a926622708145de26ec43e83cbcce4645f309d961043d6e",
+  "browser": "156.0.8078.79",
+  "ordered": {
+    "time": 144,
+    "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+    "owner": "Sable · Manual",
+    "box": {
+      "x": 16,
+      "y": 754.40625,
+      "width": 388.796875,
+      "height": 129.59375
+    }
+  },
+  "log": "Sable broke off during the hunt. Holding fire until port.\nFleet · Helicopter hunting submarines.\nCompartments dry.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nHelicopter overhead · Intent unknown.\nEmergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn.\nFjord leaves for pilot · Puffin stays with Bergen.\nEmergency crew on drive. Pumps offline.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nCrew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+  "errors": []
+}

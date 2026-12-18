@@ -124,6 +124,7 @@ test('Hunt withdrawal at 144 preserves pending Sonar and patch through return',(
   issue('breakOff')
   assert.deepEqual(helm(),before)
   assert.match(flightCall(s)[1],/still hunting/i)
+  assert.ok(flightCall(s)[1].includes(b.guided?'Helm unchanged':'Steer to '+s.goal.name))
   assert.equal(watchView(s).battle.flight.withdrawn,144)
   assert.equal(b.flight.withdrawn,144)
   assert.equal(b.response.outcome,'hit')

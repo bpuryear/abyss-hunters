@@ -142,6 +142,21 @@ export function createSound() {
   osc(gain(fan, .46), 150.4).start()
   pulse(fan.gain, .23, .003)
 
+  // Four turns per second, three blades. Carry the beat through the
+  // water, with the brighter blade wash heard close to the aircraft.
+  let helicopter
+  function flightSound(){
+    const level=gain(outside)
+    const blades=gain(level,.55)
+    pulse(blades.gain,12,.43)
+    pulse(blades.gain,24,.1)
+    osc(blades,96,'triangle').start()
+    hiss(gain(blades,5),185,1.4,3)
+    const air=gain(blades)
+    hiss(air,1240,.8,5)
+    return {level:level.gain,air:air.gain}
+  }
+
   function envelope(out, level, start, attack, duration) {
     const node = gain(out)
     node.gain.setValueAtTime(0, start)
@@ -255,7 +270,7 @@ export function createSound() {
   // Only update() schedules these continuous gains. Their exponential
   // approach continues between frames. One-shot voices own separate ramps.
   const targets = new WeakMap()
-  function update(s, paused, volume = .65, focus = 'mix') {
+  function update(s, paused, volume = .65, focus = 'mix', helicopterView = false) {
     const t = ctx.currentTime
     function fade(param, value, tau = .45) {
       const last = targets.get(param)
@@ -287,6 +302,15 @@ export function createSound() {
       tune(whirr.frequency,vertical>0?123:182,.38)
     }
     const b=s?.single&&!s.result&&!paused?s.battle:null
+    const phase=b?.flight?.phase
+    const airborne=phase==='overhead'||phase==='routine'||phase==='hunt'
+    if(airborne&&!document.hidden&&volume>0){
+      helicopter??=flightSound()
+      fade(helicopter.level,helicopterView ? .18 : .085*Math.exp(-s.depth/90),.21)
+      fade(helicopter.air,helicopterView ? 2.4 : .22*Math.exp(-s.depth/13),.14)
+    }else if(helicopter){
+      fade(helicopter.level,0,paused||document.hidden||!volume ? .035 : .24)
+    }
     for(const {key,level} of leaks){
       const severity=b?.own?.[key]||0
       const patch=b?.patch?.key===key&&b.patch.remaining

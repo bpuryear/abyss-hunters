@@ -96,3 +96,37 @@ test('escort splash, muffled miss and breach have distinct cue timing',t=>{
     assert.deepEqual(voices,offsets.map(delay=>at+delay))
   }
 })
+
+test('only a public flight sounds, with brighter wash on the helicopter camera and no intent cue',t=>{
+  const {mix,s,commands}=mixer(t)
+  function listen(view=false,paused=false,volume=.65){
+    commands.length=0
+    mix.update(s,paused,volume,'mix',view)
+    return commands.filter(c=>!c.frequency).map(c=>c.value)
+  }
+  listen()
+  const flight=s.battle.flight={phase:'scheduled',recall:true}
+  assert.deepEqual(listen(true),[])
+  flight.phase='overhead'
+  const distant=listen()
+  assert.equal(distant.length,2)
+  assert.ok(distant.every(v=>v>0))
+  flight.recall=false
+  flight.investigate=true
+  assert.deepEqual(listen(),[])
+  const near=listen(true)
+  assert.equal(near.length,2)
+  assert.ok(near.every((v,i)=>v>distant[i]))
+  for(const phase of ['routine','hunt']){
+    flight.phase=phase
+    assert.deepEqual(listen(true),[])
+  }
+  assert.deepEqual(listen(),distant)
+  assert.deepEqual(listen(false,false,0),[0,0])
+  assert.deepEqual(listen(),[.65,distant[0]])
+  listen(false,true)
+  assert.ok(commands.some(c=>c.tau===.035&&c.value===0))
+  listen()
+  flight.phase='departed'
+  assert.deepEqual(listen(true),[0])
+})

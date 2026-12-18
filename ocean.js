@@ -1,3 +1,5 @@
+import {flightPass} from './flight-pass.js'
+import {kiteScene} from './kite-scene.js'
 import {incomingPass} from './incoming-watch.js'
 import {compassHold} from './compass-hold.js'
 import {followTurn} from './follow-turn.js'
@@ -1172,6 +1174,7 @@ export function createOcean(canvas){
    const k=1-Math.exp(-10*dt)
    last=wall
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
+   const path=flightPass(s,fraction),watchingFlight=!!(render.flightCamera&&path)
    const depth=s.depth+surfaceLine,b=s.battle,bed=regionalBed(s)
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
@@ -1223,7 +1226,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[watchingFlight,b?.flight?.phase,eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1290,6 +1293,15 @@ export function createOcean(canvas){
      if(flyby)locate(pass.root.position,flyby)
      pass.draw(flyby)
      pass.wake(flyby,pass.root.position,depth,height,pass.root.rotation)
+   }
+   if(watchingFlight){
+     locate(origin,path)
+     // Keep the rotor disc above the horizon and the wash below the fuselage.
+     origin.y-=2.5
+     const range=T.MathUtils.clamp(rad*.34,25,65)*Math.max(1,1.5*h/Math.max(1,w-sidebar-chartWidth))
+     const pitch=T.MathUtils.clamp(el-.075,-.15,1.35)
+     camera.position.setFromSphericalCoords(range,Math.PI/2-pitch,az+s.heading*Math.PI/180-path.heading).add(origin)
+     camera.position.y=Math.max(depth+5,camera.position.y)
    }
    underwater.position.copy(origin)
    // A formation spans kilometres. Increase the water coverage and far
@@ -1447,7 +1459,7 @@ export function createOcean(canvas){
      const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
      const ownFlash=effects[0](boat,b&&s,s,b?.strain?(b.impactAt??-100):b?.lastOwn,depth,t,height,b?.own,history,fraction)
      const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
-     shake=chase?0:(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
+     shake=chase||watchingFlight?0:(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
    }
    displayed.x=s.x;displayed.y=s.y;displayed.depth=s.depth;displayed.heading=s.heading
    if(held){
@@ -1461,8 +1473,12 @@ export function createOcean(canvas){
      }
      camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
        origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
-     if(inWake||group)camera.lookAt(origin)
+     if(inWake||group||watchingFlight)camera.lookAt(origin)
    }
+   const visibleFlight=!submerged&&!group&&path
+   if(visibleFlight)kite??=kiteScene(scene)
+   kite?.draw(visibleFlight,locate,camera,heading,!light,(x,z)=>
+     eyeWave({x,z},origin,uniforms.seaFrame.value,t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed))
    if(b?.plan)spar??=surveySpar(scene)
    spar?.(b?.plan?s.goal:null,locate,camera,surface-camera.position.y,t,localStorm(s.goal?.y),heading)
    // Where the near plane crosses the water, let the displaced triangles
@@ -1649,9 +1665,9 @@ export function createOcean(canvas){
      savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit,anchor}
      anchor=null
      // Start free orbit at the displayed angle. Presets remain exact.
-     const yaw=turnYaw+compass.adjustment
+     const yaw=render.flightCamera?0:turnYaw+compass.adjustment
      az+=yaw;a+=yaw
-     if(followElevation!==undefined)el=e=followElevation
+     if(!render.flightCamera&&followElevation!==undefined)el=e=followElevation
    }else if(keep){
      if(savedOrbit?.anchor)render.onPin?.(false)
      savedOrbit=null
@@ -1684,7 +1700,9 @@ export function createOcean(canvas){
    if(enabled){autoElevation=true;rad=r=105;az=a=-Math.PI/2;el=e=.21}
  }
  render.sample=s=>{trail.sample(s);turn.sample(s)}
+ let kite
  render.reset=()=>{
+   kite?.dispose();kite=null
    endOrbit()
    releasePin()
    displayed.heading=null

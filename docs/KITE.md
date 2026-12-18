@@ -2,7 +2,7 @@
 
 [Patrol still](evidence/kite/high-offStern.jpg) · [Nine-second pass](evidence/kite/patrol.mp4) · [Close inspection](evidence/kite/detail.jpg) · [Replay measurements](evidence/kite/report.json)
 
-Art handoff for [#60](https://github.com/bpuryear/abyss-hunters/issues/60), [#397](https://github.com/bpuryear/abyss-hunters/issues/397) and [#215](https://github.com/bpuryear/abyss-hunters/issues/215). The Build team's [flight watch](ESCORT.md#a-flight-during-repairs) remains off screen in the shipped game. This branch supplies the independent actor and a repeatable exterior staging tool. It leaves the parked rescue aircraft on Invincible alone.
+Art handoff for [#60](https://github.com/bpuryear/abyss-hunters/issues/60), [#397](https://github.com/bpuryear/abyss-hunters/issues/397) and [#215](https://github.com/bpuryear/abyss-hunters/issues/215). The [live patrol comparison](ESCORT.md#watching-the-helicopter) follows this isolated Art study. The study supplies the independent actor and a repeatable exterior staging tool. It leaves the parked rescue aircraft on Invincible alone.
 
 ![Kite clear of Tern's stern at a low camera angle](evidence/kite/high-offStern.jpg)
 

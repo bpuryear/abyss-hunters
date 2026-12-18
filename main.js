@@ -1,3 +1,4 @@
+import {canViewFlight} from './flight-pass.js'
 import {warInventory} from './war-patrol.js'
 import {contactStatus,impactLine} from './contact-status.js'
 import './captain.css'
@@ -207,7 +208,7 @@ delete prefs.nativeWater
 delete prefs.patrolLayout
 delete prefs.fullExterior
 const meter=frameMeter(),adaptive=adaptiveScale()
-let wakeCamera=false,filmDetails=false,captionTimer
+let flightCamera=false,wakeCamera=false,filmDetails=false,captionTimer
 // Director preference belongs to a patrol. Only the open station can use it.
 let station=false,director=false,shot,previousFold=false
 const autoCamera=()=>prefs.followHits&&!prefs.reduceMotion
@@ -402,7 +403,7 @@ function home(){
 displayKeys();options();home()
 const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
-let photo=false,wasPaused=false,priorSubject=null,photoOpener
+let photo=false,wasPaused=false,priorSubject=null,priorFlight=false,photoOpener
 let formation=false,priorFormation=false,shipLabels=true
 let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
@@ -467,8 +468,9 @@ function startWeaponView(){
   formation=false
   render?.cut()
 }
-function manualCamera(){
-  const release=wakeCamera||formation||closeFrame
+function manualCamera(keepFlight=false){
+  const release=(flightCamera&&!keepFlight)||wakeCamera||formation||closeFrame
+  if(!keepFlight)flightCamera=false
   closeFrame=undefined
   formation=false
   wakeCamera=false
@@ -920,6 +922,7 @@ function view(useSea,keepPlot=false){
   if(switching&&!desk.followsView())desk.close(false)
   if(!keepPlot)plotting=false
   if(!useSea){
+    flightCamera=false
     render?.cancelOrbit()
     if(seaRequest?.opening)last=performance.now()
     seaRequest=null
@@ -1010,6 +1013,7 @@ function start(state,restored=null){
   pilotCase=pilotWatchSeed(state,inputs)
   manualJournal=restored?.raw
   filmDetails=false
+  flightCamera=false
   wakeCamera=autoCamera()&&!!state.battle?.wake?.run
   replacement=null
   leaveStation()
@@ -1426,7 +1430,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   }
 }
 function canHoldView(){
-  return external&&patrolLayout(s)&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
+  return external&&!flightCamera&&patrolLayout(s)&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
 }
 function cameraControls(){
   const available=canHoldView()
@@ -1448,6 +1452,7 @@ function refresh(){
     chartPaused=paused
   }
   if(s?.battle?.survey164)selectedId=s.battle.selected
+  if(flightCamera&&(!canViewFlight(s)||station||focusId||formation||inWake())){flightCamera=false;render?.cut()}
   if(!canObserve(focusId)){focusId=null;render?.cut()}
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
   retireFollowNotice(s,external&&!station&&!photo&&!formation&&!inWake()?focusId:null)
@@ -1593,6 +1598,10 @@ function refresh(){
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       if(!focusId&&watchState===soundLabel&&s.single)watching.lastElementChild.textContent=''
+      if(flightCamera){
+        watching.firstElementChild.textContent='Observing · Helicopter'
+        watching.lastElementChild.textContent=''
+      }
       if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
@@ -1637,6 +1646,7 @@ function refresh(){
     if(crewNotice&&(!shell||crewNotice.incident!==b.lastOwn))crewNotice=undefined
     const expiry=s.single&&shell&&(crewNotice?.text||recentPatchExpiry(s,review))
     const prompt=s.single?updateCrew(s,projection,$,act,expiry):null
+    if(flightCamera)act('viewFlight').hidden=true
     if(choice&&(choice.hidden||choice.disabled||$('crewCall').hidden)){
       const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
       fallback.focus()
@@ -1673,7 +1683,7 @@ function refresh(){
     act('foeCam').disabled=false
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
-    act('ownCam').classList.toggle('active',!focusId)
+    act('ownCam').classList.toggle('active',!focusId&&!flightCamera)
     const watched=b.convoy?.members.find(v=>v.id===chartSubject())
     const observing=!!watched
     pairButton.hidden=!watched||!b.bluewater
@@ -1820,7 +1830,7 @@ function refresh(){
   if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
     $('weaponTarget').focus()
   const canAdvance=paused&&!seeking&&!s.result&&!!s.battle?.assigned
-  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar,canAdvance)
+  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||flightCamera||inWake()||formation),inWake(),s,inSidebar,canAdvance)
   // When a camera action retires, keep keyboard focus on camera controls.
   if(shell&&(priorFocus===act('trackWeapon')||priorFocus.dataset?.act==='returnSable'||priorFocus===$('centerSable'))&&
     !priorFocus.getClientRects().length)
@@ -2258,11 +2268,12 @@ function setPhoto(on,keep=false){
   if(on)photoOpener=document.activeElement
   if(on&&shot)render.adoptMotion()
   if(!on&&station&&director)shot=null
-  if(keep)manualCamera()
+  if(keep)manualCamera(true)
   render.photo(on,keep)
   if(keep)holdView(false)
   photo=on
   if(on){
+    priorFlight=flightCamera
     priorSubject=focusId
     priorFormation=formation
     priorCloseFrame=closeFrame
@@ -2271,6 +2282,7 @@ function setPhoto(on,keep=false){
     paused=true
   }else{
     if(!keep){
+      flightCamera=priorFlight
       focusId=priorSubject
       formation=priorFormation
       closeFrame=priorCloseFrame
@@ -2283,7 +2295,7 @@ function setPhoto(on,keep=false){
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
   act('switchBoat').hidden=!s.battle
-  $('subject').textContent=subjectName(s,focusId)
+  $('subject').textContent=flightCamera?'Helicopter':subjectName(s,focusId)
   $('orbit').value='free'
   act('capture').textContent='Save PNG'
   refresh()
@@ -2301,7 +2313,7 @@ function setPhoto(on,keep=false){
 }
 $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
-  render.preset($('orbit').value,!focusId&&s.battle?.bluewater&&s.depth>=30)
+  render.preset($('orbit').value,!flightCamera&&!focusId&&s.battle?.bluewater&&s.depth>=30)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){
@@ -2329,7 +2341,8 @@ function drawSea(wall,force=false){
     }
   }
   render.closeFrame=closeFrame
-  render.followBoat=external&&!photo&&!shot&&!formation&&!closeFrame&&!inWake()
+  render.flightCamera=flightCamera
+  render.followBoat=external&&!flightCamera&&!photo&&!shot&&!formation&&!closeFrame&&!inWake()
   render.bridgeInset=0
   render.fixedFrame=fixedFrame
   if(rejoining){
@@ -2785,7 +2798,8 @@ const actions={
   photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),keepPhoto:()=>setPhoto(false,true),capture,
   switchBoat:()=>{
     const subjects=[null,...watchView(s).contacts.map(v=>v.id),...(s.battle.convoy?.members.map(v=>v.id)??[])]
-    focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]
+    focusId=flightCamera?null:subjects[(subjects.indexOf(focusId)+1)%subjects.length]
+    flightCamera=false
     $('subject').textContent=subjectName(s,focusId)
     photoAngle()
     refresh()
@@ -3116,7 +3130,7 @@ const actions={
     if(order(s,'fire')){
       sound.cue(s.battle.committedKind==='vls'?'verticalLaunch':'departure')
       if(s.battle.wake?.run){
-        wakeCamera=autoCamera()||(station&&director)
+        wakeCamera=!flightCamera&&(autoCamera()||(station&&director))
         cancelSeek()
         startWeaponView()
       }
@@ -3187,6 +3201,17 @@ const actions={
     })
   },
   patch:()=>{if(order(s,'patch')){stopReason='';crewSound('crewStart');processCrew()}refresh()},
+  viewFlight:async()=>{
+    if(flightCamera)return returnToSable()
+    if(!canViewFlight(s)||photo)return
+    manualCamera()
+    focusId=null
+    render?.cut()
+    flightCamera=true
+    if(!external)await actions.external()
+    else refresh()
+    if(flightCamera)act('returnSable').focus()
+  },
   viewIncoming:async()=>{
     if(s.battle?.incoming?.phase!=='confirmed')return
     returnToSable()
@@ -3224,7 +3249,7 @@ const actions={
   changeLane:()=>actions.switchLane(),
   cuts:()=>{
     prefs.followHits=!prefs.followHits
-    wakeCamera=autoCamera()&&!!s.battle.wake?.run
+    wakeCamera=!flightCamera&&autoCamera()&&!!s.battle.wake?.run
     startWeaponView()
     options()
     refresh()
@@ -3454,7 +3479,7 @@ const actions={
         render=ocean.createOcean($('sea'))
         render.onOrbit=wheel=>{
           if(photo){$('orbit').value='free';return}
-          manualCamera()
+          manualCamera(true)
           if(!wheel)$('watch').classList.add('orbiting')
         }
         render.onOrbitEnd=()=>$('watch').classList.remove('orbiting')
@@ -3977,7 +4002,7 @@ function tick(){
       wakeCamera=false
       render?.cut()
     }
-    const event=external&&!station&&!weaponTrack(s)&&autoCamera()&&cameraEvent(s)
+    const event=external&&!flightCamera&&!station&&!weaponTrack(s)&&autoCamera()&&cameraEvent(s)
     if(event&&canObserve(event.id)){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'
@@ -4025,7 +4050,7 @@ function frame(now){
   const sheet=panel.open&&$('damageSheet')
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
-  sound?.update(watchView(s),!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix')
+  sound?.update(watchView(s),!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix',flightCamera)
   if(s){
     // Charge only time after presentation. Pause and modal views hold the notice.
     if(crewNotice&&!paused&&!panel.open&&!document.hidden&&!seaRequest?.opening){

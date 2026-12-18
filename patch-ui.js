@@ -1,3 +1,4 @@
+import {canViewFlight} from './flight-pass.js'
 import {incomingCall} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall} from './escort-response.js'
@@ -27,7 +28,8 @@ export function updateCrew(s,projection,$,act,expiry){
   const call=incoming?.[2]?incoming:escortCall(s)??incoming??flight
   const evade=act('evade')
   const view=act('viewIncoming')
-  view.hidden=evade.hidden=true
+  const observe=act('viewFlight')
+  observe.hidden=view.hidden=evade.hidden=true
   const leave=act('breakOff')
   if(call&&!offer&&!expiry&&(!p?.remaining||call[2]||flight)){
     $('crewCall').hidden=false
@@ -35,6 +37,7 @@ export function updateCrew(s,projection,$,act,expiry){
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
     $('crewETA').textContent=flight&&s.time-p?.finished<6?p.result:p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
+    observe.hidden=call!==flight||!canViewFlight(s)
     view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
     evade.hidden=call!==incoming||!call[2]
     leave.hidden=call===incoming||!call[2]

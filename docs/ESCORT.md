@@ -75,7 +75,7 @@ An independent Astra reader understood the deadline and attack restriction but q
 
 ## A flight during repairs
 
-[#60](https://github.com/bpuryear/abyss-hunters/issues/60) and [#397](https://github.com/bpuryear/abyss-hunters/issues/397) · first crew and journal comparison. The flight runs off-screen. The existing rescue model is parked on Invincible. Art has a request for an independent airborne rig. No flight silhouette, rotor, wash or aircraft audio is claimed here.
+[#60](https://github.com/bpuryear/abyss-hunters/issues/60) and [#397](https://github.com/bpuryear/abyss-hunters/issues/397) · first crew and journal comparison. This first comparison ran off-screen. See [Watching the helicopter](#watching-the-helicopter) for the subsequent live view and sound checks.
 
 In a new Intercept Kelda journal, continue through the drive breach, patch at 01:46 and send Sonar at 02:10. Keep steering Sable.
 
@@ -146,3 +146,40 @@ Run `npm run offline` then `node tools/faslane-service.mjs` for the [desktop res
 An independent Astra reader correctly distinguished a damaged ship from a confirmed loss, but found “this patrol” ambiguous. The revised report names 19 June and separates the yard completion time from scheduled departure. A fresh reader identified both times, stores and available orders. They still questioned the reason for waiting overnight and whether Fjord affects orders. The sailing slot is fixed and the dated convoy report is independent. No human or native M2 conclusion.
 
 Separate controls on the same offline build used `node tools/war-return.mjs` for [Clarke](evidence/faslane-service/clarke.json) and `node tools/free-return.mjs` for [Park](evidence/faslane-service/park.json). Clarke retains five torpedoes with Heavy spent after Petrel sinks. Park retains both contacts. `node tools/operation-report.mjs` checks [all four terminal runs](evidence/faslane-service/operation.json) at both resolutions, including a [quiet operation](evidence/faslane-service/1920-quiet-report.jpg) and [11,600 t across two patrols](evidence/faslane-service/1920-victory-report.jpg). The second report survives reload and offers no third patrol.
+
+## Watching the helicopter
+
+[#60](https://github.com/bpuryear/abyss-hunters/issues/60) · [#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [Art rig and references](KITE.md)
+
+In Intercept Kelda, keep the [chart](evidence/kite-live/chart-start.jpg) open or choose **View helicopter** on the crew call. [Sable · Manual](evidence/kite-live/high-hunt.jpg) stays above the helm. The camera names the observer subject. Drag for [another angle](evidence/kite-live/high-orbit.jpg), use P for Photo or press [Home](evidence/kite-live/high-home.jpg) to return. The decision to break off belongs to Sable. Watching, looking away and returning have no effect on that decision. A repair offer or a more urgent threat takes priority over the camera link.
+
+The [Cold Waters study](COLD_WATERS_FIELD_NOTES.md#chart-and-exterior) recorded 36 adjacent chart and scene pairs at 30-second intervals. Short interruptions could disappear between samples. We carried the same crew decision across both surfaces and used the [existing observer controls](CAMERA_COMBAT.md#one-helm-in-wartime) so a player can stay on either. A first attempt hid the observer label by leaving the HUD in own-boat mode. The regression now checks mode, subject and return control separately.
+
+| Encounter clock | What changes |
+|---|---|
+| 02:16 | Drive repair finishes in the hit comparison. Helicopter overhead, intent unknown. No camera cut. Sonar delivers its queued report at 02:22. |
+| 02:23 → 02:24 | The same [public approach](evidence/kite-live/recall-before.jpg) branches into [recall](evidence/kite-live/recall-after.jpg), [routine passage](evidence/kite-live/routine-after.jpg) or a reported hunt. Only the hunt offers withdrawal. |
+| 02:32 → 02:33 | A hunt hovers over a fixed patch of sea. Compare [High](evidence/kite-live/high-hunt.jpg) and [Economy](evidence/kite-live/economy-hunt.jpg). The [saved patrol](evidence/kite-live/after.json) retains the sealed breach, orders, assignment and watch history. Reopen the view after loading. |
+| 02:39 → 03:01 | The aircraft climbs away, leaving a fading footprint. On departure the observer returns to Sable. Watch retains the original assessment. |
+
+The fictional pass uses the public phase and patrol clock alone. Opening the view never creates a detection, target, damage roll or new flight. The June 1984 war patrol gate excludes the 1987 drill. Both rotor heads take the same fractional clock. Water samples follow the rendered surface under the wash. The renderer skips the wash when distant and both groups below water. Sound gains change with depth and observer view. Muting, hiding and pausing are covered by audio graph tests. Listening quality is unverified.
+
+### Flight review and replay
+
+- An independent Astra reviewer found the blades hard to separate from the water in the [first composition](evidence/kite-live/first.jpg). Lowering the opening angle put the blades against the sky. The same reader confirmed the improvement and noted the wash is still close to the toolbar. The glazing and nose remain stylized, especially at close range. Economy sacrifices detail.
+- A second reader understood the observer, helm and continued hunt. They noticed that hiding View helicopter moved Break off under the pointer. The camera action now comes last. The desktop check measures the withdrawal button before and after opening the camera and hit-tests the previous pointer location. [After withdrawal](evidence/kite-live/ordered.jpg) the crew explicitly asks the manual helmsman to steer to the exit. The reader also found the repair news easy to conflate with the flight and the chart crowded near Kelda. No helicopter chart symbol or additional contact is granted.
+- [Twelve seconds of motion](evidence/kite-live/pass.mp4) from the **first composition**, before the angle and button revisions. Normal motion, 1440×900 High, muted. The camera follows the hover and climb. Chromium was stepped by 100 ms per capture, so rotor aliasing is possible. This shows sampled movement and carries no real-time performance claim. Use the same script to capture the revised build.
+
+Run `npm run offline` then the following from the repository root with Playwright and Chromium. Each replay reads the packaged HTML. Keep the two result directories separate.
+
+```sh
+node tools/kite-live.mjs
+node tools/kite-film.mjs
+ffmpeg -framerate 10 -i results/kite-live/frames/%d.jpg -c:v libx264 -threads 2 -preset veryfast -b:v 2200k -pix_fmt yuv420p -movflags +faststart results/kite-live/pass.mp4
+node tools/flight-watch.mjs
+node tools/flight-cold.mjs
+```
+
+[Camera comparison](evidence/kite-live/report.json) · [02:32 journal](evidence/kite-live/before.json) · [Crew comparison](evidence/kite-live/watch.json) · [Cold start](evidence/kite-live/cold.json). The camera comparison uses muted reduced motion at 1440×900 High with 120% UI and 1920×1080 Economy with 100% UI. It checks Home, orbit, Photo subject switch and cancel, a one-second advance, save equality against the chart and uninterrupted simulation, and reload. Separate seed 8 and 10 runs compare 02:23 and 02:24. The crew comparison takes the withdrawal branch at 02:24 with the camera skipped. The cold process starts from that journal.
+
+Open under #60, #215 and #397. The early recall cuts back to Sable immediately. The later departure has a climb but no deck return. Neither a live competing fleet request nor carrier occupancy drives this script. Low ceiling and moonlight comparisons, revised motion review, human listening and usability, native M2 frame time, longer sessions and a blinded genre comparison remain unverified.
