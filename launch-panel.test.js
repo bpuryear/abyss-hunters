@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
 import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
-import {updateLaunch} from './launch-panel.js'
+import {preparedSummary,updateLaunch} from './launch-panel.js'
 
 function panel(s){
   const fields={}
@@ -25,10 +25,13 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   b.selected='C05'
   assert.ok(order(s,'prepare',kind))
   b.selected='P8'
+  const round=kind==='vls'?'VLS':kind==='single'?'Single torpedo':'Heavy torpedo'
+  assert.equal(preparedSummary(s),round+' · Target Kelda · Preparing · '+(b.prepared.readyAt-s.time)+' s left')
   const preparing=panel(s).ownWeapons
   assert.ok(preparing.classList.ordering&&!preparing.classList.ready)
   assert.match(preparing.lastElementChild.textContent,/^Prep \d+ s$/)
   until(b.prepared.readyAt)
+  assert.equal(preparedSummary(s),round+' · Target Kelda · Loaded · Reselect to launch')
   const loaded=panel(s)
   assert.ok(loaded.ownWeapons.classList.ordering&&!loaded.ownWeapons.classList.ready)
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
@@ -53,6 +56,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.match(panel(urgent).orderTrack.textContent,/Too late to update · Order cancels in 12 s/)
   assert.equal(order(s,'fire'),false)
   b.selected='C05'
+  assert.equal(preparedSummary(s),round+' · Target Kelda · Ready to launch')
   const ready=panel(s)
   assert.ok(ready.ownWeapons.classList.ordering&&ready.ownWeapons.classList.ready)
   assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready · Kelda')
@@ -62,6 +66,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   held.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+11}
   for(const id of ['C05','P8']){
     held.battle.selected=id
+    assert.equal(preparedSummary(held),round+' · Target Kelda · Loaded · Launch suspended')
     const ui=panel(held)
     assert.match(ui.tubeNote.textContent,/Sable evading .*loaded · Manual launch/)
     assert.ok(ui.tubeMeter.hidden)
@@ -71,6 +76,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   }
   held.battle.incoming.phase='miss'
   held.battle.reportUntil.C05=s.time+11
+  assert.match(preparedSummary(held),/Track expires in 11 s/)
   const note=panel(held).tubeNote.textContent
   assert.match(note,/Evade launch hold/)
   assert.match(panel(held).orderTrack.textContent,/Order cancels in 11 s/)
@@ -83,6 +89,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.match(panel(held).tubeNote.textContent,/No weapon prepared/)
   b.selected='P8'
   until(b.reportUntil.C05)
+  assert.equal(preparedSummary(s),'')
   const expired=panel(s)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)
   assert.ok(!expired.ownWeapons.classList.ordering)

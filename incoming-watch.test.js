@@ -145,12 +145,13 @@ for(const offset of [41,42,43]){
 }
 
 test('Last-second evasion preserves a launched follow-up even after the incoming miss',()=>{
-  const {b,hit,until,issue,reload}=patrol()
+  const {s,b,hit,until,issue,reload}=patrol()
   issue('prepare','single')
   until(hit+42)
   const {orderId}=b.incoming
   issue('fire')
   until(hit+65)
+  assert.match(incomingCall(s)[1],/Evade within 1s.*Launched weapon continues/)
   issue('evade')
   assert.equal(b.pending,hit+78)
   assert.ok(b.weapon.id)

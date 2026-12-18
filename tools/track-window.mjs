@@ -73,6 +73,10 @@ async function play(width,height,scale,renew){
     await p.clock.install({time:start})
     await p.goto(url)
     await p.clock.pauseAt(new Date(+start+60000))
+    await p.focus('#continueCareer')
+    row.hint=await p.innerText('#menuHint')
+    if(!baseline)assert.match(row.hint,/Heavy torpedo · Target Kelda · Loaded · Reselect to launch · Track expires in 13 s/)
+    await p.screenshot({path:out+'/'+id+'-preview.jpg',quality:90})
     await use('#continueCareer')
     await use('#ownWeapons')
     const open=await sample('open')
@@ -155,6 +159,12 @@ async function play(width,height,scale,renew){
     assert.equal(state.battle.ammo,6)
     assert.ok(!state.battle.career.heavySpent)
     await p.reload()
+    await p.focus('#continueCareer')
+    row.restoredHint=await p.innerText('#menuHint')
+    if(!baseline){
+      assert.equal(row.restoredHint.includes('Heavy torpedo · Target Kelda · Loaded'),renew)
+      assert.doesNotMatch(row.restoredHint,/Ready to launch|Track expires in 13 s/)
+    }
     await use('#continueCareer')
     await use('#ownWeapons')
     assert.deepEqual(await sample('reload'),end)

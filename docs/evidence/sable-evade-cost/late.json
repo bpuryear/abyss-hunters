@@ -1,0 +1,66 @@
+{
+  "baseline": false,
+  "late": true,
+  "sha256": "2cfbaefa679e8bc55d9e83e84d519790976574e1f016548c0db356694d8d8eb0",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "close",
+      "journal": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:27",
+          "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:27 UTC\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade blocks fire 45s.\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 33 s remaining",
+      "saved": "d03432616db129ab4f8182d0b578b0b9fd03d5faf3073e67eff1de409d83254e",
+      "miss": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo missed Sable · No new damage · Evade blocks Sable’s launches · 38s left\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Loaded · Launch suspended\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "close",
+      "journal": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:27",
+          "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:27 UTC\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade blocks fire 45s.\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 33 s remaining",
+      "saved": "d03432616db129ab4f8182d0b578b0b9fd03d5faf3073e67eff1de409d83254e",
+      "miss": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo missed Sable · No new damage · Evade blocks Sable’s launches · 38s left\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Loaded · Launch suspended\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

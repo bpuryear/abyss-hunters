@@ -39,6 +39,27 @@ function orderTrack(s,prep,target,hold,canLaunch){
   return action+' · Order cancels in '+left+' s'
 }
 
+// Continue and Weapons must agree even while inspecting a different report.
+function launchState(s,v){
+  const prep=s.battle.prepared,hold=launchHold(s)
+  const ready=prep&&prep.readyAt<=s.time
+  const same=prep&&prep.id===v?.id
+  return {hold,ready,same,canLaunch:!!(ready&&same&&!hold&&available(s,v,prep.kind))}
+}
+
+export function preparedSummary(s){
+  const b=s.battle,prep=b.prepared
+  if(!prep||!b.seen164?.[prep.id])return ''
+  const {hold,ready,same,canLaunch}=launchState(s,s.contacts.find(v=>v.id===b.selected))
+  const target=targets[prep.id].name
+  const round=prep.kind==='vls'?'VLS':names[prep.kind]+' torpedo'
+  const state=!ready?'Preparing · '+(prep.readyAt-s.time)+' s left':
+    canLaunch?'Ready to launch':!same&&!hold?'Loaded · Reselect to launch':'Loaded · Launch suspended'
+  const left=b.reportUntil?.[prep.id]-s.time
+  const expiry=left>0&&left<=Math.max(hold,2*updateSeconds)?' · Track expires in '+left+' s':''
+  return round+' · Target '+target+' · '+state+expiry
+}
+
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
 export function updateLaunch(s,$,act,paused,following){
@@ -54,13 +75,11 @@ export function updateLaunch(s,$,act,paused,following){
   const prep=b.prepared,flight=b.committed
   const subjectId=flight??prep?.id??v?.id
   const target=targets[subjectId]
-  const ready=prep&&prep.readyAt<=s.time
-  const same=prep&&prep.id===v?.id
+  const {hold,ready,same,canLaunch}=launchState(s,v)
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
-  const hold=launchHold(s)
-  fire.disabled=!!hold||!ready||!same||!available(s,v,prep.kind)
+  fire.disabled=!canLaunch
   if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'

@@ -12,9 +12,10 @@ import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/launch-hold',url='http://localhost/play'
 const baseline=process.argv.includes('--baseline')
+const late=process.argv.includes('--late')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,late,sha256:hash(body),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 report.browser=browser.version()
@@ -76,6 +77,18 @@ async function play(width,height,scale,name){
     await p.focus('#continueCareer')
     row.hint=await p.innerText('#menuHint')
     assert.ok(await p.isVisible('#menuHint'))
+    if(!baseline){
+      assert.match(row.hint,/Single torpedo · Target Petrel · /)
+      assert.match(row.hint,/VLS 1 aboard/)
+      assert.equal(row.hint.includes('Evade blocks fire 45s.'),name==='close')
+      assert.ok(await p.locator('#menuHint').evaluate(el=>{
+        const range=document.createRange()
+        range.selectNodeContents(el)
+        return Array.from(range.getClientRects()).every(r=>!r.width||
+          r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&
+          [r.left+1,r.right-1].every(x=>el.contains(document.elementFromPoint(x,(r.top+r.bottom)/2))))
+      }),'Continue text clipped')
+    }
     await shot('title')
     await use('#continueCareer')
     await p.waitForSelector('#map:visible')
@@ -88,6 +101,39 @@ async function play(width,height,scale,name){
       assert.match(row.hint,/Chart and timers paused · .* exit selected/)
       const pattern={'evade-before':/Possible torpedo/,'close':/Incoming torpedo.*Evade within 7s/,'continue-after':/Torpedo hit Sable/,'evade-after':/Torpedo missed Sable/}
       assert.match(row.hint,pattern[name])
+      assert.equal(row.hint.includes('Ready to launch'),!restored.disabled)
+      assert.equal(row.hint.includes('Loaded · Launch suspended'),restored.disabled)
+    }
+    if(late){
+      // The archived miss ordered Evade at 02:10. Branch this exact
+      // 02:27 save instead so its seven seconds cost seven seconds.
+      await use('#crewCall [data-act=evade]')
+      assert.ok(order(s,'evade'))
+      record(inputs,s,'evade')
+      await use('#ownWeapons')
+      await advance(154)
+      assert.equal(await p.innerText('#ownWeapons small'),'Hold · 38s')
+      assert.match(await p.innerText('#crewCall'),/Torpedo missed Sable/)
+      await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer:visible')
+      const saved=await read(),store={raw,getItem(){return this.raw},setItem(_,value){this.raw=value}}
+      assert.ok(saveWar(career,[],s,inputs,raw,store).ok)
+      assert.equal(saved,store.raw)
+      row.saved=hash(saved)
+      await writeFile(out+'/'+width+'-late.json',saved+'\n')
+      await p.reload()
+      await p.focus('#continueCareer')
+      row.miss=await p.innerText('#menuHint')
+      assert.match(row.miss,/Evade blocks Sable’s launches · 38s left/)
+      assert.match(row.miss,/Single torpedo · Target Petrel · Loaded · Launch suspended/)
+      await shot('miss')
+      await use('#continueCareer')
+      assert.equal(await p.innerText('#clock'),'02:34')
+      assert.ok(await p.isVisible(pause+'.active'))
+      assert.equal(await p.innerText('#ownWeapons small'),'Hold · 38s')
+      return
     }
     if(name!=='evade-after')return
     assert.ok(restored.disabled)
@@ -133,7 +179,7 @@ async function play(width,height,scale,name){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]])
-    for(const name of ['evade-after','close','evade-before','continue-after'])await play(...size,name)
+    for(const name of late?['close']:['evade-after','close','evade-before','continue-after'])await play(...size,name)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

@@ -1,5 +1,6 @@
+import {preparedSummary} from './launch-panel.js'
 import {crewAssignment} from './integrity.js'
-import {incomingCall,launchHold} from './incoming-watch.js'
+import {incomingCall,evadeSeconds} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall,holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
@@ -121,9 +122,8 @@ export function warHint({career,replay,reports}){
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
   const warning=incomingCall(s)
-  const hold=launchHold(s)
   const withdrawn=holdingFire(b)
-  const vls=b.vlsSpent?'spent':hold||withdrawn||b.pending?'1 aboard':'1 ready'
+  const vls=b.vlsSpent?'spent':'1 aboard'
   const selected=b.traffic.diverted?'alternate':'main'
   const reserved=b.exitBooking?.lane
   // A booking fixes the hold duration. Traffic may still block either circle.
@@ -160,7 +160,10 @@ export function warHint({career,replay,reports}){
   const threats=[]
   const cause=offer&&patchCause(b)
   if(cause&&cause!=='Sable')threats.push(cause)
-  if(warning)threats.push(warning.slice(0,2).join(' · '))
+  if(warning){
+    const cost=warning[2]?' Evade blocks fire '+evadeSeconds+'s.':''
+    threats.push(warning.slice(0,2).join(' · ')+cost)
+  }
   for(const call of [escort,flight]){
     if(!call)continue
     const [title,detail,canBreakOff]=call
@@ -171,7 +174,7 @@ export function warHint({career,replay,reports}){
     flight&&b.flight.phase==='hunt'&&b.flight.withdrawn
   return [
     boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
-    ...threats,
+    ...threats,preparedSummary(s),
     ...summary,patrolRemaining(s),
     withdrawn&&!holdExplained&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
   ].filter(Boolean).join('\n')

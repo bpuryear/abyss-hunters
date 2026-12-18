@@ -101,6 +101,7 @@ async function play(browser,choice){
     await advance(149)
     const outward=await sample('outward','event')
     assert.match(outward.crew,/Incoming torpedo · Sable/i)
+    if(!baseline)assert.match(outward.crew,/Launched weapon continues/)
     assert.ok(await p.isVisible(escape))
     const flightButton='#crewCall [data-act=viewFlight]'
     assert.ok(!await p.isVisible(flightButton))

@@ -18,12 +18,14 @@ export function launchHold(s){
   return Math.max(0,(s.battle?.incoming?.resume??0)-s.time)
 }
 
+export const evadeSeconds=45
+
 export function evade(s,report){
   const r=s.battle?.incoming
   if(s.result||r?.phase!=='confirmed'||r.evaded)return false
   r.evaded=s.time
-  r.resume=s.time+45
-  announce(s,report,'Sable evading · Launches suspended for 45s. Helm unchanged.')
+  r.resume=s.time+evadeSeconds
+  announce(s,report,'Sable evading · Launches suspended for '+evadeSeconds+'s. Helm unchanged.')
   return true
 }
 
@@ -62,7 +64,7 @@ export function incomingCall(s){
   if(!r)return
   if(r.phase==='possible')return ['Sonar · Possible torpedo','Unconfirmed. Keep watch.']
   if(r.phase==='confirmed'&&!r.evaded)
-    return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.',true]
+    return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.'+(s.battle.pending?' Launched weapon continues.':''),true]
   if(r.phase==='ended'&&s.time-r.at<8)return ['Warning ended','No incoming torpedo confirmed.']
   if(launchHold(s))return [r.phase==='miss'?'Torpedo missed Sable · No new damage':'Sable evading · Torpedo incoming',
     'Evade blocks Sable’s launches · '+launchHold(s)+'s left']

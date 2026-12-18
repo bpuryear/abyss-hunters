@@ -66,7 +66,7 @@ async function run(width,height,scale){
     await shot('paused')
     row.sable=await p.evaluate(()=>window.sable)
     if(!process.argv.includes('--baseline')){
-      assert.match(row.hint,/Chart and timers paused · East exit selected · VLS 1 ready\nReturn deadline · 1 s remaining/)
+      assert.match(row.hint,/Chart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 1 s remaining/)
       assert.ok(row.sable&&Math.abs(row.sable.x-width/2)<100&&Math.abs(row.sable.y-height/2)<100)
     }
     await use('#patrolTaskNow')

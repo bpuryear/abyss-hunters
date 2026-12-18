@@ -102,7 +102,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     if(booked&&!baseline)assert.match(row.hint,trafficControl?/West exit selected · East exit booked/:/West exit selected.*\nEast exit booked for Sable/)
     else assert.doesNotMatch(row.hint,/booked/i)
     if(!flight){
-      assert.match(row.hint,/VLS 1 ready/)
+      assert.match(row.hint,baseline?/VLS 1 ready/:/VLS 1 aboard/)
       assert.equal(row.hint.includes(observation(damage?2:12)),pending&&(!baseline||returning))
     }
     assert.ok(await hint.evaluate(el=>{
