@@ -1,6 +1,6 @@
 # Kirov 092 · 1987
 
-The [forward gallery revision](KIROV_GALLERIES.md) adds a dedicated AK-630 pair angle, new enclosure geometry and two raft banks.
+The [forward gallery revision](KIROV_GALLERIES.md) adds a dedicated AK-630 pair angle, new enclosure geometry and two raft banks. The [aft gallery revision](KIROV_AFTER.md) relocates the other four mounts and adds a second paired camera.
 
 Start **New patrol → Custom → Coastal drill**. Choose Kirov for Transit and encounter 4 in Advanced. Follow Transit through Contacts, then pause after three seconds. Compare the beam and quarter views in Photo. Deck detail looks across both stepped guns. Return, save and Continue in Economy. Reopen Deck detail to see both mounts at the saved pose.
 

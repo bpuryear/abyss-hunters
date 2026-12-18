@@ -4,7 +4,7 @@
 
 Choose **New patrol → Custom → Coastal drill**. Select **Kirov** for Transit and encounter 4 under Advanced. Use High graphics. Follow Transit in Contacts. Pause at 00:03, press P and select **AK-630 pair**. Both starboard guns are visible at once. Keep angle and resume through [00:09](evidence/kirov-galleries/underway.webp). Reopen Photo and switch boats to leave the view.
 
-The original [Kirov](KIROV.md) used a narrow shelf on four exposed supports. The same new camera was applied to both meshes above. The revised forward galleries have continuous sloping sides, a higher clipped platform aft and a clear apron forward. A rack of four longitudinal raft cases sits immediately behind each enclosure. The deck rail now ends at each wall. Both aft galleries retain the open structure pending separate evidence.
+The original [Kirov](KIROV.md) used a narrow shelf on four exposed supports. The same new camera was applied to both meshes above. The revised forward galleries have continuous sloping sides, a higher clipped platform aft and a clear apron forward. A rack of four longitudinal raft cases sits immediately behind each enclosure. The deck rail now ends at each wall. The [aft gallery follow-up](KIROV_AFTER.md) supersedes the four aft base positions below.
 
 ## Photographs and interpretation
 

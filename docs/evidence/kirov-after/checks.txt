@@ -1,0 +1,86 @@
+Kirov 8224691f against 40e7ce60
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+Kirov 82182 46598 1455632
+Kirov 84346 49546 1501336
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+kirov [ '31.35', '63.08', '252.36' ] -10.3 146160 84346
+57472cc1dadef2c1cc719e050f3b10d0fc267c89
+57472cc1dadef2c1cc719e050f3b10d0fc267c89
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+64 ships 2.4 pixels per metre {'id': 'kirov', 'triangles': 84346, 'distant': 49546, 'reductionPct': 41.2586252, 'side': 0.9931732, 'top': 1}
+kirov scanner 8112 vertices, 289 frames, max error 0.000005020254656792208
+kirov 0.000007360454176312786
+kirov 289 frames clear {'House1': 0.8000001907348633, 'House2': 0.8000001907348633, 'House3': 0.8000001907348633, 'House4': 0.8000001907348633, 'House5': 0.7999992370605469, 'House6': 0.7999992370605469, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.7999992370605469, 'House10': 0.7999992370605469, 'Scanner1': 0.22999954223632812, 'Barrel1': 2.2033614697943644, 'Barrel2': 2.2033614697943644, 'Barrel3': 0.3754639983541273, 'Barrel4': 0.3754639983541273, 'Barrel5': 0.375464286087113, 'Barrel6': 0.375464286087113, 'Barrel7': 0.3754639983541273, 'Barrel8': 0.3754639983541273, 'Barrel9': 0.375464286087113, 'Barrel10': 0.375464286087113}
+Blender 4.3.2
+Read blend: "/dev/shm/models/kirov-rig.blend"
+
+Blender quit
+{"model":"kirov","samples":7406203,"maxPosition":0.000005020254656792208,"maxNormal":0.0003829120456360468,"maxRest":0.0003713342064675363,"maxRotation":0.00002619892933585555}
+{"model":"kirov","node":"v24.22.3","frames":2160,"medianMs":0.11004499999944528,"p95Ms":0.2315070000004198}
+Inspection viewer
+Starboard after pair
+resumed 3.15 / 12.00 s []
+New gallery tests and Moss against parent
+✖ Kirov carries both aft pairs above the open side decks near (201.911584ms)
+✖ Kirov carries both aft pairs above the open side decks distant (46.996986ms)
+✖ Kirov shifts the forward shadow to the aft pair and releases it on exit (34.254451ms)
+✖ Moss · without launching, the clear East estimate matches the completed hold (219.074689ms)
+✔ Kirov carries both aft pairs above the open side decks near (494.745943ms)
+✔ Kirov carries both aft pairs above the open side decks distant (407.774463ms)
+✔ Kirov shifts the forward shadow to the aft pair and releases it on exit (121.833937ms)
+✔ Kirov keeps the sloped cheeks, forward aprons and raft banks near (857.902391ms)
+✔ Kirov keeps the sloped cheeks, forward aprons and raft banks distant (362.552222ms)
+Branch
+✓ built in 21.09s
+ℹ tests 492
+ℹ pass 492
+ℹ fail 0
+ℹ tests 2271
+ℹ pass 2270
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+eacea139e7f3cdfd8d43e44cae4627db04125d53c3680a50654d2514a7249a6d  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+ak630 depth draws 0 hull casts false receives false
+returned depth draws 0 hull casts false receives false
+journal e8d0fe03ff9ccf1cc6c1f78a951969832b1e1674c53d079a41bee6b087cce270
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+distant depth draws 0 hull casts false receives false
+aftPair 00:03 / 05:30 84346 [
+aftPair depth draws 1 hull casts true receives true
+aftPair [
+aftPair underway 00:04 2 true
+aftPair underway 00:05 3 true
+aftPair underway 00:06 4 true
+aftPair underway 00:07 5 true
+aftPair underway 00:08 6 true
+aftPair underway 00:09 7 true
+Previous forward camera
+pairGallery underway 00:09 7 true
+Two runs at the selected camera
+052414d5179c2a88c05d6b3163f22e3c2c09e5b570764eac8162a3ec39c655a6  pair/aftPair.jpg
+9a243743511647dbaabdb9aca43ca09a1e47963228455a623c81f11705bfdaa4  pair/underway.jpg
+052414d5179c2a88c05d6b3163f22e3c2c09e5b570764eac8162a3ec39c655a6  polish/aftPair.jpg
+9a243743511647dbaabdb9aca43ca09a1e47963228455a623c81f11705bfdaa4  polish/underway.jpg
+Adapted preview
+Fleet review 23d0273c0a8c26abdbddf6b14f793ff0285f3d4d
+✓ built in 28.64s
+ℹ tests 476
+ℹ pass 476
+ℹ fail 0
+aftPair underway 00:04 2 true
+aftPair underway 00:05 3 true
+aftPair underway 00:06 4 true
+aftPair underway 00:07 5 true
+aftPair underway 00:08 6 true
+aftPair underway 00:09 7 true

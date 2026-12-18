@@ -38,7 +38,9 @@ The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on
 
 [Kirov’s forward galleries](KIROV_GALLERIES.md) now carry enclosed sloping sides and two raft banks. Use the AK-630 pair angle to compare the new foundations and the stepped apron under way. Test a grazing light angle and a closer quarter framing at roughly 70% viewport width. Check native GPU cost.
 
-**Next comparison** · The [1986 stern photograph](https://commons.wikimedia.org/wiki/File:Battlecruiser_Kirov_aft_section_1986.jpg) and [092 broadside](https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg) put Kirov’s aft AK-630 pairs on elevated platforms beside the tower with a passage outside. Reconcile the current outboard shelves and low pivots with the tower and deck levels. Check for a lateral offset before assuming a step. The supporting structure remains uncertain. Test the port and starboard views, all four sweeps, both detail levels and radar clearance.
+[Kirov’s aft pairs](KIROV_AFTER.md) now sit higher beside the director house. Compare the port stair and open boat in **Aft AK-630 pair**, then check the unobstructed passage on both sides.
+
+**Next comparison** · Kirov’s foredeck and towers stand out at the quarter, but the hull loses contrast against the sea. Check the [092 broadside](https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg) for changes of tone at the waterline. Compare a localized wet band and runoff beneath openings at the same time and range, then check how they read at dusk. Budget the extra distant geometry against native frame timings. Resolve the boat handling gear and exact aft platform outline before repeating these details on another Project 1144 hull.
 
 ### Register groups
 
