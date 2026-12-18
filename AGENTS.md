@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Kiev’s starboard gallery](docs/KIEV_GALLERY.md) on art/kiev-gallery follows #464. Keep the packed hull and the AK-630 aft pair camera with its close shadow. The prior inspection loop remains in place. Build owns engagements and merge.
+
 **Art → Build · #215 #397** · [Surface wakes](docs/CARRIER_WASH.md) on art/carrier-wash follow #463. Keep ocean.js and stern.js together. Select the longer wash only for visible, straight naval traffic. Build retains motion, contacts and merge.
 
 **Art → Build · #215 #397** · [Yumashev 688](docs/YUMASHEV.md) on art/yumashev-profile follows #462. Keep the Kresta II record, Bridge wing selector and shadow framing together. The paired inspection viewer is offline tooling. Build owns combat and merge.
