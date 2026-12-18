@@ -51,3 +51,23 @@ for(const [name,cy,H] of [['forrestal',63,19.2],['kittyhawk',66,19.4]]){
     assert.equal(y(top),max)
   })
 }
+
+for(const model of ['forrestal','kittyhawk']){
+  test(model+' retains all six fixed bearing rims at reduced detail',()=>{
+    const root=navalModel({model})
+    root.userData.detail(false)
+    const {index,drawRange,attributes:{position:p}}=root.children[0].geometry
+    const {batteries}=models[model]
+    for(const [n,{base:[x,y,z]}] of batteries.entries()){
+      const [height,radius,count]=n<3?[.31,1.01,12]:[1.01,.81,16]
+      const rim=new Set()
+      for(const i of index.array.subarray(0,drawRange.count)){
+        if(i>=batteries[n].range[0]||Math.abs(p.getY(i)-y-height)>.001)continue
+        const dx=p.getX(i)-x,dz=p.getZ(i)-z
+        if(Math.abs(Math.hypot(dx,dz)-radius)<.001)
+          rim.add([dx,dz].map(v=>Math.round(v*1000)).join())
+      }
+      assert.equal(rim.size,count,'bearing '+(n+1))
+    }
+  })
+}

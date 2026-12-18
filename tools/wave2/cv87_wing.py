@@ -79,6 +79,31 @@ def _tractor():
             rod((s*.99,y,.35),(s*1.02,y,.35),.18,alloy,6)
 
 
+def _contact(kind,x,y,H,heading,lift=False):
+    # A single deck polygon can span the whole parking spot. Give the
+    # short-range AO bake samples at the tyres and fade into deck paint.
+    a = radians(heading)
+    def patch(u,v,w,l,z,k):
+        def point(i,j):
+            return x+i*cos(a)+j*sin(a),y+j*cos(a)-i*sin(a),H+z
+        centre = point(u,v)
+        rim = [point(u+w*cos(i*tau/10),v+l*sin(i*tau/10)) for i in range(10)]
+        for j in range(10):
+            add([centre,rim[j-1],rim[j]],'414b56' if lift else '394450')
+            for channel in (-12,-11,-10):
+                base.colors[channel] *= k
+
+    if kind=='tug':
+        patch(0,0,1.4,2.45,.012,.24)
+        return
+    track,main,nose = {'A7':(1.35,-.88,4.24),'F14':(2.26,-1.21,5.4),
+                       'A6':(1.74,-.09,4.84),'E2':(2.99,-.54,5.66)}[kind]
+    patch(0,.38,track+.57,nose+1.9,.009,.53)
+    for side in sides:
+        patch(side*track,main,1,1.25,.017,.16)
+    patch(0,nose,1.14,1,.017,.16)
+
+
 def _place(key,H,x,y,heading,tug=False):
     start = len(base.v)
     if tug:
@@ -92,6 +117,7 @@ def _place(key,H,x,y,heading,tug=False):
 
 
 def on_lift(key,H,y):
+    _contact('A7',29.5,y,H,-12,True)
     _place(key,H,29.5,y,-12)
 
 
@@ -111,9 +137,11 @@ def draw(key,H,L,flight):
         tugs = [(8,-117,30),(13,-56,0),(20,30,-20)]
     for i,(kind,x,y) in enumerate(spots):
         angle = -67 if kind=='A7' else -76
+        _contact(kind,x,y,z,angle)
         if kind=='A7':
             _place(key,z,x,y,angle)
         else:
             park(kind,x,y,z,angle,i)
     for x,y,a in tugs:
+        _contact('tug',x,y,z,a)
         _place(key,z,x,y,a,True)

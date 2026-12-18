@@ -81,7 +81,7 @@ for(const unit of navalRegister){
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
   // AO-59 carries a small bow number. LST-340 carries two sizes side by side.
-  const marks=unit.model==='forrestal'||unit.model==='kittyhawk'?
+  const marks=mesh.userData.lift?
     [new Box3(new Vector3(-8,19,-161),new Vector3(8,20,-143))
       .applyMatrix4(mesh.matrixWorld.clone().invert())]:support?[unit.model==='lst'?
     new Box3(new Vector3(-9,3.4,-40),new Vector3(9,6.5,-30)):
@@ -101,6 +101,13 @@ for(const unit of navalRegister){
     new Box3(new Vector3(-14,9,-81),new Vector3(14,12.5,-76)),
     new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
+  // The fixed spindles below the carrier's rotating housings are shorter
+  // than the hull cutoff. Keep the whole connected seat at each pivot.
+  const seats=mesh.userData.lift?JSON.parse(mesh.userData.batteries).map(({base})=>{
+    const bottom=new Vector3(...base)
+    return new Box3(bottom,bottom.clone().add(new Vector3(0,1.1,0)))
+      .applyMatrix4(mesh.matrixWorld.clone().invert())
+  }):null
   // Retain the entire sweep and its pedestal at the intermediate distance.
   const sweep=!mesh.userData.batteries&&mesh.userData.scanners&&JSON.parse(mesh.userData.scanners)[0]
   const pivot=sweep&&new Vector3(...sweep.base).applyMatrix4(mesh.matrixWorld.clone().invert())
@@ -111,7 +118,8 @@ for(const unit of navalRegister){
     // carrier uses the reduced hull but the bearings still animate.
     const keep=(carrier&&bearing.getX(idx[i])>0)||
       (marks.length&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
-      (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))
+      (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))||
+      (seats&&seats.some(box=>box.intersectsBox(pieces.get(root(idx[i])))))
     const limit=idx[i]>=stations?(bearing.getX(idx[i])?movingLimit:0):cutoff
     const antenna=pivot&&(bearing.getX(idx[i])>0||pieces.get(root(idx[i])).distanceToPoint(pivot)<.8)
     const batch=keep||antenna||Math.max(size.x,size.y,size.z)>limit?large:small
