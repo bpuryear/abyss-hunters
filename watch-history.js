@@ -97,9 +97,12 @@ export function reportFilter(query){
   }
 }
 
+export function clockReturn(paused,rate,seeking){
+  return paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
+}
+
 export function watchBack(paused,rate,seeking){
-  const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
-  return 'Close Watch · '+resume
+  return 'Close Watch · '+clockReturn(paused,rate,seeking)
 }
 
 // Replay records the speed target before accepting commands for that second.

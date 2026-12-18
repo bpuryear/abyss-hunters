@@ -1,0 +1,113 @@
+{
+  "baseline": true,
+  "sha256": "455849e1cba5070694be2ec15d39301dc348c9fb08173d8098c47514cd3e195e",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "paused",
+      "initial": "Back to helm · Paused",
+      "label": "Back to helm · Paused",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "running",
+      "initial": "Back to helm · Resume",
+      "label": "Back to helm · Resume",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "fast",
+      "initial": "Back to helm · Resume",
+      "label": "Back to helm · Resume",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "hidden",
+      "initial": "Back to helm · Resume",
+      "label": "Back to helm · Resume",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "paused",
+      "initial": "Back to helm · Paused",
+      "label": "Back to helm · Paused",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "running",
+      "initial": "Back to helm · Resume",
+      "label": "Back to helm · Resume",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "fast",
+      "initial": "Back to helm · Resume",
+      "label": "Back to helm · Resume",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "hidden",
+      "initial": "Back to helm · Resume",
+      "label": "Back to helm · Resume",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

@@ -1,0 +1,113 @@
+{
+  "baseline": false,
+  "sha256": "b3f6935a2d1ce639cf730e2d8bd680a5c0593aaa12b7452cf0194cae8b240f1e",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "paused",
+      "initial": "Back to Orders · Stay paused",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "running",
+      "initial": "Back to Orders · Resume at 1×",
+      "label": "Back to Orders · Resume at 1×",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "fast",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Resume at 4×",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "hidden",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "paused",
+      "initial": "Back to Orders · Stay paused",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "running",
+      "initial": "Back to Orders · Resume at 1×",
+      "label": "Back to Orders · Resume at 1×",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "fast",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Resume at 4×",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "hidden",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

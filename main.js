@@ -41,7 +41,7 @@ import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {mountRecent,helmEvent} from './recent-watch.js'
-import {watchBack,watchHistory} from './watch-history.js'
+import {clockReturn,watchBack,watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
@@ -1470,6 +1470,11 @@ function cameraControls(){
   }
 }
 // The sheet can hold time while the patrol is set to resume on close.
+function briefReturn(){
+  const desk=$('patrolDesk')
+  const back=!desk.hidden&&desk.dataset.page==='Orders'?'Back to Orders':'Close briefing'
+  return back+' · '+clockReturn(paused,rate,seeking)
+}
 function damageReturn(){
   if(paused)return 'Back to helm · Paused'
   if(seeking)return 'Resume to next event'
@@ -1545,6 +1550,7 @@ function refresh(){
     timer.removeAttribute('title')
     timer.removeAttribute('aria-label')
   }
+  if(panel.open&&s.single&&panel.dataset.screen==='battleOrders')updateCell(panel.querySelector('[data-act=close]'),briefReturn())
   const damage=panel.open&&$('damageSheet')
   if(damage&&!damage.backToRoutes)updateCell(panel.querySelector('[data-act=close]'),damageReturn())
   const heldForReview=panel.open&&!!$('passageReview')
@@ -3032,7 +3038,7 @@ const actions={
     options()
   },
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.battle?showPage('battleOrders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine(keys),s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?showPage('soundPassage',passageBrief(s)):showPage('glassTide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?showPage('battleOrders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine(keys),s.single?briefReturn():'Close'):s?.operation?showPage('soundPassage',passageBrief(s)):showPage('glassTide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
