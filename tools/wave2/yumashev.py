@@ -122,7 +122,11 @@ def waist(s,z):
         rod((a,-6.9,h),(a,-6.8,h),.284,ink,8)
     for y in (-16,-5.6):
         post(x,y,z,.17,2.79,steel)
-    box(x,-10.71,z+2.79,4.1,12.56,.21,ash,.61,oxide)
+    # Square the inboard corners to close the triangular opening by
+    # the walkway. Keep the boat gallery lip just above the deck.
+    edge=[(4.25,-17.09),(7.76,-17.09),(8.37,-16.48),
+          (8.37,-4.95),(7.76,-4.34),(4.25,-4.34)]
+    loft([[(s*u,v,z+h) for u,v in edge[::s]] for h in (2.79,3.035)],ash,oxide)
     for y in (-13,-8):
         box(x,y,z+3,2.36,.28,.72,shade)
     box(x,-10.65,z+3.32,1.82,7.4,1.03,'556968',.85,deck,t=1.24)
@@ -207,7 +211,8 @@ def draw(z):
         post(x,56,z+1,1.48,.57,steel,12)
         rbu(x,56,z+1.57)
         post(s*6,-23,z,2.04,2.81,steel,14)
-        post(s*6,-23,z+2.81,2.16,.19,ash,14)
+        # The circular cap and the painted deck used to be coplanar.
+        post(s*6,-23,z+2.81,2.16,.25,ash,14)
         for a,b,w in [(-44,-26,6.81),(-20,-18,6.81),(21,34,7.78)]:
             rail((s*w,a,h),(s*w,b,h))
         for y in (-43,-35.55,22):
@@ -231,4 +236,4 @@ def draw(z):
         post(0,y,h+.48,2.66,.22,shade,20)
     pin=pair('kresta2',(1,z+6),(-10,h))
     return pin,[('shtorm',0,43,h+.7,0,1),('shtorm',0,-39,h+.7,0,-1),
-                ('ak725',-6,-23,h,-1,0),('ak725',6,-23,h,1,0)]
+                ('ak725',-6,-23,h+.06,-1,0),('ak725',6,-23,h+.06,1,0)]
