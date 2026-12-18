@@ -1,0 +1,64 @@
+[
+  {
+    "mode": "smoke (correctness only)",
+    "build": "Abyss.html",
+    "sha256": "2dfba4c6a81a5a743ab7558a1e5eb38e035db3e4034550af29b463f11e7bfb08",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "quality": "high",
+    "model": "tribal",
+    "label": "Tribal",
+    "scenario": "Coastal drill 4, exterior P5",
+    "center": [
+      -0.04271266248547196,
+      -0.03996698187581292,
+      0.997147595393282
+    ],
+    "clockStart": "00:02",
+    "clockEnd": "00:08",
+    "warmupSeconds": 0,
+    "elapsedMs": 10866.2,
+    "callbacks": 8,
+    "meanFPS": 0.7362279361690379,
+    "worstRollingFPS": 0,
+    "p50Ms": 1600,
+    "p95Ms": 2299.7999999999993,
+    "p99Ms": 2299.7999999999993,
+    "maxMs": 2299.7999999999993
+  },
+  {
+    "mode": "smoke (correctness only)",
+    "build": "Abyss.html",
+    "sha256": "2dfba4c6a81a5a743ab7558a1e5eb38e035db3e4034550af29b463f11e7bfb08",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "quality": "high",
+    "model": "river",
+    "label": "River",
+    "scenario": "Coastal drill 4, exterior P5",
+    "center": [
+      -0.05057307637728702,
+      -0.03935969891736929,
+      0.9966166100517796
+    ],
+    "clockStart": "00:01",
+    "clockEnd": "00:07",
+    "warmupSeconds": 0,
+    "elapsedMs": 11899.5,
+    "callbacks": 6,
+    "meanFPS": 0.5042228665069961,
+    "worstRollingFPS": 0,
+    "p50Ms": 1866.6000000000004,
+    "p95Ms": 2216.6000000000004,
+    "p99Ms": 2216.6000000000004,
+    "maxMs": 2216.6000000000004
+  }
+]

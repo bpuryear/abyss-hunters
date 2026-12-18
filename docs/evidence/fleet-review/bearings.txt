@@ -1,0 +1,116 @@
+Baseline and first correction · 22a73d57
+Blender 4.3.2 · 289 poses per interface · 12 s at 24 fps, both endpoints
+
+Before  70 mounts, 39015 interface samples, 38682 full contacts, 8761 losses
+After  70 mounts, 39015 interface samples, 38682 full contacts, 0 losses
+
+               Reduced triangles     Lost full contacts
+Ship              Before   After      Before   After
+perry              14292   14412         376       0
+spruance           20784   20984         578       0
+type42             16681   18137         867       0
+type22             15465   17017        1738       0
+udaloy             16981   17029           0       0
+sovremenny         17749   17797           0       0
+ugra               15110   15110           0       0
+nimitz             37706   38270        1734       0
+ticonderoga        16806   16950         578       0
+type21             15870   16558         578       0
+bristol            19998   21094         578       0
+kidd               21146   21458        1156       0
+knox               13610   13698         289       0
+garcia             12560   12560           0       0
+brooke             12858   13358         289       0
+adams              17604   17604           0       0
+Total             285220  292036        8761       0
+
+In this earlier sweep Perry had 333 samples with no intersection in the full model.
+131 hull/train and 202 hull/scanner. These were excluded from losses.
+Triangle overlap alone cannot distinguish containment or coplanar contact from separation.
+
+#416 · 66e9e613 in the combined build, 14,220 reduced triangles on Perry
+70 mounts, 39015 interface samples, 38884 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#417 · 6148df8e in the combined build, 14,074 reduced triangles on Grisha and 14,878 on Petya
+75 mounts, 41905 interface samples, 41774 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#418 · Leander and Kashin, 78 mounts and five scanners
+83 mounts, 46529 interface samples, 46398 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#419 · Belknap and Leahy, 86 mounts and five scanners
+91 mounts, 51153 interface samples, 51022 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#420 · Kresta I and II, 94 mounts and five scanners
+99 mounts, 55777 interface samples, 55646 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#422 · Land and Yellowstone, 94 mounts and seven scanners
+emory hull/scanner contact at both tiers: 289/289
+yellowstone hull/scanner contact at both tiers: 289/289
+101 mounts, 56355 interface samples, 56224 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#423 · Tribal and River, 104 articulated weapons, two searchlights and seven scanners
+113 mounts, 63291 interface samples, 63160 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#424 · Snowberry and Type 1936A with three shuttered lamps
+126 mounts, 70805 interface samples, 70674 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#426 · U-569 and HMS Tally-Ho
+130 mounts, 73117 interface samples, 72986 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#428 · Pargo and I-36
+135 mounts, 76007 interface samples, 75876 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#430 · Hornet and Casablanca
+156 mounts, 88145 interface samples, 87023 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Hornet twin 1 full seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 1 distant seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 2 full seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 2 distant seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 3 full seam: 0/289 poses outside 0.1 mm, max error 0.0019 mm
+Hornet twin 3 distant seam: 0/289 poses outside 0.1 mm, max error 0.0019 mm
+Hornet twin 4 full seam: 0/289 poses outside 0.1 mm, max error 0.0043 mm
+Hornet twin 4 distant seam: 0/289 poses outside 0.1 mm, max error 0.0043 mm
