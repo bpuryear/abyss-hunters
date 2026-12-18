@@ -379,6 +379,21 @@ async function patrol(){
       assert.deepEqual(errors,[])
       await p.screenshot({path:out+'/'+name+'.jpg',timeout:120000,quality:91})
     }
+    if(galleryView==='portGallery'){
+      // The normal moving view looks at starboard. Swing around from
+      // Beam to see how the port face reads with the whole hull in frame.
+      await p.selectOption('#orbit','beam')
+      await tick(1200)
+      await p.mouse.move(370,410)
+      await p.mouse.down()
+      await p.mouse.move(991,424)
+      await p.mouse.up()
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-355})
+      await tick(1600)
+      assert.equal(await p.inputValue('#orbit'),'free')
+      await p.screenshot({path:out+'/portQuarter.jpg',timeout:120000,quality:91})
+      assert.deepEqual(errors,[])
+    }
     return
   }
   if(krestaRun){
