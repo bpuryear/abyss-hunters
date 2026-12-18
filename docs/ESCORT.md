@@ -1263,3 +1263,24 @@ Run `npm run build` and `npm run offline`. Use separate OUT directories for each
 #397 · #60 · #385 · #102. At 02:24 on Reid’s patrol, Fleet reports a helicopter hunting submarines. The captain can end attacks for the rest of the patrol. Breaking off does not stop the hunt. On f37ab403, compact Watch kept the decision and helm visible in four of four [chart](evidence/watch-hunt/1440-hunt-chart.jpg) and [exterior](evidence/watch-hunt/1920-hunt-sea.jpg) checks. [Moving Watch right](evidence/watch-hunt/1920-hunt-sea-moved.jpg) covered the crew by choice. Compact restored that side after expansion. Escape returned focus and the same decision at 02:24.
 
 The [four runs](evidence/watch-hunt/report.json) each issued Break off once after closing Watch. [Continue](evidence/watch-hunt/1920-hunt-sea-restored.jpg) restored the hunt and hold-fire order. Each save matched the existing flight replay byte for byte. Run `npm run offline` and `OUT=results/watch-hunt node tools/watch-decision.mjs --hunt` for the [before](evidence/watch-hunt/before.json) and [after](evidence/watch-hunt/after.json) journals at 1440×900/120% and 1920×1080/150%. Keyboard and muted Chromium only.
+
+## What happens when I return to the helm?
+
+#389 · #37 · #102 · #397. At 02:53 after Reid’s Drive patch, the sealed compartment still has 23% water, or 7% across the boat. The [old forecast](evidence/damage-return/before.jpg) described the result as “0% dry”. The [new forecast](evidence/damage-return/chart-pointer-sable-running-button-held.jpg) reads “0% water · sealed”. The crew expects automatic drainage by 03:05. Sable reaches the standing 9 kn order at 03:03. The dry estimate still disappears during active support, pumping or a fresh leak. A positive level below 1% remains distinct from zero.
+
+Damage control holds play on entry and hides the background clock. The return button describes what happens on close. Its right edge, height and original hit area stayed fixed. It extends left by 79 CSS px at 120% and 107 at 150% for the longer text. The controls stay in place across [Run 1×](evidence/damage-return/exterior-keys-flight-running-pause-live.jpg) and [Pause](evidence/damage-return/exterior-keys-flight-running-pause-stopped.jpg).
+
+| Action from 02:53 | Return label | One second after leaving |
+| --- | --- | --- |
+| Enter running | Resume at helm | 02:54 |
+| Enter paused | Back to helm · Paused | 02:53 |
+| Enter paused, run one second | Resume at helm | 02:55 |
+| Enter running, run one second, pause | Back to helm · Paused | 02:54 |
+
+Four fresh Astra readers saw one frame each. Both chart readers and both helicopter readers predicted the first tick correctly. The [paused chart](evidence/damage-return/chart-pointer-sable-paused-button-held.jpg) and [paused helicopter](evidence/damage-return/exterior-keys-flight-paused-button-held.jpg) readers expressed some doubt. One [running reader](evidence/damage-return/exterior-keys-flight-running-button-held.jpg) conditioned the prediction on normal speed. These are muted screenshot readings. Human confidence and accelerated return remain unmeasured.
+
+Use `npm run build`, `npm run offline` and a different OUT for each run.
+
+- `node tools/paused-order.mjs --helm-return` checked [12 revised paths](evidence/damage-return/after.json). Use BUILD pointing to f37ab403 and add `--baseline` for [12 controls](evidence/damage-return/before.json). All paired saves, helm orders, return times and focus matched. The chart used pointer at 1440×900/120% and the helicopter used keyboard at 1920×1080/150%. Both stayed at 02:53 over three held seconds.
+- `node tools/paused-order.mjs --comparison` verified [Back to comparison](evidence/damage-return/comparison.jpg) and Escape restore Review crew at 02:23 in [both views](evidence/damage-return/comparison.json). `node tools/header84.mjs` checks [36 header layouts](evidence/damage-return/header.json).
+- `node --test patch-water.test.js damage-sheet.test.js flood*.test.js pairing64.test.js peak65.test.js` passed 53 tests.

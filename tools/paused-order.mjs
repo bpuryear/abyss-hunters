@@ -33,18 +33,21 @@ function lastSecond(){
   assert.ok(saved.ok)
   return raw
 }
-const before=recovery?lastSecond():source
+const comparison=process.argv.includes('--comparison')
+const helmReturn=process.argv.includes('--helm-return')
+const before=recovery||helmReturn?lastSecond():source
 const original=replay(before)
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const baseline=process.argv.includes('--baseline')
 const report={baseline,sha256:hash(body),before:hash(before),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-async function play(chart,view){
+async function play(chart,view,test){
   const viewport=chart?{width:1440,height:900}:{width:1920,height:1080}
   const scale=chart?120:150
   const name=(chart?'chart-pointer':'exterior-keys')+(view?'-flight':'-sable')
-  const run={name,viewport,scale}
+    +(test?'-'+(test.paused?'paused':'running')+'-'+(test.action||(test.escape?'escape':'button')):'')
+  const run={name,viewport,scale,...test}
   report.runs.push(run)
   const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})},{name:captainKey,value:before}]}
@@ -107,6 +110,83 @@ async function play(chart,view){
     await p.keyboard.press('Escape')
     return log
   }
+  async function checkReturn(){
+    const close='#panel [data-act=close]',toggle='#damageSheet .sheetClock'
+    const focus=()=>p.evaluate(()=>document.activeElement.dataset.act||document.activeElement.id)
+    const timer=()=>p.isVisible('#top .timer')
+    const layout=()=>p.locator('#helm').boundingBox()
+    await use(pause)
+    await p.clock.fastForward(1000)
+    if(test.paused)await use(pause)
+    run.helm=await layout()
+    assert.ok(run.helm)
+    assert.equal(await p.innerText('#clock'),clock(173))
+    assert.equal(await p.isVisible(pause+'.active'),test.paused)
+    await use('#ownSystems')
+    await use('#deskBody [data-act=damage]')
+    await p.waitForSelector(toggle+':enabled')
+    async function inspect(phase,paused,live,time){
+      const data=run[phase]={
+        label:await p.innerText(close),toggle:await p.innerText(toggle),focus:await focus(),
+        timer:await timer(),clock:await p.textContent('#clock'),line:await p.innerText('.sheetLine'),
+        forecast:await p.innerText('.sheetForecast'),watch:await p.innerText('.sheetWatch'),
+        controls:await p.locator(close+','+toggle).evaluateAll(els=>els.map(el=>{
+          const {x,y,width,height}=el.getBoundingClientRect()
+          const clear=el.contains(document.elementFromPoint(x+width/2,y+height/2))
+          return {id:el.dataset.act,x,y,width,height,clear}
+        }))
+      }
+      await shot(phase)
+      assert.equal(data.label,baseline?'Back to helm':paused?'Back to helm · Paused':'Resume at helm')
+      assert.equal(data.toggle,live?'Pause':'Run 1×')
+      assert.equal(data.focus,phase==='held'?'close':'sheetClock')
+      assert.equal(data.timer,baseline)
+      assert.ok(data.line.includes('Sable · '+clock(time)))
+      assert.ok(data.forecast.includes('FORECAST AT '+clock(time+60)))
+      assert.ok(data.forecast.includes(baseline?'0% dry · sealed':'0% water · sealed'))
+      data.estimate=await p.innerText('.strainStrip small')
+      assert.match(data.estimate,/Dry ~03:05/i)
+      assert.equal(data.controls.length,2)
+      for(const b of data.controls)assert.ok(b.clear&&b.x>=0&&b.y>=0&&b.x+b.width<=viewport.width&&b.y+b.height<=viewport.height,b.id)
+      assert.deepEqual(data.controls,report.runs.find(r=>r.scale===scale).held.controls)
+      assert.deepEqual(await layout(),run.helm)
+      assert.equal(await journal(),before)
+    }
+    await p.clock.fastForward(3000)
+    await inspect('held',test.paused,false,173)
+    assert.match(run.held.line,/Boat water 7%/)
+    let paused=test.paused,time=173
+    if(test.action){
+      await use(toggle)
+      await p.clock.fastForward(1000)
+      await inspect('live',false,true,++time)
+      paused=test.action==='pause'
+      if(paused){
+        await use(toggle)
+        await p.clock.fastForward(1000)
+        await inspect('stopped',true,false,time)
+      }
+    }
+    if(test.escape)await p.keyboard.press('Escape')
+    else await use(close)
+    await p.waitForSelector('#panel',{state:'hidden'})
+    assert.equal(await p.innerText('#clock'),clock(time))
+    await p.clock.fastForward(1000)
+    run.returned={clock:await p.innerText('#clock'),paused:await p.isVisible(pause+'.active'),focus:await focus(),
+      timer:await timer(),mode:await p.getAttribute('#watch','data-mode')}
+    console.log(name,run.held.label,run.returned)
+    await shot('returned')
+    if(!paused)time++
+    assert.deepEqual(run.returned,{clock:clock(time),paused,focus:'damage',timer:true,mode:view?'observer':'own'})
+    assert.deepEqual(await layout(),run.helm)
+    assert.equal(await journal(),before)
+    const saved=await saveExit()
+    const {state,inputs}=replay(saved)
+    run.save={hash:hash(saved),orders:helm(state),time:state.time}
+    assert.equal(state.time,time)
+    assert.deepEqual(inputs,original.inputs)
+    assert.deepEqual(helm(state),helm(original.state))
+  }
   async function recover(){
     const held=await sample('held')
     assert.ok(held.paused)
@@ -166,6 +246,30 @@ async function play(chart,view){
     await p.clock.fastForward(100)
     if(view)await use('#crewCall [data-act=viewFlight]')
     await p.clock.fastForward(3000)
+    if(comparison){
+      await p.keyboard.press('q')
+      const review='#passageReview [data-act=reviewCrew]'
+      await p.waitForSelector(review)
+      await p.keyboard.press('d')
+      const close='#panel [data-act=close]'
+      await p.waitForSelector('#damageSheet')
+      await p.clock.fastForward(3000)
+      run.label=await p.innerText(close)
+      assert.equal(run.label,'Back to comparison')
+      assert.ok(!await p.isVisible('#damageSheet .sheetClock'))
+      await shot('comparison')
+      if(chart)await use(close)
+      else await p.keyboard.press('Escape')
+      await p.waitForSelector(review)
+      run.focus=await p.evaluate(()=>document.activeElement.dataset.act)
+      assert.equal(run.focus,'reviewCrew')
+      await p.keyboard.press('Escape')
+      assert.equal(await p.innerText('#clock'),'02:23')
+      assert.ok(await p.isVisible(pause+'.active'))
+      assert.equal(await journal(),before)
+      return
+    }
+    if(helmReturn)return await checkReturn()
     if(recovery)return await recover()
     const held=await sample('held')
     assert.equal(held.mode,view?'observer':'own')
@@ -224,7 +328,18 @@ async function play(chart,view){
 }
 try{
   report.browser=browser.version()
-  if(recovery){
+  if(comparison){
+    await play(true,false)
+    await play(false,true)
+  }else if(helmReturn){
+    for(const chart of [true,false]){
+      for(const paused of [false,true]){
+        for(const escape of [false,true])await play(chart,!chart,{paused,escape})
+      }
+      await play(chart,!chart,{paused:true,action:'run'})
+      await play(chart,!chart,{paused:false,action:'pause'})
+    }
+  }else if(recovery){
     const own=await play(true,false),flight=await play(false,true)
     assert.equal(own.saved,flight.saved)
     assert.equal(own.watch,flight.watch)

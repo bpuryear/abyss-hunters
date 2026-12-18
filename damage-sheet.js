@@ -167,7 +167,7 @@ function outcome(s,action,paired=false){
   const cap=limit&&(limit.cause||speedLimit(s).cause)?
     ' · '+(limit.cause?limit.cause+' max ':'Max ')+limit.max+' kn':''
   if(action===-1)return 'Hull '+Math.floor(hull)+'% · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
-  const water=htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
+  const water=htmlLevel(level)+' '+(trend==='dry'?'water':trend)+' · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
   const high=peak>own.water&&peakAt>0?
     '<small class="peak">Peak '+htmlLevel(waterReadout({...own,water:peak}).level)+' at '+clock(s.time+peakAt)+'</small>':''
   if(!paired&&!(s.battle.support?.active>=0))return water+high

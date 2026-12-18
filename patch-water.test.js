@@ -180,3 +180,31 @@ test('a remaining leak, new hit or dry boat cannot claim automatic drainage',()=
     assert.ok(ui.crewReceipt.hidden)
   }
 })
+
+test('Reid’s Drive recovery separates current water, dry forecast and estimate guards',()=>{
+  const s=driveHit()
+  assert.ok(order(s,'patch'))
+  respond(s)
+  advance(s,173)
+  const sheet=damageSheet(s)
+  assert.match(sheet,/Boat water 7% · falling/)
+  assert.match(sheet,/Dry ~03:05/)
+  assert.match(sheet,/Forecast at 03:53/)
+  assert.match(sheet,/0% water · sealed/)
+  assert.doesNotMatch(sheet,/0% dry/)
+  for(const change of [
+    b=>{b.own.helm=1},
+    b=>{b.support.active=0},
+    b=>{b.pumping=true}
+  ]){
+    const copy=structuredClone(s)
+    change(copy.battle)
+    assert.doesNotMatch(damageSheet(copy),/Dry ~/)
+  }
+  advance(s,183)
+  assert.equal(s.speed,9)
+  advance(s,184)
+  assert.match(damageSheet(s),/Boat water &lt;1% · falling/)
+  advance(s,185)
+  assert.doesNotMatch(damageSheet(s),/Dry ~/)
+})

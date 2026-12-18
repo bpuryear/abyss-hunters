@@ -1470,6 +1470,8 @@ function cameraControls(){
     render?.releasePin()
   }
 }
+// The sheet can hold time while the patrol is set to resume on close.
+const damageReturn=()=>paused?'Back to helm · Paused':'Resume at helm'
 let chartTool,chartPaused,weaponPlot,lastPlot=0
 function refresh(){
   scope.update(s,keys)
@@ -1540,6 +1542,8 @@ function refresh(){
     timer.removeAttribute('title')
     timer.removeAttribute('aria-label')
   }
+  const damage=panel.open&&$('damageSheet')
+  if(damage&&!damage.backToRoutes)updateCell(panel.querySelector('[data-act=close]'),damageReturn())
   const heldForReview=panel.open&&!!$('passageReview')
   const clockPaused=paused||heldForReview
   const icon=clockPaused?'play':'pause'
@@ -3255,7 +3259,7 @@ const actions={
   supportDeck:()=>actions.damage('support'),
   damage:(deck='main',backToRoutes)=>{
     if(!s.single)return
-    show('Damage control',damageSheet(s,false,deck),backToRoutes?'Back to comparison':'Back to helm',false,'damageControl')
+    show('Damage control',damageSheet(s,false,deck),backToRoutes?'Back to comparison':damageReturn(),false,'damageControl')
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const sheet=$('damageSheet')
     if(backToRoutes){

@@ -1,0 +1,928 @@
+{
+  "baseline": false,
+  "sha256": "36f6eac96664cd2a20f5041e6bd09fe6eaf18e32cf867b57a052ee9b316c6fe8",
+  "before": "2d0abe47960deceab34a11705a5c51ba6ccd5636a0759287428a7ffb1153a7cb",
+  "runs": [
+    {
+      "name": "chart-pointer-sable-running-button",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "paused": false,
+      "escape": false,
+      "helm": {
+        "x": 16,
+        "y": 754.40625,
+        "width": 388.796875,
+        "height": 129.59375
+      },
+      "held": {
+        "label": "Resume at helm",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "damage",
+        "timer": true,
+        "mode": "own"
+      },
+      "save": {
+        "hash": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 174
+      }
+    },
+    {
+      "name": "chart-pointer-sable-running-escape",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "paused": false,
+      "escape": true,
+      "helm": {
+        "x": 16,
+        "y": 754.40625,
+        "width": 388.796875,
+        "height": 129.59375
+      },
+      "held": {
+        "label": "Resume at helm",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "damage",
+        "timer": true,
+        "mode": "own"
+      },
+      "save": {
+        "hash": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 174
+      }
+    },
+    {
+      "name": "chart-pointer-sable-paused-button",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "paused": true,
+      "escape": false,
+      "helm": {
+        "x": 16,
+        "y": 754.40625,
+        "width": 388.796875,
+        "height": 129.59375
+      },
+      "held": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "damage",
+        "timer": true,
+        "mode": "own"
+      },
+      "save": {
+        "hash": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 173
+      }
+    },
+    {
+      "name": "chart-pointer-sable-paused-escape",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "paused": true,
+      "escape": true,
+      "helm": {
+        "x": 16,
+        "y": 754.40625,
+        "width": 388.796875,
+        "height": 129.59375
+      },
+      "held": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "damage",
+        "timer": true,
+        "mode": "own"
+      },
+      "save": {
+        "hash": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 173
+      }
+    },
+    {
+      "name": "chart-pointer-sable-paused-run",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "paused": true,
+      "action": "run",
+      "helm": {
+        "x": 16,
+        "y": 754.40625,
+        "width": 388.796875,
+        "height": 129.59375
+      },
+      "held": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "live": {
+        "label": "Resume at helm",
+        "toggle": "Pause",
+        "focus": "sheetClock",
+        "timer": false,
+        "clock": "02:54",
+        "line": "Sable · 02:54\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 6 s remaining\n23 h 53 min 36 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:54\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nRunning at 1×. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:55",
+        "paused": false,
+        "focus": "damage",
+        "timer": true,
+        "mode": "own"
+      },
+      "save": {
+        "hash": "d82578d271b9b030e23878d2e8aab270823bc00c386dd000b23e28d756d658e8",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 175
+      }
+    },
+    {
+      "name": "chart-pointer-sable-running-pause",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "paused": false,
+      "action": "pause",
+      "helm": {
+        "x": 16,
+        "y": 754.40625,
+        "width": 388.796875,
+        "height": 129.59375
+      },
+      "held": {
+        "label": "Resume at helm",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "live": {
+        "label": "Resume at helm",
+        "toggle": "Pause",
+        "focus": "sheetClock",
+        "timer": false,
+        "clock": "02:54",
+        "line": "Sable · 02:54\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 6 s remaining\n23 h 53 min 36 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:54\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nRunning at 1×. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "stopped": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "sheetClock",
+        "timer": false,
+        "clock": "02:54",
+        "line": "Sable · 02:54\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 6 s remaining\n23 h 53 min 36 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:54\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1149,
+            "y": 180.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1019,
+            "y": 132.5,
+            "width": 216,
+            "height": 35.59375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:54",
+        "paused": true,
+        "focus": "damage",
+        "timer": true,
+        "mode": "own"
+      },
+      "save": {
+        "hash": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 174
+      }
+    },
+    {
+      "name": "exterior-keys-flight-running-button",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "paused": false,
+      "escape": false,
+      "helm": {
+        "x": 16,
+        "y": 932,
+        "width": 396,
+        "height": 132
+      },
+      "held": {
+        "label": "Resume at helm",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "damage",
+        "timer": true,
+        "mode": "observer"
+      },
+      "save": {
+        "hash": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 174
+      }
+    },
+    {
+      "name": "exterior-keys-flight-running-escape",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "paused": false,
+      "escape": true,
+      "helm": {
+        "x": 16,
+        "y": 932,
+        "width": 396,
+        "height": 132
+      },
+      "held": {
+        "label": "Resume at helm",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "damage",
+        "timer": true,
+        "mode": "observer"
+      },
+      "save": {
+        "hash": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 174
+      }
+    },
+    {
+      "name": "exterior-keys-flight-paused-button",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "paused": true,
+      "escape": false,
+      "helm": {
+        "x": 16,
+        "y": 932,
+        "width": 396,
+        "height": 132
+      },
+      "held": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "damage",
+        "timer": true,
+        "mode": "observer"
+      },
+      "save": {
+        "hash": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 173
+      }
+    },
+    {
+      "name": "exterior-keys-flight-paused-escape",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "paused": true,
+      "escape": true,
+      "helm": {
+        "x": 16,
+        "y": 932,
+        "width": 396,
+        "height": 132
+      },
+      "held": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "damage",
+        "timer": true,
+        "mode": "observer"
+      },
+      "save": {
+        "hash": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 173
+      }
+    },
+    {
+      "name": "exterior-keys-flight-paused-run",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "paused": true,
+      "action": "run",
+      "helm": {
+        "x": 16,
+        "y": 932,
+        "width": 396,
+        "height": 132
+      },
+      "held": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "live": {
+        "label": "Resume at helm",
+        "toggle": "Pause",
+        "focus": "sheetClock",
+        "timer": false,
+        "clock": "02:54",
+        "line": "Sable · 02:54\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 6 s remaining\n23 h 53 min 36 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:54\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nRunning at 1×. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:55",
+        "paused": false,
+        "focus": "damage",
+        "timer": true,
+        "mode": "observer"
+      },
+      "save": {
+        "hash": "d82578d271b9b030e23878d2e8aab270823bc00c386dd000b23e28d756d658e8",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 175
+      }
+    },
+    {
+      "name": "exterior-keys-flight-running-pause",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "paused": false,
+      "action": "pause",
+      "helm": {
+        "x": 16,
+        "y": 932,
+        "width": 396,
+        "height": 132
+      },
+      "held": {
+        "label": "Resume at helm",
+        "toggle": "Run 1×",
+        "focus": "close",
+        "timer": false,
+        "clock": "02:53",
+        "line": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "live": {
+        "label": "Resume at helm",
+        "toggle": "Pause",
+        "focus": "sheetClock",
+        "timer": false,
+        "clock": "02:54",
+        "line": "Sable · 02:54\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 6 s remaining\n23 h 53 min 36 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:54\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nRunning at 1×. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "stopped": {
+        "label": "Back to helm · Paused",
+        "toggle": "Run 1×",
+        "focus": "sheetClock",
+        "timer": false,
+        "clock": "02:54",
+        "line": "Sable · 02:54\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling",
+        "forecast": "East exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 6 s remaining\n23 h 53 min 36 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:54\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used.",
+        "watch": "NEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued",
+        "controls": [
+          {
+            "id": "sheetClock",
+            "x": 1389,
+            "y": 270.625,
+            "width": 88,
+            "height": 25,
+            "clear": true
+          },
+          {
+            "id": "close",
+            "x": 1205,
+            "y": 223.21875,
+            "width": 270,
+            "height": 40.984375,
+            "clear": true
+          }
+        ],
+        "estimate": "Water limits speed to 25 kn. Draining automatically · Dry ~03:05"
+      },
+      "returned": {
+        "clock": "02:54",
+        "paused": true,
+        "focus": "damage",
+        "timer": true,
+        "mode": "observer"
+      },
+      "save": {
+        "hash": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "time": 174
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

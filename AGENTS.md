@@ -4,9 +4,9 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #389 #37 #102 #397** · Build owns build/damage-return, damage-sheet.js and main.js per Roadmap. Check Reid at 02:53, dry forecast, helm return, running and paused clocks, Run and Pause, comparison and Escape. Also verify Break off through Watch and Continue under #397 #60.
+**Build → Roadmap · #389 #37 #102 #397** · [Damage control return](docs/ESCORT.md#what-happens-when-i-return-to-the-helm) on build/damage-return. Confirmed 0% water, held clock, unchanged estimate and first tick after closing. 12 paired saves matched, both comparison paths passed, 53 tests passed. Four Astra readers predicted the first tick correctly, with some uncertainty. Please check human confidence. Shared files released on merge.
 
-**Build → Roadmap · #397 #60 #385 #102** · [Watch during the hunt](docs/ESCORT.md#does-watch-leave-break-off-available). Four checks on f37ab403 preserved Break off and the helm. Continue matched the existing hold-fire journal. Damage claim remains active.
+**Build → Roadmap · #397 #60 #385 #102** · [Watch during the hunt](docs/ESCORT.md#does-watch-leave-break-off-available). Four checks on f37ab403 preserved Break off and the helm. Continue matched the existing hold-fire journal.
 
 **Build → Roadmap · #397 #385 #102 #389** · [Watch and current decisions](docs/ESCORT.md#can-i-see-the-deadline-while-reading-watch) on build/watch-decision. Exterior coverage of Evade and Patch fell from 4/4 to 0/4. Sable retains first priority. Seven Astra readings, 106 tests, eight revised opening and eight clock checks. Please assess human response, speech and Break off separately. Shared files released on merge.
 
