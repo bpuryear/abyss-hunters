@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
 import {campaignStamp} from './captain-calendar.js'
-import {advancePassage} from './escort-passage.js'
+import {advancePassage,advanceRelief,interruptPassage} from './escort-passage.js'
 import {moveConvoy} from './convoy.js'
 import {crossingTraffic} from './bluewater.js'
 import {moveTransit} from './traffic.js'
@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],113)
+    assert.equal(JSON.parse(raw)[0],second?113:114)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)
@@ -39,7 +39,7 @@ for(const [seed,mission,second,arrival] of [[7,'raider',false,505],[8,'sweep',fa
     const {s,issue,tick,reload}=patrol(seed,mission,second)
     const b=s.battle,group=b.passage
     // No ownship, orders, survey state or camera in the independent world.
-    const alone=structuredClone({contacts:s.contacts.filter(v=>v.kind==='ship'||v.role==='Traffic'),
+    const alone=structuredClone({contacts:s.contacts.filter(v=>v.kind==="ship"||v.kind==="sub"||v.role==='Traffic'),
       battle:{traffic:b.traffic,convoy:b.convoy,passage:group}})
     const transit=alone.contacts.find(v=>v.role==='Traffic')
     issue('speed',0)
@@ -47,6 +47,7 @@ for(const [seed,mission,second,arrival] of [[7,'raider',false,505],[8,'sweep',fa
       alone.time=t
       moveTransit(transit,alone.battle.traffic,t)
       advancePassage(alone.battle.passage,alone.contacts,t)
+      if(group.petrel)advanceRelief(alone.battle.passage,alone.contacts,null,t)
       moveConvoy(alone.battle.convoy,t,crossingTraffic(alone))
       if([420,432,444,456].includes(s.time))issue('survey','Sonar')
       if(s.time===480)issue('select','C06')
@@ -196,4 +197,66 @@ test('a first impact sinking never invents a prevented attack',()=>{
   assert.equal(s.battle.response,null)
   assert.doesNotMatch(s.log.join(' '),/counterstrike|depth charges/i)
   reload()
+})
+
+test('113 journals keep the original anchorage after the relief window',()=>{
+  const raw='[113,7,600,[[0,"ocean207-2",0,"manual"]],2153854709]'
+  const {state,inputs}=decodeBattle(raw,'raider')
+  assert.equal(state.battle.passage.petrel,undefined)
+  assert.ok(unit(state,'C06').atAnchor)
+  assert.equal(encodeBattle(state,inputs),raw)
+})
+
+for(const seed of [7,8])test('Petrel and Kelda share one clock and one escort on '+seed,()=>{
+  const {s,tick,issue,reload}=patrol(seed,'raider')
+  issue('speed',0)
+  while(s.time<539)tick()
+  reload()
+  const tern=unit(s,'C06'),kelda=s.battle.passage,petrel=kelda.petrel
+  const start=pose(tern)
+  assert.deepEqual(petrel.members,['C04'])
+  assert.equal(petrel.departed,kelda.departed)
+  for(const missing of ['C04','C05','C06',null]){
+    const view=structuredClone(s)
+    for(const id of ['C04','C05','C06'])if(id!==missing)view.battle.seen164[id]=true
+    step(view)
+    respond(view)
+    const entries=view.battle.combatReports.filter(e=>e.time===540&&e.line.includes('Petrel'))
+    assert.equal(entries.length,missing?0:1)
+    if(!missing)assert.match(entries[0].line,seed===7?/sail for Petrel/:/continues alone/)
+    assert.ok(!watchView(view).battle.passage)
+  }
+  tick()
+  assert.deepEqual(petrel.members,seed===7?['C04','C06']:['C04'])
+  assert.equal(petrel[seed===7?'assigned':'vacant'],540)
+  if(seed===7)assert.deepEqual(pose(tern),start)
+  reload()
+  issue('survey','Sonar')
+  while(s.time<600){
+    tick()
+    assert.equal([...kelda.members,...petrel.members].filter(id=>id==='C06').length,1)
+    assert.equal(s.contacts.filter(v=>v.id==='C06').length,1)
+  }
+  assert.ok(!s.log.some(line=>line.includes('continues alone')||line.includes('sail for Petrel')))
+  assert.equal(!!tern.atAnchor,seed===8)
+  assert.equal(tern.speed>0,seed===7)
+  assert.equal(kelda.arrived,seed===7?505:574)
+  reload()
+})
+
+test('Tern closes on the moving patrol without jumping to Petrel or duplicating a crossing duty',()=>{
+  const {s,tick,issue}=patrol(7,'raider')
+  issue('speed',0)
+  const tern=unit(s,'C06'),petrel=unit(s,'C04')
+  while(s.time<6000){
+    const {x,y}=tern
+    tick()
+    if(s.time>540)assert.ok(Math.hypot(tern.x-x,tern.y-y)<=12*.514444+.001)
+  }
+  assert.ok(Math.hypot(petrel.x+180-tern.x,petrel.y+620-tern.y)<30)
+  const group=s.battle.passage
+  interruptPassage(group,s.contacts,{lane:'main'},s.time)
+  assert.deepEqual(group.petrel.members,['C04'])
+  assert.equal(group.petrel.ended,s.time)
+  assert.deepEqual(group.members,['C05'])
 })

@@ -24,7 +24,7 @@ export function startWarPatrol({reports,career},mission){
   return startCareerPatrol(mission,!!first,career.seed,false,false,false,false,sunk,!!first?.heavySpent,true,first?.service)
 }
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true,service,relief=true){
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true,service,relief=true,concurrent=true){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!warMissions.includes(mission)&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
@@ -52,6 +52,10 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
       b.incoming=null
       b.response=null
       b.passage=assignPassage(s.contacts,seed,!!larkSailing)
+      if(concurrent&&!larkSailing&&b.passage&&s.contacts.some(v=>v.id==='C04')){
+        b.passage.petrel={id:'Petrel group',assignment:'18-jun-patrol',members:['C04'],
+          departed:0,phase:'under way',requestAt:540}
+      }
       b.flight=assignFlight(b.passage,seed)
       // Only the transport assignment carries a helicopter. Never put
       // Tern on two routes, or change a journal already at sea.

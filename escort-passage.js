@@ -76,6 +76,12 @@ export function advancePassage(group,contacts,time){
 // Resolve commitments after impacts on this tick, before either ship can
 // take another step. Even a hit elsewhere can call Tern away.
 export function interruptPassage(group,contacts,sweep,time){
+  const patrol=group?.petrel
+  if(patrol?.phase==='under way'&&(sweep||contacts.some(v=>v.loss&&(v.id==='C04'||v.id==='C06')))){
+    patrol.phase=contacts.find(v=>v.id==='C04').loss?'interrupted':'unescorted'
+    patrol.members=['C04']
+    patrol.ended=time
+  }
   if(group?.phase!=='under way')return
   const damaged=contacts.find(v=>group.members.includes(v.id)&&v.loss)
   if(!damaged&&!sweep)return
@@ -94,4 +100,37 @@ export function escortDutyNote({career,seen164},event){
     const reason=career.sunk.includes('C05')?'sunk':career.service.repairs.includes('C05')?'under repair':''
     if(reason)return 'Kelda '+reason+' · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant.'
   }
+}
+
+// Petrel keeps her own patrol course. One request window, even if Kelda
+// reaches port a few seconds too late. Transfer the duty, never the pose.
+export function advanceRelief(group,contacts,sweep,time){
+  const patrol=group.petrel
+  if(patrol.phase!=='under way')return
+  const petrel=contacts.find(v=>v.id==='C04')
+  const tern=contacts.find(v=>v.id==='C06')
+  if(group.phase==='interrupted'||sweep||petrel.loss||tern.loss)return
+  if(time===patrol.requestAt){
+    if(group.phase!=='arrived'||!tern.atAnchor){
+      patrol.phase='unescorted'
+      patrol.vacant=time
+      return 'Fleet · Petrel requested cover. Tern is still escorting Kelda. Petrel continues alone.'
+    }
+    group.members=['C05']
+    group.released=time
+    patrol.members.push(tern.id)
+    patrol.assigned=time
+    delete tern.atAnchor
+    return 'Fleet · Petrel requested cover. Kelda reached port, freeing Tern to sail for Petrel.'
+  }
+  if(!patrol.assigned)return
+  // Close on a parallel station. Ordinary contact motion takes the step.
+  // Match Petrel's next step and bleed off the remaining station error
+  // over a minute. Aiming at her last position causes repeated overshoot.
+  const course=(petrel.heading+.3)*rad
+  const dx=petrel.speed*Math.sin(course)+(petrel.x+180-tern.x)/(60*metrePerKnot)
+  const dy=petrel.speed*Math.cos(course)+(petrel.y+620-tern.y)/(60*metrePerKnot)
+  const turn=(Math.atan2(dx,dy)/rad-tern.heading+540)%360-180
+  tern.heading=(tern.heading+Math.max(-1,Math.min(1,turn))+360)%360
+  tern.speed=Math.min(tern.speed+.2,12,Math.hypot(dx,dy))
 }

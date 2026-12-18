@@ -1,7 +1,7 @@
 import {launchHold,warnIncoming,incomingTick} from './incoming-watch.js'
 import {flightTick} from './flight-watch.js'
 import {holdingFire,escortTick,warnEscort} from './escort-response.js'
-import {advancePassage,interruptPassage,escortDutyNote} from './escort-passage.js'
+import {advancePassage,advanceRelief,interruptPassage,escortDutyNote} from './escort-passage.js'
 import {stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer,secondaryTarget,warTarget} from './captain-watch.js'
@@ -198,6 +198,10 @@ export function runTheatre(s,report,finish,random){
   const b=s.battle
   const group=b.passage
   const event=advancePassage(group,s.contacts,s.time)
+  if(group?.petrel){
+    const dispatch=advanceRelief(group,s.contacts,b.sweep,s.time)
+    if(dispatch&&b.seen164.C04&&b.seen164.C05&&b.seen164.C06)log(s,report,dispatch)
+  }
   if(event==='release'){
     if(b.seen164.C06)log(s,report,b.seen164.C04?'Tern at anchor · Petrel continues alone.':'Tern · At anchor.',null,escortDutyNote(b,event))
   }else if(event==='arrival'){

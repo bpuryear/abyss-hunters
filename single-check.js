@@ -26,7 +26,7 @@ const maxInputs=16384,maxBytes=768*1024
 const automaticOffset=50
 // Same opening as 103. Only new wartime draws retire confirmed losses.
 // Earlier crews can have recorded selections of those renewed tracks.
-const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110,reliefVersion=111,commitmentVersion=112,dutyVersion=113
+const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110,reliefVersion=111,commitmentVersion=112,dutyVersion=113,groupsVersion=114
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -118,7 +118,8 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(!Number.isInteger(storedVersion))return null
     const war=warMissions.includes(mission)
     const relief=storedVersion===reliefVersion
-    const exclusive=storedVersion===commitmentVersion||storedVersion===dutyVersion
+    const concurrent=storedVersion===groupsVersion
+    const exclusive=concurrent||storedVersion===commitmentVersion||storedVersion===dutyVersion
     const current=storedVersion===serviceVersion||relief||exclusive
     if(service&&!current)return null
     const incoming=current||storedVersion===incomingVersion
@@ -154,7 +155,8 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage,service,relief):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage,service,relief,concurrent):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    if(concurrent&&!state.battle.passage?.petrel)return null
     if(relief&&!state.battle.passage?.releaseAt)return null
     if(exclusive&&!state.battle.passage?.escortDuty)return null
     // Earlier transports could send the escort to an exit while it was still responding.
@@ -225,7 +227,7 @@ function packetFor(s,time,inputs){
   const c=s.battle.career
   // A vacant station after a loss still belongs to the new schedule.
   const duty=s.battle.passage?.escortDuty
-  const warVersion=duty==='impact'?dutyVersion:duty?commitmentVersion:s.battle.passage?.releaseAt?reliefVersion:c?.legacyStores?incomingVersion:Object.hasOwn(s.battle,'incoming')?serviceVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
+  const warVersion=s.battle.passage?.petrel?groupsVersion:duty==='impact'?dutyVersion:duty?commitmentVersion:s.battle.passage?.releaseAt?reliefVersion:c?.legacyStores?incomingVersion:Object.hasOwn(s.battle,'incoming')?serviceVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
   const packet=[c?.war&&!c.legacySurvey?warVersion:storedVersion,s.battle.c.seed,time,inputs]
   packet.push(battleCheck(packet,c?.service))
   return JSON.stringify(packet)

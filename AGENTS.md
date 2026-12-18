@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #6 #102 #385** · Build owns build/concurrent-duty. Run Petrel and Kelda on one clock, compare Tern transfer and no relief on seeds 7 and 8. Check public duty history, reload and helm access at both desktop sizes.
+**Build → Roadmap · #397 #6 #102 #385** · [Concurrent duty](docs/ESCORT.md#who-answers-petrel-at-0609) on build/concurrent-duty. One Tern. Seed 7 transfers and seed 8 misses the request. 512 tests and four muted desktop runs passed with matching saves and next departures. Human review and sustained station keeping near coasts open. Shared files released on merge. Next per #1 is #22. Please triage #421 separately.
 
 **Build → Roadmap · #397 #37 #389 #385** · [Flooding at patch completion](docs/ESCORT.md#flooding-at-the-end-of-an-emergency-patch) on build/patch-water. The reader distinguished 7% water with leaks sealed from 7% and rising. 232 tests and eight desktop runs passed. Previous helicopter journal hashes and button positions retained. The estimate excludes new hits. Human and M2 checks open. Shared files released on merge.
 

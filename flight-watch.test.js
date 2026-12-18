@@ -25,7 +25,7 @@ function flightLog(s){
 function patrol(seed=7,legacy=false){
   const s=startCareerPatrol('raider',false,seed)
   const b=s.battle,inputs=[[0,'ocean207-2',0,'manual']]
-  if(legacy)delete b.passage.escortDuty
+  if(legacy){delete b.passage.escortDuty;delete b.passage.petrel}
   if(legacy){delete b.flight;delete b.incoming}
   function until(time){
     while(s.time<time&&!s.result){
@@ -42,7 +42,7 @@ function patrol(seed=7,legacy=false){
   }
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],legacy?107:113)
+    assert.equal(JSON.parse(raw)[0],legacy?107:114)
     const replay=decodeBattle(raw,'raider')
     assert.deepEqual(replay.state,s)
     assert.deepEqual(replay.inputs,inputs)

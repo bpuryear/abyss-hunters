@@ -14,7 +14,7 @@ const helm=s=>[s.targetHeading,s.targetDepth,s.targetSpeed]
 function patrol({seed=7,delay=0,legacy=false}={}){
   const s=startCareerPatrol('wolf',false,seed)
   const b=s.battle,inputs=[[0,'ocean207-2',0,'manual']]
-  if(legacy)delete b.passage.escortDuty
+  if(legacy){delete b.passage.escortDuty;delete b.passage.petrel}
   if(legacy)delete b.incoming
   function until(time){
     while(s.time<time&&!s.result){
@@ -36,7 +36,7 @@ function patrol({seed=7,delay=0,legacy=false}={}){
   }
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],legacy?108:113)
+    assert.equal(JSON.parse(raw)[0],legacy?108:114)
     const replay=decodeBattle(raw,'wolf')
     assert.deepEqual(replay.inputs,inputs)
     assert.deepEqual(replay.state,s)

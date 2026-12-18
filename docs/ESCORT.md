@@ -822,3 +822,22 @@ After `npm run offline`, run the muted desktop comparisons at 1440×900 and 1920
 - `OUT=/tmp/pw-breach node tools/breach-bank.mjs` checks [Patch and timeout while tracking a torpedo bound for Kelda](evidence/patch-water/breach.json), including focus, control visibility and reload.
 
 All 232 focused tests and eight desktop runs passed. Both repair button positions and the saved journal hashes matched the [earlier helicopter runs](#an-aircraft-during-the-patch-decision). Human usability and native M2 performance remain open.
+
+## Who answers Petrel at 06:09?
+
+On 18 June 1984, both groups leave at 06:00. Petrel follows her patrol course while Tern escorts Kelda. At 06:09 Petrel requests cover once. Watch records the outcome only if Sable has identified all three vessels by then. Later sightings cannot reconstruct the dispatch.
+
+| Intercept Kelda | Kelda reaches port | Tern at 06:09 | Consequence |
+|---|---|---|---|
+| [Seed 7](evidence/concurrent-duty/7-transfer-chart.jpg) | 06:08:25 | Available | Leaves the anchorage to join Petrel |
+| [Seed 8](evidence/concurrent-duty/8-retained-laptop.jpg) | 06:09:34 | Still escorting Kelda | Petrel continues alone even after Kelda docks |
+
+These are two runs of the same first patrol. Each contains both formations and one Tern. The request time is a fictional scenario choice. No teleport or relief vessel appears. The report describes dispatch, not arrival alongside Petrel. Coast avoidance can still break formation. The second departure keeps its existing service and loss rules.
+
+An independent Astra 6.3 reader of the first comparison identified Sable, the elapsed time and the two outcomes but questioned the trigger. Both entries now explicitly mention Petrel’s request. No new helm notification was added. Human comprehension remains open.
+
+Run `node --test escort-passage.test.js` for private sightings, public reports, exact version 113 replay, transfer, loss of duty and motion through 6,000 seconds. New first patrols with both groups use journal version 114. The first steering pass overshot the moving station by about 980 m at 9,000 seconds in a seed 7 speed-zero run. Matching the lead’s motion reduced that sample to about 754 m during repeated coast turns. The regression check at 6,000 seconds requires less than 30 m station error. It does not certify continuous formation keeping.
+
+Run `npm run offline` then `OUT=/tmp/tern-request node tools/duty-watch.mjs --concurrent`. The [desktop checks](evidence/concurrent-duty/report.json) start from a save at 08:59 elapsed. Both sizes skip the camera, search Watch, check the helm controls after closing Watch and compare the restored journal against uninterrupted simulation. The Node fixture also guides both paths home and compares the next Hunt Petrel departure.
+
+All four muted chart runs passed at 1440×900 with 120% text and 1920×1080 with 100% text. The new reader identified Sable, the request and both causes correctly. The reason Petrel wanted cover and an arrival time remain unspecified. The offline and Vite builds passed with the existing large chunk warning. All 512 tests passed with `node --test --test-concurrency=2 *escort*.test.js *war*.test.js *flight*.test.js *incoming*.test.js *petrel*.test.js *captain*.test.js *watch*.test.js *crossing*.test.js`.
