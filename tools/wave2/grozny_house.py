@@ -86,7 +86,7 @@ def pilot():
         rod((s*2,22.52,9.42),(s*2,25.31,11.94),.19,steel,4)
         rail((x,23.16,12.2),(x,25.36,12.2))
         rail((x,25.36,12.2),(s*1.98,26.08,12.2))
-        rail((s*4.04,18,12.2),(s*4.04,21.69,12.2))
+        rail((s*4.04,20.66,12.2),(s*4.04,21.69,12.2))
         # Wing pelorus, screened running light and a signal lamp.
         post(s*3.42,20.84,12.2,.17,1.07,steel)
         post(s*3.42,20.84,13.27,.32,.19,ash)
@@ -96,6 +96,40 @@ def pilot():
         post(s*3.44,18.69,12.2,.13,.94,shade)
         rod((s*3.44,18.39,13.31),(s*3.44,18.99,13.31),.34,steel,10)
         rod((s*3.44,18.99,13.31),(s*3.44,19.03,13.31),.29,pale,10)
+
+
+def wing(s):
+    # Project 58, 1986 colour view 02151030. The angular upper box
+    # carries the rounded director above the edge of the bridge wing.
+    x=s*4.46
+    box(x,19.31,9.25,1.66,2.53,3.03,steel,.18)
+    box(x,19.31,12.28,2.16,2.68,.19,ash,.23,oxide)
+    post(x,19.33,12.47,.78,.21,shade,12)
+    post(x,19.33,12.68,.69,.58,steel,12,.79)
+    oval(x,19.33,13.67,.97,.97,.93,'aeb9bc',16)
+    rod((x+s*.34,19.65,13.71),(x+s*.69,20.12,13.71),.61,steel,12,.87)
+    for y in (18.45,19.46,20.09):
+        box(s*5.31,y,11.39,.18,.12,.89,ash)
+    box(s*5.31,19.23,9.51,.087,1.18,1.29,shade)
+    box(s*5.38,19.23,9.58,.079,1.03,1.14,steel)
+    for dz in (9.8,10.44):
+        box(s*5.46,19.66,dz,.08,.14,.19,pale)
+    box(s*5.45,18.99,10.08,.075,.29,.064,black)
+    # Projecting bridge bulwark, with the ring just ahead of the wing.
+    box(s*4.53,21.19,9.25,.99,1.38,1.01,steel,.1,ash)
+    lifering(s*5.02,21.18,9.78,s)
+    # Stowage and lifebuoys on the main-deck face ahead of the gallery.
+    box(s*4.92,21.82,7.96,.47,3.22,.39,shade)
+    for y in (21.36,22.54):
+        box(s*4.59,y,6.91,.78,.16,1.1,steel)
+        lifering(s*4.97,y,7.12,s)
+    rod((s*3.94,23.09,7.65),(s*4.92,23.09,8.12),.08,steel,4)
+    for j in range(4):
+        y=20.63+j*.79
+        box(s*4.95,y,7.96,.32,.16,.56,shade)
+        rod((s*5.01,y,8.21),(s*5.84,y,8.21),.292,ash,8)
+        rod((s*5.74,y,8.21),(s*5.88,y,8.21),.32,steel,8)
+        rod((s*5.87,y,8.21),(s*5.92,y,8.21),.22,shade,8)
 
 
 def draw():
@@ -134,11 +168,8 @@ def draw():
         rail((s*3.43,-10.46,10.2),(s*3.43,-3.53,10.2))
         door(s*2.79,1.28,6.05,s)
         vents(s*2.79,-1.24,7.85,s,1.99)
-        door(s*4.9,21.53,6.05,s)
-        for y in (13.12,17.67):
-            vents(s*4.9,y,7.61,s,2.78)
-        door(s*3.9,16.52,9.25,s)
-        lifering(s*3.92,15.06,10.47,s)
+        wing(s)
+        door(s*3.9,17.29,9.25,s)
         vents(s*3.9,12.73,10.56,s,2.27)
         rail((s*3.87,11,12.2),(s*3.87,17.47,12.2))
         rail((s*4.85,20.55,9.25),(s*4.85,22.16,9.25))

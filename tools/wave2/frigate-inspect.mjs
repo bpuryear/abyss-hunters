@@ -1,6 +1,7 @@
 // node tools/wave2/frigate-inspect.mjs brooke.glb garcia.glb Inspect.html
 // node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
+// node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
 // node tools/wave2/frigate-inspect.mjs --cgn longbeach.glb california.glb virginia.glb Inspect.html
 // Original GLBs and all viewer code travel together for file:// review.
@@ -29,7 +30,8 @@ const rommel=group==='rommel'
 const steam=rommel||group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const comparison=group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
-const kirov=group==='kirov',kynda=group==='kynda',cruiser=cgn||guided||kresta||kirov||kynda
+const grozny=group==='grozny'
+const kirov=group==='kirov',kynda=group==='kynda'||grozny,cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
 const jets=group==='jets',auxiliaries=group==='auxiliaries'
@@ -42,6 +44,8 @@ const [left,right,leftId,rightId]=cgn?
   ['Kiev','Kiev','051 · Refit','051 · Prior']:
   comparison?
   ['Admiral Yumashev','Admiral Yumashev','688 · Refit','688 · Prior']:
+  grozny?
+  ['Groznyy','Groznyy','179 · Refit','179 · Prior']:
   kynda?
   ['Groznyy',null,'179']:
   kirov?
@@ -180,6 +184,8 @@ function kyndaViews(){
   poses.Volna=[[0,10,-47],[12,7,-10]]
   poses['Forward P-35']=[[0,8.9,-34],[-16,11,-14]]
   poses.Bridge=[[0,13,-20],[18,7,-21]]
+  poses['AA gallery']=[[7.35,10.18,-16.08],[6.95,4.64,-2.69]]
+  poses['Gallery profile']=[[6.6,8.58,-15.85],[16,2.45,5.52]]
   poses['Port AA']=[[-6.8,10.5,-15.5],[-12,5,4]]
   poses['Starboard AA']=[[6.8,10.5,-15.5],[12,5,-4]]
   poses.Masts=[[0,24,-3.6],[40,10,-18]]
@@ -432,7 +438,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=${grozny}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){

@@ -139,6 +139,14 @@ for(const unit of navalRegister){
       .applyMatrix4(mesh.matrixWorld.clone().invert()),
     new Box3(new Vector3(-17.19,12.72,-52.01),new Vector3(-17.19,14.7,-52.01))
       .applyMatrix4(mesh.matrixWorld.clone().invert()))
+  // Groznyy's bridge-wing directors and gallery lifelines are built
+  // from short pieces. Keep each run connected on the reduced hull.
+  if(kynda)for(const side of [-1,1]){
+    const local=mesh.matrixWorld.clone().invert()
+    seats.push(
+      new Box3(new Vector3(side*4.46-.22,12.47,-19.81),new Vector3(side*4.46+.22,14.6,-19.28)).applyMatrix4(local),
+      new Box3(new Vector3(side*8.36-.03,9.25,-19.49),new Vector3(side*8.36+.03,9.95,-12.21)).applyMatrix4(local))
+  }
   // Keep the Mk 26 pedestal, cheeks, arms and stores together. A hull
   // cutoff would remove the visible gap-spanning discs on CG-47 and Kidd.
   const railGroup=unit.model==='virginia'?1:['kidd','ticonderoga'].includes(unit.model)?3:0
