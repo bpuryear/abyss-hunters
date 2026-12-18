@@ -260,3 +260,24 @@ test('surface paint does not blacken Virginia’s starboard flare at frame 0.66'
   assert.equal(reds.length,2)
   assert.ok(Math.min(...reds)>.12&&Math.abs(reds[0]-reds[1])<.06,reds.join(', '))
 })
+
+test('CGN safety lines clear the upper landing and both Virginia deckhouses',()=>{
+  for(const [model,station,radius,clear] of [
+    ['longbeach',1,5.82,y=>y>38.1],
+    ['virginia',2,7.64,(y,x)=>y>20.86-Math.max(0,Math.abs(x)-2.1)*6.01/6.86],
+    ['virginia',3,7.30,y=>y< -37.525]
+  ]){
+    const {attributes:{position:p,normal:n,color:c}}=navalModel({model}).children[0].geometry
+    const {base:[,h,z]}=hulls[model].batteries[station]
+    const angles=new Set()
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=-p.getZ(i),distance=Math.hypot(x,y+z)
+      if(n.getY(i)<.98||Math.abs(p.getY(i)-h)>.45||c.getX(i)<1.4*c.getY(i))continue
+      // Include the outer edge even if a refit changes the line width.
+      if(Math.abs(distance-radius)>.25)continue
+      assert.ok(clear(y,x),model+' paint at '+[x,y])
+      angles.add(Math.round(Math.atan2(x,y+z)*100))
+    }
+    assert.ok(angles.size>=36,model+' missing arc at '+(-z))
+  }
+})

@@ -4,10 +4,11 @@ and the bow view 6449876 (November 1986). Bow +Y, metres.
 from slip import *
 from cg47 import lifering
 from frigate_pair import director, door, vents
-from kidd import launch, canisters, companionway
+from kidd import launch, companionway
+from cruiser_rafts import canisters
 from kidd_masts import sps48, sps49
 from mk16 import asroc
-from nuclear_stores import harpoon, landing
+from nuclear_stores import caution, gallery, harpoon, landing
 
 
 def batteries(z,sheer):
@@ -19,7 +20,7 @@ def batteries(z,sheer):
     # Follow the actual straight deck panels between frames with the paint.
     start=len(base.v)
     for y,r in ((54.1,3.99),(37.3,3.95),(-68,4.13),(-54,4.07),(20.6,3.6)):
-        circle(0,y,.032,r,.124,'b05a48')
+        caution(y,.032,r)
     for s in sides:
         for y in (40.95,49.71):
             stripe(0,y,.036,s*5.89,y,.24,white)
@@ -132,8 +133,8 @@ def after(z,stations):
     for s in sides:
         # Flared gun galleries above the waist with exposed diagonal knees.
         box(s*6.32,-12.4,z+5.86,5.94,6.1,.3,pale,.86,deck)
-        rail((s*9.21,-14.52,z+6.16),(s*9.21,-10.3,z+6.16),.76)
-        circle(s*7.06,-12.4,z+6.18,1.86,.113,'cca668')
+        gallery(s,9.21,-12.4,z+6.16,2.12,.85)
+        circle(s*7.06,-12.4,z+6.18,1.86,.07,'99885f')
         stations.append(('phalanx',s*7.06,-12.4,z+6.16,s))
         for y in (-14.41,-10.39):
             rod((s*4,y,z+1.44),(s*8.97,y,z+5.9),.24,shade,4)
