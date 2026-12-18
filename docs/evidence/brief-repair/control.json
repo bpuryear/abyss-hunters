@@ -1,0 +1,89 @@
+{
+  "review": true,
+  "prior": true,
+  "baseline": false,
+  "sha256": "8c9127af4c216e35df6626cb142187c927059044edb5570528bed3a066bfe8c7",
+  "runs": [
+    {
+      "name": "declinePatch",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 144,
+      "save": "310b3ea5a9297f5c4c7c094fa5a133b4d710f74996a9264683b45377e89eae00",
+      "before": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nDepth charges hit Sable · Drive patch · Decide in 1 s\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s",
+      "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "brief": "Battle orders\nDepth charges hit Sable · Drive patch · 1 s left · Patch takes 30s. Skip or timeout keeps the kit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "saved": "326d018347539e85134655327e68637cc5cd5f81ac22f9e13ac13a24889f473f",
+      "after": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Break off blocks new launches until port.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s\nDrive patch skipped · Kit kept"
+    },
+    {
+      "name": "patch",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 144,
+      "save": "310b3ea5a9297f5c4c7c094fa5a133b4d710f74996a9264683b45377e89eae00",
+      "before": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nDepth charges hit Sable · Drive patch · Decide in 1 s\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s",
+      "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "brief": "Battle orders\nDepth charges hit Sable · Drive patch · 1 s left · Patch takes 30s. Skip or timeout keeps the kit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Resume at 1×",
+      "saved": "0ea71638b14cbef929368a8baf56c6930b8188c1fd6a6aca4336a46becdc2bf0",
+      "after": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Break off blocks new launches until port.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s · Drive patch · 30 s"
+    },
+    {
+      "name": "timeout",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 144,
+      "save": "310b3ea5a9297f5c4c7c094fa5a133b4d710f74996a9264683b45377e89eae00",
+      "before": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nDepth charges hit Sable · Drive patch · Decide in 1 s\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s",
+      "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "brief": "Battle orders\nDepth charges hit Sable · Drive patch · 1 s left · Patch takes 30s. Skip or timeout keeps the kit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Resume at 1×",
+      "saved": "77a759830ae5b1eec5b1b49a6c097e343438fac2c6290eeda4ae9f3de1cfeb16",
+      "after": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:25 UTC\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Break off blocks new launches until port.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 35 s remaining\nSonar report in 1 s\nDrive patch timed out · Kit kept"
+    },
+    {
+      "name": "declinePatch",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "time": 144,
+      "save": "310b3ea5a9297f5c4c7c094fa5a133b4d710f74996a9264683b45377e89eae00",
+      "before": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nDepth charges hit Sable · Drive patch · Decide in 1 s\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s",
+      "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "brief": "Battle orders\nDepth charges hit Sable · Drive patch · 1 s left · Patch takes 30s. Skip or timeout keeps the kit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "saved": "326d018347539e85134655327e68637cc5cd5f81ac22f9e13ac13a24889f473f",
+      "after": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Break off blocks new launches until port.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s\nDrive patch skipped · Kit kept"
+    },
+    {
+      "name": "patch",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "time": 144,
+      "save": "310b3ea5a9297f5c4c7c094fa5a133b4d710f74996a9264683b45377e89eae00",
+      "before": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nDepth charges hit Sable · Drive patch · Decide in 1 s\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s",
+      "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "brief": "Battle orders\nDepth charges hit Sable · Drive patch · 1 s left · Patch takes 30s. Skip or timeout keeps the kit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Resume at 1×",
+      "saved": "0ea71638b14cbef929368a8baf56c6930b8188c1fd6a6aca4336a46becdc2bf0",
+      "after": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Break off blocks new launches until port.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s · Drive patch · 30 s"
+    },
+    {
+      "name": "timeout",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "time": 144,
+      "save": "310b3ea5a9297f5c4c7c094fa5a133b4d710f74996a9264683b45377e89eae00",
+      "before": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nDepth charges hit Sable · Drive patch · Decide in 1 s\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 36 s remaining\nSonar report in 2 s",
+      "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "brief": "Battle orders\nDepth charges hit Sable · Drive patch · 1 s left · Patch takes 30s. Skip or timeout keeps the kit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Resume at 1×",
+      "saved": "77a759830ae5b1eec5b1b49a6c097e343438fac2c6290eeda4ae9f3de1cfeb16",
+      "after": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:25 UTC\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Break off blocks new launches until port.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 35 s remaining\nSonar report in 1 s\nDrive patch timed out · Kit kept"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

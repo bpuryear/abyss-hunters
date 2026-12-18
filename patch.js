@@ -23,6 +23,12 @@ export function patchOffer(s){
   const unsafe=floodRisk(s,patchSeconds,false)
   return {key,left,benefit,unsafe}
 }
+export function patchTerms(s,offer){
+  const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer.benefit
+  const work=offer.unsafe?'Patch needs '+patchSeconds+'s with pumps off':
+    'Patch takes '+patchSeconds+'s · '+patchSpeed+' kn limit · pumps off · '+benefit
+  return work+'. Skip or timeout keeps the kit.'
+}
 export function patchOutcome(key,reason){
   return key[0].toUpperCase()+key.slice(1)+' patch '+reason+' · Kit kept'
 }

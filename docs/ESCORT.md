@@ -3219,3 +3219,22 @@ OUT=results/bb-neutral node tools/withdraw-order.mjs --brief
 OUT=results/bb-evade node tools/launch-hold.mjs --late --brief-evade
 node --test live-brief.test.js crew-handoff.test.js launch-panel.test.js incoming-watch.test.js flight-watch.test.js escort-choice.test.js
 ```
+
+### Can I review a breach with one second left?
+
+#397 #37 #389 #102 #60 #6 · Reid, Intercept Kelda at 02:24. The crew has one second to decide about Drive. Fleet reports a helicopter hunt. Sonar has a report due in two seconds. [Back to Orders](evidence/brief-repair/before.jpg) would resume at 1×. The captain needs the water forecast to decide whether spending a kit is worthwhile.
+
+Review breach pauses the patrol, closes Orders and focuses the existing comparison. Enter on that group issues no order. Tab reaches Patch, then Skip. If the flood risk blocks Patch, the disabled button is outside the tab order. Patch and Skip use the same crew cost and duration as the briefing. Skipping this breach and letting the offer expire both retain the kit. The hunt becomes actionable after the patch decision. The next briefing keeps Sonar’s countdown and shows active emergency work.
+
+Two independent Astra 6.3 readers each saw one laptop briefing. The first would have tried Helm and chart controls, unsure if the timer was running. The second chose Review breach, understood the one-second window and the 30-second job, and identified the speed limit, stopped pumps, kit cost, helicopter and Sonar countdown. Human comprehension and screen reader behavior remain unverified.
+
+[Battle orders](evidence/brief-repair/brief.jpg) → [paused comparison](evidence/brief-repair/review.jpg) → [next briefing](evidence/brief-repair/next.jpg). On the laptop, scrolling to Briefing after Patch [clipped Close](evidence/brief-repair/clipped.jpg). The [Orders header](evidence/brief-repair/orders.jpg) now stays visible while the body scrolls.
+
+At 1440×900 (120%) and 1920×1080 (150%), all six [repair runs](evidence/brief-repair/report.json) matched [4b64bb1d](evidence/brief-repair/control.json) on saved and restored outcomes for Patch, Skip and expiry. The control took the longer route back to pause. All six [Evade runs](evidence/brief-repair/evade.json) retained the previous saved hashes. Four [exterior helm runs](evidence/brief-repair/helm.json) passed on an earlier trial before the Sonar and header fixes. 164 focused tests passed on the final revision. Scripted Chromium checks cover these situations only.
+
+```sh
+npm run build
+OUT=results/brp-last node tools/crew-continue.mjs --review
+OUT=results/brp-clock node tools/brief-return.mjs --evade
+node --test patch*.test.js live-brief.test.js incoming-watch.test.js crew-handoff.test.js flight-watch.test.js launch-panel.test.js
+```

@@ -2540,7 +2540,8 @@ function singleOrders(){
       const b=s.battle
       const {alert,lines}=battleAdvice(s,scope.active,keys.scope)
       const direct=patrolLayout(s)&&alert?.action
-      const response=direct?button(direct+'Briefing',act(direct).textContent):''
+      const response=direct?button(direct+'Briefing',act(direct).textContent):
+        alert?.reviewBreach&&patrolLayout(s)?button('reviewBreach','Review breach · Time paused'):''
       return `${alert?`<div class="battleAlert ${alert.tone}"><span><strong>${alert.title}</strong> · ${direct?alert.prompt:alert.detail}</span>${response}</div>`:''}
       <div class="warBrief">
         ${career.record(s)}
@@ -3144,6 +3145,17 @@ const actions={
     else{seeking=true;stopReason='';rate=32;paused=false;last=performance.now()}
     // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
+  },
+  reviewBreach:()=>{
+    if(document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result)return
+    if(act('declinePatch').hidden||!battleAdvice(s).alert?.reviewBreach)return
+    cancelSeek()
+    paused=true
+    panel.close()
+    desk.close(false)
+    refresh()
+    // Focus the comparison, never a binding choice. Tab skips a blocked patch.
+    $('crewCall').focus({preventScroll:true})
   },
   evadeBriefing:()=>answerBriefing('evade'),
   breakOffBriefing:()=>answerBriefing('breakOff'),

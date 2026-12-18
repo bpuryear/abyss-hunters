@@ -12,9 +12,10 @@ import {startCareerPatrol} from '../captain-patrol.js'
 const out=process.env.OUT||'results/crew-continue',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const review=process.argv.includes('--review'),prior=process.argv.includes('--prior')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={review,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 function fixture(){
   const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
@@ -54,7 +55,12 @@ async function check(name,width,height,scale){
   async function use(selector){
     const control=p.locator(selector+':visible')
     if(width===1920)return control.press('Enter')
+    if(selector.includes('data-act=brief'))await control.scrollIntoViewIfNeeded()
     const {x,y,width:w,height:h}=await control.boundingBox()
+    assert.ok(await control.evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+    }),selector)
     await p.mouse.click(x+w/2,y+h/2)
   }
   async function preview(){
@@ -88,6 +94,45 @@ async function check(name,width,height,scale){
     assert.ok(!await p.isVisible(leave))
     assert.equal(await journal(),raw)
     await shot('chart')
+    if(review){
+      const running=name!=='declinePatch'
+      if(running)await use(pause)
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      const jump='#panel [data-act=reviewBreach]'
+      row.brief=await p.innerText('#panel')
+      assert.match(row.brief,/Drive patch · 1 s left/)
+      assert.match(row.brief,/Helicopter hunting submarines · Resolve the patch decision first/)
+      assert.equal(await p.isVisible('#panel [data-act=breakOffBriefing]'),false)
+      assert.equal(await p.isVisible(jump),!prior)
+      await shot('brief')
+      await p.clock.fastForward(2000)
+      if(prior){
+        await p.keyboard.press('Escape')
+        await use('#deskClose')
+        if(running)await use(pause)
+      }else{
+        assert.ok(row.brief.includes(await p.innerText('#crewCost')))
+        assert.equal(row.brief.split('Sonar report in 2 s').length,2)
+        await p.keyboard.press('Tab')
+        assert.ok(await p.isVisible(jump+':focus'))
+        await use(jump)
+        assert.equal(await p.evaluate(()=>document.activeElement.id),'crewCall')
+        await p.keyboard.press('Enter')
+        await p.clock.fastForward(2000)
+        await shot('review')
+        await p.keyboard.press('Tab')
+        assert.ok(await p.isVisible('#crewCall [data-act=patch]:focus'))
+        if(name==='declinePatch'){
+          await p.keyboard.press('Tab')
+          assert.ok(await p.isVisible('#crewCall [data-act=declinePatch]:focus'))
+        }
+      }
+      assert.ok(await p.isVisible(pause+'.active'))
+      assert.equal(await p.innerText('#clock'),'02:24')
+      assert.equal(await p.innerText('#crewCall'),row.crew)
+      assert.equal(await journal(),raw)
+    }
     const expires=name==='timeout'
     if(expires){
       await use(pause)
@@ -98,6 +143,24 @@ async function check(name,width,height,scale){
     assert.ok(await p.isVisible(pause+'.active'))
     const time=expires?'02:25':'02:24'
     assert.equal(await p.innerText('#clock'),time)
+    if(review&&!prior){
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      assert.ok(await p.isVisible('#panel'))
+      row.next=await p.innerText('#panel')
+      assert.equal(row.next.split('Sonar report in '+(expires?1:2)+' s').length,2)
+      assert.equal(row.next.includes('Drive patch · 30 s'),name==='patch')
+      assert.ok(await p.isVisible('#panel [data-act=breakOffBriefing]'))
+      assert.equal(await p.isVisible('#panel [data-act=reviewBreach]'),false)
+      await shot('next')
+      await p.keyboard.press('Escape')
+      assert.ok(await p.locator('#deskClose').evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        return [r.top+3,r.bottom-3].every(y=>el.contains(document.elementFromPoint(r.x+r.width/2,y)))
+      }))
+      await shot('orders')
+      await use('#deskClose')
+    }
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
     await use('[data-act=saveCaptainExit]')

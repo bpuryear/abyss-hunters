@@ -4,7 +4,7 @@ import {patchWater} from './damage-sheet.js'
 import {crewAssignment,waterReadout} from './integrity.js'
 import {canViewFlight} from './flight-pass.js'
 import {crewCalls} from './crew-call.js'
-import {patchBlocked,patchCause,patchOffer,patchSeconds,patchSpeed} from './patch.js'
+import {patchBlocked,patchCause,patchOffer,patchTerms,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 import {forecast} from './sim.js'
 
@@ -115,9 +115,7 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     p.remaining?' patch · '+p.remaining+'s':' · Main crew clear'
   $('crewTask').textContent=cause+' · '+name+status+(offer&&clockPaused?' · Timer paused':'')
   const cost=patchSpeed+' kn limit · pumps off'
-  const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
-  $('crewCost').textContent=offer?.unsafe?'Patch needs '+patchSeconds+'s with pumps off. Skip or timeout keeps the kit.':
-    offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':
+  $('crewCost').textContent=offer?patchTerms(s,offer):
     p.remaining?cost+' · ordered '+s.targetSpeed+' kn':p.result
   $('crewETA').textContent=entryEstimate(s,projection,offer)
   $('crewETA').title=offer?.unsafe?'':entryHelp

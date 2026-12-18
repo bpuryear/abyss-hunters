@@ -119,12 +119,23 @@ test('patch decision precedes a hunt without concealing the helicopter',()=>{
   // Delay launch so one second of the repair window overlaps Fleet's report.
   until(37)
   assert.ok(order(s,'fire'))
+  until(134)
+  assert.ok(order(s,'survey','Sonar'))
   until(144)
   const {alert,lines}=battleAdvice(s)
   assert.match(alert.title,/Drive patch/)
+  assert.equal(alert.reviewBreach,true)
+  assert.match(alert.detail,/1 kit · Patch takes 30s · 4 kn limit · pumps off/)
   assert.equal(alert.action,undefined)
   assert.match(lines.join(' '),/Helicopter hunting.*patch decision first/)
   assert.doesNotMatch(briefing(s),/Break off/)
+  assert.equal(lines.filter(line=>line==='Sonar report in 2 s').length,1)
+  assert.ok(order(s,'patch'))
+  assert.equal(battleAdvice(s).alert.action,'breakOff')
+  assert.match(briefing(s),/Sonar report in 2 s.*Drive patch · 30 s/)
+  until(146)
+  assert.doesNotMatch(briefing(s),/Sonar report in/)
+  assert.match(briefing(s),/Drive patch · 28 s/)
 })
 
 for(const kind of ['single','heavy','vls'])test('outgoing '+kind+' keeps its own report through expiry and inspection',()=>{
@@ -141,6 +152,14 @@ for(const kind of ['single','heavy','vls'])test('outgoing '+kind+' keeps its own
   b.selected='P8'
   const before=structuredClone(s)
   assert.match(briefing(s),/Kelda · Report in .*Track weapon .*Sonar report in 12 s/)
+  const breach=structuredClone(s)
+  breach.battle.lastOwn=s.time
+  breach.battle.own.latest='drive'
+  breach.battle.own.drive=1
+  const advice=battleAdvice(breach)
+  assert.ok(advice.alert.reviewBreach)
+  assert.equal(advice.lines.filter(line=>line==='Sonar report in 12 s').length,1)
+  assert.equal(advice.lines.filter(line=>line.includes('Kelda · Report in')).length,1)
   assert.doesNotMatch(briefing(s),/P8|Prepare a round|confirmed sunk/)
   assert.deepEqual(s,before)
   until(192)

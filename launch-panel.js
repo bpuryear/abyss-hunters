@@ -1,6 +1,7 @@
 import {vesselFor} from './regions.js'
 import {patrolWork,trackedTarget} from './patrol-task.js'
-import {patchCause,patchOffer,patchBlocked,patchSeconds} from './patch.js'
+import {patchCause,patchOffer,patchBlocked,patchTerms} from './patch.js'
+import {crewAssignment} from './integrity.js'
 import {crewCalls} from './crew-call.js'
 import {evadeSeconds,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
@@ -228,7 +229,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
     const job=offer.unsafe?patchBlocked:offer.key[0].toUpperCase()+offer.key.slice(1)+' patch'
     const left=Math.min(offer.left,Math.max(0,s.deadline-s.time))
     alert={tone:'danger',title:patchCause(b)+' · '+job+' · '+left+' s left',
-      detail:(offer.unsafe?'':'Patch takes '+patchSeconds+'s. ')+'Skip or timeout keeps the kit.'}
+      reviewBreach:true,detail:(offer.unsafe?'':'1 kit · ')+patchTerms(s,offer)}
     if(call)lines.push(call[0]+' · '+(call[2]?'Resolve the patch decision first.':call[1]))
   }else if(call){
     const [title,detail,decision]=call
@@ -261,7 +262,11 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
       const sighting=sightingStatus(s)
       if(sighting)lines.push(sighting)
     }
+  }else if(alert&&b.observation){
+    // The weapon branch above already includes the observation clock.
+    for(const job of patrolWork(s).work)lines.push(job.text)
   }
+  if(alert&&b.patch?.remaining)lines.push(crewAssignment(s))
   if(holdingFire(b)){
     // A launched follow-up can end the threat without reversing Break off.
     const escortHold=escort&&call===escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'

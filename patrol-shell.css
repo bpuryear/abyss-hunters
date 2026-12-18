@@ -177,6 +177,7 @@
     left:auto;right:16px
   }
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
+  & #crewCall:focus{outline:2px solid #ffcf88;outline-offset:2px}
   & #crewCall #crewTask{text-wrap:balance}
   /* Reserve the paused line so resuming cannot move Patch or Skip. */
   & #crewCall:has([data-act=patch]:not([hidden])) #crewTask{flex-basis:100%;min-height:2lh}
@@ -211,6 +212,7 @@
   /* Keep station headings and Close visible. Let the whole desk scroll on screens
      too short for a header and a usable row. */
   @media (min-height:420px){
+    &:has(#boatCommand:not([hidden])) #patrolDesk[data-page=Orders],
     & #patrolDesk:is([data-page=Systems],[data-page=Combat],[data-page=Camera],[data-page=Names],[data-page=Contacts]){
       display:grid;grid-template-rows:auto minmax(0,1fr);overflow:clip;
       & #deskBody{
