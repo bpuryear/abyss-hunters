@@ -71,42 +71,6 @@ def shell(frames,L,B,D,Z,rise,paint,walking):
         post(x,.74*L,Z+1.34,.93,.24,black,10)
         rod((x,.74*L,Z+1.44),(x,.866*L,Z+rise*.66),.14,black)
 
-def crane(x,y,z,reach,lift,paint):
-    # Trussed jib with fall, pulley cheeks, open backstays and operator cabin.
-    sign=copysign(1,reach)
-    post(x,y,z,2.05,4.1,steel,12,.76)
-    post(x,y,z+4,1.95,.69,black,12)
-    box(x,y,z+4.6,4.25,5.6,2.34,paint,.38,shade)
-    box(x,y+sign*1.8,z+6.92,3.56,2,1.34,glass,.35)
-    box(x,y+sign*1.8,z+8.26,3.85,2.25,.23,pale,.35)
-    def node(t,s,h):
-        return (x+s*(1.26-.74*t),y+sign*2+reach*t,z+5.4+t*lift+h*(2.1-1.17*t))
-    for s in sides:
-        for h in [0,1]:
-            rod(node(0,s,h),node(1,s,h),.17,paint,5,.61)
-        for i in range(10):
-            p=node(i/10,s,i%2)
-            rod(p,node((i+1)/10,s,1-i%2),.094,paint,4)
-            if s==1:rod(p,node(i/10,-s,i%2),.085,shade,4)
-        high=(x+s*.9,y-sign*2,z+14)
-        rod((x+s*1.6,y+sign,z+6.5),high,.19,paint)
-        rod((x+s*1.6,y-sign*2.6,z+6.5),high,.19,paint)
-        rod(high,node(1,s,1),.066,ink,4)
-        rod(node(1,s,0),(x,y+reach+sign*2,z+lift+1),.063,black,4)
-    box(x,y-sign*2,z+13.8,2.37,.54,.59,shade)
-    box(x,y+reach+sign*2,z+lift+.26,.79,.76,1,gold,.18,black)
-    rod(node(1,-1,1),node(1,1,1),.43,shade,8)
-
-def apron(y,z,width,length):
-    box(0,y,z,width,length,.3,ash,1.4,deck)
-    for s in sides:
-        x=s*(width/2-.8)
-        stripe(x,y-length/2+1.5,z+.32,x,y+length/2-1.5,.22,white)
-        stripe(-width/2+1.3,y+s*(length/2-1),z+.32,width/2-1.3,y+s*(length/2-1),.2,white)
-        stripe(2*s,y-3,z+.33,2*s,y+3,.59,white)
-    circle(0,y,z+.32,width*.34,.32,'e0c27e')
-    stripe(-2,y,z+.34,2,y,.53,white)
-
 def hatch(y,z,w,l):
     box(0,y,z,w,l,.62,shade,.42,black)
     for j in range(5):
@@ -136,54 +100,6 @@ def ventilator(x,y,z):
         box(x,y+(i-3)*.51,z+1.7,2.5,.26,.14,ash)
     for i in range(4):
         box(x,y+2.24,z+.38+i*.31,2.2,.16,.15,deck)
-
-def tender(land):
-    z=10.6 if land else 10.1
-    shell(us,98.15,12.95,8.1,z,2.15,steel,deck)
-    # Full breadth workshops and dark roll-up openings under boat deck.
-    start,end=(-57,48) if land else (-52,41)
-    gallery(start,end,z,22,5.8)
-    for s in sides:
-        for y in range(start+6,end-5,17):
-            box(11.27*s,y,z+.35,.24,6,4.4,shade)
-            box(11.41*s,y,z+.49,.08,5.48,4.12,ink)
-            for i in range(3):
-                box(11.49*s,y,z+3.61+i*.37,.13,5.31,.25,steel)
-            box(11.46*s,y,z+.45,.53,5.71,.18,gold)
-    z+=5.8
-    front=end-3
-    house(-25,front,z,16,5.8)
-    gallery(-7,front-1,z+5.8,17,2.91)
-    house(7,front-2,z+8.71,13,2.95)
-    bridge(front-5,z+11.66,19.6)
-    mast(front-15,z+11.66,14.4,2.75)
-    for s in sides:
-        for y in [-17,-5,8,20]:
-            boat(s*10.2,y,z)
-        rail((s*10.85,start,z),(s*10.85,-22,z))
-        rail((s*10.85,25,z),(s*10.85,end,z))
-        ventilator(4.5*s,11,z+11.66)
-        ventilator(5*s,-3,z+8.71)
-        if land:
-            stack(s*4,-16,z+5.8,10,5.13)
-        crane(s*6.4,-34 if land else -30,z,-23 if land else -20,9 if land else 13,ash)
-        rod((s*4,front-15,z+20),(s*4,-16,z+14),.048,black,3)
-    if not land:
-        stack(0,-16,z+5.8,11,9.51)
-        for s in sides:
-            post(s*4.4,17,z+11.66,.98,1.48,shade)
-            oval(s*4.4,17,z+14,1.54,1.54,1.68)
-    hatch(start+7,z,7,10)
-    apron(-76,z-5.8,20.4,29)
-    hatch(64,z-5.8,11,13)
-    if land:
-        crane(0,52,z-5.8,21,9,steel)
-    else:
-        for s in sides:
-            post(s*7.7,49,z-5.8,.87,19,ash)
-            rod((s*7.7,49,z-2),(s*5,73,z+8),.45,steel,8,.55)
-            rod((s*7.7,49,z+13),(s*5,73,z+8),.071,black)
-        box(0,49,z+11,17,1,.86,ash)
 
 def ugra():
     shell(soviet,94.3,12.4,6.9,8.7,2.83,'80939e','895346')
@@ -259,9 +175,15 @@ def edenton():
     rod((-5,-41,3.64),(5,-41,3.64),.61,black,12)
 
 if __name__=='__main__':
-    for key,length,draw in [('emory',196.3,lambda:tender(True)),
-                            ('yellowstone',196.3,lambda:tender(False)),
+    selected=sys.argv[sys.argv.index('--')+2:]
+    for key,length,draw in [('emory',196.3,None),('yellowstone',196.3,None),
                             ('ugra',188.6,ugra),('edenton',86,edenton)]:
+        if selected and key not in selected:continue
         begin(key,length)
-        draw()
-        save()
+        if draw:
+            draw()
+            save()
+        else:
+            sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'wave2'))
+            from auxiliaries import build
+            build(us,key=='emory')

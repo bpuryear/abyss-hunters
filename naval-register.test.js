@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {navalRegister,crossingHull,waveTwo} from './naval-register.js'
+import {navalRegister,crossingHull,flaggedHulls} from './naval-register.js'
 import {startEncounter,planFor} from './planner.js'
 import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
@@ -48,7 +48,7 @@ for(const unit of navalRegister){
   })
   test(unit.name+' keeps waterline, paint and one distant draw',()=>{
     const m=weatherHull(navalModel(unit))
-    assert.equal(m.children.length,waveTwo.includes(unit)?2:1)
+    assert.equal(m.children.length,flaggedHulls.includes(unit)?2:1)
     const g=m.children[0].geometry
     assert.ok(g.boundingBox.min.y<0&&g.boundingBox.max.y>0)
     assert.ok(Math.abs(g.boundingBox.max.z-g.boundingBox.min.z-unit.length)<3)
@@ -104,7 +104,7 @@ test('existing period contacts use matching art while player boats keep their ri
   assert.equal(new Set(models).size,10)
 })
 
-for(const unit of waveTwo){
+for(const unit of flaggedHulls){
   test(unit.name+' keeps the hoist pinned during flutter, pause and replay',()=>{
     const root=navalModel(unit)
     const {animate,detail}=root.userData

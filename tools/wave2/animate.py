@@ -64,7 +64,7 @@ def rig(meta):
     x,y,z,size=json.loads(meta.read_text())
     british=name in ('type21','bristol','leander')
     soviet=name in ('grisha','petya','kashin','kresta1','kresta2')
-    ensign=soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy')
+    ensign=soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone')
     folds=[sample(i/steps,1.5 if soviet else 2 if british else 1.9) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
