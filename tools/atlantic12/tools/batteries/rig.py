@@ -40,7 +40,7 @@ def separate(ob,part,name,pivot):
     return node
 
 
-def animate(ob,name,mounts,OUT):
+def animate(ob,name,mounts,OUT,lift=None):
     scene=bpy.context.scene
     scene.frame_start=0
     scene.frame_end=288
@@ -72,6 +72,18 @@ def animate(ob,name,mounts,OUT):
                     t,angle=q.co
                     if j:q.handle_left=((2*t+points[j-1].co.x)/3,angle)
                     if j+1<len(points):q.handle_right=((2*t+points[j+1].co.x)/3,angle)
+    if lift:
+        platform=separate(ob,1+2*len(mounts),'Elevator',V())
+        platform.parent=hull
+        for t,z in lift['keys']:
+            platform.location.z=z
+            platform.keyframe_insert(data_path='location',index=2,frame=t*24)
+        points=platform.animation_data.action.fcurves[0].keyframe_points
+        for j,q in enumerate(points):
+            q.handle_left_type=q.handle_right_type='FREE'
+            t,z=q.co
+            if j:q.handle_left=((2*t+points[j-1].co.x)/3,z)
+            if j+1<len(points):q.handle_right=((2*t+points[j+1].co.x)/3,z)
     bpy.context.view_layer.objects.active=hull
     bpy.data.objects.remove(ob,do_unlink=True)
     scene.frame_set(0)
@@ -81,7 +93,7 @@ def animate(ob,name,mounts,OUT):
                              export_anim_scene_split_object=False,export_negative_frame='SLIDE')
 
 
-def export_rig(ob,limits,mounts,OUT):
+def export_rig(ob,limits,mounts,OUT,lift=None):
     m=ob.data
     name=ob.name
     assert len(limits)==3*len(mounts)
@@ -91,10 +103,15 @@ def export_rig(ob,limits,mounts,OUT):
     for i,(a,b,c) in enumerate(zip(limits[0::3],limits[1::3],limits[2::3])):
         for j in range(a,c):
             group.data[j].value=1+2*i+(j>=b)
+    if lift:
+        assert limits[-1]<len(m.vertices)
+        for j in range(limits[-1],len(m.vertices)):
+            group.data[j].value=1+2*len(mounts)
+        ob['lift']=json.dumps(lift,separators=(',',':'))
     bm=bmesh.new()
     bm.from_mesh(m)
     layer=bm.verts.layers.float['_BATTERY']
-    for part in range(1+2*len(mounts)):
+    for part in range(1+2*len(mounts)+bool(lift)):
         bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v[layer]==part],dist=.00001)
     for edge in bm.edges:
         if edge.is_manifold and edge.calc_face_angle()>radians(44):
@@ -107,4 +124,4 @@ def export_rig(ob,limits,mounts,OUT):
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT/(name+'.blend')),compress=True)
     bpy.ops.export_scene.gltf(filepath=str(OUT/(name+'.glb')),export_format='GLB',use_selection=True,export_vertex_color='ACTIVE',
                              export_attributes=True,export_extras=True)
-    animate(ob,name,mounts,OUT)
+    animate(ob,name,mounts,OUT,lift)

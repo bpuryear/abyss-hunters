@@ -9,6 +9,8 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'forrestal':[(.31,.331)]*3+[(1.01,.45)]*3,
+    'kittyhawk':[(.31,.331)]*3+[(1.01,.45)]*3,
     'cimarron':[(.33,.15)]+([(.18,.10)]*2+[(.28,.12)]*2+[(.13,.05)]*2)*2,
     'lst':[(.28,.12)]*2+[(.13,.05)]*8,
     'essex':[(.35,.97)]*4+[(.33,.15)]*4+[(.28,.12)]*8,
@@ -53,6 +55,10 @@ def check(ship):
         barrel=scene.objects['Barrel'+str(i)]
         assert house.parent==hull and barrel.parent==house
         parts.extend((house,barrel))
+    elevator=scene.objects.get('Elevator')
+    if ship in ('forrestal','kittyhawk'):
+        assert elevator and elevator.parent==hull
+        parts.append(elevator)
     assert len(parts)==len(scene.objects)
     faces={o:[p.vertices[:] for p in o.data.polygons] for o in parts}
     # Each pair permits its own bearing and the root of its own sleeve.
@@ -64,7 +70,7 @@ def check(ship):
     trees={}
     limits={}
     # Beam mounts elevate about local Y, centreline mounts about X.
-    beam={b for b in parts[2::2] if any(c.data_path=="rotation_euler" and c.array_index==1
+    beam={b for b in parts[2:count*2+1:2] if any(c.data_path=="rotation_euler" and c.array_index==1
                                        for c in b.animation_data.action.fcurves)}
     for frame in range(289):
         scene.frame_set(frame)
@@ -76,7 +82,7 @@ def check(ship):
         for a,b in combinations(parts,2):
             hits=trees[a].overlap(trees[b])
             info=(ship,frame,a.name,b.name,hits[:1])
-            if a!=b.parent:
+            if a!=b.parent or b==elevator:
                 assert not hits,info
                 continue
             for f in set(j for i,j in hits):

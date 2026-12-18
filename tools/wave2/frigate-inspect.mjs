@@ -4,6 +4,7 @@ import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
 // Append auxiliaries for cimarron.glb and lst.glb, in that order.
+// Append jets for forrestal.glb and kittyhawk.glb, in that order.
 // Append flattops for essex.glb and casablanca.glb, in that order.
 // Append boats for viic.glb and tclass.glb, in that order.
 // Append pacific for gato.glb and b1.glb, in that order.
@@ -19,9 +20,12 @@ const guided=group==='guided',kresta=group==='kresta'
 const cruiser=guided||kresta
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
-const auxiliaries=group==='auxiliaries',largeShips=flattops||auxiliaries
+const jets=group==='jets',auxiliaries=group==='auxiliaries'
+const largeShips=flattops||auxiliaries||jets
 const convoy=group==='convoy',boats=group==='boats'||pacific
-const [left,right,leftId,rightId]=auxiliaries?
+const [left,right,leftId,rightId]=jets?
+  ['USS Forrestal','USS Kitty Hawk','CV-59','CV-63']:
+  auxiliaries?
   ['USS Mississinewa','USS LST-340','AO-59 · 1944','Tinian · 1944']:
   flattops?
   ['USS Hornet','USS Casablanca','CV-12 · 1944','CVE-55 · 1944']:
@@ -64,16 +68,18 @@ controls.addEventListener('change',()=>dirty=true)
 
 scene.add(new T.HemisphereLight(0xd4e8ff,0x958e86,1.55))
 const sun=new T.DirectionalLight(0xffefd6,2.45)
-sun.position.set(85,120,-76)
+sun.position.set(${jets?'160,240,-110':'85,120,-76'})
 sun.castShadow=true
 // Align the long edge of the shadow map with the keel.
 const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
   matchMedia('(pointer:coarse)').matches?2048:4096)
 shadow.mapSize.set(size/2,size)
-shadow.normalBias=.015
+shadow.normalBias=${jets ? .035 : .015}
 shadow.camera.up.set(0,0,1)
-const shadowLength=${largeShips?150:pacific?60:boats?48:tender?110:cruiser?86:74}
-Object.assign(shadow.camera,{left:-32,right:32,bottom:-shadowLength,top:shadowLength,near:${largeShips?32:55},far:260})
+const shadowLength=${jets?190:largeShips?150:pacific?60:boats?48:tender?110:cruiser?86:74}
+const shadowWidth=${jets?90:32}
+Object.assign(shadow.camera,{left:-shadowWidth,right:shadowWidth,bottom:-shadowLength,top:shadowLength,
+  near:${jets?90:largeShips?32:55},far:${jets?490:260}})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
 const fill=new T.DirectionalLight(0xaedcff,${cruiser||tender||largeShips?1.88:1.5})
@@ -91,7 +97,8 @@ if(boats){
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
 const tender=${tender},wartime=${wartime}
 const convoy=${convoy},flattops=${flattops},auxiliaries=${auxiliaries}
-const poses=boats||convoy||flattops||auxiliaries?{}:wartime?{
+const jets=${jets}
+const poses=boats||convoy||flattops||auxiliaries||jets?{}:wartime?{
  'Bow quarter':[[0,7,-10],[1,.34,-.76],true],
  'Profile':[[0,11,0],[1,.05,0],true]
 }:tender?{
@@ -112,6 +119,22 @@ const poses=boats||convoy||flattops||auxiliaries?{}:wartime?{
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+function jetViews(){
+  const deck=ship?19.4:19.2
+  poses['Bow quarter']=[[0,15,-24],camera.aspect<1?[.26,.72,-1]:[1,.53,-.89],true]
+  poses.Profile=[[0,22,0],[1,.045,0],true]
+  poses.Overhead=[[-3,deck,0],[-.0001,1,0],true]
+  poses.Catapults=[[0,deck,-129],[7,61,49]]
+  // Frame the lift halfway down its 8 m travel.
+  poses.Elevator=[[ship?30:29.5,deck-4,ship?-66:-63],[37,18,-16]]
+  poses.Island=[[25,42,ship?15:-4],[91,18,-63]]
+  poses.Bridge=[[25,deck+15,ship?3:-21],[29,9,-24]]
+  poses['Air park']=[[20,deck+2,114],[-31,17,20]]
+  poses['Landing area']=[[-11.5,deck,95],[9,36,74]]
+  poses['Sea Sparrow']=[ship?[26.42,16.92,-98]:[34.75,16.72,-88],[11,5,-7]]
+  poses.Phalanx=ship?[[23.46,16.98,-108],[9,4,-6]]:[[-22.92,16.78,-90],[-9,4,-6]]
+  poses.Ensign=[[25.3,deck+(ship?35.7:38.7),ship?16.2:-6.8],[8,1.4,1.6]]
+}
 function carrierViews(){
   const portrait=camera.aspect<1
   poses['Bow quarter']=[[0,ship?10:14,ship?-13:-22],portrait?[.29,.72,-1]:[1,.48,-.86],true]
@@ -142,7 +165,8 @@ function auxiliaryViews(){
   poses.Ensign=ship?[[0,18,38.5],[5,1,1.5]]:[[0,11.2,85],[7,1,1.5]]
   poses.Stern=ship?[[0,4,39],[-19,8,22]]:[[0,5,65],[-32,12,36]]
 }
-if(auxiliaries)auxiliaryViews()
+if(jets)jetViews()
+else if(auxiliaries)auxiliaryViews()
 else if(flattops)carrierViews()
 function pacificViews(){
   poses['Bow quarter']=[[0,1.5,ship?-10:-9],[1,.32,-.84],true]
@@ -274,7 +298,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(auxiliaries){
+  if(jets){
+    jetViews()
+  }else if(auxiliaries){
     auxiliaryViews()
   }else if(flattops){
     carrierViews()
@@ -329,7 +355,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of auxiliaries?(ship?[
+    for(const [xs,ys,zs] of jets?[
+      [[-47,42],[-12,26],[-164,164]],[[14,39],[20,75],ship?[-12,47]:[-34,28]]
+    ]:auxiliaries?(ship?[
       [[-8,8],[-5,12],[-51,51]],[[-6,6],[12,24],[17,42]]
     ]:[
       [[-12,12],[-10,15],[-85,85]],[[-6,6],[15,29],[-61,67]]
@@ -448,7 +476,7 @@ function inspect(ships){
       const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
-    if(steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries)preset(selected)
+    if(steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -513,13 +541,13 @@ header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
-<header><strong>ABYSS　/　${pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
-<nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
+<header><strong>ABYSS　/　${jets?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jets?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading both ${auxiliaries?'auxiliaries':flattops?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts'}…</span></main>
+<main id="stage"><span id="status" role="status">Loading both ${auxiliaries?'auxiliaries':flattops||jets?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts'}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 <script type="application/octet-stream" id="first">${data[0]}</script>

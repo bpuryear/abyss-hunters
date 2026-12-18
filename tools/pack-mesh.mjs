@@ -62,6 +62,14 @@ function batteryRanges(mesh,g,result){
     }
     result.scanners=scanners
   }
+  if(mesh.userData.lift){
+    const {keys}=JSON.parse(mesh.userData.lift)
+    assert.ok(!mesh.userData.scanners&&keys.length>2&&keys[0][0]===0&&keys.at(-1)[0]===12)
+    const start=cursor
+    while(cursor<p.count&&groups.getX(cursor)===1+2*batteries.length)cursor++
+    assert.ok(cursor>start)
+    result.lift={keys,range:[start,cursor]}
+  }
   assert.equal(cursor,p.count)
   for(let i=0;i<idx.length;i+=3){
     const part=groups.getX(idx[i])

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -31,7 +31,12 @@ test(label+' trains and elevates all mounts without moving the hull',()=>{
     assert.ok(g.index.array.some(v=>v>=barrel&&v<end))
     last=end
   }
-  assert.equal(last,position.count)
+  const lift=hulls[model].lift
+  if(lift){
+    assert.deepEqual(lift.range,[last,position.count])
+    assert.deepEqual(rest[1].subarray(last*3),moving[1].subarray(last*3))
+    assert.notDeepEqual(rest[0].subarray(last*3),moving[0].subarray(last*3))
+  }else assert.equal(last,position.count)
   const versions=[position.version,normal.version]
   pose(3)
   assert.deepEqual([position.version,normal.version],versions)
@@ -88,6 +93,7 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
+  ['forrestal',[1,-1,1,-1,-1,1]],['kittyhawk',[1,-1,1,-1,1,-1]],
   ['cimarron',[0,0,0,-1,-1,-1,-1,0,0,1,1,1,1]],
   ['lst',[0,0,-1,-1,-1,-1,1,1,1,1]],
   ['essex',[0,0,0,0,-1,-1,-1,-1,-1,1,-1,1,1,1,1,1]],['casablanca',[0,-1,-1,1,1]],

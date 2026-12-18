@@ -64,7 +64,7 @@ for(const model of ['z36','viic'])test(model+' carries an offset naval cross on 
     assert.ok(Math.abs(position.getY(i)+.6*uv.getY(i))<1e-6)
 })
 
-for(const [model,name,ratio] of [['cimarron','48-star ensign',1.9],['lst','48-star ensign',1.9],['essex','48-star ensign',1.9],['casablanca','48-star ensign',1.9],['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
+for(const [model,name,ratio] of [['forrestal','U.S. ensign',1.9],['kittyhawk','U.S. ensign',1.9],['cimarron','48-star ensign',1.9],['lst','48-star ensign',1.9],['essex','48-star ensign',1.9],['casablanca','48-star ensign',1.9],['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
   test(model+' flies a period '+name+' with the upper hoist pinned at UV zero',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName(name)
@@ -90,7 +90,14 @@ for(const [model,name,ratio] of [['cimarron','48-star ensign',1.9],['lst','48-st
     const white=[255,255,255]
     if(model!=='b1'){
       for(let i=0;i<13;i++)assert.deepEqual(rgb(450,10+i*20),i%2?white:[179,25,66])
-      for(let row=0;row<6;row++){
+      if(name==='U.S. ensign'){
+        // Nine alternating ranks of six and five stars on the 1987 flag.
+        for(let row=1;row<=9;row++){
+          for(let col=1;col<12;col++){
+            assert.deepEqual(rgb(Math.floor(col*198/12),14*row),col%2===row%2?white:[10,49,97])
+          }
+        }
+      }else for(let row=0;row<6;row++){
         const y=Math.floor((row+.5)*140/6)
         for(let col=0;col<8;col++){
           assert.deepEqual(rgb(Math.floor((col+.5)*198/8),y),white)

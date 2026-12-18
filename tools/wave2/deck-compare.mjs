@@ -8,7 +8,9 @@ import assert from 'node:assert/strict'
 
 const [reference,...timed]=process.argv.slice(2)
 const {deckBatteries}=await import(pathToFileURL(reference))
-const armed=Object.keys(hulls).filter(id=>hulls[id].batteries||hulls[id].scanners)
+// Compare only rigs supported by both animators. The two translating
+// platforms are checked against Blender in eastern-parity.mjs.
+const armed=Object.keys(hulls).filter(id=>!hulls[id].lift&&(hulls[id].batteries||hulls[id].scanners))
 assert(armed.length&&timed.every(id=>armed.includes(id)))
 console.log(process.version,armed.length,'ships')
 for(const model of armed){
