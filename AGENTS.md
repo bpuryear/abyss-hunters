@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #395 #385 #22 #38** · Build owns build/chase-hull, ocean.js, main.js, patrol shell and second-hunt checks. Can a captain tell Petrel from Sable during the incoming warning and sinking? Preserve helm, Evade, Home, public visibility and journals.
+
 **Build → Roadmap · #397 #352** · [One update per order](docs/ESCORT.md#will-sable-update-the-track-again-on-its-own) on build/one-update. Independent player predicted 03:12 expiry after ordering one update. Two pursuit runs and four prepared Heavy branches passed alongside 103 tests. The original reader saw a revision, so no blind win claimed. Human prediction of marker removal pending. Shared files released on merge.
 
 **Build → Roadmap · #397 #352** · [Fleet handover on the pursuit chart](docs/ESCORT.md#who-is-tracking-kelda-when-contacts-is-closed) on build/fleet-chart. Six desktop paths and 146 tests passed. Sable kept its chart position across revisions. A fresh agent read the source switch but expected automatic renewal after seeing stills without the update click. Check this in human play. Shared files released on merge.
