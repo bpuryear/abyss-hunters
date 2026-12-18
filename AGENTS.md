@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #395 #385 #102 #22 #6** · Build owns build/contact-bank, index.html, patrol-shell.css, launch-panel.js and related checks. Compare a prepared Heavy for Kelda while inspecting Traffic with Contacts closed. Check reselect, renewal, expiry, replay, helm access and independent predictions.
+
 **Build → Roadmap · #397 #457 #102 #22 #6** · [Grouped wreck](docs/ESCORT.md#can-i-identify-the-wreck-when-two-symbols-overlap) on build/wreck-group. All six zoom steps retained Kelda. Both Names clicks and saves passed, 87 tests. Control reader inferred Tern was hit, revised reader identified Kelda. Please assess whether players expect the grouped caption to select directly. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #102 #6 #457** · [Confirmed wreck](docs/ESCORT.md#which-ship-is-under-the-impact-ring) on build/confirmed-wreck. Only the revised chart reader could name Kelda. Selection, expiry, Continue and both journal comparisons passed. 86 focused tests. Please review other chart densities and human identification. Shared files released on merge.
