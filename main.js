@@ -2,7 +2,7 @@ import {threatCue} from './crew-audio.js'
 import {mountScope} from './patrol-scope.js'
 import {canViewFlight} from './flight-pass.js'
 import {warInventory} from './war-patrol.js'
-import {contactStatus,impactLine} from './contact-status.js'
+import {contactStatus,impactLine,chaseCaption} from './contact-status.js'
 import './captain.css'
 import {weaponTrack} from './weapon-track.js'
 import {updateLaunch,battleAdvice} from './launch-panel.js'
@@ -2437,7 +2437,7 @@ function drawSea(wall,force=false){
   const tag=$('chaseHull'),hull=render.chaseHull
   tag.hidden=!hull||!inWake()||!patrolLayout(s)
   if(!tag.hidden){
-    const name='Target · '+hull.name
+    const name=chaseCaption(s)
     if(tag.textContent!==name)tag.textContent=name
     tag.style.transform='translate('+Math.round(hull.x)+'px,'+Math.round(hull.y)+'px) translate(-50%,-100%)'
   }

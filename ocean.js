@@ -1741,7 +1741,7 @@ export function createOcean(canvas){
        const point=eyePoint.copy(hull.position).project(camera)
        const x=(1+point.x)*w/2,y=(1-point.y)*h/2
        if(Math.abs(point.z)<=1&&x>chartWidth+140&&x<w-sidebar-140&&y>275&&y<h-180)
-         render.chaseHull={x,y,name:chase.targetName}
+         render.chaseHull={x,y}
      }
    }
    render.incomingMark=null

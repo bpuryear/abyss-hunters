@@ -59,7 +59,8 @@ async function play(width,height,scale,delay,mode='chart'){
     const tag=p.locator('#chaseHull')
     assert.equal(await tag.isVisible(),expected)
     if(!expected)return
-    assert.equal(await tag.innerText().then(t=>t.toLowerCase()),'target · petrel')
+    const result=await text('#clock')==='02:10'?'damaged at 01:28':'confirmed sunk at 02:12'
+    assert.equal((await tag.innerText()).toLowerCase(),'target · petrel\n'+result)
     assert.ok(await tag.evaluate(el=>{
       const r=el.getBoundingClientRect()
       return getComputedStyle(el).pointerEvents==='none'&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&

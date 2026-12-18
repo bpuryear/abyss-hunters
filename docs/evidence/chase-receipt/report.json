@@ -1,0 +1,45 @@
+{
+  "sha256": "4dfea2f00d821b337807f1ac264d80b28d838e5ca908544f6ee8f7c94d63a5aa",
+  "fixture": "1e96e50a8ff607eb33bc3657f0548fdf3f23c27bf6f40a2fb0407cbb5a5e073d",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-4-follow",
+      "scale": 120,
+      "restored": {
+        "time": "01:28",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "weapon": "Torpedo · Petrel\nImpact · Damaged\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "alert": {
+        "time": "02:10",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Hold fire 45s",
+        "weapon": "Your torpedo · Petrel\n00:02 to report\nReturn to Sable [Home]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "second": {
+        "time": "02:12",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 22s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Hold fire 45s",
+        "weapon": "Your torpedo · Petrel\nConfirmed sunk · 02:12\nReturn to Sable [Home]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    }
+  ],
+  "passed": true
+}

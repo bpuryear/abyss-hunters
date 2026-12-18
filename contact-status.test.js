@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {contactStatus,impactLine,recordedOutcome,shotReceipt} from './contact-status.js'
+import {contactStatus,impactLine,recordedOutcome,shotReceipt,chaseCaption} from './contact-status.js'
 
 function fixture(){
   return {
@@ -65,4 +65,29 @@ test('a receipt requires a public result for this contact at the shot time',()=>
   assert.equal(shotReceipt(s,{...shot,end:53}),'')
   s.time=51
   assert.equal(shotReceipt(s,shot),'')
+})
+
+test('the target label separates an earlier hit from the current report and requires visibility',()=>{
+  const s=fixture(),b=s.battle
+  b.seen164={C05:true}
+  const shot=b.weapon={start:56,end:92,targetId:'C05',targetName:'Kelda'}
+  s.time=55
+  assert.equal(chaseCaption(s),'')
+  s.time=90
+  assert.equal(chaseCaption(s),'Target · Kelda\nDamaged at 00:52')
+  shot.hit=true
+  assert.equal(chaseCaption(s),'Target · Kelda')
+  s.time=92
+  assert.equal(chaseCaption(s),'Target · Kelda\nConfirmed sunk at 01:32')
+  delete b.seen164.C05
+  assert.equal(chaseCaption(s),'')
+  b.seen164.C05=true
+  b.weapon={...shot,start:16,end:52,hit:false}
+  s.time=51
+  assert.equal(chaseCaption(s),'Target · Kelda')
+  s.time=52
+  b.weapon.hit=true
+  assert.equal(chaseCaption(s),'Target · Kelda\nDamaged at 00:52')
+  s.log=[]
+  assert.equal(chaseCaption(s),'Target · Kelda')
 })

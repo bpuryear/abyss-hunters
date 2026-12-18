@@ -38,3 +38,13 @@ export function shotReceipt(s,shot){
   const result=recordedOutcome(s,shot.targetId,shot.end,shot.end)
   return result?targets[shot.targetId].name+' · '+result:''
 }
+
+// A scar may predate this shot. Until impact, only cite a report already
+// available at launch. After impact require this shot's own dated result.
+export function chaseCaption(s){
+  const b=s.battle,shot=b.weapon
+  if(!shot||!b.career?.war||b.seen164?.[shot.targetId]!==true||s.time<shot.start)return ''
+  const result=shot.hit?recordedOutcome(s,shot.targetId,shot.end,shot.end):
+    recordedOutcome(s,shot.targetId,shot.start)
+  return 'Target · '+shot.targetName+(result?'\n'+result.replace(' · ',' at '):'')
+}
