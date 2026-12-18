@@ -1924,3 +1924,23 @@ COMMIT_CASE=tab OUT=results/edge-tab-t node tools/impact-status.mjs --cue
 ```
 
 [Traces](evidence/impact-target) · t and v identify torpedo and VLS. The two old runs assert the reproduced miss. All six revised pointer runs kept the 184 × 31 CSS pixel button at the same coordinates, passed nine hit checks, returned to Sable and reopened impact on Space without issuing orders. Both Tab runs deliberately issued one withdrawal. Eight Continue hashes matched the respective [previous pointer and Tab runs](evidence/impact-keycap). 111 focused tests passed.
+
+## What does Space do during impact?
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) · #38 #22 #385 #8. At 00:56, click View impact once. The same button becomes Return to Sable. Space returns to Sable and a second Space opens impact again. The game remains paused throughout. The focus ring now follows the button through both actions. The Space keycap still belongs only to View impact. The Home and W labels and native dispatch are unchanged.
+
+Each of four Astra 6.3 readers saw one unnamed screenshot and predicted one press of Space. The original stills matched the new control captures byte for byte. The revised readers both cited the focus ring. One observation per cell is directional evidence only. Prediction in motion, accidental withdrawal rates, human speech checks and M2 performance remain unverified.
+
+| Camera on Kelda | Original prediction | With focus ring |
+| --- | --- | --- |
+| Torpedo · 1440×900 at 120% | [Resume](evidence/impact-target/t-follow.jpg) | [Return to Sable](evidence/impact-home-focus/t.jpg) |
+| VLS · 1920×1080 at 150%, pause rebound to X | [Return to Sable](evidence/impact-target/v-follow.jpg) | [Return to Sable](evidence/impact-home-focus/v.jpg) |
+
+Build 843fd6ec with `npm run build && npm run offline` and retain its HTML. Build the revision the same way. Run these from the revision. For the two control runs point BUILD at the retained file, add --prior-ring and use separate OUT directories.
+
+```sh
+COMMIT_CASE=pointer OUT=results/home-ring-t node tools/impact-status.mjs --cue --edge --space-home --space-after-return
+WIDTH=1920 HEIGHT=1080 SCALE=150 COMMIT_CASE=pointer OUT=results/home-ring-v node tools/impact-status.mjs --cue --edge --space-home --space-after-return --vls --rebind
+```
+
+[Four browser traces](evidence/impact-home-focus) · Each weapon pair matched on native input events, all sampled geometry, helm orders, visible camera, time, saved journal hash and weapons after Continue. Focus left the control on Tab and the ring cleared on expiry at 00:58. No patrol commands were added. 111 focused tests passed.

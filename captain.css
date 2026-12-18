@@ -330,7 +330,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   padding:1px 5px;border-radius:3px;background:#ffcf88;color:#101b20;
   font:700 12px/1.2 var(--display)
 }
-#game.patrolShell #wakeRun button.viewImpact:focus{outline:2px solid #ffcf88;outline-offset:1px}
+#game.patrolShell #wakeRun.impactReview [data-act=trackWeapon]:focus{outline:2px solid #ffcf88;outline-offset:1px}
 #game.patrolShell #wakeRun button.viewImpact:focus::after{visibility:visible}
 #game.folded:not(.exterior) #stage #wakeRun:has([data-act=trackWeapon]){
   width:fit-content;max-width:calc(100% - 24px)

@@ -20,6 +20,8 @@ if(edge)assert.ok(cue&&['pointer','cold-pointer'].includes(commit))
 const coldReturn=commit==='cold' || commit==='cold-pointer'
 const spaceAfterReturn=process.argv.includes('--space-after-return')
 if(spaceAfterReturn)assert.ok((coldReturn||commit==='pointer')&&!process.argv.includes('--prior-loading'))
+const priorRing=process.argv.includes('--prior-ring'),spaceHome=process.argv.includes('--space-home')
+if(spaceHome)assert.ok(commit==='pointer'&&cue&&spaceAfterReturn&&!oldEdge)
 const loading=coldReturn||['delayed','refocus','failed','newer'].includes(commit)
 const priorLoading=process.argv.includes('--prior-loading')
 const root=process.env.DIST||'dist'
@@ -65,7 +67,7 @@ const focusCheck=process.argv.includes('--focus'),priorFocus=process.argv.includ
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const pointer=commit==='cold-pointer'||commit==='pointer'||process.argv.includes('--pointer')
-const result={cue,priorCue,rebind,vertical,priorBrief,scale,pointer,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),baseline,runs:[],errors:[]}
+const result={priorRing,spaceHome,cue,priorCue,rebind,vertical,priorBrief,scale,pointer,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),baseline,runs:[],errors:[]}
 try{
   const p=await browser.newPage({offline:true,viewport:{width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true,
@@ -275,7 +277,9 @@ try{
       })
       const shown=m.visible&&m.focus&&m.action==='View impact [W]'&&!priorCue
       assert.equal(m.cue,shown,JSON.stringify(m))
-      if(shown)assert.match(m.outline,/rgb\(255, 207, 136\).*2px/)
+      const ring=/rgb\(255, 207, 136\).*2px/
+      if(shown)assert.match(m.outline,ring)
+      if(spaceHome&&!priorRing)assert.equal(ring.test(m.outline),m.visible&&m.focus,JSON.stringify(m))
       if(m.visible){
         assert.ok(m.fits,JSON.stringify(m))
         assert.deepEqual(m.overlaps,[])
@@ -409,7 +413,10 @@ try{
           assert.ok((await sample('deliberate focus')).offered)
         }
       }
-      await toggle()
+      if(spaceHome){
+        assert.equal(await packet(),original)
+        await key('Space')
+      }else await toggle()
       await p.clock.fastForward(100)
       const home=await sample('return')
       if(oldEdge){
@@ -457,7 +464,7 @@ try{
       assert.deepEqual(toggles.map(e=>e.track),['View impact [W]',priorLoading?'View impact [W]':'Return to Sable [Home]'])
     }else if(commit==='pointer'){
       assert.deepEqual(clicks.map(e=>[e.target,e.detail,e.track]),[
-        ['trackWeapon',1,'View impact [W]'],['trackWeapon',1,'Return to Sable [Home]'],
+        ['trackWeapon',1,'View impact [W]'],['trackWeapon',spaceHome?0:1,'Return to Sable [Home]'],
         ...(spaceAfterReturn?[['trackWeapon',0,'View impact [W]']]:[])
       ])
     }else if(camera&&!loading){
@@ -465,6 +472,17 @@ try{
       assert.deepEqual(toggles.map(e=>e.track),['View impact [W]','Return to Sable [Home]'])
     }
     assert.equal(await packet(),original)
+    if(spaceHome){
+      assert.deepEqual(row.inputs.filter(e=>e.type==='keydown').map(e=>[e.code,e.target,e.track]),[
+        ['Space','trackWeapon','Return to Sable [Home]'],['Space','trackWeapon','View impact [W]']
+      ])
+      await key('Tab')
+      const away=await sample('follow blur')
+      assert.ok(!away.button.focus)
+      assert.deepEqual(away.button.box,[origin.x,origin.y,origin.width,origin.height])
+      await key('Shift+Tab')
+      assert.equal(await active(),'trackWeapon')
+    }
     if(commit==='pointer'&&spaceAfterReturn){
       await key('Home')
       if(cue){
