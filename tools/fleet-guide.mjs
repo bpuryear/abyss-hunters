@@ -18,10 +18,14 @@ const plates=[
 ]
 // Recognition cues describe the review models, including inferred fittings.
 const cues={
+  essex:'Essex class · The deck carries 12, consistent with USS Hornet CV-12. USS Essex herself was CV-9. Look for the port deck-edge lift and tall starboard island.',
+  casablanca:'Casablanca · CVE-55 · A short escort carrier with a compact island and two pairs of side exhausts.',
   kresta1:'Vice-Admiral Drozd · Project 1134 · Twin missile tubes on each side of the bridge. M-1 Volna fore and aft, twin AK-725 guns on both sides. Number 097 inferred for early 1987.',
   kresta2:'Admiral Yumashev · Project 1134A · 688 · Early 1987. Four Metel tubes on each side of the bridge. M-11 Shtorm fore and aft, twin AK-725 guns on both sides.',
   belknap:'USS Belknap · CG-26 · Early 1987. Twin-arm Mk 10 forward, stepped flagship bridge and a Mk 42 gun behind the raised landing platform. Two Phalanx mounts.',
   leahy:'USS Leahy · CG-16 · Early 1987. Twin-arm Mk 10 launchers fore and aft, a box launcher ahead of the bridge and a low stern. Two Phalanx mounts.',
+  emory:'USS Emory S. Land · AS-39 · Submarine tender. One long lattice crane boom points forward. A single yardarm carries the U.S. ensign below the scanner.',
+  yellowstone:'USS Yellowstone · AD-41 · Destroyer tender. Two solid crane booms point in opposite directions. The U.S. ensign flies from the lower of two yardarms.',
   ugra:'Project 1886 · PB-20 Tobol 914 · Four twin AK-725 57 mm AA mounts, two stepped forward and two abreast aft.',
   kashin:'Smetlivy · Project 61 · 717 · Early 1987. Twin AK-726 guns at both ends, each with a raised M-1 Volna launcher inboard. Open helicopter deck aft.',
   grisha:'Project 1124 · MPK-143 347 · Osa-M launcher forward, twin AK-725 aft and an AK-630 on a raised platform just ahead of it.',
@@ -54,7 +58,7 @@ for(const [sheet,ids] of plates.entries()){
     if(distantMounts)labels.push(distantMounts.length+' mounts')
     if(scanners)labels.push(scanners===1?'1 rotating radar':scanners+' rotating radars')
     if(rig==='screw')labels.push(parts===2?'Twin screws':'Single screw')
-    if(rig==='mixed'||rig==='cloth')labels.push('Flag')
+    if(rig==='mixed'||rig==='cloth'||rig==='sweep')labels.push('Flag')
     const motion=labels.join(' · ')||'Hull motion only'
     data.push({id,name,nation,year,role,length,beam,near,far,motion,cue:cues[id]??'',sheet,x:i%2,y:i>>1})
   }
@@ -63,12 +67,17 @@ assert.deepEqual(data.map(d=>d.id).sort(),Object.keys(models).sort())
 assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
-assert.equal(fleet.filter(m=>m.rig!=='static').length,36)
+assert.equal(fleet.filter(m=>m.rig!=='static').length,38)
 assert.equal(fleet.filter(m=>m.rig==='cloth').length,8)
 assert.equal(armed.length,24)
 assert.equal(armed.filter(m=>m.rig==='mixed').length,17)
 assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),94)
-assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,2,2])
+assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,1,1,2,2])
+for(const id of ['emory','yellowstone']){
+  const {rig,parts,scanners,distantScanners,distantMounts}=models[id]
+  assert.deepEqual([rig,parts,scanners,distantScanners.length,distantMounts],['sweep',2,1,1,undefined],id)
+  assert.ok(distantScanners[0]>0,id)
+}
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
 for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
   assert.equal(models[id].distantMounts.length,count,id)
@@ -136,10 +145,10 @@ function card(d,pinned=false){
 const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()
 const index=data.map(d=>normalize([d.name,d.id,d.year,d.role,d.nation,d.motion,d.length,d.beam,d.cue].join(' ')))
 function render(){
- const terms=normalize(q.value).replace(/\b(mk|ak|type) (\d+)/g,'$1$2').split(/\s+/)
+ const terms=normalize(q.value).replace(/\b(mk|ak|type|as|ad) (\d+)/g,'$1$2').split(/\s+/)
  const list=data.filter((d,i)=>(!era.value||d.year==era.value)&&(!role.value||d.role===role.value)&&terms.every(t=>{
   if(t==='us'||t==='uk'||t==='ussr')return d.nation.toLowerCase()===t
-  if(/^(mk|ak|type)\d/.test(t))return index[i].replaceAll(' ','').includes(t)
+  if(/^(mk|ak|type|as|ad)\d/.test(t))return index[i].replaceAll(' ','').includes(t)
   return index[i].includes(t)
  }))
  $('#count').textContent=list.length+' of 63 ships · '+chosen.length+' selected'

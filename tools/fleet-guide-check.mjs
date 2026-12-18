@@ -31,7 +31,7 @@ try{
     await p.fill('#q','')
     await p.selectOption('#era','1987')
     assert.equal(await cards.count(),45)
-    for(const [term,count] of [['Mk 42',3],['Mk42',3],['Mk 10',2],['Mk10',2],['rotating radar',3],['AK-725',4],['Kresta',2],['Volna',2],['Shtorm',1],['AK-726',2],['144.8',1]]){
+    for(const [term,count] of [['Mk 42',3],['Mk42',3],['Mk 10',2],['Mk10',2],['rotating radar',5],['US tender crane',2],['AS39',1],['AD41',1],['AK-725',4],['Kresta',2],['Volna',2],['Shtorm',1],['AK-726',2],['144.8',1]]){
       await p.fill('#q',term)
       assert.equal(await cards.count(),count,term)
     }
@@ -48,6 +48,14 @@ try{
       assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
       assert.ok(label.includes(count+' mounts · Flag'),term)
     }
+    for(const [term,id] of [['USS Emory S. Land AS-39 lattice','emory'],['USS Yellowstone AD-41 solid','yellowstone']]){
+      await p.fill('#q',term)
+      assert.equal(await cards.count(),1,term)
+      const label=await cards.first().getAttribute('aria-label')
+      assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
+      assert.ok(label.includes('1 rotating radar · Flag'),term)
+      assert.ok(!label.includes('mounts'),term)
+    }
     for(const name of ['Ugra','Knox','Kidd']){
       await p.fill('#q',name)
       assert.equal(await cards.count(),1)
@@ -62,7 +70,7 @@ try{
     assert.equal(await cards.count(),1)
     await p.click('#reset')
     assert.equal(await cards.count(),63)
-    for(const term of ['gaa','huszar','U27']){
+    for(const term of ['gaa','huszar','U27','Hornet CV-12','CVE-55']){
       await p.fill('#q',term)
       assert.equal(await cards.count(),1,term)
     }

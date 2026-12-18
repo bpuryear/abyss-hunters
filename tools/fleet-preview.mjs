@@ -8,7 +8,7 @@ import {join,resolve} from 'node:path'
 
 const base='476c68d60498b94c2074931fcaa6beaa54013452'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='3f32491aed00bbe04ef3d76dbe7c091bfeb737d4' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420
+const wave='69c42890b919a5cc4255effd0b26eeab14c5e301' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
 const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
@@ -40,15 +40,20 @@ function patch(ref,...paths){
 // Replace whole records, checking every unchanged hull. Both rotational
 // rigs own animateDeck, so an ambiguous record must fail before playback.
 const register=ref=>JSON.parse(read(ref,'models/naval.json'))
-// #406 changes index width, #407 adds scanner ranges. Check their
-// original shared code before combining the two deltas in the packer.
-assert.equal(read(wave,'models/deck-batteries.js'),read(cruiser,'models/deck-batteries.js'))
+// The tenders share the escort scanner animator without any preceding gun ranges.
+assert.equal(read(wave,'models/deck-batteries.js'),read(escort,'models/deck-batteries.js')
+  .replace('mounts[0].range','(mounts[0]??scanners[0]).range'))
 for(const path of ['models/deck-batteries.js','tools/pack-mesh.mjs','tools/eastern-parity.mjs',
   'tools/atlantic12/tools/batteries/rig.py'])assert.equal(read(cruiser,path),read(channel,path),path)
 const original=register(base),fleet=register(wave)
 assert.equal(Object.keys(original).length,38)
 assert.equal(Object.keys(fleet).length,63)
-for(const [id,hull] of Object.entries(original))assert.deepEqual(fleet[id],hull,id)
+for(const [id,hull] of Object.entries(original)){
+  if(id==='emory'||id==='yellowstone'){
+    const tender=fleet[id]
+    assert(tender.pin&&tender.scanners?.length===1&&!tender.batteries,id)
+  }else assert.deepEqual(fleet[id],hull,id)
+}
 for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',7]]){
   const incoming=register(ref)
   assert.deepEqual(Object.keys(incoming),Object.keys(original))
@@ -87,8 +92,8 @@ patch(wave,'index.html','main.js','ocean.js','weathering.js','naval-register.js'
 // Keep its original crossing interval so old patrols resume intact.
 patch(escort,'naval-register.js','naval-register.test.js','traffic.js')
 patch(north,'models/transit-screws.js','northern-four.test.js','tools/check-naval.mjs')
-patch(escort,'models/deck-batteries.js','eastern-batteries.test.js','us-batteries.test.js','fleet-bearings.test.js','tools/pack-mesh.mjs')
-apply(git('diff','-U1',cruiser,wave,'--','tools/pack-mesh.mjs'))
+patch(escort,'eastern-batteries.test.js','us-batteries.test.js','fleet-bearings.test.js')
+archive(wave,'models/deck-batteries.js','tools/pack-mesh.mjs')
 
 // Retain the northern shader and optional selective packer. Insert the
 // other two hooks at their original call sites without copying rig logic.
@@ -103,23 +108,24 @@ const screw=read(north,naval)
 write(naval,block(cloth,'import {pennant}','import *')+
   block(deck,'import {deckBatteries}','import {gunzipSync}')+
   screw.replace('// Build',block(cloth,'export const pennantPin','// Build')+'// Build')
-    .replace('  root.add(',block(deck,'  if(asset.batteries)','  root.add(')+'  root.add(')
+    .replace('  root.add(',block(cloth,'  if(asset.batteries','  root.add(')+'  root.add(')
     .replace(block(screw,'  root.userData.detail=','  return root'),
       block(cloth,'  const british=','  return root')))
 // Nimitz keeps complete mount groups at 650–900 m. The escorts keep
 // the scanner lattice and the submarines keep their complete screws.
 const carrier=read(wave,packer),radar=read(escort,packer),subs=read(north,packer)
-const pin=block(carrier,'  if(waveTwo.includes','  entries[unit.model]=')
+const pin=block(carrier,'  if(flaggedHulls.includes','  entries[unit.model]=')
 const cutoff=block(carrier,'  const carrier=','  const large=')+
   block(radar,'  // Keep the fine lattice','  const large=')
+    .replace('JSON.parse(mesh.userData.batteries)','JSON.parse(mesh.userData.batteries??"[]")')
 const retain=block(subs,'    const rotor=','    const batch=')+
   block(carrier,'    // Keep all six','    const batch=')+
   block(radar,'    const scanner=','    const batch=')
-write(packer,subs.replace('{navalRegister}','{navalRegister,waveTwo}')
+write(packer,subs.replace('{navalRegister}','{navalRegister,flaggedHulls}')
   .replace(block(subs,'  const cutoff=','  const large='),cutoff)
   .replace(block(subs,'    const rotor=','    const batch='),retain)
   .replace('>cutoff?large:small','>limit?large:small')
-  .replace('const batch=rotor||','const batch=rotor||keep||scanner||')
+  .replace('const batch=rotor||','const batch=rotor||keep||antenna||scanner||')
   .replace('  entries[unit.model]=',pin+'  entries[unit.model]='))
 // The animator and the index order for the near and distant views are
 // independent. Apply the same final index pass to the source records and
@@ -146,7 +152,7 @@ if(rebuild){
   }
   author(wave,'wave',[
     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
-    ['wave2/inshore'],
+    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],
     ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
     ['wave2/animate',join(dest,'animated')]
   ])

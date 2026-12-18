@@ -114,16 +114,26 @@ def main():
     seams = {}
     for name, asset in fleet.items():
         parts = asset.get('batteries', []) + asset.get('scanners', [])
+        tender = name in ('emory', 'yellowstone')
+        if tender:
+            assert len(asset.get('scanners', [])) == 1 and not asset.get('batteries'), name
         if not parts:
             continue
         mounts += len(parts)
+        retained = 0
         for label, left, right in check(name, asset, parts, args.frames, seams):
             samples += 1
             full, distant = (len(a.overlap(b)) for a, b in zip(left, right))
             contacts += bool(full)
+            retained += bool(full and distant)
             if not full or not distant:
                 losses += bool(full)
                 print('LOSS' if full else 'NO FULL CONTACT', label, full, distant)
+        if tender:
+            # A missing full-detail seat would otherwise escape the loss count.
+            expected = 289 if args.frames else 4
+            print(f'{name} hull/scanner contact at both tiers: {retained}/{expected}')
+            assert args.report or retained == expected, f'{name} scanner detached'
     print(f'{mounts} mounts, {samples} interface samples, {contacts} full contacts, {losses} losses')
     failures = 0
     for (bearing, tier), distances in seams.items():

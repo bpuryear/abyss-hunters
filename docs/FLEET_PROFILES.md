@@ -6,7 +6,7 @@ The plates use the Profile camera in the inspection viewer. Each ship fills its 
 
 In the offline guide, search by name, year, nation, role, dimensions or motion. Try **rotating radar**, **twin screws** or **Mk 42**. Select a card with a click, Enter or Space. The comparison stays in view above the results as you filter. A third ship replaces the oldest selection. Select a pinned ship to remove it. **Clear comparison** keeps the filters and **Reset** clears both.
 
-Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Twenty-four ships carry 94 articulated mounts between them. Seventeen of those ships also fly animated flags. Eight more vessels animate only the flag.
+Of the 63 Transit vessels, 38 have moving parts beyond hull motion. Twenty-four ships carry 94 articulated mounts between them. Five ships have a total of seven rotating radars. Of the 27 vessels with animated flags, 17 also move mounts, two pair the flag with radar alone and eight animate only the flag.
 
 To check the refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on both Krestas, both US cruisers below, the five US escorts, the three Royal Navy escorts, Kashin and both Soviet coastal escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
@@ -24,14 +24,14 @@ Oscar I and Tango lose much of their distinction at equal screen length. In a hi
 
 In Quarter, separate the two stepped forward twin 57 mm AK-725 mounts from the two abreast aft. The after arrangement is inferred. Watch the reflector turn once in twelve seconds. [Ugra sources and rig notes](https://github.com/bpuryear/abyss-hunters/blob/a9dbd4f9/docs/UGRA.md)
 
-### Tender studies for the next refit
+### 1987 · US tenders
 
-The following details are reference targets. The game still uses the earlier tender models.
+Search **US tender crane** to compare both ships. At 196.3 × 25.9 m they share the same dimensions. In Quarter, follow the single lattice boom pointing forward on AS-39. On AD-41 look for two solid booms pointing in opposite directions on either side of the centreline. Both ships keep their cranes stowed underway.
 
 * **USS Emory S. Land, AS-39.** Start with the [1988 bow view, bottom right](https://www.navysite.de/cruisebooks/as39-88/116.jpg). Look for a broad round bulwark with closely spaced stiffeners, a centre opening and two pale chain runs. Match the [single white lattice boom and bridge wings](https://www.navysite.de/ships/as39_3.jpg). The large orange dock crane belongs on the pier. Use [the open stern galleries and white 39](https://www.navysite.de/cruisebooks/as39-88/127.jpg). The [weapons account](https://www.navysite.de/cruisebooks/as39-88/043.jpg) and [photographs](https://www.navysite.de/cruisebooks/as39-88/047.jpg) support small, shielded .50-calibre deck-edge mounts in 1988. Their exact 1987 positions and number are unresolved.
 * **USS Yellowstone, AD-41.** The [1987 Haifa image](https://www.navysite.de/cruisebooks/ad41-87/035.htm) and [Ville Franche view](https://www.navysite.de/cruisebooks/ad41-87/067.htm) show raised opposing booms in harbour. Compare [September 1981](https://commons.wikimedia.org/wiki/File:USS_Yellowstone_AD-41_1981.jpeg) for a lower pose. In the [October 1988 starboard quarter](https://commons.wikimedia.org/wiki/File:A_starboard_quarter_view_of_the_destroyer_tender_USS_YELLOWSTONE_(AD-41)_at_anchor_in_a_harbor_-_DPLA_-_5959a7a7adfa9c82804ee4877e1b641f.jpeg), follow the boxy crane cabs, boat stowage, black funnel cap and two dark gallery levels under the overhanging landing platform. The images do not settle the light gun fit.
 
-For both ships, test the stowed crane silhouette underway first. Reserve raised booms for a separate alongside pose. Check the bridge wings, visible space between boats, stern recesses and platform nets from a low quarter camera before reducing geometry.
+In the studio select **U.S. ensign** on the starboard yardarm, then **Radar** above it. The scanner makes one turn in six seconds on Land and twelve on Yellowstone. Select **Radar** again to face the array at its current angle. The rotation rates illustrate motion. Neither tender has animated guns.
 
 ## 1987 · Carriers, cruisers and British escorts
 
@@ -103,8 +103,20 @@ The E class and U-27 decks look similar in this light. Check the saddle tanks an
 
 Tribal loses the stepped forward twin mounts ahead of the bridge. Compare [HMAS Arunta in July 1943](https://commons.wikimedia.org/wiki/File:HMAS_Arunta_I30_July_1943.jpg) for the shared class silhouette. The Australian sister ship does not establish a British wartime fit.
 
+### Photographs for the next escort pass
+
+* **Tribal.** The [July 1943 Sicily view of HMS Eskimo, IWM A 18092](https://commons.wikimedia.org/wiki/File:HMS_ESKIMO_patrolling_the_landing_area_during_the_Allied_invasion_of_Sicily,_July_1943._A18092.jpg) shows the height difference between the bow mounts and a small round fitting abaft the second funnel. Its bracket and lens are unclear. The [1945 close view aboard Napier](https://www.navweaps.com/Weapons/WNBR_47-45_mk9_Napier_fwd_pic.jpg) gives a related twin mount’s low shield, broad central opening and separated muzzles. Napier belongs to a different class.
+* **River.** Compare [HMS Tay in 1942, IWM FL 10173](https://commons.wikimedia.org/wiki/File:HMS_Tay_1942_IWM_FL_10173.jpg) with [HMCS New Glasgow around 1944, LAC PA-139912](https://www.navweaps.com/Weapons/WNBR_4-40_mk19_New_Glasgow_pic.jpg). Check the single forward gun, thin angled shield and open rear. Use [Starling’s twin Oerlikons, IWM A 22088](https://www.navweaps.com/Weapons/WNUS_2cm-70_mk234_Starling_pic.jpg) to study the sloped panels and ring sight. The image shows a sloop and cannot establish a River’s exact AA layout.
+
 ## 1944
 
 ![Six 1944 ships](evidence/fleet-review/group7.webp)
 
 Check Gato's radar platforms, Essex's island and LST bow doors from closer quarters. A feature that disappears in these small plates may still be present on the full mesh.
+
+### Carrier identification and next art checks
+
+* **Essex class.** The game's `fleet.js` names Hornet and Wasp as examples. The existing model carries 12, consistent with Hornet CV-12. Compare the [March 1944 Pearl Harbor view](https://commons.wikimedia.org/wiki/File:USS_Hornet_%28CV-12%29_leaving_Pearl_Harbor_in_March_1944.jpg) for Hornet’s silhouette and angular camouflage. The image does not resolve the deck markings. Keep the class entry distinct from USS Essex CV-9. For a named Essex study, compare [15 April 1944](https://commons.wikimedia.org/wiki/File:USS_Essex_%28CV-9%29_leaving_San_Francisco_on_15_April_1944.jpg) and [14 May 1944](https://commons.wikimedia.org/wiki/File:USS_Essex_%28CV-9%29_underway_on_14_May_1944.jpg). Look for the number 9, angular camouflage, open structure under the bow, port deck-edge lift, stepped enclosed twins around the island and open singles outboard.
+* **Casablanca CVE-55.** [Puget Sound in 1943, NH 106580](https://commons.wikimedia.org/wiki/File:USS_Casablanca_%28CVE-55%29_in_Puget_Sound%2C_circa_in_July_1943_%28NH_106580%29.jpg) shows paired round tubs near the port bow. The [March 1945 aerial](https://commons.wikimedia.org/wiki/File:USS_Casablanca_%28CVE-55%29_underway_at_sea_on_2_March_1945_%2880-G-320296%29.jpg) shows 55 aft, the compact island and forward starboard sponsons. The [April 1945 Manus photograph](https://commons.wikimedia.org/wiki/File:Liberty_party_returns_to_USS_Casablanca_%28CVE-55%29_off_Manus_on_19_April_1945_%2880-CASA-618%29.jpg) shows the exposed stern gun beneath the flight deck. These photographs bracket 1944 and leave the exact light AA count unresolved.
+
+These checks describe reference details for future work. The current wartime carriers and escorts are static class studies.

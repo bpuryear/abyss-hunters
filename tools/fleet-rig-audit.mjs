@@ -6,13 +6,14 @@ import {ShaderLib,Vector3} from 'three'
 
 const file=name=>pathToFileURL(resolve(process.argv[2],name))
 const {navalModel,pennantPin,skySheen}=await import(file('models/naval.js'))
-const {navalRegister,waveTwo,crossingHull}=await import(file('naval-register.js'))
+const {navalRegister,waveTwo,flaggedHulls,crossingHull}=await import(file('naval-register.js'))
 const {weatherHull}=await import(file('weathering.js'))
 const {default:hulls}=await import(file('models/naval.json'),{with:{type:'json'}})
 const turns={alfa:[6],kilo:[4],resolution:[3],typhoon:[-3,3]}
 // #408 (a9dbd4f9) adds Ugra's scanner and four twin gun mounts.
 // #415 (934c76a5) adds the RN pair to the five US escort refits.
-const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1]}
+const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1],emory:[-2],yellowstone:[-1]}
+const tenders=['emory','yellowstone']
 const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1],
   ugra:[0,0,0,0],brooke:[0,0],garcia:[0,0],kidd:[0,0,0,0,1,-1],adams:[0,0,0],knox:[0,0],
@@ -21,7 +22,7 @@ const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1
   leander:[0,0,-1,1],kashin:[0,0,0,0],grisha:[0,0,0],petya:[0,0],type21:[0,0,-1,1],bristol:[0,0,-1,1,-1,1]}
 const royal=['type21','bristol','leander']
 const soviet=['grisha','petya','kashin','kresta1','kresta2']
-const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...royal,...soviet]
+const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...tenders,...royal,...soviet]
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
 
@@ -82,14 +83,14 @@ function median(sample){
 function audit(unit){
   const id=unit.model,asset=hulls[id],pin=pennantPin(unit)
   assert.equal(crossingHull('transit-'+id),unit)
-  assert.equal(!!pin,waveTwo.includes(unit))
+  assert.equal(!!pin,flaggedHulls.includes(unit))
   if(id==='ugra')assert.deepEqual([unit.length,unit.beam,unit.crossingSeconds],[144.8,18.1,91])
   const root=weatherHull(navalModel(unit))
   skySheen(root)
   const {animate,animateDeck,detail,screws}=root.userData
   const {batteries,scanners}=asset
   assert.equal(!!animate,!!pin)
-  assert.equal(!!animateDeck,!!(turns[id]||sides[id]))
+  assert.equal(!!animateDeck,!!(turns[id]||sides[id]||sweeps[id]))
   assert.deepEqual(screws?.map(s=>s.turns),turns[id])
   assert.deepEqual(batteries?.map(b=>b.side??0),sides[id])
   assert.deepEqual(scanners?.map(s=>s.turns),sweeps[id])
@@ -100,7 +101,7 @@ function audit(unit){
   assert.equal(geometry.groups.length,0)
   assert.equal(material.defines.ABYSS_NORTHERN,screws?1:undefined)
   assert.equal(material.defines.ABYSS_GALLERY,pin?1:undefined)
-  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox','belknap','leahy',...royal,...soviet].includes(id)?1:undefined)
+  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox','belknap','leahy',...tenders,...royal,...soviet].includes(id)?1:undefined)
   assert.equal(material.defines.SUB_FINISH,unit.kind==='sub'?1:undefined)
   const shader={...ShaderLib.standard,uniforms:{}}
   material.onBeforeCompile(shader)
@@ -147,13 +148,14 @@ function audit(unit){
   detail(true)
   assert.equal(geometry.drawRange.count,3*asset.triangles)
   if(pin)assert.ok(cloth.visible)
-  const parts=screws??batteries?.concat(scanners??[])
+  const parts=screws??batteries?.concat(scanners??[])??scanners
   const row={name:unit.name,year:unit.year,nation:unit.nation,role:unit.role,length:unit.length,beam:unit.beam,
-    rig:pin&&parts?'mixed':pin?'cloth':screws?'screw':batteries?'battery':'static',parts:(parts?.length??0)+Number(!!pin),
+    rig:scanners&&!batteries?'sweep':pin&&batteries?'mixed':pin?'cloth':screws?'screw':batteries?'battery':'static',
+    parts:(parts?.length??0)+Number(!!pin),
     near:asset.triangles+(cloth?.geometry.index.count??0)/3,far:asset.distant,calls:[root.children.length,1],bytes:0}
   // A changed attribute can belong entirely to culled fittings. Check
   // how many triangles can actually appear at the intermediate distance.
-  if(batteries){
+  if(batteries||scanners){
     const indices=geometry.index.array.subarray(0,3*asset.distant)
     function triangles(start,end,indicesToCount=indices){
       const inside=a=>a>=start&&a<end
@@ -166,7 +168,7 @@ function audit(unit){
       assert.ok(count>0,'reduced hull lost a moving part at '+start)
       return count
     }
-    row.distantMounts=batteries.map(({range:[a,b,c]})=>[triangles(a,b),triangles(b,c)])
+    if(batteries)row.distantMounts=batteries.map(({range:[a,b,c]})=>[triangles(a,b),triangles(b,c)])
     if(scanners){
       row.scanners=scanners.length
       row.distantScanners=scanners.map(({range})=>triangles(...range))
@@ -192,7 +194,7 @@ function audit(unit){
     channels.push(channel)
     return channel
   }
-  const deck=parts&&track(0,t=>animateDeck(t,8,0,true,0),3*(screws?.[0].start??batteries[0].range[0]))
+  const deck=parts&&track(0,t=>animateDeck(t,8,0,true,0),3*(parts[0].start??parts[0].range[0]))
   const flag=pin&&track(1,animate,0)
   const pose=(t,near=true,loss=0,speed=8)=>{
     animateDeck?.(t,speed,0,near,loss)
@@ -236,7 +238,7 @@ function audit(unit){
   detail(true)
   pose(5)
   if(deck){
-    if(batteries){
+    if(batteries||scanners){
       pose(12)
       compare(deck.live,deck.rest)
       pose(12+t)
@@ -280,17 +282,19 @@ function audit(unit){
 
 assert.equal(navalRegister.length,63)
 assert.equal(waveTwo.length,25)
+assert.equal(flaggedHulls.length,27)
+assert.deepEqual(new Set(flaggedHulls.map(u=>u.model)),new Set([...waveTwo.map(u=>u.model),...tenders]))
 const models={}
 for(const unit of navalRegister){
   try{models[unit.model]=audit(unit)}
   catch(error){console.error(unit.model);throw error}
 }
 const count=rig=>Object.values(models).filter(m=>m.rig===rig).length
-const mixed=count('mixed'),batteries=count('battery')+mixed,cloth=count('cloth')+mixed
+const mixed=count('mixed'),sweep=count('sweep'),batteries=count('battery')+mixed,cloth=count('cloth')+mixed+sweep
 const result={choices:Object.keys(models).length,animated:navalRegister.length-count('static'),
   cloth,screws:count('screw'),shafts:Object.values(turns).flat().length,
-  batteries,mounts:Object.values(sides).flat().length,mixed,
+  batteries,mounts:Object.values(sides).flat().length,mixed,sweep,
   radar:Object.values(models).filter(m=>m.scanners).length,
   scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
-assert.deepEqual(result,{choices:63,animated:36,cloth:25,screws:4,shafts:5,batteries:24,mounts:94,mixed:17,radar:3,scanners:5})
+assert.deepEqual(result,{choices:63,animated:38,cloth:27,screws:4,shafts:5,batteries:24,mounts:94,mixed:17,sweep:2,radar:5,scanners:7})
 console.log(JSON.stringify({...result,models},null,1))

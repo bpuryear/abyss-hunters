@@ -77,13 +77,13 @@ const closeViews={
 const ships=[...navalRegister].sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name))
 function section(id){
   const a=fleet[id]
-  if(a.scanners?.length)return 'Search radar and guns'
+  if(a.scanners?.length)return a.batteries?'Search radar and guns':'Radar and flags'
   if(a.batteries&&a.pin)return 'Batteries and flags'
   if(a.batteries)return 'Batteries'
   if(a.screws)return 'Propellers'
   return a.pin?'Flags':'Static hulls'
 }
-for(const label of ['Search radar and guns','Batteries and flags','Batteries','Propellers','Flags','Static hulls']){
+for(const label of ['Search radar and guns','Radar and flags','Batteries and flags','Batteries','Propellers','Flags','Static hulls']){
   const group=document.createElement('optgroup')
   group.label=label
   for(const u of ships)if(section(u.model)===label)group.append(new Option(u.name+' · '+u.year,u.model))
@@ -176,7 +176,7 @@ function change(){
     for(let i=start;i<end;i++){
       radius=Math.max(radius,Math.hypot(pos.getX(i)-x,pos.getY(i)-mid,pos.getZ(i)-z))
     }
-    const air=Math.abs(turns)===1
+    const single=asset.scanners.length===1,air=Math.abs(turns)===1
     const distance=1.14*radius/Math.sin(T.MathUtils.degToRad(camera.fov/2))
     function bearingView(){
       // Estimate the long horizontal axis from the posed reflector. Approach
@@ -193,7 +193,8 @@ function change(){
     }
     // Look past the forward tower to Perry's smaller array.
     const side=new T.Vector3(id==='perry'?1.45:-.48,.27,-1).setLength(distance)
-    preset(id==='ugra'?'Radar':air?'Air search':'Surface search',[x,mid,z],air?bearingView:side.toArray(),radius*2,1)
+    preset(single?'Radar':air?'Air search':'Surface search',[x,mid,z],
+      single||air?bearingView:side.toArray(),radius*2,1)
   }
   $('label').textContent=u.nation+'　/　'+u.role+'　/　'+l+' m'
   selected=$('angles').firstChild

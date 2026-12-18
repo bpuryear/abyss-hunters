@@ -62,3 +62,12 @@ Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#422 · Land and Yellowstone, 94 mounts and seven scanners
+emory hull/scanner contact at both tiers: 289/289
+yellowstone hull/scanner contact at both tiers: 289/289
+101 mounts, 56355 interface samples, 56224 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
