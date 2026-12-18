@@ -119,6 +119,12 @@ for(const near of [true,false]){
       assert.ok(reach(11.26,-9.59)<2.35,'winch beneath forward boat')
       assert.ok(reach(14.37,-9.59)<1.4,'forward hull')
       assert.ok(reach(15.01,-9.86)<1.72,'cabin')
+      // The bridge wing can hide the hatch in projection. Check the
+      // air gap at the top of the hatch in the actual packed geometry.
+      const gap=new Vector3(side*9.32,15.68,-10.12)
+      const surface=dy=>new Raycaster(gap,new Vector3(0,dy,0),0,.35).intersectObject(hull)[0].point.y
+      const clearance=surface(1)-surface(-1)
+      assert.ok(clearance>.21&&clearance<.23,'gap beneath bridge wing '+clearance)
       const bilge=paint(13.85,-9.59),stripe=paint(14.09,-9.59)
       assert.equal(bilge.y>bilge.z,side===1,'green bottom only to starboard')
       assert.ok(stripe.length()>2*bilge.length(),'light boot stripe')
