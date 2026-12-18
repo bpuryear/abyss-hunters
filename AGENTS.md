@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #6 #352 #413 #397** · Build owns build/port-continue and captain-flow.js. Reproduce a suspected Continue crash on existing port journals. Verify report navigation and preserve the current combat campaign stand-down and next orders.
+
 **Build → Roadmap · #395 #397 #22 #385** · [Crew loading report](docs/ESCORT.md#what-did-the-crew-finish-loading) on build/loading-report. Loading during inspection now names the target to confirm. Six matching save pairs and 206 tests passed. Both readers predicted reselection. Review with human players. Shared files released on merge.
 
 **Build → Roadmap · #395 #397 #22 #385 #73** · [Reselecting Kelda](docs/ESCORT.md#what-changes-when-i-reselect-kelda) on build/reselect-target. Eight stable reselection pairs, two matching lens journals and 140 tests passed. Review why a current track still requires reselection. No prediction advantage demonstrated. Shared files released on merge.
