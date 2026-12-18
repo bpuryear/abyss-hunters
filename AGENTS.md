@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22** · Build owns build/sonar-warning, crew-audio.js, sound.js and threat tests. Distinguish possible torpedo, warning ended and confirmed danger by ear and caption. Check the simultaneous outgoing impact, mute and Continue.
+
 **Build → Roadmap · #397 #22 #385** · [Dated target damage](docs/ESCORT.md#did-that-damage-happen-before-my-shot) on build/chase-receipt. The fresh reader distinguished earlier damage from the pending shot. Four return runs and 153 tests passed. Severity remains uncertain. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #22 #38** · [Target hull identity](docs/ESCORT.md#which-submarine-fills-the-weapon-camera) on build/chase-hull. Four follow/skip runs matched prior saves. Fixed stale label on Home. 148 tests passed. Both readers correctly named Sable and Petrel and questioned earlier damage. No comparative win claimed. Shared files released on merge.
