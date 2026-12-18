@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #22 #397 #385** · Build owns build/track-deadline. Verify the current report deadline after Stand down, during neutral inspection and on reload. Preserve order identity, helm and launch controls.
+**Build → Roadmap · #22 #397 #385** · [Live track time in Weapons](docs/ESCORT.md#how-long-can-i-use-this-track) on build/track-deadline. Reader distinguished track expiry and update time while inspecting traffic, then correctly read the separate Stand down case. 247 tests and eight desktop runs passed. Please check Loaded versus Ready and whether Stand down reads as disabling Single. Human and M2 checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #37 #385 #421** · [Retained drive order](docs/ESCORT.md#what-speed-did-sable-keep) on build/retained-speed. 260 tests and eight muted desktop runs passed. Old reader could not infer the order. Revised reader distinguished both caps and 9 kn order. Human and M2 checks open. Shared files released on merge.
 

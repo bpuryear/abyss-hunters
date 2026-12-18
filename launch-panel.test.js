@@ -35,6 +35,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   until(b.prepared.readyAt)
   assert.equal(preparedSummary(s),round+' · Target Kelda · Loaded · Reselect to launch')
   const loaded=panel(s)
+  assert.equal(loaded.weaponWindow.textContent,'Track · '+(192-s.time)+' s left')
   assert.ok(loaded.ownWeapons.classList.ordering&&!loaded.ownWeapons.classList.ready)
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
@@ -42,7 +43,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.ok(loaded.tubeMeter.hidden&&loaded.orderTrack.hidden)
   const urgent=structuredClone(s)
   urgent.battle.reportUntil.C05=s.time+13
-  assert.match(panel(urgent).orderTrack.textContent,/Select Kelda, then choose Update in Contacts now · 12 s · Order cancels in 13 s/)
+  assert.equal(panel(urgent).weaponWindow.textContent,'Track · 13 s left')
+  assert.match(panel(urgent).orderTrack.textContent,/Select Kelda, then choose Update in Contacts now · 12 s · Order cancels at expiry/)
   urgent.battle.selected='C05'
   assert.match(panel(urgent).orderTrack.textContent,/To wait longer, choose Update in Contacts now/)
   urgent.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+14}
@@ -52,10 +54,10 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   urgent.battle.observation={station:'Sonar',until:s.time+4}
   assert.match(panel(urgent).orderTrack.textContent,/Watch busy · 4 s/)
   urgent.battle.observation={station:'Track',id:'C05',until:s.time+12}
-  assert.match(panel(urgent).orderTrack.textContent,/Updating Kelda · 12 s · Track expires in 13 s/)
+  assert.match(panel(urgent).orderTrack.textContent,/Updating Kelda · 12 s$/)
   urgent.battle.observation=null
   urgent.battle.reportUntil.C05--
-  assert.match(panel(urgent).orderTrack.textContent,/Too late to update · Order cancels in 12 s/)
+  assert.match(panel(urgent).orderTrack.textContent,/Too late to update · Order cancels at expiry/)
   assert.equal(order(s,'fire'),false)
   b.selected='C05'
   assert.equal(preparedSummary(s),round+' · Target Kelda · Ready to launch')
@@ -81,7 +83,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.match(preparedSummary(held),/Track expires in 11 s/)
   const note=panel(held).tubeNote.textContent
   assert.match(note,/Evade launch hold/)
-  assert.match(panel(held).orderTrack.textContent,/Order cancels in 11 s/)
+  assert.equal(panel(held).weaponWindow.textContent,'Track · 11 s left')
+  assert.match(panel(held).orderTrack.textContent,/Order cancels at expiry/)
   assert.doesNotMatch(note,/evading|P8/i)
   held.battle.reportUntil.C05=s.time+25
   assert.ok(panel(held).orderTrack.hidden)
@@ -93,6 +96,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   until(b.reportUntil.C05)
   assert.equal(preparedSummary(s),'')
   const expired=panel(s)
+  assert.ok(expired.weaponWindow.hidden)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)
   assert.ok(!expired.ownWeapons.classList.ordering)
   assert.ok(!expired.ownWeapons.classList.loaded&&!expired.ownWeapons.classList.ready)
@@ -123,6 +127,7 @@ for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo']
     assert.equal(b.weapon.start,s.time)
     assert.equal(b.cue,'departure')
     const ui=panel(s)
+    assert.ok(ui.weaponWindow.hidden)
     assert.equal(ui.tubeNote.textContent,label+(kind==='vls'?' in flight':' in water'))
     assert.equal(ui.fire.textContent,'Report in 00:'+(kind==='vls'?24:36))
     assert.equal(ui.ownWeapons.lastElementChild.textContent,kind==='vls'?'In flight':'In water')
@@ -185,6 +190,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
       for(let t=196;t<=200;t++){
         const fields=panel(state)
         assert.equal(fields.orderTrack.textContent,'Kelda · Single stood down by captain · Round retained')
+        assert.equal(fields.weaponWindow.textContent,'Track · '+(372-t)+' s left')
         assert.equal(fields.prepareSingle.disabled,false)
         assert.equal(state.battle.ammo,6)
         assert.ok(!state.battle.vlsSpent&&!state.battle.career.heavySpent&&!state.battle.committed)
@@ -236,3 +242,24 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
     assert.deepEqual(times.filter((_,i)=>lines[i]===end),[s.time,s.time,time])
   })
 }
+
+test('Weapons shows a live deadline only for an identified target that has not sunk',()=>{
+  const s=startCareerPatrol('raider'),b=s.battle
+  order(s,'survey','Sonar')
+  while(s.time<12){step(s);respond(s)}
+  b.selected='C05'
+  const initial=panel(s)
+  assert.equal(initial.weaponWindow.textContent,'Track · 180 s left')
+  assert.equal(initial.prepareSingle.textContent,'Single · 4 s prep')
+  assert.equal(initial.prepareHeavy.textContent,'Heavy · 24 s prep')
+  assert.equal(initial.prepareVls.textContent,'VLS · 8 s prep · 1 left')
+  b.selected='P8'
+  assert.ok(panel(s).weaponWindow.hidden)
+  b.selected='C05'
+  const kelda=s.contacts.find(v=>v.id==='C05')
+  kelda.loss=2
+  assert.ok(panel(s).weaponWindow.hidden)
+  kelda.loss=0
+  delete b.seen164.C05
+  assert.ok(panel(s).weaponWindow.hidden)
+})

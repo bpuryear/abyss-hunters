@@ -25,16 +25,16 @@ function orderTrack(s,prep,target,hold,canLaunch){
   }
   const left=b.reportUntil?.[prep.id]-s.time
   if(!(left>0))return ''
-  if(job?.id===prep.id)return 'Updating '+target.name+' · '+(job.until-s.time)+' s · Track expires in '+left+' s'
+  if(job?.id===prep.id)return 'Updating '+target.name+' · '+(job.until-s.time)+' s'
   if(left>Math.max(hold,2*updateSeconds)){
     const card=b.reports166?.find(r=>r.id===prep.id)
-    return card?.station==='Track'&&s.time-card.time<8?target.name+' track updated · '+left+' s left':''
+    return card?.station==='Track'&&s.time-card.time<8?target.name+' track updated':''
   }
   const select=canLaunch?'To wait longer, choose':b.selected===prep.id?'Choose':'Select '+target.name+', then choose'
   const action=left<=updateSeconds?'Too late to update':
     job?'Watch busy · '+(job.until-s.time)+' s':
     select+' Update in Contacts'+(left===updateSeconds+1?' now':'')+' · '+updateSeconds+' s'
-  return action+' · Order cancels in '+left+' s'
+  return action+' · Order cancels at expiry'
 }
 
 // Continue and Weapons must agree even while inspecting a different report.
@@ -100,6 +100,12 @@ export function updateLaunch(s,$,act,paused,following){
   const optional=secondaryTarget(b,subjectId)
   const heading=flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
   text($('weaponTarget'),heading+(optional?' · Secondary target':''))
+  // The active order owns the clock during inspection. After launch the
+  // public outcome timer takes over, even if the contact is still visible.
+  const trackTime=$('weaponWindow')
+  const remaining=b.reportUntil?.[subjectId]-s.time
+  trackTime.hidden=!!flight||!target||!b.seen164?.[subjectId]||!(remaining>0)||(!prep&&v?.loss===2)
+  text(trackTime,trackTime.hidden?'':'Track · '+remaining+' s left')
   // The tube stays loaded while Contacts inspects another ship. Only
   // advertise launch readiness when the visible action is enabled.
   const loaded=ready&&!hold&&fire.disabled
@@ -121,8 +127,8 @@ export function updateLaunch(s,$,act,paused,following){
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
     else button.removeAttribute('aria-pressed')
     button.title=costs[kind]
-    const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s · 1 left'):
-      kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s'
+    const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s prep · 1 left'):
+      kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s prep'
     text(button,offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
   }
   act('standDown').hidden=!prep

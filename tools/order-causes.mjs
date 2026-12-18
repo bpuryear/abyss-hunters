@@ -47,6 +47,11 @@ async function play(width,height,scale){
     assert.equal(await p.innerText('#clock'),'03:16')
     assert.ok(!await p.isVisible('#game.exterior'))
     assert.ok(await p.isEnabled('[data-act=prepareSingle]'))
+    if(!baseline){
+      assert.equal(await p.innerText('#weaponWindow'),'Track · 176 s left')
+      assert.match(await p.innerText('[data-act=prepareSingle]'),/4 s prep/)
+      assert.ok(await p.locator('#weaponDrawer').evaluate(el=>el.scrollHeight<=el.clientHeight+1))
+    }
     return p.innerText('#weaponDrawer')
   }
   try{

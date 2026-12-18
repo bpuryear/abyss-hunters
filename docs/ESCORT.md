@@ -879,3 +879,17 @@ Reproduce with `node --test drive-targets.test.js patch-water.test.js`, then `np
 - `OUT=/tmp/dr2-time node tools/flight-watch.mjs --large --timeout --wait` checks the [last second](evidence/retained-speed/last.jpg) and [timeout](evidence/retained-speed/timeout.json).
 
 All 260 focused tests and eight final muted desktop runs passed at 1440×900 and 1920×1080, covering 100%, 120% and 150% UI scale. Repair button rectangles matched the earlier flooding comparison. All eight journal hashes matched the first speed comparison before the timing copy and wrap change. The older flooding captures predate journal version 114. Offline and Vite builds passed with the existing chunk size warning. Native M2 performance is unmeasured.
+
+## How long can I use this track?
+
+A reader of the [prior Weapons screen](evidence/order-causes/1440-live.jpg) identified Sable and Kelda but could not tell how much time remained or what the weapon times meant. Weapons now labels preparation time on each round. The countdown follows the order’s target while inspecting another ship. With no order, it follows the selected live target. After launch, the existing outcome clock takes over.
+
+A first pass repeated the track deadline during updates. A reader spotted the duplication. In the [revised view](evidence/weapon-window/update.jpg), a new Astra 6.3 reader correctly identified 12 seconds of track life, 11 seconds until the update, and the need to reselect Kelda before launch. On the [separate Stand down run](evidence/weapon-window/renewed.jpg), the reader identified 176 seconds remaining and the need to prepare another round. “Loaded” briefly suggested ready to fire and “stood down” left a question about Single availability. Human comprehension remains open.
+
+Rebuild with `npm run offline`. The following muted Chromium runs use the chart with keyboard and pointer.
+
+- `OUT=/tmp/tw2-inspect node tools/track-window.mjs` starts from [02:59](evidence/weapon-window/start.json) on seed 7. Four [inspection runs](evidence/weapon-window/inspect.json) compare renewing Kelda and waiting while inspecting Royal Viking Star. At 03:12 a renewal leaves 179 seconds and a loaded Heavy. [Expiry](evidence/weapon-window/expired.jpg) leaves protected traffic selected, no target timer and all six torpedoes. Both states survive Continue.
+- `OUT=/tmp/tw2-renew node tools/order-causes.mjs` checks [Stand down and reload](evidence/weapon-window/renew.json) on the new 03:12 report.
+- `OUT=/tmp/tw2-other node tools/secondary-target.mjs` takes Hunt Petrel and engages [Kelda as a secondary target](evidence/weapon-window/secondary.jpg). The [two runs](evidence/weapon-window/other.json) check map clearance, two launches and reload without completing the Petrel assignment.
+
+All 247 focused tests and eight desktop runs passed at 1440×900 and 1920×1080 across 100%, 120% and 150% text. Both Stand down journals matched the previous release. All four inspection journals matched the first layout pass. Offline and Vite builds passed with the existing chunk size warning. No native M2 measurements.

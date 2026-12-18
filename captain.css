@@ -380,7 +380,9 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & #tubePanel:has([data-act=standDown]:not([hidden])) #tubeNote{
     display:flex;align-items:center;min-height:max(48px,2.5rem)
   }
-  & #weaponTarget{grid-column:1/-1;color:var(--mint)}
+  & #weaponSubject{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .5rem;flex-wrap:wrap}
+  & #weaponTarget{color:var(--mint)}
+  & #weaponWindow{white-space:nowrap}
   & #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
   & #weaponDrawer [data-act=fire]:enabled{background:#763623;border-color:#ec9b74}
   &:not(.exterior) #helm.helm-bank.compact .instrument .control-line{bottom:calc(100% + 74px)}

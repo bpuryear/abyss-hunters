@@ -1,0 +1,40 @@
+{
+  "baseline": false,
+  "sha256": "14a44ac6d90802f029532dbedbb8ce91ee8555df7393e1d0d1a8b999b1bd75c0",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "live": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "journal": "874ec52a7963f226cd6cfa420a5cea8a6f502b345dd50ed507e4c99216c886c2",
+      "restored": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "watch": [
+        "Kelda · Single stood down by captain. Round retained.",
+        "Kelda · single torpedo ready. Awaiting launch order.",
+        "Preparing single torpedo · Kelda · 4 s.",
+        "Sonar · Kelda reported",
+        "Kelda · VLS cancelled · report expired. Round retained.",
+        "Kelda · Sonar report expired (issued 00:12)"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "live": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "journal": "874ec52a7963f226cd6cfa420a5cea8a6f502b345dd50ed507e4c99216c886c2",
+      "restored": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTrack · 176 s left\nTwo hits to sink · Heavy delivers both once per operation\nKelda · Single stood down by captain · Round retained\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS · 8 s prep · 1 left",
+      "watch": [
+        "Kelda · Single stood down by captain. Round retained.",
+        "Kelda · single torpedo ready. Awaiting launch order.",
+        "Preparing single torpedo · Kelda · 4 s.",
+        "Sonar · Kelda reported",
+        "Kelda · VLS cancelled · report expired. Round retained.",
+        "Kelda · Sonar report expired (issued 00:12)"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

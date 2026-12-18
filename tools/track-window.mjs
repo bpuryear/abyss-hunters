@@ -81,6 +81,7 @@ async function play(width,height,scale,renew){
     await use('#ownWeapons')
     const open=await sample('open')
     assert.equal(open.target,'Order · Kelda')
+    if(!baseline)assert.match(open.drawer,/Track · 13 s left/)
     assert.ok(!await p.isVisible('[data-act=fire]'))
     if(!baseline)assert.match(open.drawer,/Select Kelda, then choose Update in Contacts now/)
     if(renew){
@@ -138,11 +139,19 @@ async function play(width,height,scale,renew){
     }
     await advance(1)
     const next=await sample('next')
+    if(!baseline){
+      assert.equal(next.drawer.split('12 s').length,2)
+      assert.match(next.drawer,/Track · 12 s left/)
+    }
     if(!baseline)assert.match(next.drawer,renew?/Updating Kelda · 11 s/:/Too late to update/)
     await advance(12)
     const end=await sample('end')
-    if(!baseline)assert.match(end.drawer,renew?/Kelda track updated · 179 s left/:/Order cancelled · Round retained/)
+    if(!baseline)assert.match(end.drawer,renew?/Kelda track updated/:/Order cancelled · Round retained/)
     assert.equal(end.clock,'03:12')
+    if(!baseline){
+      if(renew)assert.match(end.drawer,/Track · 179 s left/)
+      else assert.doesNotMatch(end.drawer,/Track · \d+ s left/)
+    }
     assert.equal(end.target==='Order · Kelda',renew)
     assert.ok(!await p.isVisible('[data-act=fire]'))
     await use('#closeWeapons')
