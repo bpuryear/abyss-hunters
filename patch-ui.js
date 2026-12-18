@@ -1,3 +1,5 @@
+import {evadeSeconds} from './incoming-watch.js'
+import {reportCovers} from './contact-watch.js'
 import {patchWater} from './damage-sheet.js'
 import {crewAssignment,waterReadout} from './integrity.js'
 import {canViewFlight} from './flight-pass.js'
@@ -57,9 +59,11 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
   if(call&&!offer&&(!p?.remaining||call[2]||flight)){
     $('crewCall').hidden=false
     act('patch').hidden=act('declinePatch').hidden=true
-    const pausedThreat=clockPaused&&call===incoming&&b.incoming.phase==='confirmed'
+    const incomingPass=call===incoming&&b.incoming.phase==='confirmed'
+    const pausedThreat=clockPaused&&incomingPass
+    const retained=incomingPass&&call[2]&&b.prepared&&reportCovers(s,b.prepared,evadeSeconds)
     $('crewTask').textContent=call[0]+(pausedThreat&&!call[2]?' · Paused':'')
-    $('crewCost').textContent=call[1]+(pausedThreat&&call[2]?' Evade keeps time paused.':'')
+    $('crewCost').textContent=call[1]+(retained?' Launch stays manual.':'')+(pausedThreat&&call[2]?' Evade keeps time paused.':'')
     const detail=$('crewETA')
     // A passive overflight is secondary to Sable's repair. Fleet's hunt
     // decision and an accepted withdrawal still take precedence.
@@ -82,7 +86,7 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
       receipt.hidden=false
       receipt.textContent=[secondary&&secondary.slice(0,2).join(' · '),notice].filter(Boolean).join(' · ')
     }
-    observe.hidden=(call!==flight&&secondary!==flight)||!canViewFlight(s)
+    observe.hidden=incomingPass||(call!==flight&&secondary!==flight)||!canViewFlight(s)
     view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
     evade.hidden=call!==incoming||!call[2]
     leave.hidden=call===incoming||!call[2]

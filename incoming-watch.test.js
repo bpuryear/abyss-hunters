@@ -1,3 +1,4 @@
+import {updateCrew} from './patch-ui.js'
 import {warHint} from './captain-flow.js'
 import {watchView} from './watch-view.js'
 import {full} from './integrity.js'
@@ -334,7 +335,10 @@ test('Evade compares the assigned track with launch release, including an exact 
   until(hit+42)
   issue('select','P8')
   for(const left of [44,45,46]){
+    const fields={},get=id=>fields[id]??={}
     b.reportUntil.C04=s.time+left
+    updateCrew(s,{},get,get,null,true)
+    assert.equal(fields.crewCost.textContent.includes('Launch stays manual.'),left>45)
     const before=structuredClone(s)
     const brief=readAdvice(s)
     assert.match(brief,/Target Petrel · Loaded · Reselect/)

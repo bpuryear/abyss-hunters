@@ -1,3 +1,4 @@
+import {battleAdvice} from './launch-panel.js'
 import {warHint} from './captain-flow.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -127,7 +128,7 @@ for(const choice of [null,'declinePatch','patch']){
   })
 }
 
-test('Evade keeps the helm and flight separate until the miss, then exposes the flight through departure',()=>{
+test('The flight report stays visible during Evade and becomes observable after the pass',()=>{
   const s=startCareerPatrol('wolf',false,7)
   const ui={},get=id=>ui[id]??={}
   function until(time,notice){
@@ -149,6 +150,23 @@ test('Evade keeps the helm and flight separate until the miss, then exposes the 
   assert.ok(order(s,'prepare','single'))
   until(s.time+4)
   assert.ok(order(s,'fire'))
+  function assessment(text){
+    assert.ok(!ui.crewReceipt.hidden&&ui.viewFlight.hidden)
+    assert.equal(ui.crewReceipt.textContent,text)
+    const {alert,lines}=battleAdvice(s)
+    assert.match(alert.title,/Incoming torpedo|Sable evading/)
+    assert.equal(lines.filter(line=>line===text).length,1)
+    assert.equal(warHint({career:{name:'Reid'},replay:{state:s}}).split(text).length,2)
+  }
+  until(135)
+  assert.ok(ui.crewReceipt.hidden)
+  until(136)
+  assessment('Helicopter overhead · Intent unknown.')
+  until(143)
+  assessment('Helicopter overhead · Intent unknown.')
+  const routine='Fleet · Routine helicopter passage · No change to orders.'
+  until(144)
+  assessment(routine)
   until(149)
   assert.equal(ui.evade.hidden,false)
   assert.doesNotMatch(ui.crewCost.textContent,/keeps time paused/)
@@ -161,6 +179,7 @@ test('Evade keeps the helm and flight separate until the miss, then exposes the 
   assert.match(ui.crewTask.textContent,/Sable evading.*Paused/)
   assert.doesNotMatch(ui.crewCost.textContent,/keeps time paused/)
   until(153)
+  assessment(routine)
   assert.doesNotMatch(ui.crewTask.textContent,/Paused/)
   assert.ok(ui.viewFlight.hidden)
   assert.doesNotMatch(ui.crewTask.textContent,/missed/)

@@ -1,0 +1,483 @@
+{
+  "warning": true,
+  "pointer": false,
+  "captions": false,
+  "control": false,
+  "flightControl": false,
+  "passControl": false,
+  "switches": true,
+  "sha256": "030c0378f39d0e90233084baf49fb94c32e014f67520a8d44cde70058f36fee6",
+  "fixture": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "options": {
+    "scale": 150,
+    "muted": true,
+    "reduceMotion": true,
+    "quality": "high"
+  },
+  "runs": [
+    {
+      "choice": "evade",
+      "views": [
+        {
+          "name": "outward",
+          "time": "02:29",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:34 to report",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nYour torpedo",
+          "crew": "Incoming torpedo · Sable\nEvade within 5s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Hold fire 45s\nFleet · Routine helicopter passage · No change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 932,
+              "width": 396,
+              "height": 132,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1455,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 1343,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1791,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1572,
+              "y": 27.28125,
+              "width": 180,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "home",
+          "time": "02:32",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:31 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 42s left\nFleet · Routine helicopter passage · No change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 932,
+              "width": 396,
+              "height": 132,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1455,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 1343,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1791,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1572,
+              "y": 27.28125,
+              "width": 180,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": true,
+          "label": {
+            "text": "Incoming",
+            "x": 135.6875,
+            "y": 659,
+            "width": 120.3125,
+            "height": 31,
+            "overlaps": []
+          }
+        },
+        {
+          "name": "outcome",
+          "time": "02:34",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:29 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 40s left\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 932,
+              "width": 396,
+              "height": 132,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1455,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 1343,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1791,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1572,
+              "y": 27.28125,
+              "width": 180,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": true,
+          "label": {
+            "text": "Missed Sable",
+            "x": 244.546875,
+            "y": 688,
+            "width": 174.453125,
+            "height": 31,
+            "overlaps": []
+          }
+        }
+      ],
+      "preview": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:27 UTC\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Evade blocks fire 45s.\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 33 s remaining",
+      "chart": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "brief": "Battle orders\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. On the chart, Evade works while paused and blocks fire for 45s.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "watch": "Fleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nSonar · Incoming torpedo confirmed. Sable at risk.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nPetrel · Damaged.\nSonar · Possible torpedo.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSonar · Kelda reported\nPatrol started.",
+      "canObserve": true,
+      "switches": [
+        {
+          "time": 154,
+          "key": "w",
+          "marker": false
+        },
+        {
+          "time": 154,
+          "key": "Home",
+          "marker": true,
+          "label": {
+            "text": "Missed Sable",
+            "x": 244.546875,
+            "y": 688,
+            "width": 174.453125,
+            "height": 31,
+            "overlaps": []
+          }
+        },
+        {
+          "time": 154,
+          "key": "p",
+          "marker": false
+        },
+        {
+          "time": 154,
+          "key": "Escape",
+          "marker": true,
+          "label": {
+            "text": "Missed Sable",
+            "x": 244.546875,
+            "y": 688,
+            "width": 174.453125,
+            "height": 31,
+            "overlaps": []
+          }
+        }
+      ],
+      "saved": "c852ab8e564ac19503061f0eaa714d23d917dbfdf28709ae6fb1a0537cbcbf32",
+      "incoming": {
+        "id": "incoming-88",
+        "orderId": "order-52",
+        "phase": "miss",
+        "warning": 88,
+        "history": [
+          {
+            "time": 88,
+            "line": "Sonar · Possible torpedo."
+          },
+          {
+            "time": 130,
+            "line": "Sonar · Incoming torpedo confirmed. Sable at risk."
+          },
+          {
+            "time": 149,
+            "line": "Sable evading · Launches suspended for 45s. Helm unchanged."
+          },
+          {
+            "time": 154,
+            "line": "Sonar · Incoming torpedo passed Sable. No new damage."
+          }
+        ],
+        "confirmed": 130,
+        "evaded": 149,
+        "resume": 194,
+        "at": 154
+      },
+      "weapon": {
+        "id": "order-147",
+        "type": "torpedo",
+        "targetId": "C04",
+        "targetName": "Petrel",
+        "start": 147,
+        "end": 183,
+        "from": {
+          "x": 455.36195475618365,
+          "y": 613.1026762134803,
+          "depth": 38
+        }
+      },
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 40s left\nFleet · Routine helicopter passage · No change to orders.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 26 s remaining\nYour torpedo · Petrel · Report in 29 s"
+    },
+    {
+      "choice": "continue",
+      "views": [
+        {
+          "name": "outward",
+          "time": "02:29",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:34 to report",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nYour torpedo",
+          "crew": "Incoming torpedo · Sable\nEvade within 5s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Hold fire 45s\nFleet · Routine helicopter passage · No change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 932,
+              "width": 396,
+              "height": 132,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1455,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 1343,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1791,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1572,
+              "y": 27.28125,
+              "width": 180,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "home",
+          "time": "02:32",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:31 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Incoming torpedo · Sable\nEvade within 2s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Hold fire 45s\nFleet · Routine helicopter passage · No change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 932,
+              "width": 396,
+              "height": 132,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1455,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 1343,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1791,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1572,
+              "y": 27.28125,
+              "width": 180,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": true,
+          "label": {
+            "text": "Incoming",
+            "x": 224.6875,
+            "y": 513,
+            "width": 120.3125,
+            "height": 31,
+            "overlaps": []
+          }
+        },
+        {
+          "name": "outcome",
+          "time": "02:34",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:29 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 932,
+              "width": 396,
+              "height": 132,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1455,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 1343,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1791,
+              "y": 975,
+              "width": 112,
+              "height": 88,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1572,
+              "y": 27.28125,
+              "width": 180,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        }
+      ],
+      "preview": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:27 UTC\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Evade blocks fire 45s.\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 33 s remaining",
+      "chart": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "brief": "Battle orders\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. On the chart, Evade works while paused and blocks fire for 45s.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "watch": "Fleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nSonar · Incoming torpedo confirmed. Sable at risk.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nFjord leaves for pilot · Puffin stays with Bergen.\nTern inbound · West exit.\nPetrel · Damaged.\nSonar · Possible torpedo.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Petrel.\nPetrel · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Petrel · 4 s.\nSonar · Petrel reported\nSonar · Skeld reported\nSonar · Tern reported\nSonar · Kelda reported\nPatrol started.",
+      "canObserve": true,
+      "saved": "d3501910d013c3cd4f4bd06f8a28ae16f657ba4cc59af675516dce980c56d426",
+      "incoming": {
+        "id": "incoming-88",
+        "orderId": "order-52",
+        "phase": "hit",
+        "warning": 88,
+        "history": [
+          {
+            "time": 88,
+            "line": "Sonar · Possible torpedo."
+          },
+          {
+            "time": 130,
+            "line": "Sonar · Incoming torpedo confirmed. Sable at risk."
+          },
+          {
+            "time": 154,
+            "line": "Sable · Incoming torpedo impact."
+          }
+        ],
+        "confirmed": 130,
+        "at": 154,
+        "damageId": "damage-154"
+      },
+      "weapon": {
+        "id": "order-147",
+        "type": "torpedo",
+        "targetId": "C04",
+        "targetName": "Petrel",
+        "start": 147,
+        "end": 183,
+        "from": {
+          "x": 455.36195475618365,
+          "y": 613.1026762134803,
+          "depth": 38
+        }
+      },
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo hit Sable · Drive patch · Decide in 18 s\nFleet · Routine helicopter passage · No change to orders.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 26 s remaining\nYour torpedo · Petrel · Report in 29 s"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

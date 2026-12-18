@@ -15,6 +15,7 @@ const replay=value=>loadCaptain({getItem:()=>value}).replay.state
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const origin='http://localhost',url=origin+'/play'
+const warning=process.argv.includes('--warning')
 const baseline=process.argv.includes('--baseline')
 const flightControl=process.argv.includes('--flight-control')
 const captions=process.argv.includes('--captions'),control=process.argv.includes('--control')
@@ -24,7 +25,7 @@ const passControl=process.argv.includes('--pass-control')
 const viewport=desktop?{width:1920,height:1080}:{width:1440,height:900}
 const options={scale:desktop?(switches?150:100):120,muted:true,reduceMotion:true,quality:'high'}
 if(captions)options.captions=true
-const report={pointer,captions,control,flightControl,passControl,switches,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
+const report={warning,pointer,captions,control,flightControl,passControl,switches,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 async function play(browser,choice){
   const run={choice,views:[]}
@@ -136,8 +137,38 @@ async function play(browser,choice){
     await p.clock.install({time:start})
     await p.goto(url)
     await p.clock.pauseAt(new Date(+start+60000))
+    if(warning){
+      await p.focus('#continueCareer')
+      run.preview=await p.innerText('#menuHint')
+      assert.match(run.preview,/Routine helicopter passage/)
+    }
     await use('#continueCareer')
     assert.equal(await p.innerText('#clock'),'02:27')
+    if(warning){
+      run.chart=await p.innerText('#crewCall')
+      assert.equal(run.chart.includes('Launch stays manual.'),!control)
+      await shot('warning')
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      run.brief=await p.innerText('#panel')
+      await shot('brief')
+      await p.keyboard.press('Escape')
+      await p.waitForSelector('#panel',{state:'hidden'})
+      for(const line of [run.chart,run.brief]){
+        assert.match(line,/Evade within 7s/)
+        assert.equal(line.includes('Routine helicopter passage'),!control)
+      }
+      assert.ok(await p.locator(escape).evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        return [r.left+3,r.right-3].every(x=>el.contains(document.elementFromPoint(x,r.top+r.height/2)))
+      }))
+      await use('#deskClose')
+      await use('#top [data-act=watchHistory]')
+      run.watch=await p.innerText('#allLog')
+      assert.equal(run.watch.split('Routine helicopter passage').length,2)
+      await p.keyboard.press('Escape')
+      assert.equal(await journal(),raw)
+    }
     if(captions)await checkCaption('continued-warning')
     assert.equal(await p.innerText('#ownWeapons small'),baseline?'Ready · Petrel':'Ready')
     if(!baseline)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Petrel')
@@ -162,7 +193,13 @@ async function play(browser,choice){
     await advance(152)
     const home=await sample('home','own')
     assert.match(home.crew,evade?/Sable evading/:/Incoming torpedo · Sable/)
-    if(switches)await switchViews('Incoming')
+    if(warning){
+      for(const view of [outward,home]){
+        assert.equal(view.crew.includes('Routine helicopter passage'),!control)
+        assert.doesNotMatch(view.crew,/Launch stays manual|missed Sable|hit Sable|Helicopter departed/i)
+      }
+      assert.equal(await p.isVisible(flightButton),false)
+    }else if(switches)await switchViews('Incoming')
     await advance(154)
     const outcome=await sample('outcome','own')
     assert.match(outcome.crew,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
@@ -203,6 +240,7 @@ async function play(browser,choice){
     await use('#continueCareer')
     assert.equal(await journal(),saved)
     assert.equal(await p.innerText('#crewCall'),outcome.crew)
+    if(warning)return
     if(captions){
       await p.clock.fastForward(100)
       await checkCaption('continued-outcome')

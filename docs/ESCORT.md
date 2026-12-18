@@ -3104,3 +3104,23 @@ The operation report used to depend on a following yard period to name damaged e
 Two independent Astra 6.3 readers each saw one laptop report. The [original](evidence/second-pumps/old.jpg) reader could not tell if damage or restrictions remained. The [revised](evidence/second-pumps/new.jpg) reader identified Drive damage, pumps holding and the four-knot limit. Both questioned why the hull gauge read 100%. Here the hit damaged Drive and the pumps held water at zero. Hull remained at 100%. Human comprehension remains open.
 
 Run `npm run offline`, then `node tools/second-hunt.mjs --pumps`. For [control](evidence/second-pumps/control.json), set BUILD to 5a13a002’s offline HTML, use a separate OUT and append `--control`. [Two revised runs](evidence/second-pumps/report.json) and two controls in muted Chromium used 1440×900/120% with mouse and [1920×1080/150%](evidence/second-pumps/desktop.jpg) with Enter, keyboard helm, controlled clock and 32× return. Save hashes matched across all four runs at impact, containment and final return. Continue reproduced the report. 100 tests passed with `node --test second-hunt.test.js reid-yard.test.js faslane-service.test.js war-*.test.js patch*.test.js integrity*.test.js speed-limit*.test.js`.
+
+### What happens to my loaded tube if I evade?
+
+#397 #60 #22 #6 · Hunt Petrel, Reid, 02:27. Continue and Watch knew the helicopter was routine. [The original chart](evidence/flight-warning/before.jpg) and Battle orders dropped that assessment during a confirmed torpedo warning. Both now put Sable's decision first, with the current assessment underneath. Flight controls wait until the pass. No new Watch entry or timing change.
+
+Three separate Astra 6.3 readers got the same questions about the next action, deadline, aircraft and weapon order, one unlabeled still each. All found Evade and seven seconds. The first lacked aircraft information. The [second](evidence/flight-warning/intermediate.jpg) recognized routine passage. Both questioned automatic fire. With [the final wording](evidence/flight-warning/after.jpg) the third correctly described a retained order, manual launch after the hold and no established connection between aircraft and torpedo. These are individual still readings. Human comprehension under time pressure remains untested.
+
+[Battle orders](evidence/flight-warning/orders.jpg) and [Sable while evading](evidence/flight-warning/evading.jpg). Tests distinguish no report, unknown intent at 02:16 and Fleet's assessment at 02:24. With no update underway, 44 or 45 seconds of track life cannot cover a 45-second hold. At 46 seconds the retained order gets the manual reminder.
+
+Replay with Chromium after `npm run offline`. For controls build 87761243 separately, set BUILD to its offline HTML and append `--control` to the two warning commands.
+
+```sh
+OUT=results/fw-t1 node tools/incoming-overlap.mjs --warning --pointer
+OUT=results/fw-t2 node tools/incoming-overlap.mjs --warning --desktop --switches
+OUT=results/fw-hold node tools/launch-hold.mjs --late
+OUT=results/fw-release node tools/launch-hold.mjs --release
+node --test crew-handoff.test.js incoming-watch.test.js patch-ui.test.js launch-panel.test.js live-brief.test.js flight-watch.test.js
+```
+
+152 focused tests passed. [1440×900 at 120%](evidence/flight-warning/t1.json) and [1920×1080 at 150%](evidence/flight-warning/t2.json) matched [laptop](evidence/flight-warning/old.json) and [desktop](evidence/flight-warning/c2.json) control save hashes per choice. After firing at Petrel, Evade produced a miss and continuing produced Drive damage. Both restored with the outgoing weapon still pending. In separate loaded-tube runs, [Evade at 02:27](evidence/flight-warning/hold.json) left 38 seconds on reload at 02:34. [An earlier Evade](evidence/flight-warning/release.json) blocked launch through 02:54 and restored Ready at 02:55 with unchanged stock until manual fire. These scripted offline runs do not measure native performance.
