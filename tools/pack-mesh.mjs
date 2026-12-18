@@ -25,14 +25,14 @@ export function packMesh(mesh){
   const arrays=[new Float32Array(position.array),n,c,new Index(g.index.array)]
   const binary=Buffer.concat(arrays.map(a=>Buffer.from(a.buffer)))
   const result={vertices:position.count,triangles:g.index.count/3,binary}
-  if(g.attributes._battery)result.batteries=batteryRanges(mesh,g)
+  if(g.attributes._battery)batteryRanges(mesh,g,result)
   return result
 }
 
-function batteryRanges(mesh,g){
+function batteryRanges(mesh,g,result){
   const {position:p,_battery:groups}=g.attributes,idx=g.index.array
-  const batteries=JSON.parse(mesh.userData.batteries)
-  assert.ok(Array.isArray(batteries)&&batteries.length>0)
+  const batteries=JSON.parse(mesh.userData.batteries??"[]")
+  assert.ok(Array.isArray(batteries)&&(batteries.length||mesh.userData.scanners))
   // The exporter may split UVs and normals. Measure the final vertex runs
   // and reject interleaving rather than assuming Blender vertex indices.
   let cursor=0
@@ -46,11 +46,26 @@ function batteryRanges(mesh,g){
     assert(start<barrel&&barrel<cursor)
     mount.range=[start,barrel,cursor]
   }
+  if(batteries.length)result.batteries=batteries
+  else while(cursor<p.count&&!groups.getX(cursor))cursor++
+  if(mesh.userData.scanners){
+    const scanners=JSON.parse(mesh.userData.scanners)
+    assert(Array.isArray(scanners)&&scanners.length>0)
+    for(const [i,scanner] of scanners.entries()){
+      const {base,turns}=scanner
+      assert(Array.isArray(base)&&base.length===3&&base.every(Number.isFinite))
+      assert(Number.isSafeInteger(turns)&&turns!==0)
+      const group=1+2*batteries.length+i,start=cursor
+      while(cursor<p.count&&groups.getX(cursor)===group)cursor++
+      assert(start<cursor)
+      scanner.range=[start,cursor]
+    }
+    result.scanners=scanners
+  }
   assert.equal(cursor,p.count)
   for(let i=0;i<idx.length;i+=3){
     const part=groups.getX(idx[i])
     assert.equal(part,groups.getX(idx[i+1]))
     assert.equal(part,groups.getX(idx[i+2]))
   }
-  return batteries
 }

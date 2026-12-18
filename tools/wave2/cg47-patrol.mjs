@@ -8,10 +8,12 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-const longEscort=['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
+const tender=['emory','yellowstone'].includes(model)
+const longEscort=tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
 const royal=['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(model)
 const escort={
+  emory:['Emory S. Land',196.3,25.9,0],yellowstone:['Yellowstone',196.3,25.9,0],
   kresta1:['Kresta I',156.5,17,4],kresta2:['Kresta II',158.5,16.9,4],
   belknap:['Belknap',166.7,16.8,4],leahy:['Leahy',162.5,16.2,4],
   leander:['Leander',113.4,13.1,4],kashin:['Kashin',144,15.8,4],
@@ -27,13 +29,14 @@ if(escort){
   assert.deepEqual(crossingHull('transit-'+model),{
     model,name:escort[0],nation:soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
-    kind:'ship',year:1987,role:['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:'escort'
+    kind:'ship',year:1987,role:tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:tender?'cargo':'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
+for(const scanner of asset.scanners??[])ranges.push(scanner.range)
 if(escort){
-  assert.equal(ranges.length,before?0:escort[3]*2)
+  assert.equal(ranges.length,before?0:tender?1:escort[3]*2)
   let previous=0
   for(const [start,end] of ranges){
     assert.ok(start>=previous&&start<end&&end<=asset.vertices)
@@ -107,14 +110,14 @@ try{
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.deepEqual(errors,[])
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
-    assert.equal(s.cloth===null,far)
-    if(escort&&!far){
+    assert.equal(s.cloth===null,far||(tender&&before))
+    if(escort&&!far&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(['moving','beam','quarter','detail','economy'].includes(name))
       await p.screenshot({path:out+'/'+name+'.jpg',quality:91})
-    return {...s,parts:[...s.mounts,s.cloth]}
+    return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
   await use('#newPatrol')
   await use('[data-act=planner]')

@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
-import {navalRegister,waveTwo} from '../naval-register.js'
+import {navalRegister,flaggedHulls} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
 
 // Optional model names rebuild only the selected boats in the packed register.
@@ -55,7 +55,8 @@ for(const unit of navalRegister){
   const carrier=unit.model==='nimitz'
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
-  const cutoff=carrier?2.4:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
+  const tender=unit.model==='emory'||unit.model==='yellowstone'
+  const cutoff=carrier?2.4:tender?2:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
   // On the guided cruisers and escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
@@ -73,20 +74,31 @@ for(const unit of navalRegister){
     pedestal=new Box3(bottom,bottom.clone().add(new Vector3(0,.37,0)))
       .applyMatrix4(mesh.matrixWorld.clone().invert())
   }
+  // The two halves of a painted 3 each fall below the fitting cutoff.
+  // Keep every stroke on both sides, including the smaller quarter numbers.
+  const marks=tender?[
+    new Box3(new Vector3(-14,9,-81),new Vector3(14,12.5,-76)),
+    new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
+  ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
+  // Retain the entire sweep and its pedestal at the intermediate distance.
+  const sweep=!mesh.userData.batteries&&mesh.userData.scanners&&JSON.parse(mesh.userData.scanners)[0]
+  const pivot=sweep&&new Vector3(...sweep.base).applyMatrix4(mesh.matrixWorld.clone().invert())
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
     // Keep all six mounts intact in the 650–900 m band, where the
     // carrier uses the reduced hull but the bearings still animate.
     const keep=(carrier&&bearing.getX(idx[i])>0)||
+      (tender&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))
     const limit=idx[i]>=stations?(bearing.getX(idx[i])?movingLimit:0):cutoff
-    const batch=keep||Math.max(size.x,size.y,size.z)>limit?large:small
+    const antenna=pivot&&(bearing.getX(idx[i])>0||pieces.get(root(idx[i])).distanceToPoint(pivot)<.8)
+    const batch=keep||antenna||Math.max(size.x,size.y,size.z)>limit?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
   geo.setIndex(large.concat(small))
   const {binary,...stats}=packMesh(mesh)
-  if(waveTwo.includes(unit)){
+  if(flaggedHulls.includes(unit)){
     const pin=JSON.parse(readFileSync(join(process.argv[2],unit.model+'.rig.json'),'utf8'))
     assert.equal(pin.length,4)
     assert(pin.every(Number.isFinite)&&pin[1]>0&&pin[3]>0)

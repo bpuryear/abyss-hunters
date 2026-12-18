@@ -3,6 +3,7 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
+// Append tender for Emory S. Land and Yellowstone, in that order.
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
@@ -10,7 +11,10 @@ const [first,second,output,group]=process.argv.slice(2)
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const guided=group==='guided',kresta=group==='kresta'
 const cruiser=guided||kresta
-const [left,right,leftId,rightId]=kresta?
+const tender=group==='tender'
+const [left,right,leftId,rightId]=tender?
+  ['USS Emory S. Land','USS Yellowstone','AS-39','AD-41']:
+  kresta?
   ['Vice-Admiral Drozd','Admiral Yumashev','Kresta I · 097','Kresta II · 688']:
   guided?['USS Belknap','USS Leahy','CG-26','CG-16']:
   sonar?['HMS Ariadne','Smetlivy','Leander · F72','Kashin · 717']:
@@ -47,17 +51,23 @@ const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
 shadow.mapSize.set(size/2,size)
 shadow.normalBias=.015
 shadow.camera.up.set(0,0,1)
-const shadowLength=${cruiser?86:74}
+const shadowLength=${tender?110:cruiser?86:74}
 Object.assign(shadow.camera,{left:-32,right:32,bottom:-shadowLength,top:shadowLength,near:55,far:260})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
-const fill=new T.DirectionalLight(0xaedcff,${cruiser?1.88:1.5})
+const fill=new T.DirectionalLight(0xaedcff,${cruiser||tender?1.88:1.5})
 fill.position.set(-80,34,52)
 scene.add(fill)
 
 // Whole-ship presets fit the hull and mast separately at a shared scale.
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
-const poses={
+const tender=${tender}
+const poses=tender?{
+ 'Bow quarter':[[0,16,-21],[1,.12,-.75],true],
+ 'Profile':[[0,19,0],[1,.04,0],true],
+ 'Port quarter':[[0,13,16],[-1,.54,.7],true],
+ 'Overhead':[[0,8,0],[-.0001,1,0],true]
+}:{
  'Bow quarter':[[0,8,-7],[1,.38,-.69],true],
  'Profile':[[0,11,0],[1,.06,0],true],
  'Port quarter':[[0,8,7],[-1,.42,.69],true],
@@ -70,6 +80,18 @@ const poses={
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+function tenderViews(){
+  poses.Foredeck=[[0,14,-78],[24,23,-27]]
+  poses.Bridge=[[0,24,ship?-59:-46],[23,9,-32]]
+  poses.Scanner=[[0,ship?47.6:43,ship?-36:-41],[8,4,-11]]
+  poses.Ensign=ship?[[6.2,40,-34],[8,1,2]]:[[7.2,38,-39],[8,1,2]]
+  // Single long boom on AS-39, opposed cranes on AD-41.
+  poses.Cranes=ship?[[0,24,7],[84,39,14]]:[[0,24,3],[56,30,20]]
+  poses.Hoist=ship?[[3.8,24.5,27],[26,11,14]]:[[0,25.5,23],[29,13,16]]
+  poses.Gallery=[[10,18,55],[14,7,8]]
+  poses.Stern=[[0,13,85],[-25,24,40]]
+}
+if(tender)tenderViews()
 function guidedViews(){
   poses['Forward Mk 10']=[[0,ship?9:8.4,ship?-51:-42.5],[5,8,-14]]
   poses.Bridge=ship?[[0,13,-30],[22,9,-22]]:[[0,19.2,-11.45],[22,9,-22]]
@@ -124,7 +146,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(kresta){
+  if(tender){
+    tenderViews()
+  }else if(kresta){
     krestaViews()
   }else if(guided){
     guidedViews()
@@ -167,7 +191,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of kresta?[
+    for(const [xs,ys,zs] of tender?[
+      [[-13,13],[-9,17],[-98.15,98.15]],[[-13,13],[17,34],[-62,66]],[[-9,9],[34,50],[-48,30]]
+    ]:kresta?[
       [[-9,9],[-7,10],[-80,80]],[[-9,9],[10,18],[-48,43]],[[-8,8],[18,42],[-20,22]]
     ]:guided?[
       [[-9,9],[-7,10],[-84,84]],[[-9,9],[10,18],[-36,42]],[[-7,7],[18,41],[-19,30]]
@@ -239,7 +265,7 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(steam||royal||coastal||sonar||guided||kresta)preset(selected)
+    if(steam||royal||coastal||sonar||guided||kresta||tender)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -283,7 +309,7 @@ strong{font:600 13px monospace;letter-spacing:.14em;color:#e8b96d}
 #ships button{font:18px Georgia}
 #ships span{font:12px monospace;letter-spacing:.05em;margin-left:6px}
 small{margin-left:auto;color:#b4c8d2}
-main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,${cruiser?'#758c96,#405765 62%,#192c38':'#485a65,#1c2b36 62%,#101e27'})}
+main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,${cruiser||tender?'#758c96,#405765 62%,#192c38':'#485a65,#1c2b36 62%,#101e27'})}
 canvas{display:block;position:absolute;inset:0}
 #status{position:absolute;z-index:1;left:5%;top:5%}
 nav{display:flex;justify-content:center;flex-wrap:wrap;padding:12px 2vw 0;gap:6px}
@@ -305,12 +331,12 @@ header,#ships{justify-content:center;width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
 <header><strong>ABYSS　/　1980s</strong>
-<nav id="ships" aria-label="${cruiser?'Cruiser':'Escort'}">
+<nav id="ships" aria-label="${tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading both ${cruiser?'cruisers':'escorts'}…</span></main>
+<main id="stage"><span id="status" role="status">Loading both ${tender?'tenders':cruiser?'cruisers':'escorts'}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 <script type="application/octet-stream" id="first">${data[0]}</script>

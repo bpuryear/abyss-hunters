@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {navalRegister,crossingHull,waveTwo} from './naval-register.js'
+import {navalRegister,crossingHull,flaggedHulls} from './naval-register.js'
 import {startEncounter,planFor} from './planner.js'
 import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
@@ -48,7 +48,7 @@ for(const unit of navalRegister){
   })
   test(unit.name+' keeps waterline, paint and one distant draw',()=>{
     const m=weatherHull(navalModel(unit))
-    assert.equal(m.children.length,waveTwo.includes(unit)?2:1)
+    assert.equal(m.children.length,flaggedHulls.includes(unit)?2:1)
     const g=m.children[0].geometry
     assert.ok(g.boundingBox.min.y<0&&g.boundingBox.max.y>0)
     assert.ok(Math.abs(g.boundingBox.max.z-g.boundingBox.min.z-unit.length)<3)
@@ -104,7 +104,7 @@ test('existing period contacts use matching art while player boats keep their ri
   assert.equal(new Set(models).size,10)
 })
 
-for(const unit of waveTwo){
+for(const unit of flaggedHulls){
   test(unit.name+' keeps the hoist pinned during flutter, pause and replay',()=>{
     const root=navalModel(unit)
     const {animate,detail}=root.userData
@@ -128,5 +128,26 @@ for(const unit of waveTwo){
     assert.deepEqual(flying,p.array)
     assert.equal(flag.visible,true)
     root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
+  })
+}
+
+for(const id of ['emory','yellowstone']){
+  test(id+' preserves both bow digits and quarter markings at reduced detail',()=>{
+    const root=navalModel(navalRegister.find(unit=>unit.model===id))
+    const g=root.children[0].geometry,{position:p,color:c}=g.attributes
+    root.userData.detail(false)
+    const visible=new Set(g.index.array.subarray(0,g.drawRange.count))
+    for(const side of [-1,1]){
+      for(const [a,b,low,high] of [[-81,-78.32,9,12.5],[-78.32,-76,9,12.5],[91,94.5,6.5,8.7]]){
+        let count=0
+        for(let i=0;i<p.count;i++){
+          if(side*p.getX(i)<=0||p.getZ(i)<a||p.getZ(i)>=b||p.getY(i)<low||p.getY(i)>high)continue
+          if(c.getX(i)<.55)continue
+          assert(visible.has(i),'dropped numeral vertex '+i)
+          count++
+        }
+        assert(count>=4,'missing numeral at '+a)
+      }
+    }
   })
 }

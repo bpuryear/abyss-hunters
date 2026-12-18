@@ -75,5 +75,7 @@ export const navalRegister=[
   hull('cimarron','Cimarron','US',169,22.9,'ship',1944,'Oiler'),
   hull('lst','LST-1','US',100,15.2,'ship',1944,'Landing ship')
 ]
+// Both earlier US tenders now share the wave-two cloth clip.
+export const flaggedHulls=navalRegister.filter(h=>waveTwo.includes(h)||h.model==='emory'||h.model==='yellowstone')
 const departures=new Map(navalRegister.map(v=>['transit-'+v.model,v]))
 export const crossingHull=mode=>departures.get(mode)
