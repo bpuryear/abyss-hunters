@@ -1,0 +1,572 @@
+{
+  "baseline": false,
+  "sha256": "2f3b72d335af725ebdcd1ca7698d47e3973a8a2a18b39351f00cdfc15955a548",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "1440-900-120",
+      "checks": [
+        {
+          "stage": "initial",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Ready · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 1019.8125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1120.609375,
+            "bottom": 883,
+            "left": 1019.8125
+          },
+          "words": [
+            {
+              "word": "Ready",
+              "rect": {
+                "x": 1030.859375,
+                "y": 822.703125,
+                "width": 36.21875,
+                "height": 20,
+                "top": 822.703125,
+                "right": 1067.078125,
+                "bottom": 842.703125,
+                "left": 1030.859375
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 1077.390625,
+                "y": 822.703125,
+                "width": 33.15625,
+                "height": 20,
+                "top": 822.703125,
+                "right": 1110.546875,
+                "bottom": 842.703125,
+                "left": 1077.390625
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        },
+        {
+          "stage": "inspecting",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Loaded · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 1019.8125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1120.609375,
+            "bottom": 883,
+            "left": 1019.8125
+          },
+          "words": [
+            {
+              "word": "Loaded",
+              "rect": {
+                "x": 1027.296875,
+                "y": 822.703125,
+                "width": 43.359375,
+                "height": 20,
+                "top": 822.703125,
+                "right": 1070.65625,
+                "bottom": 842.703125,
+                "left": 1027.296875
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 1080.96875,
+                "y": 822.703125,
+                "width": 33.15625,
+                "height": 20,
+                "top": 822.703125,
+                "right": 1114.125,
+                "bottom": 842.703125,
+                "left": 1080.96875
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        },
+        {
+          "stage": "reselected",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Ready · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 1019.8125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1120.609375,
+            "bottom": 883,
+            "left": 1019.8125
+          },
+          "words": [
+            {
+              "word": "Ready",
+              "rect": {
+                "x": 1030.859375,
+                "y": 822.703125,
+                "width": 36.21875,
+                "height": 20,
+                "top": 822.703125,
+                "right": 1067.078125,
+                "bottom": 842.703125,
+                "left": 1030.859375
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 1077.390625,
+                "y": 822.703125,
+                "width": 33.15625,
+                "height": 20,
+                "top": 822.703125,
+                "right": 1110.546875,
+                "bottom": 842.703125,
+                "left": 1077.390625
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        }
+      ],
+      "start": {
+        "clock": "00:16",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true,
+        "mode": "own"
+      },
+      "after": {
+        "clock": "00:16",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true,
+        "mode": "own"
+      }
+    },
+    {
+      "name": "1920-1080-150",
+      "checks": [
+        {
+          "stage": "initial",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Ready · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 1455,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "top": 975,
+            "right": 1567,
+            "bottom": 1063,
+            "left": 1455
+          },
+          "words": [
+            {
+              "word": "Ready",
+              "rect": {
+                "x": 1466.421875,
+                "y": 994,
+                "width": 40.96875,
+                "height": 23,
+                "top": 994,
+                "right": 1507.390625,
+                "bottom": 1017,
+                "left": 1466.421875
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 1519.0625,
+                "y": 994,
+                "width": 37.5,
+                "height": 23,
+                "top": 994,
+                "right": 1556.5625,
+                "bottom": 1017,
+                "left": 1519.0625
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        },
+        {
+          "stage": "inspecting",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Loaded · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 1455,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "top": 975,
+            "right": 1567,
+            "bottom": 1063,
+            "left": 1455
+          },
+          "words": [
+            {
+              "word": "Loaded",
+              "rect": {
+                "x": 1462.390625,
+                "y": 994,
+                "width": 49.046875,
+                "height": 23,
+                "top": 994,
+                "right": 1511.4375,
+                "bottom": 1017,
+                "left": 1462.390625
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 1523.109375,
+                "y": 994,
+                "width": 37.5,
+                "height": 23,
+                "top": 994,
+                "right": 1560.609375,
+                "bottom": 1017,
+                "left": 1523.109375
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        },
+        {
+          "stage": "reselected",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Ready · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 1455,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "top": 975,
+            "right": 1567,
+            "bottom": 1063,
+            "left": 1455
+          },
+          "words": [
+            {
+              "word": "Ready",
+              "rect": {
+                "x": 1466.421875,
+                "y": 994,
+                "width": 40.96875,
+                "height": 23,
+                "top": 994,
+                "right": 1507.390625,
+                "bottom": 1017,
+                "left": 1466.421875
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 1519.0625,
+                "y": 994,
+                "width": 37.5,
+                "height": 23,
+                "top": 994,
+                "right": 1556.5625,
+                "bottom": 1017,
+                "left": 1519.0625
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        }
+      ],
+      "start": {
+        "clock": "00:16",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true,
+        "mode": "own"
+      },
+      "after": {
+        "clock": "00:16",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true,
+        "mode": "own"
+      }
+    },
+    {
+      "name": "1280-720-100-drill",
+      "checks": [
+        {
+          "stage": "initial",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Ready · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 927,
+            "y": 635,
+            "width": 84,
+            "height": 68,
+            "top": 635,
+            "right": 1011,
+            "bottom": 703,
+            "left": 927
+          },
+          "words": [
+            {
+              "word": "Ready",
+              "rect": {
+                "x": 936.28125,
+                "y": 650.5,
+                "width": 30.1875,
+                "height": 17,
+                "top": 650.5,
+                "right": 966.46875,
+                "bottom": 667.5,
+                "left": 936.28125
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 975.0625,
+                "y": 650.5,
+                "width": 27.640625,
+                "height": 17,
+                "top": 650.5,
+                "right": 1002.703125,
+                "bottom": 667.5,
+                "left": 975.0625
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        },
+        {
+          "stage": "inspecting",
+          "state": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "chart": true,
+            "mode": "own"
+          },
+          "visible": true,
+          "text": "Loaded · Kelda",
+          "pseudo": "none",
+          "box": {
+            "x": 927,
+            "y": 635,
+            "width": 84,
+            "height": 68,
+            "top": 635,
+            "right": 1011,
+            "bottom": 703,
+            "left": 927
+          },
+          "words": [
+            {
+              "word": "Loaded",
+              "rect": {
+                "x": 933.3125,
+                "y": 650.5,
+                "width": 36.140625,
+                "height": 17,
+                "top": 650.5,
+                "right": 969.453125,
+                "bottom": 667.5,
+                "left": 933.3125
+              },
+              "fits": true,
+              "hit": true
+            },
+            {
+              "word": "Kelda",
+              "rect": {
+                "x": 978.046875,
+                "y": 650.5,
+                "width": 27.640625,
+                "height": 17,
+                "top": 650.5,
+                "right": 1005.6875,
+                "bottom": 667.5,
+                "left": 978.046875
+              },
+              "fits": true,
+              "hit": true
+            }
+          ],
+          "painted": true,
+          "overflow": false
+        }
+      ],
+      "start": {
+        "clock": "00:16",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true,
+        "mode": "own"
+      },
+      "drill": {
+        "text": "Weapons",
+        "visible": false,
+        "badge": "none"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

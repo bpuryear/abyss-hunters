@@ -25,8 +25,12 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   b.selected='C05'
   assert.ok(order(s,'prepare',kind))
   b.selected='P8'
+  const preparing=panel(s).ownWeapons
+  assert.ok(preparing.classList.ordering&&!preparing.classList.ready)
+  assert.match(preparing.lastElementChild.textContent,/^Prep \d+ s$/)
   until(b.prepared.readyAt)
   const loaded=panel(s)
+  assert.ok(loaded.ownWeapons.classList.ordering&&!loaded.ownWeapons.classList.ready)
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
   assert.match(loaded.tubeNote.textContent,/loaded · Reselect to enable launch/)
@@ -50,6 +54,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(order(s,'fire'),false)
   b.selected='C05'
   const ready=panel(s)
+  assert.ok(ready.ownWeapons.classList.ordering&&ready.ownWeapons.classList.ready)
   assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready · Kelda')
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)
   // Isolate the crew hold without triggering a second encounter.
@@ -60,6 +65,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
     const ui=panel(held)
     assert.match(ui.tubeNote.textContent,/Sable evading .*loaded · Manual launch/)
     assert.ok(ui.tubeMeter.hidden)
+    assert.ok(ui.ownWeapons.classList.ordering)
     assert.equal(ui.ownWeapons.lastElementChild.textContent,'Hold · 11s')
     assert.ok(ui.fire.disabled&&!ui.ownWeapons.classList.loaded&&!ui.ownWeapons.classList.ready)
   }
@@ -79,6 +85,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   until(b.reportUntil.C05)
   const expired=panel(s)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)
+  assert.ok(!expired.ownWeapons.classList.ordering)
   assert.ok(!expired.ownWeapons.classList.loaded&&!expired.ownWeapons.classList.ready)
   assert.match(expired.orderTrack.textContent,/Order cancelled · Round retained/)
   until(s.time+8)

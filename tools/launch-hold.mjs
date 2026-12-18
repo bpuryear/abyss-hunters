@@ -57,6 +57,10 @@ async function play(width,height,scale,name){
     row.samples.push({stage,...info})
     console.log(width,name,stage,info.time,info.note)
     assert.ok(await p.isVisible('#tubeNote'))
+    if(!baseline){
+      assert.ok(await p.isVisible('#ownWeapons small'))
+      assert.ok(await p.locator('#ownWeapons').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    }
     await shot(stage)
     assert.equal(info.time,clock(s.time))
     assert.deepEqual(info.helm,[s.targetHeading,s.targetSpeed,s.targetDepth].map(String))
@@ -87,6 +91,7 @@ async function play(width,height,scale,name){
     }
     if(name!=='evade-after')return
     assert.ok(restored.disabled)
+    if(!baseline)assert.equal(restored.bank,'Hold · 21s')
     assert.match(restored.crew,/Torpedo missed Sable/)
     if(!baseline){
       assert.doesNotMatch(row.hint,/VLS 1 ready/)
@@ -98,6 +103,7 @@ async function play(width,height,scale,name){
     await advance(174)
     const last=await sample('last')
     assert.ok(last.disabled)
+    if(!baseline)assert.equal(last.bank,'Hold · 1s')
     assert.match(last.action,/suspended · 1s/)
     await advance(175)
     const ready=await sample('released')

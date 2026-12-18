@@ -65,11 +65,12 @@
     & button[aria-expanded=true]{color:#edc67c;box-shadow:inset 0 -3px currentColor}
     & button svg{display:block;width:25px;height:25px;stroke-width:1.5}
     & button small{display:none}
-    & #ownWeapons:is(.ready,.loaded) svg{display:none}
-    & #ownWeapons:is(.ready,.loaded)::before{
-      content:'Ready';font:700 .85rem/25px var(--condensed);color:#ffcf88
+    & #ownWeapons.ordering svg{display:none}
+    & #ownWeapons.ordering small{
+      display:block;grid-row:1;color:var(--mint);white-space:nowrap;
+      font:600 min(.875rem,19px)/25px var(--condensed);letter-spacing:0;text-transform:none
     }
-    & #ownWeapons.loaded::before{content:'Loaded';color:var(--mint)}
+    & #ownWeapons.ready small{color:#ffcf88}
   }
   & #crewCaption:not(:empty){
     display:block;position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);

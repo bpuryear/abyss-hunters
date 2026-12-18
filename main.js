@@ -518,7 +518,8 @@ function updateBoatCommand(active){
     updateCell($('ownSystems').lastElementChild,hullState(s)==='Sound'?'Hull '+s.hull+'%':hullState(s))
   }else if(!hub.hidden){
     hub.hidden=true
-    $('ownWeapons').classList.remove('ready')
+    $('ownWeapons').classList.remove('ordering','ready','loaded')
+    $('ownWeapons').lastElementChild.textContent=''
     $('weaponDrawer').hidden=true
     $('ownWeapons').setAttribute('aria-expanded','false')
     $('battle').append($('tubePanel'),act('fire'))

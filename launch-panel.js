@@ -86,9 +86,11 @@ export function updateLaunch(s,$,act,paused,following){
   // The tube stays loaded while Contacts inspects another ship. Only
   // advertise launch readiness when the visible action is enabled.
   const loaded=ready&&!hold&&fire.disabled
-  text($('ownWeapons').lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
-  $('ownWeapons').classList.toggle('ready',!fire.disabled)
-  $('ownWeapons').classList.toggle('loaded',!!loaded)
+  const weapons=$('ownWeapons')
+  text(weapons.lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  weapons.classList.toggle('ordering',!flight&&!!(prep||hold))
+  weapons.classList.toggle('ready',!fire.disabled)
+  weapons.classList.toggle('loaded',!!loaded)
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
   for(const kind of Object.keys(names)){

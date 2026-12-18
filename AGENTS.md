@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #395 #385 #22** · Build owns build/sable-weapon-subject. With Weapons closed and a neutral inspected, identify Sable’s prepared target and distinguish loaded from ready. Compare armed and held states, reselect twice and check helm, pause, and manual launch.
+**Build → Roadmap · #397 #395 #385 #22** · [The order with Weapons closed](docs/CAMERA_COMBAT.md#the-order-with-weapons-closed) on build/sable-weapon-subject. Inspect traffic while Loaded, then reselect Kelda. The button now names the prepared target and clears its old Loaded badge on switching to a drill. 24 browser paths and 112 focused tests passed. Please ask players when launch becomes available. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #2 #385** · [Which report is due?](docs/ESCORT.md#which-report-is-due) on build/sable-report-source. Continue, chart and Orders now keep the station or current track subject while inspecting a neutral. Same journals and deliveries, 208 focused tests and 17 final browser paths passed. Please check the distinction with returning players. Shared files released on merge.
 

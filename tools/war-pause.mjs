@@ -65,6 +65,7 @@ async function play(browser,rate,exit){
       run.loaded=await sample()
       assert.equal(run.loaded.clock,'00:20')
       assert.equal(run.loaded.prep,'Prep 16 s')
+      if(!baseline)assert.ok(await p.isVisible('#ownWeapons small'))
       if(await p.isVisible('[data-act=pause].active'))await use('[data-act=pause]')
       for(let i=0;i<2;i++)await p.clock.fastForward(1000)
       for(let speed=1;speed<rate;speed*=2)await p.keyboard.press('t')
