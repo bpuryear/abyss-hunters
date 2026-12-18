@@ -1,0 +1,60 @@
+{
+  "sha256": "e272142b7fa5d1441b67837bb4663818bf2102d4e5ba255580472b89a7f7ceb8",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "delayed",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "file": "faslane-overrun/sailed",
+      "before": "30d5a8f43e9ef88a6148631f1f5631ea2cd6b03f43a25db31d6886e6e7009431",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 21 h 13 min 20 s remaining\n19 June · 08:46:40 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 09:00:10–09:01:44 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 08:52:40 UTC",
+      "offer": "Paused · 19 June · 08:46:40 UTC\nElapsed 00:00 · Return deadline · 21 h 13 min 20 s remaining\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 08:52:40 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n6.39 km\n\nTraffic 09:00:10–09:01:44 UTC\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Paused · 19 June · 08:46:40 UTC\nElapsed 00:00 · Return deadline · 21 h 13 min 20 s remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 09:00:10–09:01:44 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 08:46:40 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit",
+      "after": "a1e03b5a77e5965b2b213c04cb715dc732e3e59eb38a0b060112ac8a354b4ab6",
+      "restored": "Paused · 19 June · 08:46:40 UTC\nElapsed 00:00 · Return deadline · 21 h 13 min 20 s remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 09:00:10–09:01:44 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 08:46:40 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+    },
+    {
+      "name": "delayed",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "file": "faslane-overrun/sailed",
+      "before": "30d5a8f43e9ef88a6148631f1f5631ea2cd6b03f43a25db31d6886e6e7009431",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 21 h 13 min 20 s remaining\n19 June · 08:46:40 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 09:00:10–09:01:44 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 08:52:40 UTC",
+      "offer": "Paused · 19 June · 08:46:40 UTC\nElapsed 00:00 · Return deadline · 21 h 13 min 20 s remaining\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 08:52:40 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n6.39 km\n\nTraffic 09:00:10–09:01:44 UTC\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Paused · 19 June · 08:46:40 UTC\nElapsed 00:00 · Return deadline · 21 h 13 min 20 s remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 09:00:10–09:01:44 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 08:46:40 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit",
+      "after": "a1e03b5a77e5965b2b213c04cb715dc732e3e59eb38a0b060112ac8a354b4ab6",
+      "restored": "Paused · 19 June · 08:46:40 UTC\nElapsed 00:00 · Return deadline · 21 h 13 min 20 s remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 09:00:10–09:01:44 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 08:46:40 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+    },
+    {
+      "name": "scheduled",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "file": "faslane-service/1440-no-fire-sailed",
+      "before": "ffd98d0fba8de8895aac833a416cb93e7ea263b6a4e8962c8be8aa894f3cf694",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n19 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC",
+      "offer": "Paused · 19 June · 06:00:00 UTC\nElapsed 00:00 · Return deadline · 24 h remaining\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n6.39 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Paused · 19 June · 06:00:00 UTC\nElapsed 00:00 · Return deadline · 24 h remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit",
+      "after": "a5bfe4d9888970dc2dbd89afcb5348ed8d0c9bf45ecace5045c25f727d647dcf",
+      "restored": "Paused · 19 June · 06:00:00 UTC\nElapsed 00:00 · Return deadline · 24 h remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+    },
+    {
+      "name": "scheduled",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "file": "faslane-service/1440-no-fire-sailed",
+      "before": "ffd98d0fba8de8895aac833a416cb93e7ea263b6a4e8962c8be8aa894f3cf694",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n19 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC",
+      "offer": "Paused · 19 June · 06:00:00 UTC\nElapsed 00:00 · Return deadline · 24 h remaining\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n6.39 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.81 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Paused · 19 June · 06:00:00 UTC\nElapsed 00:00 · Return deadline · 24 h remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit",
+      "after": "a5bfe4d9888970dc2dbd89afcb5348ed8d0c9bf45ecace5045c25f727d647dcf",
+      "restored": "Paused · 19 June · 06:00:00 UTC\nElapsed 00:00 · Return deadline · 24 h remaining\nMANUAL COURSE · HOLD 90 S\nEast exit\n6.39 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nNo entry before the deadline on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.81 km\n\nNo traffic\n\nNo entry before the deadline on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 06:00:00 UTC. Both holds fixed.\nAll choices stay paused · Esc keeps East exit\nSelect West exit\nKeep East exit"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

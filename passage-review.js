@@ -8,7 +8,7 @@ import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
 import {incompleteAssignment,statementNotice} from './captain-watch.js'
-import {patrolRemaining,campaignStamp,trafficUTC,utc,ceasefireAt} from './captain-calendar.js'
+import {patrolRemaining,campaignStamp,patrolTraffic,patrolUTC,utc,ceasefireAt} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
 import {holdWindow,passageWindows,projectHold} from './passage-window.js'
@@ -68,7 +68,7 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   }
   const arrived=inside(s)
   const publicClock=career?.war||career&&!career.ferry&&!career.legacy&&!statementNotice(s)
-  const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main',publicClock?trafficUTC:undefined)
+  const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main',publicClock?patrolTraffic(live):undefined)
   const conflict=transitConflict(s,eta)
   const remaining=s.goal.hold-s.battle.plan.seconds
   const minLate=eta?s.time+eta+remaining-1-s.deadline:0
@@ -172,7 +172,7 @@ function earlyBookingClose(s){
   const b=s.battle,g=b.convoy
   if(!b.career||b.career.legacy||!g?.arrivedAt||g.arrivedAt>s.time)return ''
   const otherwise=exitOffer({...s,battle:{...b,convoy:{...g,arrivedAt:undefined}}})
-  return otherwise?'Booking closed · Fjord arrived '+utc(g.arrivedAt,true)+' UTC':''
+  return otherwise?'Booking closed · Fjord arrived '+patrolUTC(s,g.arrivedAt)+' UTC':''
 }
 
 export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrack,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
@@ -225,7 +225,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
     spanSeconds=Math.ceil((end-s.time)/300)*300
   }
   const useUTC=war||provisional
-  const stamp=t=>useUTC?utc(t,true)+' UTC':clock(t)
+  const stamp=t=>useUTC?patrolUTC(s,t)+' UTC':clock(t)
   function timing({schedule,lane,required,entry,eta,finish,bookedFinish,lostHold,guided,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/spanSeconds))
@@ -235,7 +235,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
     const scale=provisional?'<span class="exitScale"><span>Now</span><span>+'+spanSeconds/60+' min</span></span>':''
     const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+option+'</span>'+scale
     const convoy=windows.filter(w=>w.source==='Convoy')
-    const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':useUTC?utc(w.start,true):clock(w.start))+
+    const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':useUTC?patrolUTC(s,w.start):clock(w.start))+
       (w.end>s.deadline&&provisional?' · end unknown':'–'+(w.end>s.deadline?'limit':stamp(w.end))))
     // Every scheduled stripe needs a readable time, including the second
     // interval when the live strip already reports an earlier closure.
@@ -245,7 +245,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
         notes.push(w.source+' · '+utc(w.start)+'–'+utc(w.end)+' UTC · Holds reset'+(lostHold&&!(lossAt<=w.start)?' · '+lostHold+' s lost':''))
         continue
       }
-      const span=useUTC?trafficUTC(w.start,w.end):clock(w.start)+'–'+clock(w.end)
+      const span=useUTC?patrolTraffic(s)(w.start,w.end):clock(w.start)+'–'+clock(w.end)
       if(!lane.text.includes(span)||posted.length>1&&lane.text.includes('Tern + transit'))
         notes.push(w.source+' · '+span)
     }
@@ -263,14 +263,14 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
       else if(!pending){
         const margin=s.deadline-finish
-        if(useUTC)notes.push('◆ Estimated finish '+utc(finish,true)+' UTC')
+        if(useUTC)notes.push('◆ Estimated finish '+patrolUTC(s,finish)+' UTC')
         else if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
-        else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+utc(finish,true)+' UTC':''))
+        else notes.push('◆ Possible finish '+clock(finish)+(posted.some(w=>w.campaign)?' · '+patrolUTC(s,finish)+' UTC':''))
       }
     }
     if(booked&&bookedFinish){
       const change=finish&&!(lossAt<=finish)?' · '+delta(bookedFinish-finish):''
-      notes.push('● If booked '+utc(bookedFinish,true)+' UTC'+change)
+      notes.push('● If booked '+patrolUTC(s,bookedFinish)+' UTC'+change)
     }
     if(guided?.finish&&!(lossAt<=guided.finish)){
       notes.push('Auto '+guided.speed+' kn · Est. finish '+stamp(guided.finish))
@@ -357,7 +357,7 @@ export function reviewTime(s,provisional=false){
 
 export function portTerms(s){
   const offer=exitOffer(s),b=s.battle
-  if(b.exitBooking)return `<div class="portTerms">${pilotReservation(b)} at ${b.career?utc(b.exitBooking.time,true)+' UTC':clock(b.exitBooking.time)}. Both holds fixed.</div>`
+  if(b.exitBooking)return `<div class="portTerms">${pilotReservation(b)} at ${b.career?patrolUTC(s,b.exitBooking.time)+' UTC':clock(b.exitBooking.time)}. Both holds fixed.</div>`
   if(!offer)return ''
   const row=key=>{
     const lane=b.traffic[key],selected=key===offer.lane
@@ -371,7 +371,7 @@ export function portTerms(s){
       <thead><tr><th scope="col">Exit</th><th scope="col">Now</th><th scope="col">If you book ${offer.lane==='main'?'East':'West'}</th></tr></thead>
       <tbody>${row('main')}${row('alternate')}</tbody>
     </table>
-    <span>Book before ${b.career?utc(offer.until,offer.until%60!==0)+' UTC':clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
+    <span>Book before ${b.career?patrolUTC(s,offer.until,true)+' UTC':clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
     <span>${terms}</span>
   </div>`
 }

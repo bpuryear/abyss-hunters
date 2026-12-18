@@ -25,12 +25,23 @@ export const replayLimit=mission=>mission==='free'||mission==='ferry'?2*nextMorn
 export const morningTime=s=>s.time-(s.battle?.career?.ferry?nextMorning:0)
 // Campaign departures use 06:00 UTC on consecutive days. Orders show
 // calendar time while the helm and historical chart keep elapsed minutes.
+const serviceDelay=s=>s.battle?.career?.service?.delay??0
 export function campaignStamp(s,includeYear=false){
-  const now=new Date(Date.UTC(1984,5,s.battle?.career?.war&&!s.battle.career.second?18:19,6,0,morningTime(s)+(s.battle?.career?.service?.delay??0)))
+  const now=new Date(Date.UTC(1984,5,s.battle?.career?.war&&!s.battle.career.second?18:19,6,0,morningTime(s)+serviceDelay(s)))
   return now.getUTCDate()+' June'+(includeYear?' '+now.getUTCFullYear():'')+' · '+now.toISOString().slice(11,19)+' UTC'
 }
 export const utc=(seconds,precise=false)=>new Date((21600+seconds)*1000).toISOString().slice(11,precise?19:16)
 export const trafficUTC=(start,end)=>utc(start,true)+'–'+utc(end,true)+' UTC'
+// Exit forecasts are elapsed ticks. Apply yard time only when displaying
+// UTC, retaining seconds for a cutoff that falls between whole minutes.
+export function patrolUTC(s,t,compact=false){
+  const tick=Math.floor(t+serviceDelay(s))
+  return utc(tick,!compact||tick%60!==0)
+}
+export function patrolTraffic(s){
+  const delay=serviceDelay(s)
+  return delay?(start,end)=>trafficUTC(start+delay,end+delay):trafficUTC
+}
 export const diversionAt=1800
 export const reopenAt=2100
 export const ceasefireAt=2700

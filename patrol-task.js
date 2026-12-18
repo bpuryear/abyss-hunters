@@ -1,5 +1,5 @@
 import {holdingFire} from './escort-response.js'
-import {pickupBlocker,optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
+import {pickupBlocker,optionalSupplies,optionalMail,pierSite,campaignStamp,morningTime,utc,patrolUTC,patrolTraffic,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask,incompleteAssignment,statementNotice} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -104,7 +104,7 @@ export function patrolTask(s,objective='',command,projection){
   const reserved=b.exitBooking?.lane??b.cargo?.reservedLane
   const booked=t?.[reserved]
   const booking=booked?booked.name.replace(/ exit$/,'')+' booked · '+booked.hold+' s':''
-  const span=b.career?trafficUTC:undefined
+  const span=b.career?patrolTraffic(s):undefined
   const lanes=t&&{main:laneReadout(s,'main',span),alternate:laneReadout(s,'alternate',span)}
   const lane=lanes?.[selected]
   const hold=b.plan?.seconds??0
@@ -215,7 +215,7 @@ export function patrolTask(s,objective='',command,projection){
       'Later · East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
     b.career?.morrowWindow&&b.career.survey?.at&&s.time<westStart&&
       'Later · West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
-    offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
+    offer&&(career?'Optional 90 s exit booking before '+patrolUTC(s,offer.until,true)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     blockedRoom&&blockedRoom+' blocked', ...work.map(job=>job.text)

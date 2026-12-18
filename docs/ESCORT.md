@@ -770,3 +770,20 @@ Run `npm run offline` and `OUT=/tmp/duty node tools/duty-watch.mjs`. The [paired
 Independent Astra readers identified Sable in both views and correctly described the unfilled post. The [first transfer wording](evidence/escort-vacancies/draft.jpg) left one reader wondering if Tern would return. The revised report explicitly ends the temporary assignment at anchor. Watch can still cover a chart contact. These paired duties use the existing authored schedules and one escort. Concurrent independent formations, a wider reserve roster, human play and M2 checks remain open.
 
 A fresh reader of the revised chart identified Tern’s temporary duty ending at 02:00, Petrel continuing alone and Kelda’s post remaining vacant. The report dates the observed separation only. The start of the transfer is not presented as a witnessed event.
+
+## Booking after a delayed departure
+
+The [saved return](evidence/faslane-overrun/sailed.json) leaves Faslane at 08:46:40 UTC after 10,000.39 seconds of extra yard time. At fa10221b the booking on this departure still read 06:06 UTC in Orders and Q. Traffic showed 06:13:30–06:15:04. A live offer appeared to have expired. Both displays now use the service offset already applied to the departure stamp. Simulation ticks, hold durations and save format are unchanged.
+
+[Orders](evidence/delayed-booking/delayed-1440-orders.jpg) · [Compare exits](evidence/delayed-booking/delayed-1440-offer.jpg) · [Restored receipt](evidence/delayed-booking/delayed-1920-restored.jpg) · [On-time control](evidence/delayed-booking/scheduled-1920-offer.jpg)
+
+| Departure UTC | Book before Fjord arrives or this cutoff | East traffic UTC |
+| --- | --- | --- |
+| 06:00:00 | 06:06 | 06:13:30–06:15:04 |
+| 08:46:40 | 08:52:40 | 09:00:10–09:01:44 |
+| 13:00:00 | 13:06 | 13:13:30–13:15:04 |
+| 23:55:00 | 00:01 next day | 00:08:30–00:10:04 next day |
+
+Run `node --test delayed-booking.test.js`. In the saved departure, a booking at 08:52:39 survives replay at tick 359. Waiting until tick 360 closes it. The seven-hour delay and midnight cases use constructed first returns. On the seven-hour case a guided, booked return through East actually finished at the projected 13:16:33.
+
+Run `npm run offline` then `node tools/delayed-booking.mjs` for the [four muted browser runs](evidence/delayed-booking/report.json) on the scheduled and actual delayed saves. Book East at elapsed zero, review the receipt, save, reload and compare against the independently simulated journal. The first harness attempt closed Q but omitted the second Escape needed to reach the save menu. An independent Astra reader of the revised 1440×900 offer understood the earlier-of-two cutoff, both hold changes, the traffic interval and manual steering. The reader found the stripe faint. Human readability remains open.
