@@ -853,3 +853,29 @@ An independent Astra 6.3 reader questioned who stood down Single. After adding �
 - Run `npm run offline` then `OUT=/tmp/renewed node tools/order-causes.mjs`. The [two muted chart runs](evidence/order-causes/report.json) used pointer at 1440×900 with 120% text and keyboard at 1920×1080 with 100% text. Both saved journals matched the [e21632a4 baseline](evidence/order-causes/before.json) byte for byte after Stand down. To reproduce that baseline use its offline HTML with `BUILD=/tmp/prior.html OUT=/tmp/prior node tools/order-causes.mjs --baseline`.
 - Run `OUT=/tmp/launch-check node tools/launch-call.mjs` for [eight launch and cancellation runs](evidence/order-causes/launch.json), including 150% text.
 - Run `node --test launch-panel.test.js order-causes.test.js` for all three weapon kinds. The tests cover renewal, the 03:11 versus 03:12 decisions, a report without an order, a different inspected contact, retries, repeated cancellations and both short-log eviction boundaries. Seven four-hour journals each reconstruct 14,401 frames. No launches or stock changes occurred in those journals.
+
+## What speed did Sable keep?
+
+[Before](evidence/patch-water/breach.jpg), a drive hit at 01:50 left the speed gauge reading 9 kn and slowing to 5 kn. The captain’s 9 kn order disappeared because the current speed happened to match it. [The revised helm](evidence/retained-speed/offer.jpg) keeps the order visible and includes it in the speed control’s accessible name. The crew compares the speed each choice will aim for when the 30-second patch would finish. Both estimates reuse the water projection and assume an immediate decision with no new hits. Guided helms omit this comparison because guidance can change the order.
+
+The distinction matters in the separate 02:23 helicopter case. Sable still makes 4 kn on the completion tick. One second later she makes 4.5 kn toward a 9 kn order. These are measured simulation readings. The following variations change one condition in that encounter and compare the forecast with the actual capped order after 30 steps.
+
+| Condition at decision | Patch goal | Skip goal |
+|---|---:|---:|
+| Original incident | 9 kn | 5 kn |
+| Cooling for another 31 seconds | 8 kn | 5 kn |
+| Cooling for exactly 30 seconds | 9 kn | 5 kn |
+| Two drive faults | 5 kn | 5 kn |
+| Pumps running | 9 kn | 4 kn |
+| Ordered 3 kn | 3 kn | 3 kn |
+| Extra flooding in the test state | 8 kn | 5 kn |
+
+Separate Astra 6.3 readers saw the old and [first revised](evidence/retained-speed/first.jpg) captures without code. The first could not infer the original order. The second identified the order, both caps and the separate 18-second decision but questioned the start of the forecast. The final heading specifies “30s from now”. The crew deadline uses balanced wrapping to keep the last second legible. Human testing remains open.
+
+Reproduce with `node --test drive-targets.test.js patch-water.test.js`, then `npm run offline`.
+
+- `OUT=/tmp/dr2-bank node tools/breach-bank.mjs` follows the torpedo, checks the accessible speed order and the line containing the decision timer, then patches or waits. See [camera runs](evidence/retained-speed/breach.json).
+- `OUT=/tmp/dr2-skip node tools/flight-watch.mjs --skip` checks [declining repairs](evidence/retained-speed/skip.json) while the helicopter is overhead.
+- `OUT=/tmp/dr2-time node tools/flight-watch.mjs --large --timeout --wait` checks the [last second](evidence/retained-speed/last.jpg) and [timeout](evidence/retained-speed/timeout.json).
+
+All 260 focused tests and eight final muted desktop runs passed at 1440×900 and 1920×1080, covering 100%, 120% and 150% UI scale. Repair button rectangles matched the earlier flooding comparison. All eight journal hashes matched the first speed comparison before the timing copy and wrap change. The older flooding captures predate journal version 114. Offline and Vite builds passed with the existing chunk size warning. Native M2 performance is unmeasured.

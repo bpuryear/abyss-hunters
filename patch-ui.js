@@ -30,6 +30,9 @@ export function updateCrew(s,projection,$,act,notice){
   const water=patchWater(s,offer)
   $('crewWater').hidden=!water
   if(water){
+    const goal=$('patchSpeedGoal')
+    goal.hidden=!water.speed
+    if(water.speed)goal.textContent='Speed goal · Patch '+water.speed.patch+' kn / Skip '+water.speed.skip+' kn'
     $('waterPatch').textContent='Patch · '+water.patch
     $('waterSkip').textContent='Skip · '+water.skip
   }

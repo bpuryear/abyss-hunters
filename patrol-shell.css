@@ -131,6 +131,7 @@
     top:calc(var(--tools-top) + max(48px,20px + 1.5rem))
   }
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
+  & #crewCall #crewTask{text-wrap:balance}
   & #crewWater{
     display:grid;gap:4px;flex-basis:100%;
     border-top:1px solid #66716b;padding-top:7px;color:#f3f1e7

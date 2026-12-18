@@ -127,7 +127,22 @@ async function play(browser,scale,choice,pointer){
       assert.deepEqual(state.blocked,[])
       assert.deepEqual(state.overlap,[])
       assert.deepEqual(state.missing.filter(sel=>sel!=='#wakeRun'||time<126),[])
+      assert.match(state.helm,/Order 9 kn/)
+      state.speedLabel=await p.getAttribute('#speedEdit','aria-label')
+      assert.match(state.speedLabel,/9 knots ordered/)
+      if(name==='assigned')assert.match(state.helm,/Patch max 4 kn/)
+      if(name==='offer'||name==='last'){
+        assert.match(state.crew,/30s from now · Barring new hits/)
+        state.decisionLines=await p.locator('#crewTask').evaluate(el=>{
+          const range=document.createRange()
+          range.setStart(el.firstChild,el.textContent.indexOf('Decide'))
+          range.setEnd(el.firstChild,el.textContent.length)
+          return range.getClientRects().length
+        })
+        assert.equal(state.decisionLines,1)
+      }
       if(name==='offer'){
+        assert.match(state.crew,/Speed goal · Patch 9 kn \/ Skip 5 kn/)
         assert.match(state.crew,/Sable/i)
         assert.match(state.crew,/drive/i)
         assert.match(state.crew,/18s/)

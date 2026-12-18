@@ -53,8 +53,9 @@ function compare(s){
   const before=structuredClone({s,offer})
   const pair=patchWater(s,offer)
   assert.deepEqual({s,offer},before)
-  assert.deepEqual(pair,{patch:actual(s,'patch'),skip:actual(s,'declinePatch')})
-  return pair
+  const {patch,skip}=pair
+  assert.deepEqual({patch,skip},{patch:actual(s,'patch'),skip:actual(s,'declinePatch')})
+  return {patch,skip}
 }
 
 test('saved Drive hit with one second left forecasts both choices through patch completion',()=>{

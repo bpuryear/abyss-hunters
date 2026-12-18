@@ -250,7 +250,9 @@ export function mountHelm(container,command,{navigation,inWatch}){
       trigger.disabled=blocked
       if(blocked&&editor===trigger)closeEditor()
       const order=display(d,value)
-      edgeOrder.textContent=order===actual.textContent?'':'Order '+order
+      // A fresh hit can cap the order before the boat starts slowing.
+      const capped=key==='speed'&&s.battle?.career?.war&&!blocked&&value>limit.max
+      edgeOrder.textContent=capped||order!==actual.textContent?'Order '+order:''
       let alert=''
       if(key==='heading')alert=s.battle?.guided?'Auto helm':sealedHelm(s)||waypointControls(s)?'Manual helm':''
       if(key==='speed'){

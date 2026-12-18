@@ -190,6 +190,7 @@ async function play(browser,chart){
         assert.ok(await p.isVisible(view))
         const prior=await journal()
         run.patchButtons=await controls()
+        assert.equal(await p.innerText('#patchSpeedGoal'),'Speed goal · Patch 9 kn / Skip 5 kn')
         assert.equal(await p.innerText('#waterPatch'),'Patch · 7% water · leaks sealed')
         assert.equal(await p.innerText('#waterSkip'),'Skip · 7% water · rising')
         assert.ok(await p.locator('#crewWater').evaluate(el=>[...el.children].every(n=>{

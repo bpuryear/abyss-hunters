@@ -78,18 +78,26 @@ export function waterPreview(s,action,assignment,seconds=60,access){
     if(own.water>peak){peak=own.water;peakAt=i}
   }
   const kits=copy.repairs-Number(repair||action==='patch')
-  return {...(b.strain?{hull:copy.hull,limit:speedLimit(copy)}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
+  return {...(b.strain?{hull:copy.hull,limit:speedLimit(copy),targetSpeed:copy.targetSpeed}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
 // Compare both immediate orders at the end of the patch, before the
 // following tick starts draining a sealed boat. Never sample future hits.
 export function patchWater(s,offer){
   if(!offer||offer.unsafe||!s.battle.career?.war||s.deadline-s.time<patchSeconds)return
-  function outcome(action){
-    const preview=waterPreview(s,action,undefined,patchSeconds)
+  function outcome(preview){
     if(preview.lost)return 'loss in '+preview.lost+'s'
     return preview.level+' water · '+(waterReadout(preview.own).leak?preview.trend:'leaks sealed')
   }
-  return {patch:outcome('patch'),skip:outcome()}
+  const patch=waterPreview(s,'patch',undefined,patchSeconds)
+  const skip=waterPreview(s,undefined,undefined,patchSeconds)
+  const pair={patch:outcome(patch),skip:outcome(skip)}
+  // A new ceiling changes what the helm aims for on the following tick.
+  // Speed itself still changes gradually. Guidance can replace the order.
+  if(offer.key==='drive'&&!s.battle.guided&&patch.limit&&skip.limit){
+    const goal=p=>Math.min(p.targetSpeed,p.limit.max)
+    pair.speed={patch:goal(patch),skip:goal(skip)}
+  }
+  return pair
 }
 
 // Both columns assume an immediate order. The pump action toggles in
