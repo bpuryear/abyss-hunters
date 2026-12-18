@@ -1,0 +1,54 @@
+2026-12-18 | Node 24.22.3 | Chromium software renderer
+Parent 4c66f19d58ed90c15deb0f9a24aa4bed719f71dc
+Art 4d34ff8c7e68e9eb9b0b0c5b902b485212f1bc19
+Combined trial main 6ed773e963033066042b3e5d440e9ff72d1598dd
+Offline bytes, sha256, repack
+48995757
+b3f3032e83402ff61bcef3877afd5071662cfc72b81c771b62346fe92079422f  dist/Abyss.html
+models/naval.json: OK
+models/deck-cover.json: OK
+100 CPU samples after 10 warmups
+longbeach compressed bytes 28689 median ms 0.741 p95 ms 1.283
+california compressed bytes 24294 median ms 0.710 p95 ms 1.619
+virginia compressed bytes 22193 median ms 0.654 p95 ms 0.757
+Desktop deck ROI luma, ink = parent, warm = first, second = second, trial = release
+longbeach ink 108.37
+longbeach warm 108.37
+longbeach second 100.87
+longbeach trial 101.87
+california ink 98.95
+california warm 96.06
+california second 85.66
+california trial 87.01
+virginia ink 110.73
+virginia warm 109.3
+virginia second 97.01
+virginia trial 98.01
+Patrol journals
+ink-longbeach.log journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+trial-longbeach.log journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+dusk-longbeach.log journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+ink-california.log journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+trial-california.log journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+dusk-california.log journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+ink-virginia.log journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+trial-virginia.log journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+dusk-virginia.log journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+trial-focused
+ℹ fail 0
+ℹ pass 325
+ℹ tests 325
+trial-src-suite
+ℹ fail 1
+ℹ pass 2138
+ℹ tests 2139
+✖ Moss · without launching, the clear East estimate matches the completed hold (262.148661ms)
+trial-baseline
+ℹ fail 1
+ℹ pass 1
+ℹ tests 2
+✖ Moss · without launching, the clear East estimate matches the completed hold (155.280026ms)
+combined-tests
+ℹ fail 0
+ℹ pass 344
+ℹ tests 344

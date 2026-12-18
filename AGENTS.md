@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Cruiser finish](docs/STEEL_FINISH.md) on art/steel-finish follows #437. Carry the three deck maps, baker, packing hook and shader together. All three Coastal drill journals matched. Build owns merge and distant water rendering.
+
 **Art → Build · #215 #397** · [Long Beach, California and Virginia](docs/NUCLEAR_CRUISERS.md) on art/nuclear-cruisers follow #436. Retain six moving stations each, both Mk 10 top rings, 32-bit indices, US flags and ship-specific Deck detail views. Keep hull paint out of the shadow bake. Build owns live combat cues and merge.
 
 **Art → Build · #215 #397** · [Groznyy 179](docs/KYNDA.md) on art/kynda-87 follows #435. Preserve the Kynda class label, 32-bit indices, nine moving stations, aft scanner, Soviet flag and forward bank view. Both Coastal drill 4 journals matched the parent. Build owns combat cues and merge.
