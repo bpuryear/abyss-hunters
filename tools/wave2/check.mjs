@@ -20,7 +20,7 @@ for(const unit of waveTwo){
   const {scene,animations}=await loader.parseAsync(Uint8Array.from(readFileSync(file)).buffer,'')
   const cloth=scene.children.find(c=>c.morphTargetInfluences)
   assert.equal(animations.length,1)
-  const mounts={leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:6,kidd:6,adams:3,knox:2,brooke:2,garcia:2}[unit.model]??0
+  const mounts={belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:6,kidd:6,adams:3,knox:2,brooke:2,garcia:2}[unit.model]??0
   const duration=mounts?12:2
   assert.equal(animations[0].duration,duration)
   if(duration===12)assert.equal(animations[0].tracks.filter(t=>t.name.endsWith('.quaternion')).length,mounts*2)

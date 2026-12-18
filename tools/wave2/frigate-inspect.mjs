@@ -3,10 +3,13 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
+// Append guided for belknap.glb and leahy.glb.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
 const [first,second,output,group]=process.argv.slice(2)
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
-const [left,right,leftId,rightId]=sonar?['HMS Ariadne','Smetlivy','Leander · F72','Kashin · 717']:
+const guided=group==='guided'
+const [left,right,leftId,rightId]=guided?['USS Belknap','USS Leahy','CG-26','CG-16']:
+  sonar?['HMS Ariadne','Smetlivy','Leander · F72','Kashin · 717']:
   coastal?['MPK-143','SKR-87','Grisha III · 347','Petya II · 421']:
   royal?['HMS Amazon','HMS Bristol','F169','D23']:
   steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
@@ -40,10 +43,11 @@ const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
 shadow.mapSize.set(size/2,size)
 shadow.normalBias=.015
 shadow.camera.up.set(0,0,1)
-Object.assign(shadow.camera,{left:-32,right:32,bottom:-74,top:74,near:55,far:260})
+const shadowLength=${guided?86:74}
+Object.assign(shadow.camera,{left:-32,right:32,bottom:-shadowLength,top:shadowLength,near:55,far:260})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
-const fill=new T.DirectionalLight(0xaedcff,1.5)
+const fill=new T.DirectionalLight(0xaedcff,${guided?1.88:1.5})
 fill.position.set(-80,34,52)
 scene.add(fill)
 
@@ -60,8 +64,24 @@ const poses={
  'Aft mount':[[0,10,22],[15,7,11]],
  'Stern':[[0,3,53],[-23,15,24]]
 }
-const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar}
+const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided}
 let ship=0
+function guidedViews(){
+  poses['Forward Mk 10']=[[0,ship?9:8.4,ship?-51:-42.5],[5,8,-14]]
+  poses.Bridge=ship?[[0,13,-30],[22,9,-22]]:[[0,19.2,-11.45],[22,9,-22]]
+  poses.Foremast=[[0,30.4,ship?-8.8:-1],[-54,10,-38]]
+  poses['After mast']=[[0,24,ship?12:23],[36,11,27]]
+  const [beam,height,aft]=ship?[6.55,13.3,21.5]:[7.15,11.2,33]
+  poses['Port Phalanx']=[[-beam,height,aft],[-7,3,8]]
+  poses['Starboard Phalanx']=[[beam,height,aft],[7,3,-8]]
+  poses['Aft mount']=ship?[[0,8.5,57],[-7,8,14]]:[[0,7.8,66.5],[-14,6,11]]
+  poses.Stern=ship?[[0,5,68],[24,18,29]]:[[0,8.3,50],[31,29,37]]
+}
+if(guided){
+  for(const key of Object.keys(poses))if(!poses[key][2])delete poses[key]
+  poses.Profile[0][1]=16
+  guidedViews()
+}
 if(steam||royal){
   if(steam)poses['Forward gun']=[[0,8.1,-43],[12,6,-9]]
   poses.Profile[0][1]=royal?14:16
@@ -84,7 +104,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(sonar){
+  if(guided){
+    guidedViews()
+  }else if(sonar){
     poses['Forward gun']=ship?[[0,6.8,-50],[11,5,-9]]:[[0,6.8,-33],[12,6,-10]]
     poses.Bridge=ship?[[0,11,-21],[22,9,-19]]:[[0,10,-17],[20,9,-19]]
     poses.Mast=ship?[[0,21,-11],[35,11,-27]]:[[0,22,-11],[33,8,-24]]
@@ -123,7 +145,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of sonar?[
+    for(const [xs,ys,zs] of guided?[
+      [[-9,9],[-7,10],[-84,84]],[[-9,9],[10,18],[-36,42]],[[-7,7],[18,41],[-19,30]]
+    ]:sonar?[
       [[-8,8],[-7,9],ship?[-72,72]:[-57,57]],[[-8,8],[9,16],[-32,34]],[[-6,6],[16,36],[-18,24]]
     ]:coastal?[
       [[-5.4,5.4],[-4,6],[-42,42]],[[-5,5],[6,13],[-17,19]],[[-4,4],[13,25],[-11,10]]
@@ -191,7 +215,7 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(steam||royal||coastal||sonar)preset(selected)
+    if(steam||royal||coastal||sonar||guided)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -235,7 +259,7 @@ strong{font:600 13px monospace;letter-spacing:.14em;color:#e8b96d}
 #ships button{font:18px Georgia}
 #ships span{font:12px monospace;letter-spacing:.05em;margin-left:6px}
 small{margin-left:auto;color:#b4c8d2}
-main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,#485a65,#1c2b36 62%,#101e27)}
+main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,${guided?'#758c96,#405765 62%,#192c38':'#485a65,#1c2b36 62%,#101e27'})}
 canvas{display:block;position:absolute;inset:0}
 #status{position:absolute;z-index:1;left:5%;top:5%}
 nav{display:flex;justify-content:center;flex-wrap:wrap;padding:12px 2vw 0;gap:6px}
@@ -257,12 +281,12 @@ header,#ships{justify-content:center;width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
 <header><strong>ABYSS　/　1980s</strong>
-<nav id="ships" aria-label="Escort">
+<nav id="ships" aria-label="${guided?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading both escorts…</span></main>
+<main id="stage"><span id="status" role="status">Loading both ${guided?'cruisers':'escorts'}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 <script type="application/octet-stream" id="first">${data[0]}</script>

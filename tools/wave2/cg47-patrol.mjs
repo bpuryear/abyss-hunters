@@ -8,10 +8,11 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-const kidd=model==='kidd'
+const longEscort=['kidd','belknap','leahy'].includes(model)
 const royal=['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin'].includes(model)
 const escort={
+  belknap:['Belknap',166.7,16.8,4],leahy:['Leahy',162.5,16.2,4],
   leander:['Leander',113.4,13.1,4],kashin:['Kashin',144,15.8,4],
   grisha:['Grisha III',71.2,10.15,3],petya:['Petya',81.8,9.2,2],
   type21:['Type 21',117,12.7,4],bristol:['Bristol',154.5,16.8,6],
@@ -25,7 +26,7 @@ if(escort){
   assert.deepEqual(crossingHull('transit-'+model),{
     model,name:escort[0],nation:soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
-    kind:'ship',year:1987,role:'Escort',shape:'escort'
+    kind:'ship',year:1987,role:['belknap','leahy'].includes(model)?'Cruiser':'Escort',shape:'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
@@ -141,7 +142,7 @@ try{
     await p.selectOption('#orbit',angle)
     if(angle==='beam'||(escort&&angle==='quarter')){
       await tick()
-      await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort&&!kidd?-480:-360})
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort&&!longEscort?-480:-360})
     }
     assert.deepEqual((await frame(angle)).parts,moving.parts)
   }

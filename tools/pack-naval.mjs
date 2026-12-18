@@ -53,15 +53,15 @@ for(const unit of navalRegister){
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
-  const largeEscort=['type21','bristol','leander','kashin'].includes(unit.model)
+  const largeEscort=['type21','bristol','leander','kashin','belknap','leahy'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const cutoff=carrier?2.4:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
-  // On the RN and Soviet escorts, the moving vertices and the static pedestals between
+  // On the guided cruisers and escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
   // while dropping individual fasteners, grips and links on the reduced hull.
   // The narrowest 20 mm trunnion on Leander spans just over .22 m.
-  const movingLimit=unit.model==='leander'?.2:.3
+  const movingLimit=unit.model==='leander' ? .2 : .3
   const stations=largeEscort||coastal?bearing.array.findIndex(v=>v>0):Infinity
   if(largeEscort||coastal)assert(stations>0)
   const large=[],small=[]
