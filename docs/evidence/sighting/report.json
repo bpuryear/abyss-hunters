@@ -1,0 +1,88 @@
+{
+  "sha256": "5fdb2f4566d804356743a31fddd5144520c760d744e9cf1909c156d87fed5fe5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "guide",
+          null
+        ]
+      ],
+      "accepted": "Kelda sighting accepted",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nHunt Petrel\nPursue Kelda\nFrom your 06:00:12 report\nFree patrol\n\nYour sighting replaced Intercept Kelda with this pursuit. Fleet has reacquired the transport. The track expires three minutes after departure. Sink Kelda and return to Faslane.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "sailed": "Kelda\nSelect only\nBoris Chilikin\n03:00\n17.60 km",
+      "reloaded": "Kelda\nSelect only\nBoris Chilikin\n03:00\n17.60 km"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "method": "pointer",
+      "mission": "raider",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "guide",
+          null
+        ]
+      ],
+      "accepted": "Kelda sighting accepted",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nHunt Petrel\nPursue Kelda\nFrom your 06:00:12 report\nFree patrol\n\nYour sighting replaced Intercept Kelda with this pursuit. Fleet has reacquired the transport. The track expires three minutes after departure. Sink Kelda and return to Faslane.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "sailed": "Kelda\nSelect only\nBoris Chilikin\n03:00\n17.60 km",
+      "reloaded": "Kelda\nSelect only\nBoris Chilikin\n03:00\n17.60 km"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

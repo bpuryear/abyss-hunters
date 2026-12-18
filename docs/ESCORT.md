@@ -25,3 +25,30 @@ Two regressions surfaced during development. A Petrel hit could advance Tern wit
 The campaign calendar uses 1984. The Norwegian Sea model library uses the 1987 regional set. Independent inspection of seeds 7 and 8 found the existing [Boris Chilikin](ATLANTIC_PAIR.md) and [Krivak I](KRIVAK.md) meshes on C05 and C06. Tern remains outside the listed targets. The class artwork spans refits and exact 1984 fittings remain unverified.
 
 This is a short scheduled passage. It has no weather-dependent speed, persistent multi-day fleet roster or report submission yet. Keep the next-departure comparison, response and recovery, second hostile group, acceleration, clips, aviation, animation audit, live human trials and M2 performance open.
+
+## What did the sighting change?
+
+[#397 · Observe and return](https://github.com/bpuryear/abyss-hunters/issues/397) builds on 10fe7935. The previous return always filtered orders by losses. Keeping the sighting and submitting it now lead to different playable orders.
+
+In Contacts, select a current Kelda report from Sable and choose [Send Kelda sighting to Fleet](evidence/sighting/1440-contacts.jpg). Selection leaves it in the notebook. [Acceptance](evidence/sighting/1440-accepted.jpg) is explicit, costs no time and survives reload. The crew records both the observation time and the submission time. Only the latter appears on the return and affected order. An expired contact, civilian vessel, unrelated selection or unrefreshed Fleet report cannot be submitted. The first accepted sighting stands for the patrol.
+
+Reid, seed 7, 18 June 1984. Order Sonar at departure, select Kelda at 00:12, send or keep, then order Guide at that same second. Each returned via East at 06:12:35 UTC, hull 100%, zero tonnes, no shots. The Heavy upgrade remains available on both branches.
+
+| Choice | Return | Second departure on 19 June at 06:00 UTC |
+| --- | --- | --- |
+| Keep | [Notebook only](evidence/sighting/notebook.jpg) | [Intercept Kelda](evidence/sighting/notebook-orders.jpg) starts without the track. |
+| Send | [Accepted, Intercept incomplete](evidence/sighting/1920-port.jpg) | [Pursue Kelda](evidence/sighting/1920-orders.jpg) replaces Intercept. Fleet supplies a [fresh track](evidence/sighting/1440-sailed.jpg) for 180 seconds. |
+| Try again after reload | Rejected, identical saved bytes | Same offer, same conditions and inventory as sending once. |
+| Send on the final departure | [Second acceptance](evidence/sighting/terminal.jpg) after an independent track update | Operation over. No further orders. |
+
+Hunt Petrel remains the default when available. Sable starts with no automatic selection. The intelligence changes what the captain knows. The matched controls compare actual ship positions, the civilian convoy and ammunition. The track lapses normally unless updated. A test found that an earlier card's expiry could stop Next Event after an update. Watch retains the historical expiry and the interruption now follows loss of the live track.
+
+### Reproduce the comparison
+
+Run `npm run offline`, `node tools/sighting.mjs` and then `node tools/sighting-returns.mjs` using the same OUT directory. [First replay](evidence/sighting/report.json) covers keyboard on Free patrol at 1440×900 120% and pointer submission on Intercept at 1920×1080 100%. [Control and ending](evidence/sighting/returns.json) use the saved Free patrol branches. The browser plays the submission, save, reload, last second of the hold, review and next departure. The intervening sailing and final return use simulation checkpoints.
+
+[Initial](evidence/sighting/sweep-initial.json) · [Accepted](evidence/sighting/sweep-accepted.json) · [Last second](evidence/sighting/sweep-returning.json) · [In port](evidence/sighting/sweep-port.json) · [Next patrol](evidence/sighting/sweep-pursuit.json) · [Notebook control](evidence/sighting/notebook.json) · [Final return](evidence/sighting/terminal.json)
+
+Run `node --test sighting.test.js report-events.test.js war-*.test.js` for both first assignments, duplicate and stale input, replay, expiry, rejected departures and terminal checks. No extra saved campaign fields are trusted. The journal recreates acceptance and the loader checks that the next assignment was actually offered.
+
+An independent Astra 6.3 reader could not tell whether the first brief's “three-minute report” described age or remaining life. A fresh reader of the revision identified the replaced assignment, expiry, undamaged return and incomplete intercept. They were uncertain about the Heavy upgrade and what happens after expiry. These are internal still readings. Human play, other intelligence requests, repeated campaigns, service delays, active escort responses and native M2 timing remain open.

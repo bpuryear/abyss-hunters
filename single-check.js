@@ -80,7 +80,7 @@ function apply(s,key,value){
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
-  if(key==='survey'||key==='prepare'||key==='updateContact'||key==='chooseRound')return order(s,key,value)
+  if(key==='survey'||key==='prepare'||key==='updateContact'||key==='submitSighting'||key==='chooseRound')return order(s,key,value)
   if(key==='select'){
     if(s.battle.survey164&&!s.contacts.some(v=>v.id===value&&(v.role==='Traffic'||s.battle.seen164[value]===true)))return false
     if(!s.contacts.some(c=>c.id===value))return false

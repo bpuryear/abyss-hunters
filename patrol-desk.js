@@ -85,7 +85,7 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
     if(opener!==$('map'))opener.setAttribute('aria-expanded','true')
     let controls=groups[name]
     if(name==='Contacts'&&!$('boatCommand').hidden){
-      controls=['#surveyStations','#unitList','updateContact','#groupWatch','#shipReading','convoyReport']
+      controls=['#surveyStations','#unitList','updateContact','submitSighting','#groupWatch','#shipReading','convoyReport']
     }
     if(name==='Orders'&&game.classList.contains('sealedHelm'))controls=['watchEvent','changeLane','#orderDetails','brief']
     if(game.classList.contains('waypointPatrol')){

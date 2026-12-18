@@ -63,7 +63,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','prepare','updateContact','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','prepare','updateContact','submitSighting','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -1814,6 +1814,8 @@ function refresh(){
     if(!note.hidden)updateCell(note,s.battle.duty?'Weapons unavailable on this assignment.':'Select a target in Contacts.')
   }
   // Report expiry can retire a button while the crew is still on watch.
+  if(shell&&priorFocus===act('submitSighting')&&(priorFocus.hidden||priorFocus.disabled))
+    $('deskClose').focus({preventScroll:true})
   if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
     $('weaponTarget').focus()
   const canAdvance=paused&&!seeking&&!s.result&&!!s.battle?.assigned
@@ -3073,6 +3075,11 @@ const actions={
   },
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
+  },
+  submitSighting:()=>{
+    if(!order(s,'submitSighting',s.battle.selected))return
+    crewSound('crewAck','Kelda sighting accepted')
+    refresh()
   },
   updateContact:()=>{
     if(!order(s,'updateContact',s.battle.selected))return

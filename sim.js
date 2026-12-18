@@ -1,4 +1,4 @@
-import {updateContact,chooseRound} from './contact-watch.js'
+import {updateContact,chooseRound,localSighting} from './contact-watch.js'
 import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
@@ -142,6 +142,13 @@ export function order(s,key,value) {
     return true
   }
   if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
+  if(key==='submitSighting'){
+    const card=localSighting(s,value)
+    if(!card||s.battle.career.sighting)return false
+    s.battle.career.sighting={id:card.id,observed:card.time,time:s.time}
+    report(s,'Fleet · Kelda sighting accepted.')
+    return true
+  }
   if(key==='updateContact')return updateContact(s,value)
   if(key==='chooseRound')return chooseRound(s,value)
   if(key==='survey')return beginSurvey(s,value)

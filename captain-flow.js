@@ -117,12 +117,12 @@ export function captainFlow(show,launch,button,home){
   }
   function orders(slot,sail,cancel){
     const sunk=slot.reports.flatMap(r=>r.sunk)
-    const choices=availableOrders(sunk)
+    const choices=availableOrders(sunk,slot.reports[0])
     const preview=assignmentState(slot,choices[0])
     show('War orders',`<div class="warOrders departure">
       ${letterhead(campaignStamp(preview,true),slot.career.name)}
       ${sunk.length?'<p>'+targets[sunk[0]].name+' confirmed sunk on the previous patrol.</p>':''}
-      <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+'</button>').join('')}</div>
+      <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>From your '+utc(slot.reports[0].sighting.time,true)+' report</small>':'')+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
       <div class="warRow"><strong>Return via either exit</strong><span>${duration(preview.deadline)} available</span></div>
       <p>${warInventory(preview.battle)}</p>
@@ -159,8 +159,8 @@ export function captainFlow(show,launch,button,home){
     const sunk=reports.flatMap(r=>r.sunk)
     const total=displacement(sunk).toLocaleString('en-GB')
     const record=reports.map((r,i)=>`<section>
-      <div class="warRow"><strong>${18+i} Jun · ${warOrders[r.mission].title}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
+      <div class="warRow"><strong>${18+i} Jun · ${warOrders[r.mission].title}${warOrders[r.mission].id&&!r.sunk.includes(warOrders[r.mission].id)?' incomplete':''}</strong><span>${duration(r.time)}</span></div>
+      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time,true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`).join('')
     const next=!last.exit?'No further orders.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. Surviving enemy vessels remain at sea.':

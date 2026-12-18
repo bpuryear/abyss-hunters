@@ -6,6 +6,15 @@ export function canUpdate(s,unit){
   return !!(b.career?.war&&!s.result&&unit&&unit.role!=='Traffic'&&unit.kind!=='site'&&
     unit.loss!==2&&b.seen164[unit.id]===true)
 }
+// Only a current report made by Sable can be sent. Selection alone is
+// neither a sighting nor a submission. Never echo Fleet's opening report.
+export function localSighting(s,id){
+  const b=s.battle
+  if(id!=='C05'||b?.selected!==id||!b.career?.war||s.result||
+    !b.seen164[id]||!(b.reportUntil?.[id]>s.time))return
+  const card=b.reports166.find(r=>r.id===id)
+  if(card&&card.station!=='Fleet'&&s.contacts.some(v=>v.id===id&&v.loss!==2))return card
+}
 export function updateContact(s,id){
   const b=s.battle
   if(!b||b.observation||id!==b.selected)return false

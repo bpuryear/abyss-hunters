@@ -2,7 +2,7 @@ import {contactStatus} from './contact-status.js'
 import {targets} from './war-patrol.js'
 import {available,prepSeconds} from './breakwater.js'
 import {clock} from './operations.js'
-import {canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
+import {localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
 const names={single:'Single',heavy:'Heavy',vls:'VLS'}
 const costs={
@@ -17,7 +17,12 @@ const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 export function updateLaunch(s,$,act,paused,following){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
-  if(panel.hidden)return
+  if(panel.hidden){
+    // These controls live in Contacts, outside the weapon drawer.
+    act('submitSighting').hidden=true
+    act('updateContact').hidden=true
+    return
+  }
   const v=s.contacts.find(v=>v.id===b.selected)
   const prep=b.prepared,flight=b.committed
   const target=targets[flight??prep?.id??v?.id]
@@ -32,6 +37,10 @@ export function updateLaunch(s,$,act,paused,following){
   back.hidden=!prep||same
   if(!back.hidden)text(back,'Select '+target.name+' in Contacts')
   const left=b.reportUntil?.[v?.id]-s.time
+  const send=act('submitSighting')
+  send.hidden=!localSighting(s,b.selected)
+  send.disabled=!!b.career.sighting
+  if(!send.hidden)text(send,send.disabled?'Kelda sighting accepted':'Send Kelda sighting to Fleet')
   const job=b.observation
   track.hidden=!canUpdate(s,v)&&!job?.id
   track.disabled=!!job||left<=updateSeconds

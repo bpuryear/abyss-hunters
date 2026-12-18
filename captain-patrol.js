@@ -1,3 +1,4 @@
+import {appendReport} from './ledger166.js'
 import {assignPassage} from './escort-passage.js'
 import {placeFleet} from './coast-motion.js'
 import {warOrders,targets} from './war-patrol.js'
@@ -34,6 +35,15 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     if(escortClock){
       b.passage=assignPassage(s.contacts,seed,!!larkSailing)
       if(b.passage)placeFleet(s)
+    }
+    if(mission==='pursuit'){
+      if(!larkSailing||!escortClock)throw Error('Pursuit requires a second departure')
+      // Yesterday's coordinates are stale. Fleet watch supplies a new report
+      // on today's group, with the normal expiry and no automatic selection.
+      appendReport(s,'Fleet',s.contacts.find(v=>v.id===target))
+      b.seen164[target]=true
+      b.reportUntil={[target]:180}
+      b.discovery='Fleet · Kelda reported'
     }
     b.rival=target?targets[target].name:'Free hunt'
     b.assignmentDue=s.deadline
