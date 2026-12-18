@@ -3,7 +3,7 @@ import {drawReturnChart} from './return-chart.js'
 import {campaignStamp,duration,nextMorning,patrolBudget} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
-import {loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
+import {captainKey,loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,secondBoard} from './captain-ui.js'
 import {careerTask,statementNotice} from './captain-watch.js'
 import {startWarPatrol,startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
@@ -101,14 +101,35 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   return summary.join(' · ')+'\n'+watch.join(' · ')
 }
 
+function warHint({career,replay,reports}){
+  const boat='Commander '+career.name+' · HMS Sable · '
+  if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
+  const s=replay.state
+  return boat+warOrders[s.battle.career.mission].title+' · '+campaignStamp(s)+'\n'+
+    s.goal.name+' selected · '+patrolBudget(s)+' remaining · VLS '+(s.battle.vlsSpent?'spent':'1 ready')
+}
+
 export function captainFlow(show,launch,button,home){
-  let captain,expected
+  let captain,expected,preview
+  function dismissPreview(){preview=undefined}
   function refresh(){
+    dismissPreview()
     const slot=loadCaptain()
+    if(slot.career?.version===2)preview=slot
     const resume=document.getElementById('continueCareer')
     resume.hidden=!slot.career&&!(slot.error&&slot.raw)
-    resume.dataset.hint=slot.career?.version===2?'Commander '+slot.career.name+' · HMS Sable · '+(slot.replay?
-      warOrders[slot.replay.state.battle.career.mission].title+' · '+campaignStamp(slot.replay.state)+' · VLS '+(slot.replay.state.battle.vlsSpent?'spent':'1 ready'):tourOver(slot.reports)?'Operation report':'Faslane · Patrol report'):campaignHint(slot)
+    resume.dataset.hint=preview?warHint(slot):campaignHint(slot)
+  }
+  function takePreview(){
+    // Launch mutates the replay. Transfer ownership only once and only if
+    // storage still contains the exact journal validated for the title.
+    const slot=preview
+    dismissPreview()
+    if(!slot)return loadCaptain()
+    let raw
+    try{raw=globalThis.localStorage.getItem(captainKey)}
+    catch{return {}}
+    return raw===slot.raw?slot:loadCaptain({getItem:()=>raw})
   }
   let war
   function create(name='',priorSeed=7,back){
@@ -220,7 +241,7 @@ export function captainFlow(show,launch,button,home){
     primary.focus()
   }
   function resume(){
-    const slot=loadCaptain()
+    const slot=takePreview()
     if(!slot.career)return show('Campaign unavailable','<p>The saved patrol is missing or unreadable. No checkpoint has been changed.</p>')
     captain=slot.career
     expected=slot.raw
@@ -434,5 +455,5 @@ export function captainFlow(show,launch,button,home){
     if(captain.ending)return retrospective(show,captain,home)
     port()
   }
-  return {create,resume,refresh,pause,save,result,record,get commander(){return captain.name}}
+  return {create,resume,refresh,dismissPreview,pause,save,result,record,get commander(){return captain.name}}
 }

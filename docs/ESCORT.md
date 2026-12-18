@@ -279,3 +279,20 @@ The grounding left fractional hull damage. Show the whole percentage used by Sys
 Run `npm run offline`, then `OUT=results/overrun node tools/faslane-service.mjs --late`. Use the same script with --late --baseline and BUILD pointing at the old offline file for the control. Run without flags for the [eight ordinary returns](evidence/faslane-overrun/regular.json). The production build and 43 tests passed with `node --test faslane-service.test.js war-*.test.js sighting.test.js captain-clock.test.js`.
 
 Run `node tools/faslane-deadline.mjs` for a separate [clock comparison](evidence/faslane-overrun/clock.json). Hold zero speed from the browser departure. The [last-second save](evidence/faslane-overrun/last.json) restored the full state at 05:59:59 on 20 June. Both branches went overdue one tick later at 06:00:00. This covers 76,400 simulated seconds in Node. Continuous browser and native Mac endurance remain open.
+
+## Continue with one second left
+
+[Old title](evidence/last-watch/before-title.jpg) · [New title](evidence/last-watch/after-title.jpg) · [Old chart](evidence/last-watch/before-paused.jpg) · [New chart](evidence/last-watch/after-paused.jpg) · [Reloaded report](evidence/last-watch/report.jpg)
+
+Reid’s [Hunt Petrel journal](evidence/faslane-overrun/last.json) at 05:59:59 UTC on 20 June placed Sable 36.4 km north of the origin after a long drift. Continue reopened the departure area. Sable’s label was absent on both desktop charts. Wartime Continue now frames Sable once if she is outside the nominal 40 × 26 km opening area. Ordinary chart Reset and Home retain their original behavior. The [prepared order and neutral inspection](evidence/last-watch/inspection.json) passed at both sizes.
+
+The preview already reconstructs the journal. Continue can take that verified wartime state once after checking the exact stored bytes again. The tests exercise a replaced journal, deletion, corruption, blocked reads and a second launch after live state mutation. A masked Astra reader identified Sable and Hunt Petrel on both title screens. Only the revised one let them identify East and one second remaining. They could not infer what happens at expiry. After the last tick, Continue now says Command lost.
+
+| Synchronous Continue click handler | [2e92d431](evidence/last-watch/before.json) | [Revised](evidence/last-watch/after.json) |
+| --- | ---: | ---: |
+| Pointer, 1440×900 at 120% | 1547 ms | 504 ms |
+| Enter, 1920×1080 at 100% | 1360 ms | 410 ms |
+
+One sample per build and size in Linux Chromium. Timings exclude paint and initial title load. Cold title still reconstructs the journal, taking about 3.0–3.3 seconds to show Continue on the revised runs. The preview retains that replay in memory until consumed or dismissed. All four runs preserved the paused save, matched the orders and terminal report text, and produced the same journal hash at tick 76,400. Reopening that report left the journal unchanged. This tests a long saved history and one live tick. Continuous browser endurance and M2 performance remain open.
+
+Run `npm run offline`, then `node tools/last-watch.mjs` and `node tools/chart-orders.mjs`. For the old control set BUILD to the 2e92d431 offline file and use `node tools/last-watch.mjs --baseline` with a separate OUT directory. The production build and 119 tests passed with `node --test war-*.test.js *chart*.test.js faslane-service.test.js captain-clock.test.js`.

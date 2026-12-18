@@ -109,6 +109,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   function adjust(action,state,id){
     if(['frame','pair','hulls'].includes(action))tracked=id
     cancelDrag()
+    if(action==='resume'){
+      bluewater=!!state.battle.bluewater
+      localView()
+      // The default patrol frame covers 40 × 26 km. A long drift can
+      // leave Sable outside it. Reframe once, without locking chart follow.
+      if(bluewater&&(Math.abs(state.x-focus.x)>20000||Math.abs(state.y-focus.y)>13000))
+        focus={x:state.x,y:state.y}
+      return
+    }
     if(action==='reset')bluewater=!!state?.battle?.bluewater
     waypointSlot=null
     if(action==='coast'){

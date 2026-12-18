@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {captainFlow} from './captain-flow.js'
 import assert from 'node:assert/strict'
 import {loadCaptain,saveWar} from './captain-save.js'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -84,4 +85,44 @@ test('a new sweep after an old return carries the loss and the spent Heavy round
     assert.equal(stocked(s.battle,'single'),true)
   }
   assert.equal(save(next).raw,next.raw)
+})
+
+test('Continue checks the current bytes and never launches a consumed preview twice',t=>{
+  let raw=pending,blocked=false
+  const resumeButton={dataset:{}},launched=[],messages=[]
+  const storage={
+    getItem(){if(blocked)throw Error('storage unavailable');return raw},
+    setItem(){assert.fail('Continue must not write')}
+  }
+  for(const [key,get] of Object.entries({document:()=>({getElementById:()=>resumeButton}),localStorage:()=>storage})){
+    const prior=Object.getOwnPropertyDescriptor(globalThis,key)
+    Object.defineProperty(globalThis,key,{configurable:true,get})
+    t.after(()=>prior?Object.defineProperty(globalThis,key,prior):delete globalThis[key])
+  }
+  const flow=captainFlow(title=>messages.push(title),(_,__,r)=>launched.push(r))
+  flow.refresh()
+  assert.match(resumeButton.dataset.hint,/HMS Sable.*Intercept Kelda/)
+  assert.match(resumeButton.dataset.hint,/East exit selected/)
+  flow.resume()
+  assert.equal(launched[0].state.time,191)
+  launched[0].state.time++
+  launched[0].inputs.length=0
+  flow.resume()
+  assert.equal(launched[1].state.time,191)
+  assert.ok(launched[1].inputs.length)
+  flow.refresh()
+  raw=selected
+  flow.resume()
+  assert.equal(launched[2].state.time,193)
+  for(const value of [null,'{','blocked','getter']){
+    raw=pending
+    flow.refresh()
+    raw=value
+    blocked=value==='blocked'
+    if(value==='getter')Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('disabled')}})
+    flow.resume()
+    assert.equal(messages.pop(),'Campaign unavailable')
+    assert.equal(launched.length,3)
+    blocked=false
+  }
 })

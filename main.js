@@ -999,6 +999,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[],pilotCase=null,crewNotice
 function start(state,restored=null){
+  career.dismissPreview()
   quickPatrol=false
   clearCaption()
   restoreChartFocus=false
@@ -1061,7 +1062,7 @@ function start(state,restored=null){
   document.querySelector('aside').scrollTo(0,0)
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
-  map.setInset(false);map.adjust('reset',s)
+  map.setInset(false);map.adjust(restored&&s.battle?.career?.war?'resume':'reset',s)
   if(s.battle?.duty&&!s.battle.secured)map.adjust('duty',s)
   view(false);sound.cue('start');refresh()
   if(restored&&s.single)act(shell?'external':'chart').focus({preventScroll:true})
