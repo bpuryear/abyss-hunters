@@ -252,11 +252,13 @@ def draw(key,z):
     finish(0,-5,z+22.11,(limits,mounts))
 
 
-def bake_recesses(strength=.47,reach=1.55,deck_height=None,freeboard=False):
+def bake_recesses(strength=.47,reach=1.55,deck_height=None,freeboard=False,paint_faces=None):
     """Short-range ambient occlusion in the existing paint layer, at export only."""
     from mathutils.bvhtree import BVHTree
     from mathutils.geometry import normal
-    tree=BVHTree.FromPolygons(base.v,base.f)
+    # A painted stroke should not shadow the plating beneath it.
+    faces=base.f if not paint_faces else [f for i,f in enumerate(base.f) if i not in paint_faces]
+    tree=BVHTree.FromPolygons(base.v,faces)
     # Fixed low-discrepancy directions keep rebuilds deterministic.
     rays=[]
     for i in range(32):

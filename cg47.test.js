@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -29,6 +29,11 @@ test(label+' trains and elevates all mounts without moving the hull',()=>{
       i%3===1&&Math.abs(v-moving[0][barrel*3+i])>.05)
     assert.ok(pitched,'elevation changes at vertex range '+barrel+'–'+end)
     assert.ok(g.index.array.some(v=>v>=barrel&&v<end))
+    last=end
+  }
+  for(const {range:[begin,end]} of hulls[model].scanners??[]){
+    assert.equal(begin,last)
+    assert.notDeepEqual(rest[0].subarray(3*begin,3*end),moving[0].subarray(3*begin,3*end))
     last=end
   }
   const lift=hulls[model].lift
@@ -93,6 +98,7 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
+  ['kiev',[0,0,1,0,-1,-1,-1,-1,1,1,1,1]],
   ['forrestal',[1,-1,1,-1,-1,1]],['kittyhawk',[1,-1,1,-1,1,-1]],
   ['cimarron',[0,0,0,-1,-1,-1,-1,0,0,1,1,1,1]],
   ['lst',[0,0,-1,-1,-1,-1,1,1,1,1]],
@@ -115,7 +121,8 @@ for(const [model,axes] of [
   assert.deepEqual(batteries.map(b=>b.side??0),axes)
   const visible=g.index.array.subarray(0,g.drawRange.count)
   for(const {range:[first,pivot,end],side,base} of batteries){
-    if(model==='essex'&&!side)assert.equal(base[0],15)
+    if(model==='kiev'&&!side&&base[0])assert.equal(base[0],9)
+    else if(model==='essex'&&!side)assert.equal(base[0],15)
     else if(model==='cimarron'&&!side&&base[0])assert.ok([4,6].includes(Math.abs(base[0])))
     else assert.equal(Math.sign(base[0]),side??0)
     assert.ok(visible.some(i=>i>=first&&i<pivot))
@@ -176,5 +183,41 @@ test('LST-340 presents the six canvas roofs to the camera from above',()=>{
       faces++
     }
     assert.equal(faces,20)
+  }
+})
+
+test('Kiev preserves both painted 051s across the hull knuckle in the reduced draw',()=>{
+  const root=navalModel({model:'kiev'})
+  const {geometry:g}=root.children[0]
+  const {position:p,color:c}=g.attributes
+  for(const full of [true,false]){
+    root.userData.detail(full)
+    for(const side of [-1,1]){
+      const strokes=[],shell=[]
+      for(let i=0;i<g.drawRange.count;i+=3){
+        const a=g.index.array[i],b=g.index.array[i+1],d=g.index.array[i+2]
+        if(p.getX(a)*side<10)continue
+        const tri=[a,b,d]
+        if(tri.every(j=>p.getZ(j)<-57&&p.getZ(j)>-69&&p.getY(j)>3&&p.getY(j)<9&&c.getX(j)>.7))
+          strokes.push(tri)
+        else if(tri.some(j=>p.getZ(j)<-57)&&tri.some(j=>p.getZ(j)>-69)&&tri.some(j=>p.getY(j)<9))
+          shell.push(tri)
+      }
+      assert.equal(strokes.length,186)
+      // Interpolate the hull at each painted triangle's centre. Projecting
+      // only the ends of a long stroke can bury its middle in the plating.
+      for(const tri of strokes){
+        const mean=f=>tri.reduce((v,j)=>v+f.call(p,j)/3,0)
+        const x=mean(p.getX),y=mean(p.getY),z=mean(p.getZ)
+        const area=(a,b)=>(p.getY(a)-y)*(p.getZ(b)-z)-(p.getZ(a)-z)*(p.getY(b)-y)
+        let surface=-Infinity
+        for(const [a,b,d] of shell){
+          const u=area(b,d),v=area(d,a),w=area(a,b),sum=u+v+w
+          if(!sum||Math.min(u/sum,v/sum,w/sum)<0)continue
+          surface=Math.max(surface,side*(u*p.getX(a)+v*p.getX(b)+w*p.getX(d))/sum)
+        }
+        assert.ok(side*x-surface>.01&&side*x-surface<.15,'exposed paint '+[x,y,z,surface])
+      }
+    }
   }
 })
