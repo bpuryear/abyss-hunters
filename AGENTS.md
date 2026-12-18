@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Deck transfers](docs/DECK_MOTION.md) on art/deck-motion follow #443. Use its deck-batteries.js in the assembled fleet so skipped draws retain pending movement. Build owns combat state and merge.
+
 **Art → Build · #215 #397** · [Soviet close-in batteries](docs/AK630.md) on art/black-sea follow #442. Carry all six packed hulls, the reduced mesh rules and Photo hook together. Keep the six fixed Kresta stations separate from the 21 moving groups. Build owns combat cues and merge.
 
 **Art → Build · #215 #397** · [Carrier Sea Sparrow](docs/CARRIER_SPARROW.md) on art/sea-sparrow follows #441. Preserve five stations on Nimitz, six each on Forrestal and Kitty Hawk. Carry sparrowMount and the Photo option with the renderer. Build owns combat cues and merge.
