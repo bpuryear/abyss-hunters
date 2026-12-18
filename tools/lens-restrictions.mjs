@@ -7,6 +7,7 @@ import {startCareerPatrol} from '../captain-patrol.js'
 import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
+import {defaultKeys,keyLabels} from '../shortcuts.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/lens-restrictions'
@@ -35,10 +36,11 @@ assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
 const report={sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale){
-  const row={width,height,scale}
+  const keys=width===1920?{...defaultKeys,scope:'KeyX'}:defaultKeys
+  const row={width,height,scale,scope:keyLabels(keys).scope}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
-    {name:'options',value:JSON.stringify({scale,muted:true})},{name:captainKey,value:store.raw}
+    {name:'options',value:JSON.stringify({scale,muted:true,keys})},{name:captainKey,value:store.raw}
   ]}]}})
   p.setDefaultTimeout(90000)
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -52,7 +54,7 @@ async function play(width,height,scale){
     const button=p.locator(action(name))
     assert.ok(await button.isVisible())
     assert.ok(await button.isDisabled())
-    assert.match(await button.innerText(),/Leave lens for VLS/i)
+    assert.match(await button.innerText(),name==='fire'?/VLS · Review only/i:/^Leave lens for VLS/i)
   }
   async function view(){
     await p.clock.fastForward(100)
@@ -69,9 +71,12 @@ async function play(width,height,scale){
     assert.equal(await p.getAttribute(unit(id),'aria-pressed'),'true')
     assert.match(await p.innerText('#weaponTarget'),/Order · Kelda/)
     assert.ok(await p.isVisible(action('standDown')+':enabled'))
+    assert.match(await p.innerText(action('standDown')),/Keep round/i)
     assert.ok(!await p.isVisible(action('fire')+':enabled'))
     row[stage]=await p.innerText('#tubeNote')
-    assert.equal(row[stage],'VLS loaded · Review only in lens')
+    assert.match(row[stage],/VLS loaded/)
+    assert.match(row[stage],/Weapons/)
+    assert.ok(row[stage].includes('['+row.scope+']'),row[stage])
     await shot(stage)
   }
   try{
@@ -95,6 +100,24 @@ async function play(width,height,scale){
     await use('#contactToggle')
     await restricted('fire')
     await check('loaded','C05')
+    await p.keyboard.down(keys.scope)
+    await p.clock.fastForward(100)
+    row.leftLens=!await p.isVisible('#game.scoping')
+    assert.ok(row.leftLens,'Scope key should leave lens with Weapons and Contacts open')
+    await p.keyboard.down(keys.scope)
+    await p.clock.fastForward(100)
+    assert.ok(!await p.isVisible('#game.scoping'))
+    assert.ok(await p.isVisible('#game:not(.exterior) #map'))
+    assert.ok(await p.isVisible('#weaponDrawer'))
+    assert.ok(await p.isVisible(action('fire')+':enabled'))
+    assert.ok(await p.isVisible(paused))
+    assert.equal(await p.innerText('#clock'),'00:40')
+    await shot('chart-return')
+    await p.keyboard.up(keys.scope)
+    await p.keyboard.press(keys.scope)
+    assert.deepEqual(await view(),row.aim)
+    if(!await p.isVisible(unit('P8')))await use('#contactToggle')
+    await restricted('fire')
     assert.match(await p.innerText(unit('P8')),/Transit|Traffic/i)
     await use(unit('P8'))
     await check('neutral','P8')

@@ -90,7 +90,7 @@ async function play(width,height,scale){
       await p.keyboard.press('p')
       assert.ok(await p.isVisible('#game.photo'))
       await p.keyboard.press('Escape')
-      assert.equal(await p.textContent(track),'Return to lens [Home]')
+      assert.equal(await p.textContent(track),'Return to lens · 2× [Home]')
       await use('#contactToggle')
       const neutral='#unitList [data-unit=P8]'
       row.cue=await p.textContent(neutral)
@@ -151,7 +151,7 @@ async function play(width,height,scale){
       await frame()
       assert.ok(await p.isVisible('#game.exterior:not(.scoping)'))
       assert.ok(await p.isHidden('#glass'))
-      assert.equal(await p.textContent(track),'Return to lens [Home]')
+      assert.equal(await p.textContent(track),'Return to lens · 2× [Home]')
       if(mode==='pointer'){
         await shot('follow')
         await use(track)

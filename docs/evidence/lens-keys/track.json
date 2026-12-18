@@ -1,0 +1,99 @@
+{
+  "baseline": false,
+  "impact": false,
+  "sha256": "4cb180aa923fee57df797eb5ed50f6215c74d08e1d7ab6b59cfde2d5136ac702",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "controls": [
+        {
+          "id": "trackWeapon",
+          "label": "Track weapon [W]",
+          "blocked": null
+        },
+        {
+          "id": "scopeLeft",
+          "label": "←",
+          "blocked": null
+        },
+        {
+          "id": "scopeRight",
+          "label": "→",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomOut",
+          "label": "−",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomIn",
+          "label": "+",
+          "blocked": null
+        },
+        {
+          "id": "scopeExit",
+          "label": "Leave lens [F]",
+          "blocked": null
+        }
+      ],
+      "returns": [
+        "pointer",
+        "keyboard"
+      ],
+      "save": "1391a803b199e2dc53defe026635d5bf997b413acc637a5b31aaafd72fe4b599",
+      "inventory": "5 torpedoes · 1 VLS"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "controls": [
+        {
+          "id": "trackWeapon",
+          "label": "Track weapon [W]",
+          "blocked": null
+        },
+        {
+          "id": "scopeLeft",
+          "label": "←",
+          "blocked": null
+        },
+        {
+          "id": "scopeRight",
+          "label": "→",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomOut",
+          "label": "−",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomIn",
+          "label": "+",
+          "blocked": null
+        },
+        {
+          "id": "scopeExit",
+          "label": "Leave lens [F]",
+          "blocked": null
+        }
+      ],
+      "returns": [
+        "pointer",
+        "keyboard"
+      ],
+      "save": "1391a803b199e2dc53defe026635d5bf997b413acc637a5b31aaafd72fe4b599",
+      "inventory": "5 torpedoes · 1 VLS"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

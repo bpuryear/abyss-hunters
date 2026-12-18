@@ -933,3 +933,17 @@ Three distinct checks use the muted offline build in Chromium at 1440×900 with 
 - [VLS review](evidence/lens-return/vls.json) · `node tools/lens-restrictions.mjs`. A neutral inspection previously suggested reselecting Kelda would enable launch. The revised lens states that VLS is review only. Inspect Traffic, reselect Kelda, stand down and prepare Single. Replay checks six torpedoes, unspent VLS and no launch.
 
 An independent reader understood that Sable retained the helm, Home led back to the lens and reselecting Kelda would review the same order. They could not predict whether zoom would persist, where to launch the VLS or what the report would say. This was a screenshot review. Human comprehension, performance on M2 and other hulls remain open.
+
+## Can I leave the lens with Weapons open?
+
+[#73](https://github.com/bpuryear/abyss-hunters/issues/73) · [Loaded](evidence/lens-keys/1440-loaded.jpg) · [Inspecting traffic](evidence/lens-keys/1920-neutral.jpg) · [Back on the chart](evidence/lens-keys/1920-chart-return.jpg) · [Home destination](evidence/lens-keys/1440-follow.jpg)
+
+At a3c65a39 the visible Leave lens key [failed](evidence/lens-keys/before.json) while Weapons and Contacts were open. The keyboard handler now accepts that station switch during order review. Escape and arrow keys still belong to the panel. Weapon status shows the captain’s binding and where to launch. A spent round, a submarine contact and a report with too little time keep their specific explanations.
+
+Use `npm run offline`, then run each check separately in muted Chromium with software WebGL.
+
+- [Review](evidence/lens-keys/vls.json) · `node tools/lens-restrictions.mjs`. Start paused at 00:40 with Kelda selected. Press F at 1440×900 and 120% text, or the remapped X at 1920×1080 and 100%. Hold through a repeat, verify one exit with Weapons open and launch still requiring a separate action, then reenter. Inspect traffic, reselect Kelda and stand down. The VLS round remains available. A new Single order starts its own preparation. The replay contains no fire command.
+- [Home](evidence/lens-keys/track.json) · `node tools/lens-launch.mjs`. Follow the shot from 041° and 2×. Check the displayed return zoom and compare the restored view with the original by pointer and keyboard.
+- [Impact](evidence/lens-keys/impact.json) · `node tools/lens-launch.mjs --impact`. Verify the return label after a Photo visit and the same optics after the impact camera ends.
+
+The first independent reader found a disabled control that sounded actionable. It now says VLS · Review only. A second reader located the separate Weapons action and predicted the 2× return. They understood that Stand down retained the round but were unsure about loaded status. It cancels preparation, so another order needs fresh preparation. These were screenshot readings. Human play and native M2 tests remain open.

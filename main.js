@@ -1857,9 +1857,9 @@ function refresh(){
   fold.setAttribute('aria-expanded',String(film?filmDetails:!$('game').classList.contains('folded')))
   if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
     fold.focus({preventScroll:true})
-  updateWake(s,$,act,paused,inWake(),scope.following)
+  updateWake(s,$,act,paused,inWake(),scope.returnZoom)
   updateBoatCommand(shell&&!!s.battle?.career?.war)
-  updateLaunch(s,$,act,paused,inWake(),scope.active)
+  updateLaunch(s,$,act,paused,inWake(),scope.active,keys.scope)
   if(shell&&$('boatCommand').hidden){
     const note=$('weaponDuty')
     note.hidden=!act('fire').hidden
@@ -3839,7 +3839,11 @@ document.onkeydown=e=>{
     if(!e.repeat)$('closeSights').click()
     return
   }
-  if(!photo&&!station&&$('weaponDrawer').hidden&&$('patrolDesk').hidden&&!listening&&scope.key(e,prefs.keys)){
+  // The lens button stays visible during order review. Its binding must
+  // work there too, without taking Escape or arrows from an open drawer.
+  const deskClear=$('patrolDesk').hidden
+  const lensKey=e.code===prefs.keys.scope&&(deskClear||$('patrolDesk').dataset.page==='Contacts')
+  if(!photo&&!station&&!listening&&(lensKey||deskClear&&$('weaponDrawer').hidden)&&scope.key(e,prefs.keys)){
     e.preventDefault()
     return
   }

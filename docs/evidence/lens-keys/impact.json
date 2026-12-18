@@ -1,0 +1,29 @@
+{
+  "baseline": false,
+  "impact": true,
+  "sha256": "4cb180aa923fee57df797eb5ed50f6215c74d08e1d7ab6b59cfde2d5136ac702",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "cue": "TrafficSelect & return to lensRoyal Viking StarObservation only6.81 km",
+      "impact": "TARGET · KELDACAMERA\nImpact camera",
+      "restored": "Bearing 041° · 2×"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "cue": "TrafficSelect & return to lensRoyal Viking StarObservation only6.81 km",
+      "impact": "TARGET · KELDACAMERA\nImpact camera",
+      "restored": "Bearing 041° · 2×"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

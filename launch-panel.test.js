@@ -7,14 +7,14 @@ import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
 import {preparedSummary,updateLaunch} from './launch-panel.js'
 
-function panel(s,scoping=false){
+function panel(s,scoping=false,key){
   const fields={}
   function get(id){
     return fields[id]??={lastElementChild:{},classList:{toggle(key,value){this[key]=value}},
       setAttribute(){},removeAttribute(){}}
   }
   const before=structuredClone(s)
-  updateLaunch(s,get,get,true,false,scoping)
+  updateLaunch(s,get,get,true,false,scoping,key)
   assert.deepEqual(s,before)
   return fields
 }
@@ -40,7 +40,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
   assert.match(loaded.tubeNote.textContent,/loaded · Reselect to enable launch/)
-  assert.equal(panel(s,true).tubeNote.textContent,kind==='vls'?'VLS loaded · Review only in lens':loaded.tubeNote.textContent)
+  assert.equal(panel(s,true).tubeNote.textContent,kind==='vls'?'VLS loaded · Reselect Kelda, then leave lens [F] to launch in Weapons':loaded.tubeNote.textContent)
   assert.ok(loaded.tubeMeter.hidden&&loaded.orderTrack.hidden)
   const urgent=structuredClone(s)
   urgent.battle.reportUntil.C05=s.time+13
@@ -66,7 +66,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   const lens=panel(s,true)
   assert.equal(lens.fire.disabled,kind==="vls")
   assert.ok(!lens.standDown.hidden)
-  if(kind==="vls")assert.equal(lens.fire.textContent,"Leave lens for VLS")
+  if(kind==="vls")assert.equal(lens.fire.textContent,"VLS · Review only")
   assert.ok(ready.ownWeapons.classList.ordering&&ready.ownWeapons.classList.ready)
   assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready · Kelda')
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)
@@ -267,4 +267,21 @@ test('Weapons shows a live deadline only for an identified target that has not s
   kelda.loss=0
   delete b.seen164.C05
   assert.ok(panel(s).weaponWindow.hidden)
+})
+
+test('lens exit advice uses the binding and yields to existing VLS restrictions',()=>{
+  const {s,b,until}=preparedPatrol('vls')
+  until(b.prepared.readyAt)
+  assert.equal(panel(s,true,'X').tubeNote.textContent,'VLS loaded · Leave lens [X] to launch in Weapons')
+  assert.ok(order(s,'prepare','cancel'))
+  const lens=()=>panel(s,true,'X').prepareVls.textContent
+  assert.equal(lens(),'Leave lens for VLS [X]')
+  b.vlsSpent=true
+  assert.equal(lens(),'VLS spent')
+  b.vlsSpent=false
+  b.reportUntil.C05=s.time+8
+  assert.match(lens(),/Need >8 s/)
+  b.reportUntil.C05=s.time+30
+  s.contacts.find(v=>v.id==='C05').kind='sub'
+  assert.equal(lens(),'VLS · Surface only')
 })

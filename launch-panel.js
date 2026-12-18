@@ -60,7 +60,7 @@ export function preparedSummary(s){
 
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
-export function updateLaunch(s,$,act,paused,following,scoping=false){
+export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'){
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
   if(panel.hidden){
@@ -78,9 +78,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false){
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
   const restricted=scoping&&prep?.kind==='vls'
+  const leaveLens='Leave lens ['+scopeKey+']'
   fire.disabled=!canLaunch||restricted
   if(flight)fire.textContent='Report in '+clock(b.pending-s.time)
-  else if(restricted)fire.textContent='Leave lens for VLS'
+  else if(restricted)fire.textContent='VLS · Review only'
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
@@ -131,7 +132,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false){
     button.title=costs[kind]
     const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s prep · 1 left'):
       kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s prep'
-    text(button,scoping&&kind==='vls'?'Leave lens for VLS':offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
+    text(button,scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
   }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')
@@ -151,7 +152,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false){
     const reason=b.incoming.phase==='miss'?'Evade launch hold':'Sable evading'
     note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s'].filter(Boolean).join(' · ')
   }
-  else if(restricted)note=(ready?'VLS loaded':'VLS preparing')+' · Review only in lens'
+  else if(restricted){
+    const next=same?leaveLens:'Reselect '+target.name+', then leave lens ['+scopeKey+']'
+    note=(ready?'VLS loaded':'VLS preparing')+' · '+next+(ready?' to launch in Weapons':' to review in Weapons')
+  }
   else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
@@ -163,8 +167,8 @@ export function updateLaunch(s,$,act,paused,following,scoping=false){
   else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
   else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
-  else if(scoping&&b.choice==='vls')note='VLS selected · Leave lens for VLS'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
+  else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
   else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'
   text($('tubeNote'),note)

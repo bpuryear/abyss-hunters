@@ -157,5 +157,5 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     const label=(wash?'Wash · ':'Bearing ')+String(Math.round(heading+optics.yaw)%360).padStart(3,'0')+'° · '+optics.zoom+'×'
     if($('scopeReading').textContent!==label)$('scopeReading').textContent=label
   }
-  return {get active(){return active},get following(){return following},follow,resume,close,update,reading,key,reset(){close();book.reset();optics.yaw=0;optics.zoom=1}}
+  return {get active(){return active},get following(){return following},get returnZoom(){return following?optics.zoom:null},follow,resume,close,update,reading,key,reset(){close();book.reset();optics.yaw=0;optics.zoom=1}}
 }

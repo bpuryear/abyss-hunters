@@ -1,0 +1,32 @@
+{
+  "sha256": "8a7ce37382872e9632821d7354efef212073ed0dd3c4c08c5814a4eeb6bbdc68",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "scope": "F",
+      "initial": {
+        "optics": "Bearing 036° · 1×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "aim": {
+        "optics": "Bearing 041° · 2×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "loaded": "VLS loaded · Review only in lens",
+      "leftLens": false,
+      "error": "Scope key should leave lens with Weapons and Contacts open"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}
