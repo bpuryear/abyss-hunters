@@ -29,6 +29,7 @@ const names={
   leahy:['Mk 10','Mk 10',...close],
   virginia:['Mk 26','Mk 26','Mk 45','Mk 45',...close],
   california:['Mk 13','Mk 13','Mk 45','Mk 45',...close],
+  rommel:['Mk 42','Mk 42','Mk 13'],
   knox:['Mk 42','Mk 25 Sea Sparrow'],
   garcia:['Mk 30','Mk 30'],brooke:['Mk 30','Mk 22'],adams:['Mk 42','Mk 42','Mk 11'],
   bristol:['Mk 8','Sea Dart','Twin 30 mm','Twin 30 mm',light,light],

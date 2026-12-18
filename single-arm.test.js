@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {DirectionalLight,Vector3} from 'three'
 import {deckSun,navalModel,singleMount,singlebMount} from './models/naval.js'
 
-for(const [model,zs] of [['brooke',[22.8]],['california',[-54.1,68]]]){
+for(const [model,zs] of [['rommel',[47]],['brooke',[22.8]],['california',[-54.1,68]]]){
   const unit={model}
   const stations=[singleMount(unit),singlebMount(unit)].filter(Boolean)
   test(model+' retains both cheeks and the raised single guide on the distant mesh',()=>{

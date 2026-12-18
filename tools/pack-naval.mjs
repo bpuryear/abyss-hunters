@@ -85,7 +85,11 @@ for(const unit of navalRegister){
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
   // AO-59 carries a small bow number. LST-340 carries two sizes side by side.
-  const marks=nuclear?[new Box3(new Vector3(-12,3.7,-unit.length*.399-3),new Vector3(12,7.95,-unit.length*.399+3))
+  const marks=unit.model==='rommel'?[
+    new Box3(new Vector3(-7.5,1.5,-39.5),new Vector3(7.5,4.7,-30.5)),
+    new Box3(new Vector3(-5,4,-59),new Vector3(5,6.8,-55)),
+    new Box3(new Vector3(-3,1.7,66.6),new Vector3(3,4.2,67))
+  ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):nuclear?[new Box3(new Vector3(-12,3.7,-unit.length*.399-3),new Vector3(12,7.95,-unit.length*.399+3))
     .applyMatrix4(mesh.matrixWorld.clone().invert())]:kynda?[new Box3(new Vector3(-9,1.1,-21),new Vector3(9,4.8,-13))
     .applyMatrix4(mesh.matrixWorld.clone().invert())]:orlan?[new Box3(new Vector3(-15,2.6,-82),new Vector3(15,8.1,-68))
     .applyMatrix4(mesh.matrixWorld.clone().invert())]:unit.model==='kiev'?[-1,1].map(side=>
@@ -112,7 +116,7 @@ for(const unit of navalRegister){
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
   // The fixed spindles below the carrier's rotating housings are shorter
   // than the hull cutoff. Keep the whole connected seat at each pivot.
-  const seats=nuclear||orlan||kynda||carrier?JSON.parse(mesh.userData.batteries).map(({base})=>{
+  const seats=unit.model==='rommel'||nuclear||orlan||kynda||carrier?JSON.parse(mesh.userData.batteries).map(({base})=>{
     const bottom=new Vector3(...base)
     // Long Beach's two Mk 10 columns end at a narrow black ring above
     // the usual seat envelope. Retain it through the start of the moving head.
@@ -139,6 +143,12 @@ for(const unit of navalRegister){
     // Groznyy's first four groups are the two twin-axis launcher banks.
     // Keep the scanner lattice beyond the last pair of gun groups.
     const group=bearing?.getX(idx[i])
+    if(unit.model==='rommel'&&group>0){
+      // The unbroken trunnions and the slim aft guide define the intermediate silhouette.
+      const bucket=Math.max(size.x,size.y,size.z)>.32?large:small
+      bucket.push(idx[i],idx[i+1],idx[i+2])
+      continue
+    }
     if(railGroup&&group>=railGroup&&group<railGroup+4){
       // Drop ladder runs, small hatches and fasteners at distance.
       const length=Math.max(size.x,size.y,size.z),width=Math.min(size.x,size.y,size.z)

@@ -2256,8 +2256,10 @@ function photoSubject(){
     $('ak726bAngle').textContent=stepped?'AK-726 lower':'AK-726 aft'
   }
   const steam=available&&render.hasSteam(unit)
-  const aftGun=steam&&render.hasMk42b(unit)
-  $('mk42Angle').hidden=$('steamAngle').hidden=!steam
+  const aftGun=available&&render.hasMk42b(unit)
+  const forwardGun=steam||aftGun
+  $('mk42Angle').hidden=!forwardGun
+  $('steamAngle').hidden=!steam
   $('mk42bAngle').hidden=!aftGun
   if(steam)$('steamAngle').textContent=aftGun?'Mk 11 launcher':'Mk 25 Sea Sparrow'
   const mk10=available&&render.hasMk10(unit)
@@ -2268,7 +2270,7 @@ function photoSubject(){
   $('singleAngle').hidden=!single
   const singleb=available&&render.hasSingleb(unit)
   $('singlebAngle').hidden=!singleb
-  if(single)$('singleAngle').textContent=singleb?'Mk 13 forward':'Mk 22 launcher'
+  if(single)$('singleAngle').textContent=singleb?'Mk 13 forward':aftGun?'Mk 13 launcher':'Mk 22 launcher'
   const rails=available&&render.hasMk26(unit)
   $('mk26Angle').hidden=!rails
   const launcher=available&&render.hasSparrow(unit)
@@ -2282,7 +2284,7 @@ function photoSubject(){
   const twin=available&&render.hasAK725(unit)
   $('twinAngle').hidden=!twin
   if((!available&&$('orbit').value==='detail')||
-     (!steam&&['steam','mk42'].includes($('orbit').value))||(!aftGun&&$('orbit').value==='mk42b')||
+     (!steam&&$('orbit').value==='steam')||(!forwardGun&&$('orbit').value==='mk42')||(!aftGun&&$('orbit').value==='mk42b')||
      (!mk10&&$('orbit').value==='mk10')||(!mk10b&&$('orbit').value==='mk10b')||
      (!single&&$('orbit').value==='single')||(!singleb&&$('orbit').value==='singleb')||
      (!rails&&$('orbit').value==='mk26')||

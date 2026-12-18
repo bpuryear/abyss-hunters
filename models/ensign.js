@@ -82,6 +82,25 @@ function clothTexture(pixels,width,height){
   return texture
 }
 
+// Fill between pairs of crossings at each texel centre.
+function polygon(pixels,width,outline,color){
+  const rows=Array.from({length:pixels.length/(4*width)},()=>[])
+  let [a,b]=outline.at(-1)
+  for(const [x,y] of outline){
+    for(let j=Math.round(Math.min(b,y));j<Math.round(Math.max(b,y));j++)
+      rows[j].push(a+(j+.5-b)*(x-a)/(y-b))
+    a=x
+    b=y
+  }
+  rows.forEach((xs,y)=>{
+    xs.sort((a,b)=>a-b)
+    for(let j=0;j<xs.length;j+=2){
+      for(let x=Math.round(xs[j]);x<Math.round(xs[j+1]);x++)
+        pixels.set(color,4*(width*y+x))
+    }
+  })
+}
+
 // USSR Council of Ministers No. 334, 21 April 1964, naval ensign.
 // 3:2 cloth, blue lower sixth. Star tips span y=80..320, the handles
 // meet that baseline and the sickle starts a fifth below the top.
@@ -95,24 +114,7 @@ export function sovietEnsign(){
   const blue=[0,137,211,255],red=[221,18,25,255]
   for(let i=width*400;i<width*height;i++)pixels.set(blue,4*i)
 
-  // Fill between pairs of crossings at each texel centre.
-  function paint(outline){
-    const rows=Array.from({length:400},()=>[])
-    let [a,b]=outline.at(-1)
-    for(const [x,y] of outline){
-      for(let j=Math.round(Math.min(b,y));j<Math.round(Math.max(b,y));j++)
-        rows[j].push(a+(j+.5-b)*(x-a)/(y-b))
-      a=x
-      b=y
-    }
-    rows.forEach((xs,y)=>{
-      xs.sort((a,b)=>a-b)
-      for(let j=0;j<xs.length;j+=2){
-        for(let x=Math.round(xs[j]);x<Math.round(xs[j+1]);x++)
-          pixels.set(red,4*(width*y+x))
-      }
-    })
-  }
+  const paint=outline=>polygon(pixels,width,outline,red)
   const angle=Math.PI/5,r=240/(1+Math.cos(angle))
   const inner=r*Math.sin(angle/2)/Math.sin(1.5*angle)
   paint(Array.from({length:10},(_,i)=>{
@@ -170,4 +172,35 @@ export function japaneseEnsign(){
     pixels.set(disc||ray?red:white,4*(width*y+x))
   }
   return japanese=clothTexture(pixels,width,height)
+}
+
+// Bundesmarine, 1956 pattern. The notch is in the cloth geometry.
+// Simplify the Bundesschild to a rounded base and a left-facing eagle.
+let bundesmarine
+export function bundesmarineEnsign(){
+  if(bundesmarine)return bundesmarine
+  const width=500,height=300,pixels=new Uint8Array(width*height*4)
+  const black=[12,12,14,255],red=[208,0,0,255],gold=[255,206,0,255]
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)
+    pixels.set(y<100?black:y<200?red:gold,4*(width*y+x))
+
+  const cx=207
+  for(let y=78;y<222;y++)for(let x=cx-56;x<cx+56;x++){
+    const d=Math.hypot(x+.5-cx,Math.max(0,y+.5-166))
+    if(d<56)pixels.set(y<80||d>=54?black:gold,4*(width*y+x))
+  }
+  function paint(points,color=black,side=1){
+    polygon(pixels,width,points.map(([x,y])=>[cx+side*x,y]),color)
+  }
+  for(const side of [-1,1]){
+    paint([[8,133],[29,117],[32,108],[43,118],[49,151],[39,142],
+      [45,164],[33,149],[36,168],[26,155],[24,139],[12,147]],black,side)
+    paint([[11,158],[25,178],[39,172],[35,180],[42,185],[30,184],
+      [27,192],[22,182],[5,167]],red,side)
+  }
+  paint([[-12,97],[14,99],[10,112],[15,136],[16,155],[6,174],
+    [17,201],[5,196],[0,206],[-5,196],[-17,201],[-6,174],
+    [-16,155],[-14,131],[-2,113],[-13,107]])
+  paint([[-11,101],[-21,103],[-23,112],[-17,109],[-6,112]],red)
+  return bundesmarine=clothTexture(pixels,width,height)
 }

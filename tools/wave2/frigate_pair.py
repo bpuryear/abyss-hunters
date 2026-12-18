@@ -20,7 +20,7 @@ def vents(x,y,z,s,n):
         box(x+.06*s,y,z+.1+j*.18,.11,n,.074,steel)
 
 
-def director(y,z,sign,r):
+def director(y,z,sign,r,segments=16):
     # A dished skin with a contrasting rim, feed tripod and rear counterweight.
     post(0,y,z,1.46,1.21,steel,12,.86)
     post(0,y,z+1.21,1.34,.18,deck,12)
@@ -31,7 +31,7 @@ def director(y,z,sign,r):
     def point(a,b,h):
         return center+V((a,b*(-.367*sign),b*.93))+axis*h
     def circle_at(w,h):
-        return [point(r*w*cos(i*tau/16),r*w*sin(i*tau/16),r*h) for i in range(16)]
+        return [point(r*w*cos(i*tau/segments),r*w*sin(i*tau/segments),r*h) for i in range(segments)]
     # Tangents cross toward the rear on the forward-facing dish.
     rows=[circle_at(w,h)[::sign] for w,h in [(.27,-.18),(.67,-.06),(1,.15),(1,.22),(.65,.005),(.18,-.1)]]
     add(rows[0],shade)

@@ -11,12 +11,13 @@ src,dst=[Path(x).resolve() for x in args[:2]]
 dst.mkdir(exist_ok=True,parents=True)
 nx,ny,steps=16,4,16
 # Advance along unit tangents to avoid changing the distance between stations.
-def sample(t,ratio=None):
+def sample(t,ratio=None,notch=0):
     points=[]
     for i in range(nx+1):
         for j in range(ny+1):
             v=j/ny
-            reach=1 if ratio else 1-.22*(1-abs(2*v-1))
+            cut=notch*nx/(nx-10) if ratio else .22
+            reach=1-cut*(1-abs(2*v-1))
             x,z,y=0.,0.,-v/ratio if ratio else -.46*v
             for k in range(i):
                 u=(k+.5)/nx
@@ -41,6 +42,7 @@ clip=dict(rows=ny+1,colors=colors,bands=bands,frames=frames,seconds=2)
 (dst/'pennant.json').write_text(json.dumps(clip,separators=(',',':'))+'\n')
 
 designs={'navalCross':('Naval cross',600,360),
+         'bundesmarineEnsign':('Bundesmarine ensign',500,300),
          'ensign48':('48-star ensign',494,260),
          'japaneseEnsign':('Japanese naval ensign',900,600),
          'whiteEnsign':('White Ensign',720,360),
@@ -73,10 +75,12 @@ def rig(meta):
     if name in ('z36','viic'):design='navalCross'
     if name in ('ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'):design='ensign'
     if name in ('gato','essex','casablanca','cimarron','lst'):design='ensign48'
+    if name=='rommel':design='bundesmarineEnsign'
     if name=='b1':design='japaneseEnsign'
     ensign=design is not None
     title,width,height=designs[design] if ensign else ('Yard pennant',0,0)
-    folds=[sample(i/steps,width/height) for i in range(steps)] if ensign else frames
+    notch=.3 if design=='bundesmarineEnsign' else 0
+    folds=[sample(i/steps,width/height,notch) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
     sc=b.context.scene

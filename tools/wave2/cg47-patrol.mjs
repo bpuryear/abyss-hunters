@@ -5,14 +5,15 @@
 // LIVE_RAILS=1 MODEL=kidd follows both arms through a reversal.
 // LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
 // LIVE_RAILS=1 MODEL=leahy, longbeach or california also accepts SECOND=1 for station two.
-// LIVE_RAILS=1 MODEL=adams or knox accepts STATION=mk42 or (Adams only) mk42b.
+// LIVE_RAILS=1 MODEL=adams, rommel or knox accepts STATION=mk42 or (except Knox) mk42b.
+// Rommel defaults to STATION=single for the aft Mk 13.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
 // LIVE_KRESTA=1 MODEL=kresta1 or kresta2 keeps the AK-630 angle for six seconds.
 // LIVE_KRESTA=parent captures the same times on the prior four-battery build.
-// LIVE_BRIDGE=1 MODEL=kresta2 follows the starboard bridge wing through a subject switch.
+// LIVE_BRIDGE=1 MODEL=kresta2 or rommel follows the starboard bridge wing through a subject switch.
 // LIVE_RAILS=1 accepts STATION=shtorm, shtormb, volna, volnab, ak726 or ak726b where fitted.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
@@ -60,6 +61,7 @@ const escort={
   grisha:['Grisha III',71.2,10.15,3],petya:['Petya',81.8,9.2,2],
   type21:['Type 21',117,12.7,4],bristol:['Bristol',154.5,16.8,6],
   garcia:['Garcia',126.3,13.5,2],brooke:['Brooke',126.3,13.5,2],
+  rommel:['Rommel D187',133.2,14.3,3],
   kidd:['Kidd',171.6,16.8,6],adams:['Charles F. Adams',133.2,14.3,3],knox:['Knox',133.5,14.25,2]
 }[model]
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
@@ -77,7 +79,7 @@ assert.ok(escort||['nimitz','ticonderoga'].includes(model))
 if(escort){
   const {crossingHull}=await import('../../naval-register.js')
   assert.deepEqual(crossingHull('transit-'+model),{
-    model,name:escort[0],nation:model==='b1'?'Japan':model==='flower'?'Canada':german?'Germany':soviet?'USSR':royal?'UK':'US',
+    model,name:escort[0],nation:model==='rommel'?'West Germany':model==='b1'?'Japan':model==='flower'?'Canada':german?'Germany':soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
     kind:boat?'sub':'ship',year:support||pacific||carrier?1944:wartime?1943:1987,
     role:support?.role??(kiev||jets||carrier?'Carrier':boat?'Submarine':wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':
@@ -99,9 +101,10 @@ if(escort){
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
 const ten=['leahy','belknap','longbeach'].includes(model)&&!parent
-const single=['brooke','california'].includes(model)&&!parent
+const single=['brooke','california','rommel'].includes(model)&&!parent
 const steam=['adams','knox'].includes(model)&&!parent
-const gunView=name=>steam&&name.startsWith('mk42')
+const gunViews=!parent&&['adams','rommel'].includes(model)?['mk42','mk42b']:steam?['mk42']:[]
+const gunView=name=>gunViews.includes(name)
 const eastern=!parent&&({
   kresta2:{shtorm:0,shtormb:1},
   kiev:{shtorm:1,shtormb:2,ak726:0,ak726b:3},
@@ -116,8 +119,9 @@ const launcher=eastern?easternViews[0]:steam?'steam':single?'single':ten?'mk10':
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
 const galleryOnly=process.env.GALLERY==='1'
+const hasWing=['rommel','kresta2'].includes(model)&&!before
 const bridgeRun=process.env.LIVE_BRIDGE==='1'
-if(bridgeRun)assert.ok(model==='kresta2'&&!before&&!railRun)
+if(bridgeRun)assert.ok(hasWing&&!railRun)
 const galleryRun=process.env.LIVE_GALLERY==='1'
 if(galleryRun)assert.ok(kiev&&!before&&!railRun)
 const platformRun=bridgeRun||galleryRun
@@ -160,6 +164,7 @@ async function patrol(){
     assert.equal(aftPair.length,2)
   }else if(kiev&&!before)for(const y of [16,21.4])for(const end of [-7,7])landmarks.push([-11.37,y,61+end])
   if(model==='kresta2'&&!before)landmarks.push([6.37,10.1,-19],[5.8,17.1,-27.3],[7,15,-17])
+  if(model==='rommel'&&!before)landmarks.push([6.4,12.3,-30],[4.4,12.8,-34],[5.85,8.8,-21],[6.8,1.74,-38.8])
   if(model==='kynda'&&!before)for(const x of [-4,4])for(const z of [-39,-29])landmarks.push([x,9,z])
   if(model==='kirov'&&!before)landmarks.push([0,8.25,78],[0,11.92,78],[0,12,67],[0,15.67,67])
   if(support&&!before){
@@ -243,7 +248,7 @@ async function patrol(){
             window.ship.station=stations.indexOf(nearest)
             // A tall pedestal places the pivot above center. Measure the full
             // assembly whenever its pivot projects inside the view circle.
-            const radius=['bristol','belknap','leahy','longbeach','brooke','california','adams','knox','kynda','kresta1','kresta2','kiev','kashin','petya'].includes(model)?1:.25
+            const radius=['bristol','belknap','leahy','longbeach','brooke','california','rommel','adams','knox','kynda','kresta1','kresta2','kiev','kashin','petya'].includes(model)?1:.25
             if(rails?offset(nearest)<radius:distance(nearest)<12)subjectRange=nearest.range
           }
           if(subjectRange){
@@ -306,17 +311,17 @@ async function patrol(){
     assert.equal(count,Number(shadow&&name!=='zoomed'&&name!=='boforsZoom'),name+' shadow draw count')
     assert.equal(s.hullCasts,shadow,name+' hull caster')
     assert.equal(s.receives,shadow,name+' hull receiver')
-    if(landmarks.length&&(galleryRun?name==='gallery':model==='kresta2'?name==='bridge':detail&&name!=='zoomed')){
-      console.log(galleryRun?'aft pair':model==='kresta2'?'launcher and bridge':nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
+    if(landmarks.length&&(galleryRun?name==='gallery':hasWing?name==='bridge':detail&&name!=='zoomed')){
+      console.log(galleryRun?'aft pair':hasWing?'bridge wing':nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
       for(const [x,y,z] of s.landmarks)
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
-    const offFlag=name==='gallery'||name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
+    const offFlag=(name==='bridge'&&model==='rommel')||name==='gallery'||name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
     if(!easternPose(name)&&!gunView(name)&&!name.startsWith(launcher)&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
-      assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
+      assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='rommel'?'Bundesmarine ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(!galleryOnly&&(easternPose(name)||['moving','beam','quarter','detail','bridge','gallery','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
@@ -451,7 +456,7 @@ async function patrol(){
   assert.equal(await p.locator('#orbit #singlebAngle[value=singleb]:not([hidden])').count(),Number(single&&paired))
   for(const key of ['steam','mk42','mk42b']){
     const option=p.locator('#orbit #'+key+'Angle[value='+key+']:not([hidden])')
-    assert.equal(await option.count(),Number(steam&&(key!=='mk42b'||model==='adams')))
+    assert.equal(await option.count(),Number(key==='steam'?steam:gunView(key)))
   }
   for(const view of ['shtorm','shtormb','volna','volnab','ak726','ak726b']){
     const option=p.locator('#orbit #'+view+'Angle[value='+view+']:not([hidden])')
@@ -464,8 +469,8 @@ async function patrol(){
     const view=await frame(name)
     console.log(name,'station',view.station,'bounds',view.bounds)
     assert.deepEqual(view.mounts,moving.mounts)
-    const expected=eastern?eastern[key]:gunView(name)?Number(name==='mk42b'):
-      steam?asset.batteries.length-1:second?1:
+    const expected=eastern?eastern[key]:gunView(key)?gunViews.indexOf(key):
+      gunViews.length?asset.batteries.length-1:second?1:
       ten||model==='virginia'||model==='california'?0:1
     assert.equal(view.station,expected)
     const [left,right,bottom,top]=view.bounds
@@ -493,9 +498,9 @@ async function patrol(){
   if(railRun){
     const second=process.env.SECOND==='1'
     if(second)assert.ok(paired)
-    const station=(steam||eastern)&&process.env.STATION||(second?launcher+'b':launcher)
+    const station=(gunViews.length||eastern)&&process.env.STATION||(second?launcher+'b':launcher)
     if(eastern)assert.ok(easternPose(station))
-    if(steam)assert.ok(['steam','mk42'].includes(station)||model==='adams'&&station==='mk42b')
+    if(gunViews.length)assert.ok(station===launcher||gunView(station))
     const first=await checkRails(station)
     await use('[data-act=keepPhoto]')
     await tick()
@@ -543,14 +548,14 @@ async function patrol(){
     return
   }
   const wing=p.locator('#bridgeAngle:not([hidden])')
-  assert.equal(await wing.count(),Number(model==='kresta2'&&!before))
+  assert.equal(await wing.count(),Number(hasWing))
   const gallery=p.locator('#galleryAngle:not([hidden])')
   assert.equal(await gallery.count(),Number(kiev&&!before))
   if(galleryRun||await wing.count()){
     const view=galleryRun?'gallery':'bridge'
     await p.selectOption('#orbit',view)
     const platform=await frame(view)
-    if(!galleryRun)assert.equal(platform.cloth,moving.cloth)
+    if(model==='kresta2')assert.equal(platform.cloth,moving.cloth)
     assert.deepEqual(platform.mounts,moving.mounts)
     if(platformRun){
       assert.ok(platform.samePose)
@@ -652,8 +657,7 @@ async function patrol(){
   if(rails){
     await checkRails(launcher)
     for(const view of easternViews.slice(1))await checkRails(view)
-    if(steam)await checkRails('mk42')
-    if(steam&&model==='adams')await checkRails('mk42b')
+    for(const view of gunViews)await checkRails(view)
     if(paired)await checkRails(launcher+'b')
     await use('[data-act=switchBoat]')
     assert.equal(await p.locator('#'+launcher+'Angle:not([hidden])').count(),0)

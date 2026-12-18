@@ -178,7 +178,7 @@ test('40 mm close-ups share the cruiser map without leaking its direction or sca
 })
 
 test('Moving gun fittings keep their paint boundary across both index ranges',()=>{
-  const enamel=['adams','knox','kynda','kashin','kresta1','petya','kresta2','kiev']
+  const enamel=['rommel','adams','knox','kynda','kashin','kresta1','petya','kresta2','kiev']
   for(const model of ['essex','casablanca','cimarron','lst',...enamel]){
     const {root,shader,material}=transitHull(model)
     const {batteries,vertices,distant}=assets[model]

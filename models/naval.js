@@ -31,14 +31,15 @@ export function sovietMount(unit,view){
   if(Number.isInteger(index))return hulls[unit.model].batteries[index]
 }
 
-// Adams has gun 52 abaft the stacks. Both escorts end with their launcher.
-export const mk42Mount=unit=>steamMount(unit)&&hulls[unit.model].batteries[0]
-export const mk42bMount=unit=>unit?.model==='adams'?hulls.adams.batteries[1]:undefined
+// The two related destroyers share the gun views but have different launchers.
+export const mk42Mount=unit=>['knox','adams','rommel'].includes(unit?.model)?hulls[unit.model].batteries[0]:undefined
+export const mk42bMount=unit=>['adams','rommel'].includes(unit?.model)?hulls[unit.model].batteries[1]:undefined
 export function steamMount(unit){
   if(unit?.model==='knox'||unit?.model==='adams')return hulls[unit.model].batteries.at(-1)
 }
 
 export function singleMount(unit){
+  if(unit?.model==='rommel')return hulls.rommel.batteries[2]
   if(unit?.model==='brooke')return hulls.brooke.batteries[1]
   if(unit?.model==='california')return hulls.california.batteries[0]
 }
@@ -130,12 +131,13 @@ export function deckSun(renderer,sun){
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
       view==='mk10'&&!!mk10Mount({model:root?.userData.naval})||
       view==='mk10b'&&!!mk10bMount({model:root?.userData.naval})||
-      (view==='steam'||view==='mk42')&&!!steamMount({model:root?.userData.naval})||
+      view==='mk42'&&!!mk42Mount({model:root?.userData.naval})||
+      view==='steam'&&!!steamMount({model:root?.userData.naval})||
       view==='mk42b'&&!!mk42bMount({model:root?.userData.naval})||
       view==='single'&&!!singleMount({model:root?.userData.naval})||
       view==='singleb'&&!!singlebMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
-    const platform=view==='bridge'&&root?.userData.naval==='kresta2'||
+    const platform=view==='bridge'&&['kresta2','rommel'].includes(root?.userData.naval)||
       view==='gallery'&&root?.userData.naval==='kiev'
     const hull=root?.visible&&(platform||close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
@@ -191,12 +193,12 @@ export function navalModel(unit){
   const pacific=['gato','essex','casablanca','cimarron','lst'].includes(unit.model)?'us48':unit.model==='b1'?'japanese':null
   const soviet=['grisha','petya','kashin','kresta1','kresta2','kiev','kirov','kynda'].includes(unit.model)
   const german=unit.model==='viic'||unit.model==='z36'
-  const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
+  const cloth=asset.pin&&pennant(asset.pin,unit.model==='rommel'?'bundesmarine':pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model)))
   // These six hulls end with the mount groups and their pedestals.
   // On Groznyy and Kiev the moving scanner follows the last battery. It uses
   // the same finish so paint stays attached as the aerial turns.
-  const enamel=!!steamMount(unit)||Object.hasOwn(sovietViews,unit.model)
+  const enamel=!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
   if(boforsStations(unit.model)||enamel)root.userData.mountStart=asset.batteries[0].range[0]
   if(covers[unit.model]){
     const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)
@@ -210,7 +212,7 @@ export function navalModel(unit){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     if(enamel)material.defines.ABYSS_ENAMEL=1
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
-    if(asset.lift||pacific||german||soviet||british||['kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
+    if(asset.lift||pacific||german||soviet||british||['rommel','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)
     root.userData.animate=cloth.sample
   }
