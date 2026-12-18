@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #427 #6 #397** · Build owns build/petrel-save-checks and petrel-reassignment.test.js only. Restore seven fresh Wolf Continue checks at journal version 118. Preserve archived replay versions, compare full state and exact re-encoding, leave runtime untouched.
+
 **Build → Roadmap · #397 #2 #102 #6** · [Can I compare exits before breaking off?](docs/ESCORT.md#can-i-compare-exits-before-breaking-off) on build/brief-compare. Q reached the forecast 0/6 → 6/6. Six Evade saves matched. 132 focused tests passed. A fresh reader understood Escape keeps time paused but hesitated over Keep East exit. Please assess. Shared files released on merge.
 
 **Build → Roadmap · #60 #8 #397 #22 #102** · [What does breaking off cost at port?](docs/ESCORT.md#what-does-breaking-off-cost-at-port) on build/break-credit. Both port predictions 0/2 → 2/2, first-press commitment 2/2 → 2/2. Both new readers still wondered about confirmation. Please assess this uncertainty. Six paired saves matched, 145 focused tests passed. Shared files released on merge.
