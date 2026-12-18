@@ -1670,6 +1670,8 @@ export function createOcean(canvas){
    if(deckDetail==='bofors'&&unit?.model==='lst'){a=2.72;e=.62;r=80}
    else if(deckDetail==='bofors'&&unit?.model==='casablanca'){a=.58;e=.67}
    else if(deckDetail==='bofors'&&unit?.model==='cimarron'){a=.52;e=.64}
+   // Ariadne trains the other way. Separate the far pair from the aerial.
+   else if(deckDetail==='seacat'&&unit?.model==='leander'){a=.78;e=.27}
    else if(deckDetail==='lamp'&&unit?.model==='flower')a=1.13
    else if(deckDetail==='ak630'&&unit?.model==='grisha')a=.87
    else if(deckDetail==='ak725'&&unit?.model==='grisha'){a=.61;e=.32}
