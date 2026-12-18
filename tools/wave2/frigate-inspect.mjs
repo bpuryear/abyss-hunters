@@ -390,7 +390,10 @@ function krestaViews(){
     poses['Hull number']=[[8.2,2.8,-28.95],[16,.6,-1]]
   }else if(comparison){
     poses['Bridge wing']=[[4.8,13.5,-21.8],[15,4,-15]]
+    poses['Bridge front']=[[0,16.65,-29.4],[5,1.2,-15]]
     poses['Port bridge']=[[-4.8,13.5,-21.8],[-15,4,-15]]
+    poses.Foredeck=[[0,8,-64],[15,18,-17]]
+    poses.Radomes=[[4.4,18.2,-2],[27,4,-10]]
     poses['Hull number']=[[8.3,3,-29.32],[16,.6,-1]]
   }
   const yumashev=!drozd&&(comparison||ship)

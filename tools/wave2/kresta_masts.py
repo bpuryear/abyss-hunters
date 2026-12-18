@@ -187,9 +187,20 @@ def pair(key,fore,aft):
             stations.append((y-3.66,h-9.69,4.22))
         for d,a,x in stations:
             box(s*(x-.63),d,a,2.94,2.18,.17,shade,.43,deck)
-            post(s*x,d,a+.17,.63,.45,steel,9,.71)
-            oval(s*x,d,a+1.51,1.21,1.21,1.18,'98a9ae',13)
-            post(s*x,d,a+1.42,1.178,.084,shade,13)
+            if late:
+                # The broad foot survives the 1.8 m cutoff. The lowest
+                # forward pair rests directly on the wide signal deck.
+                post(s*x,d,a+.17,.94,.45,steel,9,.54)
+                rounded(s*x,d,a+1.51,1.21,1.21,1.18,'98a9ae',16,8)
+                if a>levels[1]:
+                    inset=section(a-.92)[0][0]-.16
+                    for t in sides:
+                        spar((s*inset,y+copysign(1.83,d-y),a-.92),
+                             (s*(x+.52),d+t*.72,a+.02),.107,shade)
+            else:
+                post(s*x,d,a+.17,.63,.45,steel,9,.71)
+                oval(s*x,d,a+1.51,1.21,1.21,1.18,'98a9ae',13)
+                post(s*x,d,a+1.42,1.178,.084,shade,13)
         # Outboard derricks, with the heel at the base of the funnel.
         foot=V((s*5.5,fy+3.56,fz))
         head=V((s*5.51,y+.47,h-9.63))
@@ -223,8 +234,12 @@ def pair(key,fore,aft):
             a=fz+(.29+i*2.76 if late else 2.82)
             d=y+3.41
             box(s*4.74,d,a,3.54,2.51,.21,shade,.33,deck)
-            post(x,d,a+.21,.73,.34,ash,9,.68)
-            oval(x,d,a+1.52,1.19,1.19,1.17,steel,13)
+            if late:
+                post(x,d,a+.21,.94,.34,ash,9,.55)
+                rounded(x,d,a+1.52,1.19,1.19,1.17,steel,16,8)
+            else:
+                post(x,d,a+.21,.73,.34,ash,9,.68)
+                oval(x,d,a+1.52,1.19,1.19,1.17,steel,13)
             for t in sides:
                 spar((s*3.51,d+t*.78,a-.88),(x,d+t*.78,a),.157,steel)
             if not late:

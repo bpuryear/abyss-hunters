@@ -1,5 +1,7 @@
 # Admiral Yumashev · 688
 
+The [later bridge and forecastle pass](YUMASHEV_BRIDGE.md) revises the window proportions and radar covers and documents the conflicting date for the 688 photograph.
+
 ![Starboard bridge wing at 00:03](evidence/yumashev/polished-bridge.webp)
 
 The [Shtorm review](SHTORM.md) found no improvement in the quarter view. The new pass moves the bridge face forward, recesses the windows, encloses the two banks beside the bridge and restores rounded, leaning numerals. The four pale covers on each side are visible from the bow quarter. The silhouette work leaves the hull dimensions, deck animation and patrol state unchanged.

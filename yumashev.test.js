@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {DirectionalLight, Vector3} from 'three'
+import {DirectionalLight, Raycaster, Vector3} from 'three'
 import {navalModel, deckSun} from './models/naval.js'
 
 test('Yumashev keeps both overhanging wings, four lids per bank and all three pennant digits at distance',()=>{
@@ -31,6 +31,34 @@ test('Yumashev keeps both overhanging wings, four lids per bank and all three pe
     }
   }
 })
+
+for(const near of [true,false]){
+  const level=near?'near':'distant'
+  test('Yumashev retains two pairs of recessed lights on each bridge wing and twelve supported raft cases '+level,()=>{
+    const ship=navalModel({model:'kresta2'})
+    ship.userData.detail(near)
+    for(const side of [-1,1]){
+      const ray=new Raycaster(new Vector3(),new Vector3(-side,0,0),0,1.5)
+      function checkFace(forward,height,expected,label){
+        ray.ray.origin.set(side*6.9,height,-forward)
+        const hit=ray.intersectObject(ship.children[0])[0]
+        const width=hit && side*hit.point.x
+        assert.ok(Math.abs(width-expected)<.025,
+          `${label} on side ${side} at ${forward} m expected ${expected} m from centre, got ${width}`)
+      }
+      // Halfway up the sloping face, glass sits 94 mm behind the frames.
+      // Sample both edges of the wide pillar between the two pairs.
+      for(const forward of [22.18,22.97,24.61,25.88])
+        checkFace(forward,16.655,5.781,'glass')
+      for(const forward of [22.57,23.38,23.99,25.24])
+        checkFace(forward,16.655,5.875,'pillar')
+      for(const forward of [-32,-30.73,-29.46,30,31.27,32.54]){
+        checkFace(forward,9.75,6.57,'raft case')
+        checkFace(forward,9.12,6.55,'plinth')
+      }
+    }
+  })
+}
 
 test('bridge shadows reframe for the bow mount and release on return to deck detail',()=>{
   const sun=new DirectionalLight()
