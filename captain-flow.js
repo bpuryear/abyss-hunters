@@ -1,3 +1,5 @@
+import {patrolWork} from './patrol-task.js'
+import {patchOffer} from './patch.js'
 import {warOrders,availableOrders,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {campaignStamp,duration,nextMorning,patrolBudget} from './captain-calendar.js'
@@ -104,9 +106,25 @@ export function campaignHint({career,loss,ended,inPort,replay}){
 function warHint({career,replay,reports}){
   const boat='Commander '+career.name+' · HMS Sable · '
   if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
-  const s=replay.state
+  const s=replay.state,b=s.battle
+  const {work,blockedRoom}=patrolWork(s)
+  const booking=b.exitBooking?' · '+b.traffic[b.exitBooking.lane].name+' booked':''
+  const offer=patchOffer(s)
+  if(offer){
+    const seconds=Math.min(offer.left,Math.ceil(s.deadline-s.time))
+    const name=offer.key[0].toUpperCase()+offer.key.slice(1)
+    work.unshift({seconds,text:name+' patch · Decide in '+seconds+' s'})
+  }else if(b.patch?.remaining){
+    work.push({seconds:b.patch.remaining,text:'Patch '+b.patch.remaining+' s'})
+  }else if(s.repairing){
+    work.push({seconds:s.repairing,text:'Repair '+s.repairing+' s · '+(b.repairResume?'16 kn queued':'Stay stopped')})
+  }
+  const jobs=work.sort((a,b)=>a.seconds-b.seconds).map(job=>job.text)
+  if(blockedRoom)jobs.push(blockedRoom+' blocked')
+  if(b.pumping)jobs.push('Pumps running')
   return boat+warOrders[s.battle.career.mission].title+' · '+campaignStamp(s)+'\n'+
-    s.goal.name+' selected · '+patrolBudget(s)+' remaining · VLS '+(s.battle.vlsSpent?'spent':'1 ready')
+    s.goal.name+' selected'+booking+' · '+patrolBudget(s)+' remaining · VLS '+(b.vlsSpent?'spent':'1 ready')+
+    (jobs.length?'\n'+jobs.join(' · '):'')
 }
 
 export function captainFlow(show,launch,button,home){

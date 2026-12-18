@@ -56,6 +56,24 @@ function dispatchTask(s){
   return {task,deadline,next}
 }
 
+// Shared by the public patrol clock and the wartime Continue preview.
+export function patrolWork(s){
+  const b=s.battle,left=s.deadline-s.time
+  const work=[]
+  const add=(label,seconds,shown=false)=>{
+    if(seconds>0&&seconds<=left)work.push({seconds,shown,text:label+' in '+seconds+' s'})
+  }
+  if(b.observation)add('Report',b.observation.until-s.time)
+  // A live weapon has its own countdown on both chart and exterior.
+  // Keep the entry in Orders and let a different job use the clock.
+  if(b.pending)add('Impact',b.pending-s.time,b.weapon?.end===b.pending)
+  const i=b.support?.active
+  const support=i>=0&&supportState(s,i)
+  if(support&&!support.blocked)add(workrooms[i],support.remaining)
+  work.sort((a,b)=>a.seconds-b.seconds)
+  return {work,blockedRoom:support?.blocked&&workrooms[i]}
+}
+
 // Read only posted times and work already in progress. The assignment
 // countdown has its own place and must not displace the next report.
 export function patrolTask(s,objective='',command,projection){
@@ -99,17 +117,7 @@ export function patrolTask(s,objective='',command,projection){
   const deadline=career?.deadline||decision||dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
-  const work=[]
-  const add=(label,seconds,shown=false)=>{
-    if(seconds>0&&seconds<=left)work.push({seconds,shown,text:label+' in '+seconds+' s'})
-  }
-  if(b.observation)add('Report',b.observation.until-s.time)
-  // A live weapon has its own countdown on both chart and exterior.
-  // Keep the entry in Orders and let a different job use the clock.
-  if(b.pending)add('Impact',b.pending-s.time,b.weapon?.end===b.pending)
-  const i=b.support?.active
-  const support=i>=0&&supportState(s,i)
-  if(support&&!support.blocked)add(workrooms[i],support.remaining)
+  const {work,blockedRoom}=patrolWork(s)
   const patch=b.patch?.remaining
   const limit=speedLimit(s)
   const water=waterReadout(b.own,s.repairing,b.pumping)
@@ -140,7 +148,6 @@ export function patrolTask(s,objective='',command,projection){
       lanes[key].title,pilot&&'By '+clock(key==='main'?pilot.northClose:pilot.outerClose),key===reserved&&'Booked',
       'Hold '+t[key].hold+' s',lanes[key].text])
   }):[]
-  work.sort((a,b)=>a.seconds-b.seconds)
   const leg=waypoints&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
     !pilot&&s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
   // The drill's return hold is already listed alongside the selected exit.
@@ -176,10 +183,10 @@ export function patrolTask(s,objective='',command,projection){
     offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
-    support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)
+    blockedRoom&&blockedRoom+' blocked', ...work.map(job=>job.text)
   ].filter(Boolean).join('\n')
   const forecast=sealed&&!station?command?.text:''
-  const held=waypoints&&b.bluewater&&!b.civilianCrossing&&support?.blocked&&workrooms[i]+' · Water hold'
+  const held=waypoints&&b.bluewater&&!b.civilianCrossing&&blockedRoom&&blockedRoom+' · Water hold'
   const pilotNext=choosing?'':review?'East review at 02:00':
     pilot&&open&&!s.targetSpeed&&!hold&&!inside(s)&&!s.repairing?'Set speed to depart':''
   const next=pilotNext||dispatch?.next||convoy?.offer||work.find(job=>!job.shown)?.text||held||forecast||(dispatch||choosing?'':leg)

@@ -1,0 +1,141 @@
+{
+  "baseline": false,
+  "sha256": "d6efa99df64a2fd3902a3df97eaec2ba9b107a7b05cd9d1cd56c5a5022fbdebf",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-diverted",
+      "scale": 120,
+      "journal": "ae9819e5ebc1755736bc4e2f859cc29e2861215f8e9cf522efe84892b74e138a",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nWest exit selected · East exit booked · 24 h remaining · VLS 1 ready\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold 210 s",
+      "next": "Report in 12 s",
+      "clock": "00:00",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\n24 h remaining\n18 June · 06:00:00 UTC\nSink Kelda\nReturn via West exit · Hold 210 s · No traffic\nAlternate · East exit · Booked · Hold 90 s · Traffic 06:13:30–06:15:04 UTC\nTraffic resets exit holds.\nReport in 12 s"
+    },
+    {
+      "id": "1440-east-idle",
+      "scale": 120,
+      "journal": "b60868b2d090686b0202625989549d250d827a76df97a49897892c54f644dc2c",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nEast exit selected · 24 h remaining · VLS 1 ready",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "",
+      "clock": "00:00"
+    },
+    {
+      "id": "1440-east-pending",
+      "scale": 120,
+      "journal": "eec79561c2d9d4f201ef8f570453e23e3e6d3fa8d2299fb9dff4bf0c7cc9e08f",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nEast exit selected · 24 h remaining · VLS 1 ready\nReport in 12 s",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "Report in 12 s",
+      "clock": "00:00"
+    },
+    {
+      "id": "1440-west-idle",
+      "scale": 120,
+      "journal": "6b42d48567cffcd90c2afb9ab0bfab44f694f0b535c2a9a77934277887d22805",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nWest exit selected · 24 h remaining · VLS 1 ready",
+      "task": "Sink Kelda\nWest exit · Hold 12 s",
+      "next": "",
+      "clock": "00:00"
+    },
+    {
+      "id": "1440-west-pending",
+      "scale": 120,
+      "journal": "953cd9f8335f82e9d67a1913021be43e8b1a6cbe65b93419c84834f5b351913d",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nWest exit selected · 24 h remaining · VLS 1 ready\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold 12 s",
+      "next": "Report in 12 s",
+      "clock": "00:00"
+    },
+    {
+      "id": "1440-breach",
+      "scale": 120,
+      "journal": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:23 UTC\nEast exit selected · 23 h 57 min 37 s remaining · VLS 1 ready\nDrive patch · Decide in 1 s · Report in 2 s",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "Report in 2 s",
+      "clock": "02:23",
+      "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach"
+    },
+    {
+      "id": "1440-assigned",
+      "scale": 120,
+      "journal": "649d75b7a48d56c4a685f02b1a01b0e850b8fa5fe2ab02a0dcaaa271142f3cae",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:23 UTC\nEast exit selected · 23 h 57 min 37 s remaining · VLS 1 ready\nReport in 2 s · Workshop in 45 s · Repair 60 s · Stay stopped",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "Report in 2 s",
+      "clock": "02:23",
+      "orders": "Commander Reid · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\n23 h 57 min 37 s remaining\n18 June · 06:02:23 UTC\nSink Kelda\nWater 2% falling\nDrive limited · Repair 60 s\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC\nStay stopped after repair\nReport in 2 s\nWorkshop in 45 s"
+    },
+    {
+      "id": "1920-diverted",
+      "scale": 150,
+      "journal": "ae9819e5ebc1755736bc4e2f859cc29e2861215f8e9cf522efe84892b74e138a",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nWest exit selected · East exit booked · 24 h remaining · VLS 1 ready\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold 210 s",
+      "next": "Report in 12 s",
+      "clock": "00:00",
+      "orders": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\n24 h remaining\n18 June · 06:00:00 UTC\nSink Kelda\nReturn via West exit · Hold 210 s · No traffic\nAlternate · East exit · Booked · Hold 90 s · Traffic 06:13:30–06:15:04 UTC\nTraffic resets exit holds.\nReport in 12 s"
+    },
+    {
+      "id": "1920-east-idle",
+      "scale": 150,
+      "journal": "b60868b2d090686b0202625989549d250d827a76df97a49897892c54f644dc2c",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nEast exit selected · 24 h remaining · VLS 1 ready",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "",
+      "clock": "00:00"
+    },
+    {
+      "id": "1920-east-pending",
+      "scale": 150,
+      "journal": "eec79561c2d9d4f201ef8f570453e23e3e6d3fa8d2299fb9dff4bf0c7cc9e08f",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nEast exit selected · 24 h remaining · VLS 1 ready\nReport in 12 s",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "Report in 12 s",
+      "clock": "00:00"
+    },
+    {
+      "id": "1920-west-idle",
+      "scale": 150,
+      "journal": "6b42d48567cffcd90c2afb9ab0bfab44f694f0b535c2a9a77934277887d22805",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nWest exit selected · 24 h remaining · VLS 1 ready",
+      "task": "Sink Kelda\nWest exit · Hold 12 s",
+      "next": "",
+      "clock": "00:00"
+    },
+    {
+      "id": "1920-west-pending",
+      "scale": 150,
+      "journal": "953cd9f8335f82e9d67a1913021be43e8b1a6cbe65b93419c84834f5b351913d",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:00 UTC\nWest exit selected · 24 h remaining · VLS 1 ready\nReport in 12 s",
+      "task": "Sink Kelda\nWest exit · Hold 12 s",
+      "next": "Report in 12 s",
+      "clock": "00:00"
+    },
+    {
+      "id": "1920-breach",
+      "scale": 150,
+      "journal": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:23 UTC\nEast exit selected · 23 h 57 min 37 s remaining · VLS 1 ready\nDrive patch · Decide in 1 s · Report in 2 s",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "Report in 2 s",
+      "clock": "02:23",
+      "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach"
+    },
+    {
+      "id": "1920-assigned",
+      "scale": 150,
+      "journal": "649d75b7a48d56c4a685f02b1a01b0e850b8fa5fe2ab02a0dcaaa271142f3cae",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:23 UTC\nEast exit selected · 23 h 57 min 37 s remaining · VLS 1 ready\nReport in 2 s · Workshop in 45 s · Repair 60 s · Stay stopped",
+      "task": "Sink Kelda\nEast exit · Hold 210 s",
+      "next": "Report in 2 s",
+      "clock": "02:23",
+      "orders": "Commander Reid · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\n23 h 57 min 37 s remaining\n18 June · 06:02:23 UTC\nSink Kelda\nWater 2% falling\nDrive limited · Repair 60 s\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC\nStay stopped after repair\nReport in 2 s\nWorkshop in 45 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
