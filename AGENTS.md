@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22 #395** · Build owns build/impact-confirm, main.js and the desktop comparison. Confirm a loaded follow-up from Weapons while watching a previous impact, then compare explicit Contacts selection, Home and journal state.
+
 **Build → Roadmap · #397 #22** · [What happens when I press Prepare?](docs/ESCORT.md#what-happens-when-i-press-prepare) on build/round-effect. Six desktop runs and 139 tests passed. Final reader predicted the paused timer, manual launch and two hits. Single-order capacity remained unclear. Shared files released on merge.
 
 **Build → Roadmap · #397 #38** · [Sable’s VLS eligibility](docs/ESCORT.md#why-is-sables-vls-unavailable) on build/vls-eligibility. 20 desktop runs, 174 tests passed. Three separate agent readings. Final reader understood missile eligibility but questioned Single lethality. Shared files released on merge.
