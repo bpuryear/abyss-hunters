@@ -1121,6 +1121,9 @@ export function createOcean(canvas){
  let chargeCloud
  const trail=wakeTrail(scene,uniforms.front)
  const contacts=new Map()
+ // Retain the last projection on cached, paused frames. Test the hull
+ // only during the brief overlap of two public weapon events.
+ const sight=new T.Raycaster(),hits=[]
  const eyePoint=new T.Vector3(),look=new T.Vector3()
  const zero=new T.Vector2()
  const insert=new T.Group()
@@ -1652,6 +1655,19 @@ export function createOcean(canvas){
    }
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
+   render.incomingMark=null
+   if(flyby&&!flyby.wakeOnly&&b.incoming.phase==='confirmed'&&track?.type==='torpedo'&&!track.impact&&
+      render.followBoat&&!focus&&submerged&&boat.visible){
+     const point=eyePoint.copy(pass.root.position).project(camera)
+     const x=(1+point.x)*w/2,y=(1-point.y)*h/2
+     if(Math.abs(point.z)<=1&&x>chartWidth+12&&x<w-sidebar-12&&y>190&&y<h-206){
+       sight.setFromCamera(point,camera)
+       sight.far=camera.position.distanceTo(pass.root.position)
+       hits.length=0
+       sight.intersectObject(boat,true,hits)
+       if(!hits.length)render.incomingMark={x,y,left:x>chartWidth+155&&(x<w/2||x>w-sidebar-155)}
+     }
+   }
  }
  // Keep the displayed pose when the director hands off to free orbit.
  // Bake the multiplier into the radius before either orbit scale is applied.

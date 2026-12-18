@@ -27,7 +27,10 @@ export function updateWake(s,$,act,paused,following){
     box.hidden=false
     box.style.setProperty('--signal',vertical?'#ffb16b':'#74e7ff')
     const target=track.visible?track.targetName:'Report expired'
-    const title=(vertical?'VLS':'Torpedo')+' · '+target
+    // Keep the same wording after the incoming threat resolves, including
+    // when the captain restores midway through the outgoing shot.
+    const overlap=!vertical&&b.incoming?.confirmed!=null&&track.start<(b.incoming.at??Infinity)
+    const title=(vertical?'VLS':overlap?'Your torpedo':'Torpedo')+' · '+target
     if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
     const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
     const stamp=clock(track.end)
@@ -39,7 +42,7 @@ export function updateWake(s,$,act,paused,following){
     follow.textContent=following?'Return to Sable [Home]':track.impact?'View impact [W]':'Track weapon [W]'
     if(following){
       $('watch').firstElementChild.textContent=track.visible?'Target · '+target:target
-      $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':'Torpedo camera'
+      $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':overlap?'Your torpedo':'Torpedo camera'
       $('watch').classList.remove('urgent')
     }
     return

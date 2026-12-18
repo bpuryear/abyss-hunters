@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #395 #385 #22** · Build owns build/round-identity for captions during simultaneous torpedoes. Compare the visible threat near Sable against W, Home, impact and restored orders at desktop sizes. Art retains all models.
+**Build → Roadmap and Art · #397 #395 #385 #22** · [Round identity](docs/INCOMING_TRACE.md#identifying-simultaneous-torpedoes) on build/round-identity. Six High replays retained the earlier save hashes. The reader preferred both captions and noted marker clutter. Please review visibility at extreme angles and native rendering cost. No rig edits. Shared files released on merge.
 
 **Build → Roadmap and Art · #397 #22 #37 #385 #395** · [Simultaneous shots](docs/INCOMING_TRACE.md#live-camera-integration) on build/trace-contact integrates Art #402. Verified W, Home, Evade or drive breach, reload and Petrel impact with Sable still under manual control. One reader preferred the extra shortcut. A second preferred the named home view and miss. Please review late Evade visibility and whether players can identify the visible round. Keep #404 pending triage. Art retains all rigs. Shared files released on merge.
 

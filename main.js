@@ -2350,6 +2350,12 @@ function drawSea(wall,force=false){
     if(!render.fixedFrame)rejoining=undefined
   }
   render(watchView(pose),visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
+  const mark=$('incomingMark'),point=render.incomingMark
+  mark.hidden=!point||station||photo||!patrolLayout(s)
+  if(!mark.hidden){
+    mark.classList.toggle('left',point.left)
+    mark.style.transform='translate('+Math.round(point.x)+'px,'+Math.round(point.y)+'px)'
+  }
   showAngle($('lookDirection'),station||photo||formation||closeFrame?null:render.viewAngle)
 }
 function capture(){

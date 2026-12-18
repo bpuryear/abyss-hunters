@@ -15,7 +15,9 @@ const replay=value=>loadCaptain({getItem:()=>value}).replay.state
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const origin='http://localhost',url=origin+'/play'
-const viewport={width:1440,height:900},options={scale:120,muted:true,reduceMotion:true,quality:'high'}
+const desktop=process.argv.includes('--desktop')
+const viewport=desktop?{width:1920,height:1080}:{width:1440,height:900}
+const options={scale:desktop?100:120,muted:true,reduceMotion:true,quality:'high'}
 const report={sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 async function play(browser,choice){
@@ -55,6 +57,7 @@ async function play(browser,choice){
         mode:q('#watch').dataset.mode,watch:q('#watch').innerText,crew:q('#crewCall').innerText,controls}
     })
     view.viewIncoming=await p.isVisible('[data-act=viewIncoming]')
+    view.marker=await p.isVisible('#incomingMark')
     run.views.push({name,...view})
     console.log(choice,name,view.time,view.mode,view.watch,view.crew)
     await shot(name)
@@ -63,7 +66,8 @@ async function play(browser,choice){
     assert.equal(view.mode,mode)
     if(mode==='own')assert.match(view.watch,/Your boat · Sable/i)
     assert.doesNotMatch(view.crew,/Sable · Sable/i)
-    assert.equal(view.weapon,'Torpedo · Petrel')
+    assert.equal(view.weapon,'Your torpedo · Petrel')
+    assert.equal(view.marker,name==='home')
     if(mode==='event')assert.match(view.watch,/Target · Petrel/i)
     if(name==='impact'){
       if(evade)assert.match(view.crew,/Torpedo missed Sable/)
@@ -71,7 +75,7 @@ async function play(browser,choice){
       assert.match(view.plan,/Confirmed sunk · 03:03/)
     }else{
       assert.equal(view.plan,clock(183-s.time)+' to report')
-      if(mode==='event')assert.match(view.watch,/Torpedo camera/i)
+      if(mode==='event')assert.match(view.watch,/Your torpedo/i)
     }
     assert.equal(view.viewIncoming,false)
     assert.deepEqual(view.controls,run.views[0].controls)
@@ -104,6 +108,17 @@ async function play(browser,choice){
     await advance(152)
     const home=await sample('home','own')
     assert.match(home.crew,evade?/Sable evading/:/Incoming torpedo · Sable/)
+    if(process.argv.includes('--switches')){
+      run.switches=[]
+      for(const [key,marker] of [['w',false],['Home',true],['p',false],['Escape',true]]){
+        await p.keyboard.press(key)
+        await p.clock.fastForward(100)
+        await p.waitForSelector('#incomingMark',{state:marker?'visible':'hidden',timeout:5000})
+        assert.equal(await p.innerText('#clock'),'02:32')
+        assert.equal(await p.isVisible('#game.photo'),key==='p')
+        run.switches.push({key,marker})
+      }
+    }
     await advance(154)
     const outcome=await sample('outcome','own')
     assert.match(outcome.crew,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)

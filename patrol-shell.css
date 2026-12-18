@@ -350,3 +350,15 @@
     }
   }
 }
+
+#incomingMark{display:none}
+#game.patrolShell.exterior:not(.photo) #sea:not([hidden]) + #incomingMark:not([hidden]){
+  display:block;position:absolute;top:0;left:0;pointer-events:none;
+  width:5px;height:5px;color:#ffcc83;background:currentColor;border-radius:50%;
+  font:600 .83rem var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  &::before{content:'';position:absolute;bottom:2px;left:2px;width:24px;height:1px;
+    background:currentColor;transform-origin:left;transform:rotate(-45deg)}
+  &.left::before{transform:rotate(-135deg)}
+  &.left b{left:auto;right:19px}
+  & b{position:absolute;left:19px;bottom:18px;background:#101a20e8;padding:3px 6px}
+}

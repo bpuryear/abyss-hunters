@@ -115,3 +115,27 @@ test('empty inventory disables the panel and all options',()=>{
   assert.equal(panel.match(/aria-pressed="false" disabled/g).length,3)
   assert.doesNotMatch(panel,/practice/i)
 })
+
+test('the outgoing torpedo keeps its identity through a concurrent warning and reload',()=>{
+  const {s,draw}=scene()
+  const b=s.battle
+  b.seen164={A:true}
+  b.weapon={type:'torpedo',start:147,end:183,targetId:'A',targetName:'Petrel',from:{x:1,y:2,depth:3}}
+  Object.assign(s.contacts[0],{x:10,y:20,depth:30})
+  b.incoming={phase:'possible'}
+  assert.equal(draw(148).wakeTitle.textContent,'Torpedo · Petrel')
+  b.incoming={phase:'confirmed',confirmed:130}
+  assert.equal(draw(149,false,true).watch.lastElementChild.textContent,'Your torpedo')
+  b.incoming={...b.incoming,phase:'miss',at:154}
+  assert.equal(draw(182,true).wakeTitle.textContent,'Your torpedo · Petrel')
+  b.seen164.A=false
+  const expired=draw(182)
+  assert.equal(expired.wakeTitle.textContent,'Your torpedo · Report expired')
+  assert.equal(expired.trackWeapon.hidden,true)
+  b.seen164.A=true
+  b.weapon.start=155
+  assert.equal(draw(182).wakeTitle.textContent,'Torpedo · Petrel')
+  b.weapon.start=147
+  b.weapon.type='vls'
+  assert.equal(draw(150,false,true).watch.lastElementChild.textContent,'VLS camera')
+})
