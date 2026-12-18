@@ -66,7 +66,10 @@ for(const choice of [null,'declinePatch','patch']){
       const log=watchEntries(state,state.time,frames)
       const lines=log.lines.flatMap((line,i)=>/patch (skipped|timed out)/.test(line)?[[log.times[i],line]]:[])
       assert.deepEqual(lines,outcome?[[choice?143:144,outcome]]:[])
-      if(choice==='patch')assert.match(detail,/Patch ongoing/i)
+      if(choice==='patch'){
+        assert.ok(detail.includes('Sable · Drive patch · '+state.battle.patch.remaining+' s'))
+        assert.match(ui.crewETA.title,/Time left on Sable’s emergency patch/)
+      }
       assert.equal(state.repairs,kits-Number(choice==='patch'))
     }
     until(144)

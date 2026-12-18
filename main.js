@@ -95,7 +95,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {campaignSlot} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {chartFaults,waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
+import {chartFaults,waterLevel,waterReadout,systemsStatus,leakWatch,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {hullState,command,lineBrief,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -515,11 +515,11 @@ function updateBoatCommand(active){
       hub.hidden=false
       $('weaponDrawer').append($('tubePanel'),act('fire'))
     }
-    updateCell($('ownSystems').lastElementChild,hullState(s)==='Sound'?'Hull '+s.hull+'%':hullState(s))
   }else if(!hub.hidden){
     hub.hidden=true
     $('ownWeapons').classList.remove('ordering','ready','loaded')
     $('ownWeapons').lastElementChild.textContent=''
+    $('ownSystems').removeAttribute('aria-description')
     $('weaponDrawer').hidden=true
     $('ownWeapons').setAttribute('aria-expanded','false')
     $('battle').append($('tubePanel'),act('fire'))
@@ -1587,6 +1587,14 @@ function refresh(){
   if(s.battle){
     const b=s.battle, list=modules(b.own)
     const water=waterReadout(b.own,s.repairing,b.pumping)
+    if(shell&&b.career?.war){
+      const systems=$('ownSystems'),status=systemsStatus(s,water)
+      const description=status?'Sable · '+status:null
+      if(systems.getAttribute('aria-description')!==description){
+        if(description)systems.setAttribute('aria-description',description)
+        else systems.removeAttribute('aria-description')
+      }
+    }
     const dryDamage=water.summary==='All clear'&&s.hull<100
     const soundLabel=b.career?.war?'Hull sound':'All clear'
     const boatStatus=water.summary==='All clear'?(dryDamage?hullState(s):soundLabel):water.summary

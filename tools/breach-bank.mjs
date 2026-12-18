@@ -12,6 +12,7 @@ import {captainKey,saveWar} from '../captain-save.js'
 import {clock} from '../operations.js'
 
 const baseline=process.argv.includes('--baseline')
+const systemsControl=process.argv.includes('--systems-control')
 const out=process.env.OUT||'results/breach-bank',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
@@ -105,7 +106,8 @@ async function play(browser,scale,choice,pointer){
         b.left<c.right&&b.right>c.left&&b.top<c.bottom&&b.bottom>c.top).map(([sel])=>sel)
       const focus=document.activeElement
       const read=id=>document.getElementById(id).innerText
-      return {boxes,blocked,overlap,missing,focus:focus.id||focus.dataset.act||focus.tagName,clock:read('clock'),
+      const systems=document.querySelector('#ownSystems').getAttribute('aria-description')
+      return {boxes,blocked,overlap,missing,systems,focus:focus.id||focus.dataset.act||focus.tagName,clock:read('clock'),
         owner:document.querySelector('#helm .helmIdentity').innerText,crew:read('crewCall'),helm:read('helm'),wake:read('wakeTitle'),plan:read('wakePlan'),watch:read('watch')}
     })
     console.log(kind,name,state.clock,state.focus,state.blocked,state.overlap,state.missing,state.crew)
@@ -117,6 +119,10 @@ async function play(browser,scale,choice,pointer){
       assert.match(state.watch,/Torpedo camera/i)
     }
     if(!baseline){
+      if(!systemsControl){
+        assert.equal(state.systems,name==='assigned'?'Sable · Leaking · Drive patch · 30 s':'Sable · Leaking')
+        assert.ok(await p.getByRole('button',{name:/^Systems$/i}).isVisible())
+      }
       assert.match(state.owner,/^Sable · Manual$/i)
       assert.deepEqual(state.blocked,[])
       assert.deepEqual(state.overlap,[])
@@ -185,6 +191,8 @@ async function play(browser,scale,choice,pointer){
     await use('#continueCareer')
     assert.equal(await p.innerText('#clock'),clock(choice==='patch'?110:128))
     assert.equal(await journal(),saved)
+    run.restored=await p.getAttribute('#ownSystems','aria-description')
+    if(!baseline&&!systemsControl)assert.equal(run.restored,result.systems)
   }catch(error){
     await shot('failure')
     throw error

@@ -291,8 +291,9 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       row.orders=await p.innerText('#orderDetails')
       assert.match(row.orders,/Stay stopped after repair/)
       assert.match(row.orders,/Workshop in 45 s/)
-      assert.match(row.orders,/Repair 60 s/)
-      if(!baseline)assert.ok(row.hint.includes(observation(2)+' · Workshop in 45 s · Repair 60 s · Stay stopped'))
+      const job=genericReport?'Repair 60 s':'Drive repair · 60 s'
+      assert.ok(row.orders.includes(job))
+      if(!baseline)assert.ok(row.hint.includes(observation(2)+' · Workshop in 45 s · '+job+' · Stay stopped'))
       await shot('orders')
     }else if(damage){
       row.crew=await p.innerText('#crewCall')

@@ -1,0 +1,344 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "d764ad17c460e95012116ef295dd4259944c4128788877203317f2aa3fdf0396",
+  "runs": [
+    {
+      "action": "repair",
+      "stages": {
+        "1": {
+          "clock": "02:24",
+          "paused": false,
+          "text": "Sable · Leaking · Drive repair · 59 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+          "hint": "Water 2% falling · Engines locked · Drive repair · 59 s",
+          "help": "",
+          "next": "Sonar report in 1 s"
+        },
+        "2": {
+          "clock": "02:25",
+          "paused": false,
+          "text": "Sable · Leaking · Drive repair · 58 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+          "hint": "Water 2% falling · Engines locked · Drive repair · 58 s",
+          "help": "",
+          "next": "Workshop in 43 s"
+        },
+        "59": {
+          "clock": "03:22",
+          "paused": false,
+          "text": "Sable · Contained · Drive repair · 1 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "",
+          "hint": "Leak contained · Engines locked · Drive repair · 1 s",
+          "help": "",
+          "next": ""
+        },
+        "60": {
+          "clock": "03:23",
+          "paused": false,
+          "text": null,
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "",
+          "hint": "",
+          "help": "",
+          "next": ""
+        },
+        "offer": {
+          "clock": "02:23",
+          "paused": true,
+          "text": "Sable · Leaking",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+          "hint": "Water 2% rising · Drive max 5 kn",
+          "help": "Projected circle entry on the encounter clock. Excludes future incidents and closures.",
+          "next": "Sonar report in 2 s"
+        },
+        "assigned": {
+          "clock": "02:23",
+          "paused": true,
+          "text": "Sable · Leaking · Drive repair · 60 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Helicopter overhead\nIntent unknown.\nView helicopter",
+          "hint": "Water 2% falling · Engines locked · Drive repair · 60 s",
+          "help": "",
+          "next": "Sonar report in 2 s"
+        }
+      }
+    },
+    {
+      "action": "patch",
+      "stages": {
+        "1": {
+          "clock": "02:24",
+          "paused": false,
+          "text": "Sable · Leaking · Drive patch · 29 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 29 s\nBreak off · End attacks this patrol\nView helicopter",
+          "hint": "Water 3% rising · Patch max 4 kn",
+          "help": "Time left on Sable’s emergency patch.",
+          "next": "Sonar report in 1 s"
+        },
+        "2": {
+          "clock": "02:25",
+          "paused": false,
+          "text": "Sable · Leaking · Drive patch · 28 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 28 s\nBreak off · End attacks this patrol\nView helicopter",
+          "hint": "Water 3% rising · Patch max 4 kn",
+          "help": "Time left on Sable’s emergency patch.",
+          "next": ""
+        },
+        "29": {
+          "clock": "02:52",
+          "paused": false,
+          "text": "Sable · Leaking · Drive patch · 1 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 1 s\nBreak off · End attacks this patrol\nView helicopter",
+          "hint": "Water 7% rising · Patch max 4 kn",
+          "help": "Time left on Sable’s emergency patch.",
+          "next": ""
+        },
+        "30": {
+          "clock": "02:53",
+          "paused": false,
+          "text": "Sable · Draining",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter",
+          "hint": "Water 7% · Draining",
+          "help": "Result of Sable’s emergency patch.",
+          "next": ""
+        },
+        "offer": {
+          "clock": "02:23",
+          "paused": true,
+          "text": "Sable · Leaking",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+          "hint": "Water 2% rising · Drive max 5 kn",
+          "help": "Projected circle entry on the encounter clock. Excludes future incidents and closures.",
+          "next": "Sonar report in 2 s"
+        },
+        "assigned": {
+          "clock": "02:23",
+          "paused": true,
+          "text": "Sable · Leaking · Drive patch · 30 s",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Helicopter overhead\nIntent unknown.\nSable · Drive patch · 30 s\nView helicopter",
+          "hint": "Water 2% rising · Patch max 4 kn",
+          "help": "Time left on Sable’s emergency patch.",
+          "next": "Sonar report in 2 s"
+        }
+      }
+    },
+    {
+      "action": "timeout",
+      "stages": {
+        "1": {
+          "clock": "02:24",
+          "paused": false,
+          "text": "Sable · Leaking",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nDrive patch timed out · Kit kept",
+          "hint": "Water 3% rising · Drive max 5 kn",
+          "help": "",
+          "next": "Sonar report in 1 s"
+        },
+        "2": {
+          "clock": "02:25",
+          "paused": false,
+          "text": "Sable · Leaking",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nDrive patch timed out · Kit kept",
+          "hint": "Water 3% rising · Drive max 5 kn",
+          "help": "",
+          "next": ""
+        },
+        "offer": {
+          "clock": "02:23",
+          "paused": true,
+          "text": "Sable · Leaking",
+          "icon": true,
+          "bounds": {
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "top": 806.203125,
+            "right": 1423,
+            "bottom": 883,
+            "left": 1322.203125
+          },
+          "hit": true,
+          "crew": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+          "hint": "Water 2% rising · Drive max 5 kn",
+          "help": "Projected circle entry on the encounter clock. Excludes future incidents and closures.",
+          "next": "Sonar report in 2 s"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,3 +1,4 @@
+import {crewAssignment} from './integrity.js'
 import {incomingCall,launchHold} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall,holdingFire} from './escort-response.js'
@@ -146,9 +147,9 @@ export function warHint({career,replay,reports}){
     const name=offer.key[0].toUpperCase()+offer.key.slice(1)
     work.unshift({seconds,text:name+' patch · Decide in '+seconds+' s'})
   }else if(b.patch?.remaining){
-    work.push({seconds:b.patch.remaining,text:'Patch '+b.patch.remaining+' s'})
+    work.push({seconds:b.patch.remaining,text:crewAssignment(s)})
   }else if(s.repairing){
-    work.push({seconds:s.repairing,text:'Repair '+s.repairing+' s · '+(b.repairResume?'16 kn queued':'Stay stopped')})
+    work.push({seconds:s.repairing,text:crewAssignment(s)+' · '+(b.repairResume?'16 kn queued':'Stay stopped')})
   }
   const jobs=work.sort((a,b)=>a.seconds-b.seconds).map(job=>job.text)
   if(blockedRoom)jobs.push(blockedRoom+' blocked')

@@ -10,7 +10,7 @@ import {roster} from './breakwater.js'
 import {inside} from './battle.js'
 import {unlocked} from './withdrawal.js'
 import {speedLimit} from './speed-limit.js'
-import {breachRisk,waterReadout} from './integrity.js'
+import {breachRisk,waterReadout,crewAssignment} from './integrity.js'
 import {supportState,workrooms} from './support.js'
 import {exitOffer} from './return-pilot.js'
 import {laneReadout} from './watch-line.js'
@@ -147,14 +147,16 @@ export function patrolTask(s,objective='',command,projection){
   const water=waterReadout(b.own,s.repairing,b.pumping)
   const draining=b.strain&&!water.leak&&water.trend==='Falling'
   const progress=draining&&'Water '+water.level+' · Draining'
-  const limitLine=limit.cause&&join([limit.cause+' max '+limit.max+' kn',patch&&patch+' s'])
+  const limitLine=limit.cause&&join([limit.cause+' max '+limit.max+' kn',!b.career?.war&&patch&&patch+' s'])
   const flood=water.urgent&&(progress||(water.trend==='Holding'?'Leak contained':'Water '+water.level+' '+water.trend.toLowerCase()))
   const fatal=waypoints&&!b.bluewater&&breachRisk(b.own)&&'Breach fatal'
+  const job=b.career?.war&&crewAssignment(s)
   const restrictions=[
     b.pressure?.grounded?'Grounded':s.damage,
     flood,fatal,
+    job&&join([s.repairing&&'Engines locked',job]),
     b.own.trim&&'Depth locked', b.own.helm&&'Slow turns',
-    s.repairing?join([b.own.drive&&'Drive limited','Repair '+s.repairing+' s']):
+    s.repairing?join([b.own.drive&&'Drive limited',!job&&'Repair '+s.repairing+' s']):
       limitLine,
     short&&'Too little time to exit',
     expired&&'Assignment expired · Patrol continues',
@@ -222,6 +224,8 @@ export function patrolTask(s,objective='',command,projection){
   const next=pilotNext||dispatch?.next||convoy?.offer||work.find(job=>!job.shown)?.text||held||forecast||(dispatch||choosing?'':leg)
   // The helm already shows the changing water cap. Keep it in full Orders.
   const alerts=restrictions.filter(line=>{
+    // The crew call carries the patch countdown even during a hunt.
+    if(job&&patch&&line===job)return false
     if(draining&&limit.cause==='Water'&&line===limitLine)return false
     return water.urgent||line!==progress||!convoy?.waiting
   })

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {chartFaults,leakBay,integrity,breach,tickIntegrity,condition,modules,validIntegrity} from './integrity.js'
+import {chartFaults,leakBay,crewAssignment,waterReadout,systemsStatus,integrity,breach,tickIntegrity,condition,modules,validIntegrity} from './integrity.js'
 
 function run(m,seconds,repair=false){
   const events=[]
@@ -102,4 +102,60 @@ test('chart keeps module penalties and drainage when the helm shows another warn
   assert.equal(chartFaults(m,100),'Drive damaged · speed limited\nHelm failed · slow turns\nTrim damaged · depth locked')
   m.water=600
   assert.equal(chartFaults(m,100),'')
+})
+
+test('Systems separates an unassigned leak, main crew work and residual water',()=>{
+  const own=integrity(),s={hull:100,battle:{own}}
+  const label=()=>systemsStatus(s,waterReadout(own,s.repairing,s.battle.pumping))
+  assert.equal(label(),'')
+  own.drive=1
+  assert.equal(label(),'Leaking')
+  s.battle.pumping=true
+  assert.equal(label(),'Contained')
+  s.battle.pumping=false
+  s.battle.patch={key:'drive',remaining:30}
+  assert.equal(label(),'Leaking · Drive patch · 30 s')
+  s.battle.patch.remaining=0
+  assert.equal(label(),'Leaking')
+  s.repairing=60
+  assert.equal(label(),'Contained · Drive repair · 60 s')
+  s.repairing=0
+  own.drive=0
+  own.water=18
+  assert.equal(label(),'Draining')
+  s.hull=80
+  assert.equal(label(),'Damaged')
+  own.water=0
+  assert.equal(label(),'Damaged')
+})
+
+test('Danger takes priority over remaining crew time on Systems',()=>{
+  const own=integrity(),s={hull:100,repairing:2,battle:{own}}
+  const label=()=>systemsStatus(s,waterReadout(own,s.repairing))
+  own.water=240
+  assert.equal(label(),'High water')
+  own.water=420
+  assert.equal(label(),'Critical')
+  own.water=600
+  assert.equal(label(),'Lost')
+  own.water=0
+  s.hull=49
+  assert.equal(label(),'Critical')
+  s.hull=0
+  assert.equal(label(),'Lost')
+})
+
+test('The named repair follows crew priority while a patch stays on its original bay',()=>{
+  const own={...integrity(),drive:2,trim:1}
+  const s={hull:85,repairing:15,battle:{own}}
+  assert.equal(crewAssignment(s),'Drive repair · 15 s')
+  s.battle.priority=2
+  assert.equal(crewAssignment(s),'Trim repair · 15 s')
+  own.drive=own.trim=0
+  assert.equal(crewAssignment(s),'Hull repair · 15 s')
+  s.repairing=0
+  own.helm=1
+  s.battle.patch={key:'helm',remaining:12}
+  own.latest='trim'
+  assert.equal(crewAssignment(s),'Helm patch · 12 s')
 })

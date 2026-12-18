@@ -1,3 +1,4 @@
+import {crewAssignment} from './integrity.js'
 import {canViewFlight} from './flight-pass.js'
 import {incomingCall} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
@@ -5,6 +6,8 @@ import {escortCall} from './escort-response.js'
 import {patchCause,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 import {forecast} from './sim.js'
+
+const entryHelp='Projected circle entry on the encounter clock. Excludes future incidents and closures.'
 
 function entryEstimate(s,projection,offer){
   if(offer?.unsafe)return 'Patch blocked · flood risk'
@@ -49,7 +52,17 @@ export function updateCrew(s,projection,$,act,notice){
     act('patch').hidden=act('declinePatch').hidden=true
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
-    $('crewETA').textContent=flight&&s.time-p?.finished<6?p.result:p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
+    const detail=$('crewETA')
+    if(p?.remaining){
+      detail.textContent='Sable · '+crewAssignment(s)
+      detail.title='Time left on Sable’s emergency patch.'
+    }else if(flight&&s.time-p?.finished<6){
+      detail.textContent=p.result
+      detail.title='Result of Sable’s emergency patch.'
+    }else{
+      detail.textContent=call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
+      detail.title=detail.textContent?entryHelp:''
+    }
     if(notice||secondary){
       receipt.hidden=false
       receipt.textContent=[secondary&&secondary.slice(0,2).join(' · '),notice].filter(Boolean).join(' · ')
@@ -68,7 +81,7 @@ export function updateCrew(s,projection,$,act,notice){
   if(notice&&!offer&&!p){
     act('patch').hidden=act('declinePatch').hidden=true
     $('crewTask').textContent=notice
-    $('crewCost').textContent=$('crewETA').textContent=''
+    $('crewCost').textContent=$('crewETA').textContent=$('crewETA').title=''
     return
   }
   const key=offer?.key??p.key
@@ -82,5 +95,6 @@ export function updateCrew(s,projection,$,act,notice){
   $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':
     p.remaining?cost+' · ordered '+s.targetSpeed+' kn':p.result
   $('crewETA').textContent=entryEstimate(s,projection,offer)
+  $('crewETA').title=offer?.unsafe?'':entryHelp
   return offer
 }

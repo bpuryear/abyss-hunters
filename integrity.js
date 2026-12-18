@@ -153,6 +153,25 @@ export function waterReadout(m,repairing=false,pumping=false){
   return {percent,level,trend,badge,label,leak,urgent,summary}
 }
 
+// The crew follows the live repair priority. A patch stays with the incident.
+export function crewAssignment(s){
+  const {own,priority,patch}=s.battle
+  if(s.repairing){
+    const bay=repairPlan(own,priority)?.name??'Hull'
+    return bay+' repair · '+s.repairing+' s'
+  }
+  return patch?.remaining?names[patch.key]+' patch · '+patch.remaining+' s':''
+}
+
+// A finished patch may leave an open leak. Keep danger first on focus.
+export function systemsStatus(s,water){
+  if(!s.hull||water.badge==='Lost')return 'Lost'
+  if(s.hull<50||water.badge==='Critical')return 'Critical'
+  if(water.badge==='High')return 'High water'
+  const condition=water.leak?water.label:s.hull<100?'Damaged':water.trend==='Falling'?'Draining':''
+  return [condition,crewAssignment(s)].filter(Boolean).join(' · ')
+}
+
 // The chart helm already shows water level, trend and urgent water states.
 // Keep the remaining handling restrictions readable without opening Damage.
 export function chartFaults(m,hull){
