@@ -12,7 +12,7 @@ The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm 
 
 ### West German destroyers
 
-[Rommel D187](ROMMEL.md) joins the 1987 art register as the 64th transit model. A reviewer distinguished the 1986 Type 103B fit from Adams with the hull numbers covered. Next compare warm and cool grey steel, deck contrast and foam at the waterline against the same patrol views. Obtain a dated port view of the boat bays before building a second 103B. Check each sister’s refit date, aerials and bridge fittings individually. Keep later RAM installations out of the 1987 lineup.
+[Rommel D187](ROMMEL.md) joins the 1987 art register as the 64th transit model. A reviewer distinguished the 1986 Type 103B fit from Adams with the hull numbers covered. The [paint and bow pass](ESCORT_STEEL.md) improved both destroyers in the blind review. Cold Waters still led on materials and sea contact. Next test the stern boil against the February 1987 Adams photograph, keeping the existing speeds and wake length. Obtain a dated port view of the boat bays before building a second 103B. Check each sister’s refit date, aerials and bridge fittings individually. Keep later RAM installations out of the 1987 lineup.
 
 ### Soviet escorts and cruisers
 
