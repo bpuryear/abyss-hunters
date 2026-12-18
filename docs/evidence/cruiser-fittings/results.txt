@@ -1,0 +1,84 @@
+18 Dec 2026 • Blender 4.3.2 • Node 24.22.3 • Chromium SwiftShader
+Parent 109420374cf6e04143044bc29e0972614cc153f2
+Reviewed candidate 26df25bfce371bdc48884b4661106d9f6001227e
+Release source cd771f7bab9754de6348a27db6badafd22ef2d79
+Main in combined trial 3d6f5ebc0b4c0e07bba4c93243614fcb90679069
+Art build offline bytes + sha256
+49236792
+b75d05eaf5e5ec67a77c11caa80212db536995558fc6907a7a50fec847223e2a  dist/Abyss.html
+Repack of all three matches models/naval.json and models/deck-cover.json
+longbeach [ '23.55', '67.92', '219.96' ] -9.2 123472 66224
+virginia [ '20.70', '56.29', '178.16' ] -8.3 79076 42222
+california [ '19.15', '49.85', '181.86' ] -8.1 80174 43782
+Animated glTF comparison (max error)
+longbeach 0.000006969551449253597
+virginia 0.000005644006327039494
+california 0.000005761557532631348
+Parity and isolated CPU pose function cost during parallel verification
+{"model":"longbeach","samples":6507702,"maxPosition":0.000004436116929253881,"maxNormal":0.00018627010956438617,"maxRest":0.00017370025811073333,"maxRotation":0.000026169043829434073}
+{"model":"california","samples":4961841,"maxPosition":0.0000043160345348821145,"maxNormal":0.000255671726588153,"maxRest":0.00023797856122369915,"maxRotation":0.000026119721995552142}
+{"model":"virginia","samples":3498634,"maxPosition":0.0000026040756077644065,"maxNormal":0.00017634281622451646,"maxRest":0.00015691148219484547,"maxRotation":0.00002612186900686314}
+{"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.14025000000037835,"p95Ms":0.43032399999992776}
+{"model":"california","node":"v24.22.3","frames":2160,"medianMs":0.08260400000017398,"p95Ms":0.14197199999944132}
+{"model":"virginia","node":"v24.22.3","frames":2160,"medianMs":0.06268400000044494,"p95Ms":0.10245399999985239}
+Clearance and reduced detail support
+longbeach 289 frames clear {'House1': 2.2960000038146973, 'House2': 2.295999526977539, 'House3': 0.28999996185302734, 'House4': 0.28999996185302734, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.6080028371365327, 'Barrel2': 0.6080013834818359, 'Barrel3': 1.029380574162069, 'Barrel4': 1.029380574162069, 'Barrel5': 0.4490846682593747, 'Barrel6': 0.4490846682593747}
+california 289 frames clear {'House1': 0.679999828338623, 'House2': 0.6800003051757812, 'House3': 0.3399996757507324, 'House4': 0.3399996757507324, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.3120033920612372, 'Barrel2': 0.3120046116313488, 'Barrel3': 1.1530316469640938, 'Barrel4': 1.153029648268122, 'Barrel5': 0.44908438621921865, 'Barrel6': 0.44908438621921865}
+virginia 289 frames clear {'House1': 0.34999990463256836, 'House2': 0.34999990463256836, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.48000129584668993, 'Barrel2': 0.48000129584668993, 'Barrel3': 1.1530298049653651, 'Barrel4': 1.153029648268122, 'Barrel5': 0.4490842037225527, 'Barrel6': 0.4490842037225527}
+18 mounts, 10404 interface samples, 10404 full contacts, 0 losses
+Silhouettes at 2.4 px/m
+      "id": "longbeach",
+      "triangles": 66224,
+      "distant": 34806,
+      "reductionPct": 47.442015,
+      "side": 0.9929513,
+      "top": 0.9991772
+    },
+--
+      "id": "virginia",
+      "triangles": 42222,
+      "distant": 23078,
+      "reductionPct": 45.3412913,
+      "side": 0.9917179,
+      "top": 1
+    },
+--
+      "id": "california",
+      "triangles": 43782,
+      "distant": 26772,
+      "reductionPct": 38.8515828,
+      "side": 0.9932886,
+      "top": 0.9991754
+    },
+New safety regression on parent
+  AssertionError [ERR_ASSERTION]: longbeach paint at -3.7410237789154053,37.541622161865234
+Same regression on release
+✔ CGN safety lines clear the upper landing and both Virginia deckhouses (62.965587ms)
+weld-focused
+ℹ fail 0
+ℹ pass 326
+ℹ tests 326
+weld-src-suite
+ℹ fail 1
+ℹ pass 2139
+ℹ tests 2140
+✖ Moss · without launching, the clear East estimate matches the completed hold (543.605034ms)
+weld-baseline
+ℹ fail 1
+ℹ pass 1
+ℹ tests 2
+✖ Moss · without launching, the clear East estimate matches the completed hold (227.570031ms)
+fleet-tests
+ℹ fail 0
+ℹ pass 345
+ℹ tests 345
+Patrol journal hashes • trial = #438, weld = release, stand = combined
+trial-longbeach.log journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+weld-longbeach.log journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+stand-longbeach.log journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+trial-california.log journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+weld-california.log journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+stand-california.log journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+trial-virginia.log journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+weld-virginia.log journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+stand-virginia.log journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f

@@ -1,5 +1,5 @@
 """Fixed cruiser deck fittings. All origins are at deck level."""
-from slip import (V, add, ash, black, box, circle, cos, deck, join, pale,
+from slip import (V, add, ash, box, circle, cos, deck, join, pale,
                   rod, shade, sides, sin, steel, stripe, tau, white)
 
 
@@ -40,33 +40,43 @@ def abl(x,y,z,s):
 
 
 def harpoon(x,y,z,s):
-    # Leahy's faceted twin stacks on a common inclined carriage.
+    # Rolled tubes and darker collars seen on Valley Forge (CG-50).
     box(x,y,z,4.54,2.36,.14,deck,.13)
-    for a,h in ((-1.42,.53),(1.35,1.57)):
+    # Open steel trestles underneath the rack, with a rail supporting
+    # each pair of collars. The narrow uprights tie the top tubes down.
+    for a,h in ((-1.29,.64),(1.38,1.65)):
         u=x+s*a
-        box(u,y,z+.14,.18,2.19,h,shade)
-        box(u,y,z+.14+h,.3,2.29,.13,steel)
+        # Seat both feet and the V on a common sill. A raised centre
+        # gusset makes the junction visible from the outboard gallery.
+        box(u,y,z+.135,.34,1.96,.106,shade)
+        box(u,y,z+.24,.22,.32,.13,steel,.035)
+        box(u,y,z+h-.14,.33,2.07,.14,steel)
         for j in sides:
-            rod((u-s*.69,y+j,z+.14),(u,y+j,z+h+.16),.084,steel,4)
+            box(u,y+j*.79,z+.14,.2,.14,h-.24,shade)
+            rod((u-s*.65,y+j*.87,z+.14),(u,y+j*.79,z+h-.08),.086,steel,4)
+            rod((u,y,z+.28),(u,y+j*.81,z+h-.08),.068,shade,4)
+            box(u,y+j*.94,z+h-.06,.17,.1,1.93,steel)
+        box(u,y,z+h+1.87,.17,2,.08,shade)
     axis=V((s*.936,0,.352))
     across=V((0,1,0))
     normal=axis.cross(across)
-    offsets=[across*cos(i*tau/8)+normal*sin(i*tau/8) for i in range(8)]
+    offsets=[across*cos(i*tau/16)+normal*sin(i*tau/16) for i in range(16)]
     for j in sides:
         for k in range(2):
-            origin=V((x-s*1.956,y+j*.48,z+.84+k*.94))
+            origin=V((x-s*1.956,y+j*.48,z+.84+k*.96))
             prev=[origin+v*.432 for v in offsets]
-            add(prev[::-1],black)
-            for d,r,c in ((.17,.432,shade),(.21,.396,steel),
-                          (.59,.396,ash),(.63,.444,shade),(.82,.444,steel),
-                          (.86,.396,shade),(3.43,.396,'abb6b5'),
-                          (3.47,.444,shade),(3.66,.444,steel),
-                          (3.7,.396,shade),(4.0,.396,ash),(4.04,.435,pale),
-                          (4.18,.435,steel),(4.18,.347,pale),(4.14,.347,deck)):
+            add(prev[::-1],deck)
+            for d,r,c in ((.1,.394,shade),
+                          (.59,.394,'7d8c90'),(.62,.442,shade),(.82,.442,steel),
+                          (.85,.394,deck),(3.44,.394,'7d8c90'),
+                          (3.47,.442,shade),(3.67,.442,steel),
+                          (3.7,.394,deck),(4.01,.394,'7d8c90'),(4.04,.434,steel),
+                          (4.18,.434,shade),(4.18,.367,'939f9f'),
+                          (4.153,.367,deck)):
                 row=[origin+axis*d+v*r for v in offsets]
                 join(prev,row,c)
                 prev=row
-            add(prev,shade)
+            add(prev,'76868b')
 
 
 def landing(y,z,r):
@@ -85,3 +95,23 @@ def landing(y,z,r):
         stripe(u,y+.068*r,z+.046,u,y+.162*r,w,white)
     for j in sides:
         stripe(-.26*r,y+(.115+j*.071)*r,z+.05,-.26*r,y+(.115+j*.18)*r,w,white)
+
+
+def caution(y,z,r,cut=0):
+    # Break the aft arc at landings and deckhouses. Start at the stern.
+    n=64
+    for i in range(cut,n-cut):
+        add([(a*sin(t*tau/n),y-a*cos(t*tau/n),z)
+             for t,a in ((i,r),(i,r+.094),(i+1,r+.094),(i+1,r))],
+            '9d594e' if i%17<12 else '94574e')
+
+
+def gallery(s,x,y,z,span,chamfer):
+    # Narrow, three-course rails return around both clipped gallery corners.
+    pts=[(s*(x-chamfer),y-span-chamfer,z),(s*x,y-span,z),
+         (s*x,y,z),(s*x,y+span,z),(s*(x-chamfer),y+span+chamfer,z)]
+    for u,v,h in pts:
+        rod((u,v,h),(u,v,h+.82),.036,steel,5)
+    for (a,b,_),(c,d,_) in zip(pts,pts[1:]):
+        for h in (.28,.55,.82):
+            rod((a,b,z+h),(c,d,z+h),.025 if h<.8 else .035,pale,4)

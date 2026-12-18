@@ -4,11 +4,12 @@ circa 1990 overhead, stepped bridge and antenna fit from 6445401.
 from slip import *
 from cg47 import lifering
 from frigate_pair import door, vents
-from kidd import launch, canisters, companionway
+from kidd import launch, companionway
+from cruiser_rafts import canisters
 from knox_mack import scanner
 from mk16 import asroc
 from us_macks import yard, planar, platform, stay, iron
-from nuclear_stores import abl, harpoon
+from nuclear_stores import caution, gallery, abl, harpoon
 
 
 def level(a,b,z,w,h,k=.42):
@@ -154,7 +155,7 @@ def draw(z,sheer):
         post(0,y,t-.13,1.68,.13,shade,20)
         stations.append(('mk10',0,y,t,1))
         start=len(base.v)
-        circle(0,y,0,5.82,.16,'c55845')
+        caution(y,0,5.82,cut=9 if y==42 else 0)
         for i in range(start,len(base.v)):
             x,q,_=base.v[i]
             if y==69:
@@ -174,9 +175,11 @@ def draw(z,sheer):
         rail((s*2.16,34,b),(s*5.28,34,b))
         lifering(s*5.58,27.12,a+1.5,s)
         door(s*5.41,23,a,s)
+    # Low clipped apron underneath the upper mount, ahead of the house.
+    box(0,40.51,a,4.91,7.94,.095,shade,.47,'666e70')
     box(0,35.21,a,6.57,2.55,3.18,ash,.23,deck)
     asroc(-18.94,a)
-    circle(0,-18.94,a+.034,4.24,.12,'b65947')
+    caution(-18.94,a+.034,4.24)
     level(-70,-47,a,12.87,3.04,.91)
     level(-69,-63.3,b,6.22,2.38,.77)
     aftermast(b)
@@ -195,7 +198,7 @@ def draw(z,sheer):
         x=s*4.76
         post(x,-33,a,1.86,.22,shade,16)
         stations.append(('mk30',x,-33,a+.22,s))
-        circle(x,-33,a+.043,2.78,.12,'c96051')
+        circle(x,-33,a+.043,2.78,.094,'9d594e')
         post(s*3.12,-27.47,a,1.45,2.86,steel,12,.84)
         post(s*3.12,-27.47,a+2.86,1.59,.22,pale,12)
         oval(s*3.12,-27.47,a+3.42,1.23,1.23,1.21,ash)
@@ -209,7 +212,7 @@ def draw(z,sheer):
             lifering(s*7.96,y,z+1.54,s)
         for y in (-66,-63,-25,19,22):
             canisters(s,7.75,y,a)
-        for y,q in ((-70,-67),(-61,-54),(-49,-38),(-30,-27),(29,38),(47,58)):
+        for y,q in ((-70,-67),(-60.4,-54),(-49,-38),(-30,-27),(29,38),(47,58)):
             rail((s*7.88,y,a),(s*7.88,q,a))
         for y in (5,-6,-42):
             start=len(base.v)
@@ -242,7 +245,7 @@ def draw(z,sheer):
         box(s*8.33,-52,b-.29,6.89,5.45,.29,pale,.92,deck)
         for j in sides:
             stay((s*6.33,-52+j*1.58,a),(s*11.24,-52+j*1.58,b-.25),.21,shade)
-        rail((s*11.62,-53.7,b),(s*11.62,-50.3,b),.71)
-        circle(x,-52,b+.035,1.92,.12,'d1a461')
+        gallery(s,11.68,-52,b,1.72,.91)
+        circle(x,-52,b+.035,1.92,.07,'99885f')
         stations.append(('phalanx',x,-52,b,s))
     return pin,stations

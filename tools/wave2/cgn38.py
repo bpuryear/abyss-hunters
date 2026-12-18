@@ -3,10 +3,11 @@ estimated from the USN elevated starboard and Cape Henry quarter views.
 """
 from slip import *
 from frigate_pair import door, vents, director
-from kidd import canisters, launch, companionway
+from kidd import launch, companionway
+from cruiser_rafts import canisters
 from cg47 import lifering
 from us_macks import planar, yard, platform, scanner
-from nuclear_stores import abl, harpoon
+from nuclear_stores import caution, gallery, abl, harpoon
 
 
 def weapons(z,sheer):
@@ -19,13 +20,33 @@ def weapons(z,sheer):
             stripe(s*w,y-l-.12,.04,s*w,y+l+.12,.27,white)
             for i in range(6):
                 stripe(s*(.07+i*1.13),y,.045,s*(.99+i*1.13),y,.36,white)
-    for y,r in ((45,5.24),(-61,5.24),(26,7.64),(-45,7.64)):
-        circle(0,y,.05,r,.138,'ba5646')
-        if r>6:
-            stripe(0,y,.046,0,y+copysign(7.34,y),.24,white)
+    for y,r in ((45,5.24),(-61,5.24),(26,7.64),(-45,7.30)):
+        caution(y,.05,r,cut=6 if y==26 else 0)
+    # Cape Henry overhead views show flush access covers around the two
+    # launchers. Keep the different light and dark panels within the ring.
+    for y,d in ((45,1),(-61,-1)):
+        for x,v,w,l in ((-2.97,.31,1.28,1.86),(2.72,-.4,1.18,1.44),
+                        (.44,-3.21,1.92,1.02),(-.49,3.26,1.39,1.51)):
+            add(ring(x*d,y+d*v,.022,w,l,.09),'3c494e')
+            add(ring(x*d,y+d*v,.038,w-.094,l-.094,.064),'697478')
+            for a in sides:
+                stripe(x*d+a*.26,y+d*v-.052,.057,x*d+a*.26,y+d*v+.052,.1,deck)
+        for x,v in ((2.65,2.48),(-2.84,-2.22)):
+            post(d*x,y+d*v,.014,.47,.026,'67757b',16)
+            circle(d*x,y+d*v,.044,.416,.06,'465256')
+    for s in sides:
+        x=s*5.55
+        for j in sides:
+            stripe(x+j*1.58,-78.85,.033,x+j*1.58,-70.55,.088,'965749')
+            stripe(x-1.62,-74.7+j*4.12,.037,x+1.62,-74.7+j*4.12,.088,'965749')
     for i in range(start,len(base.v)):
         x,y,h=base.v[i]
-        base.v[i]=(x,y,h+sheer(y/base.L))
+        # Interpolate the same chord as the hull mesh between deck frames.
+        u=y/base.L
+        for a,b in ((.4,.53),(.53,.66),(.66,.745)):
+            if a<u<=b:
+                h+=(sheer(b)-sheer(a))*(u-a)/(b-a)+sheer(a)-z
+        base.v[i]=(x,y,z+h)
     for kind,y,r in (('mk26',45,1.76),('mk26',-61,1.76),
                      ('mk45',26,1.64),('mk45',-45,1.64)):
         h=sheer(y/base.L)+(.38 if r>1.7 else .22)
@@ -96,8 +117,8 @@ def bridge(z):
         # Outboard gun deck, deep knees and platforms for electronic warfare.
         x=s*7.65
         box(x,-7.5,z+7.91,5.4,6.24,.29,pale,.83,deck)
-        rail((s*10.26,-9.69,z+8.2),(s*10.26,-5.31,z+8.2),.68)
-        circle(x,-7.5,z+8.23,1.98,.1,'d7b373')
+        gallery(s,10.26,-7.5,z+8.2,2.19,.82)
+        circle(x,-7.5,z+8.23,1.98,.07,'99885f')
         for a in (-9.41,-5.59):
             rod((s*6.41,a,z+5.52),(s*9.78,a,z+7.92),.193,shade,4)
         box(x,-7.5,z+5.52,2.38,4,2.37,steel,.55)
