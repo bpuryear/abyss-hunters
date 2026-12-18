@@ -1693,3 +1693,27 @@ Run `npm run build && npm run offline && OUT=results/inspection node tools/sight
 Run `npm run build && npm run offline && OUT=results/prep node tools/sighting.mjs --preparing`. For the [control](evidence/prep-receipt/control.json) point BUILD at 8cfa17a9 offline HTML and add --old-orders. [Results](evidence/prep-receipt/report.json) cover Sweep by keyboard at 1440×900 120% and Raider by pointer at 1920×1080 150%. Both offline Chromium runs prepared Single, checked Contacts, submitted once, saved and continued. Briefing return restored focus and preserved paused time. Both saved packets matched replay and the control hashes.
 
 190 targeted tests passed. All three new round cases failed before the fix. Tests cover loaded rounds, delayed acceptance, refreshed tracks, standing down, rearming, off-selection rejection and priority of depth charge and helicopter warnings. One independent blind Astra 6.3 reader identified Sable, Kelda, the four-second wait and manual launch in both 1440 captures. Only the new capture established acceptance. The reader inferred that resuming advances preparation. Human play, speech and hardware performance remain unverified.
+
+## Can I return to Sable before the impact camera loads?
+
+#102 #38 #22 #385 #6 · Ames at 00:56. Two quick toggles previously returned to Sable only if the ocean loaded before the second input. With the production ocean module held back, both actions said “View impact” and the player ended up watching Kelda. An independent Astra 6.3 code review traced this to the check for an already visible exterior. Continue can arm tracking without a camera request, so the change identifies only an explicit tracking request.
+
+The first input now offers “Return to Sable” while the module loads. The second changes the destination of that same request. The exterior applies the return before submitting its first frame. Automatic tracking and the patrol journal have no new commands.
+
+| Two inputs while still on the chart | Previous view | New view | Input and save records |
+| --- | --- | --- | --- |
+| Torpedo · W twice · 1440×900 at 120% | [Impact](evidence/cold-return/old-t.jpg) | [Sable](evidence/cold-return/t.jpg) | [Before](evidence/cold-return/old-t.json) and [after](evidence/cold-return/t.json) |
+| VLS · two clicks · 1920×1080 at 150% | [Impact](evidence/cold-return/old-v.jpg) | [Sable](evidence/cold-return/v.jpg) | [Before](evidence/cold-return/old-v.json) and [after](evidence/cold-return/v.json) |
+
+Break off retains keyboard focus. Space would still activate it. Pointer focus stays on the camera button. Both return views preserve pause, the 036° heading, 9 kn and 38 m. The impact control expires at 00:58. Continue restores the prepared Single. Both save hashes match the no-camera journals above. Also checked [newer Orders focus](evidence/cold-return/delayed.json), [failed download](evidence/cold-return/failed.json) and [ordinary rapid return](evidence/cold-return/rapid.json). 168 targeted tests passed. These are Chromium automation checks with a controlled clock. Human judgments during motion, speech, GPU loss and M2 performance remain open.
+
+Run `npm run build && npm run offline`, then the commands below. To reproduce the old camera destination on the first two cases, set DIST to the e12bdcfe split build and append --prior-loading.
+
+```sh
+OUT=results/cold-t COMMIT_CASE=cold node tools/impact-status.mjs
+OUT=results/cold-v COMMIT_CASE=cold-pointer WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --vls
+for mode in delayed failed rapid
+do
+  OUT=results/cold-$mode COMMIT_CASE=$mode node tools/impact-status.mjs
+done
+```

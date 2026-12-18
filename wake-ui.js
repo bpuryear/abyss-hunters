@@ -14,7 +14,7 @@ export function wakePanel(w){
     }).join('')}</div>`
 }
 
-export function updateWake(s,$,act,paused,following,returnZoom=null){
+export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack=false){
   const b=s.battle,w=b?.wake,run=w?.run
   const load=act('loadout'),box=$('wakeRun')
   const result=$('wakeResult')
@@ -40,7 +40,7 @@ export function updateWake(s,$,act,paused,following,returnZoom=null){
       impact+' · '+contactStatus(s,subject)
     $('wakeView').textContent=''
     const home=returnZoom?'Return to lens · '+returnZoom+'× [Home]':'Return to Sable [Home]'
-    follow.textContent=following?home:track.impact?'View impact [W]':'Track weapon [W]'
+    follow.textContent=following||openingTrack?home:track.impact?'View impact [W]':'Track weapon [W]'
     if(following){
       $('watch').firstElementChild.textContent=track.visible?'Target · '+target:target
       $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':overlap?'Your torpedo':'Torpedo camera'

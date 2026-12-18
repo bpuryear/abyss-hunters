@@ -1876,7 +1876,7 @@ function refresh(){
   fold.setAttribute('aria-expanded',String(film?filmDetails:!$('game').classList.contains('folded')))
   if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
     fold.focus({preventScroll:true})
-  updateWake(s,$,act,paused,inWake(),scope.returnZoom)
+  updateWake(s,$,act,paused,inWake(),scope.returnZoom,!external&&seaRequest?.track&&wakeCamera&&!seaRequest.returnBoat)
   updateBoatCommand(shell&&!!s.battle?.career?.war)
   updateLaunch(s,$,act,paused,inWake(),scope.active,keys.scope)
   if(shell&&$('boatCommand').hidden){
@@ -3194,6 +3194,13 @@ const actions={
   trackWeapon:async()=>{
     if(inWake())return returnToSable()
     if(!weaponTrack(s)?.visible||s.result||photo)return
+    // While the first exterior loads, further toggles change that request's
+    // destination. Continue can arm wakeCamera without requesting a view.
+    if(!external&&seaRequest?.track&&wakeCamera){
+      seaRequest.returnBoat=!seaRequest.returnBoat
+      refresh()
+      return
+    }
     if(scope.active)scope.follow()
     else manualCamera()
     const fromDesk=$('patrolDesk').contains(document.activeElement)
@@ -3207,7 +3214,7 @@ const actions={
     if(!external){
       const moved=()=>{fromOrders=false}
       if(fromOrders)orders.addEventListener('blur',moved,{once:true})
-      try{await actions.external()}
+      try{if(!await actions.external(false,undefined,true))return}
       finally{orders.removeEventListener('blur',moved)}
     }else {
       startWeaponView()
@@ -3575,9 +3582,10 @@ const actions={
     view(false)
     refresh()
   },
-  external:async(opening=false,activateLens)=>{
+  external:async(opening=false,activateLens,track=false)=>{
     leaveStation()
-    const request=seaRequest={opening:opening||!render||seaRequest?.opening}
+    const request=seaRequest={opening:opening||!render||seaRequest?.opening,track}
+    if(track&&!render)refresh()
     try{
       if(!render){
         const ocean=await import('./ocean.js')
@@ -3607,6 +3615,7 @@ const actions={
         focusId=null
       }
       view(true)
+      if(request.returnBoat&&inWake())returnToSable()
       // Install the lens before the first submission. An exterior frame
       // behind the reticle would briefly show Sable through her own mast.
       if(activateLens)activateLens()
@@ -3617,6 +3626,7 @@ const actions={
         last=performance.now()
       }
       seaRequest=null
+      return true
     }catch(err){
       if(request!==seaRequest)return
       console.error(err)

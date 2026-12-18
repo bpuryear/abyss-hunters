@@ -1,0 +1,130 @@
+{
+  "vertical": false,
+  "priorBrief": false,
+  "scale": 120,
+  "pointer": false,
+  "browser": "156.0.8078.79",
+  "sha256": "cadc33ad498a4ad4f23e6fe15d3d519bf7116b374a8d9d10af31974c029d75eb",
+  "baseline": false,
+  "runs": [
+    {
+      "mode": "cold",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "stage": "start",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "second input during load",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "return",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "last",
+          "focus": "pause",
+          "time": "00:57",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "expiry",
+          "focus": "pause",
+          "time": "00:58",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "continue",
+          "focus": "external",
+          "time": "00:58",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "tabs": 8,
+      "inputs": [
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": false,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": false,
+          "track": "Return to Sable [Home]"
+        }
+      ],
+      "added": [],
+      "count": 6,
+      "sha256": "ad2cd88aaf9f3810ab67fec18a3ea14de9af0ba14b690bd184ae7ee43311faf4",
+      "weapons": "Sable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 134 s left\nSingle · Ready to launch\nStand down · Keep round\nLaunch · Kelda"
+    }
+  ],
+  "errors": [],
+  "sources": {
+    "/assets/index-CVMQqpKg.js": "f72fee91b9bb67cba8d35aefd6643c5ae50810069d2ce673aca5f8b648c6393e",
+    "/assets/three.module-Dcbj-bkz.js": "ff8d2693deb85f3107947c50bb68802a4b72346b16ad8ca29c58897887c2d443",
+    "/assets/historical-CeHbJzf3.js": "fcdc1ca212e45ea0d54d6ba3e8640e6c113b792fd1563edc8e9b462946f491d7",
+    "/assets/weathering-7g4xnkJA.js": "5cdb1f3ea53a6bc104bf9eb26bcb29a6771651d69e5a73e0e35eb8b14fa1593d",
+    "/assets/ocean-CY1PGqBY.js": "9355c0d0b7e08b07820168d5a9adc3b98a16e4634b72ada17f569d286e577b52"
+  },
+  "passed": true
+}

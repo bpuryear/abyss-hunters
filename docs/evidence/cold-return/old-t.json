@@ -1,0 +1,130 @@
+{
+  "vertical": false,
+  "priorBrief": false,
+  "scale": 120,
+  "pointer": false,
+  "browser": "156.0.8078.79",
+  "sha256": "87e0b444b0bf2a350a52a3169a17b6854e1490f8405cce60fe9ae405c2dbcb37",
+  "baseline": false,
+  "runs": [
+    {
+      "mode": "cold",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "stage": "start",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "second input during load",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "return",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "TARGET · KELDACAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "last",
+          "focus": "pause",
+          "time": "00:57",
+          "paused": false,
+          "camera": "TARGET · KELDACAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "expiry",
+          "focus": "pause",
+          "time": "00:58",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "continue",
+          "focus": "external",
+          "time": "00:58",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "tabs": 8,
+      "inputs": [
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": false,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": false,
+          "track": "View impact [W]"
+        }
+      ],
+      "added": [],
+      "count": 6,
+      "sha256": "ad2cd88aaf9f3810ab67fec18a3ea14de9af0ba14b690bd184ae7ee43311faf4",
+      "weapons": "Sable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 134 s left\nSingle · Ready to launch\nStand down · Keep round\nLaunch · Kelda"
+    }
+  ],
+  "errors": [],
+  "sources": {
+    "/assets/index-BQI5cVU4.js": "73d70301eea3818612b9631cb118c226ce2a4f2e155697aff15c509eb29de696",
+    "/assets/historical-CeHbJzf3.js": "fcdc1ca212e45ea0d54d6ba3e8640e6c113b792fd1563edc8e9b462946f491d7",
+    "/assets/weathering-CbqeL9dw.js": "df38d1fbf0814c64e1ed8671cd01342f4fbb5cf5f167fddf8f41e87d13383a13",
+    "/assets/three.module-Dcbj-bkz.js": "ff8d2693deb85f3107947c50bb68802a4b72346b16ad8ca29c58897887c2d443",
+    "/assets/ocean-DAMIMxAL.js": "b1db60e002c1b0509012e74be73e9f5fd731edc6cdfc07fa01041f9493740e86"
+  },
+  "passed": true
+}

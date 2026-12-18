@@ -12,10 +12,10 @@ function scene(){
     style:{setProperty(){}},firstElementChild:{},lastElementChild:{},
     classList:{toggle(){},remove(){}}
   }
-  function draw(time,paused=false,following=false,returnZoom=null){
+  function draw(time,paused=false,following=false,returnZoom=null,openingTrack=false){
     s.time=time
     const before=structuredClone(s)
-    updateWake(s,get,get,paused,following,returnZoom)
+    updateWake(s,get,get,paused,following,returnZoom,openingTrack)
     assert.deepEqual(s,before)
     return fields
   }
@@ -122,6 +122,9 @@ test('the outgoing torpedo keeps its identity through a concurrent warning and r
   b.seen164={A:true}
   b.weapon={type:'torpedo',start:147,end:183,targetId:'A',targetName:'Petrel',from:{x:1,y:2,depth:3}}
   Object.assign(s.contacts[0],{x:10,y:20,depth:30})
+  const loading=draw(148,true,false,null,true)
+  assert.equal(loading.trackWeapon.textContent,'Return to Sable [Home]')
+  assert.equal(loading.watch,undefined)
   assert.equal(draw(148,true,true,6).trackWeapon.textContent,'Return to lens · 6× [Home]')
   assert.equal(draw(148,true,true).trackWeapon.textContent,'Return to Sable [Home]')
   assert.equal(draw(148,true,false).trackWeapon.textContent,'Track weapon [W]')

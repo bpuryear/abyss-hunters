@@ -13,7 +13,8 @@ const vertical=process.argv.includes('--vls'),priorBrief=process.argv.includes('
 const scale=Number(process.env.SCALE||120)
 const out=process.env.OUT||'results/impact-status'
 const commit=process.env.COMMIT_CASE
-const loading=['delayed','refocus','failed','newer'].includes(commit)
+const coldReturn=commit==='cold' || commit==='cold-pointer'
+const loading=coldReturn||['delayed','refocus','failed','newer'].includes(commit)
 const priorLoading=process.argv.includes('--prior-loading')
 const root=process.env.DIST||'dist'
 const body=await readFile(loading?root+'/index.html':process.env.BUILD||'dist/Abyss.html')
@@ -57,7 +58,7 @@ function fixture(time,hold=false,withdraw=false){
 const focusCheck=process.argv.includes('--focus'),priorFocus=process.argv.includes('--prior-focus')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const pointer=commit==='pointer'||process.argv.includes('--pointer')
+const pointer=commit==='cold-pointer'||commit==='pointer'||process.argv.includes('--pointer')
 const result={vertical,priorBrief,scale,pointer,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),baseline,runs:[],errors:[]}
 try{
   const p=await browser.newPage({offline:true,viewport:{width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)},storageState:{cookies:[],origins:[
@@ -287,7 +288,23 @@ try{
       },true)
     })
     const camera=commit!=='direct'&&commit!=='idle'
-    if(loading){
+    if(coldReturn){
+      const pending=p.waitForRequest(ocean)
+      const toggle=()=>pointer?use(track):key('w')
+      await toggle()
+      await pending
+      await toggle()
+      const waiting=await sample('second input during load')
+      assert.equal(waiting.camera,'chart')
+      gate.resolve()
+      await p.waitForSelector('#game.exterior #sea:visible')
+      await p.clock.fastForward(100)
+      const returned=await sample('return')
+      await p.screenshot({path:out+'/return.jpg',quality:88})
+      assert.match(returned.camera,priorLoading?/Impact camera/:/Sable/i)
+      assert.equal(returned.focus,pointer?'trackWeapon':from)
+      assert.ok(returned.offered)
+    }else if(loading){
       row.priorLoading=priorLoading
       const pending=p.waitForRequest(ocean)
       await key('w')
@@ -352,7 +369,11 @@ try{
     row.inputs=await p.evaluate(()=>window.cameraInputs)
     const clicks=row.inputs.filter(e=>e.type==='click')
     assert.equal(clicks.filter(e=>e.target==='breakOff').length,deliberate?1:0)
-    if(commit==='pointer'){
+    if(coldReturn){
+      const toggles=row.inputs.filter(e=>pointer?e.type==='click'&&e.target==='trackWeapon':e.code==='KeyW')
+      assert.deepEqual(toggles.map(e=>e.exterior),[false,false])
+      assert.deepEqual(toggles.map(e=>e.track),['View impact [W]',priorLoading?'View impact [W]':'Return to Sable [Home]'])
+    }else if(commit==='pointer'){
       assert.deepEqual(clicks.map(e=>[e.target,e.detail]),[['trackWeapon',1],['trackWeapon',1]])
       assert.deepEqual(clicks.map(e=>e.track),['View impact [W]','Return to Sable [Home]'])
     }else if(camera&&!loading){
