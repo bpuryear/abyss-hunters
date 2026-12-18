@@ -320,9 +320,11 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & #top .timer [data-act=rate]{width:3.5rem}
   & #top .timer [data-act=pause]{width:7.5rem;justify-content:center}
   &.exterior #top #patrolTaskNow{min-width:13rem}
-  --helm-inset:4px;
-  --boat-top:calc(var(--helm-inset) + var(--dial));
-  & #helm.helm-bank.compact{bottom:var(--helm-inset)}
+  /* Chart centering belongs to the map. Exterior Home travels with the
+     observed subject, leaving Sable's mode above the shared gauges. */
+  --boat-top:calc(16px + var(--dial));
+  &.exterior #boatBar{display:none}
+  &.exterior #boatCommand{bottom:calc(var(--boat-top) + 34px)}
   & #boatCommand{
     position:absolute;z-index:4;left:16px;bottom:var(--boat-top);width:calc(3 * var(--dial));
     color:#fff5e5;font:600 1rem/1.2 var(--display);font-variant-numeric:tabular-nums
@@ -357,7 +359,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & #weaponTarget{grid-column:1/-1;color:var(--mint)}
   & #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
   & #weaponDrawer [data-act=fire]:enabled{background:#763623;border-color:#ec9b74}
-  & #helm.helm-bank.compact .instrument .control-line{bottom:calc(100% + 74px)}
+  &:not(.exterior) #helm.helm-bank.compact .instrument .control-line{bottom:calc(100% + 74px)}
   &:has(#helm[data-editor]) #weaponDrawer{display:none}
   & #patrolDesk[data-page=Contacts]{width:min(420px,36vw)}
 }

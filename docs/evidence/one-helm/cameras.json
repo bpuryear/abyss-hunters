@@ -1,0 +1,2111 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "6bb25a93d8ab5bafb9e35bba649b71a349d945c6e0a474476af5e740cd05597b",
+  "runs": [
+    {
+      "name": "single-on",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "options": {
+        "scale": 120,
+        "followHits": true,
+        "reduceMotion": false
+      },
+      "views": [
+        {
+          "label": "ready",
+          "clock": "00:16",
+          "mode": "own",
+          "owner": "SABLE · MANUAL",
+          "home": [],
+          "subject": "CAMERA",
+          "tracking": false,
+          "focus": "closeWeapons",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "launch",
+          "clock": "00:16",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nTorpedo camera",
+          "tracking": true,
+          "focus": "weaponTarget",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "tracking",
+          "clock": "00:16",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nTorpedo camera",
+          "tracking": true,
+          "focus": "ownWeapons",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "home",
+          "clock": "00:16",
+          "mode": "own",
+          "owner": "SABLE · MANUAL",
+          "home": [],
+          "subject": "CAMERA",
+          "tracking": true,
+          "focus": "ownWeapons",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "rejoin",
+          "clock": "00:16",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nTorpedo camera",
+          "tracking": true,
+          "focus": "contactToggle",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "from-chart",
+          "clock": "00:16",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nTorpedo camera",
+          "tracking": true,
+          "focus": "trackWeapon",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "impact",
+          "clock": "00:52",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nImpact camera",
+          "tracking": true,
+          "focus": "trackWeapon",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "last",
+          "clock": "00:57",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nImpact camera",
+          "tracking": true,
+          "focus": "trackWeapon",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        },
+        {
+          "label": "return",
+          "clock": "00:58",
+          "mode": "own",
+          "owner": "SABLE · MANUAL",
+          "home": [],
+          "subject": "CAMERA",
+          "tracking": false,
+          "focus": "cameraToggle",
+          "boxes": {
+            "#helm": [
+              16,
+              754.40625,
+              388.796875,
+              129.59375
+            ],
+            "#headingEdit": [
+              16,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#speedEdit": [
+              145.59375,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#depthEdit": [
+              275.1875,
+              754.40625,
+              129.59375,
+              129.59375
+            ],
+            "#helm .helmIdentity": [
+              16,
+              728.40625,
+              388.796875,
+              22
+            ],
+            "#ownWeapons": [
+              1019.8125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#ownSystems": [
+              1322.203125,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              249.59375,
+              67.1875
+            ],
+            "#clock": [
+              1058.8125,
+              20,
+              88,
+              47.25
+            ],
+            "[data-act=pause]": [
+              1150.8125,
+              23.625,
+              144,
+              40
+            ],
+            "[data-act=rate]": [
+              1298.8125,
+              23.625,
+              67.1875,
+              40
+            ],
+            "#contactToggle": [
+              919.015625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=chart]": [
+              1120.609375,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=watchHistory]": [
+              1221.40625,
+              806.203125,
+              100.796875,
+              76.796875
+            ],
+            "[data-act=menu]": [
+              1370,
+              23.625,
+              50,
+              40
+            ]
+          }
+        }
+      ],
+      "start": {
+        "boxes": {
+          "#helm": [
+            16,
+            754.40625,
+            388.796875,
+            129.59375
+          ],
+          "#headingEdit": [
+            16,
+            754.40625,
+            129.59375,
+            129.59375
+          ],
+          "#speedEdit": [
+            145.59375,
+            754.40625,
+            129.59375,
+            129.59375
+          ],
+          "#depthEdit": [
+            275.1875,
+            754.40625,
+            129.59375,
+            129.59375
+          ],
+          "#helm .helmIdentity": [
+            16,
+            728.40625,
+            388.796875,
+            22
+          ],
+          "#ownWeapons": [
+            1019.8125,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "#ownSystems": [
+            1322.203125,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "#patrolTaskNow": [
+            16,
+            16,
+            249.59375,
+            67.1875
+          ],
+          "#clock": [
+            1058.8125,
+            20,
+            88,
+            47.25
+          ],
+          "[data-act=pause]": [
+            1150.8125,
+            23.625,
+            144,
+            40
+          ],
+          "[data-act=rate]": [
+            1298.8125,
+            23.625,
+            67.1875,
+            40
+          ],
+          "#contactToggle": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "[data-act=chart]": [
+            1120.609375,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "[data-act=watchHistory]": [
+            1221.40625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "[data-act=menu]": [
+            1370,
+            23.625,
+            50,
+            40
+          ]
+        },
+        "blocked": [],
+        "owner": "SABLE · MANUAL",
+        "home": [],
+        "same": true,
+        "focus": "closeWeapons",
+        "visible": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Sink Kelda\nEast exit · Hold 210 s"
+      },
+      "launchRate": "1"
+    },
+    {
+      "name": "vls-on",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "options": {
+        "scale": 100,
+        "followHits": true,
+        "reduceMotion": false
+      },
+      "views": [
+        {
+          "label": "ready",
+          "clock": "00:20",
+          "mode": "own",
+          "owner": "SABLE · MANUAL",
+          "home": [],
+          "subject": "CAMERA",
+          "tracking": false,
+          "focus": "closeWeapons",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "launch",
+          "clock": "00:20",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nVLS camera",
+          "tracking": true,
+          "focus": "weaponTarget",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "tracking",
+          "clock": "00:20",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nVLS camera",
+          "tracking": true,
+          "focus": "ownWeapons",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "home",
+          "clock": "00:20",
+          "mode": "own",
+          "owner": "SABLE · MANUAL",
+          "home": [],
+          "subject": "CAMERA",
+          "tracking": true,
+          "focus": "ownWeapons",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "rejoin",
+          "clock": "00:20",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nVLS camera",
+          "tracking": true,
+          "focus": "contactToggle",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "from-chart",
+          "clock": "00:20",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nVLS camera",
+          "tracking": true,
+          "focus": "trackWeapon",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "impact",
+          "clock": "00:44",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nImpact camera",
+          "tracking": true,
+          "focus": "trackWeapon",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "last",
+          "clock": "00:49",
+          "mode": "event",
+          "owner": "SABLE · MANUAL",
+          "home": [
+            "trackWeapon"
+          ],
+          "subject": "TARGET · KELDACAMERA\nImpact camera",
+          "tracking": true,
+          "focus": "trackWeapon",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1590,
+              20.140625,
+              76,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        },
+        {
+          "label": "return",
+          "clock": "00:50",
+          "mode": "own",
+          "owner": "SABLE · MANUAL",
+          "home": [],
+          "subject": "CAMERA",
+          "tracking": false,
+          "focus": "cameraToggle",
+          "boxes": {
+            "#helm": [
+              16,
+              952,
+              336,
+              112
+            ],
+            "#headingEdit": [
+              16,
+              952,
+              112,
+              112
+            ],
+            "#speedEdit": [
+              128,
+              952,
+              112,
+              112
+            ],
+            "#depthEdit": [
+              240,
+              952,
+              112,
+              112
+            ],
+            "#helm .helmIdentity": [
+              16,
+              930,
+              336,
+              18
+            ],
+            "#ownWeapons": [
+              1567,
+              995,
+              84,
+              68
+            ],
+            "#ownSystems": [
+              1819,
+              995,
+              84,
+              68
+            ],
+            "#patrolTaskNow": [
+              16,
+              16,
+              208,
+              59.984375
+            ],
+            "#clock": [
+              1589.8125,
+              20.140625,
+              76.1875,
+              39.71875
+            ],
+            "[data-act=pause]": [
+              1670,
+              20,
+              120,
+              40
+            ],
+            "[data-act=rate]": [
+              1794,
+              20,
+              56,
+              40
+            ],
+            "#contactToggle": [
+              1483,
+              995,
+              84,
+              68
+            ],
+            "[data-act=chart]": [
+              1651,
+              995,
+              84,
+              68
+            ],
+            "[data-act=watchHistory]": [
+              1735,
+              995,
+              84,
+              68
+            ],
+            "[data-act=menu]": [
+              1854,
+              20,
+              46,
+              40
+            ]
+          }
+        }
+      ],
+      "start": {
+        "boxes": {
+          "#helm": [
+            16,
+            952,
+            336,
+            112
+          ],
+          "#headingEdit": [
+            16,
+            952,
+            112,
+            112
+          ],
+          "#speedEdit": [
+            128,
+            952,
+            112,
+            112
+          ],
+          "#depthEdit": [
+            240,
+            952,
+            112,
+            112
+          ],
+          "#helm .helmIdentity": [
+            16,
+            930,
+            336,
+            18
+          ],
+          "#ownWeapons": [
+            1567,
+            995,
+            84,
+            68
+          ],
+          "#ownSystems": [
+            1819,
+            995,
+            84,
+            68
+          ],
+          "#patrolTaskNow": [
+            16,
+            16,
+            208,
+            59.984375
+          ],
+          "#clock": [
+            1590,
+            20.140625,
+            76,
+            39.71875
+          ],
+          "[data-act=pause]": [
+            1670,
+            20,
+            120,
+            40
+          ],
+          "[data-act=rate]": [
+            1794,
+            20,
+            56,
+            40
+          ],
+          "#contactToggle": [
+            1483,
+            995,
+            84,
+            68
+          ],
+          "[data-act=chart]": [
+            1651,
+            995,
+            84,
+            68
+          ],
+          "[data-act=watchHistory]": [
+            1735,
+            995,
+            84,
+            68
+          ],
+          "[data-act=menu]": [
+            1854,
+            20,
+            46,
+            40
+          ]
+        },
+        "blocked": [],
+        "owner": "SABLE · MANUAL",
+        "home": [],
+        "same": true,
+        "focus": "closeWeapons",
+        "visible": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "task": "Sink Kelda\nEast exit · Hold 210 s"
+      },
+      "launchRate": "1"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -98,4 +98,4 @@
   & [data-bell][aria-pressed=true]{border-color:#e9c889;color:#e9c889}
   & [data-bell][aria-pressed=true] span::before{content:'✓ '}
 }
-#game.patrolShell:has(#boatCommand:not([hidden])) #helm .helmIdentity{display:none}
+#game.patrolShell:not(.exterior):has(#boatCommand:not([hidden])) #helm .helmIdentity{display:none}

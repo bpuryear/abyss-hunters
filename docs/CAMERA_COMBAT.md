@@ -241,3 +241,17 @@ Repeat at 1920×1080, 100%. [Port before](evidence/admiralty-return/before/retur
 An independent Astra reader understood the first return and both endings but questioned whose displacement the figure measured. The revision names enemy tonnage sunk, labels the overall total and gives each patrol’s credit. A separate visual check caught missing orders artwork in the offline file. The title and orders now share the same bundled background declaration.
 
 Rebuild with `npm run offline`. Run `node tools/war-return.mjs`, `node tools/operation-report.mjs` and `node tools/free-return.mjs`. For the first two, set BUILD to the earlier HTML and pass `--baseline` for comparison. Set OUT separately and use FILM=1 on war-return with Playwright FFmpeg installed to record. The recording follows a simulation-generated checkpoint from the last second of the hold through reload, order review, backtracking and second departure. The final reports use separate simulated checkpoints. These Linux Chromium tests do not establish human comprehension, native Mac performance or full campaign replayability. The existing tourOver rule still caps this campaign at two patrols. The UI reads that decision and adds no ending rule.
+
+## One helm in wartime
+
+[Before](evidence/admiralty-bank/after/offer.jpg) and [after](evidence/one-helm/offer.jpg) at 01:50, 1440×900 at 120%. Both exterior buttons called returnToSable. Home now appears once beside the subject. Chart Center still recenters the map. The helm names Sable and the steering mode above the same gauges during observation, weapon tracking and a breach. Focus goes to Camera when the exterior return action disappears.
+
+[Xbox 112](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) informed the fixed placement and [114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) the action cues. The [Cold Waters manual](https://store.steampowered.com/manual/541210) p. 15 separates ownship, contacts and weapons and describes a second click to change view. [Silent Hunter III help](https://github.com/Kernal77/Lili_Marlene/blob/cf059c3415c2e95d60c13e7f22cbcb32af89b505/SH_III/data/Menu/en_help.txt#L83-L109) describes dismissing an event view. Our check is whether leaving a view and identifying the boat remain obvious while a decision is pending.
+
+Two masked Astra 6.3 readers saw the pair in opposite orders. Both named Sable and Kelda in both frames, could read Manual only after the change and preferred the single return. The old Center was more prominent and the revised mode text drew a size concern. Internal still comparison only. No human prediction or order error rates.
+
+Run `npm run offline` and then the following in Linux Chromium. Each report identifies its input HTML by SHA-256.
+
+- [Camera](evidence/one-helm/cameras.json) · `MODES=on node tools/camera-return.mjs` checks torpedo and VLS, Home, chart rejoin, impact, expiry, keyboard focus, stable orders and journal.
+- [Breach](evidence/one-helm/breach.json) · `node tools/breach-bank.mjs` checks patch and timeout by pointer and keyboard at 120% and 150% including reload.
+- [Contacts](evidence/one-helm/contacts.json) · `node tools/contact-watch.mjs` checks report expiry, protected traffic, preparation, speed step and observer return at 1440×900 and 1920×1080.

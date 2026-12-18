@@ -66,18 +66,20 @@ async function play(kind,mode){
   const paused=()=>p.isVisible('[data-act=pause].active')
   async function sample(label,time,event){
     await p.waitForSelector('#game.exterior #sea:visible')
-    const controls=await anchors(p)
+    const controls=await anchors(p,baseline)
     const view={label,clock:await p.innerText('#clock'),mode:await p.getAttribute('#watch','data-mode'),
-      subject:await p.innerText('#watch'),tracking:await p.isVisible(track),focus:controls.focus,boxes:controls.boxes}
+      owner:controls.owner,home:controls.home,subject:await p.innerText('#watch'),tracking:await p.isVisible(track),focus:controls.focus,boxes:controls.boxes}
     run.views.push(view)
     console.log(name,label,view.clock,view.mode,view.focus)
-    if(['launch','return'].includes(label))await shot(label)
+    if(['ready','launch','home','return'].includes(label))await shot(label)
     if(!run.start)run.start=controls
     checkAnchors(run.start,controls,label)
+    if(!baseline)assert.match(view.owner,/^Sable · Manual$/i)
+    if(!baseline)assert.deepEqual(view.home,event?['trackWeapon']:[],label)
     assert.equal(view.mode,event?'event':'own',label)
     assert.equal(view.clock,clock(time))
     if(event)assert.match(view.subject,/Target · Kelda/i)
-    else assert.match(view.subject,/Your boat · Sable/i)
+    else assert.match(await p.textContent('#watch span'),/Sable/i)
     assert.equal(view.tracking,time>=launch&&label!=='ready'&&time<impact+6)
     assert.ok(!await p.isVisible('[data-act=fold]'))
   }
@@ -91,7 +93,7 @@ async function play(kind,mode){
       await p.clock.fastForward(Math.min(1000,(end-t)*1000/rate))
       assert.notEqual(await p.innerText('#clock'),clock(t))
     }
-    // Once tracking expires, Space belongs to the newly focused Sable button.
+    // Once tracking expires, Space belongs to the newly focused Camera button.
     if(end<impact+6&&!await paused())await press('Space')
   }
   try{
@@ -142,7 +144,7 @@ async function play(kind,mode){
     await sample('last',impact+5,true)
     await advance(impact+6)
     await sample('return',impact+6,false)
-    assert.equal(run.views.at(-1).focus,'centerSable')
+    assert.equal(run.views.at(-1).focus,'cameraToggle')
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),raw)
   }catch(error){
     await shot('failure')

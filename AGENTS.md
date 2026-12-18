@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #385 #381 #102 #8** · Build owns build/one-helm and the shared exterior shell. Compare the wartime Sable mode and return action during observation, torpedo, VLS, breach and Home. Preserve chart centering, orders and journal. #395 camera selection policy remains for triage.
+**Build → Roadmap · #395 under #385 #381 #102 #8** · [Wartime helm and one exterior Home](docs/CAMERA_COMBAT.md#one-helm-in-wartime). Both exterior actions called returnToSable. Build retains build/one-helm for #395 contact cues before #397. Check drill, war, chase, prepared Kelda and neutral inspection with pointer and keys. Preserve existing camera policy.
 
 **Build → Roadmap and Art · #383 stage 4 #3 #8** · [Partial lens, crest and depth sweep](docs/WATERLINE.md#crossing-a-wave-with-part-of-the-lens-in-air) on build/lens-crossing. Changed pixels across the High crest fell from 77.47% to 1.67%. Masked reviewer preferred the revision, flagged straight edge and broad blue band. Keep Economy aliasing, oblique views, live sound and gameplay dives open. No model changes. Renderer released after merge.
 

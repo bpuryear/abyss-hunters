@@ -1800,8 +1800,6 @@ function refresh(){
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake())
   updateBoatCommand(shell&&!!s.battle?.career?.war)
-  if(shell&&priorFocus===act('trackWeapon')&&priorFocus.hidden)
-    $(external?'centerSable':'ownSystems').focus({preventScroll:true})
   updateLaunch(s,$,act,paused,inWake())
   if(shell&&$('boatCommand').hidden){
     const note=$('weaponDuty')
@@ -1813,6 +1811,10 @@ function refresh(){
     $('weaponTarget').focus()
   const canAdvance=paused&&!seeking&&!s.result&&!!s.battle?.assigned
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar,canAdvance)
+  // When a camera action retires, keep keyboard focus on camera controls.
+  if(shell&&(priorFocus===act('trackWeapon')||priorFocus.dataset?.act==='returnSable'||priorFocus===$('centerSable'))&&
+    !priorFocus.getClientRects().length)
+    $(external?'cameraToggle':'ownSystems').focus({preventScroll:true})
   updateHelm(s,projection)
   updateAhead(s,photo)
   patrolShell(shell,objective,inlineDamage,commandLine,projection)

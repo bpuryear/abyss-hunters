@@ -89,9 +89,9 @@ async function play(browser,scale,choice,pointer){
     await p.clock.fastForward(100)
     const state=run[name]=await p.evaluate(()=>{
       const boxes={},blocked=[],missing=[]
-      const selectors=['#crewCall','#helm','#boatBar','#wakeRun','#watch','#ownSystems','#ownWeapons',
+      const selectors=['#crewCall','#helm','#helm .helmIdentity','#wakeRun','#watch','#ownSystems','#ownWeapons',
         '#contactToggle','[data-act=chart]','[data-act=watchHistory]','#headingEdit','#speedEdit','#depthEdit',
-        '[data-act=pause]','[data-act=rate]','#centerSable',...Array.from(document.querySelectorAll('#crewCall button:not([hidden])'),b=>'[data-act='+b.dataset.act+']')]
+        '[data-act=pause]','[data-act=rate]',...Array.from(document.querySelectorAll('#crewCall button:not([hidden])'),b=>'[data-act='+b.dataset.act+']')]
       for(const sel of selectors){
         const node=document.querySelector(sel)
         if(!node?.getClientRects().length){missing.push(sel);continue}
@@ -106,7 +106,7 @@ async function play(browser,scale,choice,pointer){
       const focus=document.activeElement
       const read=id=>document.getElementById(id).innerText
       return {boxes,blocked,overlap,missing,focus:focus.id||focus.dataset.act||focus.tagName,clock:read('clock'),
-        crew:read('crewCall'),helm:read('helm'),wake:read('wakeTitle'),plan:read('wakePlan'),watch:read('watch')}
+        owner:document.querySelector('#helm .helmIdentity').innerText,crew:read('crewCall'),helm:read('helm'),wake:read('wakeTitle'),plan:read('wakePlan'),watch:read('watch')}
     })
     console.log(kind,name,state.clock,state.focus,state.blocked,state.overlap,state.missing,state.crew)
     await shot(name)
@@ -117,6 +117,7 @@ async function play(browser,scale,choice,pointer){
       assert.match(state.watch,/Torpedo camera/i)
     }
     if(!baseline){
+      assert.match(state.owner,/^Sable · Manual$/i)
       assert.deepEqual(state.blocked,[])
       assert.deepEqual(state.overlap,[])
       assert.deepEqual(state.missing.filter(sel=>sel!=='#wakeRun'||time<126),[])
