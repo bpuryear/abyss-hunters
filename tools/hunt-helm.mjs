@@ -129,7 +129,7 @@ async function run({mode,mission,before,after,end,returning,first},width,height,
           if(sunk)assert.match(entry,/Sable · 8,400 t confirmed/)
           if(secondary||!sunk)assert.match(entry,secondary?/Hunt Petrel incomplete/:/Intercept Kelda incomplete/)
         }
-        assert.match(row.task,secondary?/Order incomplete/:sunk?/Target sunk/:/Return/)
+        assert.match(row.task,secondary?/Order incomplete/:sunk?/Kelda sunk/:/Return/)
       }
       await p.keyboard.press('Escape')
       await use('#deskClose')

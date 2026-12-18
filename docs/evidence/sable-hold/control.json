@@ -1,0 +1,115 @@
+{
+  "baseline": true,
+  "sha256": "940a862ae5ffc52c6f8c2cd2d89bf67dfdaa05b127335bae7302f6573dc70406",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "raider-out-end",
+      "original": "6be06a93045b5a2d494e621d311709ad9e5eb75b69ddbd6ee4fe83986f8a408f",
+      "kelda": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Target sunk · Hold fire",
+        "target": "Selected · Kelda",
+        "note": "Confirmed sunk · 02:53 · Hold fire until port"
+      },
+      "other": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Target sunk · Hold fire",
+        "target": "Selected · Tern",
+        "note": "Attack abandoned · Hold fire until port"
+      },
+      "saved": "c3de5e038413d0524b3856b7ec4b0c16adca811d24f0ebea49a7d9269e500353"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "raider-ready-end",
+      "original": "f562e8a7bed042d3d542c22b5796787a7fb56257904afc1775d3aa5663579c50",
+      "kelda": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Return · Hold fire",
+        "target": "Selected · Kelda",
+        "note": "Damaged · 01:12 · Hold fire until port"
+      },
+      "other": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Return · Hold fire",
+        "target": "Selected · Tern",
+        "note": "Attack abandoned · Hold fire until port"
+      },
+      "saved": "0eb40288e63dea7f298a7b4a00fb231c5d442c049ff7c333358d814df4025365"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "wolf-out-after",
+      "original": "a6717b6e2be7b4866f08e6e780385d5d3c206cdf6ba487d7cafc23ad3775d796",
+      "kelda": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Return · Hold fire",
+        "target": "Launched at Kelda · Secondary target",
+        "note": "Single torpedo in water · Resume time for report"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "raider-out-end",
+      "original": "6be06a93045b5a2d494e621d311709ad9e5eb75b69ddbd6ee4fe83986f8a408f",
+      "kelda": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Target sunk · Hold fire",
+        "target": "Selected · Kelda",
+        "note": "Confirmed sunk · 02:53 · Hold fire until port"
+      },
+      "other": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Target sunk · Hold fire",
+        "target": "Selected · Tern",
+        "note": "Attack abandoned · Hold fire until port"
+      },
+      "saved": "c3de5e038413d0524b3856b7ec4b0c16adca811d24f0ebea49a7d9269e500353"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "raider-ready-end",
+      "original": "f562e8a7bed042d3d542c22b5796787a7fb56257904afc1775d3aa5663579c50",
+      "kelda": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Return · Hold fire",
+        "target": "Selected · Kelda",
+        "note": "Damaged · 01:12 · Hold fire until port"
+      },
+      "other": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Return · Hold fire",
+        "target": "Selected · Tern",
+        "note": "Attack abandoned · Hold fire until port"
+      },
+      "saved": "0eb40288e63dea7f298a7b4a00fb231c5d442c049ff7c333358d814df4025365"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "wolf-out-after",
+      "original": "a6717b6e2be7b4866f08e6e780385d5d3c206cdf6ba487d7cafc23ad3775d796",
+      "kelda": {
+        "bank": "WEAPONS",
+        "objective": "Objective · Return · Hold fire",
+        "target": "Launched at Kelda · Secondary target",
+        "note": "Single torpedo in water · Resume time for report"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

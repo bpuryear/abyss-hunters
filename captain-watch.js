@@ -23,8 +23,9 @@ export function remainingPatrolTargets(s){
     (warTarget(b.career.mission,id)||secondaryTarget(b,id))&&!confirmedSunk(s,id))
 }
 
-export function battleObjective(s){
-  const {task,optionalTargets}=careerTask(s)
+export function battleObjective(s,showRestriction=true){
+  const {task,optionalTargets,objective}=careerTask(s)
+  if(objective&&!showRestriction)return objective
   return optionalTargets?task+' · '+optionalTargets:task
 }
 
@@ -33,7 +34,7 @@ export function weaponBrief(s){
   if(holdingFire(b)){
     const warning=b.flight?.phase==='hunt'?' Helicopter still hunting.':
       b.response?.withdrawn&&!b.response.outcome?' Depth charges still incoming.':''
-    return [(b.secured?'':'Attack abandoned · ')+'Hold fire until port.'+warning]
+    return ['Sable · Hold fire until port.'+warning]
   }
   const remaining=remainingPatrolTargets(s)
   if(!remaining.length)return [patrolTargets(b.career).length?
@@ -155,14 +156,15 @@ export function careerTask(s,closureTime=clock,returnCue){
     const danger=counterstrikeTask(s)
     const home=returnCue??s.goal.name+' · Circle hold '+s.goal.hold+' s'
     const losses=c.engagements.filter(e=>e.sunkAt>0&&e.sunkAt<=s.time)
-    const assigned=losses.some(e=>warTarget(c.mission,e.id))
+    const assigned=losses.filter(e=>warTarget(c.mission,e.id))
     if(holdingFire(b)){
       const other=c.engagements.find(e=>e.id!=='C05'&&e.enemyAt>s.time)
-      const task=(assigned?'Target sunk':losses.length?'Order incomplete':'Return')+' · Hold fire'
-      return {task,routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
+      const completed=assigned.map(e=>targets[e.id].name).join(' and ')
+      const objective=completed?completed+' sunk':losses.length?'Order incomplete':'Return'
+      return {objective,task:objective+' · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
     }
     if(danger)return danger
-    if(c.mission!=='sweep'&&!assigned)
+    if(c.mission!=='sweep'&&!assigned.length)
       return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
     const sunk=losses.map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}

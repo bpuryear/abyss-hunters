@@ -319,8 +319,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const subject=v?.role==='Traffic'?'Traffic':v?.name
   const label=target?.name??subject
   const remainingTargets=remainingPatrolTargets(s)
-  text($('vlsLimit'),vlsLimit(b,remainingTargets))
-  text($('weaponObjective'),'Objective · '+battleObjective(s))
+  const withdrawn=holdingFire(b)
+  // The restriction applies to the whole boat. Show it once in this drawer.
+  text($('vlsLimit'),withdrawn?'':vlsLimit(b,remainingTargets))
+  text($('weaponObjective'),'Objective · '+battleObjective(s,!!flight))
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+vlsStock(b))
   const optional=secondaryTarget(b,subjectId)
   const launched=flight&&trackedTarget(s)
@@ -335,15 +337,17 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   // The tube stays loaded while Contacts inspects another ship. Only
   // advertise launch readiness when the visible action is enabled.
   const loaded=ready&&!hold&&fire.disabled
-  const inventory=!v&&!prep&&!flight&&!holdingFire(b)
+  const inventory=!v&&!prep&&!flight&&!withdrawn
   // Only the public orders and confirmed losses can rule out a round here.
   // A saved preference remains in the journal even if it no longer applies.
   const noSurface=inventory&&!remainingTargets.includes('C05')
   const noTargets=inventory&&!remainingTargets.length
   const choice=(noTargets||noSurface&&b.choice==='vls')?null:b.choice
   const weapons=$('ownWeapons')
-  text(weapons.lastElementChild,flight?(b.committedKind==='vls'?'In flight':'In water'):hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[choice]||'Standby')
-  weapons.classList.toggle('ordering',!flight&&!!(prep||hold))
+  // The boat cannot fire again even when an earlier shot is still running.
+  // The flight strip and drawer keep reporting that shot separately.
+  text(weapons.lastElementChild,withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[choice]||'Standby')
+  weapons.classList.toggle('ordering',withdrawn||!flight&&!!(prep||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
   const eligible=available(s,v)||available(s,v,'vls')
@@ -410,10 +414,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
     if(canLaunch&&paused)note+=' · Launch keeps time paused'
   }
-  else if(holdingFire(b)){
+  else if(withdrawn){
     // Withdrawal blocks another launch. A shot already away can still hit.
     const outcome=target&&b.seen164?.[v.id]===true&&recordedOutcome(s,v.id,s.time)
-    note=(outcome||'Attack abandoned')+' · Hold fire until port'
+    note=(outcome||'Sable')+' · Hold fire until port'
   }
   else if(noTargets)note='No eligible targets · No weapon prepared.'
   else if(noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'

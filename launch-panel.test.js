@@ -627,6 +627,8 @@ test('Withdrawal preserves the selected ship’s reported damage and a later sin
   until(144)
   issue('breakOff')
   until(172)
+  assert.ok(panel(s).ownWeapons.classList.ordering)
+  assert.equal(panel(s).ownWeapons.lastElementChild.textContent,'Hold fire')
   assert.match(panel(s).tubeNote.textContent,/in water/)
   until(173)
   const note=()=>panel(s).tubeNote.textContent
@@ -634,11 +636,12 @@ test('Withdrawal preserves the selected ship’s reported damage and a later sin
   assert.equal(b.patch.finished,173)
   for(const id of ['P8','C06',null]){
     b.selected=id
-    assert.equal(note(),'Attack abandoned · Hold fire until port')
+    assert.equal(panel(s).ownWeapons.lastElementChild.textContent,'Hold fire')
+    assert.equal(note(),'Sable · Hold fire until port')
   }
   b.selected='C05'
   delete b.seen164.C05
-  assert.equal(note(),'Attack abandoned · Hold fire until port')
+  assert.equal(note(),'Sable · Hold fire until port')
 })
 
 test('Withdrawal shows damage only after a public hit and keeps launch disabled',()=>{

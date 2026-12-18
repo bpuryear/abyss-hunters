@@ -2305,3 +2305,20 @@ OUT=results/withdraw-clock-new node tools/crew-brief.mjs --clock
 OUT=results/withdraw-clock-evade node tools/escort-timer-keys.mjs --evade
 node --test --test-concurrency=2 shortcuts.test.js crew-*.test.js incoming-*.test.js escort-*.test.js flight-*.test.js patch-*.test.js launch-panel.test.js
 ```
+
+## Does selecting Tern change Sable’s firing orders?
+
+Reid, 02:53. The [old Weapons drawer](evidence/sable-hold/control.jpg) showed “Target sunk”, “Selected · Tern” and “Attack abandoned” together. [The revised drawer](evidence/sable-hold/1440-raider-out-end-other.jpg) names Kelda as sunk, Tern as selected and Sable as the boat holding fire until port. The restriction appears once inside the drawer. The Weapons button keeps it visible when closed. [A torpedo already away](evidence/sable-hold/1440-wolf-out-after-kelda.jpg) still runs. A secondary sinking still leaves Hunt Petrel incomplete.
+
+[Xbox guideline 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) informed the question of what changing selection will do. The [Cold Waters](COLD_REVIEW.md) and [Silent Hunter IV](SH4_REVIEW.md) reviews discuss access to controls across cameras and stations. Neither establishes how a fire restriction should appear. Three independent Astra readers each saw one unlabelled image from the control, an intermediate pass or the final build. All correctly identified the boat, loss, selection and restriction. No comprehension win demonstrated. All three questioned the unnamed wreck beside Tern on the chart. [#457](https://github.com/bpuryear/abyss-hunters/issues/457) is with Roadmap for review. Human and speech checks remain open.
+
+Use dca2e29e for the control. Run the current harness against each offline file.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/sable-release-old node tools/sable-hold.mjs --baseline
+OUT=results/sable-release node tools/sable-hold.mjs
+node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js crew-*.test.js escort-*.test.js flight-*.test.js incoming-*.test.js war-*.test.js
+```
+
+[Control](evidence/sable-hold/control.json) and [revision](evidence/sable-hold/new.json) each passed six offline Chromium cases at 1440×900/120% by keyboard and [1920×1080/150%](evidence/sable-hold/1920-raider-ready-end-other.jpg) by pointer. In four cases the only new command was selecting Tern. Save hashes matched and Continue restored the same selection and restriction. Two cases checked the outgoing shot. Production and offline builds and 243 focused tests passed.

@@ -5,7 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {loadCaptain} from './captain-save.js'
-import {remainingPatrolTargets,weaponBrief} from './captain-watch.js'
+import {battleObjective,remainingPatrolTargets,weaponBrief} from './captain-watch.js'
 import {watchView} from './watch-view.js'
 import {warInventory} from './war-patrol.js'
 import {step,order} from './sim.js'
@@ -46,7 +46,7 @@ test('late withdrawal warns only while the depth charges are incoming',()=>{
   assert.match(weaponBrief(s)[0],/Depth charges still incoming/)
   assert.match(warInventory(s.battle),/Heavy upgrade retained/)
   until(due)
-  assert.deepEqual(weaponBrief(s),['Attack abandoned · Hold fire until port.'])
+  assert.deepEqual(weaponBrief(s),['Sable · Hold fire until port.'])
 })
 
 test('legacy single-target orders and depleted stores give no unusable advice',()=>{
@@ -461,6 +461,7 @@ for(const mission of ['raider','wolf','sweep']){
     for(const t of [92,115]){
       until(t)
       s.battle.selected='P8'
+      assert.equal(battleObjective(s),mission==='wolf'?'Order incomplete · Hold fire':'Kelda sunk · Hold fire')
       for(const read of [titlePreview,briefing]){
         const text=read(watchView(s))
         assert.equal(text,read(s))
