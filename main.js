@@ -2243,6 +2243,11 @@ function photoSubject(){
   $('mk10Angle').hidden=!mk10
   const mk10b=available&&render.hasMk10b(unit)
   $('mk10bAngle').hidden=!mk10b
+  const single=available&&render.hasSingle(unit)
+  $('singleAngle').hidden=!single
+  const singleb=available&&render.hasSingleb(unit)
+  $('singlebAngle').hidden=!singleb
+  if(single)$('singleAngle').textContent=singleb?'Mk 13 forward':'Mk 22 launcher'
   const rails=available&&render.hasMk26(unit)
   $('mk26Angle').hidden=!rails
   const launcher=available&&render.hasSparrow(unit)
@@ -2257,6 +2262,7 @@ function photoSubject(){
   $('twinAngle').hidden=!twin
   if((!available&&$('orbit').value==='detail')||
      (!mk10&&$('orbit').value==='mk10')||(!mk10b&&$('orbit').value==='mk10b')||
+     (!single&&$('orbit').value==='single')||(!singleb&&$('orbit').value==='singleb')||
      (!rails&&$('orbit').value==='mk26')||
      (!seacat&&$('orbit').value==='seacat')||
      (!seadart&&$('orbit').value==='seadart')||
@@ -2314,7 +2320,7 @@ $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
   const pose=$('orbit').value
   render.preset(pose,!focusId&&s.battle?.bluewater&&s.depth>=30,
-    pose==='detail'||pose==='mk10'||pose==='mk10b'||pose==='mk26'||pose==='sparrow'||pose==='seacat'||pose==='seadart'||pose==='ak630'||pose==='ak725'||pose==='lamp'||pose==='bofors'?vesselFor(s.battle?.c,focusId):null)
+    pose==='detail'||pose==='mk10'||pose==='mk10b'||pose==='single'||pose==='singleb'||pose==='mk26'||pose==='sparrow'||pose==='seacat'||pose==='seadart'||pose==='ak630'||pose==='ak725'||pose==='lamp'||pose==='bofors'?vesselFor(s.battle?.c,focusId):null)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){

@@ -2,7 +2,7 @@
 from slip import *
 from frigate_mast import mack
 from mk30 import gun
-from mk13 import launcher
+from mk13 import launcher as mk22
 from mk16 import asroc
 
 
@@ -111,6 +111,26 @@ def waist(z,brooke):
     mack(brooke,0,z+5.61)
     if brooke:
         director(-10.88,z+5.61,-1,1.61)
+        # Dress the aft face of the mack deckhouse behind Brooke's Mk 22.
+        # Rotate the existing beam fittings to face aft.
+        first=len(base.v)
+        door(18,1.59,z+2.64,1)
+        for s in sides:
+            vents(17.30,s*2.18,z+5.68,1,1.736)
+        for i in range(first,len(base.v)):
+            x,y,h=base.v[i]
+            base.v[i]=(y,-x,h)
+        for s in sides:
+            box(s*2.27,-17.372,z+6.58,2.02,.23,.06,pale)
+            box(s*2.27,-17.34,z+5.58,1.88,.138,.063,shade)
+        for s in sides:
+            box(-1.48+s*.259,-18.18,z+2.64,.048,.048,3.38,steel)
+            for i in (0,1):
+                box(-1.48+s*.259,-18.089,z+2.952+i*2.32,.054,.236,.062,steel)
+        for i in range(9):
+            box(-1.48,-18.182,z+2.93+i*.318,.539,.041,.041,pale)
+        rail((-3.22,-17.74,z+5.43),(-1.87,-17.74,z+5.43),.87)
+        rail((-1.09,-17.74,z+5.43),(3.22,-17.74,z+5.43),.87)
     else:
         box(0,-9.45,z+5.61,4.27,5.12,1.17,ash,.24,deck)
         post(0,-9.57,z+6.78,.79,1.15,steel)
@@ -244,7 +264,7 @@ def draw(key,z):
                            keys=[[t,yaw,sign*pitch] for t,yaw,pitch in keys]))
     if brooke:
         mount(gun,37,z+.73,1,[(0,0,0),(3,22,11),(4,22,11),(8,-16,-8),(10,-16,-8),(12,0,0)])
-        mount(launcher,-22.8,z+2.64,-1,[(0,0,0),(1,0,0),(4,-35,14),(6,-35,14),(10,21,-13),(12,0,0)])
+        mount(mk22,-22.8,z+2.64,-1,[(0,0,0),(1,0,0),(4,-35,25),(6,-35,25),(8,0,11),(10,21,-13),(12,0,0)])
     else:
         mount(gun,37,z+.73,1,[(0,0,0),(2,-14,-6),(4,-14,-6),(9,27,14),(12,0,0)])
         mount(gun,-22.32,z+2.64,-1,[(0,0,0),(3,28,21),(6,28,21),(9,-24,9),(10,-24,9),(12,0,0)])

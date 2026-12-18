@@ -19,7 +19,7 @@ const names={
   virginia:['Mk 26','Mk 26','Mk 45','Mk 45',...close],
   california:['Mk 13','Mk 13','Mk 45','Mk 45',...close],
   knox:['Mk 42','Mk 25 Sea Sparrow'],
-  garcia:['Mk 30','Mk 30'],brooke:['Mk 30','Mk 13'],adams:['Mk 42','Mk 42','Mk 11'],
+  garcia:['Mk 30','Mk 30'],brooke:['Mk 30','Mk 22'],adams:['Mk 42','Mk 42','Mk 11'],
   bristol:['Mk 8','Sea Dart','Twin 30 mm','Twin 30 mm',light,light],
   leander:['Twin Mk 6','Sea Cat',light,light],type21:['Mk 8','Sea Cat',light,light],
 
