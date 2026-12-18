@@ -1051,9 +1051,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         note(1,a,b,'03:00',small,cream,{side:-1,gap:11,start:5})
       }
     }
-    // Keep the illustrative trace below chart symbols. Only the latest
-    // sample gets a marker, with no heading or extension beyond it.
-    const trace=breadcrumbs(s),traceColor='#8ae8fb'
+    // Older encounters use a linear progress trace. Never draw it alongside
+    // the camera track or let it reappear when that track loses its report.
+    const trace=s.battle?.weapon?[]:breadcrumbs(s),traceColor='#8ae8fb'
     if(trace.length){
       c.save()
       c.lineCap=c.lineJoin='round'

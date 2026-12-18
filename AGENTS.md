@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #22 #38 #102 #397** · Build owns build/one-weapon-trace, chart.js and weapon-position desktop checks. Compare one plotted run against overlapping progress symbols through launch, approach, expiry and restore. Preserve older watches.
+**Build → Roadmap · #22 #38 #102 #397** · [One weapon, one position](docs/ESCORT.md#one-weapon-one-position) on build/one-weapon-trace. Retired duplicate progress dot on tracked patrols. Four paired attacks, two expiry saves and 94 tests passed. Review close hull overlap. Shared files released on merge.
 
 **Build → Roadmap · #22 #38 #102 #385 #397** · [Weapon position](docs/ESCORT.md#where-is-the-round-on-the-chart) on build/weapon-position. Marker aligned in 28 live samples. Six paired saves and 91 tests passed. Review VLS overlap at Kelda and estimate clarity. Shared files released on merge.
 

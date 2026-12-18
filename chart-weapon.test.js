@@ -21,7 +21,7 @@ for(const type of ['torpedo','vls'])test(type+' marks the launch point, remainin
   assert.deepEqual(points,[[420,270],[480,270],[380,270],[420,270]])
   const label=type==='vls'?'VLS':'TORPEDO'
   const live=weaponMarker(ctx,track,X,Y)
-  assert.equal(live.text,label+' · Report in 7 s')
+  assert.equal(live.text,label+' · Estimate · Report in 7 s')
   assert.deepEqual(points[4],[420,270])
   assert.deepEqual(turns,[Math.PI/2])
   points.length=0
@@ -58,19 +58,35 @@ for(const [mission,id,kind,name,target] of [
   state.battle.selected=id
   order(state,'prepare',kind)
   wait(state.battle.prepared.readyAt-state.time)
-  assert.doesNotMatch(labels(),/TORPEDO|VLS/)
+  assert.doesNotMatch(labels(),/TORPEDO|VLS|RUN · ESTIMATE/)
   assert.notEqual(order(state,'fire'),false)
   const seconds=state.battle.pending-state.time
   const middle=Math.floor(seconds/2)
-  for(const [interval,status] of [[0,'Report in '+seconds+' s'],[middle,'Report in '+(seconds-middle)+' s'],[seconds-middle,'IMPACT']]){
+  for(const [interval,status] of [[0,'Estimate · Report in '+seconds+' s'],[middle,'Estimate · Report in '+(seconds-middle)+' s'],[seconds-middle,'IMPACT']]){
     wait(interval)
     const text=labels()
+    assert.doesNotMatch(text,/RUN · ESTIMATE/)
     assert.match(text,/SABLE/)
     assert.match(text,target)
     assert.ok(text.includes(name+' · '+status),text)
     if(interval===0){
+      // Exercise the exterior inset in the same watch, with and without a sighting.
+      map.setInset(true)
+      canvas.clientWidth=330
+      canvas.clientHeight=270
+      const ctx=canvas.getContext('2d'),strokes=[]
+      ctx.stroke=()=>strokes.push(ctx.strokeStyle)
+      const course=kind==='vls'?'#ffb16b':'#74e7ff'
+      assert.doesNotMatch(labels(),/RUN · ESTIMATE/)
+      assert.ok(strokes.includes(course))
+      strokes.length=0
       state.battle.seen164[id]=false
-      assert.doesNotMatch(labels(),/TORPEDO|VLS/)
+      assert.doesNotMatch(labels(),/RUN · ESTIMATE/)
+      assert.ok(!strokes.includes(course))
+      map.setInset(false)
+      canvas.clientWidth=1440
+      canvas.clientHeight=900
+      assert.doesNotMatch(labels(),/TORPEDO|VLS|RUN · ESTIMATE/)
       state.battle.seen164[id]=true
     }
   }

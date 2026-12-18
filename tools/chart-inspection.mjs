@@ -30,7 +30,7 @@ async function run(width,height,scale){
       return setTransform.apply(this,args)
     }
     proto.fillText=function(text,x,y,...args){
-      if(this.canvas.id==='map'&&/^(SABLE|KELDA|ROYAL VIKING STAR|FJORD|BERGEN|PUFFIN|TORPEDO|TERN)/.test(text))
+      if(this.canvas.id==='map'&&/^(SABLE|KELDA|ROYAL VIKING STAR|FJORD|BERGEN|PUFFIN|TORPEDO|RUN · ESTIMATE|TERN)/.test(text))
         window.plot.push({text,x,y,width:this.measureText(text).width,color:this.fillStyle})
       return fillText.call(this,text,x,y,...args)
     }
@@ -52,6 +52,10 @@ async function run(width,height,scale){
     assert.ok(state.selected.toUpperCase().includes(name))
     const labels=state.plot.map(a=>a.text)
     for(const ship of ['ROYAL VIKING STAR','FJORD','BERGEN','PUFFIN','SABLE'])assert.ok(labels.some(t=>t.startsWith(ship)))
+    if(!baseline){
+      assert.ok(!labels.includes('RUN · ESTIMATE'))
+      assert.equal(labels.some(t=>t.startsWith('TORPEDO')),state.time==='03:11')
+    }
     const selected=state.plot.filter(l=>l.color==='#091923')
     assert.equal(selected.length,baseline?0:1)
     if(!baseline)assert.ok(selected[0].text.startsWith(name)&&selected[0].text.endsWith(' km'))

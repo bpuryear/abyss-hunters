@@ -8,12 +8,13 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 import {clock} from '../operations.js'
 
 const baseline=process.argv.includes('--baseline')
+const dual=process.argv.includes('--dual-trace')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const out=process.env.OUT||'results/weapon-position',url='http://localhost/play'
 const hash=s=>createHash('sha256').update(s).digest('hex')
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,dual,sha256:hash(body),runs:[],errors:[],passed:false}
 async function play(width,height,scale,kind){
   const vertical=kind==='vls',start=vertical?20:16,duration=vertical?24:36
   const save=fixture(kind),id=width+'-'+kind,row={id,scale,frames:[]}
@@ -25,7 +26,7 @@ async function play(width,height,scale,kind){
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   await p.addInitScript(color=>{
     const proto=CanvasRenderingContext2D.prototype
-    const {setTransform,moveTo,stroke,fillText}=proto
+    const {setTransform,moveTo,stroke,fill,arc,fillText}=proto
     proto.setTransform=function(...args){
       if(this.canvas.id==='map')window.plot={labels:[]}
       return setTransform.apply(this,args)
@@ -33,6 +34,14 @@ async function play(width,height,scale,kind){
     proto.moveTo=function(x,y){
       if(this.canvas.id==='map')window.lastMove=[x,y]
       return moveTo.call(this,x,y)
+    }
+    proto.arc=function(x,y,...args){
+      if(this.canvas.id==='map')window.lastArc=[x,y]
+      return arc.call(this,x,y,...args)
+    }
+    proto.fill=function(...args){
+      if(this.canvas.id==='map'&&this.fillStyle==='#8ae8fb')window.plot.dot=window.lastArc
+      return fill.apply(this,args)
     }
     proto.stroke=function(...args){
       if(this.canvas.id==='map'&&this.strokeStyle===color){
@@ -43,6 +52,7 @@ async function play(width,height,scale,kind){
       return stroke.apply(this,args)
     }
     proto.fillText=function(text,x,y,...args){
+      if(this.canvas.id==='map'&&text==='RUN · ESTIMATE')window.plot.legacy=true
       if(this.canvas.id==='map'&&/^(SABLE|KELDA|TORPEDO|VLS|FJORD|BERGEN|PUFFIN|ROYAL VIKING STAR)/.test(text))
         window.plot.labels.push({text,x,y,width:this.measureText(text).width})
       return fillText.call(this,text,x,y,...args)
@@ -70,11 +80,15 @@ async function play(width,height,scale,kind){
     const label=labels.find(l=>l.text.startsWith(name))
     assert.ok(label&&labels.some(l=>l.text.startsWith('SABLE'))&&labels.some(l=>l.text.startsWith('KELDA')),JSON.stringify(frame))
     for(const l of labels)if(l!==label)assert.ok(Math.abs(l.y-label.y)>=18||l.x+l.width<label.x||label.x+label.width<l.x)
+    if(!baseline){
+      assert.equal(!!frame.legacy,dual&&age<duration)
+      assert.equal(!!frame.dot,dual&&age<duration)
+    }
     if(age===duration){
       assert.equal(label.text,name+' · IMPACT')
       assert.ok(!course)
     }else{
-      assert.equal(label.text,name+' · '+(baseline?'':'Report in ')+(duration-age)+' s')
+      assert.equal(label.text,name+' · '+(baseline?'':dual?'Report in ':'Estimate · Report in ')+(duration-age)+' s')
       assert.ok(frame.plan.includes(clock(duration-age)+' to report'))
       assert.ok(course&&marker,JSON.stringify(frame))
       const offset=Math.hypot(course[0]-marker[0],course[1]-marker[1])
@@ -97,7 +111,11 @@ async function play(width,height,scale,kind){
       await p.keyboard.press(key)
       await sample('zoom'+row.frames.length,0)
     }
-    await advance(duration/2)
+    await advance(1)
+    await sample('departure',1)
+    await advance(duration/4-1)
+    await sample('quarter',duration/4)
+    await advance(duration/4)
     await sample('middle',duration/2)
     await advance(duration/2-1)
     await sample('approach',duration-1)

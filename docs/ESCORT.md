@@ -2495,3 +2495,18 @@ Four Astra 6.3 readers each received one unlabeled capture in the table. At laun
 Rebuild each revision with `npm run build && npm run offline`. Use the current harness with `BUILD=path/to/control.html OUT=results/position-old node tools/weapon-position.mjs --baseline` and `OUT=results/position-new node tools/weapon-position.mjs`. Run `OUT=results/position-inspect node tools/chart-inspection.mjs` and `node --test --test-concurrency=2 chart*.test.js weapon*.test.js wake*.test.js` (91 passed).
 
 Single and VLS each ran through launch, four zoom steps, [midcourse](evidence/weapon-position/1920-single-middle.jpg), approach and impact at 1440×900 using pointer activation and 1920×1080 using keyboard activation. Stored scale values were 120 and 150 respectively, the latter a stress case above the menu range. The harness sets focus and advances the clock. All 32 paired samples matched helm settings, clock and weapon strip. All four resulting saves matched by SHA-256. The [Heavy inspection rerun](evidence/weapon-position/inspection.json) also matched [both earlier saves](evidence/chart-inspection/after.json) through track expiry and restore. No hardware performance claim.
+
+## One weapon, one position
+
+#22 #38 #102 #397 · The previous alignment test compared the directional symbol with the course. It missed a second cyan progress dot. That dot crossed the chart at constant speed toward the original sighting while the weapon camera followed an eased path. In a wartime patrol the chart now uses the camera track alone. “Estimate” sits beside the weapon name. If the sighting expires, neither track appears. The weapon strip keeps counting down. Older encounters without a weapon record keep their progress trace.
+
+The [Cold Waters notes](COLD_WATERS_FIELD_NOTES.md) on cross-view identity, [Silent Hunter III p. 18](https://store.steampowered.com/manual/15210/) on uncertain timing and [Nielsen’s guidance on competing information](https://www.nngroup.com/articles/ten-usability-heuristics/) informed the test. Two Astra 6.3 readers each saw one unlabelled frame six seconds into VLS. The [control reader](evidence/one-weapon-trace/old.jpg) placed the weapon at the cyan dot about 4 km from Sable. The [revised reader](evidence/one-weapon-trace/new.jpg) identified the orange ring just southwest of Sable but thought it could blend into the boat. Both understood the 18-second report timing and were unsure what news it would bring. This is a still-image check. Hull overlap remains open.
+
+| Separation of the two symbols at one quarter of elapsed time | 1440×900 | 1920×1080 |
+| --- | ---: | ---: |
+| Single, 9 seconds | 73 px | 90 px |
+| VLS, 6 seconds | 105 px | 130 px |
+
+The [control](evidence/one-weapon-trace/old.json) had a cyan dot in 36 live frames. The [revision](evidence/one-weapon-trace/new.json) had zero. All 40 paired samples including impacts matched for helm, time, weapon strip, marker and course coordinates. Four patrol saves matched by hash. [Heavy expiry and restore](evidence/one-weapon-trace/inspection.json) retained both prior saves. Tests include full chart and inset, active and expired reports, and older encounters. Desktop setup and limits as above.
+
+Use the current harness with the offline build of 82593e32 via `BUILD=results/trace-control.html OUT=results/trace-old node tools/weapon-position.mjs --dual-trace`. Run `npm run build && npm run offline`, `OUT=results/trace-new node tools/weapon-position.mjs` and `OUT=results/trace-inspect node tools/chart-inspection.mjs`. The command `node --test --test-concurrency=2 chart*.test.js breadcrumbs.test.js weapon*.test.js wake*.test.js` passed 94 tests.

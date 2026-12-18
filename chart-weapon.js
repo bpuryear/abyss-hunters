@@ -76,7 +76,7 @@ export function weaponMarker(c,t,X,Y,mini,ownX,ownY){
   if(arrow>0)outline(c,t.impact?'#ffe1a0':color)
   c.restore()
   const name=missile?'VLS':'TORPEDO'
-  const status=t.impact?'IMPACT':'Report in '+Math.ceil(-t.age)+' s'
+  const status=t.impact?'IMPACT':'Estimate · Report in '+Math.ceil(-t.age)+' s'
   return {x,y,color,text:name+' · '+status,radius:t.impact?36:14}
 }
 
