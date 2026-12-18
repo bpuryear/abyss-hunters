@@ -2449,3 +2449,31 @@ node --test --test-concurrency=2 launch-panel.test.js weapon*.test.js wake*.test
 [Control](evidence/launched-round/control.json) and [revision](evidence/launched-round/new.json) matched in four journals across 1440×900/120% pointer and 1920×1080/150% keyboard runs. All 24 paired samples matched for time, tracking strip title, contact, helm orders and button bounds. The [VLS camera](evidence/launched-round/1920-vls-0-camera.jpg) and Home retained the launched round until the [03:35 report](evidence/launched-round/1920-vls-0-reported.jpg). Heavy cleared at 03:47. The bright VLS exhaust behind “Select a dial” warrants contrast review under #385.
 
 In both [Single runs](evidence/launched-round/overlap.json) Sable fired at Petrel during an [incoming attack](evidence/launched-round/evade-outward.jpg). The [evasion branch](evidence/launched-round/evade-impact.jpg) still showed the remaining launch hold at impact. The [damage branch](evidence/launched-round/continue-restored.jpg) retained the repair decision after Continue. All 149 targeted tests passed.
+
+## Can I read Sable’s helm through the exhaust?
+
+The [previous VLS view](evidence/helm-contrast/old.jpg) put the steering cue directly over the plume. The [revision](evidence/helm-contrast/new.jpg) uses the chart’s dark HUD surface behind the existing name, mode and cue. The background is confined to the existing label bounds. The [torpedo view](evidence/helm-contrast/torpedo.jpg) gets the same protection from moving bubbles.
+
+Using the 4.5:1 standard text reference from [Xbox Accessibility Guideline 102](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102), the check compares computed foreground colors with a lossless capture of the backing after hiding the text. It samples the name span and the region from the start of the cue to the right edge, including unused space. The minimum is a conservative background check. It does not measure individual glyphs, text shadows or human reading speed.
+
+| Minimum contrast at 1920×1080, 150% | Previous VLS camera | Revised VLS camera |
+| --- | ---: | ---: |
+| Sable · Manual | 1.56:1 | 16.66:1 |
+| Select a dial | 1.00:1 | 12.14:1 |
+
+All nine [control](evidence/helm-contrast/old.json) and [revision](evidence/helm-contrast/new.json) pairs matched on dial positions, orders, time and mode. The chart, weapon camera and Home used the same saved inputs at 1440×900/120% and 1920×1080/150% for VLS and 1920×1080/100% for Heavy. Opening and cancelling Speed kept the game paused at 03:23. In [six breach views](evidence/helm-contrast/breach.json), every dial opened and closed with one second left to decide. The chart retained 4.36 CSS pixels of clearance next to Center at 150%.
+
+Two independent Astra 6.3 readers each saw one VLS frame. Both identified Sable, manual mode and the center speed dial. The earlier reader flagged the exhaust washing out the prompt. The revision reader still found the cue and dial markings small. Human play and motion readability remain unverified.
+
+Build 10536c32 separately for the control. Use the revised check for both builds.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/contrast-old node tools/helm-contrast.mjs --baseline
+OUT=results/contrast-new node tools/helm-contrast.mjs
+OUT=results/contrast-cue node tools/dial-cue.mjs
+OUT=results/contrast-turn node tools/observing-helm.mjs
+node --test --test-concurrency=2 *helm*.test.js *scene*.test.js weapon-camera.test.js watch-view.test.js theatre-ui*.test.js
+```
+
+Both [steering runs](evidence/helm-contrast/turn.json) followed Tern while ordering Sable from 036° to 041°. Home returned the view to Sable and both runs produced the same journal. All 23 targeted tests passed.

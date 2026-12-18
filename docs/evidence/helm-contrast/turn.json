@@ -1,0 +1,167 @@
+{
+  "sha256": "31ba6241f90f3284e11abe729fc154f7acd9e4d6cfa118a6d541fc84de773567",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "returnFocus": "contactToggle",
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "label": {
+        "text": "SABLE · MANUAL",
+        "width": 125.265625,
+        "height": 22,
+        "inside": true
+      },
+      "ordered": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "turn": {
+        "view": "Observing AI · Tern",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "home": {
+        "view": "Your boat · Sable",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "packet": [
+        51,
+        4,
+        3,
+        [
+          [
+            0,
+            "offshore",
+            0
+          ],
+          [
+            0,
+            "select",
+            "C06"
+          ],
+          [
+            1,
+            "heading",
+            41
+          ]
+        ],
+        3965387049
+      ],
+      "restored": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "returnFocus": "contactToggle",
+      "start": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "label": {
+        "text": "SABLE · MANUAL",
+        "width": 104.421875,
+        "height": 18,
+        "inside": true
+      },
+      "ordered": {
+        "view": "Observing AI · Tern",
+        "clock": "00:01",
+        "actual": "036°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "turn": {
+        "view": "Observing AI · Tern",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "home": {
+        "view": "Your boat · Sable",
+        "clock": "00:03",
+        "actual": "040°",
+        "paused": true,
+        "orders": [
+          41,
+          9,
+          38
+        ]
+      },
+      "packet": [
+        51,
+        4,
+        3,
+        [
+          [
+            0,
+            "offshore",
+            0
+          ],
+          [
+            0,
+            "select",
+            "C06"
+          ],
+          [
+            1,
+            "heading",
+            41
+          ]
+        ],
+        3965387049
+      ],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "browser": "156.0.8078.79"
+}

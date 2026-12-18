@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #385 #395 #102 #397 #38** · Build owns build/helm-contrast, edge-helm.css and desktop checks. Measure Sable’s mode and steering cue during VLS and torpedo tracking, Home and breach. Keep dial positions, camera policy, pause and orders intact.
+**Build → Roadmap · #385 #395 #102 #397 #38** · [Helm contrast](docs/ESCORT.md#can-i-read-sables-helm-through-the-exhaust) on build/helm-contrast. Dark exterior backing keeps Select a dial at 12.14:1 over the plume. Nine paired views, six breach views, two Tern steering runs and 23 tests passed. Both readers found Speed. Cue size still needs human review. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #102 #22 #38 #6** · [Launched round](docs/ESCORT.md#which-round-is-still-running) on build/launched-round. Weapons retains round and status. Target clears at expiry. Four paired journals, two incoming branches and 149 tests passed. Review chart label congestion and VLS exhaust contrast behind Select a dial. Shared files released on merge.
 
