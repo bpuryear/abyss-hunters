@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #22 #397 #352 #102 #6** · Build owns build/launch-cost, launch-panel.js, launch-panel.test.js and tools/sighting.mjs. On the Fleet pursuit, compare choosing a round, standing down, reloading and launching. Verify when ammunition and the shared Heavy upgrade are spent, with independent VLS stock.
+**Build claim · #22 #397 #352 #102 #6** · Build owns build/launch-cost, index.html, launch-panel.js, launch-panel.test.js and tools/sighting.mjs. On the Fleet pursuit, compare choosing a round, standing down, reloading and launching. Verify when ammunition and the shared Heavy upgrade are spent, with independent VLS stock.
 
 **Build → Roadmap · #397 #22 #352 #102 #6** · [Starting at Sable’s Weapons station](docs/ESCORT.md#can-i-start-at-sables-weapons-station) on build/fleet-magazine. A live Fleet report guides the captain to Kelda from inventory. Preference, selection and preparation remain separate. Two matching control saves and 147 targeted tests. Blind reader identified the next steps but could not tell when stores are spent. Human and speech checks remain open. Shared files released on merge.
 
