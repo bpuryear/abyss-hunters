@@ -10,7 +10,8 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 
-const outcome=process.argv.includes('--outcome'),oldLoss=process.argv.includes('--old-loss')
+const sinking=process.argv.includes('--sinking')
+const outcome=sinking||process.argv.includes('--outcome'),oldLoss=process.argv.includes('--old-loss')
 const oldReceipt=oldLoss||process.argv.includes('--old-receipt')
 const expiry=outcome||process.argv.includes('--expiry'),oldTimer=process.argv.includes('--old-timer')
 const shortChart=expiry&&process.argv.includes('--chart')
@@ -46,7 +47,7 @@ function fixture(kind){
 
 const prior=process.argv.includes('--prior'),out=process.env.OUT||'results/flight-launch'
 const url='http://localhost/play',body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={outcome,oldLoss,oldReceipt,prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const report={sinking,outcome,oldLoss,oldReceipt,prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 async function run(width,height,scale,kind,renew=false,chase=false){
@@ -117,9 +118,14 @@ async function run(width,height,scale,kind,renew=false,chase=false){
         assert.ok(!await p.isVisible(track))
         const reportTitle=(kind==='vls'?'VLS':'Torpedo')+(oldReceipt?' · Track expired':' report · No live track')
         assert.equal(title,time===end?reportTitle:weapon+(oldLoss?'':running)+' · Track expired')
-        const receipt=oldReceipt?'Report logged':'Kelda · Damaged · '+clock(end)
+        const receipt=oldReceipt?'Report logged':'Kelda · '+(sinking?'Confirmed sunk':'Damaged')+' · '+clock(end)
         assert.equal(plan,time===end?receipt:clock(end-time)+' to report')
-        if(time===end){
+        if(time===end&&sinking){
+          const task=await p.innerText('#patrolTaskNow')
+          assert.match(task,/Kelda sunk.*Return.*East exit.*210/s)
+          assert.ok(!await p.isVisible('#crewCall'))
+          row[stage].task=task
+        }else if(time===end){
           row.threat=await p.innerText('#crewCall')
           assert.match(row.threat,kind==='vls'?/Depth charges · 66s/:/Depth charges · 54s/)
           assert.match(row.threat,/Break off/)
@@ -137,6 +143,22 @@ async function run(width,height,scale,kind,renew=false,chase=false){
       await advance(end-192)
       await sample('reported',end,'chart')
       row.save=await save()
+      if(sinking){
+        await p.reload()
+        await use('#continueCareer')
+        await sample('restored',end,'chart')
+        assert.deepEqual(row.restored,row.reported)
+        await use('#top [data-act=watchHistory]')
+        await p.waitForSelector('#panel[open] #watchHistory')
+        row.watch=await p.innerText('#allLog')
+        await shot('watch')
+        console.log(id,row.watch.slice(0,280))
+        assert.equal(row.watch.match(/Kelda · Confirmed sunk/g)?.length,1)
+        row.dated=await p.locator('#allLog [data-time]').evaluateAll(rows=>rows.map(r=>r.getAttribute('aria-label')))
+        assert.ok(row.dated.includes('Review 03:35 Kelda · Confirmed sunk. Withdraw via East exit.'))
+        assert.ok(row.dated.includes('Review 03:12 Kelda · Sonar report expired (issued 00:12)'))
+        assert.doesNotMatch(row.watch,/Kelda · Damaged|Depth charges expected/)
+      }
       return
     }
     await use('#crewCall [data-act=viewFlight]')
@@ -245,13 +267,14 @@ async function run(width,height,scale,kind,renew=false,chase=false){
 }
 try{
   if(outcome){
-    for(const [width,height,scale,kind] of [[1440,900,120,'single'],[1920,1080,150,'vls']]){
+    for(const [width,height,scale,kind] of [[1440,900,120,sinking?'heavy':'single'],[1920,1080,150,sinking?'heavy':'vls']]){
       await run(width,height,scale,kind)
       await run(width,height,scale,kind,false,true)
       const [a,b]=report.runs.slice(-2)
       assert.deepEqual(b.reload,a.expired)
       assert.deepEqual(b.reported,a.reported)
       assert.equal(b.save,a.save)
+      if(sinking)assert.deepEqual(b.dated,a.dated)
     }
   }else for(const renew of expiry&&!shortChart?[false,true]:[false]){
     await run(1440,900,120,'single',renew)

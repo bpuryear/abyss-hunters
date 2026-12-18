@@ -1,0 +1,336 @@
+{
+  "sinking": true,
+  "outcome": true,
+  "oldLoss": false,
+  "oldReceipt": false,
+  "prior": false,
+  "expiry": true,
+  "oldTimer": false,
+  "sha256": "5f79265413c8dd5f0a6e92d5b0e4a98d1a72b81fb848d064d55d98c48cee093f",
+  "runs": [
+    {
+      "id": "1440-heavy",
+      "scale": 120,
+      "expired": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo running · Track expired",
+        "plan": "00:23 to report",
+        "gap": 30.6484375
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 13.546875,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "save": "b8d48a3a7e5f17bad156f0b42c3a8e7e1e2e9c36443593d3d8eceab177e67d8f",
+      "restored": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 13.546875,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "watch": "Unidentified vessel inbound · West exit.\nKelda · Confirmed sunk. Withdraw via East exit.\nKelda · Sonar report expired (issued 00:12)\nHelicopter departed.\nBergen · Berth reopened. Under way.\nHeavy torpedo launched · Kelda.\nFleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nKelda · heavy torpedo ready. Awaiting launch order.\nPreparing heavy torpedo · Kelda · 24 s.\nSonar · Kelda reported\nPatrol started.",
+      "dated": [
+        "Review 03:35 Unidentified vessel inbound · West exit.",
+        "Review 03:35 Kelda · Confirmed sunk. Withdraw via East exit.",
+        "Review 03:12 Kelda · Sonar report expired (issued 00:12)",
+        "Review 03:01 Helicopter departed.",
+        "Review 03:01 Bergen · Berth reopened. Under way.",
+        "Review 02:59 Heavy torpedo launched · Kelda.",
+        "Review 02:24 Fleet · Routine helicopter passage.",
+        "Review 02:16 Helicopter overhead · Intent unknown.",
+        "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Review 01:00 Bergen · Berth closed. Slowing to a stop.",
+        "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order.",
+        "Review 00:12 Preparing heavy torpedo · Kelda · 24 s.",
+        "Review 00:12 Sonar · Kelda reported",
+        "Review 00:00 Patrol started."
+      ]
+    },
+    {
+      "id": "1440-heavy-chase",
+      "scale": 120,
+      "expired": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo running · Track expired",
+        "plan": "00:23 to report",
+        "gap": 142.6484375
+      },
+      "mid": "5f059e3b6aec244339218ac63e048e0b8822969ff47532381b342a8ed3d2ad0f",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo running · Track expired",
+        "plan": "00:23 to report",
+        "gap": 30.6484375
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 13.546875,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "save": "b8d48a3a7e5f17bad156f0b42c3a8e7e1e2e9c36443593d3d8eceab177e67d8f",
+      "restored": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 13.546875,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "watch": "Unidentified vessel inbound · West exit.\nKelda · Confirmed sunk. Withdraw via East exit.\nKelda · Sonar report expired (issued 00:12)\nHelicopter departed.\nBergen · Berth reopened. Under way.\nHeavy torpedo launched · Kelda.\nFleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nKelda · heavy torpedo ready. Awaiting launch order.\nPreparing heavy torpedo · Kelda · 24 s.\nSonar · Kelda reported\nPatrol started.",
+      "dated": [
+        "Review 03:35 Unidentified vessel inbound · West exit.",
+        "Review 03:35 Kelda · Confirmed sunk. Withdraw via East exit.",
+        "Review 03:12 Kelda · Sonar report expired (issued 00:12)",
+        "Review 03:01 Helicopter departed.",
+        "Review 03:01 Bergen · Berth reopened. Under way.",
+        "Review 02:59 Heavy torpedo launched · Kelda.",
+        "Review 02:24 Fleet · Routine helicopter passage.",
+        "Review 02:16 Helicopter overhead · Intent unknown.",
+        "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Review 01:00 Bergen · Berth closed. Slowing to a stop.",
+        "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order.",
+        "Review 00:12 Preparing heavy torpedo · Kelda · 24 s.",
+        "Review 00:12 Sonar · Kelda reported",
+        "Review 00:00 Patrol started."
+      ]
+    },
+    {
+      "id": "1920-heavy",
+      "scale": 150,
+      "expired": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo running · Track expired",
+        "plan": "00:23 to report",
+        "gap": 192.7109375
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 180.125,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "save": "b8d48a3a7e5f17bad156f0b42c3a8e7e1e2e9c36443593d3d8eceab177e67d8f",
+      "restored": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 180.125,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "watch": "Unidentified vessel inbound · West exit.\nKelda · Confirmed sunk. Withdraw via East exit.\nKelda · Sonar report expired (issued 00:12)\nHelicopter departed.\nBergen · Berth reopened. Under way.\nHeavy torpedo launched · Kelda.\nFleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nKelda · heavy torpedo ready. Awaiting launch order.\nPreparing heavy torpedo · Kelda · 24 s.\nSonar · Kelda reported\nPatrol started.",
+      "dated": [
+        "Review 03:35 Unidentified vessel inbound · West exit.",
+        "Review 03:35 Kelda · Confirmed sunk. Withdraw via East exit.",
+        "Review 03:12 Kelda · Sonar report expired (issued 00:12)",
+        "Review 03:01 Helicopter departed.",
+        "Review 03:01 Bergen · Berth reopened. Under way.",
+        "Review 02:59 Heavy torpedo launched · Kelda.",
+        "Review 02:24 Fleet · Routine helicopter passage.",
+        "Review 02:16 Helicopter overhead · Intent unknown.",
+        "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Review 01:00 Bergen · Berth closed. Slowing to a stop.",
+        "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order.",
+        "Review 00:12 Preparing heavy torpedo · Kelda · 24 s.",
+        "Review 00:12 Sonar · Kelda reported",
+        "Review 00:00 Patrol started."
+      ]
+    },
+    {
+      "id": "1920-heavy-chase",
+      "scale": 150,
+      "expired": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo running · Track expired",
+        "plan": "00:23 to report",
+        "gap": 304.7109375
+      },
+      "mid": "5f059e3b6aec244339218ac63e048e0b8822969ff47532381b342a8ed3d2ad0f",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo running · Track expired",
+        "plan": "00:23 to report",
+        "gap": 192.7109375
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 180.125,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "save": "b8d48a3a7e5f17bad156f0b42c3a8e7e1e2e9c36443593d3d8eceab177e67d8f",
+      "restored": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo report · No live track",
+        "plan": "Kelda · Confirmed sunk · 03:35",
+        "gap": 180.125,
+        "task": "Kelda sunk\nReturn · Hold East exit circle · 0 / 210 s"
+      },
+      "watch": "Unidentified vessel inbound · West exit.\nKelda · Confirmed sunk. Withdraw via East exit.\nKelda · Sonar report expired (issued 00:12)\nHelicopter departed.\nBergen · Berth reopened. Under way.\nHeavy torpedo launched · Kelda.\nFleet · Routine helicopter passage.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nKelda · heavy torpedo ready. Awaiting launch order.\nPreparing heavy torpedo · Kelda · 24 s.\nSonar · Kelda reported\nPatrol started.",
+      "dated": [
+        "Review 03:35 Unidentified vessel inbound · West exit.",
+        "Review 03:35 Kelda · Confirmed sunk. Withdraw via East exit.",
+        "Review 03:12 Kelda · Sonar report expired (issued 00:12)",
+        "Review 03:01 Helicopter departed.",
+        "Review 03:01 Bergen · Berth reopened. Under way.",
+        "Review 02:59 Heavy torpedo launched · Kelda.",
+        "Review 02:24 Fleet · Routine helicopter passage.",
+        "Review 02:16 Helicopter overhead · Intent unknown.",
+        "Review 01:59 Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Review 01:00 Bergen · Berth closed. Slowing to a stop.",
+        "Review 00:36 Kelda · heavy torpedo ready. Awaiting launch order.",
+        "Review 00:12 Preparing heavy torpedo · Kelda · 24 s.",
+        "Review 00:12 Sonar · Kelda reported",
+        "Review 00:00 Patrol started."
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

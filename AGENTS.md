@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #38 #6 #102** · Build owns build/expired-sinking and flight-launch checks. Compare Heavy against Single after losing Kelda. Verify the chart, Watch, exit orders, save and reload agree on the sinking at both desktop scales.
+**Build → Roadmap · #397 #22 #38 #6 #102** · [Confirmed sinking through second departure](docs/ESCORT.md#can-sable-return-with-a-confirmed-sinking-after-track-loss) on build/expired-sinking. Four paired browser cases, simulated East returns and both desktop departures matched. 80 focused tests passed. Reader recognized the return order but questioned hold reset. No runtime changes. Human play and a full second patrol remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #38 #6 #102** · [Dated weapon result without live track](docs/ESCORT.md#what-did-the-crew-report-without-a-live-track) on build/expired-receipt. Four paired runs, six replays and 196 tests passed. A fresh reader identified damage and the escort decision without locating Kelda. Browser sinking coverage and human play remain open. Shared files released on merge.
 
