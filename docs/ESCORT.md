@@ -3234,7 +3234,29 @@ At 1440×900 (120%) and 1920×1080 (150%), all six [repair runs](evidence/brief-
 
 ```sh
 npm run build
+npm run offline
 OUT=results/brp-last node tools/crew-continue.mjs --review
 OUT=results/brp-clock node tools/brief-return.mjs --evade
 node --test patch*.test.js live-brief.test.js incoming-watch.test.js crew-handoff.test.js flight-watch.test.js launch-panel.test.js
+```
+
+### What does breaking off cost at port?
+
+#60 #8 #397 #22 #102 · Sable at 02:24, helicopter hunting, torpedo preparing. The crew reported damage to Kelda. The Objective row now says “Sink Kelda · Break off leaves order incomplete · No tonnage for damage”. Only a Break off action with published damage to the assigned ship and no outstanding weapon result qualifies. Selection can be elsewhere. Preparing a round still permits the forecast. Firing it suspends the forecast.
+
+Four fresh Astra 6.3 readers each saw one unlabelled capture. “As a player, what happens on the first press of Break off and what do you expect at port?” We asked for predictions and uncertainties. These are still readings, with no human or timed play.
+
+| View | Before | Revised |
+|---|---|---|
+| 1440×900 at 120% | [r718](evidence/hunt-credit/control-1440.jpg) expected commitment, unsure of failure or retry | [r572](evidence/hunt-credit/trial-1440.jpg) predicted commitment, incomplete and zero damage credit, unsure about confirmation and retry |
+| 1920×1080 at 150% | [r293](evidence/hunt-credit/control-1920.jpg) expected commitment, unsure of failure or retry | [r803](evidence/hunt-credit/trial-1920.jpg) predicted commitment, incomplete and zero damage credit, unsure about confirmation |
+
+Keep the row on the requested prediction measure. Both consequences together rose from 0/2 to 2/2 and immediate commitment held at 2/2. Confidence is a weakness. Both revised readers explicitly predicted commitment on the first press but also questioned a second confirmation. Neither control reader raised that doubt. There is no second confirmation. Flag for Roadmap before generalizing this result.
+
+[Control d110b783](evidence/hunt-credit/control.json) and [trial](evidence/hunt-credit/trial.json) each passed six offline Chromium runs across the hunt and two escort timings. Only the Objective region changed pixels in the two hunt pairs. The action passed corner hit tests. Enter repeated after commitment issued no second order. Pause, helm, stock, focus, receipt and Continue passed with identical paired saves. 145 focused tests passed, including 01:28–01:31 silence before the 01:32 result for Raider, Wolf and Sweep.
+
+```sh
+npm run build && npm run offline
+OUT=results/hunt-credit-test node tools/crew-brief.mjs --break-off
+node --test live-brief.test.js launch-panel.test.js crew-handoff.test.js flight-watch.test.js incoming-watch.test.js
 ```

@@ -5,9 +5,9 @@ import {warInventory} from './war-patrol.js'
 import {contactStatus,impactLine,chaseCaption} from './contact-status.js'
 import './captain.css'
 import {weaponTrack} from './weapon-track.js'
-import {updateLaunch,battleAdvice} from './launch-panel.js'
+import {updateLaunch,battleAdvice,briefingObjective} from './launch-panel.js'
 import {captainKey} from './captain-save.js'
-import {battleObjective,counterstrikeTask,remainingPatrolTargets} from './captain-watch.js'
+import {counterstrikeTask,remainingPatrolTargets} from './captain-watch.js'
 import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
@@ -2548,7 +2548,7 @@ function singleOrders(){
         <strong>${patrolRemaining(s)}</strong>
       </div>
       <dl class="warInstructions">
-        <dt>Objective</dt><dd>${battleObjective(s)}</dd>
+        <dt>Objective</dt><dd>${briefingObjective(s,direct)}</dd>
         <dt>Weapons</dt><dd>${warInventory(b,false,remainingPatrolTargets(s))}</dd>
         <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
       </dl>

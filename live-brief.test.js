@@ -1,6 +1,6 @@
 import {warHint} from './captain-flow.js'
 import {weaponTrack} from './weapon-track.js'
-import {battleAdvice} from './launch-panel.js'
+import {battleAdvice,briefingObjective} from './launch-panel.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -482,8 +482,13 @@ for(const mission of ['raider','wolf','sweep']){
       assert.ok(order(s,'fire'))
     }
     until(88)
+    assert.equal(briefingObjective(s,battleAdvice(s).alert?.action),battleObjective(s))
     assert.ok(order(s,'breakOff'))
-    until(91)
+    for(let t=88;t<=91;t++){
+      until(t)
+      assert.equal(briefingObjective(s,'breakOff'),battleObjective(s))
+      assert.doesNotMatch(briefing(s),/No tonnage|incomplete|Confirmed sunk|Return to complete/)
+    }
     for(const read of [titlePreview,briefing])assert.doesNotMatch(read(s),/Confirmed sunk|Return to complete|Secondary target only/)
     for(const t of [92,115]){
       until(t)
@@ -563,4 +568,21 @@ test('Wolf · exhausted report desk leads to a public Petrel track without chang
   b.selected='C04'
   assert.match(battleAdvice(s).lines.join(' '),/Available now · Single/)
   assert.ok(order(s,'prepare','single'))
+})
+
+test('Break off previews only public damage to the assigned ship, independent of selection',()=>{
+  const s=savedBattle('watch-hunt/before'),b=s.battle
+  b.selected='C04'
+  const preview=state=>briefingObjective(state,battleAdvice(state).alert?.action)
+  for(const state of [s,watchView(s)]){
+    assert.equal(preview(state),'Sink Kelda · Break off leaves order incomplete · No tonnage for damage')
+    assert.equal(briefingObjective(state,'evade'),battleObjective(state))
+  }
+  for(const mission of ['wolf','sweep']){
+    b.career.mission=mission
+    assert.equal(preview(s),battleObjective(s))
+  }
+  b.career.mission='raider'
+  s.log=[];s.logTimes=[];b.combatReports=[]
+  assert.equal(preview(s),battleObjective(s))
 })

@@ -217,6 +217,16 @@ export function withdrawalReport(s,shownImpact=null){
   return lines
 }
 
+// Only the assigned ship's public report can settle the cost of leaving.
+export function briefingObjective(s,action){
+  const objective=battleObjective(s)
+  const b=s.battle
+  if(action!=='breakOff'||b.pending)return objective
+  const id=warOrders[b.career.mission].id
+  return id&&recordedOutcome(s,id,s.time).startsWith('Damaged')?
+    objective+' · Break off leaves order incomplete · No tonnage for damage':objective
+}
+
 // Use the crew's published warning and the order's own report, even when
 // the captain has another contact selected. Evade never fires a loaded tube.
 export function battleAdvice(s,scoping=false,scopeKey='F'){
