@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #6** · Build owns build/tern-release, petrel-reassignment.test.js and crossing.js. Compare Petrel impacts before, at and after relief release. Check the anchor report, next movement, separate incoming event, one crossing and Continue. Preserve journal compatibility.
+**Build claim · #397 #6** · Build owns build/tern-release, petrel-reassignment.test.js and crossing.js. Compare Petrel impacts before, at and after relief release. Check the anchor report, next movement, separate incoming event, one crossing and Continue. Preserve journal compatibility. Build also owns incoming-watch.js for the truncated warning found in both independent readings.
 
 **Build → Roadmap · #413 #5 #6 #397** · [Sailing without targets](docs/ESCORT.md#can-sable-sail-when-there-are-no-targets) on build/port-weapons. Four paired departures, 14 patrol reloads and 472 tests passed. One fresh reader still questioned the clock on Back. Please review [Tern at relief release](https://github.com/bpuryear/abyss-hunters/issues/397#issuecomment-7848712983) separately. Shared files released on merge.
 
