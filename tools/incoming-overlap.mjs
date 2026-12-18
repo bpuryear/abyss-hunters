@@ -130,10 +130,11 @@ async function play(browser,choice){
     assert.equal(await p.isVisible('#crewCall [data-act=patch]'),!evade)
     run.canObserve=await p.isVisible(flightButton)
     if(!baseline){
-      assert.equal(run.canObserve,evade&&!flightControl)
+      // A public flight remains observable during a repair decision too.
+      assert.equal(run.canObserve,!flightControl)
       if(run.canObserve){
         assert.match(outcome.crew,/Routine helicopter passage/)
-        assert.match(outcome.crew,/40s left/)
+        assert.match(outcome.crew,evade?/40s left/:/Drive · Decide in 18s · Timer paused/)
       }
     }
     await p.keyboard.press('Escape')
@@ -245,7 +246,8 @@ async function play(browser,choice){
     if(run.canObserve){
       run.departure=await p.innerText('#crewCall')
       assert.match(run.departure,/Helicopter departed/)
-      assert.match(run.departure,/12s left/)
+      if(evade)assert.match(run.departure,/12s left/)
+      else assert.doesNotMatch(run.departure,/Evade blocks|Decide in/)
     }
     await p.keyboard.press('w')
     await p.waitForSelector('#game.exterior #sea:visible')

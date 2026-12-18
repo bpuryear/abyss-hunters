@@ -1111,3 +1111,26 @@ Rebuild with `npm run offline`. Run the checks below with distinct OUT directori
 - `node tools/blocked-patch.mjs` compares [an available repair with a flood-risk block](evidence/patch-clock/blocked.json).
 
 The flight checks advance the browser clock by two seconds while the patrol is paused, then toggle the clock without advancing a tick. They compare both buttons’ bounds, focus after expiry or Skip, Sonar delivery, the saved journal, kit count and Watch history through the helicopter’s departure. These are automated Chromium checks. Human play and native M2 timing remain open.
+
+## Can I choose the contact first?
+
+Reid, Intercept Kelda, seed 7. Request Sonar at departure. Select Kelda at 00:12 without first choosing a round. At 03:08, the report has four seconds left. [Previously](evidence/contact-first/before.jpg) the drawer described Heavy’s damage with every choice disabled. The same four seconds can produce two different decisions.
+
+| At 03:08 | What Sable can do |
+| --- | --- |
+| [No renewal](evidence/contact-first/1440-short-lens.jpg) | No preparation fits. Leaving the lens gains nothing. After expiry, request a report in Contacts. A survey may find another ship. |
+| [Update requested at 02:59](evidence/contact-first/1440-update-lens.jpg) | The crew reports in three seconds. Single and Heavy are available now. [VLS requires leaving the lens](evidence/contact-first/1920-update-chart.jpg). |
+
+The drawer uses the same timing and stock checks as the buttons. A busy watch shows the remaining wait. For Petrel with VLS chosen, Single remains available with five seconds left. At four seconds Weapons stops suggesting another round. No change to simulation commands or historical journal rules.
+
+Two independent Astra readers saw one lens image each. The first expected to wait and request a fresh report. The second expected renewal and identified both available torpedo choices. Both questioned how aiming the lens relates to tracking. Human comprehension and M2 timing remain unverified.
+
+### Check the launch display
+
+As in [the original weapons handoff](CAMERA_COMBAT.md), the Weapons button drops its order label at launch. The chart takes over with [the torpedo](evidence/contact-first/1440-heavy-chart.jpg) or [VLS](evidence/contact-first/1920-vls-chart.jpg), the target, time to report and Track weapon. Checking hidden button text alone missed what a player could see. The browser now checks that the visible title, timer and tracking control receive pointer hits after closing the drawer.
+
+Run `npm run offline` and use separate OUT directories.
+
+- `node tools/contact-first.mjs` compares [four saved-patrol runs](evidence/contact-first/report.json) with [the control](evidence/contact-first/before.json) built at 6deea7dc using BUILD and `--baseline`. Tap at 1440×900 and 120% text or use the remapped keyboard at 1920×1080 and 100%. Both views preserve six torpedoes, the VLS round and the original commands.
+- `node tools/launch-call.mjs` compares [six launches and two stand-downs](evidence/contact-first/launch.json) at 120% and 150%.
+- `node tools/incoming-overlap.mjs --switches` follows [two outgoing torpedoes on separate branches](evidence/contact-first/overlap.json) through incoming evasion or damage, Home, save and [impact at 03:03](evidence/contact-first/continue-impact.jpg). The prior test incorrectly expected the helicopter camera to vanish during the patch decision. Both branches now verify access and retain their [earlier save hashes](evidence/sable-outgoing/laptop.json).

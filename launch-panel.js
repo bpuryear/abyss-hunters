@@ -22,7 +22,7 @@ function orderTrack(s,prep,target,hold,canLaunch){
     const notice=b.orderNotice
     if(b.committed)return ''
     if(!notice||s.time-notice.time>=8){
-      if(b.choice&&target&&job?.id===b.selected)return 'Updating '+target.name+' · '+(job.until-s.time)+' s'
+      if(target&&job?.id===b.selected)return 'Updating '+target.name+' · '+(job.until-s.time)+' s'
       return ''
     }
     return notice.subject+(notice.expired?' · Previous track expired · Order cancelled':' stood down by captain')+' · Round retained'
@@ -123,11 +123,12 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   weapons.classList.toggle('loaded',!!loaded)
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
-  let choiceTooShort=false
+  let choiceTooShort=false,trackFits=false
   for(const kind of Object.keys(names)){
     const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
     const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
     const offered=inventory?stocked(b,kind):available(s,v,kind)
+    if(offered&&enough)trackFits=true
     button.hidden=!!prep||!!flight||!inventory&&!eligible
     button.disabled=!offered||!enough||scoping&&kind==='vls'
     const chosen=kind===b.choice
@@ -175,6 +176,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
   else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
+  // A survey cannot reacquire the same ship until its current report expires.
+  // Test timing before lens restrictions, which only change where VLS can be prepared.
+  else if(!trackFits)note=job?'Track too short · Watch busy · '+(job.until-s.time)+' s':
+    'Track too short · Request a new report after expiry in Contacts'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
   else if(choiceTooShort)note=names[b.choice]+' · Track too short'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'

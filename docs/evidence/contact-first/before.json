@@ -1,0 +1,172 @@
+{
+  "baseline": true,
+  "sha256": "811db57c4a4700853a612221672bef92e199c86452c7e38dc93930e406430fa2",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": false,
+      "input": "tap",
+      "scope": "F",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "update": false,
+      "input": "keyboard",
+      "scope": "X",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · Need >4 s",
+          "enabled": false
+        },
+        "Heavy": {
+          "caption": "Heavy · Need >24 s",
+          "enabled": false
+        },
+        "Vls": {
+          "caption": "VLS · Need >8 s",
+          "enabled": false
+        }
+      },
+      "commands": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": true,
+      "input": "tap",
+      "scope": "F",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [F]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "commands": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "update": true,
+      "input": "keyboard",
+      "scope": "X",
+      "lens": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "Leave lens for VLS [X]",
+          "enabled": false
+        }
+      },
+      "chart": {
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "track": null,
+        "Single": {
+          "caption": "Single · 4 s prep",
+          "enabled": true
+        },
+        "Heavy": {
+          "caption": "Heavy · 24 s prep",
+          "enabled": true
+        },
+        "Vls": {
+          "caption": "VLS · 8 s prep · 1 left",
+          "enabled": true
+        }
+      },
+      "commands": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

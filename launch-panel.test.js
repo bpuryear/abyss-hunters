@@ -319,7 +319,7 @@ for(const [kind,label,at] of [['vls','VLS',184],['single','Single',188],['heavy'
       assert.equal(button.disabled,!update||!!lensOnly)
       if(!update){
         assert.match(button.textContent,/Need >\d+\u00a0s$/)
-        assert.equal(ui.tubeNote.textContent,label+' · Track too short')
+        assert.equal(ui.tubeNote.textContent,kind==='single'?'Track too short · Request a new report after expiry in Contacts':label+' · Track too short')
       }else if(lensOnly)assert.equal(ui.tubeNote.textContent,'VLS selected · Leave lens ['+key+'] to prepare in Weapons')
       else assert.ok(ui.tubeNote.textContent.startsWith('Prepare '+label+' · '))
     }
@@ -346,4 +346,62 @@ test('the Stand down receipt takes priority over an update and inspection never 
   until(52)
   assert.ok(panel(s).orderTrack.hidden)
   assert.equal(panel(s).weaponWindow.textContent,'Track · 180 s left')
+})
+
+for(const update of [false,true])test('contact first with four seconds left, renewal '+update,()=>{
+  const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
+  const until=t=>{while(s.time<t){step(s);respond(s)}}
+  assert.ok(order(s,'survey','Sonar'))
+  record(inputs,s,'survey','Sonar')
+  until(12)
+  s.battle.selected='C05'
+  record(inputs,s,'select','C05')
+  until(179)
+  if(update){
+    assert.ok(order(s,'updateContact','C05'))
+    record(inputs,s,'updateContact','C05')
+  }
+  until(187)
+  assert.ok(!panel(s).prepareSingle.disabled)
+  until(188)
+  const restored=decodeBattle(encodeBattle(s,inputs),'raider').state
+  assert.deepEqual(restored,s)
+  for(const state of [s,restored])for(const lens of [false,true]){
+    const ui=panel(state,lens)
+    assert.equal(ui.prepareSingle.disabled,!update)
+    assert.equal(ui.prepareHeavy.disabled,!update)
+    assert.equal(ui.prepareVls.disabled,!update||lens)
+    assert.equal(ui.orderTrack.textContent,update?'Updating Kelda · 3 s':'')
+    if(!update)assert.equal(ui.tubeNote.textContent,'Track too short · Request a new report after expiry in Contacts')
+    assert.ok(!state.battle.choice&&!state.battle.prepared)
+  }
+  until(192)
+  assert.equal(s.battle.selected,update?'C05':null)
+  assert.ok(panel(s).orderTrack.hidden)
+  if(!update){
+    assert.ok(order(s,'survey','Sonar'))
+    until(204)
+    assert.equal(s.battle.reportUntil.C05,384)
+    assert.equal(s.battle.selected,null)
+    assert.ok(!s.battle.prepared)
+  }
+})
+
+test('Petrel cannot take VLS and the final alternative disappears at four seconds',()=>{
+  const s=startCareerPatrol('wolf')
+  assert.ok(order(s,'chooseRound','vls'))
+  for(let t=0;t<48;t+=12){
+    assert.ok(order(s,'survey','Sonar'))
+    while(s.time<t+12){step(s);respond(s)}
+  }
+  s.battle.selected='C04'
+  while(s.time<223){step(s);respond(s)}
+  assert.match(panel(s).tubeNote.textContent,/Choose another round/)
+  assert.ok(!panel(s).prepareSingle.disabled)
+  step(s);respond(s)
+  const ui=panel(s,true)
+  assert.ok(ui.prepareSingle.disabled&&ui.prepareHeavy.disabled&&ui.prepareVls.disabled)
+  assert.match(ui.tubeNote.textContent,/Track too short/)
+  assert.ok(order(s,'survey','Sonar'))
+  assert.equal(panel(s).tubeNote.textContent,'Track too short · Watch busy · 12 s')
 })

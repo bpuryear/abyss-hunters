@@ -44,6 +44,22 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
       await shot('weapons')
     }
     await p.click('#ownWeapons')
+    if(!cancel){
+      // The chart flight strip takes over from the preparation label.
+      assert.ok(!await p.isVisible('#ownWeapons small'))
+      run.flight=await p.innerText('#wakeTitle')
+      assert.equal(run.flight,(kind==='vls'?'VLS':'Torpedo')+' · Kelda')
+      assert.equal(await p.innerText('#wakePlan'),'00:'+(kind==='vls'?24:36)+' to report')
+      for(const selector of ['#wakeTitle','#wakePlan','[data-act=trackWeapon]']){
+        const el=p.locator(selector)
+        assert.ok(await el.isVisible())
+        assert.ok(await el.evaluate(node=>{
+          const r=node.getBoundingClientRect()
+          return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        }),selector)
+      }
+      await shot('chart')
+    }
     await p.keyboard.press('k')
     await p.waitForSelector('#allLog:visible')
     const rows=p.locator('#allLog [data-time="'+time+'"]')
