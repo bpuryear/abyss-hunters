@@ -1,5 +1,6 @@
 import {deckBatteries} from './deck-batteries.js'
 import {pennant} from './pennant.js'
+import covers from './deck-cover.json' with {type:'json'}
 import * as T from 'three'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
@@ -25,6 +26,14 @@ export function navalModel(unit){
   const german=unit.model==='viic'||unit.model==='z36'
   const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model)))
+  if(covers[unit.model]){
+    const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)
+    cover.magFilter=cover.minFilter=T.LinearFilter
+    cover.needsUpdate=true
+    material.defines={ABYSS_STEEL:1}
+    material.addEventListener('dispose',()=>cover.dispose())
+    material.onBeforeCompile=shader=>{shader.uniforms.deckTop={value:cover}}
+  }
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
