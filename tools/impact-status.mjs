@@ -12,7 +12,11 @@ import {clock} from '../operations.js'
 const vertical=process.argv.includes('--vls'),priorBrief=process.argv.includes('--prior-brief')
 const scale=Number(process.env.SCALE||120)
 const out=process.env.OUT||'results/impact-status'
-const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const commit=process.env.COMMIT_CASE
+const loading=['delayed','refocus','failed','newer'].includes(commit)
+const priorLoading=process.argv.includes('--prior-loading')
+const root=process.env.DIST||'dist'
+const body=await readFile(loading?root+'/index.html':process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
 await mkdir(out,{recursive:true})
 
@@ -50,7 +54,6 @@ function fixture(time,hold=false,withdraw=false){
   return storage.value
 }
 
-const commit=process.env.COMMIT_CASE
 const focusCheck=process.argv.includes('--focus'),priorFocus=process.argv.includes('--prior-focus')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -61,7 +64,23 @@ try{
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true})},{name:'abyss.captain.1',value:commit||focusCheck?fixture(56,true):fixture(51)}]}
   ]}})
   p.on('pageerror',e=>result.errors.push(e.message))
-  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const ocean=/\/assets\/ocean-[\w-]+\.js$/
+  const gate=Promise.withResolvers()
+  if(loading)result.sources={}
+  await p.route('**/*',async r=>{
+    const address=r.request().url()
+    if(address===url)return r.fulfill({body,contentType:'text/html'})
+    const {pathname}=new URL(address)
+    if(!loading||!/^\/assets\/[\w.-]+$/.test(pathname))return r.abort()
+    if(ocean.test(pathname)){
+      await gate.promise
+      if(commit==='failed')return r.abort()
+    }
+    if(!pathname.endsWith('.js'))return r.fulfill({path:root+pathname})
+    const data=await readFile(root+pathname)
+    result.sources[pathname]=createHash('sha256').update(data).digest('hex')
+    await r.fulfill({body:data,contentType:'text/javascript'})
+  })
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -250,9 +269,9 @@ try{
       }
       assert.fail('Tab did not reach '+id)
     }
-    assert.ok(['settled','tab','direct','rapid','pointer','weapons','idle'].includes(commit))
+    assert.ok(loading||['settled','tab','direct','rapid','pointer','weapons','idle'].includes(commit))
     const deliberate=['settled','tab','direct'].includes(commit)
-    const from=commit==='weapons'?'ownWeapons':commit==='tab'?'patrolTaskNow':'breakOff'
+    const from=commit==='weapons'?'ownWeapons':['tab','refocus','newer'].includes(commit)?'patrolTaskNow':'breakOff'
     row.tabs=await tabTo(from)
     assert.ok((await sample('start')).offered)
     // Observe native dispatch without focusing a locator or adding a wait
@@ -268,7 +287,37 @@ try{
       },true)
     })
     const camera=commit!=='direct'&&commit!=='idle'
-    if(camera){
+    if(loading){
+      row.priorLoading=priorLoading
+      const pending=p.waitForRequest(ocean)
+      await key('w')
+      await pending
+      if(commit==='refocus')await key('Tab')
+      const newer=commit==='newer'?'breakOff':'patrolTaskNow'
+      row.moved=await tabTo(newer)
+      assert.ok(row.moved>0)
+      assert.equal((await sample('pending')).camera,'chart')
+      gate.resolve()
+      if(commit==='failed'){
+        await p.waitForSelector('#panel:visible')
+        assert.match(await p.innerText('#panel'),/Exterior view unavailable/i)
+        await key('Escape')
+      }else await p.waitForSelector('#game.exterior #sea:visible')
+      await p.clock.fastForward(100)
+      const opened=await sample('resolved')
+      assert.equal(opened.focus,priorLoading&&commit!=='failed'&&commit!=='newer'?'trackWeapon':newer)
+      assert.ok(opened.offered)
+      if(commit==='delayed')await p.screenshot({path:out+'/focus.jpg',quality:88})
+      if(commit==='failed')assert.equal(opened.camera,'chart')
+      else assert.match(opened.camera,/Impact camera/)
+      if(newer==='patrolTaskNow'){
+        await key('Space')
+        const space=await sample('space')
+        assert.equal(await p.isVisible('#patrolDesk'),opened.focus===newer)
+        if(opened.focus===newer)await use('#deskClose')
+        else assert.match(space.camera,/Sable/i)
+      }
+    }else if(camera){
       const click=commit==='pointer'
       const toggle=()=>click?use(track):key('w')
       await toggle()
@@ -306,7 +355,7 @@ try{
     if(commit==='pointer'){
       assert.deepEqual(clicks.map(e=>[e.target,e.detail]),[['trackWeapon',1],['trackWeapon',1]])
       assert.deepEqual(clicks.map(e=>e.track),['View impact [W]','Return to Sable [Home]'])
-    }else if(camera){
+    }else if(camera&&!loading){
       const toggles=row.inputs.filter(e=>e.code==='KeyW')
       assert.deepEqual(toggles.map(e=>e.track),['View impact [W]','Return to Sable [Home]'])
     }

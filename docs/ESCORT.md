@@ -1637,3 +1637,31 @@ OUT=results/commit-v-orders WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-s
 ```
 
 108 targeted tests passed. No runtime shortcut change. The next human test should ask what Space will do before activation during motion. Count unintended withdrawals separately from hesitation. No human, speech or M2 measurement here.
+
+## What if the camera loads after I move focus?
+
+Press W at 00:56 with Break off focused. While the exterior is loading, Tab to Orders. In [the original torpedo run](evidence/impact-loading/control.json), the camera took focus when it opened and Space returned to Sable. The [original VLS run](evidence/impact-loading/old-v.json) showed the same failure when the captain started on Orders, tabbed away and came back. Checking just the final button cannot distinguish those cases from leaving focus alone.
+
+The camera now takes focus from Orders only when it remained there. The [torpedo](evidence/impact-loading/t-delayed.jpg) and [VLS](evidence/impact-loading/v-delayed.jpg) views show the newer Orders selection. Space opens Orders. A newer Break off selection also remains focused. It still requires activation. An Astra code reviewer checked focus restoration when closing the desk, listener cleanup and the separate lens return.
+
+| Check | Torpedo · 1440×900/120% | VLS · 1920×1080/150% |
+| --- | --- | --- |
+| Tab to Orders during load | [Delayed](evidence/impact-loading/t-delayed.json) | [Delayed](evidence/impact-loading/v-delayed.json) |
+| Leave Orders and return before load completes | [Refocus](evidence/impact-loading/t-refocus.json) | [Refocus](evidence/impact-loading/v-refocus.json) |
+| Tab to Break off during load | [Newer focus](evidence/impact-loading/t-newer.json) | [Newer focus](evidence/impact-loading/v-newer.json) |
+| Abort the ocean download and dismiss the error | [Chart](evidence/impact-loading/t-failed.json) | [Chart](evidence/impact-loading/v-failed.json) |
+| Keep Orders focused throughout | [Orders and chart Space](evidence/impact-loading/t-orders.json) | [Orders](evidence/impact-loading/v-orders.json) |
+
+Run `npm run build && npm run offline`. The delayed checks use the production split build served locally by Playwright. They hold the actual ocean module request until the new selection is verified on the chart. The failed check aborts that request. GPU loss remains untested. The ordinary controls use the single-file build.
+
+```sh
+for mode in delayed refocus newer failed
+do
+  OUT=results/il-t-$mode COMMIT_CASE=$mode node tools/impact-status.mjs --pointer
+  OUT=results/il-v-$mode COMMIT_CASE=$mode WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --vls
+done
+OUT=results/il-t-orders node tools/impact-status.mjs --focus --pointer
+OUT=results/il-v-orders WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --focus --vls
+```
+
+For the original use `DIST=/path/to/f44b5395/dist` and `--prior-loading` with the delayed torpedo and refocus VLS cases. All twelve 00:58 save hashes matched the corresponding no-camera control above. Neither focus movement nor the download failure added a patrol action. 108 targeted tests passed. Human prediction during motion, speech and M2 performance remain unverified.

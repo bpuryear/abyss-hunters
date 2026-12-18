@@ -3200,14 +3200,20 @@ const actions={
     if(!$('weaponDrawer').hidden)setWeapons(false)
     desk.close(fromDesk)
     wakeCamera=true
-    if(!external)await actions.external()
-    else {
+    // Transfer focus from Orders only if the player left it there.
+    // Tabbing away and back during the ocean import is a new selection.
+    const orders=$('patrolTaskNow')
+    let fromOrders=document.activeElement===orders
+    if(!external){
+      const moved=()=>{fromOrders=false}
+      if(fromOrders)orders.addEventListener('blur',moved,{once:true})
+      try{await actions.external()}
+      finally{orders.removeEventListener('blur',moved)}
+    }else {
       startWeaponView()
       refresh()
     }
-    // After Briefing, Space should activate the visible camera action.
-    // Leave chart shortcuts and any newer focus during loading alone.
-    if(inWake()&&!panel.open&&(scope.following||document.activeElement===$('patrolTaskNow')))
+    if(inWake()&&!panel.open&&(scope.following||fromOrders&&document.activeElement===orders))
       act('trackWeapon').focus({preventScroll:true})
   },
   prepareSingle:()=>prepareTube('single'),
