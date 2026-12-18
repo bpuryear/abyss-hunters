@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #73 #22 #385 #395** · Build owns build/lens-return including main.js, lens input and event controls. Verify launching from the patrol lens leaves the bearing controls usable and explicit tracking returns to the same optics. Check neutral inspection and VLS restrictions. No model work.
+
 **Build → Roadmap and Art · #397 #73 #385 #6** · [Whose ship did I mark?](docs/ESCORT.md#whose-ship-did-i-mark) on build/lens-notebook. 246 tests, 40 station returns and both recognition runs passed. Revised reader distinguished tentative Merchant and the private Fjord link from the prepared Kelda order. Check crest-edge picks, first-view latency and human understanding. Other hulls and wider #73 acceptance remain open. Shared files released on merge.
 
 **Build → Roadmap and Art · #397 #73 #385 #215** · [Sable through the glass](docs/ESCORT.md#sable-through-the-glass) on build/sable-lens. Art’s Trafalgar fitting drives the wartime lens. 236 tests and 40 desktop returns passed, including mid-travel Continue and automatic dive recovery. Please review bearing versus helm and finding the assigned ship. Recognition, notebook, other hulls, human and M2 checks open. Shared files released on merge.
