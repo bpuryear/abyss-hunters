@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #457 #22 #102** · Build owns chart-weapon.js and chart weapon tests on build/impact-course. Compare Reid’s 02:53 inspection with the completed course removed. Retain live torpedo and VLS tracking, confirmed wreck, impact and journals.
+
 **Build → Roadmap · #397 #2 #457 #102** · [Tern’s approach](docs/ESCORT.md#whose-course-runs-past-the-wreck) on build/escort-course. Both revised East readers attributed the line to Tern. The final West reader distinguished range from destination. 113 tests passed. Both dense save hashes and four second hunt records matched. Please review the cyan impact line beside selected Tern and the obscured West endpoint. Human play pending. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #6** · [Second hunt](docs/ESCORT.md#can-petrel-still-threaten-sable-after-sinking) on build/second-hunt. Four desktop runs through operation report and reload, 136 tests passed. Both independent readers questioned who owns Tern’s dotted approach near the wreck. Please review under #2 and #397. Human play pending. No runtime changes. Shared files released on merge.
