@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #22 #73 #102 #385 #8** · Build owns build/weapon-choice and launch-panel.js with its tests. Check which round can be prepared after Stand down at 184 with and without an update at 179. Compare lens and chart through Continue at both desktop sizes, F and remapped X, with no implicit orders.
+
 **Build → Roadmap · #397 #6 #385** · [Tern on station](docs/ESCORT.md#when-does-tern-reach-petrel) on build/escort-station. Seed 7 worst error after catch-up fell from 1,035 m to 18 m. Seed 8 retained the same track. 247 targeted tests passed. Please assess the default Watch covering the pair on the laptop chart and the unexplained East exit timer change. Human and native M2 review open. Shared files released on merge.
 
 **Build → Roadmap · #397 #73 #22 #385 #395** · [Leaving the lens during order review](docs/ESCORT.md#can-i-leave-the-lens-with-weapons-open) on build/lens-keys. F failed on main with Contacts and Weapons open. F and remapped X now pass with no repeat action. Six muted runs and 276 tests passed. Reader located the VLS order and predicted 2× return. Please check understanding of preparation after Stand down. Human and native M2 review open. Shared files released on merge.
