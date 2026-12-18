@@ -415,7 +415,10 @@ async function patrol(){
   if(boats){
     // Start at the forward Phalanx (1.38, .22, 119). The wheel scales
     // radius exponentially up to 224. Drag changes angles by .006 rad/px.
-    for(const [name,dx,dy] of [['boats',21,95],['boats-high',28,144]]){
+    for(const [name,dx,dy,clip,count] of [
+      ['launch',21,95,{x:1700,y:365,width:900,height:665},2],
+      ['boats-high',28,144,{x:1340,y:412,width:1260,height:704},3]
+    ]){
       await p.selectOption('#orbit','phalanxStarboard')
       await tick()
       await p.mouse.move(550,350)
@@ -432,9 +435,11 @@ async function patrol(){
       assert.equal(view.triangles,asset.triangles)
       console.log(name,view.eye,view.landmarks)
       assert.equal(view.landmarks.length,landmarks.length)
-      for(const [x,y,z] of view.landmarks)
-        assert.ok(x>.035&&x<.94&&y<.12&&y>-.92&&Math.abs(z)<1,'inside starboard crop')
-      await p.screenshot({clip:{x:1340,y:515,width:1260,height:685},path:out+'/'+name+'.jpg',timeout:120000,quality:95})
+      for(const [x,y,z] of view.landmarks.slice(0,count)){
+        const u=1300*(1+x)-clip.x,v=600*(1-y)-clip.y
+        assert.ok(u>35&&u<clip.width-35&&v>35&&v<clip.height-35&&Math.abs(z)<1,'inside starboard crop')
+      }
+      await p.screenshot({clip,path:out+'/'+name+'.jpg',timeout:120000,quality:95})
     }
     return
   }

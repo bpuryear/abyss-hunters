@@ -32,9 +32,9 @@ def boat_falls(s,z):
         rod((x-.1,v,z+3.02),(x+.1,v,z+3.02),.048,deck,6)
     # Boat hooks along the inboard thwarts.
     for i in range(2):
-        u=x-s*(.48+i*.104)
-        rod((u,y-2.22,k+1.012),(u,y+2.24,k+1.012),.041,'b59869',6)
-        rod((u,y+2.21,k+1.012),(u,y+2.51,k+1.04),.045,pale,5,.46)
+        u=x-s*(.57+i*.10)
+        rod((u,y-2.08,k+1.001),(u,y+2.06,k+1.001),.041,'b59869',6)
+        rod((u,y+2.04,k+1.001),(u,y+2.22,k+1.03),.045,pale,5,.46)
 
 
 def utility(a):
@@ -72,7 +72,7 @@ def utility(a):
             box(s*x,y,1.045,.41,l,.11,'89735a',top='b79970')
             add(ring(s*x,y,1.159,.023,l),'645341')
         for y in (-3.58,2.37):
-            u=s*1.50
+            u=s*(1.45 if y>0 else 1.50)
             for d in sides:
                 post(u,y+d*.49,1.63,.036,.26,pale,4)
             rod((u,y-.49,1.89),(u,y+.49,1.89),.038,ash,5)
