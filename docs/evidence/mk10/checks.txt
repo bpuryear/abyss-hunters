@@ -1,0 +1,183 @@
+Art a040d24a from d04a367e   /   main assembly 53915d7f
+Offline patrol artifact
+ed9f04f65722237b977d64787986af896656ceed6bdc9c191a09e5f28e68e48b  dist/Abyss.html
+On-deck intersection tests
+leahy both rounds clear, six blocks connected
+belknap both rounds clear, six blocks connected
+longbeach both rounds clear, six blocks connected
+Patrol
+longbeach [ '23.55', '67.92', '219.96' ] -9.2 130609 70272
+belknap [ '18.70', '53.94', '167.29' ] -7.2 92728 49284
+leahy [ '19.28', '54.48', '162.66' ] -6.9 91577 49102
+leahy 289 frames clear {'House1': 2.295999526977539, 'House2': 2.295999526977539, 'House3': 1.0, 'House4': 1.0, 'Barrel1': 0.6080009545841064, 'Barrel2': 0.6080009545841064, 'Barrel3': 0.44908392168210487, 'Barrel4': 0.44908392168210487}
+belknap 289 frames clear {'House1': 2.295999526977539, 'House2': 0.22099971771240234, 'House3': 1.0, 'House4': 1.0, 'Barrel1': 0.6080009545841064, 'Barrel2': 1.990710732127471, 'Barrel3': 0.44908438621921865, 'Barrel4': 0.44908438621921865}
+longbeach 289 frames clear {'House1': 2.2960000038146973, 'House2': 2.295999526977539, 'House3': 0.28999996185302734, 'House4': 0.28999996185302734, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.6080028371365327, 'Barrel2': 0.6080013834818359, 'Barrel3': 1.029380574162069, 'Barrel4': 1.029380574162069, 'Barrel5': 0.44908438621921865, 'Barrel6': 0.44908438621921865}
+{"model":"leahy","samples":6142984,"maxPosition":0.00000283146683497846,"maxNormal":0.0001714650847077983,"maxRest":0.00015731288635838857,"maxRotation":0.000025747163514528506}
+{"model":"belknap","samples":5409213,"maxPosition":0.000004753912655670428,"maxNormal":0.000299023882096745,"maxRest":0.00028357513761633163,"maxRotation":0.000026192433618848015}
+{"model":"longbeach","samples":8014259,"maxPosition":0.000004436116929253881,"maxNormal":0.00023426342858467815,"maxRest":0.00022847267820029713,"maxRotation":0.000026169043829434073}
+Display
+longbeach [ '23.55', '67.92', '219.96' ] -9.2 136084 73536
+belknap [ '18.70', '53.94', '167.29' ] -7.2 95552 50916
+leahy [ '19.28', '54.48', '162.66' ] -6.9 96363 52430
+leahy 289 frames clear {'House1': 2.295999526977539, 'House2': 2.295999526977539, 'House3': 1.0, 'House4': 1.0, 'Barrel1': 0.6080009545841064, 'Barrel2': 0.6080009545841064, 'Barrel3': 0.44908392168210487, 'Barrel4': 0.44908392168210487}
+belknap 289 frames clear {'House1': 2.295999526977539, 'House2': 0.22099971771240234, 'House3': 1.0, 'House4': 1.0, 'Barrel1': 0.6080009545841064, 'Barrel2': 1.990710732127471, 'Barrel3': 0.44908438621921865, 'Barrel4': 0.44908438621921865}
+longbeach 289 frames clear {'House1': 2.2960000038146973, 'House2': 2.295999526977539, 'House3': 0.28999996185302734, 'House4': 0.28999996185302734, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.6080028371365327, 'Barrel2': 0.6080013834818359, 'Barrel3': 1.029380574162069, 'Barrel4': 1.029380574162069, 'Barrel5': 0.44908438621921865, 'Barrel6': 0.44908438621921865}
+{"model":"leahy","samples":7526138,"maxPosition":0.0000028419273758131984,"maxNormal":0.0001714650847077983,"maxRest":0.00015731288635838857,"maxRotation":0.00002606775132982712}
+{"model":"belknap","samples":6225349,"maxPosition":0.000004753912655670428,"maxNormal":0.000299023882096745,"maxRest":0.00028357513761633163,"maxRotation":0.000026192433618848015}
+{"model":"longbeach","samples":9596534,"maxPosition":0.00000451340560815652,"maxNormal":0.00023426342858467815,"maxRest":0.00022847267820029713,"maxRotation":0.0000262537759895871}
+leahy / CPU thread milliseconds per 720 calls, rows ordered parent then refit
+{"node":"v24.22.3","rows":[[108.485,68.219,62.94,58.384,64.612,70.685],[80.396,76.432,62.829,71.059,72.193,91.613]],"medianMs":[63.775999999999996,71.626]}
+leahy / before
+initial 00:00 46838
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+journal b7713344e0c92d45f5237b6f8535714743694c61641cb9c3b7b136db28436e59
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 24726
+leahy / patrol
+initial 00:00 49102
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+journal b7713344e0c92d45f5237b6f8535714743694c61641cb9c3b7b136db28436e59
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 25594
+leahy / study
+initial 00:00 52430
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+leahy / live
+initial 00:00 49102
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+underway 4 2 true [ '-0.460', '0.502', '-0.154', '0.512' ]
+underway 5 3 true [ '-0.459', '0.509', '-0.138', '0.538' ]
+underway 6 4 true [ '-0.446', '0.539', '-0.142', '0.516' ]
+underway 7 5 true [ '-0.395', '0.599', '-0.154', '0.458' ]
+underway 8 6 true [ '-0.326', '0.646', '-0.164', '0.440' ]
+underway 9 7 true [ '-0.289', '0.660', '-0.131', '0.473' ]
+leahy / aft
+initial 00:00 49102
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+underway 4 2 true [ '-0.365', '0.656', '-0.273', '0.448' ]
+underway 5 3 true [ '-0.399', '0.626', '-0.189', '0.492' ]
+underway 6 4 true [ '-0.454', '0.571', '-0.097', '0.550' ]
+underway 7 5 true [ '-0.492', '0.500', '-0.115', '0.540' ]
+underway 8 6 true [ '-0.504', '0.467', '-0.139', '0.514' ]
+underway 9 7 true [ '-0.506', '0.460', '-0.184', '0.457' ]
+leahy / assembly
+initial 00:00 49102
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+journal b7713344e0c92d45f5237b6f8535714743694c61641cb9c3b7b136db28436e59
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 25714
+belknap / CPU thread milliseconds per 720 calls, rows ordered parent then refit
+{"node":"v24.22.3","rows":[[87.503,61.748,77.426,56.772,76.394,65.706],[98.914,56.775,60.666,65.535,73.99,72.235]],"medianMs":[71.05000000000001,68.88499999999999]}
+belknap / before
+initial 00:00 48152
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+journal a1a416841355412081ae17e2ce2fc09692687b2ca8dfcae69163dbad422bb96f
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 25300
+belknap / patrol
+initial 00:00 49284
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+journal a1a416841355412081ae17e2ce2fc09692687b2ca8dfcae69163dbad422bb96f
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 25636
+belknap / study
+initial 00:00 50916
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+belknap / live
+initial 00:00 49284
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+underway 4 2 true [ '-0.459', '0.503', '-0.136', '0.541' ]
+underway 5 3 true [ '-0.449', '0.533', '-0.167', '0.529' ]
+underway 6 4 true [ '-0.409', '0.582', '-0.228', '0.518' ]
+underway 7 5 true [ '-0.355', '0.612', '-0.308', '0.495' ]
+underway 8 6 true [ '-0.326', '0.613', '-0.305', '0.532' ]
+underway 9 7 true [ '-0.325', '0.613', '-0.271', '0.572' ]
+longbeach / CPU thread milliseconds per 720 calls, rows ordered parent then refit
+{"node":"v24.22.3","rows":[[132.535,81.661,85.144,97.406,87.254,86.419],[153.562,95.231,95.443,91.411,90.041,89.648]],"medianMs":[86.8365,90.726]}
+longbeach / before
+initial 00:00 68008
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 36334
+longbeach / patrol
+initial 00:00 70272
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+mk10Reload depth draws 1 hull casts true receives true
+mk10Reload station 0 bounds
+distant 00:03 38206
+longbeach / study
+initial 00:00 73536
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+longbeach / live
+initial 00:00 70272
+mk10 depth draws 1 hull casts true receives true
+mk10 station 0 bounds
+underway 4 2 true [ '-0.457', '0.512', '-0.144', '0.504' ]
+underway 5 3 true [ '-0.457', '0.513', '-0.162', '0.477' ]
+underway 6 4 true [ '-0.439', '0.546', '-0.146', '0.490' ]
+underway 7 5 true [ '-0.390', '0.609', '-0.137', '0.476' ]
+underway 8 6 true [ '-0.330', '0.650', '-0.130', '0.477' ]
+underway 9 7 true [ '-0.302', '0.656', '-0.108', '0.493' ]
+longbeach / aft
+initial 00:00 70272
+mk10b depth draws 1 hull casts true receives true
+mk10b station 1 bounds
+underway 4 2 true [ '-0.526', '0.470', '-0.197', '0.493' ]
+underway 5 3 true [ '-0.555', '0.458', '-0.212', '0.472' ]
+underway 6 4 true [ '-0.604', '0.422', '-0.182', '0.482' ]
+underway 7 5 true [ '-0.617', '0.373', '-0.316', '0.485' ]
+underway 8 6 true [ '-0.609', '0.348', '-0.387', '0.483' ]
+underway 9 7 true [ '-0.616', '0.344', '-0.387', '0.490' ]
+ship-focus
+ℹ tests 398
+ℹ pass 398
+ℹ fail 0
+ship-suite
+ℹ tests 2208
+ℹ pass 2207
+ℹ fail 1
+test at moss-hold.test.js:72:1
+moss-parent
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1
+seated-tests
+ℹ tests 410
+ℹ pass 410
+ℹ fail 0
