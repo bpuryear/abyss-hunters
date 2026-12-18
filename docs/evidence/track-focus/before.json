@@ -1,0 +1,78 @@
+{
+  "control": true,
+  "sha256": "b8d12584b91180c2a285cc2c26d3c4a6f5eaf4f59467035fef562fc62cd8b9a5",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": {
+        "clock": "02:59",
+        "focus": "updateContact",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Update Kelda track · Takes 12 s",
+        "track": "Track · 13 s left",
+        "fire": true
+      },
+      "deadline": {
+        "clock": "03:00",
+        "focus": "BODY",
+        "ring": false,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Too late to update · Request a new report after expiry",
+        "track": "Track · 12 s left",
+        "fire": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "before": {
+        "clock": "02:59",
+        "focus": "updateContact",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Update Kelda track · Takes 12 s",
+        "track": "Track · 13 s left",
+        "fire": true
+      },
+      "deadline": {
+        "clock": "03:00",
+        "focus": "BODY",
+        "ring": false,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Too late to update · Request a new report after expiry",
+        "track": "Track · 12 s left",
+        "fire": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

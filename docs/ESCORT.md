@@ -2599,3 +2599,11 @@ Offline Chromium compared 1440×900/120% clicks with 1920×1080/150% Enter. Sing
 Four [renewal and expiry runs](evidence/confirm-target/renew.json) retained all six torpedoes. A lapsed track canceled the order. Two [secondary target runs](evidence/confirm-target/fire.json) used separate launch commands, damaged Kelda, sank her on the second hit and restored matching journals with four torpedoes. The 150 targeted Node tests passed.
 
 Build with `npm run build && npm run offline`. Run `node tools/loading-report.mjs`, `node tools/track-window.mjs` and `node tools/launch-effect.mjs`. To compare with 7f68eda3, set BUILD to its offline file and run `OUT=results/confirm-old node tools/loading-report.mjs --prior-confirm`.
+
+## Where does focus go at the track deadline?
+
+#397 #395 #385 #102 #22 · At 02:59 Reid has 13 seconds of track and can still start a 12-second update. At 03:00 [the old screen](evidence/track-focus/before.jpg) disabled Update and lost keyboard focus to the document. [Contacts now focuses Close](evidence/track-focus/after.jpg), the same fallback used when Fleet submission expires. Arrow Down reaches Send without transmitting. At 03:12 the track expires, the crew cancels the order and focus returns to Close. Escape exits Contacts.
+
+[Control](evidence/track-focus/before.json) and [revision](evidence/track-focus/after.json) matched on timing, track, helm, magazine and launch availability at the deadline. Both revised runs retained six torpedoes and one VLS round through expiry. Offline Chromium at 1440×900/120% and 1920×1080/150% placed focus directly on Update before letting the clock run. Subsequent navigation used actual keys. This checks focus continuity, not discovery by tabbing or speech. 168 targeted tests passed.
+
+Run `npm run build && npm run offline && node tools/track-focus.mjs`. With BUILD pointing to the offline file from c484c3eb, run `OUT=results/focus-before node tools/track-focus.mjs --control` to assert the original failure.

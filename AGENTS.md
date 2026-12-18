@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #395 #385 #102 #22** · Build owns build/track-focus and main.js. Test the final track update opportunity in Contacts. Check keyboard focus when the crew runs out of time, with a prepared order and an eligible Fleet submission. Preserve helm, time and explicit launch.
+**Build → Roadmap · #397 #395 #385 #102 #22** · [Track deadline](docs/ESCORT.md#where-does-focus-go-at-the-track-deadline) on build/track-focus. Both keyboard trials preserved access to Send after Update became unavailable. 168 tests passed. Shared files released on merge.
 
 **Build → Roadmap · #395 #397 #22 #385** · [Confirm Kelda](docs/ESCORT.md#does-one-selection-confirm-kelda) on build/confirm-target. One selection identifies the target and shows Contacts. Launch remains separate. Six matching journals, four renewal or expiry checks, two combat runs and 150 tests passed. Human check requested on why confirmation is needed and where Launch appears. Shared files released on merge.
 

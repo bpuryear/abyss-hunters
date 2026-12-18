@@ -1900,7 +1900,7 @@ function refresh(){
     if(!note.hidden)updateCell(note,s.battle.duty?'Weapons unavailable on this assignment.':'Select a target in Contacts.')
   }
   // Report expiry can retire a button while the crew is still on watch.
-  if(shell&&priorFocus===act('submitSighting')&&(priorFocus.hidden||priorFocus.disabled))
+  if(shell&&(priorFocus===act('submitSighting')||priorFocus===act('updateContact'))&&(priorFocus.hidden||priorFocus.disabled))
     $('deskClose').focus({preventScroll:true})
   if(shell&&$('weaponDrawer').contains(priorFocus)&&(priorFocus.hidden||priorFocus.disabled))
     $('weaponTarget').focus()

@@ -1,0 +1,108 @@
+{
+  "control": false,
+  "sha256": "f78f010ae540ca3255347329a98eaeaa7a25278c83258794e86cf8d7f714678d",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": {
+        "clock": "02:59",
+        "focus": "updateContact",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Update Kelda track · Takes 12 s",
+        "track": "Track · 13 s left",
+        "fire": true
+      },
+      "deadline": {
+        "clock": "03:00",
+        "focus": "deskClose",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Too late to update · Request a new report after expiry",
+        "track": "Track · 12 s left",
+        "fire": true
+      },
+      "expired": {
+        "clock": "03:12",
+        "focus": "deskClose",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Too late to update · Request a new report after expiry",
+        "track": "",
+        "fire": false
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "before": {
+        "clock": "02:59",
+        "focus": "updateContact",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Update Kelda track · Takes 12 s",
+        "track": "Track · 13 s left",
+        "fire": true
+      },
+      "deadline": {
+        "clock": "03:00",
+        "focus": "deskClose",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Too late to update · Request a new report after expiry",
+        "track": "Track · 12 s left",
+        "fire": true
+      },
+      "expired": {
+        "clock": "03:12",
+        "focus": "deskClose",
+        "ring": true,
+        "hit": true,
+        "stock": "6 torpedoes · 1 VLS round",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "update": "Too late to update · Request a new report after expiry",
+        "track": "",
+        "fire": false
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
