@@ -1,0 +1,278 @@
+{
+  "frames": 720,
+  "rows": [
+    {
+      "model": "emory",
+      "before": 4510080,
+      "after": 4510080,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "yellowstone",
+      "before": 4510080,
+      "after": 4510080,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "nimitz",
+      "before": 230750352,
+      "after": 174813480,
+      "oldCalls": 1288,
+      "newCalls": 1288
+    },
+    {
+      "model": "forrestal",
+      "before": 400826880,
+      "after": 310175352,
+      "oldCalls": 1440,
+      "newCalls": 1368
+    },
+    {
+      "model": "kittyhawk",
+      "before": 379494720,
+      "after": 277999218,
+      "oldCalls": 1440,
+      "newCalls": 1330
+    },
+    {
+      "model": "kiev",
+      "before": 663318720,
+      "after": 632754108,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "kirov",
+      "before": 416702880,
+      "after": 392953860,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "kresta1",
+      "before": 197316000,
+      "after": 166274640,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "kresta2",
+      "before": 208552320,
+      "after": 166378320,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "kynda",
+      "before": 711698400,
+      "after": 624510810,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "ticonderoga",
+      "before": 92275200,
+      "after": 69223680,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "longbeach",
+      "before": 371394720,
+      "after": 339513120,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "belknap",
+      "before": 247639680,
+      "after": 210539520,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "leahy",
+      "before": 281270880,
+      "after": 240059160,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "virginia",
+      "before": 217170720,
+      "after": 192431160,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "california",
+      "before": 291600000,
+      "after": 266723280,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "leander",
+      "before": 221110560,
+      "after": 187222320,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "type21",
+      "before": 219049920,
+      "after": 182295360,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "bristol",
+      "before": 292209120,
+      "after": 249580440,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "kashin",
+      "before": 259679520,
+      "after": 220758480,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "grisha",
+      "before": 110276640,
+      "after": 91418760,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "petya",
+      "before": 96476400,
+      "after": 86362200,
+      "oldCalls": 1200,
+      "newCalls": 1200
+    },
+    {
+      "model": "kidd",
+      "before": 183554100,
+      "after": 158709492,
+      "oldCalls": 1290,
+      "newCalls": 1290
+    },
+    {
+      "model": "knox",
+      "before": 113736960,
+      "after": 89553600,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "garcia",
+      "before": 76982400,
+      "after": 62460720,
+      "oldCalls": 1320,
+      "newCalls": 1320
+    },
+    {
+      "model": "brooke",
+      "before": 110224800,
+      "after": 79843320,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "adams",
+      "before": 189540000,
+      "after": 145954440,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "viic",
+      "before": 132538680,
+      "after": 100850184,
+      "oldCalls": 1368,
+      "newCalls": 1368
+    },
+    {
+      "model": "tclass",
+      "before": 76422528,
+      "after": 76422528,
+      "oldCalls": 936,
+      "newCalls": 936
+    },
+    {
+      "model": "z36",
+      "before": 397979622,
+      "after": 386397198,
+      "oldCalls": 1258,
+      "newCalls": 1258
+    },
+    {
+      "model": "flower",
+      "before": 290613096,
+      "after": 276263028,
+      "oldCalls": 1258,
+      "newCalls": 1258
+    },
+    {
+      "model": "river",
+      "before": 245608146,
+      "after": 234010854,
+      "oldCalls": 1258,
+      "newCalls": 1258
+    },
+    {
+      "model": "tribal",
+      "before": 421291620,
+      "after": 408688344,
+      "oldCalls": 1258,
+      "newCalls": 1258
+    },
+    {
+      "model": "b1",
+      "before": 175893120,
+      "after": 141412500,
+      "oldCalls": 1296,
+      "newCalls": 1296
+    },
+    {
+      "model": "gato",
+      "before": 205379712,
+      "after": 167747652,
+      "oldCalls": 1296,
+      "newCalls": 1296
+    },
+    {
+      "model": "essex",
+      "before": 1173528000,
+      "after": 1139413176,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "casablanca",
+      "before": 265770720,
+      "after": 233563932,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "cimarron",
+      "before": 830450880,
+      "after": 776245392,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    },
+    {
+      "model": "lst",
+      "before": 578223360,
+      "after": 553403592,
+      "oldCalls": 1440,
+      "newCalls": 1440
+    }
+  ]
+}
