@@ -1,0 +1,51 @@
+{
+  "baseline": false,
+  "priorBrief": false,
+  "reacquire": true,
+  "sha256": "e31ccccaf30defd72c2995d3ef38819173d2d0e0d4b81c533c7e3696d320a4b9",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1920-vls-1",
+      "scale": 150,
+      "journal": "3913cc5ff5ebe2e7dae3ae791e7f3b692172e55fd5f0e8a9fbae9df211664236",
+      "hint": "Commander Lynn · HMS Sable · Intercept Kelda · 18 June · 06:03:12 UTC\nChart and timers paused · East exit selected · VLS spent\nReturn deadline · 23 h 56 min 48 s remaining\nSonar report in 11 s\nVLS in flight · Track expired · Report in 23 s",
+      "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+      "next": "Sonar report in 11 s",
+      "clock": "03:12",
+      "weaponGap": 259.015625,
+      "weapon": "VLS · Track expired",
+      "timer": "00:23 to report",
+      "follow": false,
+      "target": "Launched · Track expired",
+      "launch": "Report in 00:23",
+      "orders": "Commander Lynn · HMS Sable\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn deadline · 23 h 56 min 48 s remaining\n18 June · 06:03:12 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nSonar report in 11 s\nVLS in flight · Track expired · Report in 23 s",
+      "brief": "Battle orders\n\nCommander Lynn · HMS Sable\n18 June · 06:03:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS in flight · Track expired · Report in 23 s\n\nCamera unavailable until the track returns. The weapon continues. Await the crew’s report.\n\nSonar report in 11 s\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "overflow": 0,
+      "renewed": "Battle orders\n\nCommander Lynn · HMS Sable\n18 June · 06:03:23 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 37 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS in flight · Kelda · Report in 12 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "camera": "TARGET · KELDACAMERA\nVLS camera"
+    },
+    {
+      "id": "1920-single-1",
+      "scale": 150,
+      "journal": "fedb07f7eb3396278e81695b7c576319e39876076c10aa4bc0772c40586fcbc4",
+      "hint": "Commander Lynn · HMS Sable · Intercept Kelda · 18 June · 06:03:12 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 56 min 48 s remaining\nSonar report in 11 s\nYour torpedo · Track expired · Report in 35 s",
+      "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+      "next": "Sonar report in 11 s",
+      "clock": "03:12",
+      "weaponGap": 243.4140625,
+      "weapon": "Torpedo · Track expired",
+      "timer": "00:35 to report",
+      "follow": false,
+      "target": "Launched · Track expired",
+      "launch": "Report in 00:35",
+      "orders": "Commander Lynn · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 56 min 48 s remaining\n18 June · 06:03:12 UTC\nSink Kelda\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nSonar report in 11 s\nYour torpedo · Track expired · Report in 35 s",
+      "brief": "Battle orders\n\nCommander Lynn · HMS Sable\n18 June · 06:03:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Track expired · Report in 35 s\n\nCamera unavailable until the track returns. The weapon continues. Await the crew’s report.\n\nSonar report in 11 s\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "overflow": 0,
+      "renewed": "Battle orders\n\nCommander Lynn · HMS Sable\n18 June · 06:03:23 UTC · Intercept Kelda\n\nReturn deadline · 23 h 56 min 37 s remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 24 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "camera": "TARGET · KELDACAMERA\nTorpedo camera"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

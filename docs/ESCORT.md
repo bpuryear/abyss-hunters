@@ -1531,3 +1531,17 @@ At 02:24 in this Intercept Kelda replay, Sable has one simulation second to deci
 An independent Astra reader identified the decision order and paused clocks but could not tell what had happened to Drive after Skip in the first revision. The final preview uses the same six-second notice as the chart for Skip and timeout. It reads the saved review and never infers a decision from missing work. The notice expires even if the hunt continues.
 
 Run `npm run build && npm run offline` then `OUT=results/cc-checked node tools/crew-continue.mjs`. Compare [the six runs](evidence/crew-continue/after.json) with [1fd2aea8](evidence/crew-continue/before.json) using `BUILD=/path/to/old/Abyss.html OUT=results/cc-base node tools/crew-continue.mjs --baseline`. The harness launches at 00:37 and requests a report at 02:14. It checks the title text bounds, available actions, kit count, pending report, saved bytes and paused clocks at 1440×900/120% with pointer and 1920×1080/150% with keyboard. The 117 targeted tests cover the unknown flight, hunt, routine passage, recall and notice expiry. Human reading, speech output and M2 performance remain open.
+
+## Can I follow my weapon after losing contact?
+
+The weapon continues. The tracking camera becomes available again if a fresh report restores the track during the run. Kelda remains the assignment even while its current track is unavailable.
+
+| Patrol clock | What the captain can verify |
+| --- | --- |
+| 03:11 | [VLS launched](evidence/outgoing-brief/launch.jpg). The weapon report is due in 24 seconds and Sonar in 12. [The earlier briefing](evidence/outgoing-brief/before.jpg) still told the captain to request a report and prepare a round. |
+| 03:12 | [Track expired](evidence/outgoing-brief/expiry.jpg). The camera cue disappears. [Weapons](evidence/outgoing-brief/weapons.jpg) distinguishes the expired track from the assigned objective. |
+| 03:23 | In these saves [Sonar reacquires Kelda](evidence/outgoing-brief/renewed.jpg). With Battle orders closed, W follows the [VLS round](evidence/outgoing-brief/flight.jpg) or, in the other run, [Sable’s torpedo](evidence/outgoing-brief/torpedo.jpg). Home leaves the camera. Both switches preserve the paused clock. |
+
+An independent Astra reader understood that the weapon continues and the two reports are separate. They questioned whether the camera returns. The final wording states the condition. A new report can concern another vessel. No hit is promised when the countdown ends.
+
+Build with `npm run build && npm run offline`. Run `OUT=results/ob-final node tools/war-preview.mjs --outgoing`. Compare [the eight restores](evidence/outgoing-brief/after.json) against [29b99844](evidence/outgoing-brief/before.json) using `BUILD=/path/to/old/Abyss.html OUT=results/ob-before node tools/war-preview.mjs --outgoing --prior-brief`. Check Continue, Weapons, Orders and Battle orders at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Use `OUT=results/ob-renew node tools/war-preview.mjs --reacquire` for [both 1920×1080 tracking runs](evidence/outgoing-brief/renewed.json). The 154 targeted tests include Heavy, target inspection, Break off with a travelling weapon, simultaneous Evade and report removal at resolution. Human comprehension, audio and native M2 performance remain open.

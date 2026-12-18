@@ -1,3 +1,4 @@
+import {patrolWork,trackedTarget} from './patrol-task.js'
 import {patchCause,patchOffer,patchBlocked,patchSeconds} from './patch.js'
 import {crewCalls} from './crew-call.js'
 import {evadeSeconds,launchHold} from './incoming-watch.js'
@@ -91,6 +92,16 @@ export function battleAdvice(s){
   if(secondary)lines.push(secondary.slice(0,2).join(' · '))
   // An escort warning can take the first slot during an existing launch hold.
   if(launchHold(s)&&incoming!==call&&incoming!==secondary)lines.push(incoming.slice(0,2).join(' · '))
+  if(b.committed&&b.pending>s.time){
+    const {work}=patrolWork(s)
+    const report=work.find(job=>job.shown)
+    if(report){
+      lines.push(report.text)
+      lines.push(trackedTarget(s)?'Track weapon [W] after closing orders. Home leaves the camera.':
+        'Camera unavailable until the track returns. The weapon continues. Await the crew’s report.')
+    }else lines.push(weaponName(b.committedKind)+' launched · Report due after the patrol deadline.')
+    for(const job of work)if(!job.shown)lines.push(job.text)
+  }
   if(holdingFire(b)){
     // A launched follow-up can end the threat without reversing Break off.
     const escortHold=escort&&call===escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'
@@ -159,8 +170,9 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   text($('weaponObjective'),'Objective · '+battleObjective(s))
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
   const optional=secondaryTarget(b,subjectId)
-  const heading=flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
-  text($('weaponTarget'),heading+(optional?' · Secondary target':''))
+  const launched=flight&&trackedTarget(s)
+  const heading=flight?(launched?'Launched at '+launched:'Launched · Track expired'):prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
+  text($('weaponTarget'),heading+(optional&&(!flight||launched)?' · Secondary target':''))
   // The active order owns the clock during inspection. After launch the
   // public outcome timer takes over, even if the contact is still visible.
   const trackTime=$('weaponWindow')

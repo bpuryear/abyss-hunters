@@ -1,3 +1,4 @@
+import {weaponTrack} from './weapon-track.js'
 import {battleAdvice} from './launch-panel.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -83,6 +84,7 @@ for(const file of ['escort-choice/early-before','watch-hunt/before']){
     assert.ok(order(s,'breakOff'))
     assert.match(briefing(s),/Hold fire until port/)
     assert.ok(s.battle.pending)
+    assert.match(briefing(s),/Your torpedo · Kelda · Report in 36 s/)
   })
 }
 
@@ -117,4 +119,45 @@ test('patch decision precedes a hunt without concealing the helicopter',()=>{
   assert.match(alert.title,/Drive patch/)
   assert.match(lines.join(' '),/Helicopter hunting.*patch decision first/)
   assert.doesNotMatch(briefing(s),/Break off/)
+})
+
+for(const kind of ['single','heavy','vls'])test('outgoing '+kind+' keeps its own report through expiry and inspection',()=>{
+  const s=startCareerPatrol('raider'),b=s.battle
+  function until(t){while(s.time<t){step(s);respond(s)}}
+  assert.ok(order(s,'survey','Sonar'))
+  until(12)
+  b.selected='C05'
+  assert.ok(order(s,'prepare',kind))
+  until(191)
+  assert.ok(order(s,'fire'))
+  assert.ok(order(s,'survey','Sonar'))
+  const end=b.pending
+  b.selected='P8'
+  const before=structuredClone(s)
+  assert.match(briefing(s),/Kelda · Report in .*Track weapon .*Sonar report in 12 s/)
+  assert.doesNotMatch(briefing(s),/P8|Prepare a round|confirmed sunk/)
+  assert.deepEqual(s,before)
+  until(192)
+  assert.equal(weaponTrack(s).visible,false)
+  assert.match(briefing(s),/Track expired · Report in .*Camera unavailable.*Sonar report in 11 s/)
+  assert.doesNotMatch(briefing(s),/Kelda|Track weapon|impact|hit/i)
+  until(203)
+  assert.equal(weaponTrack(s).visible,true)
+  assert.match(briefing(s),/Kelda · Report in .*Track weapon/)
+  assert.doesNotMatch(briefing(s),/Camera unavailable/)
+  until(end-1)
+  assert.equal(briefing(s).includes('Track weapon'),weaponTrack(s).visible)
+  assert.match(briefing(s),/Report in 1 s/)
+  assert.doesNotMatch(briefing(s),/Sonar report in/)
+  until(end)
+  assert.doesNotMatch(briefing(s),/Report in|Camera unavailable|Track weapon/)
+})
+
+test('incoming alert and outgoing report remain separate through Evade',()=>{
+  const s=savedBattle('incoming-watch/close')
+  assert.ok(order(s,'fire'))
+  assert.match(briefing(s),/Evade within 7s.*Your torpedo · Petrel · Report in 36 s/)
+  assert.ok(order(s,'evade'))
+  while(s.time<154){step(s);respond(s)}
+  assert.match(briefing(s),/missed Sable.*38s left.*Your torpedo · Petrel · Report in 29 s/)
 })

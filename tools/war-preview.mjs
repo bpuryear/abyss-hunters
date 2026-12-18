@@ -65,7 +65,9 @@ function assignCrew(){
 }
 const busy=assignCrew()
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
+const reacquire=process.argv.includes('--reacquire')
+const priorBrief=process.argv.includes('--prior-brief')
+const report={baseline,priorBrief,reacquire,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
 async function run(width,height,scale,west,pending,damage=false,booked=false,flight=null){
   const assigned=damage==='assigned'
   const raw=flight?fixture(flight.kind,flight.age):assigned?busy:damage?breach:journal(west,pending,booked)
@@ -80,7 +82,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const shot=stage=>p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
   try{
-    if(crossing)await p.clock.install({time:new Date('2026-01-01')})
+    if(crossing||reacquire)await p.clock.install({time:new Date('2026-01-01')})
     if(compare)await p.addInitScript(()=>{
       const proto=CanvasRenderingContext2D.prototype,draw=proto.fillText
       proto.fillText=function(text,...args){
@@ -89,7 +91,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       }
     })
     await p.goto(url)
-    if(crossing)await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    if(crossing||reacquire)await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     const button=p.locator('#continueCareer')
     if(width===1440)await button.hover()
@@ -137,13 +139,68 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.equal(row.follow,!age)
       assert.ok(row.weapon.endsWith(age?(baseline?'Report expired':'Track expired'):'Kelda'))
       assert.ok(row.timer.includes('00:'+seconds+' to report'))
-      await p.click('#patrolTaskNow')
+      const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
+      await use('#ownWeapons')
+      row.target=await p.innerText('#weaponTarget')
+      row.launch=await p.innerText('#weaponDrawer [data-act=fire]')
+      await shot('weapons')
+      await use('#closeWeapons')
+      await use('#patrolTaskNow')
       row.orders=await p.innerText('#orderDetails')
       await shot('orders')
       for(const text of [row.hint,row.orders]){
         assert.ok(text.includes(sonar),text)
         assert.ok(text.includes(baseline?'Impact in '+seconds+' s':report),text)
         if(!baseline&&age)assert.doesNotMatch(text,/(Your torpedo|VLS in flight) · Kelda/)
+      }
+      await use('#patrolDesk [data-act=brief]')
+      row.brief=await p.innerText('#panel')
+      row.overflow=await p.locator('.briefBody').evaluate(el=>el.scrollHeight-el.clientHeight)
+      await shot('brief')
+      await p.keyboard.press('Escape')
+      assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
+      await use('#deskClose')
+      assert.equal(await p.innerText('#clock'),row.clock)
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+      if(!baseline&&!priorBrief){
+        assert.ok(row.brief.includes(report),row.brief)
+        assert.ok(row.brief.includes(sonar))
+        assert.doesNotMatch(row.brief,/Prepare a round|Request a report|Ready to launch/)
+        assert.equal(row.brief.includes('Track weapon [W]'),row.follow)
+        assert.equal(row.brief.includes('Camera unavailable'),!row.follow)
+        assert.equal(row.target,age?'Launched · Track expired':'Launched at Kelda')
+        assert.equal(row.launch,'Report in 00:'+seconds)
+        assert.equal(row.overflow,0)
+      }
+      if(reacquire){
+        const pause='[data-act=pause]'
+        for(let i=0;i<11;i++){
+          if(await p.isVisible(pause+'.active'))await use(pause)
+          await p.clock.fastForward(1000)
+        }
+        if(!await p.isVisible(pause+'.active'))await use(pause)
+        assert.equal(await p.innerText('#clock'),'03:23')
+        assert.ok(await p.isVisible('[data-act=trackWeapon]'))
+        await use('#patrolTaskNow')
+        await use('#patrolDesk [data-act=brief]')
+        row.renewed=await p.innerText('#panel')
+        assert.ok(row.renewed.includes('Kelda · Report in '+(seconds-11)+' s'))
+        assert.match(row.renewed,/Track weapon/)
+        assert.doesNotMatch(row.renewed,/Camera unavailable|Sonar report in/)
+        await shot('renewed')
+        await p.keyboard.press('Escape')
+        await use('#deskClose')
+        await p.keyboard.press('w')
+        await p.waitForSelector('#game.exterior #sea:visible')
+        await p.clock.fastForward(200)
+        row.camera=await p.innerText('#watch')
+        assert.match(row.camera,vls?/VLS camera/i:/Torpedo camera/i)
+        await shot('follow')
+        await p.keyboard.press('Home')
+        await p.clock.fastForward(100)
+        assert.ok(await p.isVisible(pause+'.active'))
+        assert.equal(await p.innerText('#clock'),'03:23')
+        assert.match(await p.innerText('[data-act=trackWeapon]'),/Track weapon/)
       }
       assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
       return
@@ -442,6 +499,10 @@ async function heldReturn(width,height,scale,switching){
 try{
   const sizes=process.argv.includes('--laptop')?[[1280,720,100]]:[[1440,900,120],[1920,1080,150]]
   for(const size of sizes){
+    if(reacquire){
+      if(size[0]===1920)for(const kind of ['vls','single'])await run(...size,false,true,false,false,{kind,age:1})
+      continue
+    }
     if(held){for(const change of [false,true])await heldReturn(...size,change);continue}
     if(crossing){await run(...size,true,true);await run(...size,true,true,false,true);continue}
     if(process.argv.includes('--outgoing')){

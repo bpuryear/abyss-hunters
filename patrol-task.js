@@ -57,6 +57,13 @@ function dispatchTask(s){
   return {task,deadline,next}
 }
 
+// The launch record survives loss of contact. Only a current report lets the
+// captain associate that travelling weapon with a live target on the plot.
+export function trackedTarget(s){
+  const b=s.battle,shot=b.weapon
+  if(shot&&b.seen164?.[shot.targetId]===true&&s.contacts.some(v=>v.id===shot.targetId))return shot.targetName
+}
+
 // Shared by the public patrol clock and the wartime Continue preview.
 export function patrolWork(s){
   const b=s.battle,left=s.deadline-s.time
@@ -83,7 +90,7 @@ export function patrolWork(s){
       // The pending report belongs to our launch, even while Sonar is
       // warning of a different torpedo. Never predict its outcome.
       const weapon=shot.type==='vls'?'VLS in flight':'Your torpedo'
-      const target=b.seen164?.[shot.targetId]===true?shot.targetName:'Track expired'
+      const target=trackedTarget(s)??'Track expired'
       label=join([weapon,target,'Report'])
     }
     add(label,b.pending-s.time,!!shot)
