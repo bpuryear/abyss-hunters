@@ -6,6 +6,7 @@
 // LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
 // LIVE_RAILS=1 MODEL=leahy, longbeach or california also accepts SECOND=1 for station two.
 // LIVE_RAILS=1 MODEL=adams or knox accepts STATION=mk42 or (Adams only) mk42b.
+// LIVE_BRIDGE=1 MODEL=kresta2 follows the starboard bridge wing through a subject switch.
 // LIVE_RAILS=1 accepts STATION=shtorm, shtormb, volna, volnab, ak726 or ak726b where fitted.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
@@ -104,8 +105,10 @@ const rails=cat||mk26||dart||ten||single||steam||!!eastern
 const launcher=eastern?easternViews[0]:steam?'steam':single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
-const live=process.env.LIVE_BOFORS==='1'||railRun
-if(live&&!railRun)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
+const bridgeRun=process.env.LIVE_BRIDGE==='1'
+if(bridgeRun)assert.ok(model==='kresta2'&&!before&&!railRun)
+const live=process.env.LIVE_BOFORS==='1'||railRun||bridgeRun
+if(live&&!railRun&&!bridgeRun)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -398,7 +401,7 @@ async function patrol(){
     assert.deepEqual(errors,[])
     return
   }
-  if(live){
+  if(live&&!bridgeRun){
     const first=await checkBofors('bofors')
     assert.equal(first.station,0)
     await use('[data-act=keepPhoto]')
@@ -427,6 +430,33 @@ async function patrol(){
     const bridge=await frame('bridge')
     assert.equal(bridge.cloth,moving.cloth)
     assert.deepEqual(bridge.mounts,moving.mounts)
+    if(bridgeRun){
+      await use('[data-act=keepPhoto]')
+      await tick()
+      await use('[data-act=pause]')
+      for(let i=1;i<=6;i++){
+        await tick(1000)
+        const s=await p.evaluate(()=>window.ship)
+        assert.ok(s.samePose&&s.hullCasts&&s.receives)
+        assert.equal(s.depthDraws,bridge.depthDraws+i)
+        for(const [x,y,z] of s.landmarks)assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1)
+        if(i===6)assert.notDeepEqual(s.mounts,bridge.mounts)
+        console.log('bridge underway',await p.textContent('#clock'),s.depthDraws,s.samePose)
+      }
+      assert.match(await p.textContent('#clock'),/^00:09( |$)/)
+      await p.screenshot({path:out+'/underway.jpg',timeout:120000,quality:91})
+      await use('[data-act=pause]')
+      await key('p')
+      assert.equal(await p.inputValue('#orbit'),'bridge')
+      const subject=await p.innerText('#subject')
+      await use('[data-act=switchBoat]')
+      assert.notEqual(await p.innerText('#subject'),subject)
+      assert.equal(await wing.count(),0)
+      assert.equal(await p.inputValue('#orbit'),'quarter')
+      await frame('switched')
+      assert.deepEqual(errors,[])
+      return
+    }
   }
   let detailEye,boforsView
   for(const angle of ['beam','quarter','detail']){
