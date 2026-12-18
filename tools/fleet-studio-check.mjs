@@ -60,6 +60,8 @@ try{
   await p.uncheck('#damage')
   assert.equal(await p.textContent('#time'),'8.40 s')
   const stations={
+    leander:['Twin Mk 6','Sea Cat','20 mm · Port','20 mm · Stbd','White Ensign'],
+    kashin:['AK-726 · Bow','M-1 Volna · Bow','M-1 Volna · Aft','AK-726 · Aft','Soviet ensign'],
     type21:['Mk 8','Sea Cat','20 mm · Port','20 mm · Stbd','White Ensign'],
     bristol:['Mk 8','Sea Dart','Twin 30 mm · Port','Twin 30 mm · Stbd','20 mm · Port','20 mm · Stbd','White Ensign'],
     nimitz:['Phalanx · Port fwd','Sea Sparrow · Port fwd','Phalanx · Port aft',
@@ -112,7 +114,7 @@ try{
   async function scaleTrial(suffix){
     await p.check('#scale')
     let pixels
-    for(const id of ['nimitz','perry','ugra','grisha','petya','type21','bristol','typhoon','u27']){
+    for(const id of ['nimitz','perry','ugra','grisha','petya','kashin','leander','type21','bristol','typhoon','u27']){
       await ship.selectOption(id)
       await shot(id+'-scale'+suffix)
       const bar=await p.locator('#bar').boundingBox()

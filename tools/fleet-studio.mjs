@@ -48,6 +48,9 @@ const guns={
 // Look along the twin guides so their separation survives the swing.
 const singleAA=[['20 mm · Port',4.7,2.1,3.8],['20 mm · Stbd',4.7,2.1,3.8]]
 const closeViews={
+  leander:[['Twin Mk 6',12,6,10,1.4,.45],['Sea Cat',4.6,4,10],...singleAA],
+  kashin:[['AK-726 · Bow',9,6,9,1],['M-1 Volna · Bow',9,7,12,0,.7],
+    ['M-1 Volna · Aft',9,7,12,0,.7],['AK-726 · Aft',10,6,9,1]],
   type21:[['Mk 8',12,6,9,1.4,.65],['Sea Cat',4.6,4,10],...singleAA],
   bristol:[['Mk 8',12,6,9,1.4,.65],['Sea Dart',12,7,10,0,.36],
     ['Twin 30 mm · Port',6.2,3.7,-6.3],['Twin 30 mm · Stbd',6.2,3.7,-6.3],...singleAA],

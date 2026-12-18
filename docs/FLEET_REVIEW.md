@@ -4,7 +4,11 @@ Art handoff for [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and
 
 [63 profiles and historical review](FLEET_PROFILES.md) · [Inventory](evidence/fleet-review/audit.json) · [Studio stations](#inspect-the-packed-assets) · [Reproduce](#reproduce)
 
-Choose New patrol → Custom → Coastal drill. Select Grisha III, Petya, Oliver Hazard Perry, Type 21, Bristol, Ugra, Charles F. Adams, Knox, Kidd, Brooke or Garcia as Transit vessel. Under Advanced set encounter 4. Launch, open Contacts and follow Transit. Watch the first four seconds on High. Press P for Broadside and try Deck detail on the escorts. Escape returns to the exterior and Home returns to Sable.
+Choose New patrol → Custom → Coastal drill. Select Leander, Kashin, Grisha III, Petya, Oliver Hazard Perry, Type 21, Bristol, Ugra, Charles F. Adams, Knox, Kidd, Brooke or Garcia as Transit vessel. Under Advanced set encounter 4. Launch, open Contacts and follow Transit. Watch the first four seconds on High. Press P for Broadside and try Deck detail on the escorts. Escape returns to the exterior and Home returns to Sable.
+
+![HMS Ariadne and Smetlivy. High, Broadside and Economy reload at three seconds](evidence/fleet-review/sonar.webp)
+
+[Reference photos, decisions and comparisons](https://github.com/bpuryear/abyss-hunters/blob/dbce892e/docs/SONAR_ESCORTS.md) · [Eight stations in motion](evidence/fleet-review/sonar.mp4) · Compare the Mk 6 and exposed 20 mm positions on F72 with the enclosed AK-726 twins and open Volna rails on 717. The clip shows the packed meshes in studio lighting, sampled at 12 fps. Each ship completes one ambient cycle. Neither fit establishes a particular North Atlantic deployment. Static fittings include the radar, screws and stern gear.
 
 ![Grisha III and Petya. High, Broadside and Economy reload at three seconds](evidence/fleet-review/coastal.webp)
 
@@ -24,7 +28,7 @@ Choose New patrol → Custom → Coastal drill. Select Grisha III, Petya, Oliver
 
 | Source | Contents and limits |
 |---|---|
-| Main `24f7848b` | Includes Kite flight watching and the overlapping torpedo camera checks. Preserve the helicopter photo label, subject switch, preset, aim and camera cache key alongside Deck detail. |
+| Main `245e9091` | Includes Kite flight watching and the overlapping torpedo camera checks. Preserve the helicopter photo label, subject switch, preset, aim and camera cache key alongside Deck detail. |
 | [#218](https://github.com/bpuryear/abyss-hunters/pull/218) `e9da9d3b` | Adds 25 ships, each with one pinned pennant. This is the starting point for the cruiser refit below. After the refits, 14 have cloth motion only. |
 | [#393](https://github.com/bpuryear/abyss-hunters/pull/393) `0e43e600` | Replaces four original entries. Alfa, Kilo and Resolution have one shaft each. Typhoon has two with opposite signs. Retain the northern reflection shader. |
 | [#394](https://github.com/bpuryear/abyss-hunters/pull/394) `1a5e9f3b` | Udaloy I has two AK-100s, Sovremenny two AK-130s. Each adds four outboard AK-630s. |
@@ -40,8 +44,9 @@ Choose New patrol → Custom → Coastal drill. Select Grisha III, Petya, Oliver
 | [#415](https://github.com/bpuryear/abyss-hunters/pull/415) `934c76a5` | Includes #414. Type 21 and Bristol add ten moving stations and two White Ensigns. [Historical images and refit limits](https://github.com/bpuryear/abyss-hunters/blob/934c76a5/docs/RN_ESCORTS.md) |
 | [#416](https://github.com/bpuryear/abyss-hunters/pull/416) `66e9e613` | Includes #408. Perry’s surface scanner moves to the upper yard. The rebuilt platform, grouped grilles and port davits follow sister ship photos. Keep the bearing pass on the older ships as well. |
 | [#417](https://github.com/bpuryear/abyss-hunters/pull/417) `6148df8e` | Includes #415. Replaces two covered deck layouts with five stations. The shared bearing pass keeps 156 more Grisha triangles in the reduced draw. |
+| [#418](https://github.com/bpuryear/abyss-hunters/pull/418) `2968f495` | Includes #417. Adds the gun Leander and pre-conversion Project 61 fits. Preserve 32-bit indices and the 20 mm supports. The shared bearing pass keeps another 416 triangles on the reduced Leander. |
 
-These fifteen art PRs are inputs to an isolated review. The [63-row inventory](evidence/fleet-review/audit.json) uses the model suffix of each `transit-…` selection. The 27 static rows have no local moving parts in this register. All hulls still follow the ocean pose. Build owns the live integration, encounters and combat cues. Art owns the rigs, material flags and Blender sources.
+These sixteen art PRs are inputs to an isolated review. The [63-row inventory](evidence/fleet-review/audit.json) uses the model suffix of each `transit-…` selection. The 27 static rows have no local moving parts in this register. All hulls still follow the ocean pose. Build owns the live integration, encounters and combat cues. Art owns the rigs, material flags and Blender sources.
 
 ### Inspect the packed assets
 
@@ -59,7 +64,7 @@ All 63 selections opened in offline Chromium. Each exposed Profile, Quarter and 
 
 * The hull mesh is Y up with the bow toward −Z. Apply the wave pose once. Sample the local hooks at patrol time plus the display fraction. High uses near hull geometry inside 650 m. Photo uses High even when entered from Economy. Deck detail also overrides the hull gate for a focused pinned ship.
 * Cloth uses `animate(t)` and a two-second morph clip. The attachment remains fixed. Hiding cloth suppresses sampling. Showing it again seeks to patrol time. No separate damaged cloth exists.
-* Screws use `animateDeck(t,speed,storm,near,loss)` and an eight-second loop around Z. Speed supplies direction and stop. The 70 deck assemblies and five radar antennas use the same callback for a twelve-second ambient cycle. Rotate in the house frame about X for centreline elevation or Z outboard, then train around Y. The antennas turn about Y. The hooks have no effect on target selection, firing or detection.
+* Screws use `animateDeck(t,speed,storm,near,loss)` and an eight-second loop around Z. Speed supplies direction and stop. The 78 deck assemblies and five radar antennas use the same callback for a twelve-second ambient cycle. Rotate in the house frame about X for centreline elevation or Z outboard, then train around Y. The antennas turn about Y. The hooks have no effect on target selection, firing or detection.
 * High enables these two rigid rigs inside 900 m, so a reduced hull can still be moving between 650 and 900 m. Economy, loss or leaving the near gate returns the assemblies to rest. No second writer can claim a screw or mount on these source records. Test loss via the model hook. The observation drill has no damage event for these Transit subjects.
 
 ### Art review
@@ -86,23 +91,25 @@ The first side views hid one guide on Adams and aligned the missiles on Kidd. Th
 
 On the preceding review build Kite passed chart, High, Economy, routine passage and recall in the same offline build. The [Ticonderoga detail photo](evidence/fleet-review/detail.jpg) checks the other side of the shared camera change.
 
-The isolated preview on `24f7848b` passed all 2,150 tests, production and offline builds. The review branch passed 1,967 tests and its production build. The offline preview grew from 27,783,481 to 28,379,843 bytes (+596,362 including changes on main). The compressed ocean chunk is 15.86 MB. The 63 hulls together use 60,901,012 bytes of mesh buffers. A patrol loads only the selected crossing.
+The isolated preview on `245e9091` passed all 2,165 tests, production and offline builds. The review branch passed 1,967 tests and its production build. The offline preview grew from 28,379,843 to 29,504,325 bytes (+1,124,482 including changes on main). The compressed ocean chunk is 16.72 MB. The 63 hulls together use 63,739,016 bytes of mesh buffers. A patrol loads only the selected crossing.
 
 [Earlier comparison and current sweep](evidence/fleet-review/bearings.txt) · Blender sampled each hull-to-mount, mount-to-barrel and hull-to-scanner interface at 24 fps through a twelve-second loop. The previous correction at `22a73d57` eliminated 8,761 lost intersections across 11 ships. At that revision Perry had 333 inconclusive samples. Nearest-surface tests found both seats flush in the combined pack. The separate #408 pack lacked the scanner pedestal at reduced detail.
 
-With #416 and #417, 41,774 of 41,905 samples had triangle intersections at full detail. The reduced mesh retained every one. All 131 other samples were coplanar at Perry’s Mk 75. For each of the 289 poses the test also checked the centre and four interior points of Perry’s gun and surface scanner bearings. All 1,156 seat checks across both detail levels passed within 0.001 mm, against a 0.1 mm tolerance. These checks cover the bearing faces. They do not establish the fit of other enclosed geometry.
+With #416 and #418, 46,398 of 46,529 samples had triangle intersections at full detail. The reduced mesh retained every one. All 131 other samples were coplanar at Perry’s Mk 75. For each of the 289 poses the test also checked the centre and four interior points of Perry’s gun and surface scanner bearings. All 1,156 seat checks across both detail levels passed within 0.001 mm, against a 0.1 mm tolerance. These checks cover the bearing faces. They do not establish the fit of other enclosed geometry.
 
-[Export comparison](evidence/fleet-review/parity.txt) · Blender 4.3.2 rebuilt all 36 animated variants in separate source directories. Repacking reproduced the combined register and pennant clip byte for byte. The GLB comparison sampled cloth at 65 times (385 on the eleven mixed rigs), screws at 193 and deck rigs at 289. The eighteen battery ships cleared the Blender overlap checks for 289 poses each. Across 59,291,529 battery position samples and the separate shaft and flag checks, maximum position differences stayed below 0.0000072 m for cloth, 0.000009 m for screws and 0.000008 m for deck rigs. These measure animation agreement across representations. The additional audit reconstructs the axes in Three and checks independent instances, shader flags, suspension, loss and re-entry from rest.
+[Export comparison](evidence/fleet-review/parity.txt) · Blender 4.3.2 rebuilt all 36 animated variants in separate source directories. Repacking reproduced the combined register and pennant clip byte for byte. The GLB comparison sampled cloth at 65 times (385 on the thirteen mixed rigs), screws at 193 and deck rigs at 289. The twenty battery ships cleared the Blender overlap checks for 289 poses each. Across 69,027,939 battery position samples and the separate shaft and flag checks, maximum position differences stayed below 0.0000072 m for cloth, 0.000009 m for screws and 0.000008 m for deck rigs. These measure animation agreement across representations. The additional audit reconstructs the axes in Three and checks independent instances, shader flags, suspension, loss and re-entry from rest.
 
 | Component | Active CPU μs per ship | Changed attribute bytes | Near / far draws |
 |---|---:|---:|---:|
-| Pennant only | 9.5–17.7 | 3,840 | 2 / 1 |
-| Shaft group | 8.7–33.5 | 17,046–45,594 | 1 / 1 |
-| Batteries including radar where fitted | 123.6–217.5 | 160,866–348,318 | 1 / 1 |
-| Batteries and flag | 97.7–351.3 | 120,480–409,686 | 2 / 1 |
+| Pennant only | 9.5–15.7 | 3,840 | 2 / 1 |
+| Shaft group | 9.0–32.9 | 17,046–45,594 | 1 / 1 |
+| Batteries including radar where fitted | 123.7–218.4 | 160,866–348,318 | 1 / 1 |
+| Batteries and flag | 98.8–352.3 | 120,480–409,686 | 2 / 1 |
 | Static | — | 0 | 1 / 1 |
 
 Ranges span ship medians from 11 batches of 16 samples after two warmups in Node 24.22.3. Quiet repeats check attribute versions. Draw estimates count single-material visible meshes, including the flag. Upload estimates count affected position and normal ranges. Mesh bytes count unique attribute and index buffers, excluding animation rest copies and renderer allocations.
+
+[Leander, Kashin and independent Type 21 replay](evidence/fleet-review/sonar.txt) · At three seconds both new ships showed eight moving groups and one ensign. Pause, Photo, return and High reload retained their poses. After reload the displayed centre shifted 6.95 m on Leander and 6.51 m on Kashin as playback interpolation reset. The saved journal stayed unchanged. The 650 m transition hid cloth and simplified the hull. The 900 m transition stowed the mounts. Reducing range restored them. Economy returned the same positions as restored High with the rigs at rest. Photo restored the active pose. A separate Type 21 patrol passed the same checks.
 
 [Grisha and Petya patrols](evidence/fleet-review/coastal.txt) · Both ships moved for three seconds, paused and kept their poses through Photo and High reload. Economy hid the ensign, and Photo restored the same pose. Parent and combined journal hashes agreed. The first test run stayed at zero when Space went to the focused control. The driver now selects Pause directly. The old 800 × 960 test only reached 458 m on Grisha. Extending the portrait viewport to 1480 px high put both short hulls across the 650 and 900 m thresholds without altering the cameras.
 
@@ -110,6 +117,8 @@ Ranges span ship medians from 11 batches of 16 samples after two warmups in Node
 
 | Paused High | Reduced hull, active rig | Reduced hull, stowed | Return to full detail |
 |---|---:|---:|---:|
+| Leander | 697 m | 1,017 m | 363 m |
+| Kashin | 705 m | 1,029 m | 367 m |
 | Grisha III | 706 m | 1,193 m | 239 m |
 | Petya | 811 m | 1,371 m | 274 m |
 | Perry | 697 m | 1,017 m | 363 m |
@@ -120,7 +129,7 @@ Ranges span ship medians from 11 batches of 16 samples after two warmups in Node
 | Kidd | 740 m | 1,153 m | 438 m |
 | Brooke and Garcia | 697 m | 1,017 m | 363 m |
 
-All 70 reduced mount pairs retain bearing and elevation triangles. All five antennas retain their complete geometry. The earlier overlapping-shot replay passed Evade and Continue through the restored outbound camera and impact. The [previous full 63-choice patrol log](evidence/fleet-review/patrol.txt) is from `3a20bc7f`. This revision replayed Perry in patrol and tested all 63 in the studio and inventory. Type 21 and Bristol used `22a73d57`. The earlier six patrols used `422ddaa5`.
+All 78 reduced mount pairs retain bearing and elevation triangles. All five antennas retain their complete geometry. The earlier overlapping-shot replay passed Evade and Continue through the restored outbound camera and impact. The [previous full 63-choice patrol log](evidence/fleet-review/patrol.txt) is from `3a20bc7f`. This revision replayed Perry in patrol and tested all 63 in the studio and inventory. Type 21 and Bristol used `22a73d57`. The earlier six patrols used `422ddaa5`.
 
 Native GPU and M2 performance remain open. The [software smoke run](evidence/fleet-review/smoke.json) observed eight callbacks on a shared CPU during a parallel studio run. Do not extrapolate this rate to hardware. The real-time probe checks High, normal speed, the followed ship, context loss and visibility. It reports browser callback intervals, including the slowest rolling second, independent of the deterministic patrol tests. Use hardware mode in the foreground. Smoke mode exercises the code with SwiftShader. Neither measures display presentation, actual driver uploads or sound continuity. In-combat damage still needs a separate trial.
 
@@ -132,7 +141,7 @@ Use an ordinary Git checkout with history, Node 24, tar, Chromium and Blender 4.
 
 ```sh
 npm ci
-git fetch --no-tags origin main pull/417/head pull/393/head pull/416/head
+git fetch --no-tags origin main pull/418/head pull/393/head pull/416/head
 work=$(mktemp -d)
 node tools/fleet-preview.mjs "$work/play" --blender
 blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/fleet-contact.py -- "$work/play/models/naval.json" --frames
@@ -142,8 +151,8 @@ node tools/fleet-guide.mjs "$work/Fleet-Guide.html"
 node tools/fleet-guide-check.mjs "$work/Fleet-Guide.html" "$work/audit.json"
 node tools/fleet-studio.mjs "$work/play" "$work/Fleet-Studio.html"
 node tools/fleet-studio-check.mjs "$work/Fleet-Studio.html" "$work/audit.json" "$work/studio" "$work/profiles"
-# Replace the eleven names with --all for all 63 patrols.
-node tools/fleet-patrol.mjs "$work/play/dist/Abyss.html" "$work/stills" grisha petya perry type21 bristol ugra adams knox kidd brooke garcia
+# Replace the thirteen names with --all for all 63 patrols.
+node tools/fleet-patrol.mjs "$work/play/dist/Abyss.html" "$work/stills" leander kashin grisha petya perry type21 bristol ugra adams knox kidd brooke garcia
 node tools/fleet-frames.mjs --smoke --seconds=10 --model=perry --build="$work/play/dist/Abyss.html"
 # On a machine with a native GPU and a visible display
 node tools/fleet-frames.mjs --hardware --model=nimitz --build="$work/play/dist/Abyss.html"

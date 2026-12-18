@@ -6,9 +6,9 @@ The plates use the Profile camera in the inspection viewer. Each ship fills its 
 
 In the offline guide, search by name, year, nation, role, dimensions or motion. Try **rotating radar**, **twin screws** or **Mk 42**. Select a card with a click, Enter or Space. The comparison stays in view above the results as you filter. A third ship replaces the oldest selection. Select a pinned ship to remove it. **Clear comparison** keeps the filters and **Reset** clears both.
 
-Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Eighteen ships carry 70 articulated mounts between them. Eleven of those ships also fly animated flags.
+Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Twenty ships carry 78 articulated mounts between them. Thirteen of those ships also fly animated flags. Twelve more vessels animate only the pennant.
 
-To check these eleven refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US escorts, both Royal Navy ships and both Soviet coastal escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
+To check these thirteen refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US escorts, the three Royal Navy escorts, Kashin and both Soviet coastal escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
 ## 1987 · Atlantic boats and escorts
 
@@ -40,6 +40,7 @@ Search **F169** and **D23** in turn and pin both ships. In Profile, look for the
 
 | Ship | What to check in Quarter and Deck detail |
 | --- | --- |
+| [HMS Ariadne · Leander · F72](https://github.com/bpuryear/abyss-hunters/blob/dbce892e/docs/SONAR_ESCORTS.md) | Compare Ariadne’s twin Mk 6 barrels with Amazon’s single Mk 8. Look for a 20 mm Oerlikon on each side behind the bridge and Sea Cat on the hangar roof. Aft of the Wasp circle, find the three Limbo barrels in a recessed well and the A-frame at the stern. |
 | [HMS Amazon · Type 21 · F169](https://commons.wikimedia.org/wiki/File:HMS_Amazon_%28F_169%29_during_Exercise_RIMPAC_86.jpg) | Look behind the forward Mk 8 for four splayed MM38 boxes. Count four rounds on the Sea Cat launcher above the hangar and a single 20 mm gun on each side. |
 | [HMS Bristol · Type 82 · D23](https://commons.wikimedia.org/wiki/File:An_elevated_port_bow_view_of_the_British_destroyer_HMS_BRISTOL_%28D23%29_underway_%28330-CFD-DN-SC-87-01109%29.jpg) | Find the forward Mk 8 and the twin Sea Dart launcher on the low afterdeck. Compare the twin 30 mm mounts with the smaller single 20 mm guns. |
 
@@ -51,6 +52,7 @@ The photographs show Amazon in 1986 and Bristol in 1982. The 1987 Bristol model 
 
 | Compare | Recognition check |
 | --- | --- |
+| [Smetlivy · Kashin · Project 61 · 717](https://russianships.info/eng/warships/project_61.htm) | The model shows early 1987, before the Project 01090 refit. Compare the twin AK-726 guns with Petya’s. On Kashin, each gun has a raised M-1 Volna launcher between it and the superstructure. Look for the open helicopter deck behind the after gun. |
 | [Grisha III and Petya II](https://github.com/bpuryear/abyss-hunters/blob/5d506329/docs/COASTAL_PAIR.md) | On 347 look for Osa-M ahead of a raised forecastle, a twin 57 mm aft and a smaller AK-630 on the higher platform. On 421 compare the twin AK-726 mounts either side of the open lattice mast and the long low deck. Both carry period Soviet ensigns. |
 | [Brooke and Garcia](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/OCEAN_ESCORTS.md) | Both measure 126.3 × 13.5 m. Find Brooke’s single Mk 13 arm ahead of the short hangar. Garcia carries a second enclosed gun and a longer hangar. Check the rectangular radar against Garcia’s open reflector. The reference photographs bracket 1987. |
 | [Kidd](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/KIDD.md) | Look for white Phalanx domes on opposite corners of the bridge and hangar. The [December 1987 view](https://upload.wikimedia.org/wikipedia/commons/2/21/USS_Kidd_%28DDG-993%29_returning_to_Norfolk_in_December_1987.JPEG) shows dark bow digits. The transverse canisters follow sister ship Chandler and remain uncertain. |

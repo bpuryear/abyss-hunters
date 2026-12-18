@@ -19,6 +19,7 @@ const plates=[
 // Recognition cues describe the review models, including inferred fittings.
 const cues={
   ugra:'Project 1886 · PB-20 Tobol 914 · Four twin AK-725 57 mm AA mounts, two stepped forward and two abreast aft.',
+  kashin:'Smetlivy · Project 61 · 717 · Early 1987. Twin AK-726 guns at both ends, each with a raised M-1 Volna launcher inboard. Open helicopter deck aft.',
   grisha:'Project 1124 · MPK-143 347 · Osa-M launcher forward, twin AK-725 aft and an AK-630 on a raised platform just ahead of it.',
   petya:'Petya II · Project 159A · SKR-87 421 · Twin AK-726 guns fore and aft, split radar screen and mine rails on the quarterdeck.',
   adams:'DDG-2 · Two Mk 42 guns, twin-arm Mk 11 launcher and two raked stacks.',
@@ -28,6 +29,7 @@ const cues={
   garcia:'FF-1040 · Two enclosed Mk 30 guns, fixed ASROC, open reflector and longer hangar.',
   perry:'FFG-7 · High surface scanner, open reflector, port boat, Mk 75 gun and Phalanx. The missile launcher stays fixed.',
   spruance:'Two Mk 45 guns and two Phalanx mounts. Missile launchers stay fixed.',
+  leander:'HMS Ariadne · F72 · Twin Mk 6 gun forward, two single 20 mm Oerlikons and Sea Cat above the hangar. Look for the Limbo well behind the Wasp landing circle.',
   type21:'HMS Amazon · F169 · Two tall grey masts, swept funnel and four MM38 boxes. Mk 8 gun forward, Sea Cat aft and two single 20 mm guns.',
   bristol:'HMS Bristol · Type 82 · D23 · Dark mainmast, three funnels and two cream domes. Mk 8 gun forward, twin Sea Dart aft, two twin 30 mm and two single 20 mm guns.',
   type42:'Glasgow · Mk 8 gun, Sea Dart launcher and two twin light guns.',
@@ -58,13 +60,13 @@ assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
 assert.equal(fleet.filter(m=>m.rig!=='static').length,36)
-assert.equal(fleet.filter(m=>m.rig==='cloth').length,14)
-assert.equal(armed.length,18)
-assert.equal(armed.filter(m=>m.rig==='mixed').length,11)
-assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),70)
+assert.equal(fleet.filter(m=>m.rig==='cloth').length,12)
+assert.equal(armed.length,20)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,13)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),78)
 assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,2,2])
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6})){
+for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>
