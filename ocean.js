@@ -1092,7 +1092,7 @@ export function createOcean(canvas){
  for(const view of sovietAngles)closeUps[view]=unit=>sovietMount(unit,view)
  let deckDetail=false
  const poses={
-   phalanxPort:[-.63,.23,68],phalanxStarboard:[1.01,.25,65],
+   phalanxPort:[-.88,.267,65],phalanxStarboard:[1.01,.25,65],
    gallery:[2.05,.185,130],bridge:[2.33,.185,158],shtorm:[-2.66,.225,70],shtormb:[.39,.25,70],
    volna:[-2.26,.26,66],volnab:[.87,.26,66],
    ak726:[-2.37,.21,68],ak726b:[.57,.25,68],
