@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Bristol Sea Dart](docs/SEA_DART.md) on art/sea-dart follows #455. Keep D23 and her Photo controls together. The Type 42 rig remains independent. Use the default load for fleet packing. Build owns engagement state and merge.
+
 **Art → Build · #215 #397** · [Sea Cat](docs/SEA_CAT.md) on art/sea-cat follows #454. Keep both frigates with the new Photo selector and close shadow. Preserve the flight camera. The two visible loads are fixed artwork. Build owns live stores and merge.
 
 **Art → Build · #215 #397** · [Deck pose cost](docs/DECK_MOTION.md#follow-up-after-the-mk-26-refit) on art/pose-cost follows #453. Carry the normal packing change and rounding test together. No asset repack required. Build owns merge.

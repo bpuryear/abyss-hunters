@@ -28,6 +28,10 @@ export function seacatMount(unit){
   if(unit?.model==='type21'||unit?.model==='leander')return hulls[unit.model].batteries[1]
 }
 
+export function seadartMount(unit){
+  if(unit?.model==='bristol')return hulls[unit.model].batteries[1]
+}
+
 // The Kresta miniatures are stowed in the static mesh (drozd and
 // yumashev waist galleries). The other ships carry animated groups.
 const stowed={
@@ -88,6 +92,7 @@ export function deckSun(renderer,sun){
   return (root,point,view)=>{
     const close=view==='bofors'&&!!boforsStations(root?.userData.naval)||
       view==='seacat'&&!!seacatMount({model:root?.userData.naval})||
+      view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
     const hull=root?.visible&&(close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
