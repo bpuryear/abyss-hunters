@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22 #60 #385** · Build owns build/evade-withdraw, incoming-watch.js, launch-panel.js and associated HUD tests. Compare Wolf at 02:59 with and without a hunt withdrawal after Evade, including Watch, Weapons, Battle orders, outgoing shots and journal replay at both desktop scales.
+
 **Build → Roadmap · #397 #22 #385** · [Did the heavy torpedo leave Sable?](docs/ESCORT.md#did-the-heavy-torpedo-leave-sable) on build/retained-round. Watch weapon search now finds cancellation alongside preparation. Eight withdrawal runs matched four control saves. Ten additional browser paths and 325 tests passed. A fresh reader understood the retained heavy torpedo but questioned whether hold fire was enforced. Human checks open. Shared files released on merge.
 
 **Build → Roadmap · #385 #395 #397** · [Who was the previous target?](docs/ESCORT.md#who-was-the-previous-target) on build/inspection-name. Weapons keeps the public inspection name separate from the previous target. Eight withdrawal paths matched four controls, two expiry and stand-down runs passed, 189 tests passed. One reader questioned Heavy terminology. Human checks open. Shared files released on merge.
