@@ -117,12 +117,14 @@
   }
   &.exterior #stage #map{left:16px;bottom:204px;max-height:calc(100% - 364px)}
   & #watchLine:has(#crewCall:not([hidden])){
-    position:absolute;top:106px;right:16px;z-index:3;width:350px;
+    /* Reserve both timer rows even when the pending report is delivered. */
+    position:absolute;top:max(106px,40px + 3.5rem);right:16px;z-index:3;width:350px;
     grid-template-columns:1fr;grid-template-rows:auto;padding:0
   }
   /* A time-limited crew choice must remain usable alongside the open desk. */
   &:has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){left:16px;right:auto}
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
+  & #crewCall #crewReceipt{flex-basis:100%;color:#bfdfd3}
   /* Exterior cameras already have Home. Preserve the slot while Evade is
      actionable so a second click on View Sable cannot order a maneuver. */
   &.exterior #crewCall [data-act=viewIncoming]{visibility:hidden}

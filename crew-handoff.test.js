@@ -1,0 +1,71 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {startCareerPatrol} from './captain-patrol.js'
+import {forecast,order,step} from './sim.js'
+import {respond} from './combat-watch.js'
+import {record,encodeBattle,decodeBattle} from './single-check.js'
+import {closingPatch,recentPatchExpiry,reviewFrame} from './review.js'
+import {updateCrew} from './patch-ui.js'
+
+for(const choice of [null,'declinePatch','patch']){
+  test('Break off opens with the hunt and survives the Tern report after '+(choice??'timeout'),()=>{
+    const s=startCareerPatrol('raider',false,7)
+    const inputs=[[0,'ocean207-2',0,'manual']],review=[reviewFrame(s)]
+    const ui={},get=id=>ui[id]??={}
+    function until(time){
+      while(s.time<time&&!s.result){
+        const expiry=closingPatch(s)
+        step(s)
+        respond(s)
+        review.push(reviewFrame(s,expiry))
+      }
+      assert.equal(s.time,time)
+    }
+    function issue(key,value=null){
+      if(key==='select')s.battle.selected=value
+      else assert.equal(order(s,key,value),true,key)
+      record(inputs,s,key,value)
+      if(key==='patch')respond(s)
+    }
+    issue('survey','Sonar')
+    until(12)
+    issue('select','C05')
+    issue('prepare','single')
+    until(36)
+    issue('fire')
+    until(133)
+    assert.equal(s.battle.lastOwn,126)
+    issue('survey','Sonar')
+    until(143)
+    const kits=s.repairs
+    assert.equal(updateCrew(s,forecast(s),get,get).left,1)
+    assert.equal(ui.breakOff.hidden,true)
+    if(choice)issue(choice)
+
+    function checkHunt(state,frames){
+      const before=structuredClone(state)
+      const expiry=recentPatchExpiry(state,frames)
+      assert.equal(expiry,choice?undefined:'Drive patch window closed')
+      updateCrew(state,forecast(state),get,get,expiry)
+      assert.deepEqual(state,before)
+      assert.equal(ui.crewCall.hidden,false)
+      assert.equal(ui.breakOff.hidden,false)
+      assert.ok(ui.patch.hidden&&ui.declinePatch.hidden)
+      assert.match(ui.crewTask.textContent,/Helicopter hunting/i)
+      const detail=ui.crewCost.textContent+' '+ui.crewETA.textContent+' '+(ui.crewReceipt.hidden?'':ui.crewReceipt.textContent)
+      assert.equal(detail.includes('Drive patch window closed'),!choice)
+      if(choice==='patch')assert.match(detail,/Patch ongoing/i)
+      assert.equal(state.repairs,kits-Number(choice==='patch'))
+    }
+    until(144)
+    checkHunt(s,review)
+    until(145)
+    const report=s.battle.reports166[0]
+    assert.deepEqual([report.id,report.time],['C06',145])
+    checkHunt(s,review)
+    const restored=decodeBattle(encodeBattle(s,inputs),'raider')
+    assert.deepEqual(restored.state,s)
+    checkHunt(restored.state,restored.review)
+    assert.equal(order(restored.state,'breakOff'),true)
+  })
+}

@@ -1,0 +1,95 @@
+{
+  "timeout": true,
+  "wait": false,
+  "baseline": true,
+  "sha256": "94025f22af06b796785af3083a70effd20c58ad7a5f3d29c49ffc8d9d1d8ad4d",
+  "runs": [
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "arrival": {
+        "time": 143,
+        "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 5.59375
+      },
+      "expiryFocus": "ownSystems",
+      "hunt": {
+        "time": 144,
+        "crew": "Drive patch window closed",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 5.59375,
+        "actionable": false
+      },
+      "firstVisible": 150
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "arrival": {
+        "time": 143,
+        "crew": "Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125
+      },
+      "expiryFocus": "ownSystems",
+      "hunt": {
+        "time": 144,
+        "crew": "Drive patch window closed",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125,
+        "actionable": false
+      },
+      "firstVisible": 150
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

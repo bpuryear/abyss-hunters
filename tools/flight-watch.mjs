@@ -10,11 +10,17 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {clock} from '../operations.js'
 
+// --timeout moves the hit 20 seconds later. The repair deadline now coincides
+// with Fleet's hunt report. --baseline records the old hidden action.
+const timeout=process.argv.includes('--timeout')
+const large=process.argv.includes('--large')
+const wait=timeout&&process.argv.includes('--wait')
+const baseline=timeout&&process.argv.includes('--baseline')
 const out=process.env.OUT||'results/flight-watch',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=value=>createHash('sha256').update(value).digest('hex')
-const report={sha256:hash(body),runs:[],errors:[],passed:false}
+const report={timeout,wait,baseline,sha256:hash(body),runs:[],errors:[],passed:false}
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 
 function fixture(){
@@ -40,27 +46,34 @@ function fixture(){
   until(12)
   issue('select','C05')
   issue('prepare','single')
-  until(16)
+  const delay=timeout?20:0
+  until(16+delay)
   issue('fire')
-  until(52)
-  assert.equal(s.battle.response.due,106)
-  assert.ok(s.logTimes.includes(52))
-  until(106)
+  until(52+delay)
+  assert.equal(s.battle.response.due,106+delay)
+  assert.ok(s.logTimes.includes(52+delay))
+  until(106+delay)
   assert.equal(s.battle.response.outcome,'hit')
-  issue('patch')
-  respond(s)
-  until(130)
+  if(!timeout){
+    issue('patch')
+    respond(s)
+  }
+  until(timeout?133:130)
   issue('survey','Sonar')
-  until(135)
+  until(timeout?143:135)
   const before=save(),orders=helm(s)
-  until(136)
-  assert.equal(s.battle.patch.finished,136)
-  assert.deepEqual(s.battle.observation,{station:'Sonar',until:142})
-  until(144)
+  if(!timeout){
+    until(136)
+    assert.equal(s.battle.patch.finished,136)
+  }
+  const due=timeout?145:142
+  assert.deepEqual(s.battle.observation,{station:'Sonar',until:due})
+  until(wait?150:144)
+  issue('breakOff')
+  if(timeout&&!wait)until(145)
   const card=s.battle.reports166[0]
   assert.equal(card.station,'Sonar')
-  assert.equal(card.time,142)
-  issue('breakOff')
+  assert.equal(card.time,due)
   assert.deepEqual(helm(s),orders)
   assert.ok(!order(s,'prepare','single'))
   return {before,orders,expected:save(),state:s,card}
@@ -68,11 +81,12 @@ function fixture(){
 
 async function play(browser,chart){
   const {before,orders,expected,state,card}=fixture()
-  const viewport=chart?{width:1440,height:900}:{width:1920,height:1080},scale=chart?120:100
+  const viewport=chart&&!large?{width:1440,height:900}:{width:1920,height:1080}
+  const scale=large?150:chart?120:100
   const name=chart?'chart-pointer':'exterior-keys'
   if(chart){
     await writeFile(out+'/before.json',before+'\n')
-    await writeFile(out+'/after.json',expected+'\n')
+    if(!baseline)await writeFile(out+'/after.json',expected+'\n')
   }
   const run={name,viewport,scale,orders,before:hash(before)}
   report.runs.push(run)
@@ -91,12 +105,16 @@ async function play(browser,chart){
     const {x,y,width,height}=await control.boundingBox()
     await p.mouse.click(x+width/2,y+height/2)
   }
-  let time=135
+  let time=timeout?143:135
   async function advance(end){
     while(time<end){
       if(await p.isVisible(pause+'.active'))await use(pause)
       await p.clock.fastForward(1000)
       time++
+      if(timeout&&time===144){
+        run.expiryFocus=await p.evaluate(()=>document.activeElement.id)
+        assert.equal(run.expiryFocus,'ownSystems')
+      }
     }
     if(!await p.isVisible(pause+'.active'))await use(pause)
     assert.equal(await p.innerText('#clock'),clock(end))
@@ -106,7 +124,11 @@ async function play(browser,chart){
     const crew=await p.innerText('#crewCall')
     const owner=await p.innerText('#helm .helmIdentity')
     const box=await p.locator('#helm').boundingBox()
-    run[phase]={time,crew,owner,box}
+    const panel=await p.locator('#crewCall').boundingBox()
+    const timer=await p.locator('#top .timer').boundingBox()
+    const gap=panel.y-timer.y-timer.height
+    run[phase]={time,crew,owner,box,gap}
+    if(!baseline)assert.ok(gap>=4,'Crew call overlaps timer, gap '+gap)
     console.log(name,phase,time,crew)
     await shot(phase)
     assert.equal(await p.innerText('#clock'),clock(time))
@@ -122,13 +144,34 @@ async function play(browser,chart){
     await use('#continueCareer')
     if(!chart)await p.keyboard.press('v')
     await p.waitForSelector(chart?'#map:visible':'#game.exterior #sea:visible')
-    await advance(136)
-    const arrival=await sample('arrival')
-    assert.match(arrival,/aircraft|helicopter|flight|air patrol/i)
-    assert.match(arrival,/Intent unknown/)
-    assert.match(arrival,/Breach sealed in Drive/)
+    if(timeout){
+      assert.match(await sample('arrival'),/Drive · Decide in 1s/)
+      if(await p.isVisible(pause+'.active'))await use(pause)
+      await p.locator('#crewCall [data-act=patch]').focus()
+    }else{
+      await advance(136)
+      const arrival=await sample('arrival')
+      assert.match(arrival,/aircraft|helicopter|flight|air patrol/i)
+      assert.match(arrival,/Intent unknown/)
+      assert.match(arrival,/Breach sealed in Drive/)
+    }
     await advance(144)
     const hunt=await sample('hunt')
+    if(timeout){
+      assert.match(hunt,/Drive patch window closed/)
+      assert.ok(!await p.isVisible('#crewCall [data-act=patch]'))
+      assert.ok(!await p.isVisible('#crewCall [data-act=declinePatch]'))
+      run.hunt.actionable=await p.isVisible(button)
+      if(baseline){
+        assert.ok(!run.hunt.actionable)
+        await advance(149)
+        assert.ok(!await p.isVisible(button))
+        await advance(150)
+        assert.ok(await p.isVisible(button))
+        run.firstVisible=time
+        return
+      }
+    }
     assert.match(hunt,/Hunt continues either way/)
     assert.doesNotMatch(hunt,/37s/) // Private departure time is unknown to the crew.
     assert.ok(await p.isVisible(button))
@@ -138,9 +181,17 @@ async function play(browser,chart){
       return left>=0&&top>=0&&right<=innerWidth&&bottom<=innerHeight&&
         node.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))
     }))
+    if(wait){
+      const positions=()=>Promise.all([button,'#crewCall [data-act=viewFlight]'].map(q=>p.locator(q).boundingBox()))
+      run.buttons=await positions()
+      await advance(150)
+      assert.doesNotMatch(await sample('cleared'),/window closed/)
+      assert.deepEqual(await positions(),run.buttons)
+    }
     await use(button)
     assert.ok(!await p.isVisible(button))
     assert.match(await sample('ordered'),/port/i)
+    if(timeout&&!wait)await advance(145)
     if(!await p.isVisible('#openReports'))await use('#contactToggle')
     await use('#openReports')
     const row=p.locator('#reportRows button').first()
@@ -172,7 +223,7 @@ async function play(browser,chart){
     await p.keyboard.press('k')
     const history=await p.innerText('#allLog')
     run.watch=history
-    for(const line of ['Helicopter overhead','Helicopter hunting','Helicopter departed','Emergency crew clear','Sonar · '+card.name+' reported'])
+    for(const line of ['Helicopter overhead','Helicopter hunting','Helicopter departed',timeout?'Drive patch window closed':'Emergency crew clear','Sonar · '+card.name+' reported'])
       assert.equal(history.split(line).length,2,line)
     await shot('watch')
   }catch(error){
