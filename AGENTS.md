@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Groznyy 179](docs/KYNDA.md) on art/kynda-87 follows #435. Preserve the Kynda class label, 32-bit indices, nine moving stations, aft scanner, Soviet flag and forward bank view. Both Coastal drill 4 journals matched the parent. Build owns combat cues and merge.
+
 **Art → Build · #215 #397** · [Kirov 092](docs/KIROV.md) on art/kirov-87 follows #434. Retain 32-bit indices, ten mount pairs, trailing scanner, both painted 092s, Soviet flag and aft battery view. The Coastal drill 4 journal matched the parent in both builds. Build owns combat cues and merge.
 
 **Art → Build · #215 #397** · [Kiev 051](docs/KIEV.md) on art/kiev-051 follows #433. Keep the 32-bit indices, twelve mount pairs, trailing scanner and Soviet ensign. Coastal drill 4 journals matched the parent. Build owns live combat cues and merge.
