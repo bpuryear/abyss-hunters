@@ -51,6 +51,8 @@ function focus(){
   orbit.target.y+=ak630?1:2.3
   const launcher=joint?.[0]===0
   if(ak630&&!side)camera.position.set(3.15,1.4,4.85)
+  // Look in from the end of each pair, clear of the director between them.
+  else if(ak630&&ship.value==='kresta2')camera.position.set(4.9*side,2.3,base[2]<-4?-2.6:2.6)
   else if(ak630)camera.position.set(4.85*side,1.4,-3.15*side)
   else camera.position.set((launcher?10:8)*side,launcher?3.6:2.4,(launcher?6:-7)*side)
   camera.position.multiplyScalar(Math.max(1,.82/camera.aspect)).add(orbit.target)

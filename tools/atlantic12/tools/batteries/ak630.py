@@ -45,9 +45,11 @@ def draw(b, pivot_y=0):
     roof = rings[-1]
     for s in (-1, 1):
         side = roof[::s]
+        # From the front along the cheek toward the stern, then back
+        # along the ridge. Wind the broad shoulder faces upward.
         for i in range(1, 4):
-            b.curved([side[i], side[i+1], side[10-i], side[11-i]][::-s], edge)
-        b.curved(side[4:8][::-s], edge)
+            b.curved([side[i], side[i+1], side[10-i], side[11-i]][::s], edge)
+        b.curved(side[4:8][::s], edge)
         # The first point of roof is on the negative X cheek. Crossing
         # the two inner edges here used to leave a dark triangular fold.
         b.curved([side[0], (-s*.132, -.09, 1.54), side[10], side[1]][::-s], edge)
