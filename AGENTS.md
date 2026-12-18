@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Surface wakes](docs/CARRIER_WASH.md) on art/carrier-wash follow #463. Keep ocean.js and stern.js together. Select the longer wash only for visible, straight naval traffic. Build retains motion, contacts and merge.
+
 **Art → Build · #215 #397** · [Yumashev 688](docs/YUMASHEV.md) on art/yumashev-profile follows #462. Keep the Kresta II record, Bridge wing selector and shadow framing together. The paired inspection viewer is offline tooling. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Shtorm and Kiev’s twins](docs/SHTORM.md) on art/shtorm-watch follow #461. Carry both packed ships, the fixed gallery paint boundary and the six Photo positions together. Build owns live stores, combat and merge.

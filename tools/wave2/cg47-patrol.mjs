@@ -6,6 +6,8 @@
 // LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
 // LIVE_RAILS=1 MODEL=leahy, longbeach or california also accepts SECOND=1 for station two.
 // LIVE_RAILS=1 MODEL=adams or knox accepts STATION=mk42 or (Adams only) mk42b.
+// WASH=1 captures the wake at three seconds and the kept quarter at nine.
+// WASH=parent takes the same views on the prior short-wake build.
 // LIVE_BRIDGE=1 MODEL=kresta2 follows the starboard bridge wing through a subject switch.
 // LIVE_RAILS=1 accepts STATION=shtorm, shtormb, volna, volnab, ak726 or ak726b where fitted.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
@@ -147,7 +149,8 @@ async function patrol(){
     ?asset.batteries.at(model==='grisha'?1:-1).range:null
   // Find the closest mount independently of the preset's choice of station.
   const stations=bofors||rails?asset.batteries.map(({base,joint,range})=>({base,joint,range})):null
-  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,rails,live})=>{
+  const wash=process.env.WASH
+  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,rails,live,wash})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -167,6 +170,10 @@ async function patrol(){
           return result
         }
         if(!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
+        if(wash&&material.uniforms?.hullCount?.value){
+          const u=material.uniforms
+          window.wash={frame,render:r.info.render,profiles:u.wakeProfile.value.slice(0,u.hullCount.value).map(v=>v.toArray())}
+        }
         // The lenses draw independently of the hull, in either submission order.
         if(window.lenses?.frame!==frame)window.lenses={frame,ids:new Set()}
         if(m.name==='Signal lens')window.lenses.ids.add(m.id)
@@ -236,7 +243,7 @@ async function patrol(){
         return result
       }
     })
-  },{ranges,model,landmarks,twinRange,stations,rails,live})
+  },{ranges,model,landmarks,twinRange,stations,rails,live,wash})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -317,6 +324,46 @@ async function patrol(){
   const paused=await frame('paused')
   assert.deepEqual(paused.parts,moving.parts)
   await key('p')
+  if(wash==='1'||wash==='parent'){
+    const {crossingHull}=await import('../../naval-register.js')
+    const {beam,length,kind}=crossingHull('transit-'+model)
+    assert.equal(kind,'ship')
+    // Quarter starts at 2.18 radians. Drag toward the stern at .006 rad/px.
+    async function capture(name){
+      assert.deepEqual(errors,[])
+      const stats=await p.evaluate(()=>{
+        const {frame,render,profiles}=window.wash
+        return {current:frame===window.ship.frame,profiles,calls:render.calls,triangles:render.triangles}
+      })
+      assert.ok(stats.current)
+      assert.ok(stats.profiles.some(([half,speed,run])=>Math.abs(half*2-beam)<.01&&speed>0&&
+        (wash==='parent'?run===0:Math.abs(run-Math.min(550,length*1.65)*(.35+.65*speed))<.01)),JSON.stringify(stats))
+      console.log(name,await p.textContent('#clock'),await p.evaluate(()=>window.ship.eye.map(Math.round)),JSON.stringify(stats))
+      await p.screenshot({path:out+'/'+name+'.jpg',quality:91,timeout:120000})
+    }
+    for(const [name,dx,dy,zoom] of [['stern',363,47,510],['overhead',101,180,500],['quarter',244,60,350]]){
+      await p.selectOption('#orbit','quarter')
+      await tick()
+      await p.mouse.move(550,350)
+      await p.mouse.down()
+      await p.mouse.move(550+dx,350+dy)
+      await p.mouse.up()
+      assert.equal(await p.inputValue('#orbit'),'free')
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:zoom})
+      await tick()
+      await capture(name)
+    }
+    await use('[data-act=keepPhoto]')
+    await tick()
+    await use('[data-act=pause]')
+    for(let i=0;i<6;i++)await tick(1000)
+    assert.match(await p.textContent('#clock'),/^00:09( |$)/)
+    await use('[data-act=pause]')
+    await key('p')
+    await tick()
+    await capture('quarter9')
+    return
+  }
   async function checkLamp(name){
     assert.match(await p.textContent("#clock"),/^00:03( |$)/)
     const view=await frame(name)

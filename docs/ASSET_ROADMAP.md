@@ -18,7 +18,9 @@ The [Shtorm refit](SHTORM.md) covers both empty launchers on [Admiral Yumashev](
 
 [Yumashev 688](YUMASHEV.md) now has a projecting bridge, four covered openings on each side and a curved hull number. Both mesh levels retain the identifying shapes. Use **Bridge wing** for the shoulder or **Deck detail** for the mast. The offline viewer lets reviewers compare the old and new ship from the same angle.
 
-**Next comparison** · Start with Kiev at quarter distance. Compare her starboard platform shadow and stern wake against the [1988 view](https://commons.wikimedia.org/wiki/File:Kiev_1988_DN-SC-88-02554r.jpg). Repeat under studio lighting. On Yumashev, check the angular radar domes, repetitive glass, sparse foredeck and the distant ship’s contact with the horizon. Test whether simplifying the rafts and covers at distance saves triangles while preserving all eight faces. Require a dated photograph before placing the small saluting guns.
+The [surface wake comparison](CARRIER_WASH.md) addresses the lack of displacement at quarter distance. The first pass made the cruiser look small. Beam-dependent breakup won the second blind review on Kiev, Nimitz and Yumashev. Check the detached crests astern of Kiev and the density of Nimitz’s wash at the transom on native hardware.
+
+**Next comparison** · Rebuild Kiev’s starboard AA shelf and the uneven groups of vents and raft canisters beneath the rail. Check the shadow under the solid cheeks in [051 from starboard](https://commons.wikimedia.org/wiki/File:Aircraft_carrier_%22Kiev%22_in_1986.jpeg) and the neighboring boat recesses in the [1980 quarter view](https://catalog.archives.gov/id/6406991). Preserve gun pivots. The [1988 view](https://commons.wikimedia.org/wiki/File:Kiev_1988_DN-SC-88-02554r.jpg) shows the port side and cuts off the stern. Repeat under studio lighting. On Yumashev, check the angular radar domes, repetitive glass, sparse foredeck and the distant ship’s contact with the horizon. Test whether simplifying the rafts and covers at distance saves triangles while preserving all eight faces. Require a dated photograph before placing the small saluting guns.
 
 ### Register groups
 
