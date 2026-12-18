@@ -12,6 +12,7 @@
 // WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
+// HULL_PAINT=1 MODEL=kirov captures a tight bow quarter and a low broadside.
 // GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda, Kresta I or Kirov.
 // GALLERY=after or LIVE_GALLERY=after checks the port aft pair on Kirov.
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
@@ -131,6 +132,8 @@ const hasPair=Number.isFinite(pairZ)&&!before&&!krestaParent
 const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,pairZ],
   after:['aftPair',-1,54]}
 const galleryOnly=Object.hasOwn(galleries,process.env.GALLERY)
+const hullPaint=process.env.HULL_PAINT==='1'
+if(hullPaint)assert.equal(model,'kirov')
 const [galleryView,gallerySide,galleryZ]=galleries[process.env.GALLERY||process.env.LIVE_GALLERY]??galleries[1]
 const aftPair=galleryView==='aftPair'
 const hasWing=['rommel','kresta2'].includes(model)&&!before
@@ -162,6 +165,7 @@ async function patrol(){
   // Hash local vertices passed to the renderer, independent of heading or camera.
   // Both the upper hoist and the aftermost gun must clear the Photo toolbar.
   const landmarks=[]
+  if(hullPaint)landmarks.push([0,10,-126],[0,7,126])
   if(nuclear&&!before){
     const mount=asset.batteries[{longbeach:1,california:5,virginia:1}[model]]
     landmarks.push(mount.base,mount.base.map((v,i)=>v+mount.joint[i]))
@@ -385,6 +389,34 @@ async function patrol(){
   const aftOption=p.locator('#aftPairAngle:not([hidden])')
   if(model!=='kirov'||before)assert.equal(await aftOption.count(),0)
   if(aftPair)assert.equal(await aftOption.textContent(),'Aft AK-630 pair')
+  if(hullPaint){
+    // Lower Quarter to expose the bow plating. Beam keeps the waterline
+    // nearly level at the closest zoom allowed by the normal orbit.
+    for(const [name,angle,deltaY] of [['tight','quarter',-190],['plating','beam',-650]]){
+      await p.selectOption('#orbit',angle)
+      await tick()
+      if(angle==='quarter'){
+        await p.mouse.move(550,350)
+        await p.mouse.down()
+        await p.mouse.move(550,333)
+        await p.mouse.up()
+      }
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY})
+      await tick()
+      assert.equal(await p.inputValue('#orbit'),'free')
+      assert.match(await p.textContent('#clock'),/^00:03( |$)/)
+      assert.deepEqual(errors,[])
+      const {landmarks:[bow,stern],mounts,triangles}=await p.evaluate(()=>window.ship)
+      assert.deepEqual(mounts,moving.mounts)
+      assert.equal(triangles,asset.triangles)
+      const width=Math.abs(bow[0]-stern[0])/2
+      console.log(name,'projected length',Math.round(width*100)+'%',bow,stern)
+      if(name==='tight')assert.ok(width>.63&&width<.78&&Math.max(Math.abs(bow[0]),Math.abs(stern[0]))<1)
+      else assert.ok(width>.9)
+      await p.screenshot({path:out+'/'+name+'.jpg',timeout:120000,quality:95})
+    }
+    return
+  }
   if(galleryOnly){
     await p.selectOption('#orbit',galleryView)
     for(const name of ['gallery','galleryWide']){

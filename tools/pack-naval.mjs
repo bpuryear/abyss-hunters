@@ -126,6 +126,9 @@ for(const unit of navalRegister){
       new Box3(new Vector3(side*9.5-2.5,15.96,48.8),new Vector3(side*9.5+2.5,16.78,59.2)).applyMatrix4(local),
       new Box3(new Vector3(side*12.7-2.2,11.97,-51.75),new Vector3(side*12.7+2.2,13.42,-37.4)).applyMatrix4(local))
   }
+  // Kirov’s stem stars and the anchor castings inside each hawse.
+  if(orlan)marks.push(new Box3(new Vector3(-7,7.96,-120),new Vector3(7,10.93,-111.6))
+    .applyMatrix4(mesh.matrixWorld.clone().invert()))
   // Port boat chocks, treads and handrails are smaller than the hull limit.
   if(orlan)marks.push(new Box3(new Vector3(-12.47,8.23,43.18),new Vector3(-9,12.93,51.4))
     .applyMatrix4(mesh.matrixWorld.clone().invert()))

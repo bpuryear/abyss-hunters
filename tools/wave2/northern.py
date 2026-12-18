@@ -12,6 +12,10 @@ def shell(step=None):
     rows=[]
     from coastal import planking, shafts
     orlan=key=='kirov'
+    plate=None
+    if orlan:
+        from orlan_skin import plating
+        plate=plating()
     # A broad, flat run and a flared, rising bow. Separate widths at rail and boot.
     last=None
     for u,w,m,d in [(-1,stern,stern-.16,.22),(-.96,stern+.056,stern-.045,.34),
@@ -39,7 +43,7 @@ def shell(step=None):
                          for a,b in zip(last,q)]
                 for j in (0,1,-2,-1):
                     section[j].z=h-(.24 if j in (1,-2) else 0)
-                planking(last,section,[oxide if h<Z else blue]+colors+['632f2c']+colors[::-1])
+                planking(last,section,[oxide if h<Z else blue]+colors+['632f2c']+colors[::-1],side_plate=plate)
                 if h<Z:
                     for s in sides:
                         rail((s*last[0][0],*last[0][1:]),(s*section[0].x,station,h))
@@ -47,8 +51,8 @@ def shell(step=None):
         rows.append(q)
         if last:
             palette=['974735' if key=='kynda' else oxide]+colors+['632f2c']+colors[::-1]
-            numbered=(orlan and .56<=u<=.76) or (key=='kynda' and .27<=u<=.44)
-            planking(last,q,palette,split_flare=numbered)
+            numbered=key=='kynda' and .27<=u<=.44
+            planking(last,q,palette,split_flare=numbered,side_plate=plate)
             for s in sides:
                 # Groznyy's gallery wall interrupts the main-deck rail.
                 start,end=(s*last[0][0],*last[0][1:]),(s*w*B,y,z)
@@ -64,6 +68,7 @@ def shell(step=None):
                     rail(start,a.lerp(b,(37.06-a.y)/(b.y-a.y)))
                     start=a.lerp(b,(52.12-a.y)/(b.y-a.y))
                 rail(start,end)
+                if orlan:continue
                 def paint(a,b,width,depth,color):
                     p=[]
                     for t,h in [(a,b),(a,b+depth),(a+width,b+depth),(a+width,b)]:

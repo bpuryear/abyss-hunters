@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Kirov 092 hull and anchors](docs/KIROV_HULL.md) on art/kirov-hull follow #479. Carry the packed kirov entry with the Blender plating, anchor and badge sources, LOD retention, inspector and patrol checks. Base positions, scanner, flag and footprint stay fixed. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Kirov’s aft galleries](docs/KIROV_AFTER.md) on art/kirov-after follow #478. Take the kirov record, station fingerprint, Blender modules, packer, Photo angle and shadows together. Stations 5–6 and 9–10 move inboard and up. Read their packed bases rather than caching the prior positions. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Kirov’s forward AK-630 galleries](docs/KIROV_GALLERIES.md) on art/kirov-galleries follow #477. Take the packed kirov record, forward skirt option, railing and cradle retention, Photo pair and local shadow together. Ten gun pivots and the scanner are unchanged. Build owns combat and merge.

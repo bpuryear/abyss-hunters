@@ -1,0 +1,93 @@
+Kirov 820e8e50 against 41c80b10
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+Kirov 84346 49546 1501336
+Kirov 86932 50434 1559148
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+kirov [ '31.35', '63.08', '252.36' ] -10.3 151334 86932
+06f392790d3722fd7dbbc8e44ef5fc4714aee17a
+06f392790d3722fd7dbbc8e44ef5fc4714aee17a
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+Kresta II check of the shared planking function against the parent
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 129321 73610
+57472cc1dadef2c1cc719e050f3b10d0fc267c89
+57472cc1dadef2c1cc719e050f3b10d0fc267c89
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+64 ships 2.4 pixels per metre {'id': 'kirov', 'triangles': 86932, 'distant': 50434, 'reductionPct': 41.9845396, 'side': 0.9931732, 'top': 1}
+kirov scanner 8112 vertices, 289 frames, max error 0.000005020254656792208
+kirov 0.000007360454176312786
+kirov 289 frames clear {'House1': 0.8000001907348633, 'House2': 0.8000001907348633, 'House3': 0.8000001907348633, 'House4': 0.8000001907348633, 'House5': 0.7999992370605469, 'House6': 0.7999992370605469, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.7999992370605469, 'House10': 0.7999992370605469, 'Scanner1': 0.22999954223632812, 'Barrel1': 2.2033614697943644, 'Barrel2': 2.2033614697943644, 'Barrel3': 0.3754639983541273, 'Barrel4': 0.3754639983541273, 'Barrel5': 0.375464286087113, 'Barrel6': 0.375464286087113, 'Barrel7': 0.3754639983541273, 'Barrel8': 0.3754639983541273, 'Barrel9': 0.375464286087113, 'Barrel10': 0.375464286087113}
+Blender 4.3.2
+Read blend: "/dev/shm/models/kirov-rig.blend"
+
+Blender quit
+{"model":"kirov","samples":7406203,"maxPosition":0.000005020254656792208,"maxNormal":0.0003829120456360468,"maxRest":0.0003713342064675363,"maxRotation":0.00002619892933585555}
+{"model":"kirov","node":"v24.22.3","frames":2160,"medianMs":0.10730999999987034,"p95Ms":0.14141200000040044}
+Inspection viewer
+Bow paint
+resumed 3.13 / 12.00 s []
+New hull tests and Moss against parent
+✖ Kirov bow stars, anchor pockets and waterline near (127.408879ms)
+✖ Kirov bow stars, anchor pockets and waterline distant (75.168334ms)
+✖ Moss · without launching, the clear East estimate matches the completed hold (166.127656ms)
+✔ Kirov carries both aft pairs above the open side decks near (1283.510351ms)
+✔ Kirov carries both aft pairs above the open side decks distant (676.933804ms)
+✔ Kirov shifts the forward shadow to the aft pair and releases it on exit (55.438101ms)
+✔ Kirov keeps the sloped cheeks, forward aprons and raft banks near (986.612929ms)
+✔ Kirov keeps the sloped cheeks, forward aprons and raft banks distant (474.989787ms)
+Branch
+✓ built in 13.99s
+ℹ tests 494
+ℹ pass 494
+ℹ fail 0
+ℹ tests 2273
+ℹ pass 2272
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+4525d356841002569d70b25992931ec38ae616b850063d4dd5ad68b5103b298d  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+ak630 depth draws 0 hull casts false receives false
+returned depth draws 0 hull casts false receives false
+journal e8d0fe03ff9ccf1cc6c1f78a951969832b1e1674c53d079a41bee6b087cce270
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+distant depth draws 0 hull casts false receives false
+aftPair 00:03 / 05:30 86932 [
+aftPair depth draws 1 hull casts true receives true
+aftPair [
+aftPair underway 00:04 2 true
+aftPair underway 00:05 3 true
+aftPair underway 00:06 4 true
+aftPair underway 00:07 5 true
+aftPair underway 00:08 6 true
+aftPair underway 00:09 7 true
+Quarter and beam
+tight projected length 66% [ 0.8211932156065475, -0.003646542415704403, 0.9972564769092879 ] [ -0.4994543299455272, 0.0868885970707355, 0.998520240144111 ]
+plating projected length 101% [ 0.9539540378370048, 0.08933164560889303, 0.997383308875652 ] [ -1.0723321585041137, 0.04973767012047593, 0.9973242228889537 ]
+Plating crop, upper, middle, wet, upper minus wet, pennant p95, median, contrast
+prior/plating 99 93 86 13 170 90 80
+trial/plating 131 117 91 40 169 113 56
+jury/S-plating 128 111 90 38 170 108 62
+polish/plating 128 111 90 38 172 102 70
+Two runs at the selected camera
+12754249bb9facba24033c7ed759bd28a229612f57ad0747b68d99167988099c  hull/tight.jpg
+e041c3b6cf9460964095532ef93bbd4cc9ca0e77729ebbbab27daabd90caeede  hull/plating.jpg
+12754249bb9facba24033c7ed759bd28a229612f57ad0747b68d99167988099c  polish/tight.jpg
+e041c3b6cf9460964095532ef93bbd4cc9ca0e77729ebbbab27daabd90caeede  polish/plating.jpg
+Adapted preview
+Fleet review e61881bf1d963059e7618072bd100f27e3d70f2a
+✓ built in 17.42s
+ℹ tests 478
+ℹ pass 478
+ℹ fail 0
+tight projected length 66% [ 0.8211932156065475, -0.003646542415704403, 0.9972564769092879 ] [ -0.4994543299455272, 0.0868885970707355, 0.998520240144111 ]
+plating projected length 101% [ 0.9539540378370048, 0.08933164560889303, 0.997383308875652 ] [ -1.0723321585041137, 0.04973767012047593, 0.9973242228889537 ]

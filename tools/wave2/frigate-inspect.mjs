@@ -3,6 +3,7 @@
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
 // node tools/wave2/frigate-inspect.mjs kirov.glb prior.glb Compare.html orlan
 // node tools/wave2/frigate-inspect.mjs kirov.glb prior.glb Compare.html orlan-aft
+// node tools/wave2/frigate-inspect.mjs kirov.glb prior.glb Compare.html orlan-hull
 // node tools/wave2/frigate-inspect.mjs kresta1.glb prior.glb Compare.html drozd
 // node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
@@ -35,7 +36,8 @@ const drozd=group==='drozd'
 const comparison=drozd||group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
 const grozny=group==='grozny'
-const orlanAft=group==='orlan-aft',orlan=orlanAft||group==='orlan'
+const orlanHull=group==='orlan-hull',orlanAft=orlanHull||group==='orlan-aft'
+const orlan=orlanAft||group==='orlan'
 const kirov=group==='kirov'||orlan,kynda=group==='kynda'||grozny,cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
@@ -203,8 +205,15 @@ function kyndaViews(){
   poses['Aft guns']=[[0,7,46],[-16,9,11]]
   poses['Flight deck']=[[0,3.65,62],[18,22,14]]
 }
-const orlan=${orlan},orlanAft=${orlanAft}
+const orlan=${orlan},orlanAft=${orlanAft},orlanHull=${orlanHull}
 function kirovViews(){
+  if(orlanHull){
+    // Keep the full pennant number and the forward anchor in the same frame.
+    poses['Bow paint']=[[9,6,-94],[69,3,-9]]
+    poses['Port hawse']=[[-3,9,-115.7],[-13,1,-3]]
+    poses.Waist=[[14,4,-14],[22,1,3]]
+    poses['Boot topping']=[[-14,3,45],[-7,-1,23]]
+  }
   if(orlanAft){
     // Split the difference between the old outboard seats and the raised pair.
     poses['Port after pair']=[[-11.6,14,54],[-18,6,4]]
@@ -474,7 +483,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=orlanHull?'Bow paint':orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
