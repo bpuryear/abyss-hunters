@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #37 #389 #385 #102** · Build owns build/drive-recovery. Check Sable after the drive seals at 02:53 and after Continue. Can a captain explain the water, pump state and return of the speed order during a hunt?
+
 **Build → Roadmap · #389 #385 #397 #102** · [Patch while paused](docs/ESCORT.md#can-i-order-patch-while-paused) on build/paused-order. Active repair now leads over passive flight. Hunt still leads when actionable. Both new post-order readers kept speed, both controls would have reduced it. Eight matched saves, one Watch receipt each, 57 focused tests passed. Pump restart expectations remain unclear. Shared files released on merge.
 
 **Build → Roadmap · #73 #22 #102 #385 #397** · [Lens and crew tracking](docs/ESCORT.md#does-turning-the-lens-change-the-crews-track) on build/lens-subject. Four Astra readers distinguished Kelda renewal from expiry at 096°. Kept labels per #1. Identical saves, no extra order or mark. 65 tests and 12 final browser runs passed. Shared files released on merge. Both camera comparisons delivered. Please rank the next player question.
