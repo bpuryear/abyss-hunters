@@ -522,7 +522,7 @@ export function captainFlow(show,launch,button,home){
         ${(second??first).yard?`<p class="portYard">${yardSummary(second??first,second?19:18)}</p>`:''}
         <section id="portNext">
           <h3>${nextHeading}</h3>
-          ${standby?'':'<p>'+next+'</p>'}
+          <p>${next}</p>
           ${waitOnly?'':`<div class="portChoices">
             <button class="sail" id="reviewOrders">Review orders</button>
             <button id="previewFree">Preview free patrol</button>

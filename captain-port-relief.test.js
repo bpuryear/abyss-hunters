@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {newCaptain,nextCaptain,loadCaptain,settleCaptain,stayCaptain,endCaptain,saveCaptain} from './captain-save.js'
 import {ferryInPort,reliefNews} from './captain-calendar.js'
-import {prepareDeparture} from './captain-flow.js'
+import {captainFlow,prepareDeparture} from './captain-flow.js'
 import {serviceHistory,finalHeadlines} from './captain-timeline.js'
 import {serviceLedger} from './captain-review.js'
 import {step,order} from './sim.js'
@@ -78,5 +78,31 @@ test('Earlier committed sail, stay and ending packets keep their original report
     assert.equal(loaded.raw,raw)
     assert.equal(reliefNews(loaded.career),'')
     assert.ok(!serviceHistory(loaded.career).some(e=>e.second===900))
+  }
+})
+
+test('Continue opens the saved port report before any new departure or write',t=>{
+  const evidence=name=>JSON.parse(readFileSync(new URL('./docs/evidence/'+name+'.json',import.meta.url)))
+  let raw,focus,report
+  const storage={getItem:()=>raw,setItem:()=>assert.fail('Continue wrote a journal')}
+  const document={getElementById:id=>({focus(){focus=id}})}
+  for(const [key,value] of Object.entries({document,localStorage:storage})){
+    const prior=Object.getOwnPropertyDescriptor(globalThis,key)
+    Object.defineProperty(globalThis,key,{configurable:true,value})
+    t.after(()=>prior?Object.defineProperty(globalThis,key,prior):delete globalThis[key])
+  }
+  const flow=captainFlow((_,html)=>{report=html},()=>assert.fail('Unexpected sailing'),()=>'')
+  for(const [packet,expected,notice] of [
+    [evidence('port-relief/after').runs[0].raw,'reviewOrders',/Lark is due/],
+    [evidence('late-return/report').fixtures[86401],'waitAccord',/Still at sea/],
+    [evidence('reid-accord/report').checkpoints.port,'waitAccord',/Reykjavík talks/]
+  ]){
+    raw=packet
+    report=focus=null
+    flow.resume()
+    assert.match(report,/id="portReport"/)
+    assert.match(report,notice)
+    assert.equal(focus,expected)
+    assert.equal(report.includes('id="reviewOrders"'),expected==='reviewOrders')
   }
 })
