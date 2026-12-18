@@ -1,12 +1,14 @@
-// node tools/wave2/phalanx-study.mjs Inspect.html
-// Embed only the nine ships under review. Use the game's packed meshes,
+// node tools/wave2/phalanx-study.mjs Inspect.html [--carriers]
+// Embed only the ships under review. Use the game's packed meshes,
 // battery clips and update loop under neutral daylight for inspection.
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 import hulls from '../../models/naval.json' with {type:'json'}
 
-const names={california:'California',longbeach:'Long Beach',virginia:'Virginia',
-  belknap:'Belknap',leahy:'Leahy',kidd:'Kidd',nimitz:'Nimitz',forrestal:'Forrestal',kittyhawk:'Kitty Hawk'}
+const carriers=process.argv.includes('--carriers')
+const decks={nimitz:'Nimitz',forrestal:'Forrestal',kittyhawk:'Kitty Hawk'}
+const names=carriers?decks:{california:'California',longbeach:'Long Beach',virginia:'Virginia',
+  belknap:'Belknap',leahy:'Leahy',kidd:'Kidd',...decks}
 const selected=Object.fromEntries(Object.keys(names).map(id=>[id,hulls[id]]))
 const license=await readFile('node_modules/three/LICENSE','utf8')
 const {outputFiles}=await build({bundle:true,write:false,minify:true,plugins:[{
@@ -40,10 +42,11 @@ const ship=get('ship'),station=get('station'),clock=get('clock'),play=get('play'
 let root,stations,time=0,playing=false,previous,dirty=true
 orbit.addEventListener('change',()=>{dirty=true})
 function focus(){
-  const {base,side}=stations[station.value]
+  const {base,side,joint}=stations[station.value]
   orbit.target.fromArray(base)
   orbit.target.y+=2.3
-  camera.position.set(8*side,2.4,-7*side).multiplyScalar(Math.max(1,.82/camera.aspect)).add(orbit.target)
+  const launcher=joint[0]===0
+  camera.position.set((launcher?10:8)*side,launcher?3.6:2.4,(launcher?6:-7)*side).multiplyScalar(Math.max(1,.82/camera.aspect)).add(orbit.target)
   sun.target.position.copy(orbit.target)
   sun.position.set(24*side,23,-12*side).add(orbit.target)
   dirty=true
@@ -58,10 +61,12 @@ function change(){
   root=navalModel({model})
   scene.add(root)
   root.children[0].castShadow=root.children[0].receiveShadow=true
-  stations=hulls[model].batteries.filter(m=>m.side&&m.joint[0]!==0)
-  station.replaceChildren(...stations.map(({side,base},i)=>new Option(
-    (side>0?'Starboard':'Port')+' · '+(base[2]<0?'forward':'aft'),i)))
-  station.value=stations.findIndex(m=>m.side>0)
+  const carrier=${carriers}
+  stations=hulls[model].batteries.filter(m=>m.side&&(carrier||m.joint[0]!==0))
+  station.replaceChildren(...stations.map(({side,base,joint},i)=>new Option(
+    (carrier?(joint[0]===0?'Mk 29 · ':'Phalanx · '):'')+
+    (side>0?'Starboard':'Port')+' · '+(base[1]>24?'island':base[2]<0?'forward':'aft'),i)))
+  station.value=stations.findIndex(m=>m.side>0&&(!carrier||m.joint[0]===0))
   focus()
 }
 function resize(){
@@ -96,7 +101,7 @@ renderer.setAnimationLoop(now=>{
 `}})
 await writeFile(process.argv[2],`<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<title>ABYSS · Phalanx 1987</title>
+<title>ABYSS · ${carriers?'Carrier batteries':'Phalanx'} 1987</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e6eeee;background:#0a181f;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}
 header,footer{display:flex;align-items:center;gap:10px;padding:14px 4vw;flex-wrap:wrap}strong{letter-spacing:.12em;margin-right:auto;font-size:14px}
@@ -106,7 +111,7 @@ button,select{padding:9px 12px;border-radius:4px;border:1px solid #48606a;backgr
 output{font:14px monospace;width:64px}small{color:#aec3ce}
 @media(max-width:700px){strong{width:100%}header,footer{padding:10px;gap:6px}button,select{font-size:13px}small{display:none}}
 </style>
-<header><strong>ABYSS &nbsp; <span>PHALANX · 1987</span></strong>
+<header><strong>ABYSS &nbsp; <span>${carriers?'CARRIER BATTERIES':'PHALANX'} · 1987</span></strong>
 <select id=ship aria-label=Ship>${Object.entries(names).map(([id,n])=>'<option value="'+id+'">USS '+n+'</option>').join('')}</select>
 <select id=station aria-label=Station></select><button id=home>Recenter</button></header>
 <canvas id=view aria-label="3D ship inspection"></canvas>

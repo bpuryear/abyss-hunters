@@ -2234,7 +2234,9 @@ function photoSubject(){
   const available=waveTwo.includes(unit)&&act('common').getAttribute('aria-pressed')!=='true'&&
     !s.contacts.find(c=>c.id===focusId)?.loss
   $('detailAngle').hidden=!available
-  if(!available&&$('orbit').value==='detail')$('orbit').value='quarter'
+  const launcher=available&&render.hasSparrow(unit)
+  $('sparrowAngle').hidden=!launcher
+  if((!available&&$('orbit').value==='detail')||(!launcher&&$('orbit').value==='sparrow'))$('orbit').value='quarter'
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
@@ -2266,7 +2268,7 @@ function setPhoto(on,keep=false){
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
   act('switchBoat').hidden=!s.battle
-  $('orbit').value=on&&render.onDeck()?'detail':'free'
+  $('orbit').value=on&&render.onDeck()||'free'
   if(on)photoSubject()
   act('capture').textContent='Save PNG'
   refresh()
@@ -2286,7 +2288,7 @@ $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
   const pose=$('orbit').value
   render.preset(pose,!focusId&&s.battle?.bluewater&&s.depth>=30,
-    pose==='detail'?vesselFor(s.battle?.c,focusId):null)
+    pose==='detail'||pose==='sparrow'?vesselFor(s.battle?.c,focusId):null)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){
