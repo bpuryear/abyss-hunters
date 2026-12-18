@@ -1,0 +1,274 @@
+{
+  "control": false,
+  "build": "5cb6fd41dd1c667f6e56aa5ab49904151db60728c6b8e0802c44691965f0d6e8",
+  "fixture": "1e96e50a8ff607eb33bc3657f0548fdf3f23c27bf6f40a2fb0407cbb5a5e073d",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-manual",
+      "height": 900,
+      "scale": 120,
+      "followHits": false,
+      "before": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single torpedo loaded · Inspecting Royal Viking Star. Select Petrel to confirm. Camera stays put. Weapons stays open for launch.",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "closeWeapons",
+        "paused": true
+      },
+      "after": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single · Ready to launch · Launch ends impact view · Launch keeps time paused",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "repeat": {
+        "oldButton": {
+          "x": 29,
+          "y": 518.0625,
+          "width": 362.796875,
+          "height": 40
+        },
+        "cancel": {
+          "x": 29,
+          "y": 613.40625,
+          "width": 362.796875,
+          "height": 40
+        }
+      },
+      "launched": {
+        "time": "01:32",
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Launched at Petrel",
+        "note": "Single torpedo in water · Resume time for report",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "3 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "journal": "38904b3a255aec84730df3636082818e6fd5e4d49d3258b670d89ac3ab72e86c"
+    },
+    {
+      "id": "1440-follow",
+      "height": 900,
+      "scale": 120,
+      "followHits": true,
+      "before": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single torpedo loaded · Inspecting Royal Viking Star. Select Petrel to confirm. Camera stays put. Weapons stays open for launch.",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "closeWeapons",
+        "paused": true
+      },
+      "after": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single · Ready to launch · Camera follows torpedo · Launch keeps time paused",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "repeat": {
+        "oldButton": {
+          "x": 29,
+          "y": 518.0625,
+          "width": 362.796875,
+          "height": 40
+        },
+        "cancel": {
+          "x": 29,
+          "y": 613.40625,
+          "width": 362.796875,
+          "height": 40
+        }
+      },
+      "launched": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Launched at Petrel",
+        "note": "Single torpedo in water · Resume time for report",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "3 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "journal": "38904b3a255aec84730df3636082818e6fd5e4d49d3258b670d89ac3ab72e86c"
+    },
+    {
+      "id": "1920-manual",
+      "height": 1080,
+      "scale": 150,
+      "followHits": false,
+      "before": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single torpedo loaded · Inspecting Royal Viking Star. Select Petrel to confirm. Camera stays put. Weapons stays open for launch.",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "closeWeapons",
+        "paused": true
+      },
+      "after": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single · Ready to launch · Launch ends impact view · Launch keeps time paused",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "repeat": {
+        "oldButton": {
+          "x": 29,
+          "y": 579.4375,
+          "width": 370,
+          "height": 73.59375
+        },
+        "cancel": {
+          "x": 29,
+          "y": 781.40625,
+          "width": 370,
+          "height": 44.796875
+        }
+      },
+      "launched": {
+        "time": "01:32",
+        "mode": "own",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Launched at Petrel",
+        "note": "Single torpedo in water · Resume time for report",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "3 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "journal": "38904b3a255aec84730df3636082818e6fd5e4d49d3258b670d89ac3ab72e86c"
+    },
+    {
+      "id": "1920-follow",
+      "height": 1080,
+      "scale": 150,
+      "followHits": true,
+      "before": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single torpedo loaded · Inspecting Royal Viking Star. Select Petrel to confirm. Camera stays put. Weapons stays open for launch.",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "closeWeapons",
+        "paused": true
+      },
+      "after": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "note": "Single · Ready to launch · Camera follows torpedo · Launch keeps time paused",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "4 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "repeat": {
+        "oldButton": {
+          "x": 29,
+          "y": 579.4375,
+          "width": 370,
+          "height": 73.59375
+        },
+        "cancel": {
+          "x": 29,
+          "y": 781.40625,
+          "width": 370,
+          "height": 44.796875
+        }
+      },
+      "launched": {
+        "time": "01:32",
+        "mode": "event",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Launched at Petrel",
+        "note": "Single torpedo in water · Resume time for report",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "stock": "3 torpedoes · 1 VLS round",
+        "focus": "weaponTarget",
+        "paused": true
+      },
+      "journal": "38904b3a255aec84730df3636082818e6fd5e4d49d3258b670d89ac3ab72e86c"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

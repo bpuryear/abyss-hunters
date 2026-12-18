@@ -61,6 +61,7 @@ async function play(width,height,scale,variant){
     const before=await sample('before')
     assert.equal(before.mode,'event')
     assert.match(before.note,/Camera stays put/)
+    const oldButton=direct?null:await p.locator('[data-act=preparedContact]').boundingBox()
     await use(direct?'[data-unit=C04]':'[data-act=preparedContact]')
     const after=await sample('after')
     assert.equal(after.mode,direct||control?'own':'event')
@@ -68,6 +69,9 @@ async function play(width,height,scale,variant){
     assert.ok(await p.locator('#weaponDrawer [data-act=fire]:visible').isEnabled())
     if(!direct)assert.equal(after.focus,'weaponTarget')
     if(!direct&&!control){
+      const cancel=await p.locator('[data-act=standDown]').boundingBox()
+      row.repeat={oldButton,cancel}
+      assert.ok(cancel.y+cancel.height<=oldButton.y||oldButton.y+oldButton.height<=cancel.y)
       assert.match(after.note,followHits?/Camera follows torpedo/:/Launch ends impact view/)
     }
     if(launch){

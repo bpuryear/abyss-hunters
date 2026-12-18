@@ -523,6 +523,11 @@ $('ownWeapons').onclick=()=>$('boatCommand').hidden?desk.weapons():setWeapons($(
 $('closeWeapons').onclick=()=>setWeapons(false)
 function updateBoatCommand(active){
   const hub=$('boatCommand')
+  // The chart drawer grows down from the top. Keep Stand down above
+  // the old Prepare buttons. Exterior grows upwards from the helm.
+  const cancel=act('standDown')
+  const next=active&&!external?act('preparedContact'):null
+  if(cancel.nextElementSibling!==next)$('tubePanel').insertBefore(cancel,next)
   $('ownWeapons').setAttribute('aria-controls',active?'weaponDrawer':'patrolDesk')
   if(active){
     if(hub.hidden){

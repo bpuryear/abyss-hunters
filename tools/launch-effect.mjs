@@ -78,6 +78,11 @@ async function play(width,height,scale){
       assert.equal(run.selected.overflow,0)
       assert.deepEqual(run.selected.rounds.map(label=>label.match(/(Damage|Sink) on hit$/)?.[0]),['Damage on hit','Sink on hit','Damage on hit'])
     }
+    if(process.argv.includes('--repeat')){
+      const {oneOrder}=await import('./one-order.mjs')
+      await oneOrder(p,width,use,run,'C05',()=>sample('repeat'))
+      return run.released.hash
+    }
     for(const round of [1,2]){
       await use('[data-act=prepareSingle]')
       await advance(4)

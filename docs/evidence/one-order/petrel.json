@@ -1,0 +1,96 @@
+{
+  "sha256": "5cb6fd41dd1c667f6e56aa5ab49904151db60728c6b8e0802c44691965f0d6e8",
+  "fixture": "2fa966fc36ebcb92360873c9034de409534cc29974f7d1df434d25ba47650164",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-0",
+      "scale": 120,
+      "orders": "Battle orders\n\nCommander Lynn · HMS Sable\n19 June · 06:00:48 UTC · Hunt Petrel\n\nReturn deadline · 23 h 59 min 12 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda sunk) · Heavy upgrade spent\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 180 s left · Select Petrel in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 4×",
+      "preview": "Two hits with Single sink Petrel. Prep waits for resume. Launch manually.",
+      "buttons": {
+        "prepare": {
+          "x": 29,
+          "y": 343.484375,
+          "width": 183.640625,
+          "height": 82.640625
+        },
+        "cancel": {
+          "x": 29,
+          "y": 295.171875,
+          "width": 374,
+          "height": 40
+        }
+      },
+      "held": {
+        "time": 48,
+        "orders": [
+          "single"
+        ],
+        "selected": "P8",
+        "prepared": {
+          "id": "C04",
+          "kind": "single",
+          "readyAt": 52
+        },
+        "stock": "5 torpedoes · 1 VLS round",
+        "hash": "7c2ab4117fa9dbb9aaac35679233c33dbda371b5ee21c2d2fdd17083585f525c"
+      },
+      "released": {
+        "time": 48,
+        "orders": [
+          "single",
+          "cancel"
+        ],
+        "selected": "P8",
+        "stock": "5 torpedoes · 1 VLS round",
+        "hash": "652526f7f5252b2f69e15228f5f58961dee72f81a71856a92f25f8aca69d88cc"
+      }
+    },
+    {
+      "id": "1920-0",
+      "scale": 150,
+      "orders": "Battle orders\n\nCommander Lynn · HMS Sable\n19 June · 06:00:48 UTC · Hunt Petrel\n\nReturn deadline · 23 h 59 min 12 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda sunk) · Heavy upgrade spent\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 180 s left · Select Petrel in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 4×",
+      "preview": "Two hits with Single sink Petrel. Prep waits for resume. Launch manually.",
+      "buttons": {
+        "prepare": {
+          "x": 29,
+          "y": 411.546875,
+          "width": 182.796875,
+          "height": 99.28125
+        },
+        "cancel": {
+          "x": 29,
+          "y": 351.15625,
+          "width": 374,
+          "height": 44.796875
+        }
+      },
+      "held": {
+        "time": 48,
+        "orders": [
+          "single"
+        ],
+        "selected": "P8",
+        "prepared": {
+          "id": "C04",
+          "kind": "single",
+          "readyAt": 52
+        },
+        "stock": "5 torpedoes · 1 VLS round",
+        "hash": "7c2ab4117fa9dbb9aaac35679233c33dbda371b5ee21c2d2fdd17083585f525c"
+      },
+      "released": {
+        "time": 48,
+        "orders": [
+          "single",
+          "cancel"
+        ],
+        "selected": "P8",
+        "stock": "5 torpedoes · 1 VLS round",
+        "hash": "652526f7f5252b2f69e15228f5f58961dee72f81a71856a92f25f8aca69d88cc"
+      }
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,146 @@
+{
+  "sha256": "5cb6fd41dd1c667f6e56aa5ab49904151db60728c6b8e0802c44691965f0d6e8",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "rounds": [
+          "Prepare Single\n4 s prep\nDamage on hit",
+          "Prepare Heavy\n24 s prep\nSink on hit",
+          "Prepare VLS\n8 s prep · 1 left · Damage on hit"
+        ],
+        "overflow": 0,
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits with Single sink Kelda. VLS can replace one. Heavy spends your only upgrade. Prep waits for resume. Launch manually.",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "buttons": {
+        "prepare": {
+          "x": 29,
+          "y": 389.109375,
+          "width": 183.640625,
+          "height": 82.640625
+        },
+        "cancel": {
+          "x": 29,
+          "y": 320,
+          "width": 374,
+          "height": 40
+        }
+      },
+      "repeat": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "rounds": [],
+        "overflow": 0,
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single · Paused with game · Manual launch",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat"
+      },
+      "held": {
+        "time": 12,
+        "orders": [
+          "single"
+        ],
+        "selected": "P8",
+        "prepared": {
+          "id": "C05",
+          "kind": "single",
+          "readyAt": 16
+        },
+        "stock": "6 torpedoes · 1 VLS round",
+        "hash": "e8eaf917c37ff37b78110fe24318ff746ed712df1372bcb70bd073ce60f8ba9b"
+      },
+      "released": {
+        "time": 12,
+        "orders": [
+          "single",
+          "cancel"
+        ],
+        "selected": "P8",
+        "stock": "6 torpedoes · 1 VLS round",
+        "hash": "483ac013f60032fdd3b5e98a447b60f30391b663c25db8b6d827406aae86f283"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "rounds": [
+          "Prepare Single\n4 s prep\nDamage on hit",
+          "Prepare Heavy\n24 s prep\nSink on hit",
+          "Prepare VLS\n8 s prep · 1 left · Damage on hit"
+        ],
+        "overflow": 0,
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits with Single sink Kelda. VLS can replace one. Heavy spends your only upgrade. Prep waits for resume. Launch manually.",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "buttons": {
+        "prepare": {
+          "x": 29,
+          "y": 524.34375,
+          "width": 182.796875,
+          "height": 99.28125
+        },
+        "cancel": {
+          "x": 29,
+          "y": 383.15625,
+          "width": 374,
+          "height": 44.796875
+        }
+      },
+      "repeat": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "rounds": [],
+        "overflow": 0,
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single · Paused with game · Manual launch",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat"
+      },
+      "held": {
+        "time": 12,
+        "orders": [
+          "single"
+        ],
+        "selected": "P8",
+        "prepared": {
+          "id": "C05",
+          "kind": "single",
+          "readyAt": 16
+        },
+        "stock": "6 torpedoes · 1 VLS round",
+        "hash": "e8eaf917c37ff37b78110fe24318ff746ed712df1372bcb70bd073ce60f8ba9b"
+      },
+      "released": {
+        "time": 12,
+        "orders": [
+          "single",
+          "cancel"
+        ],
+        "selected": "P8",
+        "stock": "6 torpedoes · 1 VLS round",
+        "hash": "483ac013f60032fdd3b5e98a447b60f30391b663c25db8b6d827406aae86f283"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

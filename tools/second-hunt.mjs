@@ -187,6 +187,10 @@ async function play(width,height,scale,delay,mode='chart'){
         assert.equal(await p.locator('#weaponDrawer').evaluate(el=>el.scrollHeight-el.clientHeight),0)
       }
       await shot('contact')
+      if(process.argv.includes('--repeat')){
+        const {oneOrder}=await import('./one-order.mjs')
+        return await oneOrder(p,width,use,row,'C04',()=>shot('repeat'))
+      }
     }
     for(const t of camera?[92+delay]:[52,92+delay]){
       if(t>52&&delay)await advance(88+delay)

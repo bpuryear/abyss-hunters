@@ -1,0 +1,14 @@
+diff --git a/launch-panel.js b/launch-panel.js
+index 744274dc..359a0e95 100644
+--- a/launch-panel.js
++++ b/launch-panel.js
+@@ -42,7 +42,8 @@ function roundAdvice(s,v,paused){
+     'Your last Single leaves '+v.name+' afloat.'
+   else effect='Two hits with Single sink '+v.name+'.'+(vertical?' VLS can replace one.':'')
+   const cost=heavy?' Heavy spends your only upgrade.':''
+-  return effect+cost+(paused?' Prep waits for resume.':'')+' Launch manually.'
++  const limit=!v.loss&&(ammo>1||ammo===1&&vertical)?' One order at a time.':''
++  return effect+cost+limit+(paused?' Prep waits for resume.':'')+' Launch manually.'
+ }
+ const inventoryEffect={single:' · One hit',heavy:' · Two hits',vls:' · One surface hit'}
+ function roundCost(kind,b,effect=''){
