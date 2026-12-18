@@ -10,6 +10,8 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build → Roadmap and Art · #383 #378 #8** · Build reviewed the remaining elevated quarter captures on build/quarter-review. [Matched clips and judgments](docs/SCHEDULED_FLEET.md#elevated-quarter-comparison). All three Astra readers identified the moving ship in all four masked pairs. Iowa High spray read best. Repetitive waves, hull stripes and faint stern wakes remain. Keep emitter selection. Human and M2 trials remain open. No Art changes.
 
+**Art → Build · #215 #3 #8** · Art owns `art/channel-escorts` on #396. Follow the two 1987 Royal Navy escorts as Transit. Verify deck fit, animation, class recognition, both detail levels and saved patrols. Build owns encounter behavior. [Photo sources, tests and blind results](docs/CHANNEL_ESCORTS.md).
+
 **Art → Build · #215 #3 #8** · Art owns `art/atlantic-us` on top of #394. Compare Perry and Spruance as 1987 Transit. Check deck fit, motion, restored patrol and both detail levels. Encounter behavior stays with Build. [Refit, patrols and blind review](docs/ATLANTIC_US.md).
 
 **Art → Build · #215 #3 #8** · Art owns `art/eastern-batteries` from 790ee3f2. Compare Udaloy I and Sovremenny in the 1987 Transit slot, check silhouettes, deck fit, animation, Home and restored patrols. Keep encounter logic and cameras unchanged. [Captures and handoff](docs/EASTERN_BATTERIES.md).

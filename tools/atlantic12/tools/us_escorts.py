@@ -6,7 +6,7 @@ from mathutils import Vector as V
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from batteries import mk45, mk75, phalanx
-from batteries.rig import export_rig
+from batteries.rig import export_rig, place
 out=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path(__file__).resolve().parent.parent/'models'
 
 steel='899ba2'; ash='a2b1b6'; pale='bac8cc'; shade='627782'; deck='43535e'; black='222e37'; ink='112432'; glass='224457'; white='e4e6dd'; gold='f0b353'; orange='d65732'; red='8a433b'; rust='866351'
@@ -250,20 +250,8 @@ def elevate(point):
     pivots.append(point)
 
 
-def mount(artist,x,y,z,dx,dy,keys):
-    """Author facing local +Y, place at one of the four cardinal headings."""
-    start=len(v)
-    artist.draw(sys.modules[__name__])
-    assert len(limits)==3*len(mounts)+2 and start<limits[-2]<limits[-1]<len(v)
-    for i in range(start,len(v)):
-        a,b,c=v[i]
-        v[i]=(x+dy*a+dx*b,y-dx*a+dy*b,z+c)
-    limits.append(len(v))
-    a,b,h=pivots[-1]
-    entry=dict(base=[x,z,-y],joint=[dy*a+dx*b,h,dx*a-dy*b],
-               keys=[[t,yaw,(dx or dy)*pitch] for t,yaw,pitch in keys])
-    if dx:entry['side']=dx
-    mounts.append(entry)
+def mount(*args):
+    place(sys.modules[__name__],*args)
 
 
 def batteries():

@@ -3,7 +3,11 @@ import bpy,sys,random
 from math import pi,cos,sin,ceil
 from mathutils import Vector as V
 from pathlib import Path
-out=Path(__file__).resolve().parents[1]/'models'
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from batteries import mk8, seadart, seawolf, gcm
+from batteries.rig import export_rig, place
+out=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path(__file__).resolve().parents[1]/'models'
 out.mkdir(exist_ok=True)
 steel='97a5ac';silver='bbc5c6';snow='f4efe1';dk='27343b';black='19212a'; deck='506663';blue='304d5a';rim='73868d';grey='86959f';red='c74e32';rope='bc9465';hullred='823f38';rust='92614a'
 sides=(-1,1)
@@ -91,14 +95,39 @@ def body():
         for i in range(5):
             a=i*pi*.4
             line((s*3,-55,-3.7),(s*3+1.41*cos(a),-55,-3.7+1.41*sin(a)),.23,rope,5,1.45)
-        # Pennant lettering follows the shell plating
+        # Chamfered pennants follow the flare of the shell. The lower band
+        # crosses the plating seam, so project both ends of every stroke.
         for j,letter in enumerate('D88' if D else 'F88'):
-            for row,bits in enumerate(dict(D=[6,5,5,5,6],F=[7,4,6,4,4],**{'8':[7,5,7,5,7],'0':[7,5,5,5,7]})[letter]):
-                for col in range(3):
-                    if bits&(4>>col):
-                        y=21+s*(j*4+col-5)*.41
-                        z=4.49-row*.5
-                        face([(s*(beam(t)*(.971+.019*min(1,(h-.65)/(high(t)*.64-.65)))+.039),t,h) for t,h in [(y-.21,z-.51),(y+.21,z-.51),(y+.21,z),(y-.21,z)]][::s],black)
+            def paint(outline):
+                vertices=[]
+                for u,h in outline:
+                    y=21+s*((j-1)*1.58+u)
+                    z=2.06+h
+                    r=(z-.65)/(high(y)*.64-.65)
+                    width=.971+.019*min(1,r)+.01*max(0,r-1)*1.45
+                    vertices.append((s*(beam(y)*width+.036),y,z))
+                face(vertices[::s],black)
+            def loop(bottom,top,left,right):
+                def corners(inset):
+                    a,b=-.584+inset,.584-inset
+                    c,d=bottom+inset,top-inset
+                    l=max(0,left-inset*.56)
+                    r=max(0,right-inset*.56)
+                    return [(a+l,c),(b-r,c),(b,c+r),(b,d-r),
+                            (b-r,d),(a+l,d),(a,d-l),(a,c+l)]
+                outer,inner=corners(0),corners(.21)
+                for k in range(8):
+                    if outer[k-1]!=outer[k]:
+                        paint([outer[k-1],outer[k],inner[k],inner[k-1]])
+            if letter=='8':
+                loop(0,1.17,.174,.174)
+                loop(1.17,2.24,.174,.174)
+            elif letter=='D':
+                loop(0,2.24,0,.302)
+            else:
+                paint([(-.584,0),(-.364,0),(-.364,2.24),(-.584,2.24)])
+                for h,end in ((1.05,.43),(2.03,.584)):
+                    paint([(-.364,h),(end,h),(end,h+.21),(-.364,h+.21)])
     for s in sides:
         p=sec(L*s)
         for i in range(len(p)-1):
@@ -133,51 +162,84 @@ def bridge(y):
         B(s*6.32,y-2,10.57,.2,6.69,1.09,steel)
         B(s*5.51,y+1.31,10.57,1.74,.2,1.09,steel)
         R(s*6.3,y+1,11.67,.19,.28,red if s<0 else '2c967c')
+        for j in range(3):
+            B(s*3.88,y-1.95+j*.54,13.14,.72,.36,.34,grey,.04,top=silver)
         R(s*3.76,y-.6,13.13,.29,.62,rim)
         ball(s*3.76,y-.6,13.89,.47,snow)
         line((s*4.8,y-3.44,13),(s*5.73,y-3.61,20.1),.077,dk,5,.37)
     rail([(x,y+2.89,13.14) for x in [-4,-2,0,2,4]],.64)
-def mast(y,z,h,wide):
+def pole(y,z,h,wide):
+    # A pale, tapered base and narrow, dark upper pole. Keep the chart
+    # of the yards distinct on each of the four masts.
+    w=2.89 if wide else 2.36
     top=z+h
-    B(0,y,z-.02,4.7,5.7,h,(grey if wide else '425059'),.51,.43,-1.7)
-    for t in sides:
-        line((t*2.32,y,z),(t*1.09,y-1.7,top),.13,rim)
-        for p in [1,4,7,10]:
-            R(t*(2.46-p*.092),y-.1*p,z+p,.26,.39,silver,7)
-    B(0,y-1.7,top-1.6,2.56,2.94,1.78,dk,.34,.88)
-    B(0,y-1.7,top,4.83,3.89,.3,rim,.57)
-    for i in range(3):
-        a=top-2.58-i*2.51;b=y-1.51+i*.36;w=5+i*.75
+    B(0,y,z-.04,w,w*1.28,h*.5,steel,.32,.72,-.35)
+    B(0,y-.35,z+h*.5-.04,w*.72,w*.92,h*.5,dk,.22,.58,-.37)
+    for k in (-1,1):
+        for i in range(6):
+            line((.82*k,y+.84,z+.4+.43*i),(1.51*k,y+.84,z+.4+.43*i),.039,grey)
+    for i,t in enumerate((.57,.89)):
+        d=(4.36,6.04)[i] if wide else (2.53,4.9)[i]
+        a=top-h*(1-t)
+        b=y-.72*t
+        B(0,b,a,2*d,.59,.19,black)
         for s in sides:
-            line((0,b,a),(s*w,b,a),.215,steel,5,.54)
-            line((s*1,b,a-1.52),(s*w,b,a),.1)
-            line((s*w,b,a-.23),(s*w,b,a+1.58),.066,dk)
-            R(s*(w-.38),b,a,.28,.51,snow,7)
-            if i==2:
-                line((s*w,b,a),(s*1.5,b+12,z-1),.032,dk)
-                line((s*w,b,a),(s*1.5,b-12,z-1),.032,dk)
-    R(0,y-1.7,top+.29,.67,1.56,dk,8)
-    if wide:
-        B(0,y-1.7,top+1.68,9.6,1.64,3.32,dk,.16)
-        for x in range(-4,5):B(x,y-.84,top+1.71,.11,.11,3.31,rim)
-        for j in range(5):B(0,y-.84,top+1.74+.79*j,9.51,.11,.073,grey)
+            line((s*.5,b,a-1.88),(s*d*.94,b,a+.05),.108,dk)
+            line((s*d,b,a),(s*d,b,a+1.44),.057,rim)
+            line((s*d,b,a),(s*.33,y-.72,top+.48),.024,dk,3)
+            R(s*(d-.41),b,a,.17,.41,silver,6)
+        if i==0:
+            B(0,b-.79,a-.16,3.67,1.81,.19,dk,.25)
+            rail([(x,b-1.6,a+.03) for x in (-1.62,0,1.62)],.71)
+    R(0,y-.72,top-.04,1.04,.18,black,12)
+    R(0,y-.72,top,.16,4.68,dk,6,.38)
+    if wide and not D:
+        # Broadsword carried a small bar scanner above the yard.
+        R(0,y-.72,top+.17,.55,.83,grey,10)
+        B(0,y-.72,top+1,4.76,.78,.64,silver,.14)
+        B(0,y-.31,top+1.13,4.47,.06,.25,dk)
+        R(0,y-.72,top+2.11,.62,.13,dk)
+    elif not wide and D:
+        R(0,y-.72,top+.1,.52,.84,grey)
+        B(0,y-.72,top+.94,6.37,.89,.49,silver,.09)
+        B(0,y-.72,top+1.43,5.85,.59,.18,black)
     else:
-        for j in range(3):B(0,y-1.7,top+1.66+j*.49,7.3,.9,.4,black,.17)
-        line((0,y-1.7,top+1),(0,y-1.7,top+6.24),.13,black,6,.46)
-    rail([(x,y-3.61,top+.3) for x in range(-2,3)],.8)
+        B(0,y-.72,top+.41,2.7,.29,.21,black)
+        R(0,y-.72,top+1.64,.66,.11,dk,10)
+        for x in (-1.14,1.14):
+            R(x,y-.72,top+.62,.059,2.21,rim,5,.48)
+
+
+def grid():
+    # Separate Type 965 screen on its short platform behind the bridge.
+    y=13.16
+    B(0,y,10.29,3.02,3.41,4.37,steel,.32,.7)
+    B(0,y,14.63,4.27,3.25,.33,rim,.41,top=deck)
+    R(0,y,14.95,.62,1.91,grey,10)
+    rail([(x,y-1.49,14.97) for x in (-1.67,0,1.67)],.78)
+    B(0,y,16.76,8.23,.52,4.44,dk,.17)
+    for i in range(-5,6):
+        B(i*.8,y+.28,16.78,.077,.16,4.36,grey)
+        if i%2==0:
+            line((i*.8,y-.26,16.94),(i*.59,y-1.28,18.9),.086,black)
+            line((i*.8,y-.26,20.99),(i*.59,y-1.28,18.9),.086,black)
+    for i in range(7):B(0,y+.28,16.8+i*.719,8.17,.18,.076,rim)
+    B(0,y-1.27,18.78,5.42,.25,.19,dk)
+
+
 def stack(y):
     if not D:
         house(y+.4,7.68,9.15,11.5,2.75)
-        B(0,y,10.43,7.92,10.34,6.51,steel,.69,.89,-.62)
-        B(0,y-.62,16.94,7.05,9.21,1.21,black,.63,.98,-.12)
+        B(0,y,10.43,7.92,10.34,6.11,steel,1.56,.84,-.81)
+        B(0,y-.81,16.54,6.65,8.71,1.31,black,1.31,.94,-.18)
         for s in sides:
-            R(0,y-.74+s*2,18.15,1.85,.38,rim,12,top=black)
+            R(0,y-.99+s*1.87,17.85,1.79,.66,dk,14,.93,top=black)
             B(s*3.86,y+.7,11.16,.31,6.74,2.86,dk)
             for i in range(9):
                 B(s*4.02,y+.7,11.23+i*.32,.14,6.86,.13,grey)
             for a in sides:
-                line((s*4,y+.7+3.56*a,10.42),(s*3.56,y+.08+3.56*a,16.92),.16,silver)
-            B(s*3.65,y,15.18,.18,5.94,.51,black)
+                line((s*4,y+.7+3.56*a,10.42),(s*3.34,y-.11+3.56*a,16.54),.16,silver)
+            B(s*3.51,y-.34,15.18,.18,5.16,.51,black)
         return
     house(y,7.66,7.7,10,3.8)
     B(0,y,11.46,6.58,8.65,6.22,steel,1.43,.87,-1.61)
@@ -230,11 +292,15 @@ def fittings():
             for i in sides:
                 R(x,y+i*.4,z,.22,.64,dk,7)
                 R(x,y+i*.4,z+.64,.27,.12,grey,7)
-        line((s*.6,49,6.5),(s*.9,60,7.65),.112,dk)
+        # Chain leads sit on the rising foredeck.
+        for i in range(20):
+            y=49+i*.58
+            z=4.68+(y+24)*.013+(y-29)**2*.00165+.12
+            line((s*(.6+i*.015),y,z),(s*(.615+i*.015),y+.56,z+.065),.11,black if i%2 else dk,6)
         R(s*.72,54,6.57,.64,.97,grey)
         R(s*.72,54,7.54,.72,.19,dk)
         line((s*.74,61,7.58),(s*.74,61,8.78),.33,black,8)
-        boat(s*5.46,3 if D else -.48,8.14)
+        boat(s*5.46,4.48 if D else -4.25,8.14)
         rail([(s*6.43,y,7.68) for y in range(-15,28,3)])
         for y in [-12,-10,-8,11,13,15]:
             B(s*5.49,y,7.68,1.34,1.8,.79,grey,.19,top=silver)
@@ -249,18 +315,22 @@ def fittings():
     if D:
         house(5,4.93,12.8,47,2.75)
         bridge(22)
-        dome(20,13.14,2.13)
-        mast(12,10.33,13.66,True)
+        dome(20,13.14,1.97)
+        grid()
+        pole(7.43,10.33,14.56,True)
         stack(-5)
-        mast(-17,11.1,12.98,False)
+        pole(-17.88,11.1,12.38,False)
         house(-28,11.1,6.34,9,1.87)
         dome(-30,12.97,1.99)
-        R(0,44,5.83,2.49,.72,rim,14)
-        ball(0,44,7.41,2.23,silver,1.03,1.2,14)
-        line((0,45,8.33),(0,51,9.68),.26,grey,7,.61)
-        R(0,34,5.48,2.28,1.04,rim)
-        B(0,34,6.52,2.94,2.63,2.04,grey,.42)
-        for s in sides:line((s*1.7,31.46,8.12),(s*1.7,36.72,9.11),.36,silver,6)
+        # Service panels and the two reload hatches frame the launcher.
+        for x in (-1.22,1.22):
+            B(x,38.03,5.61,1.37,2.88,.24,rim,.11)
+            B(x,38.03,5.85,1.29,2.82,.065,steel,.09)
+            for a in (-1,1):
+                B(x+.64*a,38.03,5.911,.102,.4,.084,silver)
+            B(3.27*x,30.03,5.41,1.71,1.95,.53,steel,.11,top=grey)
+        R(0,44,5.61,1.64,.63,grey,20)
+        R(0,34,5.36,2.32,.43,steel,20)
     else:
         house(7,4.93,12.98,51,2.75)
         bridge(21)
@@ -268,46 +338,151 @@ def fittings():
             B(s*5.57,13.43,7.68,1.97,8.44,2.63,steel,.35,top=deck)
             for i in range(4):
                 B(s*6.55,10.82+1.64*i,9.21,.14,1.08,.57,blue)
-            rail([(s*6.4,9.85+2.32*i,10.31) for i in range(4)])
-            R(s*5.75,11.24,10.31,.52,1.13,grey)
-            ball(s*5.75,11.24,11.55,.76,snow)
-        house(28.6,7.68,7.48,7.68,2.44)
-        dome(28.6,10.12,1.58)
-        mast(10,10.33,15.16,True)
+            rail([(s*6.4,14.19+1.62*i,10.31) for i in range(3)])
+            R(s*5.75,15.52,10.31,.52,1.13,grey)
+            ball(s*5.75,15.52,11.55,.76,snow)
+        house(14.53,10.33,5.12,4.27,2.74)
+        tracker(14.53,13.07,1)
+        pole(7,10.33,14.24,True)
         stack(-10.2)
         house(-22.6,11.1,6.1,5.36,2.32)
-        B(0,-22.6,13.41,2.1,2.1,5.83,grey,.24,.54,-.52)
+        pole(-22.6,13.42,10.98,False)
         for a in sides:
-            ball(a*2.04,-22,14.21,1.09,snow)
-            line((0,-23,18.85),(a*4.04,-23,19.18),.15,steel)
-            line((a*4.04,-23,19.18),(a*4.04,-23,21.74),.068,dk)
-            line((0,-23,17),(a*4.04,-23,19.18),.105,grey)
-        line((0,-23,19.19),(0,-23,24.29),.16,dk,6,.37)
-        B(0,-23,20.4,4.01,.44,.36,silver)
-        B(0,-23,22,2.5,.28,.22,dk)
-        dome(-29,11.1,1.59)
-        for s in sides:
-            for i in range(2):
-                B(s*(2.5+i*1.84),36,5.52,1.59,6.39,2.19,grey,.15,top=silver)
-                B(s*(2.5+i*1.84),39.22,5.81,1.22,.09,1.57,dk)
-        for y,z in [(46,6.16),(-34.24,11.1)]:
-            R(0,y,z,1.61,1.28,rim)
-            B(0,y,z+1.28,4.12,2.48,1.92,steel,.21,top=silver)
-            B(0,y+1.24*(1 if y>0 else -1),z+1.52,3.75,.09,1.48,dk)
+            R(a*3.1,2.7,7.68,.38,6.04,rim)
+            ball(a*3.1,2.7,14.32,.86,snow)
+        tracker(-28,11.1,-1)
+        house(35.1,5.37,6.11,5.41,2.34)
+        R(0,35.46,7.71,1.05,.17,rim,16)
+        R(0,-34.24,11.1,1.05,.17,rim,16)
+        exocet()
+    galleries()
+
+
+def lamp(x,y,z):
+    # Bridge wing signalling lamp with yoke, dark louvres and a lens lip.
+    s=1 if x>0 else -1
+    R(x,y,z,.17,.54,grey)
+    for a in sides:
+        line((x,y,z+.49),(x,y+.35*a,z+.68),.059,rim)
+        line((x,y+.35*a,z+.68),(x,y+.35*a,z+1),.052,steel)
+    for a,b,r,c in [(-.36,.18,.32,grey),(.17,.22,.35,silver),(.22,.24,.29,blue)]:
+        line((x+s*a,y,z+.99),(x+s*b,y,z+.99),r,c,12)
+    for i in range(-2,3):
+        B(x+s*.25,y,z+.97+i*.095,.032,.53-.043*i*i,.035,dk)
+
+
+def tracker(y,z,direction):
+    # Exposed tilted tracker and backing on the frigate.
+    R(0,y,z,1.28,.22,rim,16)
+    R(0,y,z+.22,.69,.91,steel,12)
+    for s in sides:
+        B(s*.61,y,z+.91,.21,1.19,.89,grey,.08,.61)
+    line((-.81,y,z+1.64),(.81,y,z+1.64),.26,rim,10)
+    for a,b,r,c,t in [(-.34,.41,.69,rim,1.3),(.41,.7,.96,steel,1.05),(.7,.76,1,silver,.96),(.76,.78,.91,grey,1)]:
+        def point(v):return (0,y+direction*v*.83,z+1.64+v*.56)
+        line(point(a),point(b),r,c,16,t)
+
+
+def exocet():
+    # Four fixed, slightly splayed boxes on the raised forecastle rack.
+    for s in sides:
+        for i in range(2):
+            x=s*(.85+1.66*i)
+            for q in (-2.3,0,2.3):
+                B(x,43+q,5.71,1.21,.18,.94+.21*q,rim,.05)
+            start=len(P)
+            B(0,0,0,1.54,5.82,1.38,grey,.083,top=steel)
+            for t in sides:
+                B(0,t*2.93,.04,1.49,.09,1.31,silver,.05)
+                B(0,t*2.994,.136,1.27,.048,1.13,dk,.06)
+                B(0,t*3.021,.185,1.16,.023,1.03,rim,.06)
+                for a in (-.48,.48):
+                    B(a,t*3.038,.44,.086,.034,.44,grey)
+                for u in (.33,2.59):
+                    B(0,t*u,-.03,1.59,.107,1.44,silver,.05)
+            for j in range(start,len(P)):
+                a,b,h=P[j]
+                P[j]=(x+a+s*b*.042,43+.978*b-.207*h,6.64+.207*b+.978*h)
+
+
+def galleries():
+    for s in sides:
+        lamp(5.84*s,20,10.58)
+        y,z=(-1.87,11.46) if D else (11.76,10.31)
+        x=5.64*s
+        B(x,y,z-.27,3.93,4.44,.27,grey,.52,top=deck)
+        for t in sides:
+            yy=y+t*1.69
+            line((s*6.31,yy,z-1.55),(s*7.34,yy,z-.26),.128,steel,5)
+            rail([(s*a,y+t*2.09,z) for a in (4.39,5.84,7.11)],.66)
+            B(s*4.18,y+t*1.69,z,.53,.63,.72,grey,.047,top=silver)
+            B(s*4.18,y+t*1.69,z+.72,.57,.67,.08,steel,.042)
+        if D:
+            B(s*5.09,y,7.68,2.91,4.33,3.54,steel,.33,top=deck)
+            for j in range(5):
+                B(s*6.54,y,8.82+j*.21,.12,2.35,.106,rim)
+        for t in range(4):
+            B(s*7.44,y-.91+t*.61,z-.34,.105,.21,.08,silver)
+
+
+# Common deck artist interface. Hull coordinates include the original class
+# length correction. The mounts are placed afterwards in unscaled metres.
+add=face
+rod=line
+post=R
+ash='a6b5bb'
+pale='c5cdcd'
+shade=rim
+ink='101d26'
+
+def box(x,y,z,w,l,h,c=ash,k=0,top=None,dy=0,t=1):
+    B(x,y,z,w,l,h,c,k,t,dy,top)
+
+def loft(rows,c,top=None):
+    face(rows[0][::-1],c)
+    for a,b in zip(rows,rows[1:]):strip(a,b,c)
+    face(rows[-1],top or c)
+
+def train():
+    limits.append(len(P))
+
+def elevate(point):
+    limits.append(len(P))
+    pivots.append(point)
+
+def batteries():
+    def mount(*args):place(sys.modules[__name__],*args)
+    if D:
+        mount(mk8,0,44*scale,6.24,0,1,[(0,0,0),(2,18,11),(4,18,11),
+              (7,-21,15),(9,-21,15),(12,0,0)])
+        mount(seadart,0,34*scale,5.79,0,1,[(0,0,0),(3,-23,33),(5,-23,33),
+              (8,17,49),(9,17,49),(12,0,0)])
+    else:
+        mount(seawolf,0,35.46,7.88,0,1,[(0,0,0),(2,-19,12),(4,-19,12),
+              (8,26,7),(10,26,7),(12,0,0)])
+        mount(seawolf,0,-34.24,11.27,0,-1,[(0,0,0),(1,0,0),(4,22,9),(5,22,9),
+              (7,-19,14),(9,-19,14),(12,0,0)])
+    y,z=(-1.87*scale,11.46) if D else (11.76,10.31)
+    mount(gcm,5.64,y,z,1,0,[(0,0,0),(3,27,17),(4,27,17),(6,-21,7),
+          (8,-21,7),(11,0,0),(12,0,0)])
+    mount(gcm,-5.64,y,z,-1,0,[(0,0,0),(2,0,0),(4,19,11),(6,19,11),
+          (9,-27,21),(12,0,0)])
+
 def save(name):
     m=bpy.data.meshes.new(name)
     # Keep the hull centred, with a crosswind carrying the ensign to port.
-    points=[]
-    for x,y,z in P:
+    for i,(x,y,z) in enumerate(P):
         if z>7.79 and y<-65.3 and .0001<abs(x)<.04:
             x,y=y+65.38,-65.53-x
-        points.append((x,y*(125/131.5 if D else 1),z))
-    m.from_pydata(points,[],F)
+        P[i]=(x,y*scale,z)
+    batteries()
+    m.from_pydata(P,[],F)
     m.update()
-    paint=m.color_attributes.new(name='Paint',type='BYTE_COLOR',domain='POINT')
-    for v,c in zip(paint.data,C):v.color=c
+    paint=m.color_attributes.new(name='Paint',type='BYTE_COLOR',domain='CORNER')
+    for pixel,c in zip(paint.data,C):pixel.color=c
     uv=m.uv_layers.new(name='Planar')
     for p in m.polygons:
+        p.use_smooth=p.index in smooth
         axes=sorted(range(3),key=lambda i:abs(p.normal[i]))[:2]
         for j in p.loop_indices:
             v=m.vertices[m.loops[j].vertex_index].co
@@ -333,10 +508,9 @@ def save(name):
             v.region_3d.view_distance=115
             v.region_3d.view_location=(0,0,10)
             v.region_3d.view_rotation=V((1,.6,.36)).to_track_quat('Z','Y')
-    bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
-    bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_vertex_color='ACTIVE',export_animations=False)
-    print(name,sum(len(f)-2 for f in F))
+    bpy.context.view_layer.objects.active=ob
+    ob.select_set(True)
+    export_rig(ob,limits,mounts,out)
     if '--preview' in sys.argv:
         sc=bpy.context.scene
         sc.render.engine='CYCLES';sc.cycles.samples=4;sc.cycles.use_denoising=False
@@ -354,6 +528,9 @@ def save(name):
 for D in [True,False]:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     random.seed(42)
-    P=[]; F=[]; C=[]
+    P=v=[]; F=f=[]; C=[]
+    scale=125/131.5 if D else 1
+    limits,pivots,mounts=[],[],[]
+    smooth=set()
     body();flight();fittings()
     save('type42' if D else 'type22')
