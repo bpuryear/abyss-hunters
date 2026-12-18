@@ -1,7 +1,8 @@
-import {launchHold} from './incoming-watch.js'
+import {patchCause,patchOffer,patchBlocked} from './patch.js'
+import {incomingCall,evadeSeconds,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
-import {secondaryTarget,remainingPatrolTargets,battleObjective} from './captain-watch.js'
+import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from './captain-watch.js'
 import {targets,vlsLimit} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
@@ -49,7 +50,7 @@ function launchState(s,v){
   return {hold,ready,same,canLaunch:!!(ready&&same&&!hold&&available(s,v,prep.kind))}
 }
 
-export function preparedSummary(s){
+export function preparedSummary(s,horizon=0){
   const b=s.battle,prep=b.prepared
   if(!prep||!b.seen164?.[prep.id])return ''
   const {hold,ready,same,canLaunch}=launchState(s,s.contacts.find(v=>v.id===b.selected))
@@ -58,8 +59,39 @@ export function preparedSummary(s){
   const state=!ready?'Preparing · '+(prep.readyAt-s.time)+' s left':
     canLaunch?'Ready to launch':!same&&!hold?'Loaded · Reselect to launch':'Loaded · Launch suspended'
   const left=b.reportUntil?.[prep.id]-s.time
-  const expiry=left>0&&left<=Math.max(hold,2*updateSeconds)?' · Track expires in '+left+' s':''
+  const expiry=left>0&&left<=Math.max(hold,horizon,2*updateSeconds)?' · Track expires in '+left+' s':''
   return round+' · Target '+target+' · '+state+expiry
+}
+
+// Use the crew's published warning and the order's own report, even when
+// the captain has another contact selected. Evade never fires a loaded tube.
+export function battleAdvice(s){
+  const b=s.battle,warning=incomingCall(s)
+  const lines=[]
+  if(warning){
+    const [title,detail,decision]=warning
+    lines.push(title+' · '+detail+(decision?' Choose Evade on the chart. Evade blocks fire '+evadeSeconds+'s.':''))
+  }else if(b.incoming?.phase==='hit'&&b.incoming.at===b.lastOwn){
+    const offer=patchOffer(s)
+    if(offer){
+      const job=offer.unsafe?patchBlocked:offer.key[0].toUpperCase()+offer.key.slice(1)+' patch'
+      lines.push(patchCause(b)+' · '+job+' · '+offer.left+' s left')
+    }
+  }
+  if(holdingFire(b))return lines.concat(weaponBrief(s))
+  const horizon=warning?.[2]?evadeSeconds:launchHold(s)
+  const summary=preparedSummary(s,horizon)
+  if(summary){
+    const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
+    const updating=b.observation?.id===id&&b.observation.until<b.reportUntil?.[id]
+    const limit=left>0&&left<=horizon
+    lines.push(summary)
+    if(limit)lines.push(updating?'Track update in progress.':
+      'Under Evade the track expires before you can launch. Without an update the order cancels.')
+    else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
+      'Launch is manual in Weapons. Stand down keeps the round.')
+  }
+  return lines.length?lines:weaponBrief(s)
 }
 
 // A magazine choice spends nothing. Inspection and a crew order can

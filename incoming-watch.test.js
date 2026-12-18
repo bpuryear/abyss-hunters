@@ -1,3 +1,4 @@
+import {battleAdvice} from './launch-panel.js'
 import {threatCue} from './crew-audio.js'
 import test from 'node:test'
 import {incomingPass,incomingCall} from './incoming-watch.js'
@@ -285,4 +286,51 @@ test('incoming alert survives a simultaneous ready tone without revealing the ou
     until(hit+67)
     assert.equal(threatCue(s),undefined)
   }
+})
+
+for(const seed of [7,8])test('briefing waits for the crew to resolve a possible torpedo, seed '+seed,()=>{
+  const {s,hit,until,issue,reload}=patrol({seed})
+  until(hit+36)
+  issue('prepare','single')
+  until(hit+41)
+  const view=()=>battleAdvice(s).join(' ')
+  assert.match(view(),/Possible torpedo.*Unconfirmed.*Target Petrel/)
+  assert.doesNotMatch(view(),/Evade within|ended|impact|missed/)
+  until(hit+42)
+  if(seed===8){
+    assert.match(view(),/Warning ended.*No incoming torpedo confirmed/)
+    until(hit+50)
+    assert.doesNotMatch(view(),/Warning ended|Evade within/)
+  }else{
+    assert.match(view(),/Evade within 24s.*45s.*Ready to launch/)
+    issue('evade')
+    assert.match(view(),/Sable evading.*45s left.*Launch suspended/)
+    until(hit+66)
+    assert.match(view(),/missed Sable.*21s left/)
+    until(hit+87)
+    assert.match(view(),/Ready to launch/)
+    assert.doesNotMatch(view(),/suspended|blocks fire|missed Sable/)
+  }
+  reload()
+})
+
+test('Evade compares the assigned track with launch release, including an exact tie',()=>{
+  const {s,b,hit,until,issue}=patrol()
+  until(hit+36)
+  issue('prepare','single')
+  until(hit+42)
+  issue('select','P8')
+  for(const left of [44,45,46]){
+    b.reportUntil.C04=s.time+left
+    const before=structuredClone(s)
+    const brief=battleAdvice(s).join(' ')
+    assert.match(brief,/Target Petrel · Loaded · Reselect/)
+    assert.equal(brief.includes('Without an update'),left<=45)
+    assert.deepEqual(s,before)
+  }
+  b.reportUntil.C04=s.time+45
+  b.observation={id:'C04',station:'Track',until:s.time+12}
+  assert.match(battleAdvice(s).join(' '),/Track update in progress/)
+  b.observation.id='C05'
+  assert.match(battleAdvice(s).join(' '),/Without an update/)
 })

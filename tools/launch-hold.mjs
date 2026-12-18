@@ -22,7 +22,7 @@ report.browser=browser.version()
 async function play(width,height,scale,name){
   const raw=(await readFile('docs/evidence/incoming-watch/'+name+'.json','utf8')).trim()
   const {career,replay:{state:s,inputs}}=loadCaptain({getItem:()=>raw})
-  const row={width,height,scale,name,journal:hash(raw),samples:[]}
+  const row={width,height,scale,name,journal:hash(raw),samples:[],briefs:[]}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true})}]}
@@ -46,6 +46,38 @@ async function play(width,height,scale,name){
       respond(s)
     }
     if(!await p.isVisible(pause+'.active'))await use(pause)
+  }
+  async function brief(stage){
+    const time=await p.innerText('#clock')
+    await use('#patrolTaskNow')
+    await use('#patrolDesk [data-act=brief]')
+    const text=await p.innerText('#panel')
+    const overflow=await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight)
+    row.briefs.push({stage,time,text,overflow})
+    await shot('brief-'+stage)
+    await p.keyboard.press('Escape')
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
+    await use('#deskClose')
+    assert.equal(await p.innerText('#clock'),time)
+    assert.ok(await p.isVisible(pause+'.active'))
+    assert.equal(await read(),raw)
+    if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
+    if(!baseline){
+      assert.equal(overflow,0)
+      assert.match(text,/Single torpedo · Target Petrel/)
+      assert.doesNotMatch(text,/Prepare a round|Request a report/)
+      if(stage==='restored'){
+        const expected={close:/Evade within 7s.*Evade blocks fire 45s/,'evade-before':/Possible torpedo.*Unconfirmed/,'evade-after':/Torpedo missed Sable.*21s left/,'continue-after':/Torpedo hit Sable.*18 s left/}
+        assert.match(text,expected[name])
+      }else if(stage==='evading')assert.match(text,/Sable evading.*45s left/)
+      else if(stage==='missed')assert.match(text,/Torpedo missed Sable.*38s left/)
+      else if(stage==='last')assert.match(text,/Launch suspended/i)
+      else if(stage==='released'){
+        assert.match(text,/Ready to launch/)
+        assert.doesNotMatch(text,/Launch suspended|blocks Sable/)
+      }
+    }
+    return text
   }
   async function sample(stage){
     await p.clock.fastForward(100)
@@ -95,6 +127,7 @@ async function play(width,height,scale,name){
     assert.ok(await p.isVisible(pause+'.active'))
     await use('#ownWeapons')
     const restored=await sample('restored')
+    await brief('restored')
     assert.match(restored.target,/Order · Petrel/)
     assert.match(restored.stock,/5 torpedoes/)
     if(!baseline){
@@ -110,10 +143,13 @@ async function play(width,height,scale,name){
       await use('#crewCall [data-act=evade]')
       assert.ok(order(s,'evade'))
       record(inputs,s,'evade')
+      await brief('evading')
       await use('#ownWeapons')
       await advance(154)
       assert.equal(await p.innerText('#ownWeapons small'),'Hold · 38s')
       assert.match(await p.innerText('#crewCall'),/Torpedo missed Sable/)
+      await brief('missed')
+      await use('#ownWeapons')
       await p.keyboard.press('Escape')
       await use('[data-act=leaveCareer]')
       await use('[data-act=saveCaptainExit]')
@@ -147,11 +183,13 @@ async function play(width,height,scale,name){
       assert.doesNotMatch(restored.note,/Evading/)
     }
     await advance(174)
+    await brief('last')
     const last=await sample('last')
     assert.ok(last.disabled)
     if(!baseline)assert.equal(last.bank,'Hold · 1s')
     assert.match(last.action,/suspended · 1s/)
     await advance(175)
+    await brief('released')
     const ready=await sample('released')
     assert.ok(!ready.disabled)
     assert.match(ready.note,/Ready to launch/)
