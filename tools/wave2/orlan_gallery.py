@@ -5,7 +5,7 @@ from slip import *
 import orlan_rafts
 
 
-class Forward:
+class Shrouded:
     @staticmethod
     def draw(b):
         from batteries import ak630

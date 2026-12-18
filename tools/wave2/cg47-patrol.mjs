@@ -13,6 +13,7 @@
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
 // GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda, Kresta I or Kirov.
+// GALLERY=after or LIVE_GALLERY=after checks the port aft pair on Kirov.
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
@@ -127,14 +128,16 @@ const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
 const pairZ={kynda:-15.85,kresta1:-10.22,kirov:-43.2}[model]
 const hasPair=Number.isFinite(pairZ)&&!before&&!krestaParent
-const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,pairZ]}
+const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,pairZ],
+  after:['aftPair',-1,54]}
 const galleryOnly=Object.hasOwn(galleries,process.env.GALLERY)
 const [galleryView,gallerySide,galleryZ]=galleries[process.env.GALLERY||process.env.LIVE_GALLERY]??galleries[1]
+const aftPair=galleryView==='aftPair'
 const hasWing=['rommel','kresta2'].includes(model)&&!before
 const bridgeRun=process.env.LIVE_BRIDGE==='1'
 if(bridgeRun)assert.ok(hasWing&&!railRun)
 const galleryRun=Object.hasOwn(galleries,process.env.LIVE_GALLERY)
-if(galleryRun||galleryOnly)assert.ok(galleryView==='pairGallery'?hasPair:kiev)
+if(galleryRun||galleryOnly)assert.ok(aftPair?model==='kirov'&&!before:galleryView==='pairGallery'?hasPair:kiev)
 if(galleryRun)assert.ok(!before&&!railRun)
 const side=process.env.LIVE_PHALANX
 if(side)assert.ok(model==='kidd'&&['Port','Starboard'].includes(side)&&!before&&!railRun)
@@ -168,12 +171,17 @@ async function patrol(){
     const y=model==='forrestal'?63:66
     for(const h of [12,24])for(const end of [-7,7])landmarks.push([29.5,h,-y+end])
   }
+  function checkLandmarks(points){
+    assert.equal(points.length,landmarks.length)
+    for(const [x,y,z] of points)
+      assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
+  }
   const watched=[]
   if(phalanx){
     const i=asset.batteries.findIndex(m=>m.side===(side==='Port'?-1:1))
     assert.ok(i>=0)
     watched.push(i)
-  }else if(galleryRun){
+  }else if(galleryRun||aftPair){
     asset.batteries.forEach(({base,joint},i)=>{
       if(base[0]*gallerySide>0&&Math.abs(base[2]-galleryZ)<5){
         watched.push(i)
@@ -185,7 +193,7 @@ async function patrol(){
   if(model==='kresta2'&&!before)landmarks.push([6.37,10.1,-19],[5.8,17.1,-27.3],[7,15,-17])
   if(model==='rommel'&&!before)landmarks.push([6.4,12.3,-30],[4.4,12.8,-34],[5.85,8.8,-21],[6.8,1.74,-38.8])
   if(model==='kynda'&&!before&&!galleryRun)for(const x of [-4,4])for(const z of [-39,-29])landmarks.push([x,9,z])
-  if(model==='kirov'&&!before&&!galleryRun)landmarks.push([0,8.25,78],[0,11.92,78],[0,12,67],[0,15.67,67])
+  if(model==='kirov'&&!before&&!galleryRun&&!aftPair)landmarks.push([0,8.25,78],[0,11.92,78],[0,12,67],[0,15.67,67])
   if(support&&!before){
     const aft=asset.batteries.reduce((a,b)=>a.base[2]>b.base[2]?a:b)
     landmarks.push(asset.pin.slice(0,3),aft.base.map((v,i)=>v+aft.joint[i]))
@@ -336,8 +344,7 @@ async function patrol(){
     assert.equal(s.receives,shadow,name+' hull receiver')
     if(landmarks.length&&(galleryRun?name===galleryView:hasWing?name==='bridge':detail&&name!=='zoomed')){
       console.log(galleryRun?galleryView:hasWing?'bridge wing':nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
-      for(const [x,y,z] of s.landmarks)
-        assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
+      checkLandmarks(s.landmarks)
     }
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
@@ -375,12 +382,16 @@ async function patrol(){
   assert.deepEqual(paused.parts,moving.parts)
   await key('p')
   if(kresta||hasPair)assert.equal(await p.locator('#pairGalleryAngle:not([hidden])').count(),Number(hasPair))
+  const aftOption=p.locator('#aftPairAngle:not([hidden])')
+  if(model!=='kirov'||before)assert.equal(await aftOption.count(),0)
+  if(aftPair)assert.equal(await aftOption.textContent(),'Aft AK-630 pair')
   if(galleryOnly){
     await p.selectOption('#orbit',galleryView)
     for(const name of ['gallery','galleryWide']){
       if(name==='galleryWide')await p.locator('#sea').dispatchEvent('wheel',{deltaY:500})
       await tick(1200)
       assert.deepEqual(errors,[])
+      if(aftPair)checkLandmarks(await p.evaluate(()=>window.ship.landmarks))
       await p.screenshot({path:out+'/'+name+'.jpg',timeout:120000,quality:91})
     }
     if(galleryView==='portGallery'){
@@ -649,7 +660,7 @@ async function patrol(){
         assert.ok(s.samePose&&s.hullCasts&&s.receives)
         checkPhalanx(s)
         assert.equal(s.depthDraws,platform.depthDraws+i)
-        for(const [x,y,z] of s.landmarks)assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1)
+        checkLandmarks(s.landmarks)
         if(i===6)assert.notDeepEqual(s.mounts,platform.mounts)
         if(i===6)for(const gun of watched){
           assert.notEqual(s.mounts[2*gun],platform.mounts[2*gun])
