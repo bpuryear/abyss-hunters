@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22 #37 #6** · Build owns build/torpedo-impact-audio, main.js audio dispatch, crew-audio.js, sound.js and audio checks. Compare incoming torpedo and charge impacts, single breach, captions, mute, reload and unchanged Wolf journals.
+
 **Build → Roadmap · #487 #397 #395 #22** · [Who steers after Evade?](docs/ESCORT.md#who-steers-after-evade) on build/evade-helm. Both control readers questioned automatic steering, both final readers understood manual control and 45s hold. One thought a maneuver was needed. Eight chart runs matched except the cue, four camera paths matched port journals, 338 tests passed. Guided helm unit tested only. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #37 #22** · [Is Evade still committed after Continue?](docs/ESCORT.md#is-evade-still-committed-after-continue) on build/last-second. Eight runs paired 1× with restored 4×. Identical helm, Watch and outcome journals per choice. Four readers distinguished accepted vs unanswered. Both accepted readers unsure who steers. 227 tests passed. Shared files released on merge.
