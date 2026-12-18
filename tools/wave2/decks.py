@@ -25,12 +25,19 @@ def shell():
         z=H-1.3
         r=[(x,y,z),(x,y,z-4),(.6*x+.4*a,y-rake*.44,6),(a,y-rake,1),(a*.99,y-rake,-.9)]
         d=D*(1-.82*abs(u)**10)
+        if key=='nimitz' and u>0:
+            # Keep the forward boot-topping level into the stem. The forefoot
+            # retains enough depth to fair into the top of the sonar bulb.
+            d=D*(1-.58*u**10)
         for t,f in [(.93,.62),(.84,.85),(.64,.97),(.44,1)]:
             r.append((a*t,y-rake+7*f*abs(u)**7,-d*f))
         r += [(-i,j,k) for i,j,k in r[::-1]]
         if last:
             cs=[shade,steel,'82949c',black,'a24b3e',red,'793937','653638']
+            start=len(base.f)
             join(last,r,[deck]+cs+['543334']+cs[::-1])
+            if key=='nimitz':
+                smooth.extend(range(start+1,start+18))
             for s in sides:
                 for i in range(5):
                     t=random.random()*.89
@@ -41,8 +48,30 @@ def shell():
                         add([stain(t,f),stain(t,g),stain(t+m,g),stain(t+m,f)][::s],c)
         else:add(r[::-1],steel)
         last=r
-    add(last,steel)
-    oval(0,L-13,-D*.5,3,9,D*.39,red,14)
+    if key=='nimitz':
+        # End each strake separately. One non-planar cap over the raked stem
+        # can otherwise bridge the waterline and cut through the boot stripe.
+        for i,col in enumerate(cs):
+            add([last[i],last[-i-1],last[-i-2],last[i+1]],col)
+        rounded(0,L-13,-D*.53,3,9,D*.38,red)
+        # Recessed starboard and port anchor pockets, set into the flare.
+        for s in sides:
+            x=s*10.45
+            for shift,w,h,col in [(0,1.72,2.03,shade),(.06,1.42,1.7,ink),(.12,.66,.91,black)]:
+                oval(x+shift*s,147,12.95,.6,w,h,col,10)
+            rod((x+s*.76,147,13.32),(x+s*.76,146.86,10.98),.19,deck,6)
+            for a in sides:
+                rod((x+s*.76,146.86,11),(x+s*.76,146.86+a*.98,11.65),.24,deck,5,.5)
+        # Short stern gallery with a recessed opening and two rail runs.
+        box(0,-163.42,10.11,19.5,.54,3.83,shade)
+        for i in range(-4,5):
+            box(2.04*i,-163.72,10.45,1.76,.25,2.58,ink)
+        box(0,-164.1,10.1,20.23,2.91,.26,ash,.4,deck)
+        rail((-9.6,-165.44,10.36),(9.6,-165.44,10.36))
+        box(0,-163.92,13.71,20.16,2.59,.31,steel,.31,deck)
+    else:
+        add(last,steel)
+        oval(0,L-13,-D*.5,3,9,D*.39,red,14)
     for s in sides:
         for i in [1,2]:
             x=s*i*B*.29
@@ -64,12 +93,15 @@ def gallery():
             def edge(u,v,z):
                 return (flight(u,s)-v*s,u*L,H-z)
             stripe(*edge(a,.72,-.032),*edge(b,.72,0)[:2],.25,white)
-            if a<.63 and a>-.94:
+            if key!='nimitz' and a<.63 and a>-.94:
                 rod(edge(a,.26,1.64),edge(b,.26,1.64),.56,shade,4)
                 rod(edge(a,.13,.72),edge(b,.13,.72),.19,pale,4)
                 for j in range(int((b-a)*L/4)):
                     u=a+(j+.45)*4/L
                     box(*edge(u,.18,1.23),.56,2,.67,pale if j%4 else orange)
+    if key=='nimitz':
+        from cvn68_gallery import draw
+        return draw(H,L,B,flight)
     for s in sides:
         for i in range(-14,14):
             a=i/17
@@ -186,7 +218,7 @@ def lattice(x,y,z,h,w):
         rod((x,y,z+h+1),(x+s*6,y,z+h*.51),.068,black,4)
 
 def island():
-    x,y,l,w={'nimitz':(27,-26,31,9),'kittyhawk':(26,-16,45,10),'forrestal':(25,3,50,11),'kiev':(8,-1,76,14)}[key]
+    x,y,l,w={'kittyhawk':(26,-16,45,10),'forrestal':(25,3,50,11),'kiev':(8,-1,76,14)}[key]
     z=H+10
     box(x,y,H,w,l,10.1,steel,.9,deck)
     for s in sides:
@@ -214,23 +246,20 @@ def island():
             for j in range(-5,6):
                 box(x+s*W*.51,a+j,b+1.97,.41,.16,1.43,steel)
                 box(x+j,a+s*7.67,b+1.97,.16,.54,1.43,steel)
-    lattice(x,Y-3,z+10.3,16 if key=='nimitz' else 13,3.14)
-    if key=='nimitz':
-        lattice(x,y-25,H,29,3.31)
+    lattice(x,Y-3,z+10.3,13,3.14)
+    sy=y-6
+    box(x,sy,z,w-1,16,11.2,ash,1.53,dy=-1.5,t=.91)
+    box(x,sy-1.5,z+11.2,w*.91,14.84,3.91,black,1.5,ink)
+    for s in sides:
+        post(x+s*w*.17,sy-1,z+15,1.67,.81,black)
+        for j in range(8):box(x+s*(w/2-.66-j*.03),sy,z+j+.4,.31,10,.5,deck)
+    if K:
+        lattice(x,y-27,z,17,3.74)
+    elif key=='kittyhawk':
+        lattice(x,y-20,z,12,2.41)
     else:
-        sy=y-6
-        box(x,sy,z,w-1,16,11.2,ash,1.53,dy=-1.5,t=.91)
-        box(x,sy-1.5,z+11.2,w*.91,14.84,3.91,black,1.5,ink)
-        for s in sides:
-            post(x+s*w*.17,sy-1,z+15,1.67,.81,black)
-            for j in range(8):box(x+s*(w/2-.66-j*.03),sy,z+j+.4,.31,10,.5,deck)
-        if K:
-            lattice(x,y-27,z,17,3.74)
-        elif key=='kittyhawk':
-            lattice(x,y-20,z,12,2.41)
-        else:
-            post(x,y-19,z,2,8,steel)
-            oval(x,y-19,z+9,3.7,3.7,3.4)
+        post(x,y-19,z,2,8,steel)
+        oval(x,y-19,z+9,3.7,3.7,3.4)
     for s in sides:
         for a,b in [(Y+1,z+10.4),(y-l/2+2,z)]:
             X=x+s*(w/2+1)
@@ -264,7 +293,9 @@ def foredeck():
     box(4,-53,H,12,20,.22,ash,.33,deck)
 
 if __name__=='__main__':
-    for key,length,beam,H,D,number in [('nimitz',333,40.8,19.8,11.3,'69'),('forrestal',325,39.4,19.2,10.5,'59'),('kittyhawk',323.8,39.6,19.4,11.4,'63'),('kiev',273,31,16,9.5,'')]:
+    for key,length,beam,H,D,number in [('nimitz',333,40.8,19.8,11.3,'68'),('forrestal',325,39.4,19.2,10.5,'59'),('kittyhawk',323.8,39.6,19.4,11.4,'63'),('kiev',273,31,16,9.5,'')]:
+        selected=sys.argv[sys.argv.index('--')+2:]
+        if selected and key not in selected:continue
         K=key=='kiev'
         plan=plans[key]
         L=length/2
@@ -272,6 +303,13 @@ if __name__=='__main__':
         begin(key,length)
         shell()
         gallery()
+        if key=='nimitz':
+            import cvn68_deck,cvn68_island,cvn68_mounts
+            cvn68_deck.markings(H,L,flight)
+            pin=cvn68_island.draw(H)
+            cvn68_deck.air_group(H,tractor)
+            finish(*pin,cvn68_mounts.draw(H,L,flight))
+            continue
         paint()
         if K:foredeck()
         finish(*island())

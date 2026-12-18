@@ -1,4 +1,4 @@
-"""Check the cruiser rig in Blender at every baked frame."""
+"""Check each deck rig in Blender at every baked frame."""
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -9,6 +9,7 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'nimitz':[(1.01,.45),(.31,.331),(1.01,.45),(.31,.331),(.31,.331),(1.01,.45)],
     'ticonderoga':[(.49,1.17),(.53,.56),(.53,.56),(.49,1.17)],
 }
 
@@ -50,7 +51,7 @@ def check(ship):
             for f in set(j for i,j in hits):
                 for j in faces[b][f]:
                     v=b.data.vertices[j].co
-                    extent=v.z if a==hull else v.yz.length
+                    extent=v.z if a==hull else (v.xz.length if ship=='nimitz' else v.yz.length)
                     assert extent<=allowances[b.name],(info,extent)
                     limits[b.name]=max(extent,limits.get(b.name,0))
     # Coplanar bearings may touch only at some samples due to rounding.

@@ -3,6 +3,7 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
+**Art → Build · #215 #397 #8** · [Nimitz refit, exports and patrol checks](docs/CVN68.md) on art/cvn68 follows #405. Coastal drill 4 exercises six ambient AA assemblies and the ensign on the same hull. Preserve both hooks, the wide index reader and matching packer. The 20 aircraft are parked. All 2,077 combined tests passed on e87460cd. Parent Moss wording failure and native timing noted. Build owns integration.
 **Art → Build · #215 #397 #8** · [CG-47 refit, visual review and rig checks](docs/CG47.md) on art/cg47 follows #218. Encounter 4 preserves both the 12-second mount cycle and the two-second ensign. Retain both mesh hooks. Share the #398 battery helpers and adjust the pinned #403 audit before refreshing the combined snapshot. Native GPU verification remains open.
 
 

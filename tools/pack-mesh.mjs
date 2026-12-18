@@ -9,7 +9,7 @@ export function packMesh(mesh){
   assert(color&&normal&&g.index,'Expected indexed geometry with normals and linear vertex colors')
   assert(g.index.count>0&&g.index.count%3===0)
   assert(g.index.array.every(i=>i<position.count),'Vertex index outside mesh')
-  assert(position.count<65536&&color.count===position.count&&normal.count===position.count)
+  assert(color.count===position.count&&normal.count===position.count)
   // Preserve full positions. Normalized shorts retain dark paint tones.
   const n=new Int16Array(position.count*3),c=new Uint16Array(position.count*3)
   const tint=mesh.material.color.toArray()
@@ -21,7 +21,8 @@ export function packMesh(mesh){
       c[3*i+j]=Math.round(a*65535)
     }
   }
-  const arrays=[new Float32Array(position.array),n,c,new Uint16Array(g.index.array)]
+  const Index=position.count>65535?Uint32Array:Uint16Array
+  const arrays=[new Float32Array(position.array),n,c,new Index(g.index.array)]
   const binary=Buffer.concat(arrays.map(a=>Buffer.from(a.buffer)))
   const result={vertices:position.count,triangles:g.index.count/3,binary}
   if(g.attributes._battery)result.batteries=batteryRanges(mesh,g)
