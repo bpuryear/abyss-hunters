@@ -3817,7 +3817,7 @@ document.onkeydown=e=>{
       $('toggleAhead').click()
       return
     }
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, #ownWeapons, #ownSystems, #cameraToggle, #chartTools, #helm button, #helm input, #depthAhead button'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

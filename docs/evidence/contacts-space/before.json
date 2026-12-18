@@ -1,0 +1,449 @@
+{
+  "baseline": true,
+  "sha256": "d764ad17c460e95012116ef295dd4259944c4128788877203317f2aa3fdf0396",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "drill-1440-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1440-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1440-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1440-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1920-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1920-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1920-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1920-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": false,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": false,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

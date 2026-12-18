@@ -9,7 +9,8 @@ const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const out=process.env.OUT||'results/contact-cues',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const baseline=process.argv.includes('--baseline-space')
+const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,war){
   const name=[war?'war':'drill',width,scale].join('-'),run={name,checks:[]}
   report.runs.push(run)
@@ -28,6 +29,33 @@ async function play(width,height,scale,war){
   }))
   const open=async()=>{if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')}
   const close=async()=>{if(await p.isVisible('#patrolDesk'))await use('#deskClose')}
+  async function reopen(view){
+    const before=await read()
+    assert.ok(before.paused)
+    await open()
+    await press('Escape')
+    assert.equal(await p.locator('#contactToggle:focus').count(),1)
+    await press('Space')
+    const after=await read(),opened=await p.isVisible('#patrolDesk[data-page=Contacts]')
+    run.checks.push({view,action:'Escape then Space on Contacts',opened,before,after})
+    assert.equal(opened,!baseline)
+    if(baseline){
+      assert.equal(after.paused,false)
+      await use('[data-act=pause]')
+    }else{
+      assert.deepEqual(after,before)
+      await press('Escape')
+    }
+    if(war)assert.equal(await p.innerText('#ownWeapons small'),'Ready · Kelda')
+    if(view==='Chart'){
+      await p.locator('#map').focus()
+      assert.equal(await p.locator('#map:focus').count(),1)
+      await press('Space')
+      assert.equal((await read()).paused,false)
+      await press('Space')
+      assert.deepEqual(await read(),before)
+    }
+  }
   async function select(id,cue,input,mode){
     await open()
     const row=p.locator('#unitList [data-unit='+id+']')
@@ -71,9 +99,13 @@ async function play(width,height,scale,war){
       await p.clock.fastForward(100)
       if(!(await read()).paused)await press('Space')
     }
-    if(!await p.isVisible('#game.exterior #sea'))await press('v')
+    if(await p.isVisible('#game.exterior #sea'))await press('v')
+    await reopen('Chart')
+    await press('v')
     await p.clock.fastForward(100)
     await press('Home')
+    await reopen('Exterior')
+    if(baseline)return
     if(war){
       await use('#ownWeapons')
       assert.ok(await p.getByRole('region',{name:'Sable · Weapons',exact:true}).isVisible())
@@ -85,6 +117,10 @@ async function play(width,height,scale,war){
         await select('P8','Select only',input,'own')
         assert.equal(await p.innerText('#ownWeapons small'),'Loaded · Kelda')
         assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
+        await press('Home')
+        assert.equal(await p.locator('#unitList [data-unit=P8]').getAttribute('aria-pressed'),'true')
+        assert.equal(await p.innerText('#ownWeapons small'),'Loaded · Kelda')
+        assert.ok((await read()).paused)
         await shot(input+'-inspecting')
         const back=p.locator('[data-act=preparedContact]:visible')
         const {x,y,width:w,height:h}=await back.boundingBox()
