@@ -172,8 +172,24 @@ export function createSound() {
     voice.start(start)
     voice.stop(start + duration)
   }
-  function burst(out, hz, level, duration) {
-    hiss(envelope(out, level, ctx.currentTime, .004, duration), hz, .9, Math.random() * 6, duration)
+  function burst(out, hz, level, duration, delay=0) {
+    hiss(envelope(out, level, ctx.currentTime+delay, .004, duration), hz, .9, Math.random() * 6, duration+delay)
+  }
+  // Only after the public outcome. A rush across the stereo field continues
+  // on a miss, or cuts off at the hull. Pan is cinematic, never a bearing.
+  function torpedoRush(hit){
+    const t=ctx.currentTime,contact=.24,end=hit?.26:1.48
+    const travel=pan(master,-.65)
+    travel.pan.setValueAtTime(-.65,t)
+    travel.pan.linearRampToValueAtTime(0,t+contact)
+    if(!hit)travel.pan.linearRampToValueAtTime(.72,t+.78)
+    const wash=hiss(envelope(travel,1.2,t,contact,end),430,1.3,2,end)
+    wash.frequency.setValueAtTime(430,t)
+    wash.frequency.exponentialRampToValueAtTime(1260,t+contact)
+    if(!hit)wash.frequency.exponentialRampToValueAtTime(140,t+end)
+    note(travel,262,.14,0,end,hit?344:105,contact)
+    note(travel,524,.065,0,end,hit?688:210,contact)
+    return contact
   }
   function cue(name) {
     if (ctx.state === 'suspended') ctx.resume().catch(() => {})
@@ -230,8 +246,7 @@ export function createSound() {
       note(master,365,.13,.31,.23,449)
       note(master,480,.11,.62,.32,571)
     } else if (name === 'torpedoPass') {
-      note(pan(master,-.65),262,.085,0,.73,185)
-      note(pan(master,.65),184,.065,.38,.95,76)
+      torpedoRush(false)
     } else if (name === 'chargeSplash') {
       burst(master,540,.48,.37)
       burst(master,1040,.25,.91)
@@ -241,14 +256,21 @@ export function createSound() {
       burst(master,118,1.55,1.22)
       note(master,73,.24,.01,1.35,32)
       note(pan(master,.5),104,.085,.24,1.6,47,.09)
-    } else if (name === 'breach') {
+    } else if (name === 'breach' || name === 'torpedoHit') {
+      const delay=name==='torpedoHit'?torpedoRush(true):0
+      if(delay){
+        burst(master,155,1.45,.82,delay)
+        note(master,126,.32,delay,.76,43,.006)
+        note(master,88,.21,delay+.16,1.32,38,.028)
+        note(master,186,.085,delay+.22,.88,114,.016)
+      }
       // Leave the alarm to the automatic hull-loss alert.
-      burst(master, 870, 1.08, .29)
-      note(master, 324, .23, 0, .44, 76, .003)
-      note(master, 509, .10, .036, .74, 366)
+      burst(master, 870, 1.08, .29, delay)
+      note(master, 324, .23, delay, .44, 76, .003)
+      note(master, 509, .10, delay+.036, .74, 366)
       for (const side of [-1, 1]) {
-        const spray = envelope(pan(master, side * .74), .72, ctx.currentTime, .23, 3)
-        hiss(spray, 1600 + side * 350, .68, 3 + side, 3)
+        const spray = envelope(pan(master, side * .74), .72, ctx.currentTime+delay, .23, 3)
+        hiss(spray, 1600 + side * 350, .68, 3 + side, 3+delay)
       }
     } else if (name === 'secured') {
       for(const [i,hz] of [392,494,587].entries())note(master,hz,.079,.46+i*.135,.46)

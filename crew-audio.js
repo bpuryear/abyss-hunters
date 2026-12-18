@@ -30,7 +30,7 @@ export function crewCue(name, master, note, burst) {
 export function threatCue({time,battle:b}){
   if(!b?.career?.war)return
   const {incoming, response}=b
-  if(incoming?.at===time&&incoming.phase==='hit')return ['breach','Torpedo hit Sable']
+  if(incoming?.at===time&&incoming.phase==='hit')return ['torpedoHit','Torpedo hit Sable']
   if(response?.at===time&&response.outcome==='hit')return ['breach','Depth charges hit Sable']
   if(incoming?.confirmed===time)return ['incoming','Incoming torpedo confirmed']
   if(incoming?.at===time&&incoming.phase==='miss')return ['torpedoPass','Torpedo passed Sable']
@@ -40,4 +40,14 @@ export function threatCue({time,battle:b}){
   // outgoing impact still owns battle.cue and its own report.
   if(incoming?.phase==='possible'&&incoming.warning===time)return ['sonarPossible','Possible incoming torpedo']
   if(incoming?.phase==='ended'&&incoming.at===time)return ['sonarEnded','Incoming warning ended']
+}
+
+// A torpedo impact contains the shared hull breach. A simultaneous
+// unrelated cue (for example a ready tube) must still play.
+export function playBattleCues(s,sound){
+  const primary=s.battle?.cue
+  const [threat,label]=threatCue(s)??[]
+  if(primary&&primary!==threat&&!(primary==='breach'&&threat==='torpedoHit'))sound.cue(primary)
+  if(threat)sound.cue(threat)
+  return label
 }

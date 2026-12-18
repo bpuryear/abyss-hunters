@@ -3534,3 +3534,20 @@ OUT=results/eh-final node tools/last-second.mjs
 OUT=results/eh-views node tools/second-hunt.mjs --camera --hull
 node --test --test-concurrency=3 incoming-*.test.js crew-handoff.test.js evade-withdraw.test.js live-brief.test.js war-*.test.js *watch*.test.js launch-panel.test.js flight-*.test.js escort-*.test.js
 ```
+
+### Can I hear what hit Sable?
+
+#397 #22 #37 #6 · The previous mixer used one breach sound for incoming torpedoes and depth charges. Compare the [charge breach](evidence/impact-audio/breach.ogg), [torpedo passing](evidence/impact-audio/torpedoPass.ogg) and [torpedo hit](evidence/impact-audio/torpedoHit.ogg). The rush starts only on the public outcome tick. It sweeps past on a miss or cuts into a single breach after 240 ms on impact. Stereo motion gives no tactical bearing. The caption appears immediately.
+
+The first blind Astra listener swapped the two hits when the torpedo had only extra bass and resonance. Two fresh Astra listeners heard the revised mono clips in different orders and each identified all three. Both relied on the approach sound. The shared hull noise still sounds similar after impact. No human or laptop speaker comparison.
+
+[Offline stereo measurements](evidence/impact-audio/mix.json) used 44.1 kHz Chromium, seed 7 noise, paused background and 65% volume. Peak sample magnitude was 0.59 for the torpedo hit and 0 for mute. First half-second RMS through a one-pole 150 Hz low-pass was 0.0635 for the hit and 0.0184 for the charge. PCM varied slightly between renders even with the same seed. The control checks attack RMS within 5% of the archived mixer. These are signal checks only.
+
+[Eight gameplay runs](evidence/impact-audio/chart.json) with captions and audio enabled in-game and browser output muted matched [the earlier chart runs](evidence/evade-helm/chart.json) on all shared fields, including Watch, helm and journal hashes. Wolf seed 7 at 02:37, uninterrupted 1× or restored 4×, pointer 1440×900/120% and keyboard 1920×1080/150%. Oscillator starts on the outcome tick showed one rush and one breach on a [hit](evidence/impact-audio/hit.jpg), one rush alone on a [pass](evidence/impact-audio/pass.jpg).
+
+```sh
+npm run build && npm run offline
+node tools/impact-audio.mjs
+OUT=results/ti-end node tools/last-second.mjs --audio
+node --test --test-concurrency=3 audio*.test.js mixer*.test.js incoming-*.test.js crew-handoff.test.js evade-withdraw.test.js live-brief.test.js war-*.test.js *watch*.test.js launch-panel.test.js flight-*.test.js escort-*.test.js
+```

@@ -1,4 +1,4 @@
-import {threatCue} from './crew-audio.js'
+import {playBattleCues} from './crew-audio.js'
 import {mountScope} from './patrol-scope.js'
 import {canViewFlight} from './flight-pass.js'
 import {warInventory} from './war-patrol.js'
@@ -4163,13 +4163,8 @@ function tick(){
   if(s.single)review.push(reviewFrame(s,patchExpiry))
   render?.sample(s)
   breaches.sample(s)
-  if(s.battle?.cue)sound.cue(s.battle.cue)
-  const threat=threatCue(s)
-  if(threat){
-    const [cue,label]=threat
-    if(s.battle.cue!==cue)sound.cue(cue)
-    showCrewCaption(crewCue?label+' · '+s.battle.watchNote:label)
-  }
+  const label=playBattleCues(s,sound)
+  if(label)showCrewCaption(crewCue?label+' · '+s.battle.watchNote:label)
   if(inWake()&&s.battle.weapon?.end===s.time&&rate>1){cancelSeek();rate=1;acc=0}
   if(s.single&&!s.battle.career?.war&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){

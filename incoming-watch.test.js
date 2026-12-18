@@ -3,7 +3,7 @@ import {warHint} from './captain-flow.js'
 import {watchView} from './watch-view.js'
 import {full} from './integrity.js'
 import {battleAdvice} from './launch-panel.js'
-import {threatCue} from './crew-audio.js'
+import {playBattleCues,threatCue} from './crew-audio.js'
 import test from 'node:test'
 import {incomingPass,incomingCall} from './incoming-watch.js'
 import {watchEntries} from './watch-history.js'
@@ -288,11 +288,17 @@ test('incoming alert survives a simultaneous ready tone without revealing the ou
     until(hit+42)
     assert.equal(b.cue,'tubeReady')
     assert.deepEqual(threatCue(s),['incoming','Incoming torpedo confirmed'])
+    const heard=[],sound={cue:name=>heard.push(name)}
+    assert.equal(playBattleCues(s,sound),'Incoming torpedo confirmed')
+    assert.deepEqual(heard,['tubeReady','incoming'])
     if(evade)issue('evade')
     until(hit+43)
     assert.equal(threatCue(s),undefined)
     until(hit+66)
-    assert.deepEqual(threatCue(s),evade?['torpedoPass','Torpedo passed Sable']:['breach','Torpedo hit Sable'])
+    assert.deepEqual(threatCue(s),evade?['torpedoPass','Torpedo passed Sable']:['torpedoHit','Torpedo hit Sable'])
+    heard.length=0
+    assert.equal(playBattleCues(s,sound),evade?'Torpedo passed Sable':'Torpedo hit Sable')
+    assert.deepEqual(heard,[evade?'torpedoPass':'torpedoHit'])
     reload()
     until(hit+67)
     assert.equal(threatCue(s),undefined)

@@ -7,6 +7,7 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 import {wolfHuntJournal} from './wolf-hunt-journal.mjs'
 
 const {BUILD='dist/Abyss.html',OUT='results/last-second'}=process.env
+const audio=process.argv.includes('--audio')
 const body=await readFile(BUILD),url='http://localhost/play'
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const raw=wolfHuntJournal(157,{evadeAt:Infinity})
@@ -16,8 +17,18 @@ await mkdir(OUT,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 async function play(width,height,scale,evade,reload){
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true,assist:true})}]}
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:!audio,captions:audio,reduceMotion:true,assist:true})}]}
   ]}})
+  if(audio)await p.addInitScript(()=>{
+    // Observe the production oscillators without changing scheduling or gain.
+    window.tones=[]
+    const start=OscillatorNode.prototype.start
+    OscillatorNode.prototype.start=function(...args){
+      const hz=this.frequency.value
+      if(args.length)window.tones.push(hz)
+      return start.apply(this,args)
+    }
+  })
   const id=[width,evade?'evade':'wait',reload?'reload':'direct'].join('-')
   const row={id,width,height,scale,evade,reload}
   report.runs.push(row)
@@ -60,6 +71,7 @@ async function play(width,height,scale,evade,reload){
   }
   row.rate=await p.innerText(rate)
   assert.equal(row.rate,reload?'4×':'1×')
+  if(audio)await p.evaluate(()=>{window.tones=[]})
   await use(pause)
   await p.clock.fastForward(reload&&evade?250:1000)
   row.clock=await p.innerText('#clock')
@@ -68,6 +80,13 @@ async function play(width,height,scale,evade,reload){
   if(reload&&!evade)assert.ok(row.autoPaused)
   if(!row.autoPaused)await use(pause)
   row.after=await p.innerText('#crewCall')
+  if(audio){
+    row.caption=await p.innerText('#crewCaption')
+    row.tones=await p.evaluate(()=>window.tones)
+    console.log(id,row.caption,row.tones)
+    assert.equal(row.caption,evade?'Crew · Torpedo passed Sable':'Crew · Torpedo hit Sable')
+    assert.deepEqual(row.tones.filter(x=>[126,324,509,262].includes(x)),evade?[262]:[262,126,324,509])
+  }
   row.helm=await p.innerText('#helm')
   assert.match(row.after,evade?/Torpedo missed Sable/ : /Trim/)
   if(reload)await shot('outcome')
