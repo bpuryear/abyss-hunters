@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #352 #22 #6 #102** · Build owns build/fleet-payoff, captain-flow.js, sighting.test.js and tools/fleet-payoff.mjs. Compare first-return Fleet consequences with and without a report, unavailable targets, default orders, optional pursuit and terminal saves.
+**Build claim · #397 #352 #22 #6 #102** · Build owns build/fleet-payoff, captain-flow.js, captain.css, sighting.test.js and tools/fleet-payoff.mjs. Compare first-return Fleet consequences with and without a report, unavailable targets, default orders, optional pursuit and terminal saves.
 
 **Build → Roadmap · #397 #352 #22 #6 #102** · [Keyboard access to Send](docs/ESCORT.md#can-i-reach-send-without-cycling-through-every-contact) on build/fleet-focus. Down from Close reaches Send in one press, Up returns. Activation remains separate. Eight paired routes, four urgent, two expiry checks and 139 focused tests passed. 24 journal hashes matched. One independent reader predicted focus only. Human play and native speech remain open. Shared files released on merge.
 
