@@ -48,6 +48,10 @@ async function play(width,height,scale,war){
     run.checks.push({id,cue,input,before,after})
     assert.deepEqual(after,{...before,mode})
     assert.equal(await row.getAttribute('aria-pressed'),'true')
+    const current=war?'Selected':'Select & view'
+    assert.equal(await row.locator('i').innerText(),current)
+    assert.equal(await p.getByRole('button',{name:new RegExp(current),pressed:true}).and(row).count(),1)
+    if(war)assert.equal(await p.locator('#unitList [data-unit=C05] i').innerText(),'Select only')
     assert.equal(await p.locator('#helm .helmIdentity').isVisible(),true)
     assert.match(await p.innerText('#helm .helmIdentity'),/Sable/i)
     console.log(name,id,cue,input,mode)
@@ -70,7 +74,10 @@ async function play(width,height,scale,war){
     if(!await p.isVisible('#game.exterior #sea'))await press('v')
     await p.clock.fastForward(100)
     await press('Home')
-    if(war)await use('#ownWeapons')
+    if(war){
+      await use('#ownWeapons')
+      assert.ok(await p.getByRole('region',{name:'Sable · Weapons',exact:true}).isVisible())
+    }
     for(const input of ['pointer','keys']){
       if(war){
         const ready=await p.innerText('#ownWeapons small')
@@ -78,7 +85,10 @@ async function play(width,height,scale,war){
         await select('P8','Select only',input,'own')
         assert.equal(await p.innerText('#ownWeapons small'),'Loaded · Kelda')
         assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
+        await shot(input+'-inspecting')
         await use('[data-act=preparedContact]')
+        assert.equal(await p.innerText('#unitList [data-unit=C05] i'),'Selected')
+        assert.equal(await p.innerText('#unitList [data-unit=P8] i'),'Select only')
         assert.equal(await p.innerText('#ownWeapons small'),ready)
         assert.ok(await p.isVisible('[data-act=fire]:enabled'))
       }else{
@@ -98,6 +108,10 @@ async function play(width,height,scale,war){
       await close()
       await press('w')
       assert.equal((await read()).mode,'event')
+      // The already selected neutral must still describe the camera change.
+      await select('P8','Selected · Return to Sable','repeat-chase','own')
+      await close()
+      await press('w')
       await press('Home')
       assert.equal((await read()).mode,'own')
     }

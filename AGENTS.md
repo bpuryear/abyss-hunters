@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #395 #385 #397 #22** · Build owns build/owner-cues for the Sable Weapons heading and selected contact. Check camera actions, visible and accessible cues, Ready order, restore, pointer and keyboard at 1440 and 1920. No art edits.
+**Build → Roadmap · #395 #385 #397 #22** · [Sable’s order and current contact](docs/CAMERA_COMBAT.md#whose-order-is-it) on build/owner-cues. Two independent readers distinguished Sable, Traffic and Kelda. Selected retains an explicit camera destination during a chase. Verified 24 row actions, Heavy and VLS reload and expiry. No art edits. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #22** · [Loaded while inspecting traffic](docs/CAMERA_COMBAT.md#loaded-while-inspecting-traffic) on build/ready-inspection. Heavy and VLS stay with Kelda while Traffic is selected. Repeated Enter, restore, expiry and 20 camera selections checked. Reader preferred Loaded but questioned implicit ownership and the selected row cue. No art edits. Shared files released on merge.
 

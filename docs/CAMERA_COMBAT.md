@@ -263,7 +263,7 @@ Run `npm run offline` and then the following in Linux Chromium. Each report iden
 | Paused selection | Expected camera | Evidence |
 | --- | --- | --- |
 | Tern in an exterior drill | View Tern. Home returns to Sable. | [Select & view](evidence/one-helm/drill-1440-120-pointer.jpg) |
-| Traffic with Kelda ready | Keep the current view. The order remains Ready · Kelda. The inspected neutral has no enabled launch. | [Select only](evidence/one-helm/war-1440-120-pointer.jpg) |
+| Traffic with Kelda ready | Keep the current view. The order stays with Kelda. The inspected neutral has no enabled launch. | [Select only](evidence/one-helm/war-1440-120-pointer.jpg) |
 | Traffic during a weapon chase from Sable | Leave tracking for Sable. W can rejoin. | [Select & return to Sable](evidence/one-helm/war-1440-120-chase.jpg) |
 
 Two fresh Astra 6.3 readers independently reviewed the three states in opposite orders. Both predicted the camera changes, but both qualified the [chase destination](evidence/one-helm/early-chase.jpg) as probable. The final cue names Sable when the underlying view is Sable. Other underlying views retain “leave chase”. A third fresh reader identified all three final outcomes without that qualification. All three readers expected the order to remain with Kelda. Its persistence was inferred from the named target.
@@ -291,3 +291,18 @@ Run `node tools/observing-helm.mjs` for the [turn and reload](evidence/one-helm/
 Reid, Intercept Kelda, seed 7. Run `npm run offline`, then `node tools/contact-watch.mjs` and `node tools/contact-cues.mjs` with separate OUT directories. Compare [776fb468](evidence/ready-inspection/before.json) using --prior-ready with the [revised runs](evidence/ready-inspection/after.json) at 1440×900 120% and 1920×1080 100%. Heavy and VLS each restore the partial job and the completed load. The launch and stand-down branches use separate restores. The [camera replay](evidence/ready-inspection/cues.json) includes 20 selections across drill and war, pointer and keyboard, both sizes and both scales. The crew hold control in `launch-panel.test.js` is isolated.
 
 A first independent reader questioned the full meter and Ready badge with no Launch action. A second reader preferred the revised still and correctly identified the separate launch step. They found “Order · Kelda” implicit about ownership and “Select only” ambiguous on an already selected row. The meter still represents preparation progress. No human performance claim.
+
+## Whose order is it?
+
+#395 under #385, #397 and #22. The visible drawer heading and its accessible region name now agree on **Sable · Weapons**. In [Contacts](evidence/owner-cues/inspection.jpg), Royal Viking Star is selected for inspection. In Weapons, Sable has a Single loaded for Kelda. The captain can keep inspecting the neutral or select Kelda to enable launch. These cues use the existing selection and camera policy.
+
+| During the chase | Traffic row | Effect |
+| --- | --- | --- |
+| [Kelda selected](evidence/owner-cues/first.jpg) | Select & return to Sable | Inspect Royal Viking Star and leave the torpedo camera. |
+| [Traffic selected after W rejoins](evidence/owner-cues/repeat.jpg) | Selected · Return to Sable | Keep the same contact and leave the torpedo camera. |
+
+An independent Astra 6.3 reader preferred the [revised chart](evidence/owner-cues/chart.jpg) to [6a497f06](evidence/ready-inspection/1440-Heavy-ready.jpg). They identified Sable, the inspected ship and Kelda correctly. They predicted the return to Sable but questioned which ship was selected in the [intermediate chase](evidence/owner-cues/intermediate.jpg). That led to the separate wording for an already selected row.
+
+Run `npm run offline`, then `node tools/contact-cues.mjs` for the [camera checks](evidence/owner-cues/cues.json) and `node tools/contact-watch.mjs` for the [order checks](evidence/owner-cues/orders.json). The latter ran on the intermediate build before revising the selected chase text. Its Heavy, VLS and expiry records matched 6a497f06 at 1440×900 and 1920×1080. The camera replay compares pointer and Enter, paused time, helm orders, row names and the speed control at both sizes and both 100% and 120%. The alternative “Leave chase” wording is covered by a row test in `theatre-ui-mutations.test.js`.
+
+A second independent Astra 6.3 reader compared the three chase stills. They predicted Sable as helm owner and the return camera correctly in all three. They preferred “Selected · Return to Sable” when Traffic was already selected and described the earlier highlight as a possible hover state. These readings measure interpretation of stills. The 24 live selections used automated Chromium input. Human performance and native frame timing remain open.

@@ -44,9 +44,9 @@ function chart(){
   const close=control(),map=control(),chartSwitch=control()
   const controls={unitList:box,deskClose:close,map}
   const other={firstElementChild:{},classList:{toggle(){}},querySelector(){return {}}}
-  function render(){
+  function render(camera){
     writes.length=0
-    renderUnits(s,null,id=>controls[id]??other,key=>key==='chart'?chartSwitch:other)
+    renderUnits(s,null,id=>controls[id]??other,key=>key==='chart'?chartSwitch:other,true,camera)
     return writes
   }
   render()
@@ -128,4 +128,29 @@ test('an expired row outside the station returns focus to a visible chart contro
     render()
     assert.equal(box.ownerDocument.activeElement,exterior?chartSwitch:map)
   }
+})
+
+test('selection names the current contact without masking camera actions',()=>{
+  const {s,box,render}=chart()
+  const [first,second]=box.children
+  const cue=row=>row.firstElementChild.children[1].textContent
+  box.ownerDocument.activeElement=first
+  for(const [camera,selected,other] of [
+    ['keep','Selected','Select only'],
+    ['home','Selected · Return to Sable','Select & return to Sable'],
+    ['leave','Selected · Leave chase','Select & leave chase'],
+    ['observe','Select & view','Select & view'],
+    ['member','View','View']
+  ]){
+    render(()=>camera)
+    assert.equal(cue(first),selected)
+    assert.equal(cue(second),other)
+    assert.equal(box.ownerDocument.activeElement,first)
+    assert.equal(first.getAttribute('aria-pressed'),'true')
+  }
+  s.battle.selected=second.dataset.unit
+  render(()=>'keep')
+  assert.equal(cue(first),'Select only')
+  assert.equal(cue(second),'Selected')
+  assert.equal(box.ownerDocument.activeElement,first)
 })

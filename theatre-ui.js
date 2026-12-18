@@ -146,6 +146,9 @@ const contactActions={
   member:'View',observe:'Select & view',keep:'Select only',
   home:'Select & return to Sable',leave:'Select & leave chase'
 }
+const selectedActions={
+  keep:'Selected',home:'Selected · Return to Sable',leave:'Selected · Leave chase'
+}
 function updateUnitList(s,focusId,$,act,selected,contactCamera){
   const b=s.battle
   $('progress').hidden=true
@@ -209,7 +212,9 @@ function updateUnitList(s,focusId,$,act,selected,contactCamera){
     }
     const pressed=String(v.id===b.selected)
     const [label,cue]=row.firstElementChild.children
-    const action=contactCamera?contactActions[contactCamera(v.id)]:''
+    // A selected ship can still move the camera, especially during a chase.
+    const camera=contactCamera?.(v.id)
+    const action=(pressed==='true'?selectedActions[camera]:null)??contactActions[camera]??''
     if(label.textContent!==name)label.textContent=name
     if(cue.textContent!==action)cue.textContent=action
     if(row.children[1].textContent!==role)row.children[1].textContent=role
