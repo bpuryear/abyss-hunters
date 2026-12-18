@@ -213,7 +213,7 @@ export function warHint({career,replay,reports}){
   }
   return [
     boat+warOrders[b.career.mission].title+status+' · '+campaignStamp(s),
-    ...threats,preparedSummary(s),...withdrawalReport(s),
+    ...threats,preparedSummary(s,!offer&&incoming?.[2]?evadeSeconds:0),...withdrawalReport(s),
     ...summary,patrolRemaining(s),
     withdrawn&&!holdExplained&&'Hold fire until port',
     progress&&progress+' to end patrol via '+s.goal.name,jobs.join(b.pending?'\n':' · '),

@@ -1,3 +1,5 @@
+import {warHint} from './captain-flow.js'
+import {watchView} from './watch-view.js'
 import {full} from './integrity.js'
 import {battleAdvice} from './launch-panel.js'
 import {threatCue} from './crew-audio.js'
@@ -331,14 +333,20 @@ test('Evade compares the assigned track with launch release, including an exact 
     const before=structuredClone(s)
     const brief=readAdvice(s)
     assert.match(brief,/Target Petrel · Loaded · Reselect/)
-    assert.equal(brief.includes('Without an update'),left<=45)
+    for(const text of [brief,incomingCall(s)[1],warHint({career:{name:'Reid'},replay:{state:watchView(s)}})]){
+      assert.ok(text.includes(left<=45?'start Petrel update in Contacts within '+(left-13)+'s or the order cancels':'Evade now keeps the Petrel order'))
+      assert.doesNotMatch(text,/P8/)
+    }
     assert.deepEqual(s,before)
   }
   b.reportUntil.C04=s.time+45
   b.observation={id:'C04',station:'Track',until:s.time+12}
   assert.match(readAdvice(s),/Track update in progress/)
   b.observation.id='C05'
-  assert.match(readAdvice(s),/Without an update/)
+  assert.match(readAdvice(s),/Watch busy 12s.*Start Petrel update in Contacts within 32s/)
+  b.reportUntil.C04=s.time+24
+  assert.match(readAdvice(s),/Too late to update Petrel.*order cancels/)
+  assert.doesNotMatch(readAdvice(s),/Start Petrel update/)
 })
 
 test('an overlapping repair decision takes precedence over Evade until skipped',()=>{
@@ -359,4 +367,37 @@ test('an overlapping repair decision takes precedence over Evade until skipped',
   assert.doesNotMatch(readAdvice(s),/Patch takes|Evade within/)
   assert.ok(order(s,'declinePatch'))
   assert.match(readAdvice(s),/Evade within/)
+})
+
+for(const renew of [false,true])test('Petrel at the last update second · '+(renew?'renew':'expire'),()=>{
+  const {s,b,hit,until,issue,reject,reload}=patrol({delay:53})
+  until(hit)
+  issue('prepare','single')
+  until(183)
+  assert.equal(b.reportUntil.C04,228)
+  issue('evade')
+  assert.equal(b.incoming.resume,228)
+  until(207)
+  assert.equal(b.incoming.phase,'miss')
+  assert.match(incomingCall(s)[1],/Start Petrel update in Contacts within 8s/)
+  until(215)
+  const preview=()=>warHint({career:{name:'Reid'},replay:{state:watchView(s)}})
+  for(const text of [preview(),readAdvice(s),incomingCall(s)[1]])assert.match(text,/Start Petrel update in Contacts now/)
+  if(renew)issue('updateContact','C04')
+  until(216)
+  if(!renew)assert.equal(order(s,'updateContact','C04'),false)
+  for(const text of [preview(),readAdvice(s),incomingCall(s)[1]]){
+    assert.match(text,renew?/Track update in progress/:/Too late to update Petrel/)
+    assert.doesNotMatch(text,/Start Petrel update/)
+  }
+  reload()
+  until(227)
+  reject('fire')
+  until(228)
+  assert.equal(b.ammo,5)
+  assert.equal(!!b.prepared,renew)
+  if(renew)issue('fire')
+  else reject('fire')
+  assert.equal(b.ammo,renew?4:5)
+  reload()
 })

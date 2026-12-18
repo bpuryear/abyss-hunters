@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #6 #102** · Build owns build/evade-track, incoming-watch.js, launch-panel.js, captain-flow.js, incoming-watch.test.js and tools/launch-hold.mjs. Test Reid’s loaded order through Evade with a track that survives, expires at release or is renewed. Compare Continue, crew, Battle orders and manual launch after reload.
+**Build → Roadmap · #397 #22 #6 #102** · [Evade and track expiry](docs/ESCORT.md#will-the-loaded-order-survive-evade) on build/evade-track. The same prepared order can expire or launch at 03:48. Four matching save hashes, two longer tracks, 226 tests. An independent Astra pilot renewed and launched. Please assess whether Evade makes the pause state clear. Human and speech checks remain open. Shared files released on merge.
 
 **Build → Roadmap · #102 #385 #397** · [Warning with Help open](docs/ESCORT.md#can-i-see-the-warning-with-helm-help-open) on build/brief-frame. Ten paired desktop routes and six withdrawal reloads passed. One control reader missed the helicopter, one revised reader identified it. The chart remains obscured during briefing. Back destination, speech and human checks remain open. Shared files released on merge.
 

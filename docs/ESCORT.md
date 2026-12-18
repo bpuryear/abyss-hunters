@@ -2236,3 +2236,29 @@ BUILD=/path/to/control/dist/Abyss.html OUT=results/frame-old node tools/brief-re
 OUT=results/frame-wide node tools/brief-return.mjs
 OUT=results/frame-wide-crew node tools/crew-brief.mjs
 ```
+
+## Will the loaded order survive Evade?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#6](https://github.com/bpuryear/abyss-hunters/issues/6) · [#102](https://github.com/bpuryear/abyss-hunters/issues/102). Reid, seed 7, Hunt Petrel. The two timers in [the control](evidence/evade-track/control.jpg) both read 45 seconds. The patrol expires the track before a launch can be ordered on that tick. Continue, the [crew call and Weapons](evidence/evade-track/1440-expire-restored.jpg) and [Battle orders](evidence/evade-track/1920-expire-brief-restored.jpg) now explain how to keep the prepared shot. The calculation follows the public track on Sable’s order even while inspecting traffic. No change to combat, steering, inventory or saves.
+
+From the [03:03 decision](evidence/evade-track/decision.json), Evade immediately. The incoming weapon misses at 03:27. The 12-second update must finish before the 03:48 expiry. [03:35](evidence/evade-track/1920-expire-cutoff.jpg) is the last start. The simulation checks acceptance then and rejection at 03:36.
+
+| Choice at 03:03 | 03:48 | After save and reload |
+| --- | --- | --- |
+| Evade alone | [Order cancelled](evidence/evade-track/1440-expire-release.jpg) | [5 torpedoes](evidence/evade-track/1440-expire.json) |
+| Evade and start the Petrel update | [Launch unlocked](evidence/evade-track/1440-renew-release.jpg) | [4 after manual launch](evidence/evade-track/1440-renew.json) |
+
+All four [control](evidence/evade-track/control.json) and [revised](evidence/evade-track/report.json) journal hashes matched across pointer at 1440×900/120% and keyboard at 1920×1080/150%. The original control run preceded the additional 03:35 capture. [Two longer-lived tracks](evidence/evade-track/safe.json) at 02:27 retained the prepared order with 38 seconds of launch hold left at the miss. The focused suite passed 226 tests including the periscope, an occupied watch, a pending update and exact expiry. Production and offline builds passed.
+
+An independent Astra pilot used Evade and Update while paused at 03:03, advanced through reports with N and launched at 03:48. They used injected CSS zoom, which pushed the toolbar offscreen. The pilot verified the clock, warning and toolbar were visible together at 03:03 using native 120% text scaling at 1440×900. Advancing both saved branches in the simulation to 04:24 confirmed Petrel remained damaged without renewal and sank after the manual launch.
+
+Two independent Astra 6.3 readers each interpreted a single unlabeled chart. The control reader would have waited for release and checked whether launch was still available. The revised reader identified the 32-second update window and manual launch, but questioned whether Evade resumes time and how long the renewed report lasts. No human, speech or M2 claim.
+
+Build with `npm run build && npm run offline`. Use 5a58aadd as the control.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/evade-old node tools/launch-hold.mjs --tie --baseline
+OUT=results/evade-ship node tools/launch-hold.mjs --tie
+OUT=results/evade-safe node tools/launch-hold.mjs --late
+node --test --test-concurrency=2 incoming-*.test.js launch-panel.test.js live-brief.test.js crew-*.test.js escort-*.test.js war-*.test.js contact-watch.test.js
+```

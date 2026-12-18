@@ -1,3 +1,5 @@
+import {reportCovers,updateSeconds} from './contact-watch.js'
+
 // Fictional crew decisions on the patrol clock. The only inputs are
 // public impacts, the scenario and the captain's recorded order.
 function announce(s,report,line,cue){
@@ -59,15 +61,39 @@ export function incomingTick(s,report,random){
   }
 }
 
+// Expiry runs before the next launch input, even on the release tick.
+// Follow the tube's own public report while the captain inspects traffic.
+function evadeOrder(s,hold=0){
+  const b=s.battle,prep=b.prepared
+  if(!prep||!b.seen164?.[prep.id])return ''
+  const left=b.reportUntil?.[prep.id]-s.time
+  if(!(left>0))return ''
+  const target=s.contacts.find(v=>v.id===prep.id)
+  if(!target)return ''
+  const horizon=hold||evadeSeconds
+  if(left>horizon)return hold?'':' Evade now keeps the '+target.name+' order.'
+  if(reportCovers(s,target,horizon))return ' '+target.name+' · Track update in progress.'
+  const last=left-updateSeconds-1
+  const busy=b.observation?.until-s.time
+  if(last<0||busy>last)return ' Too late to update '+target.name+'. Order cancels at expiry.'
+  if(busy>0)return ' Watch busy '+busy+'s. Start '+target.name+' update in Contacts within '+last+'s to keep the order.'
+  const action=hold?' Start ':' If you evade, start '
+  return action+target.name+' update in Contacts '+(last?'within '+last+'s':'now')+' or the order cancels.'
+}
+
 export function incomingCall(s){
   const r=s.battle.incoming
   if(!r)return
   if(r.phase==='possible')return ['Sonar · Possible torpedo','Unconfirmed. Keep watch.']
   if(r.phase==='confirmed'&&!r.evaded)
-    return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.'+(s.battle.pending?' Launched weapon continues.':''),true]
+    return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.'+(s.battle.pending?' Launched weapon continues.':evadeOrder(s)),true]
   if(r.phase==='ended'&&s.time-r.at<8)return ['Warning ended','No incoming torpedo confirmed.']
-  if(launchHold(s))return [r.phase==='miss'?'Torpedo missed Sable · No second pass':'Sable evading · Torpedo incoming',
-    'Evade blocks Sable’s launches · '+launchHold(s)+'s left']
+  const hold=launchHold(s)
+  if(hold){
+    const note=evadeOrder(s,hold)
+    return [r.phase==='miss'?'Torpedo missed Sable · No second pass':'Sable evading · Torpedo incoming',
+      'Evade blocks Sable’s launches · '+hold+'s left'+(note?'.'+note:'')]
+  }
 }
 
 // A short, boat-relative exterior insert. No opponent pose or simulation

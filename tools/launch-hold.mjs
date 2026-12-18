@@ -5,6 +5,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
+import {startCareerPatrol} from '../captain-patrol.js'
 import {clock} from '../operations.js'
 import {respond} from '../combat-watch.js'
 import {order,step} from '../sim.js'
@@ -12,15 +13,33 @@ import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/launch-hold',url='http://localhost/play'
 const baseline=process.argv.includes('--baseline')
+const tie=process.argv.includes('--tie')
 const late=process.argv.includes('--late')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const report={baseline,late,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,tie,late,sha256:hash(body),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 report.browser=browser.version()
+function tieJournal(){
+  const s=startCareerPatrol('wolf'),inputs=[[0,'ocean207-2',0,'manual']]
+  for(const [t,key,value=null] of [[0,'survey','Sonar'],[12,'survey','Sonar'],[24,'survey','Sonar'],
+    [36,'survey','Sonar'],[48,'select','C04'],[101,'prepare','single'],[105,'fire'],[141,'prepare','single'],[183]]){
+    while(s.time<t){step(s);respond(s)}
+    if(!key)break
+    if(key==='select')s.battle.selected=value
+    else assert.ok(order(s,key,value))
+    record(inputs,s,key,value)
+  }
+  const store={raw:null,getItem(){return this.raw},setItem(_,v){this.raw=v}}
+  assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
+  assert.equal(s.battle.reportUntil.C04,s.time+45)
+  return store.raw
+}
+const decision=tie&&tieJournal()
+if(tie)await writeFile(out+'/decision.json',decision)
 async function play(width,height,scale,name){
-  const raw=(await readFile('docs/evidence/incoming-watch/'+name+'.json','utf8')).trim()
+  const raw=decision||(await readFile('docs/evidence/incoming-watch/'+name+'.json','utf8')).trim()
   const {career,replay:{state:s,inputs}}=loadCaptain({getItem:()=>raw})
   const row={width,height,scale,name,journal:hash(raw),samples:[],briefs:[]}
   report.runs.push(row)
@@ -72,14 +91,14 @@ async function play(width,height,scale,name){
     if(!baseline){
       assert.equal(overflow,0)
       const tone=stage==='released'||name==='evade-before'?null:
-        stage==='restored'&&['close','continue-after'].includes(name)?'danger':'hold'
+        stage==='restored'&&(tie||['close','continue-after'].includes(name))?'danger':'hold'
       assert.deepEqual(priority,tone?{tone,first:true,visible:true}:null)
-      assert.equal(text.includes('On the chart, Evade works while paused'),stage==='restored'&&name==='close')
+      assert.equal(text.includes('On the chart, Evade works while paused'),stage==='restored'&&(tie||name==='close'))
       assert.match(text,/Single torpedo · Target Petrel/)
       assert.doesNotMatch(text,/Prepare a round|Request a report/)
       if(stage==='restored'){
         const expected={close:/Evade within 7s.*blocks fire for 45s/,'evade-before':/Possible torpedo.*Unconfirmed/,'evade-after':/Torpedo missed Sable.*21s left/,'continue-after':/Torpedo hit Sable.*18 s left/}
-        assert.match(text,expected[name])
+        assert.match(text,tie?/Evade within 24s.*blocks fire for 45s/:expected[name])
       }else if(stage==='evading')assert.match(text,/Sable evading.*45s left/)
       else if(stage==='missed')assert.match(text,/Torpedo missed Sable.*38s left/)
       else if(stage==='last')assert.match(text,/Launch suspended/i)
@@ -123,7 +142,7 @@ async function play(width,height,scale,name){
     if(!baseline){
       assert.match(row.hint,/Single torpedo · Target Petrel · /)
       assert.match(row.hint,/1 VLS round aboard/)
-      assert.equal(row.hint.includes('Evade blocks fire 45s.'),name==='close')
+      assert.equal(row.hint.includes('Evade blocks fire 45s.'),tie||name==='close')
       assert.ok(await p.locator('#menuHint').evaluate(el=>{
         const range=document.createRange()
         range.selectNodeContents(el)
@@ -138,7 +157,64 @@ async function play(width,height,scale,name){
     assert.ok(await p.isVisible(pause+'.active'))
     await use('#ownWeapons')
     const restored=await sample('restored')
-    await brief('restored')
+    const track=await p.innerText('#orderTrack')
+    const advice=await brief('restored')
+    if(tie){
+      row.track=track
+      if(!baseline){
+        for(const line of [advice,restored.crew,row.hint])assert.match(line,/start Petrel update in Contacts within 32s or the order cancels/)
+        assert.match(row.hint,/Track expires in 45 s/)
+        assert.match(track,/Update in Contacts/)
+      }
+      await use('#crewCall [data-act=evade]')
+      assert.ok(order(s,'evade'))
+      record(inputs,s,'evade')
+      row.hold=await p.innerText('#crewCall')
+      if(!baseline)assert.match(row.hold,/Start Petrel update in Contacts within 32s/)
+      const renew=name==='renew'
+      if(renew){
+        await use('#contactToggle')
+        await use('[data-act=updateContact]')
+        assert.ok(order(s,'updateContact','C04'))
+        record(inputs,s,'updateContact','C04')
+        await use('#deskClose')
+      }
+      if(await p.isVisible('#weaponDrawer'))await use('#closeWeapons')
+      await advance(215)
+      row.cutoff=await p.innerText('#crewCall')
+      if(!baseline&&!renew)assert.match(row.cutoff,/Start Petrel update in Contacts now/)
+      await shot('cutoff')
+      await advance(228)
+      assert.equal(await p.innerText('#clock'),'03:48')
+      await use('#ownWeapons')
+      row.release=await p.innerText('#weaponDrawer')
+      await shot('release')
+      assert.equal(await p.isVisible(fire+':enabled'),renew)
+      if(renew){
+        await use(fire)
+        assert.ok(order(s,'fire'))
+        record(inputs,s,'fire')
+      }else assert.match(row.release,/expired/i)
+      assert.equal(s.battle.ammo,renew?4:5)
+      await p.keyboard.press('Escape')
+      if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer:visible')
+      const saved=await read(),store={raw,getItem(){return this.raw},setItem(_,v){this.raw=v}}
+      assert.ok(saveWar(career,[],s,inputs,raw,store).ok)
+      assert.equal(hash(saved),hash(store.raw))
+      row.saved=hash(saved)
+      await writeFile(out+'/'+width+'-'+name+'.json',saved)
+      await p.reload()
+      await use('#continueCareer')
+      await use('#ownWeapons')
+      assert.equal(await p.innerText('#clock'),'03:48')
+      assert.match(await p.innerText('#tubeStatus'),renew?/4 torpedoes/:/5 torpedoes/)
+      return
+    }
+    if(!baseline&&name==='close')for(const line of [row.hint,restored.crew,advice])assert.match(line,/Evade now keeps the Petrel order/)
+
     assert.match(restored.target,/Order · Petrel/)
     assert.match(restored.stock,/5 torpedoes/)
     if(!baseline){
@@ -228,7 +304,7 @@ async function play(width,height,scale,name){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]])
-    for(const name of late?['close']:['evade-after','close','evade-before','continue-after'])await play(...size,name)
+    for(const name of tie?['expire','renew']:late?['close']:['evade-after','close','evade-before','continue-after'])await play(...size,name)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

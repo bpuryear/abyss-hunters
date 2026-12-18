@@ -107,7 +107,8 @@ function orderTrack(s,prep,target,hold,canLaunch){
   const left=b.reportUntil?.[prep.id]-s.time
   if(!(left>0))return ''
   if(job?.id===prep.id)return 'Updating '+target.name+' · '+(job.until-s.time)+' s'
-  if(left>Math.max(hold,2*updateSeconds)){
+  const risk=b.incoming?.phase==='confirmed'&&!b.incoming.evaded&&!patchOffer(s)
+  if(left>Math.max(risk?evadeSeconds:hold,2*updateSeconds)){
     const card=b.reports166?.find(r=>r.id===prep.id)
     return card?.station==='Track'&&s.time-card.time<8?target.name+' track updated':''
   }
@@ -234,12 +235,13 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   if(summary){
     const sighting=quiet?sightingStatus(s):''
     const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
-    const updating=b.observation?.id===id&&b.observation.until<b.reportUntil?.[id]
-    const limit=left>0&&left<=horizon
     lines.push(summary)
-    if(limit)lines.push(updating?'Track update in progress.':
-      'Under Evade the track expires before you can launch. Without an update the order cancels.')
-    else if(scoping&&b.prepared.kind==='vls'){
+    // The crew call covers the update deadline before and during evasion.
+    if(left>0&&left<=horizon){
+      if(!reportCovers(s,b.prepared,horizon))lines.push('If the order cancels, Sable keeps the round.')
+      return {alert,lines}
+    }
+    if(scoping&&b.prepared.kind==='vls'){
       const select=b.selected===id?'then ':'reselect '+targets[id].name+' in Contacts, then '
       const hold=launchHold(s)?' Wait for evasion to end.':''
       lines.push('Close Orders, '+select+'leave lens ['+scopeKey+'].'+hold+' Launch manually in Weapons. Stand down keeps the round.')
