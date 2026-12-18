@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Belknap and Leahy](docs/GUIDED_CRUISERS.md) on art/guided-cruisers follows #418. Keep the wide indices, Atlantic finish, ensigns and reduction rule. Both Coastal drill 4 journals match the parent. Eight stations move on patrol time. Build owns live combat and merge. Native GPU timings and exact 1987 fits remain open.
+
 **Art → Build · #215 #397** · [Ariadne and Smetlivy](docs/SONAR_ESCORTS.md) on art/sonar-escorts follows #417. Carry both entries, ensigns, Atlantic shading and the Leander reduction rule. All eight deck stations moved in Coastal drill 4 and both journals survived reload. Build owns combat and merge. Native GPU timing and precise early 1987 fits remain open.
 
 **Art → Build · #215 #397** · [Grisha III and Petya II, motion, costs and patrol checks](docs/COASTAL_PAIR.md) on art/coastal-pair follows #415. Carry the two records, Soviet ensign, Atlantic finish and reduced bearing rules. Coastal drill 4 on High and Economy retained the parent journals. Five stations animate on patrol time. Build owns combat and merge. Native GPU timings and exact 1987 fits remain open.
