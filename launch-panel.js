@@ -9,7 +9,7 @@ import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from
 import {targets,vlsLimit} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
-import {roundNames as names,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
+import {roundNames as names,localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
 const costs={
   single:'One torpedo · one hit',
@@ -32,8 +32,13 @@ function idleOrders(s,released){
   const card=b.reports166?.find(r=>r.id==='C05')
   const kelda=current('C05')&&s.contacts.find(v=>v.id==='C05'&&v.loss!==2)
   const fleet=kelda&&card?.station==='Fleet'
-  const v=selected&&targets[selected.id]&&current(selected.id)&&selected.loss!==2?selected:kelda
-  if(v&&(available(s,v)||available(s,v,'vls'))){
+  const usable=v=>v&&(available(s,v)||available(s,v,'vls'))
+  const v=selected&&targets[selected.id]&&current(selected.id)&&usable(selected)?selected:kelda
+  if(selected&&selected!==v&&current(selected.id)){
+    const source=reportSource(s,selected)
+    if(source)lines.push('Selected · '+selected.name+' · '+source)
+  }
+  if(usable(v)){
     const left=b.reportUntil[v.id]-s.time
     const fits=Object.keys(names).some(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
     const next=!fits?'Track too short. Request a new report after expiry in Contacts.':
@@ -45,6 +50,7 @@ function idleOrders(s,released){
     const delay=receipt.time===receipt.observed?'':' · Accepted at '+clock(receipt.time)
     lines.push(sightingLabel(receipt)+delay+'.')
   }else if(localSighting(s,b.selected))lines.push('Sable’s report is unsent. In Contacts, choose '+sightingLabel()+'.')
+  else if(localKeldaReport(s))lines.push('Sable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.')
   else if(fleet&&v===kelda){
     const update=b.observation?.id==='C05'?'Sable is updating the track.':
       !b.observation&&b.reportUntil.C05-s.time>updateSeconds?'Update the track in Contacts to send Sable’s own sighting.':''

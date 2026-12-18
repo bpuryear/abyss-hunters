@@ -285,3 +285,38 @@ test('Fleet update advice ends at the 12 second cutoff and drops the expired tra
   assert.doesNotMatch(briefing(s),/Fleet · Kelda|cannot be sent back|Select Kelda/)
   assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
 })
+
+for(const mission of ['sweep','raider'])test(mission+' inspection keeps a local sighting separate from permission to send',()=>{
+  const s=savedBattle('sighting/'+mission+'-pursuit'),b=s.battle
+  const advance=t=>{while(s.time<t){step(s);respond(s)}}
+  assert.ok(order(s,'survey','Sonar'))
+  advance(12)
+  b.selected='C06'
+  assert.match(briefing(s),/Selected · Tern · Sonar.*Fleet · Kelda/)
+  assert.doesNotMatch(briefing(s),/unsent/)
+  b.selected='C05'
+  assert.ok(order(s,'updateContact','C05'))
+  advance(24)
+  for(const id of ['C06','P8']){
+    b.selected=id
+    const before=structuredClone(s)
+    assert.match(briefing(s),/Sable’s Kelda sighting is unsent.*Select Kelda in Contacts to send it to Fleet/)
+    assert.doesNotMatch(briefing(s),/choose Send|Choose a round/)
+    if(id==='P8')assert.doesNotMatch(briefing(s),/Tern|Royal Viking/)
+    assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+    assert.ok(!order(s,'submitSighting','C05'))
+    assert.deepEqual(s,before)
+  }
+  b.selected='C05'
+  assert.match(briefing(s),/choose Send Kelda/)
+  for(const t of [36,48]){
+    assert.ok(order(s,'survey','Sonar'))
+    advance(t)
+  }
+  b.selected='C04'
+  assert.match(briefing(s),/Selected · Petrel · Sonar.*Select Kelda in Contacts.*unsent/)
+  assert.doesNotMatch(briefing(s),/Request a report|Choose a round/)
+  assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+  advance(204)
+  assert.doesNotMatch(briefing(s),/unsent|send it to Fleet/)
+})

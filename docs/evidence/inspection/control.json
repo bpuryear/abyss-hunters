@@ -1,0 +1,167 @@
+{
+  "prior": false,
+  "oldRows": false,
+  "checkSources": true,
+  "inspect": true,
+  "oldOrders": true,
+  "sha256": "5e8b5edc31b2cd927a09aec5fcc5ef57746761927322d62405f700f0b73dc45a",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "mixed": {
+        "text": "Kelda\nSelect only\nFleet · Boris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Select only Fleet · Boris Chilikin 168 seconds until report expires 17.60 km\":\n  - strong: Kelda\n  - text: Select only Fleet · Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      },
+      "pending": {
+        "text": "Kelda\nSelected\nFleet · Boris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Selected Fleet · Boris Chilikin 168 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Fleet · Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      },
+      "updated": {
+        "text": "Kelda\nSelected\nSable · Boris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Sable · Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Sable · Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      },
+      "inspection": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:24 UTC · Pursue Kelda\n\nReturn deadline · 23 h 59 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Select Kelda in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "commands": [
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "updateContact",
+          "C05"
+        ],
+        [
+          24,
+          "select",
+          "C06"
+        ],
+        [
+          24,
+          "select",
+          "C05"
+        ],
+        [
+          24,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "51f6857622f27cd46359f2db23edaafc224b3a34c8827af9918674f579933643",
+      "restored": {
+        "text": "Kelda\nSelected\nSable · Boris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Sable · Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Sable · Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 60,
+          "next": 66
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "mixed": {
+        "text": "Kelda\nSelect only\nFleet · Boris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Select only Fleet · Boris Chilikin 168 seconds until report expires 17.60 km\":\n  - strong: Kelda\n  - text: Select only Fleet · Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      },
+      "pending": {
+        "text": "Kelda\nSelected\nFleet · Boris Chilikin\n02:48\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n03:00\n17.72 km",
+        "name": "- button \"Kelda Selected Fleet · Boris Chilikin 168 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Fleet · Boris Chilikin\n  - time: Report expires in 02:48\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      },
+      "updated": {
+        "text": "Kelda\nSelected\nSable · Boris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Sable · Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Sable · Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      },
+      "inspection": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:24 UTC · Pursue Kelda\n\nReturn deadline · 23 h 59 min 36 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nKelda · Track · 180 s left · Select Kelda in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "commands": [
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "updateContact",
+          "C05"
+        ],
+        [
+          24,
+          "select",
+          "C06"
+        ],
+        [
+          24,
+          "select",
+          "C05"
+        ],
+        [
+          24,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "0e2315133301ef91c4f8a2d083e72bb48f9c5b05440c3fcc98f2ba5c38f62f8e",
+      "restored": {
+        "text": "Kelda\nSelected\nSable · Boris Chilikin\n03:00\n17.60 km",
+        "tern": "Tern\nSelect only\nSonar · Krivak I\n02:48\n17.72 km",
+        "name": "- button \"Kelda Selected Sable · Boris Chilikin 180 seconds until report expires 17.60 km\" [pressed]:\n  - strong: Kelda\n  - text: Selected Sable · Boris Chilikin\n  - time: Report expires in 03:00\n  - text: 17.60 km",
+        "geometry": {
+          "height": 123,
+          "next": 129
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

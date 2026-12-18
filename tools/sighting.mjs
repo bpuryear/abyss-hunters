@@ -12,7 +12,8 @@ import {clock} from '../operations.js'
 
 const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
-const oldRows=process.argv.includes('--old-rows'),checkSources=process.argv.includes('--sources')
+const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
+const oldRows=process.argv.includes('--old-rows'),checkSources=inspect||process.argv.includes('--sources')
 const prior=process.argv.includes('--prior-brief')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 function checkpoints(mission){
@@ -47,7 +48,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={prior,oldRows,checkSources,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -98,7 +99,13 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),before)
     assert.equal(await p.innerText('#clock'),time)
     assert.ok(await p.isVisible('[data-act=pause].active'))
-    if(time==='00:00'){
+    if(stage==='inspection'){
+      assert.equal(text.includes('unsent'),!oldOrders)
+      if(!oldOrders){
+        assert.match(text,/Selected · Tern · Sonar/)
+        assert.match(text,/Sable’s Kelda sighting is unsent.*Select Kelda in Contacts to send it to Fleet/)
+      }
+    }else if(time==='00:00'){
       if(prior)assert.match(text,/Request a report in Contacts/)
       else{
         assert.match(text,/Fleet · Kelda · Track · 180 s left/)
@@ -173,6 +180,16 @@ async function play(width,height,scale,method){
     await read('pending','Fleet','02:48')
     await advance(24)
     await read('updated','Sable','03:00')
+    if(inspect){
+      await use(row('C06'))
+      assert.ok(!await button.isVisible())
+      await use('#deskClose')
+      await brief('inspection')
+      await contacts()
+      assert.equal(await p.getAttribute(row('C06'),'aria-pressed'),'true')
+      assert.ok(!await button.isVisible())
+      await use(row('C05'))
+    }
     assert.ok(await button.isEnabled())
     await use('[data-act=submitSighting]')
     assert.ok(await button.isDisabled())
@@ -183,7 +200,8 @@ async function play(width,height,scale,method){
     await p.waitForSelector('#continueCareer:visible')
     const packet=await raw(),next=await slot()
     run.commands=next.replay.inputs.slice(1)
-    assert.deepEqual(run.commands,[[0,'survey','Sonar'],[12,'select','C05'],[12,'updateContact','C05'],[24,'submitSighting','C05']])
+    const selection=inspect?[[24,'select','C06'],[24,'select','C05']]:[]
+    assert.deepEqual(run.commands,[[0,'survey','Sonar'],[12,'select','C05'],[12,'updateContact','C05'],...selection,[24,'submitSighting','C05']])
     run.journal=createHash('sha256').update(packet).digest('hex')
     await p.reload()
     await resume(24)

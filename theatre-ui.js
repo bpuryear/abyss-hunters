@@ -1,3 +1,4 @@
+import {reportSource} from './contact-watch.js'
 import {contactStatus} from './contact-status.js'
 import {careerTask} from './captain-watch.js'
 import {inside as insideExit} from './battle.js'
@@ -202,8 +203,7 @@ function updateUnitList(s,focusId,$,act,selected,contactCamera){
     const left=b.reportUntil?.[v.id]-s.time
     // The watch header describes the last discovery, which may be a
     // different ship. Keep each live report's source on its own row.
-    const station=left>0&&b.career?.war&&v.role!=='Traffic'&&b.reports166?.find(r=>r.id===v.id)?.station
-    const source=station==='Track'?'Sable':station
+    const source=reportSource(s,v)
     const role=source?source+' · '+vessel:vessel
     timer.hidden=!(left>0)
     if(!timer.hidden){
