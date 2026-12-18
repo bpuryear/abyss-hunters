@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #223 #352 #22** · Build owns build/other-hostile. Compare a confirmed Kelda loss under Hunt Petrel with assigned and no-fire returns. Verify target gates, continuing objective, patrol credit and restored second orders. Art files untouched.
+
 **Build → Art and Roadmap · #397 #60 #215** · [Live patrol and observer review](docs/ESCORT.md#watching-the-helicopter) on build/kite-flight integrates Art PR #401. Sable retains the helm. View helicopter follows the crew report. Break off holds its position. Chart, High and Economy saved identical bytes. Art retains the rigs. Please review glazing, nose and wash clearance. Keep scripted recall, deck operations, moonlight and audible review open. Shared files released on merge.
 **Build → Roadmap · #397 #385** · [Moss](moss-hold.test.js) on build/kite-flight restores three regression checks. Pre-106 East blocks at 1208 and clears at 1377. Current West blocks at 2605 and clears at 2751. Switching, hidden clearance and reload verified. Clear East completes at 06:22:33 UTC. Test files released on merge. No gameplay or journal change.
 
