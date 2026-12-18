@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun,sovietMount,steamMount,mk42Mount,mk42bMount,mk10Mount,mk10bMount,singleMount,singlebMount,mk26Mount,sparrowMount,seacatMount,seadartMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,phalanxMount,sovietMount,steamMount,mk42Mount,mk42bMount,mk10Mount,mk10bMount,singleMount,singlebMount,mk26Mount,sparrowMount,seacatMount,seadartMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1084,11 +1084,15 @@ export function createOcean(canvas){
  const bridgeWing={base:[4.8,13.5,-21.8]}
  const rommelWing={base:[4.4,10.8,-31.8]}
  const aftGallery={base:[18.65,12.6,82.5]}
- const closeUps={gallery:unit=>unit?.model==='kiev'?aftGallery:null,bridge:unit=>unit?.model==='kresta2'?bridgeWing:unit?.model==='rommel'?rommelWing:null,steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
+ const closeUps={
+   phalanxPort:unit=>phalanxMount(unit,-1),
+   phalanxStarboard:unit=>phalanxMount(unit,1),
+   gallery:unit=>unit?.model==='kiev'?aftGallery:null,bridge:unit=>unit?.model==='kresta2'?bridgeWing:unit?.model==='rommel'?rommelWing:null,steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
  const sovietAngles=['shtorm','shtormb','volna','volnab','ak726','ak726b']
  for(const view of sovietAngles)closeUps[view]=unit=>sovietMount(unit,view)
  let deckDetail=false
  const poses={
+   phalanxPort:[-.63,.23,68],phalanxStarboard:[1.01,.25,65],
    gallery:[2.05,.185,130],bridge:[2.33,.185,158],shtorm:[-2.66,.225,70],shtormb:[.39,.25,70],
    volna:[-2.26,.26,66],volnab:[.87,.26,66],
    ak726:[-2.37,.21,68],ak726b:[.57,.25,68],
@@ -1726,10 +1730,10 @@ export function createOcean(canvas){
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
  render.isDeckPose=pose=>pose==='detail'||Object.hasOwn(closeUps,pose)
- render.sovietAngles=sovietAngles
+ render.mountAngles=[...sovietAngles,'phalanxPort','phalanxStarboard']
  render.hasGallery=unit=>!!closeUps.gallery(unit)
  render.hasBridge=unit=>!!closeUps.bridge(unit)
- render.hasSovietMount=(unit,view)=>!!sovietMount(unit,view)
+ render.hasMount=(unit,view)=>!!closeUps[view]?.(unit)
  render.hasSteam=unit=>!!steamMount(unit)
  render.hasMk42b=unit=>!!mk42bMount(unit)
  render.hasMk10=unit=>!!mk10Mount(unit)
