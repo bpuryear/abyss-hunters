@@ -5,41 +5,12 @@ import ak726, shtorm
 
 
 class CloseIn:
-    """Small-scale AK-630 with the rounded cheeks split at the jacket."""
+    """Beam version of the destroyer yard's rounded, rail-equipped AK-630."""
     @staticmethod
     def draw(b):
-        def course(z,r):
-            return [(r*cos(i*tau/12),r*sin(i*tau/12),z) for i in range(12)]
-        loft([course(0,1.17),course(.09,1.17),course(.68,.83)],steel)
-        post(0,0,.68,.9,.11,deck,12)
-        for i in range(6):
-            a=i*tau/6
-            rod((1.13*cos(a),1.13*sin(a),.08),(.82*cos(a),.82*sin(a),.68),.051,pale,3)
-        b.train()
-        # Open notch through the forward shoulder. The aft ridge closes above it.
-        rows=[]
-        for z,r,h in [(.78,.84,0),(.92,.84,0),(1.18,.76,.14),
-                      (1.31,.54,.21),(1.34,.36,.23)]:
-            rim=[(.14,r,h),(.33,.89*r,h),(.78*r,.58*r,0),
-                 (r,0,0),(.8*r,-.6*r,0),(.35*r,-.94*r,h*.72)]
-            rows.append([(x,y,z+u) for x,y,u in [(-x,y,u) for x,y,u in rim]+rim[::-1]])
-        add(rows[0][::-1],shade)
-        for j,(a,d) in enumerate(zip(rows,rows[1:])):
-            for i in range(1,len(a)):
-                b.smooth.add(len(b.f))
-                add([a[i-1],a[i],d[i],d[i-1]],steel if not j else ash)
-        add(rows[-1],pale)
-        box(0,.475,.83,.284,.53,.525,black)
-        b.elevate((0,.48,1.16))
-        for a,d,r,c,t in [(.49,.98,.132,deck,.94),(.97,1.19,.122,steel,.78),
-                          (1.18,2.38,.092,black,.87),(2.37,2.55,.098,shade,1),
-                          (2.55,2.66,.084,steel,1)]:
-            rod((0,a,1.16),(0,d,1.16),r,c,8,t)
-        # Six dark apertures in the face of the water jacket.
-        for j in range(6):
-            a=j*tau/6
-            add([(.055*cos(a)+.02*cos(i*tau/6),2.662,
-                  1.16+.055*sin(a)+.02*sin(i*tau/6)) for i in reversed(range(6))],ink)
+        from batteries import ak630
+        from coastal import compact_painter
+        ak630.draw(compact_painter(),pivot_y=.48)
 
 
 def gallery(s,x,y,z,r,reach):
@@ -100,7 +71,9 @@ def draw(H,L,flight):
             gallery(s,x,y+3.5,z,8,2.1)
             lag=(1 if s>0 else .25)+(.75 if y<0 else 0)
             for i in (0,1):
-                occupy(CloseIn,s*x,y+i*7,z,s,0,lag+.25*i,
+                # On the quarter the rear housing sits farther outboard.
+                dx=(.35-.78*i) if y<0 else 0
+                occupy(CloseIn,s*(x+dx),y+i*7,z,s,0,lag+.25*i,
                        s*(24 if y>0 else -24),18+i*2)
     smooth.extend(sorted(base.smooth))
     return base.limits,base.mounts

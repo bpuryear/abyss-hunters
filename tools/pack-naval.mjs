@@ -63,6 +63,9 @@ for(const unit of navalRegister){
   const wartime=support||flattop||boat||['tribal','river','z36','flower'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'
+  // Kresta's stowed gunhouses are 1.67 m across. A 1.80 m cutoff
+  // exposed the jacket above the foundation with no housing around it.
+  const kresta=unit.model==='kresta1'||unit.model==='kresta2'
   const cutoff=flattop ? 2.1 : boat ? 1.17 : carrier||orlan?2.4:kynda?1.86:tender?2:unit.model==='flower'?1.04:wartime?1.38:nuclear?2.15:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
   // On the guided cruisers and escorts, the moving vertices and the static pedestals between
@@ -75,7 +78,7 @@ for(const unit of navalRegister){
   // The first launcher or gun pedestal precedes the first moving range.
   // Retain entire fittings crossing its centreline up to the bearing.
   let pedestal
-  if(unit.model==='kresta1'||unit.model==='kresta2'||support){
+  if(kresta||support){
     const [{base}]=JSON.parse(mesh.userData.batteries)
     const bottom=new Vector3(...base)
     pedestal=new Box3(bottom,bottom.clone().add(new Vector3(0,.37,0)))
@@ -122,16 +125,27 @@ for(const unit of navalRegister){
   // Retain the entire sweep and its pedestal at the intermediate distance.
   const sweep=!mesh.userData.batteries&&mesh.userData.scanners&&JSON.parse(mesh.userData.scanners)[0]
   const pivot=sweep&&new Vector3(...sweep.base).applyMatrix4(mesh.matrixWorld.clone().invert())
+  // The last beam pairs on these hulls are AK-630s. The wraparound
+  // rail is wider than the gunhouse, but only a few cm thick. Keep
+  // continuous shells and jackets and omit thin attachments as a unit.
+  const gunCount=orlan||unit.model==='kiev'?8:kynda?4:0
+  const lastGun=gunCount?seats.length*2:0
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
-    // Keep all six mounts intact in the 650–900 m band, where the
+    // Keep all six US carrier mounts (five on Nimitz) where the
     // carrier uses the reduced hull but the bearings still animate.
     // Groznyy's first four groups are the two twin-axis launcher banks.
-    // At reduced detail discard their small straps, but keep every group
-    // on the smaller mounts and scanner to retain the trunnions and lattice.
+    // Keep the scanner lattice beyond the last pair of gun groups.
     const group=bearing?.getX(idx[i])
-    const keep=((carrier||orlan||nuclear)&&group>0)||(kynda&&group>=5)||
+    if(gunCount&&group>lastGun-gunCount*2&&group<=lastGun){
+      const solid=Math.min(size.x,size.y,size.z)>.14
+      const bucket=solid?large:small
+      bucket.push(idx[i],idx[i+1],idx[i+2])
+      continue
+    }
+    const shield=kresta&&Math.max(size.x,size.y,size.z)>1.65&&Math.min(size.x,size.y,size.z)>.65
+    const keep=shield||((carrier||orlan||nuclear)&&group>0)||(kynda&&group>=5)||
       (marks.length&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))||
       (seats&&seats.some(box=>box.intersectsBox(pieces.get(root(idx[i])))))

@@ -218,7 +218,9 @@ def pair(key,fore,aft):
         # Pairs of low-mounted covers below the signal deck.
         for i in range(2 if late else 1):
             x=s*5.54
-            a=fz+.29+i*2.76
+            # Drozd has the close-in guns directly under this shelf.
+            # Raise the brackets as well as the dome above the gunhouse.
+            a=fz+(.29+i*2.76 if late else 2.82)
             d=y+3.41
             box(s*4.74,d,a,3.54,2.51,.21,shade,.33,deck)
             post(x,d,a+.21,.73,.34,ash,9,.68)
