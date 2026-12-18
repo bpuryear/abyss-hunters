@@ -7,6 +7,7 @@ import {record,encodeBattle,decodeBattle} from './single-check.js'
 import {closingPatch,recentPatchNotice,reviewFrame} from './review.js'
 import {watchEntries} from './watch-history.js'
 import {updateCrew} from './patch-ui.js'
+import {canViewFlight} from './flight-pass.js'
 
 for(const choice of [null,'declinePatch','patch']){
   test('Break off opens with the hunt and survives the Tern report after '+(choice??'timeout'),()=>{
@@ -162,3 +163,59 @@ test('Evade keeps the helm and flight separate until the miss, then exposes the 
   until(194)
   assert.ok(ui.crewCall.hidden)
 })
+
+for(const [seed,contact,fire,report] of [
+  [7,12,38,'Fleet · Helicopter hunting submarines · Resolve the patch decision first.'],
+  [8,48,52,'Fleet · Routine helicopter passage · No change to orders.'],
+  [10,24,38,'Helicopter departed · Fleet reports recall to another group.']
+]){
+  test('A pending patch keeps the public flight report through reload · seed '+seed,()=>{
+    const s=startCareerPatrol('raider',false,seed)
+    const inputs=[[0,'ocean207-2',0,'manual']]
+    const ui={},get=id=>ui[id]??={}
+    function until(time){
+      while(s.time<time&&!s.result){
+        step(s)
+        respond(s)
+      }
+      assert.equal(s.time,time)
+    }
+    function issue(key,value=null){
+      if(key==='select')s.battle.selected=value
+      else assert.ok(order(s,key,value),key)
+      record(inputs,s,key,value)
+    }
+    while(s.time<contact){
+      issue('survey','Sonar')
+      until(s.time+12)
+    }
+    issue('select','C05')
+    issue('prepare','single')
+    until(fire)
+    issue('fire')
+
+    function check(state,receipt){
+      const before=structuredClone(state)
+      const offer=updateCrew(state,forecast(state),get,get)
+      assert.deepEqual(state,before)
+      assert.ok(offer)
+      assert.equal(ui.crewCall.hidden,false)
+      assert.ok(ui.crewTask.textContent.endsWith('Decide in '+offer.left+'s'))
+      assert.equal(ui.patch.hidden,false)
+      assert.equal(ui.declinePatch.hidden,false)
+      assert.ok(ui.breakOff.hidden&&ui.huntExits.hidden)
+      assert.equal(ui.viewFlight.hidden,!canViewFlight(state))
+      assert.equal(ui.crewReceipt.hidden,!receipt)
+      if(receipt)assert.equal(ui.crewReceipt.textContent,receipt)
+    }
+    // Seed 8 takes the hit after the helicopter arrives.
+    for(const time of seed===8?[143,144]:[135,136,143,144]){
+      until(time)
+      const receipt=time<136?null:time<144?'Helicopter overhead · Intent unknown.':report
+      check(s,receipt)
+      const restored=decodeBattle(encodeBattle(s,inputs),'raider')
+      assert.deepEqual(restored.state,s)
+      check(restored.state,receipt)
+    }
+  })
+}

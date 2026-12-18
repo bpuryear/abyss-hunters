@@ -99,5 +99,12 @@ export function updateCrew(s,projection,$,act,notice){
     p.remaining?cost+' · ordered '+s.targetSpeed+' kn':p.result
   $('crewETA').textContent=entryEstimate(s,projection,offer)
   $('crewETA').title=offer?.unsafe?'':entryHelp
+  // Keep the breach decision first. A public overflight stays observable
+  // without revealing the next dispatch or offering a second decision.
+  if(offer&&flight){
+    receipt.hidden=false
+    receipt.textContent=flight[0]+' · '+(flight[2]?'Resolve the patch decision first.':flight[1])
+    observe.hidden=!canViewFlight(s)
+  }
   return offer
 }

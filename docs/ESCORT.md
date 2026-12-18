@@ -787,3 +787,20 @@ The [saved return](evidence/faslane-overrun/sailed.json) leaves Faslane at 08:46
 Run `node --test delayed-booking.test.js`. In the saved departure, a booking at 08:52:39 survives replay at tick 359. Waiting until tick 360 closes it. The seven-hour delay and midnight cases use constructed first returns. On the seven-hour case a guided, booked return through East actually finished at the projected 13:16:33.
 
 Run `npm run offline` then `node tools/delayed-booking.mjs` for the [four muted browser runs](evidence/delayed-booking/report.json) on the scheduled and actual delayed saves. Book East at elapsed zero, review the receipt, save, reload and compare against the independently simulated journal. The first harness attempt closed Q but omitted the second Escape needed to reach the save menu. An independent Astra reader of the revised 1440×900 offer understood the earlier-of-two cutoff, both hold changes, the traffic interval and manual steering. The reader found the stripe faint. Human readability remains open.
+
+## An aircraft during the patch decision
+
+At elapsed 02:23 on seed 7, a depth charge has damaged Sable’s drive. The captain has one second to order an emergency patch. Sonar is due in two seconds. Continue reported an aircraft overhead but the [old crew panel](evidence/patch-flight-report/prior.jpg) omitted it until the captain made a decision or ran out of time.
+
+The [chart](evidence/patch-flight-report/chart.jpg) now carries the public assessment through the decision. The [optional view](evidence/patch-flight-report/observer.jpg) leaves Sable’s patch controls in place. Home returns to Sable. [Skipping](evidence/patch-flight-report/skipped.jpg) records that choice separately. If a hunt is confirmed while the crew still needs a patch order, the captain sees the assessment immediately. Break off and Compare exits wait until the patch decision ends.
+
+Two independent Astra readers saw one chart each. Both understood the damaged drive, repair deadline and pending report. Only the reader of the revised panel identified the aircraft, the optional view and the uncertainty about intent. That reader still wanted a clearer forecast of flooding during repair. Human play and native M2 checks remain open.
+
+After `npm run offline`, run these muted, reduced-motion Chromium checks.
+
+- `OUT=/tmp/pf-skip node tools/flight-watch.mjs --skip` checks [declining repair](evidence/patch-flight-report/skip.json) at 1440×900 and 1920×1080.
+- `OUT=/tmp/pf-time node tools/flight-watch.mjs --large --timeout --wait` checks [expiry](evidence/patch-flight-report/timeout.json) at 1920×1080 with 150% UI.
+
+The chart runs skip the camera. Exterior runs inspect the aircraft, compare both repair button rectangles before, during and after inspection and check the paused tick and journal. Both paths continue through a confirmed hunt, exit review, withdrawal, save, reload and departure. The crew handoff tests also run the pending patch across the Fleet dispatch on seeds 7, 8 and 10 for hunt, routine passage and recall.
+
+All 167 focused tests and four browser runs passed. Initial and saved journal hashes matched the corresponding [earlier runs](#comparing-exits-during-the-hunt).

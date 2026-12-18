@@ -182,6 +182,35 @@ async function play(browser,chart){
     await p.waitForSelector(chart?'#map:visible':'#game.exterior #sea:visible')
     if(decision){
       assert.match(await sample('arrival'),/Drive · Decide in 1s/)
+      if(!baseline){
+        const view='#crewCall [data-act=viewFlight]'
+        const controls=()=>Promise.all(['patch','declinePatch'].map(key=>p.locator('#crewCall [data-act='+key+']').boundingBox()))
+        assert.match(run.arrival.crew,/Helicopter overhead · Intent unknown/)
+        assert.doesNotMatch(run.arrival.crew,/hunting|routine|recall|Break off|Compare exits/i)
+        assert.ok(await p.isVisible(view))
+        const prior=await journal()
+        run.patchButtons=await controls()
+        assert.ok(await p.locator(view).evaluate(el=>{
+          const r=el.getBoundingClientRect()
+          return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        }))
+        if(!chart){
+          await use(view)
+          await p.clock.fastForward(100)
+          assert.equal(await p.getAttribute('#watch','data-mode'),'observer')
+          assert.equal(await p.isVisible(view),false)
+          assert.match(await p.innerText('#crewCall'),/Intent unknown/)
+          assert.deepEqual(await controls(),run.patchButtons)
+          await shot('overhead')
+          await p.keyboard.press('Home')
+          await p.clock.fastForward(100)
+          assert.equal(await p.getAttribute('#watch','data-mode'),'own')
+          assert.deepEqual(await controls(),run.patchButtons)
+          assert.equal(await p.innerText('#crewCall'),run.arrival.crew)
+        }
+        assert.equal(await p.innerText('#clock'),clock(time))
+        assert.equal(await journal(),prior)
+      }
       if(skip){
         if(!await p.isVisible(pause+'.active'))await use(pause)
         await use('#crewCall [data-act=declinePatch]')
