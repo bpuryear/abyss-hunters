@@ -40,7 +40,7 @@ def separate(ob,part,name,pivot):
     return node
 
 
-def animate(ob,name,mounts,OUT):
+def animate(ob,name,mounts,OUT,scanners):
     scene=bpy.context.scene
     scene.frame_start=0
     scene.frame_end=288
@@ -72,6 +72,16 @@ def animate(ob,name,mounts,OUT):
                     t,angle=q.co
                     if j:q.handle_left=((2*t+points[j-1].co.x)/3,angle)
                     if j+1<len(points):q.handle_right=((2*t+points[j+1].co.x)/3,angle)
+    for i,scanner in enumerate(scanners):
+        x,h,v=scanner['base']
+        rotor=separate(ob,1+2*len(mounts)+i,'Scanner'+str(i+1),V((x,-v,h)))
+        rotor.parent=hull
+        # Keep the signed, unwrapped angle until glTF samples the scene.
+        for frame,angle in [(0,0),(scene.frame_end,360*scanner['turns'])]:
+            rotor.rotation_euler.z=radians(angle)
+            rotor.keyframe_insert(data_path='rotation_euler',index=2,frame=frame)
+        for point in rotor.animation_data.action.fcurves[0].keyframe_points:
+            point.interpolation='LINEAR'
     bpy.context.view_layer.objects.active=hull
     bpy.data.objects.remove(ob,do_unlink=True)
     scene.frame_set(0)
@@ -81,7 +91,7 @@ def animate(ob,name,mounts,OUT):
                              export_anim_scene_split_object=False,export_negative_frame='SLIDE')
 
 
-def export_rig(ob,limits,mounts,OUT):
+def export_rig(ob,limits,mounts,OUT,scanners=()):
     m=ob.data
     name=ob.name
     assert len(limits)==3*len(mounts)
@@ -91,10 +101,19 @@ def export_rig(ob,limits,mounts,OUT):
     for i,(a,b,c) in enumerate(zip(limits[0::3],limits[1::3],limits[2::3])):
         for j in range(a,c):
             group.data[j].value=1+2*i+(j>=b)
+    first_scanner=1+2*len(mounts)
+    previous=limits[-1] if limits else 0
+    for part,scanner in enumerate(scanners,first_scanner):
+        start,end=scanner['start'],scanner['end']
+        assert previous<=start<end<=len(m.vertices)
+        assert isinstance(scanner['turns'],int) and scanner['turns']
+        for j in range(start,end):
+            group.data[j].value=part
+        previous=end
     bm=bmesh.new()
     bm.from_mesh(m)
     layer=bm.verts.layers.float['_BATTERY']
-    for part in range(1+2*len(mounts)):
+    for part in range(first_scanner+len(scanners)):
         bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v[layer]==part],dist=.00001)
     for edge in bm.edges:
         if edge.is_manifold and edge.calc_face_angle()>radians(44):
@@ -102,9 +121,12 @@ def export_rig(ob,limits,mounts,OUT):
     bm.to_mesh(m)
     bm.free()
     ob['batteries']=json.dumps(mounts,separators=(',',':'))
+    if scanners:
+        ob['scanners']=json.dumps([dict(base=s['base'],turns=s['turns']) for s in scanners],
+                                  separators=(',',':'))
     print(name,len(m.loop_triangles))
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT/(name+'.blend')),compress=True)
     bpy.ops.export_scene.gltf(filepath=str(OUT/(name+'.glb')),export_format='GLB',use_selection=True,export_vertex_color='ACTIVE',
                              export_attributes=True,export_extras=True)
-    animate(ob,name,mounts,OUT)
+    animate(ob,name,mounts,OUT,scanners)

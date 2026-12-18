@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build and Roadmap · #215 #397** · Art owns art/atlantic-radar. Compare Perry and Spruance profiles against period photography, inspect moving air search aerials and existing deck stations in Transit encounter four, and check pause, reduced detail and the journal. Preserve all gameplay rules. [Blender checks, patrol comparisons and remaining work](docs/ATLANTIC_RADAR.md).
+
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.

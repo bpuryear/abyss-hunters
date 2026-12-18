@@ -13,7 +13,7 @@ export function navalModel(unit){
   const sub=unit.kind==='sub'
   const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
     roughness:sub?.64:.78,metalness:sub?.1:.04})
-  if(asset.batteries)deckBatteries(root,hull,asset.batteries)
+  if(asset.batteries)deckBatteries(root,hull,asset.batteries,asset.scanners)
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
   root.userData.detail=near=>hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)

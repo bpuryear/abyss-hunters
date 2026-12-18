@@ -2,35 +2,47 @@ import {DynamicDrawUsage} from 'three'
 
 // Blender bakes the same horizontal Bezier handles into the inspection GLB.
 // Each bearing has its own phase and dwell, driven only by the patrol clock.
-function pose(keys,t){
+function pose(keys,t,out){
   let i=1
   while(i<keys.length-1&&t>keys[i][0])i++
-  const [a,x,y]=keys[i-1],[b,u,v]=keys[i]
-  const k=(t-a)/(b-a),s=k*k*(3-2*k)
-  return [(x+(u-x)*s)*Math.PI/180,(y+(v-y)*s)*Math.PI/180]
+  const a=keys[i-1],b=keys[i]
+  const k=(t-a[0])/(b[0]-a[0]),s=k*k*(3-2*k)
+  out.yaw=(a[1]+(b[1]-a[1])*s)*Math.PI/180
+  out.pitch=(a[2]+(b[2]-a[2])*s)*Math.PI/180
 }
 
-export function deckBatteries(root,geometry,mounts){
+export function deckBatteries(root,geometry,mounts,scanners=[]){
   const {position,normal}=geometry.attributes
   const first=mounts[0].range[0]*3
   const p=position.array.slice(first),n=normal.array.slice(first)
   const clamp=x=>Math.max(-32767,Math.min(32767,Math.round(x)))
-  for(const attr of [position,normal])attr.setUsage(DynamicDrawUsage)
-  const previous=mounts.map(()=>[0,0])
+  const attrs=[position,normal]
+  const uploads=attrs.map(attr=>{
+    attr.setUsage(DynamicDrawUsage)
+    return {start:first,count:p.length}
+  })
+  // A scanner is a yaw-only bearing with no vertices in the barrel range.
+  const parts=mounts.map(m=>({...m,yaw:0,pitch:0}))
+  for(const {base,turns,range:[start,end]} of scanners){
+    parts.push({base,turns,range:[start,end,end],joint:[0,0,0],yaw:0,pitch:0})
+  }
   let last=0
   root.userData.animateDeck=(time,speed,storm,near,loss)=>{
     const t=near&&!loss?time%12:0
     if(last===t)return
     last=t
     let changed=false
-    for(const [k,{base,joint,keys,range,side}] of mounts.entries()){
-      const [yaw,pitch]=pose(keys,t)
-      if(yaw===previous[k][0]&&pitch===previous[k][1])continue
-      previous[k]=[yaw,pitch]
+    for(let k=0;k<parts.length;k++){
+      const part=parts[k],{base,joint,keys,range,side}=part
+      const oldYaw=part.yaw,oldPitch=part.pitch
+      if(keys)pose(keys,t,part)
+      else part.yaw=(t*part.turns%12)*Math.PI/6
+      const {yaw,pitch}=part
+      if(yaw===oldYaw&&pitch===oldPitch)continue
       changed=true
-      const [x,y,z]=base,[l,h,d]=joint
+      const x=base[0],y=base[1],z=base[2],l=joint[0],h=joint[1],d=joint[2]
       const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch)
-      const [start,barrel,end]=range
+      const start=range[0],barrel=range[1],end=range[2]
       // Elevate in house space first. Then turn both about the deck bearing.
       for(let i=start*3;i<end*3;i+=3){
         const j=i-first
@@ -58,9 +70,10 @@ export function deckBatteries(root,geometry,mounts){
         normal.array[i+2]=clamp(-s*nx+c*nz)
       }
     }
-    if(changed)for(const attr of [position,normal]){
+    if(changed)for(let i=0;i<attrs.length;i++){
+      const attr=attrs[i]
       attr.clearUpdateRanges()
-      attr.addUpdateRange(first,p.length)
+      attr.updateRanges.push(uploads[i])
       attr.needsUpdate=true
     }
   }

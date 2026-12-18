@@ -5,6 +5,7 @@ from math import *
 from mathutils import Vector as V
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+import perry_mast, spruance_mast
 from batteries import mk45, mk75, phalanx
 from batteries.rig import export_rig, place
 out=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path(__file__).resolve().parent.parent/'models'
@@ -145,22 +146,27 @@ def bridge(y,z,w):
             post(x,y-1.65,z+3.3,.061,4.32,steel,5,.43)
             post(x,y-1.65,z+7.62,.062,.17,white,5)
             for j in sides:
-                rod((s*.94,y+j*.94,z+2.68),(s*.45,y+j*.45,z+4.19),.073,steel)
-                rod((s*.94,y+j*.94,z+2.68),(-s*.45,y+j*.45,z+4.19),.045,shade)
-        post(0,y,z+4.15,.86,.18,steel,12)
-        oval(0,y,z+5.19,.91,.91,1.0,white,14)
+                def leg(i,k,t):
+                    w=1.34-.61*t
+                    return (i*w,y+k*w,z+2.68+t*4.62)
+                rod(leg(s,j,0),leg(s,j,1),.102,steel,5)
+                for t in (0,.5):
+                    rod(leg(s,j,t),leg(j,-s,t+.5),.061,shade,4)
+                    rod(leg(s,j,t),leg(j,-s,t),.071,ash,4)
+        post(0,y,z+7.27,1.44,.21,steel,12)
+        post(0,y,z+7.48,.94,.44,deck,12)
+        oval(0,y,z+8.91,1.24,1.24,1.32,white,14)
     else:
         # Shallow plating and paired conduit runs under the bridge glazing.
         box(0,y+3.28,z+.14,4.85,.16,.94,steel,.075)
         for side in sides:
             for level in (.32,.58):
                 rod((side*2.44,y+3.305,z+level),(side*4.75,y+3.305,z+level),.045,shade)
-        # Narrow shelf immediately ahead of the foremast.
-        box(0,y-5.22,z+3.43,3.45,3.54,.24,shade,.46,deck)
+        # Slender bridge-roof antennae below the forward radome.
         for s in sides:
-            rod((s*.82,y-7.52,z+1.8),(s*1.27,y-3.93,z+3.45),.14,steel)
-        post(0,y-5.22,z+3.67,.93,.84,steel,12)
-        oval(0,y-5.22,z+5.29,1.06,1.06,1,white,14)
+            post(2.38*s,y+1.75,z+2.69,.34,.63,ash,7,.5)
+            post(2.38*s,y+1.75,z+3.32,.095,2.12,pale,5,.41)
+
 def stack(x,y,z,h,w):
     # Squat square trunk with twin gas turbine uptakes and smaller auxiliaries.
     box(x,y,z,w,6,h,ash,.52,dy=-.32,t=.97)
@@ -175,6 +181,7 @@ def stack(x,y,z,h,w):
             box(x+sign*w*.49,y-.12,z+.78+i*.36,.19,3.65,.19,deck)
         rod((x+sign*w*.43,y+2.51,z),(x+sign*w*.42,y+2.19,z+h+.37),.131,shade)
 
+# Shared with the tender generators in tools/eras.
 def mast(y,z,h,w):
     def node(i,j,t):return (i*w*(1-.83*t),y+j*w*.63*(1-.83*t)-2*t,z+h*t)
     for i in sides:
@@ -254,6 +261,13 @@ def mount(*args):
     place(sys.modules[__name__],*args)
 
 
+def scanner(x,y,z,turns,draw):
+    # Keep moving vertices contiguous after the last deck mount.
+    start=len(v)
+    draw()
+    scanners.append(dict(base=[x,z,-y],turns=turns,start=start,end=len(v)))
+
+
 def batteries():
     if P:
         mount(mk75,0,-14,Z+6.09,0,-1,[(0,0,0),(2,-22,7),(4,-22,7),
@@ -292,28 +306,6 @@ def perry_exhaust(z):
             box(2.86*s,-24.1,z+.51+i*.237,.12,2.94,.131,deck)
         rod((s*2.23,-22.04,z),(s*2.22,-22.23,z+3.05),.095,pale,6)
     ladder(2.93,-23.67,z,2.84)
-
-
-def perry_directors(z):
-    # Distinct short lattice and slender second mast forward of the uptake.
-    for s in sides:
-        for t in sides:
-            def corner(i,j,h):return (i*(1.58-.094*h),15+j*(1.61-.094*h)-.12*h,z+h)
-            rod(corner(s,t,0),corner(s,t,9.8),.133,steel,6,.77)
-            for k in range(4):
-                rod(corner(s,t,2.4*k),corner(t,-s,2.4*(k+1)),.064,ash,4)
-                rod(corner(s,t,2.4*k),corner(t,-s,2.4*k),.072,ash,4)
-    box(0,13.86,z+9.7,3.53,3.27,.22,steel,.37,deck)
-    post(0,13.86,z+9.92,.58,.95,shade,12)
-    box(0,13.86,z+10.77,3.67,.38,.96,shade,.12)
-    for i in range(-5,6):
-        box(.317*i,14.06,z+10.82,.067,.11,.86,ash)
-    box(0,-5.4,z+4.73,3.31,2.47,.2,steel,.42,deck)
-    for x in sides:
-        rod((0,-5.4,z+3.44),(x*1.47,-5.4,z+4.73),.08,shade)
-    post(0,-6.1,z+4.93,.43,.51,steel,10)
-    rod((0,-5.91,z+5.65),(0,-6.82,z+6.12),.4,pale,14,2.47)
-    rod((0,-6.82,z+6.12),(0,-6.87,z+6.15),.95,shade,14)
 
 
 def perry_launcher(y,z):
@@ -374,12 +366,11 @@ def detail():
         house(-41,26,Z,11.2,5.92)
         house(26,30,Z,9,3)
         bridge(23,Z+5.92,10.78)
-        mast(8,Z+5.92,18.3,2.38)
+        perry_mast.static(sys.modules[__name__])
         post(0,-14,Z+5.92,1.12,.17,black,24)
         perry_exhaust(Z+5.92)
         gallery(0,-36,Z+5.92)
         perry_launcher(45,Z+.76)
-        perry_directors(Z+5.92)
         for x in (-3.58,3.58):
             box(x,-14,Z+5.92,1.27,2.11,.09,shade,.14)
             box(x,-14,Z+6.01,1.18,1.98,.05,steel,.14)
@@ -393,12 +384,11 @@ def detail():
         house(7,36,Z+3,12.48,5.77)
         house(17,34,Z+8.77,10.47,2.76)
         bridge(30,Z+11.53,11.66)
-        mast(21,Z+11.53,15.2,2.65)
         stack(2.11,12,Z+8.77,5.61,6.44)
         house(-29,-6,Z,13.52,6.47)
         house(-24,-9,Z+6.47,11.8,3)
         stack(-1.64,-21.11,Z+9.47,4.47,6.2)
-        mast(-11.47,Z+9.47,15.5,2.19)
+        spruance_mast.static(sys.modules[__name__])
         for s in sides:boat(6.47*s,-1,Z)
         # A level circular bed over the sloped forecastle.
         post(0,52,Z+.38,1.69,.41,steel,24)
@@ -560,7 +550,7 @@ def save():
             s=a.spaces.active;s.shading.color_type='VERTEX';s.overlay.show_overlays=False
             s.region_3d.view_distance=L*2.65;s.region_3d.view_rotation=V((1,.48,.36)).to_track_quat('Z','Y')
     ob.select_set(True)
-    export_rig(ob,limits,mounts,out)
+    export_rig(ob,limits,mounts,out,scanners)
     if '--review' in sys.argv:
         sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=9;sc.cycles.use_denoising=False
         sc.world=bpy.data.worlds.new('Sky');sc.world.color=(.75,.84,.93)
@@ -577,4 +567,7 @@ if __name__=="__main__":
         v=[];f=[];colors=[];random.seed(1987)
         smooth=set()
         limits,pivots,mounts=[],[],[]
-        hull();detail();fittings();batteries();save()
+        scanners=[]
+        hull();detail();fittings();batteries()
+        (perry_mast if P else spruance_mast).moving(sys.modules[__name__],scanner)
+        save()

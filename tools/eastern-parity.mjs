@@ -1,4 +1,4 @@
-// Compare every moving packed vertex to the two exported Blender hierarchies.
+// Compare every moving packed vertex to its exported Blender hierarchy.
 // Run with node tools/eastern-parity.mjs DIRECTORY [model ...]
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -15,7 +15,8 @@ for(const model of models){
   assert.equal(animations.length,1)
   const [clip]=animations
   assert.equal(clip.duration,12)
-  assert.equal(clip.tracks.length,2*hulls[model].batteries.length)
+  const {batteries,scanners=[]}=hulls[model]
+  assert.equal(clip.tracks.length,2*batteries.length+scanners.length)
   const player=new AnimationMixer(scene)
   const action=player.clipAction(clip).setLoop(LoopOnce,1)
   action.clampWhenFinished=true
@@ -28,8 +29,8 @@ for(const model of models){
   scene.updateMatrixWorld(true)
   // Vertex splits can change after the pivots are recentered. A UV seam
   // may duplicate a point, so match on both position and surface normal.
-  for(const [k,{range}] of hulls[model].batteries.entries()){
-    for(const [j,name] of ['House','Barrel'].entries()){
+  function matchParts(assemblies,names){
+    for(const [k,{range}] of assemblies.entries())for(const [j,name] of names.entries()){
       const ob=scene.getObjectByName(name+(k+1))
       const {position,normal}=ob.geometry.attributes
       const rest=Array.from({length:position.count},(_,i)=>
@@ -51,6 +52,8 @@ for(const model of models){
       parts.push({ob,position,normal,pairs})
     }
   }
+  matchParts(batteries,['House','Barrel'])
+  matchParts(scanners,['Scanner'])
   let samples=0,maxPosition=0,maxNormal=0
   for(let frame=0;frame<=288;frame++){
     const t=frame/24

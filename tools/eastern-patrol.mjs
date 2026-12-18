@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {decodeBattle} from '../single-check.js'
 import hulls from '../models/naval.json' with {type:'json'}
+import {navalModel} from '../models/naval.js'
 import {vesselFor} from '../regions.js'
 
 const baseline=process.env.BASELINE&&JSON.parse(await readFile(process.env.BASELINE,'utf8'))
@@ -25,6 +26,16 @@ async function patrol(model){
   const seed=4,id='P5',transit='transit-'+model
   const ship=vesselFor({region:2,transit},id)
   const run={seed,id,ship,shots:[]}
+  // The initial 100 ms tick survives pause. Journals restore whole seconds.
+  function expectedRadar(time){
+    if(!hulls[model].scanners)return []
+    const root=navalModel({model})
+    root.userData.animateDeck(time,0,0,true,0)
+    const a=root.children[0].geometry.attributes.position.array
+    const bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
+    return hulls[model].scanners.map(({range:[start,end]})=>
+      bits.subarray(start*3,end*3).reduce((h,v)=>Math.imul(h^v,16777619),0))
+  }
   report.patrols.push(run)
   const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({quality:'high'})}]}
@@ -32,7 +43,7 @@ async function patrol(model){
   p.setDefaultTimeout(120000)
   p.on('pageerror',e=>report.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
-  await p.addInitScript(({model,ranges})=>{
+  await p.addInitScript(({model,ranges,scanners})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -53,15 +64,15 @@ async function patrol(model){
           const a=g.attributes.position.array
           const bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
           for(let i=0;i<bits.length;i++)pose=Math.imul(pose^bits[i],16777619)
-          const aa=ranges.length&&bits.length===3*ranges.at(-1)[2]?ranges.map(([start,barrel,end])=>{
-            const digest=(from,to)=>{
-              let h=0
-              for(let i=from*3;i<to*3;i++)h=Math.imul(h^bits[i],16777619)
-              return h
-            }
-            return [digest(start,barrel),digest(barrel,end)]
-          }):[]
-          window.hull={frame,pose,aa,calls:0,triangles:0,eye:eye.toArray(),center:center.toArray(),
+          const digest=(from,to)=>{
+            let h=0
+            for(let i=from*3;i<to*3;i++)h=Math.imul(h^bits[i],16777619)
+            return h
+          }
+          const matched=bits.length===3*(scanners.at(-1)?.[1]??ranges.at(-1)?.[2])
+          const aa=matched?ranges.map(([start,barrel,end])=>[digest(start,barrel),digest(barrel,end)]):[]
+          const radar=matched?scanners.map(([start,end])=>digest(start,end)):[]
+          window.hull={frame,pose,aa,radar,calls:0,triangles:0,eye:eye.toArray(),center:center.toArray(),
             position:root.position.toArray(),full:g.index.count/3}
         }
         window.hull.calls+=stats.calls-calls
@@ -69,7 +80,8 @@ async function patrol(model){
         return result
       }
     })
-  },{model,ranges:hulls[model].batteries?.slice(model==='perry'?1:2).map(b=>b.range)??[]})
+  },{model,scanners:hulls[model].scanners?.map(s=>s.range)??[],
+     ranges:hulls[model].batteries?.slice(model==='perry'?1:2).map(b=>b.range)??[]})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -186,7 +198,10 @@ async function patrol(model){
     else{
       assert.deepEqual(draw.position,restored.position)
       assert.deepEqual(draw.eye,restored.eye)
-      if(baseline)assert.notEqual(draw.pose,restored.pose)
+      if(baseline){
+        assert.notEqual(draw.pose,restored.pose)
+        assert.deepEqual(draw.radar,expectedRadar(0))
+      }
     }
     assert.equal(await journal(),saved)
   }
@@ -218,6 +233,14 @@ async function patrol(model){
     const atFour=await shot('gallery',true)
     assert.equal(atFour.aa.length,({perry:1,spruance:2,type42:2,type22:2})[model]??4)
     assert.equal(atFour.aa.length,initial.aa.length)
+    const count=hulls[model].scanners?.length??0
+    if(count){
+      for(const frame of [initial,moving,beam,quarter,returned,restored,atFour])assert.equal(frame.radar.length,count)
+      for(const [f,time] of [[initial,.1],[moving,1.1],[restored,1],[atFour,4]])
+        assert.deepEqual(f.radar,expectedRadar(time))
+      for(const paused of [beam,quarter,returned])assert.deepEqual(paused.radar,moving.radar)
+      for(let i=0;i<count;i++)assert.equal(new Set([initial,moving,atFour].map(f=>f.radar[i])).size,3)
+    }
     for(const [i,h] of atFour.aa.flat().entries())assert.notEqual(h,initial.aa.flat()[i])
   }
   await p.close()
