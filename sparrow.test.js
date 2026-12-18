@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {navalModel} from './models/naval.js'
+import {navalModel,sparrowMount} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
 const up=new Vector3(0,1,0),shaft=new Vector3(0,0,1),rad=Math.PI/180
@@ -12,6 +12,7 @@ for(const model of ['nimitz','forrestal','kittyhawk']){
     const {attributes:{position},index,drawRange}=root.children[0].geometry
     const mounts=hulls[model].batteries.filter(m=>m.joint[1]===2.48)
     assert.equal(mounts.length,model==='nimitz'?2:3)
+    assert.equal(sparrowMount({model}),mounts.find(m=>m.side===1&&m.base[2]<0))
     for(const full of [true,false]){
       root.userData.detail(full)
       const indices=index.array.subarray(0,drawRange.count),visible=new Set(indices)
@@ -44,6 +45,9 @@ for(const model of ['nimitz','forrestal','kittyhawk']){
             area+=Math.abs((b.y-a.y)*(c.z-a.z)-(b.z-a.z)*(c.y-a.y))/2
           }
           assert.ok(area>.2,'missing cell at '+[z,y]+' on mount '+start)
+          assert.ok(faces.some(tri=>tri.some(p=>side*p.x>2.20&&
+            Math.abs(p.z-z)<.12&&Math.abs(p.y-y)<.12)),
+            'missing raised seal at '+[z,y]+' on mount '+start)
         }
         for(const sign of [-1,1]){
           const key=keys.find(([,yaw,pitch])=>yaw&&pitch*sign>0)
@@ -55,3 +59,16 @@ for(const model of ['nimitz','forrestal','kittyhawk']){
     }
   })
 }
+
+test('Nimitz has the post-overhaul pair of launchers and the island Phalanx',()=>{
+  const stations=hulls.nimitz.batteries
+  const launchers=stations.filter(m=>m.joint[1]===2.48)
+  const guns=stations.filter(m=>!launchers.includes(m))
+  assert.ok(launchers.some(({base:[x,,z]})=>x<0&&z>0))
+  assert.ok(launchers.some(({base:[x,,z]})=>x>0&&z<0))
+  assert.equal(guns.length,3)
+  assert.ok(guns.some(({base:[x,,z]})=>x<0&&z<0))
+  assert.ok(guns.some(({base:[x,,z]})=>x<0&&z>0))
+  assert.ok(guns.some(({base:[x,y,z]})=>x>0&&y>launchers[0].base[1]&&Math.abs(z)<30))
+  assert.equal(sparrowMount({model:'ticonderoga'}),undefined)
+})
