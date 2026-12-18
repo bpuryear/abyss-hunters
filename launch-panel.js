@@ -3,7 +3,8 @@ import {patchCause,patchOffer,patchBlocked,patchSeconds} from './patch.js'
 import {crewCalls} from './crew-call.js'
 import {evadeSeconds,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
-import {contactStatus} from './contact-status.js'
+import {contactStatus,recordedOutcome} from './contact-status.js'
+import {weaponTrack} from './weapon-track.js'
 import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from './captain-watch.js'
 import {targets,vlsLimit} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
@@ -65,6 +66,21 @@ export function preparedSummary(s,horizon=0){
   return round+' · Target '+target+' · '+state+expiry
 }
 
+// The impact camera can still show a previous hit while a new round is ready.
+// Read the report at that hit, never the current selection or a later loss.
+function lastImpact(s){
+  const shot=s.battle.weapon
+  if(!shot?.hit||shot.end>s.time)return ''
+  const track=weaponTrack(s)
+  if(!track?.impact)return ''
+  const outcome=recordedOutcome(s,shot.targetId,shot.end)
+  if(!outcome)return ''
+  const weapon=shot.type==='vls'?'VLS':'Torpedo'
+  const damage=outcome.startsWith('Damaged')?' · One more hit needed':''
+  const camera=track.visible?'. After closing orders, W toggles the live impact camera.':''
+  return weapon+' · '+targets[shot.targetId].name+' · '+outcome+damage+camera
+}
+
 // Use the crew's published warning and the order's own report, even when
 // the captain has another contact selected. Evade never fires a loaded tube.
 export function battleAdvice(s){
@@ -92,6 +108,8 @@ export function battleAdvice(s){
   if(secondary)lines.push(secondary.slice(0,2).join(' · '))
   // An escort warning can take the first slot during an existing launch hold.
   if(launchHold(s)&&incoming!==call&&incoming!==secondary)lines.push(incoming.slice(0,2).join(' · '))
+  const impact=lastImpact(s)
+  if(impact)lines.push(impact)
   if(b.committed&&b.pending>s.time){
     const {work}=patrolWork(s)
     const report=work.find(job=>job.shown)

@@ -1,0 +1,247 @@
+{
+  "vertical": true,
+  "priorBrief": false,
+  "scale": 150,
+  "browser": "156.0.8078.79",
+  "sha256": "f0ab36cfcc60fbcfd249890003bfa2a4f33c54c219a1c650f2918dcbbbb9ef20",
+  "baseline": false,
+  "runs": [
+    {
+      "label": "0052",
+      "plan": "Impact · Damaged",
+      "track": "View impact [W]",
+      "event": "Impact · 00:52Kelda · Damaged\n",
+      "contacts": "Kelda\nSelected\nBoris Chilikin\n02:20\nDamaged\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.95 km",
+      "weapons": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 0 VLS\nSelected · Kelda\nTrack · 140 s left\nDamaged · One more hit will sink her\nSingle · 4 s prep\nHeavy · 24 s prep\nVLS spent",
+      "brief": "Battle orders\nDepth charges · 66s · Break off to escape. Helm unchanged. Withdrawal blocks fire until port.\n\nCommander Ames · HMS Sable\n18 June · 06:00:52 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 8 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS · Kelda · Damaged · 00:52 · One more hit needed. After closing orders, W toggles the live impact camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "overflow": 0,
+      "history": [
+        [
+          52,
+          "Kelda · Damaged."
+        ],
+        [
+          52,
+          "Escort responding · Depth charges expected. Break off or continue the attack."
+        ],
+        [
+          28,
+          "VLS launched · Kelda."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ]
+    },
+    {
+      "label": "0056",
+      "plan": "Last impact 00:52 · Damaged",
+      "track": "View impact [W]",
+      "event": "Last impact · 00:52Kelda · Damaged\n",
+      "contacts": "Kelda\nSelected\nBoris Chilikin\n02:16\nDamaged\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.92 km",
+      "weapons": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 0 VLS\nOrder · Kelda\nTrack · 136 s left\nSingle · Ready to launch\nStand down · Keep round\nLaunch · Kelda",
+      "brief": "Battle orders\nDepth charges · 62s · Break off to escape. Cancels preparation. Round kept. Withdrawal blocks fire until port.\n\nCommander Ames · HMS Sable\n18 June · 06:00:56 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 4 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS · Kelda · Damaged · 00:52 · One more hit needed. After closing orders, W toggles the live impact camera.\n\nSingle torpedo · Target Kelda · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "overflow": 0,
+      "history": [
+        [
+          56,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          52,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          52,
+          "Kelda · Damaged."
+        ],
+        [
+          52,
+          "Escort responding · Depth charges expected. Break off or continue the attack."
+        ],
+        [
+          28,
+          "VLS launched · Kelda."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ]
+    },
+    {
+      "label": "0132",
+      "plan": "Confirmed sunk · 01:32",
+      "track": "View impact [W]",
+      "event": "Impact · 01:32Kelda · Confirmed sunk\n",
+      "contacts": "Kelda\nSelected\nBoris Chilikin\n01:40\nConfirmed sunk\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.72 km",
+      "weapons": "Sable · Weapons\nClose\nObjective · Kelda sunk\n5 torpedoes · 0 VLS\nSelected · Kelda\nConfirmed sunk",
+      "reports": {
+        "12": "Kelda · Report history",
+        "52": "Kelda · Damaged · 00:52",
+        "92": "Kelda · Confirmed sunk · 01:32"
+      },
+      "brief": "Battle orders\n\nCommander Ames · HMS Sable\n18 June · 06:01:32 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 28 s remaining\nObjective\nKelda sunk\nWeapons\n5 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nEscort response interrupted · Depth-charge threat ended.\n\nTorpedo · Kelda · Confirmed sunk · 01:32. After closing orders, W toggles the live impact camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "overflow": 0,
+      "history": [
+        [
+          92,
+          "Unidentified vessel inbound · West exit."
+        ],
+        [
+          92,
+          "Escort response interrupted."
+        ],
+        [
+          92,
+          "Kelda · Confirmed sunk. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          56,
+          "Single torpedo launched · Kelda."
+        ],
+        [
+          56,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          52,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          52,
+          "Kelda · Damaged."
+        ],
+        [
+          52,
+          "Escort responding · Depth charges expected. Break off or continue the attack."
+        ],
+        [
+          28,
+          "VLS launched · Kelda."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ]
+    },
+    {
+      "label": "0132-reload",
+      "plan": "Confirmed sunk · 01:32",
+      "track": "View impact [W]",
+      "event": "Impact · 01:32Kelda · Confirmed sunk\n",
+      "contacts": "Kelda\nSelected\nBoris Chilikin\n01:40\nConfirmed sunk\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.72 km",
+      "weapons": "Sable · Weapons\nClose\nObjective · Kelda sunk\n5 torpedoes · 0 VLS\nSelected · Kelda\nConfirmed sunk",
+      "reports": {
+        "12": "Kelda · Report history",
+        "52": "Kelda · Damaged · 00:52",
+        "92": "Kelda · Confirmed sunk · 01:32"
+      },
+      "brief": "Battle orders\n\nCommander Ames · HMS Sable\n18 June · 06:01:32 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 28 s remaining\nObjective\nKelda sunk\nWeapons\n5 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nEscort response interrupted · Depth-charge threat ended.\n\nTorpedo · Kelda · Confirmed sunk · 01:32. After closing orders, W toggles the live impact camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "overflow": 0,
+      "history": [
+        [
+          92,
+          "Unidentified vessel inbound · West exit."
+        ],
+        [
+          92,
+          "Escort response interrupted."
+        ],
+        [
+          92,
+          "Kelda · Confirmed sunk. Counterstrike prevented. Withdraw via East exit."
+        ],
+        [
+          60,
+          "Bergen · Berth closed. Slowing to a stop."
+        ],
+        [
+          56,
+          "Single torpedo launched · Kelda."
+        ],
+        [
+          56,
+          "Kelda · single torpedo ready. Awaiting launch order."
+        ],
+        [
+          52,
+          "Preparing single torpedo · Kelda · 4 s."
+        ],
+        [
+          52,
+          "Kelda · Damaged."
+        ],
+        [
+          52,
+          "Escort responding · Depth charges expected. Break off or continue the attack."
+        ],
+        [
+          28,
+          "VLS launched · Kelda."
+        ],
+        [
+          20,
+          "Kelda · VLS round ready. Awaiting launch order."
+        ],
+        [
+          12,
+          "Preparing VLS round · Kelda · 8 s."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ],
+        [
+          0,
+          "Patrol started."
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "packetSha256": "d42d017e8dd0e265c74079c00ae8127568b56a53455c6b2eae8ffef54f9443f8",
+  "passed": true
+}

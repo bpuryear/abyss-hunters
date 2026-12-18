@@ -151,6 +151,22 @@ for(const kind of ['single','heavy','vls'])test('outgoing '+kind+' keeps its own
   assert.doesNotMatch(briefing(s),/Sonar report in/)
   until(end)
   assert.doesNotMatch(briefing(s),/Report in|Camera unavailable|Track weapon/)
+  const result=kind==='heavy'?/Kelda · Confirmed sunk/:/Kelda · Damaged.*One more hit/
+  assert.match(briefing(s),result)
+  assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+  assert.match(briefing(s),/live impact camera/)
+  const hidden=structuredClone(s)
+  delete hidden.battle.seen164.C05
+  hidden.log=[]
+  hidden.logTimes=[]
+  // The report remains public even after the contact and rolling log disappear.
+  assert.match(briefing(watchView(hidden)),result)
+  assert.doesNotMatch(briefing(hidden),/live impact camera/)
+  until(end+5)
+  assert.match(briefing(s),/live impact camera/)
+  until(end+6)
+  assert.equal(weaponTrack(s),null)
+  assert.doesNotMatch(briefing(s),/live impact camera/)
 })
 
 test('incoming alert and outgoing report remain separate through Evade',()=>{
