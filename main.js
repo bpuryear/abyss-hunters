@@ -2231,8 +2231,11 @@ function boardPrompt(screen,opener,keep,html){
 function photoSubject(){
   $('subject').textContent=subjectName(s,focusId)
   const unit=focusId&&vesselFor(s.battle?.c,focusId)
-  const available=waveTwo.includes(unit)&&act('common').getAttribute('aria-pressed')!=='true'&&
-    !s.contacts.find(c=>c.id===focusId)?.loss
+  const local=act('common').getAttribute('aria-pressed')!=='true'&&
+    watchView(s).contacts.some(c=>c.id===focusId&&!c.loss)
+  const lamp=local&&render.hasLamp(unit)
+  $('lampAngle').hidden=!lamp
+  const available=local&&(waveTwo.includes(unit)||lamp)
   $('detailAngle').hidden=!available
   const launcher=available&&render.hasSparrow(unit)
   $('sparrowAngle').hidden=!launcher
@@ -2242,7 +2245,7 @@ function photoSubject(){
   $('twinAngle').hidden=!twin
   if((!available&&$('orbit').value==='detail')||
      (!launcher&&$('orbit').value==='sparrow')||(!gun&&$('orbit').value==='ak630')||
-     (!twin&&$('orbit').value==='ak725'))$('orbit').value='quarter'
+     (!twin&&$('orbit').value==='ak725')||(!lamp&&$('orbit').value==='lamp'))$('orbit').value='quarter'
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
@@ -2294,7 +2297,7 @@ $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
   const pose=$('orbit').value
   render.preset(pose,!focusId&&s.battle?.bluewater&&s.depth>=30,
-    pose==='detail'||pose==='sparrow'||pose==='ak630'||pose==='ak725'?vesselFor(s.battle?.c,focusId):null)
+    pose==='detail'||pose==='sparrow'||pose==='ak630'||pose==='ak725'||pose==='lamp'?vesselFor(s.battle?.c,focusId):null)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){
