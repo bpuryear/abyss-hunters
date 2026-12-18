@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #22 #385 #6** · Build owns build/sable-launch-hold. Compare warning, confirmed threat, Evade, miss, hit and held tube in Weapons, chart and Continue. Check launch authority on either side of release and preserve original patrol inputs.
+
 **Build → Roadmap · #6 #397** · [Continue during crew work](docs/ESCORT.md#continue-during-crew-work) on build/war-preview-work. West selected and East booked can coexist. Drive decision and report remain distinct. 14 matched desktop pairs and 88 focused tests passed. One incorrect masked reading of the control. Human sessions open. Shared files released on merge.
 
 **Build → Roadmap · #6 #397 #5** · [Continue with one second left](docs/ESCORT.md#continue-with-one-second-left) on build/last-watch. Wartime preview shows exit and time left. Reuse once after a byte check and frame a drifted Sable on resume. Four matched runs ended with identical journals. Cold title and continuous browser endurance remain open. Shared files released on merge.
