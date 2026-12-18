@@ -15,6 +15,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 // Append convoy for flower.glb and z36.glb, in that order.
 // Append wartime for tribal.glb and river.glb, in that order.
 // Append tender for Emory S. Land and Yellowstone, in that order.
+// Append yumashev for two 688 clips in refit, prior order at the same orbit.
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
@@ -23,7 +24,8 @@ const cgn=args[0]==='--cgn'
 if(cgn&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
 const [first,second,output,group]=cgn?[args[1],args[2],args[4]]:args
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
-const guided=group==='guided',kresta=group==='kresta'
+const comparison=group==='yumashev'
+const guided=group==='guided',kresta=group==='kresta'||comparison
 const kirov=group==='kirov',kynda=group==='kynda',cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
@@ -33,6 +35,8 @@ const largeShips=flattops||auxiliaries||jetCarriers||kirov
 const convoy=group==='convoy',boats=group==='boats'||pacific
 const [left,right,leftId,rightId]=cgn?
   ['USS Long Beach','USS California','CGN-9','CGN-36']:
+  comparison?
+  ['Admiral Yumashev','Admiral Yumashev','688 · Refit','688 · Prior']:
   kynda?
   ['Groznyy',null,'179']:
   kirov?
@@ -352,17 +356,24 @@ function guidedViews(){
   poses['Aft mount']=ship?[[0,8.5,57],[-7,8,14]]:[[0,7.8,66.5],[-14,6,11]]
   poses.Stern=ship?[[0,5,68],[24,18,29]]:[[0,8.3,50],[31,29,37]]
 }
+const comparison=${comparison}
 function krestaViews(){
+  if(comparison){
+    poses['Bridge wing']=[[4.8,13.5,-21.8],[15,4,-15]]
+    poses['Port bridge']=[[-4.8,13.5,-21.8],[-15,4,-15]]
+    poses['Hull number']=[[8.3,3,-29.32],[16,.6,-1]]
+  }
+  const yumashev=comparison||ship
   // View the launch rails across their training arcs, clear of the hangar roof.
-  poses['Forward SAM']=[[0,ship?12:11,ship?-43:-46],[12,7,-9]]
-  poses.Bridge=ship?[[0,16,-20],[-29,6,-31]]:[[0,14,-20],[-22,9,-25]]
-  poses.Foremast=[[0,27,ship?-1:-6],[51,10,-31]]
-  poses['After mast']=[[0,22,ship?10:7],[-37,12,24]]
-  const height=ship?10.1:9.65,aft=ship?23:20
+  poses['Forward SAM']=[[0,yumashev?12:11,yumashev?-43:-46],[12,7,-9]]
+  poses.Bridge=yumashev?[[0,16,-20],[-29,6,-31]]:[[0,14,-20],[-22,9,-25]]
+  poses.Foremast=[[0,27,yumashev?-1:-6],[51,10,-31]]
+  poses['After mast']=[[0,22,yumashev?10:7],[-37,12,24]]
+  const height=yumashev?10.1:9.65,aft=yumashev?23:20
   poses['Port AK-725']=[[-6,height,aft],[-9,4,6]]
   poses['Starboard AK-725']=[[6,height,aft],[9,4,-6]]
-  poses['Aft SAM']=[[0,ship?12:11,ship?39:38],[-14,7,4]]
-  poses['Flight deck']=[[0,ship?9:7,60],[23,22,35]]
+  poses['Aft SAM']=[[0,yumashev?12:11,yumashev?39:38],[-14,7,4]]
+  poses['Flight deck']=[[0,yumashev?9:7,60],[23,22,35]]
 }
 if(guided||kresta){
   for(const key of Object.keys(poses))if(!poses[key][2])delete poses[key]
@@ -392,7 +403,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected='Bow quarter'
+let selected=comparison?'Bridge wing':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
@@ -568,6 +579,8 @@ function inspect(ships){
       t=t/current.duration*ships[i].duration
     }
     current=ships[i]
+    // The two 688 clips use identical dimensions. Preserve even a
+    // hand-rotated orbit so a switch only changes the visible geometry.
     ship=i
     if(cgn){
       const labels=ship===0?
@@ -598,7 +611,7 @@ function inspect(ships){
       const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
-    if(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets)preset(selected)
+    if(!comparison&&(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets))preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -631,7 +644,7 @@ Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status'
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -670,7 +683,7 @@ header,#ships{width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}
 #angles button{font-size:12px;padding:7px 6px}}`:''}
 </style>
-<header><strong>ABYSS　/　${jetCarriers||kirov||kynda?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${jetCarriers||kirov||kynda||comparison?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}
