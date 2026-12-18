@@ -6,6 +6,8 @@ In **Custom → Coastal drill**, select **Kresta II** for Transit, encounter 4 u
 
 ![Previous bridge above and revised bridge below, Coastal drill at 00:03](evidence/yumashev-bridge/bridge.webp)
 
+The [reflector and glass revision](YUMASHEV_SCREENS.md) addresses the opaque lower discs and uniform lighting found in this trial.
+
 ## Evidence for the fit
 
 The [US Navy scan DN-SN-86-01477](https://catalog.archives.gov/medialz/stillpix/330-cfd/DN-SN-86-01477.jpeg) shows narrow lights aft of the wider pairs. The shadow below the wing runs down toward the inclined banks. Round aerial covers overlap diagonal supports on the tower. The [archive record](https://catalog.archives.gov/id/6406188) gives a 1995 production date and [Commons](https://commons.wikimedia.org/wiki/File:AdmiralYumashev1985.jpg) labels the same exposure 1985. We used [the ship’s number history](https://www.russianships.info/eng/warships/project_1134a.htm) to place 688 between May 1984 and May 1987. The exact date remains uncertain.

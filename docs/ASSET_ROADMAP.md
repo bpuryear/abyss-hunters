@@ -34,7 +34,9 @@ The [Kresta gallery pass](KRESTA_WATCH.md) animated the original 27 AK-630s. The
 
 [Yumashev 688](YUMASHEV_BRIDGE.md) now has grouped bridge lights, rounded aerial covers and a furnished forecastle. Both detail levels retain the twelve raft cradles and all eight lids. The new mesh costs 1,820 more triangles at distance.
 
-**Next comparison** · At the same bridge angle, compare the solid-looking dishes and uniform glazing with open radar mesh and reflected sky. Check the reduced silhouette against the triangle cost. At Quarter, isolate the distant contact above the horizon and separate side foam from the bow spray. Require a dated photograph before placing the small saluting guns.
+The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on both Yumashev installations. Check distant shimmer on a native GPU. At Quarter, isolate the distant contact above the horizon and separate side foam from the bow spray. Require a dated photograph before placing the small saluting guns.
+
+**Next comparison** · Kirov’s forward AK-630 galleries. The [October 1985 photograph](https://commons.wikimedia.org/wiki/File:Kirov_forward_launchers.jpg) shows a continuous sloped face with a break below the higher aft position, an open apron forward and a two-by-two raft bank astern. Two [December 1989 views](https://catalog.archives.gov/id/6450657) of [092](https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg) also show a continuous pale outer wall with dark openings. Enclose the forward webs and check the thin rails along the upper edge. Retain the ten existing station pivots and verify both gun pairs clear the new edges. The 1985 view predates the modeled 092 marking.
 
 ### Register groups
 

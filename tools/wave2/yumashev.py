@@ -17,34 +17,117 @@ def casing(z,a,b,w,h=3,k=.64):
 
 
 def grom(y,z,d):
-    # Paired large Head Lights reflectors, smaller tracking pair above.
+    # 688 bow and stern, DN-SN-86-01477. The pale upper dishes are
+    # less than half the diameter of the open circular screens below.
+    fore=V((0,d,0))
+    up=V((0,0,1))
+    right=V((1,0,0))
+    def plane(e):
+        return fore*cos(e)+up*sin(e),d*(up*cos(e)-fore*sin(e))
+
+    def bowl(p,r,e,n):
+        a,b=plane(e)
+        def band(u,t):
+            return [p+a*(r*t)+r*u*(right*cos(i*tau/n)+b*sin(i*tau/n)) for i in range(n)]
+        # Two skins and a rolled lip. X cross b points aft.
+        hub,inner,lip,back=band(.16,0),band(.57,.084),band(1,.305),band(.46,-.045)
+        add(hub[::-1],shade)
+        join(hub,inner,ash)
+        join(inner,lip,pale)
+        join(lip,back,steel)
+        add(back,shade)
+        tip=p+a*(.86*r)
+        for i in range(0,n,n//3):
+            rod(lip[i],tip,.033,deck,3)
+        rod(tip-a*.12,tip+a*.07,.115,shade,6)
+
+    def screen(p):
+        a,b=plane(.17)
+        radius=2.12
+        def hoop(r,t):
+            return [p+t*a+r*(right*cos(i*tau/32)+b*sin(i*tau/32)) for i in range(32)]
+        rim=hoop(radius,.58)
+        inner=hoop(radius-.064,.58)
+        join(inner,rim,ash)
+        back=hoop(radius-.035,.47)
+        join(rim,back,steel)
+        join(back,inner,shade)
+
+        # Bent horizontal wires and heavier opposing diagonal braces.
+        # Triangular sections give the wires depth from both sides.
+        def chord(i,j,w,c,lift):
+            lo,hi=rim[i],rim[j]
+            normal=a.cross(hi-lo).normalized()*w
+            arc=.58*((hi-lo).length/(2*radius))**2
+            last=None
+            for u in (0,1/3,2/3,1):
+                v=lo.lerp(hi,u)+a*(lift-arc*4*u*(1-u))
+                edge=[v+normal,v-normal,v-a*(1.6*w)]
+                if last:join(last,edge,c)
+                last=edge
+        for i in range(-7,8):
+            chord(i,16-i,.022,shade,-.027)
+        for k in (-4,4):
+            for i in (-6,-3,0,3,6):
+                chord((i+k)%32,(16-i+k)%32,.036,deck if k<0 else shade,-.07)
+        # Finer, staggered spans between the main wires. Each short
+        # section can fall away independently on the reduced mesh.
+        for i in range(-6,6):
+            angle=(i+.5)*tau/32
+            span=radius*cos(angle)
+            last=None
+            for u in (-1,-1/3,1/3,1):
+                v=p+right*span*u+b*(radius*sin(angle))+a*(.54-.58*((1-u*u)*cos(angle)**2))
+                if last:rod(last,v,.014,steel,3)
+                last=v
+        # Four stays converge on the box-shaped feed ahead of the screen.
+        head=p+a*1.82
+        for i in (4,12,20,28):
+            rod(rim[i],head,.043,steel,4)
+        box(head.x,head.y,head.z-.15,.53,.39,.30,shade,.04,steel)
+        box(head.x,head.y+d*.21,head.z-.098,.34,.054,.196,deck)
+        rod(p-a*.33,p+a*.18,.36,deck,8,.71)
+
     post(0,y,z,1.58,1.22,steel,10,.69)
     post(0,y,z+1.22,1.22,.32,deck,12)
     post(0,y,z+1.54,.79,5.14,ash,10)
-    box(0,y,z+4.67,5.8,1.74,2.09,steel,.37,deck)
+    box(0,y,z+4.67,4.78,1.57,1.86,steel,.33,deck)
+    # The centre bell stands over a tapering cage with a third small dish below.
+    centre=V((0,y+2*d,z+5.47))
+    rod((0,y,z+5.31),centre,.22,steel,7)
+    bowl(centre-up*1.49,.61,.06,12)
+    rod(centre-up*.68,centre+up*.86,.11,steel,6)
+    for i in range(6):
+        v=right*cos(i*pi/3)+fore*sin(i*pi/3)
+        rod(centre-up*.61+v*.34,centre+up*.85+v*.73,.047,ash,4)
+    post(0,centre.y,z+6.26,.85,.13,shade,12)
+    post(0,centre.y,z+6.39,.78,.58,pale,12,.86)
+    post(0,centre.y,z+6.97,.67,.36,ash,12,.51)
+    post(0,centre.y,z+7.33,.34,.12,steel,10)
+    box(0,y+.61*d,z+7.73,3.24,.5,.23,deck,.04)
     for s in sides:
-        for x,h,r,e in [(2.62,5.54,2.23,.17),(1.53,8.59,1.39,.49)]:
-            p=V((s*x,y+.88*d,z+h))
-            a=V((0,d*cos(e),sin(e)))
-            b=V((0,-sin(e),d*cos(e)))
-            def rim(t):
-                return p+(V((cos(t),0,0))+b*sin(t))*r+a*r*.32
-            for i in range(12):
-                q=rim(i*pi/6)
-                add([p,rim((i+1)*pi/6),q],ash if i%2 else steel)
-                rod(p,q,.053,shade,4)
-                for u in (.56,1):
-                    off=a*.048
-                    rod(p.lerp(q,u)+off,p.lerp(rim((i+1)*pi/6),u)+off,
-                        .064 if u==1 else .036,deck,4)
-                if i%4==0:
-                    rod(q,p+a*r*.81,.044,pale,4)
-            rod(p+a*r*.74,p+a*r*.91,.16,deck,7)
-            rod((0,y,z+4.75),p,.34,shade,6)
-            rod((0,y,z+6.54),p,.17,ash,5)
-        rod((s*2.34,y,z+5.24),(s*1.52,y+.73*d,z+8.59),.243,shade,6)
-        box(4.42*s,y,z+4.35,.78,1.29,2.32,ash,.28)
-        rod((0,y,z+6.54),(s*3,y,z+8.26),.09,steel,4)
+        p=V((s*2.76,y+.88*d,z+5.54))
+        q=V((s*1.57,y+.88*d,z+8.84))
+        screen(p)
+        bowl(q,.92,.29,15)
+        # Broad backs in the 688 stern view, open to the sky
+        # outboard. The upper yoke rests on a braced cross member.
+        x=s*2.15
+        box(x,y,z+4.18,2.56,1.69,2.74,shade,.27,steel)
+        box(x,y-.83*d,z+4.46,1.74,.22,2.21,steel,.09)
+        box(x,y-.98*d,z+4.67,1.36,.12,1.79,ash,.055)
+        box(x,y,z+6.92,2.68,1.48,.14,deck,.17)
+        rod((x,y,z+7),q,.099,ash,4)
+        rod((s*3.35,y,z+7),q,.085,steel,4)
+        for t in (-1,1):
+            lower=(x+s*.84*t,y+.29*d,z+4.22)
+            rod(lower,(x,y+.31*d,z+3.51),.079,steel,4)
+        rod((x,y+.31*d,z+3.51),(x,y+.94*d,z+3.51),.097,shade,4)
+        rod((s*2.27,y,z+5.24),q,.21,shade,6)
+        rod((0,y,z+6.54),q,.12,steel,4)
+        rod(q,q+right*(s*1.25),.093,deck,5)
+        rod(q+right*(s*1.17)-fore*.28,q+right*(s*1.17)+fore*.33,.19,ash,8)
+        rod((s*.78,y,z+4.18),centre-up*1.49,.08,shade,4)
 
 
 def bridge(z):
@@ -94,11 +177,14 @@ def bridge(z):
             add([frame[3],frame[2],b1,a1],steel)
             pane=[p+recess for p in frame]
             join(frame,pane,[shade,deck,ink,shade])
-            # Cool reflected sky above a shadowed wheelhouse. Keep this
-            # subtle on both beams, even when the sun is behind the ship.
-            add(pane,'132535')
-            glint=('344d5b','253b49','293f4d','1c3241')[(j+face)%4]
-            base.colors[-8:]=[v/255 for v in bytes.fromhex(glint+'ff')]*2
+            # A faint horizon in the glass. Reflected sky falls back
+            # into shade under the brow, leaving the lower pane dark.
+            left=pane[0].lerp(pane[3],.56)
+            right=pane[1].lerp(pane[2],.56)
+            add([pane[0],pane[1],right,left],'132535')
+            sky=('536c78','354d5c','425e6d','293f4d')[(j+face)%4]
+            add([left,right,pane[2],pane[3]],sky)
+            base.colors[-8:]=[v/255 for v in bytes.fromhex('1c3241ff')]*2
         add(panel(last,1),steel)
     join(brow,outline(2.29,.46),shade)
     join(outline(2.29,.46),outline(2.43,.46),pale)

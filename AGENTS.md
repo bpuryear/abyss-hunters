@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Yumashev’s open screens](docs/YUMASHEV_SCREENS.md) on art/yumashev-reflectors follows #476. Carry the packed Kresta II hull, both detail tests, Blender geometry and three viewer cameras. Radar equipment is static. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Admiral Yumashev 688](docs/YUMASHEV_BRIDGE.md) on art/yumashev-bridge follows #475. Carry the Kresta II hull, Blender sources, inspector and both detail checks together. All eight motion anchors are unchanged. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Vice-Admiral Drozd 097](docs/DROZD_GALLERY.md) on art/drozd-gallery follows #473. Take the packed Kresta I, eight-station catalogue, inspection counts, reduced plates, single and pair views and rig checks together. Stations 5–8 replace the two former beam guns. The first four stations stay unchanged. Build owns combat and merge.
