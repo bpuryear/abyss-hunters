@@ -15,7 +15,13 @@ const fingerprint=rows=>createHash('sha256').update(JSON.stringify(rows)).digest
 
 test('the reviewed labels stay on the same packed anchors in Blender order',()=>{
   const rows=catalogue.flatMap(([id,stations])=>stations.map(({name,part})=>[id,name,part.base??'lift']))
-  const manifest=rows.filter(([id])=>!escorts.has(id))
+  const krestaGun=([id,name])=>['kresta1','kresta2'].includes(id)&&name==='AK-630'
+  const manifest=rows.filter(row=>!escorts.has(row[0])&&!krestaGun(row))
+  assert.deepEqual(rows.filter(krestaGun).map(([id,,base])=>[id,...base.map(v=>+v.toFixed(3))]),[
+    ['kresta1',-6.21,10.74,-10.21],['kresta1',6.21,10.74,-10.21],
+    ['kresta2',-7.16,8.87,-1.7],['kresta2',-7.16,8.87,-6.67],
+    ['kresta2',7.16,8.87,-1.7],['kresta2',7.16,8.87,-6.67],
+  ])
   const additions=rows.filter(([id])=>escorts.has(id))
   if(additions.length){
     assert.equal(additions.length,35)
@@ -30,7 +36,7 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
     'e25e32c0cfebc099a86e1d8cb728f9a473e1eba24d2dabb516f00d7e6373bd45')
 })
 
-test('the game presets agree with the catalogue and omit stowed Kresta groups',()=>{
+test('the game presets agree with the catalogue',()=>{
   for(const [id,stations] of catalogue){
     const byName=name=>stations.filter(item=>item.name===name).map(item=>item.part)
     assert.equal(byName('Mk 26').find(m=>m.base[2]<0),mk26Mount({model:id}),id)
@@ -44,7 +50,7 @@ test('the game presets agree with the catalogue and omit stowed Kresta groups',(
       assert.equal(twinStations(id),undefined,id)
       continue
     }
-    assert.deepEqual(byName('AK-630'),akStations(id)?.filter(m=>m.range)??[],id)
+    assert.deepEqual(byName('AK-630'),akStations(id)??[],id)
     assert.deepEqual(byName('AK-725'),twinStations(id)??[],id)
     assert.deepEqual(byName('40 mm Bofors'),boforsStations(id)??[],id)
     assert.equal(byName('Projector').at(-1),lampMount({model:id}),id)

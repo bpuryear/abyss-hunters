@@ -71,15 +71,9 @@ export function seadartMount(unit){
   if(unit?.model==='bristol')return hulls[unit.model].batteries[1]
 }
 
-// The Kresta miniatures are stowed in the static mesh (drozd and
-// yumashev waist galleries). The other ships carry animated groups.
-const stowed={
-  kresta1:[-1,1].map(side=>({side,base:[6.21*side,10.74,-10.21]})),
-  kresta2:[-1,1].flatMap(side=>[6.67,1.7].map(y=>({side,base:[7.16*side,8.87,-y]})))
-}
+// Each outboard group follows the main armament in the packed rig.
 export function akStations(model){
-  if(model==='kresta1'||model==='kresta2')return stowed[model]
-  const count={kiev:8,kirov:8,kynda:4,grisha:1}[model]
+  const count={kiev:8,kirov:8,kynda:4,grisha:1,kresta1:2,kresta2:4}[model]
   if(count)return hulls[model].batteries.slice(-count)
 }
 export function akMount(unit){
@@ -90,7 +84,7 @@ export function akMount(unit){
 // The after gun on Grisha and the two waist stations on each Kresta.
 export function twinStations(model){
   if(model==='grisha')return hulls[model].batteries.slice(1,2)
-  if(model==='kresta1'||model==='kresta2')return hulls[model].batteries.slice(-2)
+  if(model==='kresta1'||model==='kresta2')return hulls[model].batteries.slice(2,4)
 }
 export const twinMount=unit=>twinStations(unit?.model)?.find(m=>m.side!==-1)
 
@@ -129,7 +123,8 @@ export function deckSun(renderer,sun){
   const pose=new T.Matrix4()
   let previous,version
   return (root,point,view)=>{
-    const close=!!sovietMount({model:root?.userData.naval},view)||
+    const close=view==='ak630'&&['kresta1','kresta2'].includes(root?.userData.naval)||
+      !!sovietMount({model:root?.userData.naval},view)||
       view==='bofors'&&!!boforsStations(root?.userData.naval)||
       view==='seacat'&&!!seacatMount({model:root?.userData.naval})||
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||

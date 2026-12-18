@@ -2,9 +2,13 @@
 from math import cos, sin, tau
 
 
-def draw(b, pivot_y=0):
+def draw(b, pivot_y=0, worn=False):
     steel, pale, edge = '8797a2', 'a5b3bb', 'bdc7cb'
     seam, dark, iron = '53616d', '202a32', '38434c'
+
+    # Bare metal at the sleeve shoulder and mouth on weathered mounts.
+    lip = steel if worn else seam
+    collar = seam if worn else iron
 
     # Flared foundation with radial stiffeners between the two flanges.
     circle = [(cos(i*tau/16), sin(i*tau/16)) for i in range(16)]
@@ -95,7 +99,7 @@ def draw(b, pivot_y=0):
     profile = [(.48, .119), (.838, .119), (.87, .104), (2.29, .104),
                (2.31, .11), (2.452, .11), (2.46, .101)]
     b.loft([[(r*cos(i*tau/10), y, 1.17-r*sin(i*tau/10)) for i in range(10)]
-            for y, r in profile], [iron, seam, dark, seam, iron, seam],
+            for y, r in profile], [iron, lip, dark, lip, collar, lip],
            top='11191e', rounded=True)
     # The same recessed black end plate shows through the central ring
     # and each of the six darker ferrules around it.
@@ -104,4 +108,4 @@ def draw(b, pivot_y=0):
     for i in range(6):
         x, z = .069*cos(i*tau/6), 1.17+.069*sin(i*tau/6)
         b.loft([[(x+r*cos(j*tau/6), y, z-r*sin(j*tau/6)) for j in range(6)]
-                for y, r in [(2.46, .027), (2.476, .022)]], seam, caps=False)
+                for y, r in [(2.46, .027), (2.476, .022)]], lip, caps=False)

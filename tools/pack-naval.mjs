@@ -63,8 +63,6 @@ for(const unit of navalRegister){
   const wartime=support||flattop||boat||['tribal','river','z36','flower'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'
-  // Kresta's stowed gunhouses are 1.67 m across. A 1.80 m cutoff
-  // exposed the jacket above the foundation with no housing around it.
   const kresta=unit.model==='kresta1'||unit.model==='kresta2'
   const cutoff=flattop ? 2.1 : boat ? 1.17 : carrier||orlan?2.4:kynda?1.86:tender?2:unit.model==='flower'?1.04:wartime?1.38:nuclear?2.15:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
@@ -128,8 +126,8 @@ for(const unit of navalRegister){
   // The last beam pairs on these hulls are AK-630s. The wraparound
   // rail is wider than the gunhouse, but only a few cm thick. Keep
   // continuous shells and jackets and omit thin attachments as a unit.
-  const gunCount=orlan||unit.model==='kiev'?8:kynda?4:0
-  const lastGun=gunCount?seats.length*2:0
+  const gunCount=orlan||unit.model==='kiev'?8:kynda||unit.model==='kresta2'?4:kresta?2:0
+  const lastGun=kresta?8+gunCount*2:gunCount?seats.length*2:0
   // Keep the Mk 26 pedestal, cheeks, arms and stores together. A hull
   // cutoff would remove the visible gap-spanning discs on CG-47 and Kidd.
   const railGroup=unit.model==='virginia'?1:['kidd','ticonderoga'].includes(unit.model)?3:0
@@ -151,7 +149,7 @@ for(const unit of navalRegister){
     }
     // Keep the continuous cheek conduit on the AK-725 but drop
     // the fine lines beside each barrel, regardless of their length.
-    const twin=kresta&&group>=5||unit.model==='grisha'&&(group===3||group===4)
+    const twin=kresta&&group>=5&&group<=8||unit.model==='grisha'&&(group===3||group===4)
     if(twin||(gunCount&&group>lastGun-gunCount*2&&group<=lastGun)){
       // The low, broad ring under the twin is only .11 m tall.
       const solid=Math.min(size.x,size.y,size.z)>.14||

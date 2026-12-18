@@ -251,12 +251,36 @@ def waist(s,z):
     rail((s*8.23,-16,z+3),(s*8.23,-5.6,z+3))
     # Close-in pair and intervening fire control position.
     x=s*7.16
-    from coastal import stowed_ak630
+    h=z+3
+    # The gallery rim carries the full width of both flared foundations.
+    box(s*8.36,4.16,h-.16,.21,8.12,.16,ash,0,oxide)
+    box(s*8.43,4.16,h,.068,8.12,.095,steel)
+    box(s*8.272,4.16,h-.24,.061,8.12,.081,shade)
     for y in (1.7,6.67):
-        stowed_ak630(x,y,z+3,s)
-    box(x,4.16,z+3,2.3,2.13,2.29,steel,.26,oxide)
-    post(x,4.16,z+5.29,.48,.86,shade)
-    oval(x,4.16,z+6.43,.86,.86,.83,ash,8)
+        circle(x,y,h+.008,1.223,.045,'6b3d34')
+        for d in (-1,1):
+            box(s*8.47,y+d*1.04,h-.13,.016,.29,.057,deck)
+    # Narrow the director trunk to leave a ledge around its cap. Estimated
+    # access panels face the two guns, pipe returns run along the outer wall.
+    box(x,4.16,h,1.93,1.9,2.19,steel,.27)
+    box(x,4.16,h+2.12,2.03,2,.09,shade,.32)
+    box(x,4.16,h+2.21,2.22,2.12,.08,pale,.38,oxide)
+    for d in (-1,1):
+        y=4.16+d*.954
+        box(x,y,h+.4,.86,.064,1.36,shade)
+        box(x,y+d*.04,h+.445,.766,.068,1.265,ash)
+        for a in (.62,1.46):
+            box(x-.38*s,y+d*.085,h+a,.11,.064,.13,pale)
+        box(x+.25*s,y+d*.083,h+1,.056,.084,.23,deck)
+    for a in (.36,.52):
+        rod((s*8.185,3.48,h+a),(s*8.185,4.84,h+a),.045,ash,6)
+    for y in (3.53,4.16,4.79):
+        box(s*8.19,y,h+.25,.16,.074,.38,shade)
+    post(x,4.16,h+2.29,.55,.12,deck,16)
+    post(x,4.16,h+2.41,.46,.58,steel,16)
+    post(x,4.16,h+2.85,.64,.13,shade,16)
+    rounded(x,4.16,h+3.43,.86,.86,.83,ash)
+    post(x,4.16,h+3.41,.872,.054,steel,24)
 
 
 def flight(z):
@@ -385,4 +409,5 @@ def draw(z):
     missile_decks(h)
     pin=pair('kresta2',(1,z+6),(-10,h))
     return pin,[('shtorm',0,43,h+.7,0,1),('shtorm',0,-39,h+.7,0,-1),
-                ('ak725',-6,-23,h+.06,-1,0),('ak725',6,-23,h+.06,1,0)]
+                ('ak725',-6,-23,h+.06,-1,0),('ak725',6,-23,h+.06,1,0)]+[
+                ('CloseIn',s*7.16,y,h,s,0) for s in sides for y in (1.7,6.67)]
