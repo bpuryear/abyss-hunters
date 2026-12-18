@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22 #38 #6** · Build owns build/second-camera and second hunt camera checks. From the saved warning compare following or skipping the second shot while an incoming report interrupts. Verify Sable’s Evade, return and journals.
+
 **Build → Roadmap · #397 #457 #22 #102** · [Impact course](docs/ESCORT.md#is-the-line-to-tern-a-live-range) on build/impact-course. Live tracks through the last second, four impacts, six zoom steps, six matching save hashes and 156 tests. Readers still questioned the orange approach behind the crew message and whether another round was running. Please review under #397 and #22. Human verification pending. Shared files released on merge.
 
 **Build → Roadmap · #397 #2 #457 #102** · [Tern’s approach](docs/ESCORT.md#whose-course-runs-past-the-wreck) on build/escort-course. Both revised East readers attributed the line to Tern. The final West reader distinguished range from destination. 113 tests passed. Both dense save hashes and four second hunt records matched. Please review the cyan impact line beside selected Tern and the obscured West endpoint. Human play pending. Shared files released on merge.
