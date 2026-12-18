@@ -1,0 +1,217 @@
+Kidd DDG-993, 2ce8c91d, Blender 4.3.2, Chromium SwiftShader 1440x900 High, Encounter 4
+8a0caee69ad2ef568e1c0bf7b76ec583885192cbdca4204483a261f402ebef13  dist/Abyss.html
+kidd [ '19.17', '58.21', '171.68' ] -7.5 76378 41336
+kidd 0.000005441385039022648
+kidd 289 frames clear {'House1': 0.3399996757507324, 'House2': 0.35899972915649414, 'House3': 0.35900020599365234, 'House4': 0.3400001525878906, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 1.153030643376026, 'Barrel2': 0.47000186172836955, 'Barrel3': 0.4700014517992664, 'Barrel4': 1.1530293381044436, 'Barrel5': 0.4490846682593747, 'Barrel6': 0.4490846682593747}
+{"model":"kidd","samples":5990392,"maxPosition":0.0000048833698323938,"maxNormal":0.00023006643820250498,"maxRest":0.0002139768003932793,"maxRotation":0.000026166602804380332}
+{"model":"kidd","node":"v24.22.3","frames":2160,"medianMs":0.09409099999993487,"p95Ms":0.11045600000034028}
+Offline GLB viewer ok, 13 views, 3 captured at 3 and 9 s, playback and pause
+parent x676-708 y210-283 [142.3 182.3 167.6]
+checkStarboard-Starboard x676-708 y210-283 [170.8 184.4 162. ]
+Starboard x676-708 y210-283 [175.3 182.1 166.8]
+
+initial 00:00 41336 [
+  -729584786, -1462514544,
+  2128344260,   495995938,
+  1478753470,   281545601,
+  -792903159,   -45247222,
+  1338474307,  1326969373,
+  1525037972,  1194089631
+] -808565365 [ 167, 26, -117 ]
+initial depth draws 0 hull casts false receives false
+moving 00:03 41336 [
+  -1982714026, -1962151975,
+  -1610525917,  1253374263,
+    658253451,   769353304,
+  -1762608365,   713310219,
+   1860480549,  -448135706,
+   1757789104, -1728383297
+] -1936026094 [ 165, 24, -119 ]
+moving depth draws 0 hull casts false receives false
+paused 00:03 41336 [
+  -1982714026, -1962151975,
+  -1610525917,  1253374263,
+    658253451,   769353304,
+  -1762608365,   713310219,
+   1860480549,  -448135706,
+   1757789104, -1728383297
+] -1936026094 [ 165, 24, -119 ]
+paused depth draws 0 hull casts false receives false
+phalanxPort 00:03 / 05:30 41336 [
+  -1982714026, -1962151975,
+  -1610525917,  1253374263,
+    658253451,   769353304,
+  -1762608365,   713310219,
+   1860480549,  -448135706,
+   1757789104, -1728383297
+] null [ -14, 22, 36 ]
+phalanxPort depth draws 1 hull casts true receives true
+phalanxPort 5 [
+  -0.30754226223364867,
+  0.1454012075171099,
+  -0.344851421241741,
+  0.5881005277948971
+]
+phalanxPort 5 [
+  -0.3200805968302804,
+  0.1371298751840769,
+  -0.30700521243334244,
+  0.6284299346454402
+]
+phalanxPort underway 00:04 2 true
+phalanxPort 5 [
+  -0.3072634788265905,
+  0.14421241323681613,
+  -0.2672642178592698,
+  0.6584468924827479
+]
+phalanxPort underway 00:05 3 true
+phalanxPort 5 [
+  -0.32036075160659977,
+  0.13139020345190575,
+  -0.29481985879883804,
+  0.6337643753208945
+]
+phalanxPort underway 00:06 4 true
+phalanxPort 5 [
+  -0.2782347476293239,
+  0.1331717184759251,
+  -0.3359219301453677,
+  0.5972687980722156
+]
+phalanxPort underway 00:07 5 true
+phalanxPort 5 [
+  -0.18164962486160174,
+  0.13399736709097643,
+  -0.3277694230454462,
+  0.6040628528795945
+]
+phalanxPort underway 00:08 6 true
+phalanxPort 5 [
+  -0.14521888984884665,
+  0.1324303647025569,
+  -0.3292884832345158,
+  0.6068957807518649
+]
+phalanxPort underway 00:09 7 true
+
+initial 00:00 41336 [
+  -729584786, -1462514544,
+  2128344260,   495995938,
+  1478753470,   281545601,
+  -792903159,   -45247222,
+  1338474307,  1326969373,
+  1525037972,  1194089631
+] -808565365 [ 167, 26, -117 ]
+initial depth draws 0 hull casts false receives false
+moving 00:03 41336 [
+  -1982714026, -1962151975,
+  -1610525917,  1253374263,
+    658253451,   769353304,
+  -1762608365,   713310219,
+   1860480549,  -448135706,
+   1757789104, -1728383297
+] -1936026094 [ 165, 24, -119 ]
+moving depth draws 0 hull casts false receives false
+paused 00:03 41336 [
+  -1982714026, -1962151975,
+  -1610525917,  1253374263,
+    658253451,   769353304,
+  -1762608365,   713310219,
+   1860480549,  -448135706,
+   1757789104, -1728383297
+] -1936026094 [ 165, 24, -119 ]
+paused depth draws 0 hull casts false receives false
+phalanxStarboard 00:03 / 05:30 41336 [
+  -1982714026, -1962151975,
+  -1610525917,  1253374263,
+    658253451,   769353304,
+  -1762608365,   713310219,
+   1860480549,  -448135706,
+   1757789104, -1728383297
+] null [ 15, 22, -17 ]
+phalanxStarboard depth draws 1 hull casts true receives true
+phalanxStarboard 4 [
+  -0.15152827707447764,
+  0.29603474060397106,
+  -0.2992199955981482,
+  0.6322915173401468
+]
+phalanxStarboard 4 [
+  -0.14502994264579516,
+  0.30483324560909075,
+  -0.2882824849078482,
+  0.6424480357553569
+]
+phalanxStarboard underway 00:04 2 true
+phalanxStarboard 4 [
+  -0.1297991791329525,
+  0.3245902294889471,
+  -0.3185700401916201,
+  0.6188074842052466
+]
+phalanxStarboard underway 00:05 3 true
+phalanxStarboard 4 [
+  -0.13353094668592153,
+  0.2753888349151734,
+  -0.33630781937652143,
+  0.5865598735567882
+]
+phalanxStarboard underway 00:06 4 true
+phalanxStarboard 4 [
+  -0.130840852606745,
+  0.16075756328514912,
+  -0.32742807345695724,
+  0.5926177665202164
+]
+phalanxStarboard underway 00:07 5 true
+phalanxStarboard 4 [
+  -0.12447843121704351,
+  0.12205755789444933,
+  -0.31162207439975786,
+  0.6180215895401452
+]
+phalanxStarboard underway 00:08 6 true
+phalanxStarboard 4 [
+  -0.13158778770486038,
+  0.11484379139764975,
+  -0.2799873802931702,
+  0.6547076646486341
+]
+phalanxStarboard underway 00:09 7 true
+
+ℹ tests 475
+ℹ suites 0
+ℹ pass 475
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14202.181522
+
+ℹ tests 2254
+ℹ pass 2253
+ℹ fail 1
+test at moss-hold.test.js:72:1
+
+Fleet review b67b0a2cad255c410b5a35c3f59a831896614063 /dev/shm/latest
+Assembly prior to shortening the two Photo labels.
+ℹ tests 459
+ℹ suites 0
+ℹ pass 459
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13462.6544
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true
+Adams, WASH=shaft vs #469, 1440 x 900 JPEG (absolute channel differences)
+overhead differences 246 box 528 863 418 455 above y=816 246 peak 8
+stern identical
+quarter differences 45 box 808 815 368 375 above y=816 45 peak 3
+quarter9 differences 319 box 552 848 352 511 above y=816 319 peak 4
