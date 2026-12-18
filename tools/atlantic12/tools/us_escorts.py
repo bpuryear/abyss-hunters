@@ -3,7 +3,12 @@ import bpy, random, sys
 from pathlib import Path
 from math import *
 from mathutils import Vector as V
-out=Path(__file__).resolve().parent.parent/'models'
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from batteries import mk45, mk75, phalanx
+from batteries.rig import export_rig
+out=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path(__file__).resolve().parent.parent/'models'
+
 steel='899ba2'; ash='a2b1b6'; pale='bac8cc'; shade='627782'; deck='43535e'; black='222e37'; ink='112432'; glass='224457'; white='e4e6dd'; gold='f0b353'; orange='d65732'; red='8a433b'; rust='866351'
 sides=(-1,1)
 def add(p,c):
@@ -133,24 +138,55 @@ def bridge(y,z,w):
         post(x,y,z+1.74,.35,.32,orange if s<0 else '42b997')
     box(0,y+.22,z+2.41,w+.7,7.42,.28,pale,1.3,deck)
     rail((-w/2+1,y+3.68,z+2.68),(w/2-1,y+3.68,z+2.68))
-    post(0,y+1,z+2.68,1.18,1.8,steel,12)
-    oval(0,y+1,z+4.45,1.27,1.27,1.24)
+    if P:
+        for s in sides:
+            x=s*4.36
+            post(x,y-1.65,z+2.69,.142,.61,shade)
+            post(x,y-1.65,z+3.3,.061,4.32,steel,5,.43)
+            post(x,y-1.65,z+7.62,.062,.17,white,5)
+            for j in sides:
+                rod((s*.94,y+j*.94,z+2.68),(s*.45,y+j*.45,z+4.19),.073,steel)
+                rod((s*.94,y+j*.94,z+2.68),(-s*.45,y+j*.45,z+4.19),.045,shade)
+        post(0,y,z+4.15,.86,.18,steel,12)
+        oval(0,y,z+5.19,.91,.91,1.0,white,14)
+    else:
+        # Shallow plating and paired conduit runs under the bridge glazing.
+        box(0,y+3.28,z+.14,4.85,.16,.94,steel,.075)
+        for side in sides:
+            for level in (.32,.58):
+                rod((side*2.44,y+3.305,z+level),(side*4.75,y+3.305,z+level),.045,shade)
+        # Narrow shelf immediately ahead of the foremast.
+        box(0,y-5.22,z+3.43,3.45,3.54,.24,shade,.46,deck)
+        for s in sides:
+            rod((s*.82,y-7.52,z+1.8),(s*1.27,y-3.93,z+3.45),.14,steel)
+        post(0,y-5.22,z+3.67,.93,.84,steel,12)
+        oval(0,y-5.22,z+5.29,1.06,1.06,1,white,14)
 def stack(x,y,z,h,w):
-    box(x,y,z,w,6,h-1.4,ash,.74,dy=-2.1,t=.88)
-    box(x,y-2.1,z+h-1.4,w*.9,5.46,1.4,black,.64,dy=-.3)
-    for s in sides:
-        post(x+s*w*.21,y-2.6,z+h-.4,w*.19,.88,ink)
-        for i in range(6):
-            box(x+s*w*(.49-i*.005),y-.73-i*.12,z+1.85+i*.41,.22,3.65,.24,deck)
-        rod((x+s*w*.43,y+2.51,z),(x+s*w*.395,y+.43,z+h+.37),.157,shade)
+    # Squat square trunk with twin gas turbine uptakes and smaller auxiliaries.
+    box(x,y,z,w,6,h,ash,.52,dy=-.32,t=.97)
+    box(x,y-.32,z+h-.11,w,6,.23,shade,.55,black)
+    for sign in sides:
+        for dy,r in ((-.98,1.15),(1.17,.81)):
+            xx=x+sign*1.37
+            post(xx,y+dy-.32,z+h,r,1.48,black,14)
+            post(xx,y+dy-.32,z+h+1.34,r+.048,.15,deck,14)
+            post(xx,y+dy-.32,z+h+1.48,r-.092,.016,ink,14)
+        for i in range(5):
+            box(x+sign*w*.49,y-.12,z+.78+i*.36,.19,3.65,.19,deck)
+        rod((x+sign*w*.43,y+2.51,z),(x+sign*w*.42,y+2.19,z+h+.37),.131,shade)
+
 def mast(y,z,h,w):
     def node(i,j,t):return (i*w*(1-.83*t),y+j*w*.63*(1-.83*t)-2*t,z+h*t)
     for i in sides:
         for j in sides:
-            rod(node(i,j,0),node(i,j,1),.2,shade,6,.55)
-            for k in range(6):
+            if P:
+                rod(node(i,j,0),node(i,j,1),.2,shade,6,.55)
+            else:
+                rod(node(i,j,0),node(i,j,.5),.22,steel,6,.8)
+                rod(node(i,j,.5),node(i,j,.78),.176,black,6,.83)
+            for k in range(6 if P else 5):
                 a=k/6;b=a+1/6
-                rod(node(i,j,a),node(j,-i,b),.086,steel,4)
+                rod(node(i,j,a),node(j,-i,min(b,1 if P else .78)),.086,black if not P and k>=3 else steel,4)
                 rod(node(i,j,a),node(j,-i,a),.076,ash,4)
     for t,d in [(.31,5.6),(.58,7.3),(.78,4)]:
         yy=y-t*2;zz=z+h*t
@@ -158,8 +194,35 @@ def mast(y,z,h,w):
         for s in sides:
             rod((s*w*.51,yy,zz-2),(s*d,yy,zz),.091,shade)
             post(s*(d-.2),yy,zz,.071,2.61,pale,4)
-            rod((s*d,yy,zz),node(s,1,1),.031,black,3)
-            if t==.58:oval(s*d*.76,yy,zz+.49,.47,.47,.57,white,7)
+            rod((s*d,yy,zz),node(s,1,1) if P else (0,y-1.56,z+h),.031,black,3)
+            if t==.58:
+                oval(s*d*.76,yy,zz+.49,.47,.47,.57,white,7)
+                if not P:
+                    for k in (1.17,2.62):
+                        post(s*(d-k),yy,zz+.24,.14,.31,shade,6)
+                        post(s*(d-k),yy,zz+.55,.057,2.13-k*.28,pale,5,.43)
+            elif t==.31 and not P:
+                post(s*(d-1),yy,zz+.24,.29,.22,shade)
+                oval(s*(d-1),yy,zz+.83,.41,.41,.48,white,10)
+    if not P:
+        # Black upper yards and a pole top. The two masts carry different caps.
+        y0=y-1.56
+        z0=z+h*.78
+        post(0,y0,z0,.39,h*.22+3.15,black,10,.66)
+        box(0,y0,z+h,11.2,1.54,.31,black)
+        for side in sides:
+            rod((0,y0,z+h-2.48),(side*4.9,y0,z+h),.16,black)
+            post(side*5.46,y0,z+h,.113,3.18,shade)
+            for j in range(1,7):
+                post(side*.76*j,y0,z+h+.3,.046,.94,black,4)
+            rod((0,y0,z+h+1.19),(side*4.54,y0,z+h+1.19),.056,black,4)
+        post(0,y0,z+h+2.29,1.06,.21,black,10)
+        if y<0:
+            oval(0,y0,z+h+3.51,.77,.77,.86,shade,12)
+        else:
+            post(0,y0,z+h+3,.14,3.3,pale,6,.44)
+            box(0,y0,z+h+4.32,2.51,.25,.19,shade)
+        return
     yy=y-2;zz=z+h
     box(0,yy,zz,3.7,3,.38,steel,.62,deck)
     post(0,yy,zz,.51,1.61)
@@ -178,24 +241,163 @@ def boat(x,y,z):
     box(x,y-.17,z+1.59,1.99,6.93,.14,deck,.85)
     box(x,y+.55,z+1.72,1.41,2.88,.91,pale,.27)
     box(x,y+.55,z+2.19,1.45,2.92,.38,glass,.27)
-def crown(y,z,s,h):
-    post(0,y,z,2*s,.62,shade,12)
-    box(0,y,z+.62,4*s,4.86*s,2.78*s,ash,.8*s,t=.72)
-    rod((0,y,h+z),(0,y+copysign(s*6.8,y),h+z+.85),.25*s,steel,7,.64)
+def train():
+    limits.append(len(v))
+
+
+def elevate(point):
+    limits.append(len(v))
+    pivots.append(point)
+
+
+def mount(artist,x,y,z,dx,dy,keys):
+    """Author facing local +Y, place at one of the four cardinal headings."""
+    start=len(v)
+    artist.draw(sys.modules[__name__])
+    assert len(limits)==3*len(mounts)+2 and start<limits[-2]<limits[-1]<len(v)
+    for i in range(start,len(v)):
+        a,b,c=v[i]
+        v[i]=(x+dy*a+dx*b,y-dx*a+dy*b,z+c)
+    limits.append(len(v))
+    a,b,h=pivots[-1]
+    entry=dict(base=[x,z,-y],joint=[dy*a+dx*b,h,dx*a-dy*b],
+               keys=[[t,yaw,(dx or dy)*pitch] for t,yaw,pitch in keys])
+    if dx:entry['side']=dx
+    mounts.append(entry)
+
+
+def batteries():
+    if P:
+        mount(mk75,0,-14,Z+6.09,0,-1,[(0,0,0),(2,-22,7),(4,-22,7),
+              (7,14,12),(9,14,12),(12,0,0)])
+        mount(phalanx,0,-36,Z+6.07,0,-1,[(0,0,0),(1,0,0),(3,33,5),(4,33,5),
+              (6,-15,8),(8,-15,8),(11,0,0),(12,0,0)])
+    else:
+        mount(mk45,0,52,Z+.79,0,1,[(0,0,0),(3,14,6),(5,14,6),
+              (8,-18,10),(9,-18,10),(12,0,0)])
+        mount(mk45,0,-71,Z,0,-1,[(0,0,0),(1,0,0),(4,-17,10),(6,-17,10),
+              (9,12,5),(12,0,0)])
+        mount(phalanx,3.9,28.9,Z+14.37,1,0,[(0,0,0),(1,0,0),(3,27,6),
+              (5,27,6),(7,-22,3),(8,-22,3),(11,0,0),(12,0,0)])
+        mount(phalanx,-4.55,-15.94,Z+9.62,-1,0,[(0,0,0),(2,0,0),(4,18,7),
+              (5,18,7),(8,-32,4),(10,-32,4),(12,0,0)])
+
+
+def gallery(x,y,z):
+    box(x,y,z,3.94,3.86,.15,steel,.47,deck)
+    for s in sides:
+        rail((x-1.53,y+s*1.79,z+.15),(x+1.53,y+s*1.79,z+.15),.76)
+    for k in (-1,1):
+        box(x+k*1.34,y,z+.145,.39,1.36,.063,shade,.085)
+        for i in range(5):
+            box(x+k*1.34,y-.49+.245*i,z+.206,.31,.073,.018,ash)
+
+
+def perry_exhaust(z):
+    # Compact uptake set abaft the 76 mm mount on the hangar roof.
+    box(0,-24,z,5.77,5.45,2.41,ash,1.03,dy=-.22,t=.95)
+    box(0,-24.22,z+2.41,5.63,5.31,.39,black,.95,ink)
+    for s in sides:
+        post(1.22*s,-24.24,z+2.8,.97,.27,shade,16)
+        post(1.22*s,-24.24,z+3.07,.86,.022,ink,16)
+        for i in range(6):
+            box(2.86*s,-24.1,z+.51+i*.237,.12,2.94,.131,deck)
+        rod((s*2.23,-22.04,z),(s*2.22,-22.23,z+3.05),.095,pale,6)
+    ladder(2.93,-23.67,z,2.84)
+
+
+def perry_directors(z):
+    # Distinct short lattice and slender second mast forward of the uptake.
+    for s in sides:
+        for t in sides:
+            def corner(i,j,h):return (i*(1.58-.094*h),15+j*(1.61-.094*h)-.12*h,z+h)
+            rod(corner(s,t,0),corner(s,t,9.8),.133,steel,6,.77)
+            for k in range(4):
+                rod(corner(s,t,2.4*k),corner(t,-s,2.4*(k+1)),.064,ash,4)
+                rod(corner(s,t,2.4*k),corner(t,-s,2.4*k),.072,ash,4)
+    box(0,13.86,z+9.7,3.53,3.27,.22,steel,.37,deck)
+    post(0,13.86,z+9.92,.58,.95,shade,12)
+    box(0,13.86,z+10.77,3.67,.38,.96,shade,.12)
+    for i in range(-5,6):
+        box(.317*i,14.06,z+10.82,.067,.11,.86,ash)
+    box(0,-5.4,z+4.73,3.31,2.47,.2,steel,.42,deck)
+    for x in sides:
+        rod((0,-5.4,z+3.44),(x*1.47,-5.4,z+4.73),.08,shade)
+    post(0,-6.1,z+4.93,.43,.51,steel,10)
+    rod((0,-5.91,z+5.65),(0,-6.82,z+6.12),.4,pale,14,2.47)
+    rod((0,-6.82,z+6.12),(0,-6.87,z+6.15),.95,shade,14)
+
+
+def perry_launcher(y,z):
+    # Early single-arm silhouette on the round forecastle plinth.
+    post(0,y,z-.32,2.57,.68,steel,24)
+    post(0,y,z+.36,2.49,1.24,ash,24,.96)
+    post(0,y,z+1.6,2.46,.14,shade,24)
+    post(0,y,z+1.74,1.68,.16,steel,16)
+    box(0,y,z+1.9,2.46,2.36,1.57,steel,.24,deck,.16,.74)
+    rod((-.97,y,z+3.35),(.97,y,z+3.35),.68,ash,14)
+    for s in sides:
+        rod((.97*s,y,z+3.35),(1.08*s,y,z+3.35),.51,shade,12)
+        rod((1.08*s,y,z+3.35),(1.13*s,y,z+3.35),.37,pale,12)
+    box(0,y,z+3.78,.87,4.71,.44,ash,.14,deck)
+    for s in sides:
+        box(.27*s,y,z+4.2,.14,4.86,.13,pale)
+    for i in range(12):
+        a=tau*i/12
+        post(2.48*cos(a),y+2.48*sin(a),z+.45,.056,1.02,shade,5)
+
+
+def asroc(y,z):
+    # Twin banks of four rectangular covers on a common turntable.
+    post(0,y,z-.34,2.24,.79,steel,18)
+    post(0,y,z+.45,2.32,.22,shade,18)
+    box(0,y,z+.67,4.62,3.15,1.37,steel,.35)
+    for s in sides:
+        for i in (0,1):
+            x=s*(.74+1.29*i)
+            for j in (0,1):
+                h=z+1.31+1.09*j
+                box(x,y,h,1.25,5.35,1.06,ash,.053)
+                for t in sides:
+                    box(x,y+2.69*t,h+.05,1.15,.09,.96,shade)
+                    box(x,y+2.74*t,h+.12,.977,.07,.82,steel)
+                    box(x,y+2.79*t,h+.18,.34,.055,.068,shade)
+                    box(x+.35*s,y+2.79*t,h+.83,.128,.055,.105,pale)
+        for off in (-1.8,1.8):
+            box(s*2.65,y+off,z+1.32,.068,.136,2.12,shade)
+        rod((s*2.51,y,z+2.34),(s*2.85,y,z+2.34),.63,shade,12)
+        rod((s*2.85,y,z+2.34),(s*2.91,y,z+2.34),.48,pale,12)
+
+
+def deck_marks():
+    # Forward replenishment grid, following the sheer instead of floating.
+    def high(y):
+        a,b=.61*L,.72*L
+        def rise(u):return 2.65*((u-.38)/.62)**1.55
+        return Z+rise(.61)+(rise(.72)-rise(.61))*(y-a)/(b-a)+.043
+    for y in (55.5,59.54):
+        add([(x,t,high(t)) for x,t in [(-3,y),(3,y),(3,y+.14),(-3,y+.14)]],white)
+    for x in (-3,-1.04,.9,2.86):
+        add([(u,y,high(y)) for u,y in [(x,55.64),(x+.14,55.64),(x+.14,59.54),(x,59.54)]],white)
+
+
 def detail():
     if P:
         house(-41,26,Z,11.2,5.92)
         house(26,30,Z,9,3)
         bridge(23,Z+5.92,10.78)
-        mast(14,Z+5.92,16.3,2.38)
-        stack(0,-1,Z+5.92,7.7,4.54)
-        crown(-14,Z+5.92,.81,1.86)
-        box(0,-28,Z+5.92,4.67,6,1.62,ash,.5,deck)
-        post(0,-28,Z+7.54,.77,2.3)
-        oval(0,-28,Z+10,.91,.91,1.64)
-        post(0,45,Z+.48,2.32,1.97,steel,12)
-        box(0,45,Z+2.44,2.45,2,2,shade,.24)
-        box(0,45,Z+4.4,1.44,4.88,.7,ash)
+        mast(8,Z+5.92,18.3,2.38)
+        post(0,-14,Z+5.92,1.12,.17,black,24)
+        perry_exhaust(Z+5.92)
+        gallery(0,-36,Z+5.92)
+        perry_launcher(45,Z+.76)
+        perry_directors(Z+5.92)
+        for x in (-3.58,3.58):
+            box(x,-14,Z+5.92,1.27,2.11,.09,shade,.14)
+            box(x,-14,Z+6.01,1.18,1.98,.05,steel,.14)
+            for y in (-14.64,-13.36):
+                box(x+.49,y,Z+6.05,.25,.14,.08,pale)
+                box(x-.41,y,Z+6.05,.16,.09,.06,deck)
         boat(6.04,6,Z+.3)
         a=-41
     else:
@@ -204,16 +406,22 @@ def detail():
         house(17,34,Z+8.77,10.47,2.76)
         bridge(30,Z+11.53,11.66)
         mast(21,Z+11.53,15.2,2.65)
-        stack(2.11,12,Z+8.77,10,5.84)
+        stack(2.11,12,Z+8.77,5.61,6.44)
         house(-29,-6,Z,13.52,6.47)
         house(-24,-9,Z+6.47,11.8,3)
-        stack(-2.04,-13,Z+9.47,9.4,5.64)
-        mast(-21,Z+9.47,12,2.19)
+        stack(-1.64,-21.11,Z+9.47,4.47,6.2)
+        mast(-11.47,Z+9.47,15.5,2.19)
         for s in sides:boat(6.47*s,-1,Z)
-        crown(57,Z+.59,1,2)
-        crown(-66,Z,1,2)
-        box(0,45,Z+.46,5.54,6,3.73,steel,.37,deck)
-        for i in range(4):box(i*1.25-1.87,48,Z+1,.94,.25,2.7,shade)
+        # A level circular bed over the sloped forecastle.
+        post(0,52,Z+.38,1.69,.41,steel,24)
+        gallery(3.9,28.9,Z+14.22)
+        gallery(-4.55,-15.94,Z+9.47)
+        # Braced extension over the port hangar edge below the aft mount.
+        box(-5.86,-15.94,Z+9.27,1.57,3.36,.19,steel,.23,deck)
+        for y in (-17.17,-14.71):
+            rod((-5.82,y,Z+8.36),(-6.53,y,Z+9.31),.108,shade)
+        asroc(44,Z+.5)
+        deck_marks()
         a=-29
     for s in sides:
         x=s*(2.55 if P else 3.1)
@@ -284,20 +492,26 @@ def fittings():
             rail((s*4,26,Z+3),(s*4,29.4,Z+3))
             rod((s*4.8,-36,z),(s*4.8,-35,z+6.6),.084,shade,5,.42)
             rod((s*4.8,-35,z+6.6),(s*4.8,-31,z),.035,shade,3)
-            for y in (-24,-6,11):
+            for y in (-28,-6,14):
                 box(3.71*s,y,z,1.47,3.55,1.1,steel,.22,shade)
                 for i in [-1,0,1]:box(3.71*s,y+i,z+1.1,1.1,.7,.22,ash)
-            rod((s*4.6,13.38,z+5.072),(s*2.99,-5.4,z+9.88),.041,black,3)
+            rod((s*4.6,7.38,z+5.792),(s*2.99,-5.4,z+9.88),.041,black,3)
             rod((s*2.99,-5.4,z+9.88),(s*4,-26,z-.03),.034,black,3)
         else:
-            for x,y,b,h in [(6.81,-28,-7,6.47),(5.81,-23,-10,9.47),(6.21,8,35,8.77),(6.42,36,40,3)]:
+            if s==1:
+                rail((5.81,-23,Z+9.47),(5.81,-10,Z+9.47))
+            else:
+                rail((-5.81,-23,Z+9.47),(-5.81,-18.04,Z+9.47))
+                rail((-5.81,-13.84,Z+9.47),(-5.81,-10,Z+9.47))
+            for x,y,b,h in [(6.81,-28,-7,6.47),(6.21,8,35,8.77),(6.42,36,40,3)]:
                 rail((x*s,y,Z+h),(x*s,b,Z+h))
-            rod((s*5.74,-22.16,Z+16.43),(s*5.7,20,Z+20.35),.049,black,3)
-            rod((s*4.04,-22.16,Z+16.43),(s*4.14,20,Z+20.35),.049,black,3)
+            rod((s*5.74,-12.63,Z+18.58),(s*5.7,19.84,Z+20.47),.049,black,3)
+            rod((s*4.04,-12.63,Z+18.58),(s*4.14,19.84,Z+20.47),.049,black,3)
             post(s*4.84,37.8,Z+3,1.3,.42,steel)
             oval(s*4.84,37.8,Z+4.1,.86,.86,1.24)
-            post(s*4.54,-26.17,Z+6.47,.86,1.87,steel)
-            oval(s*4.54,-26.17,Z+8.38,.78,.78,1.17)
+            if s>0:
+                post(s*4.54,-26.17,Z+6.47,.86,1.87,steel)
+                oval(s*4.54,-26.17,Z+8.38,.78,.78,1.17)
             box(s*4.11,-2,Z,1.88,7.78,2.61,steel,.26,deck)
             box(s*4.11,-2,Z+2.61,1.52,6.86,.35,shade,.23)
             for i in range(4):post(s*4.11,-4.28+i*1.54,Z+2.96,.44,.69,ash)
@@ -306,15 +520,26 @@ def fittings():
         rod((-3,-5.4,Z+12.44),(3,-5.4,Z+12.44),.12,ash)
         for x in [-3,0,3]:post(x,-5.4,Z+12.44,.085,4.58,deck,5,.46)
         rail((-5,-40.69,Z+5.92),(5,-40.69,Z+5.92))
-        for y in [-36,7]:
-            box(0,y,Z+5.92,4.33,3.48,.52,steel,.43,shade)
-            for i in range(5):box(0,y+i*.6-1.2,Z+6.44,3.57,.37,.12,ash)
+        box(0,-30,Z+5.92,4.33,3.48,.52,steel,.43,shade)
+        for i in range(5):box(0,-31.2+i*.6,Z+6.44,3.57,.37,.12,ash)
     else:
         box(0,-1.8,Z,4.42,10,3.41,steel,.68,deck)
         post(0,-2,Z+3.41,1.11,1.49,ash)
         oval(0,-2,Z+5.64,1.1,1.1,1.4)
         box(0,-57,Z,4.33,4.08,.32,shade,.6)
         circle(0,-57,Z+.34,1.72,.14,white)
+        # Low twin clusters with dark caps on the after Sea Sparrow platform.
+        post(0,-57,Z+.32,1.44,.42,steel,18)
+        post(0,-57,Z+.74,1.28,.19,deck,18)
+        box(0,-57,Z+.93,1.47,2.03,1.34,ash,.16)
+        for sign in sides:
+            rod((0,-57,Z+1.91),(sign*1.87,-57,Z+1.91),.34,shade,10)
+            for x in (.98,1.62):
+                for h in (1.28,1.95):
+                    box(sign*x,-57,Z+h,.61,4.05,.64,steel,.043)
+                    box(sign*x,-59.05,Z+h+.03,.55,.07,.57,deck,.05)
+                    for y in (-58.32,-55.68):
+                        box(sign*x,y,Z+h-.016,.64,.084,.67,ash,.04)
     # Streaming ensign
     x=-B*.67
     post(x,-L+.27,Z,.084,4.44,ash,5,.63)
@@ -331,6 +556,7 @@ def save():
     paint.data.foreach_set('color_srgb',colors)
     uv=mesh.uv_layers.new(name='Tile 4m')
     for face in mesh.polygons:
+        face.use_smooth=face.index in smooth
         k=max(range(3),key=lambda i:abs(face.normal[i]))
         for j in face.loop_indices:
             p=v[mesh.loops[j].vertex_index]
@@ -345,10 +571,8 @@ def save():
         if a.type=='VIEW_3D':
             s=a.spaces.active;s.shading.color_type='VERTEX';s.overlay.show_overlays=False
             s.region_3d.view_distance=L*2.65;s.region_3d.view_rotation=V((1,.48,.36)).to_track_quat('Z','Y')
-    print(name,len(mesh.loop_triangles))
-    bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
-    bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_vertex_color='ACTIVE',export_animations=False)
+    ob.select_set(True)
+    export_rig(ob,limits,mounts,out)
     if '--review' in sys.argv:
         sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=9;sc.cycles.use_denoising=False
         sc.world=bpy.data.worlds.new('Sky');sc.world.color=(.75,.84,.93)
@@ -363,4 +587,6 @@ if __name__=="__main__":
     for P,name,L,B,D,Z in [(True,'perry',67.95,6.85,4.5,5.17),(False,'spruance',85.8,8.4,5.85,6.14)]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         v=[];f=[];colors=[];random.seed(1987)
-        hull();detail();fittings();save()
+        smooth=set()
+        limits,pivots,mounts=[],[],[]
+        hull();detail();fittings();batteries();save()

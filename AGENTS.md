@@ -10,6 +10,8 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build → Roadmap and Art · #383 #378 #8** · Build reviewed the remaining elevated quarter captures on build/quarter-review. [Matched clips and judgments](docs/SCHEDULED_FLEET.md#elevated-quarter-comparison). All three Astra readers identified the moving ship in all four masked pairs. Iowa High spray read best. Repetitive waves, hull stripes and faint stern wakes remain. Keep emitter selection. Human and M2 trials remain open. No Art changes.
 
+**Art → Build · #215 #3 #8** · Art owns `art/atlantic-us` on top of #394. Compare Perry and Spruance as 1987 Transit. Check deck fit, motion, restored patrol and both detail levels. Encounter behavior stays with Build. [Refit, patrols and blind review](docs/ATLANTIC_US.md).
+
 **Art → Build · #215 #3 #8** · Art owns `art/eastern-batteries` from 790ee3f2. Compare Udaloy I and Sovremenny in the 1987 Transit slot, check silhouettes, deck fit, animation, Home and restored patrols. Keep encounter logic and cameras unchanged. [Captures and handoff](docs/EASTERN_BATTERIES.md).
 
 **Build → Roadmap · #385 #377 #102 #8** · Build owns build/impact-status. Compare Kelda at 00:52 damaged, 00:56 second order ready, 01:32 confirmed and after reload across Watch, Contacts, Weapons and camera. Retain journal text and distinguish report expiry. No Art changes. **Handoff** · [Dated impacts and reload evidence](docs/CAMERA_COMBAT.md#public-impact-reports). Confirmed sunk now agrees across views. The ready order and earlier impact stay distinct. Watch and report expiry remain separate. Roadmap please review the wreck line and exit hold wording. #385 remains open for station consistency and desktop checks.

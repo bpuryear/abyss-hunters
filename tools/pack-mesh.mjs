@@ -31,7 +31,7 @@ export function packMesh(mesh){
 function batteryRanges(mesh,g){
   const {position:p,_battery:groups}=g.attributes,idx=g.index.array
   const batteries=JSON.parse(mesh.userData.batteries)
-  assert.equal(batteries.length,6)
+  assert.ok(Array.isArray(batteries)&&batteries.length>0)
   // The exporter may split UVs and normals. Measure the final vertex runs
   // and reject interleaving rather than assuming Blender vertex indices.
   let cursor=0
