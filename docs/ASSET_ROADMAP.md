@@ -44,7 +44,9 @@ The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on
 
 ### US nuclear cruisers
 
-**Next comparison** · Use [California’s 1987 overhead and bow views](SINGLE_ARM.md) to check the supports and rail openings under the two early Phalanx mounts. Inspect port and starboard in motion and compare local shadows at the same range as [Kidd](KIDD_GALLERY.md). Keep stations 5 and 6 unless the images show a mismatch. Recheck the [dark barrel against the deckhouse and green cast on the cover](EARLY_PHALANX.md) at dusk. Use class-specific evidence for Virginia and Long Beach. Long Beach also has sided launcher mounts, so select by station identity.
+[California’s Phalanx platforms](CALIFORNIA_GALLERY.md) now sit above and aft of her quad racks. Stations 5 and 6 retain their motions. Check the shadow under the platform, the cast on the white cover at dusk and the cost of the reduced mesh on native hardware. Confirm the station against a deck plan before treating the position as surveyed.
+
+**Next comparison** · Start with [Virginia’s Mk 26 study](RAIL_WATCH.md). Resolve which refit is visible in a dated broadside and overhead pair before deciding where to put her beam cameras. Compare the gallery supports and the sightline from the bridge wing at the same range as [Kidd](KIDD_GALLERY.md). For [Long Beach](MK10.md), identify each Phalanx by station as other launchers also have side tags.
 
 ### Register groups
 

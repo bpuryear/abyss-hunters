@@ -1,0 +1,100 @@
+USS California 76348e35 against 8e8804d7
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+California 48238 30804 927600
+California 51998 34284 995436
+Station range offsets, old and new
+0 [ 0, 4976, 6688 ] [ 0, 4976, 6688 ]
+1 [ 0, 4976, 6688 ] [ 0, 4976, 6688 ]
+2 [ 0, 1355, 2023 ] [ 0, 1355, 2023 ]
+3 [ 0, 1361, 2029 ] [ 0, 1361, 2029 ]
+4 [ 0, 2862, 3354 ] [ 0, 2862, 3354 ]
+5 [ 0, 2874, 3366 ] [ 0, 2874, 3366 ]
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+california [ '19.15', '49.85', '181.86' ] -8.1 95550 51998
+970ca0e03a2dcd46b13507884dd8fabf7829a560
+970ca0e03a2dcd46b13507884dd8fabf7829a560
+d5bd0c0efe466fc89b3051943c25cb336469f079
+d5bd0c0efe466fc89b3051943c25cb336469f079
+64 ships 2.4 pixels per metre {'id': 'california', 'triangles': 51998, 'distant': 34284, 'reductionPct': 34.0666949, 'side': 0.993654, 'top': 0.9991754}
+california 0.000005761557532631348
+california 289 frames clear {'House1': 0.679999828338623, 'House2': 0.6800003051757812, 'House3': 0.3399996757507324, 'House4': 0.3399996757507324, 'House5': 0.9999990463256836, 'House6': 0.9999990463256836, 'Barrel1': 0.3120033920612372, 'Barrel2': 0.3120046116313488, 'Barrel3': 1.1530316469640938, 'Barrel4': 1.153029648268122, 'Barrel5': 0.4490846682593747, 'Barrel6': 0.4490846682593747}
+Blender 4.3.2
+Read blend: "/dev/shm/models/california-rig.blend"
+
+Blender quit
+{"model":"california","samples":6978772,"maxPosition":0.000004293800068596683,"maxNormal":0.00033180338542449194,"maxRest":0.00031690512331256586,"maxRotation":0.000026119721995552142}
+{"model":"california","node":"v24.22.3","frames":2160,"medianMs":0.09037499999976717,"p95Ms":0.12345499999992171}
+Viewer
+Port Phalanx
+resumed 3.14 / 12.00 s []
+New gallery tests and Moss against parent
+✖ California Photo selects Phalanx stations five and six by beam (2.680997ms)
+✖ California keeps both Phalanx mounts seated through training near (52.306057ms)
+✖ California keeps both Phalanx mounts seated through training distant (48.65661ms)
+✖ California refocuses close shadows across beams and restores cruiser lighting on Deck detail (27.175826ms)
+✖ California keeps the forward quad racks, screens and both plate knees at reduced detail (73.960611ms)
+✖ Moss · without launching, the clear East estimate matches the completed hold (480.222408ms)
+✔ California Photo selects Phalanx stations five and six by beam (4.348843ms)
+✔ California keeps both Phalanx mounts seated through training near (278.491187ms)
+✔ California keeps both Phalanx mounts seated through training distant (188.667955ms)
+✔ California refocuses close shadows across beams and restores cruiser lighting on Deck detail (26.607481ms)
+✔ California keeps the forward quad racks, screens and both plate knees at reduced detail (124.928449ms)
+✔ California crosses, moves and reloads from the original orders (1.479997ms)
+Branch
+✓ built in 18.86s
+ℹ tests 499
+ℹ pass 499
+ℹ fail 0
+ℹ tests 2278
+ℹ pass 2277
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+3d540ae4ed2606a0f29854bbc8a839f9b037ae480267702a83dfaa4df6ef409b  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+single depth draws 1 hull casts true receives true
+singleb depth draws 1 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+singleReload depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+phalanxPort 00:03 / 05:30 51998 [
+phalanxPort depth draws 1 hull casts true receives true
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true
+phalanxStarboard 00:03 / 05:30 51998 [
+phalanxStarboard depth draws 1 hull casts true receives true
+phalanxStarboard underway 00:04 2 true
+phalanxStarboard underway 00:05 3 true
+phalanxStarboard underway 00:06 4 true
+phalanxStarboard underway 00:07 5 true
+phalanxStarboard underway 00:08 6 true
+phalanxStarboard underway 00:09 7 true
+Adapted preview
+Fleet review a94a3e4c2d1900e082943db60ba77d7cb602a8f0
+✓ built in 21.16s
+ℹ tests 483
+ℹ pass 483
+ℹ fail 0
+phalanxPort 00:03 / 05:30 51998 [
+phalanxPort depth draws 1 hull casts true receives true
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true
