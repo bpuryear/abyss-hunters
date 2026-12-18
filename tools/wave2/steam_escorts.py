@@ -6,7 +6,7 @@ from kidd import canisters, companionway, launch
 from adams_masts import mast
 from knox_mack import mack
 from mk16 import asroc
-from mk42 import gun
+from mk42 import escort_gun as gun
 from mk11 import launcher as tartar
 from mk25 import launcher as sparrow
 
@@ -276,12 +276,14 @@ def draw(key,z):
         limits.append(len(base.v))
         mounts.append(dict(base=[0,h,-y],joint=[x,b-h,y-a],
                            keys=[[t,yaw,sign*pitch] for t,yaw,pitch in keys]))
+    # Independent inspection loops. The twin rails dip before the return
+    # sweep, while the boxed bank stays level through the second turn.
     if ddg:
         mount(gun,y,z+.8,1,[(0,0,0),(3,19,9),(5,19,9),(8,-17,-7),(10,-17,-7),(12,0,0)])
         mount(gun,-25,z+2.94,-1,[(0,0,0),(2,-23,16),(4,-23,16),(9,26,8),(12,0,0)])
-        mount(tartar,-43.42,z+2.94,-1,[(0,0,0),(1,0,0),(4,32,11),(6,32,11),(10,-21,-17),(12,0,0)])
+        mount(tartar,-43.42,z+2.94,-1,[(0,0,0),(1,0,0),(4,32,11),(6,32,11),(7,32,-2),(10,-21,-17),(12,0,0)])
     else:
         mount(gun,y,z+.8,1,[(0,0,0),(2,-22,-5),(4,-22,-5),(9,27,14),(12,0,0)])
-        mount(sparrow,-59.28,z+1.83,-1,[(0,0,0),(4,34,21),(7,34,21),(10,-19,9),(12,0,0)])
+        mount(sparrow,-59.28,z+1.83,-1,[(0,0,0),(4,34,21),(6,34,21),(8,-19,21),(10,-19,9),(12,0,0)])
     bake_recesses(strength=.77,reach=2.74)
     finish(*pin,(limits,mounts))
