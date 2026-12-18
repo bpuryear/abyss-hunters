@@ -84,7 +84,7 @@ def build(data, path):
         obj.location = pivots[name]-pivots[parent]
         if "angles" not in part:
             continue
-        axis = 2
+        axis = part.get("axis", 2)
         for frame, angle in enumerate(part["angles"]):
             obj.rotation_euler[axis] = angle
             obj.keyframe_insert("rotation_euler", index=axis, frame=frame)

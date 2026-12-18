@@ -1,7 +1,7 @@
 // Parked rescue helicopter on the P5. The origin is on deck below the rotor head.
-export function deckRescue({block,pole,quad,tri,near},x,y,z){
+export function deckRescue({block,pole,quad,tri,near,rotor},x,y,z){
   const navy=0x354e62,blue=0x476176,roof=0x728894,keel=0x283d50,metal=0x96a6a8
-  const orange=0xe96830,cream=0xeee1c3,rubber=0x1a242b,glass=0x102a37,sky=0x224252
+  const orange=0xe96830,cream=0xeee1c3,rubber=0x1a242b,glass=0x102a37,sky=0x365868
   const p=(u,h,v)=>[x+u,y+h,z+v]
   // Section winding gives the outward normal on the starting cap.
   function loft(rings,paint,front,back){
@@ -24,7 +24,7 @@ export function deckRescue({block,pole,quad,tri,near},x,y,z){
   const section=profile.concat(profile.slice(1,-1).reverse().map(([u,h])=>[-u,h]))
   // Station, centre height, half beam, half depth.
   const body=[
-    [-4.69,1.63,.32,.23],[-4.49,1.64,.78,.55],[-4.08,1.71,1.12,.86],
+    [-4.98,1.55,.49,.34],[-4.66,1.59,.88,.54],[-4.08,1.71,1.12,.86],
     [-3.4,1.93,1.31,1.24],[-2.72,2,1.36,1.4],[-1.57,2,1.36,1.4],
     [1.18,2,1.36,1.4],[1.3,2,1.36,1.4],[2.16,2.04,1.33,1.34],
     [2.28,2.05,1.31,1.31],[2.87,2.17,1.14,1.1],[3.64,2.38,.77,.76],
@@ -35,7 +35,7 @@ export function deckRescue({block,pole,quad,tri,near},x,y,z){
     const k=Math.min(j,15-j)
     if(i===8||i===15)return orange
     if([7,9,14].includes(i))return cream
-    if(i>=2&&i<=5&&k<=3&&(i<4||k>0))return k<2?sky:glass
+    if(i>=2&&i<=5&&k<=3&&(i<4||k>0))return k<2?0x527581:k===2?sky:glass
     return k<2?roof:k<3?blue:k<5?navy:keel
   },navy,keel)
   function frame(a,b){pole(roof,a,b,.042)}
@@ -113,8 +113,32 @@ export function deckRescue({block,pole,quad,tri,near},x,y,z){
   }
   near(()=>{
     for(const s of [-1,1])wheel(s*1.78,1.4,.36)
-    pole(metal,p(0,.98,-3.1),p(0,.28,-3.35),.108)
-    wheel(0,-3.35,.28)
+    // Paired tyres straddle the oleo. Keep the axle level with the hubs.
+    pole(metal,p(0,1.12,-3.06),p(0,.28,-3.35),.085)
+    pole(keel,p(-.18,.28,-3.35),p(.18,.28,-3.35),.094)
+    for(const s of [-1,1])wheel(s*.154,-3.35,.28)
+    block(keel,x,y+1.46,z-4.965,.68,.24,.21,.038)
+    block(rubber,x,y+1.51,z-5.08,.46,.145,.06)
+    for(const s of [-1,1]){
+      // Windshield wipers on the sloping front panes.
+      pole(rubber,p(s*.12,2.67,-4.04),p(s*.54,2.87,-3.70),.025)
+      pole(keel,p(s*.3,2.68,-4.02),p(s*.68,3.01,-3.44),.035)
+    }
+    // Starboard rescue winch, braced above the sliding door. Short cable
+    // and stowed hook are part of the airframe, clear of the rotor disc.
+    for(const v of [-.97,-.32]){
+      pole(roof,p(.96,3.17,v),p(1.93,3.29,v),.086)
+      pole(metal,p(1.23,2.81,v),p(1.81,3.26,v),.052)
+    }
+    block(blue,x+1.93,y+3.11,z-.64,.57,.39,.93,.11)
+    block(roof,x+1.93,y+3.49,z-.64,.53,.07,.87,.09)
+    pole(keel,p(2.05,3.18,-1.06),p(2.05,3.18,-.23),.17)
+    pole(metal,p(2.05,3.18,-1.14),p(2.05,3.18,-1.05),.104)
+    pole(rubber,p(2.06,3.13,-.7),p(2.06,2.84,-.7),.024)
+    pole(0xd69d32,p(2.06,2.86,-.7),p(2.06,2.73,-.7),.076)
+    pole(keel,p(2.06,2.73,-.7),p(2.06,2.57,-.7),.032)
+    pole(keel,p(2.06,2.57,-.7),p(2.06,2.55,-.58),.032)
+    pole(keel,p(2.06,2.55,-.58),p(2.06,2.65,-.55),.032)
   })
   // Swept fin and small stabilizer. Stations run up the fin, then across the tail.
   loft([[2.86,8.1,9.09,.17],[4.65,8.68,9.48,.106],[5.18,8.9,9.58,.08]].map(
@@ -126,13 +150,15 @@ export function deckRescue({block,pole,quad,tri,near},x,y,z){
   }),i=>i===1||i===4?orange:blue,cream,cream)
   near(()=>{
     pole(metal,p(.04,4.09,8.99),p(.42,4.09,8.99),.147)
-    for(let i=0;i<4;i++){
-      const angle=.57+i*Math.PI/2
-      const point=(u,r,w)=>p(u,4.09+r*Math.cos(angle)-w*Math.sin(angle),
-        8.99+r*Math.sin(angle)+w*Math.cos(angle))
-      loft([.06,.86,1.03].map(r=>[point(.32,r,-.075),point(.32,r,.075),
-        point(.38,r,.075),point(.38,r,-.075)]),i=>i===2?cream:rubber,rubber,orange)
-    }
+    rotor('tail',()=>{
+      for(let i=0;i<4;i++){
+        const angle=.57+i*Math.PI/2
+        const point=(u,r,w)=>p(u,4.09+r*Math.cos(angle)-w*Math.sin(angle),
+          8.99+r*Math.sin(angle)+w*Math.cos(angle))
+        loft([.06,.86,1.03].map(r=>[point(.32,r,-.075),point(.32,r,.075),
+          point(.38,r,.075),point(.38,r,-.075)]),i=>i===2?cream:rubber,rubber,orange)
+      }
+    },{y:4.09,z:8.99})
   })
   // Two pairs of folded blades. Stagger the inner pair above the outer pair.
   pole(keel,p(0,3.25,0),p(0,4.27,0),.31)
@@ -145,15 +171,17 @@ export function deckRescue({block,pole,quad,tri,near},x,y,z){
   })
   for(const s of [-1,1])for(const inner of [false,true]){
     const u=inner?.34:.82,h=inner?4.72:4.54,v=inner?.35:-.22
-    pole(metal,p(0,h,0),p(s*u,h,v),.102)
-    near(()=>{
+    rotor('hub',()=>pole(metal,p(0,h,0),p(s*u,h,v),.102))
+    near(()=>rotor('hub',()=>{
       pole(keel,p(s*u,h-.13,v),p(s*u,h+.13,v),.15)
       block(orange,x+s*u,y+h+.075,z+v,.18,.065,.19,.03)
-    })
+    }))
     const blade=[[v,u,.09,h],[v+.81,u+.16,.184,h-.02],
       [v+6.85,u+.52,.156,h-.32],[v+7.21,u+.53,.146,h-.36]]
-    loft(blade.map(([d,a,w,b])=>[p(s*a-w,b+.036,d),p(s*a+w,b+.036,d),
+    // Each blade swings out about its own hinge before the head turns.
+    const angle=s*((inner?1:3)*Math.PI/4-Math.atan2(.53,7.21))
+    rotor('blade',()=>loft(blade.map(([d,a,w,b])=>[p(s*a-w,b+.036,d),p(s*a+w,b+.036,d),
       p(s*a+w,b-.036,d),p(s*a-w,b-.036,d)]),
-      (i,j)=>i===3?0xf5bd52:j===0?0x39474f:rubber,metal,cream)
+      (i,j)=>i===3?0xf5bd52:j===0?0x39474f:rubber,metal,cream),{x:s*u,y:h,z:v,angle})
   }
 }

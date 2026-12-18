@@ -1,3 +1,4 @@
+import {flightStations} from './flight-stations.js'
 import * as T from 'three'
 import {seaHarrier} from './sea-harrier.js'
 import {deckRescue} from './deck-rescue.js'
@@ -99,22 +100,40 @@ export function invincible(unit,primitives){
   // draw range then hides fittings, fine lines and cloth in one cut.
   const detail=[]
 
-  const tools={...primitives,gradient,pole:spar,near:draw=>detail.push(draw)}
+  const contacts={Rescue:[],Tractor:[],Harrier:[]}
+  function contact(name,build){
+    const start=vertexCount()
+    build()
+    contacts[name].push([start,vertexCount()])
+  }
+  const tools={...primitives,gradient,contact,pole:spar,near:draw=>detail.push(draw)}
   flightDeck(tools,L,B,y)
   const {tie,aerials,launcher}=islandRig({...primitives,vertexCount},y+4.6,B*.35)
   // The parked craft are separate objects in Blender. In the game their
   // fine fittings retire with the galleries at the end of the same draw.
   const craft=[]
   function park(name,draw,x,z,yaw=0){
-    const pivot=[x,y+4.6,z],ranges=[]
-    function record(build){
+    const pivot=[x,y+4.6,z],ranges=[],rotors=[]
+    function rotor(kind,build,fields){
       const start=vertexCount()
       build()
+      rotors.push({kind,start,end:vertexCount(),...fields})
+    }
+    const footprint=build=>contact(name,build)
+    function record(build){
+      let start=vertexCount()
+      const before=contacts[name].length
+      build()
+      // The Harrier draws its tyre patches between wheel assemblies.
+      for(const [a,b] of contacts[name].slice(before)){
+        if(start<a)ranges.push([start,a])
+        start=b
+      }
       if(vertexCount()>start)ranges.push([start,vertexCount()])
     }
     const near=build=>detail.push(()=>record(build))
-    record(()=>draw({...primitives,gradient,near},...pivot,yaw))
-    craft.push({name,pivot,ranges})
+    record(()=>draw({...primitives,gradient,near,rotor,footprint},...pivot,yaw))
+    craft.push({name,pivot,ranges,yaw,contacts:contacts[name],rotors})
   }
   park('Rescue',deckRescue,8.7,43)
   park('Tractor',deckTug,8.7,31.9)
@@ -132,6 +151,7 @@ export function invincible(unit,primitives){
   root.userData.aerials=aerials
   root.userData.launcher=launcher
   root.userData.craft=craft
+  const detailDeck=flightStations(root,geometry,solid,craft)
   let last
   root.userData.animateDeck=(time,speed,storm,near,loss)=>{
     const key=near?(loss?0:time):null
@@ -139,7 +159,7 @@ export function invincible(unit,primitives){
     last=key
     fly(key??0,speed,storm)
     spin(key??0)
-    if(!near)geometry.setDrawRange(0,solid)
+    detailDeck(near)
   }
   return root
 }
