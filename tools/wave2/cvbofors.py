@@ -10,6 +10,9 @@ from subguns import grey, wash
 
 sides=(-1,1)
 h=1.55
+# Apparent width of the folded top edge at game scale. The rack backs
+# sit on the same inner face as the lower wall.
+shield=.044
 
 
 def gun(b,x):
@@ -35,11 +38,11 @@ def gun(b,x):
         rings=[(start,.086,iron)]
         for i in range(4):
             y=start+i*.054
-            rings.extend([(y+.025,.104,black),(y+.053,.086,'394348')])
+            rings.extend([(y+.025,.104,'192228'),(y+.053,.086,'313a40')])
         _turn(b,x,h,rings,7,False)
     _turn(b,x,h,[(.131,.088,iron),(.776,.088,iron),(.823,.066,grey),
                  (2.152,.044,'566369'),(2.177,.047,shadow),(2.375,.079,iron),
-                 (2.367,.064,wash),(2.192,.02,black),(2.119,.02,bore)],10)
+                 (2.367,.064,wash),(2.192,.02,black),(2.119,.02,bore)],12)
 
 
 def controls(b,x,s):
@@ -95,7 +98,7 @@ def ready(b,x,y,z,r,angle,n=20):
     # Short banks of spare clips on the fixed splinter shield. Approximate
     # the staggered rows seen on Attu, leaving the inboard access open.
     # Use the facet apothem so the tray meets the wall between its posts.
-    d=(r-.1)*cos(tau/(2*n))
+    d=(r-shield)*cos(tau/(2*n))
     for s in sides:
         for j in (1,2,3):
             a=angle+s*(j+.5)*tau/n

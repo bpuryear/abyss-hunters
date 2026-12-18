@@ -176,3 +176,36 @@ test('40 mm close-ups share the cruiser map without leaking its direction or sca
   draw(actor('ticonderoga'),point,'bofors')
   assert.equal(sun.castShadow,false)
 })
+
+test('Pacific gun fittings keep their paint boundary across both index ranges',()=>{
+  for(const model of ['essex','casablanca','cimarron','lst']){
+    const {root,shader,material}=transitHull(model)
+    const {batteries,vertices,distant}=assets[model]
+    const first=shader.uniforms.mountStart.value
+    assert.equal(material.defines.ABYSS_PACIFIC,1)
+    assert.equal(first,batteries[0].range[0])
+    assert.equal(vertices,batteries.at(-1).range[2])
+    const geometry=root.children[0].geometry
+    const ix=geometry.index.array
+    // Flat interpolation requires every vertex of a face to have the
+    // same finish. The reduced hull is a prefix of the full index buffer.
+    let fittings=0
+    for(let i=0;i<ix.length;i+=3){
+      const moving=ix[i]>=first
+      if((ix[i+1]>=first)!==moving||(ix[i+2]>=first)!==moving)
+        assert.fail(model+' mixed finishes on face '+i/3)
+      if(moving&&i<distant*3)fittings++
+    }
+    assert.ok(fittings>0&&fittings<distant)
+    root.userData.animateDeck(3,8,0,true,0)
+    root.userData.setDamage(2)
+    assert.equal(shader.uniforms.mountStart.value,first)
+    assert.equal(shader.uniforms.yardLoss.value,2)
+    assert.match(shader.fragmentShader,/wetSky/)
+  }
+  for(const model of ['gato','tribal','nimitz','virginia']){
+    const {material,shader}=transitHull(model)
+    assert.equal(material.defines.ABYSS_PACIFIC,undefined)
+    assert.equal(shader.uniforms.mountStart,undefined)
+  }
+})

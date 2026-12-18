@@ -7,7 +7,7 @@ paint hues, boats, upper elevator and stern fittings are reconstructions.
 Closed doors only. Main cargo lane left free for the vehicle group.
 """
 from slip import *
-from cvbofors import ready
+from cvbofors import ready, shield
 
 navy='273641'
 dusk='384d59'
@@ -118,11 +118,11 @@ def tub(x,y,z,b,r,a,c):
     post(x,y,z-.05,r,.05,floor,20)
     def arc(r,h):
         return [(x+r*cos(a+i*pi/10),y+r*sin(a+i*pi/10),z+h) for i in range(-7,8)]
-    path=[(r,-.06),(r,.87),(r+.05,.87),(r+.05,.96),(r-.094,.96),(r-.094,0)]
+    path=[(r,-.06),(r,.927),(r+.012,.927),(r+.012,.96),(r-shield,.96),(r-shield,0)]
     rows=[arc(*p) for p in path]
     for j,(lo,hi) in enumerate(zip(rows,rows[1:])):
         for i in range(14):
-            add([lo[i],lo[i+1],hi[i+1],hi[i]],(c,c,sea,edge,dusk)[j])
+            add([lo[i],lo[i+1],hi[i+1],hi[i]],(c,c,sea,fog,dusk)[j])
     for i in (0,-1):
         add([q[i] for q in rows][::1 if i==0 else -1],c)
     for u,v,h in arc(r,-.12)[1::3]:

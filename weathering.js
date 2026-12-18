@@ -7,6 +7,9 @@ varying vec3 yardNormal;
 uniform float yardLoss;
 uniform vec3 yardScars;
 uniform float yardLength;
+#ifdef ABYSS_PACIFIC
+flat varying float yardMount;
+#endif
 #ifdef ABYSS_STEEL
 uniform sampler2D deckTop;
 #endif
@@ -85,6 +88,17 @@ const paint=`
     rivet*=.24;
     rust*=.3;
   #endif
+  #ifdef ABYSS_PACIFIC
+    // Paint chips collect along plate joints and in damp streaks. Avoid
+    // covering every exposed platform with the same black stipple.
+    float wear=1.-smoothstep(.025,.18,min(edge.x,edge.y));
+    pit*=.25+.50*wear+.25*smoothstep(.65,.95,runoff);
+    // Scuffed non-skid catches the light unevenly. Keep the small grain
+    // off vertical shields and fade before the noise becomes subpixel.
+    float tread=smoothstep(.8,.97,yardNormal.y)*(1.-yardMount)*nearSpecks;
+    float grit=(flecks-.5)*tread*(1.-smoothstep(.32,.59,diffuseColor.g));
+    rust*=.53;
+  #endif
   vec3 yPaint=diffuseColor.rgb;
   yPaint*=1.+(mottling-.5)*.17+nearPlates*((coating-.5)*.15+
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
@@ -143,6 +157,21 @@ const paint=`
     yPaint*=1.-receiver*max(.55*canopy,.75*footing);
   }
   #endif
+  #ifdef ABYSS_PACIFIC
+    // Hull-space stains would travel across a mechanism as it trains.
+    // Keep the packed shading on the fittings, including their recesses.
+    float brass=yardMount*smoothstep(.06,.22,diffuseColor.r-diffuseColor.b);
+    float iron=yardMount*(1.-smoothstep(.11,.24,diffuseColor.g))*(1.-brass);
+    // Dry paint on raised structures loses some of the blue sky cast.
+    float upper=smoothstep(2.,6.,yardPos.y)*upright;
+    float drip=smoothstep(.66,.96,runoff+.14*(coating-.5))*nearPlates;
+    yPaint*=1.+grit*.15+upper*(vec3(.35,.075,.01)-vec3(.16,.20,.23)*drip);
+    vec3 fitting=diffuseColor.rgb*vec3(1.29,1.17,1.08);
+    yPaint=mix(yPaint,fitting*(1.+.24*iron),yardMount);
+    pit*=1.-yardMount;
+    tide*=1.-yardMount;
+    mottling=mix(mottling,.5,yardMount);
+  #endif
   float charred=0.;
   if(any(greaterThan(yardScars,vec3(0.)))){
     vec3 centers=vec3(${plumeOffsets.map(z=>z.toFixed(1)).join(',')});
@@ -188,7 +217,9 @@ export function weatherHull(model){
     loss.value=value===2?2:value===1?1:0
     scars.value=marks??clean
   }
+  const {mountStart}=model.userData
   for(const mat of materials){
+    if(mountStart!==undefined)mat.defines={...mat.defines,ABYSS_PACIFIC:1}
     if(model.userData.subFinish)mat.defines={...mat.defines,SUB_FINISH:1}
     const previous=mat.onBeforeCompile
     // Capture before wrapping. Three's default key is the hook source.
@@ -199,13 +230,29 @@ export function weatherHull(model){
       shader.uniforms.yardScars=scars
       shader.uniforms.yardLoss=loss
       shader.uniforms.yardLength=length
-      shader.vertexShader='varying vec3 yardPos;\nvarying vec3 yardNormal;\n'+
+      if(mountStart!==undefined)shader.uniforms.mountStart={value:mountStart}
+      shader.vertexShader=`varying vec3 yardPos;
+        varying vec3 yardNormal;
+        #ifdef ABYSS_PACIFIC
+          uniform int mountStart;
+          flat varying float yardMount;
+        #endif
+        `+
         shader.vertexShader.replace('#include <begin_vertex>',
-          '#include <begin_vertex>\nyardPos=position;yardNormal=normal;')
+          `#include <begin_vertex>
+          yardPos=position;yardNormal=normal;
+          #ifdef ABYSS_PACIFIC
+            yardMount=float(gl_VertexID>=mountStart);
+          #endif
+          `)
       shader.fragmentShader=yardHeader+shader.fragmentShader
         .replace('#include <color_fragment>','#include <color_fragment>\n'+paint)
         .replace('#include <roughnessmap_fragment>',
-          '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+.17*charred+.12*pit-.19*tide,.16,1.);')
+          `#include <roughnessmap_fragment>
+          #ifdef ABYSS_PACIFIC
+            roughnessFactor-=.09*yardMount+.30*iron+.32*brass+.14*grit;
+          #endif
+          roughnessFactor=clamp(roughnessFactor+.17*charred+.12*pit-.19*tide,.16,1.);`)
     }
     mat.needsUpdate=true
   }

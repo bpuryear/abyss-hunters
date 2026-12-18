@@ -3,7 +3,7 @@ Open stern mounting and perforated girder from 80-G-245594. Light battery
 grouping, directors and beam mounting positions interpreted from silhouettes.
 """
 from slip import *
-from cvbofors import ready
+from cvbofors import ready, shield
 
 low='303f4b'
 blue='586e80'
@@ -45,12 +45,12 @@ def tub(x,y,z,r,angle,c):
     post(x,y,z-.42,r+.08,.38,c,26,1)
     post(x,y,z-.04,r,.04,deck,26)
     profile=[(r,.0),(r,.52),(r+.04,.52),(r+.04,.59),(r,.59),
-             (r,1.09),(r+.046,1.09),(r+.046,1.17),(r-.1,1.17),(r-.1,0)]
+             (r,1.137),(r+.012,1.137),(r+.012,1.17),(r-shield,1.17),(r-shield,0)]
     sections=[arc(*p) for p in profile]
     for i in range(1,len(sections)):
         for j in range(18):
             a,b=sections[i-1],sections[i]
-            add([a[j],a[j+1],b[j+1],b[j]],rim if i==8 else blue if i in (3,9) else c)
+            add([a[j],a[j+1],b[j+1],b[j]],mist if i==8 else blue if i in (3,9) else c)
     for j in (0,18):
         add([a[j] for a in sections][::1 if j==0 else -1],mist)
     for u,v,h in arc(r+.023,-.39)[::3]:

@@ -1,0 +1,198 @@
+18 December 2026 · Blender 4.3.2 · Linux Chromium SwiftShader, 1440 by 900
+Parent 1fc35e83932c4dbeb29a189ed44e590a2ca6fe9f
+Art source e79b7daae913abbebd519a1f3104109434781ca8
+Fleet review 56e7ae506b4a23c2f3da0203575e4e174ef65aff /dev/shm/latest
+Two Blender exports, identical packed register 8390fac157beb478a837da731347f7e1871e3734
+essex [ '50.07', '54.27', '266.00' ] -8.7 238529 127611
+casablanca [ '36.12', '45.21', '159.01' ] -6.3 111236 59647
+cimarron [ '23.89', '36.97', '169.14' ] -9.7 155533 84549
+lst [ '16.20', '29.64', '100.18' ] -4.3 150996 82426
+essex 0.0000054135441289894005
+casablanca 0.000004408171500383997
+cimarron 0.000004562844411044751
+lst 0.0000033718647321685577
+Failed 14-sided trial
+{"model":"essex","samples":37922002,"maxPosition":0.000004444103253182979,"maxNormal":0.0005890658412321445,"maxRest":0.0005663116248762372,"maxRotation":0.000026309071443985173}
+Release pose errors
+{"model":"essex","samples":37293138,"maxPosition":0.000004444103253182979,"maxNormal":0.0004687866671158399,"maxRest":0.00045935137535687296,"maxRotation":0.000026263774048131217}
+{"model":"casablanca","samples":9596823,"maxPosition":0.000003991230221257404,"maxNormal":0.00040731976196800573,"maxRest":0.0004000969568148351,"maxRotation":0.00002617092380907665}
+{"model":"cimarron","samples":21388601,"maxPosition":0.0000040587849973637275,"maxNormal":0.0004887617577341687,"maxRest":0.0004882961516159551,"maxRotation":0.000026404753875245958}
+{"model":"lst","samples":13478382,"maxPosition":0.0000022570310141534377,"maxNormal":0.0004151239990666287,"maxRest":0.0003967406231879635,"maxRotation":0.000026327803760350506}
+essex 289 frames clear
+casablanca 289 frames clear
+cimarron 289 frames clear
+lst 289 frames clear
+      "id": "essex",
+      "triangles": 127611,
+      "distant": 54987,
+      "reductionPct": 56.9104544,
+      "side": 0.9984755,
+      "top": 0.9991221
+--
+      "id": "casablanca",
+      "triangles": 59647,
+      "distant": 24037,
+      "reductionPct": 59.7012423,
+      "side": 0.9951956,
+      "top": 0.9918145
+--
+      "id": "cimarron",
+      "triangles": 84549,
+      "distant": 49948,
+      "reductionPct": 40.9241978,
+      "side": 0.9957613,
+      "top": 0.9998511
+--
+      "id": "lst",
+      "triangles": 82426,
+      "distant": 30262,
+      "reductionPct": 63.2858564,
+      "side": 0.9840299,
+      "top": 1
+WebGL motion swatches, before and after
+{"hull":{"min":[14,16,17,199],"max":[25,24,27,225],"delta":[10,7,8,26]},"steel":{"min":[14,16,17,199],"max":[25,24,27,225],"delta":[10,7,8,26]},"brass":{"min":[75,42,14,199],"max":[114,65,22,225],"delta":[36,20,7,26]}}
+{"hull":{"min":[19,17,16,199],"max":[29,26,27,221],"delta":[6,6,7,22]},"steel":{"min":[33,33,34,99],"max":[33,33,34,99],"delta":[0,0,0,0]},"brass":{"min":[138,72,22,94],"max":[138,72,22,94],"delta":[0,0,0,0]}}
+essex 8
+casablanca 4
+cimarron 4
+lst 2
+18 unique camera views, play, pause, seek, recenter, mobile width, zero errors
+51261411 dist/Abyss.html
+8073616c10472dfab5490a82c53c7f8dad821260e369755212179257673f7c2c  dist/Abyss.html
+verify-focus
+ℹ fail 0
+ℹ pass 369
+ℹ tests 369
+verify-suite
+ℹ fail 1
+ℹ pass 2178
+ℹ tests 2179
+✖ Moss · without launching, the clear East estimate matches the completed hold (471.934909ms)
+seated-tests
+ℹ fail 0
+ℹ pass 384
+ℹ tests 384
+Parent suite
+ℹ fail 1
+ℹ pass 2177
+ℹ tests 2178
+✖ Moss · without launching, the clear East estimate matches the completed hold (360.560812ms)
+
+essex
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 127611 [
+bofors depth draws 1 hull casts true receives true
+bofors station 11 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 28b0bb4946de6980f2b34cc1177295a26f43988163aeb3c0d7925d26c7a7eb9b
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 11 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+casablanca
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 59647 [
+bofors depth draws 1 hull casts true receives true
+bofors station 4 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 9bb6e617d900f374545e08132c3336ce4396bdeec71943ff4cc68e6773bfa0f7
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 4 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+cimarron
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 84549 [
+bofors depth draws 1 hull casts true receives true
+bofors station 9 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 483c1d0971bbfc6766d583248f1581eb725f3a38fa7d6f276c0420384a9d4c8f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 9 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+lst
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 82426 [
+bofors depth draws 1 hull casts true receives true
+bofors station 0 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 7cdb2aa6ad37913ef109155b7cf6880eeeadefb9ede1e6ca5883f33ab6ec5405
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 0 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+Keep angle on High, cumulative draws, matching depth and color vertices, position hashes
+live 0 1 true [ 1366008965, -1591685187 ]
+live 1 2 true [ 1366008965, -1591685187 ]
+live 2 3 true [ 1366008965, -1591685187 ]
+live 3 4 true [ 1366008965, -1591685187 ]
+live 4 5 true [ 1366008965, -1591685187 ]
+live 5 6 true [ 1891614203, -1033218897 ]
+
+Combined Hornet on main
+bofors depth draws 1 hull casts true receives true
+boforsZoom depth draws 0 hull casts true receives true
+journal 28b0bb4946de6980f2b34cc1177295a26f43988163aeb3c0d7925d26c7a7eb9b
+boforsReload depth draws 1 hull casts true receives true
+boforsKept depth draws 0 hull casts false receives false
+
+CPU pose only, order parent/release/release/parent, two warm runs per build, grouped below
+Parent
+{"model":"essex","node":"v24.22.3","frames":2160,"medianMs":0.776553000000149,"p95Ms":0.9681799999998475}
+{"model":"casablanca","node":"v24.22.3","frames":2160,"medianMs":0.19664499999998952,"p95Ms":0.2598790000001827}
+{"model":"cimarron","node":"v24.22.3","frames":2160,"medianMs":0.4429229999996096,"p95Ms":0.5488919999997961}
+{"model":"lst","node":"v24.22.3","frames":2160,"medianMs":0.35889700000006997,"p95Ms":0.5731079999995927}
+{"model":"essex","node":"v24.22.3","frames":2160,"medianMs":0.7768230000000358,"p95Ms":1.2764720000000125}
+{"model":"casablanca","node":"v24.22.3","frames":2160,"medianMs":0.21286899999995512,"p95Ms":0.3224119999999857}
+{"model":"cimarron","node":"v24.22.3","frames":2160,"medianMs":0.48054999999976644,"p95Ms":0.6744699999999284}
+{"model":"lst","node":"v24.22.3","frames":2160,"medianMs":0.3205099999995582,"p95Ms":0.4121770000001561}
+Release
+{"model":"essex","node":"v24.22.3","frames":2160,"medianMs":0.7833940000000439,"p95Ms":1.193847999999889}
+{"model":"casablanca","node":"v24.22.3","frames":2160,"medianMs":0.20022999999991953,"p95Ms":0.2420630000001438}
+{"model":"cimarron","node":"v24.22.3","frames":2160,"medianMs":0.4492029999996703,"p95Ms":0.6140299999997296}
+{"model":"lst","node":"v24.22.3","frames":2160,"medianMs":0.3043360000001485,"p95Ms":0.37421099999937724}
+{"model":"essex","node":"v24.22.3","frames":2160,"medianMs":0.788300000000163,"p95Ms":0.9263280000000123}
+{"model":"casablanca","node":"v24.22.3","frames":2160,"medianMs":0.20265299999982744,"p95Ms":0.3134989999998652}
+{"model":"cimarron","node":"v24.22.3","frames":2160,"medianMs":0.4460879999996905,"p95Ms":0.5092220000001362}
+{"model":"lst","node":"v24.22.3","frames":2160,"medianMs":0.359878999999637,"p95Ms":0.5286019999994096}
