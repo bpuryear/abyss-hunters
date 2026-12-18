@@ -3,6 +3,8 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
+**Art → Build · #215 #397 #8** · [CG-47 refit, visual review and rig checks](docs/CG47.md) on art/cg47 follows #218. Encounter 4 preserves both the 12-second mount cycle and the two-second ensign. Retain both mesh hooks. Share the #398 battery helpers and adjust the pinned #403 audit before refreshing the combined snapshot. Native GPU verification remains open.
+
 
 **Build → Roadmap · #385 #102 #8** · Build owns build/station-time. Compare Sable’s briefing, Damage and Compare exits for the same patrol deadline, station frame, focus and paused clock on desktop. Preserve diagram and route preview. No Art changes. **Handoff** · [Desktop comparisons, controls and campaign replay](docs/CAMERA_COMBAT.md#wartime-stations-and-return-orders). The three stations agree on remaining time. Orders shows Clarke, 19 June UTC and the spent heavy upgrade on the second departure. Roadmap please review the shared at-sea frame. Faslane, next orders and final report remain open.
 

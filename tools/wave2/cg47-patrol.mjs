@@ -1,0 +1,143 @@
+// node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile} from 'node:fs/promises'
+import {dirname,resolve} from 'node:path'
+import {chromium} from 'playwright-core'
+
+const [file,out]=process.argv.slice(2)
+const body=await readFile(file)
+const {ticonderoga:asset}=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
+const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
+assert.equal(ranges.length,asset.batteries?8:0) // Original model has only the pennant.
+await mkdir(out,{recursive:true})
+const url='http://localhost/Abyss.html',errors=[]
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+  args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+  const p=await browser.newPage({offline:true,viewport:{width:1440,height:900},storageState:{cookies:[],
+    origins:[{origin:new URL(url).origin,localStorage:[{name:'options',value:'{"quality":"high"}'}]}]}})
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  // Hash local vertices passed to the renderer, independent of heading or camera.
+  await p.addInitScript(ranges=>{
+    const events=window.__THREE_DEVTOOLS__=new EventTarget()
+    events.addEventListener('observe',({detail:r})=>{
+      if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
+      const draw=r.renderBufferDirect
+      r.renderBufferDirect=function(camera,scene,g,material,m){
+        const {frame,triangles}=r.info.render
+        const result=draw.apply(this,arguments)
+        const ship=m.parent
+        if(ship?.userData.naval!=='ticonderoga'||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
+        if(window.ship?.frame!==frame)window.ship={frame,position:ship.position.toArray(),
+          eye:ship.worldToLocal(camera.position.clone()).toArray(),cloth:null}
+        const a=g.attributes.position.array,bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
+        function digest([start,end]){
+          let h=0
+          for(let i=start*3;i<end*3;i++)h=Math.imul(h^bits[i],16777619)
+          return h
+        }
+        if(m.userData.fabric)window.ship.cloth=digest([0,a.length/3])
+        else{
+          window.ship.triangles=r.info.render.triangles-triangles
+          window.ship.mounts=ranges.map(digest)
+        }
+        return result
+      }
+    })
+  },ranges)
+  const start=new Date('2026-01-01')
+  await p.clock.install({time:start})
+  await p.goto(url)
+  await p.clock.pauseAt(new Date(+start+60000))
+  const use=s=>p.locator(s+':visible').press('Enter')
+  const key=k=>p.keyboard.press(k)
+  const tick=(ms=1200)=>p.clock.fastForward(ms)
+  async function follow(){
+    if(!await p.isVisible('#game.exterior #sea'))await key('v')
+    await use('#stationsToggle')
+    await p.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+    const row=p.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
+    assert.match(await row.innerText(),/Ticonderoga/i)
+    await row.press('Enter')
+    if(await p.isVisible('#patrolDesk'))await key('Escape')
+  }
+  async function frame(name,ms=1200,far=false){
+    await p.evaluate(()=>window.ship=null)
+    await tick(ms)
+    const s=await p.evaluate(()=>window.ship)
+    console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
+    assert.deepEqual(errors,[])
+    assert.equal(s?.triangles,far?asset.distant:asset.triangles)
+    assert.equal(s.cloth===null,far)
+    if(['moving','beam','quarter','detail','economy'].includes(name))
+      await p.screenshot({path:out+'/'+name+'.jpg',quality:91})
+    return {...s,parts:[...s.mounts,s.cloth]}
+  }
+  await use('#newPatrol')
+  await use('[data-act=planner]')
+  await use('[data-mission=drill]')
+  await p.selectOption('#transitHull','transit-ticonderoga')
+  await use('#advancedPlan')
+  await p.fill('#encounterNumber','4')
+  await use('#advancedPlan')
+  await use('[data-act=launchPlan]')
+  await use('[data-act=pause]')
+  await tick()
+  await follow()
+  const initial=await frame('initial')
+  await use('[data-act=pause]')
+  await tick(1000)
+  await tick(1000)
+  const moving=await frame('moving',1000)
+  assert.notDeepEqual(moving.position,initial.position)
+  moving.parts.forEach((part,i)=>assert.notEqual(part,initial.parts[i]))
+  await use('[data-act=pause]')
+  assert.equal(await p.textContent('#clock'),'00:03')
+  const paused=await frame('paused')
+  assert.deepEqual(paused.parts,moving.parts)
+  await key('p')
+  for(const angle of ['beam','quarter','detail']){
+    await p.selectOption('#orbit',angle)
+    if(angle==='beam'){
+      await tick()
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-490})
+    }
+    assert.deepEqual((await frame(angle)).parts,moving.parts)
+  }
+  await key('Escape')
+  const back=await frame('returned')
+  assert.deepEqual(back.parts,moving.parts)
+  assert.ok(Math.hypot(...back.eye.map((v,i)=>v-paused.eye[i]))<1)
+  await key('Home')
+  await tick()
+  assert.match(await p.textContent('#watch span'),/Sable/)
+  await key('v')
+  await p.waitForSelector('#map:visible')
+  await key('Escape')
+  await use('[data-act=quit]')
+  await use('[data-act=leaveBattle]')
+  const resume='[data-act=continueBattle]'
+  await p.waitForSelector(resume)
+  const journal=()=>p.evaluate(()=>localStorage.getItem('abyss.single.1'))
+  const saved=await journal()
+  assert.ok(saved.includes('transit-ticonderoga'))
+  console.log('journal',createHash('sha256').update(saved).digest('hex'))
+  await p.evaluate(()=>localStorage.setItem('options','{"quality":"economy"}'))
+  await p.reload()
+  await use(resume)
+  await follow()
+  assert.deepEqual((await frame('economy',1200,true)).mounts,initial.mounts)
+  // Deck detail temporarily requests the close mesh even on Economy.
+  await key('p')
+  await p.selectOption('#orbit','detail')
+  assert.deepEqual((await frame('recovered')).parts,moving.parts)
+  await key('Escape')
+  assert.deepEqual((await frame('distant',1200,true)).mounts,initial.mounts)
+  assert.equal(await p.textContent('#clock'),'00:03')
+  assert.equal(await journal(),saved)
+}finally{
+  await browser.close()
+}

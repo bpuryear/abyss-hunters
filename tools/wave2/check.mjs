@@ -9,14 +9,20 @@ import {AnimationMixer,Vector3} from 'three'
 // Compare the delivered morph animation to the model the ocean will display.
 // The exporter may split vertices for UVs and paint, so compare positions by
 // their rest pose. A naive vertex index comparison misses split seam errors.
-const loader=new GLTFLoader()
+// The geometry comparison runs in Node without an image decoder.
+const loader=new GLTFLoader().register(()=>({name:'GeometryOnly',loadTexture:()=>Promise.resolve(null)}))
 const vector=new Vector3()
+const selected=process.argv.slice(3)
+for(const id of selected)assert(waveTwo.some(unit=>unit.model===id),id)
 for(const unit of waveTwo){
+  if(selected.length&&!selected.includes(unit.model))continue
   const file=join(process.argv[2],unit.model+'.glb')
   const {scene,animations}=await loader.parseAsync(Uint8Array.from(readFileSync(file)).buffer,'')
   const cloth=scene.children.find(c=>c.morphTargetInfluences)
   assert.equal(animations.length,1)
-  assert.equal(animations[0].duration,2)
+  const duration=unit.model==='ticonderoga'?12:2
+  assert.equal(animations[0].duration,duration)
+  if(duration===12)assert.equal(animations[0].tracks.filter(t=>t.name.endsWith('.quaternion')).length,8)
   assert.equal(cloth.morphTargetInfluences.length,15)
   const game=navalModel(unit),flag=game.children[1]
   assert.ok(flag.position.distanceTo(cloth.position)<1e-4)
@@ -33,7 +39,7 @@ for(const unit of waveTwo){
     return index
   })
   let error=0
-  for(let t=0;t<=2;t+=1/32){
+  for(let t=0;t<=duration;t+=1/32){
     mixer.setTime(t)
     game.userData.animate(t)
     for(const [i,j] of match.entries()){

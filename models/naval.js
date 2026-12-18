@@ -1,3 +1,4 @@
+import {deckBatteries} from './deck-batteries.js'
 import {pennant} from './pennant.js'
 import * as T from 'three'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
@@ -15,9 +16,10 @@ export function navalModel(unit){
   const sub=unit.kind==='sub'
   const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
     roughness:sub?.64:.78,metalness:sub?.1:.04})
+  if(asset.batteries)deckBatteries(root,hull,asset.batteries)
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
-  const cloth=asset.pin&&pennant(asset.pin)
+  const cloth=asset.pin&&pennant(asset.pin,unit.model==='ticonderoga')
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     root.add(cloth.mesh)

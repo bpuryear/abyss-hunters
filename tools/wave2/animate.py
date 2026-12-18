@@ -11,13 +11,13 @@ src,dst=[Path(x).resolve() for x in args[:2]]
 dst.mkdir(exist_ok=True,parents=True)
 nx,ny,steps=16,4,16
 # Advance along unit tangents to avoid changing the distance between stations.
-def sample(t):
+def sample(t,ensign=False):
     points=[]
     for i in range(nx+1):
         for j in range(ny+1):
             v=j/ny
-            reach=1-.22*(1-abs(2*v-1))
-            x,z,y=0.,0.,-.46*v
+            reach=1 if ensign else 1-.22*(1-abs(2*v-1))
+            x,z,y=0.,0.,-v/1.9 if ensign else -.46*v
             for k in range(i):
                 u=(k+.5)/nx
                 a=tau*(1.21*u-t+.068*v)
@@ -40,47 +40,69 @@ bands=[2,0,0,1,1]+[0]*(nx-5)
 clip=dict(rows=ny+1,colors=colors,bands=bands,frames=frames,seconds=2)
 (dst/'pennant.json').write_text(json.dumps(clip,separators=(',',':'))+'\n')
 
+def stars_and_stripes(tree):
+    # Use the same original artwork as the game. Source is top-down sRGB.
+    import numpy as np
+    from subprocess import check_output
+    script="""import {ensign} from './models/ensign.js'
+const {data}=ensign().image
+process.stdout.write(data)"""
+    raw=check_output(['node','--input-type=module','-e',script],cwd=Path(__file__).resolve().parents[2])
+    image=b.data.images.new('Ensign',494,260)
+    px=np.frombuffer(raw,dtype=np.uint8).reshape(260,494,4)[::-1].astype(np.float32)/255
+    image.pixels.foreach_set(px.ravel())
+    image.pack()
+    node=tree.nodes.new('ShaderNodeTexImage')
+    node.image=image
+    return node
+
 def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
-    b.ops.wm.open_mainfile(filepath=str(src/(name+'.blend')))
+    ensign=name=='ticonderoga'
+    folds=[sample(i/steps,True) for i in range(steps)] if ensign else frames
+    b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
     sc=b.context.scene
     sc.frame_start=0
-    sc.frame_end=47
+    sc.frame_end=288 if ensign else 47
     sc.render.fps=24
     mesh=b.data.meshes.new('Folded fly')
     def local(frame):return [(a,-c,d) for a,d,c in frame]
-    mesh.from_pydata(local(frames[0]),[],faces)
+    mesh.from_pydata(local(folds[0]),[],faces)
     mesh.update()
     flag=b.data.objects.new('Yard pennant',mesh)
     sc.collection.objects.link(flag)
     flag.location=(x,-z,y)
     flag.scale=(size,)*3
-    tint=mesh.color_attributes.new(name='Cloth',type='BYTE_COLOR',domain='CORNER')
+    if not ensign:tint=mesh.color_attributes.new(name='Cloth',type='BYTE_COLOR',domain='CORNER')
     uv=mesh.uv_layers.new(name='Cloth')
     for face in mesh.polygons:
         face.use_smooth=True
         rgb=bytes.fromhex(colors[bands[face.index//ny]])
         for lid in face.loop_indices:
             i,j=divmod(mesh.loops[lid].vertex_index,ny+1)
-            uv.data[lid].uv=(i/nx,j/ny)
-            tint.data[lid].color_srgb=(*[a/255 for a in rgb],1)
+            uv.data[lid].uv=(i/nx,1-j/ny if ensign else j/ny)
+            if not ensign:tint.data[lid].color_srgb=(*[a/255 for a in rgb],1)
     mat=b.data.materials.new('Signal silk')
     mat.use_nodes=True
     mat.use_backface_culling=False
     tree=mat.node_tree
-    node=tree.nodes.new('ShaderNodeVertexColor')
-    node.layer_name='Cloth'
+    if ensign:
+        node=stars_and_stripes(tree)
+    else:
+        node=tree.nodes.new('ShaderNodeVertexColor')
+        node.layer_name='Cloth'
     tree.links.new(node.outputs['Color'],tree.nodes.get('Principled BSDF').inputs['Base Color'])
     mesh.materials.append(mat)
     flag.shape_key_add(name='Basis')
-    for i,frame in enumerate(frames[1:],1):
+    for i,frame in enumerate(folds[1:],1):
         k=flag.shape_key_add(name='Fold %02d'%i,from_mix=False)
         for pt,co in zip(k.data,local(frame)):pt.co=co
         for j in (i-1,i,i+1):
             k.value=float(j==i)
-            k.keyframe_insert('value',frame=3*j)
+            for cycle in range(6 if ensign else 1):
+                k.keyframe_insert('value',frame=3*j+48*cycle)
     act=mesh.shape_keys.animation_data.action
     act.name='Under way'
     for curve in act.fcurves:
@@ -88,7 +110,8 @@ def rig(meta):
     sc.frame_set(0)
     b.ops.wm.save_as_mainfile(filepath=str(dst/(name+'.blend')),compress=True)
     b.ops.export_scene.gltf(filepath=str(dst/(name+'.glb')),export_vertex_color='ACTIVE',
-        export_animations=True,export_morph=True,export_frame_range=False,
-        export_force_sampling=False,export_morph_normal=True)
+        **({'export_animation_mode':'SCENE','export_anim_scene_split_object':False} if ensign else {}),
+        export_animations=True,export_morph=True,export_frame_range=ensign,
+        export_force_sampling=ensign,export_morph_normal=True)
 for meta in sorted(src.glob('*.rig.json')):
     if len(args)<3 or meta.name.split('.')[0] in args[2:]:rig(meta)

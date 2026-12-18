@@ -14,15 +14,23 @@ lines = {
     'california': (181.7,18.6,6.7,6.05,.68,3.4,6.25,'36'),
 }
 
+def sheer(u):
+    if key=='ticonderoga' and u<-.747:
+        # One deck down aft of the after launcher, with a curved break.
+        return Z-2.53*min(1,(-u-.747)/.047)**.54
+    return Z+rise*max(0,(u-.43)/.57)**1.85
+
 def shell():
     frames=[(-1,stern),(-.987,stern+.049),(-.94,.55*stern+.434),
             (-.83,.41*stern+.58),(-.68,.19*stern+.8),(-.53,.09*stern+.91),
             (-.25,1),(.08,1),(.26,.995),(.4,.975),(.53,.921),
             (.66,.814),(.745,.705),(.85,.505),(.91,.347),(.962,.174),(1,.009)]
+    if key=='ticonderoga':
+        frames[4:4]=[(u,.907+(u+.83)*.51) for u in (-.794,-.78,-.76,-.75,-.747)]
     last=None
     for u,w in frames:
         y=L*u
-        z=Z+rise*max(0,(u-.43)/.57)**1.85
+        z=sheer(u)
         rake0=rake*max(u,0)**3
         d=D*(1-.8*max(-u,0)**5-.78*max(u,0)**5)
         b=B*w
@@ -58,8 +66,11 @@ def shell():
                             for col in range(3):
                                 if digit & (4>>col):
                                     t=.47+s*((n-(len(number)-1)/2)*4+col-1)*.065
-                                    mark(t-.022*s,.229+row*.094,.066,.095,ink,.075)
-                                    mark(t,.202+row*.094,.066,.095,white,.11)
+                                    # Join the digit strokes so each numeral survives
+                                    # the disconnected-fitting cutoff at distance.
+                                    w,h=(.065,.094) if key=='ticonderoga' else (.066,.095)
+                                    mark(t-.022*s,.229+row*.094,w,h,ink,.075)
+                                    mark(t,.202+row*.094,w,h,white,.11)
         else:
             add(q[::-1],steel)
             rail((-B*w,y,z),(B*w,y,z))
@@ -79,18 +90,19 @@ def shell():
         box(x*.85,-L*.916,-D*.96,.55,4.26,D*.83,red,.21,dy=-.74)
         for u in [-.91,-.84,.67,.84]:
             y=L*u
-            z=Z+rise*max(0,(u-.43)/.57)**1.85
+            z=sheer(u)
             x=s*B*(.32 if u>.8 else .48)
             box(x,y,z-.09,1.1,2.37,.28,shade)
             for j in sides:
                 post(x,y+j*.61,z+.18,.28,.54,black)
                 post(x,y+j*.61,z+.71,.32,.11,steel)
+    if key=='ticonderoga':return
     for s in sides:
         post(s*1.13,L*.794,Z+.83,.56,1.15,steel)
         for u in [-.84,-.73,.589,.702]:
             x=s*B*(.5 if u>.68 else .62)
             y=L*u
-            z=Z+rise*max(0,(u-.43)/.57)**1.85
+            z=sheer(u)
             box(x,y,z-.11,.89,1.5,.62,steel,.14,shade)
             box(x,y,z+.49,1.04,1.76,.14,ash,.15,deck)
         rod((s*B*.74,-.69*L,Z),(s*B*.74,-.69*L,Z+4.74),.071,shade,4,.41)
@@ -221,33 +233,8 @@ def passage(a,b,z,w):
         rod((x,b,z),(x,b,z+4.1),.17,ash)
 
 def ticonderoga():
-    island(-41,36,Z,14,6)
-    island(14,35,Z+6,13.8,6,2.9)
-    bridge(29,Z+12,11.45)
-    island(-40,-24,Z+6,13.5,6,2.62)
-    for s in sides:
-        for y in [29,-34]:
-            x=s*6.91 if y>0 else s*6.79
-            rod((x,y,Z+9),(x+s*.16,y,Z+9),2.48,shade,8)
-            rod((x+s*.15,y,Z+9),(x+s*.2,y,Z+9),2.27,'b9bcb6',8)
-        x=s*3.36
-        box(x,-41,Z+.08,5.91,.16,5.45,black)
-        for i in range(14):box(x,-41.11,Z+.11+i*.38,5.71,.14,.33,shade)
-        boat(s*5.34,-6,Z+6)
-    stack(2.46,9,Z+6,9.8,6.54)
-    stack(-2.16,-18,Z+6,9.45,6.54)
-    mast(17,Z+12,14.2,2.04)
-    mast(-13,Z+6,16.1,2.2)
-    stores(4,Z+6,5.99,4)
-    deckwork(-31,Z+12,4.91)
-    lookout(0,-37,Z+12,1.3)
-    lookout(-3.6,22,Z+12,1.05)
-    for s in sides:
-        post(s*5.41,20,Z+12,.071,5.36,ash,5,.42)
-        rail((s*6.48,-37,Z+12),(s*6.48,-27,Z+12))
-    landing(-51,Z,5.6)
-    for y in [47,61,-65,-74]:fairing(y,Z,4.15)
-    return -5,-37,Z+12
+    import cg47
+    return cg47.draw(sheer(55/L),Z)
 
 def longbeach():
     island(-64,52,Z,15,3)
@@ -373,6 +360,10 @@ for draw in (ticonderoga,longbeach,belknap,leahy,virginia,california):
     L,B=length/2,beam/2
     begin(key,length)
     shell()
+    if key=='ticonderoga':
+        limits,mounts=draw()
+        finish(-6.78,19,30.24,(limits,mounts))
+        continue
     x,y,z=draw()
     post(x,y,z,.093,5.81,ash,5,.58)
     rod((x,y,z+4.68),(x*.58,y+2.27,z),.046,shade,3)
