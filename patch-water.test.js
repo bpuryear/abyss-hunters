@@ -1,3 +1,5 @@
+import {wolfHuntJournal} from './tools/wolf-hunt-journal.mjs'
+import {loadCaptain} from './captain-save.js'
 import {warHint} from './captain-flow.js'
 import {updateCrew} from './patch-ui.js'
 import {damageSheet,patchWater} from './damage-sheet.js'
@@ -207,4 +209,47 @@ test('Reid’s Drive recovery separates current water, dry forecast and estimate
   assert.match(damageSheet(s),/Boat water &lt;1% · falling/)
   advance(s,185)
   assert.doesNotMatch(damageSheet(s),/Dry ~/)
+})
+
+test('Wolf · equal water at 30s still leaves different leaks throughout the decision window',()=>{
+  const raw=wolfHuntJournal(158,{evadeAt:Infinity})
+  const {state:s}=loadCaptain({getItem:()=>raw}).replay
+  const ui={},get=id=>ui[id]??={}
+  for(let t=158;t<176;t++){
+    advance(s,t)
+    const before=structuredClone(s)
+    const pair=patchWater(s,patchOffer(s))
+    updateCrew(s,{},get,get)
+    assert.deepEqual(s,before)
+    assert.equal(pair.patch,pair.skip)
+    assert.equal(ui.waterPatch.textContent,'Leaks after Patch · Drive')
+    assert.equal(ui.waterSkip.textContent,'Leaks after Skip · Drive + Trim')
+    for(const choice of ['patch','declinePatch']){
+      const branch=structuredClone(s)
+      assert.ok(order(branch,choice))
+      respond(branch)
+      advance(branch,t+patchSeconds)
+      const m=branch.battle.own
+      assert.equal(m.drive,1)
+      assert.equal(m.trim,choice==='patch'?0:1)
+      assert.ok(m.rooms[2]>0) // Retained water alone does not indicate an open leak.
+      const {level,trend}=waterReadout(m)
+      assert.equal(ui.waterHorizon.textContent,'Both at 30s if no hits · '+level+' water '+trend.toLowerCase())
+      const start=m.water
+      advance(branch,t+patchSeconds+1)
+      assert.equal(m.water-start,choice==='patch'?1:3)
+    }
+  }
+  updateCrew(driveHit(),{},get,get)
+  assert.equal(ui.waterHorizon.textContent,'30s from now · Barring new hits')
+  assert.equal(ui.waterPatch.textContent,'Patch · 7% water · leaks sealed')
+})
+
+test('A failed Drive still leaks after one patch and retains the reduce-only warning',()=>{
+  const s=driveHit(),ui={},get=id=>ui[id]??={}
+  s.battle.own.drive=2
+  updateCrew(s,{},get,get)
+  assert.match(ui.crewCost.textContent,/reduce leak only/)
+  assert.doesNotMatch(ui.waterPatch.textContent,/sealed/)
+  assert.equal(patchWater(s,patchOffer(s)).leaks,undefined)
 })

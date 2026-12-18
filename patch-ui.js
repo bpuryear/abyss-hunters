@@ -33,8 +33,9 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     const goal=$('patchSpeedGoal')
     goal.hidden=!water.speed
     if(water.speed)goal.textContent='Speed goal · Patch '+water.speed.patch+' kn / Skip '+water.speed.skip+' kn'
-    $('waterPatch').textContent='Patch · '+water.patch
-    $('waterSkip').textContent='Skip · '+water.skip
+    $('waterHorizon').textContent=water.leaks?'Both at 30s if no hits · '+water.leaks.common:'30s from now · Barring new hits'
+    $('waterPatch').textContent=water.leaks?'Leaks after Patch · '+water.leaks.patch:'Patch · '+water.patch
+    $('waterSkip').textContent=water.leaks?'Leaks after Skip · '+water.leaks.skip:'Skip · '+water.skip
   }
   const {call,secondary,flight,incoming}=crewCalls(s)
   const evade=act('evade')

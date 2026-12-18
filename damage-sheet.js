@@ -91,6 +91,15 @@ export function patchWater(s,offer){
   const patch=waterPreview(s,'patch',undefined,patchSeconds)
   const skip=waterPreview(s,undefined,undefined,patchSeconds)
   const pair={patch:outcome(patch),skip:outcome(skip)}
+  // Flooding ticks before the seal. Equal levels at completion can hide
+  // different open bays. A sealed compartment can still contain water.
+  if(!patch.lost&&!skip.lost&&pair.patch===pair.skip){
+    const leaks=own=>bays(own).map(b=>b.name).join(' + ')
+    const after=leaks(patch.own),before=leaks(skip.own)
+    if(after&&after!==before)pair.leaks={
+      common:patch.level+' water '+patch.trend,patch:after,skip:before
+    }
+  }
   // A new ceiling changes what the helm aims for on the following tick.
   // Speed itself still changes gradually. Guidance can replace the order.
   if(offer.key==='drive'&&!s.battle.guided&&patch.limit&&skip.limit){

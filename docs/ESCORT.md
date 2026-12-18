@@ -3446,3 +3446,28 @@ node --test --test-concurrency=3 evade-withdraw.test.js crew-handoff.test.js lau
 ```
 
 For the control, use the b86a95b1 offline file as BUILD and add --baseline to the first browser run with a separate OUT directory.
+
+### Why patch Trim if both choices show 23% water?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#37](https://github.com/bpuryear/abyss-hunters/issues/37) · [#389](https://github.com/bpuryear/abyss-hunters/issues/389) · [#60](https://github.com/bpuryear/abyss-hunters/issues/60) · [#6](https://github.com/bpuryear/abyss-hunters/issues/6)
+
+Wolf, seed 7. Leave the Drive breach open, then take the incoming hit at 02:38. Open Battle orders and Review breach. The crew has 18 seconds to decide whether to spend one kit on Trim. Fleet is still reporting the hunt.
+
+The simulation applies flooding before the patch seals. At 03:08 both choices leave 142 of 600 units aboard. The [original forecast](evidence/second-leak/control.jpg) showed the same water level and trend twice. The [revised laptop](evidence/second-leak/both.jpg) and [desktop](evidence/second-leak/desktop.jpg) show which leaks will still be open. A sealed bay can still contain water.
+
+| Immediate choice | Open leaks at 03:08 | Kits left | Depth control | Water at 03:38 |
+| --- | --- | --- | --- | --- |
+| Patch | Drive | 1 | Restored | 172/600 (28%) |
+| Skip | Drive and Trim | 2 | Locked | 232/600 (38%) |
+
+The first [draft](evidence/second-leak/after.jpg) crowded Petrel’s label. The [shorter draft](evidence/second-leak/final.jpg) left a reader unsure which action the water forecast described. Putting “Both” first resolved this for a fresh reader. Three independent Astra readers each saw one laptop still. Only the two revised readers identified the remaining leaks. The last reader was unsure when the clock resumes and whether pumps restart. These are qualitative observations. No human or audio comparison.
+
+The four [final runs](evidence/second-leak/both.json) matched the [control](evidence/second-leak/control.json) on control positions, helm, briefing and saved journals at 03:08 and 03:38. Muted Chromium used pointer at 1440×900/120% and keyboard at 1920×1080/150%. Both paths reloaded at 03:08. Node tests exercised both orders at all 18 possible decision seconds. A failed bay can still leak after a patch. Where the list of open bays is unchanged the existing reduce-only warning stays in place.
+
+```sh
+npm run build && npm run offline
+OUT=results/sl-both node tools/second-leak.mjs
+node --test --test-concurrency=3 patch*.test.js drive-targets.test.js integrity.test.js damage*.test.js evade-withdraw.test.js crew-handoff.test.js live-brief.test.js incoming-*.test.js escort-*.test.js flight-*.test.js combat-history.test.js *watch*.test.js war-*.test.js
+```
+
+For the control, point BUILD at the 33140bad offline file and use --baseline with a separate OUT directory.

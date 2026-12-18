@@ -1,0 +1,188 @@
+{
+  "baseline": true,
+  "sha256": "f9d2ee7e131e4af17324b8c086239ae4d1f8a917aaa6b5f1675522a7d82bb6cf",
+  "runs": [
+    {
+      "choice": "patch",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "5917e713ff28d6b2b434bf3b40a8b261fd3e7d00c46870cbeed5d108b200deeb",
+      "brief": "Battle orders\nTorpedo hit Sable · Trim patch · 18 s left · 1 kit · Patch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nReview breach · Time paused\n\nCommander Reid · HMS Sable\n18 June · 06:02:38 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 22 s remaining\nObjective\nSink Petrel\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "offer": "Torpedo hit Sable · Trim · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "forecast": "30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising",
+      "controls": [
+        {
+          "name": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "hit": true
+        },
+        {
+          "name": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "hit": true
+        },
+        {
+          "name": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "hit": true
+        }
+      ],
+      "accepted": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nSable · Trim patch · 30 s\nBreak off · No launches until port\nView helicopter\nCompare exits",
+      "saved": "61e64a5213427ce3a29cd79e08e2dace875d919b95f2746d59d1ff514b49d01a",
+      "result": {
+        "water": 142,
+        "trim": 0,
+        "drive": 1,
+        "kits": 1,
+        "helm": [
+          36,
+          38,
+          9
+        ]
+      },
+      "resumed": "1c21b3c49128054215cb0896443bbcf2459f1a49f29aff17e3a8998f0ffa1ed2",
+      "later": 172
+    },
+    {
+      "choice": "declinePatch",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "5917e713ff28d6b2b434bf3b40a8b261fd3e7d00c46870cbeed5d108b200deeb",
+      "brief": "Battle orders\nTorpedo hit Sable · Trim patch · 18 s left · 1 kit · Patch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nReview breach · Time paused\n\nCommander Reid · HMS Sable\n18 June · 06:02:38 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 22 s remaining\nObjective\nSink Petrel\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "offer": "Torpedo hit Sable · Trim · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "forecast": "30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising",
+      "controls": [
+        {
+          "name": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "hit": true
+        },
+        {
+          "name": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "hit": true
+        },
+        {
+          "name": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "hit": true
+        }
+      ],
+      "accepted": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits\nTrim patch skipped · Kit kept",
+      "saved": "0dcb359d449b5a1ed804aba582478713c858120b91f66ac95236773285b8ee90",
+      "result": {
+        "water": 142,
+        "trim": 1,
+        "drive": 1,
+        "kits": 2,
+        "helm": [
+          36,
+          38,
+          9
+        ]
+      },
+      "resumed": "8c5b49c8cc0dbea0da3289308411ff5aa2bcf56ea5459f469ebc6d036f041e76",
+      "later": 232
+    },
+    {
+      "choice": "patch",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "5917e713ff28d6b2b434bf3b40a8b261fd3e7d00c46870cbeed5d108b200deeb",
+      "brief": "Battle orders\nTorpedo hit Sable · Trim patch · 18 s left · 1 kit · Patch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nReview breach · Time paused\n\nCommander Reid · HMS Sable\n18 June · 06:02:38 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 22 s remaining\nObjective\nSink Petrel\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "offer": "Torpedo hit Sable · Trim · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "forecast": "30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising",
+      "controls": [
+        {
+          "name": "patch",
+          "x": 1567,
+          "y": 305.09375,
+          "hit": true
+        },
+        {
+          "name": "declinePatch",
+          "x": 1567,
+          "y": 344.09375,
+          "hit": true
+        },
+        {
+          "name": "viewFlight",
+          "x": 1725.8125,
+          "y": 344.09375,
+          "hit": true
+        }
+      ],
+      "accepted": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nSable · Trim patch · 30 s\nBreak off · No launches until port\nView helicopter\nCompare exits",
+      "saved": "61e64a5213427ce3a29cd79e08e2dace875d919b95f2746d59d1ff514b49d01a",
+      "result": {
+        "water": 142,
+        "trim": 0,
+        "drive": 1,
+        "kits": 1,
+        "helm": [
+          36,
+          38,
+          9
+        ]
+      },
+      "resumed": "1c21b3c49128054215cb0896443bbcf2459f1a49f29aff17e3a8998f0ffa1ed2",
+      "later": 172
+    },
+    {
+      "choice": "declinePatch",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "5917e713ff28d6b2b434bf3b40a8b261fd3e7d00c46870cbeed5d108b200deeb",
+      "brief": "Battle orders\nTorpedo hit Sable · Trim patch · 18 s left · 1 kit · Patch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nReview breach · Time paused\n\nCommander Reid · HMS Sable\n18 June · 06:02:38 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 22 s remaining\nObjective\nSink Petrel\nWeapons\n4 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Helicopter hunting submarines · Resolve the patch decision first.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "offer": "Torpedo hit Sable · Trim · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · restore depth control. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising\nFleet · Helicopter hunting submarines · Resolve the patch decision first. · View stays paused",
+      "forecast": "30s from now · Barring new hits\nPatch · 23% water · rising\nSkip · 23% water · rising",
+      "controls": [
+        {
+          "name": "patch",
+          "x": 1567,
+          "y": 305.09375,
+          "hit": true
+        },
+        {
+          "name": "declinePatch",
+          "x": 1567,
+          "y": 344.09375,
+          "hit": true
+        },
+        {
+          "name": "viewFlight",
+          "x": 1725.8125,
+          "y": 344.09375,
+          "hit": true
+        }
+      ],
+      "accepted": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreak off · No launches until port\nView helicopter\nCompare exits\nTrim patch skipped · Kit kept",
+      "saved": "0dcb359d449b5a1ed804aba582478713c858120b91f66ac95236773285b8ee90",
+      "result": {
+        "water": 142,
+        "trim": 1,
+        "drive": 1,
+        "kits": 2,
+        "helm": [
+          36,
+          38,
+          9
+        ]
+      },
+      "resumed": "8c5b49c8cc0dbea0da3289308411ff5aa2bcf56ea5459f469ebc6d036f041e76",
+      "later": 232
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
