@@ -7,6 +7,7 @@ from frigate_pair import door, vents
 from kashin import oxide, bomb_thrower
 from grisha import rbu
 from cg47 import lifering
+import yumashev_bow
 
 
 def casing(z,a,b,w,h=3,k=.64):
@@ -62,29 +63,46 @@ def bridge(z):
     add(foot[3:9][::-1],shade)
     join(foot,outline(1.39),steel)
     sill,brow=outline(1.39),outline(2.18,.19)
-    # Recessed lights in pairs with a heavier frame between groups.
-    for i,n in enumerate((0,0,1,1,4,2,6,2,4,1,1,0)):
+    # DN-SN-86-01477 and port bow 02204001. Short after pair,
+    # wider forward lights and a solid pillar between groups. Values
+    # are fractions along the face measured from aft on each wing.
+    side_lights=[(.072,.175),(.209,.314),(.455,.636),(.673,.857)]
+    corner=[(.122,.412),(.517,.813)]
+    front=[(.067,.165),(.208,.306),(.39,.48),
+           (.52,.61),(.694,.792),(.835,.933)]
+    lights={2:[(.18,.46)],3:[(.18,.62)],4:side_lights,5:corner,6:front}
+    for i in range(len(sill)):
         def panel(a,b):
             return [sill[i-1].lerp(sill[i],a),sill[i-1].lerp(sill[i],b),
                     brow[i-1].lerp(brow[i],b),brow[i-1].lerp(brow[i],a)]
-        if not n:
+        face=min(i,12-i)
+        if face not in lights:
             add(panel(0,1),steel)
             continue
         edge=sill[i]-sill[i-1]
-        recess=V((-edge.y,edge.x,0)).normalized()*.095
+        recess=V((-edge.y,edge.x,0)).normalized()*.094
         last=0
-        for j in range(n):
-            a=(j+(.18 if j%2==0 else .09))/n
-            b=(j+(.82 if j%2 else .91))/n
-            add(panel(last,a),ash)
-            frame=panel(a,b)
-            pane=[p+recess for p in frame]
-            join(frame,pane,shade)
-            add(pane,ink)
+        intervals=lights[face] if i<=6 else reversed(lights[face])
+        for j,(a,b) in enumerate(intervals):
+            if i>6:a,b=1-b,1-a
+            add(panel(last,a),steel)
             last=b
-        add(panel(last,1),ash)
+            a0,b0,b1,a1=panel(a,b)
+            low,high=(.06,.72) if face<4 else (.21,.90)
+            frame=[a0.lerp(a1,low),b0.lerp(b1,low),b0.lerp(b1,high),a0.lerp(a1,high)]
+            add([a0,b0,frame[1],frame[0]],ash)
+            add([frame[3],frame[2],b1,a1],steel)
+            pane=[p+recess for p in frame]
+            join(frame,pane,[shade,deck,ink,shade])
+            # Cool reflected sky above a shadowed wheelhouse. Keep this
+            # subtle on both beams, even when the sun is behind the ship.
+            add(pane,'132535')
+            glint=('344d5b','253b49','293f4d','1c3241')[(j+face)%4]
+            base.colors[-8:]=[v/255 for v in bytes.fromhex(glint+'ff')]*2
+        add(panel(last,1),steel)
     join(brow,outline(2.29,.46),shade)
-    join(outline(2.29,.46),outline(2.51,.46),pale)
+    join(outline(2.29,.46),outline(2.43,.46),pale)
+    join(outline(2.43,.46),outline(2.51,.46),ash)
     add(outline(2.51,.46),oxide)
     # A fine sill, recessed drains and drip strip break up the fascia.
     join(outline(1.32,.055),outline(1.39,.055),pale)
@@ -122,11 +140,20 @@ def bridge(z):
         box(x,20.11,h+.77,.42,.86,.31,deck)
         post(x,20.11,h+1.08,.13,.29,orange if s<0 else '63bfa5')
         for y in (17.19,19.75):
-            post(s*5.59,y,h,.18,1.55,shade)
-            p=V((s*5.59,y,h+1.66))
-            a=V((s*.6,.8,.05))
-            rod(p-.47*a,p+.35*a,.48,steel,10)
-            rod(p+.35*a,p+.46*a,.42,'fff0cb',10)
+            # Short yokes on the open wing. The projecting hood shades
+            # the unlit glass instead of leaving a white disc at dusk.
+            post(s*5.59,y,h,.18,1.48,shade)
+            p=V((s*5.59,y,h+1.62))
+            a=V((s*.6,.8,.05)).normalized()
+            b=V((.8,-s*.6,0))
+            for d in sides:
+                rod(p-.46*V((0,0,1)),p+d*.42*b,.07,shade,5)
+            rod(p-.46*a,p+.32*a,.38,steel,12)
+            rod(p-.56*a,p-.46*a,.29,shade,12,1.31)
+            rod(p+.32*a,p+.44*a,.422,deck,12)
+            rod(p+.44*a,p+.46*a,.367,ash,12)
+            rod(p+.46*a,p+.472*a,.314,'647b84',12)
+            rod(p+.472*a,p+.48*a,.23,'99a7a8',12)
         post(s*4,23,h+2.51,.082,5.6,shade,5,.31)
         rail((s*6.04,21.31,h+2.51),(s*6.04,27.14,h+2.51))
         rail((s*6.04,27.14,h+2.51),(s*3.54,29.65,h+2.51))
@@ -282,7 +309,7 @@ def waist(s,z):
     post(x,4.16,h+2.29,.55,.12,deck,16)
     post(x,4.16,h+2.41,.46,.58,steel,16)
     post(x,4.16,h+2.85,.64,.13,shade,16)
-    rounded(x,4.16,h+3.43,.86,.86,.83,ash)
+    rounded(x,4.16,h+3.43,.86,.86,.83,ash,20,10)
     post(x,4.16,h+3.41,.872,.054,steel,24)
 
 
@@ -378,7 +405,7 @@ def draw(z):
     casing(h+3,-30,-23,5.82,2.6)
     grom(-27,h+5.6,-1)
     post(0,-20.9,h+3,1.12,1.43,steel)
-    oval(0,-20.9,h+5,1.37,1.37,1.18,pale)
+    rounded(0,-20.9,h+5,1.37,1.37,1.18,pale,16,8)
     for s in sides:
         shoulder(s,z)
         metel(s,z)
@@ -403,7 +430,9 @@ def draw(z):
             vents(s*6.89,y,z+.95,s,2.75)
         for y in (-32,-30.73,-29.46,30,31.27,32.54):
             x=s*5.63
-            box(x,y,h,1.71,.66,.53,shade)
+            # Retain the full cradle behind each 1.88 m raft case on
+            # the reduced hull. A short isolated block dropped out.
+            box(x,y,h,1.84,.66,.53,shade)
             rod((x-.94,y,h+.88),(x+.94,y,h+.88),.43,pale,12)
             for k in (-.62,.62):
                 rod((x+k-.034,y,h+.88),(x+k+.034,y,h+.88),.45,steel,10)
@@ -412,6 +441,7 @@ def draw(z):
             box(s*4.48,y,z,.18,3.34,2.84,shade)
         rail((s*3.56,-30,h+3),(s*3.56,-24,h+3))
     missile_decks(h)
+    yumashev_bow.draw(z)
     pin=pair('kresta2',(1,z+6),(-10,h))
     return pin,[('shtorm',0,43,h+.7,0,1),('shtorm',0,-39,h+.7,0,-1),
                 ('ak725',-6,-23,h+.06,-1,0),('ak725',6,-23,h+.06,1,0)]+[
