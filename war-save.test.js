@@ -122,7 +122,7 @@ for(const [journal,loss,repair,tonnes] of [['empty','C04','C05',3200],['empty-re
     for(const view of [s,watchView(s)]){
       const task=patrolTask(view)
       assert.equal(task.task,'Return to Faslane')
-      assert.match(task.orders,/No listed targets · Launch disabled/)
+      assert.match(task.orders,/No listed targets · Weapons cannot fire/)
       assert.doesNotMatch(task.orders,/Petrel|Kelda|Patrol complete/)
     }
     record(inputs,s,'guide',null)

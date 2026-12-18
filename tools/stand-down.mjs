@@ -150,6 +150,8 @@ async function run(name,width,height,scale){
     assert.equal(row.previewOverflow,0)
     assert.match(row.preview,/Patrol 2 of 2/i)
     assert.match(row.preview,/Sail · 19 June 1984 · 06:00:00 UTC/i)
+    assert.match(row.preview,/No listed targets · Weapons cannot fire/i)
+    assert.ok(await p.isEnabled('#sailWar'))
     assert.match(row.preview,/Sailing skips to departure/)
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.war),'sweep')
     await use('#warBack')

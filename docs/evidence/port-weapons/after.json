@@ -1,0 +1,141 @@
+{
+  "baseline": false,
+  "sha256": "322d38dbadebf2c27def03b685e85811413c963098a7548d497939677f58551f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "empty",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "188d8dbb68f252e305ab432b7a02bcc72d90269396646655c8c252373953c8a0",
+      "title": "Commander Ames · HMS Sable · Standing down at Faslane\nOperation report available · No further assignment",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nStanding down at Faslane\nHMS Sable\nCommander Ames\nPetrel sunk\n3,200 t confirmed\n\nKelda under repair · No further assignment\n\nOPERATION REPORT\nPreview free patrol · No assigned targets\nTitle screen",
+      "portOverflow": 0,
+      "marker": [
+        [
+          "arc",
+          0,
+          0,
+          5,
+          0,
+          6.283185307179586
+        ],
+        [
+          "fillText",
+          "Returned via East exit",
+          0,
+          -18
+        ]
+      ],
+      "report": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Hunt Petrel complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t. Kelda damaged. No tonnage credited.\n\nTotal enemy tonnage sunk\n3,200 t confirmed\nSable service · 2 h\n4 torpedoes retained\n1 VLS round retained\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC\nOptional free patrol · Sail 19 Jun 06:00:00 UTC · 24 h at sea\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nBACK\nNew campaign\nTitle screen",
+      "reportOverflow": 0,
+      "preview": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Ames\n\nPetrel confirmed sunk on the previous patrol.\n\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable on this patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nFree patrol\n\nNo listed targets · Weapons cannot fire. Return at will. Sailing skips to departure.\n\nReturn via either exit\n24 h available\n\n4 torpedoes · 1 VLS round · Heavy upgrade spent\n\nVLS · No eligible target.\nSAIL ON FINAL FREE PATROL\nBack to port",
+      "previewOverflow": 0,
+      "afterCancel": "188d8dbb68f252e305ab432b7a02bcc72d90269396646655c8c252373953c8a0",
+      "departed": "c1c986d917e46805f182e95a003655736c51f3ded4062ccd8f892d5073389c5b",
+      "completed": "FASLANE · 19 JUNE 1984 · 06:12:29 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Hunt Petrel complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t. Kelda damaged. No tonnage credited.\n\n19 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n3,200 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen"
+    },
+    {
+      "name": "empty-reverse",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "15b6377692e10b1b2e70be73eb8305f7d067ed7d89894c42a40ab0639ab4a5b1",
+      "title": "Commander Ames · HMS Sable · Standing down at Faslane\nOperation report available · No further assignment",
+      "port": "FASLANE · 18 JUNE 1984 · 06:14:27 UTC\nStanding down at Faslane\nHMS Sable\nCommander Ames\nKelda sunk\n8,400 t confirmed\n\nPetrel under repair · No further assignment\n\nOPERATION REPORT\nPreview free patrol · No assigned targets\nTitle screen",
+      "portOverflow": 0,
+      "marker": [
+        [
+          "arc",
+          0,
+          0,
+          5,
+          0,
+          6.283185307179586
+        ],
+        [
+          "fillText",
+          "Returned via East exit",
+          0,
+          -18
+        ]
+      ],
+      "report": "FASLANE · 18 JUNE 1984 · 06:14:27 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Intercept Kelda complete\n14 min 27 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t. Petrel damaged. No tonnage credited.\n\nTotal enemy tonnage sunk\n8,400 t confirmed\nSable service · 2 h\n4 torpedoes retained\n1 VLS round retained\nInspection (2 h)\nReady 18 Jun 08:14:27 UTC\nOptional free patrol · Sail 19 Jun 06:00:00 UTC · 24 h at sea\nPetrel under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\nBACK\nNew campaign\nTitle screen",
+      "reportOverflow": 0,
+      "preview": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Ames\n\nKelda confirmed sunk on the previous patrol.\n\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nPetrel under repair · Unavailable on this patrol\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\nFree patrol\n\nNo listed targets · Weapons cannot fire. Return at will. Sailing skips to departure.\n\nReturn via either exit\n24 h available\n\n4 torpedoes · 1 VLS round · Heavy upgrade spent\n\nVLS · No eligible target.\nSAIL ON FINAL FREE PATROL\nBack to port",
+      "previewOverflow": 0,
+      "afterCancel": "15b6377692e10b1b2e70be73eb8305f7d067ed7d89894c42a40ab0639ab4a5b1",
+      "departed": "e1f4926229d9fc4f91a58a19613c572224e81f21d6c92aaafc237fb8c61c1691",
+      "completed": "FASLANE · 19 JUNE 1984 · 06:13:39 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Intercept Kelda complete\n14 min 27 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t. Petrel damaged. No tonnage credited.\n\n19 Jun · Free patrol\n13 min 39 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n8,400 t confirmed\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen"
+    },
+    {
+      "name": "empty",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "initial": "188d8dbb68f252e305ab432b7a02bcc72d90269396646655c8c252373953c8a0",
+      "title": "Commander Ames · HMS Sable · Standing down at Faslane\nOperation report available · No further assignment",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nStanding down at Faslane\nHMS Sable\nCommander Ames\nPetrel sunk\n3,200 t confirmed\n\nKelda under repair · No further assignment\n\nOPERATION REPORT\nPreview free patrol · No assigned targets\nTitle screen",
+      "portOverflow": 0,
+      "marker": [
+        [
+          "arc",
+          0,
+          0,
+          5,
+          0,
+          6.283185307179586
+        ],
+        [
+          "fillText",
+          "Returned via East exit",
+          0,
+          -18
+        ]
+      ],
+      "report": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Hunt Petrel complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t. Kelda damaged. No tonnage credited.\n\nTotal enemy tonnage sunk\n3,200 t confirmed\nSable service · 2 h\n4 torpedoes retained\n1 VLS round retained\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC\nOptional free patrol · Sail 19 Jun 06:00:00 UTC · 24 h at sea\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nBACK\nNew campaign\nTitle screen",
+      "reportOverflow": 0,
+      "preview": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Ames\n\nPetrel confirmed sunk on the previous patrol.\n\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable on this patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nFree patrol\n\nNo listed targets · Weapons cannot fire. Return at will. Sailing skips to departure.\n\nReturn via either exit\n24 h available\n\n4 torpedoes · 1 VLS round · Heavy upgrade spent\n\nVLS · No eligible target.\nSAIL ON FINAL FREE PATROL\nBack to port",
+      "previewOverflow": 0,
+      "afterCancel": "188d8dbb68f252e305ab432b7a02bcc72d90269396646655c8c252373953c8a0",
+      "departed": "c1c986d917e46805f182e95a003655736c51f3ded4062ccd8f892d5073389c5b",
+      "completed": "FASLANE · 19 JUNE 1984 · 06:12:29 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Hunt Petrel complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t. Kelda damaged. No tonnage credited.\n\n19 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n3,200 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen"
+    },
+    {
+      "name": "empty-reverse",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "initial": "15b6377692e10b1b2e70be73eb8305f7d067ed7d89894c42a40ab0639ab4a5b1",
+      "title": "Commander Ames · HMS Sable · Standing down at Faslane\nOperation report available · No further assignment",
+      "port": "FASLANE · 18 JUNE 1984 · 06:14:27 UTC\nStanding down at Faslane\nHMS Sable\nCommander Ames\nKelda sunk\n8,400 t confirmed\n\nPetrel under repair · No further assignment\n\nOPERATION REPORT\nPreview free patrol · No assigned targets\nTitle screen",
+      "portOverflow": 0,
+      "marker": [
+        [
+          "arc",
+          0,
+          0,
+          5,
+          0,
+          6.283185307179586
+        ],
+        [
+          "fillText",
+          "Returned via East exit",
+          0,
+          -18
+        ]
+      ],
+      "report": "FASLANE · 18 JUNE 1984 · 06:14:27 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Intercept Kelda complete\n14 min 27 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t. Petrel damaged. No tonnage credited.\n\nTotal enemy tonnage sunk\n8,400 t confirmed\nSable service · 2 h\n4 torpedoes retained\n1 VLS round retained\nInspection (2 h)\nReady 18 Jun 08:14:27 UTC\nOptional free patrol · Sail 19 Jun 06:00:00 UTC · 24 h at sea\nPetrel under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\nBACK\nNew campaign\nTitle screen",
+      "reportOverflow": 0,
+      "preview": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Ames\n\nKelda confirmed sunk on the previous patrol.\n\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nPetrel under repair · Unavailable on this patrol\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\nFree patrol\n\nNo listed targets · Weapons cannot fire. Return at will. Sailing skips to departure.\n\nReturn via either exit\n24 h available\n\n4 torpedoes · 1 VLS round · Heavy upgrade spent\n\nVLS · No eligible target.\nSAIL ON FINAL FREE PATROL\nBack to port",
+      "previewOverflow": 0,
+      "afterCancel": "15b6377692e10b1b2e70be73eb8305f7d067ed7d89894c42a40ab0639ab4a5b1",
+      "departed": "e1f4926229d9fc4f91a58a19613c572224e81f21d6c92aaafc237fb8c61c1691",
+      "completed": "FASLANE · 19 JUNE 1984 · 06:13:39 UTC\nOperation report\nHMS Sable\nCommander Ames\n18 Jun · Intercept Kelda complete\n14 min 27 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t. Petrel damaged. No tonnage credited.\n\n19 Jun · Free patrol\n13 min 39 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n8,400 t confirmed\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

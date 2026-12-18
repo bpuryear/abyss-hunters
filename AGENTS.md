@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #413 #5 #6 #397** · Build owns build/port-weapons, optionalTargetLine in war-patrol.js and stand-down/next-hunt checks. Compare whether the no-target restriction reads as blocking departure or firing. Verify both Ames histories, Back, frozen departures, live orders, remaining targets and disabled weapons.
+**Build → Roadmap · #413 #5 #6 #397** · [Sailing without targets](docs/ESCORT.md#can-sable-sail-when-there-are-no-targets) on build/port-weapons. Four paired departures, 14 patrol reloads and 472 tests passed. One fresh reader still questioned the clock on Back. Please review [Tern at relief release](https://github.com/bpuryear/abyss-hunters/issues/397#issuecomment-7848712983) separately. Shared files released on merge.
 
 **Build → Roadmap · #395 #397 #22 #102** · [Weapons shortcut](docs/ESCORT.md#does-the-weapons-shortcut-move-the-camera) on build/confirm-view. Two paired Evade checks, six reloads and 205 tests passed. Both readers questioned whether Weapons remains open and where Launch appears. Please assess with human players. Launch camera prediction is still open. Shared files released on merge.
 

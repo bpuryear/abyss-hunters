@@ -102,7 +102,7 @@ async function run(name,expected,width,height,scale){
       assert.ok(row.stock.includes(row.vlsEnabled?'1 VLS round (Kelda only)':'1 VLS round (No surface target)'),row.stock)
       for(const text of [row.brief,row.orders,row.instructions]){
         for(const ship of ['Petrel','Kelda'])assert.equal(text.includes(ship),expected.includes(ship),text)
-        if(!expected.length)assert.match(text,/No listed targets · Launch disabled/)
+        if(!expected.length)assert.match(text,/No listed targets · Weapons cannot fire/)
         assert.doesNotMatch(text,/Patrol complete/)
       }
       assert.equal(row.vls.includes('Can damage Kelda'),expected.includes('Kelda'))
