@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {captainKey} from '../captain-save.js'
+import {clock} from '../operations.js'
+import {dutyPairs} from './duty-pairs.mjs'
+
+const out=process.env.OUT||'results/duty-watch',url='http://localhost/play'
+const html=await readFile(process.env.BUILD||'dist/Abyss.html')
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const pairs=dutyPairs()
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
+const report={sha256:hash(html),browser:browser.version(),runs:[],errors:[]}
+async function run({seed,transfer,time,date,before,after},camera){
+  const width=camera?1440:1920,height=camera?900:1080,scale=camera?120:100
+  const name=[seed,transfer?'transfer':'retained',camera?'camera':'chart'].join('-')
+  const row={name,width,height,scale,date,time,before:hash(before)}
+  report.runs.push(row)
+  const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:before},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body:html,contentType:'text/html'}):r.abort())
+  const use=q=>p.locator(q+':visible').press('Enter'),press=k=>p.keyboard.press(k)
+  const raw=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
+  const entry=p.locator('#allLog [data-time="'+time+'"]').filter({hasText:'Tern'})
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await use('#continueCareer')
+    assert.equal(await p.innerText('#clock'),clock(time-1))
+    if(camera){
+      await use(await p.isVisible('#cameraToggle')?'#cameraToggle':'#chartTools')
+      await use('[data-act=foeCam]')
+      await p.waitForSelector('#game.exterior #sea:visible')
+      await p.clock.fastForward(100)
+      assert.match(await p.innerText('#watch'),/Tern/i)
+    }
+    await use('[data-act=pause]')
+    await p.clock.fastForward(1000)
+    if(!await p.isVisible('[data-act=pause].active'))await use('[data-act=pause]')
+    assert.equal(await p.innerText('#clock'),clock(time))
+    if(camera)assert.match(await p.innerText('#watch'),/At anchor/i)
+    await press('k')
+    await p.waitForSelector('#allLog:visible')
+    row.line=await entry.innerText()
+    console.log(name,row.line)
+    assert.match(row.line,transfer?/temporary duty with Petrel.*vacant/:/No escort was available for Petrel/)
+    assert.ok(await entry.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=el.parentElement.getBoundingClientRect().bottom+1))
+    await p.screenshot({path:out+'/'+name+'.jpg',quality:88})
+    await p.fill('#reportSearch',transfer?'vacant':'available for Petrel')
+    assert.equal(await p.locator('#allLog [data-time]:visible').count(),1)
+    await press('Escape')
+    await press('Escape')
+    await press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    assert.equal(await raw(),after)
+    row.after=hash(after)
+    await p.reload()
+    await use('#continueCareer')
+    await press('k')
+    assert.equal(await entry.innerText(),row.line)
+    assert.equal(await raw(),after)
+    row.restored=true
+  }catch(e){
+    await p.screenshot({path:out+'/'+name+'-failure.jpg'})
+    throw e
+  }finally{await p.close()}
+}
+try{
+  for(const pair of pairs)for(const camera of [false,true])await run(pair,camera)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

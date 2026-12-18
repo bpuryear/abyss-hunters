@@ -1,3 +1,4 @@
+import {escortDutyNote,assignPassage,assignRelief} from './escort-passage.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -117,4 +118,43 @@ test('Watch leaves ties without a complete combat record unnumbered',()=>{
   const sequence=reportOrder(times,history)
   assert.deepEqual(Object.keys(sequence),['7','8'])
   assert.deepEqual(sequence.slice(7),[{position:2,size:2},{position:1,size:2}])
+})
+
+test('an escort vacancy uses only public reports at delivery, even after both logs roll over',()=>{
+  const joint='Kelda and Tern · At anchor.'
+  const release='Tern at anchor · Petrel continues alone.'
+  function receive(line,{petrel=false,sunk=[],repairs=[],second=true}={}){
+    const s=startCareerPatrol('wolf')
+    s.time=496
+    Object.assign(s.battle.career,{second,sunk,service:{repairs}})
+    s.battle.seen164={C04:petrel,C05:line===joint,C06:true}
+    combatReport(s,line,escortDutyNote(s.battle,line===joint?'arrival':'release'))
+    const publicLine=()=>watchEntries(s,s.time,[]).lines.find(l=>l.startsWith(line))
+    assert.equal(watchEntries(s,s.time).lines[0],line)
+    const original=publicLine()
+    assert.ok(!watchEntries(s,s.time-1,[]).lines.includes(original))
+    s.battle.seen164.C04=!petrel
+    for(let i=0;i<70;i++){
+      s.time++
+      addReport(s,'Order '+i)
+    }
+    s.battle.reports166=[]
+    assert.ok(!s.log.includes(line))
+    assert.equal(publicLine(),original)
+    return original
+  }
+  assert.equal(receive(joint),joint)
+  assert.equal(receive(joint,{petrel:true,second:false}),joint)
+  assert.match(receive(joint,{petrel:true}),/No escort was available for Petrel/)
+  assert.equal(receive('Tern · At anchor.',{sunk:['C05']}),'Tern · At anchor.')
+  assert.equal(receive(release,{petrel:true}),release)
+  assert.match(receive(release,{petrel:true,sunk:['C05']}),/Kelda sunk .*temporary duty with Petrel.*vacant/)
+  assert.match(receive(release,{petrel:true,repairs:['C05']}),/Kelda under repair .*temporary duty with Petrel.*vacant/)
+})
+
+test('neither group invents an escort when Tern is missing',()=>{
+  const roster=[{id:'C04'},{id:'C05'}]
+  assert.equal(assignPassage(roster,7,true),null)
+  assert.equal(assignRelief(roster,8),null)
+  assert.deepEqual(roster,[{id:'C04'},{id:'C05'}])
 })

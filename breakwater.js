@@ -1,7 +1,7 @@
 import {launchHold,warnIncoming,incomingTick} from './incoming-watch.js'
 import {flightTick} from './flight-watch.js'
 import {holdingFire,escortTick,warnEscort} from './escort-response.js'
-import {advancePassage,interruptPassage} from './escort-passage.js'
+import {advancePassage,interruptPassage,escortDutyNote} from './escort-passage.js'
 import {stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer,secondaryTarget,warTarget} from './captain-watch.js'
@@ -128,10 +128,10 @@ export function available(s,v,kind='single'){
   if(v.kind==='site')return b.index===2&&!!b.strike
   return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||!v.loss)
 }
-function log(s,report,line,cue){
+function log(s,report,line,cue,duty){
   s.battle.report=line
   if(cue)s.battle.cue=cue
-  report(s,line)
+  report(s,line,duty)
 }
 export function prepare(s,kind,report){
   const b=s.battle
@@ -199,10 +199,10 @@ export function runTheatre(s,report,finish,random){
   const group=b.passage
   const event=advancePassage(group,s.contacts,s.time)
   if(event==='release'){
-    if(b.seen164.C06)log(s,report,b.seen164.C04?'Tern at anchor · Petrel continues alone.':'Tern · At anchor.')
+    if(b.seen164.C06)log(s,report,b.seen164.C04?'Tern at anchor · Petrel continues alone.':'Tern · At anchor.',null,escortDutyNote(b,event))
   }else if(event==='arrival'){
     const seen=s.contacts.filter(v=>group.members.includes(v.id)&&b.seen164[v.id])
-    if(seen.length)log(s,report,seen.map(v=>v.name).join(' and ')+' · At anchor.')
+    if(seen.length)log(s,report,seen.map(v=>v.name).join(' and ')+' · At anchor.',null,escortDutyNote(b,event))
   }
   for(const v of s.contacts){
     if(v.role==='Traffic'){

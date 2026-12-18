@@ -1,0 +1,104 @@
+{
+  "sha256": "24362baad260d539efdd893a86dabdc78dc354b7874a0311bbfc803f074ff62d",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "7-retained-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "19 June 1984 · 06:08:16 UTC",
+      "time": 496,
+      "before": "cfed5a7226b7ab22909616c58066668f114e90db05c9b0f0004a07783a1b2a65",
+      "line": "Kelda and Tern · At anchor. Tern stayed with Kelda. No escort was available for Petrel.",
+      "after": "27cef2184d24a17914d8daa9fbf1c56199531b0609b05eef24ccc26099f1d189",
+      "restored": true
+    },
+    {
+      "name": "7-retained-camera",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "19 June 1984 · 06:08:16 UTC",
+      "time": 496,
+      "before": "cfed5a7226b7ab22909616c58066668f114e90db05c9b0f0004a07783a1b2a65",
+      "line": "Kelda and Tern · At anchor. Tern stayed with Kelda. No escort was available for Petrel.",
+      "after": "27cef2184d24a17914d8daa9fbf1c56199531b0609b05eef24ccc26099f1d189",
+      "restored": true
+    },
+    {
+      "name": "7-transfer-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "19 June 1984 · 06:02:00 UTC",
+      "time": 120,
+      "before": "5cacf0c7f4af11da4869c6d809339c8cf004666441c9c26f674112cabc4473db",
+      "line": "Tern at anchor · Petrel continues alone. Kelda sunk · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant.",
+      "after": "10745931d36a2ed199580d47da6fec3578e0918b953877a4b6d70bcab7833d40",
+      "restored": true
+    },
+    {
+      "name": "7-transfer-camera",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "19 June 1984 · 06:02:00 UTC",
+      "time": 120,
+      "before": "5cacf0c7f4af11da4869c6d809339c8cf004666441c9c26f674112cabc4473db",
+      "line": "Tern at anchor · Petrel continues alone. Kelda sunk · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant.",
+      "after": "10745931d36a2ed199580d47da6fec3578e0918b953877a4b6d70bcab7833d40",
+      "restored": true
+    },
+    {
+      "name": "8-retained-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "19 June 1984 · 06:09:27 UTC",
+      "time": 567,
+      "before": "7e0cc12029e15f93b52b63dd09924d6c6e0134ff5f3a00ae7556c1cae07ba99c",
+      "line": "Kelda and Tern · At anchor. Tern stayed with Kelda. No escort was available for Petrel.",
+      "after": "627533564f0faf7957f6e69f1312f8cadd7f838d04d4af2a49760ac6a6fd13ff",
+      "restored": true
+    },
+    {
+      "name": "8-retained-camera",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "19 June 1984 · 06:09:27 UTC",
+      "time": 567,
+      "before": "7e0cc12029e15f93b52b63dd09924d6c6e0134ff5f3a00ae7556c1cae07ba99c",
+      "line": "Kelda and Tern · At anchor. Tern stayed with Kelda. No escort was available for Petrel.",
+      "after": "627533564f0faf7957f6e69f1312f8cadd7f838d04d4af2a49760ac6a6fd13ff",
+      "restored": true
+    },
+    {
+      "name": "8-transfer-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "19 June 1984 · 06:02:30 UTC",
+      "time": 150,
+      "before": "fc681461c1e7bc9375f7b4914f29eaadb3b66f6316c696aa25d6143a7560fea0",
+      "line": "Tern at anchor · Petrel continues alone. Kelda sunk · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant.",
+      "after": "c66469ef5ffd853e12d2e0f46daccadfaa3f39ff6efbc758a00f858872265d24",
+      "restored": true
+    },
+    {
+      "name": "8-transfer-camera",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "19 June 1984 · 06:02:30 UTC",
+      "time": 150,
+      "before": "fc681461c1e7bc9375f7b4914f29eaadb3b66f6316c696aa25d6143a7560fea0",
+      "line": "Tern at anchor · Petrel continues alone. Kelda sunk · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant.",
+      "after": "c66469ef5ffd853e12d2e0f46daccadfaa3f39ff6efbc758a00f858872265d24",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

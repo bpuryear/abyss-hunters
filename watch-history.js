@@ -22,7 +22,10 @@ export function watchEntries(state,last,frames){
     for(let i=history.length-1;i>=0;i--){
       const event=history[i]
       const match=recent.findIndex(e=>e.time===event.time&&e.line===event.line)
-      if(match>=0)recent.splice(match,1)
+      if(match>=0){
+        const [entry]=recent.splice(match,1)
+        if(event.duty)entry.duty=event.duty
+      }
       else entries.push(event)
     }
     for(const skip of state.battle.patchSkips??[])entries.push(skip)
@@ -43,7 +46,7 @@ export function watchEntries(state,last,frames){
     entries.push({time:r.time+180,line:r.name+' · '+expiry})
   }
   const visible=entries.filter(e=>e.time<=last).sort((a,b)=>b.time-a.time)
-  return {lines:visible.map(e=>warWatch?impactLine(career,e.line,e.time):e.line),times:visible.map(e=>e.time)}
+  return {lines:visible.map(e=>warWatch?impactLine(career,e.line,e.time)+(e.duty?' '+e.duty:''):e.line),times:visible.map(e=>e.time)}
 }
 
 // Only the combat journal records delivery order. A shared second with

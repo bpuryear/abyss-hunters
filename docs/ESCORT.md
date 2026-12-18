@@ -753,3 +753,20 @@ Reproduce with `npm run offline` at be1fa2a5 and retain that HTML. Rebuild on th
 - `OUT=/tmp/ch-controls node tools/operation-report.mjs` checks [Clarke’s endings](evidence/convoy-history/controls.json), including reload and campaign replacement.
 
 All 100 focused tests passed. The final report retained the first convoy arrival in 0 of 12 baseline runs and 12 of 12 revised runs. Saved hashes and offered orders matched across builds. All four ending controls passed with 0 or 11,600 t.
+
+## Which escort duty went unfilled?
+
+On 18 June, Reid starts Intercept Kelda with Tern escorting the transport. The two copies use the same observation and Guide times. One withholds fire. The other sinks Kelda. Both return, save at Faslane and sail Hunt Petrel the next day. Sable stops and listens. The same Tern takes one assignment per departure.
+
+| Seed | Tern stays with Kelda on 19 June | Tern transfers to Petrel on 19 June |
+| --- | --- | --- |
+| 7 | [06:08:16 UTC](evidence/escort-vacancies/7-retained-camera.jpg) | [06:02:00 UTC](evidence/escort-vacancies/7-transfer-chart.jpg) |
+| 8 | [06:09:27 UTC](evidence/escort-vacancies/8-retained-chart.jpg) | [06:02:30 UTC](evidence/escort-vacancies/8-transfer-camera.jpg) |
+
+These are anchoring times. With Kelda present, Petrel receives no escort. With Kelda gone, her post stays vacant and Tern’s temporary duty with Petrel ends at anchor. Watch attaches the explanation to the existing announcement, leaving the live message, clock and report count intact. The transport case needs all three public tracks at delivery. The temporary duty needs both tracks and the previous service record of Kelda’s loss or repairs. Neither a later sighting nor a rolling log can change that earlier evidence.
+
+Run `npm run offline` and `OUT=/tmp/duty node tools/duty-watch.mjs`. The [paired simulation](../../tools/duty-pairs.mjs) compares uninterrupted and reloaded departures, advances a checkpoint one second through anchoring and re-encodes two archived version 110 journals. The [desktop runs](evidence/escort-vacancies/report.json) compare the chart at 1920×1080 and 100% with Tern’s camera at 1440×900 and 120%. Each uses muted Chromium, searches Watch, saves and reloads. Compare the before and after hashes within each pair. The event time in the log is elapsed time. The UTC date comes from the replay.
+
+Independent Astra readers identified Sable in both views and correctly described the unfilled post. The [first transfer wording](evidence/escort-vacancies/draft.jpg) left one reader wondering if Tern would return. The revised report explicitly ends the temporary assignment at anchor. Watch can still cover a chart contact. These paired duties use the existing authored schedules and one escort. Concurrent independent formations, a wider reserve roster, human play and M2 checks remain open.
+
+A fresh reader of the revised chart identified Tern’s temporary duty ending at 02:00, Petrel continuing alone and Kelda’s post remaining vacant. The report dates the observed separation only. The start of the transfer is not presented as a witnessed event.

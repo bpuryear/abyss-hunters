@@ -5,8 +5,8 @@ const metrePerKnot=.514444
 
 export function assignPassage(contacts,seed,second){
   const lead=contacts.find(v=>v.id==='C05')
-  if(!lead)return null
   const escort=contacts.find(v=>v.id==='C06')
+  if(!lead||!escort)return null
   const {x,y,heading,speed}=lead
   Object.assign(escort,{x:x-320,y:y+640,heading,speed})
   const east=seed%2===1?1900:2200
@@ -82,4 +82,16 @@ export function interruptPassage(group,contacts,sweep,time){
   group.phase='interrupted'
   group.interrupted=time
   group.cause=damaged?damaged.id+' hit':'Tern reassigned'
+}
+
+// Record only what was public at delivery. A later sighting cannot add a
+// name to this report, and cycling the contact ledger cannot erase it.
+export function escortDutyNote({career,seen164},event){
+  if(!career?.war||!career.second||!career.service||!seen164?.C06||!seen164.C04)return
+  if(event==='arrival'&&seen164.C05)
+    return 'Tern stayed with Kelda. No escort was available for Petrel.'
+  if(event==='release'){
+    const reason=career.sunk.includes('C05')?'sunk':career.service.repairs.includes('C05')?'under repair':''
+    if(reason)return 'Kelda '+reason+' · Tern’s temporary duty with Petrel ended here. Kelda’s escort post stayed vacant.'
+  }
 }
