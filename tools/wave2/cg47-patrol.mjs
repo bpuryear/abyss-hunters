@@ -133,6 +133,7 @@ async function patrol(){
     for(const h of [12,24])for(const end of [-7,7])landmarks.push([29.5,h,-y+end])
   }
   if(kiev&&!before)for(const y of [16,21.4])for(const end of [-7,7])landmarks.push([-11.37,y,61+end])
+  if(model==='kresta2'&&!before)landmarks.push([6.37,10.1,-19],[5.8,17.1,-27.3],[7,15,-17])
   if(model==='kynda'&&!before)for(const x of [-4,4])for(const z of [-39,-29])landmarks.push([x,9,z])
   if(model==='kirov'&&!before)landmarks.push([0,8.25,78],[0,11.92,78],[0,12,67],[0,15.67,67])
   if(support&&!before){
@@ -266,15 +267,15 @@ async function patrol(){
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
     const battery=easternPose(name)||gunView(name)||rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
-    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery)
+    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery||name==='bridge')
     const count=s.depthDraws-previousDraws
     previousDraws=s.depthDraws
     console.log(name,'depth draws',count,'hull casts',s.hullCasts,'receives',s.receives)
     assert.equal(count,Number(shadow&&name!=='zoomed'&&name!=='boforsZoom'),name+' shadow draw count')
     assert.equal(s.hullCasts,shadow,name+' hull caster')
     assert.equal(s.receives,shadow,name+' hull receiver')
-    if(landmarks.length&&(name==='detail'||name==='recovered')){
-      console.log(nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
+    if(landmarks.length&&(model==='kresta2'?name==='bridge':detail&&name!=='zoomed')){
+      console.log(model==='kresta2'?'launcher and bridge':nuclear?'bearing and hinge':model==='kynda'?'forward bank':model==='kirov'?'aft turrets':kiev?'Kamov bounds':jets?'lift limits':'hoist and after gun',s.landmarks)
       for(const [x,y,z] of s.landmarks)
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
@@ -286,7 +287,7 @@ async function patrol(){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(easternPose(name)||['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name))
+    if(easternPose(name)||['moving','beam','quarter','detail','bridge','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -419,6 +420,14 @@ async function patrol(){
     assert.deepEqual(errors,[])
     return
   }
+  const wing=p.locator('#bridgeAngle:not([hidden])')
+  assert.equal(await wing.count(),Number(model==='kresta2'&&!before))
+  if(await wing.count()){
+    await p.selectOption('#orbit','bridge')
+    const bridge=await frame('bridge')
+    assert.equal(bridge.cloth,moving.cloth)
+    assert.deepEqual(bridge.mounts,moving.mounts)
+  }
   let detailEye,boforsView
   for(const angle of ['beam','quarter','detail']){
     await p.selectOption('#orbit',angle)
@@ -487,6 +496,7 @@ async function patrol(){
     if(paired)await checkRails(launcher+'b')
     await use('[data-act=switchBoat]')
     assert.equal(await p.locator('#'+launcher+'Angle:not([hidden])').count(),0)
+    assert.equal(await wing.count(),0)
     assert.equal(await p.inputValue('#orbit'),'quarter')
     await frame('switched')
   }

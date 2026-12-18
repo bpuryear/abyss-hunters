@@ -82,18 +82,25 @@ def sheer(u):
 
 def forecastle(rows,number):
     from royal_names import _beam, _glyphs, _stroke
-    eight=[[(1,5),(0,6),(0,9),(1,10),(4,10),(5,9),(5,6),(4,5),(1,5),
-            (0,4),(0,1),(1,0),(4,0),(5,1),(5,4),(4,5)]]
+    # 688 in DN-SN-86-01477 has round bowls and a short, rising hook.
+    # Each 8 shares a single middle stroke between the two lobes.
+    bowl=[(2.5,5),(1.29,4.71),(.41,3.94),(0,2.65),(.18,1.55),
+          (.64,.72),(1.49,.17),(2.5,0),(3.51,.17),(4.36,.72),
+          (4.82,1.55),(5,2.65),(4.59,3.94),(3.71,4.71),(2.5,5)]
+    rounded={'8':[bowl+[(x,10-y) for x,y in bowl[1:]]],
+             '6':[[(3.08,9.94),(1.59,8.54),(.62,6.56),(.14,4.61)]+
+                  bowl[3:]+[(1.29,4.71),(.41,3.94)]]}
+    broad=number=='688'
     for s in sides:
         # Inclined white pennants with a narrow trailing shadow on the flare.
         for j,c in enumerate(number):
             for offset,color,shift in [(.052,ink,-.096),(.092,white,0)]:
                 def project(p):
                     h=1.46+.274*p.y+shift
-                    y=.37*L+s*((j-1)*2.36+(p.x-2.5)*.27-shift)-.22*(h-2.8)
+                    y=.37*L+s*((j-1)*2.36+(p.x-2.5)*.27-shift)-(.35 if broad else .22)*(h-2.8)
                     return (s*(_beam(rows,y,h)+offset),y,h)
-                for path in eight if c=='8' else _glyphs[c]:
-                    _stroke(path,.53,project,color)
+                for path in (rounded if broad else _glyphs)[c]:
+                    _stroke(path,.68 if broad else .53,project,color)
 
         # Paired capstans, black lead plates and chain from wildcat to hawse.
         x=s*1.52
