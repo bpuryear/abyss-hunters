@@ -21,7 +21,7 @@ import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
 import {respond} from './combat-watch.js'
 import {chooseSupport,tickSupport} from './support.js'
-import {beginPatch,advancePatch,patchOffer} from './patch.js'
+import {beginPatch,advancePatch,skipPatch} from './patch.js'
 import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
@@ -289,11 +289,7 @@ export function order(s,key,value) {
     report(s,s.battle.report)
     return true
   }
-  if(key==='declinePatch'){
-    if(!patchOffer(s))return false
-    s.battle.declined=s.battle.lastOwn
-    return true
-  }
+  if(key==='declinePatch')return skipPatch(s)
   if(s.battle?.patch?.remaining&&['pump','repair','priority'].includes(key))return false
   if(key==='priority'&&s.battle&&!s.repairing&&s.repairs){
     if(value===-1)delete s.battle.priority

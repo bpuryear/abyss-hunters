@@ -228,3 +228,26 @@ At 02:24 the patch expires just as Fleet reports a helicopter hunt. On [e87460cd
 An independent Astra 6.3 reader preferred the revised chart, identified the 5 kn drive limit and understood that breaking off would end attacks without ending the hunt. They could not distinguish timeout from a deliberate skip with certainty or infer whether the helicopter had located Sable. The dispatch reports a hunt only. These are agent readings on stills, with no human or native hardware measurement.
 
 Run `npm run offline` then `node tools/flight-watch.mjs` with separate OUT directories. The [early patch control](evidence/crew-handoff/patch.json) retains the original 00:16 launch. Use [--timeout](evidence/crew-handoff/immediate.json) to order Break off at 02:24, [--timeout --wait](evidence/crew-handoff/wait.json) to wait until 02:30, and [--timeout --wait --large](evidence/crew-handoff/large.json) for 1920×1080 at 150%. Compare [--timeout --baseline](evidence/crew-handoff/baseline.json) using BUILD set to the e87460cd offline file. The [02:23 input](evidence/crew-handoff/before.json) and [02:25 save](evidence/crew-handoff/after.json) use the usual captain journal. Run `node --test crew-handoff.test.js` for timeout, skip and last-second patch with Tern’s report and restore.
+
+## Skipped or timed out
+
+[Previous hunt](evidence/crew-handoff/hunt.jpg) · [Skip](evidence/patch-outcomes/skip.jpg) · [Timeout](evidence/patch-outcomes/timeout.jpg) · [Skip in Watch](evidence/patch-outcomes/skip-watch.jpg) · [Timeout in Watch](evidence/patch-outcomes/timeout-watch.jpg)
+
+In Intercept Kelda, [resume Reid at 02:23](evidence/crew-handoff/before.json) with one second left to patch Sable’s drive. Skip now gives a dated entry at 02:23. Letting the decision lapse gives one at 02:24. Both say “Kit kept” while the helicopter hunt leaves Break off and View helicopter available. Tern reports at 02:25. At 03:01 after reload and helicopter departure, Watch contains the correct entry once.
+
+The [Skip save](evidence/patch-outcomes/skip-save.json) and [timeout save](evidence/crew-handoff/after.json) restored two kits each at 02:25. The timeout save was byte-identical to the one from 8f24abbb. Removing only battle.declined and battle.patchSkips gave deeply equal simulation states. Accepted inputs reconstruct skipped decisions. The journal format is unchanged.
+
+Run npm run offline and then the following Chromium checks. Each flight run uses chart with pointer and exterior with keyboard. Default sizes are 1440×900 at 120% and 1920×1080 at 100% respectively. Both large runs use 1920×1080 at 150% and wait through receipt dismissal before breaking off at 02:30.
+
+```sh
+for choice in skip timeout; do
+  OUT=results/$choice-final node tools/flight-watch.mjs --$choice
+  OUT=results/$choice-large node tools/flight-watch.mjs --$choice --wait --large
+done
+OUT=results/patch-breach node tools/breach-bank.mjs
+node --test crew-*.test.js patch*.test.js flight-*.test.js *incoming*.test.js war-*.test.js *escort*.test.js watch-*.test.js patrol-task.test.js single-check.test.js
+```
+
+[Skip](evidence/patch-outcomes/skip-final.json) · [Timeout](evidence/patch-outcomes/timeout-final.json) · [Large Skip](evidence/patch-outcomes/skip-large.json) · [Large timeout](evidence/patch-outcomes/timeout-large.json) · [Four torpedo damage runs](evidence/patch-outcomes/patch-breach.json). All 12 browser runs and 149 focused tests passed.
+
+An independent Astra reader of three unlabeled hunt captures distinguished the two new outcomes and could not identify the old one. The small line below the helicopter actions was easy to miss. The 5 kn limit remains on the helm and damage warning. At 120% the entry can require scrolling in Watch. This comparison measures legibility in one encounter. Human play and Mac performance remain unverified.

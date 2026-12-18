@@ -163,7 +163,7 @@ async function play(browser,scale,choice,pointer){
       await p.clock.fastForward(1000)
       await sample('timeout',128)
       assert.match(run.last.crew,/Decide in 1s/)
-      assert.match(run.timeout.crew,/patch window closed/i)
+      assert.match(run.timeout.crew,/patch timed out · Kit kept/i)
       assert.ok(!await p.isVisible('[data-act=patch]'))
       if(!await paused())await use('[data-act=pause]')
     }

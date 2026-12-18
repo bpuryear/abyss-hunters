@@ -69,7 +69,7 @@ function order(state,key,value){
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
-import {closingPatch,recentPatchExpiry,recentHoldLoss,returnState,outcomeLine,reviewFrame,singleTitle,reviewMarkup,setupReview} from './review.js'
+import {closingPatch,recentPatchNotice,recentHoldLoss,returnState,outcomeLine,reviewFrame,singleTitle,reviewMarkup,setupReview} from './review.js'
 import {bergenNear,transitConflict} from './traffic.js'
 import {planView} from './interior-plan.js'
 import {suspended,floodRisk,supportState,workrooms} from './support.js'
@@ -1644,8 +1644,8 @@ function refresh(){
     const choice=$('crewCall').contains(document.activeElement)?document.activeElement:null
     // A newer incident owns this line, even if it arrived in the same frame.
     if(crewNotice&&(!shell||crewNotice.incident!==b.lastOwn))crewNotice=undefined
-    const expiry=s.single&&shell&&(crewNotice?.text||recentPatchExpiry(s,review))
-    const prompt=s.single?updateCrew(s,projection,$,act,expiry):null
+    const receipt=s.single&&shell&&(crewNotice?.text||recentPatchNotice(s,review))
+    const prompt=s.single?updateCrew(s,projection,$,act,receipt):null
     if(flightCamera)act('viewFlight').hidden=true
     if(choice&&(choice.hidden||choice.disabled||$('crewCall').hidden)){
       const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
@@ -3234,7 +3234,14 @@ const actions={
     crewSound('crewAck','Break off · Hold fire')
     refresh()
   },
-  declinePatch:()=>{if(order(s,'declinePatch'))stopReason=patchSaved;refresh()},
+  declinePatch:()=>{
+    if(order(s,'declinePatch')){
+      const skip=s.battle.patchSkips?.at(-1)
+      if(skip)crewNotice={text:skip.line,incident:skip.incident,left:2000}
+      else stopReason=patchSaved
+    }
+    refresh()
+  },
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
     if(s.battle&&floodRisk(s)){

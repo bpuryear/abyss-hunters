@@ -15,6 +15,21 @@ export function patchOffer(s){
   const unsafe=floodRisk(s,patchSeconds,false)
   return {key,left,benefit,unsafe}
 }
+export function patchOutcome(key,reason){
+  return key[0].toUpperCase()+key.slice(1)+' patch '+reason+' · Kit kept'
+}
+export function skipPatch(s){
+  const offer=patchOffer(s)
+  if(!offer)return false
+  const b=s.battle
+  b.declined=b.lastOwn
+  // Derived from accepted inputs. Never infer a skip from a missing patch.
+  if(b.career?.war){
+    b.patchSkips??=[]
+    b.patchSkips.push({time:s.time,incident:b.lastOwn,line:patchOutcome(offer.key,'skipped')})
+  }
+  return true
+}
 export function beginPatch(s){
   const offer=patchOffer(s)
   if(!offer||offer.unsafe)return false

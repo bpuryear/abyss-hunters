@@ -17,6 +17,7 @@ export function watchEntries(state,last,frames){
     const time=state.logTimes[i]
     return {line:warWatch?impactLine(career,line,time):line,time}
   })
+  if(warWatch)for(const skip of state.battle.patchSkips??[])entries.push(skip)
   if(warWatch&&state.battle.flight){
     // The rolling log can age out both notices at the same second.
     // Flight follows repair in simulation, so it appears first in Watch.

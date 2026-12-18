@@ -4,7 +4,8 @@ import {startCareerPatrol} from './captain-patrol.js'
 import {forecast,order,step} from './sim.js'
 import {respond} from './combat-watch.js'
 import {record,encodeBattle,decodeBattle} from './single-check.js'
-import {closingPatch,recentPatchExpiry,reviewFrame} from './review.js'
+import {closingPatch,recentPatchNotice,reviewFrame} from './review.js'
+import {watchEntries} from './watch-history.js'
 import {updateCrew} from './patch-ui.js'
 
 for(const choice of [null,'declinePatch','patch']){
@@ -41,11 +42,19 @@ for(const choice of [null,'declinePatch','patch']){
     assert.equal(updateCrew(s,forecast(s),get,get).left,1)
     assert.equal(ui.breakOff.hidden,true)
     if(choice)issue(choice)
+    if(choice==='declinePatch'){
+      assert.equal(order(s,'declinePatch'),false)
+      const paused=decodeBattle(encodeBattle(s,inputs),'raider')
+      assert.deepEqual(paused.state,s)
+      assert.equal(recentPatchNotice(paused.state,paused.review),'Drive patch skipped · Kit kept')
+      assert.equal(watchEntries(s,142,review).lines.some(line=>line.includes('patch skipped')),false)
+    }
 
+    const outcome=choice==='patch'?undefined:choice?'Drive patch skipped · Kit kept':'Drive patch timed out · Kit kept'
     function checkHunt(state,frames){
       const before=structuredClone(state)
-      const expiry=recentPatchExpiry(state,frames)
-      assert.equal(expiry,choice?undefined:'Drive patch window closed')
+      const expiry=recentPatchNotice(state,frames)
+      assert.equal(expiry,outcome)
       updateCrew(state,forecast(state),get,get,expiry)
       assert.deepEqual(state,before)
       assert.equal(ui.crewCall.hidden,false)
@@ -53,7 +62,10 @@ for(const choice of [null,'declinePatch','patch']){
       assert.ok(ui.patch.hidden&&ui.declinePatch.hidden)
       assert.match(ui.crewTask.textContent,/Helicopter hunting/i)
       const detail=ui.crewCost.textContent+' '+ui.crewETA.textContent+' '+(ui.crewReceipt.hidden?'':ui.crewReceipt.textContent)
-      assert.equal(detail.includes('Drive patch window closed'),!choice)
+      if(outcome)assert.ok(detail.includes(outcome))
+      const log=watchEntries(state,state.time,frames)
+      const lines=log.lines.flatMap((line,i)=>/patch (skipped|timed out)/.test(line)?[[log.times[i],line]]:[])
+      assert.deepEqual(lines,outcome?[[choice?143:144,outcome]]:[])
       if(choice==='patch')assert.match(detail,/Patch ongoing/i)
       assert.equal(state.repairs,kits-Number(choice==='patch'))
     }
@@ -67,5 +79,14 @@ for(const choice of [null,'declinePatch','patch']){
     assert.deepEqual(restored.state,s)
     checkHunt(restored.state,restored.review)
     assert.equal(order(restored.state,'breakOff'),true)
+    if(outcome){
+      const replacement=structuredClone(s)
+      replacement.battle.lastOwn=s.time
+      assert.equal(recentPatchNotice(replacement,review),undefined)
+      until(choice?149:150)
+      assert.equal(recentPatchNotice(s,review),undefined)
+      const old=watchEntries({...s,log:[],logTimes:[]},s.time,review)
+      assert.equal(old.lines.filter(line=>line===outcome).length,1)
+    }
   })
 }

@@ -21,7 +21,7 @@ function entryEstimate(s,projection,offer){
   return arrival+' · Skip '+(current??'unknown')+' / Patch '+(patched??'unknown')
 }
 
-export function updateCrew(s,projection,$,act,expiry){
+export function updateCrew(s,projection,$,act,notice){
   const p=s.battle.patch,offer=patchOffer(s)
   const flight=flightCall(s)
   const incoming=incomingCall(s)
@@ -33,7 +33,7 @@ export function updateCrew(s,projection,$,act,expiry){
   const leave=act('breakOff')
   const receipt=$('crewReceipt')
   receipt.hidden=true
-  // An open repair decision has priority. Its timeout is just a receipt
+  // An open repair decision has priority. Its outcome is just a receipt
   // and must never displace a live threat or its response.
   if(call&&!offer&&(!p?.remaining||call[2]||flight)){
     $('crewCall').hidden=false
@@ -41,9 +41,9 @@ export function updateCrew(s,projection,$,act,expiry){
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
     $('crewETA').textContent=flight&&s.time-p?.finished<6?p.result:p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
-    if(expiry){
+    if(notice){
       receipt.hidden=false
-      receipt.textContent=expiry
+      receipt.textContent=notice
     }
     observe.hidden=call!==flight||!canViewFlight(s)
     view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
@@ -52,12 +52,12 @@ export function updateCrew(s,projection,$,act,expiry){
     return
   }
   leave.hidden=true
-  const show=offer||p?.remaining||s.time-p?.finished<6||expiry
+  const show=offer||p?.remaining||s.time-p?.finished<6||notice
   $('crewCall').hidden=!show
   if(!show)return
-  if(expiry&&!offer&&!p){
+  if(notice&&!offer&&!p){
     act('patch').hidden=act('declinePatch').hidden=true
-    $('crewTask').textContent=expiry
+    $('crewTask').textContent=notice
     $('crewCost').textContent=$('crewETA').textContent=''
     return
   }

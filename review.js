@@ -1,4 +1,4 @@
-import {patchOffer,patchWindow} from './patch.js'
+import {patchOffer,patchWindow,patchOutcome} from './patch.js'
 import {watchView} from './watch-view.js'
 import {regions} from './regions.js'
 import {pilotReservation} from './convoy-impact.js'
@@ -36,7 +36,14 @@ function pilotChange({main,alternate}){
 export function closingPatch(s){
   if(!s.single||s.time+1!==s.battle.lastOwn+patchWindow)return
   const key=patchOffer(s)?.key
+  if(key&&s.battle.career?.war)return patchOutcome(key,'timed out')
   if(key)return key[0].toUpperCase()+key.slice(1)+' patch window closed'
+}
+
+export function recentPatchNotice(s,frames){
+  const skip=s.battle.patchSkips?.at(-1)
+  if(skip&&skip.incident===s.battle.lastOwn&&s.time-skip.time<6)return skip.line
+  return recentPatchExpiry(s,frames)
 }
 
 export function recentPatchExpiry(s,frames){
