@@ -1,0 +1,86 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {navalModel,pennantPin} from './models/naval.js'
+import hulls from './models/naval.json' with {type:'json'}
+
+const unit={model:'ticonderoga'}
+const {batteries,distant}=hulls.ticonderoga
+
+test('CG-47 trains and elevates both guns and both launchers without moving the hull',()=>{
+  const root=navalModel(unit)
+  const g=root.children[0].geometry
+  const {position,normal}=g.attributes
+  const pose=t=>root.userData.animateDeck(t,8,0,true,0)
+  const snapshot=()=>[position.array.slice(),normal.array.slice()]
+  const rest=snapshot()
+  assert.equal(batteries.length,4)
+  pose(3)
+  const moving=snapshot()
+  let last=0
+  for(const {range:[start,barrel,end]} of batteries){
+    assert.ok(last<=start&&start<barrel&&barrel<end&&end<=position.count)
+    for(const [i,before] of rest.entries()){
+      const after=moving[i]
+      assert.deepEqual(after.subarray(last*3,start*3),before.subarray(last*3,start*3))
+      assert.notDeepEqual(after.subarray(start*3,barrel*3),before.subarray(start*3,barrel*3))
+    }
+    const pitched=rest[0].subarray(barrel*3,end*3).some((v,i)=>
+      i%3===1&&Math.abs(v-moving[0][barrel*3+i])>.05)
+    assert.ok(pitched,'elevation changes at vertex range '+barrel+'–'+end)
+    assert.ok(g.index.array.some(v=>v>=barrel&&v<end))
+    last=end
+  }
+  assert.equal(last,position.count)
+  const versions=[position.version,normal.version]
+  pose(3)
+  assert.deepEqual([position.version,normal.version],versions)
+  pose(1.21)
+  const early=snapshot()
+  pose(11.67)
+  pose(1.21)
+  assert.deepEqual(snapshot(),early)
+  pose(15)
+  assert.deepEqual(snapshot(),moving)
+  pose(12)
+  assert.deepEqual(snapshot(),rest)
+})
+
+test('CG-47 pennant detail and deck motion switch independently on the same ship',()=>{
+  const root=navalModel(unit)
+  const {animateDeck,detail,animate}=root.userData
+  const [ship,flag]=root.children
+  const g=ship.geometry,p=g.attributes.position,cloth=flag.geometry.attributes.position
+  const rest=p.array.slice(),still=cloth.array.slice()
+  function frame(time,near,full,loss=0){
+    animateDeck(time,8,0,near,loss)
+    detail(full)
+    animate(time)
+    assert.equal(root.children.filter(o=>o.visible).length,full?2:1)
+    assert.equal(g.drawRange.count,full?g.index.count:3*distant)
+    assert.deepEqual(flag.position.toArray(),pennantPin(unit).slice(0,3))
+    for(let i=0;i<30;i+=6)assert.deepEqual(cloth.array.slice(i,i+3),still.slice(i,i+3))
+  }
+  frame(3,true,true)
+  const flying=cloth.array.slice(),moving=p.array.slice(),version=cloth.version
+  assert.notDeepEqual(flying,still)
+  assert.notDeepEqual(moving,rest)
+  frame(3,true,true)
+  const deckVersion=p.version
+  frame(3,true,false)
+  assert.equal(p.version,deckVersion)
+  frame(4,true,false) // High, 650–900 m
+  assert.equal(cloth.version,version)
+  assert.notDeepEqual(p.array,rest)
+  frame(4,false,false)
+  assert.deepEqual(p.array,rest)
+  assert.equal(cloth.version,version)
+  frame(4,false,true) // focused Economy
+  assert.deepEqual(cloth.array,still)
+  assert.deepEqual(p.array,rest)
+  frame(3,true,true)
+  assert.deepEqual(p.array,moving)
+  assert.deepEqual(cloth.array,flying)
+  frame(3,true,true,1)
+  assert.deepEqual(p.array,rest)
+  assert.deepEqual(cloth.array,flying)
+})

@@ -1,10 +1,29 @@
 import * as T from 'three'
+import {ensign} from './ensign.js'
 import clip from './pennant.json' with {type:'json'}
+
+// The yard pennant shortens each step after station 10 by the same
+// factor per row. Undo that on the cumulative displacement from station 10
+// and lower the hoist to 1:1.9, preserving all original fold angles.
+let rectangular
+function ensignFrames(){
+  const {frames,rows}=clip
+  return rectangular??=frames.map(frame=>frame.map((point,i)=>{
+    const j=i%rows,v=j/(rows-1),start=10*rows+j
+    const reach=1-.22*(1-Math.abs(2*v-1))
+    const [x,y,z]=i<=start?point:point.map((q,c)=>{
+      const base=frame[start][c]
+      return base+(q-base)/reach
+    })
+    return [x,y+(.46-1/1.9)*v,z]
+  }))
+}
 
 // Sample the same two-second vertex poses as the Blender shape keys. Time is
 // absolute so a paused frame, fast-forward and a replay take the same path.
-export function pennant([x,y,z,scale]){
-  const {frames,rows,bands,colors,seconds}=clip
+export function pennant([x,y,z,scale],usEnsign=false){
+  const {rows,bands,colors,seconds}=clip
+  const frames=usEnsign?ensignFrames():clip.frames
   const g=new T.BufferGeometry()
   const indices=[],paint=[],offsets=[]
   for(let i=0;i<bands.length;i++){
@@ -13,7 +32,8 @@ export function pennant([x,y,z,scale]){
     for(let j=0;j<rows;j++){
       for(let k=0;k<2;k++){
         offsets.push((i+k)*rows+j)
-        paint.push(color.r,color.g,color.b)
+        if(usEnsign)paint.push((i+k)/bands.length,j/(rows-1))
+        else paint.push(color.r,color.g,color.b)
       }
       const a=start+j*2
       if(j)indices.push(a-2,a-1,a+1,a-2,a+1,a)
@@ -23,12 +43,13 @@ export function pennant([x,y,z,scale]){
   p.setUsage(T.DynamicDrawUsage)
   g.setIndex(indices)
   g.setAttribute('position',p)
-  g.setAttribute('color',new T.Float32BufferAttribute(paint,3))
+  if(usEnsign)g.setAttribute('uv',new T.Float32BufferAttribute(paint,2))
+  else g.setAttribute('color',new T.Float32BufferAttribute(paint,3))
   g.boundingSphere=new T.Sphere(new T.Vector3(),1.2)
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({
-    vertexColors:true,side:T.DoubleSide,roughness:.92
+    vertexColors:!usEnsign,map:usEnsign?ensign():null,side:T.DoubleSide,roughness:.92
   }))
-  mesh.name='Yard pennant'
+  mesh.name=usEnsign?'U.S. ensign':'Yard pennant'
   mesh.userData.fabric=true
   mesh.position.set(x,y,z)
   mesh.scale.setScalar(scale)
