@@ -2249,6 +2249,9 @@ function photoSubject(){
     if(option.hidden&&$('orbit').value===view)$('orbit').value='quarter'
   }
   if(available){
+    const california=unit.model==='california'
+    $('phalanxPortAngle').textContent=california?'Phalanx port':'Phalanx aft'
+    $('phalanxStarboardAngle').textContent=california?'Phalanx starboard':'Phalanx forward'
     $('shtormbAngle').textContent=unit.model==='kiev'?'M-11 Shtorm starboard':'M-11 Shtorm aft'
     const stepped=unit.model==='kynda'
     $('volnaAngle').textContent=stepped?'M-1 Volna':'M-1 Volna forward'

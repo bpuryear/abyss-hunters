@@ -1327,7 +1327,7 @@ export function createOcean(canvas){
      else if(unit.model==='kittyhawk')detailPoint.set(30,17.4,-66)
      else if(unit.model==='kiev')detailPoint.set(-11,18.5,60)
      else if(unit.model==='longbeach')detailPoint.set(0,11,-42)
-     else if(unit.model==='california')detailPoint.set(7,14,12.4)
+     else if(unit.model==='california')detailPoint.set(7,16.84,17.3)
      else if(unit.model==='virginia')detailPoint.set(0,9.2,61)
      else if(unit.model==='kynda')detailPoint.set(0,9.1,-34)
      else if(unit.model==='kirov')detailPoint.set(0,11.6,74)
@@ -1773,6 +1773,12 @@ export function createOcean(canvas){
    if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
    // Leahy trains her second launcher aft. Both on Long Beach face forward.
    if(deckDetail==='mk10b'&&unit?.model==='leahy')a=Math.PI-a
+   // Match the two beam galleries from the same height and distance aft.
+   if(unit?.model==='california'&&(pose==='phalanxPort'||pose==='phalanxStarboard')){
+     a=pose==='phalanxPort'?-.88:.88
+     e=.30
+     r=62
+   }
    // Kiev carries the second pair on the starboard shelf.
    if(deckDetail==='shtormb'&&unit?.model==='kiev'){a=2.07;e=.25}
    if(deckDetail==='ak726'&&unit?.model==='kynda'){a=-.64;e=.29}

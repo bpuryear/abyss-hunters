@@ -56,11 +56,12 @@ export function mk26Mount(unit){
   if(model==='ticonderoga'||model==='kidd')return hulls[model].batteries[1]
 }
 
-// Kidd carries the forward mount on the starboard bridge wing and the
-// other above the port hangar. Use the live rig's own pivots for Photo.
+// Kidd's galleries are staggered. California's share a frame, so identify
+// both ships' mounts by side, independent of station order or distance aft.
+const phalanxGallery=model=>model==='kidd'||model==='california'
 export function phalanxMount(unit,side){
-  if(unit?.model==='kidd'&&Math.abs(side)===1)
-    return hulls.kidd.batteries.find(m=>m.side===side)
+  if(phalanxGallery(unit?.model)&&(side===-1||side===1))
+    return hulls[unit.model].batteries.find(m=>m.side===side)
 }
 
 // Track the starboard forward launcher from the packed rig, so a change
@@ -133,7 +134,7 @@ export function deckSun(renderer,sun){
   return (root,point,view)=>{
     const close=view==='ak630'&&['kresta1','kresta2'].includes(root?.userData.naval)||
       !!sovietMount({model:root?.userData.naval},view)||
-      (view==='phalanxPort'||view==='phalanxStarboard')&&root?.userData.naval==='kidd'||
+      (view==='phalanxPort'||view==='phalanxStarboard')&&phalanxGallery(root?.userData.naval)||
       view==='bofors'&&!!boforsStations(root?.userData.naval)||
       view==='seacat'&&!!seacatMount({model:root?.userData.naval})||
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
@@ -208,7 +209,7 @@ export function navalModel(unit){
   // These hulls end with the mount groups and their pedestals.
   // On Groznyy and Kiev the moving scanner follows the last battery. It uses
   // the same finish so paint stays attached as the aerial turns.
-  const enamel=unit.model==='kidd'||!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
+  const enamel=phalanxGallery(unit.model)||!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
   if(boforsStations(unit.model)||enamel)root.userData.mountStart=asset.batteries[0].range[0]
   if(covers[unit.model]){
     const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)

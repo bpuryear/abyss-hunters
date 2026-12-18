@@ -18,7 +18,7 @@
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
-// LIVE_PHALANX=Port or Starboard MODEL=kidd follows one beam mount and its shadow.
+// LIVE_PHALANX=Port or Starboard MODEL=kidd or california follows one beam mount and its shadow.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
 // LIVE_KRESTA=1 MODEL=kresta1 or kresta2 keeps the AK-630 angle for six seconds.
 // LIVE_KRESTA=parent captures the same times on the prior four-battery build.
@@ -143,7 +143,7 @@ const galleryRun=Object.hasOwn(galleries,process.env.LIVE_GALLERY)
 if(galleryRun||galleryOnly)assert.ok(aftPair?model==='kirov'&&!before:galleryView==='pairGallery'?hasPair:kiev)
 if(galleryRun)assert.ok(!before&&!railRun)
 const side=process.env.LIVE_PHALANX
-if(side)assert.ok(model==='kidd'&&['Port','Starboard'].includes(side)&&!before&&!railRun)
+if(side)assert.ok(['kidd','california'].includes(model)&&['Port','Starboard'].includes(side)&&!before&&!railRun)
 const phalanx=side&&'phalanx'+side
 const platformRun=bridgeRun||galleryRun||!!phalanx
 const live=krestaRun||process.env.LIVE_BOFORS==='1'||railRun||platformRun
@@ -166,7 +166,7 @@ async function patrol(){
   // Both the upper hoist and the aftermost gun must clear the Photo toolbar.
   const landmarks=[]
   if(hullPaint)landmarks.push([0,10,-126],[0,7,126])
-  if(nuclear&&!before){
+  if(nuclear&&!before&&!phalanx){
     const mount=asset.batteries[{longbeach:1,california:5,virginia:1}[model]]
     landmarks.push(mount.base,mount.base.map((v,i)=>v+mount.joint[i]))
   }
@@ -185,6 +185,8 @@ async function patrol(){
     const i=asset.batteries.findIndex(m=>m.side===(side==='Port'?-1:1))
     assert.ok(i>=0)
     watched.push(i)
+    const {base,joint}=asset.batteries[i]
+    landmarks.push(base,base.map((v,j)=>v+joint[j]))
   }else if(galleryRun||aftPair){
     asset.batteries.forEach(({base,joint},i)=>{
       if(base[0]*gallerySide>0&&Math.abs(base[2]-galleryZ)<5){
@@ -661,8 +663,18 @@ async function patrol(){
   assert.equal(await wing.count(),Number(hasWing))
   const gallery=p.locator('#galleryAngle:not([hidden])')
   assert.equal(await gallery.count(),Number(kiev&&!before))
+  const phalanxOptions=p.locator('#orbit :is(#phalanxPortAngle,#phalanxStarboardAngle):not([hidden])')
+  if(phalanx){
+    const labels=model==='kidd'?['aft','forward']:['port','starboard']
+    assert.equal(await phalanxOptions.count(),2)
+    for(const [i,key] of ['phalanxPort','phalanxStarboard'].entries()){
+      const option=p.locator('#orbit #'+key+'Angle[value='+key+']')
+      assert.equal(await option.textContent(),'Phalanx '+labels[i])
+    }
+  }
   function checkPhalanx(frame){
     if(!phalanx)return
+    checkLandmarks(frame.landmarks)
     const [left,right,bottom,top]=frame.bounds
     console.log(phalanx,frame.station,frame.bounds)
     assert.equal(frame.station,watched[0])
@@ -683,6 +695,7 @@ async function patrol(){
       await tick()
       const kept=await p.evaluate(()=>window.ship)
       assert.ok(kept.samePose&&kept.hullCasts&&kept.receives)
+      checkPhalanx(kept)
       assert.deepEqual(kept.mounts,platform.mounts)
       assert.equal(kept.depthDraws,platform.depthDraws)
       await use('[data-act=pause]')
@@ -692,7 +705,7 @@ async function patrol(){
         assert.ok(s.samePose&&s.hullCasts&&s.receives)
         checkPhalanx(s)
         assert.equal(s.depthDraws,platform.depthDraws+i)
-        checkLandmarks(s.landmarks)
+        if(!phalanx)checkLandmarks(s.landmarks)
         if(i===6)assert.notDeepEqual(s.mounts,platform.mounts)
         if(i===6)for(const gun of watched){
           assert.notEqual(s.mounts[2*gun],platform.mounts[2*gun])
@@ -709,6 +722,7 @@ async function patrol(){
       await use('[data-act=switchBoat]')
       assert.notEqual(await p.innerText('#subject'),subject)
       assert.equal(await p.locator('#'+view+'Angle:not([hidden])').count(),0)
+      if(phalanx)assert.equal(await phalanxOptions.count(),0)
       assert.equal(await p.inputValue('#orbit'),'quarter')
       await frame('switched')
       assert.deepEqual(errors,[])

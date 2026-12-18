@@ -7,6 +7,7 @@
 // node tools/wave2/frigate-inspect.mjs kresta1.glb prior.glb Compare.html drozd
 // node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
+// node tools/wave2/frigate-inspect.mjs california.glb prior.glb Compare.html california
 // node tools/wave2/frigate-inspect.mjs --cgn longbeach.glb california.glb virginia.glb Inspect.html
 // Original GLBs and all viewer code travel together for file:// review.
 import {build} from 'esbuild'
@@ -27,9 +28,10 @@ import {readFile,writeFile} from 'node:fs/promises'
 // Append rommel for rommel.glb and adams.glb at a shared orbit and clip phase.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
 const args=process.argv.slice(2)
-const cgn=args[0]==='--cgn'
-if(cgn&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
-const [first,second,output,group]=cgn?[args[1],args[2],args[4]]:args
+const trio=args[0]==='--cgn'
+if(trio&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
+const [first,second,output,group]=trio?[args[1],args[2],args[4]]:args
+const california=group==='california',cgn=trio||california
 const rommel=group==='rommel'
 const steam=rommel||group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const drozd=group==='drozd'
@@ -45,7 +47,9 @@ const jets=group==='jets',auxiliaries=group==='auxiliaries'
 const kiev=group==='kiev'||gallery,jetCarriers=jets||kiev
 const largeShips=flattops||auxiliaries||jetCarriers||kirov
 const convoy=group==='convoy',boats=group==='boats'||pacific
-const [left,right,leftId,rightId]=cgn?
+const [left,right,leftId,rightId]=california?
+  ['USS California','USS California','CGN-36 · Refit','CGN-36 · Prior']:
+  trio?
   ['USS Long Beach','USS California','CGN-9','CGN-36']:
   gallery?
   ['Kiev','Kiev','051 · Refit','051 · Prior']:
@@ -89,7 +93,7 @@ const [left,right,leftId,rightId]=cgn?
   steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
 if(!output)throw Error('Expected two GLBs and Inspect.html')
 const single=right===null
-const files=cgn?args.slice(1,4):single?[first]:[first,second]
+const files=trio?args.slice(1,4):single?[first]:[first,second]
 const ids=['first','second','third'].slice(0,files.length)
 const data=await Promise.all(files.map(path=>readFile(path,'base64')))
 const license=await readFile('node_modules/three/LICENSE','utf8')
@@ -162,7 +166,9 @@ const poses=cgn||boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?
  'Stern':[[0,3,53],[-23,15,24]]
 }
 const rommel=${rommel},steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
-let ship=0
+// Both California clips use the second hull's cameras and bounds in the CGN trio.
+const california=${california}
+let ship=california?1:0
 // Retain the selected station across hull changes. Long Beach carries both
 // launchers forward and mounts its 5-inch guns abreast.
 function cgnViews(){
@@ -178,9 +184,16 @@ function cgnViews(){
   poses.Foremast=[lb?[0,43,11]:ca?[0,29,1]:[0,33,-3],[38,10,-29]]
   poses.Ensign=lb?[[10,39.9,13],[8.6,1,1]]:ca?[[-7,25,2.8],[-7,1,1]]:[[9,38.2,1.6],[7,1,1]]
   poses['After mast']=[lb?[0,30,58]:[0,30,ca?23:19],[-34,9,26]]
-  const [beam,height,aft]=lb?[9.19,15.85,52]:ca?[7.06,14.7,12.4]:[7.65,17.2,7.5]
-  poses['Port Phalanx']=[[-beam,height,aft],[-7,3.5,6]]
-  poses['Starboard Phalanx']=[[beam,height,aft],[7,3.5,-6]]
+  const [beam,height,aft]=lb?[9.19,15.85,52]:ca?[7.06,17.54,17.3]:[7.65,17.2,7.5]
+  if(california){
+    poses['Port Phalanx']=[[-beam,16.49,aft],[-12,5,9]]
+    poses['Starboard Phalanx']=[[beam,16.49,aft],[12,5,-9]]
+    poses.Supports=[[-beam,12.3,aft],[-15,-2,5]]
+    poses.Waist=[[0,12,14],[-34,14,16]]
+  }else{
+    poses['Port Phalanx']=[[-beam,height,aft],[-7,3.5,6]]
+    poses['Starboard Phalanx']=[[beam,height,aft],[7,3.5,-6]]
+  }
   poses['Aft gun']=lb?[[4.76,11,33],[12,6,10]]:[[0,8.5,ca?56:47],[14,7,10]]
   poses['Aft SAM']=lb?[[0,13,-42],[-11,7,-10]]:[[0,ca?8.6:9.5,ca?68:61],[-11,7,10]]
   poses.ASROC=ship===2?[[2.55,10,-18],[14,9,-6]]:[[0,lb?12.3:8,lb?18.94:-20.6],[13,8,lb?5:-5]]
@@ -483,7 +496,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=orlanHull?'Bow paint':orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=california?'Port Phalanx':orlanHull?'Bow paint':orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
@@ -659,9 +672,9 @@ function inspect(ships){
       t=t/current.duration*ships[i].duration
     }
     current=ships[i]
-    // The Kresta and DDG comparison pairs share dimensions. Preserve even a
+    // The comparison pairs share dimensions. Preserve even a
     // hand-rotated orbit so a switch only changes the visible geometry.
-    ship=i
+    if(!california)ship=i
     if(cgn){
       const labels=ship===0?
         {'Forward SAM':'Bow Mk 10','Aft SAM':'Upper Mk 10','Forward gun':'Port 5-inch','Aft gun':'Starboard 5-inch'}:
@@ -691,7 +704,7 @@ function inspect(ships){
       const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
-    if(!comparison&&!rommel&&(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets))preset(selected)
+    if(!california&&!comparison&&!rommel&&(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets))preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -724,7 +737,7 @@ Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status'
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':orlan?'Kirov · 092':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${california?'USS California · CGN-36':trio?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':orlan?'Kirov · 092':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -763,14 +776,14 @@ header,#ships{width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}
 #angles button{font-size:12px;padding:7px 6px}}`:''}
 </style>
-<header><strong>ABYSS　/　${jetCarriers||kirov||kynda||comparison||rommel?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${jetCarriers||kirov||kynda||comparison||rommel||california?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}
-${cgn?'<button disabled aria-pressed="false">USS Virginia <span>CGN-38</span></button>':''}
+${trio?'<button disabled aria-pressed="false">USS Virginia <span>CGN-38</span></button>':''}
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading ${cgn?'three cruisers':single?left:'both '+(auxiliaries?'auxiliaries':flattops||jetCarriers?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
+<main id="stage"><span id="status" role="status">Loading ${trio?'three cruisers':single?left:'both '+(auxiliaries?'auxiliaries':flattops||jetCarriers?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 ${ids.map((id,i)=>`<script type="application/octet-stream" id="${id}">${data[i]}</script>`).join('\n')}
