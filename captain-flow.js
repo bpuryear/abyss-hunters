@@ -1,6 +1,6 @@
 import {warOrders,availableOrders,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
-import {campaignStamp,duration,nextMorning} from './captain-calendar.js'
+import {campaignStamp,duration,nextMorning,patrolBudget} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
@@ -25,14 +25,18 @@ export function warService(service,departure=false){
   const traffic=service.arrived==null?'':'<small>Convoy log · '+stamp(service.arrived)+' UTC · Fjord reached the pilot station.</small>'
   const stores=service.ammo+' torpedo'+(service.ammo===1?'':'es')+' retained'
   const finish=service.returnAt+service.seconds
+  // Display elapsed service to the same whole second as the UTC stamps.
+  // Retain exact damage and service times for replay and journal validation.
+  const delay=duration(Math.floor(service.delay))
+  const elapsed=duration(Math.floor(service.seconds))
   const schedule=service.delay?
-    'Service delayed sailing by '+duration(service.delay)+' · '+duration(nextMorning-service.delay)+' at sea':
+    'Service delayed sailing by '+delay+' · '+duration(Math.ceil(nextMorning-service.delay))+' at sea':
     'Scheduled sailing · '+stamp(sail)+' UTC'
   return `<section class="warService">
-    <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+duration(service.seconds)}</strong><span>${departure?duration(service.seconds):stores}</span></div>
-    <small>${departure?'Hull 100% · 2 repair kits':work.join(' · ')}</small>
+    <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+elapsed}</strong><span>${departure?elapsed:stores}</span></div>
+    <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
     ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+(service.delay?' · Sail immediately':'')+'</small>'}
-    ${!departure||service.delay?'<small>'+schedule+'</small>':''}
+    ${departure?'':'<small>'+schedule+'</small>'}
   </section>${ship}${traffic}`
 }
 
@@ -151,7 +155,7 @@ export function captainFlow(show,launch,button,home){
       ${warService(slot.reports[0]?.service,true)}
       <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>From your '+utc(slot.reports[0].sighting.time,true)+' report</small>':'')+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
-      <div class="warRow"><strong>Return via either exit</strong><span>${duration(preview.deadline)} available</span></div>
+      <div class="warRow"><strong>Return via either exit</strong><span>${patrolBudget(preview)} available</span></div>
       <p>${warInventory(preview.battle)}</p>
       <small id="verticalOrder"></small>
       <button class="sail" id="sailWar">Accept and sail</button>
@@ -194,7 +198,7 @@ export function captainFlow(show,launch,button,home){
       const status=!assignment.id?'':!assignedLoss?' incomplete':r.exit?' complete':' · Target sunk'
       return `<section>
       <div class="warRow"><strong>${i?sailingDay(reports[0].service):18} Jun · ${assignment.title}${status}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
+      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${assignment.id&&!assignedLoss&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`
     }).join('')

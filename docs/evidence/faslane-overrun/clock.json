@@ -1,0 +1,23 @@
+{
+  "start": {
+    "time": 0,
+    "utc": "19 June · 08:46:40 UTC",
+    "remaining": "21 h 13 min 20 s remaining",
+    "hull": 100,
+    "result": null
+  },
+  "last": {
+    "time": 76399,
+    "utc": "20 June · 05:59:59 UTC",
+    "remaining": "1 s remaining",
+    "hull": 100,
+    "result": null
+  },
+  "end": {
+    "time": 76400,
+    "utc": "20 June · 06:00:00 UTC",
+    "remaining": "0 min remaining",
+    "hull": 100,
+    "result": "loss"
+  }
+}

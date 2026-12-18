@@ -263,3 +263,19 @@ With the offline build, run `node tools/faslane-service.mjs`. No launch, damage,
 If work runs past the slot, the report now gives the delay and the remaining patrol budget. The operation report dates the second assignment by departure. Isolated calendar tests exercised one second before, at and one second after midnight on 20 June. An 18 hour delay leaves six hours at sea. These boundary cases were simulated separately from the browser runs. All 35 tests passed with `node --test faslane-service.test.js war-*.test.js sighting.test.js`.
 
 Separate Chromium controls passed on the same build for [Clarke](evidence/faslane-slot/clarke.json) with `node tools/war-return.mjs`, [Park](evidence/faslane-slot/park.json) with `node tools/free-return.mjs` and [operation endings](evidence/faslane-slot/operation.json) with `node tools/operation-report.mjs`.
+
+## A delayed sailing from actual damage
+
+| Intercept Kelda · Reid, seed 7 | 3a20bc7f | Revised |
+| --- | --- | --- |
+| Faslane | [Hull and service](evidence/faslane-overrun/before-port.jpg) | [60% hull](evidence/faslane-overrun/after-port.jpg) |
+| Hunt Petrel | [83 px overflow at 1440×900](evidence/faslane-overrun/before-orders.jpg) | [Back visible](evidence/faslane-overrun/after-orders.jpg) |
+| After reload | [Fractional seconds](evidence/faslane-overrun/before-task.jpg) | [Whole seconds](evidence/faslane-overrun/after-task.jpg) |
+
+This stress case uses normal simulation inputs. Order zero speed and 220 m at departure. After grounding, order 38 m and repair at 03:45. At 04:45 run the pumps and order automatic return. Chromium takes over [one second before docking](evidence/faslane-overrun/returning.json). Sable returns at 06:47:15 on 18 June. [Port](evidence/faslane-overrun/port.json) records a service overrun of 2 h 46 min 40 s. [Hunt Petrel](evidence/faslane-overrun/sailed.json) starts at 08:46:40 on 19 June with 21 h 13 min 20 s remaining.
+
+The grounding left fractional hull damage. Show the whole percentage used by Systems, elapsed service to the whole UTC second, and the remaining count of simulation ticks. Exact values stay in the simulation. The port, sailed and restored files compared byte for byte across [before](evidence/faslane-overrun/before.json) and [after](evidence/faslane-overrun/after.json) for pointer at 1440×900 120% and keyboard at 1920×1080 100%. A masked Astra reader preferred the revised layout but found the old delay explanation clearer. The final caption says “Sailing delayed”. The reader saw the earlier “Delayed” caption.
+
+Run `npm run offline`, then `OUT=results/overrun node tools/faslane-service.mjs --late`. Use the same script with --late --baseline and BUILD pointing at the old offline file for the control. Run without flags for the [eight ordinary returns](evidence/faslane-overrun/regular.json). The production build and 43 tests passed with `node --test faslane-service.test.js war-*.test.js sighting.test.js captain-clock.test.js`.
+
+Run `node tools/faslane-deadline.mjs` for a separate [clock comparison](evidence/faslane-overrun/clock.json). Hold zero speed from the browser departure. The [last-second save](evidence/faslane-overrun/last.json) restored the full state at 05:59:59 on 20 June. Both branches went overdue one tick later at 06:00:00. This covers 76,400 simulated seconds in Node. Continuous browser and native Mac endurance remain open.

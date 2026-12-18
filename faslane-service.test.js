@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol,startWarPatrol} from './captain-patrol.js'
 import {saveWar,loadCaptain} from './captain-save.js'
 import {availableOrders,warReport} from './war-patrol.js'
-import {campaignStamp} from './captain-calendar.js'
+import {campaignStamp,patrolRemaining} from './captain-calendar.js'
 import {record} from './single-check.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
@@ -163,8 +163,31 @@ test('Faslane separates a scheduled wait from a delayed sailing across midnight'
     for(const departure of [true,false]){
       const view=warService(service,departure)
       assert.match(view,/Kelda under repair · Unavailable next patrol/)
-      assert.match(view,/Service delayed sailing by/)
-      if(offset===0)assert.match(view,/18 h · 6 h at sea/)
+      assert.match(view,departure?/Sailing delayed /:/Service delayed sailing by/)
+      if(offset===0)assert.match(view,departure?/Sailing delayed 18 h/:/18 h · 6 h at sea/)
     }
   }
+})
+
+test('fractional service keeps the UTC sailing and the last playable tick consistent',()=>{
+  const s=startCareerPatrol('raider')
+  s.result='win'
+  s.time=2835
+  s.hull=60.01922629504495
+  s.repairs=1
+  s.battle.own.drive=1
+  const first=warReport(s),saved=structuredClone(first)
+  assert.ok(first.service.delay>10000&&first.service.delay<10001)
+  const next=startWarPatrol({career,reports:[first]},'wolf')
+  assert.equal(campaignStamp(next),'19 June · 08:46:40 UTC')
+  assert.match(warService(first.service),/25 h 59 min 25 s/)
+  assert.match(warService(first.service),/2 h 46 min 40 s · 21 h 13 min 20 s at sea/)
+  assert.match(warService(first.service,true),/Sailing delayed 2 h 46 min 40 s/)
+  assert.equal(patrolRemaining(next),'21 h 13 min 20 s remaining')
+  next.time=Math.floor(next.deadline)
+  assert.equal(patrolRemaining(next),'1 s remaining')
+  next.time++
+  assert.equal(patrolRemaining(next),'0 min remaining')
+  assert.equal(campaignStamp(next),'20 June · 06:00:00 UTC')
+  assert.deepEqual(first,saved)
 })
