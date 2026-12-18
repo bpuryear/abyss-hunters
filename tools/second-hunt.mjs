@@ -8,7 +8,8 @@ import {clock} from '../operations.js'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 // --camera compares follow and skip with the frozen chart journals.
 // --film samples the two seconds between warning and impact at 10 Hz.
-const breach=process.argv.includes('--breach')
+const pumps=process.argv.includes('--pumps')
+const breach=pumps||process.argv.includes('--breach')
 const reveal=process.argv.includes('--reveal')
 const parallel=process.argv.includes('--parallel')
 const film=process.argv.includes('--film')
@@ -35,7 +36,7 @@ async function trackCheckpoint(){
 }
 const raw=parallel?await trackCheckpoint():await readFile(camera||breach?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const out=process.env.OUT||(breach?'results/second-breach':reveal?'results/reveal-contact':parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
+const out=process.env.OUT||(pumps?'results/second-pumps':breach?'results/second-breach':reveal?'results/reveal-contact':parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -320,7 +321,8 @@ async function play(width,height,scale,delay,mode='chart'){
 try{
   if(film)await play(1440,900,120,4,'follow')
   else for(const size of [[1440,900,120],[1920,1080,150]]){
-    if(breach)for(const patch of [0,1])await play(...size,patch)
+    if(pumps)await play(...size,2)
+    else if(breach)for(const patch of [0,1])await play(...size,patch)
     else if(parallel)for(const update of [0,1])await play(...size,update)
     else if(reveal||process.argv.includes('--orders'))await play(...size,0)
     else if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)

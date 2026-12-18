@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {loadCaptain,saveWar} from './captain-save.js'
-import {warService} from './captain-flow.js'
+import {warService,returnDamage} from './captain-flow.js'
 import {startCareerPatrol,startWarPatrol} from './captain-patrol.js'
 import {order,step} from './sim.js'
 import {inside} from './battle.js'
@@ -120,4 +120,20 @@ test('mixed yard work names each damaged bay once and keeps the historical total
   assert.ok(html.includes('Helm and Trim repairs (9 h)'))
   assert.ok(html.includes('reload VLS (2 h)'))
   assert.doesNotMatch(html,/Drive/)
+})
+
+test('A pump order alone does not establish containment or a Drive fault',()=>{
+  const s=startCareerPatrol('raider')
+  s.result='win'
+  const b=s.battle
+  b.own.helm=2
+  b.own.trim=1
+  b.pumping=true
+  const report=warReport(s)
+  assert.equal(returnDamage(report),'At return · Helm and Trim damaged · Pumps on · Water rising · 4 kn limit')
+  assert.ok(!('atReturn' in report.service))
+  delete b.pumping
+  assert.equal(returnDamage(warReport(s)),'At return · Helm and Trim damaged · Water rising')
+  b.own.helm=b.own.trim=0
+  assert.equal(returnDamage(warReport(s)),'')
 })

@@ -3,8 +3,10 @@
 import assert from 'node:assert/strict'
 import {loadCaptain} from '../captain-save.js'
 
-export async function secondBreach({p,delay:patch,row,advance,use,act,capture,store,close,shot,text,saved,hash}){
-  row.patch=!!patch
+export async function secondBreach({p,delay,row,advance,use,act,capture,store,close,shot,text,saved,hash}){
+  const pumps=delay===2,patch=delay===1
+  row.patch=patch
+  if(pumps)row.pumps=true
   await advance(92)
   await use('#ownWeapons')
   await act('prepareSingle')
@@ -23,7 +25,20 @@ export async function secondBreach({p,delay:patch,row,advance,use,act,capture,st
   assert.equal(s.battle.own.drive,1)
   assert.equal(s.battle.ammo,3)
   assert.deepEqual(await capture('resumed',154),hit)
-  if(patch){
+  if(pumps){
+    await p.keyboard.press('d')
+    await use('#damageSheet [data-detail=pump]')
+    row.action=await text('#crewCall')
+    await shot('pumping')
+    if(await p.isVisible('#damageSheet'))await p.keyboard.press('Escape')
+    await advance(184)
+    const {state:r}=await store('holding')
+    assert.equal(r.repairs,2)
+    assert.ok(r.battle.pumping)
+    assert.equal(r.battle.own.drive,1)
+    assert.equal(r.battle.own.water,0)
+    await capture('contained',184)
+  }else if(patch){
     await use('#crewCall [data-act=patch]')
     await advance(169)
     const {state:r}=await store('repair')
@@ -32,7 +47,7 @@ export async function secondBreach({p,delay:patch,row,advance,use,act,capture,st
     await advance(184)
     await capture('sealed',184)
   }
-  const end=patch?1287:754
+  const end=pumps?2419:patch?1287:754
   await advance(end,32)
   await p.waitForSelector('#newCampaignWar:visible',{timeout:8000})
   row.end=await text('#panel')
@@ -44,16 +59,19 @@ export async function secondBreach({p,delay:patch,row,advance,use,act,capture,st
   assert.deepEqual(slot.reports.map(r=>r.sunk),[['C05'],['C04']])
   const last=slot.reports[1]
   assert.equal(last.time,end)
-  assert.equal(last.hull,patch?100:0)
-  assert.equal(last.exit,patch?'East exit':null)
+  assert.equal(last.hull,pumps||patch?100:0)
+  assert.equal(last.exit,pumps||patch?'East exit':null)
   assert.match(row.end,/11,600 t confirmed/)
+  const damage='At return · Drive damaged · Pumps holding · 4 kn limit'
+  assert.equal(row.end.includes(damage),pumps&&!process.argv.includes('--control'))
+  if(pumps)assert.equal(await p.locator('#newCampaignWar').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),true)
   await p.reload()
   await p.focus('#continueCareer')
   row.hint=await text('#menuHint')
-  const control=process.argv.includes('--control')
+  const control=!pumps&&process.argv.includes('--control')
   assert.equal(row.end.includes('Elapsed 02:34 Torpedo hit Sable'),!control)
   assert.equal(row.end.includes('03:04 Breach sealed in Drive'),!control&&!!patch)
-  for(const line of [row.hint,row.end])assert.equal(line.includes('Flooding overwhelmed the crew.'),!control&&!patch)
+  for(const line of [row.hint,row.end])assert.equal(line.includes('Flooding overwhelmed the crew.'),!control&&!patch&&!pumps)
   await use('#continueCareer')
   assert.equal(await text('#panel'),row.end)
 }

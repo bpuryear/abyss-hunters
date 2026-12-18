@@ -37,6 +37,14 @@ function convoyLog(service){
   return t==null?'':'<small>Convoy log · '+datedUTC(t)+' · Fjord reached the pilot station.</small>'
 }
 
+export function returnDamage({repairBays,atReturn}){
+  if(!atReturn)return ''
+  const {trend,pumping,cap}=atReturn
+  const status=pumping&&trend==='Holding'?'Pumps holding':
+    (pumping?'Pumps on · ':'')+'Water '+trend.toLowerCase()
+  return 'At return · '+repairBays.join(' and ')+' damaged · '+status+(cap?' · '+cap+' kn limit':'')
+}
+
 export function warService(service,departure=false,optional=false,repairBays){
   if(!service)return ''
   const work=yardWork(service,repairBays).map(([name,seconds])=>name+' ('+duration(Math.floor(seconds))+')')
@@ -365,11 +373,12 @@ export function captainFlow(show,launch,button,home){
       const incidents=r.incidents?.map(e=>clock(e.at)+' '+escapeName(e.line)).join(' · ')
       const outcome=r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':
         r.hull?'Overdue. Command ended.':'HMS Sable lost.'+(r.loss?' '+escapeName(r.loss):'')
+      const damage=returnDamage(r)
       const assignedLoss=assignment.id&&r.sunk.includes(assignment.id)
       const status=!assignment.id?'':!assignedLoss?' incomplete':r.exit?' complete':' · Target sunk'
       return `<section>
       <div class="warRow"><strong>${i?sailingDay(reports[0].service):18} Jun · ${assignment.title}${status}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.sighting?sightingRecord(r.sighting,i?nextMorning+(first.service?.delay??0):0)+'<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${incidents?'Elapsed '+incidents+'<br>':''}${outcome}</small>
+      <small>${r.sighting?sightingRecord(r.sighting,i?nextMorning+(first.service?.delay??0):0)+'<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${incidents?'Elapsed '+incidents+'<br>':''}${outcome}${damage?'<br>'+damage:''}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${assignment.id&&!assignedLoss&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`
     }).join('')

@@ -1,5 +1,6 @@
 import {holdingFire} from './escort-response.js'
-import {bayNames,openBay} from './integrity.js'
+import {speedLimit} from './speed-limit.js'
+import {bayNames,openBay,waterReadout} from './integrity.js'
 import {campaignStamp,nextMorning,readyAt} from './captain-calendar.js'
 
 // Fictional displacement figures for these two naval contacts, in tonnes.
@@ -77,10 +78,18 @@ export function warReport(s){
   const chart={region:s.battle.relief164,index:s.battle.index,x:s.goal.x,y:s.goal.y}
   const sighting=s.battle.career.sighting
   const service=servicePlan(s,damaged,sunk)
-  // Reconstruct names from the first patrol. The service object is part of
-  // the next journal's checksum and must retain its original shape.
-  const repairBays=service?.faults?bayNames.filter((_,i)=>openBay(s.battle.own,i)):null
-  return {chart,...damageRecord(s),...(repairBays?{repairBays}:{}),...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
+  // A final return has no yard plan. Reconstruct the boat's condition
+  // independently and keep it out of the next journal's service checksum.
+  const {own,pumping}=s.battle
+  const repairBays=s.result==='win'?bayNames.filter((_,i)=>openBay(own,i)):[]
+  const damage=damageRecord(s)
+  if(repairBays.length){
+    damage.repairBays=repairBays
+    const {trend}=waterReadout(own,s.repairing,pumping)
+    const limit=speedLimit(s)
+    damage.atReturn={trend,pumping:!!pumping,cap:limit.cause?limit.max:null}
+  }
+  return {chart,...damage,...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
 export const warPatrolLimit=2
