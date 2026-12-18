@@ -2427,3 +2427,25 @@ node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js watch-v
 ```
 
 All 109 targeted tests passed. The four [chart](evidence/order-continuity/chart.json) saves and button positions, two [late evasion](evidence/order-continuity/hold.json) saves and two [lens](evidence/order-continuity/lens.json) journals matched the bank-identity reports. Both [manual launch](evidence/order-continuity/release.json) saves matched the evade-after branches of [sable-launch-hold](evidence/sable-launch-hold/after.json). The [inspection runs](evidence/order-continuity/inspect.json) exercised Heavy and VLS, save and reload, reselect, launch, stand down and expiry. Chart and evasion ran at 1440×900/120% and 1920×1080/150%. Inspection used 120% and 100% respectively. The lens used 100% and 150%, including [Single preparation](evidence/order-continuity/1440-single.jpg).
+
+## Which round is still running?
+
+With Royal Viking Star selected, the tracking strip identified Kelda but called both Single and Heavy “Your torpedo”. The Weapons button reverted to a crosshair at launch. Its hidden status was absent from the accessible name. The same station now keeps the round, public target and “In water” or “In flight” until the report. The strip still owns the only shot countdown and camera control. Breaking off gives Hold fire priority at the helm.
+
+The [genre review](COMBAT_SURVEY.md) supports an optional camera and access to controls across stations. Keeping the precise round name here is an Abyss design choice. Two independent Astra 6.3 readers each saw one unlabelled chart. The [control reader](evidence/launched-round/before.jpg) knew a torpedo was running. The [revision reader](evidence/launched-round/1440-heavy-0-inspect.jpg) could name Heavy. Both identified Sable, the inspected civilian, Kelda and a pending report. Both flagged crowding among chart labels. These stills cannot establish human scan speed or spoken accessibility.
+
+At 03:11 the captain inspects Royal Viking Star. At 03:12 the target’s [track expires](evidence/launched-round/1440-heavy-0-expired.jpg). The station retains the round, drops the target name and reflects the same public information as Weapons. The camera becomes available again with the [03:23 Sonar report](evidence/launched-round/1440-heavy-0-renewed.jpg). The simulation, sighting rules, projectile path and camera policy are unchanged.
+
+Build 66916f22 separately as the control. Run both with the revised script.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/launched-before node tools/war-preview.mjs --prior-bank
+OUT=results/launched-after node tools/war-preview.mjs --shot-bank
+OUT=results/launched-overlap node tools/incoming-overlap.mjs --switches --desktop
+node --test --test-concurrency=2 launch-panel.test.js weapon*.test.js wake*.test.js patrol-task.test.js live-brief.test.js watch-view.test.js theatre-ui*.test.js helm-*.test.js
+```
+
+[Control](evidence/launched-round/control.json) and [revision](evidence/launched-round/new.json) matched in four journals across 1440×900/120% pointer and 1920×1080/150% keyboard runs. All 24 paired samples matched for time, tracking strip title, contact, helm orders and button bounds. The [VLS camera](evidence/launched-round/1920-vls-0-camera.jpg) and Home retained the launched round until the [03:35 report](evidence/launched-round/1920-vls-0-reported.jpg). Heavy cleared at 03:47. The bright VLS exhaust behind “Select a dial” warrants contrast review under #385.
+
+In both [Single runs](evidence/launched-round/overlap.json) Sable fired at Petrel during an [incoming attack](evidence/launched-round/evade-outward.jpg). The [evasion branch](evidence/launched-round/evade-impact.jpg) still showed the remaining launch hold at impact. The [damage branch](evidence/launched-round/continue-restored.jpg) retained the repair decision after Continue. All 149 targeted tests passed.

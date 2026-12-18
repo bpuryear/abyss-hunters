@@ -156,6 +156,9 @@ for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo']
     assert.equal(panel(s,false,undefined,false).tubeNote.textContent,running)
     assert.equal(ui.fire.textContent,'Report in 00:'+(kind==='vls'?24:36))
     assert.equal(ui.ownWeapons.lastElementChild.textContent,kind==='vls'?'In flight':'In water')
+    assert.ok(ui.ownWeapons.classList.ordering&&!ui.ownWeapons.classList.ready)
+    assert.equal(ui.ownWeapons.lastElementChild.getAttribute('data-round'),label)
+    assert.equal(ui.ownWeapons.lastElementChild.getAttribute('data-detail'),'Target · Kelda')
     assert.equal(order(s,'fire'),false)
     assert.deepEqual(s.log.filter(line=>line.includes(' launched')),[label+' launched · Kelda.'])
     assert.equal(b.report,s.log[0])
@@ -181,6 +184,30 @@ function preparedPatrol(kind,choose=false){
 }
 
 for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']]){
+  test(label+' keeps the launched round but hides a stale target until Sonar reports',()=>{
+    const {s,b,issue,until}=preparedPatrol(kind)
+    until(191)
+    issue('fire')
+    issue('survey','Sonar')
+    issue('select','P8')
+    const due=b.pending,ammo=b.ammo
+    for(const t of [191,192,202,203,due-1]){
+      until(t)
+      const ui=panel(s),slot=ui.ownWeapons.lastElementChild
+      const expired=t>=192&&t<203
+      assert.equal(slot.getAttribute('data-detail'),expired?'Track expired':'Target · Kelda')
+      assert.equal(slot.getAttribute('data-round'),kind==='vls'?'VLS':label+' torpedo')
+      assert.equal(ui.ownWeapons.getAttribute('aria-label').includes('Kelda'),!expired)
+      assert.match(ui.contactToggle.getAttribute('aria-label'),/Royal Viking Star/)
+      assert.ok(ui.fire.disabled&&!ui.ownWeapons.classList.ready)
+      assert.equal(b.ammo,ammo)
+    }
+    until(due)
+    const button=panel(s).ownWeapons
+    assert.ok(!button.classList.ordering)
+    assert.equal(button.getAttribute('aria-label'),undefined)
+    assert.equal(button.lastElementChild.getAttribute('data-round'),undefined)
+  })
   test(label+' expiry is superseded even when the renewed order ends before 03:20',()=>{
     const {s,b,inputs,issue,until}=preparedPatrol(kind)
     until(180)
@@ -664,6 +691,7 @@ test('Withdrawal preserves the selected ship’s reported damage and a later sin
   until(172)
   assert.ok(panel(s).ownWeapons.classList.ordering)
   assert.equal(panel(s).ownWeapons.lastElementChild.textContent,'Hold fire')
+  assert.equal(panel(s).ownWeapons.lastElementChild.getAttribute('data-round'),undefined)
   assert.match(panel(s).tubeNote.textContent,/in water/)
   until(173)
   const note=()=>panel(s).tubeNote.textContent

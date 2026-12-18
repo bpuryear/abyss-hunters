@@ -66,8 +66,10 @@ function assignCrew(){
 const busy=assignCrew()
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const reacquire=process.argv.includes('--reacquire')
+const priorBank=process.argv.includes('--prior-bank')
+const shotBank=priorBank||process.argv.includes('--shot-bank')
 const priorBrief=process.argv.includes('--prior-brief')
-const report={baseline,priorBrief,reacquire,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
+const report={baseline,shotBank,priorBank,priorBrief,reacquire,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
 async function run(width,height,scale,west,pending,damage=false,booked=false,flight=null){
   const assigned=damage==='assigned'
   const raw=flight?fixture(flight.kind,flight.age):assigned?busy:damage?breach:journal(west,pending,booked)
@@ -82,7 +84,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const shot=stage=>p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
   try{
-    if(crossing||reacquire)await p.clock.install({time:new Date('2026-01-01')})
+    if(crossing||reacquire||shotBank)await p.clock.install({time:new Date('2026-01-01')})
     if(compare)await p.addInitScript(()=>{
       const proto=CanvasRenderingContext2D.prototype,draw=proto.fillText
       proto.fillText=function(text,...args){
@@ -91,7 +93,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       }
     })
     await p.goto(url)
-    if(crossing||reacquire)await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    if(crossing||reacquire||shotBank)await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     const button=p.locator('#continueCareer')
     if(width===1440)await button.hover()
@@ -140,6 +142,71 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.ok(row.weapon.endsWith(age?(baseline?'Report expired':'Track expired'):'Kelda'))
       assert.ok(row.timer.includes('00:'+seconds+' to report'))
       const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
+      if(shotBank){
+        const pause='[data-act=pause]'
+        const round=vls?'VLS':kind==='heavy'?'Heavy torpedo':'Single torpedo'
+        async function advance(n){
+          for(let i=0;i<n;i++){
+            if(await p.isVisible(pause+'.active'))await use(pause)
+            await p.clock.fastForward(1000)
+          }
+          if(!await p.isVisible(pause+'.active'))await use(pause)
+        }
+        async function sample(stage,time){
+          const bank=await p.evaluate(()=>{
+            const q=s=>document.querySelector(s),button=q('#ownWeapons'),slot=button.querySelector('small')
+            const r=button.getBoundingClientRect()
+            return {clock:q('#clock').innerText,title:q('#wakeTitle').innerText,contact:q('#contactToggle').getAttribute('aria-label'),
+              label:button.getAttribute('aria-label'),visible:slot.checkVisibility(),text:slot.textContent,
+              detail:getComputedStyle(slot,'::before').content,round:getComputedStyle(slot,'::after').content,
+              fits:button.scrollHeight<=button.clientHeight+1&&button.scrollWidth<=button.clientWidth+1,
+              hit:button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
+              box:[r.x,r.y,r.width,r.height],helm:['heading','speed','depth'].map(k=>q('#'+k).value)}
+          })
+          row[stage]=bank
+          await shot(stage)
+          assert.equal(bank.clock,clock(time))
+          assert.ok(bank.hit&&bank.fits)
+          assert.deepEqual(bank.box,row.inspect.box)
+          assert.deepEqual(bank.helm,row.inspect.helm)
+          assert.match(bank.contact,/Royal Viking Star/)
+          if(stage==='reported'){
+            assert.equal(bank.label,null)
+            assert.ok(!bank.visible)
+            return
+          }
+          const expired=stage==='expired'
+          assert.equal(bank.title.includes('Track expired'),expired)
+          assert.equal(await p.isVisible('[data-act=trackWeapon]'),!expired)
+          assert.equal(bank.visible,!priorBank)
+          if(priorBank)return
+          const state=vls?'In flight':'In water'
+          assert.equal(bank.text,state)
+          assert.equal(bank.detail,JSON.stringify(expired?'Track expired':'Target · Kelda'))
+          assert.equal(bank.round,JSON.stringify(round))
+          assert.equal(bank.label,'Weapons · '+round+' · '+state+' · '+(expired?'Track expired':'Target Kelda'))
+        }
+        await use('#contactToggle')
+        await use('[data-unit=P8]')
+        await use('#deskClose')
+        await sample('inspect',191)
+        await advance(1)
+        await sample('expired',192)
+        await advance(11)
+        await sample('renewed',203)
+        await p.keyboard.press('w')
+        await p.waitForSelector('#game.exterior #sea:visible')
+        await p.clock.fastForward(200)
+        assert.match(await p.innerText('#watch'),vls?/VLS camera/i:/Torpedo camera/i)
+        await sample('camera',203)
+        await p.keyboard.press('Home')
+        await p.clock.fastForward(100)
+        await sample('home',203)
+        await advance(seconds-12)
+        await sample('reported',191+seconds)
+        assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
+        return
+      }
       await use('#ownWeapons')
       row.target=await p.innerText('#weaponTarget')
       row.launch=await p.innerText('#weaponDrawer [data-act=fire]')
@@ -499,6 +566,10 @@ async function heldReturn(width,height,scale,switching){
 try{
   const sizes=process.argv.includes('--laptop')?[[1280,720,100]]:[[1440,900,120],[1920,1080,150]]
   for(const size of sizes){
+    if(shotBank){
+      for(const kind of ['heavy','vls'])await run(...size,false,true,false,false,{kind,age:0})
+      continue
+    }
     if(reacquire){
       if(size[0]===1920)for(const kind of ['vls','single'])await run(...size,false,true,false,false,{kind,age:1})
       continue

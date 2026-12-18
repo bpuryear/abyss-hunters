@@ -371,10 +371,15 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const reading=withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):
     hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded':'Ready'):'Prep '+(prep.readyAt-s.time)+' s':
     names[choice]||'Standby'
-  const round=prep&&!withdrawn&&!flight?weaponName(prep.kind):''
-  const detail=round&&'Target · '+label
-  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+reading+' · Target '+label),round)
-  weapons.classList.toggle('ordering',withdrawn||!flight&&!!(prep||hold))
+  // Only the live track can name a launched round's target. The current
+  // inspection and the stored launch name can both be misleading here.
+  const kind=flight?b.committedKind:prep?.kind
+  const round=kind&&!withdrawn?weaponName(kind):''
+  const destination=flight?launched:label
+  const detail=round&&(destination?'Target · '+destination:'Track expired')
+  const spoken=destination?'Target '+destination:'Track expired'
+  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+reading+' · '+spoken),round)
+  weapons.classList.toggle('ordering',withdrawn||!!(round||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
   const eligible=available(s,v)||available(s,v,'vls')

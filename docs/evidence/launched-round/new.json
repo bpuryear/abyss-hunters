@@ -1,0 +1,617 @@
+{
+  "baseline": false,
+  "shotBank": true,
+  "priorBank": false,
+  "priorBrief": false,
+  "reacquire": false,
+  "sha256": "bcf8f4880b98ddf0008d4622b9c71a1040c64ba0e2b91af8ffc751da8614c180",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-heavy-0",
+      "scale": 120,
+      "journal": "1af72e1bcc4cc23dc2e6eba61bc3cbc586fec92de776bd535b55dd721d25d1aa",
+      "hint": "Commander Lynn · HMS Sable · Intercept Kelda · 18 June · 06:03:11 UTC\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 49 s remaining\nSonar report in 12 s\nYour torpedo · Kelda · Report in 36 s\nKelda sighting · Unsent",
+      "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+      "next": "Sonar report in 12 s",
+      "clock": "03:11",
+      "weaponGap": 22.53125,
+      "weapon": "Your torpedo · Kelda",
+      "timer": "00:36 to report",
+      "follow": true,
+      "inspect": {
+        "clock": "03:11",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "expired": {
+        "clock": "03:12",
+        "title": "Your torpedo · Track expired",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Track expired",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Track expired\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "renewed": {
+        "clock": "03:23",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "camera": {
+        "clock": "03:23",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:23",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "reported": {
+        "clock": "03:47",
+        "title": "Torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": null,
+        "visible": false,
+        "text": "Standby",
+        "detail": "none",
+        "round": "none",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1440-vls-0",
+      "scale": 120,
+      "journal": "bfcef9803fa1b513e2c68c619e0e8263990c049a6c66a08460938facfcfdccc7",
+      "hint": "Commander Lynn · HMS Sable · Intercept Kelda · 18 June · 06:03:11 UTC\nChart and timers paused · East exit selected · 0 VLS rounds aboard\nReturn deadline · 23 h 56 min 49 s remaining\nSonar report in 12 s\nVLS in flight · Kelda · Report in 24 s\nKelda sighting · Unsent",
+      "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+      "next": "Sonar report in 12 s",
+      "clock": "03:11",
+      "weaponGap": 38.1328125,
+      "weapon": "Your VLS · Kelda",
+      "timer": "00:24 to report",
+      "follow": true,
+      "inspect": {
+        "clock": "03:11",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "expired": {
+        "clock": "03:12",
+        "title": "Your VLS · Track expired",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Track expired",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Track expired\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "renewed": {
+        "clock": "03:23",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "camera": {
+        "clock": "03:23",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:23",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "reported": {
+        "clock": "03:35",
+        "title": "VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": null,
+        "visible": false,
+        "text": "Standby",
+        "detail": "none",
+        "round": "none",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1019.8125,
+          806.203125,
+          100.796875,
+          76.796875
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1920-heavy-0",
+      "scale": 150,
+      "journal": "1af72e1bcc4cc23dc2e6eba61bc3cbc586fec92de776bd535b55dd721d25d1aa",
+      "hint": "Commander Lynn · HMS Sable · Intercept Kelda · 18 June · 06:03:11 UTC\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 49 s remaining\nSonar report in 12 s\nYour torpedo · Kelda · Report in 36 s\nKelda sighting · Unsent",
+      "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+      "next": "Sonar report in 12 s",
+      "clock": "03:11",
+      "weaponGap": 184.59375,
+      "weapon": "Your torpedo · Kelda",
+      "timer": "00:36 to report",
+      "follow": true,
+      "inspect": {
+        "clock": "03:11",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "expired": {
+        "clock": "03:12",
+        "title": "Your torpedo · Track expired",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Track expired",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Track expired\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "renewed": {
+        "clock": "03:23",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "camera": {
+        "clock": "03:23",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:23",
+        "title": "Your torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · Heavy torpedo · In water · Target Kelda",
+        "visible": true,
+        "text": "In water",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"Heavy torpedo\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "reported": {
+        "clock": "03:47",
+        "title": "Torpedo · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": null,
+        "visible": false,
+        "text": "Standby",
+        "detail": "none",
+        "round": "none",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1920-vls-0",
+      "scale": 150,
+      "journal": "bfcef9803fa1b513e2c68c619e0e8263990c049a6c66a08460938facfcfdccc7",
+      "hint": "Commander Lynn · HMS Sable · Intercept Kelda · 18 June · 06:03:11 UTC\nChart and timers paused · East exit selected · 0 VLS rounds aboard\nReturn deadline · 23 h 56 min 49 s remaining\nSonar report in 12 s\nVLS in flight · Kelda · Report in 24 s\nKelda sighting · Unsent",
+      "task": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s",
+      "next": "Sonar report in 12 s",
+      "clock": "03:11",
+      "weaponGap": 200.1953125,
+      "weapon": "Your VLS · Kelda",
+      "timer": "00:24 to report",
+      "follow": true,
+      "inspect": {
+        "clock": "03:11",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "expired": {
+        "clock": "03:12",
+        "title": "Your VLS · Track expired",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Track expired",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Track expired\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "renewed": {
+        "clock": "03:23",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "camera": {
+        "clock": "03:23",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "03:23",
+        "title": "Your VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": "Weapons · VLS · In flight · Target Kelda",
+        "visible": true,
+        "text": "In flight",
+        "detail": "\"Target · Kelda\"",
+        "round": "\"VLS\"",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "reported": {
+        "clock": "03:35",
+        "title": "VLS · Kelda",
+        "contact": "Contacts · Traffic selected · Royal Viking Star · Observation only",
+        "label": null,
+        "visible": false,
+        "text": "Standby",
+        "detail": "none",
+        "round": "none",
+        "fits": true,
+        "hit": true,
+        "box": [
+          1455,
+          975,
+          112,
+          88
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
