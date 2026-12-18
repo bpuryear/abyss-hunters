@@ -3,7 +3,7 @@ from mathutils.bvhtree import BVHTree
 from slip import *
 from frigate_pair import bake_recesses
 from royal_names import _glyphs, _stroke
-import orlan_bow, orlan_house, orlan_masts, orlan_mounts
+import orlan_skin, orlan_badge, orlan_bow, orlan_house, orlan_masts, orlan_mounts
 
 
 def hull_marks():
@@ -12,21 +12,28 @@ def hull_marks():
     skin=BVHTree.FromPolygons(base.v,base.f)
     first=len(base.f)
     for s in sides:
-        def point(p):
+        def skin_point(p):
             y,z=p
             x=skin.ray_cast(V((s*21,y,z)),V((-s,0,0)))[0].x
-            return (x+s*.064,y,z)
+            return V((x,y,z))
 
-        def paint(a,b,w,c):
-            a,b=V(a),V(b)
-            length=(b-a).length
-            d=(b-a).normalized()*w*.5
-            n=V((-d.y,d.x))
-            steps=ceil(length/.36)
-            for i in range(steps):
-                p=a.lerp(b,i/steps)-d*(.63 if i==0 else 0)
-                q=a.lerp(b,(i+1)/steps)+d*(.63 if i+1==steps else 0)
-                add([point(v) for v in (p-n,q-n,q+n,p+n)][::s],c)
+        orlan_badge.draw(s,skin_point)
+        def point(p):
+            return skin_point(p)+V((s*.064,0,0))
+
+        def strake(path):
+            # Dark lower return, a narrow face and a light-catching top.
+            last=None
+            for a,b in zip(path,path[1:]):
+                n=ceil((b[0]-a[0])/1.58)
+                for i in range(0 if last is None else 1,n+1):
+                    y,z=V(a).lerp(V(b),i/n)
+                    row=[skin_point((y,z+h))+V((s*d,0,0)) for h,d in
+                         [(-.115,.009),(-.048,.123),(.044,.123),(.105,.009)]]
+                    if last:
+                        for j,c in enumerate([shade,steel,'afbdc0']):
+                            add([last[j],row[j],row[j+1],last[j+1]][::s],c)
+                    last=row
 
         # Offset adjoining strokes at their common mitre. Short segments
         # follow the flare without leaving little tabs at the corners.
@@ -38,22 +45,35 @@ def hull_marks():
                 for a,b in zip(pts,pts[1:]):
                     n=ceil((b-a).length/.34)
                     line.extend(a.lerp(b,i/n) for i in range(n))
-                _stroke(line+[pts[-1]],.36,lambda p:point((75+s*p.x,p.y)),'fffced')
-        for y,z,u,v in [(64,6.02,67,6.02),(67,6.02,70,8.25),(70,8.25,76,8.49),
-                        (76,8.49,82,8.72),(82,8.72,86,8.98)]:
-            paint((y,z),(u,v),.18,'b4bdc0')
-        # Group scuttles and drainage streaks beneath the waist rubbing strake.
-        for y in range(-63,65,3):
-            if -39<y<-28 or -9<y<12 or 32<y<40:continue
-            for z in [4.22,6.87]:
-                if z<6 and (y<-43 or y>55):continue
-                r=.159
+                _stroke(line+[pts[-1]],.36,lambda p:point((75+s*p.x,p.y)),'ffffff')
+        # The rubbing strip climbs above the hull number, then fades out
+        # toward the stem. Use short runs to follow the curved plating.
+        strake([(-84,6.02),(64,6.02),(70,8.49),(96,8.66),(105,8.87)])
+        # Stagger the two groups visible on 092. The after deck steps
+        # down at station -86, so only the lower row runs past that point.
+        rng=random.Random(92+s)
+        for z,stations in [
+                (4.79,[-95,-92,-89,-86,-83,-80,-77,-74,-71,-68,-65,-62,-60,
+                       9,12,15,18,21,24,27,31,34,37,40,43,46,49]),
+                (6.93,[-82,-79,-76,-73,-70,-67,-64,-61,-58,-55,-52,-49,-46,
+                       -13,-10,-7,-4,-1,2,5,8,11,14,17,20,23,26,29,32,35,38,41,44]),
+                (5.17,[61]),(7.25,[62,65]),(6.65,[67]),(9.91,[100.5])]:
+            for y in stations:
                 p=V((y,z))
-                if random.random()<.43:
-                    paint(p,p+V((-.08,-random.uniform(.3,1.45))),.12,'7c8582')
-                add([point(p+V((r*cos(a*tau/8),r*sin(a*tau/8)))) for a in range(8)][::s],deck)
-        for y in range(-71,64,3):
-            paint((y,6.02),(y+3,6.02),.12,'718893')
+                r=.173 if y<99 else .32
+                if rng.random()<.24:
+                    length=rng.uniform(.36,1.41)
+                    tail=p+V((rng.uniform(-.13,0),-length))
+                    runs=[tail+V((-.016,0)),tail+V((.019,0)),p+V((.085,0)),p-V((.085,0))]
+                    add([skin_point(v)+V((s*.032,0,0)) for v in runs[::s]],'788584')
+                    start=len(base.colors)-(16 if s>0 else 8)
+                    base.colors[start:start+8]=[v/255 for v in bytes.fromhex('a5b7beff')]*2
+                # A shallow, rolled rim bounds each dark scuttle.
+                circle=[V((cos(a*tau/8),sin(a*tau/8))) for a in range(8)][::s]
+                outer=[skin_point(p+u*(r+.042))+V((s*.025,0,0)) for u in circle]
+                inner=[point(p+u*r) for u in circle]
+                join(outer,inner,shade)
+                add(inner,'1d313e')
     return set(range(first,len(base.f)))
 
 
@@ -139,6 +159,7 @@ def landing():
 
 
 def build(sheer):
+    plating=smooth.copy()
     paint=hull_marks()
     landing()
     orlan_bow.draw(sheer)
@@ -147,4 +168,5 @@ def build(sheer):
     rig=orlan_mounts.draw()
     orlan_masts.array()
     bake_recesses(strength=.56,reach=1.55,deck_height=5.15,freeboard=True,paint_faces=paint)
+    orlan_skin.blend_seams(plating)
     finish(0,-125.5,10.76,rig,scanner=scanner)

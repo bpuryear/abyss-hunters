@@ -6,13 +6,15 @@ from batteries.rig import place
 from frigate_pair import bake_recesses
 
 
-def planking(a,b,colors,split_flare=False):
+def planking(a,b,colors,split_flare=False,side_plate=None):
     # Keep the side plates but sample the main deck at roughly 0.9 m.
     # The four corners of a hull station alone miss shadows under the guns.
     for i in range(1,len(a)):
         # Pin both diagonals under hull numbers. Blender's BVH and the
         # glTF exporter can split a flared quad differently.
-        if split_flare and i in (2,len(a)-2):
+        if side_plate and i in (2,len(a)-2):
+            side_plate(a,b,1 if i==2 else -1)
+        elif split_flare and i in (2,len(a)-2):
             add([a[i-1],a[i],b[i]],colors[i])
             add([a[i-1],b[i],b[i-1]],colors[i])
         else:
