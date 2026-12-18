@@ -1,3 +1,5 @@
+import {record,encodeBattle,decodeBattle} from './single-check.js'
+import {watchEntries} from './watch-history.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -129,5 +131,108 @@ for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo']
     assert.equal(b.report,s.log[0])
     assert.equal(s.logTimes[0],s.time)
     assert.ok(!b.weapon.hit)
+  })
+}
+
+function preparedPatrol(kind){
+  const s=startCareerPatrol('raider'),b=s.battle,inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    if(key==='select')b.selected=value
+    else assert.ok(order(s,key,value))
+    record(inputs,s,key,value)
+  }
+  function until(t){while(s.time<t){step(s);respond(s)}}
+  issue('survey','Sonar')
+  until(12)
+  issue('select','C05')
+  issue('prepare',kind)
+  return {s,b,inputs,issue,until}
+}
+
+for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']]){
+  test(label+' expiry is superseded even when the renewed order ends before 03:20',()=>{
+    const {s,b,inputs,issue,until}=preparedPatrol(kind)
+    until(180)
+    issue('survey','Sonar')
+    until(192)
+    assert.equal(b.reportUntil.C05,372)
+    const old=panel(s).orderTrack.textContent
+    assert.ok(old.startsWith('Kelda · '+label+' · Previous track expired'))
+    const idle=structuredClone(s)
+    while(idle.time<199){step(idle);respond(idle)}
+    assert.equal(panel(idle).orderTrack.textContent,old)
+    step(idle)
+    assert.ok(panel(idle).orderTrack.hidden)
+    issue('select','C05')
+    issue('prepare','single')
+    assert.ok(panel(s).orderTrack.hidden)
+    until(196)
+    assert.equal(panel(s).fire.disabled,false)
+    issue('prepare','cancel')
+    const restored=decodeBattle(encodeBattle(s,inputs),'raider')
+    assert.deepEqual(restored.state,s)
+    assert.deepEqual(restored.inputs,inputs)
+    const entries=watchEntries(s,196,restored.review)
+    assert.deepEqual(entries.lines.slice(0,6),[
+      'Kelda · Single stood down by captain. Round retained.',
+      'Kelda · single torpedo ready. Awaiting launch order.',
+      'Preparing single torpedo · Kelda · 4 s.',
+      'Sonar · Kelda reported',
+      'Kelda · '+label+' cancelled · report expired. Round retained.',
+      'Kelda · Sonar report expired (issued 00:12)'
+    ])
+    for(const state of [s,restored.state]){
+      for(let t=196;t<=200;t++){
+        const fields=panel(state)
+        assert.equal(fields.orderTrack.textContent,'Kelda · Single stood down by captain · Round retained')
+        assert.equal(fields.prepareSingle.disabled,false)
+        assert.equal(state.battle.ammo,6)
+        assert.ok(!state.battle.vlsSpent&&!state.battle.career.heavySpent&&!state.battle.committed)
+        step(state)
+        respond(state)
+      }
+      assert.ok(order(state,'prepare','single'))
+      assert.ok(panel(state).orderTrack.hidden)
+    }
+  })
+}
+
+for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']]){
+  test(label+' stand-down stays above readiness across both live log boundaries',()=>{
+    const {s,b,inputs,issue,until}=preparedPatrol(kind)
+    until(b.prepared.readyAt)
+    const ready=s.log[0],time=s.time
+    assert.match(ready,/ready\. Awaiting launch order/)
+    const launched=structuredClone(s)
+    assert.ok(order(launched,'fire'))
+    assert.equal(order(launched,'fire'),false)
+    const fired=watchEntries(launched,time,[]).lines
+    assert.equal(fired.filter(line=>line.includes(' launched')).length,1)
+    assert.ok(!fired.some(line=>line.includes('stood down')))
+    issue('select','P8')
+    issue('prepare','cancel')
+    assert.equal(order(s,'fire'),false)
+    const end='Kelda · '+label+' stood down by captain. Round retained.'
+    until(s.time+1)
+    // Hold the clock here so traffic reports cannot skip the one-row boundary.
+    for(let i=0;i<=32;i++){
+      if(i===0||i>=31){
+        assert.equal(s.log.includes(ready),i<31)
+        assert.equal(s.log.includes(end),i<32)
+        const {state,review}=decodeBattle(encodeBattle(s,inputs),'raider')
+        const {lines,times}=watchEntries(state,state.time,review)
+        assert.deepEqual(lines.filter((_,j)=>times[j]===time),[end,ready])
+        assert.ok(!lines.some(line=>line.includes(' launched')))
+      }
+      if(i<32)issue('selectExit')
+    }
+    issue('select','C05')
+    for(let i=0;i<2;i++){
+      issue('prepare',kind)
+      issue('prepare','cancel')
+    }
+    const replay=decodeBattle(encodeBattle(s,inputs),'raider')
+    const {times,lines}=watchEntries(replay.state,s.time,replay.review)
+    assert.deepEqual(times.filter((_,i)=>lines[i]===end),[s.time,s.time,time])
   })
 }

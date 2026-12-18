@@ -5,9 +5,8 @@ import {secondaryTarget} from './captain-watch.js'
 import {targets} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
-import {expiredOrder,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
+import {roundNames as names,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
-const names={single:'Single',heavy:'Heavy',vls:'VLS'}
 const costs={
   single:'One torpedo · one hit',
   heavy:'One torpedo + the only heavy upgrade for both patrols · two hits',
@@ -20,10 +19,9 @@ const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 function orderTrack(s,prep,target,hold,canLaunch){
   const b=s.battle,job=b.observation
   if(!prep){
-    // Reuse the recorded cancellation, including after reload. An old
-    // report alone does not prove a round was ever prepared.
-    const index=!b.committed?s.log.indexOf(expiredOrder):-1
-    return index>=0&&s.time-s.logTimes[index]<8?'Track expired · Order cancelled · Round retained':''
+    const notice=b.orderNotice
+    if(!notice||b.committed||s.time-notice.time>=8)return ''
+    return notice.subject+(notice.expired?' · Previous track expired · Order cancelled':' stood down by captain')+' · Round retained'
   }
   const left=b.reportUntil?.[prep.id]-s.time
   if(!(left>0))return ''

@@ -1,0 +1,40 @@
+{
+  "baseline": true,
+  "sha256": "82fe3dc842dd6aa377698815bbf7abf754b09e55bdc750665229ddefc4184a0d",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "live": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTwo hits to sink · Heavy delivers both once per operation\nTrack expired · Order cancelled · Round retained\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "journal": "874ec52a7963f226cd6cfa420a5cea8a6f502b345dd50ed507e4c99216c886c2",
+      "restored": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTwo hits to sink · Heavy delivers both once per operation\nTrack expired · Order cancelled · Round retained\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "watch": [
+        "Preparation cancelled. Round retained.",
+        "Kelda · single torpedo ready. Awaiting launch order.",
+        "Preparing single torpedo · Kelda · 4 s.",
+        "Report expired. Tube preparation cancelled. Round retained.",
+        "Sonar · Kelda reported",
+        "Kelda · Sonar report expired (issued 00:12)"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "live": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTwo hits to sink · Heavy delivers both once per operation\nTrack expired · Order cancelled · Round retained\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "journal": "874ec52a7963f226cd6cfa420a5cea8a6f502b345dd50ed507e4c99216c886c2",
+      "restored": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Kelda\nTwo hits to sink · Heavy delivers both once per operation\nTrack expired · Order cancelled · Round retained\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left",
+      "watch": [
+        "Preparation cancelled. Round retained.",
+        "Kelda · single torpedo ready. Awaiting launch order.",
+        "Preparing single torpedo · Kelda · 4 s.",
+        "Report expired. Tube preparation cancelled. Round retained.",
+        "Sonar · Kelda reported",
+        "Kelda · Sonar report expired (issued 00:12)"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -16,10 +16,13 @@ export function addReport(s,message){
 // Rebuilt from the existing input journal. Retain the public announcements,
 // never the contacts or future events that produced them. Routine helm
 // changes and repeated preparation orders still use only the live log.
-export function combatReport(s,line,duty){
+export function combatReport(s,line,duty,orderExpired=false){
   addReport(s,line)
   if(s.single&&s.battle?.career?.war){
     const history=s.battle.combatReports??=[]
-    history.push(duty?{time:s.time,line,duty}:{time:s.time,line})
+    const entry={time:s.time,line}
+    if(duty)entry.duty=duty
+    if(orderExpired)entry.orderExpired=true
+    history.push(entry)
   }
 }

@@ -841,3 +841,15 @@ Run `node --test escort-passage.test.js` for private sightings, public reports, 
 Run `npm run offline` then `OUT=/tmp/tern-request node tools/duty-watch.mjs --concurrent`. The [desktop checks](evidence/concurrent-duty/report.json) start from a save at 08:59 elapsed. Both sizes skip the camera, search Watch, check the helm controls after closing Watch and compare the restored journal against uninterrupted simulation. The Node fixture also guides both paths home and compares the next Hunt Petrel departure.
 
 All four muted chart runs passed at 1440×900 with 120% text and 1920×1080 with 100% text. The new reader identified Sable, the request and both causes correctly. The reason Petrel wanted cover and an arrival time remain unspecified. The offline and Vite builds passed with the existing large chunk warning. All 512 tests passed with `node --test --test-concurrency=2 *escort*.test.js *war*.test.js *flight*.test.js *incoming*.test.js *petrel*.test.js *captain*.test.js *watch*.test.js *crossing*.test.js`.
+
+## Which Kelda order ended?
+
+At 03:12 the old report expires and cancels VLS. Sonar then reports Kelda again on the same tick. The captain orders a Single and stands it down on readiness at 03:16. The new report remains usable through 06:11 and expires at 06:12. Nothing fires.
+
+[Before](evidence/order-causes/before.jpg), Weapons revived the old warning after Stand down. [Weapons now](evidence/order-causes/1440-live.jpg) identifies the captain’s decision and retained round. [Watch](evidence/order-causes/1440-watch.jpg) separates it from the automatic cancellation. Each accepted preparation supersedes the previous eight-second notice. Only actual order endings enter combat history. An expired report alone cannot create a cancellation.
+
+An independent Astra 6.3 reader questioned who stood down Single. After adding “by captain”, a fresh reader correctly named both causes and understood that Kelda remained usable. They could not tell the exact remaining track lifetime from Weapons. Human comprehension is open.
+
+- Run `npm run offline` then `OUT=/tmp/renewed node tools/order-causes.mjs`. The [two muted chart runs](evidence/order-causes/report.json) used pointer at 1440×900 with 120% text and keyboard at 1920×1080 with 100% text. Both saved journals matched the [e21632a4 baseline](evidence/order-causes/before.json) byte for byte after Stand down. To reproduce that baseline use its offline HTML with `BUILD=/tmp/prior.html OUT=/tmp/prior node tools/order-causes.mjs --baseline`.
+- Run `OUT=/tmp/launch-check node tools/launch-call.mjs` for [eight launch and cancellation runs](evidence/order-causes/launch.json), including 150% text.
+- Run `node --test launch-panel.test.js order-causes.test.js` for all three weapon kinds. The tests cover renewal, the 03:11 versus 03:12 decisions, a report without an order, a different inspected contact, retries, repeated cancellations and both short-log eviction boundaries. Seven four-hour journals each reconstruct 14,401 frames. No launches or stock changes occurred in those journals.

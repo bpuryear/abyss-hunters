@@ -25,6 +25,7 @@ export function watchEntries(state,last,frames){
       if(match>=0){
         const [entry]=recent.splice(match,1)
         if(event.duty)entry.duty=event.duty
+        if(event.orderExpired)entry.orderExpired=true
       }
       else entries.push(event)
     }
@@ -41,7 +42,12 @@ export function watchEntries(state,last,frames){
   for(const r of reports??[]){
     // Reports are newest first. A same-tick renewal therefore sorts above
     // its predecessor's expiry, matching the order the crew saw them.
-    entries.push({time:r.time,line:r.station+' · '+r.name+' reported'})
+    // Automatic cancellation runs before survey delivery. In newest-first
+    // Watch, put the fresh sighting between later orders and that cancellation.
+    const sighting={time:r.time,line:r.station+' · '+r.name+' reported'}
+    const prior=warWatch?entries.findIndex(e=>e.time===r.time&&e.orderExpired):-1
+    if(prior<0)entries.push(sighting)
+    else entries.splice(prior,0,sighting)
     const expiry=warWatch?r.station+' report expired (issued '+clock(r.time)+')':'report expired'
     entries.push({time:r.time+180,line:r.name+' · '+expiry})
   }

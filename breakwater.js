@@ -1,8 +1,9 @@
+import {combatReport} from './watch-stamps.js'
 import {launchHold,warnIncoming,incomingTick} from './incoming-watch.js'
 import {flightTick} from './flight-watch.js'
 import {holdingFire,escortTick,warnEscort} from './escort-response.js'
 import {advancePassage,advanceRelief,interruptPassage,escortDutyNote} from './escort-passage.js'
-import {stocked} from './contact-watch.js'
+import {roundNames,stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer,secondaryTarget,warTarget} from './captain-watch.js'
 import {moveCargo} from './cargo.js'
@@ -133,13 +134,23 @@ function log(s,report,line,cue,duty){
   if(cue)s.battle.cue=cue
   report(s,line,duty)
 }
+// Capture the accepted order before a same-tick survey can replace its report.
+// The captain may be inspecting an entirely different contact.
+export function endPreparation(s,expired){
+  const b=s.battle,{id,kind}=b.prepared
+  const subject=s.contacts.find(v=>v.id===id).name+' · '+roundNames[kind]
+  delete b.prepared
+  const line=subject+(expired?' cancelled · report expired':' stood down by captain')+'. Round retained.'
+  b.orderNotice={time:s.time,subject,expired}
+  if(!expired)b.report=line
+  combatReport(s,line,undefined,expired)
+}
 export function prepare(s,kind,report){
   const b=s.battle
   if(!b?.career?.war||s.result)return false
   if(kind==='cancel'){
     if(!b.prepared)return false
-    delete b.prepared
-    log(s,report,'Preparation cancelled. Round retained.')
+    endPreparation(s,false)
     return true
   }
   if(b.prepared||typeof kind!=='string'||!Object.hasOwn(prepSeconds,kind))return false
@@ -147,6 +158,7 @@ export function prepare(s,kind,report){
   if(!available(s,v,kind))return false
   const seconds=prepSeconds[kind]
   if(b.choice)b.choice=kind
+  delete b.orderNotice
   b.prepared={id:v.id,kind,readyAt:s.time+seconds}
   log(s,report,'Preparing '+roundName(kind)+' · '+v.name+' · '+seconds+' s.')
   return true
