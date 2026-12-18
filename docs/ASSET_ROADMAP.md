@@ -40,7 +40,11 @@ The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on
 
 [Kirov’s aft pairs](KIROV_AFTER.md) now sit higher beside the director house. Compare the port stair and open boat in **Aft AK-630 pair**, then check the unobstructed passage on both sides.
 
-**Next comparison** · Kirov’s foredeck and towers stand out at the quarter, but the hull loses contrast against the sea. Check the [092 broadside](https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg) for changes of tone at the waterline. Compare a localized wet band and runoff beneath openings at the same time and range, then check how they read at dusk. Budget the extra distant geometry against native frame timings. Resolve the boat handling gear and exact aft platform outline before repeating these details on another Project 1144 hull.
+[Kirov’s hull](KIROV_HULL.md) gained recessed anchor pockets, a raised strip, revised scuttle groups and a lighter side above the boot topping. Check thin highlights and pennant visibility in daylight on native hardware. Reserve the stowed anchor shape for confirmation from an underway detail photograph.
+
+### US nuclear cruisers
+
+**Next comparison** · Use [California’s 1987 overhead and bow views](SINGLE_ARM.md) to check the supports and rail openings under the two early Phalanx mounts. Inspect port and starboard in motion and compare local shadows at the same range as [Kidd](KIDD_GALLERY.md). Keep stations 5 and 6 unless the images show a mismatch. Recheck the [dark barrel against the deckhouse and green cast on the cover](EARLY_PHALANX.md) at dusk. Use class-specific evidence for Virginia and Long Beach. Long Beach also has sided launcher mounts, so select by station identity.
 
 ### Register groups
 
