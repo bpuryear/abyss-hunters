@@ -47,6 +47,7 @@ async function play(width,height,scale,kind){
       if(this.canvas.id==='map'&&this.strokeStyle===color){
         if(this.lineWidth===1.5&&String(this.getLineDash())==='4,6')window.plot.course=window.lastMove
         const {e,f}=this.getTransform()
+        if(this.lineWidth===2&&!e&&!f)window.plot.trail=true
         if(this.lineWidth===2&&(e||f))window.plot.marker=[e,f]
       }
       return stroke.apply(this,args)
@@ -84,6 +85,7 @@ async function play(width,height,scale,kind){
       assert.equal(!!frame.legacy,dual&&age<duration)
       assert.equal(!!frame.dot,dual&&age<duration)
     }
+    if(!baseline&&!dual)assert.equal(!!frame.trail,age<duration)
     if(age===duration){
       assert.equal(label.text,name+' · IMPACT')
       assert.ok(!course)

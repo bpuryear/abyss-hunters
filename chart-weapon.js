@@ -3,18 +3,19 @@ const deep='#091920'
 const tint=t=>t.type==='vls'?'#ffb16b':'#74e7ff'
 
 export function weaponTrail(c,t,X,Y){
+  // The impact ring replaces the live course. A line back to the launch
+  // point can look like a range line to a newly selected nearby contact.
+  if(t.impact)return
   const x=X(t.x),y=Y(t.y),a=X(t.from.x),b=Y(t.from.y)
   c.save()
   c.lineCap='round'
   c.setLineDash([4,6])
-  if(!t.impact){
-    c.beginPath()
-    c.moveTo(x,y)
-    c.lineTo(X(t.to.x),Y(t.to.y))
-    c.lineWidth=1.5
-    c.strokeStyle=tint(t)
-    c.stroke()
-  }
+  c.beginPath()
+  c.moveTo(x,y)
+  c.lineTo(X(t.to.x),Y(t.to.y))
+  c.lineWidth=1.5
+  c.strokeStyle=tint(t)
+  c.stroke()
   c.setLineDash([])
   c.beginPath()
   c.moveTo(a,b)

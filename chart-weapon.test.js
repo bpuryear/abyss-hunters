@@ -26,8 +26,10 @@ for(const type of ['torpedo','vls'])test(type+' marks the launch point, remainin
   assert.deepEqual(turns,[Math.PI/2])
   points.length=0
   const hit={...track,...track.to,impact:true,age:1}
+  rings.length=0
   weaponTrail(ctx,hit,X,Y)
-  assert.deepEqual(points,[[380,270],[480,270]])
+  assert.deepEqual(points,[])
+  assert.deepEqual(rings,[])
   assert.equal(weaponMarker(ctx,hit,X,Y).text,label+' · IMPACT')
   assert.ok(rings.at(-1)>15)
 })
