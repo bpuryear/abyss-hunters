@@ -1,0 +1,351 @@
+{
+  "prior": false,
+  "control": false,
+  "sha256": "d847af7100f22d2352180f5789a1e6318a6563be336e5a54fdab79f9dde9e5c8",
+  "runs": [
+    {
+      "id": "1440-single",
+      "scale": 120,
+      "before": {
+        "time": "00:15",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Prep 1 s",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Single · Paused with game · Manual launch",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "loaded": {
+        "time": "00:16",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Reselect ship",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Single torpedo loaded · Reselect to confirm. Launch separately",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "layout": {
+        "overflow": [
+          0,
+          0
+        ],
+        "description": "tubeNote"
+      },
+      "lines": [
+        "Kelda · single torpedo loaded. Select Kelda to confirm the target."
+      ],
+      "saved": "558b2900f8fc62b810346cf9f8dd5f2e0a831be68c60e8af649765a493d250e9",
+      "reselected": {
+        "time": "00:16",
+        "paused": true,
+        "subject": "C05",
+        "target": "Target · Kelda",
+        "weapon": "Ready",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Single · Ready to launch · Launch keeps time paused",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1440-heavy",
+      "scale": 120,
+      "before": {
+        "time": "00:35",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Prep 1 s",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Heavy · Paused with game · Manual launch",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "loaded": {
+        "time": "00:36",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Reselect ship",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Heavy torpedo loaded · Reselect to confirm. Launch separately",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "layout": {
+        "overflow": [
+          0,
+          0
+        ],
+        "description": "tubeNote"
+      },
+      "lines": [
+        "Kelda · heavy torpedo loaded. Select Kelda to confirm the target."
+      ],
+      "saved": "9b6b4500654727329048635d984ee639957ef83a846e01af6d63a4a9e5cf1dc6",
+      "reselected": {
+        "time": "00:36",
+        "paused": true,
+        "subject": "C05",
+        "target": "Target · Kelda",
+        "weapon": "Ready",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Heavy · Ready to launch · Launch keeps time paused",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1440-vls",
+      "scale": 120,
+      "before": {
+        "time": "00:19",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Prep 1 s",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "VLS · Paused with game · Manual launch",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "loaded": {
+        "time": "00:20",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Reselect ship",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "VLS loaded · Reselect to confirm. Launch separately",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "layout": {
+        "overflow": [
+          0,
+          0
+        ],
+        "description": "tubeNote"
+      },
+      "lines": [
+        "Kelda · VLS round loaded. Select Kelda to confirm the target."
+      ],
+      "saved": "a5f4a0b5f045430f03f93c1148fe774bc794d188b607f47469ec590e89dcb877",
+      "reselected": {
+        "time": "00:20",
+        "paused": true,
+        "subject": "C05",
+        "target": "Target · Kelda",
+        "weapon": "Ready",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "VLS · Ready to launch · Launch keeps time paused",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1920-single",
+      "scale": 150,
+      "before": {
+        "time": "00:15",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Prep 1 s",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Single · Paused with game · Manual launch",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "loaded": {
+        "time": "00:16",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Reselect ship",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Single torpedo loaded · Reselect to confirm. Launch separately",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "layout": {
+        "overflow": [
+          0,
+          0
+        ],
+        "description": "tubeNote"
+      },
+      "lines": [
+        "Kelda · single torpedo loaded. Select Kelda to confirm the target."
+      ],
+      "saved": "558b2900f8fc62b810346cf9f8dd5f2e0a831be68c60e8af649765a493d250e9",
+      "reselected": {
+        "time": "00:16",
+        "paused": true,
+        "subject": "C05",
+        "target": "Target · Kelda",
+        "weapon": "Ready",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Single · Ready to launch · Launch keeps time paused",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1920-heavy",
+      "scale": 150,
+      "before": {
+        "time": "00:35",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Prep 1 s",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Heavy · Paused with game · Manual launch",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "loaded": {
+        "time": "00:36",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Reselect ship",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Heavy torpedo loaded · Reselect to confirm. Launch separately",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "layout": {
+        "overflow": [
+          0,
+          0
+        ],
+        "description": "tubeNote"
+      },
+      "lines": [
+        "Kelda · heavy torpedo loaded. Select Kelda to confirm the target."
+      ],
+      "saved": "9b6b4500654727329048635d984ee639957ef83a846e01af6d63a4a9e5cf1dc6",
+      "reselected": {
+        "time": "00:36",
+        "paused": true,
+        "subject": "C05",
+        "target": "Target · Kelda",
+        "weapon": "Ready",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "Heavy · Ready to launch · Launch keeps time paused",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "1920-vls",
+      "scale": 150,
+      "before": {
+        "time": "00:19",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Prep 1 s",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "VLS · Paused with game · Manual launch",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "loaded": {
+        "time": "00:20",
+        "paused": true,
+        "subject": "P8",
+        "target": "Target · Kelda",
+        "weapon": "Reselect ship",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "VLS loaded · Reselect to confirm. Launch separately",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "layout": {
+        "overflow": [
+          0,
+          0
+        ],
+        "description": "tubeNote"
+      },
+      "lines": [
+        "Kelda · VLS round loaded. Select Kelda to confirm the target."
+      ],
+      "saved": "a5f4a0b5f045430f03f93c1148fe774bc794d188b607f47469ec590e89dcb877",
+      "reselected": {
+        "time": "00:20",
+        "paused": true,
+        "subject": "C05",
+        "target": "Target · Kelda",
+        "weapon": "Ready",
+        "stock": "6 torpedoes · 1 VLS round",
+        "note": "VLS · Ready to launch · Launch keeps time paused",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

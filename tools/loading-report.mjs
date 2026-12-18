@@ -6,11 +6,12 @@ import {chromium} from 'playwright-core'
 import {fixture} from './prepared-order.mjs'
 import {captainKey,loadCaptain} from '../captain-save.js'
 
+const prior=process.argv.includes('--prior-confirm')
 const control=process.argv.includes('--control')
 const out=process.env.OUT||'results/loading-report',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=v=>createHash('sha256').update(v).digest('hex')
-const report={control,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={prior,control,sha256:hash(body),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 async function play(width,height,scale,kind){
@@ -54,6 +55,14 @@ async function play(width,height,scale,kind){
     assert.equal(row.loaded.weapon,'Reselect ship')
     assert.equal(row.loaded.target,'Target · Kelda')
     assert.equal(await p.isVisible(fire),false)
+    const back=p.locator('[data-act=preparedContact]')
+    assert.equal(await back.textContent(),control||prior?'Reselect Kelda in Contacts':'Select Kelda and show Contacts')
+    row.layout=await p.locator('#weaponDrawer').evaluate(el=>({
+      overflow:[el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight],
+      description:el.querySelector('[data-act=preparedContact]').getAttribute('aria-describedby')
+    }))
+    assert.deepEqual(row.layout.overflow,[0,0])
+    if(!control&&!prior)assert.equal(row.layout.description,'tubeNote')
     await shot('loaded')
     if(await p.isVisible('#deskClose'))await use('#deskClose')
     await use('#closeWeapons')
@@ -65,7 +74,7 @@ async function play(width,height,scale,kind){
     const line=row.lines.filter(l=>l.startsWith('Kelda · '))
     assert.equal(line.length,1)
     assert.match(line[0],control?/ready\. Awaiting launch order/:/loaded\. Select Kelda to confirm the target/)
-    if(!control)assert.match(row.loaded.note,/Selected ship must match target/)
+    if(!control)assert.match(row.loaded.note,prior?/Selected ship must match target/:/loaded · Select once to confirm[.] Launch separately/)
     await p.keyboard.press('Escape')
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
@@ -78,7 +87,11 @@ async function play(width,height,scale,kind){
     await p.reload()
     await open()
     assert.deepEqual(await status(),row.loaded)
+    const area=await back.boundingBox()
     await use('[data-act=preparedContact]')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'weaponTarget')
+    if(width===1440)await p.mouse.click(area.x+area.width/2,area.y+area.height/2)
+    else await p.keyboard.press('Enter')
     row.reselected=await status()
     assert.equal(row.reselected.subject,'C05')
     assert.equal(row.reselected.weapon,'Ready')

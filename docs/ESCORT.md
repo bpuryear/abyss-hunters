@@ -2578,3 +2578,24 @@ Continue left Reid on the [title screen](evidence/port-continue/before.jpg) with
 * Reproduce with `npm run build && npm run offline`, then `node tools/port-continue.mjs` and `node tools/stand-down.mjs`. For the control set BUILD to the older offline file and run `OUT=results/control node tools/port-continue.mjs --control`. Chromium used 1440×900 at 120% and 1920×1080 at 150%. The archived checks used clicks and targeted Enter respectively. `node --test --test-concurrency=2 captain-*.test.js war-*.test.js faslane*.test.js sighting.test.js` passed 379 tests.
 
 Two independent Astra 6.3 still reviews flagged different risks for #413 and #5. The [docked chart](evidence/port-continue/1920-empty-port.jpg) marks the previous exit like a current objective. Compare [Cold Waters pp. 43–44](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf) and [current objective guidance](https://gameaccessibilityguidelines.com/indicate-allow-reminder-of-current-objectives-during-gameplay/). “No further assignment” leads to [“Lock final assignment and sail”](evidence/port-continue/1920-empty-preview.jpg) even for an optional patrol. Compare [Silent Hunter III p. 7](https://store.steampowered.com/manual/15210) on repair time and [Xbox 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) on predictable outcomes. Ask a captain where Sable is now and which action advances time. These are review questions pending roadmap direction and human play.
+
+## Does one selection confirm Kelda?
+
+#395 #397 #22 #385 · While inspecting Royal Viking Star, Sable's captain can return to the loaded target with one action. The button now names the ship it selects and the panel it shows. The loaded status explains that one selection confirms the target and launch requires a separate order. The button references the status as its accessible description. Existing preparation, suspension and VLS lens messages keep priority.
+
+The check applies [predictable outcomes](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) to the separation of selection and firing in the [Cold Waters manual p. 10](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf) and [Silent Hunter IV pp. 9 and 63](https://store.steampowered.com/manual/15200). Four Astra 6.3 readers independently saw one unlabelled still each and predicted the effect of the button below the target.
+
+| Frame | Prediction and uncertainty |
+| --- | --- |
+| [Original](evidence/confirm-target/gull.jpg) | Expected Contacts without firing. Unsure who selects Kelda. |
+| [Separate launch explained](evidence/confirm-target/pike.jpg) | Confident there is no firing. Still unsure who selects Kelda. |
+| [Both actions named](evidence/confirm-target/seal.jpg) | Expected automatic selection and Contacts. Unsure whether confirmation needs another click. |
+| [One selection](evidence/confirm-target/orca.jpg) | Expected automatic selection and Contacts without firing. Asked why confirmation is needed and where Launch appears. |
+
+These readings identify questions for human play. One reader per variant cannot establish a preference or a reduction in mistakes. Screen reader speech remains untested.
+
+Offline Chromium compared 1440×900/120% clicks with 1920×1080/150% Enter. Single, Heavy and VLS preserved all six journal hashes, paused times, helm orders, stock and selected IDs across the [control](evidence/confirm-target/old.json), [status change](evidence/confirm-target/note-only.json), [button change](evidence/confirm-target/action.json) and [one-selection instruction](evidence/confirm-target/once.json). Continue restored inspection. Selecting Kelda focused the target heading. Repeating the input left the weapon ready. The [150% button](evidence/confirm-target/large.jpg) wraps onto two lines without drawer overflow.
+
+Four [renewal and expiry runs](evidence/confirm-target/renew.json) retained all six torpedoes. A lapsed track canceled the order. Two [secondary target runs](evidence/confirm-target/fire.json) used separate launch commands, damaged Kelda, sank her on the second hit and restored matching journals with four torpedoes. The 150 targeted Node tests passed.
+
+Build with `npm run build && npm run offline`. Run `node tools/loading-report.mjs`, `node tools/track-window.mjs` and `node tools/launch-effect.mjs`. To compare with 7f68eda3, set BUILD to its offline file and run `OUT=results/confirm-old node tools/loading-report.mjs --prior-confirm`.

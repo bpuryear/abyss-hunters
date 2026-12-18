@@ -326,7 +326,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
-  if(!back.hidden)text(back,'Reselect '+target.name+' in Contacts')
+  if(!back.hidden)text(back,'Select '+target.name+' and show Contacts')
   const left=b.reportUntil?.[v?.id]-s.time
   const send=act('submitSighting')
   send.hidden=!localSighting(s,b.selected)
@@ -447,7 +447,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     const next=same?leaveLens:'Reselect '+target.name+', then leave lens ['+scopeKey+']'
     note=(ready?'VLS loaded':'VLS preparing')+' · '+next+(ready?' to launch in Weapons':' to review in Weapons')
   }
-  else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Selected ship must match target')
+  else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Select once to confirm. Launch separately')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')

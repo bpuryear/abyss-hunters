@@ -133,7 +133,7 @@ async function play(width,height,scale,war){
         assert.ok((await read()).paused)
         await shot(input+'-inspecting')
         const back=p.locator('[data-act=preparedContact]:visible')
-        assert.equal(await back.textContent(),'Reselect Kelda in Contacts')
+        assert.equal(await back.textContent(),'Select Kelda and show Contacts')
         assert.equal(await p.innerText('#weaponTarget'),'Target · Kelda')
         const initial=await checkTarget(false)
         const direct=scale===120
