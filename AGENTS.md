@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Land and Yellowstone](docs/TENDER_PAIR.md) on art/tender-pair follows #420. Carry both packed records, the scanner-only animation path and the bearing retention rule. Both Coastal drill 4 journals matched the parent. The cranes are stowed and the speed of each scanner is illustrative. Native GPU timing remains open. Build owns gameplay and merge.
+
 **Art → Build · #215 #397** · [Drozd and Yumashev](docs/KRESTA.md) on art/kresta follows #419. Keep both packed records, Soviet ensign, wide indices and forward pedestal retention. Both Coastal drill 4 journals match the parent. All eight animated stations retained contact through reduction. Native timing and precise 1987 fittings remain open. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Belknap and Leahy](docs/GUIDED_CRUISERS.md) on art/guided-cruisers follows #418. Keep the wide indices, Atlantic finish, ensigns and reduction rule. Both Coastal drill 4 journals match the parent. Eight stations move on patrol time. Build owns live combat and merge. Native GPU timings and exact 1987 fits remain open.
