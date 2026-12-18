@@ -46,11 +46,15 @@ def harpoon(x,y,z,s):
     # each pair of collars. The narrow uprights tie the top tubes down.
     for a,h in ((-1.29,.64),(1.38,1.65)):
         u=x+s*a
+        # Seat both feet and the V on a common sill. A raised centre
+        # gusset makes the junction visible from the outboard gallery.
+        box(u,y,z+.135,.34,1.96,.106,shade)
+        box(u,y,z+.24,.22,.32,.13,steel,.035)
         box(u,y,z+h-.14,.33,2.07,.14,steel)
         for j in sides:
             box(u,y+j*.79,z+.14,.2,.14,h-.24,shade)
             rod((u-s*.65,y+j*.87,z+.14),(u,y+j*.79,z+h-.08),.086,steel,4)
-            rod((u,y+j*.06,z+.14),(u,y+j*.81,z+h-.08),.068,shade,4)
+            rod((u,y,z+.28),(u,y+j*.81,z+h-.08),.068,shade,4)
             box(u,y+j*.94,z+h-.06,.17,.1,1.93,steel)
         box(u,y,z+h+1.87,.17,2,.08,shade)
     axis=V((s*.936,0,.352))
