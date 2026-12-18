@@ -281,3 +281,27 @@ test('CGN safety lines clear the upper landing and both Virginia deckhouses',()=
     assert.ok(angles.size>=36,model+' missing arc at '+(-z))
   }
 })
+
+// The fixed cabinet comes before the rotating vertex group. A valid moving
+// range alone can leave the entire housing suspended above the gallery.
+for(const model of ['nimitz','forrestal','kittyhawk','kidd','belknap','leahy','longbeach','california','virginia']){
+  test(model+' keeps the Phalanx cabinets and training rings at reduced detail',()=>{
+    const root=navalModel({model})
+    root.userData.detail(false)
+    const g=root.children[0].geometry,p=g.attributes.position
+    const kept=new Set(g.index.array.subarray(0,g.drawRange.count))
+    const mounts=hulls[model].batteries.filter(m=>m.side&&m.joint[0]!==0)
+    assert.equal(mounts.length,['nimitz','forrestal','kittyhawk'].includes(model)?3:2)
+    for(const {base:[x,y,z],range:[first]} of mounts){
+      const levels=[.09,.84,1.01],found=new Set()
+      for(let i=0;i<first;i++){
+        if(Math.abs(p.getX(i)-x)>1||Math.abs(p.getZ(i)-z)>1)continue
+        const level=levels.find(h=>Math.abs(p.getY(i)-y-h)<.001)
+        if(level===undefined)continue
+        assert.ok(kept.has(i),model+' missing cabinet vertex at height '+level)
+        found.add(level)
+      }
+      assert.equal(found.size,levels.length)
+    }
+  })
+}

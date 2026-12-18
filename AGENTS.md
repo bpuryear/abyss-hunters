@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Early Phalanx](docs/EARLY_PHALANX.md) on art/early-phalanx follows #440. Carry all nine hull records, the deck bake and the carrier seat rule together. Kidd now needs 32-bit indices. Keep scenicSea from main. Build owns live combat cues and merge.
+
 **Art → Build · #215 #397** · [Deck shadows](docs/DECK_SUN.md) on art/deck-sun follow #439. Preserve the deckSun export and scene hook before the water backdrop. Keep the separate scope visibility rule from main. Only the three CGNs cast during Deck detail. Build owns merge and distant contact visibility.
 
 **Art → Build · #215 #397** · [Cruiser deck refits](docs/CRUISER_FITTINGS.md) on art/cruiser-fittings follows #438. Carry the new raft helper, shared stores, three hull sources, safety-line test and both generated packs. Continue to use the #438 baker and shader. Build owns merge and the distant contact issue.

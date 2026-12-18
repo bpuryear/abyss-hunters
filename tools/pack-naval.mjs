@@ -111,7 +111,7 @@ for(const unit of navalRegister){
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
   // The fixed spindles below the carrier's rotating housings are shorter
   // than the hull cutoff. Keep the whole connected seat at each pivot.
-  const seats=nuclear||orlan||kynda||mesh.userData.lift||unit.model==='kiev'?JSON.parse(mesh.userData.batteries).map(({base})=>{
+  const seats=nuclear||orlan||kynda||carrier?JSON.parse(mesh.userData.batteries).map(({base})=>{
     const bottom=new Vector3(...base)
     // Long Beach's two Mk 10 columns end at a narrow black ring above
     // the usual seat envelope. Retain it through the start of the moving head.

@@ -6,7 +6,7 @@ def _phalanx(limits):
     # Adapted from the Atlantic 12 USS King study, 0a05159a.
     body, edge, light = '94a6ac', 'b6c2c3', 'cdd4d1'
     seam, shadow, iron = '637681', '394b56', '192633'
-    ivory, chalk = 'e5e5db', 'f4f3e9'
+    ivory, chalk = 'fff3dc', 'fff8ea'
 
     def shell(rows, colors, blend=False):
         add(rows[0][::-1], colors[0])
@@ -34,68 +34,121 @@ def _phalanx(limits):
         trim(0, .164, 1.45, .6, .014, body)
         trim(0, .43, .204, .072, .018, seam)
         trim(0, .482, .15, .014, .022, light)
+        for s in sides:
+            for a in sides:
+                trim(.614*s,.42+.188*a,.056,.082,.021,edge)
     box(0, 0, .84, 1.8, 1.8, .065, seam, .08, shadow)
     rod((0, 0, .905), (0, 0, 1.01), .81, shadow, 16)
 
+    # The 1986 Saratoga view shows a wide fixed plinth. Only the circular
+    # race above it trains. Corner sockets and door catches stay with the deck.
+    for s in sides:
+        for a in sides:
+            post(.795*s,.795*a,.835,.088,.125,body,6)
+            add([(.795*s+.064*cos(i*tau/6),.795*a+.064*sin(i*tau/6),.961)
+                 for i in range(6)],iron)
+
+    # Tiny handles use open triangular tubes. The ends run into the panels
+    # or the adjacent rail, so the end caps would be hidden.
+    def bar(a,b,r,color):
+        a,b=V(a),V(b)
+        axis=(b-a).normalized()
+        u=axis.orthogonal().normalized()*r
+        v=axis.cross(u)
+        offsets=[u*cos(i*tau/3)+v*sin(i*tau/3) for i in range(3)]
+        join([a+w for w in offsets],[b+w for w in offsets],color)
+
     limits.append(len(base.v))
-    box(0, 0, 1, 1.76, 1.72, .16, body, .12, edge)
-    box(0, 0, 1.16, 1.53, 1.45, .42, seam, .06)
-    box(0, -.27, 1.58, 1.28, .91, .82, body)
-    # Two rising shoulders with the small early drum between them.
-    rod((0, .15, 2), (0, .76, 2), .315, shadow, 12)
-    rod((0, .76, 2), (0, .802, 2), .294, body, 12)
-    rod((0, .8, 2), (0, .89, 2), .127, seam, 8, .8)
-    box(0, .68, 1.575, .42, .32, .27, edge, .04, dy=.07, t=.8)
-    for s in (-1, 1):
+    post(0,0,1,.838,.103,body,16)
+    post(0,0,1.103,.84,.032,edge,16)
+    box(0,-.294,1.13,1.22,.776,1.59,seam,.055)
+    # The small early drum shows between two open cheeks. Its raised hub
+    # and diagonal fitting are visible through the bottom of the cradle.
+    rod((0,.04,1.773),(0,.54,1.773),.387,shadow,16)
+    rod((0,.54,1.773),(0,.588,1.773),.363,edge,16)
+    rod((0,.588,1.773),(0,.615,1.773),.309,body,16)
+    rod((0,.61,1.773),(0,.726,1.773),.117,seam,10)
+    rod((-.131,.72,1.58),(.07,.697,1.87),.093,shadow,8,.68)
+    rod((-.131,.72,1.58),(.118,.725,1.52),.077,edge,6,.64)
+    for s in sides:
         def cheek(z, outer, fore, aft):
             return [(s*x, y, z) for x, y in [
-                (.327, aft), (outer, aft), (outer, fore), (.327, fore)]][::s]
+                (.374, aft), (outer, aft), (outer, fore), (.374, fore)]][::s]
         shell([cheek(*row) for row in [
-            (1.155, .758, .81, -.752), (1.59, .758, .81, -.752),
-            (2.15, .737, .552, -.748), (2.41, .672, .44, -.66)]],
-            [body, 'a3b2b7', edge])
-        # Dark sloping edging and the exposed diagonal steps on USS King.
-        rod((s*.35,.83,1.58),(s*.35,.448,2.38),.038,shadow,5)
-        rod((s*.732,.83,1.58),(s*.655,.448,2.38),.036,seam,5)
-        # Steps along the inclined forward faces.
-        for z, y in [(1.68, .787), (2.02, .63), (2.36, .486)]:
-            box(.514*s, y, z, .298, .181, .034, edge)
-        box(.757*s, -.24, 1.228, .024, .741, .279, seam)
-        box(.771*s, -.24, 1.25, .02, .69, .234, body)
-    box(0, -.055, 2.41, 1.338, 1.198, .044, shadow, .05)
-    box(0, -.055, 2.454, 1.354, 1.224, .518, body, .055, dy=.058, t=.88)
-    box(0, .012, 2.972, 1.192, 1.096, .06, edge, .049)
-    box(0, .56, 2.461, .91, .094, .485, shadow)
-    box(0, .604, 2.491, .747, .036, .383, iron)
-    for s in (-1, 1):
-        box(s*.535, .508, 2.706, .159, .203, .152, edge, .024)
-        rod((s*.535, .603, 2.782), (s*.535, .64, 2.782), .061, seam, 8)
-    # The radome is part of the rotating body. Fine bands suggest the
-    # removable cover and the break under the rounded cap.
-    profile = [(3.03, .55), (3.082, .55), (3.082, .518),
-               (4.16, .518), (4.173, .518), (4.306, .501),
-               (4.433, .449), (4.541, .366), (4.623, .259),
-               (4.677, .134), (4.696, .044)]
-    shell([[(r*cos(i*tau/14), -.012+r*sin(i*tau/14), z)
-            for i in range(14)] for z, r in profile],
-          [seam, light, ivory, light, ivory, ivory, ivory, chalk, chalk, chalk], True)
+            (1.125,.674,.811,-.664),(1.51,.728,.729,-.668),
+            (2.16,.728,.54,-.668),(2.711,.626,.462,-.58)]],
+            [seam,body,'a3b2b7'])
+        # Stand-off access doors with clipped corners. Match the changing
+        # rake of the casting instead of sinking the covers into the slope.
+        def door(z, depth, width, height, slope, offset, vertical):
+            def point(y,h,d):
+                return (s*(depth+d+slope*h),y-.06,z+h)
+            def plate(w,h,d):
+                return [point(y,v,d) for y,v,_ in ring(0,0,0,w,h,.055)[::s]]
+            add(plate(width+.037,height+.035,.008),shadow)
+            shell([plate(width,height,.01),plate(width,height,.04)],[body])
+            def grip(t,d):
+                return point(offset if vertical else t,t if vertical else 0,d)
+            for t in (-.085,.085):
+                bar(grip(t,.028),grip(t,.096),.016,seam)
+            bar(grip(-.089,.096),grip(.089,.096),.018,edge)
+        door(1.32,.701,.514,.32,.14,.118,True)
+        door(1.838,.728,.606,.54,0,0,False)
+        door(2.418,.678,.848,.382,-.194,.298,True)
+        # Open treads on short gussets. The dark gaps matter in profile.
+        for z,y in [(1.43,.749),(1.786,.649),(2.142,.55),(2.484,.492)]:
+            box(s*.556,y+.091,z,.278,.054,.036,edge)
+            for x in (.445,.663):
+                bar((s*x,y-.035,z-.063),(s*x,y+.107,z+.016),.026,body)
+
+    # Open mouth around the moving sleeve. A dark rear wall gives depth
+    # through the aperture at oblique angles without a painted black muzzle.
+    h=2.43
+    box(0,.143,2.152,.834,.312,.536,shadow)
+    box(0,.315,h-.229,.795,.044,.45,iron)
+    for s in sides:
+        box(.405*s,.462,h-.24,.05,.372,.494,shadow,top=edge)
+    for v in (2.157,2.691):
+        box(0,.348,v,.872,.508,.035,seam,top=edge)
+    box(0,-.026,2.707,1.25,1.089,.048,body,.061,edge)
+    post(0,-.012,2.755,.594,.079,seam,16)
+
+    # The early white cover has a high split line, lifting loops and
+    # staggered grabs. No later side optics or heavy barrel shroud.
+    profile=[(2.834,.566),(3.984,.566),(4.112,.566),(4.13,.566),(4.277,.547),
+             (4.413,.49),(4.53,.4),(4.62,.283),(4.677,.147),(4.696,.035)]
+    shell([[(r*cos(i*tau/18),-.012+r*sin(i*tau/18),z)
+            for i in range(18)] for z,r in profile],
+          [ivory,ivory,'a0a9a6',ivory,ivory,ivory,chalk,chalk,chalk],True)
+    for i in range(6):
+        a=tau*i/6
+        def stud(r,t,z):
+            return (r*cos(a)-t*sin(a),-.012+r*sin(a)+t*cos(a),z)
+        for t in (-.079,.079):
+            bar(stud(.542,t,4.142),stud(.591,t,4.062),.014,edge)
+        bar(stud(.591,-.08,4.062),stud(.591,.08,4.062),.015,chalk)
+        if i in (0,3):
+            for z,offset in [(2.974,.104),(3.352,-.104),(3.668,.104),(3.94,.104)]:
+                for t in (-.065,.065):
+                    bar(stud(.514,t+offset,z-.031),stud(.607,t+offset,z),.021,edge)
+                bar(stud(.607,offset-.067,z),stud(.607,offset+.067,z),.016,ivory)
 
     limits.append(len(base.v))
     def sleeve(y, end, r, color, taper=1):
-        rod((0, y, 2.66), (0, end, 2.66), r, color, 8, taper)
+        rod((0, y, h), (0, end, h), r, color, 8, taper)
     sleeve(.32, .729, .16, shadow, .83)
     sleeve(.729, .798, .132, seam, .78)
     sleeve(.799, 2.139, .041, iron)
     for i in range(6):
         angle = tau*i/6
         x = .069*cos(angle)
-        z = 2.66+.069*sin(angle)
-        rod((x, .785, z), (x, 2.2, z), .026, '293844', 6)
+        z = h+.069*sin(angle)
+        rod((x, .785, z), (x, 2.2, z), .026, '17212b', 6)
         add([(x+.019*cos(k*tau/6), 2.201, z+.019*sin(k*tau/6))
                for k in reversed(range(6))], '0b141a')
     sleeve(1.437, 1.49, .103, shadow)
     sleeve(2.085, 2.146, .103, iron)
-    return .3, 2.66, 0
+    return .3, h, 0
 
 
 def _sparrow(limits):
