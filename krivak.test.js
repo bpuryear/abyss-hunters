@@ -93,3 +93,51 @@ test('Screen, houses and barrels pivot from rest, freeze at range and recover on
   draw(time)
   assert.deepEqual(p.array,first)
 })
+
+test('Signal lamp rims follow their own yokes, park on interruption and replay independently',()=>{
+  const a=build(),b=build()
+  const {lamps,signalMounts,animateDeck}=a.userData
+  const {position,normal}=a.children[0].geometry.attributes
+  const rest=b.children[0].geometry.attributes
+  const requested=[{yaw:.74,pitch:-.16},{yaw:-.49,pitch:.22}]
+  const x=new Vector3(1,0,0),y=new Vector3(0,1,0)
+  function check(active){
+    for(const [i,{pivot,ranges,rifles:[lamp]}] of signalMounts.entries()){
+      const center=new Vector3(...pivot)
+      const {yaw,pitch}=active?requested[i]:{yaw:0,pitch:0}
+      const direction=new Vector3(0,0,-1).applyAxisAngle(x,pitch).applyAxisAngle(y,yaw)
+      assert.ok(lamps[i].direction.distanceTo(direction)<1e-6)
+      assert.ok(lamps[i].origin.distanceTo(center.clone().addScaledVector(direction,.4))<1e-6)
+      for(const spans of [ranges,lamp.ranges])for(const [start,end] of spans){
+        for(let j=start;j<end;j++){
+          const p=point(rest.position,j).sub(center),n=point(rest.normal,j)
+          for(const v of [p,n])v.applyAxisAngle(x,spans===ranges?0:pitch).applyAxisAngle(y,yaw)
+          assert.ok(point(position,j).distanceTo(p.add(center))<1e-5)
+          assert.ok(point(normal,j).distanceTo(n)<1e-5)
+        }
+      }
+    }
+  }
+  check(false)
+  animateDeck(1,8,0,true,0,requested)
+  check(true)
+  const first=position.array.slice(),version=position.version
+  animateDeck(1,8,0,true,0,requested)
+  assert.equal(position.version,version)
+  const offset=signalMounts[0].ranges[0][0]*3
+  animateDeck(2,8,0,true,0,requested)
+  assert.ok(position.updateRanges.some(r=>r.start===offset))
+  position.onUploadCallback()
+  animateDeck(3,8,0,true,0,requested)
+  assert.ok(!position.updateRanges.some(r=>r.start===offset))
+  for(const [near,loss] of [[false,0],[true,1],[true,2]]){
+    animateDeck(1,8,0,near,loss,requested)
+    check(false)
+    animateDeck(1,8,0,true,0,requested)
+    check(true)
+    assert.deepEqual(position.array,first)
+  }
+  animateDeck(1,8,0,true,0)
+  check(false)
+  assert.deepEqual(b.userData.lamps.map(l=>l.yaw),[0,0])
+})

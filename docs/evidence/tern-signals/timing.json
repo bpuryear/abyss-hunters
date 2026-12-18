@@ -1,0 +1,296 @@
+{
+  "base": [
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1870560,
+      "near": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.0488836250000008,
+        "p95BatchMsPerFrame": 0.17289020833333288
+      },
+      "distant": {
+        "triangles": 11294,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.004166666698855e-05,
+        "p95BatchMsPerFrame": 0.00035008333333289937
+      },
+      "paused": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.0458333333787475e-05,
+        "p95BatchMsPerFrame": 2.5458333334190304e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1870560,
+      "near": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.04654470833333354,
+        "p95BatchMsPerFrame": 0.05134816666666708
+      },
+      "distant": {
+        "triangles": 11294,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.754166666700068e-05,
+        "p95BatchMsPerFrame": 3.254166666740351e-05
+      },
+      "paused": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.0416666667226007e-05,
+        "p95BatchMsPerFrame": 3.9666666665993944e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1870560,
+      "near": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.046625708333333904,
+        "p95BatchMsPerFrame": 0.05203875000000006
+      },
+      "distant": {
+        "triangles": 11294,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.7125000000201755e-05,
+        "p95BatchMsPerFrame": 7.55416666666046e-05
+      },
+      "paused": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.0458333333787475e-05,
+        "p95BatchMsPerFrame": 2.4208333333793537e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1870560,
+      "near": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.04617750000000006,
+        "p95BatchMsPerFrame": 0.052445208333333916
+      },
+      "distant": {
+        "triangles": 11294,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.754166666700068e-05,
+        "p95BatchMsPerFrame": 6.299999999962817e-05
+      },
+      "paused": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.0416666666041767e-05,
+        "p95BatchMsPerFrame": 2.462500000059246e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1870560,
+      "near": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.04676799999999955,
+        "p95BatchMsPerFrame": 0.05491891666666623
+      },
+      "distant": {
+        "triangles": 11294,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 3.837500000021995e-05,
+        "p95BatchMsPerFrame": 7.30416666669953e-05
+      },
+      "paused": {
+        "triangles": 17320,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 2.004166666698855e-05,
+        "p95BatchMsPerFrame": 2.5458333333006067e-05
+      }
+    }
+  ],
+  "revision": [
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1922616,
+      "near": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.056609791666666354,
+        "p95BatchMsPerFrame": 0.06273020833333239
+      },
+      "distant": {
+        "triangles": 11840,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 5.7583333333610653e-05,
+        "p95BatchMsPerFrame": 0.00010850000000080702
+      },
+      "paused": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 3.466666666677535e-05,
+        "p95BatchMsPerFrame": 5.675000000001281e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1922616,
+      "near": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.057293333333332676,
+        "p95BatchMsPerFrame": 0.06280450000000097
+      },
+      "distant": {
+        "triangles": 11840,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 4.758333333280499e-05,
+        "p95BatchMsPerFrame": 0.000456500000000896
+      },
+      "paused": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 3.420833333341496e-05,
+        "p95BatchMsPerFrame": 5.300000000000674e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1922616,
+      "near": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.05838745833333429,
+        "p95BatchMsPerFrame": 0.0668492916666666
+      },
+      "distant": {
+        "triangles": 11840,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 4.675000000039139e-05,
+        "p95BatchMsPerFrame": 8.387499999903032e-05
+      },
+      "paused": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 3.420833333223072e-05,
+        "p95BatchMsPerFrame": 3.8791666667018866e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1922616,
+      "near": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.05630104166666664,
+        "p95BatchMsPerFrame": 0.09260412499999997
+      },
+      "distant": {
+        "triangles": 11840,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 4.6291666667030995e-05,
+        "p95BatchMsPerFrame": 0.00011266666666642777
+      },
+      "paused": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 4.045833333421456e-05,
+        "p95BatchMsPerFrame": 4.549999999999462e-05
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "ship": "Krivak I",
+      "animated": true,
+      "frames": 1440,
+      "batch": 24,
+      "geometryBytes": 1922616,
+      "near": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 2,
+        "dirtyBytesPerFrame": 316800,
+        "medianBatchMsPerFrame": 0.05649629166666633,
+        "p95BatchMsPerFrame": 0.10488208333333364
+      },
+      "distant": {
+        "triangles": 11840,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 6.925000000042776e-05,
+        "p95BatchMsPerFrame": 0.00011599999999963491
+      },
+      "paused": {
+        "triangles": 17802,
+        "positionVersionBumpsPerFrame": 0,
+        "dirtyBytesPerFrame": 0,
+        "medianBatchMsPerFrame": 3.420833333341496e-05,
+        "p95BatchMsPerFrame": 8.050000000044595e-05
+      }
+    }
+  ]
+}

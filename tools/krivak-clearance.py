@@ -6,7 +6,7 @@ from mathutils.bvhtree import BVHTree
 scene = bpy.context.scene
 hull = scene.objects["Hull"]
 moving = [obj for obj in scene.objects if obj.type == 'MESH' and obj != hull]
-assert len(moving) == 7
+assert len(moving) == 11
 
 
 def tree(obj):

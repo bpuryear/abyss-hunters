@@ -1,3 +1,4 @@
+import {tubeBanks} from './krivak-banks.js'
 import {quarterdeck} from './krivak-quarter.js'
 import {foredeck} from './krivak-bow.js'
 import {escortGlass,bridgeTrim} from './escort-glass.js'
@@ -27,9 +28,24 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
         gradient([b[i],base],[t[j],c],[b[j],base])
       }else quad(c,b[i],t[i],t[j],b[j])
       if(i>0&&i<7){
-        tri(top,t[0],t[j],t[i])
+        if(top!==null)tri(top,t[0],t[j],t[i])
         if(closeBase)tri(seam,b[0],b[i],b[j])
       }
+    }
+  }
+
+  // Circular coaming of the closed after launcher.
+  function lid(x,h,z,r){
+    const ring=(height,k)=>Array.from({length:16},(_,i)=>{
+      const a=i*Math.PI/8
+      return p(x+k*r*Math.cos(a),height,z+k*r*Math.sin(a))
+    })
+    const base=ring(h,1),edge=ring(h+.29,1),face=ring(h+.45,.84)
+    for(let i=0;i<16;i++){
+      const j=(i+1)%16
+      quad(seam,base[i],edge[i],edge[j],base[j])
+      quad(fog,edge[i],face[i],face[j],edge[j])
+      if(i>0&&i<15)tri(pale,face[0],face[j],face[i])
     }
   }
 
@@ -60,8 +76,11 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
   foredeck({box,rod,near,quad,tri,y})
   rod(fog,[0,0,-56],[0,3,-56],.105)
 
-  tier(fog,tread,[0,5.85,-32,12,2.2],[3.3,5.65,-30,12,2])
-  box(0x795342,0,3.3,-9,11.75,.18,42.5,2.1)
+  // Deyatelnyy, 1982 and 1985. The high sides continue abaft the
+  // uptake before stepping down to the after working deck.
+  tier(steel,tread,[0,7,-32,27,2.2],[3.3,6.92,-30.3,25.2,1.8])
+  box(0x795342,0,3.3,-2.58,13.85,.18,55.7,1.93)
+  tubeBanks({box,near,quad,tri,y})
   tier(fog,tread,[3.48,4.95,-26,-5,1.5],[6.64,4.64,-24.85,-5,1.5])
   box(seam,0,6.64,-17,13.3,.27,14.5,1.65)
   box(0x95a7a6,0,6.91,-17,13.4,.16,14.6,1.65)
@@ -82,16 +101,16 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
       gradient([a,0x39535e],[c,glass],[d,0x39535e])
       near(()=>box(pale,s*4.78,5.8,z,.24,.09,1.27))
     }
-    for(const z of [-26,-19,-8,8]){
-      box(seam,s*5.8,.28,z,.14,2.16,1.13)
-      near(()=>{
-        box(steel,s*5.89,.35,z,.08,2.01,.98)
-        box(iron,s*5.95,1.36,z+.31,.07,.09,.3)
-      })
+    // The liferafts sit under the bridge wings, ahead of the tube bank.
+    for(const z of [-13.6,-10.8]){
+      rod(faded,[s*5.7,4.31,z-1.29],[s*5.7,4.31,z+1.29],.55)
+      near(()=>box(seam,s*5.7,3.48,z,.89,.45,2.37))
     }
     near(()=>{
-      for(const z of [-23,-21,-16,-14,-12,-5,-3,-1,2,4])
-        box(iron,s*5.78,1.86,z,.11,.44,.54)
+      for(const z of [-23,-21,-16,-14,-12,-5,-3,-1,2,4]){
+        const point=(h,t)=>p(s*(7-h*.08/3.3+.017),h,z+s*t)
+        quad(iron,point(1.64,-.27),point(2.08,-.27),point(2.08,.27),point(1.64,.27))
+      }
     })
     rod(steel,[s*4.7,9.9,-14],[s*5.6,15.4,-13.7],.055)
   }
@@ -129,79 +148,102 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
       rod(seam,[s*w,h,z],[s*6.4,7.95,-12],.032)
     }
   }
-  instruments({box,rod,near,quad,y})
+  instruments({box,rod,near,quad,tri,y})
 
-  // Raked uptake, salt-faded band and recessed twin exhausts.
-  tier(steel,seam,[3.48,3.94,-4.7,6,1.6],[6,3.8,-4.4,6,1.5])
-  tier(fog,steel,[6,3.55,-4.31,5.95,1.5],[9.68,3.26,-3.3,6.25,1.28])
-  tier(faded,seam,[9.68,3.26,-3.3,6.25,1.28],[10.03,3.23,-3.22,6.3,1.25],0,false)
-  tier(iron,soot,[10.03,3.23,-3.22,6.3,1.25],[11.25,3.15,-2.9,6.54,1.23],0,false)
+  // Tapered centreline enclosure between the two visible tube banks.
+  tier(steel,iron,[3.48,2.12,-5.2,3.9,.56],[6.86,1.91,-4.8,3.77,.55])
+  box(seam,0,6.86,-.43,4.12,.18,8.69,.62)
   for(const s of sides){
-    rod(iron,[s*1.26,11.25,2.1],[s*1.26,11.58,2.18],1.06)
-    rod(soot,[s*1.26,11.57,2.18],[s*1.26,11.61,2.18],.87)
-    box(iron,s*3.89,3.92,.4,.18,1.78,6)
+    for(const z of [-3.14,1.87]){
+      const point=(h,d,offset=0)=>p(s*(2.14+offset-.21*(h-3.48)/3.38),h,z+s*d)
+      quad(iron,point(5.41,-.81),point(6.52,-.81),point(6.52,.81),point(5.41,.81))
+      near(()=>{
+        for(const h of [5.55,5.78,6.01,6.24])
+          quad(fog,point(h,-.81,.03),point(h+.078,-.81,.03),point(h+.078,.81,.03),point(h,.81,.03))
+      })
+    }
+    rod(fog,[s*1.79,7.04,-2.9],[s*1.79,7.95,-2.9],.052)
+    rod(fog,[s*1.79,7.04,2.77],[s*1.79,7.95,2.77],.052)
+    rod(steel,[s*1.79,7.95,-2.9],[s*1.79,7.95,2.77],.055)
+  }
+  // The raked pole separates the lattice tower from the after director.
+  rod(steel,[0,3.48,0],[0,17.1,1.9],.172)
+  rod(iron,[0,17.1,1.9],[0,21.7,2.53],.105)
+  rod(steel,[-3.64,14,1.47],[3.64,14,1.47],.126)
+  for(const s of sides){
+    rod(steel,[s*2.35,3.48,.98],[0,14,1.47],.119)
+    rod(iron,[s*3.54,14,1.47],[0,11.72,1.15],.073)
+    rod(iron,[s*3.54,14,1.47],[s*2.12,3.48,3.8],.041)
+  }
+
+  // Narrow launch cradles flank the director house ahead of the funnel.
+  tier(fog,iron,[3.48,2.73,5.8,14.8,.7],[8.41,2.49,6.5,14.5,.6])
+  for(const s of sides){
+    const x=s*4.79
+    for(const z of [7.64,12.87]){
+      rod(fog,[s*3.17,3.48,z],[s*3.17,6.43,z],.17)
+      rod(fog,[s*3.17,6.43,z],[x,7.36,z],.15)
+      rod(iron,[x,7.36,z],[x,4.99,z],.055)
+      rod(steel,[s*3.17,5.16,z],[x,7.36,z],.12)
+    }
+    tier(iron,ember,[3.48,.57,7.28,13.48,.35],[4.47,1.19,6.3,14.11,1.07],x)
+    box(ember,x,4.47,10.21,2.47,.26,8.03,1.12)
+    box(tread,x,4.73,10.21,1.87,.09,7.33,.87)
+    box(fog,x,4.82,9.88,1.72,.56,3.04,.38)
+    box(glass,x,5.38,9.88,1.6,.61,2.82,.33)
+    box(faded,x,5.99,9.88,1.83,.18,3.15,.4)
+  }
+
+  // Broad black uptake aft of both boats. External pipes follow the rake.
+  tier(steel,seam,[3.48,3.94,14.42,24.1,1.6],[6,3.8,14.75,24.1,1.5])
+  tier(fog,steel,[6,3.55,14.89,24.05,1.5],[9.68,3.26,15.9,24.35,1.28])
+  tier(faded,seam,[9.68,3.26,15.9,24.35,1.28],[10.03,3.23,15.98,24.4,1.25],0,false)
+  // Open dark throat inside a raised, bevelled cap as on Deyatelnyy.
+  const lip=[11.25,3.15,16.3,24.64,1.23]
+  tier(iron,null,[10.03,3.23,15.98,24.4,1.25],lip,0,false)
+  const inside=[11.25,2.83,16.62,24.32,1.04]
+  tier(soot,null,lip,inside,0,false)
+  tier(0x172126,0x091318,inside,[10.12,2.78,16.67,24.27,1.04],0,false)
+  for(const s of sides){
+    box(iron,s*3.89,3.92,18.95,.18,1.78,6)
+    rod(seam,[s*3.61,6,21.52],[s*3.34,9.68,21.81],.116)
     near(()=>{
-      for(let i=0;i<6;i++)box(steel,s*4,4.05+i*.29,.4,.19,.09,6.14)
-    })
-    // External casing pipes and narrow access ladder follow the rake.
-    rod(seam,[s*3.61,6,3.42],[s*3.34,9.68,3.71],.116)
-    near(()=>{
-      for(const z of [.42,1.03])rod(iron,[s*3.66,6,z],[s*3.34,10.03,z+.76],.055)
+      for(let i=0;i<6;i++){
+        const h=4.05+i*.29
+        quad(steel,p(s*4,h,19-s*3),p(s*4,h+.1,19-s*3),p(s*4,h+.1,19+s*3),p(s*4,h,19+s*3))
+      }
+      for(const z of [18.52,19.13])rod(iron,[s*3.66,6,z],[s*3.34,10.03,z+.76],.055)
       for(let i=0;i<=10;i++){
-        const x=s*(3.66-.32*i/10),h=6.04+.39*i,z=.42+.76*i/10
+        const x=s*(3.66-.32*i/10),h=6.04+.39*i,z=18.52+.76*i/10
         rod(steel,[x,h,z],[x,h,z+.61],.045)
       }
     })
-    for(const z of [7.6,9.35]){
-      box(iron,s*4.4,3.48,z,1.95,.37,1.43)
-      rod(faded,[s*3.44,4.29,z],[s*5.36,4.29,z],.56)
-      rod(seam,[s*4.31,4.29,z],[s*4.49,4.29,z],.58)
-    }
-  }
-
-  // Raked pole and short yard abaft the main array, as seen on Retivyy.
-  rod(steel,[0,3.48,7.5],[0,17.1,9.4],.172)
-  rod(iron,[0,17.1,9.4],[0,21.7,10.03],.105)
-  rod(steel,[-3.64,14,8.97],[3.64,14,8.97],.126)
-  for(const s of sides){
-    rod(steel,[s*2.51,3.48,8.48],[0,14,8.97],.119)
-    rod(iron,[s*3.54,14,8.97],[0,11.72,8.65],.073)
-    rod(iron,[s*3.54,14,8.97],[s*3.05,3.48,11.3],.041)
-  }
-
-  // Boat recess between deckhouses. The two davits cradle a clinker launch.
-  box(steel,0,0,16.6,5.4,3.48,10,.7)
-  box(seam,0,3.48,16.6,5.63,.15,10.4,.84)
-  for(const s of sides){
-    const x=s*4.77
-    for(const z of [14.4,19.4]){
-      rod(fog,[s*3.17,0,z],[s*3.17,4.56,z],.22)
-      rod(fog,[s*3.17,4.56,z],[x,5.53,z],.19)
-      rod(iron,[x,5.53,z],[x,2.43,z],.055)
-      rod(steel,[s*3.17,3.31,z],[x,5.53,z],.12)
-    }
-    tier(iron,ember,[1.28,.57,13.8,20,.35],[2.27,1.19,12.82,20.63,1.07],x)
-    box(ember,x,2.27,16.73,2.47,.26,8.03,1.12)
-    box(tread,x,2.53,16.73,1.87,.09,7.33,.87)
-    box(fog,x,2.62,16.4,1.72,.56,3.04,.38)
-    box(glass,x,3.18,16.4,1.6,.61,2.82,.33)
-    box(faded,x,3.79,16.4,1.83,.18,3.15,.4)
   }
 
   // One continuous roof carries the upper mount and the ensign staff.
   tier(fog,tread,[0,5.74,21,37,1.43],[3.22,5.4,21.7,37,1.16])
-  box(steel,0,3.22,29.4,11.2,.16,15.6,.84)
-  box(0x785344,0,3.38,29.4,10.92,.1,15.42,.8)
-  box(fog,0,3.48,24.6,6.9,2.18,5.4,.8)
-  box(seam,0,5.66,24.6,7.12,.19,5.64,.87)
-  rod(steel,[0,5.85,24],[0,12.4,25.2],.24)
-  rod(iron,[-3.8,10.93,24.9],[3.8,10.93,24.9],.14)
+  box(steel,0,3.22,31.15,11.2,.16,12.1,.84)
+  box(0x785344,0,3.38,31.17,10.92,.1,11.88,.8)
+  // The closed aft launcher is visible between the uptake and the twin.
+  lid(0,3.48,28,1.76)
+  near(()=>{
+    for(const s of sides){
+      box(steel,s*1.12,3.93,28,.13,.07,.57)
+      // Deep vertical louvers on the director house behind the davits.
+      for(const z of [7.9,8.61,9.32,10.03,10.74,11.45]){
+        const slot=(v,u)=>p(s*(2.74-.24*(v-3.48)/4.93),v,z+s*u)
+        quad(seam,slot(6.74,-.18),slot(8,-.18),slot(8,.18),slot(6.74,.18))
+      }
+    }
+  })
+  rod(steel,[0,8.41,7.5],[0,17.6,8.55],.24)
+  rod(iron,[-3.8,15.93,8.35],[3.8,15.93,8.35],.14)
   for(const s of sides){
-    rod(fog,[s*3,5.85,23],[0,11,24.9],.15)
-    rod(iron,[s*3.75,11,24.9],[s*3.84,22,-9.1],.045)
-    box(iron,s*5.57,1,26,.32,1.82,4.37)
+    rod(fog,[s*2.15,8.41,7],[0,15.93,8.35],.15)
+    rod(iron,[s*3.75,15.93,8.35],[s*3.84,22,-9.1],.045)
+    box(iron,s*5.57,1,29,.32,1.82,4.37)
     near(()=>{
-      for(let j=0;j<5;j++)box(fog,s*5.75,1.18+j*.36,26,.15,.12,4.5)
+      for(let j=0;j<5;j++)box(fog,s*5.75,1.18+j*.36,29,.15,.12,4.5)
       box(steel,s*5.61,.14,32,.34,2.45,1.86)
       box(pale,s*5.61,2.59,32,.42,.1,1.96)
     })
@@ -213,12 +255,12 @@ export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
   }
 
   quarterdeck({box,rod,near,quad,tri,y})
-  return p(0,12.4,25.2)
+  return p(0,17.6,8.55)
 }
 
 // Forward face of Bezzavetnyy, February 1988. Visible daylight between
 // the platforms, the dish rims and the central truss matters in profile.
-function instruments({box,rod,near,quad,y}){
+function instruments({box,rod,near,quad,tri,y}){
   const pale=0xbac2bc,fog=0x97a8a7,steel=0x758990,iron=0x41535b,dark=0x273338
   const p=(x,h,z)=>[x,y+h,z]
   function dish(h,z,r,side){
@@ -257,9 +299,8 @@ function instruments({box,rod,near,quad,y}){
     rod(steel,[0,h+2.74,z-.24],[0,h+3.54,z-.24],.39)
     dish(h+3.55,z-.73,1.06,-1)
   }
-  // Bridge rooftop guard, covered optics, shuttered signalling lamps.
+  // Bridge rooftop guard and covered optics. The lamps have separate pivots.
   for(const s of [-1,1]){
-    const x=s*3.73
     for(const z of [-21.8,-19,-16,-14.1])rod(fog,[s*5.03,9.94,z],[s*5.03,10.93,z],.042)
     for(const h of [10.45,10.93]){
       rod(fog,[s*5.03,h,-14.1],[s*5.03,h,-21.8],.04)
@@ -267,23 +308,33 @@ function instruments({box,rod,near,quad,y}){
       rod(fog,[s*3.17,h,-23.75],[0,h,-23.75],.04)
     }
     for(const u of [1,3.17])rod(fog,[s*u,9.94,-23.75],[s*u,10.93,-23.75],.043)
-    rod(iron,[x,9.94,-21],[x,11.46,-21],.16)
-    rod(steel,[x,11.52,-20.65],[x,11.52,-21.42],.47)
-    near(()=>{
-      rod(pale,[x,11.52,-21.39],[x,11.52,-21.49],.49)
-      rod(dark,[x,11.52,-21.49],[x,11.52,-21.53],.392)
-      for(let j=-2;j<=2;j++)box(steel,x,11.5+.112*j,-21.535,.54,.038,.04)
-    })
     box(fog,s*1.14,9.94,-22.42,1.99,1.38,1.55,.28,-.24)
     rod(steel,[s*1.14,11.32,-22.61],[s*1.14,11.72,-22.61],.23)
   }
-  // Low after director just forward of the stepped gun platforms.
-  rod(iron,[0,5.85,26.21],[0,7.35,26.21],.86)
-  box(steel,0,7.35,26.21,2.38,1.53,2.24,.34)
-  dish(8.31,27.67,1.27,1)
-  for(const s of [-1,1]){
-    rod(steel,[s*.76,8.48,26.4],[s*1.76,8.65,26.8],.19)
-    rod(iron,[s*1.62,8.66,26.56],[s*1.62,8.66,27.34],.46)
-    rod(fog,[s*1.62,8.66,27.34],[s*1.62,8.66,27.45],.45)
+  // Elevated after director looks over the uptake. Unequal paired faces
+  // are visible above the bridge and abaft the narrow signal mast.
+  rod(iron,[0,8.41,11.35],[0,11.12,11.35],.92)
+  box(steel,0,11.12,11.35,2.44,1.72,2.24,.34)
+  dish(12.8,12.87,1.27,1)
+  for(const [h,z,s] of [[11.48,-20.1,-1],[13.95,10.45,1]]){
+    rod(steel,[0,h-1.55,z],[0,h,z],.32)
+    rod(iron,[-.85,h,z],[.85,h,z],.22)
+    for(const side of [-1,1]){
+      const x=.72*side,r=side===s?.49:.73
+      const ring=(d,k)=>Array.from({length:14},(_,i)=>{
+        const a=i*Math.PI/7
+        return p(x+s*k*r*Math.cos(a),h+k*r*Math.sin(a),z+s*d)
+      })
+      const rear=ring(-.44,.68),rim=ring(.32,1),face=ring(.41,.92)
+      for(let i=0;i<14;i++){
+        const j=(i+1)%14
+        quad(steel,rear[i],rear[j],rim[j],rim[i])
+        quad(fog,rim[i],rim[j],face[j],face[i])
+        if(i>0&&i<13){
+          tri(iron,rear[0],rear[j],rear[i])
+          tri(pale,face[0],face[i],face[j])
+        }
+      }
+    }
   }
 }
