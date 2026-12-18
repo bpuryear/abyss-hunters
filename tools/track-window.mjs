@@ -162,7 +162,7 @@ async function play(width,height,scale,renew){
       }
       if(r.target==='Order · Kelda'){
         const old=(reselected?'Ready':'Loaded')+' · Kelda'
-        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Ready':'Loaded'))
+        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Ready':'Not selected'))
       }
     }
     assert.deepEqual(r.helm,row.open.helm)

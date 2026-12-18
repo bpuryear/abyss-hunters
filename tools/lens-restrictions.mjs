@@ -11,6 +11,7 @@ import {defaultKeys,keyLabels} from '../shortcuts.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/lens-restrictions'
+const gate=process.argv.includes('--gate'),control=process.argv.includes('--control')
 const prior=process.argv.includes('--prior-orders')
 const identity=process.argv.includes('--identity')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -90,6 +91,24 @@ async function play(width,height,scale){
     assert.deepEqual(await view(),row.aim)
     assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),store.raw)
   }
+  async function bank(stage,expected){
+    if(!gate)return
+    const info=await p.locator('#ownWeapons').evaluate(el=>{
+      const slot=el.querySelector('small'),rect=el.getBoundingClientRect()
+      const range=document.createRange()
+      range.selectNodeContents(slot)
+      const text=range.getBoundingClientRect()
+      return {status:slot.textContent,label:el.getAttribute('aria-label'),...slot.dataset,
+        fits:text.left>=rect.left&&text.right<=rect.right&&text.top>=rect.top&&text.bottom<=rect.bottom,
+        hit:el.contains(document.elementFromPoint(text.x+text.width/2,text.y+text.height/2))}
+    })
+    ;(row.stations??={})[stage]=info
+    assert.ok(info.fits&&info.hit,JSON.stringify(info))
+    assert.equal(info.detail,'Target · Kelda')
+    assert.equal(info.round,'VLS')
+    assert.equal(info.status,control&&expected!=='Ready'?'Loaded':expected)
+    assert.ok(info.label.includes(info.status))
+  }
   async function check(stage,id){
     assert.deepEqual(await view(),row.aim)
     assert.equal(await p.getAttribute(unit(id),'aria-pressed'),'true')
@@ -97,6 +116,7 @@ async function play(width,height,scale){
     assert.ok(await p.isVisible(action('standDown')+':enabled'))
     assert.match(await p.innerText(action('standDown')),/Keep round/i)
     assert.ok(!await p.isVisible(action('fire')+':enabled'))
+    await bank(stage,id==='C05'?'Review only':'Not selected')
     row[stage]=await p.innerText('#tubeNote')
     assert.match(row[stage],/VLS loaded/)
     assert.match(row[stage],/Weapons/)
@@ -120,6 +140,8 @@ async function play(width,height,scale){
     row.aim=await view()
     assert.match(row.aim.optics,/2×/)
     assert.notEqual(row.aim.optics.split('°')[0],row.initial.optics.split('°')[0])
+    await bank('closed','Review only')
+    if(gate)await shot('closed')
     await brief('loadedBrief')
     await use('#ownWeapons')
     await use('#contactToggle')
@@ -137,6 +159,7 @@ async function play(width,height,scale){
     assert.ok(await p.isVisible(action('fire')+':enabled'))
     assert.ok(await p.isVisible(paused))
     assert.equal(await p.innerText('#clock'),'00:40')
+    await bank('chart','Ready')
     await shot('chart-return')
     await p.keyboard.up(keys.scope)
     await p.keyboard.press(keys.scope)

@@ -2510,3 +2510,25 @@ The [Cold Waters notes](COLD_WATERS_FIELD_NOTES.md) on cross-view identity, [Sil
 The [control](evidence/one-weapon-trace/old.json) had a cyan dot in 36 live frames. The [revision](evidence/one-weapon-trace/new.json) had zero. All 40 paired samples including impacts matched for helm, time, weapon strip, marker and course coordinates. Four patrol saves matched by hash. [Heavy expiry and restore](evidence/one-weapon-trace/inspection.json) retained both prior saves. Tests include full chart and inset, active and expired reports, and older encounters. Desktop setup and limits as above.
 
 Use the current harness with the offline build of 82593e32 via `BUILD=results/trace-control.html OUT=results/trace-old node tools/weapon-position.mjs --dual-trace`. Run `npm run build && npm run offline`, `OUT=results/trace-new node tools/weapon-position.mjs` and `OUT=results/trace-inspect node tools/chart-inspection.mjs`. The command `node --test --test-concurrency=2 chart*.test.js breadcrumbs.test.js weapon*.test.js wake*.test.js` passed 94 tests.
+
+## Can I launch from this view?
+
+#397 #395 #22 #38 #73 #385 · At 00:40 the helm knows what Sable has loaded for Kelda. The captain may inspect Royal Viking Star without moving that order. The old Weapons button said “Loaded” for two different restrictions. The drawer and Battle orders already explained them. This trial asks what can be understood with the drawer closed.
+
+| Helm readout | Meaning | Next step |
+| --- | --- | --- |
+| Target · Kelda / VLS / Not selected | Contacts is inspecting another report | Reselect Kelda in Contacts |
+| Target · Kelda / VLS / Review only | The periscope is active | Leave the lens and open Weapons |
+| Target · Kelda / VLS / Ready | The visible launch control is enabled in Weapons | Review and launch manually |
+
+The button still opens Weapons. Its accessible name retains “Loaded” and gives the next step, including the configured lens key when applicable. Crew holds take precedence. Single and Heavy can remain ready through the lens. This applies the [Xbox UI context guideline](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) to the distinction between inspection and weapon orders discussed in [the previous comparison](#what-am-i-inspecting-while-kelda-is-loaded).
+
+One Astra 6.3 reader per frame, same question. The [control reader](evidence/helm-launch-gate/control.jpg) would open Weapons first and was unsure whether to resume. We rejected [Leave lens](evidence/helm-launch-gate/rejected.jpg) because its reader predicted that clicking Weapons would leave the view. Opening Weapons actually keeps the lens active.
+
+The [Review only reader](evidence/helm-launch-gate/review.jpg) predicted F to leave the lens and expected Weapons to show details. A fourth reader saw a [Single torpedo order during inspection](evidence/helm-launch-gate/inspection.jpg), identified Sable, Royal Viking Star and Kelda and would reselect Kelda. That reader found “Order · Kelda” and “Select only” ambiguous about launch permission. The [VLS case](evidence/helm-launch-gate/neutral.jpg) has the additional lens restriction. These are independent model interpretations of stills. Human prediction rates and spoken output remain unmeasured.
+
+[Control](evidence/helm-launch-gate/control.json), [rejected wording](evidence/helm-launch-gate/rejected.json) and [final](evidence/helm-launch-gate/final.json) ran offline at 1440×900/120% with pointer and F and 1920×1080/150% with Enter and X. The latter scale is a stored preference stress case above the settings range. Five station samples per run fit the button and passed a center hit check. Outside the station readings all recorded values matched across revisions, including the 041°/2× lens return, helm, pause at 00:40, commands and journal hash. After standing down and preparing Single the save retained six torpedoes and unspent VLS.
+
+Rebuild with `npm run build && npm run offline`. Use the current harness against the ffe81bcf offline file with `BUILD=results/gate-control.html OUT=results/gate-old node tools/lens-restrictions.mjs --gate --control` and the current build with `OUT=results/gate-final node tools/lens-restrictions.mjs --gate`. The rejected wording was an intermediate build. Run `node --test --test-concurrency=2 launch*.test.js war-sim.test.js weapon*.test.js` for 84 passing checks.
+
+[Eight drill and war runs](evidence/helm-launch-gate/cues.json) via `OUT=results/gate-cues node tools/contact-cues.mjs` at both desktop sizes and 100% and 120% exercised pointer and keyboard camera predictions, Home and the manual helm. In war, repeating the reselect action left time and orders alone. Only the explicit launch entered weapon chase.

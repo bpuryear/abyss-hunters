@@ -1,0 +1,197 @@
+{
+  "prior": false,
+  "identity": false,
+  "sha256": "b8dfb01540d9925fa370b874178b9f38a6505020d4143937ac0d40fb365f6fbc",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "scope": "F",
+      "initial": {
+        "optics": "Bearing 036° · 1×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "aim": {
+        "optics": "Bearing 041° · 2×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "stations": {
+        "closed": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "loaded": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "chart": {
+          "status": "Ready",
+          "label": "Weapons · VLS · Ready · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "neutral": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "reselected": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        }
+      },
+      "loadedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:40 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 20 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS · Target Kelda · Loaded · Review only\n\nClose Orders, then leave lens [F]. Launch manually in Weapons. Stand down keeps the round.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "loaded": "VLS loaded · Leave lens [F] to launch in Weapons",
+      "leftLens": true,
+      "neutral": "VLS loaded · Reselect Kelda, then leave lens [F] to launch in Weapons",
+      "neutralBrief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:40 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 20 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS · Target Kelda · Loaded · Review only\n\nClose Orders, reselect Kelda in Contacts, then leave lens [F]. Launch manually in Weapons. Stand down keeps the round.\n\nSable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "reselected": "VLS loaded · Leave lens [F] to launch in Weapons",
+      "singleBrief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:40 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 20 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "journal": "dd9446c9cf8824bb64bf3aa1f3f7db693cc6d821601821a9e1f73c49c495368a",
+      "commands": [
+        [
+          40,
+          "select",
+          "P8"
+        ],
+        [
+          40,
+          "select",
+          "C05"
+        ],
+        [
+          40,
+          "prepare",
+          "cancel"
+        ],
+        [
+          40,
+          "prepare",
+          "single"
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "scope": "X",
+      "initial": {
+        "optics": "Bearing 036° · 1×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "aim": {
+        "optics": "Bearing 041° · 2×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "stations": {
+        "closed": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "loaded": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "chart": {
+          "status": "Ready",
+          "label": "Weapons · VLS · Ready · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "neutral": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        },
+        "reselected": {
+          "status": "Loaded",
+          "label": "Weapons · VLS · Loaded · Target Kelda",
+          "round": "VLS",
+          "detail": "Target · Kelda",
+          "fits": true,
+          "hit": true
+        }
+      },
+      "loadedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:40 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 20 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS · Target Kelda · Loaded · Review only\n\nClose Orders, then leave lens [X]. Launch manually in Weapons. Stand down keeps the round.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "loaded": "VLS loaded · Leave lens [X] to launch in Weapons",
+      "leftLens": true,
+      "neutral": "VLS loaded · Reselect Kelda, then leave lens [X] to launch in Weapons",
+      "neutralBrief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:40 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 20 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS · Target Kelda · Loaded · Review only\n\nClose Orders, reselect Kelda in Contacts, then leave lens [X]. Launch manually in Weapons. Stand down keeps the round.\n\nSable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "reselected": "VLS loaded · Leave lens [X] to launch in Weapons",
+      "singleBrief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:40 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 20 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "journal": "dd9446c9cf8824bb64bf3aa1f3f7db693cc6d821601821a9e1f73c49c495368a",
+      "commands": [
+        [
+          40,
+          "select",
+          "P8"
+        ],
+        [
+          40,
+          "select",
+          "C05"
+        ],
+        [
+          40,
+          "prepare",
+          "cancel"
+        ],
+        [
+          40,
+          "prepare",
+          "single"
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

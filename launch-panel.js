@@ -368,8 +368,12 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const weapons=$('ownWeapons')
   // The boat cannot fire again even when an earlier shot is still running.
   // The flight strip and drawer keep reporting that shot separately.
+  // Describe the order, not an action the Weapons button cannot perform.
+  const selectionNeeded=loaded&&!same
+  const reviewOnly=loaded&&same&&restricted
+  const status=selectionNeeded?'Not selected':reviewOnly?'Review only':loaded?'Loaded':'Ready'
   const reading=withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):
-    hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded':'Ready'):'Prep '+(prep.readyAt-s.time)+' s':
+    hold?'Hold · '+hold+'s':prep?ready?status:'Prep '+(prep.readyAt-s.time)+' s':
     names[choice]||'Standby'
   // Only the live track can name a launched round's target. The current
   // inspection and the stored launch name can both be misleading here.
@@ -378,7 +382,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const destination=flight?launched:label
   const detail=round&&(destination?'Target · '+destination:'Track expired')
   const spoken=destination?'Target '+destination:'Track expired'
-  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+reading+' · '+spoken),round)
+  const instruction=selectionNeeded?' · Not selected · Reselect '+destination+' in Contacts':
+    reviewOnly?' · Review only · Leave lens ['+scopeKey+'] to launch in Weapons':''
+  const state=loaded?'Loaded':reading
+  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+state+' · '+spoken+instruction),round)
   weapons.classList.toggle('ordering',withdrawn||!!(round||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
