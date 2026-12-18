@@ -8,6 +8,7 @@ import {clock} from '../operations.js'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 // --camera compares follow and skip with the frozen chart journals.
 // --film samples the two seconds between warning and impact at 10 Hz.
+const breach=process.argv.includes('--breach')
 const reveal=process.argv.includes('--reveal')
 const parallel=process.argv.includes('--parallel')
 const film=process.argv.includes('--film')
@@ -32,9 +33,9 @@ async function trackCheckpoint(){
   assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
   return store.raw
 }
-const raw=parallel?await trackCheckpoint():await readFile(camera?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
+const raw=parallel?await trackCheckpoint():await readFile(camera||breach?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const out=process.env.OUT||(reveal?'results/reveal-contact':parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
+const out=process.env.OUT||(breach?'results/second-breach':reveal?'results/reveal-contact':parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -122,6 +123,10 @@ async function play(width,height,scale,delay,mode='chart'){
     await p.goto(url)
     await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await use('#continueCareer')
+    if(breach){
+      const {secondBreach}=await import('./second-breach.mjs')
+      return await secondBreach({p,delay,row,advance,use,act,capture,store,close,shot,text,saved,hash})
+    }
     if(parallel){
       await use('#patrolTaskNow')
       await use('#patrolDesk [data-act=brief]')
@@ -315,7 +320,8 @@ async function play(width,height,scale,delay,mode='chart'){
 try{
   if(film)await play(1440,900,120,4,'follow')
   else for(const size of [[1440,900,120],[1920,1080,150]]){
-    if(parallel)for(const update of [0,1])await play(...size,update)
+    if(breach)for(const patch of [0,1])await play(...size,patch)
+    else if(parallel)for(const update of [0,1])await play(...size,update)
     else if(reveal||process.argv.includes('--orders'))await play(...size,0)
     else if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)
     else for(const delay of [0,4])await play(...size,delay)

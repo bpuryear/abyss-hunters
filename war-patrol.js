@@ -51,6 +51,21 @@ function servicePlan(s,damaged,sunk){
     mission:c.mission,returnAt:s.time,arrived:b.convoy.arrivedAt??null}
 }
 
+// Rebuild public events for the debrief. A patch may predate another
+// hit, and a hit alone does not establish why Sable was lost.
+function damageRecord(s){
+  if(!s.result)return {}
+  const {incoming,response,patch}=s.battle
+  const incidents=[]
+  if(response?.outcome==='hit')incidents.push({at:response.at,line:'Depth charges hit Sable'})
+  if(incoming?.phase==='hit')incidents.push({at:incoming.at,line:'Torpedo hit Sable'})
+  if(patch?.finished&&patch.result)
+    incidents.push({at:patch.finished,line:patch.result.split('.')[0]})
+  const loss=s.result==='loss'&&!s.hull&&s.reason?.startsWith('Sable was lost. ')
+    ?s.reason.slice('Sable was lost. '.length):''
+  return {...(incidents.length?{incidents:incidents.sort((a,b)=>a.at-b.at)}:{}),...(loss?{loss}:{})}
+}
+
 export function warReport(s){
   const sunk=[],damaged=[]
   for(const v of s.contacts){
@@ -65,7 +80,7 @@ export function warReport(s){
   // Reconstruct names from the first patrol. The service object is part of
   // the next journal's checksum and must retain its original shape.
   const repairBays=service?.faults?bayNames.filter((_,i)=>openBay(s.battle.own,i)):null
-  return {chart,...(repairBays?{repairBays}:{}),...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
+  return {chart,...damageRecord(s),...(repairBays?{repairBays}:{}),...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
 export const warPatrolLimit=2

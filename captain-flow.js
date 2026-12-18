@@ -1,3 +1,4 @@
+import {clock} from './operations.js'
 import {recentPatchNotice} from './review.js'
 import {localKeldaReport} from './contact-watch.js'
 import {preparedSummary,withdrawalReport} from './launch-panel.js'
@@ -144,7 +145,7 @@ export function warHint({career,replay,reports}){
   if(standingDown({reports,replay}))return boat+'Standing down at Faslane\nOperation report available · No further assignment'
   if(!replay){
     const status=!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report'
-    return [boat+status,pursuitLead(reports)].filter(Boolean).join('\n')
+    return [boat+status,reports.at(-1)?.loss,pursuitLead(reports)].filter(Boolean).join('\n')
   }
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
@@ -361,11 +362,14 @@ export function captainFlow(show,launch,button,home){
     const pursuitOffered=reports.length===2&&availableOrders(first.sunk,first).includes('pursuit')
     const record=reports.map((r,i)=>{
       const assignment=warOrders[r.mission]
+      const incidents=r.incidents?.map(e=>clock(e.at)+' '+escapeName(e.line)).join(' · ')
+      const outcome=r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':
+        r.hull?'Overdue. Command ended.':'HMS Sable lost.'+(r.loss?' '+escapeName(r.loss):'')
       const assignedLoss=assignment.id&&r.sunk.includes(assignment.id)
       const status=!assignment.id?'':!assignedLoss?' incomplete':r.exit?' complete':' · Target sunk'
       return `<section>
       <div class="warRow"><strong>${i?sailingDay(reports[0].service):18} Jun · ${assignment.title}${status}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.sighting?sightingRecord(r.sighting,i?nextMorning+(first.service?.delay??0):0)+'<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
+      <small>${r.sighting?sightingRecord(r.sighting,i?nextMorning+(first.service?.delay??0):0)+'<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${incidents?'Elapsed '+incidents+'<br>':''}${outcome}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${assignment.id&&!assignedLoss&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`
     }).join('')

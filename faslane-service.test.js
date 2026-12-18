@@ -67,6 +67,10 @@ function returnToPort(shots,mission='raider'){
   assert.deepEqual(report.sunk,shots===2?['C05']:[])
   assert.equal(report.service.ammo,6-shots)
   assert.equal(report.service.kits,shots===1?1:0)
+  assert.deepEqual(report.incidents,shots===1?[
+    {at:106,line:'Depth charges hit Sable'},
+    {at:136,line:'Breach sealed in Drive'}
+  ]:undefined)
   assert.deepEqual(report.service.repairs,report.damaged)
   assert.equal(report.service.seconds,shots===1?10800:7200)
   assert.equal(report.service.arrived,559)

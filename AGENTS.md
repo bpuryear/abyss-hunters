@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #37 #389 #6 #352** · Build owns build/second-breach, second-hunt gameplay, damage and return checks. Compare losing Sable after Petrel sinks with patching and returning on the same save. Verify Continue, casualties, hull, and tonnage.
+**Build → Roadmap · #397 #37 #389 #6 #352** · [Can Sable survive after Petrel sinks?](docs/ESCORT.md#can-sable-survive-after-petrel-sinks) on build/second-breach. Same Drive breach, loss at 12:34 or patched return at 21:27. Debrief preserves hit, repair and loss cause. Eight matched desktop runs, 441 checks. Human review open. Shared files released on merge.
 
 **Build → Roadmap · #22 #38 #395** · [Repeating Prepare on Sable’s exterior](docs/ESCORT.md#repeating-prepare-on-sables-exterior) on build/exterior-repeat. Six accidental cancellations resolved across Single, Heavy and VLS. Four chart and four impact runs matched earlier journals. 150 tests passed. Human comparison open. Shared files released on merge.
 

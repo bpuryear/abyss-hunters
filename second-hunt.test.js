@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {loadCaptain} from './captain-save.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
+import {warReport,displacement,tourOver} from './war-patrol.js'
 
 const seed=readFileSync(new URL('./docs/evidence/expired-sinking/wolf.json',import.meta.url),'utf8')
 for(const [delay,evade,outcome] of [[0,false,'ended'],[4,true,'miss'],[4,false,'hit']]){
@@ -39,6 +40,34 @@ for(const [delay,evade,outcome] of [[0,false,'ended'],[4,true,'miss'],[4,false,'
     assert.equal(b.incoming.phase,outcome)
     assert.equal(b.incoming.damageId,outcome==='hit'?'damage-154':undefined)
     advance(1500)
+    if(outcome!=='hit')assert.equal(warReport(s).incidents,undefined)
     assert.deepEqual([s.time,s.result],outcome==='hit'?[754,'loss']:[1272,'win'])
+  })
+}
+
+for(const [source,end,exit] of [['hit',754,null],['repair',1287,'East exit']]){
+  test('Second hunt · '+source+' checkpoint preserves both confirmed losses and the fate of Sable',()=>{
+    const raw=readFileSync(new URL('./docs/evidence/second-breach/'+source+'.json',import.meta.url),'utf8')
+    const {reports,replay:{state:s}}=loadCaptain({getItem:()=>raw})
+    const b=s.battle
+    assert.equal(b.incoming.orderId,'order-52')
+    assert.equal(b.incoming.damageId,'damage-154')
+    assert.equal(b.own.drive,1)
+    assert.equal(b.ammo,3)
+    assert.equal(s.repairs,exit?1:2)
+    assert.equal(b.patch?.remaining,exit?15:undefined)
+    while(!s.result&&s.time<=end){step(s);respond(s)}
+    assert.equal(s.time,end)
+    const report=warReport(s)
+    const incidents=[{at:154,line:'Torpedo hit Sable'}]
+    if(exit)incidents.push({at:184,line:'Breach sealed in Drive'})
+    assert.deepEqual(report.incidents,incidents)
+    assert.equal(report.loss,exit?undefined:'Flooding overwhelmed the crew.')
+    assert.equal(report.exit,exit)
+    assert.equal(report.hull,exit?100:0)
+    const tour=[...reports,report]
+    assert.deepEqual(tour.flatMap(r=>r.sunk),['C05','C04'])
+    assert.equal(displacement(tour.flatMap(r=>r.sunk)),11600)
+    assert.ok(tourOver(tour))
   })
 }

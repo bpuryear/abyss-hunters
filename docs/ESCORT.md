@@ -3077,3 +3077,20 @@ Run `npm run offline` and use separate OUT directories. All runs used Chromium a
 - `node tools/launch-effect.mjs --exterior-repeat` uses real pointer repeats at both scales. For control set BUILD to 65a33357’s offline HTML and append `--baseline`, then add `--center` for the second control. [All six edge repeats](evidence/exterior-repeat/kept.json) preserved the order, including [VLS](evidence/exterior-repeat/vls.jpg). Inspect Traffic, confirm Kelda, then deliberately stand down after each order. Sable kept six torpedoes, Heavy and VLS. The saved journal matched the original center sequence. The failed edge control skips Traffic after accidental cancellation and has a different journal.
 - `node tools/impact-confirm.mjs --launch` covered [confirmation during impact](evidence/exterior-repeat/inspect.jpg). The [four launch journals](evidence/exterior-repeat/impact.json) matched with follow on and off. The closest gap between the prior confirmation area and Stand down was 3.625 pixels. This is a bounds check on these fixtures. Other text lengths and scales remain unverified.
 - The four [Kelda](evidence/exterior-repeat/chart.json) and [Petrel](evidence/exterior-repeat/petrel.json) chart runs from the preceding section matched both earlier save hashes per case. The 150 tests in launch-panel, live-brief, incoming-watch, escort-choice and order-causes passed.
+
+### Can Sable survive after Petrel sinks?
+
+#397 #37 #389 #6 #352 · Yes. Continue Lynn’s [second departure at 01:28](evidence/second-hunt/1440-0-warning.json), wait four seconds before preparing Single, launch at 01:36 and keep the helm at 020° after Petrel sinks at 02:12. Leave Evade unused. The incoming torpedo hits at 02:34. Save and Continue at the [Drive decision](evidence/second-breach/decision.jpg). Both choices use the [same checkpoint](evidence/second-breach/hit.json) with two kits and three torpedoes.
+
+| Decision | Outcome | Confirmed losses |
+| --- | --- | --- |
+| Allow the 18-second window to expire and take no further action | Flooding overwhelms [Sable at 12:34](evidence/second-breach/lost.jpg) | Kelda 8,400 t and Petrel 3,200 t |
+| Patch now, [save and Continue halfway through](evidence/second-breach/repair.json) | One kit used. Drive sealed at 03:04. [East return at 21:27](evidence/second-breach/returned.jpg) with full hull | Same two ships, credited once each |
+
+The operation report reconstructs confirmed hits on Sable and completed emergency work from each patrol. It distinguishes an impact from the recorded reason for losing command. The latter also appears on Continue. The report assigns no attacker. No change to save format or combat resolution.
+
+Three Astra 6.3 readers each saw one still. The [control](evidence/second-breach/before.jpg) reader could explain the tonnage and end of command but found no cause of loss. The [first revision](evidence/second-breach/initial.jpg) reader identified the hit and flooding. The final layout labels elapsed time separately from the UTC stamp and puts the events in order. The return reader identified the 30-second repair and full-hull return. Human comprehension is untested.
+
+Run `npm run offline` and `node tools/second-hunt.mjs --breach`. For the [control](evidence/second-breach/control.json) use BUILD pointing to 8798dafe’s offline HTML, a separate OUT directory and `--control`. Each of the [four revised runs](evidence/second-breach/report.json) matched the control’s breach, mid-repair where applicable and final save hashes. After reloading each ending, Continue restored the report exactly. Chromium used muted chart play and a controlled clock, mouse at 1440×900/120% and Enter at 1920×1080/150%, keyboard helm and 32× return. These are automated runs. The comparison leaves pumps and other possible interventions unused.
+
+441 checks passed with `node --test second-hunt.test.js escort-choice.test.js incoming-watch.test.js war-*.test.js faslane-service.test.js patch*.test.js captain-*.test.js`. Reran both second-hunt and faslane-service with additional depth-charge assertions, 16 passed.

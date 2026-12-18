@@ -1,0 +1,156 @@
+{
+  "sha256": "ad2c3b8ac2e331a461111dcda0ea5c3638d55309e501cf00a130de49de6b92fc",
+  "fixture": "1e96e50a8ff607eb33bc3657f0548fdf3f23c27bf6f40a2fb0407cbb5a5e073d",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-0",
+      "scale": 120,
+      "patch": false,
+      "hit": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "breach": "760b6c3b8a7a9b4d651ce6928391646ad9cfdad7f403b7eb1c8cd96d96c216d6",
+      "resumed": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "end": "AT SEA · 19 JUNE 1984 · 06:12:34 UTC\nCommand lost\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel · Target sunk\n12 min 34 s\nHMS Sable lost.\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNo further orders.\n\nNEW CAMPAIGN\nTitle screen",
+      "final": "a3e941e4a491983efd9114b9d2bea290750db6f31b11313d9ef1d30c5914d571",
+      "hint": "Commander Lynn · HMS Sable · Command lost"
+    },
+    {
+      "id": "1440-1",
+      "scale": 120,
+      "patch": true,
+      "hit": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "breach": "760b6c3b8a7a9b4d651ce6928391646ad9cfdad7f403b7eb1c8cd96d96c216d6",
+      "resumed": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "repair": "a7330fe54ed8856c83a9a8077f5202c4ce3f7fa845fe0f8e4f3859fd4371adb0",
+      "sealed": {
+        "time": "03:04",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Sable · Drive · Main crew clear\nBreach sealed in Drive.\nNo estimated arrival at East\nPumps off · Draining automatically",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "end": "FASLANE · 19 JUNE 1984 · 06:21:27 UTC\nOperation report\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel complete\n21 min 27 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen",
+      "final": "837bea23632fc098c733ba1d9b3c2b2e2c89be2a231f9f2fa95466c72c43d5e8",
+      "hint": "Commander Lynn · HMS Sable · Operation report"
+    },
+    {
+      "id": "1920-0",
+      "scale": 150,
+      "patch": false,
+      "hit": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "breach": "760b6c3b8a7a9b4d651ce6928391646ad9cfdad7f403b7eb1c8cd96d96c216d6",
+      "resumed": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "end": "AT SEA · 19 JUNE 1984 · 06:12:34 UTC\nCommand lost\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel · Target sunk\n12 min 34 s\nHMS Sable lost.\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNo further orders.\n\nNEW CAMPAIGN\nTitle screen",
+      "final": "a3e941e4a491983efd9114b9d2bea290750db6f31b11313d9ef1d30c5914d571",
+      "hint": "Commander Lynn · HMS Sable · Command lost"
+    },
+    {
+      "id": "1920-1",
+      "scale": 150,
+      "patch": true,
+      "hit": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "breach": "760b6c3b8a7a9b4d651ce6928391646ad9cfdad7f403b7eb1c8cd96d96c216d6",
+      "resumed": {
+        "time": "02:34",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nEstimated arrival at East · Skip unknown / Patch 21:16\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "repair": "a7330fe54ed8856c83a9a8077f5202c4ce3f7fa845fe0f8e4f3859fd4371adb0",
+      "sealed": {
+        "time": "03:04",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Sable · Drive · Main crew clear\nBreach sealed in Drive.\nNo estimated arrival at East\nPumps off · Draining automatically",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "end": "FASLANE · 19 JUNE 1984 · 06:21:27 UTC\nOperation report\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel complete\n21 min 27 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen",
+      "final": "837bea23632fc098c733ba1d9b3c2b2e2c89be2a231f9f2fa95466c72c43d5e8",
+      "hint": "Commander Lynn · HMS Sable · Operation report"
+    }
+  ],
+  "passed": true
+}
