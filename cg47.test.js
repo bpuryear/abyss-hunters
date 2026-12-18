@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2]]){
+for(const [model,label,count] of [['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -89,13 +89,13 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 
 for(const [model,axes] of [
   ['kidd',[0,0,0,0,1,-1]],['type21',[0,0,-1,1]],['bristol',[0,0,-1,1,-1,1]],
-  ['grisha',[0,0,0]],['petya',[0,0]]
+  ['grisha',[0,0,0]],['petya',[0,0]],['leander',[0,0,-1,1]],['kashin',[0,0,0,0]]
 ])test(model+' retains all stations in the middle distance band',()=>{
   const root=navalModel({model})
   const {batteries}=hulls[model]
   root.userData.detail(false)
   const {geometry:g,material}=root.children[0]
-  if(model!=='bristol')assert.ok(g.index.array instanceof Uint16Array)
+  assert.ok(g.index.array instanceof (hulls[model].vertices>65535?Uint32Array:Uint16Array))
   assert.equal(material.defines.ABYSS_ATLANTIC,1)
   assert.deepEqual(batteries.map(b=>b.side??0),axes)
   const visible=g.index.array.subarray(0,g.drawRange.count)

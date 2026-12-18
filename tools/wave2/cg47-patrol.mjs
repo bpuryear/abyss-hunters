@@ -9,9 +9,10 @@ import {chromium} from 'playwright-core'
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
 const kidd=model==='kidd'
-const royal=['bristol','type21'].includes(model)
-const soviet=['grisha','petya'].includes(model)
+const royal=['bristol','type21','leander'].includes(model)
+const soviet=['grisha','petya','kashin'].includes(model)
 const escort={
+  leander:['Leander',113.4,13.1,4],kashin:['Kashin',144,15.8,4],
   grisha:['Grisha III',71.2,10.15,3],petya:['Petya',81.8,9.2,2],
   type21:['Type 21',117,12.7,4],bristol:['Bristol',154.5,16.8,6],
   garcia:['Garcia',126.3,13.5,2],brooke:['Brooke',126.3,13.5,2],

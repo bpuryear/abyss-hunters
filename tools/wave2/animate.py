@@ -62,8 +62,8 @@ process.stdout.write(data)"""
 def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
-    british=name in ('type21','bristol')
-    soviet=name in ('grisha','petya')
+    british=name in ('type21','bristol','leander')
+    soviet=name in ('grisha','petya','kashin')
     ensign=soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox')
     folds=[sample(i/steps,1.5 if soviet else 2 if british else 1.9) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
