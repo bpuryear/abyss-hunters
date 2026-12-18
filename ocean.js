@@ -20,7 +20,7 @@ import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
 import {convoyHull,seaOrbit,seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
-import {writeSternPath} from './stern.js'
+import {writeSternPath,transitWash} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
 import {chaseRounds} from './models/chase-rounds.js'
 import {exteriorSubjects,sinkingDepth} from './playback.js'
@@ -351,6 +351,33 @@ vec3 reflectedSky(vec3 r){
  vec3 air=mix(vec3(.65,.72,.78),vec3(.19,.31,.43),1.-exp(-h*3.7));
  return mix(horizon,mix(air,vec3(.20,.25,.30),storm)+.4*glow,1.-exp(-h*10.));
 }
+// Projected foam in the surface material, measured from the waterline beam.
+// Low-frequency breakup stays in chart space as the camera follows the ship.
+float transitTrail(float along,float astern,float side,float beam,float run,
+                   float motion,vec2 chartPos,float detail){
+ float age=max(0.,astern/run);
+ float aft=max(0.,astern);
+ float spray=n(chartPos*.116+vec2(.14,-.18)*t);
+ float patchiness=n(chartPos*.048+vec2(-.07,.045)*t);
+ float fleck=.58*spray+.42*patchiness-.5;
+ // The two screw streams broaden and merge below the transom.
+ float heavy=smoothstep(6.,16.,beam);
+ float width=beam*(.5+age)+aft*.067;
+ float lane=beam*.38*(1.-smoothstep(0.,.24,age));
+ float core=1.-smoothstep(.0,width,abs(side-lane+width*fleck*.86));
+ float churn=core*smoothstep(-beam*.55,beam*.62,astern)*(1.-smoothstep(0.,.97,age));
+ // Broken crests peel away from the forebody. Leave dark water inboard.
+ float start=smoothstep(-.89,-.42,along);
+ float skirt=beam*(.85+.5*start+.29*clamp(along+.45,0.,1.45))+aft*.134;
+ float fringe=abs(side-skirt-beam*fleck*(.66+age));
+ float breaker=1.-smoothstep(0.,beam*(.53+.48*age),fringe);
+ // Larger waterplanes sustain a stronger outboard crest. As it ages
+ // break the crest into islands before the centre wash dissipates.
+ float pockets=smoothstep(.06,.59,patchiness-.34*age);
+ float wing=start*breaker*(1.-smoothstep(0.,.71,age))*mix(.19,1.,pockets);
+ wing*=mix(.46,.85,heavy)*(1.-.22*smoothstep(.1,1.1,along));
+ return motion*max(0.,(1.+fleck*.88+.32*(detail-.5))*(churn*mix(.74,1.,heavy)+wing));
+}
 float washTrail(int index,vec2 p,float beam,float motion,float detail){
  float best=0.;
  vec3 a=vec3(0.,0.,motion);
@@ -434,9 +461,10 @@ void main(){
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
      vec2 dp=uv-hull.xy;
-     // The longest wash extends 310 m astern and 115 m sideways
-     // (331 m diagonally). The straight tail ends at 190 m.
-     float reach=hull.w+350.;
+     // The original civilian path fits a 350 m radius about the stern.
+     // Transit has a longer taper and an extra margin for the outside crests.
+     float run=wakeProfile[i].z;
+     float reach=hull.w+max(350.,run+50.);
      if(dot(dp,dp)>reach*reach)continue;
      float cs=cos(hull.z),sn=sin(hull.z);
      float along=dot(dp,vec2(sn,cs))/hull.w;
@@ -445,7 +473,10 @@ void main(){
      float beam=wakeProfile[i].x;
      float motion=wakeProfile[i].y;
      float astern=(along-1.)*hull.w;
-     if(wakeProfile[i].z>0.){
+     if(run>1.){
+       if(along>-.9&&astern<run&&side<3.5*beam+.15*max(0.,astern))
+         foam+=transitTrail(along,astern,side,beam,run,motion,chartPos,detail);
+     }else if(run>0.){
        // Keep airborne spray distinct from hull wash in the group view.
        if(aerial>1.){
          vec2 gap=vec2(side,max(0.,abs(along)-.82)*hull.w);
@@ -469,7 +500,7 @@ void main(){
      float bow=smoothstep(-1.06,-.83,along)*(1.-smoothstep(-.8,-.15,along));
      foam+=bow*motion*(1.-smoothstep(.1,2.+beam*.38,shoulder))*(.37+.35*detail);
      float rim=.39+.42*motion+.35*(detail-.5);
-     if(aerial>1.&&wakeProfile[i].z>0.)rim*=mix(.14,1.,smoothstep(0.,.55,motion));
+     if(aerial>1.&&run==1.)rim*=mix(.14,1.,smoothstep(0.,.55,motion));
      if(i==breakerIndex)rim*=1.-motion*mix(.65,.22,smoothstep(-.46,.65,along));
      // Less white water along the low, rounded Oberon casing.
      if(wakeProfile[i].z<0.)rim*=.54;
@@ -1426,7 +1457,8 @@ export function createOcean(canvas){
        if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
          if(breaking)uniforms.breakerIndex.value=index
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
-         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:surfaced?-1:0)
+         const path=civilian?1:surfaced?-1:light?0:transitWash(c,unit)
+         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),path)
          if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
          uniforms.hullCount.value++
        }

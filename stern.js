@@ -76,3 +76,13 @@ export function writeSternPath(v,length,fraction,path,offset=0){
       Math.min(1,old.speed/12))
   }
 }
+
+// Scheduled surface traffic runs straight at a published speed. Its trailing
+// foam can use hull-local distance without a history or another simulation clock.
+// Return metres. Values 0, 1 and -1 in wakeProfile.z select the original paths.
+export function transitWash(contact,unit){
+  if(contact.role!=='Traffic'||contact.kind!=='ship'||contact.loss||!unit?.model||unit.kind!=='ship'||
+    !Number.isFinite(unit.length)||unit.length<2||!Number.isFinite(contact.speed)||contact.speed<=0)return 0
+  const scale=Math.min(1,contact.speed/12)
+  return Math.min(550,unit.length*1.65)*(.35+.65*scale)
+}
