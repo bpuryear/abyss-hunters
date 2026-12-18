@@ -1,0 +1,157 @@
+{
+  "vertical": false,
+  "priorBrief": false,
+  "scale": 120,
+  "pointer": true,
+  "browser": "156.0.8078.79",
+  "sha256": "3c56e3d43e2e06c2722fafbdfc59abdaba00874b1aaddc8a14fe069845a135f3",
+  "baseline": false,
+  "runs": [
+    {
+      "mode": "cold-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "stage": "start",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "second input during load",
+          "focus": "trackWeapon",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "return",
+          "focus": "trackWeapon",
+          "time": "00:56",
+          "paused": true,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "activate",
+          "focus": "trackWeapon",
+          "time": "00:56",
+          "paused": true,
+          "camera": "TARGET · KELDAVIEW 274° WCAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "last",
+          "focus": "pause",
+          "time": "00:57",
+          "paused": false,
+          "camera": "TARGET · KELDACAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "expiry",
+          "focus": "pause",
+          "time": "00:58",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "continue",
+          "focus": "external",
+          "time": "00:58",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "tabs": 8,
+      "spaceAfterReturn": true,
+      "inputs": [
+        {
+          "type": "click",
+          "detail": 1,
+          "target": "trackWeapon",
+          "exterior": false,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "click",
+          "detail": 1,
+          "target": "trackWeapon",
+          "exterior": false,
+          "track": "Return to Sable [Home]"
+        },
+        {
+          "type": "keydown",
+          "code": "Space",
+          "detail": 0,
+          "target": "trackWeapon",
+          "exterior": true,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "click",
+          "detail": 0,
+          "target": "trackWeapon",
+          "exterior": true,
+          "track": "View impact [W]"
+        }
+      ],
+      "added": [],
+      "count": 6,
+      "sha256": "ad2cd88aaf9f3810ab67fec18a3ea14de9af0ba14b690bd184ae7ee43311faf4",
+      "weapons": "Sable · Weapons\nClose\nObjective · Sink Kelda\n5 torpedoes · 1 VLS (Kelda only)\nOrder · Kelda\nTrack · 134 s left\nSingle · Ready to launch\nLaunch uses 1 torpedo\nStand down · Keep round\nLaunch · Kelda"
+    }
+  ],
+  "errors": [],
+  "sources": {
+    "/assets/index-AW5p2UGk.js": "be03f7f41c05fea4cb3144492ed4e9e96332a534bb9ab3c8fa51baf9d2e39a79",
+    "/assets/weathering-CB39994t.js": "3cbee3231627fa1099889b1fbf2f41a2c82eded4b2a68c382ff846c0f4a028b8",
+    "/assets/historical-CeHbJzf3.js": "fcdc1ca212e45ea0d54d6ba3e8640e6c113b792fd1563edc8e9b462946f491d7",
+    "/assets/three.module-Dcbj-bkz.js": "ff8d2693deb85f3107947c50bb68802a4b72346b16ad8ca29c58897887c2d443",
+    "/assets/ocean-k2LZBRxG.js": "8608fcc399c44a4726251918d9bc3e213efe553c075f60949572c497f3ea7793"
+  },
+  "passed": true
+}

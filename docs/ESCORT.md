@@ -1771,3 +1771,26 @@ Compare [keyboard Orders](evidence/fleet-preparation/1440-selectedBrief.jpg) wit
 The [preparation replay](evidence/fleet-preparation/report.json) checked all three enabled buttons, Escape focus, paused time and saved state across briefing inspection. Both prelaunch and both postlaunch journal hashes match the control. 165 targeted tests passed.
 
 The [campaign replay](evidence/fleet-preparation/return.json) checked the local sighting at 00:12 before and after Fleet acceptance, Continue, departure and the restored second patrol on the same offline build.
+
+## What does Space do after a delayed return?
+
+For #102, hold the ocean module while the paused captain at 00:56 issues two camera inputs. Release the download, wait for Sable and press Space without moving focus. Record trusted keydown and click events separately from saved patrol commands. Two outcomes repeat across both weapon types.
+
+| Input during loading | Focus when Sable appears | Space at 00:56 | Torpedo | VLS |
+| --- | --- | --- | --- | --- |
+| W twice | Break off | One withdrawal, round retained | [Trace](evidence/cold-space/tk.json) | [Trace](evidence/cold-space/vk.json) |
+| Two camera clicks | View impact | Impact reopens, zero patrol orders | [Trace](evidence/cold-space/tp.json) | [Trace](evidence/cold-space/vp.json) |
+
+Compare [keyboard return](evidence/cold-space/x.jpg) with [after Space](evidence/cold-space/tk.jpg), and [pointer return](evidence/cold-space/y.jpg) with [after Space](evidence/cold-space/vp.jpg). Two independent Astra readers of the pointer return predicted that Space would resume time. Both cited the play icon. One also read the keyboard return and correctly predicted withdrawal from the offset focus ring. These stills establish a prediction error in the pointer case. They cannot measure accidental withdrawal in motion. Ask human players what they expect before pressing Space. Speech, GPU loss and M2 performance remain open.
+
+Native controls are unchanged. Both paths stay paused with the same helm. The test then explicitly resumes through 00:58, saves and checks Continue. The two withdrawal hashes match the [torpedo](evidence/impact-commit/t-direct.json) and [VLS](evidence/impact-commit/v-direct.json) direct activations. The two camera-only hashes match the [torpedo](evidence/impact-commit/t-idle.json) and [VLS](evidence/impact-commit/v-idle.json) idle controls. 114 targeted tests passed.
+
+Run `npm run build` for the split production assets. The test holds the real ocean request using Playwright routing. Use the following commands for each mode.
+
+```sh
+for mode in cold cold-pointer
+do
+  COMMIT_CASE=$mode OUT=results/t-$mode node tools/impact-status.mjs --space-after-return
+  COMMIT_CASE=$mode WIDTH=1920 HEIGHT=1080 SCALE=150 OUT=results/v-$mode node tools/impact-status.mjs --space-after-return --vls
+done
+```

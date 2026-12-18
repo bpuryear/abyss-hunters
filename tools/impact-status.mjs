@@ -14,6 +14,8 @@ const scale=Number(process.env.SCALE||120)
 const out=process.env.OUT||'results/impact-status'
 const commit=process.env.COMMIT_CASE
 const coldReturn=commit==='cold' || commit==='cold-pointer'
+const spaceAfterReturn=process.argv.includes('--space-after-return')
+if(spaceAfterReturn)assert.ok(coldReturn&&!process.argv.includes('--prior-loading'))
 const loading=coldReturn||['delayed','refocus','failed','newer'].includes(commit)
 const priorLoading=process.argv.includes('--prior-loading')
 const root=process.env.DIST||'dist'
@@ -271,7 +273,7 @@ try{
       assert.fail('Tab did not reach '+id)
     }
     assert.ok(loading||['settled','tab','direct','rapid','pointer','weapons','idle'].includes(commit))
-    const deliberate=['settled','tab','direct'].includes(commit)
+    const deliberate=['settled','tab','direct'].includes(commit)||spaceAfterReturn&&!pointer
     const from=commit==='weapons'?'ownWeapons':['tab','refocus','newer'].includes(commit)?'patrolTaskNow':'breakOff'
     row.tabs=await tabTo(from)
     assert.ok((await sample('start')).offered)
@@ -357,7 +359,15 @@ try{
       assert.equal(home.focus,click?'trackWeapon':commit==='tab'?'breakOff':from)
       if(commit==='settled'||commit==='weapons')await p.screenshot({path:out+'/return.jpg',quality:88})
     }
-    if(deliberate||commit==='weapons'){
+    if(spaceAfterReturn){
+      assert.equal(await packet(),original)
+      row.spaceAfterReturn=true
+      await key('Space')
+      const after=await sample('activate')
+      assert.equal(after.offered,pointer)
+      assert.match(after.camera,pointer?/Impact camera/:/Sable/i)
+      await p.screenshot({path:out+'/activated.jpg',quality:88})
+    }else if(deliberate||commit==='weapons'){
       await key(commit==='tab'?'Enter':'Space')
       const after=await sample('activate')
       assert.equal(after.offered,!deliberate)
@@ -370,7 +380,13 @@ try{
     const clicks=row.inputs.filter(e=>e.type==='click')
     assert.equal(clicks.filter(e=>e.target==='breakOff').length,deliberate?1:0)
     if(coldReturn){
-      const toggles=row.inputs.filter(e=>pointer?e.type==='click'&&e.target==='trackWeapon':e.code==='KeyW')
+      if(spaceAfterReturn){
+        const target=pointer?'trackWeapon':'breakOff'
+        assert.deepEqual(row.inputs.slice(-2).map(e=>[e.type,e.target,e.code||e.detail]),
+          [['keydown',target,'Space'],['click',target,0]])
+      }
+      const beforeSpace=spaceAfterReturn?row.inputs.slice(0,-2):row.inputs
+      const toggles=beforeSpace.filter(e=>pointer?e.type==='click'&&e.target==='trackWeapon':e.code==='KeyW')
       assert.deepEqual(toggles.map(e=>e.exterior),[false,false])
       assert.deepEqual(toggles.map(e=>e.track),['View impact [W]',priorLoading?'View impact [W]':'Return to Sable [Home]'])
     }else if(commit==='pointer'){
