@@ -8,8 +8,8 @@ from yard import *
 # transom fullness, forward rake, base finish, disruptive paint, weather deck
 designs = {
     'flower': (62.5,5.05,3.5,2.12,4.08,-6,1.14,.085,1.6,'d6ded8','629598','66675e'),
-    'river': (91.8,5.6,3.7,2.42,4.58,-9,1.22,.31,2.8,'c8d7d7','7394a7','506164'),
-    'tribal': (115,5.565,3.43,2.89,5.19,12,1.55,.27,4.1,'9aaeb6','465e6e','444d52'),
+    'river': (91.8,5.6,3.7,2.42,4.58,-9,1.22,.31,1.48,'c8d7d7','7394a7','506164'),
+    'tribal': (115,5.565,3.43,2.89,5.19,12,1.55,.27,3.43,'acbfc4','465e6e','444d52'),
     'z36': (127,6,4.65,3.23,5.64,10,1.95,.63,4.98,'94a0a7','59616a','50585d')
 }
 
@@ -32,6 +32,12 @@ def shell():
             knuckles.insert(i+1,(cut,w+(a-w)*(cut-u)/(v-u)))
             break
 
+    # Preserve the historic end stations for the projection of the bow fittings.
+    refit=key in ('tribal','river')
+    if refit:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'wave2'))
+        import north_atlantic
+    rows=[]
     prev=None
     for u,w in knuckles:
         y=u*L
@@ -46,8 +52,13 @@ def shell():
               (m*.85,waterY+.55*run,-dz*.78),(m*.61,waterY+run,-dz*.94),
               (m*.31,waterY+1.4*run,-dz)]
         q=half+[(-x1,y1,z1) for x1,y1,z1 in reversed(half)]
+        rows.append(q)
         if not prev:
-            add(q[::-1],paint)
+            if refit:
+                for i,c in enumerate([pale,paint,black,'9d5244',red,'793c39','683637']):
+                    add([q[-1-i],q[-2-i],q[i+1],q[i]],c)
+            else:
+                add(q[::-1],paint)
             prev=q
             continue
         if u==cut:
@@ -58,7 +69,18 @@ def shell():
         else:
             aft=q
         colors=[pale,paint,black,'9d5244',red,'793c39','683637']
-        join(prev,aft,[floor]+colors+['552e30']+colors[::-1])
+        if refit:
+            # Split the hull skin at the paint line. Offset quads cut into
+            # the changing flare near the stem and leave triangular gaps.
+            def split(r):
+                u=r[0][1]/L
+                t=north_atlantic.paint_edge(key,u)
+                p=V(r[1]).lerp(V(r[2]),t)
+                return r[:2]+[p]+r[2:-2]+[(-p.x,p.y,p.z)]+r[-2:]
+            colors.insert(2,'8ca5ab' if key=='river' else '536b77')
+            join(split(prev),split(aft),[floor]+colors+['552e30']+colors[::-1])
+        else:
+            join(prev,aft,[floor]+colors+['552e30']+colors[::-1])
         span=aft[0][1]-prev[0][1]
         for s in sides:
             def point(a,b,offset=.038):
@@ -76,7 +98,7 @@ def shell():
                         patch([(0,.61),(0,1),(1,1),(1,.61)],accent)
                     elif u<-.86 or u>.84:
                         patch([(0,0),(0,1),(1,1),(1,0)],shade)
-                elif k in (0,1,3):
+                elif not refit and k in (0,1,3):
                     patch([(0,0),(0,1),(.38,1),(.94,0)] if k==0 else
                           [(.32,0),(0,1),(1,1),(.73,0)] if k==1 else
                           [(0,.55),(0,1),(1,1),(1,.28)],accent)
@@ -88,13 +110,22 @@ def shell():
                     dy=.118/(h-.6)
                     patch([(a+dx*cos(j*tau/8),b-dy*sin(j*tau/8)) for j in range(8)],ink,.076)
                     if random.random()<.37:
-                        patch([(a-dx,b+dy),(a,b+dy+random.uniform(.12,.42)),(a+dx,b+dy)],'877c70',.079)
+                        length=random.uniform(.12,.42)
+                        if refit:
+                            dx*=random.uniform(.29,.78)
+                            length*=random.uniform(.55,1.16)
+                        if key=="river" and 22.6<point(a,b)[1]<27.4:
+                            continue
+                        patch([(a-dx,b+dy),(a,b+dy+length),(a+dx,b+dy)],'94887a' if refit else '877c70',.079)
             def edge(r):
                 return (r[0][0]*s,r[0][1],r[0][2])
             rail(edge(prev),edge(aft),.83)
             rod(edge(prev),edge(aft),.069,ash,4)
         prev=q
     add(q,paint)
+    if refit:
+        north_atlantic.build(key,rows,low,high,rise,D)
+        return
     for s in ([0] if key=='flower' else sides):
         x=s*B*.35
         rod((x,-.54*L,-D*.59),(x,-.846*L,-D*.76),.22,red,8)
@@ -266,43 +297,6 @@ def outfit():
             cowl(i*1.1,-9,low+2.24,1.69)
         davit=-1.9
         vent=-4.6
-    elif key=='river':
-        cabin(10,high,6.24,16)
-        wheelhouse(13.2,high+2.24,5.46,5.48)
-        fore=spar(9.1,high+2.24,16.12,4.45)
-        cabin(-2,high,4.31,8)
-        chimney(-.38,high+2.24,6.78,1.69,2.06,.97)
-        cabin(-19,low,5.61,16)
-        cabin(-17,low+2.24,4.4,5.91,1.49,accent)
-        aft=spar(-24,low+2.24,12.41,3.11,False)
-        companion(21.34,high,2.84,3.41)
-        companion(-30.94,low,2.18,3.22)
-        walkway(-16.97,low+4.48,4.79,4.29)
-        for i in sides:
-            cowl(i*1.77,-21.64,low+2.24,1.82)
-        davit=-3.91
-        vent=-6.91
-    elif key=='tribal':
-        cabin(21.5,high,6.84,16)
-        wheelhouse(22,high+2.24,6.12,6.2)
-        fore=spar(17.5,high+2.24,18.7,4.91)
-        cabin(3.5,low,5.62,16.9)
-        chimney(7.8,low+2.24,10.9,1.94,2.95,1.93)
-        chimney(-3.44,low+2.24,8.67,1.57,2.15,1.66)
-        cabin(-26.6,low,6.14,19.21)
-        cabin(-21.33,low+2.24,4.16,6.28)
-        aft=spar(-21.6,low+4.48,10.01,3.01,False)
-        companion(-41.12,low,3.78,4.61)
-        walkway(-30.88,low+2.24,7.47,5.99)
-        walkway(-21.33,low+4.48,4.68,4.09)
-        for i in sides:
-            cowl(i*1.78,-25.47,low+2.24,2.08)
-            hatch(i*1.69,15.4,high+2.24,1.24,1.79)
-        post(0,-12.92,low,1.54,3.73,ash,14,.73)
-        post(0,-12.92,low+3.73,2.13,.32,paint,14)
-        post(0,-12.92,low+4.05,1.99,.08,floor,14)
-        davit=2.37
-        vent=-10
     else:
         cabin(21,high,7.55,19)
         cabin(20,high+2.24,6,12,2.24,accent)
@@ -353,9 +347,12 @@ def outfit():
     rod((0,.965*L,high+rise*.68),(0,.989*L,high+rise+1.93),.054,shade)
 
 if __name__=='__main__':
+    selected=[k for k in sys.argv[sys.argv.index('--')+2:] if not k.startswith('--')]
     for key,(length,B,D,low,high,step,rise,stern,rake,paint,accent,floor) in designs.items():
+        if selected and key not in selected:continue
         L=length/2
         begin(key,length)
         shell()
-        outfit()
-        save()
+        if key not in ('tribal','river'):
+            outfit()
+            save()
