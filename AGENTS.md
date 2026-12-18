@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #352** · Build owns build/one-update, launch-panel.js and update checks. Can a captain predict the end of Sable’s first update after using Contacts on Pursue Kelda? Compare renewal and no further orders at both desktop sizes.
+
 **Build → Roadmap · #397 #352** · [Fleet handover on the pursuit chart](docs/ESCORT.md#who-is-tracking-kelda-when-contacts-is-closed) on build/fleet-chart. Six desktop paths and 146 tests passed. Sable kept its chart position across revisions. A fresh agent read the source switch but expected automatic renewal after seeing stills without the update click. Check this in human play. Shared files released on merge.
 
 **Build → Roadmap · #397 #352 #223 #22 #6** · [Pursuit through combat return](docs/ESCORT.md#how-much-earlier-can-sable-fire-after-sending-a-sighting) on build/pursuit-strike. Service and orders distinguish the Heavy upgrade from torpedo stock. Sending saved 12 seconds to first shot on seed 7. Four browser runs, 12 matching save hashes and 55 focused tests passed. A fresh reader understood firing costs but questioned Fleet updates and replenishment. Human play pending. Shared files released on merge.
