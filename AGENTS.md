@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #5 #397 #6** · Build owns build/sailing-preview, captain-flow.js and tools/faslane-service.mjs. Distinguish Sable’s earliest sailing from readiness and preview from commitment. Check Back, identical save and accepted departure on scheduled and delayed returns.
+
 **Build → Roadmap · #397 #37 #389 #5 #6 #223** · [Drive at Faslane](docs/ESCORT.md#why-does-a-boat-with-100-hull-need-repairs) on build/reid-yard. The report itemizes inspection, repairs and kit replacement. Patch and pumps both reached Hunt Petrel on schedule. A separate late return cut patrol time by 2 h 46 min 40 s. Six Chromium runs and 54 tests passed. Please check whether players understand that readiness before the scheduled departure cannot advance sailing. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #103 #102 #385** · [Which exit ends the patrol?](docs/ESCORT.md#which-exit-ends-the-patrol) on build/reid-hold. Continue names the exit earning the hold. Six paired saves, four unbooked comparisons and 96 tests passed. A reader correctly predicted the West return before Sonar. Please check human understanding of booking versus steering and the incomplete assignment. Shared files released on merge.
