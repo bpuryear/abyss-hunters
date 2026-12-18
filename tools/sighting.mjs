@@ -18,7 +18,8 @@ const oldBrief=process.argv.includes('--old-brief')
 const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
-const outgoing=process.argv.includes('--outgoing')
+const paired=process.argv.includes('--paired'),oldPreview=process.argv.includes('--old-preview')
+const outgoing=paired||process.argv.includes('--outgoing')
 const late=process.argv.includes('--late')
 const preparing=process.argv.includes('--preparing')
 const prior=process.argv.includes('--prior-brief')
@@ -44,17 +45,19 @@ function checkpoints(mission){
   while(s.time<12)tick()
   assert.equal(s.battle.reportUntil.C05,192)
   issue('select','C05')
+  const start=paired?checkpoint():null
   if(outgoing){
     issue('prepare',mission==='sweep'?'single':'vls')
     while(s.time<s.battle.prepared.readyAt)tick()
   }else if(late)while(s.time<17)tick()
   const submitAt=s.time
-  const initial=checkpoint()
+  const initial=start??checkpoint()
   if(outgoing)issue('fire')
   else if(preparing)issue('prepare','single')
+  const unsent=paired?checkpoint():null
   issue('submitSighting','C05')
   const accepted=checkpoint()
-  if(preparing||outgoing)return {initial,accepted,inputs,submitAt}
+  if(preparing||outgoing)return {initial,accepted,inputs,submitAt,unsent}
   issue('guide')
   while(s.time<2000&&s.battle.plan.seconds!==s.goal.hold-1)tick()
   assert.equal(s.battle.plan.seconds,s.goal.hold-1)
@@ -63,10 +66,10 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
-  const {initial,accepted,returning,inputs,time,submitAt}=checkSources
+  const {initial,accepted,returning,inputs,time,submitAt,unsent}=checkSources
     ?{initial:(await readFile('docs/evidence/sighting/'+mission+'-pursuit.json','utf8')).trim()}
     :checkpoints(mission)
   const run={width,height,scale,method,mission,inputs}
@@ -119,7 +122,7 @@ async function play(width,height,scale,method){
       assert.match(text,mission==='sweep'?/Your torpedo · Kelda · Report in 36 s/:/VLS in flight · Kelda · Report in 24 s/)
       assert.match(text,/Track weapon/)
       if(oldOrders)assert.doesNotMatch(text,/unsent|Fleet accepted/)
-      else if(stage==='local')assert.match(text,/unsent.*Send Kelda sighting to Fleet/)
+      else if(stage==='local'||stage==='unsentReload')assert.match(text,/unsent.*Send Kelda sighting to Fleet/)
       else{
         assert.ok(text.includes('Fleet accepted Kelda sighting from 00:12 · Accepted at '+clock(submitAt)))
         assert.doesNotMatch(text,/unsent|Send Kelda/)
@@ -388,17 +391,60 @@ async function play(width,height,scale,method){
     assert.ok(await button.isDisabled())
     assert.equal(await raw(),packet)
   }
+  async function saveAndPreview(stage,expected){
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    assert.equal(await raw(),expected)
+    await p.reload()
+    const entry=p.locator('#continueCareer:visible')
+    if(method==='pointer')await entry.hover()
+    else await entry.focus()
+    await p.waitForSelector('#continueCareer.preferred')
+    run[stage]=await p.innerText('#menuHint')
+    console.log(stage,run[stage])
+    const hint=p.locator('#menuHint')
+    assert.ok(await hint.evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return r.bottom<=innerHeight&&r.right<=innerWidth&&el.scrollHeight<=el.clientHeight+1
+    }))
+    if(oldPreview)assert.doesNotMatch(run[stage],/Kelda sighting/)
+    else assert.ok(run[stage].endsWith('Kelda sighting · '+(stage==='privatePreview'?'Unsent':'Fleet accepted')))
+    await shot(stage)
+    const replay=(await slot()).replay
+    assert.equal(replay.state.time,submitAt)
+    assert.equal(replay.state.battle.pending-submitAt,mission==='sweep'?36:24)
+    await resume(submitAt)
+    return replay.inputs
+  }
   try{
     if(magazine)return await weaponsFirst()
     if(checkSources)return await sources()
+    if(paired)await p.clock.install({time:new Date('2026-01-01')})
     await p.goto(url)
-    await resume(submitAt)
+    if(paired)await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    await resume(paired?12:submitAt)
     if(preparing||outgoing){
       await use('#ownWeapons')
+      if(paired){
+        await use(mission==='sweep'?'[data-act=prepareSingle]':'[data-act=prepareVls]')
+        await p.keyboard.press('n')
+        for(let i=0;i<25&&!await p.isVisible('[data-act=pause].active');i++)await p.clock.fastForward(500)
+        assert.equal(await p.innerText('#clock'),clock(submitAt))
+        assert.ok(await p.isVisible('[data-act=pause].active'))
+      }
       await use(outgoing?'[data-act=fire]':'[data-act=prepareSingle]')
       await use('#closeWeapons')
     }
     await brief('local')
+    if(paired){
+      run.privateInputs=await saveAndPreview('privatePreview',unsent)
+      run.privateJournal=createHash('sha256').update(unsent).digest('hex')
+      await store('unsent',unsent)
+      await brief('unsentReload')
+      assert.equal(run.unsentReload,run.local)
+    }
     await use('#contactToggle')
     assert.match(await button.innerText(),/Send Kelda sighting/i)
     assert.ok(await button.isEnabled())
@@ -410,13 +456,19 @@ async function play(width,height,scale,method){
     await shot('accepted')
     await use('#deskClose')
     await brief('sent')
-    await p.keyboard.press('Escape')
-    await use('[data-act=leaveCareer]')
-    await use('[data-act=saveCaptainExit]')
-    await p.waitForSelector('#continueCareer')
-    assert.equal(await raw(),accepted)
-    await p.reload()
-    await resume(submitAt)
+    if(paired){
+      const actual=await saveAndPreview('acceptedPreview',accepted)
+      assert.equal(run.acceptedPreview,oldPreview?run.privatePreview:run.privatePreview.replace('Unsent','Fleet accepted'))
+      assert.deepEqual(actual,[...run.privateInputs,[submitAt,'submitSighting','C05']])
+    }else{
+      await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer')
+      assert.equal(await raw(),accepted)
+      await p.reload()
+      await resume(submitAt)
+    }
     await brief('sentReload')
     assert.equal(run.sent,run.sentReload)
     await use('#contactToggle')

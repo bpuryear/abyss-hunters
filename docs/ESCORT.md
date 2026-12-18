@@ -1838,3 +1838,16 @@ The comparison stills predate the final restriction to the patrol interface, whe
 | Tab to Break off and Enter | [120%](evidence/impact-keycap/t-tab.json) | [150%](evidence/impact-keycap/v-tab.json) |
 
 All eight revised journals and two old controls matched their corresponding no-camera saves at 00:58 and after Continue. Camera activations issued zero patrol orders. Each deliberate withdrawal recorded exactly one Break off at 00:56. 124 targeted tests passed.
+
+## Does Continue distinguish the two sighting decisions?
+
+#397 #352 #22 #6 #102 · The [previous Continue preview](evidence/unsent-continue/before.jpg) was identical for both decisions on both departures. An independent Astra reader could not tell if Fleet had received the report. With the new previews they identified each state correctly and understood that a hit was still unconfirmed. This was one blind reading of three 1440 stills.
+
+| Reid, seed 7 | Sable kept the sighting | Fleet received it | Weapon outcome pending |
+| --- | --- | --- | --- |
+| Free patrol, 00:16 | [Preview](evidence/unsent-continue/1440-privatePreview.jpg) · [Save](evidence/unsent-continue/sweep-unsent.json) | [Preview](evidence/unsent-continue/1440-acceptedPreview.jpg) · [Save](evidence/unsent-continue/sweep-accepted.json) | Single, 36 s |
+| Intercept Kelda, 00:20 | [Preview](evidence/unsent-continue/1920-privatePreview.jpg) · [Save](evidence/unsent-continue/raider-unsent.json) | [Preview](evidence/unsent-continue/1920-acceptedPreview.jpg) · [Save](evidence/unsent-continue/raider-accepted.json) | VLS, 24 s |
+
+Start at 00:12 with Kelda selected. Prepare a round, advance with N, launch manually and save without submitting. Continue, check Battle orders, submit once, save and Continue again. All four hashes matched the previous build. Each pair differs by exactly one submitSighting command at the same paused second. Contacts disables further submission. The preview omits routine sighting status during urgent crew calls. Accepted receipts survive local track expiry. The stale unsent reminder disappears.
+
+Run `npm run build && npm run offline && OUT=results/unsent-new node tools/sighting.mjs --paired`. For the [control](evidence/unsent-continue/control.json) set BUILD to offline HTML from 6fee779b, change OUT and add --old-preview. The [new run](evidence/unsent-continue/report.json) used keyboard activation at 1440×900 120% and pointer activation at 1920×1080 150%. Both use keyboard time and dismissal controls. Four test cases failed before the change and 205 targeted tests passed after it. Human play, native speech and M2 performance remain open.

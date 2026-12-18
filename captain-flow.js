@@ -1,4 +1,5 @@
 import {recentPatchNotice} from './review.js'
+import {localKeldaReport} from './contact-watch.js'
 import {preparedSummary} from './launch-panel.js'
 import {crewAssignment} from './integrity.js'
 import {evadeSeconds} from './incoming-watch.js'
@@ -189,13 +190,20 @@ export function warHint({career,replay,reports}){
   const status=b.plan.seconds&&incompleteAssignment(b)?' incomplete':''
   // The booked lane can differ from the circle earning return credit.
   const progress=returnProgress(s)
+  const notice=recentPatchNotice(s,replay.review??[])
+  // An accepted sighting remains on file after the local track expires.
+  let sighting=''
+  if(b.committed&&work.some(job=>job.shown)&&!threats.length&&!withdrawn&&!notice){
+    if(b.career.sighting)sighting='Kelda sighting · Fleet accepted'
+    else if(localKeldaReport(s))sighting='Kelda sighting · Unsent'
+  }
   return [
     boat+warOrders[b.career.mission].title+status+' · '+campaignStamp(s),
     ...threats,preparedSummary(s),
     ...summary,patrolRemaining(s),
     withdrawn&&!holdExplained&&'Hold fire until port',
     progress&&progress+' to end patrol via '+s.goal.name,jobs.join(b.pending?'\n':' · '),
-    recentPatchNotice(s,replay.review??[])
+    notice,sighting
   ].filter(Boolean).join('\n')
 }
 

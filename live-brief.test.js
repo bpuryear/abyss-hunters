@@ -1,3 +1,4 @@
+import {warHint} from './captain-flow.js'
 import {weaponTrack} from './weapon-track.js'
 import {battleAdvice} from './launch-panel.js'
 import test from 'node:test'
@@ -65,6 +66,7 @@ function savedBattle(file){
   const raw=readFileSync(new URL('./docs/evidence/'+file+'.json',import.meta.url),'utf8')
   return loadCaptain({getItem:()=>raw}).replay.state
 }
+const titlePreview=state=>warHint({career:{name:'Reid'},replay:{state}})
 function briefing(s){
   const {alert,lines}=battleAdvice(s)
   return [alert?.title,alert?.detail,...lines].join(' ')
@@ -366,6 +368,7 @@ for(const file of ['escort-choice/early-before','watch-hunt/before'])test('urgen
     assert.equal(launched.alert.tone,'danger')
     assert.match(launched.lines[0],/Your torpedo · Kelda · Report in/)
     assert.doesNotMatch(launched.lines.join(' '),/unsent|Send Kelda|Fleet accepted/)
+    assert.doesNotMatch(titlePreview(state),/Kelda sighting/)
   }
   assert.deepEqual(battleAdvice(s),battleAdvice(unsent))
 })
@@ -400,6 +403,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' launch keeps Fleet submis
   while(s.time<b.prepared.readyAt){step(s);respond(s)}
   assert.ok(order(s,'fire'))
   const before=structuredClone(s)
+  const preview=titlePreview(s)
+  assert.match(preview,/Kelda · Report in [0-9]+ s\nKelda sighting · Unsent/)
   const pending=battleAdvice(s).lines
   assert.match(pending[0],/Kelda · Report in/)
   assert.match(pending[1],/Track weapon/)
@@ -411,9 +416,27 @@ for(const kind of ['single','heavy','vls'])test(kind+' launch keeps Fleet submis
   b.selected='C05'
   assert.ok(order(s,'submitSighting','C05'))
   assert.ok(!order(s,'submitSighting','C05'))
+  assert.equal(titlePreview(s),preview.replace('Unsent','Fleet accepted'))
   const accepted=battleAdvice(s).lines
   assert.deepEqual(accepted.slice(0,-1),pending.slice(0,-1))
   assert.match(accepted.at(-1),/Fleet accepted Kelda sighting from 00:12 · Accepted at/)
   assert.doesNotMatch(briefing(s),/unsent|Send Kelda/)
   assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+})
+
+test('Continue never invites a duplicate or a stale report during flight',()=>{
+  const s=savedBattle('sighting/sweep-pursuit'),b=s.battle
+  b.selected='C05'
+  assert.ok(order(s,'prepare','single'))
+  while(s.time<b.prepared.readyAt){step(s);respond(s)}
+  assert.ok(order(s,'fire'))
+  assert.doesNotMatch(titlePreview(s),/Kelda sighting/)
+  assert.ok(order(s,'updateContact','C05'))
+  while(b.observation){step(s);respond(s)}
+  assert.match(titlePreview(s),/Kelda sighting · Unsent/)
+  const sent=structuredClone(s)
+  assert.ok(order(sent,'submitSighting','C05'))
+  for(const state of [s,sent])state.battle.reportUntil.C05=state.time
+  assert.doesNotMatch(titlePreview(s),/Kelda sighting/)
+  assert.match(titlePreview(sent),/Kelda sighting · Fleet accepted/)
 })
