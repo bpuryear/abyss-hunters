@@ -5,12 +5,12 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='3a20bc7fe13550b6f9406806f43be3afb03f1021'
+const base='422ddaa568c6ce57f4e1f6a68737afbe586a32d1'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='17c1eff4fdea2bd67a3c8326951f1656723ac0f0' // #406
+const wave='10459e7d2123c939a39610acbaa4fadf33b98452' // #406 → #410 → #412 → #414
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
-const escort='30721fadba2f37b42ce56b17a8ddf440487c2dd2' // #407
+const escort='a9dbd4f9dc3adfbdfa9a972061fc7e0e2f007366' // #407 → #408
 const rebuild=process.argv[3]==='--blender'
 assert(process.argv.length===(rebuild?4:3),'node tools/fleet-preview.mjs NEW_DIRECTORY [--blender]')
 const out=resolve(process.argv[2])
@@ -48,7 +48,7 @@ const original=register(base),fleet=register(wave)
 assert.equal(Object.keys(original).length,38)
 assert.equal(Object.keys(fleet).length,63)
 for(const [id,hull] of Object.entries(original))assert.deepEqual(fleet[id],hull,id)
-for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',6]]){
+for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',7]]){
   const incoming=register(ref)
   assert.deepEqual(Object.keys(incoming),Object.keys(original))
   let replaced=0
@@ -66,12 +66,14 @@ for(const [id,hull] of Object.entries(fleet))
   assert(!(hull.screws&&hull.batteries),id)
 
 mkdirSync(out)
-archive(base,':(exclude)docs')
+archive(base,...git('ls-tree','--name-only','-z',base).toString().split('\0').filter(path=>path&&path!=='docs'))
 // Historical saves consumed by the full Node suite on this base.
 archive(base,...[
   'core85/checkpoint85*.txt','core86/hold.txt','core97/wait.txt','core99/*99.txt',
   'captain-credit/report.json','core122/queue/queue.json','core197/trips.json',
   'core199/journeys.json','incoming-watch/evade-after.json','incoming-watch/close.json','morrow-history/report.json',
+  'faslane-stand-down/empty*.json',
+  'sable-next-hunt/empty.json','sable-next-hunt/empty-reverse.json',
   'morrow-passage/comparison.json','morrow-survey/report.json','port-relief/legacy.json',
   'recorder-recovery/legacy.json','recorder-recovery/reid.json','second-patrol/m.json',
   'service-ledger/report.json','late-return/report.json','lost-command/report.json'
@@ -80,6 +82,9 @@ symlinkSync(modules,join(out,'node_modules'),'dir')
 patch(wave,'index.html','main.js','ocean.js','weathering.js','naval-register.js',
   'naval-register.test.js','four-eras-reload.test.js','models/pennant.js','models/pennant.json',
   'models/ensign.js','models/packed.js','cg47.test.js','cvn68.test.js')
+// Ugra's corrected length also changes the register and scheduler.
+// Keep its original crossing interval so old patrols resume intact.
+patch(escort,'naval-register.js','naval-register.test.js','traffic.js')
 patch(north,'models/transit-screws.js','northern-four.test.js','tools/check-naval.mjs')
 patch(escort,'models/deck-batteries.js','eastern-batteries.test.js','us-batteries.test.js','tools/pack-mesh.mjs')
 apply(git('diff','-U1',cruiser,wave,'--','tools/pack-mesh.mjs'))
@@ -130,13 +135,14 @@ if(rebuild){
       ...extra],{cwd,stdio:'inherit'})
   }
   author(wave,'wave',[
-    ['wave2/decks'],['wave2/cruisers'],['wave2/cg47-clearance','ticonderoga','nimitz'],
-    ['wave2/northern'],['wave2/escorts'],['wave2/inshore'],['wave2/animate',join(dest,'animated')]
+    ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
+    ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox'],
+    ['wave2/inshore'],['wave2/animate',join(dest,'animated')]
   ])
   author(north,'north',[['eras/iceboats']])
   author(escort,'escort',[
     ...['east','us','uk'].map(f=>['atlantic12/tools/'+f+'_escorts']),
-    ['eastern-clearance'],['us-clearance','perry','spruance','type42','type22']
+    ['eras/ugra'],['eastern-clearance'],['us-clearance','perry','spruance','type42','type22','ugra']
   ])
   archive(wave,'tools/wave2/check.mjs')
   archive(north,'tools/northern-parity.mjs')

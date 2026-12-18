@@ -63,7 +63,13 @@ try{
     nimitz:['Phalanx · Port fwd','Sea Sparrow · Port fwd','Phalanx · Port aft',
       'Sea Sparrow · Stbd fwd','Sea Sparrow · Stbd aft','Phalanx · Stbd aft','U.S. ensign'],
     perry:['Air search','Surface search'],
-    spruance:['Surface search','Air search']
+    spruance:['Surface search','Air search'],
+    kidd:['Mk 45 · Bow','Mk 26 · Bow','Mk 26 · Aft','Mk 45 · Aft','Phalanx · Stbd','Phalanx · Port','U.S. ensign'],
+    adams:['Mk 42 · Bow','Mk 42 · Aft','Mk 11','U.S. ensign'],
+    knox:['Mk 42','Mk 25','U.S. ensign'],
+    brooke:['Mk 30','Mk 13','U.S. ensign'],
+    garcia:['Mk 30 · Bow','Mk 30 · Aft','U.S. ensign'],
+    ugra:['AK-725 · Bow','AK-725 · Upper','AK-725 · Port','AK-725 · Stbd','Radar']
   }
   // Compare the centre of the inspection view, excluding the clock and control overlays.
   const {x,y,width,height}=await p.locator('canvas').boundingBox()
@@ -90,7 +96,7 @@ try{
         await shot(id+index)
         const moved=await centre()
         assert.ok(!rest.equals(moved),id+' '+label+' unchanged at 8.40 s')
-        if(label==='Air search'){
+        if(label==='Air search'||label==='Radar'){
           await button.click()
           await shot(id+index+'-facing')
           assert.equal(await p.textContent('#time'),'8.40 s')

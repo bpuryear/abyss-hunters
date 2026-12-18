@@ -1,0 +1,60 @@
+// Run against a generated offline guide and its matching packed inventory.
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+
+const [file,audit]=process.argv.slice(2)
+const {models}=JSON.parse(await readFile(audit,'utf8'))
+const html=await readFile(file,'utf8')
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
+try{
+  for(const width of [1370,390]){
+    const p=await browser.newPage({offline:true,viewport:{width,height:860}})
+    const errors=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    p.on('request',r=>errors.push(r.url()))
+    await p.setContent(html)
+    const cards=p.locator('main button'),pins=p.locator('#pins button')
+    assert.equal(await cards.count(),63)
+    assert.ok(await p.evaluate(()=>[...document.images].every(i=>i.naturalWidth===1332)))
+    // Every registered display name must find its own plate.
+    const missing=await p.evaluate(names=>{
+      const q=document.querySelector('#q')
+      return names.filter(name=>{
+        q.value=name
+        q.dispatchEvent(new Event('input'))
+        return ![...document.querySelectorAll('main button')].some(b=>
+          b.getAttribute('aria-label').startsWith('Compare '+name+' ·'))
+      })
+    },Object.values(models).map(m=>m.name))
+    assert.deepEqual(missing,[])
+    await p.fill('#q','')
+    await p.selectOption('#era','1987')
+    assert.equal(await cards.count(),45)
+    for(const [term,count] of [['Mk 42',2],['Mk42',2],['rotating radar',3],['AK-725',1],['144.8',1]]){
+      await p.fill('#q',term)
+      assert.equal(await cards.count(),count,term)
+    }
+    for(const name of ['Ugra','Knox','Kidd']){
+      await p.fill('#q',name)
+      assert.equal(await cards.count(),1)
+      await cards.first().press('Enter')
+    }
+    assert.equal(await pins.count(),2)
+    assert.match(await pins.first().getAttribute('aria-label'),/^Remove Knox /)
+    assert.match(await pins.last().getAttribute('aria-label'),/^Remove Kidd /)
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+    await p.click('#clear')
+    assert.equal(await pins.count(),0)
+    assert.equal(await cards.count(),1)
+    await p.click('#reset')
+    assert.equal(await cards.count(),63)
+    for(const term of ['gaa','huszar','U27']){
+      await p.fill('#q',term)
+      assert.equal(await cards.count(),1,term)
+    }
+    assert.deepEqual(errors,[])
+    console.log(width,'offline name, fitting, comparison and reset checks passed')
+    await p.close()
+  }
+}finally{await browser.close()}

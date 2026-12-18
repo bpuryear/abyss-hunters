@@ -43,6 +43,21 @@ const guns={
   udaloy:['AK-100','AK-100',...Array(4).fill('AK-630')],
   sovremenny:['AK-130','AK-130',...Array(4).fill('AK-630')]
 }
+// Packed order. Each view specifies eye offsets outboard, up and toward
+// the nearest end, then optional barrel lead and drop below the pivot.
+// Look along the twin guides so their separation survives the swing.
+const closeViews={
+  kidd:[['Mk 45 · Bow',13,4.7,7,1.8],['Mk 26 · Bow',6,6.4,12,0,.39],
+    ['Mk 26 · Aft',6,6.4,12,0,.39],['Mk 45 · Aft',13,4.7,7,1.8],
+    ['Phalanx · Stbd',9,3.24,4.86],['Phalanx · Port',9,3.24,4.86]],
+  adams:[['Mk 42 · Bow',14,5,7.56,1.8],['Mk 42 · Aft',14,5,7.56,1.8],
+    ['Mk 11',6.1,6.8,12,0,.65]],
+  knox:[['Mk 42',14,5,7.56,1.8],['Mk 25',11,4.4,6.5,0,.44]],
+  brooke:[['Mk 30',11,4,6,1],['Mk 13',13.2,5.1,7.3,0,.66]],
+  garcia:[['Mk 30 · Bow',11,4,6,1],['Mk 30 · Aft',11,4,6,1]],
+  ugra:[['AK-725 · Bow',8,2.9,4.3,1],['AK-725 · Upper',6.7,3.8,7.9,1],
+    ['AK-725 · Port',8,2.9,4.3,1],['AK-725 · Stbd',8,2.9,4.3,1]]
+}
 const ships=[...navalRegister].sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name))
 function section(id){
   const a=fleet[id]
@@ -103,6 +118,13 @@ function change(){
   preset('Quarter',[0,y,0],[-l*.76,l*.47,l*.92],l*.6)
   for(const [i,m] of (asset.batteries??[]).entries()){
     const [x,h,z]=m.base,sign=m.side||1,d=m.side?7:14
+    if(closeViews[id]){
+      const [title,across,up,along,lead=0,drop=0]=closeViews[id][i]
+      const end=Math.sign(z),outboard=Math.sign(x)||1
+      preset(title,[x,h+m.joint[1]-drop,z+end*lead],
+        [outboard*across,up,end*along],Math.max(across,along),1.45)
+      continue
+    }
     const gun=guns[id][i]
     const side=m.side?(m.side>0?'Stbd':'Port'):''
     if(id==='nimitz'){
@@ -150,7 +172,7 @@ function change(){
     }
     // Look past the forward tower to Perry's smaller array.
     const side=new T.Vector3(id==='perry'?1.45:-.48,.27,-1).setLength(distance)
-    preset(air?'Air search':'Surface search',[x,mid,z],air?bearingView:side.toArray(),radius*2,1)
+    preset(id==='ugra'?'Radar':air?'Air search':'Surface search',[x,mid,z],air?bearingView:side.toArray(),radius*2,1)
   }
   $('label').textContent=u.nation+'　/　'+u.role+'　/　'+l+' m'
   selected=$('angles').firstChild

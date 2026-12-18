@@ -4,6 +4,10 @@
 
 The plates use the Profile camera in the inspection viewer. Each ship fills its own frame. Compare silhouettes and details here. Use Fixed scale in the studio to compare the hulls at the same scale. These are renders of the game assets. Historical photographs are linked for comparison.
 
+In the offline guide, search by name, year, nation, role, dimensions or motion. Try **rotating radar**, **twin screws** or **Mk 42**. Select a card with a click, Enter or Space. The comparison stays in view above the results as you filter. A third ship replaces the oldest selection. Select a pinned ship to remove it. **Clear comparison** keeps the filters and **Reset** clears both.
+
+To check these six refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
+
 ## 1987 · Atlantic boats and escorts
 
 ![Los Angeles through Type 22](evidence/fleet-review/group0.webp)
@@ -12,7 +16,9 @@ Oscar I and Tango lose much of their distinction at equal screen length. In a hi
 
 ![Udaloy I through Edenton](evidence/fleet-review/group1.webp)
 
-**First correction to investigate** — the [Project 1886 listing](https://russianships.info/eng/support/project_1886.htm) gives 144.8 × 18.1 m for the base design. Ugra in the register is 188.6 × 24.8 m. The [undated view of 877](https://raw.githubusercontent.com/dwhiffing/fury/0a74c71fcc5b727d1580652317ca6aad155a3033/assets/images/warsaw/su/navy/support/image13.jpg) shows two tall lattice towers straddling the funnel, a forked after antenna and stepped forward gun positions. The model reads as a cargo ship. Confirm the variant and date before assigning a pennant. Coordinate a scale change with Build because the register also affects gameplay.
+**Ugra · Project 1886.** The corrected register uses [144.8 × 18.1 m](https://russianships.info/eng/support/project_1886.htm), replacing 188.6 × 24.8 m. Look for a tall open foremast, a short after mast and a raised landing deck in the [US Navy view of 941](https://commons.wikimedia.org/wiki/File:Ugra-class.jpg). The earlier comparison with 877 appears closer to [Project 310](https://russianships.info/eng/support/project_310.htm). The model carries PB-20’s 1987 number 914. Tobol’s exact command fit remains uncertain.
+
+In Quarter, separate the two stepped forward twin 57 mm AK-725 mounts from the two abreast aft. The after arrangement is inferred. Watch the reflector turn once in twelve seconds. [Ugra sources and rig notes](https://github.com/bpuryear/abyss-hunters/blob/a9dbd4f9/docs/UGRA.md)
 
 ## 1987 · Carriers and cruisers
 
@@ -28,7 +34,11 @@ Ask a reader to separate the conventional Belknap and Leahy from the nuclear cru
 
 ![Kashin through Charles F. Adams](evidence/fleet-review/group4.webp)
 
-Compare the aft silhouettes of Garcia and Brooke against the [1988 port view of Brooke](https://upload.wikimedia.org/wikipedia/commons/7/77/USS_Brooke_%28FFG-1%29_underway_on_17_January_1988_%286639999%29.jpg). The single-arm launcher needs to be distinguishable from a second gun even with the label covered.
+| Compare | Recognition check |
+| --- | --- |
+| [Brooke and Garcia](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/OCEAN_ESCORTS.md) | Both measure 126.3 × 13.5 m. Find Brooke’s single Mk 13 arm ahead of the short hangar. Garcia carries a second enclosed gun and a longer hangar. Check the rectangular radar against Garcia’s open reflector. The reference photographs bracket 1987. |
+| [Kidd](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/KIDD.md) | Look for white Phalanx domes on opposite corners of the bridge and hangar. The [December 1987 view](https://upload.wikimedia.org/wikipedia/commons/2/21/USS_Kidd_%28DDG-993%29_returning_to_Norfolk_in_December_1987.JPEG) shows dark bow digits. The transverse canisters follow sister ship Chandler and remain uncertain. |
+| [Charles F. Adams and Knox](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/STEAM_ESCORTS.md) | Adams has two raked stacks, a tripod mast and twin Mk 11 guides aft. Knox combines mast and funnel above a boat well. Look aft for landing guides and a closed Mk 25 Sea Sparrow launcher. Its fit follows the 1985 overhead view. |
 
 ## 1917
 

@@ -16,6 +16,23 @@ const plates=[
   'viic tclass z36 flower river tribal',
   'b1 gato essex casablanca cimarron lst'
 ]
+// Recognition cues describe the review models, including inferred fittings.
+const cues={
+  ugra:'Project 1886 · PB-20 Tobol 914 · Four twin AK-725 57 mm AA mounts, two stepped forward and two abreast aft.',
+  adams:'DDG-2 · Two Mk 42 guns, twin-arm Mk 11 launcher and two raked stacks.',
+  knox:'FF-1052 · Mk 42 gun, combined mast and funnel, landing guides and inferred Mk 25 Sea Sparrow launcher.',
+  kidd:'DDG-993 · Two Mk 45 guns, two Mk 26 launchers and Phalanx domes on opposite corners.',
+  brooke:'FFG-1 · Mk 30 gun, fixed ASROC and a single-arm Mk 13 launcher ahead of the short hangar.',
+  garcia:'FF-1040 · Two enclosed Mk 30 guns, fixed ASROC, open reflector and longer hangar.',
+  perry:'Mk 75 gun and Phalanx. The missile launcher stays fixed.',
+  spruance:'Two Mk 45 guns and two Phalanx mounts. Missile launchers stay fixed.',
+  type42:'Glasgow · Mk 8 gun, Sea Dart launcher and two twin light guns.',
+  type22:'Broadsword · Two Sea Wolf launchers and two twin light guns.',
+  udaloy:'Two AK-100 guns and four outboard AK-630 mounts.',
+  sovremenny:'Two AK-130 mounts and four outboard AK-630 mounts.',
+  nimitz:'CVN-68 · Three Phalanx mounts and three Sea Sparrow launchers.',
+  ticonderoga:'CG-47 · Two Mk 45 guns and two Mk 26 launchers.'
+}
 const images=[],data=[]
 for(const [sheet,ids] of plates.entries()){
   const img=await readFile(evidence+'group'+sheet+'.webp')
@@ -25,14 +42,19 @@ for(const [sheet,ids] of plates.entries()){
     assert.ok(length>0&&beam>0&&length<=350)
     const labels=[]
     if(distantMounts)labels.push(distantMounts.length+' mounts')
-    if(scanners)labels.push(scanners+' rotating radars')
+    if(scanners)labels.push(scanners===1?'1 rotating radar':scanners+' rotating radars')
     if(rig==='screw')labels.push(parts===2?'Twin screws':'Single screw')
     if(rig==='mixed'||rig==='cloth')labels.push('Flag')
     const motion=labels.join(' · ')||'Hull motion only'
-    data.push({id,name,nation,year,role,length,beam,near,far,motion,sheet,x:i%2,y:i>>1})
+    data.push({id,name,nation,year,role,length,beam,near,far,motion,cue:cues[id]??'',sheet,x:i%2,y:i>>1})
   }
 }
 assert.deepEqual(data.map(d=>d.id).sort(),Object.keys(models).sort())
+assert.equal(data.length,63)
+assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
+for(const [id,count] of Object.entries({ugra:4,adams:3,knox:2,kidd:6,brooke:2,garcia:2})){
+  assert.equal(models[id].distantMounts.length,count,id)
+}
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>
 <style>
 *{box-sizing:border-box}body{max-width:1460px;margin:auto;background:#071520;color:#e6f1f4;font:16px/1.5 system-ui;padding:clamp(14px,4vw,54px);color-scheme:dark}
@@ -44,16 +66,18 @@ input{min-width:0;flex:1 1 220px;cursor:text}button:hover,button:focus-visible,s
 button[aria-pressed=true]{border-color:#f8d692;color:#f8d692} .row{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{padding:0;overflow:hidden;text-align:left;position:relative;min-width:0}.pic{display:block;position:relative;overflow:hidden;aspect-ratio:666/277}.pic img{position:absolute;width:200%;height:auto}
 .caption{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between;font:14px/1.5 system-ui;padding:10px 14px} .meta{color:#abc2d0;font:12px/1.75 monospace}
-.length{display:block;height:3px;background:#e6c782}
+.cue{display:block;padding:0 14px 12px;color:#abc2d0;font-size:14px}
+.card{display:flex;flex-direction:column}.card>span:not(.length){width:100%}
+.length{margin-top:auto;display:block;height:3px;background:#e6c782}
 #pins{margin-bottom:22px}#pins:empty{margin:0}#pins .card{border-color:#dfbf7d} [hidden]{display:none}
 @media(max-width:820px){.grid{grid-template-columns:1fr}input{flex-basis:100%}.caption{font-size:13px}button,select{font-size:14px;padding:8px}}
 </style>
 <header><small>Project Abyss &nbsp; / &nbsp; Art review &nbsp; 01</small><h1>Fleet recognition</h1>
-<p>63 Transit profiles · 1917 to 1987. Select two ships to compare their silhouettes. Each image fits its frame. The gold bars compare lengths on a common 350 m scale.</p></header>
-<nav><input type=search id=q placeholder="Ship, nation, role or animation" aria-label="Search profiles"><select id=era aria-label=Year><option value="">All years</option><option>1987</option><option>1944</option><option>1943</option><option>1917</option></select><select id=role aria-label=Role><option value="">All roles</option></select><button id=reset>Reset</button></nav>
+<p>63 Transit profiles · 1917 to 1987. Select two ships to compare. Filter between picks or select a third to replace the first. Each image fits its frame. The gold bars compare lengths on a common 350 m scale.</p></header>
+<nav><input type=search id=q placeholder="Ship, nation, role, metres, motion or fitting" aria-label="Search profiles"><select id=era aria-label=Year><option value="">All years</option><option>1987</option><option>1944</option><option>1943</option><option>1917</option></select><select id=role aria-label=Role><option value="">All roles</option></select><button id=reset>Reset</button></nav>
 <div class=row><small id=count role=status></small><button id=clear hidden>Clear comparison</button></div>
 <div class=grid id=pins></div><main class=grid></main>
-<p>Measurements give game length and beam. TRI shows near and distant triangle counts. All ships follow the waves. Motion labels describe extra animated parts. Details reflect the review build and can differ from the historical ship.</p>
+<p>Measurements give game length and beam. TRI shows near and distant triangle counts. All ships follow the waves. Motion labels describe extra animated parts at close range. Mount movement is illustrative. Some fittings are estimates. Details reflect the review build and can differ from the historical ship.</p>
 <script>
 const data=${JSON.stringify(data).replaceAll('<','\\u003c')},images=${JSON.stringify(images)}
 const $=s=>document.querySelector(s),q=$('#q'),era=$('#era'),role=$('#role'),pins=$('#pins'),grid=$('main')
@@ -62,7 +86,7 @@ for(const item of [...new Set(data.map(d=>d.role))].sort())role.add(new Option(i
 function card(d,pinned=false){
  const b=document.createElement('button')
  b.className='card'
- b.setAttribute('aria-label',(pinned?'Remove ':'Compare ')+d.name+' · '+d.year+' · '+d.nation+' · '+d.role+' · '+d.length+' by '+d.beam+' metres · '+d.motion)
+ b.setAttribute('aria-label',(pinned?'Remove ':'Compare ')+d.name+' · '+d.year+' · '+d.nation+' · '+d.role+' · '+d.length+' by '+d.beam+' metres · '+d.motion+' '+d.cue)
  b.setAttribute('aria-pressed',chosen.includes(d))
  b.innerHTML='<span class=pic><img alt=""></span><span class=caption><span></span><span class=meta></span></span>'
  const image=b.querySelector('img')
@@ -73,6 +97,12 @@ function card(d,pinned=false){
  const mark=document.createElement('span')
  mark.className='length'
  mark.style.width=100*d.length/350+'%'
+ if(d.cue){
+  const cue=document.createElement('span')
+  cue.className='cue'
+  cue.textContent=d.cue
+  b.append(cue)
+ }
  b.append(mark)
  b.querySelector('.caption span').textContent=d.length+' × '+d.beam+' m · '+d.motion
  b.onclick=()=>{
@@ -84,16 +114,23 @@ function card(d,pinned=false){
  }
  return b
 }
+// Match Huszár, Gäa and U-27 with or without accents and punctuation.
+const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()
+const index=data.map(d=>normalize([d.name,d.id,d.year,d.role,d.nation,d.motion,d.length,d.beam,d.cue].join(' ')))
 function render(){
- const terms=q.value.trim().toLowerCase().split(/\s+/)
- const list=data.filter(d=>(!era.value||d.year==era.value)&&(!role.value||d.role===role.value)&&terms.every(t=>[d.name,d.id,d.year,d.role,d.nation,d.motion].join(' ').toLowerCase().includes(t)))
+ const terms=normalize(q.value).replace(/\b(mk|ak|type) (\d+)/g,'$1$2').split(/\s+/)
+ const list=data.filter((d,i)=>(!era.value||d.year==era.value)&&(!role.value||d.role===role.value)&&terms.every(t=>{
+  if(t==='us'||t==='uk'||t==='ussr')return d.nation.toLowerCase()===t
+  if(/^(mk|ak|type)\d/.test(t))return index[i].replaceAll(' ','').includes(t)
+  return index[i].includes(t)
+ }))
  $('#count').textContent=list.length+' of 63 ships · '+chosen.length+' selected'
  $('#clear').hidden=!chosen.length
  pins.replaceChildren(...chosen.map(d=>card(d,true)))
  grid.replaceChildren(...list.map(d=>card(d)))
  if(!list.length)grid.textContent='No matching ships. Try another name or reset the filters.'
 }
-$('#clear').onclick=()=>{chosen=[];render()}
+$('#clear').onclick=()=>{chosen=[];render();q.focus()}
 $('#reset').onclick=()=>{q.value=era.value=role.value='';chosen=[];render();q.focus()}
 for(const el of [q,era,role])el.oninput=render
 render()

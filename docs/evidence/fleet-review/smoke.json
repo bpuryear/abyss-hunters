@@ -1,7 +1,7 @@
 {
   "mode": "smoke (correctness only)",
   "build": "Abyss.html",
-  "sha256": "07fe91f73109be31663b8a165d60657f0fc4ee6f0d769862c174618745b36c35",
+  "sha256": "6cc2fa3b413a6d23b9a9b35c76d80752dccf910a567850d24998e4e8fa564048",
   "viewport": {
     "width": 1440,
     "height": 900
@@ -9,23 +9,23 @@
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
   "quality": "high",
-  "model": "nimitz",
-  "label": "Nimitz",
+  "model": "adams",
+  "label": "Charles F. Adams",
   "scenario": "Coastal drill 4, exterior P5",
   "center": [
-    -0.018265736315636646,
-    -0.015308015116482457,
-    0.9988273571680049
+    -0.04280222917046733,
+    -0.03681415763333886,
+    0.9971471566875477
   ],
-  "clockStart": "00:02",
-  "clockEnd": "00:11",
-  "warmupSeconds": 2,
-  "elapsedMs": 11099.6,
-  "callbacks": 9,
-  "meanFPS": 0.8108400302713611,
+  "clockStart": "00:01",
+  "clockEnd": "00:09",
+  "warmupSeconds": 0,
+  "elapsedMs": 10466.199999999999,
+  "callbacks": 8,
+  "meanFPS": 0.7643652901721734,
   "worstRollingFPS": 0,
-  "p50Ms": 1250.1000000000022,
-  "p95Ms": 1449.8999999999978,
-  "p99Ms": 1449.8999999999978,
-  "maxMs": 1449.8999999999978
+  "p50Ms": 1200,
+  "p95Ms": 2149.8999999999996,
+  "p99Ms": 2149.8999999999996,
+  "maxMs": 2149.8999999999996
 }

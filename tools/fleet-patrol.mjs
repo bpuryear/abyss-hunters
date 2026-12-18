@@ -1,7 +1,9 @@
-// Run against an isolated build with the matching models/naval.json beside dist/.
+// Run against the matching isolated source tree. Pass --all or any list of hull keys.
+// node tools/fleet-patrol.mjs play/dist/Abyss.html stills adams knox kidd brooke garcia ugra
 import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
 
@@ -22,10 +24,7 @@ async function patrol(model,label,count,quality='high'){
   for(const {range:[a,b,c]} of batteries)ranges.push([a,b],[b,c])
   for(const scanner of scanners)ranges.push(scanner.range)
   const compact=!label
-  if(scanners.length||model==='perry'||model==='spruance'){
-    assert.ok(['perry','spruance'].includes(model))
-    assert.equal(scanners.length,2)
-  }
+  assert.equal(scanners.length,({perry:2,spruance:2,ugra:1})[model]??0)
   if(compact)assert.equal(ranges.length,0)
   assert.equal(ranges.length+Number(!!pin),count)
   const p=await browser.newPage({offline:true,viewport:compact?{width:864,height:540}:{width:1440,height:900},storageState:{cookies:[],
@@ -59,6 +58,7 @@ async function patrol(model,label,count,quality='high'){
           return h
         }
         if(m.userData.fabric){
+          window.hull.ensign=m.name==='U.S. ensign'&&!!material.map&&!!g.attributes.uv
           window.hull.cloth=digest(0,a.length/3)
           window.hull.hoist=m.getWorldPosition(m.position.clone()).project(camera).toArray()
         }else{
@@ -101,7 +101,10 @@ async function patrol(model,label,count,quality='high'){
     await tick(ms)
     const h=await p.evaluate(()=>window.hull)
     // Keep cloth last regardless of renderer draw order.
-    if(h?.cloth!==undefined)h.parts.push(h.cloth)
+    if(h?.cloth!==undefined){
+      if(batteries.length)assert.ok(h.ensign)
+      h.parts.push(h.cloth)
+    }
     if(!compact)console.log(model,name,await p.textContent('#clock'),h?.triangles,h?.distance,h?.eye,h?.parts)
     assert.equal(h?.triangles,name==='economy'||quality==='economy'?distant:triangles)
     if(name==='beam'){
@@ -111,8 +114,8 @@ async function patrol(model,label,count,quality='high'){
     const target=name==='detail'?h.hoist:h.center
     assert.ok(target.every(v=>Math.abs(v)<1))
     assert.equal(h.parts.length,name==='economy'?ranges.length:count)
-    assert.ok((await p.textContent(['beam','detail'].includes(name)?'#subject':'#watch span')).includes(label))
-    if(!compact&&save&&['moving','beam','economy'].includes(name))await p.screenshot({path:out+'/'+model+'-'+name+'.jpg',quality:76})
+    assert.ok((await p.textContent(['beam','quarter','detail'].includes(name)?'#subject':'#watch span')).includes(label))
+    if(!compact&&save&&['moving','beam','quarter','economy'].includes(name))await p.screenshot({path:out+'/'+model+'-'+name+'.jpg',quality:76})
     return h
   }
   await use('#newPatrol')
@@ -166,6 +169,10 @@ async function patrol(model,label,count,quality='high'){
     await tick()
     await p.locator('#sea').dispatchEvent('wheel',{deltaY:-360})
     assert.deepEqual((await frame('beam')).parts,moving.parts)
+    if(pin||model==='ugra'){
+      await p.selectOption('#orbit','quarter')
+      assert.deepEqual((await frame('quarter')).parts,moving.parts)
+    }
     if(pin){
       await p.selectOption('#orbit','detail')
       assert.deepEqual((await frame('detail')).parts,moving.parts)
@@ -189,6 +196,19 @@ async function patrol(model,label,count,quality='high'){
   const journal=()=>p.evaluate(()=>localStorage.getItem('abyss.single.1'))
   const saved=await journal()
   assert.ok(saved.includes('transit-'+model))
+  if(model==='ugra'){
+    // Use the isolated simulation, since the live checkout has the old tender.
+    const {decodeBattle}=await import(pathToFileURL(resolve(dirname(file),'../single-check.js')))
+    const {state}=decodeBattle(saved)
+    const {slot,closes,opens}=state.battle.traffic
+    assert.equal(state.battle.c.transit,'transit-ugra')
+    assert.equal(slot,5)
+    assert.equal(opens-closes,91)
+    assert.equal(state.time,elapsed)
+    const speed=state.contacts.find(c=>c.id==='P5').speed
+    assert.ok(Math.abs(speed*.514444-660/91)<1e-8)
+    console.log(model,'crossing seconds',opens-closes,'knots',speed)
+  }
   await p.reload()
   await use(resume)
   await p.waitForSelector('#game.patrolShell')
@@ -205,7 +225,7 @@ async function patrol(model,label,count,quality='high'){
     // Orbit scales with ship length. Leave zoom headroom for CVN-68
     // and use a narrower viewport to reach the far gate on the frigate.
     const deltaY=model==='nimitz'?150:820
-    const [middle,far]=model==='perry'?[800,640]:[908,680]
+    const [middle,far]=['nimitz','ticonderoga','spruance','kidd'].includes(model)?[908,680]:[800,640]
     await p.locator('#sea').dispatchEvent('wheel',{deltaY})
     for(const [width,height,min,max] of [[middle,960,650,900],[far,960,900,Infinity],[1440,900,0,650]]){
       await p.evaluate(()=>window.hull=null)
@@ -233,11 +253,15 @@ async function patrol(model,label,count,quality='high'){
     assert.ok(Number.isInteger(initial.fixed))
     for(const h of [moving,paused,restored,low])assert.equal(h.fixed,initial.fixed)
     console.log(model,'fixed',initial.fixed,'cloth',initial.cloth,moving.cloth,'live to restored distance',offset)
-  }else if(pin){
-    // Photo restores High even on Economy. Check the full hull and deck close-up.
+  }else if(pin||model==='ugra'){
+    // Photo restores High even on Economy. Repeat the same broadside framing.
     await key('p')
-    for(const angle of ['beam','detail']){
+    for(const angle of pin?['beam','detail']:['beam','quarter']){
       await p.selectOption('#orbit',angle)
+      if(angle==='beam'){
+        await tick()
+        await p.locator('#sea').dispatchEvent('wheel',{deltaY:-360})
+      }
       assert.deepEqual((await frame(angle,1200,false)).parts,moving.parts)
     }
     await key('Escape')
@@ -256,12 +280,14 @@ const subjects=new Map(Object.entries({
   perry:['Oliver Hazard Perry',6],spruance:['Spruance',10],
   type42:['Type 42',8],type22:['Type 22',8],
   udaloy:['Udaloy I',12],sovremenny:['Sovremenny',12],
+  adams:['Charles F. Adams',7],knox:['Knox',5],kidd:['Kidd',13],
+  brooke:['Brooke',5],garcia:['Garcia',5],ugra:['Ugra',9],
   alfa:['Alfa',1],kilo:['Kilo',1],typhoon:['Typhoon',2],resolution:['Resolution',1]
 }))
-// --all also runs the remaining 23 pennant ships and 28 fixed hulls
+// --all also runs the remaining 18 pennant ships and 27 fixed hulls
 // through movement, pause, High reload and Economy without Photo captures.
 const flags=new Set(('forrestal kittyhawk kiev kirov kresta1 kresta2 kynda longbeach belknap leahy virginia '+
-  'california leander type21 bristol kashin grisha petya kidd knox garcia brooke adams').split(' '))
+  'california leander type21 bristol kashin grisha petya').split(' '))
 for(const model of Object.keys(assets))if(!subjects.has(model))subjects.set(model,[null,Number(flags.has(model))])
 try{
   const all=models.length===1&&models[0]==='--all'
