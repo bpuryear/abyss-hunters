@@ -114,7 +114,7 @@ def draw(b):
            (5.17, .065), (5.268, .065), (5.286, .061), (5.286, .038),
            (5.058, .038)],
           [seam, pale, ash, steel, pale, shadow, '788591', seam, pale, steel,
-           ash, steel, ash, shadow, pale, seam, '897f75', seam, '524f4b',
+           ash, shadow, '374048', seam, shadow, seam, '897f75', seam, '524f4b',
            seam, '847e77', 'aaa393', '655f59', black], 12, z0)
     # Staggered dark ports on the bronze-gray flash suppressor.
     for i in range(12):

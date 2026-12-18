@@ -1,5 +1,12 @@
 """FFG-7 class. Distances above the 02 level, positive Y forward."""
-from math import cos, sin, radians
+from math import cos, sin, radians, tau
+
+# The narrow scanner sits forward of the pole at the upper yard.
+# Height is relative to the 02 level. Keep the stationary and rotating
+# faces on the same plane without pushing either mesh through the other.
+SCAN_Y = 8.65
+YARD = 17.4
+BEARING = YARD + .22 + 1.23
 
 
 def static(b):
@@ -37,11 +44,29 @@ def static(b):
             post(s*1.84,15.06+j,z+9.85,.045,.74,b.steel,3)
         rod((s*1.84,14.06,z+10.59),(s*1.84,16.06,z+10.59),.05,b.pale,3)
 
-    # Forward cantilever for the smaller surface-search set.
-    box(0,9.77,z+7.51,3,3.25,.2,b.steel,.26,b.deck)
-    for s in b.sides:
-        rod((s*1.74,8.79,z+4.99),(s*1.25,11.14,z+7.54),.103,b.steel,4)
-    post(0,10.67,z+7.71,.48,.68,b.ash,6,.63)
+    # Forward extension, with a return in the guardrail at the pole.
+    box(0,7.88,z+YARD,2.38,3.36,.22,b.steel,.26,b.deck)
+    for side in b.sides:
+        x = 1.06*side
+        rod((side,7.32,z+14.22),(x,9.23,z+YARD),.085,b.shade,5)
+        rod((x,9.23,z+YARD),(3.45*side,6.14,z+YARD),.062,b.steel,4)
+        b.rail((x,6.59,z+YARD+.22),(x,9.23,z+YARD+.22),.83)
+    b.rail((-1.06,9.23,z+YARD+.22),(1.06,9.23,z+YARD+.22),.83)
+
+    # Each course shares its rim with the next so the entire plinth
+    # survives component-based reduction, including the dark top seal.
+    def rim(height,r):
+        return [(r*cos(i*tau/12),SCAN_Y+r*sin(i*tau/12),z+BEARING+height)
+                for i in range(12)]
+    foot = rim(-1.23,.48)
+    b.add(foot[::-1],b.shade)
+    for height,r,color in [(-1.14,.48,b.steel),(-1.10,.34,b.shade),
+                           (-.27,.25,b.ash),(-.22,.34,b.steel),
+                           (-.08,.34,b.shade),(0,.30,b.black)]:
+        top = rim(height,r)
+        b.join(foot,top,color)
+        foot = top
+    b.add(foot,b.deck)
 
     # Note the low yard carries the existing long wire runs to the after mast.
     for y,h,d in ((7.38,5.61,4.83),(6.62,14.03,5.28),(6.14,17.4,8.22)):
@@ -84,7 +109,13 @@ def static(b):
             post(s*d,6.14,z+h+.12,.068,.64,b.ash,3)
     post(0,6.14,z+25.56,.145,.25,b.white,5)
 
-    # Existing after fire-control director.
+    # Open tripod under the after director, facing the uptake.
+    for side in b.sides:
+        foot = (1.35*side,-6.42,z)
+        rod(foot,(.68*side,-5.68,z+4.76),.105,b.steel,5)
+        rod(foot,(0,-5.4,z+2.43),.075,b.shade,4)
+        rod((0,-5.4,z+2.43),(.86*side,-5.89,z+3.64),.067,b.steel,4)
+    rod((0,-4.1,z),(0,-5.1,z+4.75),.105,b.steel,5)
     box(0,-5.4,z+4.73,3.31,2.47,.2,b.steel,.42,b.deck)
     for x in b.sides:
         rod((0,-5.4,z+3.44),(x*1.47,-5.4,z+4.73),.08,b.shade)
@@ -133,11 +164,25 @@ def moving(b, add):
         tube((-.49,1.86,1.72),(.49,1.86,1.72),.19,b.black,4)
 
     def surface_search():
-        p = frame(10.67,8.39,-47)
-        b.rod(p(0,0,0),p(0,0,.52),.28,b.deck,6)
-        b.rod(p(-1.77,0,.54),p(1.77,0,.54),.21,b.pale,4)
-        for s in b.sides:
-            b.rod(p(0,0,.11),p(1.35*s,0,.52),.075,b.shade,3)
+        p = frame(SCAN_Y,BEARING,-47)
+        b.rod(p(0,0,0),p(0,0,.09),.28,b.deck,12)
+        b.rod(p(0,0,.09),p(0,0,.39),.215,b.steel,10,.79)
+
+        # Slim horizontal housing with clipped edges, recessed face,
+        # dark end covers and open braces under its back.
+        def section(x,scale=1):
+            return [p(x,d*scale,.49+h*scale) for d,h in
+                    ((-.13,-.072),(-.078,-.122),(.113,-.122),(.15,-.09),
+                     (.15,.09),(.113,.122),(-.078,.122),(-.13,.072))]
+        b.join(section(-1.8),section(1.8),
+               [b.deck,b.shade,b.deck,b.steel,b.black,b.ash,b.steel,b.shade])
+        for side in b.sides:
+            end = section(1.8*side)
+            cap = section(1.86*side,.84)
+            b.join(end[::side],cap[::side],b.shade)
+            b.add(cap[::side],b.ash)
+            b.rod(p(0,-.06,.16),p(1.38*side,-.06,.405),.039,b.shade,4)
+            b.rod(p(.77*side,-.06,.295),p(.77*side,-.06,.41),.032,b.steel,4)
 
     add(0,15.06,z+10.77,-1,air_search)
-    add(0,10.67,z+8.39,-2,surface_search)
+    add(0,SCAN_Y,z+BEARING,-2,surface_search)

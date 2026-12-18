@@ -42,9 +42,9 @@ def rail(a,b,h=.93):
 def stripe(x,y,z,a,b,w,c):
     d=V((a-x,b-y,0));u=V((-d.y,d.x,0)).normalized()*w*.5;p=V((x,y,z))
     add([p-u,p+d-u,p+d+u,p+u],c)
-def circle(x,y,z,r,w,c):
-    for i in range(36):
-        add([(x+a*cos(t*tau/36),y+a*sin(t*tau/36),z) for t,a in [(i,r),(i,r+w),(i+1,r+w),(i+1,r)]],c)
+def circle(x,y,z,r,w,c,n=36):
+    for i in range(n):
+        add([(x+a*cos(t*tau/n),y+a*sin(t*tau/n),z) for t,a in [(i,r),(i,r+w),(i+1,r+w),(i+1,r)]],c)
 def hull():
     # sheer, flare, tumblehome at the transom, raked stem
     frames=[(-1,.74,.59,.28),(-.95,.81,.69,.41),(-.85,.9,.8,.62),(-.7,.966,.91,.81),(-.5,1,.984,.96),(-.2,1,1,1),(.14,1,1,1),(.32,.99,.967,.96),(.48,.94,.883,.88),(.61,.855,.77,.765),(.72,.73,.617,.64),(.81,.592,.456,.48),(.89,.415,.284,.31),(.95,.222,.131,.19),(1,.009,.006,.08)]
@@ -57,7 +57,7 @@ def hull():
         q=[(x,yy+aft*max(-z,0)*.45,z) for x,yy,z in q]
         q+= [(-x,y,z) for x,y,z in q[::-1]]
         if last:
-            cs=[pale,steel,'546973',black,'283237','a75545',red,'773837']
+            cs=[pale,'797f83' if P else steel,'546973',black,'283237','a75545',red,'773837']
             join(last,q,[deck]+cs+['633335']+cs[::-1])
             for s in sides:
                 p0=last[0];p1=q[0]
@@ -295,6 +295,48 @@ def gallery(x,y,z):
             box(x+k*1.34,y-.49+.245*i,z+.206,.31,.073,.018,ash)
 
 
+def perry_house(z):
+    # The long sides in Duncan and Sides have large uninterrupted planes.
+    # Group the intakes near the stack and leave the boat on the port side.
+    box(0,-7.5,z,11.2,67,5.76,'81888b',.44,deck)
+    box(0,-7.5,z+5.66,11.29,67.08,.17,shade,.48)
+    box(0,-7.5,z+5.82,11.47,67.27,.10,ash,.55,deck)
+    for s in sides:
+        x=s*5.63
+        for y in (-25.15,-22.98,-20.81):
+            box(x,y,z+3.07,.17,1.88,1.97,ink,.047)
+            for j in range(6):
+                box(x+s*.086,y,z+3.15+j*.322,.091,1.79,.062,shade)
+        for y,w,h in ((-37.65,1.22,4.51),(-35.8,.92,4.51),(-27.32,1.17,3.74),
+                      (-18.64,.85,3.89),(-17.8,.56,1.8),(-11.5,.55,4.32),(4.5,.83,3.78)):
+            box(x,y,z+h,.09,w,.53,deck,.037)
+            box(x+s*.055,y,z+h+.04,.05,w-.12,.40,ink)
+        for y in (-31.8,-14.65,10.34,18.4):
+            box(x,y,z+.16,.15,1.10,1.99,shade,.07)
+            box(x+s*.08,y,z+.23,.11,.96,1.84,steel,.05)
+            for h in (.51,1.64):
+                box(x+s*.14,y-.46,z+h,.063,.16,.11,ash)
+            box(x+s*.14,y+.29,z+1.21,.06,.21,.055,deck)
+        # Deck-edge piping, scuppers and a small orange lifebuoy.
+        rod((x,-39.8,z+2.52),(x,-28,z+2.52),.074,ash,5)
+        for y in (-32.7,-18,9.42,20.75):
+            rod((x,y,z+.18),(x,y,z+5.78),.092,shade,5)
+            for h in (.54,2.54,5.3):
+                post(x,y,z+h,.115,.088,ash,5)
+        def buoy(t):
+            return (x+s*.147,12.9+.36*cos(t),z+1.64+.36*sin(t))
+        for i in range(16):
+            rod(buoy(tau*i/16),buoy(tau*(i+1)/16),.081,
+                pale if i%4==0 else 'b44529',4)
+        # A third lifeline beside the 76 mm station.
+        rod((s*5.57,-20,z+.24),(s*5.57,-8,z+.24),.028,steel,4)
+
+    # Recess and low service platform below the port davits.
+    box(-5.65,6,z+.35,.137,7.71,3.74,deck)
+    box(-6.05,6,z+.23,1.12,8.23,.19,shade,.18,steel)
+    rail((-6.53,2.14,z+.42),(-6.53,9.86,z+.42),.78)
+
+
 def perry_exhaust(z):
     # Compact uptake set abaft the 76 mm mount on the hangar roof.
     box(0,-24,z,5.77,5.45,2.41,ash,1.03,dy=-.22,t=.95)
@@ -363,10 +405,12 @@ def deck_marks():
 
 def detail():
     if P:
-        house(-41,26,Z,11.2,5.92)
+        perry_house(Z)
         house(26,30,Z,9,3)
         bridge(23,Z+5.92,10.78)
         perry_mast.static(sys.modules[__name__])
+        # Thin deck boundary visible aboard Samuel Eliot Morison in July 1987.
+        circle(0,-14,Z+5.933,4.86,.073,'984e46',72)
         post(0,-14,Z+5.92,1.12,.17,black,24)
         perry_exhaust(Z+5.92)
         gallery(0,-36,Z+5.92)
@@ -377,7 +421,7 @@ def detail():
             for y in (-14.64,-13.36):
                 box(x+.49,y,Z+6.05,.25,.14,.08,pale)
                 box(x-.41,y,Z+6.05,.16,.09,.06,deck)
-        boat(6.04,6,Z+.3)
+        boat(-6.04,6,Z+.3)
         a=-41
     else:
         house(2,41,Z,13,3)
@@ -406,7 +450,7 @@ def detail():
         box(x,a,Z,4.87,.27,5.34,ink)
         box(x,a-.15,Z,4.49,.14,4.93,shade)
         for i in range(12):box(x,a-.24,Z+.28+i*.39,4.48,.11,.06,steel)
-        for y in ([-34,-22,17] if P else [-19,-10,13,28]):
+        for y in ([-33,16] if P else [-19,-10,13,28]):
             x=s*(B-1.08)
             box(x,y,Z+.14,1.62,4.78,.58,shade)
             for i in range(4):
@@ -494,7 +538,7 @@ def fittings():
             box(s*4.11,-2,Z+2.61,1.52,6.86,.35,shade,.23)
             for i in range(4):post(s*4.11,-4.28+i*1.54,Z+2.96,.44,.69,ash)
     if P:
-        post(0,-5.4,Z+5.92,.28,7.21,shade)
+        post(0,-5.4,Z+5.92,.19,7.21,shade)
         rod((-3,-5.4,Z+12.44),(3,-5.4,Z+12.44),.12,ash)
         for x in [-3,0,3]:post(x,-5.4,Z+12.44,.085,4.58,deck,5,.46)
         rail((-5,-40.69,Z+5.92),(5,-40.69,Z+5.92))
