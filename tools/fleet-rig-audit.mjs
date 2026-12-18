@@ -10,8 +10,9 @@ const {navalRegister,waveTwo,crossingHull}=await import(file('naval-register.js'
 const {weatherHull}=await import(file('weathering.js'))
 const {default:hulls}=await import(file('models/naval.json'),{with:{type:'json'}})
 const turns={alfa:[6],kilo:[4],resolution:[3],typhoon:[-3,3]}
+const sweeps={perry:[-1,-2],spruance:[-2,-1]}
 const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
-  udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1]}
+  udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1]}
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
 
@@ -20,10 +21,11 @@ function checkAxes(parts,rest,live,t){
   const x=new Vector3(1,0,0),y=new Vector3(0,1,0),z=new Vector3(0,0,1)
   let last=0
   for(const part of parts){
-    const [start,barrel,end]=part.range??[part.start,part.end,part.end]
+    const [start,barrel,end=barrel]=part.range??[part.start,part.end]
     assert.ok(last<=start&&start<barrel&&barrel<=end&&end<=rest[0].count)
     const base=new Vector3(...(part.base??part.pivot))
-    let yaw=t*part.turns*Math.PI/4,pitch,joint
+    // Scanners sweep around Y over 12 seconds. Shafts spin around Z over 8.
+    let yaw=t*part.turns*Math.PI/(part.range?6:4),pitch,joint
     if(part.keys){
       assert.ok(barrel<end)
       if(part.side)assert.equal(Math.sign(base.x),part.side)
@@ -47,7 +49,7 @@ function checkAxes(parts,rest,live,t){
           v.applyAxisAngle(part.side?z:x,pitch)
           if(!j)v.add(joint)
         }
-        v.applyAxisAngle(part.keys?y:z,yaw)
+        v.applyAxisAngle(part.range?y:z,yaw)
         if(!j)v.add(base)
         assert.ok(v.distanceTo(vector(live[j],i))<(j ? .00006 : .00002),'vertex '+i)
       }
@@ -75,13 +77,15 @@ function audit(unit){
   const root=weatherHull(navalModel(unit))
   skySheen(root)
   const {animate,animateDeck,detail,screws}=root.userData
-  const {batteries}=asset
+  const {batteries,scanners}=asset
   assert.equal(!!animate,!!pin)
   assert.equal(!!animateDeck,!!(turns[id]||sides[id]))
   assert.deepEqual(screws?.map(s=>s.turns),turns[id])
   assert.deepEqual(batteries?.map(b=>b.side??0),sides[id])
+  assert.deepEqual(scanners?.map(s=>s.turns),sweeps[id])
   const [mesh,cloth]=root.children
   const {material,geometry}=mesh
+  if(id==='nimitz')assert.ok(pin&&geometry.index.array instanceof Uint32Array)
   assert.equal(root.children.length,pin?2:1)
   assert.equal(geometry.groups.length,0)
   assert.equal(material.defines.ABYSS_NORTHERN,screws?1:undefined)
@@ -89,9 +93,26 @@ function audit(unit){
   assert.equal(material.defines.SUB_FINISH,unit.kind==='sub'?1:undefined)
   const shader={...ShaderLib.standard,uniforms:{}}
   material.onBeforeCompile(shader)
-  assert.ok(shader.uniforms.yardLoss)
+  // Both paint hooks must survive the combined onBeforeCompile chain.
   assert.match(shader.fragmentShader,/float shoulder=/)
+  assert.match(shader.fragmentShader,/float transitRim=/)
+  assert.match(shader.fragmentShader,/#ifdef ABYSS_GALLERY/)
+  const {yardLoss,yardScars,yardLength}=shader.uniforms
+  const hull=geometry.boundingBox
+  assert.equal(yardLength.value,hull.max.z-hull.min.z)
+  const marks=new Float32Array([0,1,2])
+  for(const damage of [1,2]){
+    root.userData.setDamage(damage,marks)
+    assert.equal(yardLoss.value,damage)
+    assert.deepEqual(yardScars.value,marks)
+  }
+  root.userData.setDamage(0)
+  assert.equal(yardLoss.value,0)
+  assert.deepEqual([...yardScars.value],[0,0,0])
   if(pin){
+    const fabric={...ShaderLib.standard,uniforms:{}}
+    cloth.material.onBeforeCompile(fabric)
+    assert.equal(fabric.uniforms.yardLoss,undefined)
     assert.ok(cloth.userData.fabric&&pin.every(Number.isFinite)&&pin[3]>0)
     assert.deepEqual([...cloth.position.toArray(),cloth.scale.x],pin)
     const p=geometry.attributes.position
@@ -111,23 +132,31 @@ function audit(unit){
   detail(true)
   assert.equal(geometry.drawRange.count,3*asset.triangles)
   if(pin)assert.ok(cloth.visible)
-  const parts=screws??batteries
-  const row={name:unit.name,year:unit.year,nation:unit.nation,role:unit.role,
+  const parts=screws??batteries?.concat(scanners??[])
+  const row={name:unit.name,year:unit.year,nation:unit.nation,role:unit.role,length:unit.length,beam:unit.beam,
     rig:pin&&parts?'mixed':pin?'cloth':screws?'screw':batteries?'battery':'static',parts:(parts?.length??0)+Number(!!pin),
     near:asset.triangles+(cloth?.geometry.index.count??0)/3,far:asset.distant,calls:[root.children.length,1],bytes:0}
   // A changed attribute can belong entirely to culled fittings. Check
   // how many triangles can actually appear at the intermediate distance.
   if(batteries){
     const indices=geometry.index.array.subarray(0,3*asset.distant)
-    row.distantMounts=batteries.map(({range:[start,joint,end]})=>{
-      const counts=[0,0]
-      for(let i=0;i<indices.length;i+=3){
-        const a=indices[i]
-        if(a>=start&&a<end)counts[Number(a>=joint)]++
+    function triangles(start,end,indicesToCount=indices){
+      const inside=a=>a>=start&&a<end
+      let count=0
+      for(let i=0;i<indicesToCount.length;i+=3){
+        if(!inside(indicesToCount[i]))continue
+        assert.ok(inside(indicesToCount[i+1])&&inside(indicesToCount[i+2]))
+        count++
       }
-      assert.ok(counts.every(n=>n>0),'reduced hull lost a moving part at '+start)
-      return counts
-    })
+      assert.ok(count>0,'reduced hull lost a moving part at '+start)
+      return count
+    }
+    row.distantMounts=batteries.map(({range:[a,b,c]})=>[triangles(a,b),triangles(b,c)])
+    if(scanners){
+      row.scanners=scanners.length
+      row.distantScanners=scanners.map(({range})=>triangles(...range))
+      assert.deepEqual(row.distantScanners,scanners.map(({range})=>triangles(...range,geometry.index.array)))
+    }
   }
   // Count backing stores once. Hull indices and attributes share a buffer.
   const buffers=new Set()
@@ -192,6 +221,12 @@ function audit(unit){
   detail(true)
   pose(5)
   if(deck){
+    if(batteries){
+      pose(12)
+      compare(deck.live,deck.rest)
+      pose(12+t)
+      compare(deck.live,deck.active)
+    }
     pose(5.25,true,1)
     compare(deck.live,deck.rest)
     paused(()=>pose(5.25,true,1))
@@ -239,6 +274,8 @@ const count=rig=>Object.values(models).filter(m=>m.rig===rig).length
 const mixed=count('mixed'),batteries=count('battery')+mixed,cloth=count('cloth')+mixed
 const result={choices:Object.keys(models).length,animated:navalRegister.length-count('static'),
   cloth,screws:count('screw'),shafts:Object.values(turns).flat().length,
-  batteries,mounts:Object.values(sides).flat().length,mixed}
-assert.deepEqual(result,{choices:63,animated:35,cloth:25,screws:4,shafts:5,batteries:7,mounts:30,mixed:1})
+  batteries,mounts:Object.values(sides).flat().length,mixed,
+  radar:Object.values(models).filter(m=>m.scanners).length,
+  scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
+assert.deepEqual(result,{choices:63,animated:35,cloth:25,screws:4,shafts:5,batteries:8,mounts:36,mixed:2,radar:2,scanners:4})
 console.log(JSON.stringify({...result,models}))

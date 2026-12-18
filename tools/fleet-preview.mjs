@@ -5,10 +5,12 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='228447b36f67dede25bb15be63249a9b1b73e2ef'
-const wave='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
+const base='3a20bc7fe13550b6f9406806f43be3afb03f1021'
+const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
+const wave='17c1eff4fdea2bd67a3c8326951f1656723ac0f0' // #406
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
-const escort='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
+const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
+const escort='30721fadba2f37b42ce56b17a8ddf440487c2dd2' // #407
 const rebuild=process.argv[3]==='--blender'
 assert(process.argv.length===(rebuild?4:3),'node tools/fleet-preview.mjs NEW_DIRECTORY [--blender]')
 const out=resolve(process.argv[2])
@@ -18,6 +20,9 @@ const read=(ref,path)=>git('show',ref+':'+path).toString()
 const write=(path,text)=>writeFileSync(join(out,path),text)
 const extract=(cwd,ref,...paths)=>execFileSync('tar',['-xf','-'],{cwd,input:git('archive',ref,...paths)})
 const archive=(...args)=>extract(out,...args)
+function apply(input){
+  execFileSync('git',['apply','--no-index','-C1','-'],{cwd:out,input})
+}
 function patch(ref,...paths){
   let input=git('diff','-U1',base+'...'+ref,'--',...paths).toString()
   // #401 now owns a third photo subject. Keep the live flight camera's
@@ -28,16 +33,17 @@ function patch(ref,...paths){
     .replaceAll('!focusId&&s.battle?.bluewater','!flightCamera&&!focusId&&s.battle?.bluewater')
     .replaceAll('const key=[eco,bed','const key=[watchingFlight,b?.flight?.phase,eco,bed')
     .replace('if(inWake||group)camera','if(inWake||group||watchingFlight)camera')
-  execFileSync('git',['apply','--no-index','-C1','-'],{cwd:out,input})
+  apply(input)
 }
 
 // Replace whole records, checking every unchanged hull. Both rotational
 // rigs own animateDeck, so an ambiguous record must fail before playback.
 const register=ref=>JSON.parse(read(ref,'models/naval.json'))
-// The cruiser and escort branches share these four implementations.
-// Refuse to select just one version if a pin update makes them diverge.
+// #406 changes index width, #407 adds scanner ranges. Check their
+// original shared code before combining the two deltas in the packer.
+assert.equal(read(wave,'models/deck-batteries.js'),read(cruiser,'models/deck-batteries.js'))
 for(const path of ['models/deck-batteries.js','tools/pack-mesh.mjs','tools/eastern-parity.mjs',
-  'tools/atlantic12/tools/batteries/rig.py'])assert.equal(read(wave,path),read(escort,path),path)
+  'tools/atlantic12/tools/batteries/rig.py'])assert.equal(read(cruiser,path),read(channel,path),path)
 const original=register(base),fleet=register(wave)
 assert.equal(Object.keys(original).length,38)
 assert.equal(Object.keys(fleet).length,63)
@@ -73,9 +79,10 @@ archive(base,...[
 symlinkSync(modules,join(out,'node_modules'),'dir')
 patch(wave,'index.html','main.js','ocean.js','weathering.js','naval-register.js',
   'naval-register.test.js','four-eras-reload.test.js','models/pennant.js','models/pennant.json',
-  'models/ensign.js','cg47.test.js')
+  'models/ensign.js','models/packed.js','cg47.test.js','cvn68.test.js')
 patch(north,'models/transit-screws.js','northern-four.test.js','tools/check-naval.mjs')
 patch(escort,'models/deck-batteries.js','eastern-batteries.test.js','us-batteries.test.js','tools/pack-mesh.mjs')
+apply(git('diff','-U1',cruiser,wave,'--','tools/pack-mesh.mjs'))
 
 // Retain the northern shader and optional selective packer. Insert the
 // other two hooks at their original call sites without copying rig logic.
@@ -93,8 +100,19 @@ write(naval,block(cloth,'import {pennant}','import *')+
     .replace('  root.add(',block(deck,'  if(asset.batteries)','  root.add(')+'  root.add(')
     .replace(block(screw,'  root.userData.detail=','  return root'),
       block(cloth,'  const cloth=','  return root')))
-const pin=block(read(wave,packer),'  if(waveTwo.includes','  entries[unit.model]=')
-write(packer,read(north,packer).replace('{navalRegister}','{navalRegister,waveTwo}')
+// Nimitz keeps complete mount groups at 650–900 m. The escorts keep
+// the scanner lattice and the submarines keep their complete screws.
+const carrier=read(wave,packer),radar=read(escort,packer),subs=read(north,packer)
+const pin=block(carrier,'  if(waveTwo.includes','  entries[unit.model]=')
+const cutoff=block(carrier,'  const carrier=','  const large=')+
+  block(radar,'  // Keep the fine lattice','  const large=')
+const retain=block(subs,'    const rotor=','    const batch=')+
+  block(carrier,'    // Keep all six','    const batch=')+
+  block(radar,'    const scanner=','    const batch=')
+write(packer,subs.replace('{navalRegister}','{navalRegister,waveTwo}')
+  .replace(block(subs,'  const cutoff=','  const large='),cutoff)
+  .replace(block(subs,'    const rotor=','    const batch='),retain)
+  .replace('const batch=rotor||','const batch=rotor||keep||scanner||')
   .replace('  entries[unit.model]=',pin+'  entries[unit.model]='))
 write('models/naval.json',JSON.stringify(fleet,null,1)+'\n')
 if(rebuild){
@@ -106,13 +124,20 @@ if(rebuild){
     const cwd=join(out,folder)
     mkdirSync(cwd)
     extract(cwd,rev,'tools/atlantic12/tools','tools/eras',...(rev===wave?['tools/wave2','models/ensign.js']:[]))
-    for(const file of files)execFileSync('blender',['-b','--factory-startup','-t','2',
+    if(rev===escort)extract(cwd,rev,'tools/us-clearance.py','tools/eastern-clearance.py')
+    for(const [file,...extra] of files)execFileSync('blender',['-b','--factory-startup','-t','2',
       '--python-exit-code','1','-P',join(cwd,'tools',file+'.py'),'--',dest,
-      ...(file==='wave2/animate'?[join(dest,'animated')]:[])],{cwd,stdio:'inherit'})
+      ...extra],{cwd,stdio:'inherit'})
   }
-  author(wave,'wave',['decks','cruisers','cg47-clearance','northern','escorts','inshore','animate'].map(f=>'wave2/'+f))
-  author(north,'north',['eras/iceboats'])
-  author(escort,'escort',['east','us','uk'].map(f=>'atlantic12/tools/'+f+'_escorts'))
+  author(wave,'wave',[
+    ['wave2/decks'],['wave2/cruisers'],['wave2/cg47-clearance','ticonderoga','nimitz'],
+    ['wave2/northern'],['wave2/escorts'],['wave2/inshore'],['wave2/animate',join(dest,'animated')]
+  ])
+  author(north,'north',[['eras/iceboats']])
+  author(escort,'escort',[
+    ...['east','us','uk'].map(f=>['atlantic12/tools/'+f+'_escorts']),
+    ['eastern-clearance'],['us-clearance','perry','spruance','type42','type22']
+  ])
   archive(wave,'tools/wave2/check.mjs')
   archive(north,'tools/northern-parity.mjs')
   archive(escort,'tools/eastern-parity.mjs')

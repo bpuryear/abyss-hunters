@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 
-const [file,audit,out]=process.argv.slice(2)
+const [file,audit,out,profiles]=process.argv.slice(2)
 const {models}=JSON.parse(await readFile(audit,'utf8'))
 await mkdir(out,{recursive:true})
+if(profiles)await mkdir(profiles,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -25,12 +26,19 @@ try{
     const labels=await buttons.allTextContents()
     assert.equal(new Set(labels).size,models[id].parts+2,id)
     assert.equal(labels.length,models[id].parts+2,id)
+    assert.equal(await buttons.first().getAttribute('aria-pressed'),'true')
+    assert.equal(labels[0],'Profile')
+    if(profiles){
+      const clip=await p.locator('canvas').boundingBox()
+      await p.screenshot({path:profiles+'/'+id+'.jpg',quality:90,clip})
+    }
   }
   async function shot(name){
     await draw()
     await p.screenshot({path:out+'/'+name+'.jpg',quality:85})
   }
-  await p.locator('#seek').evaluate(e=>{e.value='8.4';e.dispatchEvent(new Event('input'))})
+  const seek=t=>p.locator('#seek').evaluate((e,t)=>{e.value=t;e.dispatchEvent(new Event('input'))},t)
+  await seek(8.4)
   for(const [id,presets] of Object.entries({ticonderoga:[2,3,4,5,6],perry:[3],udaloy:[4],typhoon:[2,3]})){
     await ship.selectOption(id)
     for(const i of presets){
@@ -51,9 +59,72 @@ try{
   await shot('damage')
   await p.uncheck('#damage')
   assert.equal(await p.textContent('#time'),'8.40 s')
+  const stations={
+    nimitz:['Phalanx · Port fwd','Sea Sparrow · Port fwd','Phalanx · Port aft',
+      'Sea Sparrow · Stbd fwd','Sea Sparrow · Stbd aft','Phalanx · Stbd aft','U.S. ensign'],
+    perry:['Air search','Surface search'],
+    spruance:['Surface search','Air search']
+  }
+  // Compare the centre of the inspection view, excluding the clock and control overlays.
+  const {x,y,width,height}=await p.locator('canvas').boundingBox()
+  const centre=()=>p.screenshot({clip:{x:x+width/2-160,y:y+height/2-120,width:320,height:240}})
+  async function inspect(narrow){
+    for(const [id,labels] of Object.entries(stations)){
+      await ship.selectOption(id)
+      const views=await buttons.allTextContents()
+      assert.deepEqual(views.slice(-labels.length),labels,id)
+      for(const label of labels){
+        const index=views.indexOf(label),button=buttons.nth(index)
+        if(!narrow)await seek(0)
+        await button.click()
+        assert.equal(await button.getAttribute('aria-pressed'),'true',label)
+        if(narrow){
+          assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
+            document.documentElement.scrollHeight<=innerHeight),id)
+          await shot(id+index+'-narrow')
+          continue
+        }
+        await shot(id+index+'-zero')
+        const rest=await centre()
+        await seek(8.4)
+        await shot(id+index)
+        const moved=await centre()
+        assert.ok(!rest.equals(moved),id+' '+label+' unchanged at 8.40 s')
+        if(label==='Air search'){
+          await button.click()
+          await shot(id+index+'-facing')
+          assert.equal(await p.textContent('#time'),'8.40 s')
+          assert.ok(!moved.equals(await centre()),id+' reflector did not reframe')
+        }
+      }
+    }
+  }
+  async function scaleTrial(suffix){
+    await p.check('#scale')
+    let pixels
+    for(const id of ['nimitz','perry','ugra','typhoon','u27']){
+      await ship.selectOption(id)
+      await shot(id+'-scale'+suffix)
+      const bar=await p.locator('#bar').boundingBox()
+      assert.ok(bar.width>0)
+      pixels??=bar.width
+      assert.equal(bar.width,pixels)
+      assert.equal(await buttons.first().getAttribute('aria-pressed'),'true')
+    }
+    await buttons.nth(1).click()
+    assert.ok(!await p.isChecked('#scale')&&!await p.isVisible('#ruler'))
+  }
+  await scaleTrial('')
+  await inspect(false)
+  await ship.selectOption('ticonderoga')
+  await buttons.nth(2).click()
   await p.setViewportSize({width:390,height:844})
   await shot('narrow')
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await scaleTrial('-narrow')
+  await inspect(true)
+  await ship.selectOption('ticonderoga')
+  await buttons.nth(2).click()
   await p.click('#play')
   await draw()
   assert.notEqual(await p.textContent('#time'),'8.40 s')

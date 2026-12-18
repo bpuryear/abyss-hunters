@@ -13,6 +13,11 @@ import {weatherHull} from './weathering.js'
 import fleet from './models/naval.json' with {type:'json'}
 const $=id=>document.getElementById(id)
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.055,3000)
+// Fixed side elevation. Horizontal scale depends on the window size,
+// so different numbers of station buttons cannot change a comparison.
+const elevation=new T.OrthographicCamera(-200,200,100,-100,1,600)
+elevation.position.set(300,20,0)
+elevation.lookAt(0,20,0)
 const r=new T.WebGLRenderer({antialias:true,alpha:true})
 r.setPixelRatio(Math.min(2,devicePixelRatio))
 r.shadowMap.enabled=true
@@ -30,6 +35,7 @@ rim.position.set(-35,25,45)
 scene.add(sun,sun.target,rim,new T.HemisphereLight(0xd4e8ff,0x938c83,1.62))
 const guns={
   ticonderoga:['Mk 45','Mk 26','Mk 26','Mk 45'],
+  nimitz:['Phalanx','Sea Sparrow','Phalanx','Sea Sparrow','Sea Sparrow','Phalanx'],
   perry:['Mk 75','Phalanx'],
   spruance:['Mk 45','Mk 45','Phalanx','Phalanx'],
   type42:['Mk 8','Sea Dart','Twin AA','Twin AA'],
@@ -37,18 +43,35 @@ const guns={
   udaloy:['AK-100','AK-100',...Array(4).fill('AK-630')],
   sovremenny:['AK-130','AK-130',...Array(4).fill('AK-630')]
 }
-for(const u of [...navalRegister].sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name))){
-  $('ship').add(new Option(u.name+' · '+u.year,u.model))
+const ships=[...navalRegister].sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name))
+function section(id){
+  const a=fleet[id]
+  if(a.scanners?.length)return 'Search radar and guns'
+  if(a.batteries&&a.pin)return 'Batteries and flags'
+  if(a.batteries)return 'Batteries'
+  if(a.screws)return 'Propellers'
+  return a.pin?'Flags':'Static hulls'
+}
+for(const label of ['Search radar and guns','Batteries and flags','Batteries','Propellers','Flags','Static hulls']){
+  const group=document.createElement('optgroup')
+  group.label=label
+  for(const u of ships)if(section(u.model)===label)group.append(new Option(u.name+' · '+u.year,u.model))
+  $('ship').append(group)
 }
 let root,asset,selected,time=0,last=0,dirty=true,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
-function preset(label,target,offset,extent){
+function preset(label,target,offset,extent,aspect=1.65){
   const b=document.createElement('button')
   b.textContent=label
   b.onclick=()=>{
     selected=b
+    if(b!==$('angles').firstChild)$('scale').checked=false
+    controls.enabled=!$('scale').checked
+    $('ruler').hidden=controls.enabled
+    $('help').hidden=!controls.enabled
+    $('stage').classList.toggle('scaled',!controls.enabled)
     for(const e of $('angles').children)e.setAttribute('aria-pressed',e===b)
     controls.target.fromArray(target)
-    camera.position.fromArray(offset).multiplyScalar(Math.max(1,1.65/camera.aspect)).add(controls.target)
+    camera.position.fromArray(typeof offset==='function'?offset():offset).multiplyScalar(Math.max(1,aspect/camera.aspect)).add(controls.target)
     controls.update()
     sun.target.position.copy(controls.target)
     sun.position.copy(controls.target).add(new T.Vector3(135,186,-155))
@@ -82,6 +105,13 @@ function change(){
     const [x,h,z]=m.base,sign=m.side||1,d=m.side?7:14
     const gun=guns[id][i]
     const side=m.side?(m.side>0?'Stbd':'Port'):''
+    if(id==='nimitz'){
+      const location=side+(z<0?' fwd':' aft')
+      const phalanx=gun==='Phalanx'
+      preset(gun+' · '+location,[x,h+(phalanx?2.3:1.9),z],
+        [sign*(phalanx?9:11),3.3,Math.sign(z)*(phalanx?7:6)],12,1)
+      continue
+    }
     const location=side?side+(asset.batteries.length===6?' '+(i%2+1):''):(z<0?'Bow':'Aft')
     const label=gun+(guns[id].indexOf(gun)===guns[id].lastIndexOf(gun)?'':' · '+(id==='udaloy'&&!side?i+1:location))
     preset(label,[x+sign*(m.side ? .8 : 0),h+(m.side?1.3:1.7),z],[sign*d,d*.44,(z>0?1:-1)*d*.62],d)
@@ -93,8 +123,38 @@ function change(){
     const [x,h,z,s]=asset.pin
     preset(root.children[1].name,[x+s*.05,h-s*.29,z+s*.46],[-s*1.72,s*.16,s*.36],s*3)
   }
+  for(const {base:[x,h,z],turns,range:[start,end]} of asset.scanners??[]){
+    // A full turn stays inside the sphere centred on the bearing at mid-height.
+    const pos=root.children[0].geometry.attributes.position
+    let top=h
+    for(let i=start;i<end;i++)top=Math.max(top,pos.getY(i))
+    const mid=(top+h)/2
+    let radius=0
+    for(let i=start;i<end;i++){
+      radius=Math.max(radius,Math.hypot(pos.getX(i)-x,pos.getY(i)-mid,pos.getZ(i)-z))
+    }
+    const air=Math.abs(turns)===1
+    const distance=1.14*radius/Math.sin(T.MathUtils.degToRad(camera.fov/2))
+    function bearingView(){
+      // Estimate the long horizontal axis from the posed reflector. Approach
+      // perpendicular to its span from the bow side to avoid the tower.
+      // Only reframe on selection, so the rotation stays visible.
+      let diff=0,cross=0
+      for(let i=start;i<end;i++){
+        const u=pos.getX(i)-x,v=pos.getZ(i)-z
+        diff+=u*u-v*v
+        cross+=2*u*v
+      }
+      const angle=Math.atan2(cross,diff)/2
+      return new T.Vector3(Math.sin(angle),.27,-Math.cos(angle)).setLength(distance).toArray()
+    }
+    // Look past the forward tower to Perry's smaller array.
+    const side=new T.Vector3(id==='perry'?1.45:-.48,.27,-1).setLength(distance)
+    preset(air?'Air search':'Surface search',[x,mid,z],air?bearingView:side.toArray(),radius*2,1)
+  }
   $('label').textContent=u.nation+'　/　'+u.role+'　/　'+l+' m'
-  $('angles').firstChild.click()
+  selected=$('angles').firstChild
+  resize()
   sync()
 }
 function sync(){
@@ -121,12 +181,22 @@ function resize(){
   r.setSize(w,h)
   camera.aspect=w/h
   camera.updateProjectionMatrix()
+  // Keep at least 120 m of vertical clearance on short, wide displays.
+  // Show additional sea room horizontally in that case.
+  const span=Math.max(400,120*w/Math.max(180,innerHeight-280))
+  elevation.left=-span/2
+  elevation.right=span/2
+  elevation.top=span/(2*camera.aspect)
+  elevation.bottom=-elevation.top
+  elevation.updateProjectionMatrix()
+  $('bar').style.width=100*w/span+'px'
   selected?.click()
 }
 window.addEventListener('resize',resize)
 resize()
 $('ship').value='ticonderoga'
 $('ship').onchange=change
+$('scale').onchange=()=>$('angles').firstChild.click()
 $('lod').onchange=$('damage').onchange=sync
 $('play').onclick=()=>{playing=!playing;sync()}
 $('seek').oninput=()=>{playing=false;time=+$('seek').value;sync()}
@@ -138,7 +208,7 @@ r.setAnimationLoop(now=>{
     sample()
   }
   last=now
-  if(dirty){r.render(scene,camera);dirty=false}
+  if(dirty){r.render(scene,controls.enabled?camera:elevation);dirty=false}
 })
 `},bundle:true,minify:true,write:false,format:'iife'})
 const license=await readFile(resolve(source,'node_modules/three/LICENSE'),'utf8')
@@ -151,18 +221,22 @@ header,footer,nav{display:flex;align-items:center;gap:8px;padding:13px 20px;flex
 header{border-bottom:1px solid #385462}nav{justify-content:center;border-block:1px solid #385462}
 strong{color:#f2cd86;letter-spacing:2px;font:600 13px monospace;margin-right:12px}
 main{position:relative;background:radial-gradient(ellipse at 54% 38%,#587788,#273f4f 55%,#142633);overflow:hidden}
+#ruler{position:absolute;top:12px;left:16px;font:12px monospace;text-align:center;pointer-events:none}
+#bar{border:solid #f2cd86;border-width:0 2px 2px;height:7px;margin-bottom:4px;box-sizing:border-box}
+.scaled canvas{pointer-events:none}
 canvas{display:block}small,output{color:#c1d0d7;font:12px monospace}small{margin-right:auto}
 aside{position:absolute;left:16px;bottom:12px;background:#091b27b8;padding:6px 10px;border-radius:4px;pointer-events:none;font:12px monospace;line-height:1.8;text-shadow:0 1px 4px #101a22}
 button,select{color:inherit;background:#172d3a;border:1px solid #3f5a69;padding:8px 11px;border-radius:4px;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#f0c77c;color:#10202a}
 #ship{font-size:16px;font-weight:600}input{accent-color:#f3c67c;cursor:pointer}input[type=range]{flex:1;min-width:60px}
 #play{width:72px}label{white-space:nowrap}
-@media(max-width:820px){header,footer,nav{padding:7px;gap:5px}button,select{padding:6px;font-size:12px}#ship{font-size:13px}strong,small,aside span{display:none}aside{left:10px;bottom:7px}}
+@media(max-width:820px){header,footer,nav{padding:7px;gap:5px}#angles button{min-height:34px}button,select{padding:6px;font-size:12px}#ship{font-size:13px;max-width:100%;flex:1 1 195px}strong,small,aside span{display:none}aside{left:8px;bottom:6px;font-size:11px;padding:3px 6px}}
 </style>
 <header><strong>ABYSS　/　FLEET</strong><select id="ship" aria-label="Ship"></select><small id="label"></small>
 <select id="lod" aria-label="Simulated detail range"><option value="near">High · under 650 m</option><option value="middle">High · 650–900 m</option><option value="far">Economy / 900 m+</option></select>
+<label><input type="checkbox" id="scale"> Fixed scale</label>
 <label><input type="checkbox" id="damage"> Damage</label></header>
-<main id="stage"><aside><span>Drag to orbit　·　Scroll to zoom　·　Right-drag to pan<br></span><b id="stats"></b>　/　<b id="state"></b></aside></main>
+<main id="stage"><div id="ruler" hidden><div id="bar"></div>100 m</div><aside><span id="help">Drag to orbit　·　Scroll to zoom　·　Right-drag to pan<br></span><b id="stats"></b>　/　<b id="state"></b></aside></main>
 <nav id="angles" aria-label="Inspection views"></nav>
 <footer><button id="play">Play</button><input id="seek" type="range" min="0" max="24" step=".01" value="0" aria-label="Patrol seconds"><output id="time"></output></footer>
 <script>${outputFiles[0].text.replaceAll('</script','<\\/script')}</script><!--${license}--></html>`)
