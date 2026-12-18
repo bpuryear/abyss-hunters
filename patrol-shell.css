@@ -4,7 +4,7 @@
   display:block;position:absolute;grid-row:2/3;bottom:8px;justify-self:center;z-index:1;
   background:#091923;color:#fff5e5;font:600 1rem/1.3 var(--display);padding:8px 12px
 }
-#top .stations kbd{display:none}
+#top .stations :is(kbd,.viewAction){display:none}
 #game:not(.patrolShell) #top [data-act=watchHistory] kbd{display:inline;font:inherit}
 #game:not(.patrolShell) #top [data-act=watchHistory] kbd::before{content:' ['}
 #game:not(.patrolShell) #top [data-act=watchHistory] kbd::after{content:']'}
@@ -75,7 +75,15 @@
     & button[aria-expanded=true]{color:#edc67c;box-shadow:inset 0 -3px currentColor}
     & button svg{display:block;width:25px;height:25px;stroke-width:1.5}
     & button small{display:none}
-    & :is(#ownWeapons.ordering,#contactToggle.inspecting) svg{display:none}
+    & :is(#ownWeapons.ordering,#contactToggle.inspecting,[data-act=chart],[data-act=external]) svg{display:none}
+    & button .viewAction{
+      display:flex;align-items:center;gap:5px;height:25px;
+      font:600 min(.875rem,19px)/1 var(--condensed);letter-spacing:0;text-transform:none;
+      & kbd{
+        display:inline-grid;place-items:center;border:1px solid #88a5ac;border-radius:3px;
+        width:1.25em;height:1.25em;font:inherit
+      }
+    }
     & :is(#ownWeapons.ordering,#contactToggle.inspecting) small{
       display:block;grid-row:1;color:var(--mint);white-space:nowrap;
       font:600 min(.875rem,19px)/25px var(--condensed);letter-spacing:0;text-transform:none

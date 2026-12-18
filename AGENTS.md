@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #102 #395 #385 #397** · Build owns build/view-destination, index.html, patrol-shell.css and track-window. Compare focused view destination, rebound shortcut and return while inspecting traffic with Kelda loaded. Preserve focus, controls, clock and save.
+**Build → Roadmap · #102 #395 #385 #397** · [View destination](docs/PATROL_SHORTCUTS.md#which-view-will-open) on build/view-destination. Ten paired camera samples and four saves matched behavior, 127 tests passed. Shortcut readings improved from 0/2 to 2/2. All four readers predicted destination correctly and flagged possible confusion between focus and selection. Human review remains open. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #102 #22 #6** · [Order continuity](docs/ESCORT.md#can-i-still-see-the-target-while-sable-is-busy) on build/order-continuity. Target and full round name persist through prep and evasion. Twelve desktop runs and 109 tests passed. Full chart reader correctly identified boat, traffic, target and round. Review dense type and Exterior focus vs active view with humans. Shared files released on merge.
 

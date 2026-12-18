@@ -81,3 +81,27 @@ node tools/view-labels.mjs
 node tools/remap-keys.mjs
 node tools/view-quick.mjs
 ```
+
+## Which view will open?
+
+On the patrol chart, the focused Exterior button leads away from the current view. On the exterior camera, Chart does the reverse. The approved patrol bank hides the active view’s button. To avoid presenting the remaining choice like a selected tab, the button now says “Switch to” and displays the configured View key in the former icon space. Its accessible name includes the destination and the shortcut remains in aria-keyshortcuts. The native focus ring stays visible. No change to camera policy or key handling.
+
+Four independent Astra 6.3 readers each saw one full frame without code or a description of the change. They identified the current view and predicted the destination in every case. The two earlier frames came from the first 1440 passes, before correcting the 1920 test profile to include the complete saved key map.
+
+| Scene | Previous shortcut reading | Revised shortcut reading |
+| --- | --- | --- |
+| Chart, 1440×900 at 120% | [Could not tell](evidence/view-destination/chart-before.jpg) | [V](evidence/view-destination/chart-after.jpg) |
+| Exterior, 1920×1080 at 150% | [Could not tell](evidence/view-destination/outside-control.jpg) | [8](evidence/view-destination/outside-final.jpg) |
+
+All four mentioned possible confusion between focus and selection. Both revised readers described the keycap as small but readable. These are still readings. No measured improvement in destination prediction, human performance or speech is claimed.
+
+Build the control from c08670fd separately. Run both checks using the revised script.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/destination-control node tools/track-window.mjs --prior-views
+OUT=results/destination-final node tools/track-window.mjs --views
+node --test --test-concurrency=2 shortcuts.test.js chart-*.test.js watch-view.test.js theatre-ui*.test.js helm-*.test.js launch-panel.test.js
+```
+
+[Control](evidence/view-destination/control.json) and [revision](evidence/view-destination/final.json) matched in all four renewal and expiry saves after Continue. In each renewal run, inspection stayed on Royal Viking Star, Heavy remained loaded for Kelda, and Sable’s helm values, clock and switch bounds held through five view samples. The 1440 run used pointer clicks and V, the 1920 run keyboard activation and 8. With the view button focused, Space resumed and paused time, then Enter returned to the chart. Only the displayed text and key visibility differed across those ten paired samples. All 127 targeted tests passed.

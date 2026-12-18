@@ -8,7 +8,10 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
 import {record} from '../single-check.js'
+import {defaultKeys} from '../shortcuts.js'
 const out=process.env.OUT||'results/track-window',baseline=process.argv.includes('--baseline')
+const priorViews=process.argv.includes('--prior-views')
+const views=priorViews||process.argv.includes('--views')
 const priorIdentity=process.argv.includes('--prior-identity')
 const priorBank=process.argv.includes('--prior-bank')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -30,13 +33,13 @@ issue('select','P8')
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
 await writeFile(out+'/start.json',store.raw+'\n')
-const report={baseline,priorBank,priorIdentity,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,views,priorViews,priorBank,priorIdentity,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale,renew){
   const id=width+'-'+(renew?'renew':'lapse'),row={id,scale}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
-    {name:'options',value:JSON.stringify({scale,muted:true})},{name:captainKey,value:store.raw}
+    {name:'options',value:JSON.stringify({scale,muted:true,keys:views&&width===1920?{...defaultKeys,view:'Digit8'}:undefined})},{name:captainKey,value:store.raw}
   ]}]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -52,6 +55,55 @@ async function play(width,height,scale,renew){
       await p.clock.fastForward(1000)
     }
     if(!await p.isVisible('[data-act=pause].active'))await act('pause')
+  }
+  async function switchViews(){
+    const key=width===1440?'V':'8'
+    row.views=[]
+    async function check(stage,sea){
+      const button=p.locator('[data-act='+(sea?'chart':'external')+']:visible')
+      await button.waitFor()
+      const view=await button.evaluate(el=>{
+        const q=s=>document.querySelector(s),r=el.getBoundingClientRect()
+        const k=el.querySelector('kbd')
+        return {text:el.innerText,key:k.innerText,shown:k.checkVisibility(),shortcut:el.getAttribute('aria-keyshortcuts'),
+          focused:el===document.activeElement,ring:el.matches(':focus-visible')&&parseFloat(getComputedStyle(el).outlineWidth)>0,
+          fits:el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1,
+          hit:el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),box:[r.x,r.y,r.width,r.height],
+          sea:q('#game').classList.contains('exterior'),clock:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
+          helm:['heading','speed','depth'].map(id=>q('#'+id).value),
+          selected:q('#contactToggle').getAttribute('aria-label'),order:q('#ownWeapons').getAttribute('aria-label')}
+      })
+      row.views.push({stage,...view})
+      await p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:91})
+      assert.equal(view.sea,sea)
+      assert.equal(view.clock,'02:59')
+      assert.ok(view.paused&&view.fits&&view.hit&&view.focused,JSON.stringify(view))
+      if(width===1920)assert.ok(view.ring)
+      assert.equal(view.shortcut,key)
+      assert.equal(view.order,row.closed.weapon.label)
+      assert.equal(view.selected,row.closed.contact.label)
+      assert.deepEqual(view.box,row.views[0].box)
+      assert.deepEqual(view.helm,row.views[0].helm)
+      if(!priorViews){
+        assert.ok(view.shown)
+        assert.equal(view.key,key)
+        await button.and(p.getByRole('button',{name:sea?'Switch to Chart':'Switch to Exterior',exact:true})).waitFor({timeout:2000})
+      }
+    }
+    await check('chart',false)
+    await act('external')
+    await check('outside',true)
+    await act('chart')
+    await check('return',false)
+    await p.keyboard.press(key==='8'?'Digit8':'KeyV')
+    await check('shortcut',true)
+    await p.keyboard.press('Space')
+    assert.ok(await p.isVisible('#game.exterior #sea'))
+    assert.ok(!await p.isVisible('[data-act=pause].active'))
+    await p.keyboard.press('Space')
+    await p.keyboard.press('Enter')
+    await check('enter',false)
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),store.raw)
   }
   async function closed(stage){
     const state=row[stage]=await p.evaluate(()=>{
@@ -127,6 +179,7 @@ async function play(width,height,scale,renew){
     await p.screenshot({path:out+'/'+id+'-preview.jpg',quality:90})
     await use('#continueCareer')
     if(!baseline&&!priorBank)await closed('closed')
+    if(views&&renew)await switchViews()
     await use('#ownWeapons')
     const open=await sample('open')
     assert.equal(open.target,'Order · Kelda')
