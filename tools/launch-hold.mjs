@@ -98,7 +98,7 @@ async function play(width,height,scale,name){
         stage==='restored'&&(tie||['close','continue-after'].includes(name))?'danger':'hold'
       assert.deepEqual(priority,tone?{tone,first:true,visible:true}:null)
       const urgent=stage==='restored'&&(tie||name==='close')
-      assert.equal(text.includes(control?'On the chart, Evade works while paused':'Evade keeps time paused.'),urgent)
+      assert.equal(text.includes(control?'On the chart, Evade works while paused':'Time stays paused in Battle orders.'),urgent)
       assert.equal(available,urgent&&!control)
       assert.match(text,/Single torpedo · Target Petrel/)
       assert.doesNotMatch(text,/Prepare a round|Request a report/)

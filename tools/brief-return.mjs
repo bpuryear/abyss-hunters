@@ -2,15 +2,16 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {captainKey} from '../captain-save.js'
+import {captainKey,loadCaptain} from '../captain-save.js'
 const out=process.env.OUT||'results/brief-return',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const evade=process.argv.includes('--evade')
 const frameControl=process.argv.includes('--frame-control')
 const prior=process.argv.includes('--prior')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={evade,frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 // #102. Read Battle orders without spending the seven-second decision window.
 const incoming=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
@@ -77,10 +78,10 @@ async function check(width,height,scale){
   await p.goto(url)
   await p.clock.pauseAt(new Date(+start+60000))
   const pause='[data-act=pause]',close='#panel [data-act=close]'
-  for(const mode of ['paused','running','fast','hidden','impact']){
+  for(const mode of evade?['fast','running','hidden']:['paused','running','fast','hidden','impact']){
     const raw=mode==='impact'?impact:incoming
     const time=mode==='impact'?'02:53':'02:27'
-    if(mode==='impact')await p.evaluate(([k,v])=>localStorage.setItem(k,v),[captainKey,raw])
+    if(evade||mode==='impact')await p.evaluate(([k,v])=>localStorage.setItem(k,v),[captainKey,raw])
     if(mode!=='paused')await p.reload()
     await use('#continueCareer')
     if(mode==='fast'||mode==='hidden'){
@@ -110,6 +111,22 @@ async function check(width,height,scale){
     assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
     await p.screenshot({path:out+'/'+width+'-'+mode+'.jpg',quality:89})
     if(!prior&&!baseline&&['paused','impact'].includes(mode))await checkFrame(p,row)
+    if(evade){
+      const choice='#panel [data-act=evadeBriefing]'
+      assert.match(await p.innerText('.battleAlert'),/Evade within 7s.*Time stays paused in Battle orders/)
+      await p.keyboard.press('Tab')
+      assert.ok(await p.isVisible(choice+':focus'))
+      await use(choice)
+      await p.keyboard.press('Enter')
+      await p.clock.fastForward(2000)
+      row.receipt=await p.innerText('#panel')
+      assert.equal(await p.innerText('#clock'),time)
+      assert.equal(await p.innerText(close),row.label)
+      assert.equal(await p.isVisible(choice),false)
+      assert.match(row.receipt,/Sable evading.*45s left/)
+      assert.match(row.receipt,/Target Petrel · Loaded · Launch suspended/)
+      await p.screenshot({path:out+'/'+width+'-'+mode+'-receipt.jpg',quality:89})
+    }
     if(mode==='running')await p.keyboard.press('Escape')
     else await use(close)
     row.focus=await p.evaluate(()=>document.activeElement.dataset.act)
@@ -143,6 +160,27 @@ async function check(width,height,scale){
         assert.equal(await p.innerText('#clock'),row.resumed)
         assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
       }
+    }
+    if(evade){
+      if(!row.paused)await use(pause)
+      if(await p.isVisible('#deskClose'))await use('#deskClose')
+      await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer:visible')
+      const saved=await p.evaluate(k=>localStorage.getItem(k),captainKey)
+      const {state,inputs}=loadCaptain({getItem:()=>saved}).replay
+      assert.deepEqual(inputs.filter(([,key])=>key==='evade'),[[147,'evade',null]])
+      assert.equal(state.battle.ammo,5)
+      assert.equal(state.battle.prepared.id,'C04')
+      const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth]
+      assert.deepEqual(helm(state),helm(loadCaptain({getItem:()=>incoming}).replay.state))
+      row.saved=hash(saved)
+      await p.reload()
+      await use('#continueCareer')
+      assert.equal(await p.innerText('#clock'),mode==='running'?'02:28':'02:31')
+      row.bank=await p.innerText('#ownWeapons small')
+      assert.equal(row.bank,mode==='running'?'Hold · 44s':'Hold · 41s')
     }
     if(!baseline){
       assert.equal(row.label,'Back to Orders · '+(row.paused?'Stay paused':mode==='fast'?'Resume at 4×':'Resume at 1×'))

@@ -3147,3 +3147,22 @@ node --test live-brief.test.js incoming-watch.test.js crew-handoff.test.js launc
 [Chart](evidence/brief-evade/chart.json) and [briefing](evidence/brief-evade/brief.json) produced byte-identical journals across 1440×900/120% pointer and 1920×1080/150% keyboard, matching the [prior build](evidence/flight-warning/hold.json). Repeated Enter left the clock at 02:27. Reload after the miss at 02:34 showed 38 seconds left and the same Petrel order. [Release](evidence/brief-evade/release.json) still required a separate manual launch.
 
 When track life exactly equalled the hold, [Sable called for an update](evidence/brief-evade/expiry.jpg). [Four runs](evidence/brief-evade/tie.json) confirmed expiry retained all five torpedoes, while renewal and an explicit launch left four on reload. The [outgoing weapon comparison](evidence/brief-evade/warning.json) retained both prior save hashes for miss and Drive damage. 125 focused tests and 12 offline browser runs passed.
+
+### Can I evade before the clock returns to 4×?
+
+#397 #102 #22 #6 · Hunt Petrel, 02:27. If the captain opened Battle orders from a running patrol, [the previous briefing](evidence/live-brief-evade/before.jpg) offered only Back to Orders. At 4×, a seven-second warning leaves 1.75 real seconds to find Evade after closing the sheet. The same gap survived a tab switch that paused the patrol.
+
+[The warning](evidence/live-brief-evade/after.jpg) now offers Evade during the briefing at any patrol speed. The briefing already holds simulation time. [The confirmation](evidence/live-brief-evade/receipt.jpg) keeps the launch hold at 45 seconds until play resumes. The footer still tells the player how time will advance when they close the sheet.
+
+Independent Astra 6.3 readers saw one laptop image each and predicted their first input, the clock and weapon consequences. The first planned to leave the sheet and immediately pause. They were unsure if the briefing itself held time. The second chose Evade and predicted the correct 4× return and manual launch. They inferred that the 45 seconds use simulation time. The unit remains implicit and the speed may change during play. Timed human responses remain unmeasured.
+
+[Six Evade paths](evidence/live-brief-evade/evade.json) at 1440×900/120% and 1920×1080/150% recorded one command at 02:27 despite an extra Enter. Each restored the original helm, five torpedoes and the loaded Petrel order. One second after returning at 1×, 44 seconds remained. At 4×, 41 remained. A [simulated tab visibility change](evidence/live-brief-evade/hidden.jpg) required explicit resume and produced the same save hash as uninterrupted 4×. The ten [control](evidence/live-brief-evade/control.json) and ten [revised](evidence/live-brief-evade/return.json) navigation records matched exactly, including Help geometry and focus. [Two paused runs](evidence/live-brief-evade/paused.json) retained the previous miss journals. 125 focused tests passed.
+
+After `npm run offline`, run the following with Chromium. Repeat the first command on 44fbab70 in a separate output directory for the control.
+
+```sh
+OUT=results/re-back node tools/brief-return.mjs
+OUT=results/re-action node tools/brief-return.mjs --evade
+OUT=results/run-evade-hold node tools/launch-hold.mjs --late --brief-evade
+node --test live-brief.test.js incoming-watch.test.js crew-handoff.test.js launch-panel.test.js
+```

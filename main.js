@@ -2531,9 +2531,9 @@ function singleOrders(){
     if(s.battle.career.war){
       const b=s.battle
       const {alert,lines}=battleAdvice(s,scope.active,keys.scope)
-      const direct=paused&&alert?.pausedEvade&&patrolLayout(s)
+      const direct=alert?.evade&&patrolLayout(s)
       const response=direct?button('evadeBriefing',act('evade').textContent):''
-      return `${alert?`<div class="battleAlert ${alert.tone}"><span><strong>${alert.title}</strong> · ${direct?alert.pausedEvade:alert.detail}</span>${response}</div>`:''}
+      return `${alert?`<div class="battleAlert ${alert.tone}"><span><strong>${alert.title}</strong> · ${direct?alert.evade:alert.detail}</span>${response}</div>`:''}
       <div class="warBrief">
         ${career.record(s)}
         <strong>${patrolRemaining(s)}</strong>
@@ -3138,9 +3138,9 @@ const actions={
     refresh()
   },
   evadeBriefing:()=>{
-    if(!paused||document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result||act('evade').hidden)return
+    if(document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result||act('evade').hidden)return
     actions.evade()
-    // Keep the receipt in the same paused briefing. Focus returns to its
+    // The briefing holds time at every speed. Focus returns to its
     // heading so a repeated Enter cannot start the clock or issue an order.
     actions.brief()
   },
