@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Adams and Rommel steel and foam](docs/ESCORT_STEEL.md) on art/escort-steel follows #467. Carry bow-foam.js with the naval model and weathering hooks. The shared spray mesh reads the hull flag directly. Build owns traffic, speed and merge.
+
 **Art → Build · #215 #397** · [Rommel D187](docs/ROMMEL.md) on art/rommel-187 follows #466. Carry the 64th transit record, German ensign, bridge camera and three stations together. Advance the fleet preview count to 64 when taking the stack. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Kresta galleries](docs/KRESTA_WATCH.md) on art/kresta-watch follow #465. Take the two packed records with the rig counts, catalogue, AK-725 indices and AK-630 camera shadows. The new groups follow each cruiser’s original four. Build owns contact selection, engagement state and merge.

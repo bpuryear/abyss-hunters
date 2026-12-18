@@ -211,6 +211,10 @@ export function navalModel(unit){
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     if(enamel)material.defines.ABYSS_ENAMEL=1
+    if(unit.model==='adams'||unit.model==='rommel'){
+      root.userData.adamsHull=true
+      material.defines.ABYSS_ADAMS=1
+    }
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
     if(asset.lift||pacific||german||soviet||british||['rommel','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)
@@ -241,6 +245,12 @@ export function skySheen(root){
       #ifdef ABYSS_ATLANTIC
         // A thin wet line along rounded shoulders. Suppress flat plane flashes.
         glint*=.18+1.18*smoothstep(.08,.56,abs(yardNormal.x));
+      #endif
+      #ifdef ABYSS_ADAMS
+        // Compress only the excess cyan from sky and rim light. Leave the
+        // warm side, colourful gear and damaged paint under normal lighting.
+        float cyan=max(0.,outgoingLight.g-outgoingLight.r);
+        outgoingLight+=grey*(1.-charred)*cyan*vec3(.69,-.082,-.21);
       #endif
       #ifdef SUB_FINISH
         outgoingLight+=vec3(.075,.093,.106)*glint;

@@ -7,6 +7,8 @@
 // LIVE_RAILS=1 MODEL=leahy, longbeach or california also accepts SECOND=1 for station two.
 // LIVE_RAILS=1 MODEL=adams, rommel or knox accepts STATION=mk42 or (except Knox) mk42b.
 // Rommel defaults to STATION=single for the aft Mk 13.
+// WASH=escort captures both sides of Rommel or Adams and checks the fitted breaker.
+// WASH=escort-parent repeats that path against the previous offline build.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
@@ -199,6 +201,10 @@ async function patrol(){
         if(wash&&material.uniforms?.hullCount?.value){
           const u=material.uniforms
           window.wash={frame,render:r.info.render,profiles:u.wakeProfile.value.slice(0,u.hullCount.value).map(v=>v.toArray())}
+        }
+        if(wash?.startsWith('escort')&&material.uniforms?.vessel&&material.uniforms?.noiseField){
+          window.bow={frame,fitted:!!material.uniforms.adamsHull?.value,
+            vessel:material.uniforms.vessel.value.toArray(),triangles:r.info.render.triangles-triangles}
         }
         // The lenses draw independently of the hull, in either submission order.
         if(window.lenses?.frame!==frame)window.lenses={frame,ids:new Set()}
@@ -401,7 +407,8 @@ async function patrol(){
     await frame('switched')
     return
   }
-  if(wash==='1'||wash==='parent'){
+  const compareBow=wash==='escort'||wash==='escort-parent'
+  if(wash==='1'||wash==='parent'||compareBow){
     const {crossingHull}=await import('../../naval-register.js')
     const {beam,length,kind}=crossingHull('transit-'+model)
     assert.equal(kind,'ship')
@@ -415,10 +422,33 @@ async function patrol(){
       assert.ok(stats.current)
       assert.ok(stats.profiles.some(([half,speed,run])=>Math.abs(half*2-beam)<.01&&speed>0&&
         (wash==='parent'?run===0:Math.abs(run-Math.min(550,length*1.65)*(.35+.65*speed))<.01)),JSON.stringify(stats))
+      if(compareBow){
+        const bow=await p.evaluate(()=>window.bow)
+        assert.equal(bow.fitted,wash==='escort')
+        assert.ok(await p.evaluate(()=>window.bow.frame===window.ship.frame))
+        assert.deepEqual(bow.vessel.slice(0,2),[length,beam])
+        assert.ok(bow.vessel[2]>0&&bow.triangles>0&&bow.triangles<4000)
+        console.log('spray',JSON.stringify(bow))
+      }
       console.log(name,await p.textContent('#clock'),await p.evaluate(()=>window.ship.eye.map(Math.round)),JSON.stringify(stats))
       await p.screenshot({path:out+'/'+name+'.jpg',quality:91,timeout:120000})
     }
-    for(const [name,dx,dy,zoom] of [['stern',363,47,510],['overhead',101,180,500],['quarter',244,60,350]]){
+    if(compareBow){
+      // Mirror the beam and quarter angles by dragging twice their initial yaw.
+      for(const [angle,dx,zoom] of [['beam',524,-480],['quarter',727,-180]]){
+        await p.selectOption('#orbit',angle)
+        await tick()
+        await p.locator('#sea').dispatchEvent('wheel',{deltaY:zoom})
+        await tick()
+        await capture(angle)
+        await p.mouse.move(295,350)
+        await p.mouse.down()
+        await p.mouse.move(295+dx,350)
+        await p.mouse.up()
+        await tick()
+        await capture(angle+'-port')
+      }
+    }else for(const [name,dx,dy,zoom] of [['stern',363,47,510],['overhead',101,180,500],['quarter',244,60,350]]){
       await p.selectOption('#orbit','quarter')
       await tick()
       await p.mouse.move(550,350)
@@ -438,7 +468,7 @@ async function patrol(){
     await use('[data-act=pause]')
     await key('p')
     await tick()
-    await capture('quarter9')
+    await capture(compareBow?'port9':'quarter9')
     return
   }
   async function checkLamp(name){

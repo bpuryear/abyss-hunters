@@ -41,10 +41,17 @@ function breaker(){
 const vertexShader=`
 uniform float water,storm,t;
 uniform vec3 vessel;
+uniform bool adamsHull;
 attribute vec2 corner;
 varying vec4 film;
 varying vec2 uvDrop;
 `+seaShader+`
+// Cubic fit to the half-breadths at the boot stripe in escorts.py.
+// The raked stem meets this stripe 4.95 m behind the tip of the 133.2 m bow.
+float adamsBreadth(float along){
+  float x=clamp(along-.03716,0.,.393);
+  return .00851+x*(6.76024+x*(-15.64422+x*12.34767));
+}
 void main(){
   float len=vessel.x,beam=vessel.y,drive=vessel.z;
   float side=sign(position.z);
@@ -60,20 +67,40 @@ void main(){
   float compact=1.-smoothstep(42.,148.,len);
   float start=mix(.021,.034,compact);
   float first=start-.006*(1.-compact);
-  float u=position.x+drift/(len*(.28-first));
-  float along=mix(first,.28,u);
-  float width=.5*beam*(1.-exp(-mix(10.7,9.1,compact)*max(0.,along-start)));
+  if(adamsHull){
+    start=.03716;
+    first=.029;
+  }
+  float endStation=adamsHull?.40:.28;
+  float u=position.x+drift/(len*(endStation-first));
+  float along=mix(first,endStation,u);
+  float width=.5*beam*(adamsHull?adamsBreadth(along):1.-exp(-mix(10.7,9.1,compact)*max(0.,along-start)));
   float run=(along-start)*len;
   // Vary strength and drift with speed, never multiply accumulated time by
   // current speed. That reverses the moving texture when a vessel slows.
   float flow=run-t*4.575+side*8.;
   float breakUp=.5+.27*sin(flow*1.34)+.15*sin(flow*2.67+2.7*side)+.08*sin(flow*5.23);
-  float fade=1.-smoothstep(.13,1.,u);
-  float lip=smoothstep(0.,.35,across)*(1.-smoothstep(.35,1.,across));
-  float fan=(.35+u*4.7+(.68*breakUp)+(across-.35)*(4.1+u*6.))*scale;
-  float lift=scale*drive*fade*(1.09+1.4*breakUp);
+  float fade,lip,fan,lift;
+  if(adamsHull){
+    // Keep the inside edge buried as the crest rolls away from the stem.
+    // Behind the shoulder spread the sheet into a low, broken wash.
+    float trail=smoothstep(.09,.67,u);
+    // Break up the regular short crests with a slower swell along the bow.
+    breakUp*=.83+.28*sin(flow*.46+side);
+    fade=1.-smoothstep(.37,1.,u);
+    float crest=.24+.09*trail;
+    lip=smoothstep(0.,crest,across)*(1.-smoothstep(crest,1.,across));
+    fan=scale*((across-crest)*(3.6+5.8*trail)+.16+.57*breakUp
+        +trail*(.48+1.25*breakUp)*drive);
+    lift=scale*drive*fade*(1.15+1.48*breakUp)*(1.-.62*trail);
+  }else{
+    fade=1.-smoothstep(.13,1.,u);
+    lip=smoothstep(0.,.35,across)*(1.-smoothstep(.35,1.,across));
+    fan=(.35+u*4.7+(.68*breakUp)+(across-.35)*(4.1+u*6.))*scale;
+    lift=scale*drive*fade*(1.09+1.4*breakUp);
+  }
   float arc=4.*age*(1.-age);
-  float height=lift*lip-.13;
+  float height=lift*lip-(adamsHull?.06:.13);
   if(drop){
     fan+=scale*drive*age*(.55+2.7*fract(31.1*seed));
     height=lift*(.59+1.12*arc*fract(16.7*seed));
@@ -121,6 +148,7 @@ void main(){
 
 export function bowFoam(scene,uniforms){
   let sheet
+  const adamsHull={value:false}
   const vessel={value:new T.Vector3()}
   return {
     begin(){if(sheet)sheet.visible=false},
@@ -128,7 +156,7 @@ export function bowFoam(scene,uniforms){
       if(!(speed>0))return
       if(!sheet){
         const material=new T.ShaderMaterial({
-          vertexShader,fragmentShader,uniforms:{...uniforms,vessel},
+          vertexShader,fragmentShader,uniforms:{...uniforms,vessel,adamsHull},
           side:T.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true
         })
         sheet=new T.Mesh(breaker(),material)
@@ -137,6 +165,7 @@ export function bowFoam(scene,uniforms){
       }
       sheet.position.copy(model.position)
       sheet.rotation.y=model.rotation.y
+      adamsHull.value=!!model.userData.adamsHull
       vessel.value.set(length,beam,Math.min(1,speed/12))
       sheet.visible=true
     }

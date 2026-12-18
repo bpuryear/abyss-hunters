@@ -1,0 +1,54 @@
+Fleet review 22b1bfb8e5061c8941f58270f0bd7915727dfbd2 /dev/shm/latest
+ℹ tests 457
+ℹ pass 457
+ℹ fail 0
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
+rommel old
+spray {"frame":9,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+beam 00:03 / 05:30 [ 122, 7, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":244474}
+spray {"frame":10,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+beam-port 00:03 / 05:30 [ -122, 9, 2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":250022}
+spray {"frame":12,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter 00:03 / 05:30 [ 113, 31, -82 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":244474}
+spray {"frame":13,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter-port 00:03 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":250022}
+spray {"frame":21,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+port9 00:09 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":250022}
+rommel match
+spray {"frame":9,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+beam 00:03 / 05:30 [ 122, 7, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":244474}
+spray {"frame":10,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+beam-port 00:03 / 05:30 [ -122, 9, 2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":250022}
+spray {"frame":12,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter 00:03 / 05:30 [ 113, 31, -82 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":244474}
+spray {"frame":13,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter-port 00:03 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":250022}
+spray {"frame":21,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+port9 00:09 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":250022}
+adams old
+spray {"frame":9,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+beam 00:03 / 05:30 [ 122, 7, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":230924}
+spray {"frame":10,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+beam-port 00:03 / 05:30 [ -122, 9, 2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":236472}
+spray {"frame":12,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter 00:03 / 05:30 [ 113, 31, -82 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":230924}
+spray {"frame":13,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter-port 00:03 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":236472}
+spray {"frame":21,"fitted":false,"vessel":[133.2,14.3,1],"triangles":3480}
+port9 00:09 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":236472}
+adams match
+spray {"frame":9,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+beam 00:03 / 05:30 [ 122, 7, -2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":230924}
+spray {"frame":10,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+beam-port 00:03 / 05:30 [ -122, 9, 2 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":236472}
+spray {"frame":12,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter 00:03 / 05:30 [ 113, 31, -82 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":230924}
+spray {"frame":13,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+quarter-port 00:03 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":236472}
+spray {"frame":21,"fitted":true,"vessel":[133.2,14.3,1],"triangles":3480}
+port9 00:09 / 05:30 [ -115, 32, -78 ] {"current":true,"profiles":[[7.15,1,219.77999999999997]],"calls":6,"triangles":236472}
