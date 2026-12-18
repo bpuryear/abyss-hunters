@@ -1,5 +1,6 @@
 """Check US or British rig scenes in Blender at every baked frame."""
 from itertools import combinations
+from math import tau
 from pathlib import Path
 import sys
 
@@ -16,6 +17,12 @@ limits_by_ship={
     'type22':[(.62,1.14)]*2+[(.31,.48)]*2,
 }
 
+# Signed revolutions per loop and moving bearing radius in metres.
+scanners_by_ship={
+    'perry':[(-1,.54),(-2,.28)],
+    'spruance':[(-2,.54),(-1,.54)],
+}
+
 
 def check(ship):
     count=len(limits_by_ship[ship])
@@ -28,6 +35,12 @@ def check(ship):
         barrel=scene.objects['Barrel'+str(i)]
         assert house.parent==hull and barrel.parent==house
         parts.extend((house,barrel))
+    scanners={}
+    for i,spec in enumerate(scanners_by_ship.get(ship,()),1):
+        rotor=scene.objects['Scanner'+str(i)]
+        assert rotor.parent==hull
+        scanners[rotor]=spec
+        parts.append(rotor)
     assert len(parts)==len(scene.objects)
     faces={o:[p.vertices[:] for p in o.data.polygons] for o in parts}
     # Each pair permits its own bearing and the root of its own sleeve.
@@ -40,6 +53,8 @@ def check(ship):
     limits={}
     for frame in range(289):
         scene.frame_set(frame)
+        for rotor,(turns,_) in scanners.items():
+            assert abs(rotor.rotation_euler.z-tau*turns*frame/288)<1e-5,(ship,rotor.name,frame)
         for ob in parts:
             if frame and ob==hull:
                 continue
@@ -51,9 +66,19 @@ def check(ship):
             if a!=b.parent:
                 assert not hits,info
                 continue
+            if b in scanners:
+                # The spindle may touch the rotating foot at the pivot plane.
+                # Reject hull faces projecting above it, even inside the foot.
+                for f in set(i for i,j in hits):
+                    for j in faces[hull][f]:
+                        assert hull.data.vertices[j].co.z<=b.location.z+.001,info
             for f in set(j for i,j in hits):
                 for j in faces[b][f]:
                     v=b.data.vertices[j].co
+                    if b in scanners:
+                        _,radius=scanners[b]
+                        assert v.xy.length<=radius+.001 and v.z>=-.001,(info,v)
+                        continue
                     extent=v.z if a==hull else v.xy.length
                     assert extent<=allowances[b.name],(info,extent)
                     limits[b.name]=max(extent,limits.get(b.name,0))

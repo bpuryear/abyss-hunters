@@ -53,10 +53,13 @@ for(const unit of navalRegister){
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const cutoff=Math.min(1.2,unit.length*.013)
+  // Keep the fine lattice together with its scanner frame at reduced detail.
+  const firstScanner=mesh.userData.scanners?1+2*JSON.parse(mesh.userData.batteries).length:Infinity
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
-    const batch=Math.max(size.x,size.y,size.z)>cutoff?large:small
+    const scanner=geo.attributes._battery?.getX(idx[i])>=firstScanner
+    const batch=scanner||Math.max(size.x,size.y,size.z)>cutoff?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
   geo.setIndex(large.concat(small))
