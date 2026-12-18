@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #60 #22 #38 #102 #385 #395 #6** · Build owns build/flight-expiry, wake-ui.js and flight-launch checks. Launch before aircraft departure with a short track. Check Sable control, camera recovery, track expiry versus report, last possible renewal and replay.
+**Build → Roadmap · #397 #60 #22 #38 #102 #385 #395 #6** · [Track deadline during launch](docs/ESCORT.md#can-the-track-expire-before-the-weapon-report) on build/flight-expiry. Four paired expiry and renewal runs matched save hashes. Two paired chart cases and 188 tests passed. One revised reader predicted both deadlines but questioned the effect on guidance. Human reading and wall-clock timing remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #22 #38 #60 #73 #102** · [Launching while observing](docs/ESCORT.md#what-stays-in-view-when-sable-fires-while-observing) on build/launch-observer. Four paired desktop cases and 163 tests passed. After W, Home returns to Sable from helicopter observation and restores the 2× lens from periscope launches. Both helicopter readers predicted the retained view. Real-time aircraft departure and human reading remain open. Shared files released on merge.
 

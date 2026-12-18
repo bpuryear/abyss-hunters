@@ -10,6 +10,9 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 
+const expiry=process.argv.includes('--expiry'),oldTimer=process.argv.includes('--old-timer')
+const shortChart=expiry&&process.argv.includes('--chart')
+const launchTime=expiry?179:136
 function fixture(kind){
   const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
   function until(time){
@@ -26,8 +29,8 @@ function fixture(kind){
   s.battle.selected='C05'
   record(inputs,s,'prepare',kind)
   assert.ok(order(s,'prepare',kind))
-  until(136)
-  assert.equal(s.battle.flight.phase,'overhead')
+  until(launchTime)
+  assert.equal(s.battle.flight.phase,expiry?'routine':'overhead')
   assert.ok(s.battle.prepared.readyAt<=s.time)
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
   assert.ok(saveWar({version:2,name:'Lynn',seed:7},[],s,inputs,null,storage).ok)
@@ -36,11 +39,11 @@ function fixture(kind){
 
 const prior=process.argv.includes('--prior'),out=process.env.OUT||'results/flight-launch'
 const url='http://localhost/play',body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={prior,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const report={prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-async function run(width,height,scale,kind){
-  const id=[width,kind].join('-'),row={id,scale}
+async function run(width,height,scale,kind,renew=false){
+  const id=[width,kind].join('-')+(renew?'-renew':''),row={id,scale}
   report.runs.push(row)
   const options={scale,muted:true,followHits:true,reduceMotion:false}
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
@@ -68,7 +71,7 @@ async function run(width,height,scale,kind){
     await p.clock.fastForward(100)
     row.before=await read()
     assert.ok(row.before.paused)
-    assert.equal(row.before.time,clock(136))
+    assert.equal(row.before.time,clock(launchTime))
     assert.match(row.before.stock,/6 torpedoes · 1 VLS/)
     row.flight=await p.innerText('#watch')
     assert.match(row.flight,/helicopter/i)
@@ -95,6 +98,79 @@ async function run(width,height,scale,kind){
     assert.deepEqual(row.after,{...row.before,stock:row.after.stock})
     assert.match(row.after.stock,kind==='vls'?/6 torpedoes · 0 VLS/:/5 torpedoes · 1 VLS/)
     assert.ok(!await p.isVisible(fire+':enabled'))
+    if(expiry){
+      const pause='[data-act=pause]',track='[data-act=trackWeapon]'
+      const end=launchTime+(kind==='vls'?24:36)
+      async function advance(seconds){
+        for(let i=0;i<seconds;i++){
+          if(await p.isVisible(pause+'.active'))await use(pause)
+          await p.clock.fastForward(1000)
+        }
+        if(!await p.isVisible(pause+'.active'))await use(pause)
+      }
+      async function sample(stage,time,mode){
+        const state=await read()
+        const plan=await p.innerText('#wakePlan')
+        const cue=await p.textContent('#wakeView')
+        const title=await p.textContent('#wakeTitle')
+        const visible=await p.isVisible(track)
+        const clear=await p.locator('#wakeRun').evaluate(el=>[...el.children].filter(c=>c.checkVisibility()&&c.clientWidth>1).every(c=>{
+          const r=c.getBoundingClientRect()
+          if(getComputedStyle(c).pointerEvents==="none")return r.left>=0&&r.right<=innerWidth&&c.scrollWidth<=c.clientWidth+1
+          return [r.left+2,r.right-2].every(x=>c.contains(document.elementFromPoint(x,r.top+r.height/2)))
+        }))
+        row[stage]={state,plan,cue,title,visible,clear}
+        console.log(id,stage,state.time,state.mode,plan,cue,title,clear)
+        await shot(stage)
+        assert.deepEqual(state,{...row.after,time:clock(time),mode})
+        assert.equal(plan,clock(end-time)+' to report')
+        assert.equal(cue,oldTimer||time>=192||renew&&stage!=='initial'?'':'Track expires in '+clock(192-time))
+        assert.equal(visible,time<192||renew)
+        assert.equal(title.includes('Kelda'),visible)
+        assert.ok(clear)
+      }
+      await sample('initial',179,'observer')
+      if(shortChart){
+        await p.keyboard.press('v')
+        await p.waitForSelector('#game:not(.exterior) #map:visible')
+        await p.clock.fastForward(100)
+        await sample('short',179,'chart')
+        row.gaps=await p.evaluate(()=>{
+          const rect=q=>document.querySelector(q).getBoundingClientRect()
+          const strip=rect('#wakeRun')
+          return [strip.left-rect('#patrolTaskNow').right,rect('#top .timer').left-strip.right]
+        })
+        assert.ok(row.gaps.every(gap=>gap>=0),JSON.stringify(row.gaps))
+        return
+      }
+      if(renew){
+        await use('#contactToggle')
+        await use('[data-act=updateContact]')
+        await use('#deskClose')
+      }
+      await advance(2)
+      await sample('departed',181,'own')
+      assert.match(await p.innerText('#crewCall'),/Helicopter departed/i)
+      await p.keyboard.press('w')
+      await p.clock.fastForward(100)
+      await sample('chase',181,'event')
+      await advance(11)
+      await sample('deadline',192,renew?'event':'own')
+      if(renew)await p.keyboard.press('Home')
+      await p.keyboard.press('v')
+      await p.waitForSelector('#game:not(.exterior) #map:visible')
+      await sample('chart',192,'chart')
+      await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer:visible')
+      const raw=await p.evaluate(k=>localStorage.getItem(k),captainKey)
+      row.save=createHash('sha256').update(raw).digest('hex')
+      await p.reload()
+      await use('#continueCareer')
+      await sample('reload',192,'chart')
+      return
+    }
     await p.keyboard.press('w')
     await p.clock.fastForward(100)
     row.follow=await read()
@@ -109,8 +185,10 @@ async function run(width,height,scale,kind){
   finally{await p.close()}
 }
 try{
-  await run(1440,900,120,'single')
-  await run(1920,1080,150,'vls')
+  for(const renew of expiry&&!shortChart?[false,true]:[false]){
+    await run(1440,900,120,'single',renew)
+    await run(1920,1080,150,'vls',renew)
+  }
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

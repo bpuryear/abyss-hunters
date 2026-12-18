@@ -170,3 +170,33 @@ test('impact focus hint belongs only to the available View impact action',()=>{
   s.battle.seen164.A=true
   assert.equal(marked(24),false)
 })
+
+for(const [type,end] of [['torpedo',215],['vls',203]]){
+  test(type+' separates a short public track from the pending weapon report',()=>{
+    const {s,draw}=scene(),b=s.battle
+    Object.assign(s.contacts[0],{x:10,y:20,depth:30})
+    b.seen164={A:true}
+    b.reportUntil={A:192}
+    b.weapon={type,start:179,end,targetId:'A',targetName:'Petrel',from:{x:1,y:2,depth:3}}
+    const ui=draw(179,true)
+    assert.equal(ui.wakePlan.textContent,'00:'+(end-179)+' to report')
+    assert.equal(ui.wakeView.textContent,'Track expires in 00:13')
+    assert.equal(draw(191,false,true).wakeView.textContent,'Track expires in 00:01')
+    for(const [id,until,covered] of [['B',191,false],['A',192,false],['A',191,true]]){
+      b.observation={id,station:'Track',until}
+      assert.equal(draw(179).wakeView.textContent,covered?'':'Track expires in 00:13')
+    }
+    b.observation=null
+    b.reportUntil.A=end+1
+    assert.equal(draw(179).wakeView.textContent,'')
+    b.reportUntil.A=end
+    assert.equal(draw(179).wakeView.textContent,'Track expires in 00:'+(end-179))
+    b.seen164.A=false
+    assert.equal(draw(192).wakeView.textContent,'')
+    assert.equal(ui.trackWeapon.hidden,true)
+    assert.doesNotMatch(ui.wakeTitle.textContent,/Petrel/)
+    b.seen164.A=b.weapon.hit=true
+    assert.equal(draw(end).wakeView.textContent,'')
+    assert.equal(ui.trackWeapon.hidden,false)
+  })
+}

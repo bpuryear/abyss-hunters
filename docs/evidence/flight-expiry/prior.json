@@ -1,0 +1,562 @@
+{
+  "prior": false,
+  "expiry": true,
+  "oldTimer": true,
+  "sha256": "630911b94a977ca79340159768cd8bcefd3937d44c1c0974b90ba8aa35e2947a",
+  "runs": [
+    {
+      "id": "1440-single",
+      "scale": 120,
+      "before": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "flight": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "ready": "Single · Ready to launch · Helicopter view stays · Launch keeps time paused",
+      "after": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "launched": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "initial": {
+        "state": {
+          "mode": "observer",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "02:59",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:36 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "departed": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:34 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "chase": {
+        "state": {
+          "mode": "event",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:34 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "deadline": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:23 to report",
+        "cue": "",
+        "title": "Your torpedo · Track expired",
+        "visible": false,
+        "clear": true
+      },
+      "chart": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:23 to report",
+        "cue": "",
+        "title": "Your torpedo · Track expired",
+        "visible": false,
+        "clear": true
+      },
+      "save": "5511f590e6f6972bc2892bda9b63d9e4f737e06b4de31202309a7f22ce87cf4d",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:23 to report",
+        "cue": "",
+        "title": "Your torpedo · Track expired",
+        "visible": false,
+        "clear": true
+      }
+    },
+    {
+      "id": "1920-vls",
+      "scale": 150,
+      "before": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "flight": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "ready": "VLS · Ready to launch · Helicopter view stays · Launch keeps time paused",
+      "after": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "launched": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "initial": {
+        "state": {
+          "mode": "observer",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "02:59",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:24 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "departed": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:22 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "chase": {
+        "state": {
+          "mode": "event",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:22 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "deadline": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:11 to report",
+        "cue": "",
+        "title": "Your VLS · Track expired",
+        "visible": false,
+        "clear": true
+      },
+      "chart": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:11 to report",
+        "cue": "",
+        "title": "Your VLS · Track expired",
+        "visible": false,
+        "clear": true
+      },
+      "save": "071f3e0a36f92fcf840b0192e213f28ed2eaf81cca185c1115d52ce76c0f82d8",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:11 to report",
+        "cue": "",
+        "title": "Your VLS · Track expired",
+        "visible": false,
+        "clear": true
+      }
+    },
+    {
+      "id": "1440-single-renew",
+      "scale": 120,
+      "before": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "flight": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "ready": "Single · Ready to launch · Helicopter view stays · Launch keeps time paused",
+      "after": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "launched": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "initial": {
+        "state": {
+          "mode": "observer",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "02:59",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:36 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "departed": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:34 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "chase": {
+        "state": {
+          "mode": "event",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:34 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "deadline": {
+        "state": {
+          "mode": "event",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:23 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "chart": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:23 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "save": "41f419fb0c8ba60f1a0da5f7e777b7b7cc6acae5676710d956ff821c38db7bdf",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "plan": "00:23 to report",
+        "cue": "",
+        "title": "Your torpedo · Kelda",
+        "visible": true,
+        "clear": true
+      }
+    },
+    {
+      "id": "1920-vls-renew",
+      "scale": 150,
+      "before": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "6 torpedoes · 1 VLS round"
+      },
+      "flight": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "ready": "VLS · Ready to launch · Helicopter view stays · Launch keeps time paused",
+      "after": {
+        "mode": "observer",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "02:59",
+        "paused": true,
+        "stock": "6 torpedoes · 0 VLS rounds"
+      },
+      "launched": "OBSERVING · HELICOPTERVIEW 306° NWCAMERA\nReturn to Sable [Home]",
+      "initial": {
+        "state": {
+          "mode": "observer",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "02:59",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:24 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "departed": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:22 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "chase": {
+        "state": {
+          "mode": "event",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:01",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:22 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "deadline": {
+        "state": {
+          "mode": "event",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:11 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "chart": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:11 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      },
+      "save": "09bacf038eaff1dcda367234aa3802a8f19e30d56f7a504f6069092adb027068",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "plan": "00:11 to report",
+        "cue": "",
+        "title": "Your VLS · Kelda",
+        "visible": true,
+        "clear": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

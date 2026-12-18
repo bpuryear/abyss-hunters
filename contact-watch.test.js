@@ -162,3 +162,27 @@ for(const [kind,round] of [['single','single torpedo'],['heavy','heavy torpedo']
     }
   })
 }
+
+for(const [kind,end] of [['single',215],['vls',203]]){
+  test(kind+' track renewal changes visibility without changing the committed shot',()=>{
+    for(const renew of [false,true]){
+      const {s,b,ship,issue,wait,verify}=patrol()
+      issue('prepare',kind)
+      wait(179-s.time)
+      issue('fire')
+      if(renew)issue('updateContact','C05')
+      wait(1)
+      if(!renew)assert.equal(order(s,'updateContact','C05'),false)
+      wait(12)
+      assert.equal(verify().battle.seen164.C05===true,renew)
+      assert.equal(b.pending,end)
+      assert.equal(ship.loss,0)
+      wait(end-s.time)
+      assert.equal(verify().battle.weapon.hit,true)
+      assert.equal(b.seen164.C05===true,renew)
+      assert.equal(ship.loss,1)
+      assert.equal(b.ammo,kind==='single'?5:6)
+      assert.equal(!!b.vlsSpent,kind==='vls')
+    }
+  })
+}

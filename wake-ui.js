@@ -1,4 +1,5 @@
 import {contactStatus} from './contact-status.js'
+import {reportCovers} from './contact-watch.js'
 import {weaponTrack} from './weapon-track.js'
 import {status} from './breakwater.js'
 import {clock} from './operations.js'
@@ -44,7 +45,11 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
     $('wakePlan').textContent=!track.impact?clock(track.end-s.time)+' to report':
       !subject?'Report logged':subject.loss===2?contactStatus(s,subject)+' · '+stamp:
       impact+' · '+contactStatus(s,subject)
-    $('wakeView').textContent=''
+    // A track may lapse while the shot continues. A timely renewal covers
+    // the report even when the original sighting has only seconds left.
+    const left=b.reportUntil?.[track.targetId]-s.time
+    const short=subject&&!track.impact&&left>0&&!reportCovers(s,subject,track.end-s.time)
+    $('wakeView').textContent=short?'Track expires in '+clock(left):''
     const home=returnZoom?'Return to lens · '+returnZoom+'× [Home]':'Return to Sable [Home]'
     follow.textContent=following||openingTrack?home:track.impact?'View impact [W]':'Track weapon [W]'
     if(following){
