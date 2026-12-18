@@ -217,6 +217,24 @@ async function play(browser,chart){
         }
         assert.equal(await p.innerText('#clock'),clock(time))
         assert.equal(await journal(),prior)
+        // More than a second of wall time must leave the last game second intact.
+        assert.ok(await p.isVisible(pause+'.active'))
+        const task=()=>p.innerText('#crewTask')
+        run.heldTask=await task()
+        assert.match(run.heldTask,/Decide in 1s · Timer paused$/)
+        await p.clock.fastForward(2000)
+        assert.equal(await task(),run.heldTask)
+        assert.equal(await p.innerText('#clock'),clock(143))
+        await use(pause)
+        run.liveTask=await task()
+        assert.equal(run.liveTask,run.heldTask.replace(' · Timer paused',''))
+        assert.deepEqual(await controls(),run.patchButtons)
+        assert.equal(await p.innerText('#clock'),clock(143))
+        await shot('running')
+        await use(pause)
+        assert.equal(await task(),run.heldTask)
+        assert.deepEqual(await controls(),run.patchButtons)
+        assert.equal(await journal(),prior)
       }
       if(skip){
         if(!await p.isVisible(pause+'.active'))await use(pause)

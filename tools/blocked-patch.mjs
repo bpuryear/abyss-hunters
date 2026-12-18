@@ -39,6 +39,7 @@ try{
       assert.equal(await p.isDisabled('#crewCall [data-act=patch]'),unsafe)
       assert.ok(await p.isVisible('[data-act=pause].active'))
       assert.match(call,unsafe?/Window closes in 18s/:/Decide in 18s/)
+      assert.match(call,/18s · Timer paused/)
       if(unsafe)assert.match(call,/Patch blocked · flood risk/)
       await p.keyboard.press('d')
       const row=p.locator('#damageSheet .detailRow:has([data-detail=patch])')

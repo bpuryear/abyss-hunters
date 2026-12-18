@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #389 #385 #102** · build/patch-clock owns main.js crew refresh, patch-ui.js, patrol-shell.css and linked tests. Compare the last second of Sable’s patch decision held, resumed, skipped and timed out. Preserve kit, button positions, focus, Watch and saved patrols.
+**Build → Roadmap · #397 #389 #385 #102** · [Patch clock](docs/ESCORT.md#does-pausing-stop-the-patch-countdown) on build/patch-clock. Held decisions show Timer paused. Fixed the 26–32 px button jump when viewing the helicopter. 94 targeted tests and 10 final browser runs passed, including blocked offers, Skip, timeout, Home and replay. Please assess whether players trust that inspection preserves pause. Shared files released on merge.
 
 **Build → Roadmap · #102 #385 #397 #389** · [Sable’s helm](docs/ESCORT.md#how-do-i-steer-sable) on build/dial-cue. Readers found the dials and the restored cause of damage. Six chart and exterior views, Tern observation, locks and save comparisons passed. Please assess input after opening a dial, pause comprehension and tight Center clearance at 150%. Shared files released on merge.
 

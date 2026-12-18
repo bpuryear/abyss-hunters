@@ -102,3 +102,24 @@ test('letting the decision expire spends no kit and leaves the deadline unchange
   assert.equal(s.deadline,deadline)
   assert.equal(order(s,'patch'),false)
 })
+
+test('pausing holds the decision clock without changing the repair duration or offer',()=>{
+  const {s,ui,refresh}=incident()
+  const get=id=>ui[id]??={}
+  const hold=()=>updateCrew(s,forecast(s),get,get,undefined,true)
+  for(const blocked of [false,true]){
+    if(blocked)s.battle.own.water=full-1
+    const before=structuredClone(s)
+    const offer=refresh()
+    const task=ui.crewTask.textContent,cost=ui.crewCost.textContent
+    assert.deepEqual(hold(),offer)
+    assert.equal(ui.crewTask.textContent,task+' · Timer paused')
+    assert.match(task,blocked?/Window closes in 18s$/:/Decide in 18s$/)
+    assert.equal(ui.crewCost.textContent,cost)
+    assert.match(cost,/30s/)
+    assert.equal(ui.patch.disabled,blocked)
+    assert.deepEqual(refresh(),offer)
+    assert.equal(ui.crewTask.textContent,task)
+    assert.deepEqual(s,before)
+  }
+})

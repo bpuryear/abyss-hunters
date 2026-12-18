@@ -1095,3 +1095,19 @@ After `npm run offline` run the following browser checks.
 - `node tools/dial-cue.mjs` restores [Reid at 02:23](evidence/patch-water/before.json). [Six views](evidence/dial-cue/report.json) cover 1440×900 at 120% and 1920×1080 at 100% and 150%. Opening and cancelling each dial leaves the patch countdown, clock, orders and save unchanged. Center still receives pointer input. At 150% only 4.36 CSS pixels separate the cue from Center.
 - `node tools/observing-helm.mjs` follows Tern while [Sable turns](evidence/dial-cue/tern.json). Escape from Contacts returns focus to the Contacts button. Space there correctly reopens Contacts, which left an older test waiting at 00:00 on both builds. The test now uses the clock control to resume and keeps the same expected journal.
 - `node tools/admiralty-helm.mjs` exercises [orders and reload](evidence/dial-cue/orders.json). `node tools/helm-locks.mjs` checks [locked and limited speed](evidence/dial-cue/locks.json).
+
+## Does pausing stop the patch countdown?
+
+Yes. On Reid’s [saved patrol](evidence/patch-water/before.json) at 02:23, Sable’s drive has a one-second decision window left. Compare the [paused prompt](evidence/patch-clock/chart-pointer-arrival.jpg) with [the same instant after resuming](evidence/patch-clock/chart-pointer-running.jpg). The decision timer follows the patrol clock. The crew can accept an order while paused. Repairs still take 30 seconds of patrol time.
+
+A fresh Astra reader distinguished the two clocks and correctly predicted that waiting would keep the kit. They wondered whether viewing the helicopter would use the last second. With the clock paused, [looking up at the helicopter](evidence/patch-clock/exterior-keys-overhead.jpg) and returning Home leave the second intact. Camera selection does not itself pause a running clock.
+
+The first comparison exposed a regression in the periscope layout. When the camera left Sable, the periscope controls disappeared and both crew buttons jumped upward by 32 CSS pixels at 100% and 26 at 150%. The exterior now reserves that row across subjects while the desk is closed. The decision heading also reserves two lines for the paused message.
+
+Rebuild with `npm run offline`. Run the checks below with distinct OUT directories.
+
+- `node tools/flight-watch.mjs --timeout` checks [no action at 02:24](evidence/patch-clock/timeout.json).
+- `node tools/flight-watch.mjs --skip --large` checks [skipping at 02:23](evidence/patch-clock/skip.json).
+- `node tools/blocked-patch.mjs` compares [an available repair with a flood-risk block](evidence/patch-clock/blocked.json).
+
+The flight checks advance the browser clock by two seconds while the patrol is paused, then toggle the clock without advancing a tick. They compare both buttons’ bounds, focus after expiry or Skip, Sonar delivery, the saved journal, kit count and Watch history through the helicopter’s departure. These are automated Chromium checks. Human play and native M2 timing remain open.

@@ -1536,7 +1536,8 @@ function refresh(){
     timer.removeAttribute('aria-label')
   }
   const heldForReview=panel.open&&!!$('passageReview')
-  const icon=paused||heldForReview?'play':'pause'
+  const clockPaused=paused||heldForReview
+  const icon=clockPaused?'play':'pause'
   if(act('pause').dataset.icon!==icon){
     act('pause').innerHTML='<i data-lucide="'+icon+'"></i>';act('pause').dataset.icon=icon;icons()
   }
@@ -1549,7 +1550,7 @@ function refresh(){
     key.classList.toggle('active',active)
     if(key.getAttribute('aria-pressed')!==String(active))key.setAttribute('aria-pressed',String(active))
   }
-  act('pause').classList.toggle('active',paused||heldForReview)
+  act('pause').classList.toggle('active',clockPaused)
   const diverting=s.rescue?.active
   $('phase').textContent=diverting?'rescue':s.phase
   rescueOrders()
@@ -1677,7 +1678,7 @@ function refresh(){
     // A newer incident owns this line, even if it arrived in the same frame.
     if(crewNotice&&(!shell||crewNotice.incident!==b.lastOwn))crewNotice=undefined
     const receipt=s.single&&shell&&(crewNotice?.text||recentPatchNotice(s,review))
-    const prompt=s.single?updateCrew(s,projection,$,act,receipt):null
+    const prompt=s.single?updateCrew(s,projection,$,act,receipt,shell&&clockPaused):null
     if(flightCamera)act('viewFlight').hidden=true
     if(exitShortcut()!=='Compare exits')act('huntExits').hidden=true
     if(choice&&(choice.hidden||choice.disabled||$('crewCall').hidden)){

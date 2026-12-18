@@ -25,7 +25,7 @@ function entryEstimate(s,projection,offer){
   return arrival+' · Skip '+(current??'unknown')+' / Patch '+(patched??'unknown')
 }
 
-export function updateCrew(s,projection,$,act,notice){
+export function updateCrew(s,projection,$,act,notice,clockPaused=false){
   const p=s.battle.patch,offer=patchOffer(s)
   const water=patchWater(s,offer)
   $('crewWater').hidden=!water
@@ -105,7 +105,7 @@ export function updateCrew(s,projection,$,act,notice){
   const windowLabel=offer?.unsafe?'Window closes in ':'Decide in '
   const status=offer?' · '+windowLabel+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':
     p.remaining?' patch · '+p.remaining+'s':' · Main crew clear'
-  $('crewTask').textContent=cause+' · '+name+status
+  $('crewTask').textContent=cause+' · '+name+status+(offer&&clockPaused?' · Timer paused':'')
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
   $('crewCost').textContent=offer?.unsafe?'Patch needs '+patchSeconds+'s with pumps off. Skip or timeout keeps the kit.':

@@ -48,7 +48,7 @@ try{
   const hit=await state()
   console.log('First hit',hit)
   await p.screenshot({path:resolve(out,'breach.png')})
-  assert.deepEqual(hit,{time:'06:15',paused:true,rate:'1',chart:true,decision:'Sable · Helm · Decide in 18s',available:true})
+  assert.deepEqual(hit,{time:'06:15',paused:true,rate:'1',chart:true,decision:'Sable · Helm · Decide in 18s · Timer paused',available:true})
   await p.clock.fastForward(1000)
   assert.deepEqual(await state(),hit,'Decision time must stay frozen until Space')
   await p.keyboard.press('Space')
