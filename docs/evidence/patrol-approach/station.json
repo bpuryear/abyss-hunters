@@ -1,0 +1,105 @@
+{
+  "mission": "raider",
+  "speed": 0,
+  "end": 14400,
+  "stationFrom": 6000,
+  "reloadAt": 9000,
+  "abruptAboveDeg": 1.000001,
+  "runs": [
+    {
+      "seed": 7,
+      "version": 114,
+      "assignedAt": 540,
+      "joinedAt": null,
+      "oneDuty": true,
+      "stationErrorM": {
+        "samples": 8401,
+        "max": 1035.30341124875,
+        "mean": 279.3934989835303,
+        "p95": 975.6185050456739
+      },
+      "maxErrorFromJoinM": null,
+      "minKeelClearanceM": 22.06,
+      "maxStepM": 6.173328000001982,
+      "maxTurnDeg": 1,
+      "abruptTurns": 0,
+      "trackSHA256": "7414735df712cb11c2ab235355d07f42a9f882693f4b3acafbd6570b4791f178",
+      "checkpoint": "[114,7,9000,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],3631833436]",
+      "reloadMatched": true
+    },
+    {
+      "seed": 7,
+      "version": 116,
+      "assignedAt": 540,
+      "joinedAt": 5971,
+      "oneDuty": true,
+      "stationErrorM": {
+        "samples": 8401,
+        "max": 17.937614239644358,
+        "mean": 0.12811056474082086,
+        "p95": 0.015420001235172502
+      },
+      "maxErrorFromJoinM": 29.204017733880807,
+      "minKeelClearanceM": 22.06,
+      "maxStepM": 6.173328000000914,
+      "maxTurnDeg": 1,
+      "abruptTurns": 0,
+      "trackSHA256": "98bbe7386fedb27313aa72954c9f16aca0599a064f2f4e6576872a8a9b660a9e",
+      "checkpoint": "[116,7,9000,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1999242106]",
+      "reloadMatched": true
+    },
+    {
+      "seed": 7,
+      "version": 117,
+      "assignedAt": 540,
+      "joinedAt": 5292,
+      "oneDuty": true,
+      "stationErrorM": {
+        "samples": 8401,
+        "max": 0.0001990932166585913,
+        "mean": 0.0000014219253560359275,
+        "p95": 1.711430923817775e-7
+      },
+      "maxErrorFromJoinM": 29.303364068488033,
+      "minKeelClearanceM": 62.61,
+      "maxStepM": 6.173328000000931,
+      "maxTurnDeg": 1,
+      "abruptTurns": 0,
+      "trackSHA256": "5b1e76a07b6ae6e996b510e9502c47919bf24c0f39ba18e8982bb0127db9d72a",
+      "checkpoint": "[117,7,9000,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],3336892365]",
+      "reloadMatched": true
+    },
+    {
+      "seed": 8,
+      "version": 114,
+      "assignedAt": null,
+      "joinedAt": null,
+      "oneDuty": true,
+      "stationErrorM": null,
+      "maxErrorFromJoinM": null,
+      "minKeelClearanceM": 75.16,
+      "maxStepM": 4.115552000001729,
+      "maxTurnDeg": 1,
+      "abruptTurns": 0,
+      "trackSHA256": "79b5dc609e73b6126cae4ee6b7550a19f1f7cd13ed50ae1f46a9b9399e77e03a",
+      "checkpoint": "[114,8,9000,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],3950066129]",
+      "reloadMatched": true
+    },
+    {
+      "seed": 8,
+      "version": 116,
+      "assignedAt": null,
+      "joinedAt": null,
+      "oneDuty": true,
+      "stationErrorM": null,
+      "maxErrorFromJoinM": null,
+      "minKeelClearanceM": 75.16,
+      "maxStepM": 4.115552000001729,
+      "maxTurnDeg": 1,
+      "abruptTurns": 0,
+      "trackSHA256": "79b5dc609e73b6126cae4ee6b7550a19f1f7cd13ed50ae1f46a9b9399e77e03a",
+      "checkpoint": "[116,8,9000,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],119828411]",
+      "reloadMatched": true
+    }
+  ]
+}

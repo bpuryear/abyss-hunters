@@ -44,7 +44,7 @@ function fixture(){
   until(191)
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
   assert.ok(saveWar({version:2,name:'Ames',seed:7},[],s,inputs,null,storage).ok)
-  assert.equal(JSON.parse(JSON.parse(storage.value).journal[0].log)[0],116)
+  assert.equal(JSON.parse(JSON.parse(storage.value).journal[0].log)[0],117)
   return storage.value
 }
 

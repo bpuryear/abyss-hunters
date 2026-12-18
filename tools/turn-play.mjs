@@ -9,8 +9,10 @@ const out=process.env.OUT||'results/turn-play',url='http://localhost/play'
 const html=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const pairs=JSON.parse(await readFile(process.env.PAIRS||'results/turn/pairs.json','utf8'))
-assert.equal(pairs.length,6)
-assert.equal(new Set(pairs.map(p=>[p.seed,p.version].join('-'))).size,6)
+const early=process.argv.includes('--early')||pairs[0]?.time===607
+const expected=[7,8].flatMap(seed=>(early?[114,116]:[114,115,116]).concat(seed===7?[117]:[])
+  .map(version=>[seed,version,early?(seed===7?607:673):(seed===7?6542:6548)]))
+assert.deepEqual(pairs.map(({seed,version,time})=>[seed,version,time]),expected)
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const report={sha256:hash(html),browser:browser.version(),runs:[],errors:[]}
@@ -57,6 +59,8 @@ async function play({seed,version,time,before,after},keyboard){
     await chart(time)
     await p.screenshot({path:out+'/'+name+'.jpg',quality:90})
     row.watch=await watch()
+    const baseline=report.runs.find(r=>r.seed===seed&&r.version===114&&r.width===width)
+    assert.deepEqual(row.watch,baseline.watch)
     await press('Escape')
     await use('[data-act=leaveCareer]')
     await use('[data-act=saveCaptainExit]')

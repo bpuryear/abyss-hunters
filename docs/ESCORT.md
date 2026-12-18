@@ -1040,3 +1040,24 @@ Run `npm run offline` then the following from the repository root.
 - `node tools/watch-held-clock.mjs` checks [paused, running, next event and quick patrol](evidence/watch-helm/finalclock.json). `node --test watch-position.test.js` checks Sable priority and hidden contacts at double pixel density.
 
 These are software WebGL checks. Human evaluation and native M2 timing remain open.
+
+## How does Tern catch Petrel on the short sailing?
+
+On a new Intercept Kelda departure, seed 7, Petrel turns into the same open-water circuit as the two longer sailings at 05:30 elapsed. Kelda docks at 08:25. Tern still receives the assignment at 09:00 and now [reaches Petrel at 88:12](evidence/patrol-approach/7-joined-laptop.jpg), 07:28:12 UTC. The changed approach cuts 11 minutes 19 seconds from the rendezvous. Existing journals retain their original paths and timing.
+
+| Seed 7 observation | [Previous 116](evidence/patrol-approach/7-116-607-keyboard.jpg) | [New 117](evidence/patrol-approach/7-117-607-keyboard.jpg) |
+| --- | ---: | ---: |
+| Petrel heading across second 607 | 111.8° → 291.8° | 305.6° → 305.3° |
+| Turns over 1° per second in four hours | 9 | 0 |
+| Minimum clearance from 05:30 onward | Under 0.01 m | 15.29 m |
+| Tern alongside, elapsed | 99:31 | 88:12 |
+
+[Movement](evidence/patrol-approach/motion.json) and [escort position](evidence/patrol-approach/station.json) are simulation measurements with Sable stopped. Tern closes on a moving station at sea. From arrival through four hours Tern stays within 29.31 m of its assigned offset. Seeds 8 and 10 retain their 116 tracks, with no transfer. The new circuit is authored. Opening clearance remains tight, as little as 0.10 m across these three patrols.
+
+Reproduce with `node tools/solo-check.mjs`, `node tools/escort-station.mjs` and `node --test escort-passage.test.js`. The tests include a 116 journal saved one second before the observed arrival. Later observations never disclose a missed transfer or arrival.
+
+Run `npm run offline` and then the following checks.
+
+- `node tools/turn-pairs.mjs --early` then `node tools/turn-play.mjs --early` for the [first reversals](evidence/patrol-approach/early.json) and [browser restores](evidence/patrol-approach/early-play.json).
+- Repeat both commands without `--early` for the [later coastal turns](evidence/patrol-approach/late.json) and [browser restores](evidence/patrol-approach/late-play.json). Compare reports, saved commands and next departures at the same simulation second.
+- `node tools/duty-watch.mjs --joined` for [Watch at the rendezvous](evidence/patrol-approach/arrival.json). A fresh Astra reader identified Sable, selected Tern and the observed arrival. They found the enlarged symbols crowded on the laptop chart. [Desktop view](evidence/patrol-approach/7-joined-chart.jpg). Human and native M2 performance review remain open.

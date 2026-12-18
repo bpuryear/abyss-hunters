@@ -14,7 +14,7 @@ function tick(s){
 }
 
 function pair(seed,transfer,joined=false){
-  const time=joined?5971:540
+  const time=joined?5292:540
   const career={version:2,name:'Reid',seed}
   const s=startCareerPatrol('raider',false,seed)
   const inputs=[[0,'ocean207-2',0,'manual']]
@@ -36,7 +36,7 @@ function pair(seed,transfer,joined=false){
     return saved
   }
   issue('speed',0)
-  const first=joined?5875:444
+  const first=time-96
   for(let t=first;t<=first+36;t+=12){
     until(t)
     issue('survey','Sonar')

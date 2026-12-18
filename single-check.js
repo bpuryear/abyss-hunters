@@ -1,4 +1,5 @@
 import {campaignSeeds,ceasefireAt,replayLimit} from './captain-calendar.js'
+import {shortPassage} from './escort-passage.js'
 import {warMissions} from './captain-watch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {crossingHull} from './naval-register.js'
@@ -26,7 +27,7 @@ const maxInputs=16384,maxBytes=768*1024
 const automaticOffset=50
 // Same opening as 103. Only new wartime draws retire confirmed losses.
 // Earlier crews can have recorded selections of those renewed tracks.
-const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110,reliefVersion=111,commitmentVersion=112,dutyVersion=113,groupsVersion=114,stationVersion=115,outerVersion=116
+const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110,reliefVersion=111,commitmentVersion=112,dutyVersion=113,groupsVersion=114,stationVersion=115,outerVersion=116,approachVersion=117
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -118,7 +119,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(!Number.isInteger(storedVersion))return null
     const war=warMissions.includes(mission)
     const relief=storedVersion===reliefVersion
-    const concurrent=storedVersion===groupsVersion||storedVersion===stationVersion||storedVersion===outerVersion
+    const concurrent=[groupsVersion,stationVersion,outerVersion,approachVersion].includes(storedVersion)
     const exclusive=concurrent||storedVersion===commitmentVersion||storedVersion===dutyVersion
     const current=storedVersion===serviceVersion||relief||exclusive
     if(service&&!current)return null
@@ -133,6 +134,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     const version=automatic?openingVersion-automaticOffset:openingVersion
     if(version<1||(version>2&&!briefByVersion.has(version))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
+    if(storedVersion===approachVersion&&!shortPassage(seed))return null
     if(check!==battleCheck(packet.slice(0,4),service))return null
     // An optional opening order precedes the first review frame.
     const first=inputs[0],key=first?.[1],brief=briefByVersion.get(version)
@@ -157,7 +159,10 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(ordinary&&isWatch(seed))return null
     const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage,service,relief,concurrent):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(concurrent&&!state.battle.passage?.petrel)return null
-    if(concurrent&&storedVersion!==outerVersion)delete state.battle.passage.petrel.outerTurnAt
+    // Only the short sailing changed after 116. Preserve its old turn
+    // and leave the longer sailings on the same journal and course.
+    if(storedVersion===outerVersion&&shortPassage(seed))state.battle.passage.petrel.outerTurnAt=null
+    if(concurrent&&storedVersion<outerVersion)delete state.battle.passage.petrel.outerTurnAt
     if(storedVersion===groupsVersion)delete state.battle.passage.petrel.stationKeeping
     if(relief&&!state.battle.passage?.releaseAt)return null
     if(exclusive&&!state.battle.passage?.escortDuty)return null
@@ -230,7 +235,8 @@ function packetFor(s,time,inputs){
   // A vacant station after a loss still belongs to the new schedule.
   const duty=s.battle.passage?.escortDuty
   const patrol=s.battle.passage?.petrel
-  const patrolVersion=patrol&&(Object.hasOwn(patrol,'outerTurnAt')?outerVersion:
+  const patrolVersion=patrol&&(patrol.outerTurnAt&&shortPassage(s.battle.c.seed)?approachVersion:
+    Object.hasOwn(patrol,'outerTurnAt')?outerVersion:
     patrol.stationKeeping?stationVersion:groupsVersion)
   const warVersion=patrolVersion??(duty==='impact'?dutyVersion:duty?commitmentVersion:s.battle.passage?.releaseAt?reliefVersion:c?.legacyStores?incomingVersion:Object.hasOwn(s.battle,'incoming')?serviceVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion)
   const packet=[c?.war&&!c.legacySurvey?warVersion:storedVersion,s.battle.c.seed,time,inputs]

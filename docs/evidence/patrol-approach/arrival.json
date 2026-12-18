@@ -1,0 +1,615 @@
+{
+  "sha256": "b88906b931899bf1685ca67cd606b4dd98fda8bbce7e1cc21a5e684f1515b13f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "7-joined-chart",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "date": "18 June 1984 · 07:28:12 UTC",
+      "time": 5292,
+      "before": "e55477f2beb52eb8f25d90b352b11aec0cf3da763e38de409c216e77c92455af",
+      "line": "Fleet · Tern has joined Petrel on patrol.",
+      "default": {
+        "side": "left",
+        "panel": {
+          "x": 10,
+          "y": 144,
+          "width": 476,
+          "height": 740
+        },
+        "boxes": {
+          "#helm": {
+            "x": 16,
+            "y": 952,
+            "width": 336,
+            "height": 112
+          },
+          "#boatBar": {
+            "x": 16,
+            "y": 909,
+            "width": 336,
+            "height": 43
+          },
+          "#helm .helmIdentity": {
+            "x": 16,
+            "y": 911,
+            "width": 127.0625,
+            "height": 40
+          },
+          "#headingEdit": {
+            "x": 16,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#speedEdit": {
+            "x": 128,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#depthEdit": {
+            "x": 240,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#top .timer": {
+            "x": 1668.640625,
+            "y": 16,
+            "width": 235.359375,
+            "height": 48
+          },
+          "#top .stations": {
+            "x": 1482,
+            "y": 994,
+            "width": 422,
+            "height": 70
+          },
+          "#chartTools": {
+            "x": 128,
+            "y": 90,
+            "width": 101.09375,
+            "height": 36
+          },
+          "#mastBank": {
+            "x": 288,
+            "y": 90,
+            "width": 462.203125,
+            "height": 40
+          }
+        },
+        "overlaps": [],
+        "reportBox": {
+          "x": 29,
+          "y": 514.0625,
+          "width": 438,
+          "height": 35.796875
+        },
+        "list": {
+          "x": 29,
+          "y": 514.0625,
+          "width": 438,
+          "height": 286.046875
+        }
+      },
+      "moved": {
+        "side": "right",
+        "panel": {
+          "x": 1434,
+          "y": 142.015625,
+          "width": 476,
+          "height": 803.953125
+        },
+        "boxes": {
+          "#helm": {
+            "x": 16,
+            "y": 952,
+            "width": 336,
+            "height": 112
+          },
+          "#boatBar": {
+            "x": 16,
+            "y": 909,
+            "width": 336,
+            "height": 43
+          },
+          "#helm .helmIdentity": {
+            "x": 16,
+            "y": 911,
+            "width": 127.0625,
+            "height": 40
+          },
+          "#headingEdit": {
+            "x": 16,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#speedEdit": {
+            "x": 128,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#depthEdit": {
+            "x": 240,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#top .timer": {
+            "x": 1668.640625,
+            "y": 16,
+            "width": 235.359375,
+            "height": 48
+          },
+          "#top .stations": {
+            "x": 1482,
+            "y": 994,
+            "width": 422,
+            "height": 70
+          },
+          "#chartTools": {
+            "x": 128,
+            "y": 90,
+            "width": 101.09375,
+            "height": 36
+          },
+          "#mastBank": {
+            "x": 288,
+            "y": 90,
+            "width": 462.203125,
+            "height": 40
+          }
+        },
+        "overlaps": [],
+        "reportBox": {
+          "x": 1453,
+          "y": 512.078125,
+          "width": 438,
+          "height": 35.796875
+        },
+        "list": {
+          "x": 1453,
+          "y": 512.078125,
+          "width": 438,
+          "height": 350
+        }
+      },
+      "expanded": {
+        "x": 563,
+        "y": 136.484375,
+        "width": 794,
+        "height": 815.03125
+      },
+      "compact": {
+        "side": "right",
+        "panel": {
+          "x": 1434,
+          "y": 142.015625,
+          "width": 476,
+          "height": 803.953125
+        },
+        "boxes": {
+          "#helm": {
+            "x": 16,
+            "y": 952,
+            "width": 336,
+            "height": 112
+          },
+          "#boatBar": {
+            "x": 16,
+            "y": 909,
+            "width": 336,
+            "height": 43
+          },
+          "#helm .helmIdentity": {
+            "x": 16,
+            "y": 911,
+            "width": 127.0625,
+            "height": 40
+          },
+          "#headingEdit": {
+            "x": 16,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#speedEdit": {
+            "x": 128,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#depthEdit": {
+            "x": 240,
+            "y": 952,
+            "width": 112,
+            "height": 112
+          },
+          "#top .timer": {
+            "x": 1668.640625,
+            "y": 16,
+            "width": 235.359375,
+            "height": 48
+          },
+          "#top .stations": {
+            "x": 1482,
+            "y": 994,
+            "width": 422,
+            "height": 70
+          },
+          "#chartTools": {
+            "x": 128,
+            "y": 90,
+            "width": 101.09375,
+            "height": 36
+          },
+          "#mastBank": {
+            "x": 288,
+            "y": 90,
+            "width": 462.203125,
+            "height": 40
+          }
+        },
+        "overlaps": [],
+        "reportBox": {
+          "x": 1453,
+          "y": 512.078125,
+          "width": 438,
+          "height": 35.796875
+        },
+        "list": {
+          "x": 1453,
+          "y": 512.078125,
+          "width": 438,
+          "height": 350
+        }
+      },
+      "filter": "joined Petrel",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "ownSystems": {
+          "x": 1819,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        },
+        "ownWeapons": {
+          "x": 1567,
+          "y": 995,
+          "width": 84,
+          "height": 68
+        }
+      },
+      "after": "90a0c2942bb5dc7073794150457de510740842f17d675580f6916bcad923c362",
+      "restored": true
+    },
+    {
+      "name": "7-joined-laptop",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "date": "18 June 1984 · 07:28:12 UTC",
+      "time": 5292,
+      "before": "e55477f2beb52eb8f25d90b352b11aec0cf3da763e38de409c216e77c92455af",
+      "line": "Fleet · Tern has joined Petrel on patrol.",
+      "default": {
+        "side": "left",
+        "panel": {
+          "x": 10,
+          "y": 144,
+          "width": 476,
+          "height": 560
+        },
+        "boxes": {
+          "#helm": {
+            "x": 16,
+            "y": 754.40625,
+            "width": 388.796875,
+            "height": 129.59375
+          },
+          "#boatBar": {
+            "x": 16,
+            "y": 711.40625,
+            "width": 388.796875,
+            "height": 43
+          },
+          "#helm .helmIdentity": {
+            "x": 16,
+            "y": 713.40625,
+            "width": 145.828125,
+            "height": 40
+          },
+          "#headingEdit": {
+            "x": 16,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#speedEdit": {
+            "x": 145.59375,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#depthEdit": {
+            "x": 275.1875,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#top .timer": {
+            "x": 1152.828125,
+            "y": 16,
+            "width": 271.171875,
+            "height": 55.25
+          },
+          "#top .stations": {
+            "x": 918.015625,
+            "y": 805.203125,
+            "width": 505.984375,
+            "height": 78.796875
+          },
+          "#chartTools": {
+            "x": 128,
+            "y": 91.1875,
+            "width": 116.875,
+            "height": 36
+          },
+          "#mastBank": {
+            "x": 313.59375,
+            "y": 91.1875,
+            "width": 534.875,
+            "height": 40
+          }
+        },
+        "overlaps": [],
+        "reportBox": {
+          "x": 29,
+          "y": 517.671875,
+          "width": 438,
+          "height": 37.84375
+        },
+        "list": {
+          "x": 29,
+          "y": 517.671875,
+          "width": 438,
+          "height": 99.4375
+        }
+      },
+      "moved": {
+        "side": "right",
+        "panel": {
+          "x": 954,
+          "y": 112,
+          "width": 476,
+          "height": 684
+        },
+        "boxes": {
+          "#helm": {
+            "x": 16,
+            "y": 754.40625,
+            "width": 388.796875,
+            "height": 129.59375
+          },
+          "#boatBar": {
+            "x": 16,
+            "y": 711.40625,
+            "width": 388.796875,
+            "height": 43
+          },
+          "#helm .helmIdentity": {
+            "x": 16,
+            "y": 713.40625,
+            "width": 145.828125,
+            "height": 40
+          },
+          "#headingEdit": {
+            "x": 16,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#speedEdit": {
+            "x": 145.59375,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#depthEdit": {
+            "x": 275.1875,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#top .timer": {
+            "x": 1152.828125,
+            "y": 16,
+            "width": 271.171875,
+            "height": 55.25
+          },
+          "#top .stations": {
+            "x": 918.015625,
+            "y": 805.203125,
+            "width": 505.984375,
+            "height": 78.796875
+          },
+          "#chartTools": {
+            "x": 128,
+            "y": 91.1875,
+            "width": 116.875,
+            "height": 36
+          },
+          "#mastBank": {
+            "x": 313.59375,
+            "y": 91.1875,
+            "width": 534.875,
+            "height": 40
+          }
+        },
+        "overlaps": [],
+        "reportBox": {
+          "x": 973,
+          "y": 485.671875,
+          "width": 438,
+          "height": 37.84375
+        },
+        "list": {
+          "x": 973,
+          "y": 485.671875,
+          "width": 438,
+          "height": 223.4375
+        }
+      },
+      "expanded": {
+        "x": 323,
+        "y": 112,
+        "width": 794,
+        "height": 684
+      },
+      "compact": {
+        "side": "right",
+        "panel": {
+          "x": 954,
+          "y": 112,
+          "width": 476,
+          "height": 684
+        },
+        "boxes": {
+          "#helm": {
+            "x": 16,
+            "y": 754.40625,
+            "width": 388.796875,
+            "height": 129.59375
+          },
+          "#boatBar": {
+            "x": 16,
+            "y": 711.40625,
+            "width": 388.796875,
+            "height": 43
+          },
+          "#helm .helmIdentity": {
+            "x": 16,
+            "y": 713.40625,
+            "width": 145.828125,
+            "height": 40
+          },
+          "#headingEdit": {
+            "x": 16,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#speedEdit": {
+            "x": 145.59375,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#depthEdit": {
+            "x": 275.1875,
+            "y": 754.40625,
+            "width": 129.59375,
+            "height": 129.59375
+          },
+          "#top .timer": {
+            "x": 1152.828125,
+            "y": 16,
+            "width": 271.171875,
+            "height": 55.25
+          },
+          "#top .stations": {
+            "x": 918.015625,
+            "y": 805.203125,
+            "width": 505.984375,
+            "height": 78.796875
+          },
+          "#chartTools": {
+            "x": 128,
+            "y": 91.1875,
+            "width": 116.875,
+            "height": 36
+          },
+          "#mastBank": {
+            "x": 313.59375,
+            "y": 91.1875,
+            "width": 534.875,
+            "height": 40
+          }
+        },
+        "overlaps": [],
+        "reportBox": {
+          "x": 973,
+          "y": 485.671875,
+          "width": 438,
+          "height": 37.84375
+        },
+        "list": {
+          "x": 973,
+          "y": 485.671875,
+          "width": 438,
+          "height": 223.4375
+        }
+      },
+      "filter": "joined Petrel",
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "ownSystems": {
+          "x": 1322.203125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        },
+        "ownWeapons": {
+          "x": 1019.8125,
+          "y": 806.203125,
+          "width": 100.796875,
+          "height": 76.796875
+        }
+      },
+      "after": "90a0c2942bb5dc7073794150457de510740842f17d675580f6916bcad923c362",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "baseline": false,
+  "passed": true
+}

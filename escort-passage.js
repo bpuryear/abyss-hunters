@@ -3,22 +3,24 @@
 const rad=Math.PI/180
 const metrePerKnot=.514444
 
+export const shortPassage=seed=>seed%2===1
+
 export function assignPassage(contacts,seed,second,concurrent=false){
   const lead=contacts.find(v=>v.id==='C05')
   const escort=contacts.find(v=>v.id==='C06')
   if(!lead||!escort)return null
   const {x,y,heading,speed}=lead
   Object.assign(escort,{x:x-320,y:y+640,heading,speed})
-  const east=seed%2===1?1900:2200
+  const east=shortPassage(seed)?1900:2200
   const group={id:'Kelda group',escortDuty:'impact',assignment:second?'19-jun-passage':'18-jun-passage',
     members:[lead.id,escort.id],departed:0,phase:'under way',
     bend:x+300,destination:{x:x+east,y:y+(second?-410:490)}}
   if(concurrent&&!second&&contacts.some(v=>v.id==='C04')){
-    // Chart the outer circuit on the longer sailing. Turn before the
-    // shoals, independently of the later request for cover.
+    // Both sailings turn clear of the shoals before requesting cover.
+    // The escort closes on that same arc if released from Kelda.
     group.petrel={id:'Petrel group',assignment:'18-jun-patrol',members:['C04'],
       departed:0,phase:'under way',requestAt:540,stationKeeping:true,
-      outerTurnAt:east===2200?330:null}
+      outerTurnAt:330}
   }
   return group
 }
@@ -110,8 +112,7 @@ export function escortDutyNote({career,seen164},event){
   }
 }
 
-// On joining, the pair patrols the open side of the roadstead. The old
-// starboard circuit runs into shoal water and reverses the lead on her escort.
+// Older journals turn only on joining, or never if the request fails.
 // Use the same signed turn for the lead and the escort's next-step estimate.
 export function patrolTurn(group,time){
   const patrol=group?.petrel

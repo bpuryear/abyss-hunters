@@ -1,0 +1,478 @@
+{
+  "sha256": "b88906b931899bf1685ca67cd606b4dd98fda8bbce7e1cc21a5e684f1515b13f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "7-114-607-keyboard",
+      "seed": 7,
+      "version": 114,
+      "time": 607,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "6ea64db9edc607f1937e2c649d9390e4556cca2960f5e8f836d80522452fc986",
+      "watch": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "f70f83cd5ebfa0214c66df776762229d0170b1963db84e6df269af7dc9704234",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "7-114-607-pointer",
+      "seed": 7,
+      "version": 114,
+      "time": 607,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "6ea64db9edc607f1937e2c649d9390e4556cca2960f5e8f836d80522452fc986",
+      "watch": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "f70f83cd5ebfa0214c66df776762229d0170b1963db84e6df269af7dc9704234",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "7-116-607-keyboard",
+      "seed": 7,
+      "version": 116,
+      "time": 607,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "7899ff95588fc63693a3594b3219710d23657a6d25d73231a260846327bb5478",
+      "watch": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "a0a98b71cbfb6abe17fbd84190b606ddbf9110b558039e5555057fba0cbcecb9",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "7-116-607-pointer",
+      "seed": 7,
+      "version": 116,
+      "time": 607,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "7899ff95588fc63693a3594b3219710d23657a6d25d73231a260846327bb5478",
+      "watch": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "a0a98b71cbfb6abe17fbd84190b606ddbf9110b558039e5555057fba0cbcecb9",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "7-117-607-keyboard",
+      "seed": 7,
+      "version": 117,
+      "time": 607,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "89f02d466dc93e37fdf945c0bc1c6add25357dd1c4dfe329ac0ac19b0c7c0b48",
+      "watch": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "64debd97be8d469c5874157b2f93ad83361eff0c6c13e76756a4917137d6a3c0",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "7-117-607-pointer",
+      "seed": 7,
+      "version": 117,
+      "time": 607,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "89f02d466dc93e37fdf945c0bc1c6add25357dd1c4dfe329ac0ac19b0c7c0b48",
+      "watch": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "64debd97be8d469c5874157b2f93ad83361eff0c6c13e76756a4917137d6a3c0",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "8-114-673-keyboard",
+      "seed": 8,
+      "version": 114,
+      "time": 673,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "27e8c8321aa57f6a2825eaf47962646166aebc66113116251029020a8d9d289d",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "179d9d7e563b7ae4ea9660d679af29c0414bd2dbc91d727234215bcdc11fe9de",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "8-114-673-pointer",
+      "seed": 8,
+      "version": 114,
+      "time": 673,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "27e8c8321aa57f6a2825eaf47962646166aebc66113116251029020a8d9d289d",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "179d9d7e563b7ae4ea9660d679af29c0414bd2dbc91d727234215bcdc11fe9de",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "8-116-673-keyboard",
+      "seed": 8,
+      "version": 116,
+      "time": 673,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "e026fec988b9667b90c670c93413b2dcb3125cd86628fd56018953335e5b1aa8",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "9d21ca1c1fa7b19209df69c8c289c9ce741a5ccf0735c734087903b616fb6484",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "8-116-673-pointer",
+      "seed": 8,
+      "version": 116,
+      "time": 673,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "e026fec988b9667b90c670c93413b2dcb3125cd86628fd56018953335e5b1aa8",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "9d21ca1c1fa7b19209df69c8c289c9ce741a5ccf0735c734087903b616fb6484",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

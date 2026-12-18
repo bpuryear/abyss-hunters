@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],second?113:116)
+    assert.equal(JSON.parse(raw)[0],second?113:seed===7?117:116)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)
@@ -273,18 +273,18 @@ test('version 114 keeps Tern’s original course through Petrel’s coastal turn
 test('Arrival is observed once by a watch that knows both patrol ships, independently of Kelda',()=>{
   const {s,tick,issue}=patrol(7,'raider')
   issue('speed',0)
-  while(s.time<5970)tick()
+  while(s.time<5291)tick()
   assert.equal(s.battle.passage.petrel.assigned,540)
   assert.equal(s.battle.passage.petrel.joined,undefined)
   let expected
   for(const missing of ['C04','C06',null]){
     const view=structuredClone(s),b=view.battle
     b.reportUntil??={}
-    const reveal=id=>{b.seen164[id]=true;b.reportUntil[id]=6100}
+    const reveal=id=>{b.seen164[id]=true;b.reportUntil[id]=5400}
     for(const id of ['C04','C06'])if(id!==missing)reveal(id)
     step(view)
     respond(view)
-    assert.equal(b.passage.petrel.joined,5971)
+    assert.equal(b.passage.petrel.joined,5292)
     assert.ok(!watchView(view).battle.passage)
     const ships=['C04','C06'].map(id=>pose(unit(view,id)))
     expected??=ships
@@ -292,15 +292,15 @@ test('Arrival is observed once by a watch that knows both patrol ships, independ
     if(missing)reveal(missing)
     step(view)
     respond(view)
-    assert.deepEqual(b.combatReports.filter(e=>e.line.includes('joined Petrel')).map(e=>e.time),missing?[]:[5971])
+    assert.deepEqual(b.combatReports.filter(e=>e.line.includes('joined Petrel')).map(e=>e.time),missing?[]:[5292])
   }
   const group=s.battle.passage
   interruptPassage(group,s.contacts,{lane:'main'},s.time)
-  assert.equal(advanceRelief(group,s.contacts,null,5971),undefined)
+  assert.equal(advanceRelief(group,s.contacts,null,5292),undefined)
   assert.equal(group.petrel.joined,undefined)
 })
 
-for(const seed of [8,10])test('Petrel takes the outer circuit before requesting cover on '+seed,()=>{
+for(const seed of [7,8,10])test('Petrel takes the outer circuit before requesting cover on '+seed,()=>{
   const {s,tick,issue,reload}=patrol(seed,'raider')
   issue('speed',0)
   const petrel=unit(s,'C04'),group=s.battle.passage
@@ -312,10 +312,32 @@ for(const seed of [8,10])test('Petrel takes the outer circuit before requesting 
     assert.ok(Math.abs(Math.hypot(petrel.x-x,petrel.y-y)-6*.514444)<1e-8)
     if(s.time===329||s.time===330)reload()
   }
-  assert.equal(group.petrel.vacant,540)
-  assert.equal(group.arrived,574)
-  assert.deepEqual(group.members,['C05','C06'])
-  assert.deepEqual(group.petrel.members,['C04'])
+  assert.equal(group.petrel[seed===7?'assigned':'vacant'],540)
+  assert.equal(group.arrived,seed===7?505:574)
+  assert.deepEqual(group.members,seed===7?['C05']:['C05','C06'])
+  assert.deepEqual(group.petrel.members,seed===7?['C04','C06']:['C04'])
   assert.ok(!watchView(s).battle.passage)
   reload()
+})
+
+test('short patrol saved on 116 still reverses at 607 and joins at the original time',()=>{
+  const raw='[116,7,607,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],2497495146]'
+  const {state:s,inputs}=decodeBattle(raw,'raider')
+  assert.equal(s.battle.passage.petrel.outerTurnAt,null)
+  assert.equal(Math.round(unit(s,'C04').heading),292)
+  assert.equal(encodeBattle(s,inputs),raw)
+  while(s.time<5971){step(s);respond(s)}
+  assert.equal(s.battle.passage.petrel.joined,5971)
+  assert.equal(encodeBattle(s,inputs),'[116,7,5971,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],352589359]')
+})
+
+test('Continue delivers the observed 116 arrival on its original second',()=>{
+  const raw='[116,7,5970,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[5875,"survey","Sonar"],[5887,"survey","Sonar"],[5899,"survey","Sonar"],[5911,"survey","Sonar"],[5946,"select","C06"]],2785082429]'
+  const {state:s,inputs}=decodeBattle(raw,'raider')
+  const arrivals=()=>s.battle.combatReports.filter(e=>e.line.includes('joined Petrel')).map(e=>e.time)
+  assert.deepEqual(arrivals(),[])
+  step(s)
+  respond(s)
+  assert.deepEqual(arrivals(),[5971])
+  assert.equal(encodeBattle(s,inputs),'[116,7,5971,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[5875,"survey","Sonar"],[5887,"survey","Sonar"],[5899,"survey","Sonar"],[5911,"survey","Sonar"],[5946,"select","C06"]],3806708484]')
 })
