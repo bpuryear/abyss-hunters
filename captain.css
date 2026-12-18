@@ -339,9 +339,13 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
 #tubePanel :is([data-act=updateContact],[data-act=preparedContact]){grid-column:1/-1}
 #patrolDesk #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
 #game.single.patrolShell.folded:not(.photo):has(#boatCommand:not([hidden])){
+  /* Keep the impact report and both actions in the same slots across views.
+     The second click must land where the captain opened the camera. */
+  &.exterior #stage #wakeRun.impactReview{top:0;height:38px}
+  & #wakeRun.impactReview [data-act=trackWeapon]{min-width:184px;min-height:31px}
   /* The observation label already names the camera and target. Keep the
      report countdown and Home action without repeating the subject. */
-  &.exterior #stage:has(#watch[data-mode=event]) #wakeTitle{
+  &.exterior #stage:has(#watch[data-mode=event]) #wakeRun:not(.impactReview) #wakeTitle{
     position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
   }
   /* With both stations open, neither corner can take a crew decision. */

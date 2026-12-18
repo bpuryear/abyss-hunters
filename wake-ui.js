@@ -21,7 +21,9 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
   const track=weaponTrack(s)
   const follow=act('trackWeapon')
   follow.hidden=!track?.visible
-  follow.classList.toggle('viewImpact',!!(track?.visible&&track.impact&&!following&&!openingTrack))
+  const impactAvailable=!!(track?.visible&&track.impact)
+  box.classList.toggle('impactReview',impactAvailable)
+  follow.classList.toggle('viewImpact',impactAvailable&&!following&&!openingTrack)
   if(track){
     const vertical=track.type==='vls'
     load.hidden=result.hidden=true

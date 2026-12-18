@@ -1,0 +1,420 @@
+{
+  "cue": true,
+  "priorCue": false,
+  "rebind": false,
+  "vertical": false,
+  "priorBrief": false,
+  "scale": 120,
+  "pointer": false,
+  "browser": "156.0.8078.79",
+  "sha256": "06919cf00814c7c8dd153aa7657c0d6cd01ad0645f9b9b1c389f640f28f01d4f",
+  "baseline": false,
+  "runs": [
+    {
+      "mode": "tab",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "stage": "chart focus",
+          "focus": "trackWeapon",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              444.1875,
+              0,
+              551.625,
+              38
+            ],
+            "plan": "Last impact 00:52 · Damaged",
+            "action": "View impact [W]",
+            "focus": true,
+            "cue": true,
+            "outline": "rgb(255, 207, 136) solid 2px",
+            "box": [
+              803.8125,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "chart blur",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              444.1875,
+              0,
+              551.625,
+              38
+            ],
+            "plan": "Last impact 00:52 · Damaged",
+            "action": "View impact [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              803.8125,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "start",
+          "focus": "patrolTaskNow",
+          "time": "00:56",
+          "paused": true,
+          "camera": "chart",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              444.1875,
+              0,
+              551.625,
+              38
+            ],
+            "plan": "Last impact 00:52 · Damaged",
+            "action": "View impact [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              803.8125,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "follow",
+          "focus": "trackWeapon",
+          "time": "00:56",
+          "paused": true,
+          "camera": "TARGET · KELDACAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              444.1875,
+              0,
+              551.625,
+              38
+            ],
+            "plan": "Last impact 00:52 · Damaged",
+            "action": "Return to Sable [Home]",
+            "focus": true,
+            "cue": false,
+            "outline": "rgb(234, 188, 112) solid 2px",
+            "box": [
+              803.8125,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "deliberate focus",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "TARGET · KELDACAMERA\nImpact camera",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              444.1875,
+              0,
+              551.625,
+              38
+            ],
+            "plan": "Last impact 00:52 · Damaged",
+            "action": "Return to Sable [Home]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              803.8125,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "return",
+          "focus": "breakOff",
+          "time": "00:56",
+          "paused": true,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              444.1875,
+              0,
+              551.625,
+              38
+            ],
+            "plan": "Last impact 00:52 · Damaged",
+            "action": "View impact [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              803.8125,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "activate",
+          "focus": "ownSystems",
+          "time": "00:56",
+          "paused": true,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              487.0859375,
+              0,
+              465.828125,
+              38
+            ],
+            "plan": "Impact · Damaged",
+            "action": "View impact [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              760.9140625,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "last",
+          "focus": "pause",
+          "time": "00:57",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": true,
+            "strip": [
+              487.0859375,
+              0,
+              465.828125,
+              38
+            ],
+            "plan": "Impact · Damaged",
+            "action": "View impact [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              760.9140625,
+              4.5,
+              184,
+              31
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "expiry",
+          "focus": "pause",
+          "time": "00:58",
+          "paused": false,
+          "camera": "YOUR BOAT · SABLECAMERA",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": false,
+            "strip": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "plan": "Impact · Damaged",
+            "action": "View impact [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        },
+        {
+          "stage": "continue",
+          "focus": "external",
+          "time": "00:58",
+          "paused": true,
+          "camera": "chart",
+          "offered": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "button": {
+            "visible": false,
+            "strip": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "plan": "",
+            "action": "Track weapon [W]",
+            "focus": false,
+            "cue": false,
+            "outline": "rgb(241, 246, 248) none 3px",
+            "box": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "overlaps": [],
+            "fits": true
+          }
+        }
+      ],
+      "tabs": 7,
+      "reselect": 2,
+      "inputs": [
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "patrolTaskNow",
+          "exterior": false,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "keydown",
+          "code": "KeyW",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": true,
+          "track": "Return to Sable [Home]"
+        },
+        {
+          "type": "keydown",
+          "code": "Enter",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": true,
+          "track": "View impact [W]"
+        },
+        {
+          "type": "click",
+          "detail": 0,
+          "target": "breakOff",
+          "exterior": true,
+          "track": "View impact [W]"
+        }
+      ],
+      "added": [
+        [
+          56,
+          "breakOff",
+          null
+        ]
+      ],
+      "count": 7,
+      "sha256": "52ce01d7af903f425a7f171580d52ed53a0d52ff3015ff47cbcfa74cc9c4300b",
+      "weapons": "Sable · Weapons\nClose\nObjective · Return · Hold fire\n5 torpedoes · 1 VLS (Hold fire)\nSelected · Kelda\nTrack · 134 s left\nAttack abandoned · Hold fire until port"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

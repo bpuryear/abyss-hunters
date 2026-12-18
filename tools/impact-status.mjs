@@ -10,11 +10,13 @@ import {saveWar,loadCaptain} from '../captain-save.js'
 import {clock} from '../operations.js'
 
 const cue=process.argv.includes('--cue'),priorCue=process.argv.includes('--prior-cue')
+const oldEdge=process.argv.includes('--old-edge'),edge=oldEdge||process.argv.includes('--edge')
 const rebind=process.argv.includes('--rebind')
 const vertical=process.argv.includes('--vls'),priorBrief=process.argv.includes('--prior-brief')
 const scale=Number(process.env.SCALE||120)
 const out=process.env.OUT||'results/impact-status'
 const commit=process.env.COMMIT_CASE
+if(edge)assert.ok(cue&&['pointer','cold-pointer'].includes(commit))
 const coldReturn=commit==='cold' || commit==='cold-pointer'
 const spaceAfterReturn=process.argv.includes('--space-after-return')
 if(spaceAfterReturn)assert.ok((coldReturn||commit==='pointer')&&!process.argv.includes('--prior-loading'))
@@ -266,7 +268,7 @@ try{
           return r.width&&r.height&&strip.left<r.right&&strip.right>r.left&&strip.top<r.bottom&&strip.bottom>r.top
         }).map(el=>el.id||el.className)
         const visible=!!rect.width
-        return {visible,action:el.textContent,focus:document.activeElement===el,
+        return {visible,strip:[strip.x,strip.y,strip.width,strip.height],plan:document.querySelector('#wakePlan').innerText,action:el.textContent,focus:document.activeElement===el,
           cue:visible&&cap.visibility==='visible'&&cap.content.includes('Space'),
           outline:style.outline,box:[rect.x,rect.y,rect.width,rect.height],overlaps,
           fits:rect.left>=strip.left&&rect.right<=strip.right&&rect.top>=strip.top&&rect.bottom<=strip.bottom&&el.scrollWidth<=el.clientWidth+1}
@@ -312,6 +314,21 @@ try{
     }
     row.tabs=await tabTo(from)
     assert.ok((await sample('start')).offered)
+    const origin=await p.locator(track).boundingBox()
+    async function edgeClick(){
+      await p.mouse.click(origin.x+origin.width*.9,origin.y+origin.height*.25)
+    }
+    async function checkTarget(){
+      const hits=await p.locator(track).evaluate((button,r)=>{
+        const points=[.1,.5,.9]
+        return points.flatMap(x=>points.map(y=>button.contains(document.elementFromPoint(r.x+r.width*x,r.y+r.height*y))))
+      },origin)
+      row.target={origin,hits,current:await p.locator(track).boundingBox()}
+      if(!oldEdge){
+        assert.ok(hits.every(Boolean),JSON.stringify(row.target))
+        assert.deepEqual(row.target.current,origin)
+      }
+    }
     // Observe native dispatch without focusing a locator or adding a wait
     // between the two W inputs. The tracking button changes its destination.
     await p.evaluate(()=>{
@@ -328,9 +345,10 @@ try{
     if(coldReturn){
       const pending=p.waitForRequest(ocean)
       const bounds=await p.locator(track).boundingBox()
-      const toggle=()=>pointer?p.mouse.click(bounds.x+bounds.width/2,bounds.y+bounds.height/2):key('w')
+      const toggle=()=>edge?edgeClick():pointer?p.mouse.click(bounds.x+bounds.width/2,bounds.y+bounds.height/2):key('w')
       await toggle()
       await pending
+      if(edge)await checkTarget()
       await toggle()
       const waiting=await sample('second input during load')
       assert.equal(waiting.camera,'chart')
@@ -374,13 +392,17 @@ try{
       }
     }else if(camera){
       const click=commit==='pointer'
-      const toggle=()=>click?use(track):key('w')
+      const toggle=()=>edge?edgeClick():click?use(track):key('w')
       await toggle()
       if(commit!=='rapid'){
         await p.waitForSelector('#game.exterior #sea:visible')
         await p.clock.fastForward(100)
         const first=await sample('follow')
         assert.match(first.camera,/Impact camera/)
+        if(edge){
+          await p.screenshot({path:out+'/follow.jpg',quality:88})
+          await checkTarget()
+        }
         assert.equal(first.focus,click||commit==='tab'?'trackWeapon':from)
         if(commit==='tab'){
           row.reselect=await tabTo('breakOff')
@@ -390,11 +412,19 @@ try{
       await toggle()
       await p.clock.fastForward(100)
       const home=await sample('return')
+      if(oldEdge){
+        assert.match(home.camera,/Impact camera/)
+        assert.equal(await packet(),original)
+        await p.screenshot({path:out+'/miss.jpg',quality:88})
+        row.inputs=await p.evaluate(()=>window.cameraInputs)
+        return
+      }
       assert.match(home.camera,/Sable/i)
       assert.ok(home.offered)
       assert.equal(home.focus,click?'trackWeapon':commit==='tab'?'breakOff':from)
       if(cue||commit==='settled'||commit==='weapons')await p.screenshot({path:out+'/return.jpg',quality:88})
     }
+    if(edge)assert.deepEqual(await p.locator(track).boundingBox(),origin)
     if(spaceAfterReturn){
       assert.equal(await packet(),original)
       row.spaceAfterReturn=true

@@ -151,7 +151,11 @@ test('impact focus hint belongs only to the available View impact action',()=>{
   s.battle.seen164={A:true}
   s.battle.weapon={type:'torpedo',start:1,end:18,targetId:'A',from:{x:0,y:0,depth:4}}
   Object.assign(s.contacts[0],{x:10,y:20,depth:30})
-  const marked=(...args)=>draw(...args).trackWeapon.classList.viewImpact
+  const marked=(...args)=>{
+    const ui=draw(...args)
+    assert.equal(ui.wakeRun.classList.impactReview,args[0]>=18&&args[0]<24&&s.battle.seen164.A)
+    return ui.trackWeapon.classList.viewImpact
+  }
   assert.equal(marked(17),false)
   s.battle.weapon.hit=true
   assert.equal(marked(18),true)

@@ -1900,3 +1900,27 @@ After `npm run build && npm run offline`, run each command from the repository r
 - `node tools/watch-decision.mjs --hunt` checks [Watch](evidence/withdrawal-label/watch.json) on chart and exterior at both settings. Close Watch, break off, save, reload and verify the hunt continues.
 
 All 14 browser runs passed. Six escort and eight urgent journal hashes matched the previous builds. The revised target is 291 CSS pixels wide, down from 299. Its bounds held across submission, Continue and splash within the tested scenarios. 178 focused tests passed.
+
+## Does a second click return to Sable?
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) · #38 #22 #385 #8. Reid at 00:56, simulation paused, with a fresh preparation and Break off available. Earlier tests clicked the center of each button after finding its new location. This test clicks twice at one screen point, 90% across and 25% down the original View impact button. The first opens the impact camera. The second should return to Sable.
+
+| Weapon and desktop | ba2e573e second click | Revised first click | Revised second click |
+| --- | --- | --- | --- |
+| Torpedo · 1440×900 at 120% | [Sea](evidence/impact-target/t-miss.jpg) | [Impact](evidence/impact-target/t-follow.jpg) | [Sable](evidence/impact-target/t-return.jpg) |
+| VLS · 1920×1080 at 150% | [Sea](evidence/impact-target/v-miss.jpg) | [Impact](evidence/impact-target/v-follow.jpg) | [Sable](evidence/impact-target/v-return.jpg) |
+
+The exterior view hid the subject and moved the strip down. Return shifted left by 61 or 45 CSS pixels and down by 15. Only four of nine points in the original button still worked. During impact review the strip now retains the weapon and subject and uses the same top position and button dimensions across views. This repeats the target name in the camera label. Ordinary weapon tracking still uses the shorter exterior strip. The Space cue remains specific to focused View impact.
+
+Two independent Astra readers of the original keyboard return correctly predicted that focused Break off would activate. A third saw the revised VLS pair, identified Sable as the controlled submarine throughout and predicted Space would reopen impact after returning. During impact the reader expected Space to resume despite Return to Sable owning focus. Test that prediction separately. The reader also flagged repeated camera wording and duplicate threat timers. Human motion, speech and M2 performance remain open.
+
+Build with `npm run build && npm run offline`. Use this revision's harness for both builds. Keep the ba2e573e offline HTML for the first command. Repeat with WIDTH=1920 HEIGHT=1080 SCALE=150 and --vls, adding --rebind for the revised settled pointer run. Swap desktop settings for the additional settled runs. Use separate OUT directories.
+
+```sh
+BUILD=/tmp/focus-base.html COMMIT_CASE=pointer OUT=results/edge-old-t node tools/impact-status.mjs --cue --old-edge
+COMMIT_CASE=pointer OUT=results/edge-new-t node tools/impact-status.mjs --cue --edge --space-after-return
+COMMIT_CASE=cold-pointer OUT=results/edge-cold-t node tools/impact-status.mjs --cue --edge --space-after-return
+COMMIT_CASE=tab OUT=results/edge-tab-t node tools/impact-status.mjs --cue
+```
+
+[Traces](evidence/impact-target) · t and v identify torpedo and VLS. The two old runs assert the reproduced miss. All six revised pointer runs kept the 184 × 31 CSS pixel button at the same coordinates, passed nine hit checks, returned to Sable and reopened impact on Space without issuing orders. Both Tab runs deliberately issued one withdrawal. Eight Continue hashes matched the respective [previous pointer and Tab runs](evidence/impact-keycap). 111 focused tests passed.
