@@ -305,7 +305,11 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     }else if(damage){
       row.crew=await p.innerText('#crewCall')
       assert.match(row.crew,/Drive · Decide in 1s/)
-      if(!baseline)assert.ok(row.hint.includes('Drive patch · Decide in 1 s · '+observation(2)))
+      if(!baseline){
+        assert.match(row.hint,/Depth charges hit Sable · Drive patch · Decide in 1 s/)
+        assert.ok(row.hint.indexOf('Drive patch')<row.hint.indexOf(observation(2)))
+        assert.ok(row.hint.indexOf('Drive patch')<row.hint.indexOf('Helicopter overhead'))
+      }
     }
   }finally{await p.close()}
 }

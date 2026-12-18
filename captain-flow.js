@@ -1,8 +1,9 @@
+import {recentPatchNotice} from './review.js'
 import {preparedSummary} from './launch-panel.js'
 import {crewAssignment} from './integrity.js'
-import {incomingCall,evadeSeconds} from './incoming-watch.js'
-import {flightCall} from './flight-watch.js'
-import {escortCall,holdingFire} from './escort-response.js'
+import {evadeSeconds} from './incoming-watch.js'
+import {crewCalls} from './crew-call.js'
+import {holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
 import {patchBlocked,patchCause,patchOffer} from './patch.js'
@@ -123,7 +124,6 @@ export function warHint({career,replay,reports}){
   if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
-  const warning=incomingCall(s)
   const withdrawn=holdingFire(b)
   const vls=b.vlsSpent?'spent':'1 aboard'
   const selected=b.traffic.diverted?'alternate':'main'
@@ -144,11 +144,14 @@ export function warHint({career,replay,reports}){
     }
   }
   const offer=patchOffer(s)
+  const threats=[]
   if(offer){
     const seconds=Math.min(offer.left,Math.ceil(s.deadline-s.time))
     const name=offer.key[0].toUpperCase()+offer.key.slice(1)
-    work.unshift({seconds,text:offer.unsafe?name+' · '+patchBlocked+' · Window closes in '+seconds+' s':
-      name+' patch · Decide in '+seconds+' s'})
+    const cause=patchCause(b)
+    const decision=offer.unsafe?name+' · '+patchBlocked+' · Window closes in '+seconds+' s':
+      name+' patch · Decide in '+seconds+' s'
+    threats.push(cause==='Sable'?decision:cause+' · '+decision)
   }else if(b.patch?.remaining){
     work.push({seconds:b.patch.remaining,text:crewAssignment(s)})
   }else if(s.repairing){
@@ -159,18 +162,17 @@ export function warHint({career,replay,reports}){
   if(b.pumping)jobs.push('Pumps running')
   // Keep concurrent warnings distinct. Only the crew's public calls may
   // reveal a splash, a miss or the purpose of an aircraft overhead.
-  const escort=escortCall(s),flight=flightCall(s)
-  const threats=[]
-  const cause=offer&&patchCause(b)
-  if(cause&&cause!=='Sable')threats.push(cause)
-  if(warning){
-    const cost=warning[2]?' Evade blocks fire '+evadeSeconds+'s.':''
-    threats.push(warning.slice(0,2).join(' · ')+cost)
-  }
-  for(const call of [escort,flight]){
-    if(!call)continue
-    const [title,detail,canBreakOff]=call
-    const cost=canBreakOff&&!withdrawn?' Break off ends attacks this patrol.':''
+  const {call,escort,flight,incoming}=crewCalls(s)
+  // Lead with the chart's primary call and retain every other public report once.
+  for(const report of new Set([call,incoming,escort,flight])){
+    if(!report)continue
+    const [title,detail,decision]=report
+    if(offer&&decision){
+      threats.push(title+' · Resolve the patch decision first.')
+      continue
+    }
+    const cost=!decision?'':report===incoming?' Evade blocks fire '+evadeSeconds+'s.':
+      withdrawn?'':' Break off ends attacks this patrol.'
     threats.push(title+' · '+detail+cost)
   }
   const holdExplained=escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'||
@@ -183,7 +185,8 @@ export function warHint({career,replay,reports}){
     ...threats,preparedSummary(s),
     ...summary,patrolRemaining(s),
     withdrawn&&!holdExplained&&'Hold fire until port',
-    progress&&progress+' to end patrol via '+s.goal.name,jobs.join(b.pending?'\n':' · ')
+    progress&&progress+' to end patrol via '+s.goal.name,jobs.join(b.pending?'\n':' · '),
+    recentPatchNotice(s,replay.review??[])
   ].filter(Boolean).join('\n')
 }
 

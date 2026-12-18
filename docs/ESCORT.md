@@ -1517,3 +1517,17 @@ An independent Astra reader recognized the continuing hunt, five torpedoes retai
 A separate simulation test fires a follow-up at 00:56. The captain breaks off at 01:28 and the follow-up interrupts the response at 01:32. An intermediate build dropped the firing restriction from the briefing when the threat ended. The regression test requires both the interruption and hold fire until port. Another run delays the first launch to 00:37 so a repair decision still has one second left when Fleet reports the hunt. The repair comes first. Overlap between a launch restriction and a hunt is constructed in live-brief.test.js.
 
 Run `npm run build && npm run offline`, then `OUT=results/crew-verified node tools/crew-brief.mjs`. For [the prior build](evidence/crew-brief/before.json) supply `BUILD=/path/to/70bc51a0/Abyss.html OUT=results/crew-before node tools/crew-brief.mjs --baseline`. Compare [the six final runs](evidence/crew-brief/after.json). Pointer at 1440×900/120% and keyboard at 1920×1080/150% check the crew report, focus, paused time, Break off, Weapons, stock and the restored briefing. All six resulting save hashes matched the controls. Repeat [the late Evade check](evidence/crew-brief/torpedo.json) with `OUT=results/crew-verified-torp node tools/launch-hold.mjs --late`. The 117 focused tests passed. Human comprehension, screen reader output and M2 performance remain open.
+
+## Can I break off as soon as I resume?
+
+At 02:24 in this Intercept Kelda replay, Sable has one simulation second to decide on a Drive patch. Fleet has confirmed the helicopter hunt. [The old preview](evidence/crew-continue/before.jpg) suggested breaking off while [the chart](evidence/crew-continue/chart.jpg) still required the captain to resolve the patch. [Continue](evidence/crew-continue/decision.jpg) now puts the cause and the remaining decision time together, followed by the public flight report. The chart opens paused.
+
+| Captain’s choice | Continue after saving again | Sonar due |
+| --- | --- | --- |
+| [Skip this breach](evidence/crew-continue/skip.jpg) | 02:24, kit kept, Break off available | 2 s |
+| [Patch](evidence/crew-continue/patch.jpg) | 02:24, one kit spent, 30 s of work left, Break off available | 2 s |
+| [Resume and let the decision expire](evidence/crew-continue/timeout.jpg) | 02:25, kit kept, Break off available | 1 s |
+
+An independent Astra reader identified the decision order and paused clocks but could not tell what had happened to Drive after Skip in the first revision. The final preview uses the same six-second notice as the chart for Skip and timeout. It reads the saved review and never infers a decision from missing work. The notice expires even if the hunt continues.
+
+Run `npm run build && npm run offline` then `OUT=results/cc-checked node tools/crew-continue.mjs`. Compare [the six runs](evidence/crew-continue/after.json) with [1fd2aea8](evidence/crew-continue/before.json) using `BUILD=/path/to/old/Abyss.html OUT=results/cc-base node tools/crew-continue.mjs --baseline`. The harness launches at 00:37 and requests a report at 02:14. It checks the title text bounds, available actions, kit count, pending report, saved bytes and paused clocks at 1440×900/120% with pointer and 1920×1080/150% with keyboard. The 117 targeted tests cover the unknown flight, hunt, routine passage, recall and notice expiry. Human reading, speech output and M2 performance remain open.

@@ -1,3 +1,4 @@
+import {warHint} from './captain-flow.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -70,6 +71,11 @@ for(const choice of [null,'declinePatch','patch']){
       const before=structuredClone(state)
       const expiry=recentPatchNotice(state,frames)
       assert.equal(expiry,outcome)
+      const hint=warHint({career:{name:'Reid'},replay:{state,review:frames}})
+      assert.match(hint,/Helicopter hunting submarines.*Break off for port/)
+      assert.doesNotMatch(hint,/patch decision first|Decide in/)
+      if(outcome)assert.equal(hint.split(outcome).length,2)
+      else assert.ok(hint.includes('Drive patch · '+state.battle.patch.remaining+' s'))
       updateCrew(state,forecast(state),get,get,expiry)
       assert.deepEqual(state,before)
       assert.equal(ui.crewCall.hidden,false)
@@ -113,6 +119,7 @@ for(const choice of [null,'declinePatch','patch']){
       replacement.battle.lastOwn=s.time
       assert.equal(recentPatchNotice(replacement,review),undefined)
       until(choice?149:150)
+      assert.ok(!warHint({career:{name:'Reid'},replay:{state:s,review}}).includes(outcome))
       assert.equal(recentPatchNotice(s,review),undefined)
       const old=watchEntries({...s,log:[],logTimes:[]},s.time,review)
       assert.equal(old.lines.filter(line=>line===outcome).length,1)
@@ -213,6 +220,14 @@ for(const [seed,contact,fire,report] of [
       const offer=updateCrew(state,forecast(state),get,get)
       assert.deepEqual(state,before)
       assert.ok(offer)
+      const hint=warHint({career:{name:'Reid'},replay:{state}})
+      assert.ok(hint.includes('patch · Decide in '+offer.left+' s'))
+      assert.doesNotMatch(hint,/Break off|Evade within/)
+      if(receipt){
+        assert.ok(hint.includes(receipt))
+        assert.ok(hint.indexOf('Decide in')<hint.indexOf(receipt))
+      }else assert.doesNotMatch(hint,/Helicopter/)
+      assert.deepEqual(state,before)
       assert.equal(ui.crewCall.hidden,false)
       assert.ok(ui.crewTask.textContent.endsWith('Decide in '+offer.left+'s'))
       assert.equal(ui.patch.hidden,false)
