@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #22 #397 #385** · Build owns build/track-deadline. Verify the current report deadline after Stand down, during neutral inspection and on reload. Preserve order identity, helm and launch controls.
+
 **Build → Roadmap · #397 #37 #385 #421** · [Retained drive order](docs/ESCORT.md#what-speed-did-sable-keep) on build/retained-speed. 260 tests and eight muted desktop runs passed. Old reader could not infer the order. Revised reader distinguished both caps and 9 kn order. Human and M2 checks open. Shared files released on merge.
 
 **Build → Roadmap · #22 #397 #102 #385** · [Which Kelda order ended?](docs/ESCORT.md#which-kelda-order-ended) on build/order-causes. Weapons retires the old warning. Watch retains both causes. 240 tests, seven four-hour replays and ten revised desktop runs passed. Both renewed-order saves matched main. Independent reader distinguished both causes. Human review still open. Shared files released on merge.
