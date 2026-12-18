@@ -152,6 +152,19 @@ async function play(browser,choice){
     await use('#patrolTaskNow')
     run.orders=await p.innerText('#orderDetails')
     await shot('orders')
+    run.clearance=await p.evaluate(()=>{
+      const rect=id=>document.getElementById(id).getBoundingClientRect()
+      const tools=rect('chartTools'),crew=rect('crewCall'),helm=rect('helm')
+      const buttons=[document.getElementById('chartTools'),...document.querySelectorAll('#crewCall button')]
+      return {above:crew.top-tools.bottom,below:helm.top-crew.bottom,hit:buttons.filter(b=>b.offsetWidth).map(b=>{
+        const r=b.getBoundingClientRect()
+        return [b.innerText,b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))]
+      })}
+    })
+    if(!baseline){
+      assert.ok(run.clearance.above>0&&run.clearance.below>0,JSON.stringify(run.clearance))
+      assert.ok(run.clearance.hit.every(([,hit])=>hit),JSON.stringify(run.clearance))
+    }
     await use('#deskClose')
     assert.equal(await journal(),saved)
     for(const text of [run.hint,run.orders]){

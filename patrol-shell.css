@@ -123,6 +123,10 @@
   }
   /* A time-limited crew choice must remain usable alongside the open desk. */
   &:has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){left:16px;right:auto}
+  /* Chart tools starts at 90px above the desk-side warning. */
+  &:not(.exterior):has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){
+    top:max(138px,110px + 1.5rem)
+  }
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
   & #crewCall #crewReceipt{flex-basis:100%;color:#bfdfd3}
   /* Exterior cameras already have Home. Preserve the slot while Evade is
