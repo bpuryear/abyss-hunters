@@ -37,7 +37,7 @@ const names={
 
   kiev:['AK-726','M-11 Shtorm','M-11 Shtorm','AK-726',...repeat(8,ak)],
   kirov:['AK-100','AK-100',...repeat(8,ak)],
-  kresta1:['M-1 Volna','M-1 Volna',twin,twin,ak,ak],
+  kresta1:['M-1 Volna','M-1 Volna',twin,twin,ak,ak,ak,ak],
   kresta2:['M-11 Shtorm','M-11 Shtorm',twin,twin,...repeat(4,ak)],
   kynda:['SM-70','SM-70','M-1 Volna','AK-726','AK-726',...repeat(4,ak)],
   kashin:['AK-726','M-1 Volna','M-1 Volna','AK-726'],

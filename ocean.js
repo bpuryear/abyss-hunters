@@ -1085,12 +1085,12 @@ export function createOcean(canvas){
  const rommelWing={base:[4.4,10.8,-31.8]}
  const bowGallery={base:[11.32,21.21,-40.7]}
  const portGallery={base:[-20.1,12.58,-52.5]}
- const pairGallery={base:[7.35,10.18,-15.85]}
+ const pairGalleries={kynda:{base:[7.35,10.18,-15.85]},kresta1:{base:[6.21,11.74,-10.22]}}
  const aftGallery={base:[18.65,12.6,82.5]}
  const closeUps={
    phalanxPort:unit=>phalanxMount(unit,-1),
    phalanxStarboard:unit=>phalanxMount(unit,1),
-   pairGallery:unit=>unit?.model==='kynda'?pairGallery:null,
+   pairGallery:unit=>pairGalleries[unit?.model]??null,
    portGallery:unit=>unit?.model==='kiev'?portGallery:null,
    bowGallery:unit=>unit?.model==='kiev'?bowGallery:null,
    gallery:unit=>unit?.model==='kiev'?aftGallery:null,bridge:unit=>unit?.model==='kresta2'?bridgeWing:unit?.model==='rommel'?rommelWing:null,steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}

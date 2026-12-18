@@ -114,6 +114,14 @@ for(const unit of navalRegister){
     new Box3(new Vector3(-14,9,-81),new Vector3(14,12.5,-76)),
     new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
+  // Preserve Drozd’s subdivided side plates, short lifeline spans
+  // and cradles under the boats when small fittings disappear.
+  if(unit.model==='kresta1')for(const side of [-1,1]){
+    const local=mesh.matrixWorld.clone().invert()
+    marks.push(
+      new Box3(new Vector3(side*7.25-.91,8.17,-14.04),new Vector3(side*7.25+.91,11.55,-6.4)).applyMatrix4(local),
+      new Box3(new Vector3(side*6.16-1.05,5.62,-3.67),new Vector3(side*6.16+1.05,9,2.67)).applyMatrix4(local))
+  }
   // The fixed spindles below the carrier's rotating housings are shorter
   // than the hull cutoff. Keep the whole connected seat at each pivot.
   const seats=unit.model==='rommel'||nuclear||orlan||kynda||carrier?JSON.parse(mesh.userData.batteries).map(({base})=>{
@@ -130,7 +138,7 @@ for(const unit of navalRegister){
   // The last beam pairs on these hulls are AK-630s. The wraparound
   // rail is wider than the gunhouse, but only a few cm thick. Keep
   // continuous shells and jackets and omit thin attachments as a unit.
-  const gunCount=orlan||unit.model==='kiev'?8:kynda||unit.model==='kresta2'?4:kresta?2:0
+  const gunCount=orlan||unit.model==='kiev'?8:kynda||kresta?4:0
   const lastGun=kresta?8+gunCount*2:gunCount?seats.length*2:0
   // Both forward directors on Kiev are smaller than the carrier cutoff.
   // Add their static bounds after counting the gun groups.

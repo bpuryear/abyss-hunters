@@ -10,7 +10,7 @@ const body=await readFile(file),url='http://localhost/Inspect.html'
 const bofors=process.argv.includes('--bofors')
 const counts=bofors?{essex:8,casablanca:4,cimarron:4,lst:2}:
   process.argv.includes('--ak725')?{grisha:1,kresta1:2,kresta2:2}:
-  {kirov:8,kiev:8,kynda:4,kresta1:2,kresta2:4,grisha:1}
+  {kirov:8,kiev:8,kynda:4,kresta1:4,kresta2:4,grisha:1}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})

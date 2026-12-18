@@ -133,6 +133,11 @@ def conning(h):
         post(s*6.69,23.71,k+1.18,.17,.26,orange if s<0 else '4abd80')
 
 
+# The two visible housings on the January 1985 port shelf are about
+# 2.5 housings apart. Keep these centres shared by the paint and rig.
+gallery_stations=(8.0,12.44)
+
+
 def waist(s,z):
     # Quintuple torpedo bank below the boat boom.
     x=s*6.21
@@ -148,28 +153,163 @@ def waist(s,z):
     box(s*5,-3.44,z+2.32,2.93,1.67,.23,ash,.21,deck)
     for y in (-4.06,-2.85):
         rod((s*4.22,y,z+.47),(s*6.28,y,z+2.33),.16,steel,4)
-    for y in (-2,3.47):
-        box(x,y,z,1.91,.36,.77,shade)
-    box(x,1.16,z+.51,1.88,6.79,1.08,'405659',.89,deck,t=1.18)
-    box(x,1.16,z+1.59,2.31,8.11,.15,pale,1,deck)
-    if s==1:
-        box(x,1.31,z+1.74,1.79,4.31,.67,ash,.34)
-        box(x,1.31,z+2.41,1.76,4.26,.45,glass,.33)
-        box(x,1.31,z+2.86,1.99,4.53,.14,white,.34)
+    bay(s,z)
+    gallery(s,z)
+    salute(s,z)
+
+
+def launch(s,x,y,z,scale,cabin=False):
+    # Transom aft, curved stem and raised sheer. The open boats have a
+    # dark well below the seats, with a pale return along the gunwale.
+    frames=[(-4.06,.79,.03),(-3,1.05,0),(-.85,1.14,0),(1.48,1.08,.04),
+            (2.71,.89,.15),(3.58,.48,.31),(4.09,.045,.49)]
+    def point(u,v,h):
+        return (s*(x+u*scale),y+v*scale,z+h*scale)
+    last=None
+    for v,r,k in frames:
+        q=[point(u*r,v,k+h) for u,h in [
+            (-1,1),(1,1),(.83,.42),(.3,0),(-.3,0),(-.83,.42)]]
+        if s<0:q=[q[i] for i in (1,0,5,4,3,2)]
+        # Return the open gunwales into the well, with a narrow flat sole.
+        if not cabin:
+            well=[point(u*r,v,k+h) for u,h in
+                  ((-.87,1),(-.6,.54),(.6,.54),(.87,1))]
+            q[1:1]=well[::s]
+        if last:
+            lining=[deck] if cabin else [ash,shade,deck,shade,ash]
+            join(last,q,['647884']+lining+['647884',shade,'3c505a',shade])
+            for i in (0,1 if cabin else 5):
+                rod(last[i],q[i],.069*scale,pale,5)
+                a,b=[V(row[i]).lerp(V(row[-1 if i==0 else i+1]),.38) for row in (last,q)]
+                rod(a,b,.032*scale,ink,4)
+        else:
+            add(q[::-1],steel)
+        last=q
+    add(last,steel)
+    if cabin:
+        box(s*x,y-.12,z+1,1.84,4.68,.5,ash,.28)
+        box(s*x,y-.05,z+1.5,1.76,4.39,.46,glass,.32)
+        for v in (-1.89,-.62,.71,1.78):
+            box(s*x,y+v,z+1.5,1.81,.087,.46,pale)
+        box(s*x,y-.05,z+1.96,2,4.63,.13,white,.34)
+        box(s*x,y+2.49,z+1.09,1.45,.51,.18,steel,.16)
     else:
         for j in range(6):
-            box(x,j*1.12-2,z+1.74,2,.36,.1,'ab7655')
-    # AK-630 on the forward sponson.
-    box(x,10.21,z,3.47,5.52,2.36,steel,.46)
-    box(x,10.21,z+2.36,3.65,5.65,.19,pale,.57,oxide)
-    for y in (8.46,10.21,11.96):
-        rod((s*7.19,y,z-1.57),(s*7.83,y,z+.06),.16,shade,4)
-    # Projecting lip above the braces, open aft to the inboard ladder.
+            v=-3.44+j*1.13
+            h=1.02+.06*max(0,v-1.3)
+            box(*point(0,v,h),(1.73 if j in (0,5) else 1.96)*scale,
+                .27*scale,.075*scale,'c79d72')
+            for u in (-.58,.58):
+                box(*point(u,v,.51),.089*scale,.21*scale,.58*scale,shade)
+        for u in (-.57,.57):
+            rod(point(u,-3,1.16),point(u,2.33,1.16),.041*scale,'b3865a',5)
+
+
+def bay(s,z):
+    # January 1985 port aerial and 1986 broadside. Leave the lower bay
+    # open beneath a pair of cradles with diagonal knees.
+    for y in (-2.18,3.34):
+        box(s*5.83,y,z-.22,3.4,.23,.32,steel,.09)
+        rod((s*4.13,y,z-1.94),(s*6.82,y,z-.17),.17,ash,4)
+        box(s*6.21,y,z+.1,1.89,.25,.49 if y>0 else .36,shade)
+        # Securing strop from the cradle up the outboard side.
+        for u,v in ((5.14,5.5),(7.28,6.91)):
+            rod((s*u,y,z+1.43),(s*v,y,z+.37),.033,deck,4)
+        for u in (5.52,6.9):
+            box(s*u,y,z+.27,.18,.28,.51,steel)
+    launch(s,6.21,.96,z+.44,1,cabin=s>0)
+    if s<0:
+        for y in (-1.55,2.59):
+            box(s*6.41,y,z-2.55,1.27,.21,.39,shade)
+        launch(s,6.41,.56,z-2.19,.77)
+    # Projecting after edge of the recess and the narrow forward post.
+    box(s*6.04,-4.96,z-.24,3.9,1.17,.24,pale,.22,oxide)
+    rod((s*7.62,-3.66,z-2.55),(s*7.62,-4.99,z-.12),.225,steel,4)
+    box(s*6.04,5.94,z-.24,3.94,1.04,.24,pale,.18,oxide)
+    rod((s*7.75,6.56,z-2.52),(s*7.75,5.78,z-.12),.225,steel,4)
+    for u in (5.29,6.81):
+        box(s*u,5.93,z,1.18,.63,.54,shade)
+        for a,b,r,c in [(-.72,.72,.32,ash),(-.51,-.43,.34,shade),(.43,.51,.34,shade)]:
+            rod((s*u+a,5.93,z+.84),(s*u+b,5.93,z+.84),r,c,9)
+    for h in (-1.98,-1.61):
+        rod((s*4.32,-4.97,z+h),(s*4.32,6.38,z+h),.082,steel,5)
+    for y in (-4.12,.03,4.94):
+        box(s*4.34,y,z-2.13,.25,.09,.67,shade)
+    for y in (-3.66,1.96,4.33):
+        box(s*4.31,y,z+.46,.071,1.18,1.42,shade)
+        box(s*4.36,y,z+.51,.064,1.08,1.31,steel)
+
+
+def salute(s,z):
+    # Open mount on the lower deck. Details hidden by the gallery are estimated.
+    x=s*6.21
+    post(x,15,z,.56,.16,deck,12)
+    post(x,15,z+.16,.38,.87,steel,10,.55)
+    post(x,15,z+1.03,.39,.13,pale,10)
+    for d in sides:
+        box(x,15+d*.21,z+1.14,.56,.09,.42,shade)
+    rod((x,14.69,z+1.4),(x,15.31,z+1.4),.135,pale,9)
+    box(x-.19*s,15,z+1.26,.89,.32,.32,ash)
+    for a,b,r,c in [(.19,.68,.152,steel),(.68,1.93,.081,'415159'),(1.93,2,.083,ink)]:
+        rod((x+s*a,15,z+1.42+.3*a),(x+s*b,15,z+1.42+.3*b),r,c,8)
+    rod((x,14.59,z+1.08),(x,14.76,z+1.08),.112,shade,7)
+
+
+def apron(a,b,height):
+    # Subdivide just the outboard face so five drain streaks fade down
+    # the plate. Use the actual edge of the casing to avoid a seam.
+    for i in range(5):
+        for l,r in ((0,.39),(.39,.6),(.6,1)):
+            for low,high in ((0,.4),(.4,.8),(.8,1)):
+                corners=[(l,low),(r,low),(r,high),(l,high)]
+                add([V(a).lerp(V(b),(i+u)/5)+V((0,0,h*height)) for u,h in corners],steel)
+                for j,(u,h) in enumerate(corners):
+                    if 0<u<1:
+                        k=(.044+.014*(i%3))*h*h
+                        start=len(base.colors)-16+4*j
+                        for n,weight in enumerate((.43,.85,1)):
+                            base.colors[start+n]*=1-k*weight
+
+
+def gallery(s,z):
+    x=s*6.21
+    # Project 1134, 097. The shelf runs from the boat bay to the
+    # open mount, above a broad unbroken outboard face.
     h=z+2.55
-    circle(x,10.21,h+.008,1.23,.115,'733f32')
-    circle(x,10.21,h+.009,1.38,.036,'b38365')
-    edge=[(6.34,7.48),(7.42,7.48),(7.944,8.01),(7.944,9.46),
-          (7.944,10.96),(7.944,12.41),(7.42,12.94),(6.34,12.94)]
+    # Join the seven other faces and replace the outer one with the
+    # weathered panel. Use the exact same endpoints as the clipped sides.
+    a,b=[ring(x,10.22,t,3.47,7.38,.32) for t in (z,z+2.36)]
+    add(a[::-1],steel)
+    for i in range(8):
+        if i==(1 if s==1 else 5):
+            apron(a[i-1],a[i],2.36)
+        else:
+            add([a[i-1],a[i],b[i],b[i-1]],steel)
+    box(x,10.22,h-.19,3.65,7.56,.19,pale,.42,oxide)
+    # Bridge the step to the inboard passage. The forward edge angles
+    # in towards the bridge in the elevated port photograph.
+    box(s*4.09,10.19,h-.2,1.16,7.44,.19,steel,.08,oxide)
+    web=[(s*u,y,h) for u,y in ((3.55,13.8),(5.42,13.8),(3.55,15.73))][::s]
+    loft([[(u,y,h-.21) for u,y,h in web],web],pale,oxide)
+    rail((s*5.41,13.83,h),(s*3.69,15.61,h),.74)
+    for y in gallery_stations:
+        circle(x,y,h+.008,1.23,.115,'733f32')
+        circle(x,y,h+.009,1.38,.036,'b38365')
+    # The side drops to the weather deck. Turn the ends inboard to
+    # leave the recess for the boats visible abaft the gallery.
+    box(s*7.46,10.22,z-2.55,.96,6.67,2.55,steel,.22)
+    for y in (6.94,13.5):
+        post(s*7.98,y,z+.03,.047,2.29,shade,5)
+        for offset in (.27,1.89):
+            box(s*7.95,y,z+offset,.19,.17,.08,pale)
+        rod((s*7.18,y,z-.98),(s*7.84,y,z+.02),.13,shade,4)
+    for y in (gallery_stations[0],10.22,gallery_stations[1]):
+        box(s*7.94,y,z-1.28,.048,.33,.49,shade)
+        box(s*7.966,y,z-1.24,.02,.276,.356,ink)
+    # Rail turns back at the clipped ends. Leave an opening aft.
+    edge=[(6.46,6.5),(7.57,6.5),(7.944,6.87)]
+    edge.extend((7.944,6.87+i*1.34) for i in range(1,6))
+    edge.extend([(7.57,13.94),(6.46,13.94)])
     points=[V((s*u,v,h)) for u,v in edge]
     for a in points:
         post(*a,.055,.1,shade,5)
@@ -178,21 +318,15 @@ def waist(s,z):
         for height,r,color in [(.055,.059,steel),(.36,.016,ash),(.71,.024,pale)]:
             up=V((0,0,height))
             rod(a+up,b+up,r,color,4)
-    # Deck edge web and scuppers beneath the projecting cap.
-    box(s*7.96,10.21,h-.26,.075,4.36,.074,shade)
-    for y in (8.46,9.32,10.21,11.1,11.96):
-        box(s*8.036,y,h-.15,.016,.204,.067,deck,.006)
-    # Open 45 mm mounting.
-    post(x,15,z,.56,.17,deck)
-    post(x,15,z+.17,.31,1,steel,7,.62)
-    box(x,15,z+1.17,.91,.48,.48,ash)
-    rod((x,15,z+1.41),(x+s*1.96,15,z+1.99),.094,deck,7,.68)
+    box(s*7.96,10.22,h-.26,.075,6.69,.074,shade)
+    for i in range(5):
+        box(s*8.036,7.54+i*1.34,h-.15,.016,.204,.067,deck,.006)
 
 
 def draw(z):
     from kresta_masts import pair
     aviation(z)
-    for a,b,w in [(-43,-15,14.93),(-15,-5.6,8.34),(-5.6,34,14.48),(34,52,10.52)]:
+    for a,b,w in [(-43,-15,14.93),(-15,-5.6,8.34),(-5.6,6.53,8.52),(6.53,34,14.48),(34,52,10.52)]:
         casing(z,a,b,w)
     h=z+2.55
     conning(h)
@@ -205,13 +339,13 @@ def draw(z):
     for s in sides:
         waist(s,h)
         rbu(s*3.44,36,h)
-        for a,b,x in [(-42,-22.15,7.46),(-17.85,-15.05,7.46),(-4.6,33,7.24),(35,51,5.26)]:
-            door(x*s,a+1.11,z,s)
+        for a,b,x in [(-42,-22.15,7.46),(-17.85,-15.05,7.46),(13.75,33,7.24),(35,51,5.26)]:
+            if a!=13.75:door(x*s,a+1.11,z,s)
             door(x*s,b-1.14,z,s)
             if b-a>4:vents(x*s,a+3.3,z+.95,s,2.02)
             rail((x*s,a,h),(x*s,b,h),.82)
-        for y in (-30,-26,-22,-19,1.5,5,8.5,12):
-            vents(s*(7.47 if y<0 else 7.25),y,z+.78,s,2.6)
+        for y in (-30,-26,-22,-19):
+            vents(s*7.47,y,z+.78,s,2.6)
         for y in range(16,31,2):
             rod((s*7.19,y,z+1.67),(s*7.35,y,z+1.67),.186,ink,7)
         for y in (-30,-26):
@@ -219,7 +353,7 @@ def draw(z):
             box(s*4.13,y,k,1.31,2.53,1.62,pale,.16,steel,dy=.39)
         rail((s*5.28,-31,k),(s*5.28,-24,k))
         rail((s*3.8,-30,k+2.55),(s*3.8,-24,k+2.55))
-        for y in (-33.24,-32.15,-31.06,5.51,6.59):
+        for y in (-33.24,-32.15,-31.06):
             x=s*6.72
             box(x,y,h,1.31,.71,.54,shade)
             for a,b,r,c in [(-.91,.91,.39,white),(-.62,-.51,.41,deck),(.51,.62,.41,deck)]:
@@ -232,4 +366,4 @@ def draw(z):
     pin=pair('kresta1',(6,k),(-7,k))
     return pin,[('volna',0,46,h+.22,0,1),('volna',0,-38,h+.22,0,-1),
                 ('ak725',-6,-20,h+.22,-1,0),('ak725',6,-20,h+.22,1,0)]+[
-                ('CloseIn',s*6.21,10.21,k,s,0) for s in sides]
+                ('CloseIn',s*6.21,y,k,s,0) for s in sides for y in gallery_stations]

@@ -81,7 +81,7 @@ export function seadartMount(unit){
 
 // Each outboard group follows the main armament in the packed rig.
 export function akStations(model){
-  const count={kiev:8,kirov:8,kynda:4,grisha:1,kresta1:2,kresta2:4}[model]
+  const count={kiev:8,kirov:8,kynda:4,grisha:1,kresta1:4,kresta2:4}[model]
   if(count)return hulls[model].batteries.slice(-count)
 }
 export function akMount(unit){
@@ -146,7 +146,7 @@ export function deckSun(renderer,sun){
       view==='singleb'&&!!singlebMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
     const platform=view==='bridge'&&['kresta2','rommel'].includes(root?.userData.naval)||
-      view==='pairGallery'&&root?.userData.naval==='kynda'||
+      view==='pairGallery'&&['kynda','kresta1'].includes(root?.userData.naval)||
       (view==='gallery'||view==='bowGallery'||view==='portGallery')&&root?.userData.naval==='kiev'
     const hull=root?.visible&&(platform||close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false

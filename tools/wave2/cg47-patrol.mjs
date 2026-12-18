@@ -12,7 +12,7 @@
 // WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
-// GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda.
+// GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda or Kresta I.
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
@@ -62,7 +62,7 @@ const escort={
   flower:['Flower corvette',62.5,10.1,6],z36:['Type 1936A',127,12,7],
   tribal:['Tribal',115,11.13,7],river:['River',91.8,11.2,5],
   emory:['Emory S. Land',196.3,25.9,0],yellowstone:['Yellowstone',196.3,25.9,0],
-  kresta1:['Kresta I',156.5,17,krestaParent?4:6],kresta2:['Kresta II',158.5,16.9,krestaParent?4:8],
+  kresta1:['Kresta I',156.5,17,krestaParent?4:8],kresta2:['Kresta II',158.5,16.9,krestaParent?4:8],
   belknap:['Belknap',166.7,16.8,4],leahy:['Leahy',162.5,16.2,4],
   leander:['Leander',113.4,13.1,4],kashin:['Kashin',144,15.8,4],
   grisha:['Grisha III',71.2,10.15,3],petya:['Petya',81.8,9.2,2],
@@ -125,14 +125,15 @@ const rails=cat||mk26||dart||ten||single||steam||!!eastern
 const launcher=eastern?easternViews[0]:steam?'steam':single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
-const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,-15.85]}
+const hasPair=['kynda','kresta1'].includes(model)&&!before&&!krestaParent
+const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,model==='kresta1'?-10.22:-15.85]}
 const galleryOnly=Object.hasOwn(galleries,process.env.GALLERY)
 const [galleryView,gallerySide,galleryZ]=galleries[process.env.GALLERY||process.env.LIVE_GALLERY]??galleries[1]
 const hasWing=['rommel','kresta2'].includes(model)&&!before
 const bridgeRun=process.env.LIVE_BRIDGE==='1'
 if(bridgeRun)assert.ok(hasWing&&!railRun)
 const galleryRun=Object.hasOwn(galleries,process.env.LIVE_GALLERY)
-if(galleryRun||galleryOnly)assert.ok(galleryView==='pairGallery'?model==='kynda':kiev)
+if(galleryRun||galleryOnly)assert.ok(galleryView==='pairGallery'?hasPair:kiev)
 if(galleryRun)assert.ok(!before&&!railRun)
 const side=process.env.LIVE_PHALANX
 if(side)assert.ok(model==='kidd'&&['Port','Starboard'].includes(side)&&!before&&!railRun)
@@ -372,6 +373,7 @@ async function patrol(){
   const paused=await frame('paused')
   assert.deepEqual(paused.parts,moving.parts)
   await key('p')
+  if(kresta)assert.equal(await p.locator('#pairGalleryAngle:not([hidden])').count(),Number(hasPair))
   if(galleryOnly){
     await p.selectOption('#orbit',galleryView)
     for(const name of ['gallery','galleryWide']){

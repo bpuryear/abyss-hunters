@@ -131,8 +131,12 @@ def equip(key,z):
             def draw(b):
                 ak630.draw(compact_painter(),pivot_y=.48,worn=True)
         if key=='kresta1':
+            # Aft then forward on each side. Stagger the holds so that
+            # the pair separates at 3 seconds and returns independently.
             sweeps=[[(0,0,0),(2,-23,16),(4,-23,16),(7,20,6),(9,20,6),(12,0,0)],
-                    [(0,0,0),(1,0,0),(4,-21,10),(6,-21,10),(9,25,18),(12,0,0)]]
+                    [(0,0,0),(1,0,0),(3,24,11),(5,24,11),(9,-17,21),(10,-17,21),(12,0,0)],
+                    [(0,0,0),(1,0,0),(4,-18,17),(6,-18,17),(9,25,18),(12,0,0)],
+                    [(0,0,0),(3,15,13),(5,15,13),(8,-16,5),(9,-16,5),(12,0,0)]]
         else:
             # After then forward on each beam, with a pause over the director.
             sweeps=[[(0,0,0),(3,22,8),(5,22,8),(8,-19,17),(10,-19,17),(12,0,0)],

@@ -1,0 +1,133 @@
+Drozd 097   c7c67d90 to 9231dd82
+Blender 4.3.2   Node v24.22.3   Chromium + SwiftShader
+Untouched 63
+Near, reduced triangles, encoded characters. Prior then revised
+Drozd 56776 31216 1108240
+Drozd 62656 35928 1227368
+Unchanged stations, indices 0–3 and relative vertex boundaries
+0 [ 0, 2088, 5244 ] [ 0, 2088, 5244 ]
+1 [ 0, 2088, 5298 ] [ 0, 2088, 5298 ]
+2 [ 0, 2841, 4195 ] [ 0, 2841, 4195 ]
+3 [ 0, 2839, 4193 ] [ 0, 2839, 4193 ]
+Dimensions, bottom, vertices, triangles
+kresta1 [ '21.10', '43.71', '156.86' ] -6.8 109269 62656
+kresta1 0.00000507792174327171
+{"model":"kresta1","samples":7140901,"maxPosition":0.000002444130585738379,"maxNormal":0.00020137326341073574,"maxRest":0.00017882191827832817,"maxRotation":0.00002609519507271679}
+{"model":"kresta1","node":"v24.22.3","frames":2160,"medianMs":0.11057499999992615,"p95Ms":0.13522299999999632}
+kresta1 289 frames clear {'House1': 0.35200023651123047, 'House2': 0.35200023651123047, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'Barrel1': 0.17599984458488407, 'Barrel2': 0.17599984458488407, 'Barrel3': 1.5793057335079823, 'Barrel4': 1.5793057335079823, 'Barrel5': 0.3754633732782607, 'Barrel6': 0.3754633732782607, 'Barrel7': 0.3754633732782607, 'Barrel8': 0.3754633732782607}
+GLB inspection, switch after drag and resume
+AA gallery
+resumed 3.13 / 12.00 s []
+kiev 8
+kirov 8
+kynda 4
+kresta1 4
+kresta2 4
+grisha 1
+29 unique camera views, play, pause, seek, recenter, mobile width, zero errors
+Battery, scanner and lift counts. Interruption check on House1..8 and Barrel1..8
+station counts 213 5 2
+draw 35928 animationNear false loss 0 all 16 ranges reset and recover
+draw 35928 animationNear true loss 1 all 16 ranges reset and recover
+draw 35928 animationNear true loss 2 all 16 ranges reset and recover
+draw 62656 animationNear false loss 0 all 16 ranges reset and recover
+draw 62656 animationNear true loss 1 all 16 ranges reset and recover
+draw 62656 animationNear true loss 2 all 16 ranges reset and recover
+Offline HTML SHA-256
+fbdd94fe532ebd31b65985ffa2e2001a8d959058cb7264a5c48c9f2384836534  dist/Abyss.html
+final-focus
+ℹ tests 482
+ℹ pass 482
+ℹ fail 0
+ℹ skipped 0
+final-suite
+✖ Moss · without launching, the clear East estimate matches the completed hold (298.058659ms)
+ℹ tests 2261
+ℹ pass 2260
+ℹ fail 1
+ℹ skipped 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (298.058659ms)
+moss-parent
+✖ Moss · without launching, the clear East estimate matches the completed hold (312.38262ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+ℹ skipped 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (312.38262ms)
+seated-tests
+ℹ tests 466
+ℹ pass 466
+ℹ fail 0
+ℹ skipped 0
+Photo and live
+initial 00:00 62656
+initial depth draws 0 hull casts false receives false
+moving 00:03 62656
+moving depth draws 0 hull casts false receives false
+paused 00:03 62656
+paused depth draws 0 hull casts false receives false
+pairGallery 00:03 / 05:30 62656
+pairGallery depth draws 1 hull casts true receives true
+pairGallery underway 00:04 2 true
+pairGallery underway 00:05 3 true
+pairGallery underway 00:06 4 true
+pairGallery underway 00:07 5 true
+pairGallery underway 00:08 6 true
+pairGallery underway 00:09 7 true
+ak630 00:03 / 05:30 62656
+ak630 depth draws 1 hull casts true receives true
+ak630 00:03 1 true
+ak630 00:04 2 true
+ak630 00:05 3 true
+ak630 00:06 4 true
+ak630 00:07 5 true
+ak630 00:08 6 true
+ak630 00:09 7 true
+Patrol
+initial 00:00 62656
+initial depth draws 0 hull casts false receives false
+moving 00:03 62656
+moving depth draws 0 hull casts false receives false
+paused 00:03 62656
+paused depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 62656
+beam depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 62656
+quarter depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 62656
+detail depth draws 0 hull casts false receives false
+ak630 00:03 / 05:30 62656
+ak630 depth draws 1 hull casts true receives true
+ak725 00:03 / 05:30 62656
+ak725 depth draws 0 hull casts false receives false
+volna 00:03 / 05:30 62656
+volna depth draws 1 hull casts true receives true
+volnab 00:03 / 05:30 62656
+volnab depth draws 1 hull casts true receives true
+returned 00:03 62656
+returned depth draws 0 hull casts false receives false
+journal 47365756d1d99227b6db86aa90014197913cde5486f7fd57f0a724c6ea493504
+economy 00:03 35928
+economy depth draws 0 hull casts false receives false
+recovered 00:03 / 05:30 62656
+recovered depth draws 0 hull casts false receives false
+volnaReload 00:03 / 05:30 62656
+volnaReload depth draws 1 hull casts true receives true
+distant 00:03 35928
+distant depth draws 0 hull casts false receives false
+Temporary main integration
+Fleet review bb4b2ed60e7d440e8dd26a4356a74f819032463b
+initial 00:00 62656
+initial depth draws 0 hull casts false receives false
+moving 00:03 62656
+moving depth draws 0 hull casts false receives false
+paused 00:03 62656
+paused depth draws 0 hull casts false receives false
+pairGallery 00:03 / 05:30 62656
+pairGallery depth draws 1 hull casts true receives true
+pairGallery underway 00:04 2 true
+pairGallery underway 00:05 3 true
+pairGallery underway 00:06 4 true
+pairGallery underway 00:07 5 true
+pairGallery underway 00:08 6 true
+pairGallery underway 00:09 7 true
