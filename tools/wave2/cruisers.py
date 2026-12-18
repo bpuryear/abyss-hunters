@@ -21,6 +21,7 @@ def sheer(u):
     return Z+rise*max(0,(u-.43)/.57)**1.85
 
 def shell():
+    paint_faces=set()
     rows=[]
     frames=[(-1,stern),(-.987,stern+.049),(-.94,.55*stern+.434),
             (-.83,.41*stern+.58),(-.68,.19*stern+.8),(-.53,.09*stern+.91),
@@ -55,6 +56,7 @@ def shell():
                     for t,r in [(i,j),(i,j+h),(i+w,j+h),(i+w,j)]:
                         x,yy,zz=V(last[1]).lerp(V(last[2]),r).lerp(V(q[1]).lerp(V(q[2]),r),t)
                         p.append((s*(x+gap),yy,zz))
+                    if nuclear:paint_faces.add(len(base.f))
                     add(p[::s],c)
                 for i in range(max(1,int((y-a[1])/3.25))):
                     t=random.uniform(.03,.94)
@@ -102,8 +104,8 @@ def shell():
                 post(x,y+j*.61,z+.71,.32,.11,steel)
     if guided:
         from guided import ends
-        ends(rows,number,Z,sheer)
-        return
+        ends(rows,number,Z,sheer,paint_faces if nuclear else None)
+    return paint_faces
 
 def ticonderoga():
     import cg47
@@ -117,7 +119,7 @@ for key in lines:
     length,beam,D,Z,stern,rise,rake,number=lines[key]
     L,B=length/2,beam/2
     begin(key,length)
-    shell()
+    paint_faces=shell()
     if nuclear:
         from nuclear_mounts import finish_ship
         if key=='longbeach':
@@ -126,7 +128,7 @@ for key in lines:
             from cgn36 import draw
         else:
             from cgn38 import draw
-        finish_ship(draw,Z,sheer)
+        finish_ship(draw,Z,sheer,paint_faces)
         continue
     if guided:
         from guided import finish_ship

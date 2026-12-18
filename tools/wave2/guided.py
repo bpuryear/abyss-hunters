@@ -40,8 +40,10 @@ def paint(rows, number, z):
                      for dy,dz in [(0,0),(w,0),(w,.049),(0,.049)]][::s],white)
 
 
-def ends(rows,number,z,sheer):
+def ends(rows,number,z,sheer,paint_faces=None):
+    first=len(base.f)
     paint(rows,number,z)
+    if paint_faces is not None:paint_faces.update(range(first,len(base.f)))
     l=base.L
     # Recessed transom anchor and two open chocks. Keep Leahy's landing grid clear.
     if number=='26':

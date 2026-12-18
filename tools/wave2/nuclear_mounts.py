@@ -33,7 +33,7 @@ _sweeps = {
 }
 
 
-def finish_ship(draw,z,sheer):
+def finish_ship(draw,z,sheer,paint_faces):
     pin,stations=draw(z,sheer)
     assert len(stations)==6
     limits,mounts=[],[]
@@ -62,5 +62,6 @@ def finish_ship(draw,z,sheer):
         limits.append(len(base.v))
         keys=[[0,0,0]]+[[t,yaw,s*e] for t,yaw,e in sweep]+[[12,0,0]]
         mounts.append(dict(base=[x,h,-y],keys=keys,**hinge))
-    bake_recesses(.76,2.85,z,True)
+    # A scupper stain must not cast a shadow across a whole panel.
+    bake_recesses(.76,2.85,z,True,paint_faces)
     finish(*pin,(limits,mounts))

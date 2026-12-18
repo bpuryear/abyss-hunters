@@ -247,3 +247,16 @@ test('Long Beach keeps both Mk 10 top rings under their rotating heads at reduce
     assert.equal(rim.size,28)
   }
 })
+
+test('surface paint does not blacken Virginia’s starboard flare at frame 0.66',()=>{
+  const {geometry:g}=navalModel({model:'virginia'}).children[0]
+  const {position:p,color:c,normal:n}=g.attributes
+  const reds=[]
+  for(let i=0;i<p.count;i++){
+    if(Math.abs(p.getX(i)-7.80)<.01&&Math.abs(p.getY(i)-6.83)<.01&&
+       Math.abs(p.getZ(i)+58.69)<.01&&n.getX(i)>.9&&n.getY(i)<-.15)
+      reds.push(c.getX(i))
+  }
+  assert.equal(reds.length,2)
+  assert.ok(Math.min(...reds)>.12&&Math.abs(reds[0]-reds[1])<.06,reds.join(', '))
+})
