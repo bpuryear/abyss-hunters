@@ -129,6 +129,8 @@ export function navalModel(unit){
   const german=unit.model==='viic'||unit.model==='z36'
   const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model)))
+  // These four 1944 hulls end with the mount groups and their pedestals.
+  if(boforsStations(unit.model))root.userData.mountStart=asset.batteries[0].range[0]
   if(covers[unit.model]){
     const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)
     cover.magFilter=cover.minFilter=T.LinearFilter

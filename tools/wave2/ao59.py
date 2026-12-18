@@ -6,7 +6,7 @@ Undated battery list there includes four twin 20s. Exact May fit, locations,
 reeving, loaded trim and underwater lines inferred. Running rigging stowed.
 """
 from slip import *
-from cvbofors import ready
+from cvbofors import ready, shield
 from cvskin import paint
 
 D,M,L='202831','617683','acb9bc'
@@ -116,9 +116,11 @@ def tub(x,y,z,r,h,c):
     def arc(radius,d):
         angle=atan2(y if x==0 else y*.047,x)
         return [(x+radius*cos(angle+i*pi/10),y+radius*sin(angle+i*pi/10),z+d) for i in range(-8,9)]
-    sections=[arc(a,b) for a,b in [(r,0),(r,1.02),(r+.035,1.02),(r+.035,1.11),(r-.09,1.11),(r-.09,0)]]
-    for a,b,k in zip(sections,sections[1:],[c,M,c,cap,M]):
+    sections=[arc(a,b) for a,b in [(r,0),(r,1.077),(r+.012,1.077),(r+.012,1.11),(r-shield,1.11),(r-shield,0)]]
+    for a,b,k in zip(sections,sections[1:],[c,M,c,L,M]):
         for j in range(16):add([a[j],a[j+1],b[j+1],b[j]],k)
+    for i in (0,-1):
+        add([row[i] for row in sections][::1 if i==0 else -1],c)
     for u,v,w in arc(r,.01)[::4]:post(u,v,w,.055,1.03,M,4)
 
 def rooms(y,z,w,l,h,c,over):

@@ -3,7 +3,7 @@ inform the galleries, mast and disruptive paint. Heights, fittings and
 distribution of light weapons are reconstructions.
 """
 from slip import *
-from cvbofors import ready
+from cvbofors import ready, shield
 
 navy, haze, wash, shadow, soot = '364453','96a7b1','bbc6c9','536878','1e2a34'
 
@@ -13,8 +13,8 @@ def tub(x,y,z,r,h,c,n=18):
     def rim(d,a):
         return [(x+d*cos(i*tau/n),y+d*sin(i*tau/n),a) for i in range(n)]
     join(rim(r,z),rim(r,z+h),c)
-    join(rim(r,z+h),rim(r-.11,z+h),wash)
-    join(rim(r-.11,z+h),rim(r-.11,z),shadow)
+    join(rim(r,z+h),rim(r-shield,z+h),haze)
+    join(rim(r-shield,z+h),rim(r-shield,z),shadow)
 
 
 def batteries():
