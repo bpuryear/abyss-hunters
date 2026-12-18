@@ -74,6 +74,12 @@ for(const unit of navalRegister){
     pedestal=new Box3(bottom,bottom.clone().add(new Vector3(0,.37,0)))
       .applyMatrix4(mesh.matrixWorld.clone().invert())
   }
+  // The two halves of a painted 3 each fall below the fitting cutoff.
+  // Keep every stroke on both sides, including the smaller quarter numbers.
+  const marks=tender?[
+    new Box3(new Vector3(-14,9,-81),new Vector3(14,12.5,-76)),
+    new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
+  ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
   // Retain the entire sweep and its pedestal at the intermediate distance.
   const sweep=!mesh.userData.batteries&&mesh.userData.scanners&&JSON.parse(mesh.userData.scanners)[0]
   const pivot=sweep&&new Vector3(...sweep.base).applyMatrix4(mesh.matrixWorld.clone().invert())
@@ -83,6 +89,7 @@ for(const unit of navalRegister){
     // Keep all six mounts intact in the 650–900 m band, where the
     // carrier uses the reduced hull but the bearings still animate.
     const keep=(carrier&&bearing.getX(idx[i])>0)||
+      (tender&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))
     const limit=idx[i]>=stations?(bearing.getX(idx[i])?movingLimit:0):cutoff
     const antenna=pivot&&(bearing.getX(idx[i])>0||pieces.get(root(idx[i])).distanceToPoint(pivot)<.8)

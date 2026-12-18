@@ -130,3 +130,24 @@ for(const unit of flaggedHulls){
     root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
   })
 }
+
+for(const id of ['emory','yellowstone']){
+  test(id+' preserves both bow digits and quarter markings at reduced detail',()=>{
+    const root=navalModel(navalRegister.find(unit=>unit.model===id))
+    const g=root.children[0].geometry,{position:p,color:c}=g.attributes
+    root.userData.detail(false)
+    const visible=new Set(g.index.array.subarray(0,g.drawRange.count))
+    for(const side of [-1,1]){
+      for(const [a,b,low,high] of [[-81,-78.32,9,12.5],[-78.32,-76,9,12.5],[91,94.5,6.5,8.7]]){
+        let count=0
+        for(let i=0;i<p.count;i++){
+          if(side*p.getX(i)<=0||p.getZ(i)<a||p.getZ(i)>=b||p.getY(i)<low||p.getY(i)>high)continue
+          if(c.getX(i)<.55)continue
+          assert(visible.has(i),'dropped numeral vertex '+i)
+          count++
+        }
+        assert(count>=4,'missing numeral at '+a)
+      }
+    }
+  })
+}

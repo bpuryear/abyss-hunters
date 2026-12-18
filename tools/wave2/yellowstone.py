@@ -22,7 +22,7 @@ def gallery(z):
             box(x,y,z,.22,.25,2.45,ash)
             box(x,y,z+2,.25,.3,.4,steel,t=1.95)
             box(s*10.32,y+1,z+.18,.16,1.25,2.02,deck)
-            if y%12:
+            if (y+63)%12:
                 box(s*10.45,y+1,z+.24,.14,1.11,1.9,steel)
             else:
                 box(s*11,y+2,z,.96,1.5,1.3,shade,top=steel)
