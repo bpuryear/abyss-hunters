@@ -53,6 +53,8 @@ try{
     await p.selectOption('#era','1944')
     assert.equal(await cards.count(),6)
     for(const [term,id,count] of [
+      ['US Essex USS Hornet CV-12 port lift twin 5-inch quad 40 mm 48-star','essex',16],
+      ['US Casablanca CVE-55 32/12A single 5-inch twin 40 mm 48-star','casablanca',5],
       ['US Gato USS Pargo SS-264 4-inch/50 20 mm 48-star','gato',3],
       ['Japan Type B1 IJN I-36 empty catapult rail closed hangar twin 25 mm 14 cm','b1',2]
     ]){

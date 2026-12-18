@@ -99,3 +99,18 @@ Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
 Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+
+#430 · Hornet and Casablanca
+156 mounts, 88145 interface samples, 87023 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Hornet twin 1 full seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 1 distant seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 2 full seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 2 distant seam: 0/289 poses outside 0.1 mm, max error 0.0021 mm
+Hornet twin 3 full seam: 0/289 poses outside 0.1 mm, max error 0.0019 mm
+Hornet twin 3 distant seam: 0/289 poses outside 0.1 mm, max error 0.0019 mm
+Hornet twin 4 full seam: 0/289 poses outside 0.1 mm, max error 0.0043 mm
+Hornet twin 4 distant seam: 0/289 poses outside 0.1 mm, max error 0.0043 mm

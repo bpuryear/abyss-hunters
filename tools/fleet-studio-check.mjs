@@ -24,7 +24,9 @@ try{
     await ship.selectOption(id)
     await draw()
     const labels=await buttons.allTextContents()
-    const expected=models[id].parts+(id==='b1'?3:2)
+    const carrier=id==='essex'||id==='casablanca'
+    const expected=models[id].parts+(carrier?4:id==='b1'?3:2)
+    if(carrier)assert.deepEqual(labels.slice(-2),['Flight deck','Island'])
     assert.equal(new Set(labels).size,expected,id)
     assert.equal(labels.length,expected,id)
     if(id==='b1')assert.equal(labels[2],'Catapult')
@@ -62,6 +64,12 @@ try{
   await p.uncheck('#damage')
   assert.equal(await p.textContent('#time'),'8.40 s')
   const stations={
+    essex:['Twin 5 in · Aft low','Twin 5 in · Aft high','Twin 5 in · Fwd high','Twin 5 in · Fwd low',
+      '5 in · Port aft 1','5 in · Port aft 2','5 in · Port fwd 1','5 in · Port fwd 2',
+      'Quad 40 mm · Port aft','Quad 40 mm · Stbd aft','Quad 40 mm · Port fwd','Quad 40 mm · Stbd fwd',
+      'Quad 40 mm · Island 1','Quad 40 mm · Island 2','Quad 40 mm · Island 3','Quad 40 mm · Island 4','48-star ensign'],
+    casablanca:['5 in · Stern','Twin 40 mm · Port aft','Twin 40 mm · Port fwd',
+      'Twin 40 mm · Stbd aft','Twin 40 mm · Stbd fwd','48-star ensign'],
     viic:['8.8 cm · Bow','20 mm · Upper','20 mm · Lower','Naval cross'],
     tclass:['4 in · Bow','White Ensign'],
     gato:['4 in/50 · Bow','20 mm · Forward','20 mm · Aft','48-star ensign'],
@@ -124,7 +132,13 @@ try{
         await shot('b1-catapult'+(narrow?'-narrow':''))
       }
       const views=await buttons.allTextContents()
-      assert.deepEqual(views.slice(-labels.length),labels,id)
+      if(id==='essex'||id==='casablanca'){
+        for(const angle of ['Flight deck','Island']){
+          await buttons.nth(views.indexOf(angle)).click()
+          await shot(id+'-'+angle.split(' ')[0].toLowerCase()+(narrow?'-narrow':''))
+        }
+        assert.deepEqual(views.slice(2,-2),labels,id)
+      }else assert.deepEqual(views.slice(-labels.length),labels,id)
       for(const label of labels){
         const index=views.indexOf(label),button=buttons.nth(index)
         if(!narrow)await seek(0)
@@ -158,7 +172,7 @@ try{
   async function scaleTrial(suffix){
     await p.check('#scale')
     let pixels
-    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','flower','z36','viic','tclass','gato','b1','typhoon','u27']){
+    for(const id of ['nimitz','essex','casablanca','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','flower','z36','viic','tclass','gato','b1','typhoon','u27']){
       await ship.selectOption(id)
       await shot(id+'-scale'+suffix)
       const bar=await p.locator('#bar').boundingBox()

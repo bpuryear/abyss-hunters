@@ -51,7 +51,19 @@ const cruiserBow=['Mk 10 · Bow',6.8,7.4,13,0,.6]
 const cruiserAA=[['Phalanx · Port',9,3.4,4.8],['Phalanx · Stbd',9,3.4,4.8]]
 const krestaGuns=[['AK-725 · Port',8,3.6,5],['AK-725 · Stbd',8,3.6,5]]
 const searchlight=['Searchlight',3.6,1.6,3.2]
+const quad=location=>['Quad 40 mm · '+location,6,4.7,7]
 const closeViews={
+  essex:[
+    ['Twin 5 in · Aft low',13,6,10,1],['Twin 5 in · Aft high',13,6,10,1],
+    ['Twin 5 in · Fwd high',13,6,10,1],['Twin 5 in · Fwd low',13,6,10,1],
+    ['5 in · Port aft 1',8,6,-10],['5 in · Port aft 2',8,6,10],
+    ['5 in · Port fwd 1',8,6,-10],['5 in · Port fwd 2',8,6,10],
+    quad('Port aft'),quad('Stbd aft'),quad('Port fwd'),quad('Stbd fwd'),
+    quad('Island 1'),quad('Island 2'),quad('Island 3'),quad('Island 4')],
+  casablanca:[
+    ['5 in · Stern',9,4,9,1.4],
+    ['Twin 40 mm · Port aft',5,4,6],['Twin 40 mm · Port fwd',5,4,6],
+    ['Twin 40 mm · Stbd aft',5,4,6],['Twin 40 mm · Stbd fwd',5,4,6]],
   viic:[['8.8 cm · Bow',7,3,5,1],['20 mm · Upper',3.4,4.7,3.2,.36],['20 mm · Lower',4.8,.55,3.5,.4]],
   tclass:[['4 in · Bow',7,5.1,6,1.2]],
   gato:[['4 in/50 · Bow',7,4.2,6,1.25],['20 mm · Forward',4.8,2.3,3.6,.4],['20 mm · Aft',4.8,2.3,3.6,.4]],
@@ -212,6 +224,12 @@ function change(){
     const side=new T.Vector3(id==='perry'?1.45:-.48,.27,-1).setLength(distance)
     preset(single?'Radar':air?'Air search':'Surface search',[x,mid,z],
       single||air?bearingView:side.toArray(),radius*2,1)
+  }
+  if(id==='essex'||id==='casablanca'){
+    const hornet=id==='essex'
+    preset('Flight deck',[0,hornet?18:13.4,0],[l*.15,l*.74,0],l*.6,2.75)
+    if(hornet)preset('Island',[15,29,-5],[78,26,-44],48)
+    else preset('Island',[14,22,-22],[45,13,-25],30)
   }
   $('label').textContent=u.nation+'　/　'+u.role+'　/　'+l+' m'
   selected=$('angles').firstChild

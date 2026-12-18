@@ -77,8 +77,13 @@ def check(name, asset, parts, frames, seams):
     # inside each cap's inradius, relative to the training pivot (metres).
     bearings = {}
     if name == 'perry':
-        bearings = {0: ('Mk 75', .21, .90),
-                    len(asset['batteries']) + 1: ('surface scanner', 0, .22)}
+        bearings = {0: ('Perry Mk 75', .21, .90),
+                    len(asset['batteries']) + 1: ('Perry surface scanner', 0, .22)}
+    elif name == 'essex' and parts:
+        # cvtwin.py stacks a .101 m flange and .245 m drum below the
+        # yaw seam. These four twins precede the open port mounts.
+        assert len(parts) == 16 and all(p['base'][0] == 15 for p in parts[:4])
+        bearings = {i: (f'Hornet twin {i+1}', .346, 1.65) for i in range(4)}
     for i, part in enumerate(parts):
         start, split, *end = part['range']
         base = np.array(part['base'])
@@ -139,9 +144,9 @@ def main():
     for (bearing, tier), distances in seams.items():
         missed = sum(d > .0001 for d in distances)
         failures += missed
-        print(f'Perry {bearing} {tier} seam: {missed}/{len(distances)} poses outside 0.1 mm, '
+        print(f'{bearing} {tier} seam: {missed}/{len(distances)} poses outside 0.1 mm, '
               f'max error {max(distances)*1000:.4f} mm')
-    assert args.report or not failures, 'Perry bearing seam open'
+    assert args.report or not failures, 'bearing seam open'
     if args.frames:
         assert samples == 289 * sum(2*len(a.get('batteries', [])) + len(a.get('scanners', []))
                                     for a in fleet.values())

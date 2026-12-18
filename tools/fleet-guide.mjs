@@ -26,8 +26,8 @@ const cues={
   z36:'Type 1936A · Based on Z25. Twin 15 cm guns at the bow. The first of three single 15 cm guns aft faces forward. Twin 37 mm mounts to port and starboard. Simplified naval cross flag.',
   tribal:'Class study based on HMS Eskimo. Two funnels and Type 285 aerials above the bridge. Twin 4.7-inch guns at A and B forward and Y aft. X carries twin 4-inch guns. Single 20 mm Oerlikons to port and starboard. White Ensign.',
   river:'K232, based on HMS Tay. One funnel and a Type 271 radar lantern above the bridge. Single 4-inch guns fore and aft, with a single 20 mm Oerlikon on each side. White Ensign.',
-  essex:'Essex class · The deck carries 12, consistent with USS Hornet CV-12. USS Essex herself was CV-9. Look for the port deck-edge lift and tall starboard island.',
-  casablanca:'Casablanca · CVE-55 · A short escort carrier with a compact island and two pairs of side exhausts.',
+  essex:'Essex class · USS Hornet CV-12 · March 1944. Stepped twin 5-inch guns flank the island. Four open singles sit along the port edge beside the deck-edge lift. Eight quad 40 mm mounts are a representative fit. 48-star U.S. ensign.',
+  casablanca:'USS Casablanca · CVE-55 · August 1944. Compact island and Measure 32/12A camouflage. A single 5-inch gun sits beneath the stern of the flight deck. Four twin 40 mm mounts are a representative fit. 48-star U.S. ensign.',
   kresta1:'Vice-Admiral Drozd · Project 1134 · Twin missile tubes on each side of the bridge. M-1 Volna fore and aft, twin AK-725 guns on both sides. Number 097 inferred for early 1987.',
   kresta2:'Admiral Yumashev · Project 1134A · 688 · Early 1987. Four Metel tubes on each side of the bridge. M-11 Shtorm fore and aft, twin AK-725 guns on both sides.',
   belknap:'USS Belknap · CG-26 · Early 1987. Twin-arm Mk 10 forward, stepped flagship bridge and a Mk 42 gun behind the raised landing platform. Two Phalanx mounts.',
@@ -79,11 +79,11 @@ assert.deepEqual(data.map(d=>d.id).sort(),Object.keys(models).sort())
 assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
-assert.equal(fleet.filter(m=>m.rig!=='static').length,46)
+assert.equal(fleet.filter(m=>m.rig!=='static').length,48)
 assert.equal(fleet.filter(m=>m.rig==='cloth').length,8)
-assert.equal(armed.length,32)
-assert.equal(armed.filter(m=>m.rig==='mixed').length,25)
-assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),128)
+assert.equal(armed.length,34)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,27)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),149)
 assert.deepEqual(armed.filter(m=>m.searchlights).map(m=>m.searchlights).sort(),[1,1,1,2])
 assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,1,1,2,2])
 for(const id of ['emory','yellowstone']){
@@ -92,7 +92,7 @@ for(const id of ['emory','yellowstone']){
   assert.ok(distantScanners[0]>0,id)
 }
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({viic:3,tclass:1,gato:3,b1:2,tribal:7,river:5,flower:6,z36:7,ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
+for(const [id,count] of Object.entries({viic:3,tclass:1,gato:3,b1:2,essex:16,casablanca:5,tribal:7,river:5,flower:6,z36:7,ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>
