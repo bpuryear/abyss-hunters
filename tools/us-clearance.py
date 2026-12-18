@@ -11,6 +11,7 @@ from mathutils.bvhtree import BVHTree
 # Each bearing skirt and sleeve has its own local bounds in metres.
 # Order matches the Blender hierarchy, including both outboard galleries.
 limits_by_ship={
+    'ugra':[(.35,1.75)]*4,
     'perry':[(.23,1.20),(1.01,.46)],
     'spruance':[(.49,1.16)]*2+[(1.01,.46)]*2,
     'type42':[(.51,1.69),(.22,.79)]+[(.31,.48)]*2,
@@ -19,6 +20,7 @@ limits_by_ship={
 
 # Signed revolutions per loop and moving bearing radius in metres.
 scanners_by_ship={
+    'ugra':[(-1,.55)],
     'perry':[(-1,.54),(-2,.28)],
     'spruance':[(-2,.54),(-1,.54)],
 }

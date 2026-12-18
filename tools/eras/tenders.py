@@ -9,19 +9,18 @@ from yard import *
 us=[(-1,.63,.42),(-.98,.78,.55),(-.91,.9,.75),(-.78,.98,.91),
     (-.59,1,.99),(-.41,1,1),(.36,1,1),(.53,.98,.94),(.67,.89,.79),
     (.78,.74,.59),(.87,.54,.37),(.94,.29,.18),(1,.009,.006)]
-soviet=[(-1,.13,.06),(-.988,.48,.27),(-.96,.69,.46),(-.89,.85,.68),
-        (-.74,.96,.88),(-.53,1,.99),(-.29,1,1),(.27,1,1),(.48,.96,.91),
-        (.65,.82,.71),(.78,.64,.49),(.88,.43,.27),(.95,.22,.11),(1,.01,.007)]
 tug=[(-1,.71,.49),(-.973,.85,.67),(-.88,.94,.82),(-.67,1,.96),
      (-.4,1,1),(.31,1,1),(.56,.97,.92),(.68,.88,.79),(.79,.73,.61),
      (.9,.47,.35),(.97,.18,.11),(1,.015,.01)]
 
-def shell(frames,L,B,D,Z,rise,paint,walking):
+def shell(frames,L,B,D,Z,rise,paint,walking,profile=None):
     last=None
     for u,w,m in frames:
         y=u*L
         z=Z+rise*(max(0,u-.53)/.47)**1.65
         rake=L*.057*max(0,u)**4
+        if profile:
+            z,rake=profile(u)
         keel=-D*(1-.69*abs(u)**8)
         q=[(B*w,y,z),(B*w,y-.03*rake,z-.28),
            (B*m,y-rake,.54),(B*m*.994,y-rake,.15),
@@ -29,6 +28,11 @@ def shell(frames,L,B,D,Z,rise,paint,walking):
         for i,j in [(.93,.54),(.82,.83),(.63,.95),(.34,1)]:
             q.append((B*m*i,y-rake+L*.056*j*max(-u,0)**9,keel*j))
         q+=[(-x,y,z) for x,y,z in q[::-1]]
+        if profile and -.596<u<-.387:
+            # The recessed working gallery below the after guns.
+            for i in (0,1,-1,-2):
+                x,a,b=q[i]
+                q[i]=(x*.78,a,b)
         if last:
             bands=[pale,paint,shade,black,'a45343',red,'783936','693434']
             join(last,q,[walking]+bands+['593033']+bands[::-1])
@@ -40,7 +44,7 @@ def shell(frames,L,B,D,Z,rise,paint,walking):
                     x,y,z=V(last[1]).lerp(V(last[2]),d).lerp(
                         V(q[1]).lerp(V(q[2]),d),t)
                     return (s*(x+.034),y,z)
-                count=max(1,int((b[1]-a[1])/3))
+                count=max(1,int((b[1]-a[1])/(6 if profile else 3)))
                 for k in range(count):
                     t=(k+.34)/count
                     for width,h,end,col in [(.14,.035,.096,deck),
@@ -48,7 +52,7 @@ def shell(frames,L,B,D,Z,rise,paint,walking):
                                              random.choice(['7b898a','877f76','768a94']))]:
                         add([point(i,j) for i,j in [(t,h),(t,end),
                             (t+width/count,end),(t+width/count,h)]][::s],col)
-                if frames is tug or abs(u)<.62:
+                if frames is tug or (not profile and abs(u)<.62):
                     rod(point(0,.67),point(1,.67),.17,black,6)
         else:
             add(q[::-1],paint)
@@ -63,10 +67,16 @@ def shell(frames,L,B,D,Z,rise,paint,walking):
         box(x,-L*.91,-D,.48,L*.053,D*.79,red,.13,dy=.49)
         for a in [-.69,-.5,.44,.67]:
             x=s*B*(.78 if abs(a)>.6 else .88)
+            if profile:
+                # Only place bollards on the deck, clear of the landing platform.
+                if a<0:continue
+                x*=.88
+                Z=profile(a)[0]-.12
             for dy in [-.5,.5]:
                 post(x,L*a+dy,Z,.25,.69,black)
                 post(x,L*a+dy,Z+.69,.33,.1,shade)
         x=s*B*.24
+        if profile:continue
         post(x,.74*L,Z,.87,1.34,shade,10)
         post(x,.74*L,Z+1.34,.93,.24,black,10)
         rod((x,.74*L,Z+1.44),(x,.866*L,Z+rise*.66),.14,black)
@@ -185,35 +195,6 @@ def tender(land):
             rod((s*7.7,49,z+13),(s*5,73,z+8),.071,black)
         box(0,49,z+11,17,1,.86,ash)
 
-def ugra():
-    shell(soviet,94.3,12.4,6.9,8.7,2.83,'80939e','895346')
-    gallery(-64,49,8.7,20,5.8)
-    house(-54,43,14.5,14,3)
-    gallery(7,41,17.5,16,3)
-    house(16,39,20.5,12,3)
-    bridge(36,23.5,16)
-    mast(23,23.5,13,2.34)
-    stack(0,-3,17.5,12,7)
-    house(-51,-25,17.5,12,3)
-    for s in sides:
-        rail((s*9.88,-64,14.5),(s*9.88,-48,14.5))
-        rail((s*9.88,21,14.5),(s*9.88,49,14.5))
-        ventilator(s*4,-15,17.5)
-        ventilator(s*4,11,20.5)
-        for y in (-43,-31,-17,1,16):
-            boat(s*9,y,14.5)
-        for y,r in [(-56,-19),(52,18)]:
-            post(4*s,y,14.5 if y<0 else 8.7,.71,17,ash)
-            z=14.5 if y<0 else 8.7
-            rod((4*s,y,z+3),(5*s,y+r,z+11),.38,'b6ac88',7,.49)
-            rod((4*s,y,z+16),(5*s,y+r,z+11),.07,ink,4)
-            rod((5*s,y+r,z+6),(5*s,y+r,z+11),.07,ink,4)
-            post(5*s,y+r,z+5.3,.32,.8,gold)
-        rod((4*s,-56,30),(4*s,23,33),.037,black,3)
-        oval(s*3,-34,22,1.7,1.7,1.94,white)
-    hatch(65,8.7,10,12)
-    hatch(-74,8.7,11,13)
-
 def edenton():
     shell(tug,43,7.6,4.7,3.55,3.3,'657983','554b44')
     gallery(-8,22,3.55,12,3)
@@ -259,9 +240,11 @@ def edenton():
     rod((-5,-41,3.64),(5,-41,3.64),.61,black,12)
 
 if __name__=='__main__':
+    from ugra import build
+    build()
     for key,length,draw in [('emory',196.3,lambda:tender(True)),
                             ('yellowstone',196.3,lambda:tender(False)),
-                            ('ugra',188.6,ugra),('edenton',86,edenton)]:
+                            ('edenton',86,edenton)]:
         begin(key,length)
         draw()
         save()

@@ -9,6 +9,7 @@ const same=(a,b)=>bytes(a).equals(bytes(b))
 
 // Rest direction and minimum reach in metres in Three. Positive Z is the stern, positive X is starboard.
 for(const [model,axes] of Object.entries({
+  ugra:[[0,-1,4],[0,-1,4],[0,1,4],[0,1,4]],
   perry:[[0,1,5],[0,1,2]],
   spruance:[[0,-1,5],[0,1,5],[1,0,2],[-1,0,2]],
   type42:[[0,-1,5],[0,-1,3],[1,0,3],[-1,0,3]],
@@ -62,10 +63,10 @@ for(const [model,axes] of Object.entries({
   })
 }
 
-for(const model of ['perry','spruance']){
+for(const [model,turns] of Object.entries({perry:[-1,-2],spruance:[-2,-1],ugra:[-1]})){
   test(model+' air search rotates continuously about its bearing on the patrol clock',()=>{
     const {scanners,triangles,distant}=hulls[model]
-    assert.deepEqual(scanners.map(s=>s.turns),model==='perry'?[-1,-2]:[-2,-1])
+    assert.deepEqual(scanners.map(s=>s.turns),turns)
     const root=navalModel({model}),sibling=navalModel({model})
     const geometry=root.children[0].geometry
     const {position,normal}=geometry.attributes

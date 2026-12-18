@@ -1,5 +1,6 @@
 // BUILD=dist/Abyss.html OUT=results/eastern-patrol node tools/eastern-patrol.mjs
 // Pass perry spruance or type42 type22 to select the US or UK pair.
+// Pass ugra for the 1987 tender. Run each build with its matching register and art.
 // Set BASELINE to a previous report.json to compare journals and camera poses.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -26,15 +27,20 @@ async function patrol(model){
   const seed=4,id='P5',transit='transit-'+model
   const ship=vesselFor({region:2,transit},id)
   const run={seed,id,ship,shots:[]}
+  const tender=model==='ugra'
+  const skip=tender?0:model==='perry'?1:2
+  const ranges=hulls[model].batteries?.slice(skip).map(b=>b.range)??[]
   // The initial 100 ms tick survives pause. Journals restore whole seconds.
-  function expectedRadar(time){
-    if(!hulls[model].scanners)return []
+  function expectedDeck(time){
     const root=navalModel({model})
     root.userData.animateDeck(time,0,0,true,0)
     const a=root.children[0].geometry.attributes.position.array
     const bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
-    return hulls[model].scanners.map(({range:[start,end]})=>
-      bits.subarray(start*3,end*3).reduce((h,v)=>Math.imul(h^v,16777619),0))
+    const digest=(start,end)=>bits.subarray(start*3,end*3).reduce((h,v)=>Math.imul(h^v,16777619),0)
+    return {
+      radar:hulls[model].scanners?.map(({range})=>digest(...range))??[],
+      aa:ranges.map(([start,barrel,end])=>[digest(start,barrel),digest(barrel,end)])
+    }
   }
   report.patrols.push(run)
   const p=await browser.newPage({offline:true,viewport,storageState:{cookies:[],origins:[
@@ -81,7 +87,7 @@ async function patrol(model){
       }
     })
   },{model,scanners:hulls[model].scanners?.map(s=>s.range)??[],
-     ranges:hulls[model].batteries?.slice(model==='perry'?1:2).map(b=>b.range)??[]})
+     ranges})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -156,8 +162,8 @@ async function patrol(model){
     await p.locator('#sea').dispatchEvent('wheel',{deltaY:zoom})
     return shot(name,true)
   }
-  const beam=await angle('beam',-490)
-  const quarter=await angle('quarter',-2000)
+  const beam=await angle('beam',tender?-295:-490)
+  const quarter=await angle('quarter',tender?-330:-2000)
   assert.ok(Math.abs(beam.eye[2])<8&&beam.eye[0]>50)
   assert.ok(quarter.eye[2]<-35&&quarter.eye[0]>35)
   await press('Escape')
@@ -200,7 +206,9 @@ async function patrol(model){
       assert.deepEqual(draw.eye,restored.eye)
       if(baseline){
         assert.notEqual(draw.pose,restored.pose)
-        assert.deepEqual(draw.radar,expectedRadar(0))
+        const parked=expectedDeck(0)
+        assert.deepEqual(draw.radar,parked.radar)
+        if(tender)assert.deepEqual(draw.aa,parked.aa)
       }
     }
     assert.equal(await journal(),saved)
@@ -211,7 +219,20 @@ async function patrol(model){
     const previous=baseline.patrols.find(v=>v.ship.model===model)
     assert.equal(run.journalSha256,previous.journalSha256)
     const poses=v=>v.shots.filter(s=>!s.file.endsWith('-gallery.jpg')).map(({clock,subject,draw})=>[clock,subject,draw.position,draw.eye,draw.center,draw.calls])
-    assert.deepEqual(poses(run),poses(previous))
+    if(tender){
+      assert.equal(ship.length,144.8)
+      assert.equal(previous.ship.length,188.6)
+      assert.equal(new Set(previous.shots.map(s=>s.draw.pose)).size,1)
+      // transitOrbit scales with length for both tenders. floatPose also
+      // changes heave and tilt, so compare track exactly and framing in hull lengths.
+      const track=v=>poses(v).map(([clock,subject,[x,,z],,,calls])=>[clock,subject,x,z,calls])
+      assert.deepEqual(track(run),track(previous))
+      for(const [i,{draw,file}] of run.shots.entries()){
+        const old=previous.shots[i].draw
+        assert.ok(Math.abs(draw.position[1]-old.position[1])<1,file)
+        assert.ok(draw.eye.every((v,j)=>Math.abs(v/ship.length-old.eye[j]/previous.ship.length)<.05),file)
+      }
+    }else assert.deepEqual(poses(run),poses(previous))
   }
   // Revisit High separately. At four seconds all AA groups should
   // have changed in local space relative to the opening frame.
@@ -234,11 +255,18 @@ async function patrol(model){
     assert.equal(atFour.aa.length,({perry:1,spruance:2,type42:2,type22:2})[model]??4)
     assert.equal(atFour.aa.length,initial.aa.length)
     const count=hulls[model].scanners?.length??0
+    if(tender)assert.equal(count,1)
     if(count){
       for(const frame of [initial,moving,beam,quarter,returned,restored,atFour])assert.equal(frame.radar.length,count)
-      for(const [f,time] of [[initial,.1],[moving,1.1],[restored,1],[atFour,4]])
-        assert.deepEqual(f.radar,expectedRadar(time))
-      for(const paused of [beam,quarter,returned])assert.deepEqual(paused.radar,moving.radar)
+      for(const [f,time] of [[initial,.1],[moving,1.1],[restored,1],[atFour,4]]){
+        const expected=expectedDeck(time)
+        assert.deepEqual(f.radar,expected.radar)
+        if(tender)assert.deepEqual(f.aa,expected.aa)
+      }
+      for(const paused of [beam,quarter,returned]){
+        assert.deepEqual(paused.radar,moving.radar)
+        if(tender)assert.deepEqual(paused.aa,moving.aa)
+      }
       for(let i=0;i<count;i++)assert.equal(new Set([initial,moving,atFour].map(f=>f.radar[i])).size,3)
     }
     for(const [i,h] of atFour.aa.flat().entries())assert.notEqual(h,initial.aa.flat()[i])

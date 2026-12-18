@@ -1,0 +1,34 @@
+{
+  "parent": {
+    "id": "ugra",
+    "triangles": 19432,
+    "distant": 11396,
+    "reductionPct": 41.3544669,
+    "side": 0.998865,
+    "top": 0.9998734
+  },
+  "refit": {
+    "id": "ugra",
+    "triangles": 25670,
+    "distant": 15110,
+    "reductionPct": 41.1375146,
+    "side": 0.9980744,
+    "top": 0.9992581
+  },
+  "clearance": "ugra 289 frames clear {'House1': 0.3400001525878906, 'House2': 0.3400001525878906, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 1.6992970415692012, 'Barrel2': 1.6993007596274805, 'Barrel3': 1.6993008078569567, 'Barrel4': 1.6993008078569567}",
+  "parity": {
+    "model": "ugra",
+    "samples": 3387658,
+    "maxPosition": 2.860360508821921e-06,
+    "maxNormal": 0.00025341739313996213,
+    "maxRest": 0.00023098426697224338,
+    "maxRotation": 2.60044255082921e-05
+  },
+  "timing": {
+    "model": "ugra",
+    "node": "v24.22.3",
+    "frames": 2160,
+    "medianMs": 0.21422099999995226,
+    "p95Ms": 0.2379160000000411
+  }
+}

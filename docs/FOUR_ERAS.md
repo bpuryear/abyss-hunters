@@ -40,7 +40,7 @@ Each name opens a pair of in-game views captured at 1440 × 900. The left-to-rig
 | 1987 | [Kilo](evidence/eras/kilo.jpg) | USSR | Submarine | 72.6 |
 | 1987 | [Resolution](evidence/eras/resolution.jpg) | UK | Submarine | 129.5 |
 | 1987 | [Typhoon](evidence/eras/typhoon.jpg) | USSR | Submarine | 175 |
-| 1987 | [Ugra](evidence/eras/ugra.jpg) | USSR | Tender | 188.6 |
+| 1987 | [Ugra](UGRA.md) | USSR | Tender | 144.8 |
 | 1987 | [Yellowstone](evidence/eras/yellowstone.jpg) | US | Tender | 196.3 |
 
 ## Evidence and revisions

@@ -12,4 +12,8 @@ def begin(key,length):
     base.name=key
     base.L=length/2
     base.v,base.f,base.colors=[],[],[]
+    # Do not carry the previous vessel's rig through a batch export.
+    base.P=False
+    base.smooth=set()
+    base.limits,base.pivots,base.mounts,base.scanners=[],[],[],[]
     random.seed(key)
