@@ -1,0 +1,36 @@
+v24.22.3 31 ships
+emory passed 289 + 8
+yellowstone passed 289 + 8
+nimitz passed 289 + 8
+kresta1 passed 289 + 8
+kresta2 passed 289 + 8
+ticonderoga passed 289 + 8
+belknap passed 289 + 8
+leahy passed 289 + 8
+leander passed 289 + 8
+type21 passed 289 + 8
+bristol passed 289 + 8
+kashin passed 289 + 8
+grisha passed 289 + 8
+petya passed 289 + 8
+kidd passed 289 + 8
+knox passed 289 + 8
+garcia passed 289 + 8
+brooke passed 289 + 8
+adams passed 289 + 8
+viic passed 289 + 8
+tclass passed 289 + 8
+z36 passed 289 + 8
+flower passed 289 + 8
+river passed 289 + 8
+tribal passed 289 + 8
+b1 passed 289 + 8
+gato passed 289 + 8
+essex passed 289 + 8
+casablanca passed 289 + 8
+cimarron passed 289 + 8
+cimarron parent 2160 wall median, p95 ms 1.168550000000323 1.6008679999995366 thread CPU mean ms 1.123751851851852
+cimarron revised 2160 wall median, p95 ms 0.36493700000028184 0.584154999999555 thread CPU mean ms 0.37642546296296314
+lst passed 289 + 8
+lst parent 2160 wall median, p95 ms 0.8208799999993062 1.0149710000005143 thread CPU mean ms 0.7797430555555556
+lst revised 2160 wall median, p95 ms 0.2670400000006339 0.3785269999989396 thread CPU mean ms 0.2551513888888889

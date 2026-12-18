@@ -64,7 +64,7 @@ for(const model of ['z36','viic'])test(model+' carries an offset naval cross on 
     assert.ok(Math.abs(position.getY(i)+.6*uv.getY(i))<1e-6)
 })
 
-for(const [model,name,ratio] of [['essex','48-star ensign',1.9],['casablanca','48-star ensign',1.9],['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
+for(const [model,name,ratio] of [['cimarron','48-star ensign',1.9],['lst','48-star ensign',1.9],['essex','48-star ensign',1.9],['casablanca','48-star ensign',1.9],['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
   test(model+' flies a period '+name+' with the upper hoist pinned at UV zero',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName(name)

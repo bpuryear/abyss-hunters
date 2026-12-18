@@ -25,4 +25,13 @@ The cover is an illustration. Pages 5, 6 and 43 show the game's interface over m
 
 Test three distinct compositions for departure, deep water and return to port. Keep the vessel identity, date and report aligned across all three. Reserve low-detail water or sky for text and preserve one readable silhouette. For damage, test whether players can locate the affected compartment and read its state without relying on color alone.
 
-No unmodified full-screen exterior gameplay capture was verified. YouTube and Steam were inaccessible from this environment. These observations support a composition study only. No reference imagery is included in the project.
+The first review could not reach Steam or YouTube. No third-party imagery is included in the project.
+
+## Exterior comparison for the 1944 support ships
+
+A second pass recovered 16 Cold Waters and 14 Sea Power publisher screenshots from Steam. Two reviewers compared the sets with the [support patrols](PACIFIC_SUPPORT.md). These are selected stills under different conditions. They cannot establish frame rates, motion quality or the relative quality of the complete games.
+
+* Cold Waters uses a bright band of sky to separate a [dark silhouette at sunset](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/541210/ss_a208ef57d2dc0e8d44053be7913cf34078050a04.1920x1080.jpg?t=1731022734) and a low-contrast sea behind a [sunlit escort](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/541210/ss_7a4de185afe5df34654237588fa50feb1aaa03cc.1920x1080.jpg?t=1731022734). In our broadside, the far ridgeline cuts through the transfer rigs. Test another sun direction at the same camera height before thickening cables.
+* In Sea Power the [astern helicopter view](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286220/ss_9e4e5243b23deeca763d7f3e1d0ffd052c4fd46e.1920x1080.jpg?t=1797431434) leaves a continuous wake behind the ship. A [broadside](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286220/ss_46e5d526c24acee6682f9ceadb9038ad14605ca3.1920x1080.jpg?t=1797431434) keeps the high contrast close to the mast and hull. In our quarter view similar bright crests recur across the foreground and distract from the bow wave. Compare a narrower range of distant foam brightness at fixed wind, speed and exposure.
+
+For the next test, keep both ships, the three-second pause and the original broadside and quarter cameras. Ask reviewers to pick out the handling booms and bow doors at half resolution before showing the close-ups. Track recognition separately from preference.
