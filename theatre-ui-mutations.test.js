@@ -187,3 +187,38 @@ test('a second report leaves the Fleet source attached until Sable completes its
   render()
   assert.equal(row('C05'),undefined)
 })
+
+test('the prepared target survives inspection without claiming launch or hiding camera changes',()=>{
+  const {s,box,render}=chart(startCareerPatrol('raider'))
+  const b=s.battle
+  assert.ok(order(s,'survey','Sonar'))
+  for(let i=0;i<12;i++){step(s);respond(s)}
+  b.selected='C05'
+  assert.ok(order(s,'prepare','vls'))
+  render(()=>'keep')
+  const row=id=>box.children.find(r=>r.dataset.unit===id)
+  const target=row('C05'),traffic=row('P8')
+  const cue=r=>r.firstElementChild.children[1].textContent
+  assert.equal(target.firstElementChild.children[0].textContent,'Kelda · Target')
+  assert.equal(cue(target),'Selected')
+  box.ownerDocument.activeElement=traffic
+  b.selected='P8'
+  for(const [camera,text] of [['keep','Select, keep view'],['home','Select & return to Sable'],['lens','Select & return to lens']]){
+    render(()=>camera)
+    assert.equal(cue(target),text)
+    assert.equal(target.dataset.target,'true')
+    assert.equal(target.getAttribute('aria-pressed'),'false')
+    assert.equal(traffic.getAttribute('aria-pressed'),'true')
+    assert.doesNotMatch(cue(traffic),/Target/)
+    assert.equal(box.ownerDocument.activeElement,traffic)
+  }
+  b.seen164.C05=false
+  render(()=>'keep')
+  assert.equal(row('C05'),undefined)
+  b.seen164.C05=true
+  assert.ok(order(s,'prepare','cancel'))
+  render(()=>'keep')
+  assert.equal(cue(row('C05')),'Select only')
+  assert.equal(row('C05').dataset.target,undefined)
+  assert.equal(row('C05').firstElementChild.children[0].textContent,'Kelda')
+})

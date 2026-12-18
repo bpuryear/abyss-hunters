@@ -83,7 +83,7 @@ async function play(width,height,scale){
         if(!await p.isVisible('#unitList'))await use('#contactToggle')
         await use('[data-unit=P8]')
         await sample('traffic')
-        assert.match(run.traffic.target,/Order · Kelda · Secondary target/)
+        assert.match(run.traffic.target,baseline?/Order · Kelda · Secondary target/:/Target · Kelda · Secondary target/)
         assert.equal(run.traffic.cost,run.ready.cost)
         assert.ok(!await p.isVisible('[data-act=fire]'))
         await use('[data-act=preparedContact]')

@@ -1,0 +1,1345 @@
+{
+  "baseline": false,
+  "sha256": "9540eed830977768a25170bb757ef70d1e74e07174cda96077ec86aaf7aebaab",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "drill-1440-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1440-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "pointer",
+          "action": "reselect twice",
+          "direct": true,
+          "initial": {
+            "x": 1017,
+            "y": 330.109375,
+            "width": 394,
+            "height": 101.609375
+          },
+          "final": {
+            "x": 1017,
+            "y": 330.109375,
+            "width": 394,
+            "height": 80.625
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "keys",
+          "action": "reselect twice",
+          "direct": true,
+          "initial": {
+            "x": 1017,
+            "y": 330.109375,
+            "width": 394,
+            "height": 101.609375
+          },
+          "final": {
+            "x": 1017,
+            "y": 330.109375,
+            "width": 394,
+            "height": 80.625
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Selected · Return to Sable",
+          "input": "repeat-chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1440-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1440-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "pointer",
+          "action": "reselect twice",
+          "direct": false,
+          "initial": {
+            "x": 1017,
+            "y": 362.59375,
+            "width": 394,
+            "height": 70.046875
+          },
+          "final": {
+            "x": 1017,
+            "y": 362.59375,
+            "width": 394,
+            "height": 52.546875
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "keys",
+          "action": "reselect twice",
+          "direct": false,
+          "initial": {
+            "x": 1017,
+            "y": 362.59375,
+            "width": 394,
+            "height": 70.046875
+          },
+          "final": {
+            "x": 1017,
+            "y": 362.59375,
+            "width": 394,
+            "height": 52.546875
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Selected · Return to Sable",
+          "input": "repeat-chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1920-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1920-120",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "pointer",
+          "action": "reselect twice",
+          "direct": true,
+          "initial": {
+            "x": 1497,
+            "y": 395.703125,
+            "width": 394,
+            "height": 101.609375
+          },
+          "final": {
+            "x": 1497,
+            "y": 395.703125,
+            "width": 394,
+            "height": 80.625
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "keys",
+          "action": "reselect twice",
+          "direct": true,
+          "initial": {
+            "x": 1497,
+            "y": 395.703125,
+            "width": 394,
+            "height": 101.609375
+          },
+          "final": {
+            "x": 1497,
+            "y": 395.703125,
+            "width": 394,
+            "height": 80.625
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Selected · Return to Sable",
+          "input": "repeat-chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1920-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1920-100",
+      "checks": [
+        {
+          "view": "Chart",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "view": "Exterior",
+          "action": "Escape then Space on Contacts",
+          "opened": true,
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "pointer",
+          "action": "reselect twice",
+          "direct": false,
+          "initial": {
+            "x": 1497,
+            "y": 542.59375,
+            "width": 394,
+            "height": 70.046875
+          },
+          "final": {
+            "x": 1497,
+            "y": 542.59375,
+            "width": 394,
+            "height": 52.546875
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "input": "keys",
+          "action": "reselect twice",
+          "direct": false,
+          "initial": {
+            "x": 1497,
+            "y": 542.59375,
+            "width": 394,
+            "height": 70.046875
+          },
+          "final": {
+            "x": 1497,
+            "y": 542.59375,
+            "width": 394,
+            "height": 52.546875
+          },
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Selected · Return to Sable",
+          "input": "repeat-chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -27,6 +27,15 @@ async function play(width,height,scale,war){
     orders:['heading','speed','depth'].map(id=>document.getElementById(id).value),
     mode:document.querySelector('#watch').dataset.mode
   }))
+  const target=p.locator('#unitList [data-unit=C05]')
+  async function checkTarget(selected){
+    const cue=selected?'Selected':'Select, keep view'
+    assert.equal(await target.locator('i').innerText(),cue)
+    assert.equal(await p.getByRole('button',{name:new RegExp('Kelda · Target.*'+cue),pressed:selected}).and(target).count(),1)
+    const rect=await target.boundingBox()
+    assert.ok(await target.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    return rect
+  }
   const open=async()=>{if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')}
   const close=async()=>{if(await p.isVisible('#patrolDesk'))await use('#deskClose')}
   async function reopen(view){
@@ -79,7 +88,7 @@ async function play(width,height,scale,war){
     const current=war?'Selected':'Select & view'
     assert.equal(await row.locator('i').innerText(),current)
     assert.equal(await p.getByRole('button',{name:new RegExp(current),pressed:true}).and(row).count(),1)
-    if(war)assert.equal(await p.locator('#unitList [data-unit=C05] i').innerText(),'Select only')
+    if(war)assert.equal(await target.locator('i').innerText(),before.mode==='event'?'Select only':'Select, keep view')
     assert.equal(await p.locator('#helm .helmIdentity').isVisible(),true)
     assert.match(await p.innerText('#helm .helmIdentity'),/Sable/i)
     console.log(name,id,cue,input,mode)
@@ -116,27 +125,38 @@ async function play(width,height,scale,war){
         assert.equal(ready,'Ready')
         assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Kelda')
         await select('P8','Select only',input,'own')
-        assert.equal(await p.innerText('#ownWeapons small'),'Not selected')
+        assert.equal(await p.innerText('#ownWeapons small'),'Reselect ship')
         assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
         await press('Home')
         assert.equal(await p.locator('#unitList [data-unit=P8]').getAttribute('aria-pressed'),'true')
-        assert.equal(await p.innerText('#ownWeapons small'),'Not selected')
+        assert.equal(await p.innerText('#ownWeapons small'),'Reselect ship')
         assert.ok((await read()).paused)
         await shot(input+'-inspecting')
         const back=p.locator('[data-act=preparedContact]:visible')
-        const {x,y,width:w,height:h}=await back.boundingBox()
+        assert.equal(await back.textContent(),'Reselect Kelda in Contacts')
+        assert.equal(await p.innerText('#weaponTarget'),'Target · Kelda')
+        const initial=await checkTarget(false)
+        const direct=scale===120
+        const control=direct?target:back
+        const {x,y,width:w,height:h}=await control.boundingBox()
         const before=await read()
         for(let count=0;count<2;count++){
           if(input==='pointer')await p.mouse.click(x+w/2,y+h/2)
-          else if(!count)await back.press('Enter')
+          else if(!count)await control.press('Enter')
           else await press('Enter')
           await p.clock.fastForward(100)
           assert.deepEqual(await read(),before)
           assert.equal(await p.innerText('#ownWeapons small'),ready)
+          // After the drawer button disappears a second pointer click lands
+          // on noninteractive text. Keyboard focus must stay on the heading.
+          if(!count||direct||input==='keys'){
+            assert.equal(await p.evaluate(()=>document.activeElement.dataset.unit||document.activeElement.id),direct?'C05':'weaponTarget')
+          }
         }
-        run.checks.push({input,action:'reselect twice',before,after:await read()})
+        const final=await checkTarget(true)
+        assert.deepEqual(final,initial)
+        run.checks.push({input,action:'reselect twice',direct,initial,final,before,after:await read()})
         await shot(input+'-reselected')
-        assert.equal(await p.innerText('#unitList [data-unit=C05] i'),'Selected')
         assert.equal(await p.innerText('#unitList [data-unit=P8] i'),'Select only')
         assert.equal(await p.innerText('#ownWeapons small'),ready)
         assert.ok(await p.isVisible('[data-act=fire]:enabled'))

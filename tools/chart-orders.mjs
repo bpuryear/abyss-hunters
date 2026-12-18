@@ -78,7 +78,7 @@ try{
       target:await p.innerText('#weaponTarget'),
       note:await p.innerText('#tubeNote')
     }
-    assert.deepEqual(run.inspection,{page:'Contacts',selected:'P8',target:'Order · Kelda',note:'Heavy · Paused with game'+(baseline?'':' · Manual launch')})
+    assert.deepEqual(run.inspection,{page:'Contacts',selected:'P8',target:baseline?'Order · Kelda':'Target · Kelda',note:'Heavy · Paused with game'+(baseline?'':' · Manual launch')})
     async function capture(key){
       for(const panel of ['#patrolDesk','#weaponDrawer'])assert.equal(await p.isVisible(panel),key==='open')
       await p.clock.fastForward(100)

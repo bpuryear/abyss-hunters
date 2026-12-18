@@ -219,8 +219,16 @@ function updateUnitList(s,focusId,$,act,selected,contactCamera){
     const [label,cue]=row.firstElementChild.children
     // A selected ship can still move the camera, especially during a chase.
     const camera=contactCamera?.(v.id)
-    const action=(pressed==='true'?selectedActions[camera]:null)??contactActions[camera]??''
-    if(label.textContent!==name)label.textContent=name
+    const effect=(pressed==='true'?selectedActions[camera]:null)??contactActions[camera]??''
+    // A prepared target survives inspection of another report. Selection
+    // and camera effects still belong to this row, launch stays in Weapons.
+    const target=!!effect&&b.prepared?.id===v.id&&b.seen164?.[v.id]===true
+    const selectTarget=target&&camera==='keep'&&pressed==='false'
+    const action=selectTarget?'Select, keep view':effect
+    const heading=target?name+' · Target':name
+    if(target&&!row.dataset.target)row.dataset.target='true'
+    else if(!target&&row.dataset.target)delete row.dataset.target
+    if(label.textContent!==heading)label.textContent=heading
     if(cue.textContent!==action)cue.textContent=action
     if(row.children[1].textContent!==role)row.children[1].textContent=role
     if(row.lastElementChild.textContent!==detail)row.lastElementChild.textContent=detail

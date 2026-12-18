@@ -99,11 +99,13 @@ async function play(width,height,scale){
       range.selectNodeContents(slot)
       const text=range.getBoundingClientRect()
       return {status:slot.textContent,label:el.getAttribute('aria-label'),...slot.dataset,
+        targetAboveStatus:+getComputedStyle(slot,'::before').order>+getComputedStyle(slot,'::after').order,
         fits:text.left>=rect.left&&text.right<=rect.right&&text.top>=rect.top&&text.bottom<=rect.bottom,
         hit:el.contains(document.elementFromPoint(text.x+text.width/2,text.y+text.height/2))}
     })
     ;(row.stations??={})[stage]=info
     assert.ok(info.fits&&info.hit,JSON.stringify(info))
+    if(!control)assert.ok(info.targetAboveStatus)
     assert.equal(info.detail,'Target · Kelda')
     assert.equal(info.round,'VLS')
     assert.equal(info.status,control&&expected!=='Ready'?'Loaded':expected)
@@ -112,11 +114,18 @@ async function play(width,height,scale){
   async function check(stage,id){
     assert.deepEqual(await view(),row.aim)
     assert.equal(await p.getAttribute(unit(id),'aria-pressed'),'true')
-    assert.match(await p.innerText('#weaponTarget'),/Order · Kelda/)
+    assert.match(await p.innerText('#weaponTarget'),control?/Order · Kelda/:/Target · Kelda/)
     assert.ok(await p.isVisible(action('standDown')+':enabled'))
     assert.match(await p.innerText(action('standDown')),/Keep round/i)
     assert.ok(!await p.isVisible(action('fire')+':enabled'))
-    await bank(stage,id==='C05'?'Review only':'Not selected')
+    if(gate&&!control){
+      const cue=id==='C05'?'Selected':'Select, keep view'
+      const button=p.locator(unit('C05'))
+      assert.equal(await button.locator('i').innerText(),cue)
+      assert.equal(await p.getByRole('button',{name:new RegExp('Kelda · Target.*'+cue)}).and(button).count(),1)
+      assert.ok(await button.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    }
+    await bank(stage,id==='C05'?'Review only':'Reselect ship')
     row[stage]=await p.innerText('#tubeNote')
     assert.match(row[stage],/VLS loaded/)
     assert.match(row[stage],/Weapons/)
@@ -193,6 +202,7 @@ async function play(width,height,scale){
     await restricted('fire')
     await use(action('standDown'))
     await restricted('prepareVls')
+    if(gate&&!control)assert.equal(await p.innerText(unit('C05')+' i'),'Selected')
     for(const kind of ['Single','Heavy'])assert.ok(await p.isVisible(action('prepare'+kind)+':enabled'))
     if(identity)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),null)
     await shot('stood-down')

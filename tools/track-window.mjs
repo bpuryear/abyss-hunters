@@ -14,6 +14,7 @@ const priorViews=process.argv.includes('--prior-views')
 const views=priorViews||process.argv.includes('--views')
 const priorIdentity=process.argv.includes('--prior-identity')
 const priorBank=process.argv.includes('--prior-bank')
+const targetHeading=baseline||priorBank||priorViews||priorIdentity?'Order · Kelda':'Target · Kelda'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/watch',hash=x=>createHash('sha256').update(x).digest('hex')
 await mkdir(out,{recursive:true})
@@ -160,9 +161,9 @@ async function play(width,height,scale,renew){
         assert.ok(r.bank.contact.includes(name))
         assert.ok((await p.getAttribute('#contactToggle','aria-label')).includes(name))
       }
-      if(r.target==='Order · Kelda'){
+      if(r.target===targetHeading){
         const old=(reselected?'Ready':'Loaded')+' · Kelda'
-        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Ready':'Not selected'))
+        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Ready':'Reselect ship'))
       }
     }
     assert.deepEqual(r.helm,row.open.helm)
@@ -182,7 +183,7 @@ async function play(width,height,scale,renew){
     if(views&&renew)await switchViews()
     await use('#ownWeapons')
     const open=await sample('open')
-    assert.equal(open.target,'Order · Kelda')
+    assert.equal(open.target,targetHeading)
     if(!baseline)assert.match(open.drawer,/Track · 13 s left/)
     assert.ok(!await p.isVisible('[data-act=fire]'))
     if(!baseline)assert.match(open.drawer,/Select Kelda, then choose Update in Contacts now/)
@@ -255,7 +256,7 @@ async function play(width,height,scale,renew){
       if(renew)assert.match(end.drawer,/Track · 179 s left/)
       else assert.doesNotMatch(end.drawer,/Track · \d+ s left/)
     }
-    assert.equal(end.target==='Order · Kelda',renew)
+    assert.equal(end.target===targetHeading,renew)
     assert.ok(!await p.isVisible('[data-act=fire]'))
     await use('#closeWeapons')
     await p.keyboard.press('Escape')

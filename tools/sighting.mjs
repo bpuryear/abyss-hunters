@@ -317,7 +317,7 @@ async function play(width,height,scale,method,hunt=false,departure){
     }
     await use(roundButton)
     await read('ordered')
-    assert.match(run.ordered,/Order · Kelda/)
+    assert.match(run.ordered,oldOrders||oldBrief||oldButtons?/Order · Kelda/:/Target · Kelda/)
     assert.ok(await p.isVisible('[data-act=standDown]'))
     assert.equal(await p.evaluate(()=>document.activeElement.id),'weaponTarget')
     await use('#closeWeapons')

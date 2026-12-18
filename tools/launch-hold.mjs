@@ -220,7 +220,7 @@ async function play(width,height,scale,name){
     }
     if(!baseline&&name==='close')for(const line of [row.hint,restored.crew,advice])assert.match(line,/Evade now keeps the Petrel order/)
 
-    assert.match(restored.target,/Order · Petrel/)
+    assert.match(restored.target,baseline?/Order · Petrel/:/Target · Petrel/)
     assert.match(restored.stock,/5 torpedoes/)
     if(!baseline){
       assert.match(row.hint,/Chart and timers paused · .* exit selected/)

@@ -326,7 +326,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
-  if(!back.hidden)text(back,'Select '+target.name+' in Contacts')
+  if(!back.hidden)text(back,'Reselect '+target.name+' in Contacts')
   const left=b.reportUntil?.[v?.id]-s.time
   const send=act('submitSighting')
   send.hidden=!localSighting(s,b.selected)
@@ -348,7 +348,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+vlsStock(b))
   const optional=secondaryTarget(b,subjectId)
   const launched=flight&&trackedTarget(s)
-  const heading=flight?(launched?'Launched at '+launched:'Launched · Track expired'):prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
+  const heading=flight?(launched?'Launched at '+launched:'Launched · Track expired'):prep?'Target · '+label:label?'Selected · '+label:'No contact selected'
   text($('weaponTarget'),heading+(optional&&(!flight||launched)?' · Secondary target':''))
   // The active order owns the clock during inspection. After launch the
   // public outcome timer takes over, even if the contact is still visible.
@@ -371,7 +371,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   // Describe the order, not an action the Weapons button cannot perform.
   const selectionNeeded=loaded&&!same
   const reviewOnly=loaded&&same&&restricted
-  const status=selectionNeeded?'Not selected':reviewOnly?'Review only':loaded?'Loaded':'Ready'
+  const status=selectionNeeded?'Reselect ship':reviewOnly?'Review only':loaded?'Loaded':'Ready'
   const reading=withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):
     hold?'Hold · '+hold+'s':prep?ready?status:'Prep '+(prep.readyAt-s.time)+' s':
     names[choice]||'Standby'
@@ -382,7 +382,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const destination=flight?launched:label
   const detail=round&&(destination?'Target · '+destination:'Track expired')
   const spoken=destination?'Target '+destination:'Track expired'
-  const instruction=selectionNeeded?' · Not selected · Reselect '+destination+' in Contacts':
+  const instruction=selectionNeeded?' · Reselect ship in Contacts':
     reviewOnly?' · Review only · Leave lens ['+scopeKey+'] to launch in Weapons':''
   const state=loaded?'Loaded':reading
   stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+state+' · '+spoken+instruction),round)
