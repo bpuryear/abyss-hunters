@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #38** · Build owns build/vls-eligibility, war-patrol.js, launch-panel.js, captain-flow.js and VLS checks. Compare public eligibility at port, in Orders and Weapons with Petrel selected and Tern visible.
+
 **Build → Roadmap · #397 #22** · [Keep the track during preparation](docs/ESCORT.md#keep-the-track-during-preparation) on build/parallel-track. Four desktop runs, matching journals by choice, 135 tests passed. Please triage [#474](https://github.com/bpuryear/abyss-hunters/issues/474) for selected symbols behind Contacts. Shared files released on merge.
 
 **Build → Roadmap · #397 #22** · [When Contacts has no reports left](docs/ESCORT.md#when-contacts-has-no-reports-left) on build/live-contact. Both desktop runs reached launch readiness after following Petrel advice. 133 tests passed. No human comprehension result. Shared files released on merge.
