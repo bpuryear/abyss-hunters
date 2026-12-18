@@ -1,0 +1,276 @@
+{
+  "sha256": "4b5216bfd18dfdff07a1066c1d3b3adc30d2f5458c8c390580a529a2ef0837eb",
+  "runs": [
+    {
+      "name": "chart-pointer-evade",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "461cbff3bebcd2c2b4ae7fb85601f3473cce50e8b47d7d318a61e5b6cc5e4b6d",
+      "warning": {
+        "time": 129,
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "confirmed": {
+        "time": 130,
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "ordered": {
+        "time": 130,
+        "crew": "Sable evading · Torpedo incoming\nLaunches suspended · 45s\nView Sable",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 154,
+        "crew": "Torpedo missed · No new damage\nLaunches suspended · 21s",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "saved": "afa8eb27aeb782b5271d50ca6f89ed3f88b7106f8c0547611e334039f223cb8c",
+      "reload": {
+        "time": 154,
+        "crew": "Torpedo missed · No new damage\nLaunches suspended · 21s",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "restored": true,
+      "launchResumed": 175
+    },
+    {
+      "name": "chart-pointer-continue",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "461cbff3bebcd2c2b4ae7fb85601f3473cce50e8b47d7d318a61e5b6cc5e4b6d",
+      "warning": {
+        "time": 129,
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "confirmed": {
+        "time": 130,
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 154,
+        "crew": "Torpedo hit · Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "saved": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "reload": {
+        "time": 154,
+        "crew": "Torpedo hit · Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-evade",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "461cbff3bebcd2c2b4ae7fb85601f3473cce50e8b47d7d318a61e5b6cc5e4b6d",
+      "warning": {
+        "time": 129,
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "confirmed": {
+        "time": 130,
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "ordered": {
+        "time": 130,
+        "crew": "Sable evading · Torpedo incoming\nLaunches suspended · 45s\nView Sable",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "outcome": {
+        "time": 154,
+        "crew": "Torpedo missed · No new damage\nLaunches suspended · 21s",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "saved": "afa8eb27aeb782b5271d50ca6f89ed3f88b7106f8c0547611e334039f223cb8c",
+      "reload": {
+        "time": 154,
+        "crew": "Torpedo missed · No new damage\nLaunches suspended · 21s",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "restored": true,
+      "launchResumed": 175
+    },
+    {
+      "name": "exterior-keys-continue",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "461cbff3bebcd2c2b4ae7fb85601f3473cce50e8b47d7d318a61e5b6cc5e4b6d",
+      "warning": {
+        "time": 129,
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "confirmed": {
+        "time": 130,
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "outcome": {
+        "time": 154,
+        "crew": "Torpedo hit · Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "saved": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "reload": {
+        "time": 154,
+        "crew": "Torpedo hit · Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
