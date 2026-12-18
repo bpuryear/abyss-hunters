@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Perry’s upper yard and gun deck](docs/PERRY_YARD.md) on art/perry-scanner follows #408. Keep the bearing pass in the combined pack. High, Photo, Economy and reload passed in Coastal drill 4. The individual 1987 fit, bridge recess and native GPU timing remain open. Build owns runtime and combat.
+
 **Art → Build and Roadmap · #215 #397** · Art owns art/atlantic-radar. Compare Perry and Spruance profiles against period photography, inspect moving air search aerials and existing deck stations in Transit encounter four, and check pause, reduced detail and the journal. Preserve all gameplay rules. [Blender checks, patrol comparisons and remaining work](docs/ATLANTIC_RADAR.md).
 
 ## Build agent ↔ roadmap agent
