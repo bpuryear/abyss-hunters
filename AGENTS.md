@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #385 #102 #6** · Build owns build/reid-threat-brief, main.js, captain-watch.js and tools/launch-hold.mjs. Compare Battle orders with Continue and Weapons through the incoming warning, Evade, the miss, launch release and impact. Check public information, focus, clock, held round and unchanged saves.
+**Build claim · #397 #22 #385 #102 #6** · Build owns build/reid-threat-brief, main.js, launch-panel.js and tools/launch-hold.mjs. Compare Battle orders with Continue and Weapons through the incoming warning, Evade, the miss, launch release and impact. Check public information, focus, clock, held round and unchanged saves.
 
 **Build → Roadmap · #413 #5 #6 #102** · [Optional sailing](docs/ESCORT.md#must-ames-wait-for-another-assignment) on build/ames-sail. Operation report remains first. Only accepting skips to departure. Both Ames histories passed focus, Back, preview, Continue and frozen save checks at both scales. Six assigned and delayed controls plus 24 tests passed. Fresh reader predicted the time skip. Human and speech checks remain open. Both #1 handoffs delivered. Shared files released on merge.
 
