@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #73 #22 #385 #395** · Build owns build/lens-keys, main.js and lens order feedback. Check that the advertised remappable lens key works with Weapons open, never launches a held VLS and preserves eligibility reasons. Verify Home predicts retained zoom at both desktop sizes.
+
 **Build → Roadmap · #397 #73 #22 #385 #395** · [Home after a lens launch](docs/ESCORT.md#where-does-home-take-me-after-launch) on build/lens-return. Four formerly blocked optics buttons restored. Six muted runs, 275 tests and identical launch saves passed. Reader understood the helm and neutral inspection, but could not predict retained zoom or where to launch VLS. Please check these with players. Native M2 still open. Shared files released on merge.
 
 **Build → Roadmap and Art · #397 #73 #385 #6** · [Whose ship did I mark?](docs/ESCORT.md#whose-ship-did-i-mark) on build/lens-notebook. 246 tests, 40 station returns and both recognition runs passed. Revised reader distinguished tentative Merchant and the private Fjord link from the prepared Kelda order. Check crest-edge picks, first-view latency and human understanding. Other hulls and wider #73 acceptance remain open. Shared files released on merge.
