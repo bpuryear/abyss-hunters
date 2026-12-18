@@ -20,6 +20,11 @@ import {startWarPatrol,startCareerPatrol,approachCourses,freeHeading} from './ca
 const warDay=t=>18+Math.floor((21600+t)/nextMorning)
 export const sailingDay=service=>warDay(nextMorning+(service?.delay??0))
 
+function convoyLog(service){
+  const t=service?.arrived
+  return t==null?'':'<small>Convoy log · '+warDay(t)+' Jun '+utc(t,true)+' UTC · Fjord reached the pilot station.</small>'
+}
+
 export function warService(service,departure=false,optional=false){
   if(!service)return ''
   const work=['Inspection']
@@ -30,7 +35,6 @@ export function warService(service,departure=false,optional=false){
   const sail=nextMorning+service.delay
   const absent=service.repairs.map(id=>targets[id].name).join(' and ')
   const ship=absent?'<small>'+absent+' under repair · Unavailable next patrol</small>':''
-  const traffic=service.arrived==null?'':'<small>Convoy log · '+stamp(service.arrived)+' UTC · Fjord reached the pilot station.</small>'
   const stores=service.ammo+' torpedo'+(service.ammo===1?'':'es')+' retained'
   const finish=service.returnAt+service.seconds
   // Display elapsed service to the same whole second as the UTC stamps.
@@ -45,7 +49,7 @@ export function warService(service,departure=false,optional=false){
     <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
     ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+(service.delay&&!optional?' · Sail immediately':'')+'</small>'}
     ${departure?'':'<small>'+schedule+'</small>'}
-  </section>${ship}${traffic}`
+  </section>${ship}${convoyLog(service)}`
 }
 
 const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',recovery:'Recorder recovery',survey:'Weather survey'})[c.mission]??'Free patrol'
@@ -313,13 +317,16 @@ export function captainFlow(show,launch,button,home){
       document.getElementById('nextWar').onclick=reviewOrders
       return
     }
+    // Reconstruct the offer before the second patrol changed the roster.
+    const first=reports[0]
+    const pursuitOffered=reports.length===2&&availableOrders(first.sunk,first).includes('pursuit')
     const record=reports.map((r,i)=>{
       const assignment=warOrders[r.mission]
       const assignedLoss=assignment.id&&r.sunk.includes(assignment.id)
       const status=!assignment.id?'':!assignedLoss?' incomplete':r.exit?' complete':' · Target sunk'
       return `<section>
       <div class="warRow"><strong>${i?sailingDay(reports[0].service):18} Jun · ${assignment.title}${status}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
+      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${!i&&pursuitOffered?'Your sighting replaced Intercept Kelda with Pursue Kelda in the next orders.<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+Math.floor(r.hull)+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${assignment.id&&!assignedLoss&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`
     }).join('')
@@ -333,7 +340,7 @@ export function captainFlow(show,launch,button,home){
     display(!last.exit?'Command lost':done||standby?'Operation report':'Patrol report',`
       ${record}
       <div class="warRow total"><strong>${done||standby?'Total enemy tonnage sunk':'Enemy tonnage sunk this patrol'}</strong><span>${total} t confirmed</span></div>
-      ${!done?warService(last.service,false,standby):''}
+      ${done?convoyLog(first.service):warService(last.service,false,standby)}
       ${standby?'':'<p>'+next+'</p>'}
       ${actions}`)
     if(standby)document.getElementById('reportBack').onclick=()=>warPort()

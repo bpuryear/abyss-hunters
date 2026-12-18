@@ -729,3 +729,27 @@ Run `npm run offline` and then the following commands in separate output folders
 - `OUT=/tmp/hunt-timeout node tools/flight-watch.mjs --large --timeout --wait` checks [timeout at 150%](evidence/hunt-return-review/timeout.json) and stable button positions when the receipt expires.
 
 Each offline Chromium run starts from a saved encounter with sound muted and reduced motion. Chart uses pointer and Keep, Exterior uses Space and Escape. Both check focus, frozen time and unchanged journal before breaking off, saving, reloading and watching the helicopter depart. A running-review assertion initially sampled the pause icon before the native dialog close event. It now waits for dismissal and advances the test clock 50 ms for refresh. The separate crew handoff tests select West on a replayed state and compare flight and helm orders before breaking off. Aircraft timing remains scripted.
+
+## What did sending the sighting change?
+
+[Original report](evidence/convoy-history/before.jpg) · [Withheld](evidence/convoy-history/held.jpg) · [Sent](evidence/convoy-history/sent.jpg) · [1920 report](evidence/convoy-history/desktop.jpg)
+
+Reid sailed Intercept Kelda, requested Sonar every 12 seconds until Kelda appeared and selected the same contact in each pair. Only one copy sent the sighting. Guide started at 02:30 on both patrols. After docking and reloading, the withheld branch sailed Intercept again and the submitted branch sailed Pursue. Neither fired. Both assignments stayed incomplete, with 0 t credited.
+
+| Seed | Sighting UTC | Fjord at pilot station on 18 June UTC | First return UTC |
+| --- | --- | --- | --- |
+| 7 | 06:00:12 | 06:09:19 | 06:15:15 |
+| 8 | 06:00:48 | 06:11:30 | 06:15:54 |
+| 10 | 06:00:24 | 06:09:26 | 06:19:34 |
+
+Within each pair the convoy and docking times matched. The operation report now reuses the first service record’s dated arrival once, outside the patrol credit. Missing records stay blank. It checks the first return roster for the Pursue offer before considering anything that happened during patrol two. An accepted sighting alone cannot put a sunk or unavailable Kelda back on the board. The report adds no new save fields.
+
+Two independent Astra 6.3 readers each saw one 1440×900 capture of the submitted seed 7 career. Asked what withholding would change, the original reader could only infer a possible link to pursuit and saw no other ship activity. The revised reader identified Intercept as the alternative and read Fjord’s arrival to the second. Both recognized that Intercept was incomplete. This small check measures interpretation of the report. Human play and independent genre comparisons remain open.
+
+Reproduce with `npm run offline` at be1fa2a5 and retain that HTML. Rebuild on this revision and run the following from the new checkout.
+
+- `OUT=/tmp/ch-before BUILD=/tmp/old-report.html node tools/convoy-history.mjs --baseline` records [original results](evidence/convoy-history/before.json).
+- `OUT=/tmp/ch-after node tools/convoy-history.mjs` records [revised results](evidence/convoy-history/after.json). Each run checks Continue at both returns, observes the actual order buttons, checks final controls and compares the stored bytes. Muted offline Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI.
+- `OUT=/tmp/ch-controls node tools/operation-report.mjs` checks [Clarke’s endings](evidence/convoy-history/controls.json), including reload and campaign replacement.
+
+All 100 focused tests passed. The final report retained the first convoy arrival in 0 of 12 baseline runs and 12 of 12 revised runs. Saved hashes and offered orders matched across builds. All four ending controls passed with 0 or 11,600 t.

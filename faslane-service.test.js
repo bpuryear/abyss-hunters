@@ -191,3 +191,16 @@ test('fractional service keeps the UTC sailing and the last playable tick consis
   assert.equal(campaignStamp(next),'20 June · 06:00:00 UTC')
   assert.deepEqual(first,saved)
 })
+
+test('the convoy log needs a recorded arrival, even when service runs past midnight',()=>{
+  const boat=startCareerPatrol('raider')
+  boat.result='win'
+  boat.time=22*3600
+  const {service}=warReport(boat)
+  for(const arrived of [null,undefined]){
+    assert.doesNotMatch(warService({...service,arrived}),/Fjord|Convoy log/)
+  }
+  const report=warService({...service,arrived:559})
+  assert.equal(report.split('Fjord').length,2)
+  assert.match(report,/Convoy log · 18 Jun 06:09:19 UTC/)
+})

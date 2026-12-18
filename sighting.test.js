@@ -123,6 +123,7 @@ for(const mission of ['raider','sweep']){
     assert.equal(displacement(report.sunk),0)
     assert.deepEqual(availableOrders([],report).sort(),['pursuit','sweep','wolf'])
     assert.ok(!availableOrders([],{...report,exit:null}).includes('pursuit'))
+    assert.ok(!availableOrders([],{...report,service:{...report.service,repairs:['C05']}}).includes('pursuit'))
     assert.ok(!availableOrders(['C05'],{...report,sunk:['C05']}).includes('pursuit'))
     assert.equal(submitted.save(patrol('raider',true),returned.journal).reason,'invalid')
   })

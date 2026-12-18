@@ -1,0 +1,201 @@
+{
+  "sha256": "f3792fb66c1e1fe86bde303d4cffffbfb4e96087d2606f8f3fe2c9f02ce525c4",
+  "browser": "156.0.8078.79",
+  "baseline": true,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 7,
+      "submitted": false,
+      "first": "2354db80e4f39d544bdcf6f4c171581039dbe79b9ac32595da4fb0bff31e35be",
+      "final": "0752e789a928990a80cbe003a8e1de259c2ebdd6a7b53e1e05cc851c034e054b",
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:15 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Intercept Kelda incomplete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 7,
+      "submitted": true,
+      "first": "7f185f475d2bf929d65f053bd3e7e4d49a230c6de52bcf5d38a104043f5e4689",
+      "final": "07f9358f2d01654039b83bbe6e912442d72d94bb737b9fc342806cebf80abda2",
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:15 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 15 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 8,
+      "submitted": false,
+      "first": "5bc1ac5a025be4fc0455ac057cedaea9e22f152d2d9762499bab2c4e516a3614",
+      "final": "81efd31be08ce1622b4f8f80aeb1c8c56dae76022744fdaa793848604be9ee37",
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:54 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 54 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Intercept Kelda incomplete\n15 min 54 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 8,
+      "submitted": true,
+      "first": "1cfa6c8860d19a8917d4a4b5b47b3575c1dc3c012eb6bfdb62b65316d0af290b",
+      "final": "89066625d06433de789c3a5433694a3f9601423cbf9acffa96e401e2bb9b3446",
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:54 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 54 s\nKelda sighting accepted · 06:00:48 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n15 min 54 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 10,
+      "submitted": false,
+      "first": "db43b0518834329a805ab14ced79c5502f53945ffede3fdcc8ed8e4b76fbeadc",
+      "final": "1273cac16415675581a8025468cfe7b3c60f0d4a75ab0d29b726f145ef9d95ac",
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:19:34 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n19 min 34 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Intercept Kelda incomplete\n19 min 34 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "seed": 10,
+      "submitted": true,
+      "first": "a5a71ca9fcdcaf1154ff66751a35eadb9d33a3fa73f67af437159759711a3cc2",
+      "final": "2e0cc0e49b701c2c937f63158b3b24d4c2becefca73f0be3e37fcf41b16e1cf2",
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:19:34 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n19 min 34 s\nKelda sighting accepted · 06:00:24 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n19 min 34 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 7,
+      "submitted": false,
+      "first": "2354db80e4f39d544bdcf6f4c171581039dbe79b9ac32595da4fb0bff31e35be",
+      "final": "0752e789a928990a80cbe003a8e1de259c2ebdd6a7b53e1e05cc851c034e054b",
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:15 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Intercept Kelda incomplete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 7,
+      "submitted": true,
+      "first": "7f185f475d2bf929d65f053bd3e7e4d49a230c6de52bcf5d38a104043f5e4689",
+      "final": "07f9358f2d01654039b83bbe6e912442d72d94bb737b9fc342806cebf80abda2",
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:15 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 15 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 8,
+      "submitted": false,
+      "first": "5bc1ac5a025be4fc0455ac057cedaea9e22f152d2d9762499bab2c4e516a3614",
+      "final": "81efd31be08ce1622b4f8f80aeb1c8c56dae76022744fdaa793848604be9ee37",
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:54 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 54 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Intercept Kelda incomplete\n15 min 54 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 8,
+      "submitted": true,
+      "first": "1cfa6c8860d19a8917d4a4b5b47b3575c1dc3c012eb6bfdb62b65316d0af290b",
+      "final": "89066625d06433de789c3a5433694a3f9601423cbf9acffa96e401e2bb9b3446",
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:15:54 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n15 min 54 s\nKelda sighting accepted · 06:00:48 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n15 min 54 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 10,
+      "submitted": false,
+      "first": "db43b0518834329a805ab14ced79c5502f53945ffede3fdcc8ed8e4b76fbeadc",
+      "final": "1273cac16415675581a8025468cfe7b3c60f0d4a75ab0d29b726f145ef9d95ac",
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:19:34 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n19 min 34 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Intercept Kelda incomplete\n19 min 34 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "seed": 10,
+      "submitted": true,
+      "first": "a5a71ca9fcdcaf1154ff66751a35eadb9d33a3fa73f67af437159759711a3cc2",
+      "final": "2e0cc0e49b701c2c937f63158b3b24d4c2becefca73f0be3e37fcf41b16e1cf2",
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "text": "FASLANE · 19 JUNE 1984 · 06:19:34 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n19 min 34 s\nKelda sighting accepted · 06:00:24 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n19 min 34 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
