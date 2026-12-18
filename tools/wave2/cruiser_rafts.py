@@ -62,3 +62,30 @@ def virginia_bank(s, z):
                 join(rim, end, color)
                 rim = end
             add(rim, white)
+
+
+def long_beach_bank(s,z):
+    # Three pale rows on the hull abreast of the aft step in 6445400.
+    # The webbing and the cradle pitch are inferred from the broadside.
+    a=-69.06
+    for i in range(6):
+        y=a+1.92*i
+        box(s*8.01,y,z+.13,.17,.1,3.47,shade)
+        rod((s*7.82,y,z+.19),(s*8.92,y,z+.86),.074,shade,4)
+    for j in range(3):
+        h=z+1.36+1.04*j
+        box(s*8.52,a+4.8,h-.48,.16,9.72,.13,steel)
+        for i in range(6):
+            box(s*8.53,a+1.92*i,h-.48,1.16,.12,.13,steel)
+        for i in range(5):
+            y=a+.96+1.92*i
+            def rim(d,r):
+                return [(s*8.52+r*cos(k*tau/6),y+d,h-r*sin(k*tau/6)) for k in range(6)]
+            row=rim(-.89,.28)
+            add(row[::-1],white)
+            for d,r,c in ((-.76,.411,pale),(-.42,.411,white),(-.33,.411,steel),
+                          (.33,.411,white),(.42,.411,steel),(.76,.411,white),(.89,.28,pale)):
+                end=rim(d,r)
+                join(row,end,c)
+                row=end
+            add(row,white)

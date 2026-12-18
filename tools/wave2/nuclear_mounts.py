@@ -48,13 +48,23 @@ def finish_ship(draw,z,sheer,paint_faces):
         if kind in ('phalanx','mk30'):
             start=len(base.v)
             if kind=='phalanx':
-                forward,height,_=_phalanx(limits)
+                forward,height,_=_phalanx(limits,weathered=base.name=='longbeach')
             else:
                 _,forward,height=mk30.gun(0,0,1,limits)
-            for i in range(start,len(base.v)):
-                u,v,w=base.v[i]
-                base.v[i]=(x+s*v,y-s*u,h+w)
-            hinge=dict(joint=[s*forward,height,0],side=s)
+            # Long Beach's tandem pair faces aft. Rotate local +Y to -Y
+            # and pitch about Blender X, as for an aft centreline gun.
+            if s:
+                for i in range(start,len(base.v)):
+                    u,v,w=base.v[i]
+                    base.v[i]=(x+s*v,y-s*u,h+w)
+                hinge=dict(joint=[s*forward,height,0],side=s)
+            else:
+                assert key==('phalanx','longbeach')
+                for i in range(start,len(base.v)):
+                    u,v,w=base.v[i]
+                    base.v[i]=(x-u,y-v,h+w)
+                hinge=dict(joint=[0,height,forward])
+                s=-1
         else:
             assert x==0
             a,b,c=parts[kind](y,h,s,limits)

@@ -56,12 +56,15 @@ export function mk26Mount(unit){
   if(model==='ticonderoga'||model==='kidd')return hulls[model].batteries[1]
 }
 
-// Kidd's galleries are staggered. Each cruiser's pair shares a frame.
-// Select by side independently of station order or distance aft.
-const phalanxGallery=model=>model==='kidd'||model==='california'||model==='virginia'
+// Kidd's galleries are staggered. California and Virginia have beam pairs.
+const phalanxGallery=model=>model==='kidd'||model==='california'||model==='virginia'||model==='longbeach'
 export function phalanxMount(unit,side){
-  if(phalanxGallery(unit?.model)&&(side===-1||side===1))
-    return hulls[unit.model].batteries.find(m=>m.side===side)
+  if(!phalanxGallery(unit?.model)||(side!==-1&&side!==1))return
+  const stations=hulls[unit.model].batteries
+  // On Long Beach the sided mounts are Mk 30s. The two Photo slots
+  // instead select the lower aft and higher forward centreline guns.
+  if(unit.model==='longbeach')return stations[side===-1?4:5]
+  return stations.find(m=>m.side===side)
 }
 
 // Track the starboard forward launcher from the packed rig, so a change

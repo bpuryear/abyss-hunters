@@ -8,6 +8,7 @@
 // node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
 // node tools/wave2/frigate-inspect.mjs california.glb prior.glb Compare.html california
+// node tools/wave2/frigate-inspect.mjs longbeach.glb prior.glb Compare.html longbeach
 // node tools/wave2/frigate-inspect.mjs virginia.glb prior.glb Compare.html virginia
 // node tools/wave2/frigate-inspect.mjs --cgn longbeach.glb california.glb virginia.glb Inspect.html
 // Original GLBs and all viewer code travel together for file:// review.
@@ -32,7 +33,7 @@ const args=process.argv.slice(2)
 const trio=args[0]==='--cgn'
 if(trio&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
 const [first,second,output,group]=trio?[args[1],args[2],args[4]]:args
-const virginia=group==='virginia',cgnPair=virginia||group==='california',cgn=trio||cgnPair
+const longbeach=group==='longbeach',virginia=group==='virginia',cgnPair=longbeach||virginia||group==='california',cgn=trio||cgnPair
 const rommel=group==='rommel'
 const steam=rommel||group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const drozd=group==='drozd'
@@ -48,7 +49,9 @@ const jets=group==='jets',auxiliaries=group==='auxiliaries'
 const kiev=group==='kiev'||gallery,jetCarriers=jets||kiev
 const largeShips=flattops||auxiliaries||jetCarriers||kirov
 const convoy=group==='convoy',boats=group==='boats'||pacific
-const [left,right,leftId,rightId]=virginia?
+const [left,right,leftId,rightId]=longbeach?
+  ['USS Long Beach','USS Long Beach','CGN-9 · Refit','CGN-9 · Prior']:
+  virginia?
   ['USS Virginia','USS Virginia','CGN-38 · Refit','CGN-38 · Prior']:
   cgnPair?
   ['USS California','USS California','CGN-36 · Refit','CGN-36 · Prior']:
@@ -171,7 +174,7 @@ const poses=cgn||boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?
 const rommel=${rommel},steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 // Both clips in a refit pair use the same hull index from the CGN trio.
 const cgnPair=${cgnPair}
-let ship=${virginia?2:cgnPair?1:0}
+let ship=${longbeach?0:virginia?2:cgnPair?1:0}
 // Retain the selected station across hull changes. Long Beach carries both
 // launchers forward and mounts its 5-inch guns abreast.
 function cgnViews(){
@@ -186,9 +189,16 @@ function cgnViews(){
   poses.Bridge=[lb?[0,28,-10]:[0,14,ca?-15:-14],[23,7,-27]]
   poses.Foremast=[lb?[0,43,11]:ca?[0,29,1]:[0,33,-3],[38,10,-29]]
   poses.Ensign=lb?[[10,39.9,13],[8.6,1,1]]:ca?[[-7,25,2.8],[-7,1,1]]:[[9,38.2,1.6],[7,1,1]]
-  poses['After mast']=[lb?[0,30,58]:[0,30,ca?23:19],[-34,9,26]]
-  const [beam,height,aft]=lb?[9.19,15.85,52]:ca?[7.06,17.54,17.3]:[7.65,17.2,7.5]
-  if(cgnPair){
+  poses['After mast']=[lb?[0,31,51]:[0,30,ca?23:19],[-34,9,26]]
+  const [beam,height,aft]=ca?[7.06,17.54,17.3]:[7.65,17.2,7.5]
+  if(lb){
+    poses['Port Phalanx']=[[0,18,62],[-23,4,8]]
+    poses['Starboard Phalanx']=[[0,18.45,60],[22,4,11]]
+    if(cgnPair){
+      poses.Supports=[[0,16.75,59],[30,1,2]]
+      poses.Waist=[[0,13,58],[-41,21,19]]
+    }
+  }else if(cgnPair){
     const aim=ca?16.49:16.2
     poses['Port Phalanx']=[[-beam,aim,aft],[-12,5,9]]
     poses['Starboard Phalanx']=[[beam,aim,aft],[12,5,-9]]
@@ -200,7 +210,7 @@ function cgnViews(){
   }
   poses['Aft gun']=lb?[[4.76,11,33],[12,6,10]]:[[0,8.5,ca?56:47],[14,7,10]]
   poses['Aft SAM']=lb?[[0,13,-42],[-11,7,-10]]:[[0,ca?8.6:9.5,ca?68:61],[-11,7,10]]
-  if(cgnPair&&!ca)poses.Harpoon=[[0,9,-18],[11,9,-17]]
+  if(cgnPair&&!ca)poses.Harpoon=lb?[[6,15,52],[10,7,8]]:[[0,9,-18],[11,9,-17]]
   else poses.ASROC=ship===2?[[2.55,10,-18],[14,9,-6]]:[[0,lb?12.3:8,lb?18.94:-20.6],[13,8,lb?5:-5]]
   poses.Stern=[lb?[0,7,91]:[0,6.5,ca?79:75],lb?[-30,34,28]:[-20,25,18]]
 }
@@ -682,7 +692,7 @@ function inspect(ships){
     if(!cgnPair)ship=i
     if(cgn){
       const labels=ship===0?
-        {'Forward SAM':'Bow Mk 10','Aft SAM':'Upper Mk 10','Forward gun':'Port 5-inch','Aft gun':'Starboard 5-inch'}:
+        {'Port Phalanx':'Phalanx aft','Starboard Phalanx':'Phalanx forward','Forward SAM':'Bow Mk 10','Aft SAM':'Upper Mk 10','Forward gun':'Port 5-inch','Aft gun':'Starboard 5-inch'}:
         ship===1?{'Forward SAM':'Forward Mk 13','Aft SAM':'Aft Mk 13'}:
         {'Forward SAM':'Forward Mk 26','Aft SAM':'Aft Mk 26',ASROC:'Harpoon'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
@@ -742,7 +752,7 @@ Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status'
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${virginia?'USS Virginia · CGN-38':cgnPair?'USS California · CGN-36':trio?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':orlan?'Kirov · 092':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${longbeach?'USS Long Beach · CGN-9':virginia?'USS Virginia · CGN-38':cgnPair?'USS California · CGN-36':trio?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':orlan?'Kirov · 092':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -781,7 +791,7 @@ header,#ships{width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}
 #angles button{font-size:12px;padding:7px 6px}}`:''}
 </style>
-<header><strong>ABYSS　/　${jetCarriers||kirov||kynda||comparison||rommel||cgnPair?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${longbeach?'1989':jetCarriers||kirov||kynda||comparison||rommel||cgnPair?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}

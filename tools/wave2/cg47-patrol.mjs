@@ -19,7 +19,7 @@
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
-// LIVE_PHALANX=Port or Starboard MODEL=kidd, california or virginia follows one beam mount and its shadow.
+// LIVE_PHALANX=Port or Starboard MODEL=kidd, longbeach, california or virginia follows one mount and its shadow.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
 // LIVE_KRESTA=1 MODEL=kresta1 or kresta2 keeps the AK-630 angle for six seconds.
 // LIVE_KRESTA=parent captures the same times on the prior four-battery build.
@@ -146,7 +146,7 @@ const galleryRun=Object.hasOwn(galleries,process.env.LIVE_GALLERY)
 if(galleryRun||galleryOnly)assert.ok(aftPair?model==='kirov'&&!before:galleryView==='pairGallery'?hasPair:kiev)
 if(galleryRun)assert.ok(!before&&!railRun)
 const side=process.env.LIVE_PHALANX
-if(side)assert.ok(['kidd','california','virginia'].includes(model)&&['Port','Starboard'].includes(side)&&!before&&!railRun)
+if(side)assert.ok((model==='kidd'||nuclear)&&['Port','Starboard'].includes(side)&&!before&&!railRun)
 const phalanx=side&&'phalanx'+side
 const platformRun=bridgeRun||galleryRun||!!phalanx
 const live=krestaRun||process.env.LIVE_BOFORS==='1'||railRun||platformRun
@@ -185,7 +185,9 @@ async function patrol(){
   }
   const watched=[]
   if(phalanx){
-    const i=asset.batteries.findIndex(m=>m.side===(side==='Port'?-1:1))
+    // Long Beach’s side-marked guns are not its centreline Phalanx pair.
+    const i=model==='longbeach'?(side==='Port'?4:5):asset.batteries.findIndex(m=>m.side===(side==='Port'?-1:1))
+    if(model==='longbeach')assert.equal(asset.batteries[i].side??0,0)
     assert.ok(i>=0)
     watched.push(i)
     const {base,joint}=asset.batteries[i]
@@ -680,7 +682,7 @@ async function patrol(){
   assert.equal(await gallery.count(),Number(kiev&&!before))
   const phalanxOptions=p.locator('#orbit :is(#phalanxPortAngle,#phalanxStarboardAngle):not([hidden])')
   if(phalanx){
-    const labels=model==='kidd'?['aft','forward']:['port','starboard']
+    const labels=model==='kidd'||model==='longbeach'?['aft','forward']:['port','starboard']
     assert.equal(await phalanxOptions.count(),2)
     for(const [i,key] of ['phalanxPort','phalanxStarboard'].entries()){
       const option=p.locator('#orbit #'+key+'Angle[value='+key+']')
