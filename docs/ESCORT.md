@@ -3298,3 +3298,20 @@ node --test live-brief.test.js incoming-watch.test.js crew-handoff.test.js *pass
 ```
 
 174 focused tests passed. At 1440×900 (120%) and 1920×1080 (150%), six [Evade returns](evidence/exit-danger/evade.json) matched [control saves](evidence/exit-danger/control.json), with zero reading overflow and separate chart, key and helm bounds. See [desktop](evidence/exit-danger/desktop.jpg). All six [escort and hunt runs](evidence/exit-danger/escort.json) matched the [prior exit checks](evidence/brief-exits/check.json) on saved hashes, including [three seconds before the depth charges](evidence/exit-danger/charges.jpg).
+
+### Can I see the West circle during an incoming warning?
+
+#482 #397 #2 #102 · At 02:27 the captain has seven seconds to evade. Q from Battle orders shows East selected and West proposed. On the [original laptop chart](evidence/exit-danger/incoming.jpg) the crew report covered the center of West. The [revised placement](evidence/clear-west/west.jpg) moves the inactive card above the scale while comparing exits. Escape restores its position and width. This applies only to the chart during a timed forecast with Evade or Break off available, at viewport widths of at least 1280 and heights from 800 through 1000. The [escort case](evidence/clear-west/escort.jpg) also clears West. A [rejected trial](evidence/clear-west/rejected.jpg) moved the taller breach card into traffic, so repair choices retain their original layout.
+
+Two independent Astra 6.3 readers saw one laptop frame each. Both identified West, East, the seven-second threat and the routine flight. Only the first reported the ring crossing the warning. Both flagged the dimmed action and partially covered bottom navigation. The modal still owns input. Escape returns to the briefing and Shift+Tab reaches Evade. No human timing evidence.
+
+The harness observes the chart’s colored circle strokes and measures distance from each center to the crew rectangle minus the radius, in CSS pixels. Run the first browser command again with BUILD pointing at the 8f1852c9 offline file, --covered and a separate OUT directory for the [control](evidence/clear-west/control.json).
+
+```sh
+npm run build && npm run offline
+OUT=results/w482-final node tools/brief-return.mjs --evade --exits
+OUT=results/w482-depth node tools/crew-brief.mjs --exits --break-off
+node --test passage-frame.test.js live-brief.test.js incoming-watch.test.js crew-handoff.test.js
+```
+
+At 1440×900/120%, the signed clearance went from −25.7 to +253.9 px. At [1920×1080/150%](evidence/clear-west/desktop.jpg) it stayed +54.2 px. All six [incoming replays](evidence/clear-west/report.json) retained both circle positions and radii, both reports, return focus, clock, Evade receipt and save hash at 4×, 1× and simulated tab hiding. The six [escort and hunt replays](evidence/clear-west/escort.json) matched their prior records. 78 focused tests passed.

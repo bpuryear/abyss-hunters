@@ -9,10 +9,11 @@ const hash=x=>createHash('sha256').update(x).digest('hex')
 const exits=process.argv.includes('--exits')
 const evade=process.argv.includes('--evade')
 const frameControl=process.argv.includes('--frame-control')
+const covered=process.argv.includes('--covered')
 const prior=process.argv.includes('--prior')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={evade,exits,frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={covered,evade,exits,frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 // #102. Read Battle orders without spending the seven-second decision window.
 const incoming=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
@@ -68,6 +69,23 @@ async function check(width,height,scale){
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  if(exits&&evade)await p.addInitScript(()=>{
+    // Measure the rendered exit rings, independent of the simulation coordinates.
+    const proto=CanvasRenderingContext2D.prototype,{arc,stroke}=proto
+    let ring
+    proto.arc=function(x,y,r,start,end,...args){
+      if(this.canvas.id==='map')ring=end-start>=2*Math.PI?[x,y,r]:null
+      return arc.call(this,x,y,r,start,end,...args)
+    }
+    proto.stroke=function(...args){
+      if(this.canvas.id==='map'&&ring){
+        const gate={'#ffce77':'proposed','#a6efca':'current'}[this.strokeStyle]
+        if(gate&&ring[2]>15)(window.gates??={})[gate]=ring
+        ring=null
+      }
+      return stroke.apply(this,args)
+    }
+  })
   async function use(q){
     const el=p.locator(q+':visible')
     if(width===1920)return el.press('Enter')
@@ -114,6 +132,12 @@ async function check(width,height,scale){
     if(!prior&&!baseline&&['paused','impact'].includes(mode))await checkFrame(p,row)
     if(exits){
       const before=await p.innerText('#panel')
+      const card=p.locator('#crewCall')
+      const position=()=>card.evaluate(el=>{
+        const {x,y,width}=el.getBoundingClientRect()
+        return {x,y,width}
+      })
+      const original=evade?await position():null
       await p.keyboard.press('q')
       row.routes=await p.innerText('#passageReview')
       await p.screenshot({path:out+'/'+width+'-'+mode+'-routes.jpg',quality:89})
@@ -128,12 +152,28 @@ async function check(width,height,scale){
             Math.abs(box('stage').right-box('panel').left)<=1
         })
         assert.ok(row.clear)
+        row.crew=await card.innerText()
+        assert.match(row.crew,/Incoming torpedo.*Evade within 7s.*Routine helicopter passage/s)
+        row.gates=await card.evaluate(card=>{
+          const c=card.getBoundingClientRect(),m=document.getElementById('map').getBoundingClientRect()
+          return Object.fromEntries(['current','proposed'].map(key=>{
+            const [x,y,r]=window.gates[key],u=m.left+x,v=m.top+y
+            const gap=Math.hypot(Math.max(c.left-u,u-c.right,0),Math.max(c.top-v,v-c.bottom,0))-r
+            return [key,{x,y,r,gap}]
+          }))
+        })
+        assert.ok(row.gates.current.gap>0)
+        assert.equal(row.gates.proposed.gap>0,!covered||width===1920,JSON.stringify(row.gates))
       }
       assert.match(row.routes,/Keep or Esc · Battle orders, paused/)
       await p.clock.fastForward(3000)
       assert.equal(await p.innerText('#clock'),time)
       await p.keyboard.press('Escape')
       assert.equal(await p.innerText('#panel'),before)
+      if(evade){
+        assert.deepEqual(await position(),original)
+        if(row.crew)assert.equal(await card.innerText(),row.crew)
+      }
       assert.ok(await p.isVisible('#panel [data-act=briefExits]:focus'))
       await p.keyboard.press('Shift+Tab')
     }

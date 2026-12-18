@@ -1,0 +1,244 @@
+{
+  "covered": true,
+  "evade": true,
+  "exits": true,
+  "frameControl": false,
+  "prior": false,
+  "baseline": false,
+  "sha256": "1025636fde4cd9dcd1fc564d25b61a670ad58027f7ea4b55d72063f43fc64198",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "fast",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Resume at 4×",
+      "held": "02:27",
+      "resume": null,
+      "routes": "Paused · 18 June · 06:02:27 UTC\nElapsed 02:27 · Return deadline · 23 h 57 min 33 s remaining\n\nIncoming torpedo · 7 s left. Exit orders do not trigger Evade.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.67 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.41 km\n\nTern 06:43:33–06:45:59 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices resume 4×\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "overflow": [
+        0,
+        0
+      ],
+      "clear": true,
+      "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "gates": {
+        "current": {
+          "x": 729.3859824005202,
+          "y": 298.88724814835706,
+          "r": 29.230363504541675,
+          "gap": 334.15561889597853
+        },
+        "proposed": {
+          "x": 251.07094323529287,
+          "y": 188.87478914035478,
+          "r": 25.687289140354803,
+          "gap": -25.687289140354803
+        }
+      },
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Resume at 4×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31",
+      "saved": "2a83f6cd07e09530a240fce8d89f8cccfbb2fcc1b5416bf1782c8bb170dd18e8",
+      "bank": "Hold · 41s"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "running",
+      "initial": "Back to Orders · Resume at 1×",
+      "label": "Back to Orders · Resume at 1×",
+      "held": "02:27",
+      "resume": null,
+      "routes": "Paused · 18 June · 06:02:27 UTC\nElapsed 02:27 · Return deadline · 23 h 57 min 33 s remaining\n\nIncoming torpedo · 7 s left. Exit orders do not trigger Evade.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.67 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.41 km\n\nTern 06:43:33–06:45:59 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices resume 1×\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "overflow": [
+        0,
+        0
+      ],
+      "clear": true,
+      "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "gates": {
+        "current": {
+          "x": 729.3859824005202,
+          "y": 298.88724814835706,
+          "r": 29.230363504541675,
+          "gap": 334.15561889597853
+        },
+        "proposed": {
+          "x": 251.07094323529287,
+          "y": 188.87478914035478,
+          "r": 25.687289140354803,
+          "gap": -25.687289140354803
+        }
+      },
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Resume at 1×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28",
+      "saved": "d5f87b20d76408858809b87e4d58db750fb4729964d43e56e4a7833d4aeb7b5d",
+      "bank": "Hold · 44s"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "mode": "hidden",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "resume": "Resume at 4×",
+      "routes": "Paused · 18 June · 06:02:27 UTC\nElapsed 02:27 · Return deadline · 23 h 57 min 33 s remaining\n\nIncoming torpedo · 7 s left. Exit orders do not trigger Evade.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.67 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.41 km\n\nTern 06:43:33–06:45:59 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "overflow": [
+        0,
+        0
+      ],
+      "clear": true,
+      "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "gates": {
+        "current": {
+          "x": 729.3859824005202,
+          "y": 298.88724814835706,
+          "r": 29.230363504541675,
+          "gap": 334.15561889597853
+        },
+        "proposed": {
+          "x": 251.07094323529287,
+          "y": 188.87478914035478,
+          "r": 25.687289140354803,
+          "gap": -25.687289140354803
+        }
+      },
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 4×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27",
+      "resumed": "02:31",
+      "saved": "2a83f6cd07e09530a240fce8d89f8cccfbb2fcc1b5416bf1782c8bb170dd18e8",
+      "bank": "Hold · 41s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "fast",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Resume at 4×",
+      "held": "02:27",
+      "resume": null,
+      "routes": "Paused · 18 June · 06:02:27 UTC\nElapsed 02:27 · Return deadline · 23 h 57 min 33 s remaining\n\nIncoming torpedo · 7 s left. Exit orders do not trigger Evade.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.67 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.41 km\n\nTern 06:43:33–06:45:59 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices resume 4×\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "overflow": [
+        0,
+        0
+      ],
+      "clear": true,
+      "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "gates": {
+        "current": {
+          "x": 1054.9632865014698,
+          "y": 348.89990855233276,
+          "r": 36.81264348712128,
+          "gap": 652.1506430143486
+        },
+        "proposed": {
+          "x": 452.57457489403066,
+          "y": 210.35050488262175,
+          "r": 32.350504882621735,
+          "gap": 54.22407001140893
+        }
+      },
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Resume at 4×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:31",
+      "saved": "2a83f6cd07e09530a240fce8d89f8cccfbb2fcc1b5416bf1782c8bb170dd18e8",
+      "bank": "Hold · 41s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "running",
+      "initial": "Back to Orders · Resume at 1×",
+      "label": "Back to Orders · Resume at 1×",
+      "held": "02:27",
+      "resume": null,
+      "routes": "Paused · 18 June · 06:02:27 UTC\nElapsed 02:27 · Return deadline · 23 h 57 min 33 s remaining\n\nIncoming torpedo · 7 s left. Exit orders do not trigger Evade.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.67 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.41 km\n\nTern 06:43:33–06:45:59 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices resume 1×\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "overflow": [
+        0,
+        0
+      ],
+      "clear": true,
+      "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "gates": {
+        "current": {
+          "x": 1054.9632865014698,
+          "y": 348.89990855233276,
+          "r": 36.81264348712128,
+          "gap": 652.1506430143486
+        },
+        "proposed": {
+          "x": 452.57457489403066,
+          "y": 210.35050488262175,
+          "r": 32.350504882621735,
+          "gap": 54.22407001140893
+        }
+      },
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Resume at 1×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": false,
+      "clock": "02:28",
+      "saved": "d5f87b20d76408858809b87e4d58db750fb4729964d43e56e4a7833d4aeb7b5d",
+      "bank": "Hold · 44s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "mode": "hidden",
+      "initial": "Back to Orders · Resume at 4×",
+      "label": "Back to Orders · Stay paused",
+      "held": "02:27",
+      "resume": "Resume at 4×",
+      "routes": "Paused · 18 June · 06:02:27 UTC\nElapsed 02:27 · Return deadline · 23 h 57 min 33 s remaining\n\nIncoming torpedo · 7 s left. Exit orders do not trigger Evade.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.67 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.41 km\n\nTern 06:43:33–06:45:59 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "overflow": [
+        0,
+        0
+      ],
+      "clear": true,
+      "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order. Launch stays manual. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nFleet · Routine helicopter passage · No change to orders.",
+      "gates": {
+        "current": {
+          "x": 1054.9632865014698,
+          "y": 348.89990855233276,
+          "r": 36.81264348712128,
+          "gap": 652.1506430143486
+        },
+        "proposed": {
+          "x": 452.57457489403066,
+          "y": 210.35050488262175,
+          "r": 32.350504882621735,
+          "gap": 54.22407001140893
+        }
+      },
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No eligible target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 4×",
+      "focus": "brief",
+      "destination": "Orders",
+      "paused": true,
+      "clock": "02:27",
+      "resumed": "02:31",
+      "saved": "2a83f6cd07e09530a240fce8d89f8cccfbb2fcc1b5416bf1782c8bb170dd18e8",
+      "bank": "Hold · 41s"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
