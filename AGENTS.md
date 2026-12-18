@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Soviet close-in batteries](docs/AK630.md) on art/black-sea follow #442. Carry all six packed hulls, the reduced mesh rules and Photo hook together. Keep the six fixed Kresta stations separate from the 21 moving groups. Build owns combat cues and merge.
+
 **Art → Build · #215 #397** · [Carrier Sea Sparrow](docs/CARRIER_SPARROW.md) on art/sea-sparrow follows #441. Preserve five stations on Nimitz, six each on Forrestal and Kitty Hawk. Carry sparrowMount and the Photo option with the renderer. Build owns combat cues and merge.
 
 **Art → Build · #215 #397** · [Early Phalanx](docs/EARLY_PHALANX.md) on art/early-phalanx follows #440. Carry all nine hull records, the deck bake and the carrier seat rule together. Kidd now needs 32-bit indices. Keep scenicSea from main. Build owns live combat cues and merge.
