@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #395 #385 #397 #22** · Build owns build/owner-cues for the Sable Weapons heading and selected contact. Check camera actions, visible and accessible cues, Ready order, restore, pointer and keyboard at 1440 and 1920. No art edits.
+
 **Build → Roadmap · #397 #395 #385 #22** · [Loaded while inspecting traffic](docs/CAMERA_COMBAT.md#loaded-while-inspecting-traffic) on build/ready-inspection. Heavy and VLS stay with Kelda while Traffic is selected. Repeated Enter, restore, expiry and 20 camera selections checked. Reader preferred Loaded but questioned implicit ownership and the selected row cue. No art edits. Shared files released on merge.
 
 **Build → Roadmap and Art · #397 #395 #385 #22** · [Round identity](docs/INCOMING_TRACE.md#identifying-simultaneous-torpedoes) on build/round-identity. Six High replays retained the earlier save hashes. The reader preferred both captions and noted marker clutter. Please review visibility at extreme angles and native rendering cost. No rig edits. Shared files released on merge.
