@@ -1851,3 +1851,18 @@ All eight revised journals and two old controls matched their corresponding no-c
 Start at 00:12 with Kelda selected. Prepare a round, advance with N, launch manually and save without submitting. Continue, check Battle orders, submit once, save and Continue again. All four hashes matched the previous build. Each pair differs by exactly one submitSighting command at the same paused second. Contacts disables further submission. The preview omits routine sighting status during urgent crew calls. Accepted receipts survive local track expiry. The stale unsent reminder disappears.
 
 Run `npm run build && npm run offline && OUT=results/unsent-new node tools/sighting.mjs --paired`. For the [control](evidence/unsent-continue/control.json) set BUILD to offline HTML from 6fee779b, change OUT and add --old-preview. The [new run](evidence/unsent-continue/report.json) used keyboard activation at 1440×900 120% and pointer activation at 1920×1080 150%. Both use keyboard time and dismissal controls. Four test cases failed before the change and 205 targeted tests passed after it. Human play, native speech and M2 performance remain open.
+
+## Can I break off while Fleet acknowledges a sighting?
+
+For #397 #352 #22 #6 #102, open Sable’s Weapons and Contacts together on the chart. Send the 00:12 Kelda sighting while a second Single is in the water. The pending outcome stays 36 seconds away. The [original receipt](evidence/urgent-receipt/before.jpg) used the dimmed button appearance. A blind Astra reader preferred the left rule and mint text of the revised receipt. The button still disables immediately and focus goes to Close. It remains a disabled button in the accessibility tree. Native speech and human testing remain open.
+
+The original two-line receipt moved Convoy by 21.3125 CSS pixels at 120% and 27.0625 at 150%. Reserving two lines exposed a further 0.03125 pixel rounding difference at 150%. The final minimum height includes one pixel of clearance. Break off was clear in the control. Its position must stay fixed across acknowledgement and Continue.
+
+| Warning and input | Send | Receipt | After withdrawal |
+| --- | --- | --- | --- |
+| Depth charges at 01:04, keyboard | [Before](evidence/urgent-receipt/1440-keyboard-before.jpg) | [Accepted](evidence/urgent-receipt/1440-keyboard-receipt.jpg) | [Sable clear](evidence/urgent-receipt/1440-keyboard-withdrawn.jpg) |
+| Helicopter at 02:28, pointer | [Before](evidence/urgent-receipt/1920-pointer-before.jpg) | [Accepted](evidence/urgent-receipt/1920-pointer-receipt.jpg) | [Hunt continues](evidence/urgent-receipt/1920-pointer-withdrawn.jpg) |
+
+Run `npm run build && npm run offline && OUT=results/urgent-fixed node tools/sighting.mjs --urgent`. For the [control](evidence/urgent-receipt/control.json) point BUILD at eab1fb81 offline HTML, change OUT and add --old-receipt. The [chart checks](evidence/urgent-receipt/report.json) use both 1440×900 at 120% and 1920×1080 at 150%, muted with captions on. Each warning uses the same input method at both sizes. Sample nine points on Break off before and after sending and again after Continue. Activate it by Tab and Space or click its original center. Compare journal commands, pause, helm and the surviving weapon countdown.
+
+All four cases showed zero movement on submission. The eight saved journal hashes matched the control. Each withdrawal added one Break off. The [quiet comparison](evidence/urgent-receipt/quiet.json) with --paired retained all four previous save hashes. 124 targeted tests passed. A reader flagged partially covered exit markers while both stations are open and uncertainty about whether early withdrawal ends the depth-charge threat. Camera pose and M2 throughput were outside this check.

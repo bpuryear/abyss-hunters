@@ -1,0 +1,517 @@
+{
+  "urgent": true,
+  "oldReceipt": true,
+  "paired": false,
+  "oldPreview": false,
+  "outgoing": false,
+  "oldBrief": false,
+  "oldButtons": false,
+  "spend": false,
+  "oldCost": false,
+  "magazine": false,
+  "late": false,
+  "preparing": false,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": false,
+  "inspect": false,
+  "oldOrders": false,
+  "sha256": "abd2bc318b3371c19b175a098c54b77d7616bff1cfbbbdf04e99a0365735697a",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "raider",
+      "warning": "escort-choice/early-before",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "before": {
+        "crew": "Depth charges · 42s\nBreak off to escape. Weapons in flight continue.\nBreak off · End attacks this patrol",
+        "box": {
+          "x": 585.984375,
+          "y": 218.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Send Kelda sighting to Fleet",
+          "opacity": "1",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1017,
+            504.046875,
+            394,
+            36
+          ],
+          "next": [
+            1017,
+            546.046875,
+            394,
+            36
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "receipt": {
+        "crew": "Depth charges · 42s\nBreak off to escape. Weapons in flight continue.\nBreak off · End attacks this patrol",
+        "box": {
+          "x": 585.984375,
+          "y": 218.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 01:04",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1017,
+            504.046875,
+            394,
+            57.3125
+          ],
+          "next": [
+            1017,
+            567.359375,
+            394,
+            36
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "urgentBrief": "Battle orders\nDepth charges · 42s · Break off to escape. Weapons in flight continue. Withdrawal blocks fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:01:04 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 56 s remaining\nObjective\nSink Kelda\nWeapons\n4 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "commands": [
+        [
+          60,
+          "prepare",
+          "single"
+        ],
+        [
+          64,
+          "fire",
+          null
+        ],
+        [
+          64,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "e48143f0a0fc4c4b81cbc98325cc456e3d020fa772c858234c7f1a29d04c1696",
+      "continued": {
+        "crew": "Depth charges · 42s\nBreak off to escape. Weapons in flight continue.\nBreak off · End attacks this patrol",
+        "box": {
+          "x": 585.984375,
+          "y": 218.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 01:04",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1017,
+            504.046875,
+            394,
+            57.3125
+          ],
+          "next": [
+            1017,
+            567.359375,
+            394,
+            36
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "withdrawnJournal": "ff2a3c177ffdc6c125b8329d345dc6672c78aab70f7106f35fa37fc9e29f5e1d"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "warning": "watch-hunt/before",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "before": {
+        "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way. Launched weapons continue.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "box": {
+          "x": 825.984375,
+          "y": 253.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Send Kelda sighting to Fleet",
+          "opacity": "1",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1497,
+            760.625,
+            394,
+            41.0625
+          ],
+          "next": [
+            1497,
+            807.6875,
+            394,
+            41.0625
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "receipt": {
+        "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way. Launched weapons continue.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "box": {
+          "x": 825.984375,
+          "y": 253.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 02:28",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1497,
+            760.625,
+            394,
+            68.125
+          ],
+          "next": [
+            1497,
+            834.75,
+            394,
+            41.0625
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "urgentBrief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Launched weapons continue. Withdrawal blocks fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:02:28 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 32 s remaining\nObjective\nSink Kelda\nWeapons\n4 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "commands": [
+        [
+          144,
+          "prepare",
+          "single"
+        ],
+        [
+          148,
+          "fire",
+          null
+        ],
+        [
+          148,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "b9d343963a17a9e187fd5303086425d86a915744c2b5fa84641c8fbf898a5f21",
+      "continued": {
+        "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way. Launched weapons continue.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "box": {
+          "x": 825.984375,
+          "y": 253.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 02:28",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1497,
+            760.625,
+            394,
+            68.125
+          ],
+          "next": [
+            1497,
+            834.75,
+            394,
+            41.0625
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "withdrawnJournal": "97077c1a45e59691048e75302dfbb756779be66bac8c444ee511d051f9cc2090"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "pointer",
+      "mission": "raider",
+      "warning": "watch-hunt/before",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "before": {
+        "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way. Launched weapons continue.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "box": {
+          "x": 585.984375,
+          "y": 235.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Send Kelda sighting to Fleet",
+          "opacity": "1",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1017,
+            570.015625,
+            394,
+            36
+          ],
+          "next": [
+            1017,
+            612.015625,
+            394,
+            36
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "receipt": {
+        "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way. Launched weapons continue.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "box": {
+          "x": 585.984375,
+          "y": 235.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 02:28",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1017,
+            570.015625,
+            394,
+            57.3125
+          ],
+          "next": [
+            1017,
+            633.328125,
+            394,
+            36
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "urgentBrief": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Launched weapons continue. Withdrawal blocks fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:02:28 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 32 s remaining\nObjective\nSink Kelda\nWeapons\n4 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "commands": [
+        [
+          144,
+          "prepare",
+          "single"
+        ],
+        [
+          148,
+          "fire",
+          null
+        ],
+        [
+          148,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "b9d343963a17a9e187fd5303086425d86a915744c2b5fa84641c8fbf898a5f21",
+      "continued": {
+        "crew": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way. Launched weapons continue.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "box": {
+          "x": 585.984375,
+          "y": 235.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 02:28",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1017,
+            570.015625,
+            394,
+            57.3125
+          ],
+          "next": [
+            1017,
+            633.328125,
+            394,
+            36
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "withdrawnJournal": "97077c1a45e59691048e75302dfbb756779be66bac8c444ee511d051f9cc2090"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "keyboard",
+      "mission": "raider",
+      "warning": "escort-choice/early-before",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "before": {
+        "crew": "Depth charges · 42s\nBreak off to escape. Weapons in flight continue.\nBreak off · End attacks this patrol",
+        "box": {
+          "x": 825.984375,
+          "y": 236.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Send Kelda sighting to Fleet",
+          "opacity": "1",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1497,
+            631.8125,
+            394,
+            41.0625
+          ],
+          "next": [
+            1497,
+            678.875,
+            394,
+            41.0625
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "receipt": {
+        "crew": "Depth charges · 42s\nBreak off to escape. Weapons in flight continue.\nBreak off · End attacks this patrol",
+        "box": {
+          "x": 825.984375,
+          "y": 236.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 01:04",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1497,
+            631.8125,
+            394,
+            68.125
+          ],
+          "next": [
+            1497,
+            705.9375,
+            394,
+            41.0625
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "urgentBrief": "Battle orders\nDepth charges · 42s · Break off to escape. Weapons in flight continue. Withdrawal blocks fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:01:04 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 56 s remaining\nObjective\nSink Kelda\nWeapons\n4 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "commands": [
+        [
+          60,
+          "prepare",
+          "single"
+        ],
+        [
+          64,
+          "fire",
+          null
+        ],
+        [
+          64,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "journal": "e48143f0a0fc4c4b81cbc98325cc456e3d020fa772c858234c7f1a29d04c1696",
+      "continued": {
+        "crew": "Depth charges · 42s\nBreak off to escape. Weapons in flight continue.\nBreak off · End attacks this patrol",
+        "box": {
+          "x": 825.984375,
+          "y": 236.546875,
+          "width": 299.015625,
+          "height": 31,
+          "clear": true
+        },
+        "receipt": {
+          "label": "Fleet accepted Kelda sighting from 00:12 · Accepted at 01:04",
+          "opacity": "0.52",
+          "color": "rgb(255, 245, 229)",
+          "align": "center",
+          "rect": [
+            1497,
+            631.8125,
+            394,
+            68.125
+          ],
+          "next": [
+            1497,
+            705.9375,
+            394,
+            41.0625
+          ],
+          "visible": true
+        },
+        "focus": "deskClose"
+      },
+      "withdrawnJournal": "ff2a3c177ffdc6c125b8329d345dc6672c78aab70f7106f35fa37fc9e29f5e1d"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

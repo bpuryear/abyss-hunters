@@ -18,6 +18,7 @@ const oldBrief=process.argv.includes('--old-brief')
 const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
+const urgent=process.argv.includes('--urgent'),oldReceipt=process.argv.includes('--old-receipt')
 const paired=process.argv.includes('--paired'),oldPreview=process.argv.includes('--old-preview')
 const outgoing=paired||process.argv.includes('--outgoing')
 const late=process.argv.includes('--late')
@@ -66,27 +67,28 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
-async function play(width,height,scale,method){
-  const mission=method==='pointer'?'raider':'sweep'
-  const {initial,accepted,returning,inputs,time,submitAt,unsent}=checkSources
+const report={urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+async function play(width,height,scale,method,hunt=false){
+  const mission=urgent?'raider':method==='pointer'?'raider':'sweep'
+  const warning=hunt?'watch-hunt/before':'escort-choice/early-before'
+  const {initial,accepted,returning,inputs,time,submitAt,unsent}=urgent?{initial:(await readFile('docs/evidence/'+warning+'.json','utf8')).trim()}:checkSources
     ?{initial:(await readFile('docs/evidence/sighting/'+mission+'-pursuit.json','utf8')).trim()}
     :checkpoints(mission)
-  const run={width,height,scale,method,mission,inputs}
+  const run={width,height,scale,method,mission,inputs,...(urgent&&{warning})}
   const store=(stage,value)=>writeFile(out+'/'+mission+'-'+stage+'.json',value+'\n')
-  if(!checkSources){
+  if(!urgent&&!checkSources){
     await store('initial',initial)
     await store('accepted',accepted)
     if(returning)await store('returning',returning)
   }
   report.runs.push(run)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:initial},{name:'options',value:JSON.stringify({scale})}]}
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:initial},{name:'options',value:JSON.stringify({scale,...(urgent&&{muted:true,captions:true})})}]}
   ]}})
   p.setDefaultTimeout(15000)
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
-  const shot=name=>p.screenshot({path:out+'/'+width+'-'+name+'.jpg',quality:88})
+  const shot=name=>p.screenshot({path:out+'/'+width+'-'+(urgent?method+'-':'')+name+'.jpg',quality:88})
   const use=q=>method==='pointer'?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
   const raw=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
   async function slot(){
@@ -118,6 +120,12 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),before)
     assert.equal(await p.innerText('#clock'),time)
     assert.ok(await p.isVisible('[data-act=pause].active'))
+    if(urgent){
+      assert.match(text,/Break off/i)
+      assert.match(text,/Your torpedo · Kelda · Report in 36 s/)
+      assert.doesNotMatch(text,/unsent|Send Kelda|Fleet accepted/)
+      return
+    }
     if(outgoing){
       assert.match(text,mission==='sweep'?/Your torpedo · Kelda · Report in 36 s/:/VLS in flight · Kelda · Report in 24 s/)
       assert.match(text,/Track weapon/)
@@ -391,6 +399,115 @@ async function play(width,height,scale,method){
     assert.ok(await button.isDisabled())
     assert.equal(await raw(),packet)
   }
+  async function urgentDecision(){
+    const start=hunt?144:60
+    const stop='#crewCall [data-act=breakOff]'
+    await p.clock.install({time:new Date('2026-01-01')})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    await resume(start)
+    const original=(await slot()).replay.inputs
+    const helm=()=>p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
+    run.helm=await helm()
+    async function check(stage){
+      assert.equal(await p.innerText('#clock'),clock(start+4))
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+      assert.deepEqual(await helm(),run.helm)
+      const crew=await p.innerText('#crewCall')
+      const box=await p.locator(stop).evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        const clear=[.1,.5,.9].every(x=>[.1,.5,.9].every(y=>
+          el.contains(document.elementFromPoint(r.x+r.width*x,r.y+r.height*y))))
+        return {x:r.x,y:r.y,width:r.width,height:r.height,clear}
+      })
+      const receipt=await button.evaluate(el=>{
+        const r=el.getBoundingClientRect(),style=getComputedStyle(el)
+        const next=document.querySelector('[data-act=convoyReport]').getBoundingClientRect()
+        return {label:el.innerText,opacity:style.opacity,color:style.color,align:style.textAlign,
+          rect:[r.x,r.y,r.width,r.height],next:[next.x,next.y,next.width,next.height],
+          visible:el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}
+      })
+      run[stage]={crew,box,receipt,focus:await p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.act)}
+      console.log(width,stage,run[stage])
+      await shot(stage)
+      assert.ok(box.clear&&receipt.visible)
+      if(stage!=='before'&&!oldReceipt){
+        assert.equal(receipt.opacity,'1')
+        assert.equal(receipt.align,'left')
+      }
+      assert.match(crew,hunt?/helicopter/i:/depth charges/i)
+      assert.match(await p.innerText('#weaponDrawer'),/Report in 00:36/)
+    }
+    await use('#ownWeapons')
+    await use('[data-act=prepareSingle]')
+    for(let i=0;i<4;i++){
+      if(await p.isVisible('[data-act=pause].active'))await use('[data-act=pause]')
+      await p.clock.fastForward(1000)
+    }
+    if(!await p.isVisible('[data-act=pause].active'))await use('[data-act=pause]')
+    await use('[data-act=fire]')
+    await use('#contactToggle')
+    assert.ok(await button.isEnabled())
+    await button.scrollIntoViewIfNeeded()
+    await check('before')
+    if(method==='pointer')await button.click()
+    else await button.press('Enter')
+    assert.ok(await button.isDisabled())
+    await check('receipt')
+    assert.equal(run.receipt.focus,'deskClose')
+    assert.equal(await p.innerText('#crewCaption'),'Crew · Kelda sighting accepted')
+    assert.match(await button.innerText(),/Fleet accepted Kelda sighting from 00:12/)
+    assert.deepEqual(run.receipt.box,run.before.box)
+    if(!oldReceipt){
+      assert.deepEqual(run.receipt.receipt.rect,run.before.receipt.rect)
+      assert.deepEqual(run.receipt.receipt.next,run.before.receipt.next)
+    }
+    await use('#deskClose')
+    await use('#closeWeapons')
+    await brief('urgentBrief')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await raw(),after=(await slot()).replay
+    assert.deepEqual(after.inputs,[...original,[start,'prepare','single'],[start+4,'fire',null],[start+4,'submitSighting','C05']])
+    run.commands=after.inputs.slice(original.length)
+    run.journal=createHash('sha256').update(saved).digest('hex')
+    await p.reload()
+    await resume(start+4)
+    await use('#ownWeapons')
+    await use('#contactToggle')
+    assert.ok(await button.isDisabled())
+    await check('continued')
+    assert.equal(await raw(),saved)
+    assert.deepEqual(run.continued.box,run.receipt.box)
+    assert.deepEqual(run.continued.receipt,run.receipt.receipt)
+    if(method==='keyboard'){
+      for(let i=0;i<90&&!await p.locator(stop).evaluate(el=>el===document.activeElement);i++)await p.keyboard.press('Tab')
+      assert.ok(await p.locator(stop).evaluate(el=>el===document.activeElement))
+      await p.keyboard.press('Space')
+    }else{
+      const {x,y,width,height}=run.before.box
+      await p.mouse.click(x+width/2,y+height/2)
+    }
+    await shot('withdrawn')
+    assert.equal(await p.innerText('#clock'),clock(start+4))
+    assert.ok(await p.isVisible('[data-act=pause].active'))
+    assert.deepEqual(await helm(),run.helm)
+    assert.ok(!await p.isVisible(stop))
+    assert.equal(await p.innerText('#crewCaption'),'Crew · Break off · Hold fire')
+    assert.match(await p.innerText('#weaponDrawer'),/Report in 00:36/)
+    assert.ok(!await p.isVisible('#patrolDesk'))
+    await use('#closeWeapons')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const final=(await slot()).replay
+    assert.deepEqual(final.inputs,[...after.inputs,[start+4,'breakOff',null]])
+    run.withdrawnJournal=createHash('sha256').update(await raw()).digest('hex')
+    assert.equal(final.state.battle.pending,start+40)
+  }
   async function saveAndPreview(stage,expected){
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
@@ -419,6 +536,7 @@ async function play(width,height,scale,method){
     return replay.inputs
   }
   try{
+    if(urgent)return await urgentDecision()
     if(magazine)return await weaponsFirst()
     if(checkSources)return await sources()
     if(paired)await p.clock.install({time:new Date('2026-01-01')})
@@ -529,7 +647,15 @@ async function play(width,height,scale,method){
 }
 try{
   await play(1440,900,120,'keyboard')
-  await play(1920,1080,150,'pointer')
+  await play(1920,1080,150,'pointer',urgent)
+  if(urgent){
+    await play(1440,900,120,'pointer',true)
+    await play(1920,1080,150,'keyboard')
+    for(const [a,b] of [[0,3],[1,2]]){
+      assert.equal(report.runs[a].journal,report.runs[b].journal)
+      assert.equal(report.runs[a].withdrawnJournal,report.runs[b].withdrawnJournal)
+    }
+  }
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

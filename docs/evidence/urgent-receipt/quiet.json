@@ -1,0 +1,179 @@
+{
+  "urgent": false,
+  "oldReceipt": false,
+  "paired": true,
+  "oldPreview": false,
+  "outgoing": true,
+  "oldBrief": false,
+  "oldButtons": false,
+  "spend": false,
+  "oldCost": false,
+  "magazine": false,
+  "late": false,
+  "preparing": false,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": false,
+  "inspect": false,
+  "oldOrders": false,
+  "sha256": "307a21e5f383252c730622ba3df7a6e7e8299f37c0c32aa9b46a215556ad1048",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          16,
+          "fire",
+          null
+        ],
+        [
+          16,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "local": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:16 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 44 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n5 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "privatePreview": "Commander Reid · HMS Sable · Free patrol · 18 June · 06:00:16 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min 44 s remaining\nYour torpedo · Kelda · Report in 36 s\nKelda sighting · Unsent",
+      "privateInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          16,
+          "fire",
+          null
+        ]
+      ],
+      "privateJournal": "edbb869bf2eee0eab5132979767e6d00a602fe271806f1c43b1a683193af7c13",
+      "unsentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:16 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 44 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n5 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "accepted": "Fleet accepted Kelda sighting from 00:12 · Accepted at 00:16",
+      "sent": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:16 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 44 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n5 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nFleet accepted Kelda sighting from 00:12 · Accepted at 00:16.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "acceptedPreview": "Commander Reid · HMS Sable · Free patrol · 18 June · 06:00:16 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min 44 s remaining\nYour torpedo · Kelda · Report in 36 s\nKelda sighting · Fleet accepted",
+      "sentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:16 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 44 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n5 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nYour torpedo · Kelda · Report in 36 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nFleet accepted Kelda sighting from 00:12 · Accepted at 00:16.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "journal": "cd8d771cdadfece4236bcf75b36f6db4cb500e6363b22446c112b8e969643b12"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "vls"
+        ],
+        [
+          20,
+          "fire",
+          null
+        ],
+        [
+          20,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "local": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:20 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 40 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS in flight · Kelda · Report in 24 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "privatePreview": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:20 UTC\nChart and timers paused · East exit selected · VLS spent\nReturn deadline · 23 h 59 min 40 s remaining\nVLS in flight · Kelda · Report in 24 s\nKelda sighting · Unsent",
+      "privateInputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "vls"
+        ],
+        [
+          20,
+          "fire",
+          null
+        ]
+      ],
+      "privateJournal": "026e2f8064721d9ca28313b9f26539ae1fbb3d7681fa74526ba0d9b0eb63039d",
+      "unsentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:20 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 40 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS in flight · Kelda · Report in 24 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nSable’s report is unsent. In Contacts, choose Send Kelda sighting to Fleet.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "accepted": "Fleet accepted Kelda sighting from 00:12 · Accepted at 00:20",
+      "sent": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:20 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 40 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS in flight · Kelda · Report in 24 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nFleet accepted Kelda sighting from 00:12 · Accepted at 00:20.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "acceptedPreview": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:20 UTC\nChart and timers paused · East exit selected · VLS spent\nReturn deadline · 23 h 59 min 40 s remaining\nVLS in flight · Kelda · Report in 24 s\nKelda sighting · Fleet accepted",
+      "sentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:20 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 40 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · VLS spent · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nVLS in flight · Kelda · Report in 24 s\n\nTrack weapon [W] after closing orders. Home leaves the camera.\n\nFleet accepted Kelda sighting from 00:12 · Accepted at 00:20.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "journal": "f020c187b9c31d9e88a20f86deedb1194020fb83494917c33f9146df4a3231fc"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

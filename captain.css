@@ -307,6 +307,14 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   background:#763623;border-color:#ec9b74;color:#fff4eb;font-weight:700
 }
 #tubePanel [data-act=prepareVls]{grid-column:1/-1}
+/* Acknowledgement replaces the action in the same grid cell. */
+#game.patrolShell #patrolDesk #deskBody button[data-act=submitSighting]{
+  min-height:calc(2lh + 15px)
+}
+#game.patrolShell #patrolDesk #deskBody button[data-act=submitSighting]:disabled{
+  opacity:1;filter:none;background:#10272c;color:#bfdfd3;text-align:left;
+  border-color:transparent;border-radius:0;box-shadow:inset 3px 0 #85bcad
+}
 #game #wakeRun:has([data-act=trackWeapon]:not([hidden])){
   z-index:7;gap:12px;white-space:nowrap;pointer-events:auto;padding:4px 8px;
   border-top:2px solid var(--signal);background:#081216f5
