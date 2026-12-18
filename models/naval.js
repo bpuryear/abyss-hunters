@@ -8,6 +8,14 @@ import hulls from './naval.json' with {type:'json'}
 
 export const pennantPin=unit=>hulls[unit?.model]?.pin
 
+export function mk10Mount(unit){
+  if(['leahy','belknap','longbeach'].includes(unit?.model))return hulls[unit.model].batteries[0]
+}
+
+export function mk10bMount(unit){
+  if(unit?.model==='leahy'||unit?.model==='longbeach')return hulls[unit.model].batteries[1]
+}
+
 // Both the CG-47 and Kidd have a gun before the rails. Virginia puts
 // its launchers first. Only the forward group is the Photo subject.
 export function mk26Mount(unit){
@@ -93,6 +101,8 @@ export function deckSun(renderer,sun){
     const close=view==='bofors'&&!!boforsStations(root?.userData.naval)||
       view==='seacat'&&!!seacatMount({model:root?.userData.naval})||
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
+      view==='mk10'&&!!mk10Mount({model:root?.userData.naval})||
+      view==='mk10b'&&!!mk10bMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
     const hull=root?.visible&&(close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
