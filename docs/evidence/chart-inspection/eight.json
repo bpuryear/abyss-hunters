@@ -1,0 +1,1085 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "9d3dcf2705d4db37c56a3737fdbbb29f2966ed5e9817e55c8d84df24bc066022",
+  "method": "Visible public name ink rectangles including the outline allowance, projected into CSS pixels.",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "dpr": 1,
+      "start": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 182.87787759631524,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 538.6728336814967,
+            "y": 324.6384615384615,
+            "hit": true
+          }
+        ],
+        "ranges": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "TERN": {
+        "labels": [
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "x": 1077.9354171367536,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 182.87787759631524,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 538.6728336814967,
+            "y": 324.6384615384615,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "TERN"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "SKELD": {
+        "labels": [
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "x": 1263.2151282677285,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 182.87787759631524,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 538.6728336814967,
+            "y": 324.6384615384615,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "SKELD"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "KELDA": {
+        "labels": [
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "x": 140.37806070178402,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 538.6728336814967,
+            "y": 324.6384615384615,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "KELDA"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "ROYAL VIKING STAR": {
+        "labels": [
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "x": 500.8729984764186,
+            "y": 348.6384615384615,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 519.519552976554,
+            "y": 384.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 427.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1172.9158468846422,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 98.87824380725277,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "ROYAL VIKING STAR"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "PETREL": {
+        "labels": [
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "x": 1214.4300375584703,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 98.87824380725277,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 463.0731632713405,
+            "y": 330.6384615384615,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "PETREL"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "exterior": {
+        "labels": [],
+        "ranges": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "back": {
+        "labels": [
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "x": 1214.4300375584703,
+            "y": 576.3763908077377,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo",
+            "x": 555.519552976554,
+            "y": 360.44779939093104,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 487.29154980333965,
+            "y": 403.6479153614877,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 724.6412373205037,
+            "y": 404.06764320806735,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 98.87824380725277,
+            "y": 709.0866346026512,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1221.2153113731972,
+            "y": 667.9615384615385,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1035.9356002422223,
+            "y": 207.70880935384395,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 463.0731632713405,
+            "y": 330.6384615384615,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "PETREL"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "dpr": 2,
+      "start": {
+        "labels": [
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1501.0069412727978,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 312.64537533624804,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1563.2337729116587,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1337.2111226563416,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 747.5466471021188,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "TERN": {
+        "labels": [
+          {
+            "name": "TERN",
+            "text": "TERN · 13.9 km",
+            "x": 1379.2109395508728,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1501.0069412727978,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 312.64537533624804,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1563.2337729116587,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 747.5466471021188,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "TERN"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "SKELD": {
+        "labels": [
+          {
+            "name": "SKELD",
+            "text": "SKELD · 15.3 km",
+            "x": 1605.23358980619,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1501.0069412727978,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 312.64537533624804,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1337.2111226563416,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 747.5466471021188,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "SKELD"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "KELDA": {
+        "labels": [
+          {
+            "name": "KELDA",
+            "text": "KELDA · 16.9 km",
+            "x": 270.14555844171673,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1501.0069412727978,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1563.2337729116587,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1337.2111226563416,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 747.5466471021188,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "KELDA"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "ROYAL VIKING STAR": {
+        "labels": [
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR · 6.5 km",
+            "x": 709.7468118970406,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆",
+            "x": 1501.0069412727978,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 228.64574154718548,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1563.2337729116587,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1337.2111226563416,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "ROYAL VIKING STAR"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "PETREL": {
+        "labels": [
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "x": 1542.521131946626,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 228.64574154718548,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1563.2337729116587,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1337.2111226563416,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 671.9469766919625,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "PETREL"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "exterior": {
+        "labels": [],
+        "ranges": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "back": {
+        "labels": [
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆ · 12.8 km",
+            "x": 1542.521131946626,
+            "y": 694.8110787394787,
+            "hit": true
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA",
+            "x": 228.64574154718548,
+            "y": 857.4936273882477,
+            "hit": true
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD",
+            "x": 1563.2337729116587,
+            "y": 807.1153846153845,
+            "hit": true
+          },
+          {
+            "name": "TERN",
+            "text": "TERN",
+            "x": 1337.2111226563416,
+            "y": 243.30579145845883,
+            "hit": true
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR",
+            "x": 671.9469766919625,
+            "y": 391.9446153846154,
+            "hit": true
+          },
+          {
+            "name": "FJORD",
+            "text": "FJORD · Independent",
+            "x": 744.2318429068378,
+            "y": 431.29855425389053,
+            "hit": true
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way",
+            "x": 693.5175319243133,
+            "y": 482.38119631782246,
+            "hit": true
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back",
+            "x": 944.9976121226464,
+            "y": 482.8953629298825,
+            "hit": true
+          }
+        ],
+        "ranges": [
+          "PETREL"
+        ],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}

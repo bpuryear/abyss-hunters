@@ -19,17 +19,17 @@ const report={baseline,browser:browser.version(),sha256:createHash('sha256').upd
 
 function observe(names){
   const proto=CanvasRenderingContext2D.prototype
-  const {setTransform,strokeText}=proto
+  const {setTransform,fillText}=proto
   proto.setTransform=function(...args){
     if(this.canvas.id==='map')window.captions=[]
     return setTransform.apply(this,args)
   }
-  proto.strokeText=function(text,...args){
+  proto.fillText=function(text,...args){
     if(this.canvas.id==='map'){
       const name=names.find(n=>text===n||text.startsWith(n+' '))
       if(name)window.captions.push({name,text})
     }
-    return strokeText.call(this,text,...args)
+    return fillText.call(this,text,...args)
   }
 }
 

@@ -14,17 +14,17 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
-  method:'Visible public name ink rectangles including the canvas stroke, projected into CSS pixels.',
+  method:'Visible public name ink rectangles including the outline allowance, projected into CSS pixels.',
   runs:[],losses:[],errors:[]}
 
 function observe(names){
   const proto=CanvasRenderingContext2D.prototype
-  const {setTransform,strokeText}=proto
+  const {setTransform,fillText}=proto
   proto.setTransform=function(...args){
     if(this.canvas.id==='map')window.captions=[]
     return setTransform.apply(this,args)
   }
-  proto.strokeText=function(text,x,y,...args){
+  proto.fillText=function(text,x,y,...args){
     if(this.canvas.id==='map'){
       const name=names.find(n=>text===n||text.startsWith(n+' '))
       if(name){
@@ -34,15 +34,15 @@ function observe(names){
         window.captions.push({name,text,left:a.x,top:a.y,right:b.x,bottom:b.y})
       }
     }
-    return strokeText.call(this,text,x,y,...args)
+    return fillText.call(this,text,x,y,...args)
   }
 }
 
 try{
-  for(const [width,scale,dpr] of [[1280,100,1],[1152,120,2]]){
-    const run={width,scale,dpr}
+  for(const [width,height,scale,dpr] of [[1440,900,120,1],[1920,1080,100,2]]){
+    const run={width,height,scale,dpr}
     report.runs.push(run)
-    const p=await browser.newPage({viewport:{width,height:720},deviceScaleFactor:dpr,storageState:{cookies:[],origins:[
+    const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:dpr,storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:key,value:fixture}]}
     ]}})
     p.on('pageerror',e=>report.errors.push(e.message))

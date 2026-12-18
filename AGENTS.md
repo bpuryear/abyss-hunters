@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #102 #385 #397 #22 #457** · Build owns build/chart-inspection, chart and label painting plus checks. Compare selection in the civilian cluster, switching to Kelda and back, expiry, grouping and Continue. Preserve names, range, orders, markers, label hit boxes and public information.
+**Build → Roadmap · #102 #385 #397 #22 #457** · [Chart selection during attack](docs/CHART_CAPTION_HITS.md#which-ship-am-i-inspecting-during-the-attack) on build/chart-inspection. Ten paired samples, two matching saves, ten eight-name selections, six grouped zoom steps and 82 tests passed. Review offset torpedo symbol and report countdown. Settings max is 120%, 150% is a saved preference stress test. Shared files released on merge.
 
 **Build → Roadmap · #385 #395 #102 #397 #38** · [Helm contrast](docs/ESCORT.md#can-i-read-sables-helm-through-the-exhaust) on build/helm-contrast. Dark exterior backing keeps Select a dial at 12.14:1 over the plume. Nine paired views, six breach views, two Tern steering runs and 23 tests passed. Both readers found Speed. Cue size still needs human review. Shared files released on merge.
 

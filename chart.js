@@ -1089,6 +1089,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       let a=X(v.x)
       const b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
+      // The inspected report is independent of the weapon and camera subjects.
+      const highlight=selected&&edge&&!draft&&!savedChart?cream:null
       if(s.battle?.sunk&&v.id==='C04'||v.loss===2){
         const ink=selected?cream:'#acaba2'
         line(a-5,b-5,a+5,b+5,ink)
@@ -1101,7 +1103,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           // and the shorter impact animation. Never recover an expired pose.
           const named=v.kind!=='site'&&v.loss===2&&v.role!=='Traffic'&&s.battle?.seen164?.[v.id]===true&&confirmedSunk(s,v.id)
           const caption=v.kind==='site'?'OFFLINE':named?callout+' · WRECK':'WRECK'
-          note(named&&selected?2:5,a,b,caption,small,ink,{hit,namedWreck:named})
+          note(named&&selected?2:5,a,b,caption,small,ink,{hit,namedWreck:named,highlight:named&&highlight})
           continue
         }
         if(!mini&&Math.hypot(a-x,b-y)>75){
@@ -1191,7 +1193,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
             captionSlots.set(v,slot)
           }
         }
-        note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,slot,side:a<x?-1:1,gap:Math.max(27,dx+10)})
+        note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,slot,highlight,side:a<x?-1:1,gap:Math.max(27,dx+10)})
       }
       if(physical&&unit?.kind!=='site'){
         c.save();c.translate(a,b);c.rotate(v.heading*Math.PI/180)

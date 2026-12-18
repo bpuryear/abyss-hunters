@@ -252,10 +252,19 @@ export function paintLabels(c,items,blocks,w,h){
     }
     for(const [i,[text,font,color]] of item.lines.entries()){
       c.font=font
-      c.fillStyle=color||item.color
       const row=top+15+i*18+(item.count?6:0)
       const x=left+(item.count?8:0)
-      c.strokeText(text,x,row)
+      // The first report follows the count in a group. Leave the count and
+      // adjacent wrecks alone, even if they share this caption's hit area.
+      if(item.highlight&&i===(item.count?1:0)){
+        c.fillStyle=item.highlight
+        const width=item.count?c.measureText(text).width:item.width
+        c.fillRect(x-2,row-14,width+4,18)
+        c.fillStyle='#091923'
+      }else{
+        c.fillStyle=color||item.color
+        c.strokeText(text,x,row)
+      }
       c.fillText(text,x,row)
     }
   }

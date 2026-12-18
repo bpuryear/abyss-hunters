@@ -212,3 +212,30 @@ test('a public wreck stays identifiable beside the selected escort in a group',(
     for(const n of notes)assert.equal(n.hit.ids,group.hit.ids)
   }
 })
+
+test('only the inspected row gets the selection backing in a crowded wreck group',()=>{
+  for(const inspected of ['TERN','KELDA · WRECK',null]){
+    const ink='#f3ebd3',fills=[],rows=[]
+    const c={save(){},restore(){},strokeText(){},strokeRect(){},beginPath(){},stroke(){},moveTo(){},lineTo(){},
+      measureText:t=>({width:t.length*8}),
+      fillText(text,x,y){rows.push({text,x,y,color:this.fillStyle})},
+      fillRect(x,y,w,h){if(this.fillStyle===ink)fills.push({x,y,w,h})}}
+    const notes=['TERN','KELDA · WRECK'].map((text,i)=>({
+      x:500+i*4,y:320,priority:text===inspected?2:i?5:4,
+      lines:[[text,'mono']],hit:{id:String(i)},color:'#acaba2',
+      namedWreck:!!i,highlight:text===inspected?ink:null
+    })).sort((a,b)=>a.priority-b.priority)
+    const items=groupMarkers(notes,1440,900,'sans')
+    paintLabels(c,items,[],1440,900)
+    assert.equal(rows[0].text,'2 names')
+    assert.equal(rows.filter(r=>r.text==='KELDA · WRECK').length,1)
+    assert.equal(fills.length,inspected?1:0)
+    assert.deepEqual(rows.filter(r=>r.color==='#091923').map(r=>r.text),inspected?[inspected]:[])
+    if(inspected){
+      const r=rows.find(r=>r.text===inspected),{l,r:right,ly,hitHeight}=items[0].hit
+      assert.ok(fills[0].x>=l&&fills[0].x+fills[0].w<=right)
+      assert.ok(fills[0].y>=ly-hitHeight&&fills[0].y+fills[0].h<=ly+hitHeight)
+      assert.ok(fills[0].y<r.y&&fills[0].y>rows[0].y)
+    }
+  }
+})

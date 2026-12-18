@@ -277,3 +277,26 @@ npm test
 Open results/trace.html at 100% with a pointer and at least 760 px of space. Reload for each player. Build order is randomized. Each build presents fixed then drifting clips, Marsh Light then Grey Tern. Keep the pointer outside the chart until prompted. Point to the dot, hold briefly and click once. Save results after eight trials. No results leave the device.
 
 Frames 45–60 run in order at 200 ms each. The cue starts at frame 57. The first point is the start of a 150 ms dwell within 3 px. A click without a dwell is flagged with held=false. The nearest dot within 12 px counts, with first-point and click errors and elapsed milliseconds recorded separately. The scripted check deliberately misses then corrects all eight clicks. **No human trials have been recorded.** Roadmap should compare matched first-point errors and times by target, motion and order, flag trials without a dwell, and reject the adjustment if errors persist or tracing slows.
+
+## Which ship am I inspecting during the attack?
+
+[Cold Waters at 08:00](https://www.youtube.com/watch?v=e3VSjVYKJyI&t=480s) packs six names on one local chart, as recorded in [the field notes](COLD_WATERS_FIELD_NOTES.md). In Abyss, the civilian group above Sable had four names, three jobs and an exit nearby. Cutting the status text would remove clues about which ships were waiting or moving independently. The inspected contact now uses dark lettering on the cream of its selection brackets. Only the selected row gets the backing in a group. The camera subject, objective and weapon destination cannot assign the highlight.
+
+[Before](evidence/chart-inspection/before.jpg) · [Inspecting Royal Viking Star](evidence/chart-inspection/1440-traffic.jpg) · [Back on Kelda](evidence/chart-inspection/1920-target.jpg) · [Continue after expiry](evidence/chart-inspection/1920-restored.jpg)
+
+Two independent Astra 6.3 readers each saw one full chart. The previous reader noticed the torpedo first and found Fjord’s leader hard to follow. The new reader noticed the inspected ship first. Both identified Sable, Royal Viking Star and the shot toward Kelda. Both questioned why the torpedo icon was offset from the dashed line. The new reader also questioned whether the chart timer meant impact or report. The banner specifies report. No human speed or accuracy gain is established.
+
+- [Before](evidence/chart-inspection/before.json) and [after](evidence/chart-inspection/after.json) matched on both save hashes and ten paired chart samples for captured label text, positions, widths, selections, orders and time. Three name clicks at 03:11 changed inspection only. Kelda’s track expired at 03:12. The traffic selection persisted through Continue.
+- [Eight names](evidence/chart-inspection/eight.json) stayed available through five selections per size and an exterior round trip. [Kelda selected](evidence/chart-inspection/1440-KELDA.jpg). The 1440×900 run used 120% through Settings and 1920×1080 used 100% at double pixel density. Settings currently tops out at 120%. An initial attempt to select 150% there timed out. The combat and grouped tests use a saved 150% preference at 1920×1080 as a stress test, and 120% at 1440×900.
+- [Six zoom steps](evidence/chart-inspection/dense.json) across the two sizes preserved the wreck and hit areas. Clicking the wreck in the [grouped caption](evidence/chart-inspection/1920-zoom3.jpg) opened Names with Tern still selected. The chart suite passed 82 tests. The eight-name run is separate from the synthetic crossing with five messages.
+
+Build cb8be76e separately for the control. Run the revised scripts from the current checkout.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/inspection-before node tools/chart-inspection.mjs --baseline
+OUT=results/inspection-after node tools/chart-inspection.mjs
+OUT=results/inspection-eight node tools/selected-range.mjs
+OUT=results/inspection-dense node tools/wreck-label.mjs --dense
+node --test --test-concurrency=2 chart*.test.js split-chart198.test.js shuttle-chart.test.js civilian-report.test.js
+```

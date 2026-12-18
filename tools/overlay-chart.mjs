@@ -25,12 +25,12 @@ function observe(names){
     return bounds.call(this)
   }
   const proto=CanvasRenderingContext2D.prototype
-  const {setTransform,strokeText}=proto
+  const {setTransform,fillText}=proto
   proto.setTransform=function(...args){
     if(this.canvas.id==='map')window.captions=[]
     return setTransform.apply(this,args)
   }
-  proto.strokeText=function(text,x,y,...args){
+  proto.fillText=function(text,x,y,...args){
     if(this.canvas.id==='map'){
       const name=names.find(n=>text===n||text.startsWith(n+' '))
       if(name){
@@ -40,7 +40,7 @@ function observe(names){
         window.captions.push({name,text,left:a.x,top:a.y,right:b.x,bottom:b.y})
       }
     }
-    return strokeText.call(this,text,x,y,...args)
+    return fillText.call(this,text,x,y,...args)
   }
 }
 
