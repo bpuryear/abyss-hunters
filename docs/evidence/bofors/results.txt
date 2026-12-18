@@ -1,0 +1,138 @@
+Project ABYSS | Bofors | 1944
+Base 985d22a1 | Art 71ba3b2e4b5400e59499e2c7d33ed2b829c15bf2
+Blender 4.3.2 | v24.22.3 | Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie) | SwiftShader
+Packed register from both Blender runs 92dfb7f3856350dc9dda1a7fd84759f59c696e59
+59 other entries identical. Four flag pins and 44 battery placements and keys unchanged.
+Shell output | hull bounds, minimum y, vertices, triangles
+essex [ '50.07', '54.27', '266.00' ] -8.7 236367 126459
+casablanca [ '36.12', '45.21', '159.01' ] -6.3 110659 59359
+cimarron [ '23.89', '36.97', '169.14' ] -9.7 154836 84157
+lst [ '16.20', '29.64', '100.18' ] -4.3 150713 82282
+Blender clearance
+essex 289 frames clear
+casablanca 289 frames clear
+cimarron 289 frames clear
+lst 289 frames clear
+Packed vs animated glTF positions and normals
+{"model":"lst","samples":13399774,"maxPosition":0.000002211170033687164,"maxNormal":0.0004151239990666287,"maxRest":0.0003967406231879635,"maxRotation":0.000026327803760350506}
+{"model":"essex","samples":36666586,"maxPosition":0.000004444103253182979,"maxNormal":0.0004687866671158399,"maxRest":0.00045935137535687296,"maxRotation":0.000026263774048131217}
+{"model":"casablanca","samples":9439607,"maxPosition":0.000003991230221257404,"maxNormal":0.00040731976196800573,"maxRest":0.0004000969568148351,"maxRotation":0.000026275809386463337}
+{"model":"cimarron","samples":21230518,"maxPosition":0.0000040587849973637275,"maxNormal":0.0004887617577341687,"maxRest":0.0004882961516159551,"maxRotation":0.000026404753875245958}
+Animated delivery checks
+essex 0.0000054135441289894005
+casablanca 0.000004408171500383997
+cimarron 0.000004562844411044751
+lst 0.0000033718647321685577
+essex 8
+casablanca 4
+cimarron 4
+lst 2
+18 unique camera views, play, pause, seek, recenter, mobile width, zero errors
+
+LOD | 2.4 pixels/m | triangles full, reduced, side and top intersection over union
+parent essex 97563 52043 0.9984503 0.9991221
+parent casablanca 48367 22917 0.9951959 0.9918145
+parent cimarron 73165 48004 0.9957618 0.9998511
+parent lst 76786 29342 0.9840322 1
+six essex 126459 53835 0.9984755 0.9991221
+six casablanca 59359 23749 0.9951959 0.9918145
+six cimarron 84157 49556 0.9957615 0.9998511
+six lst 82282 30118 0.9840322 1
+CPU only | Node update in milliseconds | 720 warmup updates then 2160 timed
+{"model":"essex","node":"v24.22.3","frames":2160,"medianMs":0.5393590000001041,"p95Ms":0.9424329999999372}
+{"model":"casablanca","node":"v24.22.3","frames":2160,"medianMs":0.12155299999994895,"p95Ms":0.15125699999998687}
+{"model":"cimarron","node":"v24.22.3","frames":2160,"medianMs":0.3789679999999862,"p95Ms":0.4503649999996924}
+{"model":"lst","node":"v24.22.3","frames":2160,"medianMs":0.2774360000003071,"p95Ms":0.39249900000004345}
+{"model":"essex","node":"v24.22.3","frames":2160,"medianMs":0.8094429999999875,"p95Ms":1.1111949999999524}
+{"model":"casablanca","node":"v24.22.3","frames":2160,"medianMs":0.19835799999964365,"p95Ms":0.24519800000007308}
+{"model":"cimarron","node":"v24.22.3","frames":2160,"medianMs":0.44671999999991385,"p95Ms":0.5913860000000568}
+{"model":"lst","node":"v24.22.3","frames":2160,"medianMs":0.30524700000023586,"p95Ms":0.38406599999962054}
+
+Patrol journals | Coastal drill 4, 1440x900, paused at 3 s
+essex
+before journal 28b0bb4946de6980f2b34cc1177295a26f43988163aeb3c0d7925d26c7a7eb9b
+six journal 28b0bb4946de6980f2b34cc1177295a26f43988163aeb3c0d7925d26c7a7eb9b
+bofors station 11 bounds [
+  -0.4644429251128621,
+  0.4522979325002421,
+  -0.5801799051168477,
+  0.4191393363237943
+]
+--
+boforsReload station 11 bounds [
+  -0.46282140521993775,
+  0.44539810943771124,
+  -0.60688887079687,
+  0.39566123798353975
+]
+boforsKept depth draws 0 hull casts false receives false
+casablanca
+before journal 9bb6e617d900f374545e08132c3336ce4396bdeec71943ff4cc68e6773bfa0f7
+six journal 9bb6e617d900f374545e08132c3336ce4396bdeec71943ff4cc68e6773bfa0f7
+bofors station 4 bounds [
+  -0.35312621659519555,
+  0.4288159608274369,
+  -0.4700517960143996,
+  0.342240374114458
+]
+--
+boforsReload station 4 bounds [
+  -0.35078631122714315,
+  0.4140679815927932,
+  -0.46197894046125415,
+  0.3367035406807121
+]
+boforsKept depth draws 0 hull casts false receives false
+cimarron
+before journal 483c1d0971bbfc6766d583248f1581eb725f3a38fa7d6f276c0420384a9d4c8f
+six journal 483c1d0971bbfc6766d583248f1581eb725f3a38fa7d6f276c0420384a9d4c8f
+bofors station 9 bounds [
+  -0.3722757346368514,
+  0.41122222770142,
+  -0.41695277968993427,
+  0.38254397825510067
+]
+--
+boforsReload station 9 bounds [
+  -0.3648369782442896,
+  0.4278324154984506,
+  -0.4432112654237783,
+  0.3663001548295445
+]
+boforsKept depth draws 0 hull casts false receives false
+lst
+before journal 7cdb2aa6ad37913ef109155b7cf6880eeeadefb9ede1e6ca5883f33ab6ec5405
+six journal 7cdb2aa6ad37913ef109155b7cf6880eeeadefb9ede1e6ca5883f33ab6ec5405
+bofors station 0 bounds [
+  -0.3923797942277711,
+  0.42638896574526713,
+  -0.5609229020057926,
+  0.2547491785834941
+]
+--
+boforsReload station 0 bounds [
+  -0.3398911865206284,
+  0.48053755312904145,
+  -0.6511947001934004,
+  0.15200429451331007
+]
+boforsKept depth draws 0 hull casts false receives false
+
+Art build and offline
+ℹ tests 367
+ℹ pass 367
+ℹ fail 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (394.659412ms)
+ℹ tests 2177
+ℹ pass 2176
+ℹ fail 1
+test at moss-hold.test.js:72:1
+✖ Moss · without launching, the clear East estimate matches the completed hold (394.659412ms)
+Disposable fleet assembly adapted from #403
+Fleet review 68384d1c003dee0555e94278d4c57564ea8750f4
+ℹ tests 382
+ℹ pass 382
+ℹ fail 0
+bofors station 11 passed
+journal 28b0bb4946de6980f2b34cc1177295a26f43988163aeb3c0d7925d26c7a7eb9b
+boforsKept depth draws 0 hull casts false receives false
