@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #22 #385** · Build owns build/sable-track-window. Compare Kelda’s prepared weapon while inspecting a neutral across the last opportunity to renew the report. Check renewal, cancellation, reload and inventory without a launch.
+**Build → Roadmap · #397 #22 #385** · [Renewing the loaded order](docs/ESCORT.md#renewing-the-loaded-order) on build/sable-track-window. Four matched renew and lapse pairs retained identical saves. 96 tests passed. A fresh reader understood the one-second margin but was unsure if reselecting also renewed the report. Human and screen reader checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #385 #2** · [Reading the return circle](docs/ESCORT.md#reading-the-return-circle) on build/sable-circle. Distance to edge and booking holder verified with separate readers. Four matched Keep and switch comparisons, 14 Continue checks, two drawer checks and 196 tests passed. Enlarged boat can obscure ring, traffic clock basis and Q action need human review. Shared files released on merge.
 

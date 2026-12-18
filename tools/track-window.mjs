@@ -1,0 +1,124 @@
+// #22 #397. One prepared order, two decisions on the last renewal tick.
+import {chromium} from 'playwright-core'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {startCareerPatrol} from '../captain-patrol.js'
+import {step,order} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
+import {record} from '../single-check.js'
+const out=process.env.OUT||'results/track-window',baseline=process.argv.includes('--baseline')
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const url='http://localhost/watch',hash=x=>createHash('sha256').update(x).digest('hex')
+await mkdir(out,{recursive:true})
+const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
+function issue(key,value){
+  if(key==='select')s.battle.selected=value
+  else assert.ok(order(s,key,value))
+  record(inputs,s,key,value)
+}
+function until(t){while(s.time<t){step(s);respond(s)}}
+issue('survey','Sonar')
+until(12)
+issue('select','C05')
+issue('prepare','heavy')
+until(179)
+issue('select','P8')
+const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
+assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
+await writeFile(out+'/start.json',store.raw+'\n')
+const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
+async function play(width,height,scale,renew){
+  const id=width+'-'+(renew?'renew':'lapse'),row={id,scale}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
+    {name:'options',value:JSON.stringify({scale,muted:true})},{name:captainKey,value:store.raw}
+  ]}]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=async q=>{
+    const el=p.locator(q+':visible')
+    if(width===1440)await el.click()
+    else await el.press('Enter')
+  }
+  const act=name=>use('[data-act='+name+']')
+  async function advance(n){
+    for(let i=0;i<n;i++){
+      if(await p.isVisible('[data-act=pause].active'))await act('pause')
+      await p.clock.fastForward(1000)
+    }
+    if(!await p.isVisible('[data-act=pause].active'))await act('pause')
+  }
+  async function sample(stage){
+    await p.clock.fastForward(100)
+    const r=await p.evaluate(()=>{
+      const text=q=>document.querySelector(q).innerText
+      const drawer=document.querySelector('#weaponDrawer')
+      return {clock:text('#clock'),drawer:drawer.innerText,stock:text('#tubeStatus'),target:text('#weaponTarget'),
+        helm:['heading','speed','depth'].map(id=>document.getElementById(id).value),
+        clipped:drawer.scrollHeight>drawer.clientHeight+1}
+    })
+    row[stage]=r
+    console.log(id,stage,r.clock,r.drawer.replaceAll('\n',' / '))
+    await p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
+    assert.equal(r.stock,'6 torpedoes · 1 VLS')
+    assert.ok(!r.clipped)
+    assert.deepEqual(r.helm,row.open.helm)
+    return r
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await use('#continueCareer')
+    await use('#ownWeapons')
+    const open=await sample('open')
+    assert.equal(open.target,'Order · Kelda')
+    assert.ok(!await p.isVisible('[data-act=fire]'))
+    if(!baseline)assert.match(open.drawer,/Start 12 s update now/)
+    if(renew){
+      await act('preparedContact')
+      if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')
+      await act('updateContact')
+      await use('[data-unit=P8]')
+      await use('#deskClose')
+    }
+    await advance(1)
+    const next=await sample('next')
+    if(!baseline)assert.match(next.drawer,renew?/Updating Kelda · 11 s/:/Too late to update/)
+    await advance(12)
+    const end=await sample('end')
+    if(!baseline)assert.match(end.drawer,renew?/Kelda track updated · 179 s left/:/Order cancelled · Round retained/)
+    assert.equal(end.clock,'03:12')
+    assert.equal(end.target==='Order · Kelda',renew)
+    assert.ok(!await p.isVisible('[data-act=fire]'))
+    await use('#closeWeapons')
+    await p.keyboard.press('Escape')
+    await act('leaveCareer')
+    await act('saveCaptainExit')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await p.evaluate(key=>localStorage.getItem(key),captainKey)
+    row.saved=hash(saved)
+    const {replay:{state}}=loadCaptain({getItem:()=>saved})
+    assert.equal(state.battle.selected,'P8')
+    assert.equal(state.battle.prepared?.id,renew?'C05':undefined)
+    assert.equal(state.battle.reportUntil.C05,renew?371:undefined)
+    assert.equal(state.battle.ammo,6)
+    assert.ok(!state.battle.career.heavySpent)
+    await p.reload()
+    await use('#continueCareer')
+    await use('#ownWeapons')
+    assert.deepEqual(await sample('reload'),end)
+  }finally{await p.close()}
+}
+try{
+  for(const size of [[1440,900,120],[1920,1080,150]])for(const renew of [true,false])await play(...size,renew)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

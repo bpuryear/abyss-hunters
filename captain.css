@@ -289,6 +289,7 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
 }
 #tubePanel :is(strong,small,progress,[data-act=standDown]){grid-column:1/-1}
 #tubePanel small{color:#c4d2d7;line-height:1.3}
+#tubePanel #orderTrack{color:#ffcf88}
 #tubePanel progress{width:100%;height:.42rem;accent-color:#e8ab84}
 #patrolDesk #deskBody:has(#tubePanel:not([hidden])) [data-act=fire]:enabled{
   background:#763623;border-color:#ec9b74;color:#fff4eb;font-weight:700

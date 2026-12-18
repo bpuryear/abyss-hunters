@@ -1,6 +1,6 @@
 import {evade} from './incoming-watch.js'
 import {breakOff} from './escort-response.js'
-import {updateContact,chooseRound,localSighting} from './contact-watch.js'
+import {expiredOrder,updateContact,chooseRound,localSighting} from './contact-watch.js'
 import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
@@ -655,7 +655,7 @@ export function step(s) {
   const tube=s.battle?.prepared
   if(tube&&s.battle.reportUntil[tube.id]<=s.time){
     delete s.battle.prepared
-    report(s,'Report expired. Tube preparation cancelled. Round retained.')
+    report(s,expiredOrder)
   }
   if(s.battle?.survey164)tickSurvey(s)
   s.storm=stormAt(s.battle?.c.region,s.battle?.weather,s.time,s.operation)

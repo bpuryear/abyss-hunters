@@ -348,3 +348,17 @@ Use `npm run offline`, then `node tools/war-preview.mjs --compare`. Use BUILD fr
 The 196 checks in `node --test *chart*.test.js war-*.test.js patrol-task.test.js *passage*.test.js captain-clock.test.js` include both ring radii and positions on either side of the inclusive edge.
 
 The production build, [14 Continue checks](evidence/sable-circle/orders.json) with `node tools/war-preview.mjs` and [two drawer checks](evidence/sable-circle/inspect.json) with `node tools/chart-orders.mjs` passed. Drawer checks cover 120% and 100% text.
+
+## Renewing the loaded order
+
+[Control](evidence/sable-track-window/before.jpg) · [Last chance](evidence/sable-track-window/1440-renew-open.jpg) · [Crew working](evidence/sable-track-window/1440-renew-next.jpg) · [Renewed](evidence/sable-track-window/1440-renew-end.jpg) · [Too late](evidence/sable-track-window/1440-lapse-next.jpg) · [Cancelled](evidence/sable-track-window/1440-lapse-end.jpg)
+
+Intercept Kelda, Reid, seed 7. Ask Sonar at departure, prepare Heavy on Kelda at 00:12 and inspect Royal Viking Star at 02:59. [Saved input journal](evidence/sable-track-window/start.json). The old Weapons drawer gave the same advice with 13 seconds left, while updating and after the renewal window had closed.
+
+At 02:59, reselect Kelda, open Contacts, order Update and inspect the neutral again. At 03:00 the crew needs 11 more seconds and the old track has 12 left. At 03:12 the refreshed track has 179 seconds left. Letting the same save run without updating instead cancels the order at 03:12. Both paths keep all six torpedoes, the heavy upgrade, the VLS round and the neutral selection. The game requires a separate manual launch. The new notice uses the existing cancellation log entry so an expired unrelated report cannot create a spurious cancellation.
+
+Weapons shows the countdown in the last two update intervals or when expiry falls inside a longer launch hold. The result stays for eight patrol seconds. The ticking text sits outside the live status region. An initial Astra reader could not tell if the crew succeeded. A second recognized renewal and cancellation but interpreted the 13 seconds as time to start. A fresh reader of the revised wording correctly identified the one-second margin and the need to reselect Kelda. They were unsure whether selection itself requested the update. Human and screen reader checks remain open.
+
+Run `npm run offline` and `node tools/track-window.mjs`. For the [control](evidence/sable-track-window/before.json), point BUILD at 457635ef and use --baseline with a separate OUT directory. All four [revised cases](evidence/sable-track-window/after.json) matched the control outside drawer text, including the post-decision save hash for each branch. Chromium used pointer at 1440×900 120% and Enter at [1920×1080 150%](evidence/sable-track-window/large.jpg). The production build and 96 focused checks passed with `node --test launch-panel.test.js contact*.test.js war-*.test.js *incoming*.test.js *escort*.test.js *weapon*.test.js report-events.test.js`.
+
+Also passed [Heavy and VLS reselection](evidence/sable-track-window/contacts.json) with `node tools/contact-watch.mjs` and [eight archived incoming threat cases](evidence/sable-track-window/hold.json) with `node tools/launch-hold.mjs`. Repeated Enter on reselection did not fire or stand down. The launch hold lifted at 02:55 on both desktop sizes.

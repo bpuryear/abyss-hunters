@@ -29,7 +29,18 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   const loaded=panel(s)
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
-  assert.match(loaded.tubeNote.textContent,/Reselect to enable launch/)
+  assert.match(loaded.tubeNote.textContent,/loaded · Reselect to enable launch/)
+  assert.ok(loaded.tubeMeter.hidden&&loaded.orderTrack.hidden)
+  const urgent=structuredClone(s)
+  urgent.battle.reportUntil.C05=s.time+13
+  assert.match(panel(urgent).orderTrack.textContent,/Start 12 s update now in Contacts · Order cancels in 13 s/)
+  urgent.battle.observation={station:'Sonar',until:s.time+4}
+  assert.match(panel(urgent).orderTrack.textContent,/Watch busy · 4 s/)
+  urgent.battle.observation={station:'Track',id:'C05',until:s.time+12}
+  assert.match(panel(urgent).orderTrack.textContent,/Updating Kelda · 12 s · Track expires in 13 s/)
+  urgent.battle.observation=null
+  urgent.battle.reportUntil.C05--
+  assert.match(panel(urgent).orderTrack.textContent,/Too late to update · Order cancels in 12 s/)
   assert.equal(order(s,'fire'),false)
   b.selected='C05'
   const ready=panel(s)
@@ -49,10 +60,11 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   held.battle.incoming.phase='miss'
   held.battle.reportUntil.C05=s.time+11
   const note=panel(held).tubeNote.textContent
-  assert.match(note,/Torpedo missed Sable .*Kelda report expires in 11s/)
+  assert.match(note,/Torpedo missed Sable/)
+  assert.match(panel(held).orderTrack.textContent,/Order cancels in 11 s/)
   assert.doesNotMatch(note,/evading|P8/i)
-  held.battle.reportUntil.C05++
-  assert.doesNotMatch(panel(held).tubeNote.textContent,/expires/)
+  held.battle.reportUntil.C05=s.time+25
+  assert.ok(panel(held).orderTrack.hidden)
   held.battle.prepared.readyAt=s.time+1
   assert.match(panel(held).tubeNote.textContent,/preparing/)
   delete held.battle.prepared
@@ -62,6 +74,9 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   const expired=panel(s)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)
   assert.ok(!expired.ownWeapons.classList.loaded&&!expired.ownWeapons.classList.ready)
+  assert.match(expired.orderTrack.textContent,/Order cancelled · Round retained/)
+  until(s.time+8)
+  assert.ok(panel(s).orderTrack.hidden)
   assert.equal(b.ammo,6)
   assert.ok(!b.vlsSpent)
 })

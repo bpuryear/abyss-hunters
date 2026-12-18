@@ -1,0 +1,220 @@
+{
+  "baseline": true,
+  "sha256": "e62588c1e73c5ce7a8a2684eaee43b7343b55cde31b796e416cc37f64bf1be00",
+  "runs": [
+    {
+      "id": "1440-renew",
+      "scale": 120,
+      "open": {
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "1955dbb31db73533e66ba1b3124a829a624b23697f8d0753f9f1573912c82cd0",
+      "reload": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    },
+    {
+      "id": "1440-lapse",
+      "scale": 120,
+      "open": {
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "44528998e66a005fadb40ab38947bc986cca213fbb1031aef497672970cb3bd3",
+      "reload": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    },
+    {
+      "id": "1920-renew",
+      "scale": 150,
+      "open": {
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "1955dbb31db73533e66ba1b3124a829a624b23697f8d0753f9f1573912c82cd0",
+      "reload": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    },
+    {
+      "id": "1920-lapse",
+      "scale": 150,
+      "open": {
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nOrder · Kelda\nHeavy loaded · Reselect to enable launch\nSelect Kelda in Contacts\nStand down",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "44528998e66a005fadb40ab38947bc986cca213fbb1031aef497672970cb3bd3",
+      "reload": {
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\n6 torpedoes · 1 VLS\nSelected · Traffic\nProtected traffic · Hold fire",
+        "stock": "6 torpedoes · 1 VLS",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

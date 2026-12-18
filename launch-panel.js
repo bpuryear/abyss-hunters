@@ -5,7 +5,7 @@ import {secondaryTarget} from './captain-watch.js'
 import {targets} from './war-patrol.js'
 import {available,prepSeconds} from './breakwater.js'
 import {clock} from './operations.js'
-import {localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
+import {expiredOrder,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
 const names={single:'Single',heavy:'Heavy',vls:'VLS'}
 const costs={
@@ -14,6 +14,29 @@ const costs={
   vls:'One independent round per departure · one hit on a surface ship'
 }
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
+
+// The assigned crew follows the original report even during inspection.
+// Keep ticking seconds outside the live status announcement.
+function orderTrack(s,prep,target,hold){
+  const b=s.battle,job=b.observation
+  if(!prep){
+    // Reuse the recorded cancellation, including after reload. An old
+    // report alone does not prove a round was ever prepared.
+    const index=!b.committed?s.log.indexOf(expiredOrder):-1
+    return index>=0&&s.time-s.logTimes[index]<8?'Track expired · Order cancelled · Round retained':''
+  }
+  const left=b.reportUntil?.[prep.id]-s.time
+  if(!(left>0))return ''
+  if(job?.id===prep.id)return 'Updating '+target.name+' · '+(job.until-s.time)+' s · Track expires in '+left+' s'
+  if(left>Math.max(hold,2*updateSeconds)){
+    const card=b.reports166?.find(r=>r.id===prep.id)
+    return card?.station==='Track'&&s.time-card.time<8?target.name+' track updated · '+left+' s left':''
+  }
+  const action=left<=updateSeconds?'Too late to update':
+    job?'Watch busy · '+(job.until-s.time)+' s':
+    left===updateSeconds+1?'Start '+updateSeconds+' s update now in Contacts':'Update in Contacts · '+updateSeconds+' s'
+  return action+' · Order cancels in '+left+' s'
+}
 
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
@@ -84,23 +107,23 @@ export function updateLaunch(s,$,act,paused,following){
   }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')
-  meter.hidden=(!prep&&!flight)||!!(hold&&ready&&!flight)
+  meter.hidden=!flight&&(!prep||ready)
   if(!meter.hidden){
     meter.max=flight?b.pending-b.departure:prepSeconds[prep.kind]
     meter.value=meter.max-Math.max(0,(flight?b.pending:prep.readyAt)-s.time)
   }
+  const trackLine=orderTrack(s,prep,target,hold)
+  $('orderTrack').hidden=!trackLine
+  text($('orderTrack'),trackLine)
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
   else if(hold){
     const round=prep&&(prep.kind==='vls'?'VLS':names[prep.kind]+' torpedo')
     const tube=prep?round+(ready?' loaded':' preparing'):'No weapon prepared'
-    const remaining=b.reportUntil?.[prep?.id]-s.time
-    const expires=prep&&remaining<=hold&&remaining>0
     const reason=b.incoming.phase==='miss'?'Torpedo missed Sable':'Sable evading'
-    note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s',
-      expires&&target.name+' report expires in '+remaining+'s'].filter(Boolean).join(' · ')
+    note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s'].filter(Boolean).join(' · ')
   }
-  else if(loaded)note=names[prep.kind]+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
+  else if(loaded)note=names[prep.kind]+(prep.kind==='vls'?'':' torpedo')+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
