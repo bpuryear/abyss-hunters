@@ -252,7 +252,7 @@ def draw(key,z):
     finish(0,-5,z+22.11,(limits,mounts))
 
 
-def bake_recesses(strength=.47,reach=1.55):
+def bake_recesses(strength=.47,reach=1.55,deck_height=None):
     """Short-range ambient occlusion in the existing paint layer, at export only."""
     from mathutils.bvhtree import BVHTree
     from mathutils.geometry import normal
@@ -272,14 +272,21 @@ def bake_recesses(strength=.47,reach=1.55):
         dirs=[d for d in rays if d.dot(n)>.12]
         for p in pts:
             r,g,b=base.colors[index:index+3]
-            if mid.z>4.8 and dirs and abs(r-b)<.19:
-                origin=p.lerp(mid,.096)+n*.025
+            deck_sample=deck_height is not None and mid.z>=deck_height-.01 and n.z>.91 and r>b+.21
+            if dirs and (deck_sample or (mid.z>4.8 and abs(r-b)<.19)):
+                origin=(p if deck_sample else p.lerp(mid,.096))+n*.025
                 occlusion=0
                 for direction in dirs:
                     distance=tree.ray_cast(origin,direction,reach)[3]
                     if distance is not None:
                         occlusion+=1-distance/reach
                 k=1-strength*occlusion/len(dirs)
-                base.colors[index:index+3]=[min(1,r*k*1.075),g*k,b*k*.962]
+                if deck_sample:
+                    # Slight chalking along the outboard footways.
+                    path=exp(-((abs(p.x)-3.52)/.49)**2)
+                    k*=.93+.13*path
+                    base.colors[index:index+3]=[r*k,g*k,b*k]
+                else:
+                    base.colors[index:index+3]=[min(1,r*k*1.075),g*k,b*k*.962]
             index+=4
     assert index==len(base.colors)

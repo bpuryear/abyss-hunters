@@ -73,3 +73,57 @@ function clothTexture(pixels,width,height){
   texture.needsUpdate=true
   return texture
 }
+
+// USSR Council of Ministers No. 334, 21 April 1964, naval ensign.
+// 3:2 cloth, blue lower sixth. Star tips span y=80..320, the handles
+// meet that baseline and the sickle starts a fifth below the top.
+// Original contours and colour choices, in top-down texture coordinates.
+let soviet
+export function sovietEnsign(){
+  if(soviet)return soviet
+  const width=720,height=480
+  const pixels=new Uint8Array(width*height*4)
+  pixels.fill(255)
+  const blue=[0,137,211,255],red=[221,18,25,255]
+  for(let i=width*400;i<width*height;i++)pixels.set(blue,4*i)
+
+  // Fill between pairs of crossings at each texel centre.
+  function paint(outline){
+    const rows=Array.from({length:400},()=>[])
+    let [a,b]=outline.at(-1)
+    for(const [x,y] of outline){
+      for(let j=Math.round(Math.min(b,y));j<Math.round(Math.max(b,y));j++)
+        rows[j].push(a+(j+.5-b)*(x-a)/(y-b))
+      a=x
+      b=y
+    }
+    rows.forEach((xs,y)=>{
+      xs.sort((a,b)=>a-b)
+      for(let j=0;j<xs.length;j+=2){
+        for(let x=Math.round(xs[j]);x<Math.round(xs[j+1]);x++)
+          pixels.set(red,4*(width*y+x))
+      }
+    })
+  }
+  const angle=Math.PI/5,r=240/(1+Math.cos(angle))
+  const inner=r*Math.sin(angle/2)/Math.sin(1.5*angle)
+  paint(Array.from({length:10},(_,i)=>{
+    const radius=i%2?inner:r
+    return [180+radius*Math.sin(i*angle),80+r-radius*Math.cos(i*angle)]
+  }))
+
+  // Hammer head and shaft, then the sickle's grip and swept blade.
+  paint([[438,184],[493,129],[545,129],[524,150],[499,175],[465,211]])
+  paint([[474,172],[492,154],[641,303],[624,320]])
+  paint([[414,304],[465,253],[470,254],[481,243],[496,258],[484,270],
+    [485,275],[440,320],[423,320]])
+  function arc(a,b,c,d){
+    return Array.from({length:41},(_,i)=>{
+      const t=i/40,s=1-t
+      return a.map((x,j)=>s*s*s*x+3*s*s*t*b[j]+3*s*t*t*c[j]+t*t*t*d[j])
+    })
+  }
+  paint([...arc([534,96],[727,171],[596,378],[460,244]),
+    ...arc([471,231],[569,321],[662,190],[534,96])])
+  return soviet=clothTexture(pixels,width,height)
+}

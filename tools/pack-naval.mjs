@@ -54,13 +54,14 @@ for(const unit of navalRegister){
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
   const royal=unit.model==='type21'||unit.model==='bristol'
-  const cutoff=carrier?2.4:royal?1.8:Math.min(1.2,unit.length*.013)
+  const coastal=unit.model==='grisha'||unit.model==='petya'
+  const cutoff=carrier?2.4:royal?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
-  // On the RN pair, the moving vertices and the static pedestals between
+  // On the RN and Soviet escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
   // while dropping individual fasteners, grips and links on the reduced hull.
-  const stations=royal?bearing.array.findIndex(v=>v>0):Infinity
-  if(royal)assert(stations>0)
+  const stations=royal||coastal?bearing.array.findIndex(v=>v>0):Infinity
+  if(royal||coastal)assert(stations>0)
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
