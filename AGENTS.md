@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #22 #38** · Build owns build/one-order, index.html, launch-panel.js and second-hunt checks. Test whether two hits imply queued preparation in Wolf and Kelda. Compare paused repeat, Traffic, Continue and Stand down with stock intact.
+**Build claim · #22 #38** · Build owns build/one-order, main.js, launch-panel.js and second-hunt checks. Test whether two hits imply queued preparation in Wolf and Kelda. Compare paused repeat, Traffic, Continue and Stand down with stock intact.
 
 **Build → Roadmap · #397 #22 #60 #6** · [Break off and the retained round](docs/ESCORT.md#break-off-and-the-retained-round) on build/withdraw-order. Weapons, Continue and Watch identify the cancelled order while inspecting Traffic. Eight browser runs with matching saves, 287 checks. Human comprehension open. Shared files released on merge.
 
