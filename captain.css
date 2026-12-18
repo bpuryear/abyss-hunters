@@ -316,6 +316,14 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   background:#19313b;border:1px solid #688896;min-height:29px
 }
 #game #wakeRun [data-act=trackWeapon]:is(:hover,:focus-visible){border-color:var(--signal)}
+/* Reserve the keycap before focus. Space activates the native button. */
+#game.patrolShell #wakeRun button.viewImpact::after{
+  content:"Space" / "";visibility:hidden;display:inline-block;margin-left:8px;
+  padding:1px 5px;border-radius:3px;background:#ffcf88;color:#101b20;
+  font:700 12px/1.2 var(--display)
+}
+#game.patrolShell #wakeRun button.viewImpact:focus{outline:2px solid #ffcf88;outline-offset:1px}
+#game.patrolShell #wakeRun button.viewImpact:focus::after{visibility:visible}
 #game.folded:not(.exterior) #stage #wakeRun:has([data-act=trackWeapon]){
   width:fit-content;max-width:calc(100% - 24px)
 }

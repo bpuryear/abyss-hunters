@@ -10,7 +10,7 @@ function scene(){
   const fields={}
   const get=id=>fields[id]??={
     style:{setProperty(){}},firstElementChild:{},lastElementChild:{},
-    classList:{toggle(){},remove(){}}
+    classList:{toggle(name,on){this[name]=on},remove(){}}
   }
   function draw(time,paused=false,following=false,returnZoom=null,openingTrack=false){
     s.time=time
@@ -144,4 +144,22 @@ test('the outgoing torpedo keeps its identity through a concurrent warning and r
   b.weapon.start=147
   b.weapon.type='vls'
   assert.equal(draw(150,false,true).watch.lastElementChild.textContent,'VLS camera')
+})
+
+test('impact focus hint belongs only to the available View impact action',()=>{
+  const {s,draw}=scene()
+  s.battle.seen164={A:true}
+  s.battle.weapon={type:'torpedo',start:1,end:18,targetId:'A',from:{x:0,y:0,depth:4}}
+  Object.assign(s.contacts[0],{x:10,y:20,depth:30})
+  const marked=(...args)=>draw(...args).trackWeapon.classList.viewImpact
+  assert.equal(marked(17),false)
+  s.battle.weapon.hit=true
+  assert.equal(marked(18),true)
+  assert.equal(marked(18,true,false,null,true),false)
+  assert.equal(marked(18,true,true),false)
+  assert.equal(marked(23,true),true)
+  s.battle.seen164.A=false
+  assert.equal(marked(23),false)
+  s.battle.seen164.A=true
+  assert.equal(marked(24),false)
 })

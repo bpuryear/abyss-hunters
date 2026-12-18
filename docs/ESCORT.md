@@ -1804,3 +1804,37 @@ Compare [Single before submission](evidence/outgoing-receipt/1440-local.jpg) and
 Run `npm run build && npm run offline && OUT=results/receipt-live node tools/sighting.mjs --outgoing`. For the [control](evidence/outgoing-receipt/control.json), set BUILD to the previous offline HTML, change OUT and append --old-orders. The [new run](evidence/outgoing-receipt/report.json) starts with a prepared round, launches manually, submits once, saves and continues. Both journal hashes match. Sweep uses keyboard at 1440×900 120% and Raider uses pointer at 1920×1080 150%. Escape restores briefing focus. The [preparation replay](evidence/outgoing-receipt/preparing.json) also passed with --preparing.
 
 Three regression cases failed before the change. All 168 targeted tests passed afterward. Single, Heavy and VLS retain the outgoing countdown ahead of the sighting. Depth-charge and helicopter warnings suppress both unsent and accepted reminders, including after launch. Browser coverage here is Single and VLS.
+
+## Can I predict Space after two camera clicks?
+
+#102 #38 #22 #385 #8 · At 00:56 the second click returns to Sable with View impact still focused. Native Space activates that button while time stays paused. The impact action now reserves a keycap slot before focus. A gold outline and Space appear on focus regardless of input device. W remains visible. The action marker comes from the same public state as the button label. It clears on follow, a pending request to follow, loss of visibility or expiry. Neither the binding nor the focus policy changed.
+
+Four fresh Astra readers each saw one still, with the same question about pressing Space. Both control readers cited the play icon. Both revised readers cited the Space keycap and recognized the competing pause cue. One prediction per cell cannot establish a human error rate.
+
+| Paused return | 301293f0 | Reserved keycap |
+| --- | --- | --- |
+| Torpedo · 1440×900 at 120% | [Resume](evidence/impact-keycap/t-before.jpg) | [View impact](evidence/impact-keycap/t-after.jpg) |
+| VLS · 1920×1080 at 150% | [Resume](evidence/impact-keycap/v-before.jpg) | [View impact](evidence/impact-keycap/v-after.jpg) |
+
+The settled checks press Space immediately after returning. They then use Home and Tab away and back to compare geometry. The delayed checks click the original button center twice while the ocean module is held. The chart checks compare focus with blur. The keyboard cases keep Break off focused or reach it deliberately with Tab during review. Check the focused action before pressing Space in a human motion test. Record unintended withdrawal separately. Native speech and M2 performance remain open.
+
+Rebuild with `npm run build && npm run offline`. Repeat the commands with WIDTH=1920 HEIGHT=1080 SCALE=150 and --vls. For the VLS settled comparison add --rebind to put pause on X. For the old settled build use BUILD pointing to 301293f0 offline HTML and add --prior-cue. Use separate OUT directories.
+
+```sh
+COMMIT_CASE=pointer OUT=results/cue-t node tools/impact-status.mjs --cue --space-after-return
+COMMIT_CASE=cold-pointer OUT=results/keycap-t-cold node tools/impact-status.mjs --cue --space-after-return
+COMMIT_CASE=cold OUT=results/keycap-t-kbd node tools/impact-status.mjs --cue --space-after-return
+COMMIT_CASE=tab OUT=results/keycap-t-tab node tools/impact-status.mjs --cue
+```
+
+The comparison stills predate the final restriction to the patrol interface, where Space activates focused buttons. The final build was checked again on both patrol layouts. The focused button measured 183.875 × 30.391 CSS pixels. Its bounds were identical on blur, and the strip cleared the timer, Orders, crew call and camera label. The reserved space increases the width of the unfocused action compared with the old build. The action can still move when the view changes between chart and exterior.
+
+| Verified traces | Torpedo | VLS |
+| --- | --- | --- |
+| Previous pointer control | [120%](evidence/impact-keycap/t-base.json) | [150%](evidence/impact-keycap/v-base.json) |
+| Settled pointer and Space | [120%](evidence/impact-keycap/t-settled.json) | [150%, X pauses](evidence/impact-keycap/v-settled.json) |
+| Delayed pointer and Space | [120%](evidence/impact-keycap/t-cold.json) | [150%](evidence/impact-keycap/v-cold.json) |
+| Delayed keyboard and Space | [120%](evidence/impact-keycap/t-kbd.json) | [150%](evidence/impact-keycap/v-kbd.json) |
+| Tab to Break off and Enter | [120%](evidence/impact-keycap/t-tab.json) | [150%](evidence/impact-keycap/v-tab.json) |
+
+All eight revised journals and two old controls matched their corresponding no-camera saves at 00:58 and after Continue. Camera activations issued zero patrol orders. Each deliberate withdrawal recorded exactly one Break off at 00:56. 124 targeted tests passed.

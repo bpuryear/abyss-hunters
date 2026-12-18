@@ -9,13 +9,15 @@ import {record} from '../single-check.js'
 import {saveWar,loadCaptain} from '../captain-save.js'
 import {clock} from '../operations.js'
 
+const cue=process.argv.includes('--cue'),priorCue=process.argv.includes('--prior-cue')
+const rebind=process.argv.includes('--rebind')
 const vertical=process.argv.includes('--vls'),priorBrief=process.argv.includes('--prior-brief')
 const scale=Number(process.env.SCALE||120)
 const out=process.env.OUT||'results/impact-status'
 const commit=process.env.COMMIT_CASE
 const coldReturn=commit==='cold' || commit==='cold-pointer'
 const spaceAfterReturn=process.argv.includes('--space-after-return')
-if(spaceAfterReturn)assert.ok(coldReturn&&!process.argv.includes('--prior-loading'))
+if(spaceAfterReturn)assert.ok((coldReturn||commit==='pointer')&&!process.argv.includes('--prior-loading'))
 const loading=coldReturn||['delayed','refocus','failed','newer'].includes(commit)
 const priorLoading=process.argv.includes('--prior-loading')
 const root=process.env.DIST||'dist'
@@ -61,10 +63,11 @@ const focusCheck=process.argv.includes('--focus'),priorFocus=process.argv.includ
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const pointer=commit==='cold-pointer'||commit==='pointer'||process.argv.includes('--pointer')
-const result={vertical,priorBrief,scale,pointer,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),baseline,runs:[],errors:[]}
+const result={cue,priorCue,rebind,vertical,priorBrief,scale,pointer,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),baseline,runs:[],errors:[]}
 try{
   const p=await browser.newPage({offline:true,viewport:{width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true})},{name:'abyss.captain.1',value:commit||focusCheck?fixture(56,true):fixture(51)}]}
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true,
+      keys:rebind?{pause:'KeyX',view:'KeyV',log:'KeyK',rate:'KeyT'}:undefined})},{name:'abyss.captain.1',value:commit||focusCheck?fixture(56,true):fixture(51)}]}
   ]}})
   p.on('pageerror',e=>result.errors.push(e.message))
   const ocean=/\/assets\/ocean-[\w-]+\.js$/
@@ -254,11 +257,35 @@ try{
     const key=name=>p.keyboard.press(name)
     const row={mode:commit,viewport:p.viewportSize(),steps:[]}
     result.runs.push(row)
+    async function measure(){
+      const m=await p.locator(track).evaluate(el=>{
+        const rect=el.getBoundingClientRect(),strip=el.parentElement.getBoundingClientRect()
+        const cap=getComputedStyle(el,'::after'),style=getComputedStyle(el)
+        const overlaps=[...document.querySelectorAll('#top .timer,#patrolTaskNow,#crewCall,#watch')].filter(other=>{
+          const r=other.getBoundingClientRect()
+          return r.width&&r.height&&strip.left<r.right&&strip.right>r.left&&strip.top<r.bottom&&strip.bottom>r.top
+        }).map(el=>el.id||el.className)
+        const visible=!!rect.width
+        return {visible,action:el.textContent,focus:document.activeElement===el,
+          cue:visible&&cap.visibility==='visible'&&cap.content.includes('Space'),
+          outline:style.outline,box:[rect.x,rect.y,rect.width,rect.height],overlaps,
+          fits:rect.left>=strip.left&&rect.right<=strip.right&&rect.top>=strip.top&&rect.bottom<=strip.bottom&&el.scrollWidth<=el.clientWidth+1}
+      })
+      const shown=m.visible&&m.focus&&m.action==='View impact [W]'&&!priorCue
+      assert.equal(m.cue,shown,JSON.stringify(m))
+      if(shown)assert.match(m.outline,/rgb\(255, 207, 136\).*2px/)
+      if(m.visible){
+        assert.ok(m.fits,JSON.stringify(m))
+        assert.deepEqual(m.overlaps,[])
+      }
+      return m
+    }
     async function sample(stage,time=56,running=false){
       const record={stage,focus:await active(),time:await p.innerText('#clock'),paused:await paused(),
         camera:await p.isVisible('#game.exterior')?await p.innerText('#watch'):'chart',
         offered:await p.isVisible(withdraw),helm:await helm()}
       console.log(stage,record.focus,record.time,record.camera,record.offered)
+      if(cue)record.button=await measure()
       row.steps.push(record)
       assert.equal(record.time,clock(time))
       assert.equal(record.paused,!running)
@@ -275,6 +302,14 @@ try{
     assert.ok(loading||['settled','tab','direct','rapid','pointer','weapons','idle'].includes(commit))
     const deliberate=['settled','tab','direct'].includes(commit)||spaceAfterReturn&&!pointer
     const from=commit==='weapons'?'ownWeapons':['tab','refocus','newer'].includes(commit)?'patrolTaskNow':'breakOff'
+    if(cue){
+      await tabTo('trackWeapon')
+      const chart=await sample('chart focus')
+      await key('Tab')
+      const blurred=await sample('chart blur')
+      assert.ok(!blurred.button.focus)
+      assert.deepEqual(chart.button.box,blurred.button.box)
+    }
     row.tabs=await tabTo(from)
     assert.ok((await sample('start')).offered)
     // Observe native dispatch without focusing a locator or adding a wait
@@ -292,7 +327,8 @@ try{
     const camera=commit!=='direct'&&commit!=='idle'
     if(coldReturn){
       const pending=p.waitForRequest(ocean)
-      const toggle=()=>pointer?use(track):key('w')
+      const bounds=await p.locator(track).boundingBox()
+      const toggle=()=>pointer?p.mouse.click(bounds.x+bounds.width/2,bounds.y+bounds.height/2):key('w')
       await toggle()
       await pending
       await toggle()
@@ -357,7 +393,7 @@ try{
       assert.match(home.camera,/Sable/i)
       assert.ok(home.offered)
       assert.equal(home.focus,click?'trackWeapon':commit==='tab'?'breakOff':from)
-      if(commit==='settled'||commit==='weapons')await p.screenshot({path:out+'/return.jpg',quality:88})
+      if(cue||commit==='settled'||commit==='weapons')await p.screenshot({path:out+'/return.jpg',quality:88})
     }
     if(spaceAfterReturn){
       assert.equal(await packet(),original)
@@ -390,14 +426,30 @@ try{
       assert.deepEqual(toggles.map(e=>e.exterior),[false,false])
       assert.deepEqual(toggles.map(e=>e.track),['View impact [W]',priorLoading?'View impact [W]':'Return to Sable [Home]'])
     }else if(commit==='pointer'){
-      assert.deepEqual(clicks.map(e=>[e.target,e.detail]),[['trackWeapon',1],['trackWeapon',1]])
-      assert.deepEqual(clicks.map(e=>e.track),['View impact [W]','Return to Sable [Home]'])
+      assert.deepEqual(clicks.map(e=>[e.target,e.detail,e.track]),[
+        ['trackWeapon',1,'View impact [W]'],['trackWeapon',1,'Return to Sable [Home]'],
+        ...(spaceAfterReturn?[['trackWeapon',0,'View impact [W]']]:[])
+      ])
     }else if(camera&&!loading){
       const toggles=row.inputs.filter(e=>e.code==='KeyW')
       assert.deepEqual(toggles.map(e=>e.track),['View impact [W]','Return to Sable [Home]'])
     }
     assert.equal(await packet(),original)
-    await use('[data-act=pause]')
+    if(commit==='pointer'&&spaceAfterReturn){
+      await key('Home')
+      if(cue){
+        const focused=await measure()
+        await key('Tab')
+        const blur=await sample('return blur')
+        assert.ok(!blur.button.focus)
+        assert.deepEqual(blur.button.box,focused.box)
+        await key('Shift+Tab')
+        assert.equal(await active(),'trackWeapon')
+        assert.deepEqual((await measure()).box,focused.box)
+      }
+    }
+    if(rebind)await key('x')
+    else await use('[data-act=pause]')
     if(commit==='pointer')await use(track)
     await p.clock.fastForward(1000)
     const last=await sample('last',57,true)
