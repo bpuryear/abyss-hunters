@@ -1,0 +1,489 @@
+{
+  "baseline": false,
+  "watch": false,
+  "build": "63788f60660c5052569c6e9bb9a1a2352512ff6a8574d9440c37b07e7ee3f822",
+  "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "trials": [
+        {
+          "action": "rate",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "rate",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "rate",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "rate",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "input": "pointer",
+          "selected": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "returned": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "resumed": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          }
+        },
+        {
+          "input": "keyboard",
+          "selected": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "returned": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "resumed": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          }
+        }
+      ],
+      "running": {
+        "clock": "02:29",
+        "paused": false,
+        "rate": "2×",
+        "focus": "pause",
+        "menu": false,
+        "time": false,
+        "exterior": true,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "trials": [
+        {
+          "action": "rate",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "rate",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": false,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "rate",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "rate",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "deskClose",
+          "menu": false,
+          "time": true,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Enter",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "action": "menu",
+          "key": "Space",
+          "clock": "02:27",
+          "paused": true,
+          "rate": "1×",
+          "focus": "close",
+          "menu": true,
+          "time": false,
+          "exterior": true,
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "input": "pointer",
+          "selected": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "returned": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "resumed": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          }
+        },
+        {
+          "input": "keyboard",
+          "selected": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "returned": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "resumed": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "2×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": true,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          }
+        }
+      ],
+      "running": {
+        "clock": "02:29",
+        "paused": false,
+        "rate": "2×",
+        "focus": "pause",
+        "menu": false,
+        "time": false,
+        "exterior": true,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

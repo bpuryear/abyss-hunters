@@ -3,14 +3,14 @@ import assert from 'node:assert/strict'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
-import {captainKey} from '../captain-save.js'
+import {captainKey,loadCaptain} from '../captain-save.js'
 
-const {BUILD='dist/Abyss.html',OUT='results/escort-clock'}=process.env
+const {BUILD='dist/Abyss.html',OUT='results/escort-timer-keys'}=process.env
 const body=await readFile(BUILD)
 const raw=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const baseline=process.argv.includes('--baseline')
-const report={baseline,build:hash(body),save:hash(raw),runs:[],errors:[],passed:false}
+const report={baseline,watch:process.argv.includes('--watch'),build:hash(body),save:hash(raw),runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
@@ -36,6 +36,81 @@ async function run(width,height,scale){
     exterior:document.querySelector('#game').classList.contains('exterior'),
     helm:['heading','speed','depth'].map(id=>document.getElementById(id).value)
   }))
+  async function watchTrials(){
+    const watch=p.locator('#top [data-act=watchHistory]')
+    const modal='#panel[open] #watchHistory'
+    const close='#panel [data-act=close]'
+    for(const exterior of [false,true]){
+      if(exterior){
+        await press('v')
+        await p.waitForSelector('#game.exterior #sea:visible')
+      }
+      for(const paused of [true,false]){
+        if(!paused){
+          await press('t')
+          await p.locator(pause).press('Enter')
+        }
+        await watch.press('Enter')
+        await p.waitForSelector(modal)
+        assert.equal((await state()).focus,'logClock')
+        await press('ArrowLeft')
+        assert.equal(await p.inputValue('#logClock'),'146')
+        const label=await p.innerText(close)
+        assert.equal(label,paused?'Close Watch · Stay paused':'Close Watch · Resume at 2×')
+        await press('Escape')
+        const before=await state()
+        assert.equal(before.focus,'watchHistory')
+        assert.equal(before.paused,paused)
+        assert.equal(before.exterior,exterior)
+        await p.keyboard.down('Space')
+        await p.keyboard.down('Space')
+        await p.keyboard.up('Space')
+        const opened=await p.isVisible(modal)
+        const after=await state()
+        row.trials.push({label,before,opened,after})
+        console.log(width,exterior,paused,opened,after.focus)
+        if(paused)await p.screenshot({path:OUT+'/'+width+'-'+(exterior?'sea':'chart')+'.jpg',quality:90})
+        assert.equal(opened,!baseline)
+        if(opened){
+          assert.equal(after.focus,'logClock')
+          assert.equal(await p.inputValue('#logClock'),'147')
+          assert.equal(await p.innerText(close),label)
+          await p.clock.fastForward(1500)
+          await press('Escape')
+        }else{
+          assert.equal(after.paused,!paused)
+          await p.locator(pause).press('Enter')
+          await watch.focus()
+        }
+        assert.deepEqual(await state(),before)
+        assert.match(await p.innerText('#crewCall'),/Evade within 7s/)
+        assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
+        if(!paused){
+          await p.locator(pause).press('Enter')
+          await p.locator('#top [data-act=rate]').press('Enter')
+          await p.locator('#patrolDesk [data-rate="1"]').press('Enter')
+        }
+      }
+    }
+    await p.locator('#crewCall [data-act=evade]').press('Space')
+    assert.match(await p.innerText('#crewCall'),/Sable evading.*[\s\S]*45s left/)
+    assert.equal((await state()).paused,true)
+    await press('Escape')
+    await p.locator('[data-act=leaveCareer]').press('Enter')
+    await p.locator('[data-act=saveCaptainExit]').press('Enter')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await p.evaluate(k=>localStorage.getItem(k),captainKey)
+    row.evaded=hash(saved)
+    const replay=value=>loadCaptain({getItem:()=>value}).replay
+    const restored=replay(saved)
+    assert.deepEqual(restored.inputs.slice(0,-1),replay(raw).inputs)
+    assert.deepEqual(restored.inputs.at(-1).slice(0,2),[147,'evade'])
+    assert.equal(restored.state.battle.incoming.evaded,147)
+    await p.reload()
+    await p.locator('#continueCareer').press('Enter')
+    assert.equal((await state()).clock,'02:27')
+    assert.match(await p.innerText('#crewCall'),/45s left/)
+  }
   try{
     const start=new Date('2026-01-01')
     await p.clock.install({time:start})
@@ -46,6 +121,7 @@ async function run(width,height,scale){
     const initial=await state()
     assert.equal(initial.paused,true)
     assert.equal(initial.clock,'02:27')
+    if(report.watch)return await watchTrials()
     for(const exterior of [false,true]){
       if(exterior){
         await press('v')
