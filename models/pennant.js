@@ -1,19 +1,22 @@
 import * as T from 'three'
-import {ensign,ensign48,japaneseEnsign,whiteEnsign,sovietEnsign,navalCross} from './ensign.js'
+import {ensign,ensign48,japaneseEnsign,whiteEnsign,sovietEnsign,navalCross,bundesmarineEnsign} from './ensign.js'
 import clip from './pennant.json' with {type:'json'}
 
 // The yard pennant shortens each step after station 10 by the same
 // factor per row. Undo that on the cumulative displacement from station 10
 // and lower the hoist to the national ratio, preserving all original fold angles.
-const rectangular={}
-function ensignFrames(ratio){
+const poses={}
+function ensignFrames(ratio,notch=0){
   const {frames,rows}=clip
-  return rectangular[ratio]??=frames.map(frame=>frame.map((point,i)=>{
+  return poses[ratio+','+notch]??=frames.map(frame=>frame.map((point,i)=>{
     const j=i%rows,v=j/(rows-1),start=10*rows+j
-    const reach=1-.22*(1-Math.abs(2*v-1))
+    // Keep the cut beyond the shield. Six of sixteen bands cover the fly.
+    const depth=1-Math.abs(2*v-1)
+    const reach=1-.22*depth
+    const cut=notch*depth*16/6
     const [x,y,z]=i<=start?point:point.map((q,c)=>{
       const base=frame[start][c]
-      return base+(q-base)/reach
+      return base+(q-base)/reach*(1-cut)
     })
     return [x,y+(.46-1/ratio)*v,z]
   }))
@@ -23,13 +26,14 @@ function ensignFrames(ratio){
 // absolute so a paused frame, fast-forward and a replay take the same path.
 export function pennant([x,y,z,scale],national=false){
   const {rows,bands,colors,seconds}=clip
-  const [name,ratio,texture]=national==='cross'?['Naval cross',5/3,navalCross]:
+  const [name,ratio,texture,notch]=national==='cross'?['Naval cross',5/3,navalCross]:
+    national==='bundesmarine'?['Bundesmarine ensign',5/3,bundesmarineEnsign,.3]:
     national==='us48'?['48-star ensign',1.9,ensign48]:
     national==='japanese'?['Japanese naval ensign',1.5,japaneseEnsign]:
     national==='soviet'?['Soviet ensign',1.5,sovietEnsign]:
     national==='white'?['White Ensign',2,whiteEnsign]:
     national?['U.S. ensign',1.9,ensign]:['Yard pennant']
-  const frames=national?ensignFrames(ratio):clip.frames
+  const frames=national?ensignFrames(ratio,notch):clip.frames
   const g=new T.BufferGeometry()
   const indices=[],paint=[],offsets=[]
   for(let i=0;i<bands.length;i++){

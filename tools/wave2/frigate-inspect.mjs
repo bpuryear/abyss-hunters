@@ -19,12 +19,14 @@ import {readFile,writeFile} from 'node:fs/promises'
 // Append yumashev for two 688 clips in refit, prior order at the same orbit.
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
+// Append rommel for rommel.glb and adams.glb at a shared orbit and clip phase.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
 const args=process.argv.slice(2)
 const cgn=args[0]==='--cgn'
 if(cgn&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
 const [first,second,output,group]=cgn?[args[1],args[2],args[4]]:args
-const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
+const rommel=group==='rommel'
+const steam=rommel||group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const comparison=group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
 const kirov=group==='kirov',kynda=group==='kynda',cruiser=cgn||guided||kresta||kirov||kynda
@@ -68,6 +70,7 @@ const [left,right,leftId,rightId]=cgn?
   sonar?['HMS Ariadne','Smetlivy','Leander · F72','Kashin · 717']:
   coastal?['MPK-143','SKR-87','Grisha III · 347','Petya II · 421']:
   royal?['HMS Amazon','HMS Bristol','F169','D23']:
+  rommel?['FGS Rommel','USS Charles F. Adams','D187','DDG-2']:
   steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
 if(!output)throw Error('Expected two GLBs and Inspect.html')
 const single=right===null
@@ -143,7 +146,7 @@ const poses=cgn||boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?
  'Aft mount':[[0,10,22],[15,7,11]],
  'Stern':[[0,3,53],[-23,15,24]]
 }
-const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
+const rommel=${rommel},steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
 // Retain the selected station across hull changes. Long Beach carries both
 // launchers forward and mounts its 5-inch guns abreast.
@@ -403,6 +406,15 @@ if(steam||royal){
   poses['After deck']=poses.Stern
   delete poses.Stern
 }
+if(rommel){
+  // Shared targets span both installations, including the more aft gun on D187.
+  poses.Bridge=[[0,13,-29],[22,9,-21]]
+  poses.Mast=[[0,25.7,-17],[-44,8,-33]]
+  delete poses['Aft mount']
+  delete poses['After deck']
+  poses['Aft gun']=[[0,10,29],[-21,10,9]]
+  poses['Aft launcher']=[[0,10.6,45],[15,7,11]]
+}
 if(royal)poses['Light AA']=null
 if(sonar){
   poses.Profile[0][1]=14
@@ -468,7 +480,7 @@ function preset(name){
     poses.Mast=ship?[[-1,22,0],[-50,12,-29]]:[[0,21,2],[-43,11,-27]]
     poses['Aft mount']=ship?[[0,6.3,46],[12,7,10]]:[[0,11.5,33.7],[4.6,4,10]]
     poses['After deck']=[[0,5,ship?60:47],[-23,22,23]]
-  }else if(steam){
+  }else if(steam&&!rommel){
     poses.Bridge=[[0,13,ship?-19:-30],[22,9,-21]]
     poses.Mast=[[0,25.7,ship?3:-19],[-44,8,-33]]
     poses['Aft mount']=ship?[[0,9.4,59],[11,6,12]]:[[0,10.6,43],[12,6,11]]
@@ -592,7 +604,7 @@ function inspect(ships){
       t=t/current.duration*ships[i].duration
     }
     current=ships[i]
-    // The two 688 clips use identical dimensions. Preserve even a
+    // The 688 and DDG comparison pairs share dimensions. Preserve even a
     // hand-rotated orbit so a switch only changes the visible geometry.
     ship=i
     if(cgn){
@@ -624,7 +636,7 @@ function inspect(ships){
       const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
-    if(!comparison&&(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets))preset(selected)
+    if(!comparison&&!rommel&&(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets))preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -696,7 +708,7 @@ header,#ships{width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}
 #angles button{font-size:12px;padding:7px 6px}}`:''}
 </style>
-<header><strong>ABYSS　/　${jetCarriers||kirov||kynda||comparison?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${jetCarriers||kirov||kynda||comparison||rommel?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}

@@ -29,6 +29,7 @@ export const waveTwo=[
   hull('knox','Knox','US',133.5,14.25,'ship',1987,'Escort'),
   hull('garcia','Garcia','US',126.3,13.5,'ship',1987,'Escort'),
   hull('brooke','Brooke','US',126.3,13.5,'ship',1987,'Escort'),
+  hull('rommel','Rommel D187','West Germany',133.2,14.3),
   hull('adams','Charles F. Adams','US',133.2,14.3,'ship',1987,'Escort'),
 ]
 export const navalRegister=[

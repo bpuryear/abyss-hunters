@@ -1,4 +1,4 @@
-"""Five US escorts. Dimensions in metres. Rebuild with the wave2 batch."""
+"""Steam and missile escorts. Dimensions in metres. Rebuild with the wave2 batch."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -10,6 +10,7 @@ ships = {
     'knox': (133.5,14.25,4.45,5.5,.71,'1052'),
     'garcia': (126.3,13.5,4.3,5.18,.66,'1040'),
     'brooke': (126.3,13.5,4.3,5.18,.66,'1'),
+    'rommel': (133.2,14.3,4.7,5.16,.61,'187'),
     'adams': (133.2,14.3,4.7,5.16,.61,'2'),
 }
 
@@ -90,7 +91,7 @@ def shell():
             join(previous,row,[deck]+bands+['613638']+bands[::-1])
             for s in sides:
                 a,b=[(s*q[0][0],*q[0][1:]) for q in (previous,row)]
-                if u<-.5 and key!='adams':
+                if u<-.5 and key not in ('adams','rommel'):
                     rod(a,b,.106,steel,4)
                 else:
                     rail(a,b)
@@ -138,10 +139,17 @@ def shell():
                 # Low-visibility hull numbers seen on the 1987 homecoming.
                 c='27333b' if c==white else '0b1319'
             add([point(t,v),point(t,v+h),point(t+w,v+h),point(t+w,v)][::s],c)
-        if key in ('knox','adams'):
+        if key=='rommel':
+            from rommel_marks import markings as pennant_number
+            pennant_number(s,breadth)
+        elif key in ('knox','adams'):
             stencil(number,s,breadth)
         else:
             markings(paint,s)
+        if key=='rommel':
+            from rommel import anchor
+            anchor(s,breadth)
+            continue
         y,z=(75.21,5.82) if key=='kidd' else (46.03,4.32)
         a=V((s*breadth(y,z),y,z))
         out=V((s*.51,.11,-.09))
@@ -156,14 +164,14 @@ def shell():
           for a,b,u,z in [(.28,5.65,.79,-D+.16),(.346,7.57,.777,-D+1.16),
                           (.325,8.6,.752,-1.38),(.225,9.42,.746,.06)]],red)
     oval(0,.79*L,-D+.72,B*.375,7.4,2.44,'443e40',14)
-    for s in (sides if key in ('kidd','adams') else [0]):
+    for s in (sides if key in ('kidd','adams','rommel') else [0]):
         x=s*B*.42
         rod((x,-.63*L,-D*.65),(x,-.89*L,-D*.85),.34,red)
         box(x,-.934*L,-D*1.2,.46,3.3,D,red,.15,dy=.4)
         for i in range(5):
             a=i*tau/5
             rod((x,-L*.884,-D*.85),(x+1.64*cos(a),-L*.884-.4,-D*.85+1.64*sin(a)),.46,'957446',6,.55)
-    steam=key in ('adams','knox')
+    steam=key in ('adams','knox','rommel')
     for s in sides:
         for u in (.67,-.76,-.9):
             x=s*B*.56
@@ -192,11 +200,15 @@ def shell():
             post(x,y,Z+1.535,.164,.043,pale,6)
             # Keep the cable just above the rising forecastle and drop
             # its end into the dark oval of the hawse.
-            rod((x,y,Z+1.21),b,.11,black,6)
-            for i in range(6):
-                u=(i+1)*.022+.023
-                rod((x-.14,y+u*(b[1]-y),Z+1.21+u*1.08),
-                    (x+.14,y+u*(b[1]-y),Z+1.21+u*1.08),.048,shade,4)
+            if key=='rommel':
+                from rommel import chain
+                chain((x,y,Z+1.21),b,L,Z)
+            else:
+                rod((x,y,Z+1.21),b,.11,black,6)
+                for i in range(6):
+                    u=(i+1)*.022+.023
+                    rod((x-.14,y+u*(b[1]-y),Z+1.21+u*1.08),
+                        (x+.14,y+u*(b[1]-y),Z+1.21+u*1.08),.048,shade,4)
             oval(*b,.56,.72,.19,ink,7)
             continue
         post(*a[:2],Z+.53,.55,.79,shade)
@@ -233,6 +245,10 @@ if __name__=='__main__':
         if key in ('brooke','garcia'):
             from frigate_pair import draw
             draw(key,Z)
+            continue
+        if key=='rommel':
+            from rommel import draw
+            draw(Z)
             continue
         from steam_escorts import draw
         draw(key,Z)

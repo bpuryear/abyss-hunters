@@ -7,7 +7,7 @@ from slip import *
 from cg47_mounts import _pose, _skin, _turned
 
 
-def _house(escort):
+def _house(escort,flat_sides):
     # Broad semicircular back, nearly square nose. Roll both shoulders in
     # over a constant radius to meet the gently raked crown.
     rows = []
@@ -18,6 +18,9 @@ def _house(escort):
     ]:
         side = [(.17+(1.735-d)*sin(t),-1.084-(1.735-d)*cos(t))
                 for t in (i*pi/12 for i in range(7))]
+        if flat_sides:
+            # Hold the side normal level through the wide panel by the hatch.
+            side.extend([(1.905-d,-.96),(1.905-d,1.01)])
         side += [(1.055+(.85-d)*cos(t),1.118+(.85-d)*sin(t))
                  for t in (i*pi/12 for i in range(6))]
         side.append((.445,1.968-d))
@@ -160,7 +163,7 @@ def escort_gun(y,z,sign,limits):
     return gun(y,z,sign,limits,escort=True)
 
 
-def gun(y,z,sign,limits,escort=False):
+def gun(y,z,sign,limits,escort=False,flat_sides=False):
     start = len(base.v)
     axis = 2.14
     post(0,0,-.03,1.953,.136,steel,20,.97)
@@ -168,7 +171,7 @@ def gun(y,z,sign,limits,escort=False):
     limits.append(len(base.v))
     post(0,0,.221,1.926,.086,shade,20)
     post(0,0,.307,1.864,.099,steel,20)
-    _house(escort)
+    _house(escort,flat_sides)
     _sights(escort)
 
     limits.append(len(base.v))

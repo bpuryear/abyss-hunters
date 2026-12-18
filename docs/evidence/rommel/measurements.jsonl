@@ -1,0 +1,5 @@
+{"model":"rommel","samples":5508051,"maxPosition":2.830520300729505e-06,"maxNormal":0.00024451056721162015,"maxRest":0.00022557085642974415,"maxRotation":2.6124058151441645e-05}
+{"model":"rommel","node":"v24.22.3","frames":2160,"medianMs":0.0638160000003154,"p95Ms":0.13193700000010722}
+{"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+{"model":"adams","bytes":186856200,"calls":1440,"checks":38}
+{"model":"rommel","bytes":210899160,"calls":1440,"checks":38}

@@ -16,7 +16,10 @@ const fingerprint=rows=>createHash('sha256').update(JSON.stringify(rows)).digest
 test('the reviewed labels stay on the same packed anchors in Blender order',()=>{
   const rows=catalogue.flatMap(([id,stations])=>stations.map(({name,part})=>[id,name,part.base??'lift']))
   const krestaGun=([id,name])=>['kresta1','kresta2'].includes(id)&&name==='AK-630'
-  const manifest=rows.filter(row=>!escorts.has(row[0])&&!krestaGun(row))
+  const manifest=rows.filter(row=>!escorts.has(row[0])&&!krestaGun(row)&&row[0]!=='rommel')
+  assert.deepEqual(rows.filter(([id])=>id==='rommel'),[
+    ['rommel','Mk 42',[0,5.96,-42.12]],['rommel','Mk 42',[0,8.1,33]],['rommel','Mk 13',[0,8.1,47]],
+  ])
   assert.deepEqual(rows.filter(krestaGun).map(([id,,base])=>[id,...base.map(v=>+v.toFixed(3))]),[
     ['kresta1',-6.21,10.74,-10.21],['kresta1',6.21,10.74,-10.21],
     ['kresta2',-7.16,8.87,-1.7],['kresta2',-7.16,8.87,-6.67],

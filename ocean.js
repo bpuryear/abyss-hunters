@@ -1060,8 +1060,9 @@ export function createOcean(canvas){
  const detailPoint=new T.Vector3()
  // Frame the wheelhouse and sloping launcher housing in one view.
  const bridgeWing={base:[4.8,13.5,-21.8]}
+ const rommelWing={base:[4.4,10.8,-31.8]}
  const aftGallery={base:[18.65,12.6,82.5]}
- const closeUps={gallery:unit=>unit?.model==='kiev'?aftGallery:null,bridge:unit=>unit?.model==='kresta2'?bridgeWing:null,steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
+ const closeUps={gallery:unit=>unit?.model==='kiev'?aftGallery:null,bridge:unit=>unit?.model==='kresta2'?bridgeWing:unit?.model==='rommel'?rommelWing:null,steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
  const sovietAngles=['shtorm','shtormb','volna','volnab','ak726','ak726b']
  for(const view of sovietAngles)closeUps[view]=unit=>sovietMount(unit,view)
  let deckDetail=false
@@ -1736,6 +1737,7 @@ export function createOcean(canvas){
    // Kiev carries the second pair on the starboard shelf.
    if(deckDetail==='shtormb'&&unit?.model==='kiev'){a=2.07;e=.25}
    if(deckDetail==='ak726'&&unit?.model==='kynda'){a=-.64;e=.29}
+   if(deckDetail==='bridge'&&unit?.model==='rommel'){a=2.27;e=.222;r=246}
    if(deckDetail==='steam'&&unit?.model==='knox'){a=1.24;e=.24;r=60}
    if(deckDetail==='single'&&unit?.model==='brooke'){a=.89;e=.16}
    // Keep LST muzzles off the bright rim and show all four mouths on Hornet.
