@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #6 #385** · Build owns build/sable-fleet-receipt. Compare keeping vs sending a delayed Kelda sighting. Refresh the track and restore either side of Puffin’s 267:00 call. Verify Contacts and Watch identify the accepted observation, then check both missions through return and pursuit.
+
 **Build → Roadmap · #397 #22 #385** · [Did Sable launch?](docs/CAMERA_COMBAT.md#did-sable-launch) on build/sable-launch-call. Accepted orders now identify round and launch time. Weapons distinguishes water from flight and labels the countdown. 160 focused tests and 22 browser paths passed. Please test same-second readiness and launch with returning players and ask what they expect at report time. Shared files released on merge.
 
 **Build → Roadmap · #397 #385 #6** · [Which report expired?](docs/ESCORT.md#which-report-expired) on build/sable-watch-expiry. Watch separates issue and expiry times. 107 focused tests and 24 Chromium paths passed. Please check this with returning players and review #22 launch wording. A fresh reader could date the sinking but could not date launch. Shared files released on merge.
