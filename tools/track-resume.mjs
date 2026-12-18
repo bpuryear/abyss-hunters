@@ -7,6 +7,8 @@ import {fixture} from './prepared-order.mjs'
 import {captainKey,loadCaptain} from '../captain-save.js'
 
 const out=process.env.OUT||'results/track-resume',url='http://localhost/play'
+const edge=process.argv.includes('--edge')
+const prior=process.argv.includes('--prior')
 const baseline=process.argv.includes('--baseline')
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const delay=process.argv.includes('--delay')
@@ -15,8 +17,8 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio','--disable-accelerated-2d-canvas']})
 const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,mode){
-  const pointer=mode==='pointer',remap=mode==='remap',running=mode==='running'
-  const kind=remap||running?'single':'vls',raw=fixture(kind)
+  const pointer=edge||mode==='pointer',remap=mode==='remap',running=mode==='running'
+  const kind=edge?mode:remap||running?'single':'vls',raw=fixture(kind)
   const keys=remap?{pause:'KeyX',log:'KeyK',view:'KeyV',rate:'KeyT'}:undefined
   const prefix=out+'/'+width+'-'+mode+'-'
   const row={width,height,scale,kind,mode}
@@ -47,7 +49,20 @@ async function play(width,height,scale,mode){
     console.log(width,mode,stage,r.focus,r.time,r.plan,r.view)
     return r
   }
+  async function measure(){
+    return p.evaluate(()=>{
+      const button=document.querySelector('[data-act=trackWeapon]')
+      const rect=el=>{
+        const {x,y,width,height}=el.getBoundingClientRect()
+        return [x,y,width,height]
+      }
+      return {button:rect(button),subject:rect(document.querySelector('#wakeTitle')),
+        helm:['heading','speed','depth'].map(id=>document.getElementById(id).value),
+        mode:document.querySelector('#game').classList.contains('exterior')?document.querySelector('#watch').dataset.mode:'chart'}
+    })
+  }
   try{
+    p.setDefaultTimeout(90000)
     const start=new Date('2026-01-01')
     await p.clock.install({time:start})
     await p.goto(url)
@@ -63,7 +78,11 @@ async function play(width,height,scale,mode){
     assert.equal(fired.focus,'weaponTarget')
     assert.equal(fired.paused,!running)
     const loading=delay&&p.waitForRequest(ocean)
-    if(pointer)await use(track)
+    if(edge){
+      row.chart=await measure()
+      const [x,y,w,h]=row.chart.button
+      await p.mouse.click(x+w-4,y+4)
+    }else if(pointer)await use(track)
     else await key('w')
     if(delay){
       await loading
@@ -83,7 +102,32 @@ async function play(width,height,scale,mode){
     assert.equal(camera.time,fired.time)
     assert.equal(await packet(),raw)
     if(!running)await shot('camera')
-    if(delay)await use(pause)
+    if(edge){
+      row.follow=await measure()
+      assert.equal(row.follow.mode,'event')
+      assert.deepEqual(row.follow.helm,row.chart.helm)
+      row.hits=await p.evaluate(([x,y,w,h])=>{
+        const b=document.querySelector('[data-act=trackWeapon]')
+        return [4,w/2,w-4].flatMap(i=>[4,h/2,h-4].map(j=>b.contains(document.elementFromPoint(x+i,y+j))))
+      },row.chart.button)
+      console.log(width,kind,row.chart.button,row.follow,row.hits)
+      const [x,y,w]=row.chart.button
+      await p.mouse.click(x+w-4,y+4)
+      row.repeat=await measure()
+      assert.equal(row.repeat.mode,prior?'event':'own')
+      assert.deepEqual(row.repeat.helm,row.chart.helm)
+      assert.equal(await p.innerText('#clock'),fired.time)
+      assert.ok(await p.isVisible(pause+'.active'))
+      if(prior)await key('Home')
+      else{
+        assert.ok(row.hits.every(Boolean))
+        assert.deepEqual(row.follow.button,row.chart.button)
+        assert.deepEqual(row.repeat.button,row.chart.button)
+        assert.deepEqual(row.follow.subject,row.chart.subject)
+        assert.ok(row.follow.subject[2]>50)
+      }
+      await use(pause)
+    }else if(delay)await use(pause)
     else if(pointer){
       // Space still activates the camera button when it holds focus.
       await key('Space')
@@ -131,7 +175,7 @@ async function play(width,height,scale,mode){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
-    for(const mode of delay?['delay']:['keyboard','pointer','remap','running'])await play(...size,mode)
+    for(const mode of edge?['single','vls']:delay?['delay']:['keyboard','pointer','remap','running'])await play(...size,mode)
   }
   for(const kind of delay?['vls']:['single','vls'])assert.equal(new Set(report.runs.filter(r=>r.kind===kind).map(r=>r.save)).size,1)
   assert.deepEqual(report.errors,[])

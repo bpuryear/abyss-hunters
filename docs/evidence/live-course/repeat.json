@@ -1,0 +1,421 @@
+{
+  "baseline": false,
+  "sha256": "11beca35c8f3244c5cd05272d96d686e2b127ad1ea5e75d9c8b18759134352cb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "kind": "single",
+      "mode": "single",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "chart": {
+        "button": [
+          776.515625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          479.484375,
+          11.5,
+          156.015625,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "chart"
+      },
+      "camera": {
+        "focus": "trackWeapon",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "follow": {
+        "button": [
+          776.515625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          479.484375,
+          11.5,
+          156.015625,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "event"
+      },
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "repeat": {
+        "button": [
+          776.515625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          479.484375,
+          11.5,
+          156.015625,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "own"
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:17",
+        "paused": false,
+        "plan": "00:35 to report",
+        "view": "Track weapon [W]",
+        "drawer": false
+      },
+      "save": "287c3c4ccfb0a5a5b636f50f86dc815b4c8649585eee3309f6bc67fcdcb97b65"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "kind": "vls",
+      "mode": "vls",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "chart": {
+        "button": [
+          760.9140625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          495.0859375,
+          11.5,
+          124.8125,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "chart"
+      },
+      "camera": {
+        "focus": "trackWeapon",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "follow": {
+        "button": [
+          760.9140625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          495.0859375,
+          11.5,
+          124.8125,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "event"
+      },
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "repeat": {
+        "button": [
+          760.9140625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          495.0859375,
+          11.5,
+          124.8125,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "own"
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:21",
+        "paused": false,
+        "plan": "00:23 to report",
+        "view": "Track weapon [W]",
+        "drawer": false
+      },
+      "save": "77c0da90b2513efe094a4030b08f31e89f81c7a5156aebe32103aa10ce7bc1d7"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "kind": "single",
+      "mode": "single",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "chart": {
+        "button": [
+          1016.515625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          719.484375,
+          11.5,
+          156.015625,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "chart"
+      },
+      "camera": {
+        "focus": "trackWeapon",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "follow": {
+        "button": [
+          1016.515625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          719.484375,
+          11.5,
+          156.015625,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "event"
+      },
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "repeat": {
+        "button": [
+          1016.515625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          719.484375,
+          11.5,
+          156.015625,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "own"
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:17",
+        "paused": false,
+        "plan": "00:35 to report",
+        "view": "Track weapon [W]",
+        "drawer": false
+      },
+      "save": "287c3c4ccfb0a5a5b636f50f86dc815b4c8649585eee3309f6bc67fcdcb97b65"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "kind": "vls",
+      "mode": "vls",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "chart": {
+        "button": [
+          1000.9140625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          735.0859375,
+          11.5,
+          124.8125,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "chart"
+      },
+      "camera": {
+        "focus": "trackWeapon",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "follow": {
+        "button": [
+          1000.9140625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          735.0859375,
+          11.5,
+          124.8125,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "event"
+      },
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "repeat": {
+        "button": [
+          1000.9140625,
+          4.5,
+          184,
+          31
+        ],
+        "subject": [
+          735.0859375,
+          11.5,
+          124.8125,
+          17
+        ],
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "own"
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:21",
+        "paused": false,
+        "plan": "00:23 to report",
+        "view": "Track weapon [W]",
+        "drawer": false
+      },
+      "save": "77c0da90b2513efe094a4030b08f31e89f81c7a5156aebe32103aa10ce7bc1d7"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

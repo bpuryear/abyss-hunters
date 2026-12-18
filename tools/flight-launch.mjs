@@ -240,6 +240,9 @@ async function run(width,height,scale,kind,renew=false,chase=false){
       await p.keyboard.press('w')
       await p.clock.fastForward(100)
       await sample('chase',181,'event')
+      const cameraCue=await p.innerText('#watch strong')
+      assert.equal(cameraCue.includes('Camera ends when track expires'),!renew&&!oldTimer)
+      row.cameraCue=cameraCue
       await advance(11)
       await sample('deadline',192,renew?'event':'own')
       if(renew)await p.keyboard.press('Home')

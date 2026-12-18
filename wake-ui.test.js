@@ -182,9 +182,11 @@ for(const [type,end] of [['torpedo',215],['vls',203]]){
     assert.equal(ui.wakePlan.textContent,'00:'+(end-179)+' to report')
     assert.equal(ui.wakeView.textContent,'Track expires in 00:13')
     assert.equal(draw(191,false,true).wakeView.textContent,'Track expires in 00:01')
+    assert.equal(ui.watch.lastElementChild.textContent,'Camera ends when track expires')
     for(const [id,until,covered] of [['B',191,false],['A',192,false],['A',191,true]]){
       b.observation={id,station:'Track',until}
       assert.equal(draw(179).wakeView.textContent,covered?'':'Track expires in 00:13')
+      assert.equal(draw(179,false,true).watch.lastElementChild.textContent,covered?(type==='vls'?'VLS camera':'Torpedo camera'):'Camera ends when track expires')
     }
     b.observation=null
     b.reportUntil.A=end+1

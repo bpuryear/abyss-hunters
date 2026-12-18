@@ -2857,3 +2857,24 @@ The [old button](evidence/second-camera/before.jpg) said “Block fire 45s”. A
 [Control](evidence/second-camera/control.json) and [revision](evidence/second-camera/revision.json) each cover follow and skip in muted offline Chromium at 1440×900/120% and 1920×1080/saved 150%. All four pairs matched apart from the button text. The 02:36 journal hashes and final save bytes matched the [chart return](evidence/second-hunt/1440-4-return.json) and [port](evidence/second-hunt/1440-4-port.json). 152 focused tests passed.
 
 Run `npm run offline` and `node tools/second-hunt.mjs --camera`. For [before](evidence/second-camera/before.mp4) and [after](evidence/second-camera/after.mp4) clips run `node tools/second-hunt.mjs --film` then `node tools/second-clip.mjs` with FFmpeg. Use BUILD pointing to the 166ff495 offline file and append --prior to the hunt command for the old wording. The clips sample 20 browser frames at 100 ms game-clock intervals between warning and impact and hold each paused decision for two seconds. The recorder waits for the simulation tick before showing the result. These controlled samples do not measure real-time frame rate.
+
+## Can I click the same spot to return during a live shot?
+
+#397 #395 #22 #38 #385 #102 · In Lynn’s Intercept Kelda, launch Single at 00:16 or VLS at 00:20. Click four pixels inside the upper right of Track weapon, let the camera settle, then click the same spot. The control required Home to recover in all four cases. With the subject and report kept together, the second click returned to Sable in every case. Both views stayed paused. Resuming for one second left 35 or 23 seconds to report with one launch in the journal.
+
+| Live shot | Old shift left / down, CSS px | Old points reaching Return | Revised points reaching Return |
+| --- | --- | --- | --- |
+| [Torpedo](evidence/live-course/1440-single-camera.jpg) | 101.56 / 14.5 | 4 of 9 on each display | 9 of 9 on each display |
+| [VLS](evidence/live-course/1920-vls-camera.jpg) | 85.96 / 14.5 | 4 of 9 on each display | 9 of 9 on each display |
+
+The [control](evidence/live-course/control.json) and [revision](evidence/live-course/repeat.json) use muted Chromium at 1440×900/120% and 1920×1080/saved 150%. Nine points use browser hit testing. The upper-right repeat was a physical pointer input through Playwright. All four save hashes matched their pairs. [Delayed loading](evidence/live-course/delay.json) preserved the captain’s Tab move to the rate control on both displays. These tests used the layout revision before changing the early cutoff message.
+
+Two independent Astra 6.3 readers correctly named the target and controlled boat in the [old](evidence/live-course/before.jpg) and revised torpedo camera. Both questioned whether “to report” guarantees a hit or a view change and distinguished Home from the return objective only with some uncertainty. The repeat click improved. The readings do not establish better comprehension of the normal countdown.
+
+### When the track ends first
+
+A separate reader of [two countdowns](evidence/live-course/countdown.jpg) correctly read 11 seconds to track expiry and 34 seconds to report but expected to keep following the weapon. With [the early cutoff cue](evidence/live-course/1440-single-chase.jpg) a fresh reader predicted a return to Sable at expiry with the weapon still running. This is a frame comparison. Human play, native hardware performance and speech verification remain open.
+
+The 02:59 shots leave 13 seconds of contact coverage. When the helicopter leaves at 03:01, W follows the [torpedo](evidence/live-course/1440-single-chase.jpg) or [VLS](evidence/live-course/1920-vls-chase.jpg). Without a refresh the camera returns to Sable at 03:12 with 23 or 11 seconds left to report. A timely update covers the report, so the early cutoff message clears and tracking continues at 03:12. Compare [layout only](evidence/live-course/expiry-before.json) with [cutoff message](evidence/live-course/expiry.json). Only the revised recorder checks the camera text. Both sample actual view, clock, inventory, helm, visibility and reload.
+
+Build with `npm run build && npm run offline`. Run `node tools/track-resume.mjs --edge`, `node tools/track-resume.mjs --delay` and `node tools/flight-launch.mjs --expiry` with separate OUT directories. For the missed repeat, set BUILD to the offline file from bc7c34c0 and add --prior to --edge. The production build retained Vite’s large chunk warning. Two final offline builds matched byte for byte. 183 focused tests passed.

@@ -58,7 +58,7 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
     follow.textContent=following||openingTrack?home:track.impact?'View impact [W]':'Track weapon [W]'
     if(following){
       $('watch').firstElementChild.textContent=track.visible?'Target · '+target:target
-      $('watch').lastElementChild.textContent=track.impact?'Impact camera':vertical?'VLS camera':overlap?'Your torpedo':'Torpedo camera'
+      $('watch').lastElementChild.textContent=track.impact?'Impact camera':short?'Camera ends when track expires':vertical?'VLS camera':overlap?'Your torpedo':'Torpedo camera'
       $('watch').classList.remove('urgent')
     }
     return
