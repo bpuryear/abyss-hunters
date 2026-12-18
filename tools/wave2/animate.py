@@ -1,6 +1,6 @@
 """Add a removable studio pennant to the Blender sources and export animated GLBs.
 Run after all five yards, passing the hull directory and a separate output folder.
-This small original design is an art marker with no historical flag assignment.
+Selected ships carry national ensigns in place of the studio marker.
 """
 import bpy as b
 import json,sys
@@ -11,13 +11,13 @@ src,dst=[Path(x).resolve() for x in args[:2]]
 dst.mkdir(exist_ok=True,parents=True)
 nx,ny,steps=16,4,16
 # Advance along unit tangents to avoid changing the distance between stations.
-def sample(t,ensign=False):
+def sample(t,ratio=None):
     points=[]
     for i in range(nx+1):
         for j in range(ny+1):
             v=j/ny
-            reach=1 if ensign else 1-.22*(1-abs(2*v-1))
-            x,z,y=0.,0.,-v/1.9 if ensign else -.46*v
+            reach=1 if ratio else 1-.22*(1-abs(2*v-1))
+            x,z,y=0.,0.,-v/ratio if ratio else -.46*v
             for k in range(i):
                 u=(k+.5)/nx
                 a=tau*(1.21*u-t+.068*v)
@@ -40,16 +40,17 @@ bands=[2,0,0,1,1]+[0]*(nx-5)
 clip=dict(rows=ny+1,colors=colors,bands=bands,frames=frames,seconds=2)
 (dst/'pennant.json').write_text(json.dumps(clip,separators=(',',':'))+'\n')
 
-def stars_and_stripes(tree):
+def ensign_texture(tree,british):
     # Use the same original artwork as the game. Source is top-down sRGB.
     import numpy as np
     from subprocess import check_output
-    script="""import {ensign} from './models/ensign.js'
-const {data}=ensign().image
+    script="""import {ensign,whiteEnsign} from './models/ensign.js'
+const {data}=(process.argv[1]==='white'?whiteEnsign:ensign)().image
 process.stdout.write(data)"""
-    raw=check_output(['node','--input-type=module','-e',script],cwd=Path(__file__).resolve().parents[2])
-    image=b.data.images.new('Ensign',494,260)
-    px=np.frombuffer(raw,dtype=np.uint8).reshape(260,494,4)[::-1].astype(np.float32)/255
+    raw=check_output(['node','--input-type=module','-e',script,'white' if british else 'us'],cwd=Path(__file__).resolve().parents[2])
+    width,height=(720,360) if british else (494,260)
+    image=b.data.images.new('White Ensign' if british else 'Ensign',width,height)
+    px=np.frombuffer(raw,dtype=np.uint8).reshape(height,width,4)[::-1].astype(np.float32)/255
     image.pixels.foreach_set(px.ravel())
     image.pack()
     node=tree.nodes.new('ShaderNodeTexImage')
@@ -59,8 +60,9 @@ process.stdout.write(data)"""
 def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
-    ensign=name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox')
-    folds=[sample(i/steps,True) for i in range(steps)] if ensign else frames
+    british=name in ('type21','bristol')
+    ensign=british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox')
+    folds=[sample(i/steps,2 if british else 1.9) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
     sc=b.context.scene
@@ -71,7 +73,7 @@ def rig(meta):
     def local(frame):return [(a,-c,d) for a,d,c in frame]
     mesh.from_pydata(local(folds[0]),[],faces)
     mesh.update()
-    flag=b.data.objects.new('Yard pennant',mesh)
+    flag=b.data.objects.new('White Ensign' if british else 'Yard pennant',mesh)
     sc.collection.objects.link(flag)
     flag.location=(x,-z,y)
     flag.scale=(size,)*3
@@ -89,7 +91,7 @@ def rig(meta):
     mat.use_backface_culling=False
     tree=mat.node_tree
     if ensign:
-        node=stars_and_stripes(tree)
+        node=ensign_texture(tree,british)
     else:
         node=tree.nodes.new('ShaderNodeVertexColor')
         node.layer_name='Cloth'

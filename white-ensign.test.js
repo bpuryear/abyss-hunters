@@ -1,0 +1,50 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {navalModel} from './models/naval.js'
+import {whiteEnsign} from './models/ensign.js'
+
+test('White Ensign has a white field, St George cross and counterchanged Union canton',()=>{
+  const {width,height,data}=whiteEnsign().image
+  assert.equal(width,2*height)
+  const pixel=(x,y)=>data.slice((y*width+x)*4,(y*width+x)*4+4)
+  const red=pixel(360,180),white=pixel(600,80),blue=pixel(100,5)
+  assert.deepEqual([...red],[200,16,46,255])
+  assert.deepEqual([...white],[255,255,255,255])
+  assert.deepEqual([...blue],[1,33,105,255])
+  for(const [x,y] of [[336,320],[383,20],[660,156],[10,203],[168,15],[10,78]])
+    assert.deepEqual(pixel(x,y),red)
+  for(const [x,y] of [[335,320],[384,20],[660,155],[10,204],[146,15],[10,56]])
+    assert.deepEqual(pixel(x,y),white)
+  // Inspect both sides of each diagonal, near the hoist and near the fly.
+  for(const [x,y,sign] of [[56,26,1],[279,26,-1],[56,129,-1],[279,129,1]]){
+    assert.deepEqual(pixel(x,y+5*sign),red)
+    assert.deepEqual(pixel(x,y-5*sign),white)
+    assert.deepEqual(pixel(x,y+14*sign),white)
+    assert.deepEqual(pixel(x,y-20*sign),blue)
+  }
+})
+
+for(const model of ['type21','bristol']){
+  test(model+' flies a two-to-one White Ensign with fixed hoist and looping folds',()=>{
+    const root=navalModel({model})
+    const flag=root.getObjectByName('White Ensign')
+    assert.equal(flag.material.map,whiteEnsign())
+    const {position,uv}=flag.geometry.attributes
+    const rest=position.array.slice()
+    root.userData.animate(.75)
+    assert.notDeepEqual(position.array,rest)
+    for(let i=0;i<position.count;i++){
+      if(uv.getX(i)===0){
+        assert.equal(position.getY(i),0-.5*uv.getY(i))
+        assert.equal(position.getX(i),0)
+        assert.equal(position.getZ(i),0)
+      }
+    }
+    root.userData.animate(2)
+    assert.deepEqual(position.array,rest)
+    root.userData.detail(false)
+    assert.equal(flag.visible,false)
+    root.userData.detail(true)
+    assert.equal(flag.visible,true)
+  })
+}

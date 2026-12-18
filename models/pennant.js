@@ -1,29 +1,30 @@
 import * as T from 'three'
-import {ensign} from './ensign.js'
+import {ensign,whiteEnsign} from './ensign.js'
 import clip from './pennant.json' with {type:'json'}
 
 // The yard pennant shortens each step after station 10 by the same
 // factor per row. Undo that on the cumulative displacement from station 10
-// and lower the hoist to 1:1.9, preserving all original fold angles.
-let rectangular
-function ensignFrames(){
+// and lower the hoist to the national ratio, preserving all original fold angles.
+const rectangular={}
+function ensignFrames(ratio){
   const {frames,rows}=clip
-  return rectangular??=frames.map(frame=>frame.map((point,i)=>{
+  return rectangular[ratio]??=frames.map(frame=>frame.map((point,i)=>{
     const j=i%rows,v=j/(rows-1),start=10*rows+j
     const reach=1-.22*(1-Math.abs(2*v-1))
     const [x,y,z]=i<=start?point:point.map((q,c)=>{
       const base=frame[start][c]
       return base+(q-base)/reach
     })
-    return [x,y+(.46-1/1.9)*v,z]
+    return [x,y+(.46-1/ratio)*v,z]
   }))
 }
 
 // Sample the same two-second vertex poses as the Blender shape keys. Time is
 // absolute so a paused frame, fast-forward and a replay take the same path.
-export function pennant([x,y,z,scale],usEnsign=false){
+export function pennant([x,y,z,scale],national=false){
   const {rows,bands,colors,seconds}=clip
-  const frames=usEnsign?ensignFrames():clip.frames
+  const british=national==='white'
+  const frames=national?ensignFrames(british?2:1.9):clip.frames
   const g=new T.BufferGeometry()
   const indices=[],paint=[],offsets=[]
   for(let i=0;i<bands.length;i++){
@@ -32,7 +33,7 @@ export function pennant([x,y,z,scale],usEnsign=false){
     for(let j=0;j<rows;j++){
       for(let k=0;k<2;k++){
         offsets.push((i+k)*rows+j)
-        if(usEnsign)paint.push((i+k)/bands.length,j/(rows-1))
+        if(national)paint.push((i+k)/bands.length,j/(rows-1))
         else paint.push(color.r,color.g,color.b)
       }
       const a=start+j*2
@@ -43,13 +44,13 @@ export function pennant([x,y,z,scale],usEnsign=false){
   p.setUsage(T.DynamicDrawUsage)
   g.setIndex(indices)
   g.setAttribute('position',p)
-  if(usEnsign)g.setAttribute('uv',new T.Float32BufferAttribute(paint,2))
+  if(national)g.setAttribute('uv',new T.Float32BufferAttribute(paint,2))
   else g.setAttribute('color',new T.Float32BufferAttribute(paint,3))
   g.boundingSphere=new T.Sphere(new T.Vector3(),1.2)
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({
-    vertexColors:!usEnsign,map:usEnsign?ensign():null,side:T.DoubleSide,roughness:.92
+    vertexColors:!national,map:british?whiteEnsign():national?ensign():null,side:T.DoubleSide,roughness:.92
   }))
-  mesh.name=usEnsign?'U.S. ensign':'Yard pennant'
+  mesh.name=british?'White Ensign':national?'U.S. ensign':'Yard pennant'
   mesh.userData.fabric=true
   mesh.position.set(x,y,z)
   mesh.scale.setScalar(scale)

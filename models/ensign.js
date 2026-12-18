@@ -32,7 +32,40 @@ export function ensign(){
       }
     }
   }
-  texture=new T.DataTexture(pixels,width,height)
+  return texture=clothTexture(pixels,width,height)
+}
+
+// St George's cross is 2/15 of the hoist, leaving a 336 by 156 canton.
+// Measure each saltire stripe perpendicular to the corner-to-centre line.
+let white
+export function whiteEnsign(){
+  if(white)return white
+  const width=720,height=360
+  const pixels=new Uint8Array(width*height*4)
+  const red=[200,16,46,255],field=[255,255,255,255],blue=[1,33,105,255]
+  const diagonal=Math.hypot(336,156)
+  function canton(x,y){
+    const dx=Math.abs(x-168),dy=Math.abs(y-78)
+    const cross=Math.min(dx,dy)
+    if(cross<15.6)return red
+    if(cross<26)return field
+    // Broad white above red at the upper hoist, reversed at the fly.
+    const d=(156*dx-336*dy)/diagonal*(x<168?1:-1)
+    if(d>0&&d<10.4)return red
+    return Math.abs(d)<15.6?field:blue
+  }
+  for(let y=0;y<height;y++){
+    for(let x=0;x<width;x++){
+      const cross=Math.abs(x+.5-360)<24||Math.abs(y+.5-180)<24
+      const color=cross?red:x<336&&y<156?canton(x+.5,y+.5):field
+      pixels.set(color,4*(width*y+x))
+    }
+  }
+  return white=clothTexture(pixels,width,height)
+}
+
+function clothTexture(pixels,width,height){
+  const texture=new T.DataTexture(pixels,width,height)
   texture.colorSpace=T.SRGBColorSpace
   texture.generateMipmaps=true
   texture.minFilter=T.LinearMipmapLinearFilter
