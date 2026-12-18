@@ -4,15 +4,15 @@ import {Group,Scene} from 'three'
 import {bowFoam} from './bow-foam.js'
 import {navalModel} from './models/naval.js'
 
-test('only the Adams hull and its German derivative use the fitted bow and paint',()=>{
+test('Kidd shares the escort paint but keeps its own bow profile',()=>{
   const scene=new Scene(),foam=bowFoam(scene,{})
   let sheet
   // Switch between near-equal hull lengths and then to a civilian crossing.
-  for(const [model,fitted] of [['rommel',true],['knox',false],['adams',true],[null,false]]){
+  for(const [model,fitted] of [['rommel',true],['kidd',false],['knox',false],['adams',true],[null,false]]){
     const ship=model?navalModel({model}):new Group()
     if(model){
       const {defines}=ship.children[0].material
-      assert.equal(!!defines.ABYSS_ADAMS,fitted)
+      assert.equal(!!defines.ABYSS_ESCORT_PAINT,fitted||model==='kidd')
       assert.equal(defines.ABYSS_ENAMEL,1)
       assert.equal(defines.ABYSS_STEEL,undefined)
     }

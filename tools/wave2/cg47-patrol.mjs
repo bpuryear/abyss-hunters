@@ -13,6 +13,7 @@
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
+// LIVE_PHALANX=Port or Starboard MODEL=kidd follows one beam mount and its shadow.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
 // LIVE_KRESTA=1 MODEL=kresta1 or kresta2 keeps the AK-630 angle for six seconds.
 // LIVE_KRESTA=parent captures the same times on the prior four-battery build.
@@ -127,7 +128,10 @@ const bridgeRun=process.env.LIVE_BRIDGE==='1'
 if(bridgeRun)assert.ok(hasWing&&!railRun)
 const galleryRun=process.env.LIVE_GALLERY==='1'
 if(galleryRun)assert.ok(kiev&&!before&&!railRun)
-const platformRun=bridgeRun||galleryRun
+const side=process.env.LIVE_PHALANX
+if(side)assert.ok(model==='kidd'&&['Port','Starboard'].includes(side)&&!before&&!railRun)
+const phalanx=side&&'phalanx'+side
+const platformRun=bridgeRun||galleryRun||!!phalanx
 const live=krestaRun||process.env.LIVE_BOFORS==='1'||railRun||platformRun
 if(live&&!krestaRun&&!railRun&&!platformRun)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -156,15 +160,19 @@ async function patrol(){
     const y=model==='forrestal'?63:66
     for(const h of [12,24])for(const end of [-7,7])landmarks.push([29.5,h,-y+end])
   }
-  const aftPair=[]
-  if(galleryRun){
+  const watched=[]
+  if(phalanx){
+    const i=asset.batteries.findIndex(m=>m.side===(side==='Port'?-1:1))
+    assert.ok(i>=0)
+    watched.push(i)
+  }else if(galleryRun){
     asset.batteries.forEach(({base,joint},i)=>{
       if(base[0]>0&&Math.abs(base[2]-82.5)<5){
-        aftPair.push(i)
+        watched.push(i)
         landmarks.push(base,base.map((v,j)=>v+joint[j]))
       }
     })
-    assert.equal(aftPair.length,2)
+    assert.equal(watched.length,2)
   }else if(kiev&&!before)for(const y of [16,21.4])for(const end of [-7,7])landmarks.push([-11.37,y,61+end])
   if(model==='kresta2'&&!before)landmarks.push([6.37,10.1,-19],[5.8,17.1,-27.3],[7,15,-17])
   if(model==='rommel'&&!before)landmarks.push([6.4,12.3,-30],[4.4,12.8,-34],[5.85,8.8,-21],[6.8,1.74,-38.8])
@@ -309,7 +317,7 @@ async function patrol(){
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
-    const battery=easternPose(name)||gunView(name)||rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
+    const battery=name===phalanx||easternPose(name)||gunView(name)||rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
     const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery||name==='bridge'||name==='gallery'||
       name==='ak630'&&kresta&&!krestaParent)
     const count=s.depthDraws-previousDraws
@@ -326,12 +334,12 @@ async function patrol(){
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
     const offFlag=(name==='bridge'&&model==='rommel')||name==='gallery'||name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
-    if(!easternPose(name)&&!gunView(name)&&!name.startsWith(launcher)&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
+    if(name!==phalanx&&!easternPose(name)&&!gunView(name)&&!name.startsWith(launcher)&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='rommel'?'Bundesmarine ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(!galleryOnly&&(easternPose(name)||['moving','beam','quarter','detail','bridge','gallery','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
+    if(!galleryOnly&&(name===phalanx||easternPose(name)||['moving','beam','quarter','detail','bridge','gallery','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -587,10 +595,18 @@ async function patrol(){
   assert.equal(await wing.count(),Number(hasWing))
   const gallery=p.locator('#galleryAngle:not([hidden])')
   assert.equal(await gallery.count(),Number(kiev&&!before))
-  if(galleryRun||await wing.count()){
-    const view=galleryRun?'gallery':'bridge'
+  function checkPhalanx(frame){
+    if(!phalanx)return
+    const [left,right,bottom,top]=frame.bounds
+    console.log(phalanx,frame.station,frame.bounds)
+    assert.equal(frame.station,watched[0])
+    assert.ok(left>-.94&&right<.94&&bottom>-.8&&top<.94&&right-left>.2,phalanx+' framing')
+  }
+  if(phalanx||galleryRun||await wing.count()){
+    const view=phalanx||(galleryRun?'gallery':'bridge')
     await p.selectOption('#orbit',view)
     const platform=await frame(view)
+    checkPhalanx(platform)
     if(model==='kresta2')assert.equal(platform.cloth,moving.cloth)
     assert.deepEqual(platform.mounts,moving.mounts)
     if(platformRun){
@@ -606,10 +622,11 @@ async function patrol(){
         await tick(1000)
         const s=await p.evaluate(()=>window.ship)
         assert.ok(s.samePose&&s.hullCasts&&s.receives)
+        checkPhalanx(s)
         assert.equal(s.depthDraws,platform.depthDraws+i)
         for(const [x,y,z] of s.landmarks)assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1)
         if(i===6)assert.notDeepEqual(s.mounts,platform.mounts)
-        if(i===6)for(const gun of aftPair){
+        if(i===6)for(const gun of watched){
           assert.notEqual(s.mounts[2*gun],platform.mounts[2*gun])
           assert.notEqual(s.mounts[2*gun+1],platform.mounts[2*gun+1])
         }
@@ -623,7 +640,7 @@ async function patrol(){
       const subject=await p.innerText('#subject')
       await use('[data-act=switchBoat]')
       assert.notEqual(await p.innerText('#subject'),subject)
-      assert.equal(await (galleryRun?gallery:wing).count(),0)
+      assert.equal(await p.locator('#'+view+'Angle:not([hidden])').count(),0)
       assert.equal(await p.inputValue('#orbit'),'quarter')
       await frame('switched')
       assert.deepEqual(errors,[])

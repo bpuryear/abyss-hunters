@@ -2243,9 +2243,9 @@ function photoSubject(){
   if($('bridgeAngle').hidden&&$('orbit').value==='bridge')$('orbit').value='quarter'
   $('galleryAngle').hidden=!available||!render.hasGallery(unit)
   if($('galleryAngle').hidden&&$('orbit').value==='gallery')$('orbit').value='quarter'
-  for(const view of render.sovietAngles){
+  for(const view of render.mountAngles){
     const option=$(view+'Angle')
-    option.hidden=!available||!render.hasSovietMount(unit,view)
+    option.hidden=!available||!render.hasMount(unit,view)
     if(option.hidden&&$('orbit').value===view)$('orbit').value='quarter'
   }
   if(available){

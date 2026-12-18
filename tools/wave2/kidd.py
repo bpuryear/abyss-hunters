@@ -8,9 +8,41 @@ from kidd_flight import pad
 from kidd_mounts import draw as batteries
 
 
+def dodger(a,b,lacing=False):
+    # Port canvas below the top rail. Slightly billowed cloth between
+    # stanchions, a turned hem and short ties visible from the gallery.
+    along=(b-a).normalized()
+    out=V((-along.y,along.x,0))
+    up=V((0,0,1))
+    left=a+along*.048
+    right=b-along*.048
+    count=6 if lacing else 2
+    for i in range(count+1):
+        t=i/count
+        sag=.042*sin(pi*t)
+        q=left.lerp(right,t)+out*(.052+sag)
+        edge=[q+up*(h-sag)+out*bow for h,bow in
+              ((.12,0),(.16,.004),(.49,sag),(.84,.004),(.88,0))]
+        if i:
+            for k in range(4):
+                face=[previous[k],previous[k+1],edge[k+1],edge[k]]
+                add(face,'c7cac3' if k in (0,3) else white)
+        if lacing and i%2==0:
+            loop=left.lerp(right,t)+up*.955
+            rod(edge[-1]-up*.03+out*.005,loop,.013,shade,4)
+        previous=edge
+
+
 def walkway(x, y, end, z):
     box(x,(y+end)/2,z-.19,1.16,abs(end-y),.19,ash,top=deck)
-    rail((x+copysign(.52,x),y,z),(x+copysign(.52,x),end,z))
+    a=V((x+copysign(.52,x),y,z))
+    b=V((a.x,end,z))
+    rail(a,b)
+    if x<0 and z>15:
+        # Match the existing stanchion spacing on the two upper runs.
+        count=ceil((b-a).length/2.9)
+        for i in range(count):
+            dodger(a.lerp(b,i/count),a.lerp(b,(i+1)/count))
 
 
 def companionway(x,y,z,dy,dz):
@@ -43,6 +75,25 @@ def aa_gallery(x,y,z):
         rail((x-s*1.78,y+j*2.39,z),(x+s*1.49,y+j*2.39,z))
     box(x-1.7*s,y,z,.52,1.85,.75,steel,.09,shade)
     box(x-1.7*s,y,z+.75,.61,1.9,.085,pale)
+    if s < 0:
+        # Port quarter, Norfolk, Dec 1987. Two long canvas dodgers
+        # and short returns around the clipped ends of the gallery.
+        box(x,y,z+.004,1.92,1.92,.046,shade,.1,steel)
+        box(x,y,z-.109,4.32,5.15,.085,steel,.71,pale)
+        for j in sides:
+            # Upper gusset on the existing diagonal brace.
+            a=y+j*1.34
+            web=[(x-.88,a,z-.46),(x-1.73,a,z-.4),(x-.88,a,z-.99)]
+            add(web,steel)
+            post(x-2.04,y+j*1.84,z,.037,.93,steel,4)
+        post(x-2.04,y,z,.037,.93,steel,4)
+        run=[V((x+dx,y+dy,z)) for dx,dy in
+             [(-1.49,-2.39),(-2.04,-1.84),(-2.04,0),(-2.04,1.84),(-1.49,2.39)]]
+        for a,b in zip(run,run[1:]):
+            for h,r in [(.46,.018),(.93,.032)]:
+                lift=V((0,0,h))
+                rod(a+lift,b+lift,r,pale,4)
+            dodger(a,b,True)
 
 
 def pilothouse(z):

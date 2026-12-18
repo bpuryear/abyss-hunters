@@ -74,7 +74,7 @@ const paint=`
   #endif
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
-  #ifdef ABYSS_ADAMS
+  #ifdef ABYSS_ESCORT_PAINT
     rust*=.55;
   #endif
   #ifdef SUB_FINISH
@@ -160,7 +160,7 @@ const paint=`
     yPaint*=1.-receiver*max(.55*canopy,.75*footing);
   }
   #endif
-  #ifdef ABYSS_ADAMS
+  #ifdef ABYSS_ESCORT_PAINT
     // Reuse the existing paint grain. Dark wet steel on the lower hull
     // gives way to chalked paint above and cooler horizontal non-skid.
     vec3 coat=diffuseColor.rgb;

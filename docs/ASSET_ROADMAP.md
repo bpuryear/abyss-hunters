@@ -10,6 +10,8 @@ The [Mk 26](RAIL_WATCH.md), [Sea Cat](SEA_CAT.md) and [Bristol Sea Dart](SEA_DAR
 
 The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm launchers](SINGLE_ARM.md) and five [gun and launcher views on Adams and Knox](STEAM_WATCH.md). Keep the CPU cost and the blind review loss at distance visible. Verify native GPU frame time on the same patrol before widening the close shadow pass.
 
+[Kidd’s two Phalanx cameras](KIDD_GALLERY.md) now follow the staggered 1987 fit. Next check the forward starboard AK-630 shelves on Kiev against the April 1986 bow view. On Groznyy compare the muzzle and spray screen from a higher angle before changing the screen. Preserve the historic pivots and compare the close and distant silhouettes.
+
 ### West German destroyers
 
 [Rommel D187](ROMMEL.md) joins the 1987 art register as the 64th transit model. A reviewer distinguished the 1986 Type 103B fit from Adams with the hull numbers covered. The [paint and bow pass](ESCORT_STEEL.md) improved both destroyers in the blind review. Cold Waters still led on materials and sea contact. The [stern wash](PROPELLER_WASH.md) now follows the shafts on Adams, Rommel and Kidd. Check the remaining flat patch on Kidd in rougher seas and at water level. Obtain a dated port view of the boat bays before building a second 103B. Check each sister’s refit date, aerials and bridge fittings individually. Keep later RAM installations out of the 1987 lineup.

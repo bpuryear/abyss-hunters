@@ -56,6 +56,13 @@ export function mk26Mount(unit){
   if(model==='ticonderoga'||model==='kidd')return hulls[model].batteries[1]
 }
 
+// Kidd carries the forward mount on the starboard bridge wing and the
+// other above the port hangar. Use the live rig's own pivots for Photo.
+export function phalanxMount(unit,side){
+  if(unit?.model==='kidd'&&Math.abs(side)===1)
+    return hulls.kidd.batteries.find(m=>m.side===side)
+}
+
 // Track the starboard forward launcher from the packed rig, so a change
 // to the sponson in Blender moves the inspection point as well.
 export function sparrowMount(unit){
@@ -126,6 +133,7 @@ export function deckSun(renderer,sun){
   return (root,point,view)=>{
     const close=view==='ak630'&&['kresta1','kresta2'].includes(root?.userData.naval)||
       !!sovietMount({model:root?.userData.naval},view)||
+      (view==='phalanxPort'||view==='phalanxStarboard')&&root?.userData.naval==='kidd'||
       view==='bofors'&&!!boforsStations(root?.userData.naval)||
       view==='seacat'&&!!seacatMount({model:root?.userData.naval})||
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
@@ -195,10 +203,10 @@ export function navalModel(unit){
   const german=unit.model==='viic'||unit.model==='z36'
   const cloth=asset.pin&&pennant(asset.pin,unit.model==='rommel'?'bundesmarine':pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model)))
-  // These six hulls end with the mount groups and their pedestals.
+  // These hulls end with the mount groups and their pedestals.
   // On Groznyy and Kiev the moving scanner follows the last battery. It uses
   // the same finish so paint stays attached as the aerial turns.
-  const enamel=!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
+  const enamel=unit.model==='kidd'||!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
   if(boforsStations(unit.model)||enamel)root.userData.mountStart=asset.batteries[0].range[0]
   if(covers[unit.model]){
     const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)
@@ -211,10 +219,8 @@ export function navalModel(unit){
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     if(enamel)material.defines.ABYSS_ENAMEL=1
-    if(unit.model==='adams'||unit.model==='rommel'){
-      root.userData.adamsHull=true
-      material.defines.ABYSS_ADAMS=1
-    }
+    if(unit.model==='adams'||unit.model==='rommel')root.userData.adamsHull=true
+    if(root.userData.adamsHull||unit.model==='kidd')material.defines.ABYSS_ESCORT_PAINT=1
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
     if(asset.lift||pacific||german||soviet||british||['rommel','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)
@@ -246,11 +252,15 @@ export function skySheen(root){
         // A thin wet line along rounded shoulders. Suppress flat plane flashes.
         glint*=.18+1.18*smoothstep(.08,.56,abs(yardNormal.x));
       #endif
-      #ifdef ABYSS_ADAMS
+      #ifdef ABYSS_ESCORT_PAINT
         // Compress only the excess cyan from sky and rim light. Leave the
         // warm side, colourful gear and damaged paint under normal lighting.
         float cyan=max(0.,outgoingLight.g-outgoingLight.r);
         outgoingLight+=grey*(1.-charred)*cyan*vec3(.69,-.082,-.21);
+        // An ivory radome picks up green from the low sky in shadow.
+        // Pull just that excess toward white on bright painted fittings.
+        float green=max(0.,outgoingLight.g-max(outgoingLight.r,outgoingLight.b));
+        outgoingLight+=green*yardMount*grey*smoothstep(.55,.82,coat.g)*(1.-charred)*vec3(.57,-.34,.57);
       #endif
       #ifdef SUB_FINISH
         outgoingLight+=vec3(.075,.093,.106)*glint;
