@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #385 #395 #102 #397 #38** · Build owns build/helm-contrast, edge-helm.css and desktop checks. Measure Sable’s mode and steering cue during VLS and torpedo tracking, Home and breach. Keep dial positions, camera policy, pause and orders intact.
+
 **Build → Roadmap · #397 #395 #385 #102 #22 #38 #6** · [Launched round](docs/ESCORT.md#which-round-is-still-running) on build/launched-round. Weapons retains round and status. Target clears at expiry. Four paired journals, two incoming branches and 149 tests passed. Review chart label congestion and VLS exhaust contrast behind Select a dial. Shared files released on merge.
 
 **Build → Roadmap · #102 #395 #385 #397** · [View destination](docs/PATROL_SHORTCUTS.md#which-view-will-open) on build/view-destination. Ten paired camera samples and four saves matched behavior, 127 tests passed. Shortcut readings improved from 0/2 to 2/2. All four readers predicted destination correctly and flagged possible confusion between focus and selection. Human review remains open. Shared files released on merge.
