@@ -144,7 +144,7 @@ for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo']
   })
 }
 
-function preparedPatrol(kind){
+function preparedPatrol(kind,choose=false){
   const s=startCareerPatrol('raider'),b=s.battle,inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
     if(key==='select')b.selected=value
@@ -152,6 +152,7 @@ function preparedPatrol(kind){
     record(inputs,s,key,value)
   }
   function until(t){while(s.time<t){step(s);respond(s)}}
+  if(choose)issue('chooseRound',kind)
   issue('survey','Sonar')
   until(12)
   issue('select','C05')
@@ -280,8 +281,69 @@ test('lens exit advice uses the binding and yields to existing VLS restrictions'
   assert.equal(lens(),'VLS spent')
   b.vlsSpent=false
   b.reportUntil.C05=s.time+8
-  assert.match(lens(),/Need >8 s/)
+  assert.match(lens(),/Need >8\ss/)
   b.reportUntil.C05=s.time+30
   s.contacts.find(v=>v.id==='C05').kind='sub'
   assert.equal(lens(),'VLS · Surface only')
+})
+
+for(const [kind,label,at] of [['vls','VLS',184],['single','Single',188],['heavy','Heavy',180]]){
+  for(const update of [false,true])test(label+' after Stand down matches preparation availability with update '+update,()=>{
+    const {s,b,inputs,issue,until}=preparedPatrol(kind,true)
+    until(40)
+    issue('prepare','cancel')
+    until(47)
+    assert.match(panel(s).orderTrack.textContent,/stood down/i)
+    until(48)
+    assert.ok(panel(s).orderTrack.hidden)
+    until(179)
+    if(update)issue('updateContact','C05')
+    if(!update&&kind!=='heavy'){
+      until(at-1)
+      assert.match(panel(s).tubeNote.textContent,/^Prepare /)
+    }else if(!update)assert.match(panel(s).tubeNote.textContent,/Use Contacts to update/)
+    until(at)
+    const restored=decodeBattle(encodeBattle(s,inputs),'raider')
+    assert.deepEqual(restored.state,s)
+    assert.equal(b.choice,kind)
+    assert.equal(b.prepared,undefined)
+    assert.equal(b.ammo,6)
+    assert.ok(!b.vlsSpent&&!b.career.heavySpent)
+    assert.ok(watchEntries(s,at,restored.review).lines.includes('Kelda · '+label+' stood down by captain. Round retained.'))
+    for(const state of [s,restored.state])for(const key of [null,'F','X']){
+      const ui=panel(state,!!key,key)
+      assert.equal(ui.orderTrack.textContent,update?'Updating Kelda · '+(191-at)+' s':'')
+      const lensOnly=key&&kind==='vls'
+      const button=ui['prepare'+(kind==='vls'?'Vls':label)]
+      assert.ok(button.textContent.startsWith("◆ "))
+      assert.equal(button.disabled,!update||!!lensOnly)
+      if(!update){
+        assert.match(button.textContent,/Need >\d+\u00a0s$/)
+        assert.equal(ui.tubeNote.textContent,label+' · Track too short')
+      }else if(lensOnly)assert.equal(ui.tubeNote.textContent,'VLS selected · Leave lens ['+key+'] to prepare in Weapons')
+      else assert.ok(ui.tubeNote.textContent.startsWith('Prepare '+label+' · '))
+    }
+    if(update){
+      issue('prepare',kind)
+      until(b.prepared.readyAt)
+      assert.equal(panel(s).fire.disabled,false)
+    }
+  })
+}
+
+test('the Stand down receipt takes priority over an update and inspection never transfers it',()=>{
+  const {s,issue,until}=preparedPatrol('vls',true)
+  until(40)
+  issue('prepare','cancel')
+  issue('updateContact','C05')
+  until(47)
+  assert.match(panel(s).orderTrack.textContent,/stood down by captain/)
+  until(48)
+  assert.equal(panel(s).orderTrack.textContent,'Updating Kelda · 4 s')
+  issue('select','P8')
+  assert.ok(panel(s).orderTrack.hidden)
+  issue('select','C05')
+  until(52)
+  assert.ok(panel(s).orderTrack.hidden)
+  assert.equal(panel(s).weaponWindow.textContent,'Track · 180 s left')
 })

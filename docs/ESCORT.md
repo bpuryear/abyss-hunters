@@ -966,3 +966,22 @@ All four runs matched after reload at 9,000 seconds. The seed 8 track matched ve
 After `npm run offline`, run `node tools/duty-watch.mjs --concurrent` for [dispatch and refusal](evidence/escort-station/concurrent.json), then `node tools/duty-watch.mjs --joined` for [arrival](evidence/escort-station/joined.json). Both replay the preceding second, compare the next departure after a guided finish and check the Watch entry through Save and Continue. The browser runs use muted chart play at 1440×900 with 120% UI and 1920×1080 with 100% UI. [Sunk contact survey](evidence/escort-station/sunk.json) uses `node tools/sunk-survey.mjs`. Its old four-button assertion included the hidden wartime Periscope. The check now names all three visible stations and requires each to be disabled when all reports are current.
 
 An independent Astra reader identified Sable as the controlled boat and distinguished dispatch from arrival by elapsed time. The default Watch covered both ships on the laptop chart. [Move left](evidence/escort-station/7-joined-laptop-left.jpg) exposes them beside Skeld. The reader also questioned why the East exit wait changed while the Kelda objective stayed active. Neither point has had human review. Software WebGL results give no native M2 performance evidence.
+
+## Can I prepare another round after Stand down?
+
+At 03:04 elapsed Sable still has six torpedoes and one VLS round. The diamond marks the magazine choice. Stand down ended the order at 00:40. Kelda’s report has eight seconds left in each case.
+
+| What happened at 02:59 | Through the lens | After leaving |
+| --- | --- | --- |
+| No update | [Single is available](evidence/weapon-choice/1440-short-lens.jpg). VLS and Heavy need more time. | [VLS remains unavailable](evidence/weapon-choice/1920-short-chart.jpg). Changing view gains nothing. |
+| Update requested for Kelda | [Update due in seven seconds](evidence/weapon-choice/1440-update-lens.jpg). Single and Heavy are available. | [VLS can be prepared](evidence/weapon-choice/1920-update-chart.jpg). The player must still give the order. |
+
+The three short-track cases failed on 09a04011. The note now uses the same check as the chosen button, including a timely update for that contact. The eight-second Stand down receipt takes priority. Inspecting another contact hides the update. The simulation and journal format are unchanged. A raw simulation command can still start preparation that will outlast a report. This check covers player controls and preserves historical replay behavior.
+
+### Why keep the selection visible?
+
+The [Cold Waters manual, pp. 9–10](https://store.steampowered.com/manual/541210) separates tube selection, loading and confirmation. [Silent Hunter III, pp. 17–18](https://store.steampowered.com/manual/15210) distinguishes tube selection, readiness indicators and firing. [Xbox Accessibility Guideline 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) discusses consistent cues for restricted actions. Those references informed the retained diamond, inline reason and separate Leave lens control. The timing rules belong to ABYSS.
+
+On the [first pass](evidence/weapon-choice/first.jpg), an uncoached Astra reader identified Sable, distinguished the available choices and saw no launch order. They questioned how Heavy could finish in time, how to renew a short track and whether choosing Single authorized firing. That prompted the visible update countdown in the existing order line. A second fresh Astra reader expected renewal one second before expiry and identified both usable choices. Heavy cost, what a lapse does to preparation and where Kelda is in the lens remained unclear. Human comprehension remains untested.
+
+Run `node --test launch-panel.test.js` for Single at 188, VLS at 184 and Heavy at 180 with and without the update, receipt precedence, Watch history and replay. Run `npm run offline` then `node tools/choice-play.mjs` for the [muted browser cases](evidence/weapon-choice/report.json). Each starts from Continue and checks the lens, chart, return and separate Leave lens control, then compares saved commands. The laptop uses 1440×900 at 120%, F and emulated touch. Desktop uses 1920×1080 at 100%, remapped X and mouse. Software WebGL cannot establish native M2 performance.

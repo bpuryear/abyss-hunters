@@ -20,7 +20,11 @@ function orderTrack(s,prep,target,hold,canLaunch){
   const b=s.battle,job=b.observation
   if(!prep){
     const notice=b.orderNotice
-    if(!notice||b.committed||s.time-notice.time>=8)return ''
+    if(b.committed)return ''
+    if(!notice||s.time-notice.time>=8){
+      if(b.choice&&target&&job?.id===b.selected)return 'Updating '+target.name+' · '+(job.until-s.time)+' s'
+      return ''
+    }
     return notice.subject+(notice.expired?' · Previous track expired · Order cancelled':' stood down by captain')+' · Round retained'
   }
   const left=b.reportUntil?.[prep.id]-s.time
@@ -119,6 +123,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   weapons.classList.toggle('loaded',!!loaded)
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
+  let choiceTooShort=false
   for(const kind of Object.keys(names)){
     const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
     const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
@@ -126,13 +131,16 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     button.hidden=!!prep||!!flight||!inventory&&!eligible
     button.disabled=!offered||!enough||scoping&&kind==='vls'
     const chosen=kind===b.choice
+    if(chosen)choiceTooShort=offered&&!enough
     button.classList.toggle('magazineChoice',chosen)
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
     else button.removeAttribute('aria-pressed')
     button.title=costs[kind]
     const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s prep · 1 left'):
       kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s prep'
-    text(button,scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+' s':(chosen?'◆ ':'')+caption)
+    const action=scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':
+      offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+'\u00a0s':caption
+    text(button,(chosen?'◆ ':'')+action)
   }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')
@@ -168,6 +176,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
   else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
+  else if(choiceTooShort)note=names[b.choice]+' · Track too short'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
   else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'

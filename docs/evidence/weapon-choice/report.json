@@ -1,0 +1,131 @@
+{
+  "sha256": "c988c02bf69333780dd1ef9dbe333230ab4fa350d5c3435265d4e25d658908c1",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": false,
+      "input": "tap",
+      "scope": "F",
+      "lens": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "chart": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "return": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "pointer": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "commands": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "update": false,
+      "input": "mouse",
+      "scope": "X",
+      "lens": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "chart": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "return": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "pointer": {
+        "vls": "◆ VLS · Need >8 s",
+        "single": "Single · 4 s prep",
+        "note": "VLS · Track too short"
+      },
+      "commands": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "update": true,
+      "input": "tap",
+      "scope": "F",
+      "lens": {
+        "vls": "◆ Leave lens for VLS [F]",
+        "single": "Single · 4 s prep",
+        "note": "VLS selected · Leave lens [F] to prepare in Weapons",
+        "track": "Updating Kelda · 7 s"
+      },
+      "chart": {
+        "vls": "◆ VLS · 8 s prep · 1 left",
+        "single": "Single · 4 s prep",
+        "note": "Prepare VLS · One independent round per departure · one hit on a surface ship",
+        "track": "Updating Kelda · 7 s"
+      },
+      "return": {
+        "vls": "◆ Leave lens for VLS [F]",
+        "single": "Single · 4 s prep",
+        "note": "VLS selected · Leave lens [F] to prepare in Weapons",
+        "track": "Updating Kelda · 7 s"
+      },
+      "pointer": {
+        "vls": "◆ VLS · 8 s prep · 1 left",
+        "single": "Single · 4 s prep",
+        "note": "Prepare VLS · One independent round per departure · one hit on a surface ship",
+        "track": "Updating Kelda · 7 s"
+      },
+      "commands": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "update": true,
+      "input": "mouse",
+      "scope": "X",
+      "lens": {
+        "vls": "◆ Leave lens for VLS [X]",
+        "single": "Single · 4 s prep",
+        "note": "VLS selected · Leave lens [X] to prepare in Weapons",
+        "track": "Updating Kelda · 7 s"
+      },
+      "chart": {
+        "vls": "◆ VLS · 8 s prep · 1 left",
+        "single": "Single · 4 s prep",
+        "note": "Prepare VLS · One independent round per departure · one hit on a surface ship",
+        "track": "Updating Kelda · 7 s"
+      },
+      "return": {
+        "vls": "◆ Leave lens for VLS [X]",
+        "single": "Single · 4 s prep",
+        "note": "VLS selected · Leave lens [X] to prepare in Weapons",
+        "track": "Updating Kelda · 7 s"
+      },
+      "pointer": {
+        "vls": "◆ VLS · 8 s prep · 1 left",
+        "single": "Single · 4 s prep",
+        "note": "Prepare VLS · One independent round per departure · one hit on a surface ship",
+        "track": "Updating Kelda · 7 s"
+      },
+      "commands": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
