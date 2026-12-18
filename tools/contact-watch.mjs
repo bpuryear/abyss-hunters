@@ -218,7 +218,7 @@ try{
       await reload()
       await advance(left)
       trial.remoteReady=await status()
-      assert.equal(trial.remoteReady.note,priorReady?trial.ready.note:name+(kind==='Vls'?'':' torpedo')+' loaded · Select once to confirm. Launch separately')
+      assert.equal(trial.remoteReady.note,priorReady?trial.ready.note:name+(kind==='Vls'?'':' torpedo')+' loaded · Select to confirm. Camera stays put. Launch separately')
       if(!priorReady)assert.ok(await p.isVisible('#ownWeapons.loaded:not(.ready)'))
       assert.equal(trial.remoteReady.ammo,inventory)
       assert.equal(trial.remoteReady.order,targetHeading)

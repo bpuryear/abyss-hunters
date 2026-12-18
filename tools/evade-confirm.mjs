@@ -4,13 +4,14 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {captainKey} from '../captain-save.js'
-const contacts=process.argv.includes('--contacts'),priorCue=process.argv.includes('--prior-cue')
+const shortcut=process.argv.includes('--shortcut'),priorView=process.argv.includes('--prior-view')
+const contacts=shortcut||process.argv.includes('--contacts'),priorCue=process.argv.includes('--prior-cue')
 const control=process.argv.includes('--control'),out=process.env.OUT||'results/evade-confirm'
 const url='http://localhost/play',body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const raw=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={control,contacts,priorCue,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const report={shortcut,priorView,control,contacts,priorCue,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 async function play(width,height,scale,inspect=true){
   const row={width,height,scale,inspect}
   const id=width+(contacts?inspect?'-traffic':'-petrel':'')
@@ -125,9 +126,29 @@ async function play(width,height,scale,inspect=true){
     if(contacts){
       await readContact('release',!inspect)
       if(inspect){
-        await use(target)
+        if(shortcut){
+          await use('#deskClose')
+          const select='[data-act=preparedContact]'
+          const btn=p.locator(select)
+          row.note=await p.innerText('#tubeNote')
+          assert.equal(row.note.includes('Camera stays put.'),!priorView)
+          assert.equal(await btn.getAttribute('aria-describedby'),'tubeNote')
+          assert.equal(await btn.innerText(),'Select Petrel and show Contacts')
+          await btn.scrollIntoViewIfNeeded()
+          await p.screenshot({path:out+'/'+id+'-shortcut.jpg',quality:90})
+          const r=row.shortcut=await btn.boundingBox()
+          await use(select)
+          await p.clock.fastForward(100)
+          assert.ok(await p.isVisible('#unitList'))
+          assert.equal(await p.evaluate(()=>document.activeElement.id),'weaponTarget')
+          const f=row.launch=await p.locator(fire).boundingBox()
+          row.gap=f.y-r.y-r.height
+          assert.ok(row.gap>=0,JSON.stringify({r,f}))
+          if(width===1440)await p.mouse.click(r.x+r.width/2,r.y+r.height/2)
+          else await p.keyboard.press('Enter')
+        }else await use(target)
         await readContact('confirmed',true)
-        if(!priorCue)assert.deepEqual(row.confirmed.box,row.release.box)
+        if(!priorCue&&!shortcut)assert.deepEqual(row.confirmed.box,row.release.box)
       }
     }else await use('[data-act=preparedContact]')
     assert.deepEqual(await sample(),row.end)
@@ -137,7 +158,7 @@ async function play(width,height,scale,inspect=true){
   }finally{await p.close()}
 }
 try{
-  for(const size of [[1440,900,120],[1920,1080,150]])for(const inspect of contacts?[true,false]:[true])await play(...size,inspect)
+  for(const size of [[1440,900,120],[1920,1080,150]])for(const inspect of contacts&&!shortcut?[true,false]:[true])await play(...size,inspect)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
