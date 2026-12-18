@@ -8,7 +8,7 @@ import {holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
 import {patchBlocked,patchCause,patchOffer} from './patch.js'
-import {yardWork,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory,heavyStore} from './war-patrol.js'
+import {yardWork,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,warPatrolLimit,displacement,warInventory,heavyStore} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {patrolTraffic,campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
@@ -281,7 +281,10 @@ export function captainFlow(show,launch,button,home){
     const sunk=slot.reports.flatMap(r=>r.sunk)
     const choices=availableOrders(sunk,slot.reports[0])
     const preview=assignmentState(slot,choices[0])
-    show(slot.reports.length?'Orders preview':'War orders',`<div class="warOrders departure">
+    const patrol=slot.reports.length+1
+    const title=patrol===1?'War orders':'Patrol '+patrol+' of '+warPatrolLimit
+    const sailLabel=patrol===warPatrolLimit?'Lock final assignment and sail':'Accept and sail'
+    show(title,`<div class="warOrders departure">
       ${letterhead((slot.reports.length?'Sail · ':'')+campaignStamp(preview,true),slot.career.name)}
       ${sunk.length?'<p>'+targets[sunk[0]].name+' confirmed sunk on the previous patrol.</p>':''}
       ${warService(slot.reports[0]?.service,true)}
@@ -290,7 +293,7 @@ export function captainFlow(show,launch,button,home){
       <div class="warRow"><strong>Return via either exit</strong><span>${patrolBudget(preview)} available</span></div>
       <p>${warInventory(preview.battle,true)}</p>
       <small id="verticalOrder"></small>
-      <button class="sail" id="sailWar">Accept and sail</button>
+      <button class="sail" id="sailWar">${sailLabel}</button>
       <button id="warBack" data-keep-board>Back</button></div>`,'',false,'captain')
     heading()
     const buttons=document.querySelectorAll('[data-war]')
@@ -300,7 +303,7 @@ export function captainFlow(show,launch,button,home){
       const listed=patrolTargets(preview.battle.career)
       const secondary=listed.find(id=>id!==assignment.id)
       document.getElementById('warBrief').textContent=key==='sweep'?
-        optionalTargetLine(listed)+'. '+assignment.brief+(standingDown(slot)?' Accept and sail skips to departure.':''):
+        optionalTargetLine(listed)+'. '+assignment.brief+(standingDown(slot)?' Sailing skips to departure.':''):
         assignment.brief+(secondary?' Sinking '+targets[secondary].name+' earns tonnage only.':'')
       document.getElementById('verticalOrder').textContent=!listed.length?'VLS · No eligible target.':
         listed.includes('C05')?'VLS · Surface only. Can damage Kelda. W tracks the launch.':

@@ -10,6 +10,7 @@ import {record} from '../single-check.js'
 import {respond} from '../combat-watch.js'
 
 const out=process.env.OUT||'results/fleet-payoff',url='http://localhost/play'
+const prior=process.argv.includes('--prior-board')
 const baseline=process.argv.includes('--baseline')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=value=>createHash('sha256').update(value).digest('hex')
@@ -18,7 +19,7 @@ const decode=raw=>loadCaptain({getItem:()=>raw})
 await mkdir(out,{recursive:true})
 
 // Submit while Heavy is underway. Only a surviving, available Kelda can be pursued.
-function armedReturn(id){
+function firstReturn(id){
   const s=startCareerPatrol('sweep'),inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
     record(inputs,s,key,value)
@@ -29,28 +30,30 @@ function armedReturn(id){
     while(seconds-->0&&!s.result){step(s);if(!s.result)respond(s)}
   }
   for(let i=0;i<(id==='C04'?4:1);i++){issue('survey','Sonar');wait(12)}
-  issue('select',id)
-  issue('prepare','heavy')
-  wait(24)
-  issue('fire')
+  if(id){
+    issue('select',id)
+    issue('prepare','heavy')
+    wait(24)
+    issue('fire')
+  }
   if(id!=='C05')issue('select','C05')
   issue('submitSighting','C05')
-  assert.ok(s.battle.pending&&s.battle.career.sighting)
-  wait(100)
+  assert.ok(s.battle.career.sighting)
+  if(id){assert.ok(s.battle.pending);wait(100)}
   issue('guide')
   wait(2000)
   assert.equal(s.result,'win')
   const store={raw:null,getItem(){return this.raw},setItem(_,v){this.raw=v}}
   assert.ok(saveWar({version:2,seed:7,name:'Reid'},[],s,inputs,null,store).ok)
-  assert.deepEqual(decode(store.raw).reports[0].sunk,[id])
+  assert.deepEqual(decode(store.raw).reports[0].sunk,id?[id]:[])
   return store.raw
 }
-const armed={petrel:armedReturn('C04'),kelda:armedReturn('C05')}
+const returns={petrel:firstReturn('C04'),kelda:firstReturn('C05'),current:firstReturn()}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,name,choice){
-  const raw=armed[name]??await read('sighting/'+name)
-  const eligible=name.endsWith('-port')||name==='petrel',terminal=name==='terminal'
+  const raw=returns[name]??await read('sighting/'+name)
+  const eligible=name==='current'||name.endsWith('-port')||name==='petrel',terminal=name==='terminal'
   const label=[width,name,choice].join('-')
   const row={label,first:hash(raw)}
   report.runs.push(row)
@@ -64,6 +67,16 @@ async function play(width,height,scale,name,choice){
   const shot=stage=>p.screenshot({path:out+'/'+label+'-'+stage+'.jpg',quality:88})
   try{
     await p.goto(url)
+    if(name==='current'&&choice==='wolf'){
+      await use('#newCareer')
+      await p.fill('#captainName','Reid')
+      await use('#choosePatrol')
+      row.firstBoard=await p.innerText('#panel')
+      assert.equal(await p.innerText('#panelTitle'),'War orders')
+      assert.match(await p.innerText('#sailWar'),/^Accept and sail$/i)
+      assert.equal(await packet(),raw)
+      await p.reload()
+    }
     const entry=p.locator('#continueCareer')
     if(width===1440)await entry.focus()
     else await entry.hover()
@@ -93,7 +106,35 @@ async function play(width,height,scale,name,choice){
     assert.equal(row.offers.includes('pursuit'),eligible)
     assert.equal(row.offers.includes('raider'),name==='notebook')
     assert.equal(await p.getAttribute('[data-war][aria-pressed=true]','data-war'),name==='petrel'?'pursuit':'wolf')
-    if(choice!=='wolf')await use('[data-war='+choice+']')
+    const select=async()=>{
+      await use('[data-war='+choice+']')
+      assert.equal(await p.getAttribute('[aria-pressed=true][data-war]','data-war'),choice)
+      assert.equal(await packet(),raw)
+    }
+    await select()
+    row.board=await p.innerText('#panel')
+    row.back=await p.locator('#warBack').boundingBox()
+    await shot('board')
+    if(!baseline){
+      assert.equal(await p.innerText('#panelTitle'),prior?'Orders preview':'Patrol 2 of 2')
+      assert.equal((await p.innerText('#sailWar')).toLowerCase(),prior?'accept and sail':'lock final assignment and sail')
+      if(eligible)assert.match(row.board,/Sighted 18 Jun 06:00:12 UTC/i)
+      row.boardFits=await p.locator('#panel').evaluate(el=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth&&
+        [...el.querySelectorAll('button')].every(b=>{
+          const r=b.getBoundingClientRect()
+          return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&
+            b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        }))
+      assert.ok(row.boardFits,label)
+      await use('#warBack')
+      assert.equal(await p.innerText('#panel'),row.port)
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'nextWar')
+      assert.equal(await packet(),raw)
+      await use('#nextWar')
+      assert.equal(await p.getAttribute('[data-war][aria-pressed=true]','data-war'),row.offers[0])
+      await select()
+      assert.equal(await p.innerText('#panel'),row.board)
+    }
     if(choice==='pursuit')assert.match(await p.innerText('#warBrief'),/expires three minutes/)
     assert.equal(await packet(),raw)
     await use('#sailWar')
@@ -116,6 +157,7 @@ async function play(width,height,scale,name,choice){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
+    if(!baseline)for(const choice of ['wolf','pursuit','sweep'])await play(...size,'current',choice)
     for(const [name,choice] of [['sweep-port','pursuit'],['sweep-port','wolf'],['raider-port','pursuit'],['notebook','raider'],['kelda','sweep'],['petrel','pursuit'],['terminal','end']])
       await play(...size,name,choice)
   }

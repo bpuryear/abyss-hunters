@@ -209,7 +209,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     await use('#nextWar')
     if(!baseline){
       assert.ok(run.port.includes(late?'21 h 13 min 20 s at sea':'Wait for scheduled sailing'))
-      assert.equal(await p.innerText('#panelTitle'),'Orders preview')
+      assert.equal(await p.innerText('#panelTitle'),'Patrol 2 of 2')
       assert.match(await p.innerText('.warStamp'),late?/SAIL · 19 JUNE 1984 · 08:46:40 UTC/i:/SAIL · 19 JUNE 1984 · 06:00:00 UTC/i)
       await use('[data-war=sweep]')
       assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),port.raw)

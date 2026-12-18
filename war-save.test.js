@@ -10,7 +10,7 @@ import {respond} from './combat-watch.js'
 import {record} from './single-check.js'
 import {campaignStamp} from './captain-calendar.js'
 import {saveWar,loadCaptain} from './captain-save.js'
-import {availableOrders,displacement,tourOver} from './war-patrol.js'
+import {availableOrders,displacement,tourOver,warPatrolLimit} from './war-patrol.js'
 
 const career={version:2,name:'Clarke',seed:7}
 function command(){
@@ -78,6 +78,11 @@ test('unopposed return and a damaged transport earn no displacement',()=>{
   assert.equal(tourOver(first.reports),false)
   const last=patrol('raider','C05',1,first)
   assert.deepEqual(last.reports[1].damaged,['C05'])
+  assert.equal(last.reports.length,warPatrolLimit)
+  assert.ok(tourOver(last.reports))
+  const extended=JSON.parse(last.raw)
+  extended.journal.push(extended.journal[0])
+  assert.ok(loadCaptain({getItem:()=>JSON.stringify(extended)}).error)
   assert.equal(displacement(last.reports.flatMap(r=>r.sunk)),0)
 })
 
@@ -158,3 +163,27 @@ test('An eligible target or a final operation outcome bypasses stand-down',()=>{
     assert.ok(warHint(slot).endsWith(hint))
   }
 })
+
+for(const mission of ['wolf','pursuit','sweep']){
+  test('Reid cannot defer pursuit to a third patrol after '+mission,()=>{
+    let raw=readFileSync(new URL('./docs/evidence/final-assignment/reid.json',import.meta.url),'utf8').trim()
+    const storage={getItem:()=>raw,setItem:(_,v)=>raw=v}
+    const first=loadCaptain(storage)
+    assert.deepEqual(availableOrders([],first.reports[0]),['wolf','pursuit','sweep'])
+    const s=startWarPatrol(first,mission)
+    assert.equal(s.battle.reportUntil?.C05??null,mission==='pursuit'?180:null)
+    const inputs=[[0,'ocean207-2',0,'manual']]
+    record(inputs,s,'guide',null)
+    order(s,'guide')
+    while(!s.result&&s.time<2000){
+      step(s)
+      if(!s.result)respond(s)
+    }
+    assert.equal(s.result,'win')
+    assert.ok(saveWar(first.career,first.journal,s,inputs,raw,storage).ok)
+    const last=loadCaptain(storage)
+    assert.deepEqual(last.reports.map(r=>r.mission),['sweep',mission])
+    assert.match(warHint(last),/Operation report/)
+    assert.throws(()=>startWarPatrol(last,'pursuit'),/Orders unavailable/)
+  })
+}

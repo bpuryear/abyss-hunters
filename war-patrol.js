@@ -67,7 +67,8 @@ export function warReport(s){
   return {chart,...(repairBays?{repairBays}:{}),...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
-export const tourOver=reports=>reports.length===2||reports[0]?.service?.delay>=nextMorning||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2
+export const warPatrolLimit=2
+export const tourOver=reports=>reports.length>=warPatrolLimit||reports[0]?.service?.delay>=nextMorning||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2
 
 export function heavyStore(spent,ammo){
   if(spent)return 'Heavy upgrade spent'

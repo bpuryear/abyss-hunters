@@ -1,4 +1,4 @@
-import {availableOrders,warReport,tourOver} from './war-patrol.js'
+import {availableOrders,warReport,tourOver,warPatrolLimit} from './war-patrol.js'
 import {encodeBattle,decodeBattle} from './single-check.js'
 import {volunteerPierWindow,freePierWindow,offersFreePier,recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
@@ -383,7 +383,7 @@ export function loadCaptain(storage){
 // Rebuild the first day's losses before accepting a second departure.
 function readWar(career,journal,raw){
   const {name,seed}=career
-  if(!newCaptain(name,'free',seed)||name!==name.trim()||!Array.isArray(journal)||journal.length<1||journal.length>2)return
+  if(!newCaptain(name,'free',seed)||name!==name.trim()||!Array.isArray(journal)||journal.length<1||journal.length>warPatrolLimit)return
   const reports=[],sunk=[]
   let replay
   for(const [i,row] of journal.entries()){
