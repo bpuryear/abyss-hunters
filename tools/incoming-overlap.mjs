@@ -169,12 +169,16 @@ async function play(browser,choice){
     assert.equal(await journal(),saved)
     for(const text of [run.hint,run.orders]){
       assert.match(text,baseline?/Impact in 29 s/:/Your torpedo · Petrel · Report in 29 s/)
-      if(!baseline)assert.doesNotMatch(text,/Impact in|Confirmed sunk/)
+      if(!baseline){
+        assert.doesNotMatch(text,/Impact in|Confirmed sunk/)
+        assert.match(text,/Return deadline · 23 h 57 min 26 s remaining/)
+      }
     }
     if(!baseline){
+      assert.match(run.hint,/Chart paused · .* exit selected/)
       assert.match(run.hint,/VLS 1 aboard/)
       assert.match(run.hint,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
-      if(evade)assert.match(run.hint,/Sable cannot launch for 40s/)
+      if(evade)assert.match(run.hint,/Evade blocks Sable’s launches · 40s left/)
     }
     // Run the long interval on chart, then rejoin the same round just before impact.
     await advance(182)

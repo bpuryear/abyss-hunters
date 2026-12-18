@@ -1,0 +1,630 @@
+{
+  "sha256": "079ec89b260fb2bba0feadc6c351c5c2f5f4bf8a529d7cc4f80637dbe0995ce6",
+  "fixture": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "options": {
+    "scale": 120,
+    "muted": true,
+    "reduceMotion": true,
+    "quality": "high"
+  },
+  "runs": [
+    {
+      "choice": "evade",
+      "views": [
+        {
+          "name": "outward",
+          "time": "02:29",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:34 to report",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nYour torpedo",
+          "crew": "Incoming torpedo · Sable\nEvade within 5s to avoid damage. Helm unchanged.\nEvade · Block fire 45s",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "home",
+          "time": "02:32",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:31 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 42s left",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": true
+        },
+        {
+          "name": "outcome",
+          "time": "02:34",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:29 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Torpedo missed Sable · No new damage\nEvade blocks Sable’s launches · 40s left",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "resumed",
+          "time": "03:02",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:01 to report",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nYour torpedo",
+          "crew": "Torpedo missed Sable · No new damage\nEvade blocks Sable’s launches · 12s left",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "impact",
+          "time": "03:03",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "Confirmed sunk · 03:03",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nImpact camera",
+          "crew": "Torpedo missed Sable · No new damage\nEvade blocks Sable’s launches · 11s left",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        }
+      ],
+      "saved": "c852ab8e564ac19503061f0eaa714d23d917dbfdf28709ae6fb1a0537cbcbf32",
+      "incoming": {
+        "id": "incoming-88",
+        "orderId": "order-52",
+        "phase": "miss",
+        "warning": 88,
+        "history": [
+          {
+            "time": 88,
+            "line": "Sonar · Possible torpedo. No threat confirmed."
+          },
+          {
+            "time": 130,
+            "line": "Sonar · Incoming torpedo confirmed. Sable at risk."
+          },
+          {
+            "time": 149,
+            "line": "Sable evading · Launches suspended for 45s. Helm unchanged."
+          },
+          {
+            "time": 154,
+            "line": "Sonar · Incoming torpedo passed Sable. No new damage."
+          }
+        ],
+        "confirmed": 130,
+        "evaded": 149,
+        "resume": 194,
+        "at": 154
+      },
+      "weapon": {
+        "id": "order-147",
+        "type": "torpedo",
+        "targetId": "C04",
+        "targetName": "Petrel",
+        "start": 147,
+        "end": 183,
+        "from": {
+          "x": 455.36195475618365,
+          "y": 613.1026762134803,
+          "depth": 38
+        }
+      },
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining\nTorpedo missed Sable · No new damage · Evade blocks Sable’s launches · 40s left\nYour torpedo · Petrel · Report in 29 s",
+      "orders": "Commander Reid · HMS Sable\n4 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 57 min 26 s remaining\n18 June · 06:02:34 UTC\nSink Petrel\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nTern 06:43:33–06:45:59 UTC · no convoy\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nYour torpedo · Petrel · Report in 29 s",
+      "clearance": {
+        "above": 13.796875,
+        "below": 551.0625,
+        "hit": [
+          [
+            "CHART TOOLS",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "choice": "continue",
+      "views": [
+        {
+          "name": "outward",
+          "time": "02:29",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:34 to report",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nYour torpedo",
+          "crew": "Incoming torpedo · Sable\nEvade within 5s to avoid damage. Helm unchanged.\nEvade · Block fire 45s",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "home",
+          "time": "02:32",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:31 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Incoming torpedo · Sable\nEvade within 2s to avoid damage. Helm unchanged.\nEvade · Block fire 45s",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": true
+        },
+        {
+          "name": "outcome",
+          "time": "02:34",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:29 to report",
+          "mode": "own",
+          "watch": "YOUR BOAT · SABLECAMERA",
+          "crew": "Torpedo hit Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "resumed",
+          "time": "03:02",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "00:01 to report",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nYour torpedo",
+          "crew": "Helicopter departed\nNo change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        },
+        {
+          "name": "impact",
+          "time": "03:03",
+          "owner": "SABLE · MANUAL",
+          "weapon": "Your torpedo · Petrel",
+          "plan": "Confirmed sunk · 03:03",
+          "mode": "event",
+          "watch": "TARGET · PETRELCAMERA\nImpact camera",
+          "crew": "Helicopter departed\nNo change to orders.",
+          "controls": {
+            "#helm": {
+              "x": 16,
+              "y": 754.40625,
+              "width": 388.796875,
+              "height": 129.59375,
+              "hit": true
+            },
+            "#ownWeapons": {
+              "x": 1019.8125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#contactToggle": {
+              "x": 919.015625,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "#ownSystems": {
+              "x": 1322.203125,
+              "y": 806.203125,
+              "width": 100.796875,
+              "height": 76.796875,
+              "hit": true
+            },
+            "[data-act=pause]": {
+              "x": 1150.8125,
+              "y": 23.625,
+              "width": 144,
+              "height": 40,
+              "hit": true
+            }
+          },
+          "viewIncoming": false,
+          "marker": false
+        }
+      ],
+      "saved": "d3501910d013c3cd4f4bd06f8a28ae16f657ba4cc59af675516dce980c56d426",
+      "incoming": {
+        "id": "incoming-88",
+        "orderId": "order-52",
+        "phase": "hit",
+        "warning": 88,
+        "history": [
+          {
+            "time": 88,
+            "line": "Sonar · Possible torpedo. No threat confirmed."
+          },
+          {
+            "time": 130,
+            "line": "Sonar · Incoming torpedo confirmed. Sable at risk."
+          },
+          {
+            "time": 154,
+            "line": "Sable · Incoming torpedo impact."
+          }
+        ],
+        "confirmed": 130,
+        "at": 154,
+        "damageId": "damage-154"
+      },
+      "weapon": {
+        "id": "order-147",
+        "type": "torpedo",
+        "targetId": "C04",
+        "targetName": "Petrel",
+        "start": 147,
+        "end": 183,
+        "from": {
+          "x": 455.36195475618365,
+          "y": 613.1026762134803,
+          "depth": 38
+        }
+      },
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining\nTorpedo hit Sable\nDrive patch · Decide in 18 s\nYour torpedo · Petrel · Report in 29 s",
+      "orders": "Commander Reid · HMS Sable\n4 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 23 h 57 min 26 s remaining\n18 June · 06:02:34 UTC\nSink Petrel\nWater 0% rising\nDrive max 5 kn\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nTern 06:43:33–06:45:59 UTC · no convoy\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC\nYour torpedo · Petrel · Report in 29 s",
+      "clearance": {
+        "above": 13.796875,
+        "below": 397.0625,
+        "hit": [
+          [
+            "CHART TOOLS",
+            true
+          ],
+          [
+            "Patch once · 1 kit [J]",
+            true
+          ],
+          [
+            "Skip this breach",
+            true
+          ]
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

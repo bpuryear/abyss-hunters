@@ -4,7 +4,7 @@ import {patrolWork} from './patrol-task.js'
 import {patchOffer} from './patch.js'
 import {warOrders,availableOrders,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
-import {campaignStamp,duration,nextMorning,patrolBudget} from './captain-calendar.js'
+import {campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {captainKey,loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
@@ -134,7 +134,7 @@ function warHint({career,replay,reports}){
   const threat=warning?warning.slice(0,2).join(' · '):hit?'Torpedo hit Sable':''
   return [
     boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
-    s.goal.name+' selected'+booking+' · '+patrolBudget(s)+' remaining · VLS '+vls,
+    'Chart paused · '+s.goal.name+' selected'+booking+' · VLS '+vls,patrolRemaining(s),
     threat,withdrawn&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
   ].filter(Boolean).join('\n')
 }

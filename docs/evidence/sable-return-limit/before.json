@@ -1,0 +1,41 @@
+{
+  "sha256": "5c1af1990c3b23ca25666359ee4c0748904368454934aefd2dcdd4a8ca2f8504",
+  "journal": "c6c8876c2f2dd4d7b518fedd691aa5dc0a4a1397c1c36dad5a927a1bed2baff1",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "titleMs": 2787,
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 20 June · 05:59:59 UTC\nEast exit selected · 1 s remaining · VLS 1 ready",
+      "continueMs": 313.09999999403954,
+      "sable": {
+        "x": 696.3890914916992,
+        "y": 486
+      },
+      "task": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\n1 s remaining\n20 June · 05:59:59 UTC\nToo little time left to complete the exit.\nToo little time to exit\nReturn via East exit · Hold 12 s\nOpen\nAlternate · West exit · Hold 210 s\nClear now · Bergen nearby\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.",
+      "panel": "AT SEA · 20 JUNE 1984 · 06:00:00 UTC\nCommand lost\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n47 min 15 s\nReturned via East exit · Hull 60%\n\nNo confirmed sinking.\n\n19 Jun · Hunt Petrel incomplete\n21 h 13 min 20 s\nOverdue. Command ended.\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nNo further orders.\n\nNEW CAMPAIGN\nTitle screen",
+      "saved": "1a8f53bd1a95285076770f7f5bb6b4a451e9c35b01a2edbfeeb9dd72d549926b",
+      "finalHint": "Commander Reid · HMS Sable · Command lost"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "titleMs": 2636,
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 20 June · 05:59:59 UTC\nEast exit selected · 1 s remaining · VLS 1 ready",
+      "continueMs": 299,
+      "sable": {
+        "x": 936.3890914916992,
+        "y": 576
+      },
+      "task": "Commander Reid · HMS Sable\n6 torpedoes · 1 VLS · Heavy upgrade available\n1 s remaining\n20 June · 05:59:59 UTC\nToo little time left to complete the exit.\nToo little time to exit\nReturn via East exit · Hold 12 s\nOpen\nAlternate · West exit · Hold 210 s\nClear now · Bergen nearby\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.",
+      "panel": "AT SEA · 20 JUNE 1984 · 06:00:00 UTC\nCommand lost\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n47 min 15 s\nReturned via East exit · Hull 60%\n\nNo confirmed sinking.\n\n19 Jun · Hunt Petrel incomplete\n21 h 13 min 20 s\nOverdue. Command ended.\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nNo further orders.\n\nNEW CAMPAIGN\nTitle screen",
+      "saved": "1a8f53bd1a95285076770f7f5bb6b4a451e9c35b01a2edbfeeb9dd72d549926b",
+      "finalHint": "Commander Reid · HMS Sable · Command lost"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

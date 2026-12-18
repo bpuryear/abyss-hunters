@@ -9,7 +9,7 @@ export function duration(seconds){
 // Fractional hull damage can leave a fractional service delay. The patrol
 // ends on the first integer tick at or beyond its deadline.
 export const patrolBudget=s=>duration(Math.max(0,Math.ceil(s.deadline-s.time)))
-export const patrolRemaining=s=>patrolBudget(s)+' remaining'
+export const patrolRemaining=s=>'Return deadline · '+patrolBudget(s)+' remaining'
 
 export const missedDeparture=career=>career.portReport?.time>nextMorning
 // Fictional campaign pacing. Faslane restores the first patrol's missing

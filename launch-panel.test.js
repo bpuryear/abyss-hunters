@@ -66,7 +66,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   held.battle.incoming.phase='miss'
   held.battle.reportUntil.C05=s.time+11
   const note=panel(held).tubeNote.textContent
-  assert.match(note,/Torpedo missed Sable/)
+  assert.match(note,/Evade launch hold/)
   assert.match(panel(held).orderTrack.textContent,/Order cancels in 11 s/)
   assert.doesNotMatch(note,/evading|P8/i)
   held.battle.reportUntil.C05=s.time+25

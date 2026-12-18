@@ -121,7 +121,7 @@ export function updateLaunch(s,$,act,paused,following){
   else if(hold){
     const round=prep&&(prep.kind==='vls'?'VLS':names[prep.kind]+' torpedo')
     const tube=prep?round+(ready?' loaded':' preparing'):'No weapon prepared'
-    const reason=b.incoming.phase==='miss'?'Torpedo missed Sable':'Sable evading'
+    const reason=b.incoming.phase==='miss'?'Evade launch hold':'Sable evading'
     note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s'].filter(Boolean).join(' · ')
   }
   else if(loaded)note=names[prep.kind]+(prep.kind==='vls'?'':' torpedo')+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')

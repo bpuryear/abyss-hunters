@@ -1,5 +1,5 @@
 import test from 'node:test'
-import {incomingPass} from './incoming-watch.js'
+import {incomingPass,incomingCall} from './incoming-watch.js'
 import {watchEntries} from './watch-history.js'
 import {addReport} from './watch-stamps.js'
 import assert from 'node:assert/strict'
@@ -102,11 +102,13 @@ test('Evade on confirmation keeps helm and prepared round, blocks firing for exa
   until(hit+42)
   const prepared=structuredClone(b.prepared),targets=helm(s)
   issue('evade')
+  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 45s left')
   assert.deepEqual(helm(s),targets)
   reject('evade')
   reject('fire')
   reload()
   until(hit+66)
+  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 21s left')
   assert.equal(b.incoming.phase,'miss')
   assert.ok(!b.incoming.damageId)
   assert.ok(b.lastOwn<0)
@@ -114,10 +116,12 @@ test('Evade on confirmation keeps helm and prepared round, blocks firing for exa
   reject('evade')
   reload()
   until(hit+86)
+  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 1s left')
   reject('fire')
   assert.deepEqual(b.prepared,prepared)
   assert.equal(b.ammo,5)
   until(hit+87)
+  assert.equal(incomingCall(s),undefined)
   issue('fire')
   assert.equal(b.ammo,4)
   reload()

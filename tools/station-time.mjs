@@ -63,7 +63,7 @@ async function test(width,height,scale){
     assert.deepEqual([run.start,run.during,run.end],Array(3).fill(clock(0)))
     assert.deepEqual(run.helm,initial)
     if(!baseline){
-      assert.match(run.text,/24 h remaining/i)
+      assert.match(run.text,/Return deadline · 24 h remaining/i)
       assert.doesNotMatch(run.text,/1440:00|86400s|within 24 hours/)
       if(station==='changeLane'){
         assert.ok(run.panel.y>=run.timer.y+run.timer.height)

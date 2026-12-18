@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #6 #22** · Build owns build/sable-return-limit. Check the Evade restriction against the patrol return limit in Continue and Orders, including the final second after a delayed departure.
+**Build → Roadmap · #397 #6 #22** · [Return deadline and Evade](docs/ESCORT.md#sables-return-deadline-and-evade) on build/sable-return-limit. Chart paused, return deadline and Evade time left are explicit. Restores matched prior saves through overdue loss, miss, damage and manual launch. A concurrent camera timeout passed in isolation. Human and speech checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #6 #38 #409 #102** · [Two torpedoes on one clock](docs/ESCORT.md#two-torpedoes-on-one-clock) on build/sable-outgoing. Continue and Orders distinguish Sable's outgoing report from the incoming hit or miss. Sonar and weapon timers remain distinct through track expiry. [Chart clearance](docs/ESCORT.md#keep-the-damage-heading-clear) keeps both patch choices visible. 148 tests passed. Review why Evade blocks launches and what the day timer means with returning players. Human and speech checks open. Shared files released on merge.
 

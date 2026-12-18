@@ -65,7 +65,7 @@ export function incomingCall(s){
     return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.',true]
   if(r.phase==='ended'&&s.time-r.at<8)return ['Warning ended','No incoming torpedo confirmed.']
   if(launchHold(s))return [r.phase==='miss'?'Torpedo missed Sable · No new damage':'Sable evading · Torpedo incoming',
-    'Sable cannot launch for '+launchHold(s)+'s']
+    'Evade blocks Sable’s launches · '+launchHold(s)+'s left']
 }
 
 // A short, boat-relative exterior insert. No opponent pose or simulation

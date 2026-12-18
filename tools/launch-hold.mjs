@@ -81,6 +81,7 @@ async function play(width,height,scale,name){
     assert.match(restored.target,/Order · Petrel/)
     assert.match(restored.stock,/5 torpedoes/)
     if(!baseline){
+      assert.match(row.hint,/Chart paused · .* exit selected/)
       const pattern={'evade-before':/Possible torpedo/,'close':/Incoming torpedo.*Evade within 7s/,'continue-after':/Torpedo hit Sable/,'evade-after':/Torpedo missed Sable/}
       assert.match(row.hint,pattern[name])
     }
@@ -89,8 +90,8 @@ async function play(width,height,scale,name){
     assert.match(restored.crew,/Torpedo missed Sable/)
     if(!baseline){
       assert.doesNotMatch(row.hint,/VLS 1 ready/)
-      assert.match(row.hint,/Sable cannot launch for 21s/)
-      assert.match(restored.note,/Single torpedo loaded · Manual launch/)
+      assert.match(row.hint,/Evade blocks Sable’s launches · 21s left/)
+      assert.match(restored.note,/Evade launch hold · Single torpedo loaded · Manual launch/)
       assert.ok(!await p.isVisible('#tubeMeter'))
       assert.doesNotMatch(restored.note,/Evading/)
     }

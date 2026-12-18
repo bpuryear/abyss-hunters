@@ -392,3 +392,19 @@ Run `node tools/war-preview.mjs --outgoing` at 1440×900 120% and 1920×1080 150
 ### Keep the damage heading clear
 
 [#409](https://github.com/bpuryear/abyss-hunters/issues/409) · Reviewing the [02:34 chart](evidence/sable-outgoing/continue-orders.jpg) revealed that opening Orders moved the crew heading behind Chart tools. The chart now reserves space below the button while the desk is open. Compare the [patch decision](evidence/sable-outgoing/clear.jpg) and [miss](evidence/sable-outgoing/clear-miss.jpg). The same replay checks clearance above and below the warning, button centers, unchanged saved orders and the return to the impact camera at [1440](evidence/sable-outgoing/clear-laptop.json) and [1920](evidence/sable-outgoing/clear-desktop.json). This check lets the patch decision time out. It does not test spending the kit.
+
+## Sable’s return deadline and Evade
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · #6 · #22. A reader of the [previous Continue screen](evidence/sable-outgoing/evade-title.jpg) could not place the day timer or explain the launch restriction. The chart opens paused. The selected exit can change. The captain has to finish the hold before the patrol runs out, including the last tick. A delayed departure still has the same return deadline. Evade starts a separate 45 s restriction when ordered. A miss does not reset that clock.
+
+### One second left
+
+Compare the [original](evidence/sable-return-limit/before.jpg), [revised preview](evidence/sable-return-limit/1440-title.jpg), [Orders](evidence/sable-return-limit/1440-task.jpg) and [result](evidence/sable-return-limit/1440-end.jpg). Run `npm run offline`, `node tools/faslane-deadline.mjs` and `node tools/last-watch.mjs` with separate OUT directories. For the control use BUILD pointing to ec7f3929 and `--baseline`. The [delayed departure](evidence/sable-return-limit/clock.json) starts at 08:46:40 UTC with 21 h 13 min 20 s left. The generated journal matched the prior last-second fixture byte for byte. Both [control](evidence/sable-return-limit/before.json) and [revision](evidence/sable-return-limit/last.json) resumed paused at 05:59:59. With the hold unfinished, unpausing produced the same overdue loss at 06:00, identical journal hashes and the same report after reload at 1440×900 120% and 1920×1080 100%. Concurrent browser timings do not measure target hardware.
+
+### Two readings during Evade
+
+One independent Astra 6.3 reader of the [first revision](evidence/sable-return-limit/first.jpg) identified both timers but questioned whether the menu paused them. A second saw the [paused chart preview](evidence/sable-return-limit/paused.jpg) with a separate shot still running. They understood the pause, the deadline and both torpedoes but questioned whether 40 s was the total restriction or time left. The final label says “40s left”. These were diagnostic readings of different saves. They provide no controlled preference, human result or speech validation.
+
+[Final preview](evidence/sable-return-limit/final.jpg) · [Weapons](evidence/sable-return-limit/weapons.jpg) · [Hit and miss](evidence/sable-return-limit/overlap.json) · [Launch hold](evidence/sable-return-limit/hold.json) · [Stations](evidence/sable-return-limit/stations.json)
+
+Run `node tools/incoming-overlap.mjs`, `node tools/launch-hold.mjs` and `node tools/station-time.mjs` separately. The two outgoing branches and manual launch after Evade reproduced the previous saved hashes. Both desktop sizes retained the loaded round until an explicit launch. The 1920×1080 Follow Fjord action timed out at 15 s during concurrent testing. The isolated rerun passed at both sizes with the same timeout. The 473-test run preceded the final countdown wording. The 26 focused tests rerun afterward include checks at 45, 21, 1 and 0 s. The earlier last-second replay was unaffected by the Evade copy change.
