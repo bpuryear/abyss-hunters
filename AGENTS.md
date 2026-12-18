@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Kiev’s port gallery](docs/KIEV_PORT.md) on art/kiev-port follows #471. Carry the revised flight deck, packed hull, port director retention, Photo preset and station check together. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Kiev’s starboard bow](docs/KIEV_BOW.md) on art/kiev-bow follows #470. Keep the mesh, director retention in tools/pack-naval.mjs, fleet fingerprint and Photo controls together. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Kidd’s Phalanx galleries](docs/KIDD_GALLERY.md) on art/kidd-gallery follow #469. Take the Kidd mesh, both Photo presets and escort paint together. Keep the existing motion keys and game ownership of tracking, firing and merge.
