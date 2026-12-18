@@ -116,7 +116,8 @@ export function escortDutyNote({career,seen164},event){
 // Use the same signed turn for the lead and the escort's next-step estimate.
 export function patrolTurn(group,time){
   const patrol=group?.petrel
-  if(patrol?.outerTurnAt&&time>=patrol.outerTurnAt)return -.3
+  const turnAt=group?.secondTurnAt??patrol?.outerTurnAt
+  if(turnAt&&time>=turnAt)return -.3
   return patrol?.joined&&patrol.phase==='under way'?-.3:.3
 }
 

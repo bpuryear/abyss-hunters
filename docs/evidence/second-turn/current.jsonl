@@ -1,0 +1,9 @@
+{"seed":7,"outcome":"no-fire","raw":"[118,7,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],4294306471]","jumps":0,"first":null,"peakDeg":0.3,"minCm":18,"afterCm":1529}
+{"seed":8,"outcome":"no-fire","raw":"[118,8,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2164469158]","jumps":0,"first":null,"peakDeg":0.3,"minCm":10,"afterCm":1705}
+{"seed":10,"outcome":"no-fire","raw":"[118,10,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1040489201]","jumps":0,"first":null,"peakDeg":0.3,"minCm":95,"afterCm":1335}
+{"seed":7,"outcome":"damaged","raw":"[118,7,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1306087640]","jumps":0,"first":null,"peakDeg":0.3,"minCm":19,"afterCm":1171}
+{"seed":8,"outcome":"damaged","raw":"[118,8,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1521098909]","jumps":0,"first":null,"peakDeg":0.3,"minCm":10,"afterCm":1154}
+{"seed":10,"outcome":"damaged","raw":"[118,10,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],656804490]","jumps":0,"first":null,"peakDeg":0.3,"minCm":95,"afterCm":1252}
+{"seed":7,"outcome":"sunk","raw":"[118,7,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],692335675]","jumps":0,"first":null,"peakDeg":0.3,"minCm":19,"afterCm":1171}
+{"seed":8,"outcome":"sunk","raw":"[118,8,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],302505600]","jumps":0,"first":null,"peakDeg":0.3,"minCm":10,"afterCm":1154}
+{"seed":10,"outcome":"sunk","raw":"[118,10,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2509073501]","jumps":0,"first":null,"peakDeg":0.3,"minCm":95,"afterCm":1252}

@@ -56,6 +56,9 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
       // Only the transport assignment carries a helicopter. Never put
       // Tern on two routes, or change a journal already at sea.
       if(!b.passage&&service&&larkSailing&&relief)b.passage=assignRelief(s.contacts,seed)
+      // On the return sailing Petrel is independent after any temporary
+      // cover ends. Keep the turn separate from the first day's request.
+      if(service&&b.passage&&s.contacts.some(v=>v.id==='C04'))b.passage.secondTurnAt=330
       if(b.passage)placeFleet(s)
     }
     if(mission==='pursuit'){
