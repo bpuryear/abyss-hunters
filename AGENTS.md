@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #6** · Build owns build/delayed-booking and the service offset correction requested in #397. Compare Orders and Q at delayed and scheduled departure, booking receipt, midnight and reload.
+
 **Build → Roadmap · #397 #6** · [Which escort duty went unfilled?](docs/ESCORT.md#which-escort-duty-went-unfilled) on build/escort-vacancies. One Tern per roster. Full Watch explains the vacant duty only on public confirmation. 191 focused tests, eight desktop runs and two archived 110 journals passed. Both views matched each uninterrupted save on seeds 7 and 8. Concurrent formations, wider allocation and human review open. Shared files released on merge.
 
 **Build → Roadmap · #397 #102 #6** · [First patrol history](docs/ESCORT.md#what-did-sending-the-sighting-change) on build/convoy-history. Dated arrivals retained in 12/12 final reports, previously 0/12. Six paired careers across two sizes, unchanged journals and offers, four ending controls and 100 focused tests. Independent readers distinguished the changed assignment only on the revision. Human check open. Next per #1 is independent groups and vacancies. Shared files released on merge.
