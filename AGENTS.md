@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #37 #389 #352 #6** · Build owns build/return-water, war-patrol.js, captain-flow.js and second-breach checks. Compare full hull with Drive still leaking against a sealed bay, water rising, draining and lost command. Preserve operation history and saves.
+**Build → Roadmap · #397 #37 #389 #352 #6** · [What does a full hull reading mean after a hit?](docs/ESCORT.md#what-does-a-full-hull-reading-mean-after-a-hit) on build/return-water. Separated hull integrity from open leaks and water level. Matching saves across three builds. 101 focused tests, 315 captain checks. Human comprehension open. Shared files released on merge.
 
 **Build → Roadmap · #397 #102 #22 #6** · [Can I evade before the clock returns to 4×?](docs/ESCORT.md#can-i-evade-before-the-clock-returns-to-4) on build/live-brief-evade. One maneuver, original return speed, matching journals on both desktop scales. 125 tests, 28 browser paths including controls. Visibility event simulated. Timed human responses remain open. Shared files released on merge.
 

@@ -88,7 +88,7 @@ test('Second hunt · pumps preserve both kits but leave Drive damaged at the fin
   const report=warReport(s)
   assert.equal(report.hull,100)
   assert.equal(report.service,undefined)
-  assert.equal(returnDamage(report),'At return · Drive damaged · Pumps holding · 4 kn limit')
+  assert.equal(returnDamage(report),'Drive leak · Pumps holding water at 0% · 4 kn limit')
   assert.deepEqual(report.incidents,[{at:154,line:'Torpedo hit Sable'}])
   assert.equal(displacement([...reports,report].flatMap(r=>r.sunk)),11600)
   assert.ok(tourOver([...reports,report]))

@@ -62,7 +62,14 @@ export async function secondBreach({p,delay,row,advance,use,act,capture,store,cl
   assert.equal(last.hull,pumps||patch?100:0)
   assert.equal(last.exit,pumps||patch?'East exit':null)
   assert.match(row.end,/11,600 t confirmed/)
-  const damage='At return · Drive damaged · Pumps holding · 4 kn limit'
+  const prior=process.argv.includes('--prior-water')
+  const damage=prior?'At return · Drive damaged · Pumps holding · 4 kn limit':
+    'Drive leak · Pumps holding water at 0% · 4 kn limit'
+  if(!prior&&!process.argv.includes('--control')){
+    assert.equal(row.end.split('Hull integrity 100%').length-1,pumps||patch?2:1)
+    assert.equal(row.end.includes('Drive leak'),pumps)
+    assert.equal(row.end.includes('(excludes systems)'),pumps)
+  }
   assert.equal(row.end.includes(damage),pumps&&!process.argv.includes('--control'))
   if(pumps)assert.equal(await p.locator('#newCampaignWar').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),true)
   await p.reload()

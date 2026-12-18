@@ -83,11 +83,11 @@ export function warReport(s){
   const {own,pumping}=s.battle
   const repairBays=s.result==='win'?bayNames.filter((_,i)=>openBay(own,i)):[]
   const damage=damageRecord(s)
-  if(repairBays.length){
+  if(repairBays.length||s.result==='win'&&own.water){
     damage.repairBays=repairBays
-    const {trend}=waterReadout(own,s.repairing,pumping)
+    const {trend,level}=waterReadout(own,s.repairing,pumping)
     const limit=speedLimit(s)
-    damage.atReturn={trend,pumping:!!pumping,cap:limit.cause?limit.max:null}
+    damage.atReturn={trend,level,pumping:!!pumping,cap:limit.cause?limit.max:null}
   }
   return {chart,...damage,...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }

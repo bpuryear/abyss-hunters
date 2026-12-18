@@ -262,7 +262,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
         else assert.doesNotMatch(text,/\d+\.\d{5}/)
       }
       if(!baseline){
-        assert.match(run.port,/Hull 60%/)
+        assert.match(run.port,/Hull integrity 60%/)
         assert.match(run.port,/Service delayed sailing by 2 h 46 min 40 s/)
         assert.match(run.orders,/Sailing delayed 2 h 46 min 40 s/)
         assert.match(run.orders,/21 h 13 min 20 s available/)
@@ -283,7 +283,7 @@ try{
   if(film)await play(fixtures[late?0:1],1440,900,120,'pointer')
   else for(const f of fixtures){
     await play(f,1440,900,120,'pointer')
-    await play(f,1920,1080,drive?150:100,'keyboard')
+    await play(f,1920,1080,drive||late?150:100,'keyboard')
   }
   assert.deepEqual(report.errors,[])
   report.passed=true

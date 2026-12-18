@@ -130,10 +130,28 @@ test('A pump order alone does not establish containment or a Drive fault',()=>{
   b.own.trim=1
   b.pumping=true
   const report=warReport(s)
-  assert.equal(returnDamage(report),'At return · Helm and Trim damaged · Pumps on · Water rising · 4 kn limit')
+  assert.equal(returnDamage(report),'Helm and Trim leaks · Pumps on · Water 0% rising · 4 kn limit')
   assert.ok(!('atReturn' in report.service))
   delete b.pumping
-  assert.equal(returnDamage(warReport(s)),'At return · Helm and Trim damaged · Water rising')
+  assert.equal(returnDamage(warReport(s)),'Helm and Trim leaks · Water 0% rising')
   b.own.helm=b.own.trim=0
+  assert.equal(returnDamage(warReport(s)),'')
+})
+
+test('Water held above zero differs from residual water after the last leak closes',()=>{
+  const s=startCareerPatrol('raider')
+  s.result='win'
+  const b=s.battle
+  b.own.drive=2
+  b.own.water=240
+  b.pumping=true
+  assert.equal(returnDamage(warReport(s)),'Drive leak · Pumps holding water at 40% · 4 kn limit')
+  b.own.drive=1
+  assert.equal(returnDamage(warReport(s)),'Drive leak · Pumps on · Water 40% falling · 4 kn limit')
+  b.own.drive=0
+  b.pumping=false
+  b.own.water=1
+  assert.equal(returnDamage(warReport(s)),'No open leaks · Water <1% falling')
+  s.result='loss'
   assert.equal(returnDamage(warReport(s)),'')
 })

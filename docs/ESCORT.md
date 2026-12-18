@@ -3166,3 +3166,28 @@ OUT=results/re-action node tools/brief-return.mjs --evade
 OUT=results/run-evade-hold node tools/launch-hold.mjs --late --brief-evade
 node --test live-brief.test.js incoming-watch.test.js crew-handoff.test.js launch-panel.test.js
 ```
+
+### What does a full hull reading mean after a hit?
+
+#397 #37 #389 #352 #6 · Hull integrity measures the hull alone. In this game, a torpedo can open a leak in Drive while leaving that gauge at 100%. Pumping can hold the water level at zero while the leak and its handling consequences persist. On Lynn’s second return Sable still needs repairs. A successful Patch on the same hit seals Drive. The report describes the boat at the exit, before any yard work.
+
+An independent Astra 6.3 reference review found a similar distinction in [Cold Waters](COLD_WATERS_FIELD_NOTES.md#L163). At [27:58](https://www.youtube.com/watch?v=Fz9-fw4uyWc&t=1678s) a 92% hull can coexist with no flooding. For Sable the report now uses the same level and trend as Damage control. An open bay, residual water and structural damage are separate facts. A sealed boat with water still draining retains its water reading. A trace below 1% stays visible. Unlike an open leak, a dry, sealed bay needs no extra condition line.
+
+Separate Astra readers saw one laptop report each. The [control](evidence/return-water/before.jpg) reader could not determine whether water was still rising. The [trial](evidence/return-water/trial.jpg) reader identified an open Drive leak held at 0% and a four-knot limit but questioned whether the hull gauge included Drive. That prompted a qualifier on returns with open bays.
+
+The reader of the [final report](evidence/return-water/after.jpg) explained why 100% was credible, distinguished the open leak from its water level and recognized that Drive still needed repair. This was a single-image check for each reader. Human interpretation remains unverified.
+
+[Reid at Faslane](evidence/return-water/yard.jpg) had 60% hull with a similarly contained leak, and separate work on Drive. Both [delayed departure runs](evidence/return-water/yard.json) retained the 2 h 46 min 40 s delay and the correct patrol time. The [sealed and lost branches](evidence/return-water/breach.json) were played on the trial build before the qualifier was added. Neither had an open bay at a successful exit.
+
+Reproduce with offline Chromium at 1440×900/120% and 1920×1080/150%. Use BUILD pointing at 72e7a3de's offline HTML, a separate OUT directory and append `--prior-water` to the pumps command for the control.
+
+```sh
+npm run offline
+OUT=results/wr-final node tools/second-hunt.mjs --pumps
+OUT=results/wr-yard node tools/faslane-service.mjs --late
+OUT=results/wr-breach node tools/second-hunt.mjs --breach
+node --test second-hunt.test.js reid-yard.test.js faslane-service.test.js war-*.test.js patch*.test.js integrity*.test.js speed-limit*.test.js
+node --test captain-*.test.js
+```
+
+[Final pump returns](evidence/return-water/final.json) matched the control and trial save hashes at the hit, while pumping and after return, including the [enlarged desktop report](evidence/return-water/desktop.jpg). All 101 focused checks passed on the final build. 315 captain checks passed during the wording comparison.
