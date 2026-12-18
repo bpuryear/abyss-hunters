@@ -1,0 +1,144 @@
+{
+  "sha256": "a25ea31f4b2f52270ea2a40e89767e78483320a39e88cdab39dc892bc7c9ff13",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "On hit · Single or VLS damages Kelda · Heavy sinks her (once per operation)",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "ready": {
+        "time": "00:16",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat"
+      },
+      "traffic": {
+        "time": "00:16",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single torpedo loaded · Inspecting Royal Viking Star. Select Kelda to confirm. Camera stays put. Weapons stays open for launch.",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat"
+      },
+      "damaged": {
+        "time": "00:52",
+        "task": "Sink Petrel\nDepth charges in 00:54",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Damaged · One more hit will sink her",
+        "stock": "5 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "followup": {
+        "time": "00:56",
+        "task": "Sink Petrel\nDepth charges in 00:50",
+        "helm": "SABLE · MANUAL",
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+        "stock": "5 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would sink Kelda"
+      },
+      "sunk": {
+        "time": "01:32",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "restored": {
+        "time": "01:32",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS round",
+        "cost": ""
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "On hit · Single or VLS damages Kelda · Heavy sinks her (once per operation)",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "ready": {
+        "time": "00:16",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat"
+      },
+      "traffic": {
+        "time": "00:16",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single torpedo loaded · Inspecting Royal Viking Star. Select Kelda to confirm. Camera stays put. Weapons stays open for launch.",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat"
+      },
+      "damaged": {
+        "time": "00:52",
+        "task": "Sink Petrel\nDepth charges in 00:54",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Damaged · One more hit will sink her",
+        "stock": "5 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "followup": {
+        "time": "00:56",
+        "task": "Sink Petrel\nDepth charges in 00:50",
+        "helm": "SABLE · MANUAL",
+        "target": "Target · Kelda · Secondary target",
+        "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+        "stock": "5 torpedoes · 1 VLS round",
+        "cost": "Launch uses 1 torpedo · A hit would sink Kelda"
+      },
+      "sunk": {
+        "time": "01:32",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "restored": {
+        "time": "01:32",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS round",
+        "cost": ""
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

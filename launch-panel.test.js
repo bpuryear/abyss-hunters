@@ -319,9 +319,9 @@ test('Weapons shows a live deadline only for an identified target that has not s
   b.selected='C05'
   const initial=panel(s)
   assert.equal(initial.weaponWindow.textContent,'Track · 180 s left')
-  assert.equal(initial.prepareSingle.textContent,'Prepare Single\n4 s prep')
-  assert.equal(initial.prepareHeavy.textContent,'Prepare Heavy\n24 s prep')
-  assert.equal(initial.prepareVls.textContent,'Prepare VLS\n8 s prep · 1 left')
+  assert.equal(initial.prepareSingle.textContent,'Prepare Single\n4 s prep\nDamage on hit')
+  assert.equal(initial.prepareHeavy.textContent,'Prepare Heavy\n24 s prep\nSink on hit')
+  assert.equal(initial.prepareVls.textContent,'Prepare VLS\n8 s prep · 1 left · Damage on hit')
   b.selected='P8'
   assert.ok(panel(s).weaponWindow.hidden)
   b.selected='C05'
@@ -822,4 +822,29 @@ for(const outcome of ['sunk','under repair','available'])test('VLS eligibility w
   assert.ok(panel(s).prepareVls.disabled)
   b.selected=null
   assert.equal(panel(s).prepareVls.disabled,outcome!=='available')
+})
+
+test('preparation compares remaining hits, crew time and manual launch without issuing an order',()=>{
+  const s=startCareerPatrol('pursuit',true),b=s.battle
+  assert.doesNotMatch(panel(s).prepareSingle.textContent,/on hit/)
+  b.selected='C05'
+  const read=()=>panel(s).tubeNote.textContent
+  assert.match(read(),/Two hits with Single sink Kelda. VLS can replace one.*Prep waits for resume. Launch manually/)
+  assert.doesNotMatch(panel(s,false,'F',false).tubeNote.textContent,/resume/)
+  assert.doesNotMatch(panel(s,true).prepareVls.textContent,/on hit/)
+  b.ammo=1
+  assert.match(read(),/One Single hit plus one VLS hit sinks Kelda/)
+  b.vlsSpent=true
+  assert.match(read(),/last Single leaves Kelda afloat.*Heavy spends/)
+  b.career.heavySpent=true
+  assert.doesNotMatch(read(),/Heavy|Two hits/)
+  b.vlsSpent=false
+  b.ammo=0
+  assert.match(read(),/One VLS hit leaves Kelda afloat/)
+  assert.doesNotMatch(panel(s).prepareSingle.textContent,/on hit/)
+  assert.match(panel(s).prepareVls.textContent,/Damage on hit/)
+  b.reportUntil.C05=s.time+8
+  assert.doesNotMatch(panel(s).prepareVls.textContent,/on hit/)
+  assert.match(read(),/Track too short/)
+  assert.equal(b.prepared,undefined)
 })

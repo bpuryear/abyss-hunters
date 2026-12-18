@@ -54,6 +54,8 @@ async function play(width,height,scale){
     const data=run[name]=await p.evaluate(()=>{
       const read=sel=>document.querySelector(sel).innerText
       return {time:read('#clock'),task:read('#patrolTaskNow'),helm:read('.helmIdentity'),
+        rounds:[...document.querySelectorAll('#tubePanel [data-act^=prepare]:enabled:not([hidden])')].map(b=>b.innerText),
+        overflow:document.querySelector('#weaponDrawer').scrollHeight-document.querySelector('#weaponDrawer').clientHeight,
         target:read('#weaponTarget'),note:read('#tubeNote'),stock:read('#tubeStatus'),cost:read('#launchCost')}
     })
     console.log(width,name,data)
@@ -71,7 +73,11 @@ async function play(width,height,scale){
     await use('#contactToggle')
     await use('[data-unit=C05]')
     await sample('selected')
-    if(!baseline)assert.match(run.selected.note,/Single or VLS damages Kelda/)
+    if(!baseline){
+      assert.match(run.selected.note,/Two hits with Single sink Kelda. VLS can replace one.*Prep waits for resume. Launch manually/)
+      assert.equal(run.selected.overflow,0)
+      assert.deepEqual(run.selected.rounds.map(label=>label.match(/(Damage|Sink) on hit$/)?.[0]),['Damage on hit','Sink on hit','Damage on hit'])
+    }
     for(const round of [1,2]){
       await use('[data-act=prepareSingle]')
       await advance(4)
@@ -92,6 +98,11 @@ async function play(width,height,scale){
       assert.equal(await p.textContent('#launchCost'),'')
       await advance(36)
       await sample(round===1?'damaged':'sunk')
+    }
+    if(!baseline){
+      assert.equal(run.damaged.overflow,0)
+      assert.equal(run.damaged.rounds.length,3)
+      assert.ok(run.damaged.rounds.every(label=>label.endsWith('Sink on hit')))
     }
     assert.equal(run.sunk.time,'01:32')
     assert.match(run.damaged.task,/Depth charges in 00:54/i)

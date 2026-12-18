@@ -18,10 +18,30 @@ const launchCost={
   heavy:'Launch uses 1 torpedo + the Heavy upgrade',
   vls:'Launch uses 1 VLS round'
 }
-function hitEffect(s,v,kind){
+function hitResult(s,v,kind){
   if(!available(s,v,kind)||!(s.battle.reportUntil?.[v.id]>s.time))return ''
   if(v.loss!==0&&v.loss!==1)return ''
-  return v.loss||kind==='heavy'?' · A hit would sink '+v.name:' · A hit would leave '+v.name+' damaged and afloat'
+  return v.loss||kind==='heavy'?'Sink':'Damage'
+}
+function hitEffect(s,v,kind){
+  const result=hitResult(s,v,kind)
+  if(!result)return ''
+  return result==='Sink'?' · A hit would sink '+v.name:' · A hit would leave '+v.name+' damaged and afloat'
+}
+// Compare only stores Sable can use against the inspected track. A
+// second light hit may need to come from the other magazine.
+function roundAdvice(s,v,paused){
+  const {ammo}=s.battle
+  const vertical=available(s,v,'vls')
+  const heavy=available(s,v,'heavy')
+  let effect
+  if(v.loss)effect='Damaged · One more hit sinks '+v.name+'.'
+  else if(!ammo)effect='One VLS hit leaves '+v.name+' afloat.'
+  else if(ammo===1)effect=vertical?'One Single hit plus one VLS hit sinks '+v.name+'.':
+    'Your last Single leaves '+v.name+' afloat.'
+  else effect='Two hits with Single sink '+v.name+'.'+(vertical?' VLS can replace one.':'')
+  const cost=heavy?' Heavy spends your only upgrade.':''
+  return effect+cost+(paused?' Prep waits for resume.':'')+' Launch manually.'
 }
 const inventoryEffect={single:' · One hit',heavy:' · Two hits',vls:' · One surface hit'}
 function roundCost(kind,b,effect=''){
@@ -432,6 +452,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
       else caption+=' · 1 left'
       if(!offered)button.title=caption
     }
+    if(!inventory&&!button.disabled){
+      const result=hitResult(s,v,kind)
+      if(result)caption+=(kind==='vls'?' · ':'\n')+result+' on hit'
+    }
     const action=scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':
       offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+'\u00a0s':caption
     text(button,(chosen&&button.disabled?'◆ ':'')+action)
@@ -502,10 +526,6 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(choiceTooShort)note=names[b.choice]+' · Track too short'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+roundCost(b.choice,b,hitEffect(s,v,b.choice))
-  else if(v.loss)note='Damaged · One more hit will sink her'
-  else {
-    const light=available(s,v,'vls')?(b.ammo?'Single or VLS':'VLS'):'Single'
-    note='On hit · '+light+' damages '+v.name+(!available(s,v,'heavy')?'':' · Heavy sinks her (once per operation)')
-  }
+  else note=roundAdvice(s,v,paused)
   text($('tubeNote'),note)
 }

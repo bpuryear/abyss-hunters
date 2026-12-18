@@ -176,6 +176,11 @@ async function play(width,height,scale,delay,mode='chart'){
       await use('[data-unit=C04]')
       await use('#ownWeapons')
       assert.match(await text('#weaponDrawer'),/Heavy spent/)
+      if(process.argv.includes('--orders')){
+        row.preview=await text('#tubeNote')
+        assert.match(row.preview,/Two hits with Single sink Petrel.*Prep waits for resume. Launch manually/)
+        assert.equal(await p.locator('#weaponDrawer').evaluate(el=>el.scrollHeight-el.clientHeight),0)
+      }
       await shot('contact')
     }
     for(const t of camera?[92+delay]:[52,92+delay]){
@@ -183,6 +188,10 @@ async function play(width,height,scale,delay,mode='chart'){
       if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
       await act('prepareSingle')
       if(process.argv.includes('--orders')){
+        await p.clock.fastForward(5000)
+        assert.equal(await text('#clock'),'00:48')
+        row.waiting=await text('#weaponDrawer')
+        assert.match(row.waiting,/Preparing · 4 s/)
         await advance(t)
         assert.ok(await p.locator('[data-act=fire]:visible').isEnabled())
         row.ready=await text('#weaponDrawer')
