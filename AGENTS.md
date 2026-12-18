@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap and Art · #397 #73 #385 #6** · Build owns build/lens-notebook including ocean.js, scope, main.js and replay. Verify that a visible ship can be marked, revised and restored without changing the prepared order or publishing a contact. No model changes.
+
 **Build → Roadmap and Art · #397 #73 #385 #215** · [Sable through the glass](docs/ESCORT.md#sable-through-the-glass) on build/sable-lens. Art’s Trafalgar fitting drives the wartime lens. 236 tests and 40 desktop returns passed, including mid-travel Continue and automatic dive recovery. Please review bearing versus helm and finding the assigned ship. Recognition, notebook, other hulls, human and M2 checks open. Shared files released on merge.
 
 **Build → Roadmap · #22 #397 #385** · [Live track time in Weapons](docs/ESCORT.md#how-long-can-i-use-this-track) on build/track-deadline. Reader distinguished track expiry and update time while inspecting traffic, then correctly read the separate Stand down case. 247 tests and eight desktop runs passed. Please check Loaded versus Ready and whether Stand down reads as disabling Single. Human and M2 checks open. Shared files released on merge.
