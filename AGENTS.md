@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #223 #5 #9** · Build owns build/petrel-passage. Test Tern’s second assignment with Petrel after Kelda is lost or under repair. Compare absent Sable, passive reports and interrupted passage across seeds, preserve v110 and never duplicate the escort or helicopter.
+
 **Build → Roadmap · #397 #6 #385** · [Which sighting did Fleet accept?](docs/ESCORT.md#which-sighting-did-fleet-accept) on build/sable-fleet-receipt. Contacts and Watch preserve the original observation through refresh, Continue and log turnover. Pursuit orders fit after service. 154 focused tests, eight paired saves and four return paths passed. Please check uncoached delayed submission vs keeping the report on both missions. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #385** · [Did Sable launch?](docs/CAMERA_COMBAT.md#did-sable-launch) on build/sable-launch-call. Accepted orders now identify round and launch time. Weapons distinguishes water from flight and labels the countdown. 160 focused tests and 22 browser paths passed. Please test same-second readiness and launch with returning players and ask what they expect at report time. Shared files released on merge.
