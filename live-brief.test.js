@@ -1,3 +1,4 @@
+import {battleAdvice} from './launch-panel.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -57,4 +58,63 @@ test('legacy single-target orders and depleted stores give no unusable advice',(
   assert.deepEqual(remainingPatrolTargets(s),['C04'])
   b.ammo=0
   assert.match(weaponBrief(s)[0],/No compatible rounds/)
+})
+
+function savedBattle(file){
+  const raw=readFileSync(new URL('./docs/evidence/'+file+'.json',import.meta.url),'utf8')
+  return loadCaptain({getItem:()=>raw}).replay.state
+}
+function briefing(s){
+  const {alert,lines}=battleAdvice(s)
+  return [alert?.title,alert?.detail,...lines].join(' ')
+}
+
+for(const file of ['escort-choice/early-before','watch-hunt/before']){
+  test('Break off distinguishes a prepared round from a launched one · '+file,()=>{
+    const s=savedBattle(file)
+    assert.ok(order(s,'prepare','single'))
+    assert.match(briefing(s),/cancels preparation/i)
+    for(let i=0;i<4;i++){step(s);respond(s)}
+    assert.ok(order(s,'fire'))
+    const before=structuredClone(s)
+    assert.match(briefing(s),/weapons? (in flight )?continue/i)
+    assert.doesNotMatch(briefing(s),/cancels preparation|prepare a round/i)
+    assert.deepEqual(s,before)
+    assert.ok(order(s,'breakOff'))
+    assert.match(briefing(s),/Hold fire until port/)
+    assert.ok(s.battle.pending)
+  })
+}
+
+test('helicopter intent waits for Fleet, then replaces the launch hold as the decision',()=>{
+  const s=savedBattle('flight-watch/before')
+  assert.doesNotMatch(briefing(s),/helicopter/i)
+  step(s);respond(s)
+  assert.match(briefing(s),/Helicopter overhead.*Intent unknown/)
+  assert.doesNotMatch(briefing(s),/hunt|Break off/i)
+  while(s.time<144){step(s);respond(s)}
+  // Construct the overlap with a surviving launch restriction.
+  s.battle.incoming={phase:'miss',at:142,resume:155}
+  const {alert,lines}=battleAdvice(s)
+  assert.match(alert.title,/Helicopter hunting/)
+  assert.match(lines.join(' '),/missed Sable.*11s left/)
+  s.battle.incoming={phase:'confirmed',confirmed:140}
+  assert.match(battleAdvice(s).alert.title,/Incoming torpedo/)
+})
+
+test('patch decision precedes a hunt without concealing the helicopter',()=>{
+  const s=startCareerPatrol('raider')
+  function until(t){while(s.time<t){step(s);respond(s)}}
+  assert.ok(order(s,'survey','Sonar'))
+  until(12)
+  s.battle.selected='C05'
+  assert.ok(order(s,'prepare','single'))
+  // Delay launch so one second of the repair window overlaps Fleet's report.
+  until(37)
+  assert.ok(order(s,'fire'))
+  until(144)
+  const {alert,lines}=battleAdvice(s)
+  assert.match(alert.title,/Drive patch/)
+  assert.match(lines.join(' '),/Helicopter hunting.*patch decision first/)
+  assert.doesNotMatch(briefing(s),/Break off/)
 })

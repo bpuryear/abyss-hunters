@@ -1,9 +1,7 @@
 import {patchWater} from './damage-sheet.js'
 import {crewAssignment,waterReadout} from './integrity.js'
 import {canViewFlight} from './flight-pass.js'
-import {incomingCall} from './incoming-watch.js'
-import {flightCall} from './flight-watch.js'
-import {escortCall} from './escort-response.js'
+import {crewCalls} from './crew-call.js'
 import {patchBlocked,patchCause,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 import {forecast} from './sim.js'
@@ -36,19 +34,7 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     $('waterPatch').textContent='Patch · '+water.patch
     $('waterSkip').textContent='Skip · '+water.skip
   }
-  const flight=flightCall(s)
-  const incoming=incomingCall(s)
-  let call=incoming?.[2]?incoming:escortCall(s)??incoming??flight
-  let secondary
-  // After a miss, the launch hold can outlast the entire flight.
-  // Keep both reports visible and give a live decision first place.
-  if(incoming&&flight&&call===incoming&&s.battle.incoming.phase==='miss'){
-    secondary=flight
-    if(flight[2]){
-      call=flight
-      secondary=incoming
-    }
-  }
+  const {call,secondary,flight,incoming}=crewCalls(s)
   const evade=act('evade')
   const view=act('viewIncoming')
   const observe=act('viewFlight')

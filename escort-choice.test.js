@@ -1,3 +1,4 @@
+import {battleAdvice} from './launch-panel.js'
 import {threatCue} from './crew-audio.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -331,7 +332,7 @@ test('Continue changes the escort warning only when Sable hears the splash',()=>
   until(88)
   assert.match(preview(s),/18s · Charges in the water.*Break off ends attacks this patrol/)
   issue('breakOff')
-  assert.match(preview(s),/Breaking off · 18s/)
+  assert.match(preview(s),/Breaking off · 18s to burst/)
   assert.doesNotMatch(preview(s),/Near miss|Break off ends|hit Sable/)
   until(106)
   assert.match(preview(s),/Near miss/)
@@ -351,6 +352,7 @@ test('A follow-up interrupts the charges without lifting the launch restriction'
   issue('breakOff')
   until(92)
   assert.match(preview(s),/Escort response interrupted[\s\S]*Hold fire until port/)
+  assert.match(battleAdvice(s).lines.join(' '),/Escort response interrupted.*Hold fire until port/)
 })
 
 test('Continue separates the current breach, unknown aircraft and confirmed hunt',()=>{

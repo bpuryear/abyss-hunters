@@ -1,5 +1,6 @@
 import {patchCause,patchOffer,patchBlocked,patchSeconds} from './patch.js'
-import {incomingCall,evadeSeconds,launchHold} from './incoming-watch.js'
+import {crewCalls} from './crew-call.js'
+import {evadeSeconds,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
 import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from './captain-watch.js'
@@ -66,7 +67,8 @@ export function preparedSummary(s,horizon=0){
 // Use the crew's published warning and the order's own report, even when
 // the captain has another contact selected. Evade never fires a loaded tube.
 export function battleAdvice(s){
-  const b=s.battle,warning=incomingCall(s)
+  const b=s.battle
+  const {call,secondary,incoming,flight,escort}=crewCalls(s)
   const lines=[]
   const offer=patchOffer(s)
   let alert
@@ -75,15 +77,28 @@ export function battleAdvice(s){
     const left=Math.min(offer.left,Math.max(0,s.deadline-s.time))
     alert={tone:'danger',title:patchCause(b)+' · '+job+' · '+left+' s left',
       detail:(offer.unsafe?'':'Patch takes '+patchSeconds+'s. ')+'Skip or timeout keeps the kit.'}
-    if(warning)lines.push(warning[0]+' · '+(warning[2]?'Resolve the patch decision first.':warning[1]))
-  }else if(warning){
-    const [title,detail,decision]=warning
-    if(decision)alert={tone:'danger',title,detail:detail+' On the chart, Evade works while paused and blocks fire for '+evadeSeconds+'s.'}
-    else if(launchHold(s))alert={tone:'hold',title,detail}
+    if(call)lines.push(call[0]+' · '+(call[2]?'Resolve the patch decision first.':call[1]))
+  }else if(call){
+    const [title,detail,decision]=call
+    if(decision){
+      const cost=call===incoming?' On the chart, Evade works while paused and blocks fire for '+evadeSeconds+'s.':
+        ' Withdrawal blocks fire until port.'
+      alert={tone:'danger',title,detail:detail+cost}
+    }else if((call===incoming&&launchHold(s))||(call===flight&&b.flight.phase==='hunt')||
+      (call===escort&&b.response.withdrawn&&!b.response.outcome))alert={tone:'hold',title,detail}
     else lines.push(title+' · '+detail)
   }
-  if(holdingFire(b))return {alert,lines:lines.concat(weaponBrief(s))}
-  const horizon=!offer&&warning?.[2]?evadeSeconds:launchHold(s)
+  if(secondary)lines.push(secondary.slice(0,2).join(' · '))
+  // An escort warning can take the first slot during an existing launch hold.
+  if(launchHold(s)&&incoming!==call&&incoming!==secondary)lines.push(incoming.slice(0,2).join(' · '))
+  if(holdingFire(b)){
+    // A launched follow-up can end the threat without reversing Break off.
+    const escortHold=escort&&call===escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'
+    const flightHold=flight&&call===flight&&b.flight.phase==='hunt'
+    if(!escortHold&&!flightHold)lines.push(...weaponBrief(s))
+    return {alert,lines}
+  }
+  const horizon=!offer&&incoming?.[2]?evadeSeconds:launchHold(s)
   const summary=preparedSummary(s,horizon)
   if(summary){
     const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
