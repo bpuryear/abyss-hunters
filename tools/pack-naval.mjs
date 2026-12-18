@@ -52,11 +52,16 @@ for(const unit of navalRegister){
     pieces.get(r).expandByPoint(pt.fromBufferAttribute(p,i))
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
-  const cutoff=Math.min(1.2,unit.length*.013)
+  const carrier=unit.model==='nimitz'
+  const cutoff=carrier?2.4:Math.min(1.2,unit.length*.013)
+  const bearing=geo.attributes._battery
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
-    const batch=Math.max(size.x,size.y,size.z)>cutoff?large:small
+    // Keep all six mounts intact in the 650–900 m band, where the
+    // carrier uses the reduced hull but the bearings still animate.
+    const keep=carrier&&bearing.getX(idx[i])>0
+    const batch=keep||Math.max(size.x,size.y,size.z)>cutoff?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
   geo.setIndex(large.concat(small))

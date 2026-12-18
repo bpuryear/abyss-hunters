@@ -19,7 +19,7 @@ export function navalModel(unit){
   if(asset.batteries)deckBatteries(root,hull,asset.batteries)
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
-  const cloth=asset.pin&&pennant(asset.pin,unit.model==='ticonderoga')
+  const cloth=asset.pin&&pennant(asset.pin,['ticonderoga','nimitz'].includes(unit.model))
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     root.add(cloth.mesh)

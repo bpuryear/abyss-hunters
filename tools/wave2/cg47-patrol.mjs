@@ -1,15 +1,16 @@
-// node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47
+// node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {chromium} from 'playwright-core'
 
-const [file,out]=process.argv.slice(2)
+const [file,out,model='ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-const {ticonderoga:asset}=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
+assert.ok(['nimitz','ticonderoga'].includes(model))
+const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
-assert.equal(ranges.length,asset.batteries?8:0) // Original model has only the pennant.
+assert.equal(ranges.length,asset.batteries?(model==='nimitz'?12:8):0) // Original model has only the pennant.
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -21,7 +22,7 @@ try{
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   // Hash local vertices passed to the renderer, independent of heading or camera.
-  await p.addInitScript(ranges=>{
+  await p.addInitScript(({ranges,model})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -30,7 +31,7 @@ try{
         const {frame,triangles}=r.info.render
         const result=draw.apply(this,arguments)
         const ship=m.parent
-        if(ship?.userData.naval!=='ticonderoga'||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
+        if(ship?.userData.naval!==model||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
         if(window.ship?.frame!==frame)window.ship={frame,position:ship.position.toArray(),
           eye:ship.worldToLocal(camera.position.clone()).toArray(),cloth:null}
         const a=g.attributes.position.array,bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
@@ -47,7 +48,7 @@ try{
         return result
       }
     })
-  },ranges)
+  },{ranges,model})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -60,7 +61,7 @@ try{
     await use('#stationsToggle')
     await p.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
     const row=p.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
-    assert.match(await row.innerText(),/Ticonderoga/i)
+    assert.ok((await row.innerText()).toLowerCase().includes(model))
     await row.press('Enter')
     if(await p.isVisible('#patrolDesk'))await key('Escape')
   }
@@ -79,7 +80,7 @@ try{
   await use('#newPatrol')
   await use('[data-act=planner]')
   await use('[data-mission=drill]')
-  await p.selectOption('#transitHull','transit-ticonderoga')
+  await p.selectOption('#transitHull','transit-'+model)
   await use('#advancedPlan')
   await p.fill('#encounterNumber','4')
   await use('#advancedPlan')
@@ -103,7 +104,7 @@ try{
     await p.selectOption('#orbit',angle)
     if(angle==='beam'){
       await tick()
-      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-490})
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-360})
     }
     assert.deepEqual((await frame(angle)).parts,moving.parts)
   }
@@ -123,7 +124,7 @@ try{
   await p.waitForSelector(resume)
   const journal=()=>p.evaluate(()=>localStorage.getItem('abyss.single.1'))
   const saved=await journal()
-  assert.ok(saved.includes('transit-ticonderoga'))
+  assert.ok(saved.includes('transit-'+model))
   console.log('journal',createHash('sha256').update(saved).digest('hex'))
   await p.evaluate(()=>localStorage.setItem('options','{"quality":"economy"}'))
   await p.reload()

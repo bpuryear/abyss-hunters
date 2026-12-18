@@ -20,9 +20,10 @@ for(const unit of waveTwo){
   const {scene,animations}=await loader.parseAsync(Uint8Array.from(readFileSync(file)).buffer,'')
   const cloth=scene.children.find(c=>c.morphTargetInfluences)
   assert.equal(animations.length,1)
-  const duration=unit.model==='ticonderoga'?12:2
+  const mounts={ticonderoga:4,nimitz:6}[unit.model]??0
+  const duration=mounts?12:2
   assert.equal(animations[0].duration,duration)
-  if(duration===12)assert.equal(animations[0].tracks.filter(t=>t.name.endsWith('.quaternion')).length,8)
+  if(duration===12)assert.equal(animations[0].tracks.filter(t=>t.name.endsWith('.quaternion')).length,mounts*2)
   assert.equal(cloth.morphTargetInfluences.length,15)
   const game=navalModel(unit),flag=game.children[1]
   assert.ok(flag.position.distanceTo(cloth.position)<1e-4)
