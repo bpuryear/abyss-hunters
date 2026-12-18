@@ -2133,3 +2133,25 @@ node --test --test-concurrency=2 launch-panel.test.js war-*.test.js vls*.test.js
 ```
 
 166 focused tests and [two contact inspections](evidence/launch-clock/contacts.json) also passed. An independent keyboard pilot found a separate focus problem [#451](https://github.com/bpuryear/abyss-hunters/issues/451). From the paused 00:20 VLS launch, [W opened the camera](evidence/launch-clock/track.jpg) and focused Weapons. [Space reopened the drawer](evidence/launch-clock/later.jpg) and the report remained 00:24 away five seconds later. Awaiting roadmap review.
+
+## Can I resume from the weapon camera?
+
+[#451](https://github.com/bpuryear/abyss-hunters/issues/451) · From Sable’s paused Weapons drawer, W closes the drawer to track the outgoing round and transfers focus to the top pause control. Space or Enter activates that button. Clicking Track weapon keeps focus on the camera button, where Space returns to Sable. Esc still closes Weapons to its opener. Focus transfers before the ocean loads so a later Tab takes precedence. The lens retains its own return path.
+
+This follows the [WAI button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) for a context change and the existing patrol rate chooser. The distinction between the torpedo timer and camera in [Silent Hunter III, pp. 18 and 28](https://store.steampowered.com/manual/15210/) is useful here. The input behavior is specific to Sable.
+
+Two independent Astra 6.3 readers each saw one unlabeled capture. The [control reader](evidence/track-resume/before.jpg) predicted Weapons with uncertainty about a global shortcut. The [revised reader](evidence/track-resume/after.jpg) predicted resume at 1× but questioned whether the outline indicated focus or just pause status. Both identified Sable as the controlled boat. Both predictions matched the respective builds. This is a change in behavior. Human discoverability, speech and competitive advantage remain unmeasured.
+
+Build with `npm run build && npm run offline`. The separate offline control is adf4bd3e. The delay test holds the ocean import in the split build and moves focus with Tab before releasing it.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/track-control node tools/track-resume.mjs --baseline
+OUT=results/track-new node tools/track-resume.mjs
+OUT=results/track-delay node tools/track-resume.mjs --delay
+OUT=results/resume-lens node tools/lens-launch.mjs
+node --test --test-concurrency=2 launch-panel.test.js *weapon*.test.js wake*.test.js contact-watch.test.js live-brief.test.js incoming-*.test.js
+```
+
+At 1440×900/120% and 1920×1080/150%, the [control](evidence/track-resume/control.json) reopened Weapons after Space on both W and pointer entry. The [revised build](evidence/track-resume/revised.json) resumed after W and returned to Sable after pointer entry. Both builds accepted X as a remapped pause key and preserved running time. All eight paired journal hashes matched after advancing one second and returning home. Each saved journal contained one launch and the expected pending weapon. Both [delayed imports](evidence/track-resume/delay.json) preserved Tab to rate. The [lens tests](evidence/track-resume/lens.json) matched the previous saves at 1440×900/120% and 1920×1080/100%. 129 focused tests passed.
+
+An independent keyboard pilot repeated the original VLS sequence and [advanced the camera](evidence/track-resume/pilot.jpg) from 00:20 to 00:21 with Space. The [1920 run](evidence/track-resume/advanced.jpg) also showed 23 seconds left. These are simulated clock checks in Chromium, with no hardware performance claim.

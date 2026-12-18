@@ -511,10 +511,11 @@ function showCrewCaption(label){
     showQuickHint()
   },3000)
 }
-function setWeapons(open){
+function setWeapons(open,returnFocus=$('ownWeapons')){
   $('weaponDrawer').hidden=!open
   $('ownWeapons').setAttribute('aria-expanded',String(open))
-  $(open?'closeWeapons':'ownWeapons').focus({preventScroll:true})
+  const focus=open?$('closeWeapons'):returnFocus
+  focus.focus({preventScroll:true})
 }
 $('centerSable').onclick=()=>returnToSable()
 $('ownWeapons').onclick=()=>$('boatCommand').hidden?desk.weapons():setWeapons($('weaponDrawer').hidden)
@@ -3204,7 +3205,15 @@ const actions={
     if(scope.active)scope.follow()
     else manualCamera()
     const fromDesk=$('patrolDesk').contains(document.activeElement)
-    if(!$('weaponDrawer').hidden)setWeapons(false)
+    const drawer=$('weaponDrawer')
+    if(!drawer.hidden){
+      // W retires the focused launch controls. Hand off before loading the
+      // ocean so a later Tab wins, and keep native camera clicks on camera.
+      const active=document.activeElement
+      const resume=paused&&s.battle.committed&&!scope.following&&drawer.contains(active)
+      const camera=active===act('trackWeapon')
+      setWeapons(false,resume?act('pause'):camera?active:$('ownWeapons'))
+    }
     desk.close(fromDesk)
     wakeCamera=true
     // Transfer focus from Orders only if the player left it there.

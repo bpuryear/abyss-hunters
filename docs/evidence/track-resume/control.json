@@ -1,0 +1,313 @@
+{
+  "baseline": true,
+  "sha256": "f64d0296f5ef20ba08e976ab211509c6b55062af91e143c66dffe37e74ac7300",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "kind": "vls",
+      "mode": "keyboard",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "space": {
+        "focus": "closeWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": true
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:21",
+        "paused": false,
+        "plan": "00:23 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "save": "77c0da90b2513efe094a4030b08f31e89f81c7a5156aebe32103aa10ce7bc1d7"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "kind": "vls",
+      "mode": "pointer",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "space": {
+        "focus": "closeWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": true
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:21",
+        "paused": false,
+        "plan": "00:23 to report",
+        "view": "Track weapon [W]",
+        "drawer": false
+      },
+      "save": "77c0da90b2513efe094a4030b08f31e89f81c7a5156aebe32103aa10ce7bc1d7"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "kind": "single",
+      "mode": "remap",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "space": {
+        "focus": "ownWeapons",
+        "time": "00:16",
+        "paused": false,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "advanced": {
+        "focus": "ownWeapons",
+        "time": "00:17",
+        "paused": false,
+        "plan": "00:35 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "save": "287c3c4ccfb0a5a5b636f50f86dc815b4c8649585eee3309f6bc67fcdcb97b65"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "kind": "single",
+      "mode": "running",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:16",
+        "paused": false,
+        "plan": "00:36 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:16",
+        "paused": false,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "advanced": {
+        "focus": "ownWeapons",
+        "time": "00:17",
+        "paused": false,
+        "plan": "00:35 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "save": "287c3c4ccfb0a5a5b636f50f86dc815b4c8649585eee3309f6bc67fcdcb97b65"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "kind": "vls",
+      "mode": "keyboard",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "space": {
+        "focus": "closeWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": true
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:21",
+        "paused": false,
+        "plan": "00:23 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "save": "77c0da90b2513efe094a4030b08f31e89f81c7a5156aebe32103aa10ce7bc1d7"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "kind": "vls",
+      "mode": "pointer",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "space": {
+        "focus": "closeWeapons",
+        "time": "00:20",
+        "paused": true,
+        "plan": "00:24 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": true
+      },
+      "advanced": {
+        "focus": "pause",
+        "time": "00:21",
+        "paused": false,
+        "plan": "00:23 to report",
+        "view": "Track weapon [W]",
+        "drawer": false
+      },
+      "save": "77c0da90b2513efe094a4030b08f31e89f81c7a5156aebe32103aa10ce7bc1d7"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "kind": "single",
+      "mode": "remap",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:16",
+        "paused": true,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "space": {
+        "focus": "ownWeapons",
+        "time": "00:16",
+        "paused": false,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "advanced": {
+        "focus": "ownWeapons",
+        "time": "00:17",
+        "paused": false,
+        "plan": "00:35 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "save": "287c3c4ccfb0a5a5b636f50f86dc815b4c8649585eee3309f6bc67fcdcb97b65"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "kind": "single",
+      "mode": "running",
+      "fired": {
+        "focus": "weaponTarget",
+        "time": "00:16",
+        "paused": false,
+        "plan": "00:36 to report",
+        "view": "Track weapon [W]",
+        "drawer": true
+      },
+      "camera": {
+        "focus": "ownWeapons",
+        "time": "00:16",
+        "paused": false,
+        "plan": "00:36 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "advanced": {
+        "focus": "ownWeapons",
+        "time": "00:17",
+        "paused": false,
+        "plan": "00:35 to report",
+        "view": "Return to Sable [Home]",
+        "drawer": false
+      },
+      "save": "287c3c4ccfb0a5a5b636f50f86dc815b4c8649585eee3309f6bc67fcdcb97b65"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
