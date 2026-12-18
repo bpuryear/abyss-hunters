@@ -198,7 +198,7 @@ try{
       trial.ready=await status()
       assert.equal(trial.ready.helm,'Ready · Kelda')
       assert.equal(trial.ready.ammo,inventory)
-      if(!baseline)assert.equal(trial.ready.note,name+' · Ready to launch')
+      if(!baseline)assert.equal(trial.ready.note,name+' · Ready to launch'+(priorReady?'':' · Launch keeps time paused'))
       assert.ok(await p.isEnabled(act('fire')))
       // Let the clock run past Ready. Only a separate launch may debit stock.
       await advance(1)

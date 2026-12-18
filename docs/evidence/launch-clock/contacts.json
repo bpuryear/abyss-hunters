@@ -1,0 +1,361 @@
+{
+  "baseline": false,
+  "sha256": "f64d0296f5ef20ba08e976ab211509c6b55062af91e143c66dffe37e74ac7300",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nHeavy chosen. No weapon prepared. Select a live contact in Contacts.\nLaunch uses 1 torpedo + the Heavy upgrade · Two hits · Once across both patrols\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "expiry": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Kelda\nTrack · 24 s left\nUse Contacts to update this track before it expires.\nPrepare Single\n4 s prep\n◆ Heavy · Need >24 s\nPrepare VLS\n8 s prep · 1 left",
+      "Heavy": {
+        "running": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Preparing · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "weaponTarget",
+        "reselected": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:24",
+          "helm": "Prep 1 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:25",
+          "helm": "Ready · Kelda",
+          "note": "Heavy · Ready to launch · Launch keeps time paused",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "launched": {
+          "time": "03:26",
+          "helm": "In water",
+          "note": "Heavy torpedo in water · Resume time for report",
+          "order": "Launched at Kelda",
+          "ammo": "5 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:25",
+          "helm": "Loaded · Kelda",
+          "note": "Heavy torpedo loaded · Reselect to enable launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Heavy-running": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 173 s left\nSelect Kelda in Contacts\nHeavy · Preparing · Manual launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+      "Heavy-inspection": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 173 s left\nSelect Kelda in Contacts\nHeavy · Paused with game · Manual launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+      "Heavy-ready": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 156 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+      "Heavy-enabled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 156 s left\nHeavy · Ready to launch · Launch keeps time paused\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round\nLaunch · Kelda",
+      "Vls": {
+        "running": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Preparing · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "weaponTarget",
+        "reselected": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:32",
+          "helm": "Prep 1 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:33",
+          "helm": "Ready · Kelda",
+          "note": "VLS · Ready to launch · Launch keeps time paused",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "launched": {
+          "time": "03:34",
+          "helm": "In flight",
+          "note": "VLS in flight · Resume time for report",
+          "order": "Launched at Kelda",
+          "ammo": "6 torpedoes · 0 VLS rounds",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:33",
+          "helm": "Loaded · Kelda",
+          "note": "VLS loaded · Reselect to enable launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Vls-running": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 153 s left\nSelect Kelda in Contacts\nVLS · Preparing · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round",
+      "Vls-inspection": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 153 s left\nSelect Kelda in Contacts\nVLS · Paused with game · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round",
+      "Vls-ready": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 148 s left\nSelect Kelda in Contacts\nVLS loaded · Reselect to enable launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round",
+      "Vls-enabled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 148 s left\nVLS · Ready to launch · Launch keeps time paused\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nLaunch · Kelda",
+      "protected": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Traffic\nProtected traffic · Hold fire\nKelda · VLS stood down by captain · Round retained",
+      "helm": "Center",
+      "camera": "own",
+      "expired": {
+        "time": "03:12",
+        "helm": "Standby",
+        "note": "Protected traffic · Hold fire",
+        "order": "Selected · Traffic",
+        "ammo": "6 torpedoes · 1 VLS round",
+        "camera": "own",
+        "selected": "P8"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nHeavy chosen. No weapon prepared. Select a live contact in Contacts.\nLaunch uses 1 torpedo + the Heavy upgrade · Two hits · Once across both patrols\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "expiry": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Kelda\nTrack · 24 s left\nUse Contacts to update this track before it expires.\nPrepare Single\n4 s prep\n◆ Heavy · Need >24 s\nPrepare VLS\n8 s prep · 1 left",
+      "Heavy": {
+        "running": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Preparing · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "weaponTarget",
+        "reselected": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:08",
+          "helm": "Prep 17 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:24",
+          "helm": "Prep 1 s",
+          "note": "Heavy · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:25",
+          "helm": "Ready · Kelda",
+          "note": "Heavy · Ready to launch · Launch keeps time paused",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "launched": {
+          "time": "03:26",
+          "helm": "In water",
+          "note": "Heavy torpedo in water · Resume time for report",
+          "order": "Launched at Kelda",
+          "ammo": "5 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:25",
+          "helm": "Loaded · Kelda",
+          "note": "Heavy torpedo loaded · Reselect to enable launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Heavy-running": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 173 s left\nSelect Kelda in Contacts\nHeavy · Preparing · Manual launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+      "Heavy-inspection": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 173 s left\nSelect Kelda in Contacts\nHeavy · Paused with game · Manual launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+      "Heavy-ready": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 156 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+      "Heavy-enabled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 156 s left\nHeavy · Ready to launch · Launch keeps time paused\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round\nLaunch · Kelda",
+      "Vls": {
+        "running": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Preparing · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "restored": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        },
+        "focus": "weaponTarget",
+        "reselected": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "secondEnter": {
+          "time": "03:28",
+          "helm": "Prep 5 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "last": {
+          "time": "03:32",
+          "helm": "Prep 1 s",
+          "note": "VLS · Paused with game · Manual launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "ready": {
+          "time": "03:33",
+          "helm": "Ready · Kelda",
+          "note": "VLS · Ready to launch · Launch keeps time paused",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "launched": {
+          "time": "03:34",
+          "helm": "In flight",
+          "note": "VLS in flight · Resume time for report",
+          "order": "Launched at Kelda",
+          "ammo": "6 torpedoes · 0 VLS rounds",
+          "camera": "own",
+          "selected": "C05"
+        },
+        "remoteReady": {
+          "time": "03:33",
+          "helm": "Loaded · Kelda",
+          "note": "VLS loaded · Reselect to enable launch",
+          "order": "Order · Kelda",
+          "ammo": "6 torpedoes · 1 VLS round",
+          "camera": "own",
+          "selected": "P8"
+        }
+      },
+      "Vls-running": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 153 s left\nSelect Kelda in Contacts\nVLS · Preparing · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round",
+      "Vls-inspection": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 153 s left\nSelect Kelda in Contacts\nVLS · Paused with game · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round",
+      "Vls-ready": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 148 s left\nSelect Kelda in Contacts\nVLS loaded · Reselect to enable launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round",
+      "Vls-enabled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 148 s left\nVLS · Ready to launch · Launch keeps time paused\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nLaunch · Kelda",
+      "protected": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Traffic\nProtected traffic · Hold fire\nKelda · VLS stood down by captain · Round retained",
+      "helm": "Center",
+      "camera": "own",
+      "expired": {
+        "time": "03:12",
+        "helm": "Standby",
+        "note": "Protected traffic · Hold fire",
+        "order": "Selected · Traffic",
+        "ammo": "6 torpedoes · 1 VLS round",
+        "camera": "own",
+        "selected": "P8"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -7,14 +7,15 @@ import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
 import {preparedSummary,updateLaunch} from './launch-panel.js'
 
-function panel(s,scoping=false,key){
+function panel(s,scoping=false,key,paused=true){
   const fields={}
   function get(id){
     return fields[id]??={lastElementChild:{},classList:{toggle(key,value){this[key]=value}},
-      setAttribute(){},removeAttribute(){}}
+      attributes:{},getAttribute(k){return this.attributes[k]},
+      setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]}}
   }
   const before=structuredClone(s)
-  updateLaunch(s,get,get,true,false,scoping,key)
+  updateLaunch(s,get,get,paused,false,scoping,key)
   assert.deepEqual(s,before)
   return fields
 }
@@ -133,7 +134,9 @@ for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo']
     assert.equal(b.cue,'departure')
     const ui=panel(s)
     assert.ok(ui.weaponWindow.hidden)
-    assert.equal(ui.tubeNote.textContent,label+(kind==='vls'?' in flight':' in water'))
+    const running=label+(kind==='vls'?' in flight':' in water')
+    assert.equal(ui.tubeNote.textContent,running+' · Resume time for report')
+    assert.equal(panel(s,false,undefined,false).tubeNote.textContent,running)
     assert.equal(ui.fire.textContent,'Report in 00:'+(kind==='vls'?24:36))
     assert.equal(ui.ownWeapons.lastElementChild.textContent,kind==='vls'?'In flight':'In water')
     assert.equal(order(s,'fire'),false)
@@ -525,6 +528,11 @@ for(const [kind,cost] of [
     assert.ok(!order(s,'fire'))
     while(s.time<b.prepared.readyAt){step(s);respond(s)}
     assert.equal(panel(s).launchCost.textContent,cost+effect)
+    assert.match(panel(s).tubeNote.textContent,/Launch keeps time paused$/)
+    assert.doesNotMatch(panel(s,false,undefined,false).tubeNote.textContent,/paused/)
+    b.selected='P8'
+    assert.doesNotMatch(panel(s).tubeNote.textContent,/Launch keeps/)
+    b.selected='C05'
     assert.deepEqual(stock(),initial)
     if(!attempt){
       assert.ok(order(s,'prepare','cancel'))
@@ -540,11 +548,14 @@ for(const [kind,cost] of [
 })
 
 test('the shared fire control drops an old launch cost when leaving wartime patrols',()=>{
-  const {s}=preparedPatrol('heavy')
+  const {s,b,until}=preparedPatrol('heavy')
+  until(b.prepared.readyAt)
   const fields=panel(s)
+  assert.equal(fields.fire.getAttribute('aria-describedby'),'tubeNote launchCost')
   assert.match(fields.launchCost.textContent,/Heavy upgrade/)
   updateLaunch({},id=>fields[id],id=>fields[id],true,false)
   assert.equal(fields.launchCost.textContent,'')
+  assert.equal(fields.fire.getAttribute('aria-describedby'),'launchCost')
 })
 
 test('VLS inventory counts rounds and only offers port service before the last patrol',()=>{

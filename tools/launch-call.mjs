@@ -9,7 +9,8 @@ import {captainKey} from '../captain-save.js'
 const out=process.env.OUT||'/tmp/launch-call',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
-const report={browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const baseline=process.argv.includes('--prior-clock')
+const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 async function play(kind,weapon,time,width,height,scale,cancel=false){
   const raw=fixture(kind)
@@ -23,19 +24,29 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
     await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
     await p.click('#continueCareer')
     await p.click('#ownWeapons')
     const fire=p.locator('#weaponDrawer [data-act=fire]')
     assert.match(await fire.innerText(),/Launch · Kelda/i)
     assert.equal(await p.innerText('#clock'),'00:'+time)
+    run.ready=await p.innerText('#tubeNote')
+    assert.equal(run.ready.includes('Launch keeps time paused'),!baseline)
+    await shot('ready')
+    const launch=()=>width===1440?fire.press('Enter'):fire.click()
     if(cancel)await p.click('#weaponDrawer [data-act=standDown]')
     else{
-      await fire.click()
+      await launch()
+      await p.clock.fastForward(3000)
+      assert.equal(await p.innerText('#clock'),'00:'+time)
+      assert.ok(await p.isVisible('[data-act=pause].active'))
       assert.ok(await fire.isDisabled())
       const note=p.locator('#tubeNote')
       run.note=await note.innerText()
-      assert.equal(run.note,weapon+(kind==='vls'?' in flight':' in water'))
+      assert.equal(run.note,weapon+(kind==='vls'?' in flight':' in water')+(baseline?'':' · Resume time for report'))
       run.timer=await fire.innerText()
       assert.equal(run.timer,'Report in 00:'+(kind==='vls'?24:36))
       assert.equal(await p.innerText('#weaponTarget'),'Launched at Kelda')
@@ -82,6 +93,25 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
     await p.waitForSelector('#panel',{state:'hidden'})
     assert.equal(await p.innerText('#clock'),'00:'+time)
     assert.ok(await p.isVisible('[data-act=pause].active'))
+    if(!cancel){
+      await p.click('#ownWeapons')
+      await p.click('[data-act=pause]')
+      await p.clock.fastForward(1000)
+      run.resumed=await fire.innerText()
+      assert.equal(run.resumed,'Report in 00:'+(kind==='vls'?23:35))
+      assert.doesNotMatch(await p.innerText('#tubeNote'),/Resume time/)
+      // Reload the same unspent round and launch with time running.
+      await p.reload()
+      await p.click('#continueCareer')
+      await p.click('#ownWeapons')
+      await p.click('[data-act=pause]')
+      assert.doesNotMatch(await p.innerText('#tubeNote'),/paused/)
+      await launch()
+      await p.clock.fastForward(1000)
+      run.running=await fire.innerText()
+      assert.equal(run.running,run.resumed)
+      assert.doesNotMatch(await p.innerText('#tubeNote'),/Resume time/)
+    }
     console.log(name,run.lines[0])
   }catch(e){await shot('failure');throw e}
   finally{await p.close()}

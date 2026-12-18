@@ -358,7 +358,11 @@ async function play(width,height,scale,method,hunt=false,departure){
       for(const stage of ['selected','ordered','resumed','cancelled','ready'])assert.ok(run[stage].includes(effect))
       assert.doesNotMatch(run.choice,/A hit would/)
     }
-    if(!oldCost)assert.equal(await p.locator(fire).evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).innerText),cost+effect)
+    if(!oldCost){
+      const description=await p.locator(fire).evaluate(el=>el.getAttribute('aria-describedby').split(' ').map(id=>document.getElementById(id).innerText))
+      assert.equal(description.at(-1),cost+effect)
+      if(effect&&!process.argv.includes('--prior-clock'))assert.match(description[0],/Launch keeps time paused$/)
+    }
     assert.ok(await p.locator(fire).evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('#weaponDrawer').getBoundingClientRect().bottom+1))
     await use(fire)
     await read('launched',readyAt)

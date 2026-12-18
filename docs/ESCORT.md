@@ -2112,3 +2112,24 @@ OUT=results/afloat-fire node tools/sighting.mjs --vls-spend
 OUT=results/afloat-heavy node tools/sighting.mjs --spend
 node --test --test-concurrency=2 launch-panel.test.js war-*.test.js vls*.test.js sighting.test.js live-brief.test.js contact-watch.test.js incoming-*.test.js off-assignment.test.js
 ```
+
+## Does launch resume time?
+
+#22 #38 #397 #102 #6 · The order spends the round at once. On a [paused, enabled launch](evidence/launch-clock/ready.jpg), Weapons tells the captain that time stays paused. The button description includes readiness and cost. After launch the report stays pending with [Resume time for report](evidence/launch-clock/continued.jpg), including after Continue. Running time, inspection, suspension and the lens restriction retain their own instructions.
+
+[Cold Waters, pp. 6, 19, 51](https://store.steampowered.com/manual/541210) separates time and camera controls. [Silent Hunter III, pp. 18, 28](https://store.steampowered.com/manual/15210/) separates the torpedo timer from camera cycling. We followed the [visibility of system status](https://www.nngroup.com/articles/ten-usability-heuristics/#toc-1-visibility-of-system-status-1) principle at the decision itself. There is no universal Space prompt because a focused button can consume it.
+
+The [previous VLS reader](evidence/launch-effect/q.jpg) could not predict the clock. An independent Astra 6.3 reader of the revised Heavy still predicted that 00:36 and 156 seconds of track would hold and identified the top-right resume control. The departure instant and need for continued contact remained unclear. Different rounds and one reading each limit the comparison.
+
+[Eight Chromium cases](evidence/launch-clock/play.json) covered 1440×900 at 120% and 1920×1080 at 150%. Enter at 1440 and a click at 1920 launched Single, Heavy and VLS. Three seconds of browser time left the paused clock unchanged. After one resumed second the report timers read 35, 35 and 23 seconds, matching launches made while running. Both cancellations retained Heavy. [Two lens launches](evidence/launch-clock/lens.json) retained aim through camera return at 120% and 100%. [Two VLS restores](evidence/launch-clock/fire.json) matched four [previous journal hashes](evidence/launch-effect/fire.json). Speech and human comprehension remain untested.
+
+```sh
+npm run build && npm run offline
+OUT=results/clock-play node tools/launch-call.mjs
+OUT=results/clock-fire node tools/sighting.mjs --vls-spend
+OUT=results/clock-lens node tools/lens-launch.mjs
+OUT=results/clock-contacts node tools/contact-watch.mjs
+node --test --test-concurrency=2 launch-panel.test.js war-*.test.js vls*.test.js sighting.test.js live-brief.test.js contact-watch.test.js incoming-*.test.js off-assignment.test.js
+```
+
+166 focused tests and [two contact inspections](evidence/launch-clock/contacts.json) also passed. An independent keyboard pilot found a separate focus problem [#451](https://github.com/bpuryear/abyss-hunters/issues/451). From the paused 00:20 VLS launch, [W opened the camera](evidence/launch-clock/track.jpg) and focused Weapons. [Space reopened the drawer](evidence/launch-clock/later.jpg) and the report remained 00:24 away five seconds later. Awaiting roadmap review.

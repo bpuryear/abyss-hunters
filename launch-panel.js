@@ -256,6 +256,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   if(panel.hidden){
     // Other modes reuse the fire button and its accessible description.
     text($('launchCost'),'')
+    act('fire').setAttribute('aria-describedby','launchCost')
     // These controls live in Contacts, outside the weapon drawer.
     act('submitSighting').hidden=true
     act('updateContact').hidden=true
@@ -271,6 +272,8 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   fire.hidden=flight?following:!same
   const leaveLens='Leave lens ['+scopeKey+']'
   fire.disabled=!canLaunch
+  const description=canLaunch&&paused?'tubeNote launchCost':'launchCost'
+  if(fire.getAttribute?.('aria-describedby')!==description)fire.setAttribute('aria-describedby',description)
   if(flight)fire.textContent='Report in '+clock(b.pending-s.time)
   else if(restricted)fire.textContent='VLS · Review only'
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
@@ -365,7 +368,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   $('orderTrack').hidden=!trackLine
   text($('orderTrack'),trackLine)
   let note
-  if(flight)note=weaponName(b.committedKind)+(b.committedKind==='vls'?' in flight':' in water')
+  if(flight)note=weaponName(b.committedKind)+(b.committedKind==='vls'?' in flight':' in water')+(paused?' · Resume time for report':'')
   else if(hold){
     const round=prep&&weaponName(prep.kind)
     const tube=prep?round+(ready?' loaded':' preparing'):'No weapon prepared'
@@ -380,6 +383,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
+    if(canLaunch&&paused)note+=' · Launch keeps time paused'
   }
   else if(holdingFire(b))note='Attack abandoned · Hold fire until port'
   else if(noTargets)note='No eligible targets · No weapon prepared.'
