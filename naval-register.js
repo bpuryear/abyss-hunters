@@ -76,6 +76,6 @@ export const navalRegister=[
   hull('lst','LST-1','US',100,15.2,'ship',1944,'Landing ship')
 ]
 // Both earlier US tenders now share the wave-two cloth clip.
-export const flaggedHulls=navalRegister.filter(h=>waveTwo.includes(h)||['emory','yellowstone','river','tribal'].includes(h.model))
+export const flaggedHulls=navalRegister.filter(h=>waveTwo.includes(h)||['emory','yellowstone','river','tribal','flower','z36'].includes(h.model))
 const departures=new Map(navalRegister.map(v=>['transit-'+v.model,v]))
 export const crossingHull=mode=>departures.get(mode)

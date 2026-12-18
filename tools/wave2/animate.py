@@ -48,7 +48,8 @@ def ensign_texture(tree,design):
 const {data}=designs[process.argv[1]]().image
 process.stdout.write(data)"""
     raw=check_output(['node','--input-type=module','-e',script,design],cwd=Path(__file__).resolve().parents[2])
-    title,width,height={'whiteEnsign':('White Ensign',720,360),
+    title,width,height={'navalCross':('Naval cross',600,360),
+                        'whiteEnsign':('White Ensign',720,360),
                         'sovietEnsign':('Soviet ensign',720,480),
                         'ensign':('Ensign',494,260)}[design]
     image=b.data.images.new(title,width,height)
@@ -62,10 +63,11 @@ process.stdout.write(data)"""
 def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
-    british=name in ('type21','bristol','leander','tribal','river')
+    british=name in ('type21','bristol','leander','tribal','river','flower')
     soviet=name in ('grisha','petya','kashin','kresta1','kresta2')
-    ensign=soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone')
-    folds=[sample(i/steps,1.5 if soviet else 2 if british else 1.9) for i in range(steps)] if ensign else frames
+    cross=name=='z36'
+    ensign=cross or soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone')
+    folds=[sample(i/steps,5/3 if cross else 1.5 if soviet else 2 if british else 1.9) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
     sc=b.context.scene
@@ -76,7 +78,7 @@ def rig(meta):
     def local(frame):return [(a,-c,d) for a,d,c in frame]
     mesh.from_pydata(local(folds[0]),[],faces)
     mesh.update()
-    flag=b.data.objects.new('Soviet ensign' if soviet else 'White Ensign' if british else 'Yard pennant',mesh)
+    flag=b.data.objects.new('Naval cross' if cross else 'Soviet ensign' if soviet else 'White Ensign' if british else 'Yard pennant',mesh)
     sc.collection.objects.link(flag)
     flag.location=(x,-z,y)
     flag.scale=(size,)*3
@@ -94,7 +96,7 @@ def rig(meta):
     mat.use_backface_culling=False
     tree=mat.node_tree
     if ensign:
-        node=ensign_texture(tree,'sovietEnsign' if soviet else 'whiteEnsign' if british else 'ensign')
+        node=ensign_texture(tree,'navalCross' if cross else 'sovietEnsign' if soviet else 'whiteEnsign' if british else 'ensign')
     else:
         node=tree.nodes.new('ShaderNodeVertexColor')
         node.layer_name='Cloth'

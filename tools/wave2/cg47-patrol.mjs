@@ -8,12 +8,13 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-const wartime=['tribal','river'].includes(model)
+const wartime=['tribal','river','z36','flower'].includes(model)
 const tender=['emory','yellowstone'].includes(model)
 const longEscort=tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
-const royal=wartime||['bristol','type21','leander'].includes(model)
+const royal=wartime&&model!=='z36'||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(model)
 const escort={
+  flower:['Flower corvette',62.5,10.1,6],z36:['Type 1936A',127,12,7],
   tribal:['Tribal',115,11.13,7],river:['River',91.8,11.2,5],
   emory:['Emory S. Land',196.3,25.9,0],yellowstone:['Yellowstone',196.3,25.9,0],
   kresta1:['Kresta I',156.5,17,4],kresta2:['Kresta II',158.5,16.9,4],
@@ -29,9 +30,9 @@ assert.ok(escort||['nimitz','ticonderoga'].includes(model))
 if(escort){
   const {crossingHull}=await import('../../naval-register.js')
   assert.deepEqual(crossingHull('transit-'+model),{
-    model,name:escort[0],nation:soviet?'USSR':royal?'UK':'US',
+    model,name:escort[0],nation:model==='flower'?'Canada':model==='z36'?'Germany':soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
-    kind:'ship',year:wartime?1943:1987,role:wartime?model==='tribal'?'Destroyer':'Frigate':tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:tender?'cargo':'escort'
+    kind:'ship',year:wartime?1943:1987,role:wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:tender?'cargo':'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
@@ -66,7 +67,11 @@ try{
         const result=draw.apply(this,arguments)
         const ship=m.parent
         if(ship?.userData.naval!==model||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
-        if(window.ship?.frame!==frame)window.ship={frame,position:ship.position.toArray(),
+        // There can be a second Type 1936A on screen. Follow keeps the
+        // selected crossing closest. Never mix one hull with another's flag.
+        const distance=camera.position.distanceTo(ship.position)
+        if(window.ship?.frame===frame&&window.ship.id!==ship.id&&distance>=window.ship.distance)return result
+        if(window.ship?.frame!==frame||window.ship.id!==ship.id)window.ship={frame,id:ship.id,distance,position:ship.position.toArray(),
           eye:ship.worldToLocal(camera.position.clone()).toArray(),cloth:null}
         const a=g.attributes.position.array,bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
         function digest([start,end]){
@@ -114,7 +119,7 @@ try{
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     assert.equal(s.cloth===null,far||((tender||wartime)&&before))
     if(escort&&!far&&asset.pin){
-      assert.equal(s.flag,before?'Yard pennant':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
+      assert.equal(s.flag,before?'Yard pennant':model==='z36'?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(['moving','beam','quarter','detail','economy'].includes(name))

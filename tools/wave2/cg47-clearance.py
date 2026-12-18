@@ -9,6 +9,9 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'flower':[(.31,.19)]+[(.18,.09)]*2+[(.22,.16)]+[(.20,.12)]*2,
+    # KC 36 sleeves pass through the raked shield about 1.7 m from the axis.
+    'z36':[(.27,1.95)]+[(.27,1.70)]*3+[(.22,.18)]*2+[(.20,.12)],
     'tribal':[(.31,.19)]*4+[(.18,.09)]*2+[(.20,.12)],
     'river':[(.31,.19)]*2+[(.18,.09)]*2+[(.20,.12)],
     'kresta1':[(.36,.18),(.36,.18),(.35,1.66),(.35,1.66)],
@@ -72,6 +75,13 @@ def check(ship):
                 for j in faces[b][f]:
                     v=b.data.vertices[j].co
                     extent=v.z if a==hull else (v.xz.length if b in beam else v.yz.length)
+                    if ship=='z36' and a!=hull and b.name in ('Barrel1','Barrel2','Barrel3','Barrel4') and extent>.33:
+                        # Only allow the gathered jacket where it enters the
+                        # face plate. Reject contacts behind or beside it.
+                        twin=b.name=='Barrel1'
+                        forward=-v.y if b.name in ('Barrel3','Barrel4') else v.y
+                        assert forward>=(1.35 if twin else .81) and abs(v.z)<.37,(info,v[:])
+                        assert abs(abs(v.x)-(.53 if twin else 0))<.37,(info,v[:])
                     assert extent<=allowances[b.name],(info,extent)
                     limits[b.name]=max(extent,limits.get(b.name,0))
     # Coplanar bearings may touch only at some samples due to rounding.
