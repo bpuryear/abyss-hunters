@@ -1,0 +1,135 @@
+// #397 #22 #6. Restore real Hunt Petrel saves, keep the tube through a miss,
+// and give a new launch order only after the hold expires.
+import {chromium} from 'playwright-core'
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
+import {clock} from '../operations.js'
+import {respond} from '../combat-watch.js'
+import {order,step} from '../sim.js'
+import {record} from '../single-check.js'
+
+const out=process.env.OUT||'results/launch-hold',url='http://localhost/play'
+const baseline=process.argv.includes('--baseline')
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+report.browser=browser.version()
+async function play(width,height,scale,name){
+  const raw=(await readFile('docs/evidence/incoming-watch/'+name+'.json','utf8')).trim()
+  const {career,replay:{state:s,inputs}}=loadCaptain({getItem:()=>raw})
+  const row={width,height,scale,name,journal:hash(raw),samples:[]}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true})}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const shot=stage=>p.screenshot({path:out+'/'+width+'-'+name+'-'+stage+'.jpg',quality:90})
+  const pause='[data-act=pause]',fire='#weaponDrawer [data-act=fire]'
+  const read=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
+  async function use(q){
+    const el=p.locator(q+':visible')
+    if(width!==1440)return el.press('Enter')
+    const {x,y,width:w,height:h}=await el.boundingBox()
+    await p.mouse.click(x+w/2,y+h/2)
+  }
+  async function advance(end){
+    while(s.time<end){
+      if(await p.isVisible(pause+'.active'))await use(pause)
+      await p.clock.fastForward(1000)
+      step(s)
+      respond(s)
+    }
+    if(!await p.isVisible(pause+'.active'))await use(pause)
+  }
+  async function sample(stage){
+    await p.clock.fastForward(100)
+    const info=await p.evaluate(()=>{
+      const text=q=>document.querySelector(q).innerText
+      return {time:text('#clock'),crew:text('#crewCall'),target:text('#weaponTarget'),note:text('#tubeNote'),
+        action:text('#weaponDrawer [data-act=fire]'),disabled:document.querySelector('#weaponDrawer [data-act=fire]').disabled,
+        bank:text('#ownWeapons small'),stock:text('#tubeStatus'),helm:['heading','speed','depth'].map(k=>document.getElementById(k).value)}
+    })
+    row.samples.push({stage,...info})
+    console.log(width,name,stage,info.time,info.note)
+    assert.ok(await p.isVisible('#tubeNote'))
+    await shot(stage)
+    assert.equal(info.time,clock(s.time))
+    assert.deepEqual(info.helm,[s.targetHeading,s.targetSpeed,s.targetDepth].map(String))
+    assert.ok(await p.isVisible('#helm .helmIdentity'))
+    assert.equal(await read(),raw)
+    return info
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await p.focus('#continueCareer')
+    row.hint=await p.innerText('#menuHint')
+    assert.ok(await p.isVisible('#menuHint'))
+    await shot('title')
+    await use('#continueCareer')
+    await p.waitForSelector('#map:visible')
+    assert.ok(await p.isVisible(pause+'.active'))
+    await use('#ownWeapons')
+    const restored=await sample('restored')
+    assert.match(restored.target,/Order · Petrel/)
+    assert.match(restored.stock,/5 torpedoes/)
+    if(!baseline){
+      const pattern={'evade-before':/Possible torpedo/,'close':/Incoming torpedo.*Evade within 7s/,'continue-after':/Torpedo hit Sable/,'evade-after':/Torpedo missed Sable/}
+      assert.match(row.hint,pattern[name])
+    }
+    if(name!=='evade-after')return
+    assert.ok(restored.disabled)
+    assert.match(restored.crew,/Torpedo missed Sable/)
+    if(!baseline){
+      assert.doesNotMatch(row.hint,/VLS 1 ready/)
+      assert.match(row.hint,/Launches suspended · 21s/)
+      assert.match(restored.note,/Single torpedo loaded · Manual launch/)
+      assert.ok(!await p.isVisible('#tubeMeter'))
+      assert.doesNotMatch(restored.note,/Evading/)
+    }
+    await advance(174)
+    const last=await sample('last')
+    assert.ok(last.disabled)
+    assert.match(last.action,/suspended · 1s/)
+    await advance(175)
+    const ready=await sample('released')
+    assert.ok(!ready.disabled)
+    assert.match(ready.note,/Ready to launch/)
+    assert.equal(ready.stock,restored.stock)
+    assert.match(ready.bank,/Ready · Petrel/)
+    await use(fire)
+    assert.ok(order(s,'fire'))
+    record(inputs,s,'fire')
+    assert.equal(s.battle.ammo,4)
+    await p.clock.fastForward(100)
+    assert.equal(await p.innerText('#ownWeapons small'),'In flight')
+    await shot('launched')
+    await p.keyboard.press('Escape')
+    if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await read(),store={raw,getItem(){return this.raw},setItem(_,value){this.raw=value}}
+    assert.ok(saveWar(career,[],s,inputs,raw,store).ok)
+    assert.equal(saved,store.raw)
+    row.saved=hash(saved)
+    await writeFile(out+'/'+width+'-launched.json',saved+'\n')
+  }catch(e){await shot('failure');throw e}
+  finally{await p.close()}
+}
+try{
+  for(const size of [[1440,900,120],[1920,1080,150]])
+    for(const name of ['evade-after','close','evade-before','continue-after'])await play(...size,name)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

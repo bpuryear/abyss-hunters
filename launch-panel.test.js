@@ -37,13 +37,26 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)
   // Isolate the crew hold without triggering a second encounter.
   const held=structuredClone(s)
-  held.battle.incoming={resume:s.time+11}
+  held.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+11}
   for(const id of ['C05','P8']){
     held.battle.selected=id
     const ui=panel(held)
+    assert.match(ui.tubeNote.textContent,/Sable evading .*loaded · Manual launch/)
+    assert.ok(ui.tubeMeter.hidden)
     assert.equal(ui.ownWeapons.lastElementChild.textContent,'Hold · 11s')
     assert.ok(ui.fire.disabled&&!ui.ownWeapons.classList.loaded&&!ui.ownWeapons.classList.ready)
   }
+  held.battle.incoming.phase='miss'
+  held.battle.reportUntil.C05=s.time+11
+  const note=panel(held).tubeNote.textContent
+  assert.match(note,/Torpedo missed Sable .*Kelda report expires in 11s/)
+  assert.doesNotMatch(note,/evading|P8/i)
+  held.battle.reportUntil.C05++
+  assert.doesNotMatch(panel(held).tubeNote.textContent,/expires/)
+  held.battle.prepared.readyAt=s.time+1
+  assert.match(panel(held).tubeNote.textContent,/preparing/)
+  delete held.battle.prepared
+  assert.match(panel(held).tubeNote.textContent,/No weapon prepared/)
   b.selected='P8'
   until(b.reportUntil.C05)
   const expired=panel(s)

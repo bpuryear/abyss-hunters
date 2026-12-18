@@ -1,3 +1,5 @@
+import {incomingCall,launchHold} from './incoming-watch.js'
+import {holdingFire} from './escort-response.js'
 import {patrolWork} from './patrol-task.js'
 import {patchOffer} from './patch.js'
 import {warOrders,availableOrders,targets,tourOver,displacement,warInventory} from './war-patrol.js'
@@ -108,6 +110,10 @@ function warHint({career,replay,reports}){
   if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
+  const warning=incomingCall(s)
+  const hold=launchHold(s)
+  const withdrawn=holdingFire(b)
+  const vls=b.vlsSpent?'spent':hold||withdrawn?'1 aboard':'1 ready'
   const booking=b.exitBooking?' · '+b.traffic[b.exitBooking.lane].name+' booked':''
   const offer=patchOffer(s)
   if(offer){
@@ -122,9 +128,15 @@ function warHint({career,replay,reports}){
   const jobs=work.sort((a,b)=>a.seconds-b.seconds).map(job=>job.text)
   if(blockedRoom)jobs.push(blockedRoom+' blocked')
   if(b.pumping)jobs.push('Pumps running')
-  return boat+warOrders[s.battle.career.mission].title+' · '+campaignStamp(s)+'\n'+
-    s.goal.name+' selected'+booking+' · '+patrolBudget(s)+' remaining · VLS '+(b.vlsSpent?'spent':'1 ready')+
-    (jobs.length?'\n'+jobs.join(' · '):'')
+  // Use the same public warning as the crew panel. Never forecast a
+  // confirmation, miss or impact from the encounter's private timeline.
+  const hit=offer&&b.incoming?.phase==='hit'&&b.incoming.at===b.lastOwn
+  const threat=warning?warning.slice(0,2).join(' · '):hit?'Torpedo hit Sable':''
+  return [
+    boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
+    s.goal.name+' selected'+booking+' · '+patrolBudget(s)+' remaining · VLS '+vls,
+    threat,withdrawn&&'Hold fire until port',jobs.join(' · ')
+  ].filter(Boolean).join('\n')
 }
 
 export function captainFlow(show,launch,button,home){

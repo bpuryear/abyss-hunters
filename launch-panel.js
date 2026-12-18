@@ -84,14 +84,22 @@ export function updateLaunch(s,$,act,paused,following){
   }
   act('standDown').hidden=!prep
   const meter=$('tubeMeter')
-  meter.hidden=!prep&&!flight
+  meter.hidden=(!prep&&!flight)||!!(hold&&ready&&!flight)
   if(!meter.hidden){
     meter.max=flight?b.pending-b.departure:prepSeconds[prep.kind]
     meter.value=meter.max-Math.max(0,(flight?b.pending:prep.readyAt)-s.time)
   }
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
-  else if(hold)note='Evading · Launches suspended for '+hold+'s'
+  else if(hold){
+    const round=prep&&(prep.kind==='vls'?'VLS':names[prep.kind]+' torpedo')
+    const tube=prep?round+(ready?' loaded':' preparing'):'No weapon prepared'
+    const remaining=b.reportUntil?.[prep?.id]-s.time
+    const expires=prep&&remaining<=hold&&remaining>0
+    const reason=b.incoming.phase==='miss'?'Torpedo missed Sable':'Sable evading'
+    note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s',
+      expires&&target.name+' report expires in '+remaining+'s'].filter(Boolean).join(' · ')
+  }
   else if(loaded)note=names[prep.kind]+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'

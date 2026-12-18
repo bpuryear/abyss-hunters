@@ -233,3 +233,23 @@ test('Exterior pass is absent before the close view and cannot change the outcom
   }
   assert.ok(!watchEntries(s,hit+40,[]).lines.includes(events[1].line))
 })
+
+for(const refresh of [false,true])test('Petrel track during launch hold · '+(refresh?'update keeps order':'expiry cancels order'),()=>{
+  const {b,hit,until,issue,reject,reload}=patrol({delay:60})
+  issue('prepare','single')
+  until(hit+42)
+  issue('evade')
+  const expiry=b.reportUntil.C04
+  assert.ok(expiry>hit+66&&expiry<b.incoming.resume)
+  if(refresh)issue('updateContact','C04')
+  until(expiry)
+  assert.equal(!!b.prepared,refresh)
+  reject('fire')
+  reload()
+  until(b.incoming.resume)
+  assert.equal(b.ammo,5)
+  if(refresh)issue('fire')
+  else reject('fire')
+  assert.equal(b.ammo,refresh?4:5)
+  reload()
+})
