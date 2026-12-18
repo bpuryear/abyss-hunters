@@ -2,6 +2,7 @@ import {floodRisk} from './support.js'
 // One emergency crew assignment per Single battle. Only a fresh incident
 // qualifies. Running the pumps voluntarily leaves the emergency choice open.
 import {condition,restoration} from './integrity.js'
+export const patchBlocked='Patch blocked · flood risk'
 export const patchSeconds=30
 export const patchWindow=18
 export const patchSpeed=4

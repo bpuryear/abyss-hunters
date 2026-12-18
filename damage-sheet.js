@@ -14,7 +14,7 @@ import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,s
 import {nextJobs,crewMargin} from './support-cost.js'
 import {diagram} from './diagram.js'
 import {waterFlow,full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
-import {advancePatch,patchOffer,patchSeconds,patchSpeed} from './patch.js'
+import {advancePatch,patchBlocked,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 
 const roomStatus=(m,bay,i)=>{
@@ -380,7 +380,12 @@ export function damageSheet(s,live=false,deck='main',job){
   const plan=repairPlan(m,b.priority)
   const state=s.repairing?(plan?.name??'Hull')+' repair · '+s.repairing+'s':
     p?.remaining?'Patching '+p.key+' · '+p.remaining+'s':b.pumping?'Pumping · '+(b.pumpFocus==null?'Auto':modules(m)[b.pumpFocus].name+' first'):'Crew ready'
-  const row=(key,label,cost,blocked=false)=>'<div class="detailRow" data-bay="'+(key==='patch'?['drive','helm','trim'].indexOf(offer.key):key)+'"><button data-detail="'+key+'"'+(blocked?' disabled':'')+'>'+label+'</button><span>'+cost+'</span><span>'+(blocked?'Unavailable':outcome(orders,key,s!==orders))+'</span></div>'
+  const row=(key,label,cost,blocked=false)=>{
+    const bay=key==='patch'?['drive','helm','trim'].indexOf(offer.key):key
+    const reason=key==='patch'?patchBlocked:'Unavailable'
+    const result=blocked?reason:outcome(orders,key,s!==orders)
+    return `<div class="detailRow" data-bay="${bay}"><button data-detail="${key}"${blocked?' disabled':''}>${label}</button><span>${cost}</span><span>${result}</span></div>`
+  }
   const timeLeft=s.deadline-s.time
   const choices=[]
   if(!support&&!busy&&bays(m).length){
@@ -415,7 +420,7 @@ export function damageSheet(s,live=false,deck='main',job){
     ${support?supportForecast(s,live):comparison||`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
     ${b.strain?'':pair}${hullRow}${choices.join('')}${b.strain?pair:''}
-    <p>${live?'Running at 1×.':'Paused.'} ${b.strain?'Forecasts exclude external incidents.':'Estimates exclude new damage.'} ${offer?'One patch per battle. '+Math.min(timeLeft,offer.left)+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':b.declined===b.lastOwn&&b.lastOwn>=0?'Patch saved for a later breach.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
+    <p>${live?'Running at 1×.':'Paused.'} ${b.strain?'Forecasts exclude external incidents.':'Estimates exclude new damage.'} ${offer?.unsafe?'Patch window closes in '+Math.min(timeLeft,offer.left)+(live?'s.':'s after resuming.'):offer?'One patch per battle. '+Math.min(timeLeft,offer.left)+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':b.declined===b.lastOwn&&b.lastOwn>=0?'Patch saved for a later breach.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
   </section>`
 }
 

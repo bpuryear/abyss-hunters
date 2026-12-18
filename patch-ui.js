@@ -4,14 +4,14 @@ import {canViewFlight} from './flight-pass.js'
 import {incomingCall} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall} from './escort-response.js'
-import {patchCause,patchOffer,patchSeconds,patchSpeed} from './patch.js'
+import {patchBlocked,patchCause,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 import {forecast} from './sim.js'
 
 const entryHelp='Projected circle entry on the encounter clock. Excludes future incidents and closures.'
 
 function entryEstimate(s,projection,offer){
-  if(offer?.unsafe)return 'Patch blocked · flood risk'
+  if(offer?.unsafe)return patchBlocked
   const exit=s.goal.name.replace(/ exit$/,'')
   if(Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius)return 'Inside '+s.goal.name+' circle'
   // Forecast times are offsets. Display both choices on the encounter clock.
@@ -102,10 +102,14 @@ export function updateCrew(s,projection,$,act,notice){
   act('patch').hidden=act('declinePatch').hidden=!offer
   act('patch').disabled=!!offer?.unsafe
   const cause=offer?patchCause(s.battle):'Sable'
-  $('crewTask').textContent=cause+' · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
+  const windowLabel=offer?.unsafe?'Window closes in ':'Decide in '
+  const status=offer?' · '+windowLabel+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':
+    p.remaining?' patch · '+p.remaining+'s':' · Main crew clear'
+  $('crewTask').textContent=cause+' · '+name+status
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
-  $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':
+  $('crewCost').textContent=offer?.unsafe?'Patch needs '+patchSeconds+'s with pumps off. Skip or timeout keeps the kit.':
+    offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':
     p.remaining?cost+' · ordered '+s.targetSpeed+' kn':p.result
   $('crewETA').textContent=entryEstimate(s,projection,offer)
   $('crewETA').title=offer?.unsafe?'':entryHelp

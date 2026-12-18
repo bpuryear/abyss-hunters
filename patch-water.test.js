@@ -1,4 +1,6 @@
-import {patchWater} from './damage-sheet.js'
+import {warHint} from './captain-flow.js'
+import {updateCrew} from './patch-ui.js'
+import {damageSheet,patchWater} from './damage-sheet.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -87,4 +89,43 @@ test('only show a safe, available war patch with time to finish',()=>{
   const blocked=patchOffer(s)
   assert.ok(blocked.unsafe)
   assert.equal(patchWater(s,blocked),undefined)
+})
+
+test('Continue, Systems and the crew agree when flood risk rules out the Drive patch',()=>{
+  const s=driveHit(),ui={}
+  const get=id=>ui[id]??={}
+  const preview=()=>warHint({career:{name:'Reid'},replay:{state:s}})
+  assert.match(preview(),/Drive patch · Decide in 1 s/)
+  // Construct the high-water edge on the same replayed incident.
+  setWater(s.battle.own,full-1)
+  const before=structuredClone(s)
+  assert.match(preview(),/Drive · Patch blocked · flood risk · Window closes in 1 s/)
+  assert.match(damageSheet(s),/data-detail="patch" disabled>Patch Drive<\/button><span>[^<]+<\/span><span>Patch blocked · flood risk</)
+  updateCrew(s,{},get,get)
+  assert.match(ui.crewTask.textContent,/Sable · Drive · Window closes in 1s/)
+  assert.equal(ui.crewETA.textContent,'Patch blocked · flood risk')
+  assert.match(ui.crewCost.textContent,/Patch needs 30s with pumps off/)
+  assert.doesNotMatch(ui.crewCost.textContent,/restore/)
+  assert.ok(ui.patch.disabled&&!ui.declinePatch.hidden&&ui.crewWater.hidden)
+  assert.equal(order(s,'patch'),false)
+  assert.deepEqual(s,before)
+  assert.ok(order(s,'declinePatch'))
+  assert.equal(s.repairs,before.repairs)
+  assert.doesNotMatch(preview(),/Patch blocked/)
+})
+
+test('an unattended blocked Helm patch expires after 18 seconds with both kits intact',()=>{
+  const {state:s}=decodeBattle('[21,1,757,[[0,"ocean159",0,"manual"],[520,"depth",220]],1258525723]')
+  assert.match(damageSheet(s),/Patch window closes in 18s after resuming/)
+  for(let left=18;left>0;left--){
+    const offer=patchOffer(s)
+    assert.equal(offer.left,left)
+    assert.ok(offer.unsafe)
+    assert.match(damageSheet(s,true),new RegExp('Patch window closes in '+left+'s'))
+    step(s)
+  }
+  assert.equal(patchOffer(s),undefined)
+  assert.equal(s.repairs,2)
+  assert.ok(!s.battle.patch)
+  assert.doesNotMatch(damageSheet(s),/Patch blocked/)
 })

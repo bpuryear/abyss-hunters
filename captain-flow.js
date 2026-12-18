@@ -5,7 +5,7 @@ import {flightCall} from './flight-watch.js'
 import {escortCall,holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
-import {patchCause,patchOffer} from './patch.js'
+import {patchBlocked,patchCause,patchOffer} from './patch.js'
 import {warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {patrolTraffic,campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
@@ -149,7 +149,8 @@ export function warHint({career,replay,reports}){
   if(offer){
     const seconds=Math.min(offer.left,Math.ceil(s.deadline-s.time))
     const name=offer.key[0].toUpperCase()+offer.key.slice(1)
-    work.unshift({seconds,text:name+' patch · Decide in '+seconds+' s'})
+    work.unshift({seconds,text:offer.unsafe?name+' · '+patchBlocked+' · Window closes in '+seconds+' s':
+      name+' patch · Decide in '+seconds+' s'})
   }else if(b.patch?.remaining){
     work.push({seconds:b.patch.remaining,text:crewAssignment(s)})
   }else if(s.repairing){

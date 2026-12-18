@@ -1,0 +1,66 @@
+{
+  "sha256": "8b63d202326988e8ff604f2344ee85e9b4dd1cfeadc7046530edcbffa735ee57",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "key": true,
+      "journal": "[21,1,741,[[0,\"ocean159\",0,\"manual\"],[520,\"depth\",220]],3945282406]",
+      "call": "Sable · Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+      "systems": "Patch Helm\n30s · 4 kn · 1 kit · only patch\nFlooded at +00:44",
+      "time": "12:21"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "key": true,
+      "journal": "[21,1,757,[[0,\"ocean159\",0,\"manual\"],[520,\"depth\",220]],1258525723]",
+      "call": "Sable · Helm · Window closes in 18s\nPatch needs 30s with pumps off. Skip or timeout keeps the kit.\nPatch blocked · flood risk\nPatch once · 1 kit [J]\nSkip this breach",
+      "systems": "Patch Helm\n30s · 4 kn · 1 kit · only patch\nPatch blocked · flood risk",
+      "time": "12:37"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "key": false,
+      "journal": "[21,1,741,[[0,\"ocean159\",0,\"manual\"],[520,\"depth\",220]],3945282406]",
+      "call": "Sable · Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+      "systems": "Patch Helm\n30s · 4 kn · 1 kit · only patch\nFlooded at +00:44",
+      "time": "12:21"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "key": false,
+      "journal": "[21,1,757,[[0,\"ocean159\",0,\"manual\"],[520,\"depth\",220]],1258525723]",
+      "call": "Sable · Helm · Window closes in 18s\nPatch needs 30s with pumps off. Skip or timeout keeps the kit.\nPatch blocked · flood risk\nPatch once · 1 kit [J]\nSkip this breach",
+      "systems": "Patch Helm\n30s · 4 kn · 1 kit · only patch\nPatch blocked · flood risk",
+      "time": "12:37"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "key": true,
+      "journal": "[21,1,741,[[0,\"ocean159\",0,\"manual\"],[520,\"depth\",220]],3945282406]",
+      "call": "Sable · Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+      "systems": "Patch Helm\n30s · 4 kn · 1 kit · only patch\nFlooded at +00:44",
+      "time": "12:21"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "key": true,
+      "journal": "[21,1,757,[[0,\"ocean159\",0,\"manual\"],[520,\"depth\",220]],1258525723]",
+      "call": "Sable · Helm · Window closes in 18s\nPatch needs 30s with pumps off. Skip or timeout keeps the kit.\nPatch blocked · flood risk\nPatch once · 1 kit [J]\nSkip this breach",
+      "systems": "Patch Helm\n30s · 4 kn · 1 kit · only patch\nPatch blocked · flood risk",
+      "time": "12:37"
+    }
+  ],
+  "errors": []
+}

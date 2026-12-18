@@ -1061,3 +1061,13 @@ Run `npm run offline` and then the following checks.
 - `node tools/turn-pairs.mjs --early` then `node tools/turn-play.mjs --early` for the [first reversals](evidence/patrol-approach/early.json) and [browser restores](evidence/patrol-approach/early-play.json).
 - Repeat both commands without `--early` for the [later coastal turns](evidence/patrol-approach/late.json) and [browser restores](evidence/patrol-approach/late-play.json). Compare reports, saved commands and next departures at the same simulation second.
 - `node tools/duty-watch.mjs --joined` for [Watch at the rendezvous](evidence/patrol-approach/arrival.json). A fresh Astra reader identified Sable, selected Tern and the observed arrival. They found the enlarged symbols crowded on the laptop chart. [Desktop view](evidence/patrol-approach/7-joined-chart.jpg). Human and native M2 performance review remain open.
+
+## Why can’t Sable patch the helm?
+
+The same approach to readiness that separates a selected round from permission to fire applies to damage control. Continue, the crew prompt and Systems now give the same reason when a patch would leave the pumps off too long. The kit stays aboard if the captain skips the breach or lets the window expire. A disabled patch no longer promises to restore normal turns.
+
+In the seed 1 manual patrol, order 220 m at second 520. Compare the [available patch at 12:21](evidence/blocked-patch/120-741-crew.jpg) with the [blocked patch at 12:37](evidence/blocked-patch/120-757-crew.jpg) and [Systems at 150%](evidence/blocked-patch/150-757-systems.jpg). These are separate Helm incidents on the same orders. Both windows begin at 18 seconds. An available patch does not guarantee survival.
+
+An uncoached Astra reader of the first blocked draft identified Sable, the pressure warning, the 30 seconds without pumps and the kit cost. They questioned whether pausing froze the 18 seconds. Systems now says how long remains after resuming. The reader also asked how to ascend and what would enable the repair. No human retest or native M2 timing.
+
+Run `npm run offline` then `node tools/blocked-patch.mjs`. [Six offline browser runs](evidence/blocked-patch/report.json) used keyboard at 1440×900 with 120% text and 1920×1080 with 100%, and pointer for Continue and Skip at 1920×1080 with 150%. D opens Systems and Escape returns to the same paused prompt. Run `node --test patch-water.test.js` for the unattended 18-second timeout and the separate wartime Continue comparison. The latter raises the water level on a replayed Drive incident to exercise the blocked branch. It is a constructed test.
