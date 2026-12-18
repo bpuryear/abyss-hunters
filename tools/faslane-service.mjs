@@ -206,6 +206,19 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     run.first=port.reports[0]
     assert.deepEqual(run.first,first)
     await use('#nextWar')
+    if(!baseline){
+      assert.ok(run.port.includes(late?'21 h 13 min 20 s at sea':'Wait for scheduled sailing'))
+      assert.equal(await p.innerText('#panelTitle'),'Orders preview')
+      assert.match(await p.innerText('.warStamp'),late?/SAIL · 19 JUNE 1984 · 08:46:40 UTC/i:/SAIL · 19 JUNE 1984 · 06:00:00 UTC/i)
+      await use('[data-war=sweep]')
+      assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),port.raw)
+      await use('#warBack')
+      assert.equal(await p.innerText('#panel'),run.port)
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'nextWar')
+      assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),port.raw)
+      run.previewReturned=true
+      await use('#nextWar')
+    }
     await use('[data-war=wolf]')
     run.orders=await p.innerText('#panel')
     assert.match(run.orders,shots?/VLS unavailable against submarines/i:/VLS · Surface only/i)

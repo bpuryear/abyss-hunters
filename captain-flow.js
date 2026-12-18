@@ -31,21 +31,23 @@ export function warService(service,departure=false,optional=false,repairBays){
   const stamp=t=>warDay(t)+' Jun '+utc(t,true)
   const sail=nextMorning+service.delay
   const absent=service.repairs.map(id=>targets[id].name).join(' and ')
-  const ship=absent?'<small>'+absent+' under repair · Unavailable next patrol</small>':''
+  const ship=absent?'<small>'+absent+' under repair · Unavailable '+(departure?'on this patrol':'next patrol')+'</small>':''
   const stores=service.ammo+' torpedo'+(service.ammo===1?'':'es')+' retained'
   const finish=service.returnAt+service.seconds
   // Display elapsed service to the same whole second as the UTC stamps.
   // Retain exact damage and service times for replay and journal validation.
   const delay=duration(Math.floor(service.delay))
   const elapsed=duration(Math.floor(service.seconds))
-  const schedule=optional?'Free patrol available · '+stamp(sail)+' UTC':service.delay?
-    'Service delayed sailing by '+delay+' · '+duration(Math.ceil(nextMorning-service.delay))+' at sea':
-    'Scheduled sailing · '+stamp(sail)+' UTC'
+  const budget=duration(Math.ceil(nextMorning-service.delay))+' at sea'
+  const timing=finish<sail?' · Wait for scheduled sailing':service.delay&&!optional?' · Sail immediately':''
+  const schedule=service.delay?
+    (optional?'Free patrol delayed ':'Service delayed sailing by ')+delay:
+    (optional?'Free patrol available · ':'Scheduled sailing · ')+stamp(sail)+' UTC'
   return `<section class="warService">
     <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+elapsed}</strong><span>${departure?elapsed:stores}</span></div>
     <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
-    ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+(service.delay&&!optional?' · Sail immediately':'')+'</small>'}
-    ${departure?'':'<small>'+schedule+'</small>'}
+    ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+timing+'</small>'}
+    ${departure?'':'<small>'+schedule+' · '+budget+'</small>'}
   </section>${ship}${convoyLog(service)}`
 }
 
@@ -247,8 +249,8 @@ export function captainFlow(show,launch,button,home){
     const sunk=slot.reports.flatMap(r=>r.sunk)
     const choices=availableOrders(sunk,slot.reports[0])
     const preview=assignmentState(slot,choices[0])
-    show('War orders',`<div class="warOrders departure">
-      ${letterhead(campaignStamp(preview,true),slot.career.name)}
+    show(slot.reports.length?'Orders preview':'War orders',`<div class="warOrders departure">
+      ${letterhead((slot.reports.length?'Sail · ':'')+campaignStamp(preview,true),slot.career.name)}
       ${sunk.length?'<p>'+targets[sunk[0]].name+' confirmed sunk on the previous patrol.</p>':''}
       ${warService(slot.reports[0]?.service,true)}
       <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>From your '+utc(slot.reports[0].sighting.time,true)+' report</small>':'')+'</button>').join('')}</div>

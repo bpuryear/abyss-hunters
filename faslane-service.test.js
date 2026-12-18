@@ -148,7 +148,10 @@ test('Faslane separates a scheduled wait from a delayed sailing across midnight'
   s.time=22*3600
   const onTime=warReport(s).service
   assert.match(warService(onTime),/Scheduled sailing · 19 Jun 06:00:00 UTC/)
-  assert.doesNotMatch(warService(onTime),/delayed sailing/)
+  assert.doesNotMatch(warService(onTime),/delayed sailing|Wait for scheduled sailing/)
+  const early={...onTime,returnAt:onTime.returnAt-1}
+  assert.match(warService(early),/Wait for scheduled sailing.*\s+.*24 h at sea/)
+  assert.match(warService(early,false,true),/Free patrol available · 19 Jun 06:00:00 UTC · 24 h at sea/)
   s.hull=64 // 18 h of hull work plus inspection
   for(const offset of [-1,0,1]){
     s.time=22*3600+offset
@@ -159,10 +162,11 @@ test('Faslane separates a scheduled wait from a delayed sailing across midnight'
     assert.ok(campaignStamp(next).startsWith(day+' June'))
     assert.equal(next.deadline,6*3600-offset)
     assert.match(warService(service),/Sail immediately/)
+    if(!offset)assert.match(warService(service,false,true),/Free patrol delayed 18 h · 6 h at sea/)
     assert.doesNotMatch(warService(service),/Scheduled sailing/)
     for(const departure of [true,false]){
       const view=warService(service,departure)
-      assert.match(view,/Kelda under repair · Unavailable next patrol/)
+      assert.match(view,departure?/Kelda under repair · Unavailable on this patrol/:/Kelda under repair · Unavailable next patrol/)
       assert.match(view,departure?/Sailing delayed /:/Service delayed sailing by/)
       if(offset===0)assert.match(view,departure?/Sailing delayed 18 h/:/18 h · 6 h at sea/)
     }
