@@ -1,0 +1,77 @@
+{
+  "baseline": false,
+  "sha256": "e62588c1e73c5ce7a8a2684eaee43b7343b55cde31b796e416cc37f64bf1be00",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-east-pending",
+      "scale": 120,
+      "journal": "a8bf717ac36cf53656057df13d74b5f578a2b275cbb03f172a8e3199d971d4bb",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:12:28 UTC\nEast exit selected · 23 h 47 min 32 s remaining · VLS 1 ready\nStay in circle · 11 / 12 s\nReport in 12 s",
+      "task": "Returning via East exit\nStay in circle · 11 / 12 s",
+      "next": "Report in 12 s",
+      "clock": "12:28",
+      "helm": [
+        "23",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 11 s held. 1 s left if you stay inside while open.",
+      "close": "Returning via East exit\nStay in circle · 11 / 12 s",
+      "confirmPassage": "Sink Kelda\nWest exit · Stay inside 210 s"
+    },
+    {
+      "id": "1440-west-pending",
+      "scale": 120,
+      "journal": "21d39b71337dda6c73149ebe48e375836aec3a2e47730e79be259e3037556774",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:19:12 UTC\nWest exit selected · 23 h 40 min 48 s remaining · VLS 1 ready\nStay in circle · 209 / 210 s\nReport in 12 s",
+      "task": "Returning via West exit\nStay in circle · 209 / 210 s",
+      "next": "Report in 12 s",
+      "clock": "19:12",
+      "helm": [
+        "332",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+      "close": "Returning via West exit\nStay in circle · 209 / 210 s",
+      "confirmPassage": "Sink Kelda\nEast exit · Stay inside 12 s"
+    },
+    {
+      "id": "1920-east-pending",
+      "scale": 150,
+      "journal": "a8bf717ac36cf53656057df13d74b5f578a2b275cbb03f172a8e3199d971d4bb",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:12:28 UTC\nEast exit selected · 23 h 47 min 32 s remaining · VLS 1 ready\nStay in circle · 11 / 12 s\nReport in 12 s",
+      "task": "Returning via East exit\nStay in circle · 11 / 12 s",
+      "next": "Report in 12 s",
+      "clock": "12:28",
+      "helm": [
+        "23",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 11 s held. 1 s left if you stay inside while open.",
+      "close": "Returning via East exit\nStay in circle · 11 / 12 s",
+      "confirmPassage": "Sink Kelda\nWest exit · Stay inside 210 s"
+    },
+    {
+      "id": "1920-west-pending",
+      "scale": 150,
+      "journal": "21d39b71337dda6c73149ebe48e375836aec3a2e47730e79be259e3037556774",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:19:12 UTC\nWest exit selected · 23 h 40 min 48 s remaining · VLS 1 ready\nStay in circle · 209 / 210 s\nReport in 12 s",
+      "task": "Returning via West exit\nStay in circle · 209 / 210 s",
+      "next": "Report in 12 s",
+      "clock": "19:12",
+      "helm": [
+        "332",
+        "0",
+        "38"
+      ],
+      "warning": "Switching resets 209 s held. 1 s left if you stay inside while open.",
+      "close": "Returning via West exit\nStay in circle · 209 / 210 s",
+      "confirmPassage": "Sink Kelda\nEast exit · Stay inside 12 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

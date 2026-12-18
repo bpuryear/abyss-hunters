@@ -334,3 +334,17 @@ A separate approach reader identified Sable, Kelda, the West marker and the 210-
 Run `npm run offline` and `node tools/war-preview.mjs --return`. For the [control](evidence/sable-exit-credit/before.json) set BUILD to the 851e7bba offline file and use --return --baseline with a separate OUT directory. All four [revised runs](evidence/sable-exit-credit/after.json) matched the control outside the title and task text, including the paused clock, pending work, port report and saved journal hash. East returned at 12:29 and West at 19:13. Desktop Chromium used pointer at 1440×900 120% and Enter at 1920×1080 150%. The production build and 147 checks passed with `node --test war-*.test.js *escort*.test.js *incoming*.test.js captain-preview.test.js patrol-task.test.js *passage*.test.js`.
 
 The [14 ordinary Continue cases](evidence/sable-exit-credit/standard.json) passed separately with `node tools/war-preview.mjs`, including a West selection with an East booking.
+
+## Reading the return circle
+
+[Orders on approach](evidence/sable-circle/orders.jpg) · [Old chart](evidence/sable-circle/before.jpg) · [Inside East](evidence/sable-circle/inside.jpg) · [Compare](evidence/sable-circle/compare.jpg) · [Switch to West](evidence/sable-circle/switch.jpg)
+
+The wartime chart draws the selected ring at the simulation radius with locator ticks outside it. The label measures straight-line distance to the edge from Sable’s plotted position. It cannot predict arrival. A boat symbol can still hide the ring at opening zoom. At 12:28, East shows 73 m inside with 11 of 12 seconds earned. In a masked comparison an Astra reader identified the margin only on the revised frame. They also separated the report countdown from time inside. The traffic window’s clock basis was unclear to that reader.
+
+Another reader interpreted “Booked” as traffic on the alternate route. Orders now names Sable as the holder and separates each route’s traffic. A fresh reader correctly identified West selected, East booked for Sable, both durations and all three reset conditions. They were unsure if Q also allowed switching. These are individual readings. Human trials remain open.
+
+Use `npm run offline`, then `node tools/war-preview.mjs --compare`. Use BUILD from 934315e0 for the [control](evidence/sable-circle/before.json) and separate OUT directories. At 1440×900 120% with pointer and 1920×1080 150% with Enter, open Q one second before completing East or West with Sonar pending. Keep, reopen Q and select the alternate. All four [revised runs](evidence/sable-circle/after.json) matched the control. Keep retained 11 or 209 seconds, selecting the alternate cleared the progress display, and neither changed the paused clock, report countdown or three helm orders. The control already handled these decisions correctly.
+
+The 196 checks in `node --test *chart*.test.js war-*.test.js patrol-task.test.js *passage*.test.js captain-clock.test.js` include both ring radii and positions on either side of the inclusive edge.
+
+The production build, [14 Continue checks](evidence/sable-circle/orders.json) with `node tools/war-preview.mjs` and [two drawer checks](evidence/sable-circle/inspect.json) with `node tools/chart-orders.mjs` passed. Drawer checks cover 120% and 100% text.

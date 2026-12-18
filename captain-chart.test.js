@@ -161,3 +161,27 @@ for(const mission of ['raider','wolf','sweep']){
     assert.equal(s.heading,heading)
   })
 }
+
+for(const west of [false,true])test('wartime circle matches the world radius and reports signed clearance · '+(west?'West':'East'),t=>{
+  const s=startCareerPatrol('raider')
+  if(west)assert.ok(order(s,'selectExit'))
+  const canvas=chartCanvas(t)
+  Object.assign(canvas,{clientWidth:1440,clientHeight:900})
+  const map=chart(canvas),c=canvas.getContext('2d'),labels=[],rings=[]
+  c.fillText=text=>labels.push(text)
+  let radius
+  c.beginPath=()=>{radius=null}
+  c.arc=(x,y,r)=>{radius=r}
+  c.stroke=()=>{if(radius&&c.strokeStyle==='#ffce77')rings.push(radius)}
+  map.adjust('reset',s)
+  for(const [offset,label] of [[15.2,'16 m to edge'],[0,'Inside at edge'],[-15.9,'15 m inside']]){
+    labels.length=rings.length=0
+    s.x=s.goal.x+s.goal.radius+offset
+    s.y=s.goal.y
+    const before=structuredClone(s)
+    map.draw(s,null)
+    assert.deepEqual(s,before)
+    assert.ok(rings.some(r=>Math.abs(r-s.goal.radius*800/26000)<1e-6))
+    assert.ok(labels.includes(label),labels.join(' | '))
+  }
+})

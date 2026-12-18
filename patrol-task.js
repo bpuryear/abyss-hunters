@@ -140,6 +140,11 @@ export function patrolTask(s,objective='',command,projection){
   const showBoth=!pilot||choosing
   const exits=showBoth?[selected,selected==='main'?'alternate':'main']:[selected]
   const routes=lanes?exits.map(key=>{
+    if(b.career?.war){
+      const route=(key===selected?'Return via ':'Alternate · ')+lanes[key].title
+      const terms=join([key===reserved&&'Booked for Sable','Hold '+t[key].hold+' s'])
+      return route+' · '+terms+'\n'+lanes[key].text
+    }
     if(career&&key===selected){
       const route=join(['Return via '+lanes[key].title,key===reserved&&'Booked','Hold '+t[key].hold+' s'])
       return route+(lanes[key].closed?'\n':' · ')+lanes[key].text
@@ -175,7 +180,7 @@ export function patrolTask(s,objective='',command,projection){
     b.career?.suppliesAt&&(b.career.survey?'Survey credited. Deliver supplies to Faslane for one West Pier assist.':
       'Return to Faslane to deliver both cargoes and earn the West Pier assist.'),
     ...routes,
-    career&&'Traffic resets exit holds.',
+    b.career?.war?'Stay inside the gold circle. Leaving, switching exits or traffic resets the hold.':career&&'Traffic resets exit holds.',
     career&&!b.career.legacy&&morning>=0&&morning<diversionAt&&
       'Later · East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
     b.career?.morrowWindow&&b.career.survey?.at&&s.time<westStart&&

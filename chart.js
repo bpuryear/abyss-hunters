@@ -911,10 +911,19 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     c.lineWidth=1.6
     const gateInk=collecting?cream:gold
-    circle(gx,gy,radius,gateInk,collecting?'#f3ebd311':'#efad2c19')
+    // Keep the ring at the simulation radius even when the enlarged
+    // submarine symbol spans it. Place the locator ticks outside the ring.
+    const warExit=layout&&career?.war&&!savedChart&&!draft?.goal
+    if(warExit){
+      c.lineWidth=5
+      circle(gx,gy,radius,'#091e23')
+      c.lineWidth=2
+    }
+    circle(gx,gy,radius,gateInk,warExit?'#efad2c40':collecting?'#f3ebd311':'#efad2c19')
+    const inner=warExit?radius+3:radius-5,outer=radius+(warExit?8:5)
     for(let i=-1;i<=1;i+=2){
-      line(gx+i*(radius-5),gy,gx+i*(radius+5),gy,gateInk)
-      line(gx,gy+i*(radius-5),gx,gy+i*(radius+5),gateInk)
+      line(gx+i*inner,gy,gx+i*outer,gy,gateInk)
+      line(gx,gy+i*inner,gx,gy+i*outer,gateInk)
     }
     c.lineWidth=1
     circle(gx,gy,2,gateInk,gateInk)
@@ -956,7 +965,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,stationLabel(g)+(collecting?' · RETURN':'')+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      const gate=note(0,gx,gy,stationLabel(g)+(collecting?' · RETURN':'')+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      if(warExit){
+        const edge=Math.hypot(s.x-g.x,s.y-g.y)-g.radius
+        const depth=Math.floor(-edge)
+        const distance=edge>0?exitDistance(edge)+' to edge':depth>0?depth+' m inside':'Inside at edge'
+        gate.lines.push([distance,small,cream])
+      }
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)

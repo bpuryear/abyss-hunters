@@ -11,7 +11,8 @@ import {order,step} from '../sim.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/war-preview',url='http://localhost/play'
-const returning=process.argv.includes('--return')
+const compare=process.argv.includes('--compare')
+const returning=compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
@@ -112,6 +113,36 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
       }
       assert.equal(row.next,'Report in 12 s')
       await shot('chart')
+      if(compare){
+        const helm=()=>p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
+        row.helm=await helm()
+        const review=p.locator('#panel[open] #passageReview')
+        for(const action of ['close','confirmPassage']){
+          await p.keyboard.press('q')
+          await review.waitFor({state:'visible',timeout:5000})
+          const warning=await review.locator('.holdCost').innerText()
+          assert.ok(warning.includes('Switching resets '+s.battle.plan.seconds+' s held.'))
+          row.warning=warning
+          if(action==='close')await shot('review')
+          const button=review.locator('[data-act='+action+']')
+          if(width===1440)await button.click()
+          else await button.press('Enter')
+          await review.waitFor({state:'hidden'})
+          assert.deepEqual(await helm(),row.helm)
+          assert.ok(await p.isVisible('[data-act=pause].active'))
+          assert.equal(await p.innerText('#clock'),row.clock)
+          assert.equal(await p.innerText('#nextChange'),row.next)
+          const task=await p.innerText('#patrolTaskNow')
+          row[action]=task
+          if(action==='close')assert.equal(task,row.task)
+          else{
+            assert.ok(task.includes(west?'East exit':'West exit'))
+            assert.ok(!task.includes('Stay in circle'))
+          }
+          await shot(action)
+        }
+        return
+      }
       const pause=p.locator('[data-act=pause]:visible')
       if(width===1440)await pause.click()
       else await pause.press('Enter')
@@ -140,6 +171,10 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
       row.orders=await p.innerText('#orderDetails')
       assert.match(row.orders,/Return via West exit/)
       assert.match(row.orders,/Alternate · East exit · Booked/)
+      if(!baseline){
+        assert.match(row.orders,/Booked for Sable · Hold 90 s\nTraffic /)
+        assert.match(row.orders,/Leaving, switching exits or traffic resets the hold/)
+      }
       await shot('orders')
     }else if(assigned){
       await p.locator('#patrolTaskNow').press('Enter')
