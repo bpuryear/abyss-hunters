@@ -1,0 +1,50 @@
+--- a/tools/fleet-preview.mjs
++++ b/tools/fleet-preview.mjs
+@@ -6,9 +6,9 @@
+ import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
+ import {join,resolve} from 'node:path'
+
+-const base='ccf691b8d9986c62f162d22b08ec92826139f268'
++const base='93f2f50e9f2f402f3be95ac85c1e84fd2d3f44d8'
+ const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
+-const wave='5f49fcc1bb360f8f55048fa2d2505d3af689684e' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423 → #424 → #426 → #428 → #430
++const wave='ecc7f42c990fa7b5c7822a8df9a044e6470b3424' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423 → #424 → #426 → #428 → #430
+ const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
+ const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
+ const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
+@@ -41,10 +41,11 @@
+ // rigs own animateDeck, so an ambiguous record must fail before playback.
+ const register=ref=>JSON.parse(read(ref,'models/naval.json'))
+ // The tenders share the escort scanner animator without any preceding gun ranges.
+-assert.equal(read(wave,'models/deck-batteries.js'),read(escort,'models/deck-batteries.js')
++assert.equal(read('5f49fcc1bb360f8f55048fa2d2505d3af689684e','models/deck-batteries.js'),read(escort,'models/deck-batteries.js')
+   .replace('mounts[0].range','(mounts[0]??scanners[0]).range'))
+ for(const path of ['models/deck-batteries.js','tools/pack-mesh.mjs','tools/eastern-parity.mjs',
+   'tools/atlantic12/tools/batteries/rig.py'])assert.equal(read(cruiser,path),read(channel,path),path)
++assert.equal(read(wave,'models/deck-batteries.js'),read('d93714f6','models/deck-batteries.js'))
+ const original=register(base),fleet=register(wave)
+ assert.equal(Object.keys(original).length,38)
+ assert.equal(Object.keys(fleet).length,63)
+@@ -52,9 +53,9 @@
+   if(id==='emory'||id==='yellowstone'){
+     const tender=fleet[id]
+     assert(tender.pin&&tender.scanners?.length===1&&!tender.batteries,id)
+-  }else if(['tribal','river','flower','z36','viic','tclass','gato','b1','essex','casablanca'].includes(id)){
++  }else if(['tribal','river','flower','z36','viic','tclass','gato','b1','essex','casablanca','lst','cimarron'].includes(id)){
+     const ship=fleet[id]
+-    assert(ship.pin&&ship.batteries?.length===({tribal:7,river:5,flower:6,z36:7,viic:3,tclass:1,gato:3,b1:2,essex:16,casablanca:5})[id],id)
++    assert(ship.pin&&ship.batteries?.length===({tribal:7,river:5,flower:6,z36:7,viic:3,tclass:1,gato:3,b1:2,essex:16,casablanca:5,cimarron:13,lst:10})[id],id)
+   }else assert.deepEqual(fleet[id],hull,id)
+ }
+ for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',7]]){
+@@ -155,8 +156,8 @@
+   }
+   author(wave,'wave',[
+     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
+-    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts'],['wave2/boats43'],['wave2/carriers44'],
+-    ['wave2/cg47-clearance','essex','casablanca','gato','b1','viic','tclass','flower','z36','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
++    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts'],['wave2/boats43'],['wave2/carriers44'],['wave2/support44'],
++    ['wave2/cg47-clearance','lst','cimarron','essex','casablanca','gato','b1','viic','tclass','flower','z36','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
+     ['wave2/animate',join(dest,'animated')]
+   ])
+   author(north,'north',[['eras/iceboats']])

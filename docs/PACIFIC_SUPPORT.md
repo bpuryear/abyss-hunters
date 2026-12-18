@@ -30,15 +30,42 @@ Two independent reviewers saw four paired gameplay images without version labels
 | AO-59 | 134,120 | 73,165 | 48,004 | 99.58% / 99.99% | 0.000489 |
 | LST-340 | 140,179 | 76,786 | 29,342 | 98.40% / 100% | 0.000356 |
 
-The previous full draws were 16,868 and 8,236 triangles. Both new meshes require 32-bit indices. The offline game grew from 39,110,874 to 41,319,530 bytes. The silhouettes compare each reduced version to its full mesh at 2.4 pixels per metre. They measure detail retention only.
+The previous full draws were 16,868 and 8,236 triangles. Both new meshes require 32-bit indices. The offline game grew from 39,110,874 to 41,319,610 bytes. The silhouettes compare each reduced version to its full mesh at 2.4 pixels per metre. They measure detail retention only.
 
 Blender clearance passed at 289 poses on both ships. Maximum position error over 29,095,942 moving vertex samples was under 0.000005 m. The cloth comparison sampled 385 times per flag. Both 1440 × 900 Chromium patrols covered motion, pause, three Photo views, return, Economy, recovery and distance. Each journal hash matched its own parent. The separate inspection page passed 24 presets, playback, seek and a portrait check. SwiftShader handled the renders. Native GPU cost remains unmeasured.
 
-Source 58d57279 passed the production and offline builds and all 279 focused tests. The whole suite passed 2,092 of 2,093. The Moss clear East estimate also failed on unmodified parent d93714f6. This branch leaves that forecast unchanged.
+Source ecc7f42c passed the production and offline builds and all 279 focused tests. The whole suite passed 2,092 of 2,093. The Moss clear East estimate also failed on unmodified parent d93714f6. This branch leaves that forecast unchanged.
 
 [Node CPU comparison](evidence/pacific-support/cpu.txt) against the earlier 8e8090e1 deck animator matched the position and normal buffers on all 31 animated models. Over 2,160 timed updates per implementation, the median elapsed time on the oiler fell from 1.169 to 0.365 ms and on the landing ship from 0.821 to 0.267 ms. This compares the same new geometry on both animation paths. The optimization shipped separately in #431.
 
-## Reproduce
+## Deck detail and fleet compatibility
+
+[First camera on the left, revised framing on the right](evidence/pacific-support/aim.webp). The LST originally filled Deck detail with water below the ensign and cut off the after gun. The first correction placed the hoist at 0.980 of the distance from screen center to the top edge after Continue on Economy. The revised aim holds it at 0.833. Both ships now frame the aftermost gun and flag together. The patrol check projects the gun joint and upper hoist into the Photo view on High and again after Continue on Economy. The low edge of the test leaves room for the toolbar. The ordinary orbit, cloth anchors and other ships are unchanged.
+
+A temporary combination of main 93f2f50e, the #403 assembly script at 0304746e and this branch at ecc7f42c passed production and offline builds, 295 focused tests and the two patrols. The [patrol log](evidence/pacific-support/patrol.txt) includes both runs. The fleet pack kept additional small bearing components. Its reduced draws were 49,836 and 31,086 triangles. Both ships kept the same pose hashes and journals as this branch. The images differ between builds. This exercise used existing game meshes and did not regenerate the entire fleet from Blender. The published #403 preview still uses its own pinned revisions.
+
+To repeat with those commits and the other references from #403 available locally, start in a disposable checkout of 0304746e with dependencies installed. Save the [temporary changes](evidence/pacific-support/preview.diff.txt) as preview.diff and run the following.
+
+~~~sh
+git apply --check preview.diff
+git apply preview.diff
+run=$(mktemp -d)
+node tools/fleet-preview.mjs "$run/combined"
+mkdir -p "$run/combined/tools/wave2"
+git show ecc7f42c:tools/wave2/cg47-patrol.mjs > "$run/combined/tools/wave2/cg47-patrol.mjs"
+(
+  cd "$run/combined"
+  npm run build
+  node --test naval-register.test.js four-eras-reload.test.js cg47.test.js cvn68.test.js flight-watch.test.js soviet-ensign.test.js white-ensign.test.js sight-notes.test.js
+  npm run offline
+  for ship in lst cimarron
+  do
+    MODEL=$ship node tools/wave2/cg47-patrol.mjs dist/Abyss.html "$run/$ship"
+  done
+)
+~~~
+
+## Reproduce the art branch
 
 Use Blender 4.3.2, Node 24 and Chromium. For the previous capture, run the same patrol driver with BEFORE=1 and the parent build beside its original models directory.
 
