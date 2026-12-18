@@ -76,9 +76,11 @@ async function play(width,height,scale,war){
         const ready=await p.innerText('#ownWeapons small')
         assert.match(ready,/Ready · Kelda/)
         await select('P8','Select only',input,'own')
-        assert.equal(await p.innerText('#ownWeapons small'),ready)
+        assert.equal(await p.innerText('#ownWeapons small'),'Loaded · Kelda')
         assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
         await use('[data-act=preparedContact]')
+        assert.equal(await p.innerText('#ownWeapons small'),ready)
+        assert.ok(await p.isVisible('[data-act=fire]:enabled'))
       }else{
         await select('C06','Select & view',input,'observer')
         assert.match(await p.textContent('#watch span'),/Tern/i)

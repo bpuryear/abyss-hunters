@@ -59,8 +59,12 @@ export function updateLaunch(s,$,act,paused,following){
   const optional=secondaryTarget(b,subjectId)
   const heading=flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
   text($('weaponTarget'),heading+(optional?' · Secondary target':''))
-  text($('ownWeapons').lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
-  $('ownWeapons').classList.toggle('ready',!!ready&&!hold)
+  // The tube stays loaded while Contacts inspects another ship. Only
+  // advertise launch readiness when the visible action is enabled.
+  const loaded=ready&&!hold&&fire.disabled
+  text($('ownWeapons').lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  $('ownWeapons').classList.toggle('ready',!fire.disabled)
+  $('ownWeapons').classList.toggle('loaded',!!loaded)
   const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
   for(const kind of Object.keys(names)){
@@ -88,6 +92,7 @@ export function updateLaunch(s,$,act,paused,following){
   let note
   if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
   else if(hold)note='Evading · Launches suspended for '+hold+'s'
+  else if(loaded)note=names[prep.kind]+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')

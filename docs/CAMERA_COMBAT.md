@@ -278,3 +278,16 @@ These are model predictions. No fresh human trial or human wrong-boat order coun
 Rebuild with `npm run offline`. Run `node tools/contact-cues.mjs` for the [input matrix](evidence/one-helm/cues.json) at 1440×900 and 1920×1080, both 100% and 120%. Each size repeats drill and war with click and Enter, then a separate pointer check during the chase. Check paused clock, orders, camera, accessible action, row overflow and speed hit target on each selection. The ready order uses the same journal as the torpedo camera replay. The chase starts only after explicitly returning to the prepared contact and launching.
 
 Run `node tools/observing-helm.mjs` for the [turn and reload](evidence/one-helm/turn.json). Compare Tern against the no-order control while Sable changes heading from 036° to 041°, then verify Home and the saved order. Live lens integration, human errors and native Mac performance remain open.
+
+## Loaded while inspecting traffic
+
+#397, #395, #385 and #22. Sable can finish preparing a round for Kelda while the captain inspects Royal Viking Star. The [old drawer](evidence/ready-inspection/before.jpg) said “Ready to launch” even though Launch was absent. The revised Weapons badge says **Loaded** until launch is enabled. Select Kelda in Contacts restores **Ready** without spending a round. Stand down cancels the order. A hold during evasion takes priority.
+
+| Elapsed | Inspecting Traffic | Reselected, paused | After explicit launch |
+| --- | --- | --- | --- |
+| 03:25 | [Heavy loaded](evidence/ready-inspection/1440-Heavy-ready.jpg) | [Launch available](evidence/ready-inspection/1440-Heavy-enabled.jpg) | Five torpedoes and one VLS |
+| 03:33 | [VLS loaded](evidence/ready-inspection/1920-Vls-ready.jpg) | [Launch available](evidence/ready-inspection/1920-Vls-enabled.jpg) | Six torpedoes and no VLS |
+
+Reid, Intercept Kelda, seed 7. Run `npm run offline`, then `node tools/contact-watch.mjs` and `node tools/contact-cues.mjs` with separate OUT directories. Compare [776fb468](evidence/ready-inspection/before.json) using --prior-ready with the [revised runs](evidence/ready-inspection/after.json) at 1440×900 120% and 1920×1080 100%. Heavy and VLS each restore the partial job and the completed load. The launch and stand-down branches use separate restores. The [camera replay](evidence/ready-inspection/cues.json) includes 20 selections across drill and war, pointer and keyboard, both sizes and both scales. The crew hold control in `launch-panel.test.js` is isolated.
+
+A first independent reader questioned the full meter and Ready badge with no Launch action. A second reader preferred the revised still and correctly identified the separate launch step. They found “Order · Kelda” implicit about ownership and “Select only” ambiguous on an already selected row. The meter still represents preparation progress. No human performance claim.

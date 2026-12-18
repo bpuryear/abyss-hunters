@@ -1,0 +1,548 @@
+{
+  "sha256": "77483787200ddf1a4c8301ff4c95839b32f446699a33aa59f164ff971beae072",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "drill-1440-120",
+      "checks": [
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1440-120",
+      "checks": [
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1440-100",
+      "checks": [
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1440-100",
+      "checks": [
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1920-120",
+      "checks": [
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1920-120",
+      "checks": [
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drill-1920-100",
+      "checks": [
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "pointer",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        },
+        {
+          "id": "C06",
+          "cue": "Select & view",
+          "input": "keys",
+          "before": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:00",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "observer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "war-1920-100",
+      "checks": [
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "pointer",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select only",
+          "input": "keys",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        },
+        {
+          "id": "P8",
+          "cue": "Select & return to Sable",
+          "input": "chase",
+          "before": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "event"
+          },
+          "after": {
+            "clock": "00:16",
+            "paused": true,
+            "orders": [
+              "36",
+              "9",
+              "38"
+            ],
+            "mode": "own"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

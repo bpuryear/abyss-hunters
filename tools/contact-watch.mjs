@@ -12,6 +12,7 @@ const out=process.env.OUT||'results/contact-watch'
 await mkdir(out,{recursive:true})
 const stations=process.argv.includes('--stations')
 const baseline=process.argv.includes('--baseline')
+const priorReady=baseline||process.argv.includes('--prior-ready')
 const cue=process.argv.includes('--prior-cue')?'':' · Manual launch'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const result={baseline,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
@@ -211,15 +212,25 @@ try{
       await reload()
       await advance(left)
       trial.remoteReady=await status()
-      assert.equal(trial.remoteReady.note,trial.ready.note)
+      assert.equal(trial.remoteReady.note,priorReady?trial.ready.note:name+' loaded · Reselect to enable launch')
+      if(!priorReady)assert.ok(await p.isVisible('#ownWeapons.loaded:not(.ready)'))
       assert.equal(trial.remoteReady.ammo,inventory)
       assert.equal(trial.remoteReady.order,'Order · Kelda')
       assert.equal(trial.remoteReady.selected,'P8')
-      assert.equal(trial.remoteReady.helm,'Ready · Kelda')
+      assert.equal(trial.remoteReady.helm,priorReady?'Ready · Kelda':'Loaded · Kelda')
       assert.equal(trial.remoteReady.time,trial.ready.time)
       assert.equal(await p.isVisible(act('fire')),false)
       await capture(kind+'-ready')
+      if(!priorReady){
+        await saveAndReload()
+        assert.deepEqual(await status(),trial.remoteReady)
+      }
       await reselect()
+      if(!priorReady){
+        assert.deepEqual(await status(),trial.ready)
+        assert.ok(await p.isVisible('#ownWeapons.ready:not(.loaded)'))
+        await capture(kind+'-enabled')
+      }
       assert.equal(await p.innerText('#tubeStatus'),inventory)
       assert.ok(await p.isEnabled(act('fire')))
       await use(act('standDown'))
@@ -277,7 +288,7 @@ try{
       await use(act('prepareHeavy'))
       await use('[data-unit=P8]')
       await advance(24)
-      assert.equal(await p.innerText('#ownWeapons small'),'Ready · Kelda')
+      assert.equal(await p.innerText('#ownWeapons small'),priorReady?'Ready · Kelda':'Loaded · Kelda')
       await use(act('pause'))
       await p.locator(act('preparedContact')).focus()
       await p.clock.fastForward(1000)
