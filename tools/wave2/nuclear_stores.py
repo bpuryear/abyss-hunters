@@ -39,15 +39,19 @@ def abl(x,y,z,s):
         box(u,y+1.2,z+.79+i*.29,.07,.58,.054,pale)
 
 
-def harpoon(x,y,z,s,covered=False):
+def harpoon(x,y,z,s,covered=False,crossed=False):
     # Rolled tubes and darker collars seen on Valley Forge (CG-50).
-    body='333e46' if covered else '7d8c90'
+    body='333e46' if covered else 'acbabb' if crossed else '7d8c90'
     collar='222e37' if covered else steel
-    cap='eae8d8' if covered else '76868b'
+    cap='eae8d8' if covered or crossed else '76868b'
     box(x,y,z,4.54,2.36,.14,deck,.13)
     # Open steel trestles underneath the rack, with a rail supporting
     # each pair of collars. The narrow uprights tie the top tubes down.
-    for a,h in ((-1.29,.64),(1.38,1.65)):
+    # The two inward-facing Virginia frames have visibly taller inner
+    # trestles. Keep the collars, cradles and tubes on the same rake.
+    levels=((-1.29,.78),(1.38,2.58)) if crossed else ((-1.29,.64),(1.38,1.65))
+    spacing=1.12 if crossed else .96
+    for a,h in levels:
         u=x+s*a
         # Seat both feet and the V on a common sill. A raised centre
         # gusset makes the junction visible from the outboard gallery.
@@ -58,15 +62,15 @@ def harpoon(x,y,z,s,covered=False):
             box(u,y+j*.79,z+.14,.2,.14,h-.24,shade)
             rod((u-s*.65,y+j*.87,z+.14),(u,y+j*.79,z+h-.08),.086,steel,4)
             rod((u,y,z+.28),(u,y+j*.81,z+h-.08),.068,shade,4)
-            box(u,y+j*.94,z+h-.06,.17,.1,1.93,steel)
-        box(u,y,z+h+1.87,.17,2,.08,shade)
-    axis=V((s*.936,0,.352))
+            box(u,y+j*.94,z+h-.06,.17,.1,.97+spacing,steel)
+        box(u,y,z+h+.91+spacing,.17,2,.08,shade)
+    axis=V((s*.829,0,.559)) if crossed else V((s*.936,0,.352))
     across=V((0,1,0))
     normal=axis.cross(across)
     offsets=[across*cos(i*tau/16)+normal*sin(i*tau/16) for i in range(16)]
     for j in sides:
         for k in range(2):
-            origin=V((x-s*1.956,y+j*.48,z+.84+k*.96))
+            origin=V((x-s*1.956,y+j*.48,z+.84+k*spacing))
             prev=[origin+v*.432 for v in offsets]
             add(prev[::-1],deck)
             for d,r,c in ((.1,.394,shade),

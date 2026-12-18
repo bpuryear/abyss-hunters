@@ -1773,9 +1773,10 @@ export function createOcean(canvas){
    if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
    // Leahy trains her second launcher aft. Both on Long Beach face forward.
    if(deckDetail==='mk10b'&&unit?.model==='leahy')a=Math.PI-a
-   // Match the two beam galleries from the same height and distance aft.
-   if(unit?.model==='california'&&(pose==='phalanxPort'||pose==='phalanxStarboard')){
-     a=pose==='phalanxPort'?-.88:.88
+   // Virginia’s barrels point aft at the initial pause. Look back from the bow.
+   if((pose==='phalanxPort'||pose==='phalanxStarboard')&&(unit?.model==='california'||unit?.model==='virginia')){
+     const angle=unit.model==='virginia'?2.36:.88
+     a=pose==='phalanxPort'?-angle:angle
      e=.30
      r=62
    }
