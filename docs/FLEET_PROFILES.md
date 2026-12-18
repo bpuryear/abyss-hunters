@@ -6,9 +6,9 @@ The plates use the Profile camera in the inspection viewer. Each ship fills its 
 
 In the offline guide, search by name, year, nation, role, dimensions or motion. Try **rotating radar**, **twin screws** or **Mk 42**. Select a card with a click, Enter or Space. The comparison stays in view above the results as you filter. A third ship replaces the oldest selection. Select a pinned ship to remove it. **Clear comparison** keeps the filters and **Reset** clears both.
 
-Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Twenty ships carry 78 articulated mounts between them. Thirteen of those ships also fly animated flags. Twelve more vessels animate only the pennant.
+Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Twenty-two ships carry 86 articulated mounts between them. Fifteen of those ships also fly animated flags. Ten more vessels animate only the pennant.
 
-To check these thirteen refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US escorts, the three Royal Navy escorts, Kashin and both Soviet coastal escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
+To check the refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on both US cruisers below, the five US escorts, the three Royal Navy escorts, Kashin and both Soviet coastal escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
 ## 1987 · Atlantic boats and escorts
 
@@ -31,6 +31,17 @@ In Quarter, separate the two stepped forward twin 57 mm AK-725 mounts from the t
 Kiev loses its narrow bow and the break between weapons and angled deck in profile. Compare the [1985 aerial view](https://upload.wikimedia.org/wikipedia/commons/f/fe/Kiev_1985_DN-SN-86-00684r.jpg) from above the bow. Forrestal and Kitty Hawk need a second view that separates island and elevator positions.
 
 ![Long Beach through Bristol](evidence/fleet-review/group3.webp)
+
+### US guided missile cruisers
+
+Search **Mk 10** and pin both early 1987 cruisers. Compare the bow launchers at the same time in the studio, then switch to the aft views. Each ship has separate port and starboard Phalanx views and a U.S. ensign view. The radars stay fixed.
+
+| Ship and reference date | What to check from the quarter |
+| --- | --- |
+| [USS Belknap · CG-26 · July 1987](https://commons.wikimedia.org/wiki/File:USS_Belknap_%28CG-26%29_underway_on_1_July_1987_%286417545%29.jpg) | Look for open space under the raised landing platform and the single Mk 42 gun on the lower deck behind it. |
+| [USS Leahy · CG-16 · June 1986](https://commons.wikimedia.org/wiki/File:USS_Leahy_%28CG-16%29_underway_in_the_Pacific_Ocean_on_1_June_1986_%286417014%29.jpg) | Follow the low stern forward to a second twin-arm Mk 10. Scrub from 0 to 8.4 seconds and compare its movement with the bow launcher. |
+
+The photographs bracket the review date. Leahy represents the ship before the July 1987 modernization. The exact small fittings remain uncertain.
 
 Ask a reader to separate the conventional Belknap and Leahy from the nuclear cruisers using only their exhaust trunks and mast shapes. Check at Economy range before adding small fittings.
 

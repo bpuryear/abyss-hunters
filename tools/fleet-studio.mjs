@@ -47,7 +47,11 @@ const guns={
 // the nearest end, then optional barrel lead and drop below the pivot.
 // Look along the twin guides so their separation survives the swing.
 const singleAA=[['20 mm · Port',4.7,2.1,3.8],['20 mm · Stbd',4.7,2.1,3.8]]
+const cruiserBow=['Mk 10 · Bow',6.8,7.4,13,0,.6]
+const cruiserAA=[['Phalanx · Port',9,3.4,4.8],['Phalanx · Stbd',9,3.4,4.8]]
 const closeViews={
+  belknap:[cruiserBow,['Mk 42 · Aft',14,5,8,1.8],...cruiserAA],
+  leahy:[cruiserBow,['Mk 10 · Aft',6.8,7.4,13,0,.6],...cruiserAA],
   leander:[['Twin Mk 6',12,6,10,1.4,.45],['Sea Cat',4.6,4,10],...singleAA],
   kashin:[['AK-726 · Bow',9,6,9,1],['M-1 Volna · Bow',9,7,12,0,.7],
     ['M-1 Volna · Aft',9,7,12,0,.7],['AK-726 · Aft',10,6,9,1]],

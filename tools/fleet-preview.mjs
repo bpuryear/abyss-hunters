@@ -6,9 +6,9 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='f4e2b9db1f500770c5e185a8899c73383987ce78'
+const base='48d78285a0e2575597df20a3de8cb1464c4883d6'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='2968f495458663ed6a889898c736ecf285c07c69' // #406 → #410 → #412 → #414 → #415 → #417 → #418
+const wave='8b7706379cd7d1cecc348d171a1b949e2bfc57f4' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
 const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
@@ -147,7 +147,7 @@ if(rebuild){
   author(wave,'wave',[
     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
     ['wave2/inshore'],
-    ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin'],
+    ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy'],
     ['wave2/animate',join(dest,'animated')]
   ])
   author(north,'north',[['eras/iceboats']])

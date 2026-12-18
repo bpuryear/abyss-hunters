@@ -18,6 +18,8 @@ const plates=[
 ]
 // Recognition cues describe the review models, including inferred fittings.
 const cues={
+  belknap:'USS Belknap · CG-26 · Early 1987. Twin-arm Mk 10 forward, stepped flagship bridge and a Mk 42 gun behind the raised landing platform. Two Phalanx mounts.',
+  leahy:'USS Leahy · CG-16 · Early 1987. Twin-arm Mk 10 launchers fore and aft, a box launcher ahead of the bridge and a low stern. Two Phalanx mounts.',
   ugra:'Project 1886 · PB-20 Tobol 914 · Four twin AK-725 57 mm AA mounts, two stepped forward and two abreast aft.',
   kashin:'Smetlivy · Project 61 · 717 · Early 1987. Twin AK-726 guns at both ends, each with a raised M-1 Volna launcher inboard. Open helicopter deck aft.',
   grisha:'Project 1124 · MPK-143 347 · Osa-M launcher forward, twin AK-725 aft and an AK-630 on a raised platform just ahead of it.',
@@ -60,13 +62,13 @@ assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
 assert.equal(fleet.filter(m=>m.rig!=='static').length,36)
-assert.equal(fleet.filter(m=>m.rig==='cloth').length,12)
-assert.equal(armed.length,20)
-assert.equal(armed.filter(m=>m.rig==='mixed').length,13)
-assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),78)
+assert.equal(fleet.filter(m=>m.rig==='cloth').length,10)
+assert.equal(armed.length,22)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,15)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),86)
 assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,2,2])
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4})){
+for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,belknap:4,leahy:4})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>

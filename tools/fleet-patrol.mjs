@@ -1,5 +1,5 @@
 // Run against the matching isolated source tree. Pass --all or any list of hull keys.
-// node tools/fleet-patrol.mjs play/dist/Abyss.html stills leander kashin grisha petya type21 bristol adams knox kidd brooke garcia ugra
+// node tools/fleet-patrol.mjs play/dist/Abyss.html stills belknap leahy leander kashin grisha petya type21 bristol adams knox kidd brooke garcia ugra
 import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
@@ -229,7 +229,7 @@ async function patrol(model,label,count,quality='high'){
     // The short corvettes hit the zoom cap earlier. Extend the portrait axis.
     const portrait=['grisha','petya'].includes(model)?1480:960
     const deltaY=model==='nimitz'?150:820
-    const [middle,far]=['nimitz','ticonderoga','spruance','kidd'].includes(model)?[908,680]:[800,640]
+    const [middle,far]=['nimitz','ticonderoga','spruance','kidd','belknap','leahy'].includes(model)?[908,680]:[800,640]
     await p.locator('#sea').dispatchEvent('wheel',{deltaY})
     for(const [width,height,min,max] of [[middle,portrait,650,900],[far,portrait,900,Infinity],[1440,900,0,650]]){
       await p.evaluate(()=>window.hull=null)
@@ -285,15 +285,16 @@ const subjects=new Map(Object.entries({
   type42:['Type 42',8],type22:['Type 22',8],
   udaloy:['Udaloy I',12],sovremenny:['Sovremenny',12],
   grisha:['Grisha III',7],petya:['Petya',5],
+  belknap:['Belknap',9],leahy:['Leahy',9],
   leander:['Leander',9],kashin:['Kashin',9],
   type21:['Type 21',9],bristol:['Bristol',13],
   adams:['Charles F. Adams',7],knox:['Knox',5],kidd:['Kidd',13],
   brooke:['Brooke',5],garcia:['Garcia',5],ugra:['Ugra',9],
   alfa:['Alfa',1],kilo:['Kilo',1],typhoon:['Typhoon',2],resolution:['Resolution',1]
 }))
-// --all also runs the remaining 12 pennant ships and 27 fixed hulls
+// --all also runs the remaining 10 pennant ships and 27 fixed hulls
 // through movement, pause, High reload and Economy without Photo captures.
-const flags=new Set(('forrestal kittyhawk kiev kirov kresta1 kresta2 kynda longbeach belknap leahy virginia '+
+const flags=new Set(('forrestal kittyhawk kiev kirov kresta1 kresta2 kynda longbeach virginia '+
   'california').split(' '))
 for(const model of Object.keys(assets))if(!subjects.has(model))subjects.set(model,[null,Number(flags.has(model))])
 try{
