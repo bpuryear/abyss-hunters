@@ -39,10 +39,9 @@ export function warService(service,departure=false,optional=false,repairBays){
   const delay=duration(Math.floor(service.delay))
   const elapsed=duration(Math.floor(service.seconds))
   const budget=duration(Math.ceil(nextMorning-service.delay))+' at sea'
-  const timing=finish<sail?' · Wait for scheduled sailing':service.delay&&!optional?' · Sail immediately':''
-  const schedule=service.delay?
-    (optional?'Free patrol delayed ':'Service delayed sailing by ')+delay:
-    (optional?'Free patrol available · ':'Scheduled sailing · ')+stamp(sail)+' UTC'
+  const timing=optional?'':finish<sail?' · Wait for scheduled sailing':service.delay?' · Sail immediately':''
+  const schedule=optional?'Optional free patrol · Sail '+stamp(sail)+' UTC':
+    service.delay?'Service delayed sailing by '+delay:'Scheduled sailing · '+stamp(sail)+' UTC'
   return `<section class="warService">
     <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+elapsed}</strong><span>${departure?elapsed:stores}</span></div>
     <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
@@ -268,7 +267,7 @@ export function captainFlow(show,launch,button,home){
       const listed=patrolTargets(preview.battle.career)
       const secondary=listed.find(id=>id!==assignment.id)
       document.getElementById('warBrief').textContent=key==='sweep'?
-        optionalTargetLine(listed)+'. '+assignment.brief:
+        optionalTargetLine(listed)+'. '+assignment.brief+(standingDown(slot)?' Accept and sail skips to departure.':''):
         assignment.brief+(secondary?' Sinking '+targets[secondary].name+' earns tonnage only.':'')
       document.getElementById('verticalOrder').textContent=!listed.length?'VLS · No eligible target.':
         listed.includes('C05')?'VLS · Surface only. Can damage Kelda. W tracks the launch.':
@@ -313,7 +312,7 @@ export function captainFlow(show,launch,button,home){
         <p>${names(last.service.repairs)} under repair · No further assignment</p>
         <button class="sail" id="operationReport">Operation report</button>
         <div class="portChoices">
-          <button id="nextWar">Free patrol · No assigned targets</button>
+          <button id="nextWar">Preview free patrol · No assigned targets</button>
           ${button('home','Title screen')}
         </div>`)
       document.getElementById('operationReport').onclick=()=>warPort(true)

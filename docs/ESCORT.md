@@ -1452,3 +1452,16 @@ Compare [both ships listed](evidence/weapon-limits/both.jpg), [no listed targets
 Run `npm run build && npm run offline`, then `OUT=results/limit-new-live node tools/live-brief.mjs` and `OUT=results/limit-new-rosters node tools/next-hunt.mjs`. Compare [live cases](evidence/weapon-limits/live.json) with [4d55b9e6](evidence/weapon-limits/before.json) using --baseline and BUILD set to that offline artifact. Compare [rosters](evidence/weapon-limits/rosters.json) with the [earlier eligibility check](evidence/petrel-magazine/final.json). Chromium uses pointer at 1440×900/120% and keyboard at 1920×1080/150%. Check focus on Weapons and Briefing after dismissal, paused time and save hashes. These checks do not establish native speech output or human comprehension.
 
 All 28 final runs matched the earlier save hashes and restored focus to the opener. A new Astra reader recognized Sable, the selected secondary loss and the Petrel objective. They understood the hold-fire restriction but needed Briefing to identify Contacts as the next step.
+
+## Must Ames wait for another assignment?
+
+No. [Standing down at Faslane](evidence/ames-sail/port.jpg) keeps Operation report first. One enemy was sunk and the other is under repair. The [old report](evidence/ames-sail/before.jpg) still instructed the captain to wait. The [revised report](evidence/ames-sail/report.jpg) separates the end of inspection from an optional free patrol. Back from [Orders preview](evidence/ames-sail/preview.jpg) returns to the same decision. Only Accept and sail advances to the departure and records the second patrol.
+
+| Enemy sunk by Ames | Ready on 18 June UTC | Optional departure UTC | At sea |
+| --- | --- | --- | --- |
+| Petrel, 3,200 t | 08:15:15 | 19 June 06:00:00 | 24 h |
+| [Kelda, 8,400 t](evidence/ames-sail/reverse.jpg) | 08:14:27 | 19 June 06:00:00 | 24 h |
+
+Run `npm run build && npm run offline`, then `OUT=results/ames-final node tools/stand-down.mjs`. Compare [a3bd8c36](evidence/ames-sail/before.json) with [both histories](evidence/ames-sail/after.json). Check initial focus, Back, cancelling replacement, Continue, preview and accepted departure against frozen saves at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Use separate OUT paths for [assigned returns](evidence/ames-sail/assigned.json) with `node tools/faslane-service.mjs --drive` and [delayed returns](evidence/ames-sail/late.json) with --late. The late control uses 100% at 1920×1080. Optional sailing at midnight and one second either side is a constructed boundary in faslane-service.test.js.
+
+All four Ames comparisons preserved the saved campaign through preview and Back. The accepted departures matched the frozen second-patrol saves. A reader of the first revision wondered if the preview itself advanced time. After adding the sentence about skipping to departure, a different Astra reader predicted the return time, inspection completion, noncommitting Back and immediate skip to 06:00 UTC next morning. These are independent screenshot readings. Human comprehension and speech output remain untested.

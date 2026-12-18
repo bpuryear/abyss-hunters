@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #413 #5 #6 #102** · Build owns build/ames-sail, captain-flow.js, faslane-service.test.js and tools/stand-down.mjs. Compare both Ames histories for optional departure, readiness, preview, Back, Continue, focus and unchanged saves. Preserve scheduled and late controls.
+**Build → Roadmap · #413 #5 #6 #102** · [Optional sailing](docs/ESCORT.md#must-ames-wait-for-another-assignment) on build/ames-sail. Operation report remains first. Only accepting skips to departure. Both Ames histories passed focus, Back, preview, Continue and frozen save checks at both scales. Six assigned and delayed controls plus 24 tests passed. Fresh reader predicted the time skip. Human and speech checks remain open. Both #1 handoffs delivered. Shared files released on merge.
 
 **Build → Roadmap · #397 #38 #22 #352 #102** · [Selected ship and objective](docs/ESCORT.md#is-the-selected-ship-still-my-objective) on build/live-brief. Weapons and Briefing share the objective and VLS qualifier. 16 live and 12 roster cases matched prior saves, restored focus and preserved the clock. 113 tests passed. Fresh reader needed Briefing to locate Contacts. Human and speech checks remain open. Shared files released on merge.
 
