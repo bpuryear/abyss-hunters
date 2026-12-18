@@ -12,7 +12,7 @@
 // WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
-// GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda or Kresta I.
+// GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda, Kresta I or Kirov.
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
@@ -125,8 +125,9 @@ const rails=cat||mk26||dart||ten||single||steam||!!eastern
 const launcher=eastern?easternViews[0]:steam?'steam':single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
-const hasPair=['kynda','kresta1'].includes(model)&&!before&&!krestaParent
-const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,model==='kresta1'?-10.22:-15.85]}
+const pairZ={kynda:-15.85,kresta1:-10.22,kirov:-43.2}[model]
+const hasPair=Number.isFinite(pairZ)&&!before&&!krestaParent
+const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5],pair:['pairGallery',1,pairZ]}
 const galleryOnly=Object.hasOwn(galleries,process.env.GALLERY)
 const [galleryView,gallerySide,galleryZ]=galleries[process.env.GALLERY||process.env.LIVE_GALLERY]??galleries[1]
 const hasWing=['rommel','kresta2'].includes(model)&&!before
@@ -184,7 +185,7 @@ async function patrol(){
   if(model==='kresta2'&&!before)landmarks.push([6.37,10.1,-19],[5.8,17.1,-27.3],[7,15,-17])
   if(model==='rommel'&&!before)landmarks.push([6.4,12.3,-30],[4.4,12.8,-34],[5.85,8.8,-21],[6.8,1.74,-38.8])
   if(model==='kynda'&&!before&&!galleryRun)for(const x of [-4,4])for(const z of [-39,-29])landmarks.push([x,9,z])
-  if(model==='kirov'&&!before)landmarks.push([0,8.25,78],[0,11.92,78],[0,12,67],[0,15.67,67])
+  if(model==='kirov'&&!before&&!galleryRun)landmarks.push([0,8.25,78],[0,11.92,78],[0,12,67],[0,15.67,67])
   if(support&&!before){
     const aft=asset.batteries.reduce((a,b)=>a.base[2]>b.base[2]?a:b)
     landmarks.push(asset.pin.slice(0,3),aft.base.map((v,i)=>v+aft.joint[i]))
@@ -373,7 +374,7 @@ async function patrol(){
   const paused=await frame('paused')
   assert.deepEqual(paused.parts,moving.parts)
   await key('p')
-  if(kresta)assert.equal(await p.locator('#pairGalleryAngle:not([hidden])').count(),Number(hasPair))
+  if(kresta||hasPair)assert.equal(await p.locator('#pairGalleryAngle:not([hidden])').count(),Number(hasPair))
   if(galleryOnly){
     await p.selectOption('#orbit',galleryView)
     for(const name of ['gallery','galleryWide']){

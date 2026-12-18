@@ -1085,7 +1085,10 @@ export function createOcean(canvas){
  const rommelWing={base:[4.4,10.8,-31.8]}
  const bowGallery={base:[11.32,21.21,-40.7]}
  const portGallery={base:[-20.1,12.58,-52.5]}
- const pairGalleries={kynda:{base:[7.35,10.18,-15.85]},kresta1:{base:[6.21,11.74,-10.22]}}
+ const pairGalleries={
+   kynda:{base:[7.35,10.18,-15.85]},kresta1:{base:[6.21,11.74,-10.22]},
+   kirov:{base:[13.2,11.73,-43.2]}
+ }
  const aftGallery={base:[18.65,12.6,82.5]}
  const closeUps={
    phalanxPort:unit=>phalanxMount(unit,-1),
@@ -1771,6 +1774,8 @@ export function createOcean(canvas){
    // Kiev carries the second pair on the starboard shelf.
    if(deckDetail==='shtormb'&&unit?.model==='kiev'){a=2.07;e=.25}
    if(deckDetail==='ak726'&&unit?.model==='kynda'){a=-.64;e=.29}
+   // Look aft along Kirov's stepped shelf from just forward of the pair.
+   if(deckDetail==='pairGallery'&&unit?.model==='kirov'){a=1.735;e=.282;r=206}
    if(deckDetail==='bridge'&&unit?.model==='rommel'){a=2.27;e=.222;r=246}
    if(deckDetail==='steam'&&unit?.model==='knox'){a=1.24;e=.24;r=60}
    if(deckDetail==='single'&&unit?.model==='brooke'){a=.89;e=.16}

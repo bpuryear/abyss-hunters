@@ -114,6 +114,14 @@ for(const unit of navalRegister){
     new Box3(new Vector3(-14,9,-81),new Vector3(14,12.5,-76)),
     new Box3(new Vector3(-14,6.5,91),new Vector3(14,8.7,94.5))
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
+  // The cases, supporting legs and upper lifelines are individually
+  // shorter than Kirov’s 2.4 m cutoff. Keep the two banks and rail runs.
+  if(orlan)for(const side of [-1,1]){
+    const local=mesh.matrixWorld.clone().invert()
+    marks.push(
+      new Box3(new Vector3(side*11.4-1,8.21,-36.8),new Vector3(side*11.4+1,9.68,-32.8)).applyMatrix4(local),
+      new Box3(new Vector3(side*12.7-2.2,11.97,-51.75),new Vector3(side*12.7+2.2,13.42,-37.4)).applyMatrix4(local))
+  }
   // Preserve Drozd’s subdivided side plates, short lifeline spans
   // and cradles under the boats when small fittings disappear.
   if(unit.model==='kresta1')for(const side of [-1,1]){

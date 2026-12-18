@@ -1,6 +1,7 @@
 // node tools/wave2/frigate-inspect.mjs brooke.glb garcia.glb Inspect.html
 // node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
+// node tools/wave2/frigate-inspect.mjs kirov.glb prior.glb Compare.html orlan
 // node tools/wave2/frigate-inspect.mjs kresta1.glb prior.glb Compare.html drozd
 // node tools/wave2/frigate-inspect.mjs kynda.glb prior.glb Compare.html grozny
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
@@ -33,7 +34,8 @@ const drozd=group==='drozd'
 const comparison=drozd||group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
 const grozny=group==='grozny'
-const kirov=group==='kirov',kynda=group==='kynda'||grozny,cruiser=cgn||guided||kresta||kirov||kynda
+const orlan=group==='orlan'
+const kirov=group==='kirov'||orlan,kynda=group==='kynda'||grozny,cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
 const jets=group==='jets',auxiliaries=group==='auxiliaries'
@@ -52,6 +54,8 @@ const [left,right,leftId,rightId]=cgn?
   ['Groznyy','Groznyy','179 · Refit','179 · Prior']:
   kynda?
   ['Groznyy',null,'179']:
+  orlan?
+  ['Kirov','Kirov','092 · Refit','092 · Prior']:
   kirov?
   ['Kirov',null,'092']:
   kiev?
@@ -198,7 +202,14 @@ function kyndaViews(){
   poses['Aft guns']=[[0,7,46],[-16,9,11]]
   poses['Flight deck']=[[0,3.65,62],[18,22,14]]
 }
+const orlan=${orlan}
 function kirovViews(){
+  if(orlan){
+    // Include the raft bank just aft of the two gun positions.
+    poses['Starboard forward AA']=[[13,11,-43.7],[23,9,-4]]
+    poses['Port gallery']=[[-13,11,-43.7],[-24,4,0]]
+    poses['Starboard profile']=[[13,11,-43.7],[24,4,0]]
+  }
   poses['Bow quarter']=[[0,12,-19],camera.aspect<1?[.27,.72,-1]:[1,.45,-.87],true]
   poses.Profile=[[0,18,0],[1,.045,0],true]
   poses['Port quarter']=[[0,12,17],[-1,.45,.87],true]
@@ -212,7 +223,7 @@ function kirovViews(){
   poses['Flight deck']=[[0,5.15,105],[-31,35,18]]
   for(const side of [-1,1]){
     const label=side<0?'Port':'Starboard'
-    poses[label+' forward AA']=[[side*13.2,12,-43],[side*12,5,-4]]
+    if(!orlan||side<0)poses[label+' forward AA']=[[side*13.2,12,-43],[side*12,5,-4]]
     poses[label+' aft AA']=[[side*13.2,12,54],[side*12,5,4]]
   }
 }
@@ -455,7 +466,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
@@ -696,7 +707,7 @@ Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status'
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':orlan?'Kirov · 092':drozd?'Vice-Admiral Drozd · 097':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
