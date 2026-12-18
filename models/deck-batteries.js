@@ -21,22 +21,33 @@ export function deckBatteries(root,geometry,mounts,scanners=[],lift){
     const floor=Math.floor(value)
     return Math.max(-32767,Math.min(32767,floor+(value-floor>=.5)))
   }
-  const attrs=[position,normal]
-  const uploads=attrs.map(attr=>{
+  // One contiguous bufferSubData per attribute at most. Three clears the
+  // range after upload. If a draw was skipped, include that pending work.
+  function uploader(attr){
     attr.setUsage(DynamicDrawUsage)
-    return {start:first,count:p.length}
-  })
+    const range={start:0,count:0}
+    return (start,end)=>{
+      if(attr.updateRanges.length){
+        start=Math.min(start,range.start)
+        end=Math.max(end,range.start+range.count)
+      }else attr.updateRanges.push(range)
+      range.start=start
+      range.count=end-start
+      attr.needsUpdate=true
+    }
+  }
+  const move=uploader(position),rotate=uploader(normal)
   // A scanner is a yaw-only bearing with no vertices in the barrel range.
   const parts=mounts.map(m=>({...m,yaw:0,pitch:0}))
   for(const {base,turns,range:[start,end]} of scanners){
     parts.push({base,turns,range:[start,end,end],joint:[0,0,0],yaw:0,pitch:0})
   }
-  let last=0
+  let last=0,height=0
   root.userData.animateDeck=(time,speed,storm,near,loss)=>{
     const t=near&&!loss?time%12:0
     if(last===t)return
     last=t
-    let changed=false
+    let low=pos.length,high=0
     for(let k=0;k<parts.length;k++){
       const part=parts[k],{base,joint,keys,range,side}=part
       const oldYaw=part.yaw,oldPitch=part.pitch
@@ -44,10 +55,12 @@ export function deckBatteries(root,geometry,mounts,scanners=[],lift){
       else part.yaw=(t*part.turns%12)*Math.PI/6
       const {yaw,pitch}=part
       if(yaw===oldYaw&&pitch===oldPitch)continue
-      changed=true
       const x=base[0],y=base[1],z=base[2],l=joint[0],h=joint[1],d=joint[2]
       const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch)
-      const start=range[0],barrel=range[1],end=range[2]
+      const barrel=range[1],end=range[2]
+      const start=yaw===oldYaw?barrel:range[0]
+      low=Math.min(low,start*3)
+      high=Math.max(high,end*3)
       // The house and scanner only yaw. Their signed 16-bit vertical
       // normals stay at rest. Preserve the original pivot arithmetic.
       for(let i=start*3;i<barrel*3;i+=3){
@@ -86,6 +99,7 @@ export function deckBatteries(root,geometry,mounts,scanners=[],lift){
         norm[i+2]=clamp(-s*nx+c*nz)
       }
     }
+    if(low<high)rotate(low,high)
     // The deck-edge platform and its load share a single translation.
     // Always sample the rest positions, including after pause and LOD changes.
     if(lift){
@@ -94,14 +108,13 @@ export function deckBatteries(root,geometry,mounts,scanners=[],lift){
       while(i<keys.length-1&&t>keys[i][0])i++
       const [t0,h0]=keys[i-1],[t1,h1]=keys[i]
       const f=(t-t0)/(t1-t0),dy=h0+(h1-h0)*f*f*(3-2*f)
-      for(let j=3*start+1;j<3*end;j+=3)pos[j]=p[j-first]+dy
-      changed=true
+      if(height!==dy){
+        height=dy
+        for(let j=3*start+1;j<3*end;j+=3)pos[j]=p[j-first]+dy
+        low=Math.min(low,3*start)
+        high=Math.max(high,3*end)
+      }
     }
-    if(changed)for(let i=0;i<attrs.length;i++){
-      const attr=attrs[i]
-      attr.clearUpdateRanges()
-      attr.updateRanges.push(uploads[i])
-      attr.needsUpdate=true
-    }
+    if(low<high)move(low,high)
   }
 }
