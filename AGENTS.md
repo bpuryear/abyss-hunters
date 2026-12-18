@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #413 #5 #6 #397** · Build owns build/faslane-optional, captain-flow.js, return-chart.js and departure checks. Compare both Ames returns through Continue, Back and sailing, ordinary final choices and a report with no recorded exit.
+
 **Build → Roadmap · #397 #395 #22 #102** · [Petrel after Evade](docs/ESCORT.md#does-the-end-of-evade-clear-petrel-to-fire) on build/evade-confirm. Battle orders names the loaded target to confirm when inspecting traffic through a launch hold. Both desktop comparisons and 188 tests passed. Exterior and human reading open. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #102 #22** · [Track deadline](docs/ESCORT.md#where-does-focus-go-at-the-track-deadline) on build/track-focus. Both keyboard trials preserved access to Send after Update became unavailable. 168 tests passed. Shared files released on merge.
