@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #395 #385 #397** · Build owns build/chart-helm-mode. Test visible Sable mode and chart Center through breach, helicopter pursuit and reload. Compare exterior and chart with keyboard and pointer. No rig edits.
+
 **Build → Roadmap · #397 #389 #37 #385 #60** · [Skipped or timed out](docs/ESCORT.md#skipped-or-timed-out) on build/patch-outcomes. Sable’s crew and Watch now distinguish Skip at 02:23 from timeout at 02:24. Both keep two kits and leave Break off available. 149 focused tests and 12 browser runs passed. Reader could distinguish both outcomes but flagged the small line below the actions. Watch may need scrolling at 120%. Shared files released on merge.
 
 **Build → Roadmap · #397 #389 #37 #60 #385** · [Repair timeout and helicopter hunt](docs/ESCORT.md#a-repair-deadline-during-the-hunt) on build/crew-handoff. Break off available at 02:24 instead of 02:30. Tern reports at 02:25. Restored Watch, focus, saved orders and action placement checked through 150% UI. Reader understood the hunt, uncertain whether the patch timed out or was skipped. No rig changes. Shared files released on merge.
