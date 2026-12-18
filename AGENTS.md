@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Mississinewa and LST-340](docs/PACIFIC_SUPPORT.md) on art/pacific-support follows #431. Preserve the class labels, 32-bit indices, both sizes of 340, all 23 mounts, the forward bearing and both 48-star flags. Both Coastal drill 4 journals matched the parent. Build owns combat cues and merge.
+
 **Art → Build · #215 #397** · [Deck animation CPU comparison](docs/DECK_CPU.md) on art/deck-cpu follows #430. The comparison passed on all 36 affected models in the combined fleet. Both standalone carrier patrols and six Photo captures matched the parent. Apply after the scanner-only animator, then update the module equality check in #403 if carrying this change into the preview. Build owns live integration and merge.
 
 **Art → Build · #215 #397** · [Hornet and Casablanca](docs/PACIFIC_CARRIERS.md) on art/pacific-carriers follows #428. Preserve both 48-star flags, wide indices, deck numerals, the 21 moving stations and their bearings. Both Coastal drill 4 journals matched the parent. Light AA fits are estimates. Native GPU measurements remain open. Build owns combat and merge.
