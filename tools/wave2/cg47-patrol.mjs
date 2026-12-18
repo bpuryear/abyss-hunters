@@ -1,16 +1,33 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
+// MODEL=garcia or MODEL=brooke selects an escort. Add BEFORE=1 for the parent build.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {chromium} from 'playwright-core'
 
-const [file,out,model='ticonderoga']=process.argv.slice(2)
+const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-assert.ok(['nimitz','ticonderoga'].includes(model))
+const escort=['garcia','brooke'].includes(model)
+const before=process.env.BEFORE==='1'
+assert.ok(escort||['nimitz','ticonderoga'].includes(model))
+if(escort){
+  const {crossingHull}=await import('../../naval-register.js')
+  assert.deepEqual(crossingHull('transit-'+model),{
+    model,name:model==='garcia'?'Garcia':'Brooke',nation:'US',length:126.3,beam:13.5,
+    kind:'ship',year:1987,role:'Escort',shape:'escort'
+  })
+}
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
-assert.equal(ranges.length,asset.batteries?(model==='nimitz'?12:8):0) // Original model has only the pennant.
+if(escort){
+  assert.equal(ranges.length,before?0:4)
+  let previous=0
+  for(const [start,end] of ranges){
+    assert.ok(start>=previous&&start<end&&end<=asset.vertices)
+    previous=end
+  }
+}else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?12:8):0)
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -40,8 +57,11 @@ try{
           for(let i=start*3;i<end*3;i++)h=Math.imul(h^bits[i],16777619)
           return h
         }
-        if(m.userData.fabric)window.ship.cloth=digest([0,a.length/3])
-        else{
+        if(m.userData.fabric){
+          window.ship.cloth=digest([0,a.length/3])
+          window.ship.flag=m.name
+          window.ship.textured=!!material.map&&!!g.attributes.uv
+        }else{
           window.ship.triangles=r.info.render.triangles-triangles
           window.ship.mounts=ranges.map(digest)
         }
@@ -58,8 +78,11 @@ try{
   const tick=(ms=1200)=>p.clock.fastForward(ms)
   async function follow(){
     if(!await p.isVisible('#game.exterior #sea'))await key('v')
-    await use('#stationsToggle')
-    await p.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+    // Main now exposes Contacts directly. The art parent has a station menu.
+    if(await p.isVisible('#stationsToggle')){
+      await use('#stationsToggle')
+      await p.getByRole('button',{name:'Contacts',exact:true}).press('Enter')
+    }else await use('#contactToggle')
     const row=p.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
     assert.ok((await row.innerText()).toLowerCase().includes(model))
     await row.press('Enter')
@@ -73,6 +96,10 @@ try{
     assert.deepEqual(errors,[])
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     assert.equal(s.cloth===null,far)
+    if(escort&&!far){
+      assert.equal(s.flag,before?'Yard pennant':'U.S. ensign')
+      assert.equal(s.textured,!before)
+    }
     if(['moving','beam','quarter','detail','economy'].includes(name))
       await p.screenshot({path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:[...s.mounts,s.cloth]}
@@ -102,9 +129,9 @@ try{
   await key('p')
   for(const angle of ['beam','quarter','detail']){
     await p.selectOption('#orbit',angle)
-    if(angle==='beam'){
+    if(angle==='beam'||(escort&&angle==='quarter')){
       await tick()
-      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-360})
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort?-480:-360})
     }
     assert.deepEqual((await frame(angle)).parts,moving.parts)
   }

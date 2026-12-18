@@ -3,17 +3,18 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-const unit={model:'ticonderoga'}
-const {batteries,distant}=hulls.ticonderoga
+for(const [model,label,count] of [['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2]]){
+const unit={model}
+const {batteries,distant}=hulls[model]
 
-test('CG-47 trains and elevates both guns and both launchers without moving the hull',()=>{
+test(label+' trains and elevates all mounts without moving the hull',()=>{
   const root=navalModel(unit)
   const g=root.children[0].geometry
   const {position,normal}=g.attributes
   const pose=t=>root.userData.animateDeck(t,8,0,true,0)
   const snapshot=()=>[position.array.slice(),normal.array.slice()]
   const rest=snapshot()
-  assert.equal(batteries.length,4)
+  assert.equal(batteries.length,count)
   pose(3)
   const moving=snapshot()
   let last=0
@@ -45,7 +46,7 @@ test('CG-47 trains and elevates both guns and both launchers without moving the 
   assert.deepEqual(snapshot(),rest)
 })
 
-test('CG-47 pennant detail and deck motion switch independently on the same ship',()=>{
+test(label+' pennant detail and deck motion switch independently on the same ship',()=>{
   const root=navalModel(unit)
   const {animateDeck,detail,animate}=root.userData
   const [ship,flag]=root.children
@@ -84,3 +85,4 @@ test('CG-47 pennant detail and deck motion switch independently on the same ship
   assert.deepEqual(p.array,rest)
   assert.deepEqual(cloth.array,flying)
 })
+}
