@@ -218,6 +218,33 @@ async function play(browser,chart){
         return
       }
     }
+    const compare='#crewCall [data-act=huntExits]'
+    assert.ok(await p.isVisible(compare))
+    const original=await journal()
+    if(chart)await use(compare)
+    else await p.locator(compare).press('Space')
+    const panel=p.locator('#panel[open] #passageReview')
+    await panel.waitFor({state:'visible',timeout:5000})
+    run.exits=await panel.innerText()
+    assert.match(run.exits,/Helicopter hunt/)
+    assert.match(run.exits,/assignment incomplete/)
+    assert.match(run.exits,/East exit/i)
+    assert.match(run.exits,/West exit/i)
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+    if(decision){
+      assert.match(run.exits,/loss at [0-9:]+ elapsed/)
+      run.crewColors=await panel.evaluate(el=>['#crewOutlook','#crewOutlook thead','[data-act=reviewCrew]'].map(selector=>getComputedStyle(el.querySelector(selector)).color))
+      for(const color of run.crewColors)assert.ok(Math.min(...color.match(/\d+/g).map(Number))>=150,color)
+    }
+    await shot('exits')
+    await p.clock.fastForward(2000)
+    if(chart)await use('#passageReview [data-act=close]')
+    else await p.keyboard.press('Escape')
+    await panel.waitFor({state:'hidden'})
+    assert.equal(await journal(),original)
+    assert.equal(await p.innerText('#clock'),clock(time))
+    assert.ok(await p.isVisible(pause+'.active'))
+    assert.equal(await p.innerText('#crewCall'),hunt)
     assert.match(hunt,/Hunt continues either way/)
     assert.doesNotMatch(hunt,/37s/) // Private departure time is unknown to the crew.
     assert.ok(await p.isVisible(button))
@@ -227,8 +254,24 @@ async function play(browser,chart){
       return left>=0&&top>=0&&right<=innerWidth&&bottom<=innerHeight&&
         node.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))
     }))
+    if(!decision){
+      await use(pause)
+      await p.keyboard.press('q')
+      await panel.waitFor({state:'visible',timeout:5000})
+      assert.match(await panel.innerText(),/resume 1×/)
+      await p.clock.fastForward(2000)
+      await p.keyboard.press('Escape')
+      assert.equal(await p.innerText('#clock'),clock(time))
+      await panel.waitFor({state:"hidden"})
+      // Native dialog close refreshes the pause icon on the next frame.
+      await p.clock.fastForward(50)
+      assert.ok(!await p.isVisible(pause+'.active'))
+      await use(pause)
+      assert.equal(await journal(),original)
+      run.runningReview=true
+    }
     if(wait){
-      const positions=()=>Promise.all([button,'#crewCall [data-act=viewFlight]'].map(q=>p.locator(q).boundingBox()))
+      const positions=()=>Promise.all([button,compare,'#crewCall [data-act=viewFlight]'].map(q=>p.locator(q).boundingBox()))
       run.buttons=await positions()
       await advance(150)
       assert.doesNotMatch(await sample('cleared'),/Drive patch/)
@@ -236,6 +279,7 @@ async function play(browser,chart){
     }
     await use(button)
     assert.ok(!await p.isVisible(button))
+    assert.ok(!await p.isVisible(compare))
     assert.match(await sample('ordered'),/port/i)
     if(decision&&!wait)await advance(145)
     if(!await p.isVisible('#openReports'))await use('#contactToggle')

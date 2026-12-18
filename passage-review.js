@@ -7,7 +7,7 @@ import {speedLimit} from './speed-limit.js'
 import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
-import {statementNotice} from './captain-watch.js'
+import {incompleteAssignment,statementNotice} from './captain-watch.js'
 import {patrolRemaining,campaignStamp,trafficUTC,utc,ceasefireAt} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
@@ -163,7 +163,7 @@ function crewTable(s,crew){
   return `<figure id="crewOutlook"><table aria-label="Current course estimates only">
     <thead><tr><th>Preview</th><th>Water +${span}s</th><th>Entry</th><th>Hold end</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table>
-    Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
+    ${s.battle.career?.war?'Times elapsed. Pumps control flooding while running. ':''}Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
 // Test the normal offer rules with only the observed arrival removed.
@@ -181,6 +181,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   const career=s.battle.career
   const provisional=career&&!career.ferry&&!career.legacy&&!statement
   const war=career?.war
+  const hunt=war&&s.battle.flight?.phase==='hunt'&&!s.battle.flight.withdrawn
   const horizon=war?' · '+patrolRemaining(s):provisional?' · Current conditions':statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
   const cutoff=war?' before the deadline':provisional?'':statement?' before the statement':' by '+clock(s.deadline)
   const exits=manualOrders(s)
@@ -325,8 +326,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
     <header>${reviewTime(s,provisional)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
+    ${hunt?'<p class="holdNote">Helicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off ends attacks until port.'+(incompleteAssignment(s.battle)?' Returning now leaves the assignment incomplete.':'')+'</p>':''}
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
-    ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
+    ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+(war?' elapsed':'')+' on current orders.</p>':''}
     ${outcome?'<p class="holdNote">'+outcome+'</p>':''}
     ${offer?portTerms(s):''}
     ${neither?'<p class="late">Current orders reach neither exit'+cutoff+'.</p>':''}

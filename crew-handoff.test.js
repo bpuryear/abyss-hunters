@@ -41,6 +41,7 @@ for(const choice of [null,'declinePatch','patch']){
     const kits=s.repairs
     assert.equal(updateCrew(s,forecast(s),get,get).left,1)
     assert.equal(ui.breakOff.hidden,true)
+    assert.equal(ui.huntExits.hidden,true)
     if(choice)issue(choice)
     if(choice==='declinePatch'){
       assert.equal(order(s,'declinePatch'),false)
@@ -59,6 +60,7 @@ for(const choice of [null,'declinePatch','patch']){
       assert.deepEqual(state,before)
       assert.equal(ui.crewCall.hidden,false)
       assert.equal(ui.breakOff.hidden,false)
+      assert.equal(ui.huntExits.hidden,false)
       assert.ok(ui.patch.hidden&&ui.declinePatch.hidden)
       assert.match(ui.crewTask.textContent,/Helicopter hunting/i)
       const detail=ui.crewCost.textContent+' '+ui.crewETA.textContent+' '+(ui.crewReceipt.hidden?'':ui.crewReceipt.textContent)
@@ -81,7 +83,16 @@ for(const choice of [null,'declinePatch','patch']){
     const restored=decodeBattle(encodeBattle(s,inputs),'raider')
     assert.deepEqual(restored.state,s)
     checkHunt(restored.state,restored.review)
+    const switched=structuredClone(restored.state)
+    const helm=boat=>[boat.targetHeading,boat.targetSpeed,boat.targetDepth,boat.battle.guided]
+    assert.ok(order(switched,'selectExit'))
+    assert.notEqual(switched.goal.name,s.goal.name)
+    assert.deepEqual(switched.battle.flight,s.battle.flight)
+    assert.deepEqual(helm(switched),helm(s))
+    assert.ok(order(switched,'breakOff'))
     assert.equal(order(restored.state,'breakOff'),true)
+    updateCrew(restored.state,forecast(restored.state),get,get)
+    assert.ok(ui.huntExits.hidden)
     if(outcome){
       const replacement=structuredClone(s)
       replacement.battle.lastOwn=s.time
@@ -118,6 +129,7 @@ test('Evade keeps the helm and flight separate until the miss, then exposes the 
   assert.ok(order(s,'fire'))
   until(149)
   assert.equal(ui.evade.hidden,false)
+  assert.ok(ui.huntExits.hidden)
   assert.ok(ui.viewFlight.hidden)
   assert.ok(order(s,'evade'))
   until(153)
@@ -128,13 +140,14 @@ test('Evade keeps the helm and flight separate until the miss, then exposes the 
   assert.match(ui.crewCost.textContent,/40s left/)
   assert.match(ui.crewReceipt.textContent,/Routine helicopter passage.*Patch notice/)
   assert.equal(ui.viewFlight.hidden,false)
-  assert.ok(ui.evade.hidden&&ui.breakOff.hidden)
+  assert.ok(ui.evade.hidden&&ui.breakOff.hidden&&ui.huntExits.hidden)
   // Presentation-only variant. This seed's actual flight is routine.
   const hunt=structuredClone(s)
   hunt.battle.flight.phase='hunt'
   updateCrew(hunt,forecast(hunt),get,get)
   assert.match(ui.crewTask.textContent,/Helicopter hunting/)
   assert.equal(ui.breakOff.hidden,false)
+  assert.equal(ui.huntExits.hidden,false)
   assert.ok(ui.evade.hidden)
   assert.match(ui.crewReceipt.textContent,/Torpedo missed Sable.*40s left/)
   until(180)

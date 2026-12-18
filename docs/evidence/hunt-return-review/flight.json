@@ -1,0 +1,195 @@
+{
+  "timeout": false,
+  "skip": false,
+  "wait": false,
+  "baseline": false,
+  "sha256": "f3792fb66c1e1fe86bde303d4cffffbfb4e96087d2606f8f3fe2c9f02ce525c4",
+  "runs": [
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "25ef0dc5770842f20d0fe4c0d22a771ce7d253d951e8b3243f450e0789829942",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:15 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 45 s remaining\nDrive patch · 1 s · Sonar report in 7 s",
+      "arrival": {
+        "time": 136,
+        "crew": "Helicopter overhead\nIntent unknown.\nBreach sealed in Drive.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 6.78125,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "hunt": {
+        "time": 144,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 36.9375,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "exits": "Paused · 18 June · 06:02:24 UTC\nElapsed 02:24 · Return deadline · 23 h 57 min 36 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off ends attacks until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.76 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.45 km\n\nTern 06:43:45–06:46:12 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "runningReview": true,
+      "ordered": {
+        "time": 144,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 36.9375,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "delivery": "Tern\n02:22\nSonar · 00:02 ago\n02:58 left",
+      "saved": "7c192177f6dd38081e592833629900cd2af143bc075bac9aa249b57ccf2751f4",
+      "returnTitle": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 36 s remaining",
+      "restored": true,
+      "departure": "Helicopter departed\nNo change to orders.",
+      "watch": "Helicopter departed.\nBergen · Berth reopened. Under way.\nSable broke off during the hunt. Holding fire until port.\nFleet · Helicopter hunting submarines.\nCompartments dry.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nHelicopter overhead · Intent unknown.\nEmergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn.\nFjord leaves for pilot · Puffin stays with Bergen.\nEmergency crew on drive. Pumps offline.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "25ef0dc5770842f20d0fe4c0d22a771ce7d253d951e8b3243f450e0789829942",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:15 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 45 s remaining\nDrive patch · 1 s · Sonar report in 7 s",
+      "arrival": {
+        "time": 136,
+        "crew": "Helicopter overhead\nIntent unknown.\nBreach sealed in Drive.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null
+      },
+      "hunt": {
+        "time": 144,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 43,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null
+      },
+      "exits": "Paused · 18 June · 06:02:24 UTC\nElapsed 02:24 · Return deadline · 23 h 57 min 36 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off ends attacks until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.76 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.45 km\n\nTern 06:43:45–06:46:12 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "runningReview": true,
+      "ordered": {
+        "time": 144,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 43,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null
+      },
+      "delivery": "Tern\n02:22\nSonar · 00:02 ago\n02:58 left",
+      "saved": "7c192177f6dd38081e592833629900cd2af143bc075bac9aa249b57ccf2751f4",
+      "returnTitle": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 36 s remaining",
+      "restored": true,
+      "departure": "Helicopter departed\nNo change to orders.",
+      "watch": "Helicopter departed.\nBergen · Berth reopened. Under way.\nSable broke off during the hunt. Holding fire until port.\nFleet · Helicopter hunting submarines.\nCompartments dry.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nHelicopter overhead · Intent unknown.\nEmergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn.\nFjord leaves for pilot · Puffin stays with Bergen.\nEmergency crew on drive. Pumps offline.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

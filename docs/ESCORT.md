@@ -713,3 +713,19 @@ Run `npm run offline` and set a separate OUT for each command.
 - `node tools/launch-call.mjs` checks [launch, cancellation and search](evidence/tern-watch-order/launch.json).
 
 A fresh independent reader of the final capture reconstructed all four reports in order. Both readers distinguished delivery order from precise physical timing. All 171 targeted tests and 14 desktop runs passed. Human and screen reader testing and native M2 performance remain open.
+
+## Comparing exits during the hunt
+
+On seed 7 Sable attacks Kelda, takes a Drive hit and receives Fleet’s hunt report at 02:24 elapsed. The [crew call](evidence/hunt-return-review/hunt.jpg) now offers **Compare exits** beside **View helicopter** and **Break off** on both Chart and [Exterior](evidence/hunt-return-review/exterior.jpg). Evade and the emergency patch still take priority. The shortcut follows the existing Q review conditions and cannot commit a diversion when review is unavailable.
+
+The [flooding case](evidence/hunt-return-review/flooding.jpg) gives the captain a decision before ending attacks. On these orders Sable will sink at 12:06 elapsed. West has a shorter hold but lies farther away. Switching the objective leaves steering to the captain and the helicopter in pursuit. Break off separately locks out attacks until port. The crew estimates cover current orders only. They cannot predict survival on an unissued turn to West.
+
+An independent Astra 6.3 reader of the [first draft](evidence/hunt-return-review/draft.jpg) mistook the crew controls for disabled controls and could not place 12:06 on a clock. After the contrast and clock changes a second reader computed 9:42 remaining but questioned whether selecting West ended attacks. A fresh reader of the revised wording identified manual steering, continuing pursuit, the 12-second hold and both crew costs. These were screenshot comprehension checks. Human usability and native M2 performance remain open.
+
+Run `npm run offline` and then the following commands in separate output folders.
+
+- `OUT=/tmp/hunt node tools/flight-watch.mjs` checks [patched Drive](evidence/hunt-return-review/flight.json), including running Q review and resumption.
+- `OUT=/tmp/hunt-skip node tools/flight-watch.mjs --skip` checks [declining the patch](evidence/hunt-return-review/skip.json) with Sonar due one second after the hunt starts.
+- `OUT=/tmp/hunt-timeout node tools/flight-watch.mjs --large --timeout --wait` checks [timeout at 150%](evidence/hunt-return-review/timeout.json) and stable button positions when the receipt expires.
+
+Each offline Chromium run starts from a saved encounter with sound muted and reduced motion. Chart uses pointer and Keep, Exterior uses Space and Escape. Both check focus, frozen time and unchanged journal before breaking off, saving, reloading and watching the helicopter depart. A running-review assertion initially sampled the pause icon before the native dialog close event. It now waits for dismissal and advances the test clock 50 ms for refresh. The separate crew handoff tests select West on a replayed state and compare flight and helm orders before breaking off. Aircraft timing remains scripted.

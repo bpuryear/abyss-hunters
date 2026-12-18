@@ -43,6 +43,8 @@ export function updateCrew(s,projection,$,act,notice){
   const view=act('viewIncoming')
   const observe=act('viewFlight')
   const leave=act('breakOff')
+  const compare=act('huntExits')
+  compare.hidden=true
   const receipt=$('crewReceipt')
   receipt.hidden=true
   // An open repair decision has priority. Its outcome is just a receipt
@@ -71,6 +73,7 @@ export function updateCrew(s,projection,$,act,notice){
     view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
     evade.hidden=call!==incoming||!call[2]
     leave.hidden=call===incoming||!call[2]
+    compare.hidden=call!==flight||!call[2]
     return
   }
   observe.hidden=view.hidden=evade.hidden=true

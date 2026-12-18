@@ -429,6 +429,9 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
     & .selectedWait{background:#1b3541;color:#a6eada}
     & .late,& .holdCost{color:#ffbd95;background:transparent}
     & .holdNote{color:#98e2ce}
+    & #crewOutlook{color:#dce9ed}
+    & #crewOutlook thead{color:#a5d4d1}
+    & button[data-act=reviewCrew]{color:#b4eee4;border-color:#78aba5;background:#1b3442}
     & .holdTrack{background:#374e5b}
     & .holdTrack b{background:#8ed8c9}
     & :is(.compactExit strong,section div)::before{border-color:#96dfd1}

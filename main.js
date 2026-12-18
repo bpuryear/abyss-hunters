@@ -1657,6 +1657,7 @@ function refresh(){
     const receipt=s.single&&shell&&(crewNotice?.text||recentPatchNotice(s,review))
     const prompt=s.single?updateCrew(s,projection,$,act,receipt):null
     if(flightCamera)act('viewFlight').hidden=true
+    if(exitShortcut()!=='Compare exits')act('huntExits').hidden=true
     if(choice&&(choice.hidden||choice.disabled||$('crewCall').hidden)){
       const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
       fallback.focus()
@@ -3250,6 +3251,10 @@ const actions={
     if(!order(s,'evade'))return
     crewSound('crewAck','Evading · Launches suspended')
     refresh()
+  },
+  huntExits:()=>{
+    // Never let a stale review button fall through to an immediate divert.
+    if(!panel.open&&!act('huntExits').hidden&&exitShortcut()==='Compare exits')actions.switchLane()
   },
   breakOff:()=>{
     if(!order(s,'breakOff'))return
