@@ -730,15 +730,21 @@ function contactCamera(id){
   if(scope.following)return 'lens'
   return !focusId&&!formation&&!station?'home':'leave'
 }
+// Confirming the crew's existing order changes only the public selection.
+// Chart and Contacts actions separately apply their advertised camera move.
+function selectReportedTrack(id){
+  if(!watchView(s).contacts.some(v=>v.id===id))return false
+  record(inputs,s,'select',id)
+  s.battle.selected=id
+  selectedId=id
+  return true
+}
 function selectTrack(id,incident=false){
   if(incident){cancelSeek();paused=true;rate=1;acc=0;poses.align()}
   const camera=contactCamera(id)
   if(camera==='member')return observeMember(id)
   if(s.battle?.assigned){
-    if(!watchView(s).contacts.some(v=>v.id===id))return
-    record(inputs,s,'select',id)
-    s.battle.selected=id
-    selectedId=id
+    if(!selectReportedTrack(id))return
     wakeCamera=false
     if(camera==='lens')scope.resume()
     if(camera==='observe'){focusId=id;render.cut()}
@@ -3217,8 +3223,8 @@ const actions={
   },
   preparedContact:()=>{
     const id=s.battle.prepared?.id
-    if(id&&s.battle.seen164[id]){
-      selectTrack(id)
+    if(id&&s.battle.seen164[id]&&selectReportedTrack(id)){
+      refresh()
       desk.contacts()
       // A second activation must not cancel or launch the original order.
       $('weaponTarget').focus()
