@@ -65,3 +65,29 @@ for(const [view,disclosure] of [
     assert.ok(label.includes(disclosure),`expected ${disclosure} in ${label}`)
   })
 }
+
+test('patrol grid keeps the scale clear at several helm heights without erasing the ticks',async t=>{
+  const {startCareerPatrol}=await import('./captain-patrol.js')
+  const s=startCareerPatrol('wolf')
+  const canvas=chartCanvas(t),c=canvas.getContext('2d')
+  Object.assign(canvas,{clientWidth:1440,clientHeight:862,closest:()=>true})
+  const helm={left:16,right:405,top:675,bottom:862,panel:'helm'}
+  const map=chart(canvas,null,null,undefined,undefined,null,null,null,null,()=>[helm])
+  map.adjust('reset',s)
+  const ticks=[],labels=[]
+  let legend
+  c.fillRect=(x,y,w,h)=>{if(x===14&&w===211)legend=[y,y+h]}
+  c.fillText=(text,x,y)=>{if(x===14&&/^-?\d+$/.test(text))labels.push(y)}
+  c.lineTo=(x,y)=>{if(x===10)ticks.push(y)}
+  let original
+  for(const top of [675,620,566]){
+    helm.top=top
+    ticks.length=labels.length=0
+    map.draw(s,null,{points:[]})
+    assert.ok(labels.length>1&&ticks.length>labels.length)
+    assert.ok(legend[1]<=top-10) // Nearby contacts can lift the scale farther.
+    for(const y of labels)assert.ok(y+9<legend[0]||y-17>legend[1])
+    original??=ticks.slice()
+    assert.deepEqual(ticks,original)
+  }
+})

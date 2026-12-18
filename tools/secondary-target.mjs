@@ -30,9 +30,12 @@ async function play(width,height,scale){
   ]}})
   // Observe actual map ink, excluding labels that can be moved to avoid panels.
   await p.addInitScript(()=>{
-    const proto=CanvasRenderingContext2D.prototype,{setTransform,moveTo,arc}=proto
+    const proto=CanvasRenderingContext2D.prototype,{setTransform,moveTo,arc,fillText,fillRect}=proto
     proto.setTransform=function(...args){
-      if(this.canvas.id==='map')window.marks={}
+      if(this.canvas.id==='map'){
+        window.marks={}
+        window.ink={grid:[],columns:[]}
+      }
       return setTransform.apply(this,args)
     }
     function mark(c,key){
@@ -47,11 +50,48 @@ async function play(width,height,scale){
       }
       return moveTo.call(this,x,y)
     }
+    proto.fillText=function(text,x,y,...args){
+      if(this.canvas.id==='map'){
+        if(x===14&&/^-?\d+( m)?$/.test(text))window.ink.grid.push({text,y})
+        if(y===25&&/^-?\d+( m)?$/.test(text))window.ink.columns.push({text,x})
+        if(text==='N')window.ink.north=this.getTransform().transformPoint({x,y}).y
+        if(String(text).endsWith(' wide'))window.ink.width=text
+      }
+      return fillText.call(this,text,x,y,...args)
+    }
+    proto.fillRect=function(x,y,w,h){
+      if(this.canvas.id==='map'&&x===14&&w===211)window.ink.scale=[y,y+h]
+      return fillRect.call(this,x,y,w,h)
+    }
     proto.arc=function(x,y,r,...args){
       if(this.canvas.id==='map')this.spoke=!x&&!y&&r>=15&&r<=26?r+3:null
+      if(this.canvas.id==='map'&&!x&&!y&&!window.ink.north&&r>20)
+        window.ink.bottom=Math.max(window.ink.bottom||0,this.getTransform().transformPoint({x,y:r}).y)
       return arc.call(this,x,y,r,...args)
     }
   })
+  async function margins(stage){
+    const sample=await p.evaluate(()=>{
+      const {grid,columns,north,bottom,scale,width}=window.ink
+      const canvas=document.querySelector('#map'),map=canvas.getBoundingClientRect()
+      const drawer=document.querySelector('#weaponDrawer')
+      const gap=drawer.hidden?null:drawer.getBoundingClientRect().top-map.top-bottom*map.height/canvas.height
+      const near=grid.filter(({y})=>y+5>=scale[0]-4&&y-13<=scale[1]+4)
+      const task=document.querySelector('#patrolTaskNow').getBoundingClientRect()
+      const clipped=columns.filter(({x,text})=>map.left+x+text.length*4>task.left&&map.left+x-text.length*4<task.right)
+      return {north,bottom,width,scale,gap,near,clipped,labels:grid.length,columns:columns.length}
+    })
+    run.ink??={}
+    run.ink[stage]=sample
+    assert.ok(sample.north&&sample.bottom&&sample.width&&sample.labels,stage)
+    if(!baseline){
+      assert.ok(sample.north>=24,stage)
+      if(sample.gap!==null)assert.ok(sample.gap>=6,JSON.stringify(sample))
+      assert.deepEqual(sample.near,[],stage)
+      assert.ok(sample.columns>0)
+      assert.deepEqual(sample.clipped,[],stage)
+    }
+  }
   async function clearance(stage){
     await p.clock.fastForward(100)
     const view=await p.evaluate(()=>{
@@ -62,6 +102,7 @@ async function play(width,height,scale){
       }))
       return {top,marks,open:!document.querySelector('#weaponDrawer').hidden}
     })
+    await margins(stage)
     console.log(stage,view)
     run[stage]=view
     if(!baseline)for(const m of view.marks){
@@ -128,6 +169,8 @@ async function play(width,height,scale){
       await use('#ownWeapons')
       const closed=await clearance('closed'+round)
       assert.ok(!closed.open)
+      assert.equal(run.ink['open'+round].bottom,run.ink['closed'+round].bottom)
+      if(round===1)await p.screenshot({path:prefix+'closed.jpg',quality:90})
       assert.deepEqual(closed.marks,open.marks)
       await use('#ownWeapons')
     }
@@ -163,6 +206,8 @@ async function play(width,height,scale){
     await use('#ownWeapons')
     await p.clock.fastForward(100)
     assert.deepEqual(await point(),zoom)
+    await margins('zoom')
+    await p.screenshot({path:prefix+'zoom.jpg',quality:90})
     run.navigation={initial,pan,zoom}
     return saved
   }catch(e){

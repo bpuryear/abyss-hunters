@@ -290,15 +290,17 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   function stationLabel(stop){
     return stop.name.toUpperCase()+(stop.level?' · '+band(stop):'')
   }
-  function rose(){
+  function rose(edge){
     c.save()
-    const r=Math.min(44,w*.062,h*.075)
-    c.translate(r+26,r+40)
+    // Keep the whole rose above Weapons, even with the drawer closed.
+    const r=Math.min(edge?28:44,w*.062,h*.075)
+    c.translate(edge?70:r+26,edge?r+34:r+40)
     circle(0,0,r,'#a2b9a580')
     circle(0,0,r*.72,'#a2b9a54a')
-    for(let i=0;i<72;i++){
+    const stride=edge?2:1
+    for(let i=0;i<72;i+=stride){
       line(0,-r,0,-r*(i%6?i%2?.95:.9:.78),'#bdc9afaa')
-      c.rotate(Math.PI/36)
+      c.rotate(stride*Math.PI/36)
     }
     for(let i=0;i<8;i++){
       const end=-r*(i%2?.42:i===0?1.07:.7)
@@ -423,31 +425,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
     const km=scale*1000,step=gridSpacing(km),unit=step*scale
-    // Grid coordinates are offsets from patrol origin. Use whole metres
-    // at close zoom so the left edge never clips a decimal or minus sign.
-    const coordinate=i=>step<1000?i*step+' m':i*step/1000+''
-    const ink='#b1beb2',grid='#93b2a332'
-    const small='13px "IBM Plex Mono", monospace'
-    c.textAlign='center'
-    if(!mini){
-    for(let i=Math.ceil((focus.x-w/2/scale)/step);X(i*step)<w;i++){
-      const x=Math.round(X(i*step))+.5
-      line(x,0,x,h,grid)
-      for(let j=0;j<5;j++)line(x+j*unit/5,0,x+j*unit/5,j?4:10,ink)
-      if(x>Math.min(128,56+w*.12)&&x<w-6-coordinate(i).length*4&&i%Math.ceil(84/unit)===0)label(coordinate(i),x,25,ink,small)
-    }
-    for(let i=Math.ceil((focus.y-h/2/scale)/step);Y(i*step)>0;i++){
-      const y=Math.round(Y(i*step))+.5
-      line(0,y,w,y,grid)
-      for(let j=0;j<5;j++)line(0,y+j*unit/5,j?4:10,y+j*unit/5,ink)
-      if(y>142&&y<h-(contours?132:112)&&i%Math.ceil(62/unit)===0){
-        c.textAlign='left'
-        label(coordinate(i),14,y+4,ink,small)
-        c.textAlign='center'
-      }
-    }
-    rose()
-    }
     const x=X(s.x),y=Y(s.y),g=draft?.goal??s.goal,gx=X(g.x),gy=Y(g.y)
     const own=vesselFor(s.battle?.c,'Sable')
     const physical=!mini&&own&&scale*own.length>=36
@@ -466,6 +443,55 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     let base=h-(edge?157:48)
     for(const b of hud){
       if(b.left<225&&b.right>14&&b.top>h/2)base=Math.min(base,b.top-14)
+    }
+    const vessels=[s,...s.contacts]
+    // Move the whole legend and its label exclusion box together.
+    // Test only the units disclosed to this chart.
+    let lift=0
+    if(layout&&(bed||edge&&waypointControls(s))){
+      const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
+        .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
+      // Never lift the scale into the forecast docked above the boat.
+      const upperProfile=hud.find(b=>b.panel==='depthAhead'&&b.bottom<=base)
+      const occupied=delta=>obstacles.some(v=>v.y>=(edge?base-50:h-146)-delta&&v.y<=(edge?base+16:h-24)-delta)
+      if(occupied(0))lift=[110,220,330].find(d=>h-d>260&&(!upperProfile||base-d-42>upperProfile.bottom)&&!occupied(d))??0
+    }
+    const rulerY=base-lift
+    // Grid coordinates are offsets from patrol origin. Use whole metres
+    // at close zoom so the left edge never clips a decimal or minus sign.
+    const coordinate=i=>step<1000?i*step+' m':i*step/1000+''
+    // Keep the sign and digits together. A partly covered coordinate
+    // can read as a different position when the captain pans.
+    const clearGrid=(left,right,y)=>!edge||!hud.some(b=>
+      b.left<right+4&&b.right>left-4&&b.top<y+9&&b.bottom>y-17)
+    const ink='#b1beb2',grid='#93b2a332'
+    const small='13px "IBM Plex Mono", monospace'
+    c.textAlign='center'
+    if(!mini){
+    for(let i=Math.ceil((focus.x-w/2/scale)/step);X(i*step)<w;i++){
+      const x=Math.round(X(i*step))+.5
+      line(x,0,x,h,grid)
+      for(let j=0;j<5;j++)line(x+j*unit/5,0,x+j*unit/5,j?4:10,ink)
+      if(x>Math.min(128,56+w*.12)&&i%Math.ceil(84/unit)===0){
+        const text=coordinate(i),half=text.length*4
+        if(x<w-6-half&&clearGrid(x-half,x+half,25))label(text,x,25,ink,small)
+      }
+    }
+    for(let i=Math.ceil((focus.y-h/2/scale)/step);Y(i*step)>0;i++){
+      const y=Math.round(Y(i*step))+.5
+      line(0,y,w,y,grid)
+      for(let j=0;j<5;j++)line(0,y+j*unit/5,j?4:10,y+j*unit/5,ink)
+      // Keep the grid lines and ticks. The scale may move to clear a contact.
+      if(edge&&y>=rulerY-54&&y<=rulerY+18)continue
+      if(y>142&&y<h-(contours?132:112)&&i%Math.ceil(62/unit)===0){
+        const text=coordinate(i)
+        if(!clearGrid(14,14+text.length*8,y+4))continue
+        c.textAlign='left'
+        label(text,14,y+4,ink,small)
+        c.textAlign='center'
+      }
+    }
+    rose(edge)
     }
     if(!measure?.picking||!layout||savedChart||canvas.hidden||draft)rulerCursor=null
     if(!measure?.active||!layout||savedChart||canvas.hidden)centerRuler=false
@@ -641,18 +667,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       drawConvoy()
       return
     }
-    const vessels=[s,...s.contacts]
-    // Move the whole legend and its label exclusion box together.
-    // Test only the units disclosed to this chart.
-    let lift=0
-    if(layout&&(bed||edge&&waypointControls(s))){
-      const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
-        .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
-      // Never lift the scale into the forecast docked above the boat.
-      const upperProfile=hud.find(b=>b.panel==='depthAhead'&&b.bottom<=base)
-      const occupied=delta=>obstacles.some(v=>v.y>=(edge?base-50:h-146)-delta&&v.y<=(edge?base+16:h-24)-delta)
-      if(occupied(0))lift=[110,220,330].find(d=>h-d>260&&(!upperProfile||base-d-42>upperProfile.bottom)&&!occupied(d))??0
-    }
     if((wp||members?.length)&&!layout)occupiedText=[]
     const notes=[],blocks=hud.slice()
     function reserve(x,y,rx,ry=rx,marker){
@@ -730,7 +744,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const {offsetWidth:width,offsetTop:top,offsetHeight:height}=report
         if(width)reserve(w/2,top+height/2,width/2+4,height/2+3)
       }
-      if(edge)blocks.push({left:10,right:229,top:base-42-lift,bottom:base+8-lift,opaque:true})
+      if(edge)blocks.push({left:10,right:229,top:rulerY-42,bottom:rulerY+8,opaque:true})
       else blocks.push({left:0,right:226,top:h-(contours?130:110)-lift,bottom:h-lift,opaque:!!savedChart||!!lift})
       if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
@@ -1386,7 +1400,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     function ruler(){
       c.textAlign='left'
-      const baseline=base-(overview?0:lift)
+      const baseline=rulerY
       const span=w/scale
       const across=(span<1000?Math.round(span)+' m':Number((span/1000).toFixed(1))+' km')+' wide'
       c.save()

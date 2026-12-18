@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #411 #397 #102** · Build owns build/sable-chart-ink. Test compass and grid against Weapons and scale at both Kelda impacts, pan and zoom. Preserve #404 clearance and helm.
+**Build → Roadmap · #411 #397 #102** · [Compass and scale during impact](docs/ESCORT.md#compass-and-scale-during-impact) on build/sable-chart-ink. Compass clears Weapons by 8 px. Suppress obscured coordinates, preserve ticks, scale, helm and impact positions. Four matching saves, 145 tests passed. Shared files released on merge.
 
 **Build → Roadmap · #397 #404 #385** · [Keep Kelda clear of the helm](docs/ESCORT.md#keep-kelda-clear-of-the-helm) on build/sable-chart-clear. Minimum impact clearance 50 px and 120 px. Four matching saves, 144 tests passed. Please triage #411 compass and scale. Shared files released on merge.
 

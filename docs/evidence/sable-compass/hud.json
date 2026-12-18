@@ -1,0 +1,456 @@
+{
+  "sha256": "fdaee152ad1cbbd18c47567eb08075e9ec7e79be1519ff9b85f43c226d69915b",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "ink": {
+        "pick": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "46.8 km wide",
+          "scale": [
+            659.40625,
+            701.40625
+          ],
+          "gap": 46,
+          "near": [],
+          "clipped": [],
+          "labels": 2,
+          "columns": 5
+        },
+        "open1": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "49.1 km wide",
+          "scale": [
+            621.40625,
+            663.40625
+          ],
+          "gap": 8,
+          "near": [],
+          "clipped": [],
+          "labels": 2,
+          "columns": 6
+        },
+        "closed1": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "49.1 km wide",
+          "scale": [
+            621.40625,
+            663.40625
+          ],
+          "gap": null,
+          "near": [],
+          "clipped": [],
+          "labels": 4,
+          "columns": 6
+        },
+        "open2": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "49.1 km wide",
+          "scale": [
+            621.40625,
+            663.40625
+          ],
+          "gap": 8,
+          "near": [],
+          "clipped": [],
+          "labels": 3,
+          "columns": 5
+        },
+        "closed2": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "49.1 km wide",
+          "scale": [
+            621.40625,
+            663.40625
+          ],
+          "gap": null,
+          "near": [],
+          "clipped": [],
+          "labels": 4,
+          "columns": 5
+        },
+        "zoom": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "37.8 km wide",
+          "scale": [
+            511.40625,
+            553.40625
+          ],
+          "gap": 8,
+          "near": [],
+          "clipped": [],
+          "labels": 4,
+          "columns": 4
+        }
+      },
+      "pick": {
+        "top": 713.40625,
+        "marks": [
+          {
+            "key": "selection",
+            "x": 205.82357788085938,
+            "y": 615.5829467773438,
+            "gap": 73.82330322265625,
+            "hit": "map"
+          }
+        ],
+        "open": true
+      },
+      "ready": {
+        "time": "00:16",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Order · Kelda · Secondary target",
+        "note": "Single · Ready to launch",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "damaged": {
+        "time": "00:52",
+        "task": "Sink Petrel\nDepth charges in 00:54",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Damaged · One more hit will sink her",
+        "stock": "5 torpedoes · 1 VLS"
+      },
+      "open1": {
+        "top": 713.40625,
+        "marks": [
+          {
+            "key": "selection",
+            "x": 235.05990600585938,
+            "y": 627.0542602539062,
+            "gap": 62.35198974609375,
+            "hit": "map"
+          },
+          {
+            "key": "impact",
+            "x": 235.05990600585938,
+            "y": 627.0542602539062,
+            "gap": 50.35198974609375,
+            "hit": "map"
+          }
+        ],
+        "open": true
+      },
+      "closed1": {
+        "top": 713.40625,
+        "marks": [
+          {
+            "key": "selection",
+            "x": 235.05990600585938,
+            "y": 627.0542602539062,
+            "gap": 62.35198974609375,
+            "hit": "map"
+          },
+          {
+            "key": "impact",
+            "x": 235.05990600585938,
+            "y": 627.0542602539062,
+            "gap": 50.35198974609375,
+            "hit": "map"
+          }
+        ],
+        "open": false
+      },
+      "sunk": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      },
+      "open2": {
+        "top": 713.40625,
+        "marks": [
+          {
+            "key": "impact",
+            "x": 237.46636962890625,
+            "y": 627.2225952148438,
+            "gap": 50.18365478515625,
+            "hit": "map"
+          }
+        ],
+        "open": true
+      },
+      "closed2": {
+        "top": 713.40625,
+        "marks": [
+          {
+            "key": "impact",
+            "x": 237.46636962890625,
+            "y": 627.2225952148438,
+            "gap": 50.18365478515625,
+            "hit": "map"
+          }
+        ],
+        "open": false
+      },
+      "restored": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      },
+      "navigation": {
+        "initial": [
+          237.46636962890625,
+          627.2225952148438
+        ],
+        "pan": [
+          317.46636962890625,
+          627.2225952148438
+        ],
+        "zoom": [
+          196.70628356933594,
+          674.6893310546875
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits to sink · Heavy delivers both once per operation",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "ink": {
+        "pick": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "50.9 km wide",
+          "scale": [
+            857,
+            899
+          ],
+          "gap": 46,
+          "near": [],
+          "clipped": [],
+          "labels": 6,
+          "columns": 9
+        },
+        "open1": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "53 km wide",
+          "scale": [
+            819,
+            861
+          ],
+          "gap": 8,
+          "near": [],
+          "clipped": [],
+          "labels": 6,
+          "columns": 9
+        },
+        "closed1": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "53 km wide",
+          "scale": [
+            819,
+            861
+          ],
+          "gap": null,
+          "near": [],
+          "clipped": [],
+          "labels": 9,
+          "columns": 9
+        },
+        "open2": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "53 km wide",
+          "scale": [
+            819,
+            861
+          ],
+          "gap": 8,
+          "near": [],
+          "clipped": [],
+          "labels": 7,
+          "columns": 9
+        },
+        "closed2": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "53 km wide",
+          "scale": [
+            819,
+            861
+          ],
+          "gap": null,
+          "near": [],
+          "clipped": [],
+          "labels": 9,
+          "columns": 9
+        },
+        "zoom": {
+          "north": 25.00000000000007,
+          "bottom": 90,
+          "width": "40.8 km wide",
+          "scale": [
+            819,
+            861
+          ],
+          "gap": 8,
+          "near": [],
+          "clipped": [],
+          "labels": 5,
+          "columns": 13
+        }
+      },
+      "pick": {
+        "top": 911,
+        "marks": [
+          {
+            "key": "selection",
+            "x": 330.1338806152344,
+            "y": 742.839111328125,
+            "gap": 144.160888671875,
+            "hit": "map"
+          }
+        ],
+        "open": true
+      },
+      "ready": {
+        "time": "00:16",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Order · Kelda · Secondary target",
+        "note": "Single · Ready to launch",
+        "stock": "6 torpedoes · 1 VLS"
+      },
+      "damaged": {
+        "time": "00:52",
+        "task": "Sink Petrel\nDepth charges in 00:54",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Damaged · One more hit will sink her",
+        "stock": "5 torpedoes · 1 VLS"
+      },
+      "open1": {
+        "top": 911,
+        "marks": [
+          {
+            "key": "selection",
+            "x": 360.5071105957031,
+            "y": 754.3899536132812,
+            "gap": 132.61004638671875,
+            "hit": "map"
+          },
+          {
+            "key": "impact",
+            "x": 360.5071105957031,
+            "y": 754.3899536132812,
+            "gap": 120.61004638671875,
+            "hit": "map"
+          }
+        ],
+        "open": true
+      },
+      "closed1": {
+        "top": 911,
+        "marks": [
+          {
+            "key": "selection",
+            "x": 360.5071105957031,
+            "y": 754.3899536132812,
+            "gap": 132.61004638671875,
+            "hit": "map"
+          },
+          {
+            "key": "impact",
+            "x": 360.5071105957031,
+            "y": 754.3899536132812,
+            "gap": 120.61004638671875,
+            "hit": "map"
+          }
+        ],
+        "open": false
+      },
+      "sunk": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      },
+      "open2": {
+        "top": 911,
+        "marks": [
+          {
+            "key": "impact",
+            "x": 363.4820556640625,
+            "y": 754.5979614257812,
+            "gap": 120.40203857421875,
+            "hit": "map"
+          }
+        ],
+        "open": true
+      },
+      "closed2": {
+        "top": 911,
+        "marks": [
+          {
+            "key": "impact",
+            "x": 363.4820556640625,
+            "y": 754.5979614257812,
+            "gap": 120.40203857421875,
+            "hit": "map"
+          }
+        ],
+        "open": false
+      },
+      "restored": {
+        "time": "01:32",
+        "task": "Sink Petrel\nEast exit · Stay inside 210 s",
+        "helm": "SABLE · MANUAL",
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Confirmed sunk",
+        "stock": "4 torpedoes · 1 VLS"
+      },
+      "navigation": {
+        "initial": [
+          363.4820556640625,
+          754.5979614257812
+        ],
+        "pan": [
+          443.4820556640625,
+          754.5979614257812
+        ],
+        "zoom": [
+          288.52667236328125,
+          813.27734375
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
