@@ -3,9 +3,12 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
-const [brooke,garcia,output]=process.argv.slice(2)
-if(!output)throw Error('Expected brooke.glb garcia.glb Inspect.html')
-const data=await Promise.all([brooke,garcia].map(path=>readFile(path,'base64')))
+// Append steam when inspecting adams.glb and knox.glb.
+const [first,second,output,group]=process.argv.slice(2)
+const steam=group==='steam'
+const [left,right]=steam?['Charles F. Adams','Knox']:['Brooke','Garcia']
+if(!output)throw Error('Expected two GLBs and Inspect.html')
+const data=await Promise.all([first,second].map(path=>readFile(path,'base64')))
 const license=await readFile('node_modules/three/LICENSE','utf8')
 const {outputFiles}=await build({stdin:{resolveDir:process.cwd(),contents:`
 import * as T from 'three'
@@ -54,9 +57,23 @@ const poses={
  'Aft mount':[[0,10,22],[15,7,11]],
  'Stern':[[0,3,53],[-23,15,24]]
 }
+const steam=${steam}
+let ship=0
+if(steam){
+  poses['Forward gun']=[[0,8.1,-43],[12,6,-9]]
+  poses.Profile[0][1]=16
+  poses['After deck']=poses.Stern
+  delete poses.Stern
+}
 let selected='Bow quarter'
 function preset(name){
   selected=name
+  if(steam){
+    poses.Bridge=[[0,13,ship?-19:-30],[22,9,-21]]
+    poses.Mast=[[0,25.7,ship?3:-19],[-44,8,-33]]
+    poses['Aft mount']=ship?[[0,9.4,59],[11,6,12]]:[[0,10.6,43],[12,6,11]]
+    poses['After deck']=ship?[[0,9,43],[-34,27,31]]:[[0,10,25],[-14,7,10]]
+  }
   const [target,offset,whole]=poses[name]
   controls.target.fromArray(target)
   const back=new T.Vector3().fromArray(offset)
@@ -67,7 +84,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of [
+    for(const [xs,ys,zs] of steam?[
+      [[-7,7],[-6,9],[-67,67]],[[-7,7],[9,17],[-35,33]],[[-7,7],[17,41],[-24,7]]
+    ]:[
       [[-7,7],[-5,8],[-64,64]],[[-6,6],[8,16],[-23,26]],[[-5,5],[15,33],[-9,9]]
     ])for(const x of xs)for(const y of ys)for(const z of zs){
       const p=new T.Vector3(x,y,z).sub(controls.target)
@@ -126,6 +145,8 @@ function inspect(ships){
       t=t/current.duration*ships[i].duration
     }
     current=ships[i]
+    ship=i
+    if(steam)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -153,12 +174,12 @@ function inspect(ships){
     dirty=false
   })
 }
-Promise.all(['brooke','garcia'].map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
+Promise.all(['first','second'].map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
 `},bundle:true,minify:true,write:false,format:'iife'})
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · USS Brooke &amp; USS Garcia</title>
+<title>Project Abyss · USS ${left} &amp; USS ${right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -191,15 +212,15 @@ header,#ships{justify-content:center;width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
 <header><strong>ABYSS　/　1980s</strong>
-<nav id="ships" aria-label="Frigate">
-<button disabled aria-pressed="true">USS Brooke <span>FFG-1</span></button>
-<button disabled aria-pressed="false">USS Garcia <span>FF-1040</span></button>
+<nav id="ships" aria-label="Escort">
+<button disabled aria-pressed="true">USS ${left} <span>${steam?'DDG-2':'FFG-1'}</span></button>
+<button disabled aria-pressed="false">USS ${right} <span>${steam?'FF-1052':'FF-1040'}</span></button>
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading both frigates…</span></main>
+<main id="stage"><span id="status" role="status">Loading both escorts…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
-<script type="application/octet-stream" id="brooke">${data[0]}</script>
-<script type="application/octet-stream" id="garcia">${data[1]}</script>
+<script type="application/octet-stream" id="first">${data[0]}</script>
+<script type="application/octet-stream" id="second">${data[1]}</script>
 <script>${outputFiles[0].text.replaceAll('</script','<\\/script')}</script>
 <pre hidden>${license}</pre></html>`)

@@ -9,6 +9,8 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'adams':[(.23,2.0),(.23,2.0),(.41,.73)],
+    'knox':[(.23,2.0),(.29,.39)],
     'kidd':[(.49,1.17),(.53,.56),(.53,.56),(.49,1.17),(1.01,.45),(1.01,.45)],
     'brooke':[(.43,1.17),(.69,.32)],
     'garcia':[(.43,1.17),(.43,1.17)],

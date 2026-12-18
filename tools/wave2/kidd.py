@@ -105,8 +105,8 @@ def canisters(s,x,y,z):
             rod((s*(x-.77),b,z-1.19),(s*(x+.72),b,z),.091,shade,4)
 
 
-def launch(s):
-    x,y,z=s*6.28,-15.47,9.84
+def launch(s,y=-15.47,z=9.84):
+    x=s*6.28
     # Suspended motor whaleboat, shouldered bow, rubbing strake and cabin.
     for a in (y-2.98,y+2.57):
         rod((s*4.48,a,z-2.22),(s*4.48,a,z+3.62),.21,shade)

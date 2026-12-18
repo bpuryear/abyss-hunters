@@ -1,5 +1,5 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
-// MODEL=garcia, MODEL=brooke or MODEL=kidd selects an escort. Add BEFORE=1 for the parent build.
+// MODEL=<escort id> selects an escort. Add BEFORE=1 for the parent build.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile} from 'node:fs/promises'
@@ -9,21 +9,24 @@ import {chromium} from 'playwright-core'
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
 const kidd=model==='kidd'
-const escort=['garcia','brooke','kidd'].includes(model)
+const escort={
+  garcia:['Garcia',126.3,13.5,2],brooke:['Brooke',126.3,13.5,2],
+  kidd:['Kidd',171.6,16.8,6],adams:['Charles F. Adams',133.2,14.3,3],knox:['Knox',133.5,14.25,2]
+}[model]
 const before=process.env.BEFORE==='1'
 assert.ok(escort||['nimitz','ticonderoga'].includes(model))
 if(escort){
   const {crossingHull}=await import('../../naval-register.js')
   assert.deepEqual(crossingHull('transit-'+model),{
-    model,name:kidd?'Kidd':model==='garcia'?'Garcia':'Brooke',nation:'US',
-    length:kidd?171.6:126.3,beam:kidd?16.8:13.5,
+    model,name:escort[0],nation:'US',
+    length:escort[1],beam:escort[2],
     kind:'ship',year:1987,role:'Escort',shape:'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
 if(escort){
-  assert.equal(ranges.length,before?0:kidd?12:4)
+  assert.equal(ranges.length,before?0:escort[3]*2)
   let previous=0
   for(const [start,end] of ranges){
     assert.ok(start>=previous&&start<end&&end<=asset.vertices)

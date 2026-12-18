@@ -59,7 +59,7 @@ process.stdout.write(data)"""
 def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
-    ensign=name in ('ticonderoga','nimitz','brooke','garcia','kidd')
+    ensign=name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox')
     folds=[sample(i/steps,True) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0

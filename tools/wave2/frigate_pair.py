@@ -252,7 +252,7 @@ def draw(key,z):
     finish(0,-5,z+22.11,(limits,mounts))
 
 
-def bake_recesses():
+def bake_recesses(strength=.47,reach=1.55):
     """Short-range ambient occlusion in the existing paint layer, at export only."""
     from mathutils.bvhtree import BVHTree
     from mathutils.geometry import normal
@@ -276,10 +276,10 @@ def bake_recesses():
                 origin=p.lerp(mid,.096)+n*.025
                 occlusion=0
                 for direction in dirs:
-                    distance=tree.ray_cast(origin,direction,1.55)[3]
+                    distance=tree.ray_cast(origin,direction,reach)[3]
                     if distance is not None:
-                        occlusion+=1-distance/1.55
-                k=1-.47*occlusion/len(dirs)
+                        occlusion+=1-distance/reach
+                k=1-strength*occlusion/len(dirs)
                 base.colors[index:index+3]=[min(1,r*k*1.075),g*k,b*k*.962]
             index+=4
     assert index==len(base.colors)
