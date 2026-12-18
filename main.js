@@ -2241,6 +2241,8 @@ function photoSubject(){
   $('detailAngle').hidden=!available
   $('bridgeAngle').hidden=!available||!render.hasBridge(unit)
   if($('bridgeAngle').hidden&&$('orbit').value==='bridge')$('orbit').value='quarter'
+  $('galleryAngle').hidden=!available||!render.hasGallery(unit)
+  if($('galleryAngle').hidden&&$('orbit').value==='gallery')$('orbit').value='quarter'
   for(const view of render.sovietAngles){
     const option=$(view+'Angle')
     option.hidden=!available||!render.hasSovietMount(unit,view)

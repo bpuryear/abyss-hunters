@@ -15,6 +15,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 // Append convoy for flower.glb and z36.glb, in that order.
 // Append wartime for tribal.glb and river.glb, in that order.
 // Append tender for Emory S. Land and Yellowstone, in that order.
+// Append gallery for two Kiev clips in refit, prior order.
 // Append yumashev for two 688 clips in refit, prior order at the same orbit.
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
@@ -24,17 +25,19 @@ const cgn=args[0]==='--cgn'
 if(cgn&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
 const [first,second,output,group]=cgn?[args[1],args[2],args[4]]:args
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
-const comparison=group==='yumashev'
+const comparison=group==='yumashev',gallery=group==='gallery'
 const guided=group==='guided',kresta=group==='kresta'||comparison
 const kirov=group==='kirov',kynda=group==='kynda',cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
 const jets=group==='jets',auxiliaries=group==='auxiliaries'
-const kiev=group==='kiev',jetCarriers=jets||kiev
+const kiev=group==='kiev'||gallery,jetCarriers=jets||kiev
 const largeShips=flattops||auxiliaries||jetCarriers||kirov
 const convoy=group==='convoy',boats=group==='boats'||pacific
 const [left,right,leftId,rightId]=cgn?
   ['USS Long Beach','USS California','CGN-9','CGN-36']:
+  gallery?
+  ['Kiev','Kiev','051 · Refit','051 · Prior']:
   comparison?
   ['Admiral Yumashev','Admiral Yumashev','688 · Refit','688 · Prior']:
   kynda?
@@ -204,6 +207,9 @@ function kievViews(){
   poses['Bow quarter']=[[0,14,-22],camera.aspect<1?[-.29,.72,-1]:[-1,.54,-.92],true]
   poses.Profile=[[0,20,0],[1,.045,0],true]
   poses.Overhead=[[-4,16,0],[-.0001,1,0],true]
+  poses['Aft pair']=[[18.65,12.6,82.5],[17,3,-9]]
+  poses['Boat bays']=[[15,10.2,103.5],[23,2,6]]
+  poses['Raft banks']=[[15,12,0],[30,3,-20]]
   poses['Flight deck']=[[-9,16,47],[-94,100,47]]
   poses.Helicopter=[[-11.4,18.5,61],[-21,10,-14]]
   poses['Yak-38']=[[8.5,18,96],[18,9,13]]
@@ -403,7 +409,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=comparison?'Bridge wing':'Bow quarter'
+let selected=${gallery}?'Aft pair':comparison?'Bridge wing':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){
@@ -644,7 +650,7 @@ Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status'
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':gallery?'Kiev · 051':comparison?'Admiral Yumashev · 688':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -690,7 +696,7 @@ ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</sp
 ${cgn?'<button disabled aria-pressed="false">USS Virginia <span>CGN-38</span></button>':''}
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading ${cgn?'three cruisers':single?left:'both '+(auxiliaries?'auxiliaries':flattops||jets?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
+<main id="stage"><span id="status" role="status">Loading ${cgn?'three cruisers':single?left:'both '+(auxiliaries?'auxiliaries':flattops||jetCarriers?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 ${ids.map((id,i)=>`<script type="application/octet-stream" id="${id}">${data[i]}</script>`).join('\n')}

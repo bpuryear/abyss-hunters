@@ -96,11 +96,6 @@ def plating(H,L,flight,plan):
         for j in range(13):
             y=65+1.8*j
             add([face(y+d,h,.025) for d,h in [(0,10.42),(.49,10.42),(.49,10.72),(0,10.72)]][::s],ink)
-        for y in (-99,-72,-33,-9,9,29,46):
-            x=s*15.52
-            for i in range(3):
-                d=y+i*.33
-                add([(x,d,8.5),(x,d+.29,8.5),(x,d+.3,6.71+i*.42)][::s],'738990')
         # Anchor pocket and exposed flukes
         for a,r,c in [(0,1.21,shade),(.12,1,ink)]:
             oval(s*(8.9+a),116,11.97,.65,r,r*1.36,c)
@@ -124,6 +119,7 @@ def plating(H,L,flight,plan):
                 continue
             rod(e(a,0,-.35),e(b,0,-.35),.085,pale,5)
             if a>=43 or s>0:rail(e(a,-.21,0),e(b,-.21,0),.8)
+            if s>0 and b<70:continue
             for j in range(int((b-a)/3)):
                 y=a+1.5+3*j
                 box(*e(y,0,-1.13),.32,1.51,.44,shade)
@@ -143,24 +139,90 @@ def plating(H,L,flight,plan):
             rod(*p,.14,steel,4)
             for h in (.42,.86):rod(*[(u,v,w+h) for u,v,w in p],.047,pale,3)
             box(-15.8,y+2,12.3,.8,3.6,1.9,ink)
-    for y in range(-111,60,6):
-        if y in (-93,-87,-69,-45,-39,-33,-15,-9,3,9,15,21,39,45,51,57):
-            for j in range(3):
-                if (y+j)%5==0:continue
-                box(15.47,y+1.47*(j-1),11.92,.1,.73,.49,deck)
-                box(15.53,y+1.47*(j-1),11.98,.05,.66,.36,ink)
-            if y in (-39,-9,15,45):
-                box(15.52,y,5.6,.21,1.05,1.88,shade)
-                box(15.64,y,5.7,.08,.91,1.69,steel)
-                rod((15.68,y-.62,5.56),(15.68,y+.62,5.56),.089,pale,5)
-            continue
-        box(15.48,y,9,.38,5.5,2.97,shade,.08)
-        box(15.72,y,9.4,.12,4.67,2.35,ink)
-        box(16.03,y,8.7,1.6,5.83,.35,steel)
-        rail((16.8,y-2.7,9.04),(16.8,y+2.7,9.04),.82)
-        for t in (-1.7,0,1.7):
-            rod((16.12,y+t-.62,9.55),(16.12,y+t+.62,9.55),.42,ash,8)
+    starboard(H,L,flight)
     return paint_faces
+
+
+def starboard(H,L,flight):
+    # USN starboard quarter (NARA 6406991) and 051 (DN-SN-86-06146).
+    # Fit the two stacked boat bays between the stern and the 1987 gun
+    # platform. Retain the continuous shell behind the dark reveals.
+    for i,y in enumerate((-109.6,-97.35)):
+        x=15.42+i*.28
+        box(x,y,6.2,.22,12.32,7.03,'1c313b')
+        box(x+.57,y,6.12,1.4,12.3,.21,steel,top=deck)
+        box(x+.49,y,9.53,1.2,12.25,.21,shade,top=deck)
+        for a in (-1,1):
+            # Inboard sloping davits carry the upper launch.
+            rod((x+.86,y+4.47*a,9.78),(x+1.32,y+4.47*a,13.2),.105,ash)
+            rod((x+1.32,y+4.47*a,13.2),(x-.1,y+4.47*a,13.2),.1,ash)
+            rod((x+1.09,y+4.47*a,11.29),(x+1.09,y+4.47*a,13.2),.034,pale,4)
+        def ring_at(z,w,length,lift):
+            return [(x+.47+u*w,y+v*length,z+lift*max(0,v)**3) for u,v in
+                    [(1,-1),(1,.42),(.64,.78),(0,1),(-.64,.78),(-1,.42),(-1,-1)]]
+        # Taper the covered boat into its cradle. A band under the
+        # canvas and the shadow under the keel keep the two boats legible.
+        for a in (-1,1):
+            d=y+2.95*a
+            for h in (6.31,9.73):
+                box(x+.78,d,h,1.53,.24,.21,shade)
+                rod((x+1.46,d,h+.12),(x+1.29,d,h+.81),.11,ash,4)
+                box(x+1.29,d,h+.74,.29,.35,.17,'434842')
+            rod((x+1.47,d,9.6),(x+.1,d,8.88),.091,steel,5)
+            rod((x+1.28,d,9.69),(x+1.28,d,10.34),.064,'604f45',5)
+        loft([ring_at(6.51,.41,4.16,.87),ring_at(7.45,.92,5.07,.36)],'7b929b')
+        loft([ring_at(7.45,.97,5.09,.36),ring_at(7.62,.97,5.09,.36)],deck)
+        loft([ring_at(7.62,.96,5.08,.36),ring_at(7.99,.87,4.99,.32),
+              ring_at(8.48,.19,4.29,.15)],'bbbcb1','cfcec1')
+        for d in (-3.6,-1.4,.8,2.65):
+            q=(x+1.34,y+d,8)
+            rod((x+1.45,y+d,7.58),q,.046,shade,4)
+            rod(q,(x+.68,y+d*.86,8.5),.046,shade,4)
+        # Upper motor launches with a rising sheer and short wheelhouse.
+        loft([ring_at(9.86,.44,4.42,.97),ring_at(10.85,.96,5.48,.5)],'ccd2c9',deck)
+        loft([ring_at(10.86,.99,5.48,.5),ring_at(11.,.99,5.48,.5)],'495c61',ash)
+        cabin=y+.34-i*1.06
+        box(x+.5,cabin,11,1.33,5.75,1.19,'d2d6ce',.23,dy=-.22,t=.9)
+        box(x+.5,cabin-.22,12.19,1.51,5.65,.14,pale,.19)
+        for j in range(5):
+            box(x+1.14,cabin-2.29+j,11.48,.085,.79,.52,glass)
+        for d in (-3.5,-2.2,2.21):
+            box(x+1.35,y+d,10.62,.044,.18,.18,ink)
+    for y in (-115.65,-103.5,-91.28):
+        box(15.53,y,6.18,2.49,.41,7.03,steel,.14)
+    box(15.62,-103.46,13.16,2.15,24.78,1.42,steel)
+
+    # Raft banks run directly below the flight deck. Keep service gaps
+    # at the two aft platforms and vary the lengths between uprights.
+    for start,count in [(-114.6,6),(-103.1,6),(-73,5),(-53,8),(-38,6),
+                        (-26.2,7),(-12.7,5),(-2.6,9),(14,5),(24,7),(37,6),(49,7)]:
+        mid=start+(count-1)*.84
+        x=flight(mid/L,1)
+        span=count*1.68
+        box(x-.46,mid,H-2.38,1.38,span,.24,shade,top=deck)
+        box(x-.76,mid,H-2.16,.5,span,.75,'354851')
+        for j in range(count):
+            y=start+j*1.68
+            rod((x-.12,y-.725,H-1.82),(x-.12,y+.725,H-1.82),.346,'cdd1c6',6)
+            box(x+.215,y,H-2.14,.063,.106,.61,'707e80')
+        for j in range(0,count+1,2):
+            y=mid-span/2+j*1.68
+            rod((x-1.49,y,H-2.88),(x+.12,y,H-2.31),.061,steel,4)
+
+    # Grouped louvres and paired ports in the upper strake.
+    for y,n in [(-72,2),(-49,3),(-35,4),(-19,2),(-5,5),(12,3),(24,6),(46,3)]:
+        for j in range(n):
+            d=y+j*2.14
+            box(15.495,d,11.42,.14,1.71,1.24,'536873')
+            for h in (11.69,11.96,12.23,12.5):
+                add([(15.58,d+a,h+b) for a,b in [(-.75,0),(.75,0),(.75,.1),(-.75,.1)]],ink)
+    for y in (-68,-53,-41,-25,-13,-10,6,9,20,39,42,55,58,61):
+        for d in (y,y+1.15):
+            rod((15.44,d,12.49),(15.58,d,12.49),.245,ink,6)
+    for y in (-39,-9,15,45):
+        box(15.52,y,5.6,.21,1.05,1.88,shade)
+        box(15.64,y,5.7,.08,.91,1.69,steel)
+        rod((15.68,y-.62,5.56),(15.68,y+.62,5.56),.089,pale,5)
 
 
 def foredeck(H):

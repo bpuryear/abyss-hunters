@@ -58,6 +58,67 @@ def gallery(s,x,y,z,r,reach,launcher=False):
         box(*point(-.75,v,.17),.042,.67,.69,shade)
 
 
+def quarter_gallery(x,y,z):
+    # Starboard quarter, NARA 6406991. Infer the sheltered access and
+    # underside. The two launch bays are abaft this platform.
+    box(15.8,y,z,.8,16,2.3,'394d58')
+    for side,lip in [(-1,x+2.45),(1,x+1.67)]:
+        def point(u,v,h=0):
+            return (u,y+side*v,z+h)
+
+        # Both aprons project equally beyond their respective gun axes.
+        # Fold the lower face back to a chine just outside the hull.
+        def section(edge,cut,h):
+            outline=[(15,.18),(edge-cut,.18),(edge,.18+cut),
+                     (edge,8-cut),(edge-cut,8),(15,8)]
+            return [point(u,v,h) for u,v in outline][::side]
+        rim=section(lip,.85,-.46)
+        loft([section(16.92,.36,-2.26),rim],shade)
+        # Join only the exposed faces to avoid a second cap at the chine.
+        top=section(lip,.85,0)
+        join(rim,top,ash)
+        add(top,'94503f')
+        for h in (.32,.67):
+            rod(point(lip,1.03,h),point(lip,7.15,h),.038,pale,4)
+        for j in range(5):
+            post(*point(lip,1.03+j*1.53),.043,.67,ash,4)
+        box(*point(lip,4.09),.11,6.14,.14,steel,top=pale)
+
+        # Solid clipped corners shelter the rail ends. Set a dogged
+        # access door into the shadow behind each gun, off its axis.
+        for v,d in [(.18,1),(8,-1)]:
+            a=V(point(lip-.85,v))
+            b=V(point(lip,v+d*.85))
+            delta=V((-.11,side*d*.11,0))
+            foot=[a,b,b+delta,a+delta][::side*d]
+            loft([foot,[p+V((0,0,h)) for p,h in
+                       zip(foot,[1.09,.67,.67,1.09][::side*d])]],ash,pale)
+        box(*point(16.23,6,.08),.09,1.02,1.93,shade)
+        box(*point(16.29,6,.16),.06,.84,1.75,steel)
+        # Exposed dogs, sill, cable and a small bulkhead lamp.
+        for h in (.44,1.45):
+            box(*point(16.36,6.41,h),.11,.19,.12,ash)
+        box(*point(16.37,5.78,1),.11,.31,.064,pale)
+        box(*point(16.45,6),.55,1.14,.105,shade,top=ash)
+        box(*point(16.37,6,2.04),.3,.56,.165,'e2d3a8',.06,steel)
+        rod(point(16.28,.3,1.85),point(16.28,5.39,1.85),.046,steel,5)
+        for v in (1.12,4.45):
+            box(*point(16.28,v,1.74),.16,.068,.22,ash)
+        # The pale kick plate carries drain slots just below the rails.
+        for v in (1.8,3.32,4.86,6.36):
+            box(*point(lip+.009,v,-.21),.029,.32,.083,deck)
+        circle(lip-2.1,y+side*3.5,z+.012,1.34,.044,'c59d78')
+
+    # The shared diaphragm bridges the step between the two lips.
+    # Pitch the three cheeks down from the flight deck soffit.
+    for v,end in [(-7.81,x+1.6),(0,x+1.6),(7.81,x+.82)]:
+        def cheek(d):
+            return [(u,y+v+d,z+h) for u,h in
+                    [(15,-.44),(15,2.3),(17,2.3),(end,1.09),(end,-.44)]]
+        loft([cheek(-.19),cheek(.19)],ash)
+        rod((17,y+v,z+2.3),(end,y+v,z+1.09),.085,pale,4)
+
+
 def draw(H,L,flight):
     base.limits,base.mounts,base.pivots=[],[],[]
     base.smooth=set()
@@ -92,6 +153,10 @@ def draw(H,L,flight):
     post(9,-122,H+1.14,2.83,.21,shade,16)
     circle(9,-122,H+1.36,2.55,.09,'e3cd9c')
 
+    # Include the entire fixed quarter in the hull wear pass.
+    quarter_x=max(flight((-86+i*.5)/L,1) for i in range(-9,24))+2.25
+    quarter_gallery(quarter_x,-82.5,H-3.75)
+
     occupy(ak726,0,110,H+.2,0,1,.5,21,14)
     occupy(shtorm,0,94,H+.2,0,1,1.75,-15,18)
     occupy(shtorm,x,-59,H-2.5,1,0,.875,16,16)
@@ -101,7 +166,8 @@ def draw(H,L,flight):
         for y in (74,-86):
             x=max(s*flight((y+i*.5)/L,s) for i in range(-9,24))+2.25
             z=H-3.75
-            gallery(s,x,y+3.5,z,8,2.1)
+            if s<0 or y>0:
+                gallery(s,x,y+3.5,z,8,2.1)
             lag=(1 if s>0 else .25)+(.75 if y<0 else 0)
             for i in (0,1):
                 # On the quarter the rear housing sits farther outboard.
