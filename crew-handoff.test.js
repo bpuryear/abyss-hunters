@@ -44,6 +44,19 @@ for(const choice of [null,'declinePatch','patch']){
     assert.equal(ui.breakOff.hidden,true)
     assert.equal(ui.huntExits.hidden,true)
     if(choice)issue(choice)
+    if(choice==='patch'){
+      const before=structuredClone(s)
+      for(const paused of [true,false]){
+        updateCrew(s,forecast(s),get,get,undefined,paused)
+        assert.equal(ui.crewTask.textContent,'Sable · Drive patch · 30 s'+(paused?' · Paused':''))
+        assert.equal(ui.crewCost.textContent,'Auto 4 kn cap · pumps off · 9 kn order kept')
+        assert.equal(ui.crewETA.textContent,'Helicopter overhead · Intent unknown.')
+        assert.equal(ui.crewETA.title,'')
+        assert.ok(!ui.viewFlight.hidden&&ui.breakOff.hidden&&ui.huntExits.hidden)
+        assert.ok(ui.patch.hidden&&ui.declinePatch.hidden)
+        assert.deepEqual(s,before)
+      }
+    }
     if(choice==='declinePatch'){
       assert.equal(order(s,'declinePatch'),false)
       const paused=decodeBattle(encodeBattle(s,inputs),'raider')

@@ -65,7 +65,14 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
     const detail=$('crewETA')
-    if(p?.remaining){
+    // A passive overflight is secondary to Sable's repair. Fleet's hunt
+    // decision and an accepted withdrawal still take precedence.
+    if(p?.remaining&&call===flight&&!call[2]&&!s.battle.flight.withdrawn){
+      $('crewTask').textContent='Sable · '+crewAssignment(s)+(clockPaused?' · Paused':'')
+      $('crewCost').textContent='Auto '+patchSpeed+' kn cap · pumps off · '+s.targetSpeed+' kn order kept'
+      detail.textContent=call[0]+' · '+call[1]
+      detail.title=''
+    }else if(p?.remaining){
       detail.textContent='Sable · '+crewAssignment(s)
       detail.title='Time left on Sable’s emergency patch.'
     }else if(flight&&s.time-p?.finished<6){

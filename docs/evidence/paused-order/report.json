@@ -1,0 +1,750 @@
+{
+  "baseline": false,
+  "sha256": "417d00a8a5f172e1cbcbbc547b682de2339717f546a4637b4fe9502c359f52fb",
+  "before": "931cf320f8a9315efb56bf2da512e8733495591b406bd5fa1ed680650a0c319d",
+  "runs": [
+    {
+      "name": "chart-pointer-sable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "held": {
+        "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 140.1875,
+            "width": 350,
+            "height": 373.09375,
+            "clear": true
+          },
+          {
+            "id": "patch",
+            "x": 1087,
+            "y": 294.28125,
+            "width": 197.609375,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "declinePatch",
+            "x": 1087,
+            "y": 333.28125,
+            "width": 150.8125,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1245.8125,
+            "y": 333.28125,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1120.609375,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "ordered": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.\nView helicopter",
+        "focus": "ownSystems",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 144.546875,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "ownSystems",
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "saved": "21ffd263bf5fd94979f01ec61be8797bce66ca7d4d94fe3e76ff4b4250e71e8a",
+      "save": {
+        "time": 143,
+        "kits": 1,
+        "patch": {
+          "key": "drive",
+          "remaining": 30
+        },
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "input": [
+          143,
+          "patch",
+          null
+        ]
+      },
+      "continued": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.\nView helicopter",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 144.546875,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1120.609375,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "resumed": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 29 s\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1150.8125,
+            "y": 23.625,
+            "width": 144,
+            "height": 40,
+            "clear": true
+          }
+        ],
+        "clock": "02:24",
+        "paused": false
+      },
+      "receipts": 1
+    },
+    {
+      "name": "chart-pointer-flight",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "held": {
+        "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+        "focus": "returnSable",
+        "mode": "observer",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 140.1875,
+            "width": 350,
+            "height": 373.09375,
+            "clear": true
+          },
+          {
+            "id": "patch",
+            "x": 1087,
+            "y": 294.28125,
+            "width": 197.609375,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "declinePatch",
+            "x": 1087,
+            "y": 333.28125,
+            "width": 150.8125,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "returnSable",
+            "x": 16,
+            "y": 148.125,
+            "width": 165.140625,
+            "height": 30,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "ordered": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.",
+        "focus": "ownSystems",
+        "mode": "observer",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 140.1875,
+            "width": 350,
+            "height": 105.546875,
+            "clear": true
+          },
+          {
+            "id": "ownSystems",
+            "x": 1322.203125,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "saved": "21ffd263bf5fd94979f01ec61be8797bce66ca7d4d94fe3e76ff4b4250e71e8a",
+      "save": {
+        "time": 143,
+        "kits": 1,
+        "patch": {
+          "key": "drive",
+          "remaining": 30
+        },
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "input": [
+          143,
+          "patch",
+          null
+        ]
+      },
+      "continued": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.\nView helicopter",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 144.546875,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1120.609375,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "resumed": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 29 s\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1150.8125,
+            "y": 23.625,
+            "width": 144,
+            "height": 40,
+            "clear": true
+          }
+        ],
+        "clock": "02:24",
+        "paused": false
+      },
+      "receipts": 1
+    },
+    {
+      "name": "exterior-keys-sable",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "held": {
+        "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+        "focus": "chart",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 151,
+            "width": 350,
+            "height": 373.09375,
+            "clear": true
+          },
+          {
+            "id": "patch",
+            "x": 1567,
+            "y": 305.09375,
+            "width": 197.609375,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "declinePatch",
+            "x": 1567,
+            "y": 344.09375,
+            "width": 150.8125,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1725.8125,
+            "y": 344.09375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "chart",
+            "x": 1567,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "ordered": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.\nView helicopter",
+        "focus": "ownSystems",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 151,
+            "width": 350,
+            "height": 144.546875,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 253.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "ownSystems",
+            "x": 1791,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "saved": "21ffd263bf5fd94979f01ec61be8797bce66ca7d4d94fe3e76ff4b4250e71e8a",
+      "save": {
+        "time": 143,
+        "kits": 1,
+        "patch": {
+          "key": "drive",
+          "remaining": 30
+        },
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "input": [
+          143,
+          "patch",
+          null
+        ]
+      },
+      "continued": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.\nView helicopter",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 144.546875,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1567,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "resumed": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 29 s\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 266.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1718.015625,
+            "y": 266.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1572,
+            "y": 27.28125,
+            "width": 180,
+            "height": 44,
+            "clear": true
+          }
+        ],
+        "clock": "02:24",
+        "paused": false
+      },
+      "receipts": 1
+    },
+    {
+      "name": "exterior-keys-flight",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "held": {
+        "crew": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+        "focus": "returnSable",
+        "mode": "observer",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 151,
+            "width": 350,
+            "height": 373.09375,
+            "clear": true
+          },
+          {
+            "id": "patch",
+            "x": 1567,
+            "y": 305.09375,
+            "width": 197.609375,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "declinePatch",
+            "x": 1567,
+            "y": 344.09375,
+            "width": 150.8125,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "returnSable",
+            "x": 16,
+            "y": 156.15625,
+            "width": 165.140625,
+            "height": 30,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "ordered": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.",
+        "focus": "ownSystems",
+        "mode": "observer",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 151,
+            "width": 350,
+            "height": 105.546875,
+            "clear": true
+          },
+          {
+            "id": "ownSystems",
+            "x": 1791,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "saved": "21ffd263bf5fd94979f01ec61be8797bce66ca7d4d94fe3e76ff4b4250e71e8a",
+      "save": {
+        "time": 143,
+        "kits": 1,
+        "patch": {
+          "key": "drive",
+          "remaining": 30
+        },
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "input": [
+          143,
+          "patch",
+          null
+        ]
+      },
+      "continued": {
+        "crew": "Sable · Drive patch · 30 s · Paused\nAuto 4 kn cap · pumps off · 9 kn order kept\nHelicopter overhead · Intent unknown.\nView helicopter",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 144.546875,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1567,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "clear": true
+          }
+        ],
+        "clock": "02:23",
+        "paused": true
+      },
+      "resumed": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 29 s\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 266.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1718.015625,
+            "y": 266.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1572,
+            "y": 27.28125,
+            "width": 180,
+            "height": 44,
+            "clear": true
+          }
+        ],
+        "clock": "02:24",
+        "paused": false
+      },
+      "receipts": 1
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
