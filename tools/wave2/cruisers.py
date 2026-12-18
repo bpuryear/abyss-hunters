@@ -21,6 +21,7 @@ def sheer(u):
     return Z+rise*max(0,(u-.43)/.57)**1.85
 
 def shell():
+    rows=[]
     frames=[(-1,stern),(-.987,stern+.049),(-.94,.55*stern+.434),
             (-.83,.41*stern+.58),(-.68,.19*stern+.8),(-.53,.09*stern+.91),
             (-.25,1),(.08,1),(.26,.995),(.4,.975),(.53,.921),
@@ -42,9 +43,10 @@ def shell():
            (.21*m,y-rake0-.85,-d)]
         q=[(x,yy+max(-u,0)**9*max(-zz,0),zz) for x,yy,zz in q]
         q+= [(-x,yy,zz) for x,yy,zz in q[::-1]]
+        rows.append(q)
         if last:
             palette=[pale,random.choice(['86979f','85969e','889aa2']),shade,black,'303740','a35446',red,'813e37','763937']
-            join(last,q,[deck]+palette+['623233']+palette[::-1])
+            join(last,q,['455c61' if guided else deck]+palette+['623233']+palette[::-1])
             for s in sides:
                 a,b0=[(s*r[0][0],*r[0][1:]) for r in (last,q)]
                 rail(a,b0,.83 if u>-.65 else .49)
@@ -59,7 +61,7 @@ def shell():
                     ww=.29/(y-a[1])
                     mark(t,0,ww,.053,deck)
                     mark(t,.053,ww*.73,random.uniform(.06,.46),random.choice(['79898d','827f79','788993']))
-                if u==.85:
+                if u==.85 and not guided:
                     for n,ch in enumerate(number):
                         for row,digit in enumerate({'1':[2,6,2,2,7],'2':[7,1,7,4,7],'3':[7,1,7,1,7],
                             '4':[5,5,7,1,1],'6':[7,4,7,5,7],'7':[7,1,1,2,2],'8':[7,5,7,5,7],'9':[7,5,7,1,7]}[ch]):
@@ -96,6 +98,10 @@ def shell():
             for j in sides:
                 post(x,y+j*.61,z+.18,.28,.54,black)
                 post(x,y+j*.61,z+.71,.32,.11,steel)
+    if guided:
+        from guided import ends
+        ends(rows,number,Z,sheer)
+        return
     if key=='ticonderoga':return
     for s in sides:
         post(s*1.13,L*.794,Z+.83,.56,1.15,steel)
@@ -268,50 +274,6 @@ def longbeach():
     landing(-90,Z,6)
     return -6.77,8,Z+20.7
 
-def belknap():
-    island(2,36,Z,13.35,3)
-    island(7,30,Z+3,11.7,3)
-    bridge(26,Z+6,11.7)
-    island(6,18,Z+6,8.22,3)
-    spar(12,Z+9,16,'steel')
-    passage(-12,2,Z,10.5)
-    island(-37,-12,Z,12.76,3)
-    island(-35,-15,Z+3,8.61,3)
-    spar(-22,Z+6,14,'yard')
-    stores(-31,Z+3,5.48,5)
-    deckwork(-30,Z+6,3.72)
-    lookout(-3.47,18,Z+9,1.28)
-    lookout(2.55,-16.5,Z+6,.91)
-    for s in sides:
-        box(s*6.53,21,Z+5.9,2.43,12,.24,ash,.33,deck)
-        rail((s*7.59,15.5,Z+6.14),(s*7.59,26.5,Z+6.14))
-    fairing(50,Z,4.7)
-    fairing(-46,Z,4.8)
-    landing(-66,Z,5.34)
-    return -3.45,7,Z+9
-
-def leahy():
-    island(1,33,Z,12.7,3)
-    island(6,27,Z+3,10.36,3)
-    island(9,19,Z+6,7.4,3)
-    bridge(23,Z+6,10.68)
-    spar(12,Z+9,15.2,'dark')
-    island(-33,-12,Z,11.83,3)
-    island(-27,-14,Z+3,8.71,3)
-    spar(-18,Z+6,16,'dark')
-    passage(-12,1,Z,9.7)
-    stores(4,Z+3,5.29,4)
-    for s in sides:
-        lookout(s*2.61,17,Z+9,1.21)
-        rod((s*3,11,Z+19),(s*3,-19,Z+17),.052,black,3)
-    deckwork(4,Z+3,6.1)
-    lookout(0,-23,Z+6,1.61)
-    fairing(43,Z,5.17)
-    fairing(-49,Z,5.17)
-    fairing(-30,Z+3,4.6)
-    landing(-67,Z,4.89)
-    return -4,-25,Z+6
-
 def virginia():
     island(2,34,Z,14.68,6)
     island(6,23,Z+6,10.4,3)
@@ -354,17 +316,27 @@ def california():
     landing(-75,Z,5.46)
     return -3.38,8,Z+9
 
-for draw in (ticonderoga,longbeach,belknap,leahy,virginia,california):
-    key=draw.__name__
+selected=sys.argv[sys.argv.index('--')+2:]
+for key in lines:
+    if selected and key not in selected:continue
+    guided=key in ('belknap','leahy')
     length,beam,D,Z,stern,rise,rake,number=lines[key]
     L,B=length/2,beam/2
     begin(key,length)
     shell()
+    if guided:
+        from guided import finish_ship
+        if key=='belknap':
+            from belknap import draw
+        else:
+            from leahy import draw
+        finish_ship(draw,Z)
+        continue
     if key=='ticonderoga':
-        limits,mounts=draw()
+        limits,mounts=ticonderoga()
         finish(-6.78,19,30.24,(limits,mounts))
         continue
-    x,y,z=draw()
+    x,y,z=dict(longbeach=longbeach,virginia=virginia,california=california)[key]()
     post(x,y,z,.093,5.81,ash,5,.58)
     rod((x,y,z+4.68),(x*.58,y+2.27,z),.046,shade,3)
     post(x,y,z+5.81,.136,.17,gold)

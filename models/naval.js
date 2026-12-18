@@ -22,11 +22,11 @@ export function navalModel(unit){
   const british=['type21','bristol','leander'].includes(unit.model)
   const soviet=['grisha','petya','kashin'].includes(unit.model)
   const cloth=asset.pin&&pennant(asset.pin,soviet?'soviet':british?'white':
-    ['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox'].includes(unit.model))
+    ['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy'].includes(unit.model))
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
-    if(soviet||british||['kidd','adams','knox'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
+    if(soviet||british||['kidd','adams','knox','belknap','leahy'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)
     root.userData.animate=cloth.sample
   }
