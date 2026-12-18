@@ -1,0 +1,142 @@
+// #73 #397. Inspect neutral traffic from the lens with a loaded VLS order.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {startCareerPatrol} from '../captain-patrol.js'
+import {step,order} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
+import {record} from '../single-check.js'
+
+const out=process.env.OUT||'results/lens-restrictions'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const url='http://localhost/play',hash=x=>createHash('sha256').update(x).digest('hex')
+await mkdir(out,{recursive:true})
+const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
+function until(t){while(s.time<t){step(s);respond(s)}}
+order(s,'depth',14)
+record(inputs,s,'depth',14)
+assert.ok(order(s,'survey','Sonar'))
+record(inputs,s,'survey','Sonar')
+until(12)
+s.battle.selected='C05'
+record(inputs,s,'select','C05')
+assert.ok(order(s,'prepare','vls'))
+record(inputs,s,'prepare','vls')
+until(36)
+assert.equal(s.depth,14)
+assert.equal(s.battle.prepared.readyAt,20)
+assert.ok(order(s,'mast',true))
+record(inputs,s,'mast',true)
+until(40)
+const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
+assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
+const report={sha256:hash(body),runs:[],errors:[],passed:false}
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
+async function play(width,height,scale){
+  const row={width,height,scale}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
+    {name:'options',value:JSON.stringify({scale,muted:true})},{name:captainKey,value:store.raw}
+  ]}]}})
+  p.setDefaultTimeout(90000)
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=q=>p.locator(q+':visible').click()
+  const shot=stage=>p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:90})
+  const paused='[data-act=pause].active'
+  const action=name=>'[data-act='+name+']'
+  const unit=id=>'#unitList [data-unit='+id+']'
+  async function restricted(name){
+    const button=p.locator(action(name))
+    assert.ok(await button.isVisible())
+    assert.ok(await button.isDisabled())
+    assert.match(await button.innerText(),/Leave lens for VLS/i)
+  }
+  async function view(){
+    await p.clock.fastForward(100)
+    assert.ok(await p.isVisible('#game.scoping'))
+    assert.ok(await p.isVisible(paused))
+    assert.equal(await p.innerText('#clock'),'00:40')
+    return {
+      optics:await p.innerText('#scopeReading'),
+      helm:await p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
+    }
+  }
+  async function check(stage,id){
+    assert.deepEqual(await view(),row.aim)
+    assert.equal(await p.getAttribute(unit(id),'aria-pressed'),'true')
+    assert.match(await p.innerText('#weaponTarget'),/Order · Kelda/)
+    assert.ok(await p.isVisible(action('standDown')+':enabled'))
+    assert.ok(!await p.isVisible(action('fire')+':enabled'))
+    row[stage]=await p.innerText('#tubeNote')
+    assert.equal(row[stage],'VLS loaded · Review only in lens')
+    await shot(stage)
+  }
+  try{
+    const start=new Date('2026-01-01')
+    await p.clock.install({time:start})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date(+start+60000))
+    await use('#continueCareer')
+    await use('#ownWeapons')
+    assert.ok(await p.isVisible(action('fire')+':enabled'))
+    await use('#closeWeapons')
+    await use('#scopeEnter')
+    await p.waitForSelector('#game.scoping')
+    row.initial=await view()
+    await use('#scopeZoomIn')
+    await use('#scopeRight')
+    row.aim=await view()
+    assert.match(row.aim.optics,/2×/)
+    assert.notEqual(row.aim.optics.split('°')[0],row.initial.optics.split('°')[0])
+    await use('#ownWeapons')
+    await use('#contactToggle')
+    await restricted('fire')
+    await check('loaded','C05')
+    assert.match(await p.innerText(unit('P8')),/Transit|Traffic/i)
+    await use(unit('P8'))
+    await check('neutral','P8')
+    assert.ok(!await p.isVisible(action('fire')))
+    await use(action('preparedContact'))
+    await check('reselected','C05')
+    await restricted('fire')
+    await use(action('standDown'))
+    await restricted('prepareVls')
+    for(const kind of ['Single','Heavy'])assert.ok(await p.isVisible(action('prepare'+kind)+':enabled'))
+    await shot('stood-down')
+    await use(action('prepareSingle'))
+    assert.deepEqual(await view(),row.aim)
+    assert.match(await p.innerText('#tubeNote'),/Single/i)
+    assert.ok(await p.isVisible(action('fire')+':disabled'))
+    await shot('single')
+    if(await p.isVisible('#deskClose'))await use('#deskClose')
+    await use('#closeWeapons')
+    await use('#scopeExit')
+    await p.keyboard.press('Escape')
+    await use(action('leaveCareer'))
+    await use(action('saveCaptainExit'))
+    await p.waitForSelector('#continueCareer:visible')
+    const raw=await p.evaluate(key=>localStorage.getItem(key),captainKey)
+    const {state,inputs:commands}=loadCaptain({getItem:()=>raw}).replay
+    assert.deepEqual(commands,[...inputs,[40,'select','P8'],[40,'select','C05'],
+      [40,'prepare','cancel'],[40,'prepare','single']])
+    assert.equal(state.time,40)
+    assert.equal(state.battle.ammo,6)
+    assert.ok(!state.battle.vlsSpent)
+    assert.deepEqual(state.battle.prepared,{id:'C05',kind:'single',readyAt:44})
+    row.commands=commands.slice(inputs.length)
+    console.log(row)
+  }catch(e){row.error=e.message;await shot('failure');throw e}
+  finally{await p.close()}
+}
+try{
+  await play(1440,900,120)
+  await play(1920,1080,100)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

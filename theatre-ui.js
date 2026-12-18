@@ -144,10 +144,10 @@ export function renderUnits(s,focusId,$,act,showSidebar=true,contactCamera=null)
 }
 const contactActions={
   member:'View',observe:'Select & view',keep:'Select only',
-  home:'Select & return to Sable',leave:'Select & leave chase'
+  lens:'Select & return to lens',home:'Select & return to Sable',leave:'Select & leave chase'
 }
 const selectedActions={
-  keep:'Selected',home:'Selected · Return to Sable',leave:'Selected · Leave chase'
+  keep:'Selected',lens:'Selected · Return to lens',home:'Selected · Return to Sable',leave:'Selected · Leave chase'
 }
 function updateUnitList(s,focusId,$,act,selected,contactCamera){
   const b=s.battle

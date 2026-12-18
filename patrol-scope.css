@@ -26,3 +26,6 @@
 }
 #lens::after{transform:rotate(90deg) scaleX(.55)}
 #opticalControls{top:16px;left:50%;transform:translateX(-50%);padding:4px}
+/* Keep the action reachable without covering the lens buttons or reticle. */
+#game.scoping #stage #wakeRun{top:72px}
+#game:has(#weaponDrawer:not([hidden])) #sightBook{display:none}

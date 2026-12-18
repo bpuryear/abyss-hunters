@@ -223,6 +223,7 @@ function options(){
   document.documentElement.classList.toggle('reduceMotion',!!prefs.reduceMotion)
   if(prefs.reduceMotion){
     wakeCamera=false
+    scope.resume()
     stopDirector()
   }
   if(station&&!photo&&s)renderWatch(watchView(s),$,act,director,focusId,prefs.reduceMotion)
@@ -563,6 +564,14 @@ function chartSubject(){
 }
 function returnToSable(){
   if(!s?.battle||photo)return
+  if(scope.following&&inWake()){
+    wakeCamera=false
+    if(scope.resume()){
+      refresh()
+      $('scopeExit').focus({preventScroll:true})
+      return
+    }
+  }
   chartMember=chartOrigin=formationOrigin=null
   focusId=null
   manualCamera()
@@ -712,6 +721,7 @@ function contactCamera(id){
   if(s.battle?.convoy?.members.some(v=>v.id===id))return 'member'
   if(external&&!s.battle?.career?.war&&!(station&&director&&shot))return 'observe'
   if(!inWake())return 'keep'
+  if(scope.following)return 'lens'
   return !focusId&&!formation&&!station?'home':'leave'
 }
 function selectTrack(id,incident=false){
@@ -724,6 +734,7 @@ function selectTrack(id,incident=false){
     s.battle.selected=id
     selectedId=id
     wakeCamera=false
+    if(camera==='lens')scope.resume()
     if(camera==='observe'){focusId=id;render.cut()}
   }else selectedId=id===selectedId?null:id
   refresh()
@@ -1846,7 +1857,7 @@ function refresh(){
   fold.setAttribute('aria-expanded',String(film?filmDetails:!$('game').classList.contains('folded')))
   if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
     fold.focus({preventScroll:true})
-  updateWake(s,$,act,paused,inWake())
+  updateWake(s,$,act,paused,inWake(),scope.following)
   updateBoatCommand(shell&&!!s.battle?.career?.war)
   updateLaunch(s,$,act,paused,inWake(),scope.active)
   if(shell&&$('boatCommand').hidden){
@@ -1865,7 +1876,7 @@ function refresh(){
   // When a camera action retires, keep keyboard focus on camera controls.
   if(shell&&(priorFocus===act('trackWeapon')||priorFocus.dataset?.act==='returnSable'||priorFocus===$('centerSable'))&&
     !priorFocus.getClientRects().length)
-    $(external?'cameraToggle':'ownSystems').focus({preventScroll:true})
+    $(scope.active?'scopeExit':external?'cameraToggle':'ownSystems').focus({preventScroll:true})
   updateHelm(s,projection)
   updateAhead(s,photo)
   patrolShell(shell,objective,inlineDamage,commandLine,projection)
@@ -2296,7 +2307,7 @@ function boardPrompt(screen,opener,keep,html){
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
-  if(on)scope.close()
+  if(on&&scope.active)scope.close()
   if(on)photoOpener=document.activeElement
   if(on&&shot)render.adoptMotion()
   if(!on&&station&&director)shot=null
@@ -3158,7 +3169,8 @@ const actions={
   trackWeapon:async()=>{
     if(inWake())return returnToSable()
     if(!weaponTrack(s)?.visible||s.result||photo)return
-    manualCamera()
+    if(scope.active)scope.follow()
+    else manualCamera()
     const fromDesk=$('patrolDesk').contains(document.activeElement)
     if(!$('weaponDrawer').hidden)setWeapons(false)
     desk.close(fromDesk)
@@ -3166,6 +3178,7 @@ const actions={
     if(!external)return actions.external()
     startWeaponView()
     refresh()
+    if(scope.following)act('trackWeapon').focus({preventScroll:true})
   },
   prepareSingle:()=>prepareTube('single'),
   prepareHeavy:()=>prepareTube('heavy'),
@@ -3306,7 +3319,7 @@ const actions={
   changeLane:()=>actions.switchLane(),
   cuts:()=>{
     prefs.followHits=!prefs.followHits
-    wakeCamera=!flightCamera&&autoCamera()&&!!s.battle.wake?.run
+    wakeCamera=!scope.active&&!flightCamera&&autoCamera()&&!!s.battle.wake?.run
     startWeaponView()
     options()
     refresh()
@@ -3551,6 +3564,12 @@ const actions={
       for(const pose of recentCourse)render.sample(pose)
       recentCourse.length=0
       render.sample(s)
+      // Continue can arm a chase before the exterior is open. An explicit
+      // lens request has priority over that pending camera choice.
+      if(activateLens){
+        wakeCamera=false
+        focusId=null
+      }
       view(true)
       // Install the lens before the first submission. An exterior frame
       // behind the reticle would briefly show Sable through her own mast.
@@ -4070,7 +4089,7 @@ function tick(){
     if(station&&!photo)direct()
     if(s.battle.weapon&&wakeCamera&&!weaponTrack(s)?.visible){
       wakeCamera=false
-      render?.cut()
+      if(!scope.resume())render?.cut()
     }
     const event=external&&!scope.active&&!flightCamera&&!station&&!weaponTrack(s)&&autoCamera()&&cameraEvent(s)
     if(event&&canObserve(event.id)){

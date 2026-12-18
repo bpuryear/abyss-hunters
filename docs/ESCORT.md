@@ -919,3 +919,17 @@ Concurrent software WebGL runs timed out during cold entry. A failure capture sh
 Both muted runs passed at 1440×900 with 120% text and 1920×1080 with 100% text. The two saves were byte-identical. A second independent reader distinguished the recorded bearing, revised tentative label and chart link, correctly left the true identity uncertain and retained Kelda as the weapon order. Human review remains open.
 
 [Station regression record](evidence/lens-notebook/returns.json) · 40 paused returns across the two sizes, split evenly between chart and pinned exterior. Mid-travel Continue and dive recovery passed on both.
+
+## Where does Home take me after launch?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#73](https://github.com/bpuryear/abyss-hunters/issues/73) · [Before](evidence/lens-return/before.jpg) · [Launch](evidence/lens-return/1440-launch.jpg) · [Following](evidence/lens-return/1440-follow.jpg) · [Impact](evidence/lens-return/1440-impact.jpg) · [Returned](evidence/lens-return/1440-expired.jpg) · [Inspecting traffic](evidence/lens-return/1440-neutral.jpg)
+
+At c14fd27d the track strip intercepted four lens controls. [Hit tests](evidence/lens-return/before.json) found the report countdown over Pan right and Zoom out, and the tracking button over Zoom in and Leave lens. Following a shot also lost the route back to the lens. The strip now sits below the optics. A launch leaves the captain looking through the glass. Track weapon or W follows the shot. Return to lens or Home restores the original optics while the mast is available. The lens keeps its original exit station. Choosing a different camera or diving clears that return. No view command enters the patrol journal.
+
+Three distinct checks use the muted offline build in Chromium at 1440×900 with 120% text and 1920×1080 with 100% text. Run `npm run offline`, then each command separately.
+
+- [Launch](evidence/lens-return/launch.json) · `node tools/lens-launch.mjs`. At 00:40 launch Heavy against Kelda, test all six button centers, follow twice, return by pointer and keyboard, leave the lens and save. Continue checks one fire command, five remaining torpedoes and the spent Heavy upgrade.
+- [Impact](evidence/lens-return/impact.json) · `node tools/lens-launch.mjs --impact`. Resume at 01:15. A pending chase initially overrode explicit lens entry. The corrected run enters the lens, follows, visits Photo, returns through neutral inspection and rejoins the chase. Observe impact at 01:16, automatic return at 01:22 and Escape to chart. The report can precede the visible descent of the hull.
+- [VLS review](evidence/lens-return/vls.json) · `node tools/lens-restrictions.mjs`. A neutral inspection previously suggested reselecting Kelda would enable launch. The revised lens states that VLS is review only. Inspect Traffic, reselect Kelda, stand down and prepare Single. Replay checks six torpedoes, unspent VLS and no launch.
+
+An independent reader understood that Sable retained the helm, Home led back to the lens and reselecting Kelda would review the same order. They could not predict whether zoom would persist, where to launch the VLS or what the report would say. This was a screenshot review. Human comprehension, performance on M2 and other hulls remain open.

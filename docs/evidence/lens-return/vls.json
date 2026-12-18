@@ -1,0 +1,99 @@
+{
+  "sha256": "8a7ce37382872e9632821d7354efef212073ed0dd3c4c08c5814a4eeb6bbdc68",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": {
+        "optics": "Bearing 036° · 1×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "aim": {
+        "optics": "Bearing 041° · 2×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "loaded": "VLS loaded · Review only in lens",
+      "neutral": "VLS loaded · Review only in lens",
+      "reselected": "VLS loaded · Review only in lens",
+      "commands": [
+        [
+          40,
+          "select",
+          "P8"
+        ],
+        [
+          40,
+          "select",
+          "C05"
+        ],
+        [
+          40,
+          "prepare",
+          "cancel"
+        ],
+        [
+          40,
+          "prepare",
+          "single"
+        ]
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "initial": {
+        "optics": "Bearing 036° · 1×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "aim": {
+        "optics": "Bearing 041° · 2×",
+        "helm": [
+          "36",
+          "9",
+          "14"
+        ]
+      },
+      "loaded": "VLS loaded · Review only in lens",
+      "neutral": "VLS loaded · Review only in lens",
+      "reselected": "VLS loaded · Review only in lens",
+      "commands": [
+        [
+          40,
+          "select",
+          "P8"
+        ],
+        [
+          40,
+          "select",
+          "C05"
+        ],
+        [
+          40,
+          "prepare",
+          "cancel"
+        ],
+        [
+          40,
+          "prepare",
+          "single"
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

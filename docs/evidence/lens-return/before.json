@@ -1,0 +1,46 @@
+{
+  "sha256": "db6d5ee305e0be0e9d7ddaa7c34e62c2a9289690e7f9af82a30c479a03a48935",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "controls": [
+        {
+          "id": "trackWeapon",
+          "label": "Track weapon [W]",
+          "blocked": null
+        },
+        {
+          "id": "scopeLeft",
+          "label": "←",
+          "blocked": null
+        },
+        {
+          "id": "scopeRight",
+          "label": "→",
+          "blocked": "wakePlan"
+        },
+        {
+          "id": "scopeZoomOut",
+          "label": "−",
+          "blocked": "wakePlan"
+        },
+        {
+          "id": "scopeZoomIn",
+          "label": "+",
+          "blocked": "<button data-act=\"trackWeapon\">Track weapon [W]</button>"
+        },
+        {
+          "id": "scopeExit",
+          "label": "Leave lens [F]",
+          "blocked": "<button data-act=\"trackWeapon\">Track weapon [W]</button>"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -151,6 +151,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false){
     const reason=b.incoming.phase==='miss'?'Evade launch hold':'Sable evading'
     note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s'].filter(Boolean).join(' · ')
   }
+  else if(restricted)note=(ready?'VLS loaded':'VLS preparing')+' · Review only in lens'
   else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
@@ -162,6 +163,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false){
   else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
   else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
+  else if(scoping&&b.choice==='vls')note='VLS selected · Leave lens for VLS'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Choose another round'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
   else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'

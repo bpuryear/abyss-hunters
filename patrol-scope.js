@@ -22,12 +22,13 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
   const lens=$('lens'),bank=$('mastBank'),enter=$('scopeEnter'),toggle=$('mastToggle')
   const book=mountBook($,{sea,state,order,refresh})
   const optics={yaw:0,zoom:1}
-  let active=false,fromChart=false,drag
+  let active=false,fromChart=false,following=false,drag
   function release(){
     if(drag&&lens.hasPointerCapture(drag.id))lens.releasePointerCapture(drag.id)
     drag=null
   }
   function close(restore=false){
+    following=false
     if(!active)return
     release()
     book.clear()
@@ -46,24 +47,36 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     const m=s?.battle?.mast
     return scopeDepth(s)!==null&&!s.result&&m?.raising&&m.travel===4
   }
+  function activate(s,focus){
+    if(s!==state()||!ready(s)||blocked()||!exterior())return false
+    if(!sea().hasScope(s)){if(fromChart)chart();return false}
+    sea().cancelOrbit()
+    sea().scope=optics
+    book.clear()
+    active=true
+    $('game').classList.add('scoping')
+    $('glass').hidden=false
+    if(focus)$('scopeExit').focus({preventScroll:true})
+    return true
+  }
   enter.onclick=()=>{
     const s=state()
     if(!ready(s)||blocked())return
     fromChart=!exterior()
-    function activate(){
-      if(s!==state()||!ready(s)||blocked()||!exterior())return
-      if(!sea().hasScope(s)){if(fromChart)chart();return}
-      sea().cancelOrbit()
-      sea().scope=optics
-      book.clear()
-      active=true
-      $('game').classList.add('scoping')
-      $('glass').hidden=false
-      $('scopeExit').focus({preventScroll:true})
-    }
-    if(fromChart)return openSea(activate)
-    activate()
+    if(fromChart)return openSea(()=>activate(s,true))
+    activate(s,true)
     refresh()
+  }
+  // A requested chase borrows the view. Preserve the original station
+  // and optics, but never re-raise a mast or restore a stale patrol.
+  function follow(){
+    close()
+    following=true
+  }
+  function resume(){
+    if(!following)return false
+    following=false
+    return activate(state(),false)
   }
   $('scopeExit').onclick=leave
   toggle.onclick=()=>{
@@ -77,7 +90,7 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     refresh()
   }
   function update(s,keys){
-    if(active&&!ready(s))close(true)
+    if((active||following)&&!ready(s))close(true)
     const d=scopeDepth(s)
     bank.hidden=d===null||!!s.result||blocked()||active
     book.update(s,active)
@@ -144,5 +157,5 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     const label=(wash?'Wash · ':'Bearing ')+String(Math.round(heading+optics.yaw)%360).padStart(3,'0')+'° · '+optics.zoom+'×'
     if($('scopeReading').textContent!==label)$('scopeReading').textContent=label
   }
-  return {get active(){return active},close,update,reading,key,reset(){close();book.reset();optics.yaw=0;optics.zoom=1}}
+  return {get active(){return active},get following(){return following},follow,resume,close,update,reading,key,reset(){close();book.reset();optics.yaw=0;optics.zoom=1}}
 }

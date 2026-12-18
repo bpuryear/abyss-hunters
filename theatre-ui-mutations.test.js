@@ -137,6 +137,7 @@ test('selection names the current contact without masking camera actions',()=>{
   box.ownerDocument.activeElement=first
   for(const [camera,selected,other] of [
     ['keep','Selected','Select only'],
+    ['lens','Selected · Return to lens','Select & return to lens'],
     ['home','Selected · Return to Sable','Select & return to Sable'],
     ['leave','Selected · Leave chase','Select & leave chase'],
     ['observe','Select & view','Select & view'],

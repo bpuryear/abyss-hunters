@@ -40,6 +40,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
   assert.match(loaded.tubeNote.textContent,/loaded · Reselect to enable launch/)
+  assert.equal(panel(s,true).tubeNote.textContent,kind==='vls'?'VLS loaded · Review only in lens':loaded.tubeNote.textContent)
   assert.ok(loaded.tubeMeter.hidden&&loaded.orderTrack.hidden)
   const urgent=structuredClone(s)
   urgent.battle.reportUntil.C05=s.time+13
