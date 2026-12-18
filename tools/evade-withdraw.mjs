@@ -3,11 +3,8 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {startCareerPatrol} from '../captain-patrol.js'
-import {captainKey,saveWar,loadCaptain} from '../captain-save.js'
-import {record} from '../single-check.js'
-import {step,order} from '../sim.js'
-import {respond} from '../combat-watch.js'
+import {captainKey} from '../captain-save.js'
+import {wolfHuntJournal} from './wolf-hunt-journal.mjs'
 import {clock} from '../operations.js'
 
 const {BUILD='dist/Abyss.html',OUT='results/evade-withdraw'}=process.env
@@ -17,42 +14,9 @@ const body=await readFile(BUILD),url='http://localhost/play'
 const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 
-function journal(withdraw,time){
-  const s=startCareerPatrol('wolf',false,7),inputs=[[0,'ocean207-2',0,'manual']]
-  function until(t){while(s.time<t){step(s);respond(s)}}
-  function issue(key,value=null){
-    if(key==='select')s.battle.selected=value
-    else assert.ok(order(s,key,value))
-    record(inputs,s,key,value)
-  }
-  issue('survey','Sonar')
-  until(12)
-  issue('select','C05')
-  issue('prepare','single')
-  until(16)
-  issue('fire')
-  for(let i=0;i<3;i++){
-    issue('survey','Sonar')
-    until(s.time+12)
-  }
-  issue('select','C04')
-  issue('prepare','single')
-  until(56)
-  issue('fire')
-  until(134)
-  issue('evade')
-  until(160)
-  if(withdraw)issue('breakOff')
-  until(time)
-  let raw=null
-  assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,{getItem:()=>raw,setItem:(_,v)=>raw=v}).ok)
-  assert.deepEqual(loadCaptain({getItem:()=>raw}).replay.state,s)
-  return raw
-}
-
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 async function play(withdraw,width,height,scale){
-  const raw=journal(false,160),expected=journal(withdraw,179)
+  const raw=wolfHuntJournal(160),expected=wolfHuntJournal(179,{withdraw})
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})}]}
   ]}})

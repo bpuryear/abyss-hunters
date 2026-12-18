@@ -7,8 +7,9 @@ import {record,encodeBattle,decodeBattle} from './single-check.js'
 import {watchEntries} from './watch-history.js'
 import {battleAdvice} from './launch-panel.js'
 import {updateCrew} from './patch-ui.js'
+import {warHint} from './captain-flow.js'
 
-for(const withdraw of [false,true])test('Wolf · Evade ends during the hunt '+(withdraw?'after Break off':'without withdrawal'),()=>{
+function wolf(petrelShot=56){
   const s=startCareerPatrol('wolf',false,7),b=s.battle
   const inputs=[[0,'ocean207-2',0,'manual']]
   function until(time,state=s){
@@ -33,7 +34,82 @@ for(const withdraw of [false,true])test('Wolf · Evade ends during the hunt '+(w
     issue('survey','Sonar')
     until(s.time+12)
   }
+  until(petrelShot-4)
   shoot('C04')
+  return {s,b,inputs,until,issue}
+}
+
+function checkPass(s,inputs,phase,primary,action){
+  const raw=encodeBattle(s,inputs)
+  const restored=decodeBattle(raw,'wolf')
+  assert.deepEqual(restored.state,s)
+  const hunt='Fleet · Helicopter hunting submarines'
+  for(const {state,review} of [{state:s},restored]){
+    const ui={},get=id=>ui[id]??={}
+    updateCrew(state,forecast(state),get,get)
+    const {alert,lines}=battleAdvice(state)
+    assert.equal(state.battle.incoming.phase,phase)
+    assert.equal(ui.crewCall.hidden,false)
+    assert.match(ui.crewTask.textContent,primary)
+    assert.match(alert?.title??lines[0],primary)
+    assert.equal(alert?.action,action)
+    assert.equal(!ui.evade.hidden,action==='evade')
+    assert.equal(!ui.breakOff.hidden,action==='breakOff')
+    assert.equal(!ui.huntExits.hidden,action==='breakOff')
+    assert.equal(!ui.viewIncoming.hidden,phase==='confirmed')
+    assert.equal(!ui.viewFlight.hidden,s.time>=136&&phase!=='confirmed')
+    assert.equal(!ui.patch.hidden,phase==='hit')
+    assert.equal(!ui.declinePatch.hidden,phase==='hit')
+    const chart=[ui.crewTask,ui.crewCost,ui.crewReceipt].filter(el=>!el.hidden).map(el=>el.textContent).join(' ')
+    const brief=[alert?.title,alert?.detail,...lines].join(' ')
+    const hint=warHint({career:{name:'Reid'},replay:{state,review}})
+    for(const text of [chart,brief,hint]){
+      assert.match(text,primary)
+      if(s.time<136)assert.doesNotMatch(text,/Helicopter/)
+      else if(s.time<144)assert.match(text,/Helicopter overhead · Intent unknown/)
+      else{
+        assert.equal(text.split(hunt).length,2,text)
+        if(phase!=='miss')assert.ok(text.search(primary)<text.indexOf(hunt),text)
+      }
+      if(action==='evade')assert.ok(text.includes('Evade within '+(state.battle.incoming.confirmed+24-s.time)+'s'),text)
+      if(s.time<144)assert.doesNotMatch(text,/hunting|recall|routine helicopter/i)
+      else assert.doesNotMatch(text,/Intent unknown/)
+      if(phase==='miss')assert.match(text,/Break off.*Torpedo missed Sable/s)
+      else assert.doesNotMatch(text,/Break off|withdrawal/i)
+    }
+    const watch=watchEntries(state,s.time,review)
+    assert.deepEqual(watch.times.filter((_,i)=>watch.lines[i]===hunt+'.'),s.time<144?[]:[144])
+  }
+  assert.deepEqual(restored.state,s)
+  assert.equal(encodeBattle(restored.state,restored.inputs),raw)
+}
+
+for(const evade of [true,false])test('Wolf · Fleet hunt through '+(evade?'Evade and miss':'ignored warning and patch decision'),()=>{
+  const {s,inputs,until,issue}=wolf()
+  until(134)
+  checkPass(s,inputs,'confirmed',/Incoming torpedo/,'evade')
+  if(evade)issue('evade')
+  for(const time of [143,144,157]){
+    until(time)
+    checkPass(s,inputs,'confirmed',evade?/Sable evading/:/Incoming torpedo/,evade?undefined:'evade')
+  }
+  until(158)
+  if(evade)checkPass(s,inputs,'miss',/Helicopter hunting/,'breakOff')
+  else checkPass(s,inputs,'hit',/Torpedo hit Sable/)
+})
+
+test('Wolf · Fleet dispatch while Sonar still has only a possible torpedo',()=>{
+  const {s,inputs,until}=wolf(76)
+  for(const time of [143,144,153]){
+    until(time)
+    checkPass(s,inputs,'possible',/Possible torpedo/)
+  }
+  until(154)
+  checkPass(s,inputs,'confirmed',/Incoming torpedo/,'evade')
+})
+
+for(const withdraw of [false,true])test('Wolf · Evade ends during the hunt '+(withdraw?'after Break off':'without withdrawal'),()=>{
+  const {s,b,inputs,until,issue}=wolf()
   until(134)
   const helm=()=>[s.targetHeading,s.targetDepth,s.targetSpeed]
   const original=helm()

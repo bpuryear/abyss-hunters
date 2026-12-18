@@ -3425,3 +3425,24 @@ node --test --test-concurrency=3 evade-withdraw.test.js crew-handoff.test.js lau
 ```
 
 For control, use the offline file from 6311d51f as BUILD and add --baseline to the first browser command with a separate OUT directory.
+
+### Is the helicopter hunting while the torpedo closes?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#60](https://github.com/bpuryear/abyss-hunters/issues/60) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) · [#6](https://github.com/bpuryear/abyss-hunters/issues/6)
+
+On Wolf seed 7, Sonar confirms an incoming torpedo at 02:14. At 02:23 the helicopter’s intent is still unknown. At 02:24 Fleet confirms the hunt. For the next 14 seconds the [original chart](evidence/hunt-pass/control.jpg) and Battle orders lost the helicopter report. Continue offered Break off before it was available in either view.
+
+The [chart](evidence/hunt-pass/after.jpg), [Battle orders](evidence/hunt-pass/brief.jpg) and [Continue](evidence/hunt-pass/continue.jpg) now carry Fleet’s report once. Evade remains the immediate decision. The hunt takes priority [after the miss](evidence/hunt-pass/pass.jpg) at 02:38, with Break off, exit comparison and the helicopter camera available. The simulation and replay rules are unchanged.
+
+Two independent Astra readers each saw one unlabeled laptop frame with one second left. Both chose Evade and stated the 45-second cost. Only the revised reader identified the helicopter hunt. That reader attributed the 5 kn cap to flooding. The drive is damaged. Human comprehension and audio remain open.
+
+Four [muted runs](evidence/hunt-pass/after.json) matched [control](evidence/hunt-pass/control.json) on entry journal, pre-dispatch frame, saved journal, Watch and crew text after the miss. Evade was ordered at 02:14 or on the chart after reloading at 02:37. Both paths ran at 1440×900/120% with the pointer and 1920×1080/150% with the keyboard. All four [later withdrawal comparisons](evidence/hunt-pass/withdraw.json) matched the previous results. The delayed shot with an uncertain warning and the ignored warning leading to a breach were checked in Node only.
+
+```sh
+npm run build && npm run offline
+OUT=results/hp-after node tools/hunt-pass.mjs
+OUT=results/hp-withdraw node tools/evade-withdraw.mjs
+node --test --test-concurrency=3 evade-withdraw.test.js crew-handoff.test.js launch-panel.test.js live-brief.test.js incoming-*.test.js escort-*.test.js flight-*.test.js combat-history.test.js *watch*.test.js war-*.test.js
+```
+
+For the control, use the b86a95b1 offline file as BUILD and add --baseline to the first browser run with a separate OUT directory.

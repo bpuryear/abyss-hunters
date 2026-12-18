@@ -1,5 +1,8 @@
 import {cancelledRound} from './escort-response.js'
 
+const huntReport=['Fleet','Helicopter hunting submarines']
+const huntTitle=huntReport.join(' · ')
+
 // The off-screen assignment uses the same whole seconds as the convoy.
 // The crew learns its purpose only from a later Fleet dispatch.
 export function assignFlight(group,seed){
@@ -20,7 +23,7 @@ export function advanceFlight(f,time,incident){
     }
     if(f.investigate&&incident==='hit'){
       f.phase='hunt'
-      return 'Fleet · Helicopter hunting submarines.'
+      return huntTitle+'.'
     }
     f.phase='routine'
     return 'Fleet · Routine helicopter passage.'
@@ -40,16 +43,17 @@ export function flightTick(s,report){
   report(s,line)
 }
 
-export function flightCall(s){
+export function flightCall(s,reportOnly=false){
   const f=s.battle.flight
   if(!f||f.phase==='scheduled')return
   if(f.phase==='hunt'){
     const b=s.battle
     const auto=b.waypoint?.stop?'Auto brakes at W1.':b.waypoint?'Auto keeps W1.':'Auto to '+s.goal.name+'.'
     if(f.withdrawn)return ['Sable · Breaking off','Helicopter still hunting. Hold fire until port. '+(b.guided?auto:'Steer to '+s.goal.name+'.')]
+    if(reportOnly)return huntReport
     const cost=b.pending?' Launched weapons continue.':cancelledRound(s)
     const helm=b.guided?auto:'You steer home.'
-    return ['Fleet · Helicopter hunting submarines','Break off for port? '+helm+' Hunt continues either way.'+cost,true]
+    return [huntTitle,'Break off for port? '+helm+' Hunt continues either way.'+cost,true]
   }
   // A filtered watch has the public phase but no dated departure history.
   if(f.phase==='departed'){
