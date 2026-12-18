@@ -16,7 +16,8 @@ const crossing=process.argv.includes('--crossing')
 const trafficControl=process.argv.includes('--traffic-control')
 const compare=process.argv.includes('--compare')
 const held=process.argv.includes('--held')
-const leaving=process.argv.includes('--leave-circle')
+const brake=process.argv.includes('--brake')
+const leaving=brake||process.argv.includes('--leave-circle')
 const returning=leaving||held||compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
 const holdCue=baseline||process.argv.includes('--prior-hold')?'Stay in circle':'Leaving circle resets hold'
@@ -44,11 +45,11 @@ function journal(west,pending,booked){
         order(state,key,value)
       }
     }
-    while(state.time<1500&&!state.result&&(leaving?state.time<1050:crossing?state.time<(booked?900:943):state.battle.plan.seconds!==state.goal.hold-1)){
+    while(state.time<1500&&!state.result&&(leaving?state.time<(brake?1030:1050):crossing?state.time<(booked?900:943):state.battle.plan.seconds!==state.goal.hold-1)){
       step(state)
       respond(state)
     }
-    assert.equal(state.battle.plan.seconds,leaving?107:crossing?0:state.goal.hold-1)
+    assert.equal(state.battle.plan.seconds,leaving?(brake?87:107):crossing?0:state.goal.hold-1)
     if(compare){
       state.battle.selected='P8'
       record(inputs,state,'select','P8')
@@ -473,6 +474,21 @@ async function heldReturn(width,height,scale,switching){
     helm:['heading','speed','depth'].map(k=>document.getElementById(k).value)
   }))
   const stored=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  if(leaving)await p.addInitScript(()=>{
+    const proto=CanvasRenderingContext2D.prototype,{setTransform,fillText}=proto
+    proto.setTransform=function(...args){
+      if(this.canvas.id==='map')window.crossing=''
+      return setTransform.apply(this,args)
+    }
+    proto.fillText=function(text,...args){
+      if(this.canvas.id==='map'&&text.startsWith('Course leaves'))window.crossing=text
+      return fillText.call(this,text,...args)
+    }
+  })
+  const crossingText=async()=>{
+    await p.clock.runFor(50)
+    return p.evaluate(()=>window.crossing)
+  }
   try{
     await p.clock.install({time:new Date('2026-01-01')})
     await p.goto(url)
@@ -480,18 +496,51 @@ async function heldReturn(width,height,scale,switching){
     await p.focus('#continueCareer')
     row.hint=await p.innerText('#menuHint')
     if(leaving){
-      const credit=holdCue+' · 107 / 210 s'
+      const credit=holdCue+' · '+(brake?87:107)+' / 210 s'
       assert.ok(row.hint.includes(credit))
       await use('#continueCareer')
       row.before=await read()
       assert.ok(row.before.task.includes(credit))
+      row.crossing=await crossingText()
+      assert.equal(row.crossing,process.argv.includes('--prior-course')||process.argv.includes('--prior-hold')?'':'Course leaves in '+(brake?21:1)+' s')
       await shot('inside')
+      if(brake){
+        await use('#speedEdit')
+        await use('#speedControls [data-bell="0"]')
+        if(await p.isVisible('#speedControls [data-bell="0"]'))await p.keyboard.press('Escape')
+        assert.equal(await p.inputValue('#speed'),'0')
+        assert.equal(await crossingText(),'')
+        assert.equal((await read()).task,row.before.task)
+        await shot('braking')
+        await p.keyboard.press('Escape')
+        await use('[data-act=leaveCareer]')
+        await use('[data-act=saveCaptainExit]')
+        await p.waitForSelector('#continueCareer:visible')
+        row.saved=hash(await stored())
+        await p.reload()
+        await use('#continueCareer')
+        assert.equal(await crossingText(),'')
+        assert.equal(await p.inputValue('#speed'),'0')
+        for(let i=0;i<6&&await p.innerText('[data-act=rate]')!=='32×';i++)await p.keyboard.press('t')
+        for(let i=0;i<20&&!await p.isVisible('#nextWar');i++){
+          if(await p.isVisible('#top [data-act=pause].active'))await use('#top [data-act=pause]')
+          await p.clock.fastForward(1000)
+        }
+        await p.waitForSelector('#nextWar:visible')
+        await shot('port')
+        const packet=await stored()
+        row.port=hash(packet)
+        const slot=loadCaptain({getItem:()=>packet})
+        assert.equal(slot.reports[0].time,1153)
+        return
+      }
       await use('#top [data-act=pause]')
       await p.clock.fastForward(1000)
       if(!await p.isVisible('#top [data-act=pause].active'))await use('#top [data-act=pause]')
       row.after=await read()
       await shot('outside')
       assert.equal(row.after.clock,clock(1051))
+      assert.equal(await crossingText(),'')
       assert.match(row.after.task,/West exit circle · 0 \/ 210 s/)
       assert.equal(row.after.job,'Sonar report in 11 s')
       assert.deepEqual(row.after.helm,row.before.helm)

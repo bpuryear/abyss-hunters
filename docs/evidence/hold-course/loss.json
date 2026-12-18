@@ -1,0 +1,73 @@
+{
+  "baseline": false,
+  "shotBank": false,
+  "priorBank": false,
+  "priorBrief": false,
+  "reacquire": false,
+  "sha256": "1617f1e198422754b962a7b363837b20defcd340c8177fc3e640657c4be22ce1",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "1440-leave",
+      "scale": 120,
+      "original": "8d393672ff712aeac1225cadfac0d8cff491afef855c02913ab37a8c81a4401c",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:17:30 UTC\nChart and timers paused · West exit selected · 1 VLS round aboard\nReturn deadline · 23 h 42 min 30 s remaining\nLeaving circle resets hold · 107 / 210 s to end patrol via West exit\nSonar report in 12 s",
+      "before": {
+        "clock": "17:30",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Leaving circle resets hold · 107 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "90",
+          "28",
+          "38"
+        ]
+      },
+      "crossing": "Course leaves in 1 s",
+      "after": {
+        "clock": "17:31",
+        "paused": true,
+        "task": "Sink Kelda\nOr return · Hold West exit circle · 0 / 210 s",
+        "job": "Sonar report in 11 s",
+        "helm": [
+          "90",
+          "28",
+          "38"
+        ]
+      },
+      "saved": "cc0a5547cf122d3775a27a94b032c4dbd2e98a5e9678f5dcc0e24d93d3eabf86"
+    },
+    {
+      "id": "1920-leave",
+      "scale": 150,
+      "original": "8d393672ff712aeac1225cadfac0d8cff491afef855c02913ab37a8c81a4401c",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda incomplete · 18 June · 06:17:30 UTC\nChart and timers paused · West exit selected · 1 VLS round aboard\nReturn deadline · 23 h 42 min 30 s remaining\nLeaving circle resets hold · 107 / 210 s to end patrol via West exit\nSonar report in 12 s",
+      "before": {
+        "clock": "17:30",
+        "paused": true,
+        "task": "Return with assignment incomplete\nWest exit · Leaving circle resets hold · 107 / 210 s",
+        "job": "Sonar report in 12 s",
+        "helm": [
+          "90",
+          "28",
+          "38"
+        ]
+      },
+      "crossing": "Course leaves in 1 s",
+      "after": {
+        "clock": "17:31",
+        "paused": true,
+        "task": "Sink Kelda\nOr return · Hold West exit circle · 0 / 210 s",
+        "job": "Sonar report in 11 s",
+        "helm": [
+          "90",
+          "28",
+          "38"
+        ]
+      },
+      "saved": "cc0a5547cf122d3775a27a94b032c4dbd2e98a5e9678f5dcc0e24d93d3eabf86"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

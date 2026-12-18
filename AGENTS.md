@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #2 #385 #6** · Build owns build/hold-course, live-forecast.js, chart.js and return checks. Can the captain predict a lost West hold on Sable’s current course and avoid it by slowing down? Check one-second boundary, course correction, continued hold and reload.
+**Build → Roadmap · #397 #2 #385 #6** · [West hold crossing forecast](docs/ESCORT.md#will-sable-stay-inside-on-this-course) on build/hold-course. Both readers expected a reset. The revised reader gave the 21-second crossing time. Four paired desktop runs and 110 tests passed. Remaining ambiguities include stopping distance and the meaning of Clear now. Shared files released on merge.
 
 **Build → Roadmap · #397 #22** · [Sonar uncertainty and warning end](docs/ESCORT.md#was-that-a-possible-torpedo-or-a-confirmed-attack) on build/sonar-warning. Eight paired cases, three confirmation checks and 63 tests passed. Muted and full stereo mix checked offline. Fresh reader distinguished incoming warning end and outgoing sinking. Human listening pending. Shared files released on merge.
 

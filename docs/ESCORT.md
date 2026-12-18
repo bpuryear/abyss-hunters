@@ -2955,3 +2955,15 @@ One fresh reader of the [trial caption](evidence/sonar-warning/trial.jpg) briefl
 Run `npm run offline` and `OUT=results/sonar node tools/threat-tones.mjs --sonar`. For the [control](evidence/sonar-warning/control.json) set BUILD to 6e1c7406, use a different OUT and add --control. [Eight paired browser cases](evidence/sonar-warning/report.json) matched starting journal hashes and event times. Both impact sounds remained scheduled. The [caption](evidence/sonar-warning/1920-possible-on.jpg) cleared Sable’s controls at 1440×900/120% and 1920×1080/150%, respected the option and cleared while paused. Run without --sonar for [three confirmation checks](evidence/sonar-warning/confirmed.json), including simultaneous tube readiness.
 
 Render with `PCM=results/sonar.pcm node tools/crew-audio-check.js --sonar` then `ffmpeg -f s16le -ar 48000 -ac 2 -i results/sonar.pcm -c:a aac -b:a 160k results/sonar.m4a`. All 63 tests passed with `node --test audio*.test.js incoming*.test.js escort-choice.test.js`.
+
+## Will Sable stay inside on this course?
+
+Reid, seed 7, Intercept Kelda. Select West and Guide, then order 090° and 28 kn at 16:40. At [17:10](evidence/hold-course/forecast.jpg), Sable is 209 m inside and has earned 87 of 210 seconds. Current orders take her outside in 21 seconds. The chart samples each tick of the existing course forecast during a hold. It warns only for a crossing at or before the last required tick. It estimates movement alone. Traffic, later incidents and new orders can change the result.
+
+- [Order stop](evidence/hold-course/stop.jpg) at 17:10. The warning clears, the 87 seconds remain and the order survives Save and Continue. [Return at 19:13](evidence/hold-course/port.jpg) with the assignment incomplete.
+- Wait until 17:20 to stop in simulation. Momentum still carries Sable outside 15 seconds later.
+- Keep the original orders. At [17:30](evidence/hold-course/1920-leave-inside.jpg) Sable is 4 m inside. [One tick later](evidence/hold-course/1920-leave-outside.jpg) all 107 seconds are lost. Sonar advances and the helm orders remain unchanged.
+
+Independent Astra 6.3 readers of the [original](evidence/hold-course/before.jpg) and revised 17:10 charts both predicted the reset and chose stop. Only the revised reader gave the time to crossing. Neither knew if stopping would work before trying it. Both questioned the scope of “Clear now” and the enlarged symbol still obscures the circle. This sample does not establish a human advantage.
+
+Run `npm run offline`, then `node tools/war-preview.mjs --brake` and `node tools/war-preview.mjs --leave-circle` with distinct OUT directories. Compare [stop](evidence/hold-course/brake.json) and [loss](evidence/hold-course/loss.json) against [stop control](evidence/hold-course/brake-old.json) and [loss control](evidence/hold-course/loss-old.json) using BUILD from 7375a9de and --prior-course. Four pairs matched except for the new crossing text. Muted Chromium used controlled time at 1440×900/120% and 1920×1080/150%. Run `node --test *forecast*.test.js hold-course.test.js patrol204.test.js *chart*.test.js` for 110 checks, including a constructed final-tick boundary.

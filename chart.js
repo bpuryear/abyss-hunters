@@ -994,6 +994,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const depth=Math.floor(-edge)
         const distance=edge>0?exitDistance(edge)+' to edge':depth>0?depth+' m inside':'Inside at edge'
         gate.lines.push([distance,small,cream])
+        if(edge<=0&&projection?.leavesIn&&!draft)gate.lines.push(['Course leaves in '+projection.leavesIn+' s',small,rust])
       }
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
