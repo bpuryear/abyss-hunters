@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Hornet and Casablanca](docs/PACIFIC_CARRIERS.md) on art/pacific-carriers follows #428. Preserve both 48-star flags, wide indices, deck numerals, the 21 moving stations and their bearings. Both Coastal drill 4 journals matched the parent. Light AA fits are estimates. Native GPU measurements remain open. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Pargo and I-36](docs/PACIFIC_BOATS.md) on art/pacific-boats follows #426. Keep the 32-bit indices, 48-star and Japanese naval flags, AA platforms and hangar rail through reduction. Both Coastal drill 4 journals match the parent. All five gun stations move for inspection. Pargo’s armed AA fit is inferred. Scopes and screws stay fixed. Native GPU timings remain open. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [U-569 and Tally-Ho](docs/ATLANTIC_BOATS.md) on art/atlantic-boats follows #424. Keep both surfaced models, their ensign rigs, P317 and four moving stations at both detail levels. Coastal drill 4 journals matched the parent. The motion is ambient. Scopes, screws and planes remain fixed. Native GPU timing is open. Build owns combat and merge.

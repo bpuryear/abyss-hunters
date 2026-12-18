@@ -318,7 +318,8 @@ def landing_ship():
     derrick(9,z,10,6.4)
     rod((0,9,z+10),(0,-25,z+16),.047,tar)
 
-for key,length,draw in [('essex',266,lambda:carrier(True)),('casablanca',156.1,lambda:carrier(False)),('cimarron',169,tanker),('lst',100,landing_ship)]:
-    begin(key,length)
-    draw()
-    save()
+if __name__=="__main__":
+    for key,length,draw in [('essex',266,lambda:carrier(True)),('casablanca',156.1,lambda:carrier(False)),('cimarron',169,tanker),('lst',100,landing_ship)]:
+        begin(key,length)
+        draw()
+        save()
