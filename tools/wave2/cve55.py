@@ -3,6 +3,7 @@ Open stern mounting and perforated girder from 80-G-245594. Light battery
 grouping, directors and beam mounting positions interpreted from silhouettes.
 """
 from slip import *
+from cvbofors import ready
 
 low='303f4b'
 blue='586e80'
@@ -89,6 +90,7 @@ def beam_mount(s,y):
     c=mist if y>0 else low
     box(s*10.48,y,9.67,7.86,6.21,.56,c,.39,deck)
     tub(x,y,10.25,2.42,pi if s<0 else 0,c)
+    ready(base,x,y,10.25,2.42,pi if s<0 else 0,26)
     for d in sides:
         k=y+d*2.16
         rod((s*6.52,k,6.82),(s*13.9,k,9.74),.31,c,4)

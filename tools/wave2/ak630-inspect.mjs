@@ -1,4 +1,4 @@
-// node tools/wave2/ak630-inspect.mjs Inspect.html output-folder [--ak725]
+// node tools/wave2/ak630-inspect.mjs Inspect.html output-folder [--ak725 | --bofors]
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -7,7 +7,9 @@ import assert from 'node:assert/strict'
 
 const [file,out]=process.argv.slice(2)
 const body=await readFile(file),url='http://localhost/Inspect.html'
-const counts=process.argv.includes('--ak725')?{grisha:1,kresta1:2,kresta2:2}:
+const bofors=process.argv.includes('--bofors')
+const counts=bofors?{essex:8,casablanca:4,cimarron:4,lst:2}:
+  process.argv.includes('--ak725')?{grisha:1,kresta1:2,kresta2:2}:
   {kirov:8,kiev:8,kynda:4,kresta1:2,kresta2:4,grisha:1}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -24,6 +26,11 @@ try{
   assert.deepEqual(errors,[])
   const names=await p.locator('#ship option').evaluateAll(ops=>ops.map(o=>o.value))
   assert.deepEqual(names.slice().sort(),Object.keys(counts).sort())
+  if(bofors){
+    await p.locator('#clock').fill('3')
+    await tick()
+    assert.equal(await p.textContent('#read'),'3.00 s')
+  }
   const seen=new Set()
   for(const name of names){
     await p.selectOption('#ship',name)
@@ -43,6 +50,7 @@ try{
     }
     console.log(name,labels.length)
   }
+  if(bofors)await p.locator('#clock').press('Home')
   await p.click('#play')
   await p.waitForFunction(()=>Number(document.querySelector('#clock').value)>.35)
   await p.click('#play')

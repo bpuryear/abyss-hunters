@@ -38,6 +38,19 @@ export function twinStations(model){
 }
 export const twinMount=unit=>twinStations(unit?.model)?.find(m=>m.side!==-1)
 
+// The 40 mm trunnions are at 1.55 m in cvbofors.py. The same ships
+// also have open 20 mm mounts and enclosed or open 5-inch batteries.
+const bofors=new Map()
+export function boforsStations(model){
+  if(!['essex','casablanca','cimarron','lst'].includes(model))return
+  if(!bofors.has(model))bofors.set(model,hulls[model].batteries.filter(m=>m.joint[1]===1.55))
+  return bofors.get(model)
+}
+export function boforsMount(unit){
+  return boforsStations(unit?.model)?.reduce((best,m)=>
+    m.side!==-1&&(!best||m.base[2]<best.base[2])?m:best,undefined)
+}
+
 // In north_atlantic.py the shuttered projectors are the last stations.
 const lampCount=model=>model==='flower'?2:['tribal','river','z36'].includes(model)?1:0
 export const lampMount=unit=>lampCount(unit?.model)?hulls[unit.model].batteries.at(-1):undefined

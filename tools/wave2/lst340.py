@@ -7,6 +7,7 @@ paint hues, boats, upper elevator and stern fittings are reconstructions.
 Closed doors only. Main cargo lane left free for the vehicle group.
 """
 from slip import *
+from cvbofors import ready
 
 navy='273641'
 dusk='384d59'
@@ -291,6 +292,7 @@ def draw():
     stations=[]
     for y,z,b,d in [(45.5,9.25,8.76,1),(-46,7.85,Z,-1)]:
         tub(0,y,z,b,2.57,d*pi/2,sea)
+        ready(base,0,y,z,2.57,d*pi/2)
         stations.append(('pair',0,y,z,0,d))
     for s in sides:
         drive(s)
