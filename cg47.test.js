@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -88,6 +88,8 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
+  ['cimarron',[0,0,0,-1,-1,-1,-1,0,0,1,1,1,1]],
+  ['lst',[0,0,-1,-1,-1,-1,1,1,1,1]],
   ['essex',[0,0,0,0,-1,-1,-1,-1,-1,1,-1,1,1,1,1,1]],['casablanca',[0,-1,-1,1,1]],
   ['gato',[0,0,0]],['b1',[0,0]],
   ['viic',[0,0,0]],['tclass',[0]],
@@ -108,8 +110,65 @@ for(const [model,axes] of [
   const visible=g.index.array.subarray(0,g.drawRange.count)
   for(const {range:[first,pivot,end],side,base} of batteries){
     if(model==='essex'&&!side)assert.equal(base[0],15)
+    else if(model==='cimarron'&&!side&&base[0])assert.ok([4,6].includes(Math.abs(base[0])))
     else assert.equal(Math.sign(base[0]),side??0)
     assert.ok(visible.some(i=>i>=first&&i<pivot))
     assert.ok(visible.some(i=>i>=pivot&&i<end))
+  }
+})
+
+for(const [model,label,marks] of [
+  // Each white cell of the 59 and each stroke of the 340 is a quad.
+  // Bounds in metres along the bow and above the waterline, then quad count.
+  ['cimarron','AO-59',[[66,69,5,7,23]]],
+  ['lst','LST-340',[[31,36.85,3,6.5,11],[36.85,39,4,5.5,11]]]
+])test(label+' retains all bow numerals on both sides at reduced detail',()=>{
+  const root=navalModel({model})
+  root.userData.detail(false)
+  const {index,drawRange,attributes:{position:p,color}}=root.children[0].geometry
+  for(const side of [-1,1]){
+    for(const [lo,hi,bottom,top,quads] of marks){
+      let corners=0
+      for(const i of index.array.subarray(0,drawRange.count)){
+        if(color.getX(i)<.8||side*p.getX(i)<6)continue
+        const forward=-p.getZ(i),height=p.getY(i)
+        if(forward>lo&&forward<hi&&height>bottom&&height<top)corners++
+      }
+      assert.equal(corners,6*quads,`side ${side}, bow stations ${lo}–${hi}`)
+    }
+  }
+})
+
+test('LST-340 keeps the forward fixed ring under the turning platform at reduced detail',()=>{
+  const root=navalModel({model:'lst'})
+  root.userData.detail(false)
+  const {index,drawRange,attributes:{position:p}}=root.children[0].geometry
+  const {range:[first],base:[x,y,z]}=hulls.lst.batteries[0]
+  const rim=new Set()
+  for(const i of index.array.subarray(0,drawRange.count)){
+    if(i>=first||Math.abs(p.getY(i)-y-.276)>.001)continue
+    const dx=p.getX(i)-x,dz=p.getZ(i)-z
+    if(Math.abs(Math.hypot(dx,dz)-.64*.89)<.001)
+      rim.add([dx,dz].map(v=>Math.round(v*1000)).join())
+  }
+  assert.equal(rim.size,12)
+})
+
+test('LST-340 presents the six canvas roofs to the camera from above',()=>{
+  const {geometry:g}=navalModel({model:'lst'}).children[0]
+  const {position:p,normal:n}=g.attributes
+  const deck=5.25
+  const beds=[[-3.02,-11.55],[-3.02,3.23],[-3.02,10.61],[3.02,-11.55],[3.02,-4.17],[3.02,3.23]]
+  // The narrow strip along the crown has ten spans per truck.
+  for(const [x,y] of beds){
+    let faces=0
+    for(let j=0;j<g.index.count;j+=3){
+      const tri=g.index.array.subarray(j,j+3)
+      if(!tri.every(i=>Math.abs(p.getX(i)-x)<.45&&Math.abs(-p.getZ(i)-y+1.335)<2.03&&
+          p.getY(i)>deck+2.79&&p.getY(i)<deck+2.88))continue
+      assert.ok(tri.every(i=>n.getY(i)>.95))
+      faces++
+    }
+    assert.equal(faces,20)
   }
 })

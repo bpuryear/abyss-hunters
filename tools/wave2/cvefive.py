@@ -9,7 +9,7 @@ from pacguns import sides, elevate
 blue='485d6d'
 
 
-def station(b,s,h):
+def station(b,s,h,eyecup):
     # Tall tapered cheeks, gussets and capped trunnion bearings.
     x=s*.563
     b.box(x,0,.485,.32,1.37,.254,blue,.057,shadow)
@@ -43,15 +43,17 @@ def station(b,s,h):
     b.rod((s*.627,.19,h-.11),(x,.168,h-.11),.054,grey,8)
     b.post(x,.168,1.526,.072,h-1.379,blue)
     b.box(x,.14,h+.102,.281,.299,.134,shadow,.035,grey)
-    _turn(b,x,h+.229,[(-.452,.061,black),(-.385,.047,black),
+    _turn(b,x,h+.229,[(-.452,.061,black),(eyecup,.047,black),
           (-.38,.057,bronze),(-.315,.057,iron),(-.304,.076,shadow),
           (.316,.076,grey),(.331,.105,iron),(.47,.105,blue),
           (.47,.077,wash),(.442,.076,'243d49')],10)
 
 
 class five:
-    @staticmethod
-    def draw(b):
+    eyecup=-.385
+
+    @classmethod
+    def draw(cls,b):
         h=1.96
         # Broad base ring. The rotating loading floor is 58" under the axis.
         b.post(0,0,0,1.4,.18,blue,24,.942)
@@ -60,7 +62,7 @@ class five:
         b.post(0,0,.321,1.272,.082,shadow,24)
         b.post(0,0,.403,1.41,.089,iron,24)
         for s in sides:
-            station(b,s,h)
+            station(b,s,h,cls.eyecup)
         elevate(b,h,.461,.148)
         # Sleeve, tapered chase, turned step and dark 127 mm bore.
         _turn(b,0,h,[(-.814,.237,iron),(-.689,.264,blue),

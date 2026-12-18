@@ -8,16 +8,18 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
+const support={lst:{role:'Landing ship',shape:'cargo'},cimarron:{role:'Oiler',shape:'tanker'}}[model]
 const carrier=model==='essex'||model==='casablanca'
 const pacific=model==='gato'||model==='b1'
 const boat=pacific||model==='viic'||model==='tclass'
 const german=model==='viic'||model==='z36'
-const wartime=carrier||boat||['tribal','river','z36','flower'].includes(model)
+const wartime=!!support||carrier||boat||['tribal','river','z36','flower'].includes(model)
 const tender=['emory','yellowstone'].includes(model)
-const longEscort=carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
-const royal=wartime&&!german&&!pacific&&!carrier||['bristol','type21','leander'].includes(model)
+const longEscort=model==='cimarron'||carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
+const royal=wartime&&!german&&!pacific&&!carrier&&!support||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(model)
 const escort={
+  cimarron:['Cimarron',169,22.9,13],lst:['LST-1',100,15.2,10],
   essex:['Essex',266,28.4,16],casablanca:['Casablanca',156.1,19.9,5],
   gato:['Gato',95,8.3,3],b1:['Type B1',108.7,9.3,2],
   viic:['Type VIIC',67.1,6.2,3],tclass:['T class',84,7.8,1],
@@ -39,7 +41,10 @@ if(escort){
   assert.deepEqual(crossingHull('transit-'+model),{
     model,name:escort[0],nation:model==='b1'?'Japan':model==='flower'?'Canada':german?'Germany':soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
-    kind:boat?'sub':'ship',year:pacific||carrier?1944:wartime?1943:1987,role:carrier?'Carrier':boat?'Submarine':wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort',shape:carrier?'carrier':boat?'sub':tender?'cargo':'escort'
+    kind:boat?'sub':'ship',year:support||pacific||carrier?1944:wartime?1943:1987,
+    role:support?.role??(carrier?'Carrier':boat?'Submarine':wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':
+      tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort'),
+    shape:support?.shape??(carrier?'carrier':boat?'sub':tender?'cargo':'escort')
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
@@ -126,7 +131,7 @@ try{
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     assert.equal(s.cloth===null,far||((tender||wartime)&&before))
     if(escort&&!far&&asset.pin){
-      assert.equal(s.flag,before?'Yard pennant':carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
+      assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(['moving','beam','quarter','detail','economy'].includes(name))

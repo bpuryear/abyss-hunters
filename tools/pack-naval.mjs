@@ -56,7 +56,8 @@ for(const unit of navalRegister){
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
   const boat=['viic','tclass','gato','b1'].includes(unit.model)
   const flattop=unit.model==='essex'||unit.model==='casablanca'
-  const wartime=flattop||boat||['tribal','river','z36','flower'].includes(unit.model)
+  const support=unit.model==='cimarron'||unit.model==='lst'
+  const wartime=support||flattop||boat||['tribal','river','z36','flower'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'
   const cutoff=flattop ? 2.1 : boat ? 1.17 : carrier?2.4:tender?2:unit.model==='flower'?1.04:wartime?1.38:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
@@ -65,13 +66,13 @@ for(const unit of navalRegister){
   // mounts form a contiguous suffix. Preserve the bearings and their seats
   // while dropping individual fasteners, grips and links on the reduced hull.
   // The narrowest 20 mm trunnion on Leander spans just over .22 m.
-  const movingLimit=flattop ? .38 : wartime ? .14 : unit.model==='leander' ? .2 : .3
+  const movingLimit=flattop ? .38 : support ? .27 : wartime ? .14 : unit.model==='leander' ? .2 : .3
   const stations=largeEscort||coastal||wartime?bearing.array.findIndex(v=>v>0):Infinity
   if(largeEscort||coastal||wartime)assert(stations>0)
-  // The forward launcher pedestal precedes the first moving range.
+  // The first launcher or gun pedestal precedes the first moving range.
   // Retain entire fittings crossing its centreline up to the bearing.
   let pedestal
-  if(unit.model==='kresta1'||unit.model==='kresta2'){
+  if(unit.model==='kresta1'||unit.model==='kresta2'||support){
     const [{base}]=JSON.parse(mesh.userData.batteries)
     const bottom=new Vector3(...base)
     pedestal=new Box3(bottom,bottom.clone().add(new Vector3(0,.37,0)))
@@ -79,7 +80,11 @@ for(const unit of navalRegister){
   }
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
-  const marks=flattop?[-1,1].map(end=>{
+  // AO-59 carries a small bow number. LST-340 carries two sizes side by side.
+  const marks=support?[unit.model==='lst'?
+    new Box3(new Vector3(-9,3.4,-40),new Vector3(9,6.5,-30)):
+    new Box3(new Vector3(-9,5,-69),new Vector3(9,6.8,-66))
+  ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):flattop?[-1,1].map(end=>{
     const cv=unit.model==='essex',z=end*(cv?123:66),h=cv?17.4:13.4
     return new Box3(new Vector3(-6,h,z-6),new Vector3(6,h+.2,z+6))
       .applyMatrix4(mesh.matrixWorld.clone().invert())

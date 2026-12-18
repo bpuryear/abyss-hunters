@@ -72,7 +72,7 @@ def rig(meta):
     if name in ('grisha','petya','kashin','kresta1','kresta2'):design='sovietEnsign'
     if name in ('z36','viic'):design='navalCross'
     if name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'):design='ensign'
-    if name in ('gato','essex','casablanca'):design='ensign48'
+    if name in ('gato','essex','casablanca','cimarron','lst'):design='ensign48'
     if name=='b1':design='japaneseEnsign'
     ensign=design is not None
     title,width,height=designs[design] if ensign else ('Yard pennant',0,0)
