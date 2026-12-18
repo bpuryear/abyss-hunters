@@ -2712,3 +2712,15 @@ The older launch-call check expected the Weapons station to hide the committed r
 [Four running launches](evidence/launch-view/running.json) advanced one second before pausing for takeover. Automatic VLS followed the missile. Manual Single stayed with Sable. [Eight clock and Watch runs](evidence/launch-view/timers.json) included Heavy stand-down at both sizes and checked one launch entry per accepted order. All checks ran in muted Chromium with a controlled clock.
 
 Rebuild with `npm run build && npm run offline`. Give separate OUT directories to `node tools/launch-view.mjs`, `node tools/launch-view.mjs --running` and `node tools/launch-call.mjs`. For the earlier prediction use the 31660a0d offline HTML as BUILD with `node tools/launch-view.mjs --prior`.
+
+## What stays in view when Sable fires while observing?
+
+#397 #395 #22 #38 #60 #73 #102 · The available launch action now identifies the view that stays open. This replaces “View stays put” while observing the helicopter or using the lens. The helicopter is a camera subject. Sable still owns the helm and the order against Kelda. The cue describes the immediate cut only. The aircraft can leave as the patrol clock advances.
+
+Two independent Astra 6.3 readers saw the [previous](evidence/launch-observer/prior.jpg) and [revised](evidence/launch-observer/single.jpg) 1440×900 frames separately. Both identified Sable, Kelda, one torpedo spent, the paused clock, the retained helicopter view and the uncertainty of a hit. The second also mentioned Home. No demonstrated prediction advantage.
+
+At 02:16 the [helicopter control](evidence/launch-observer/heli-prior.json) and [revision](evidence/launch-observer/heli-verified.json) paired a Single launch by click at 1440×900/120% with a [VLS launch](evidence/launch-observer/vls.jpg) by Enter at 1920×1080/150%. Both stayed in observation after firing. W tracked the committed weapon and Home restored Sable. The helm, time and inventories agreed at corresponding checkpoints.
+
+At 00:40 the [lens control](evidence/launch-observer/lens-view-prior.json) and [revision](evidence/launch-observer/lens-view.json) fired Heavy at both sizes. [The lens](evidence/launch-observer/lens.jpg) retained 041° and 2×. Both the pointer and W entered [the chase](evidence/launch-observer/follow.jpg). The return button and Home [restored the same lens](evidence/launch-observer/return.jpg). All six controls passed center hit tests. Each reload reproduced the same save hash and one fire command. VLS remains restricted in the lens.
+
+Build with `npm run build && npm run offline`. Use separate OUT directories for `node tools/flight-launch.mjs` and `node tools/lens-launch.mjs --large`. Set BUILD to the 985e78ef offline HTML and add `--prior` and `--prior-view` respectively for the controls. The 163 focused tests and four paired muted Chromium cases passed. Human comprehension, real-time aircraft departure during a launch and hardware performance remain unmeasured by these checks.

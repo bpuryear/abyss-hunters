@@ -725,7 +725,7 @@ test('Withdrawal shows damage only after a public hit and keeps launch disabled'
 for(const kind of ['single','heavy','vls'])test(kind+' advertises the launch camera only for a permitted order',()=>{
   const {s,b,until}=preparedPatrol(kind)
   const read=(view,paused=true,lens=false)=>panel(s,lens,'F',paused,view)
-  const prediction=/Camera follows|Chart stays open|View stays put/
+  const prediction=/Camera follows|Chart stays open|View stays put|Lens stays open|Helicopter view stays/
   assert.doesNotMatch(read('follow').tubeNote.textContent,prediction)
   until(b.prepared.readyAt)
   for(const paused of [true,false]){
@@ -735,7 +735,9 @@ for(const kind of ['single','heavy','vls'])test(kind+' advertises the launch cam
     assert.equal(auto.fire.getAttribute('aria-describedby'),'tubeNote launchCost')
     assert.match(read('chart',paused).tubeNote.textContent,/Chart stays open/)
     assert.match(read('keep',paused).tubeNote.textContent,/View stays put/)
+    assert.match(read('flight',paused).tubeNote.textContent,/Helicopter view stays/)
     const lens=read('keep',paused,true)
+    if(kind!=='vls')assert.match(lens.tubeNote.textContent,/Lens stays open/)
     assert.equal(lens.fire.disabled,kind==='vls')
     assert.equal(prediction.test(lens.tubeNote.textContent),kind!=='vls')
   }

@@ -1,0 +1,112 @@
+{
+  "priorView": false,
+  "baseline": false,
+  "impact": false,
+  "sha256": "630911b94a977ca79340159768cd8bcefd3937d44c1c0974b90ba8aa35e2947a",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "preview": "Heavy · Ready to launch · Lens stays open · Launch keeps time paused",
+      "helm": [
+        "36",
+        "9",
+        "14"
+      ],
+      "controls": [
+        {
+          "id": "trackWeapon",
+          "label": "Track weapon [W]",
+          "blocked": null
+        },
+        {
+          "id": "scopeLeft",
+          "label": "←",
+          "blocked": null
+        },
+        {
+          "id": "scopeRight",
+          "label": "→",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomOut",
+          "label": "−",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomIn",
+          "label": "+",
+          "blocked": null
+        },
+        {
+          "id": "scopeExit",
+          "label": "Leave lens [F]",
+          "blocked": null
+        }
+      ],
+      "returns": [
+        "pointer",
+        "keyboard"
+      ],
+      "save": "85cc4e1cf78a34012d64f712231da6e84a1c50d0b26d28a799bf0316a9253553",
+      "inventory": "5 torpedoes · 1 VLS round"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "initial": "Bearing 036° · 1×",
+      "aim": "Bearing 041° · 2×",
+      "preview": "Heavy · Ready to launch · Lens stays open · Launch keeps time paused",
+      "helm": [
+        "36",
+        "9",
+        "14"
+      ],
+      "controls": [
+        {
+          "id": "trackWeapon",
+          "label": "Track weapon [W]",
+          "blocked": null
+        },
+        {
+          "id": "scopeLeft",
+          "label": "←",
+          "blocked": null
+        },
+        {
+          "id": "scopeRight",
+          "label": "→",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomOut",
+          "label": "−",
+          "blocked": null
+        },
+        {
+          "id": "scopeZoomIn",
+          "label": "+",
+          "blocked": null
+        },
+        {
+          "id": "scopeExit",
+          "label": "Leave lens [F]",
+          "blocked": null
+        }
+      ],
+      "returns": [
+        "pointer",
+        "keyboard"
+      ],
+      "save": "85cc4e1cf78a34012d64f712231da6e84a1c50d0b26d28a799bf0316a9253553",
+      "inventory": "5 torpedoes · 1 VLS round"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1894,7 +1894,8 @@ function refresh(){
     fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake(),scope.returnZoom,!external&&seaRequest?.track&&wakeCamera&&!seaRequest.returnBoat)
   updateBoatCommand(shell&&!!s.battle?.career?.war)
-  const launchView=!external?'chart':!photo&&(!station||director)&&followLaunch()?'follow':'keep'
+  const launchView=!external?'chart':flightCamera?'flight':
+    !photo&&(!station||director)&&followLaunch()?'follow':'keep'
   updateLaunch(s,$,act,paused,inWake(),scope.active,keys.scope,launchView)
   if(shell&&$('boatCommand').hidden){
     const note=$('weaponDuty')

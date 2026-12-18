@@ -454,7 +454,9 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
     if(canLaunch){
-      if(launchView==='follow')note+=prep.kind==='vls'?' · Camera follows missile':' · Camera follows torpedo'
+      if(scoping)note+=' · Lens stays open'
+      else if(launchView==='flight')note+=' · Helicopter view stays'
+      else if(launchView==='follow')note+=prep.kind==='vls'?' · Camera follows missile':' · Camera follows torpedo'
       else note+=launchView==='chart'?' · Chart stays open':' · View stays put'
       if(paused)note+=' · Launch keeps time paused'
     }

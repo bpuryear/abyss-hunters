@@ -30,6 +30,7 @@ assert.equal(s.battle.prepared.readyAt,36)
 assert.ok(order(s,'mast',true))
 record(inputs,s,'mast',true)
 until(40)
+const priorView=process.argv.includes('--prior-view'),large=process.argv.includes('--large')
 const baseline=process.argv.includes('--baseline'),impact=process.argv.includes('--impact')
 if(impact){
   assert.ok(order(s,'fire'))
@@ -39,7 +40,7 @@ if(impact){
 }
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
-const report={baseline,impact,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={priorView,baseline,impact,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale){
   const row={width,height,scale}
@@ -124,6 +125,18 @@ async function play(width,height,scale){
     await use('#ownWeapons')
     const fire=p.locator('#weaponDrawer [data-act=fire]')
     assert.match(await fire.innerText(),/Launch · Kelda/i)
+    if(!baseline){
+      row.preview=await p.innerText('#tubeNote')
+      await shot('ready')
+      assert.ok(row.preview.includes(priorView?'View stays put':'Lens stays open'),row.preview)
+      assert.equal(await fire.getAttribute('aria-describedby'),'tubeNote launchCost')
+      const helm=()=>p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
+      row.helm=await helm()
+      assert.ok(await fire.evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        return el.contains(document.elementFromPoint(r.left+r.width/2,r.bottom-3))
+      }))
+    }
     await fire.click()
     await frame()
     assert.ok(await fire.isDisabled())
@@ -163,6 +176,7 @@ async function play(width,height,scale){
       assert.deepEqual(await controls(),row.controls)
       row.returns.push(mode)
     }
+    assert.deepEqual(await p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value)),row.helm)
     await shot('return')
     await p.keyboard.press('Escape')
     await frame()
@@ -197,7 +211,7 @@ async function play(width,height,scale){
 }
 try{
   await play(1440,900,120)
-  if(!baseline)await play(1920,1080,100)
+  if(!baseline)await play(1920,1080,large?150:100)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
