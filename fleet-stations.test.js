@@ -34,10 +34,10 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
   const names=new Set(manifest.map(row=>row[1]))
   assert.equal(names.size,46)
   assert.ok(!names.has('Station'))
-  // Kiev positions 9 and 10 move together in the plate index. The island
+  // Kiev bow positions 5–6 and 9–10 differ by beam. The island
   // and hull-side placements are independently checked in kiev-gallery.test.js.
   assert.equal(fingerprint(manifest),
-    'b6cf2c3b72d490b43453c56dfa1a98e8be80ea7733a9d957a97cb88f4bfe9704')
+    '18025ae2d0729c69df7f964f6bdafcb7756f4722e13aa81f26f08baf8295f0ab')
 })
 
 test('the game presets agree with the catalogue',()=>{

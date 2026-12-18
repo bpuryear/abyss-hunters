@@ -147,6 +147,76 @@ def bow_gallery(H):
     return upper,lower
 
 
+def port_gallery(H):
+    # Kiev 051, 1987 port views 02161006 and 02161008. The aft gun is
+    # farther outboard, with both bases apparently at the same height.
+    z=H-4.53
+    aft=(-21.18,49.5,z)
+    forward=(-18.35,55.5,z)
+    # Continuous box with a step in plan. Build two convex caps and
+    # leave the shared edge open. Only the return is exposed at the step.
+    for a,b,lip,axis in [(45,52.44,-23.36,aft),(52.44,58.12,-20.37,forward)]:
+        path=[(-15,b),(lip+.58,b),(lip,b-.58),(lip,a)]
+        cap=path+[(-15,a)]
+        add([(x,y,z) for x,y in cap],'8f5347')
+        add([(x,y,z-3.46) for x,y in reversed(cap)],shade)
+        if axis==aft:
+            path[0]=(-20.37,b)
+            path.append((-15,a))
+        for (x,y),(u,v) in zip(path,path[1:]):
+            add([(x,y,z-3.46),(u,v,z-3.46),(u,v,z),(x,y,z)],steel)
+            rod((x,y,z),(u,v,z),.085,ash,4)
+        # Short horizontal projection and plate end at each after corner.
+        edge=[(lip,a),(lip,a+.91),(lip-.55,a+.09)]
+        loft([[(x,y,z+h) for x,y in edge] for h in (-2.75,-2.65)],steel,pale)
+        box(lip,a+.12,z-.69,.085,.12,.7,ash)
+        circle(axis[0],axis[1],z+.016,1.29,.032,'b59a7f')
+
+    # Sheltered catwalk with an angled, faceted radar cover. The port
+    # photo shows the doorway just forward of this raised shelf.
+    box(-16.83,49.55,z+1.04,2.94,6.96,.21,ash,.17,deck)
+    for d in (47.22,49.83,52.19):
+        rod((-15.45,d,z+.09),(-18.17,d,z+1.05),.1,shade,4)
+    rail((-18.24,46.52,z+1.25),(-18.24,50.68,z+1.25))
+    rail((-18.24,50.68,z+1.25),(-17.42,50.68,z+1.25))
+    for x in (-17.85,-17.28):
+        post(x,46.91,z+1.25,.042,3.37,pale,4)
+    for i in range(10):
+        h=z+1.5+i*.323
+        rod((-17.85,46.91,h),(-17.28,46.91,h),.039,ash,4)
+    post(-17.19,52.01,z+1.25,.78,.18,steel,10)
+    post(-17.19,52.01,z+1.43,.54,.39,shade,8,.76)
+    rod((-16.75,51.88,z+1.68),(-17.48,52.1,z+2.62),.57,ash,8,1.52)
+    rod((-17.48,52.1,z+2.62),(-17.71,52.17,z+2.92),.87,steel,8,.76)
+    for y in (53.04,54.7):
+        post(-15.7,y,z+.04,.06,2.84,shade,6)
+    for h in (2.57,2.76):
+        rod((-15.62,47.02,z+h),(-15.62,55.19,z+h),.048,steel,5)
+    box(-15.49,53.88,z,.18,1.36,2.29,ash,.05)
+    box(-15.6,53.88,z+.09,.06,1.12,2.09,ink)
+    box(-15.82,53.88,z,.68,1.27,.105,shade,top=ash)
+    for h in (.34,1.57):
+        box(-15.68,54.48,z+h,.13,.16,.17,pale)
+    # Extend the catwalk toward the curved flight deck edge. Leave an
+    # opening where the ladder meets it and a clear arc for the aft gun.
+    box(-19.79,46.37,z+1.04,3.06,1.31,.21,ash,.13,deck)
+    box(-19.56,46.33,z,3.47,.82,1.04,shade,.08)
+    for u in (-18.65,-21.06):
+        rod((u,46.16,z+.13),(u,46.97,z+1.08),.107,steel,4)
+    rail((-18.24,47,z+1.25),(-21.25,47,z+1.25))
+    rail((-21.25,47,z+1.25),(-21.25,45.91,z+1.25))
+    for y in (48.31,49.84):
+        box(-16.19,y,z+1.25,1.27,1.31,.087,shade)
+        box(-16.19,y,z+1.33,1.21,1.26,.71,steel,.08,ash)
+        for t in (.18,.34,.5):
+            box(-16.8,y,z+1.25+t,.051,.89,.076,shade)
+    for y in (47.16,48.07):
+        post(-22.02,y,z,.387,.093,shade,8)
+        post(-22.02,y,z+.091,.31,.789,steel,8)
+        post(-22.02,y,z+.88,.36,.062,pale,8)
+    return aft,forward
+
+
 def quarter_gallery(x,y,z):
     # Starboard quarter, NARA 6406991. Infer the sheltered access and
     # underside. The two launch bays are abaft this platform.
@@ -246,6 +316,7 @@ def draw(H,L,flight):
     quarter_x=max(flight((-86+i*.5)/L,1) for i in range(-9,24))+2.25
     quarter_gallery(quarter_x,-82.5,H-3.75)
     starboard_bow=bow_gallery(H)
+    port_bow=port_gallery(H)
 
     occupy(ak726,0,110,H+.2,0,1,.5,21,14)
     occupy(shtorm,0,94,H+.2,0,1,1.75,-15,18)
@@ -253,17 +324,16 @@ def draw(H,L,flight):
     occupy(ak726,9,-122,H+1.35,0,-1,2,-22,12)
 
     for s in sides:
-        for y in (74,-86):
-            x=max(s*flight((y+i*.5)/L,s) for i in range(-9,24))+2.25
-            z=H-3.75
-            if s<0:
-                gallery(s,x,y+3.5,z,8,2.1)
-            lag=(1 if s>0 else .25)+(.75 if y<0 else 0)
-            for i in (0,1):
-                # On the quarter the rear housing sits farther outboard.
-                dx=(.35-.78*i) if y<0 else 0
-                station=starboard_bow[i] if s>0 and y>0 else (s*(x+dx),y+i*7,z)
-                occupy(CloseIn,*station,s,0,lag+.25*i,
-                       s*(24 if y>0 else -24),18+i*2)
+        # Preserve the station order and timing of all four pairs.
+        bow=starboard_bow if s>0 else port_bow
+        lag=1 if s>0 else .25
+        x=max(s*flight((-86+i*.5)/L,s) for i in range(-9,24))+2.25
+        if s<0:
+            gallery(s,x,-82.5,H-3.75,8,2.1)
+        for i,station in enumerate(bow):
+            occupy(CloseIn,*station,s,0,lag+.25*i,s*24,18+i*2)
+        for i in (0,1):
+            station=(s*(x+(.35-.78*i)),-86+i*7,H-3.75)
+            occupy(CloseIn,*station,s,0,lag+.75+.25*i,-s*24,18+i*2)
     smooth.extend(sorted(base.smooth))
     return base.limits,base.mounts
