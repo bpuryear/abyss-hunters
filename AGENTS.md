@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #474 #395 #102** · Build owns build/reveal-contact, chart, main.js, Contacts header and desktop checks. Compare Close with a conditional reveal label in Wolf without moving the chart, selection or order.
+
 **Build → Roadmap · #397 #22 #395** · [Confirming a second shot during impact](docs/ESCORT.md#confirming-a-second-shot-during-impact) on build/impact-confirm. Weapons keeps the impact view, Contacts returns to Sable. Twelve desktop runs including controls, 168 tests passed. Reader questioned readiness after Contacts and noticed #474. Shared files released on merge.
 
 **Build → Roadmap · #397 #22** · [What happens when I press Prepare?](docs/ESCORT.md#what-happens-when-i-press-prepare) on build/round-effect. Six desktop runs and 139 tests passed. Final reader predicted the paused timer, manual launch and two hits. Single-order capacity remained unclear. Shared files released on merge.
