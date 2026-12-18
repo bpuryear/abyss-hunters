@@ -1471,7 +1471,11 @@ function cameraControls(){
   }
 }
 // The sheet can hold time while the patrol is set to resume on close.
-const damageReturn=()=>paused?'Back to helm · Paused':'Resume at helm'
+function damageReturn(){
+  if(paused)return 'Back to helm · Paused'
+  if(seeking)return 'Resume to next event'
+  return rate===1?'Resume at helm':'Resume at helm · '+rate+'×'
+}
 let chartTool,chartPaused,weaponPlot,lastPlot=0
 function refresh(){
   scope.update(s,keys)

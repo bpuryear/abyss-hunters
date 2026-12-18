@@ -1,0 +1,602 @@
+[
+  {
+    "width": 1440,
+    "action": "Back to helm · Paused",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to helm · Paused",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to helm · Paused",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to helm · Paused",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to helm · Paused",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to helm · Paused",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm · 32×",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm · 32×",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm · 32×",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm · 32×",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm · 32×",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume at helm · 32×",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume to next event",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume to next event",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume to next event",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume to next event",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume to next event",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Resume to next event",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to comparison",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to comparison",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to comparison",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to comparison",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to comparison",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1440,
+    "action": "Back to comparison",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to helm · Paused",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to helm · Paused",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to helm · Paused",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to helm · Paused",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to helm · Paused",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to helm · Paused",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm · 32×",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm · 32×",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm · 32×",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm · 32×",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm · 32×",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume at helm · 32×",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume to next event",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume to next event",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume to next event",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume to next event",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume to next event",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Resume to next event",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to comparison",
+    "deck": "main",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to comparison",
+    "deck": "main",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to comparison",
+    "deck": "main",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to comparison",
+    "deck": "support",
+    "job": "Crew ready",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to comparison",
+    "deck": "support",
+    "job": "Drive repair · 60s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  },
+  {
+    "width": 1920,
+    "action": "Back to comparison",
+    "deck": "support",
+    "job": "Patching drive · 30s",
+    "gap": 14,
+    "titleGap": 0,
+    "clock": 6,
+    "closeHit": true
+  }
+]

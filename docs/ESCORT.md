@@ -1284,3 +1284,21 @@ Use `npm run build`, `npm run offline` and a different OUT for each run.
 - `node tools/paused-order.mjs --helm-return` checked [12 revised paths](evidence/damage-return/after.json). Use BUILD pointing to f37ab403 and add `--baseline` for [12 controls](evidence/damage-return/before.json). All paired saves, helm orders, return times and focus matched. The chart used pointer at 1440×900/120% and the helicopter used keyboard at 1920×1080/150%. Both stayed at 02:53 over three held seconds.
 - `node tools/paused-order.mjs --comparison` verified [Back to comparison](evidence/damage-return/comparison.jpg) and Escape restore Review crew at 02:23 in [both views](evidence/damage-return/comparison.json). `node tools/header84.mjs` checks [36 header layouts](evidence/damage-return/header.json).
 - `node --test patch-water.test.js damage-sheet.test.js flood*.test.js pairing64.test.js peak65.test.js` passed 53 tests.
+
+## At what speed does Damage control return?
+
+At 02:53 a reader of the [original chart](evidence/damage-rate/before.jpg) predicted 02:54. The visible Run 1× button starts time inside Damage control. Leaving the sheet preserved 4× and the game reached 02:57. The return button now shows the retained speed when accelerated. Two fresh Astra readers independently predicted [02:57](evidence/damage-rate/chart.jpg) and [03:25](evidence/damage-rate/helicopter.jpg) from one muted frame each, assuming immediate resumption at that speed. Human and speech checks remain open.
+
+| Setting on entry | After one real second back at the helm |
+| --- | --- |
+| Running at 4× | 02:57 |
+| Running at 32×, Escape | 03:25, helicopter gone |
+| Paused at 4× | 02:53, still paused |
+| 4× then Run 1× for one second inside Damage | 02:55 at 1× |
+| [Next event](evidence/damage-rate/event.jpg) | 03:01, paused on departure at 1× |
+
+Build with `npm run build && npm run offline`. Give each run a separate OUT. For controls use BUILD pointing to c041bf6f's offline file and add `--baseline`. Chart pointer at 1440×900/120% and helicopter keyboard at 1920×1080/150% used the same Reid save.
+
+- `node tools/paused-order.mjs --accelerated` covers [eight controls](evidence/damage-rate/rate-old.json) and [eight revised runs](evidence/damage-rate/rate-new.json).
+- `node tools/paused-order.mjs --seek` checks [two controls](evidence/damage-rate/seek-old.json) and [two revised runs](evidence/damage-rate/seek-new.json). All ten pairs matched on return state, helm orders and saved bytes.
+- `node tools/header84.mjs` found the return button reachable in [60 layouts](evidence/damage-rate/header.json). The same 53 damage tests passed.

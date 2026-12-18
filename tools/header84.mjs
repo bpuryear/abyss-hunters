@@ -7,7 +7,7 @@ await p.setContent(file.slice(0,file.indexOf('</head>')).replace(/<script.*?<\/s
 const all=[]
 for (const width of [1440,1920]){
  await p.setViewportSize({width,height:width===1440?900:1080})
- for(const action of ['Back to helm · Paused','Resume at helm','Back to comparison'])for(const deck of ['main','support'])for(const job of ['Crew ready','Drive repair · 60s','Patching drive · 30s']){
+ for(const action of ['Back to helm · Paused','Resume at helm','Resume at helm · 32×','Resume to next event','Back to comparison'])for(const deck of ['main','support'])for(const job of ['Crew ready','Drive repair · 60s','Patching drive · 30s']){
  const report=await p.evaluate(async({action,deck,job})=>{
  const el=document.querySelector('#panel')
  el.innerHTML='<h2>Damage control</h2><section id="damageSheet" data-deck="'+deck+'"><div class="sheetLine"><strong>Sable · 06:54</strong><span>'+(deck==='main'?'':'Main crew · ')+job+'</span><span>2 kits left</span><span>Boat water 16% · rising</span></div><div class="cutawayScene"></div><div class="lens"><button>Main deck</button></div><button class="sheetClock">Run 1×</button></section><button data-act=close>'+action+'</button>'

@@ -34,7 +34,9 @@ function lastSecond(){
   return raw
 }
 const comparison=process.argv.includes('--comparison')
-const helmReturn=process.argv.includes('--helm-return')
+const seek=process.argv.includes('--seek')
+const accelerated=seek||process.argv.includes('--accelerated')
+const helmReturn=accelerated||process.argv.includes('--helm-return')
 const before=recovery||helmReturn?lastSecond():source
 const original=replay(before)
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
@@ -46,6 +48,7 @@ async function play(chart,view,test){
   const viewport=chart?{width:1440,height:900}:{width:1920,height:1080}
   const scale=chart?120:150
   const name=(chart?'chart-pointer':'exterior-keys')+(view?'-flight':'-sable')
+    +(test?.rate?'-'+test.rate+'x':'')
     +(test?'-'+(test.paused?'paused':'running')+'-'+(test.action||(test.escape?'escape':'button')):'')
   const run={name,viewport,scale,...test}
   report.runs.push(run)
@@ -118,6 +121,11 @@ async function play(chart,view,test){
     await use(pause)
     await p.clock.fastForward(1000)
     if(test.paused)await use(pause)
+    if(test.seek)await p.keyboard.press('n')
+    if(test.rate){
+      for(let n=1;n<test.rate;n*=2)await p.keyboard.press('t')
+      assert.equal(await p.innerText('#top [data-act=rate]'),test.rate+'×')
+    }
     run.helm=await layout()
     assert.ok(run.helm)
     assert.equal(await p.innerText('#clock'),clock(173))
@@ -137,13 +145,19 @@ async function play(chart,view,test){
         }))
       }
       await shot(phase)
-      assert.equal(data.label,baseline?'Back to helm':paused?'Back to helm · Paused':'Resume at helm')
+      const legacy=baseline&&!accelerated
+      let label='Resume at helm'
+      if(legacy)label='Back to helm'
+      else if(paused)label='Back to helm · Paused'
+      else if(!baseline&&test.seek)label='Resume to next event'
+      else if(!baseline&&phase==='held'&&test.rate)label+=' · '+test.rate+'×'
+      assert.equal(data.label,label)
       assert.equal(data.toggle,live?'Pause':'Run 1×')
       assert.equal(data.focus,phase==='held'?'close':'sheetClock')
-      assert.equal(data.timer,baseline)
+      assert.equal(data.timer,legacy)
       assert.ok(data.line.includes('Sable · '+clock(time)))
       assert.ok(data.forecast.includes('FORECAST AT '+clock(time+60)))
-      assert.ok(data.forecast.includes(baseline?'0% dry · sealed':'0% water · sealed'))
+      assert.ok(data.forecast.includes(legacy?'0% dry · sealed':'0% water · sealed'))
       data.estimate=await p.innerText('.strainStrip small')
       assert.match(data.estimate,/Dry ~03:05/i)
       assert.equal(data.controls.length,2)
@@ -176,8 +190,12 @@ async function play(chart,view,test){
       timer:await timer(),mode:await p.getAttribute('#watch','data-mode')}
     console.log(name,run.held.label,run.returned)
     await shot('returned')
-    if(!paused)time++
-    assert.deepEqual(run.returned,{clock:clock(time),paused,focus:'damage',timer:true,mode:view?'observer':'own'})
+    const speed=test.action?1:test.rate||1
+    run.speed=await p.innerText('#top [data-act=rate]')
+    assert.equal(run.speed,speed+'×')
+    if(test.seek){time=181;paused=true} // Helicopter departs.
+    else if(!paused)time+=speed
+    assert.deepEqual(run.returned,{clock:clock(time),paused,focus:'damage',timer:true,mode:view&&time<181?'observer':'own'})
     assert.deepEqual(await layout(),run.helm)
     assert.equal(await journal(),before)
     const saved=await saveExit()
@@ -331,6 +349,15 @@ try{
   if(comparison){
     await play(true,false)
     await play(false,true)
+  }else if(seek){
+    for(const chart of [true,false])await play(chart,!chart,{seek:true,paused:false})
+  }else if(accelerated){
+    for(const chart of [true,false]){
+      await play(chart,!chart,{rate:4,paused:false})
+      await play(chart,!chart,{rate:32,paused:false,escape:true})
+      await play(chart,!chart,{rate:4,paused:true})
+      await play(chart,!chart,{rate:4,paused:false,action:'run'})
+    }
   }else if(helmReturn){
     for(const chart of [true,false]){
       for(const paused of [false,true]){
