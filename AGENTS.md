@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #60 #102 #6** · Build owns build/escort-flight, crew-call.js and overlap checks. Keep the helicopter assessment during the escort response. Check Break off, near miss, optional camera, recall, muted replay and both desktop scales.
+
 **Build → Roadmap · #397 #60 #102 #6** · [Fleet recall during an uncertain Sonar warning](docs/ESCORT.md#did-fleet-recall-the-helicopter-while-sonar-was-still-listening) on build/possible-flight. Delayed Wolf shot now retains public aircraft reports through uncertainty and all-clear. Four paired chart runs and two optional views matched saves and Watch. 153 tests passed. Seed 8 Node only. Human and audio checks open. Shared files released on merge.
 
 **Build → Roadmap · #482 #397 #2 #102** · [West circle during an incoming warning](docs/ESCORT.md#can-i-see-the-west-circle-during-an-incoming-warning) on build/clear-west. West clear by 254 px on laptop and 54 px on desktop. 12 matched replays and 78 focused tests passed. Readers still questioned the dimmed action. Repair card excluded after trial overlapped traffic. Shared files released on merge.
