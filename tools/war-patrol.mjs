@@ -139,7 +139,7 @@ async function play(browser,width,height,scale,heavy=false){
       assert.equal(await ready(),1)
       assert.match(await p.innerText(fire),/Launch · Kelda/i)
       await use(fire)
-      assert.match(await p.innerText(fire),/Kelda · 00:36/i)
+      assert.match(await p.innerText(fire),/Report in 00:36/i)
       if(stage==='first'){
         run.launch=await drawer.innerText()
         assert.match(await drawer.locator('#weaponTarget:visible').innerText(),/Kelda/i)

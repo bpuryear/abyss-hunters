@@ -78,7 +78,7 @@ async function play(width,height,scale,time,checksum,check){
       // Allow subpixel rounding of the font box at 120% scale.
       assert.ok(run.textClearance>-1,'Original report clipped by '+(-run.textClearance)+' px')
     }
-    assert.match(run.filtered[2][1],/Crew acknowledged · Kelda · Pending/)
+    assert.match(run.filtered[2][1],/Heavy torpedo launched · Kelda/)
     assert.match(run.filtered[3][1],/heavy torpedo ready/)
   }
   assert.ok(run.filtered.every(([,line,label])=>label.includes(line)))

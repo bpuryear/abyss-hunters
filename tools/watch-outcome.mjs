@@ -89,6 +89,7 @@ async function play(width,height,scale){
     const run={width,height,scale,code,time,fired,entries}
     result.runs.push(run)
     const match=phrase=>entries.filter(([,line])=>line.includes(phrase)).map(([t])=>t)
+    if(!baseline)assert.deepEqual(match('Heavy torpedo launched · Kelda.'),fired?[36]:[])
     const sunk=fired&&time>=72
     assert.deepEqual(match('Sonar · Kelda reported'),[12])
     assert.deepEqual(match(baseline?'Kelda · report expired':'Kelda · Sonar report expired (issued 00:12)'),time===192?[192]:[])

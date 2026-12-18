@@ -75,7 +75,7 @@ test('full Watch keeps dated combat and crew reports after the 32-line log rolls
   assert.deepEqual(times,[...times].sort((a,b)=>b-a))
   const at=t=>lines.filter((_,i)=>times[i]===t)
   assert.deepEqual(at(106),incident)
-  assert.ok(at(16).includes('Crew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.'))
+  assert.ok(at(16).includes('Single torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.'))
   assert.ok(at(52).includes('Kelda · Damaged.'))
   assert.ok(at(52).includes('Escort responding · Depth charges expected. Break off or continue the attack.'))
   assert.deepEqual(at(88),['Splash · Depth charges in the water.'])

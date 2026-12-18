@@ -365,3 +365,19 @@ Run `npm run offline` on both revisions. Compare `MODES=on BUILD=/path/to/2f7492
 An independent Astra playtest pressed Home with Camera open. The heading changed from “Torpedo camera” to “Camera”, Sable alone became current, focus stayed on Close and the patrol remained paused at 00:16. A fresh reader correctly identified the final view, paused state and manual helm, but questioned how to distinguish readings from orders at steady state. These reviews do not measure human errors or screen-reader speech.
 
 Before the heading revision, [six replays](evidence/sable-chase-controls/intermediate.json) covered automatic, manual and reduced-motion camera preferences for both weapons. Automatic cut reduced 4× to 1×. The other two preserved 4× until tracking was requested. [Four breach runs](evidence/sable-chase-controls/breach.json) from `node tools/breach-bank.mjs` covered keyboard and pointer at 120% and 150%. Patching and timing out while tracking reproduced the [previous saved hashes](evidence/sable-crew-work/breach.json) on reload.
+
+## Did Sable launch?
+
+[Previous Watch](evidence/sable-watch-expiry/compact.jpg) · [New Watch](evidence/sable-launch-call/history.jpg) · [Weapons](evidence/sable-launch-call/heavy.jpg) · [Immediate report](evidence/sable-launch-call/launch.jpg) · [VLS](evidence/sable-launch-call/vls.jpg)
+
+The player orders the launch after the crew finishes preparing the round. An accepted wartime launch names the weapon and target in the dated log. Weapons shows the target, the round in the water or in flight, and the time remaining until a report. The clock predicts when news will arrive. It promises no hit. The production changes leave the simulation clock, inventory rules, camera selection, audio cue and journal format unchanged.
+
+Two independent Astra 6.3 readers each saw one Ames capture at 240:00, filtered to Kelda. Both found the 01:12 sinking confirmation. The reader of 859ece37 saw readiness but could not establish launch. The revised reader identified the Heavy launch at 00:36. Readiness and launch still share that second, ordered newest first. A third reader saw only Lynn's paused Weapons view and correctly identified Sable, Heavy, Kelda, the counterstrike deadline and W to track. Elapsed and remaining time both read 00:36 in that frame, which prompted a second look. The reader was unsure whether the report would resolve the attack. These are screenshot observations, with no human trial or genre comparison.
+
+Run `npm run offline` and give each script a distinct `OUT` directory.
+
+- `node tools/launch-call.mjs` continues Lynn's prepared seed 7 Intercept Kelda patrol. Click Launch for Single at 00:16, Heavy at 00:36 and VLS at 00:20. Search for “launched Kelda” and review the matching second. Stand down Heavy in the control. [Orders and Watch](evidence/sable-launch-call/orders.json).
+- `node tools/watch-rollover.mjs` checks [Ames before and after four simulated hours](evidence/sable-launch-call/chart.json). `node tools/watch-outcome.mjs` compares [exterior Watch with and without fire](evidence/sable-launch-call/exterior.json), including the second before impact.
+- `node tools/weapon-camera.mjs` follows Reid's [Single](evidence/sable-launch-call/Single-launch.jpg) and [VLS](evidence/sable-launch-call/Vls-launch.jpg) launches, saves and resumes five seconds in, then checks [Single damage](evidence/sable-launch-call/Single-impact.jpg) and [VLS damage](evidence/sable-launch-call/Vls-impact.jpg). [Camera results](evidence/sable-launch-call/cameras.json).
+
+All 22 Chromium paths used the same offline HTML. Chart and Watch ran at 1440×900 and 1920×1080. The camera comparison uses 120% and 100% respectively. The pointer test uses 120% and 150%. The focused Node suite passed 160 tests. M2 frame rate, sustained play and audio quality remain unmeasured.

@@ -3,7 +3,7 @@ import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
 import {secondaryTarget} from './captain-watch.js'
 import {targets} from './war-patrol.js'
-import {available,prepSeconds} from './breakwater.js'
+import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {expiredOrder,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
@@ -52,7 +52,7 @@ export function preparedSummary(s){
   if(!prep||!b.seen164?.[prep.id])return ''
   const {hold,ready,same,canLaunch}=launchState(s,s.contacts.find(v=>v.id===b.selected))
   const target=targets[prep.id].name
-  const round=prep.kind==='vls'?'VLS':names[prep.kind]+' torpedo'
+  const round=weaponName(prep.kind)
   const state=!ready?'Preparing · '+(prep.readyAt-s.time)+' s left':
     canLaunch?'Ready to launch':!same&&!hold?'Loaded · Reselect to launch':'Loaded · Launch suspended'
   const left=b.reportUntil?.[prep.id]-s.time
@@ -80,7 +80,7 @@ export function updateLaunch(s,$,act,paused,following){
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
   fire.disabled=!canLaunch
-  if(flight)fire.textContent=target.name+' · '+clock(b.pending-s.time)
+  if(flight)fire.textContent='Report in '+clock(b.pending-s.time)
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'
   else if(prep)fire.textContent=!same?'Select '+target.name:ready?'Launch · '+target.name:'Preparing · '+(prep.readyAt-s.time)+' s'
   back.hidden=!prep||same
@@ -106,7 +106,7 @@ export function updateLaunch(s,$,act,paused,following){
   // advertise launch readiness when the visible action is enabled.
   const loaded=ready&&!hold&&fire.disabled
   const weapons=$('ownWeapons')
-  text(weapons.lastElementChild,flight?'In flight':hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  text(weapons.lastElementChild,flight?(b.committedKind==='vls'?'In flight':'In water'):hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
   weapons.classList.toggle('ordering',!flight&&!!(prep||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
@@ -138,14 +138,14 @@ export function updateLaunch(s,$,act,paused,following){
   $('orderTrack').hidden=!trackLine
   text($('orderTrack'),trackLine)
   let note
-  if(flight)note=(b.committedKind==='vls'?'VLS in flight':'Torpedo running')+' · Await report'
+  if(flight)note=weaponName(b.committedKind)+(b.committedKind==='vls'?' in flight':' in water')
   else if(hold){
-    const round=prep&&(prep.kind==='vls'?'VLS':names[prep.kind]+' torpedo')
+    const round=prep&&weaponName(prep.kind)
     const tube=prep?round+(ready?' loaded':' preparing'):'No weapon prepared'
     const reason=b.incoming.phase==='miss'?'Evade launch hold':'Sable evading'
     note=[reason,tube,prep&&'Manual launch',!same&&'Launches suspended for '+hold+'s'].filter(Boolean).join(' · ')
   }
-  else if(loaded)note=names[prep.kind]+(prep.kind==='vls'?'':' torpedo')+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
+  else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')

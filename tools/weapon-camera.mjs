@@ -181,7 +181,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
     assert.match(await p.innerText(fire),/Launch · Kelda/i)
     await use(fire)
     run.orders=await drawer.innerText()
-    assert.match(await p.innerText(fire),new RegExp('Kelda · 00:'+flight))
+    assert.match(await p.innerText(fire),new RegExp('Report in 00:'+flight))
     await use('#ownWeapons')
     if(hud){
       await press('v')
@@ -237,7 +237,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
     assert.deepEqual(await sample('resumed',5,false),chart)
     assert.equal(await journal(),saved)
     await weapons()
-    assert.match(await p.innerText(fire),new RegExp('Kelda · 00:'+(flight-5)))
+    assert.match(await p.innerText(fire),new RegExp('Report in 00:'+(flight-5)))
     await shot('controls')
     await use('#ownWeapons')
     await use(track)

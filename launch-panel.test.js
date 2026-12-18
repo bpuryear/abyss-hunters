@@ -100,3 +100,34 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(b.ammo,6)
   assert.ok(!b.vlsSpent)
 })
+
+for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo'],['vls','VLS']]){
+  test(kind+' announces launch once, only after accepting the order',()=>{
+    const s=startCareerPatrol('raider'),b=s.battle
+    const advance=()=>{step(s);respond(s)}
+    assert.ok(order(s,'survey','Sonar'))
+    while(s.time<12)advance()
+    b.selected='C05'
+    assert.ok(order(s,'prepare',kind))
+    assert.equal(order(s,'fire'),false)
+    while(s.time<b.prepared.readyAt)advance()
+    const cancelled=structuredClone(s)
+    assert.ok(order(cancelled,'prepare','cancel'))
+    assert.equal(order(cancelled,'fire'),false)
+    assert.ok(!cancelled.log.some(line=>line.includes(' launched')))
+    assert.ok(!b.weapon)
+    assert.ok(!s.log.some(line=>line.includes(' launched')))
+    assert.ok(order(s,'fire'))
+    assert.equal(b.weapon.start,s.time)
+    assert.equal(b.cue,'departure')
+    const ui=panel(s)
+    assert.equal(ui.tubeNote.textContent,label+(kind==='vls'?' in flight':' in water'))
+    assert.equal(ui.fire.textContent,'Report in 00:'+(kind==='vls'?24:36))
+    assert.equal(ui.ownWeapons.lastElementChild.textContent,kind==='vls'?'In flight':'In water')
+    assert.equal(order(s,'fire'),false)
+    assert.deepEqual(s.log.filter(line=>line.includes(' launched')),[label+' launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.'])
+    assert.equal(b.report,s.log[0])
+    assert.equal(s.logTimes[0],s.time)
+    assert.ok(!b.weapon.hit)
+  })
+}

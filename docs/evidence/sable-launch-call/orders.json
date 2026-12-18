@@ -1,0 +1,92 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "e9048d1490d9f7eada5446b20ddeaffe302155ecd1cec120581eb7a6820228bc",
+  "runs": [
+    {
+      "name": "1440-heavy",
+      "scale": 120,
+      "time": 36,
+      "note": "Heavy torpedo in water",
+      "timer": "Report in 00:36",
+      "lines": [
+        "Heavy torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1440-single",
+      "scale": 120,
+      "time": 16,
+      "note": "Single torpedo in water",
+      "timer": "Report in 00:36",
+      "lines": [
+        "Single torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+        "Kelda · single torpedo ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1440-vls",
+      "scale": 120,
+      "time": 20,
+      "note": "VLS in flight",
+      "timer": "Report in 00:24",
+      "lines": [
+        "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+        "Kelda · VLS round ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1440-cancel",
+      "scale": 120,
+      "time": 36,
+      "lines": [
+        "Preparation cancelled. Round retained.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1920-heavy",
+      "scale": 150,
+      "time": 36,
+      "note": "Heavy torpedo in water",
+      "timer": "Report in 00:36",
+      "lines": [
+        "Heavy torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1920-single",
+      "scale": 150,
+      "time": 16,
+      "note": "Single torpedo in water",
+      "timer": "Report in 00:36",
+      "lines": [
+        "Single torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+        "Kelda · single torpedo ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1920-vls",
+      "scale": 150,
+      "time": 20,
+      "note": "VLS in flight",
+      "timer": "Report in 00:24",
+      "lines": [
+        "VLS launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.",
+        "Kelda · VLS round ready. Awaiting launch order."
+      ]
+    },
+    {
+      "name": "1920-cancel",
+      "scale": 150,
+      "time": 36,
+      "lines": [
+        "Preparation cancelled. Round retained.",
+        "Kelda · heavy torpedo ready. Awaiting launch order."
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

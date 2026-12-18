@@ -115,7 +115,7 @@ async function play(width,height,scale,drill=false){
     run.after=await helm()
     assert.deepEqual(run.after,run.start)
     assert.match(await drawer.innerText(),/Launched at Kelda/i)
-    assert.equal(await button.locator('small').textContent(),'In flight')
+    assert.equal(await button.locator('small').textContent(),'In water')
     assert.ok(!await button.locator('small').isVisible())
     assert.doesNotMatch(await button.innerText(),/Kelda|Ready|Loaded/i)
     assert.equal(await button.evaluate(el=>getComputedStyle(el,'::before').content),'none')

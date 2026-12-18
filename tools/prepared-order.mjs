@@ -24,7 +24,7 @@ export function fixture(kind,flightAge=null){
   until(12)
   issue('select','C05')
   issue('prepare',kind)
-  until(kind==='vls'?20:16)
+  until(s.battle.prepared.readyAt)
   if(flightAge!==null){
     until(191)
     issue('fire',null)

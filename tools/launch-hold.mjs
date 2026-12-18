@@ -162,7 +162,7 @@ async function play(width,height,scale,name){
     record(inputs,s,'fire')
     assert.equal(s.battle.ammo,4)
     await p.clock.fastForward(100)
-    assert.equal(await p.innerText('#ownWeapons small'),'In flight')
+    assert.equal(await p.innerText('#ownWeapons small'),'In water')
     await shot('launched')
     await p.keyboard.press('Escape')
     if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')

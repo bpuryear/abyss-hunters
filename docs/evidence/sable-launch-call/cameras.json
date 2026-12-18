@@ -1,0 +1,152 @@
+{
+  "sha256": "e9048d1490d9f7eada5446b20ddeaffe302155ecd1cec120581eb7a6820228bc",
+  "runs": [
+    {
+      "kind": "Single",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "orders": "Sable · Weapons\nClose\n5 torpedoes · 1 VLS\nLaunched at Kelda\nSingle torpedo in water\nReport in 00:36",
+      "launch": {
+        "clock": "00:17",
+        "watch": "TARGET · KELDACAMERA\nTorpedo camera",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:35 to report"
+      },
+      "chart": {
+        "clock": "00:21",
+        "task": "Sink Kelda\nCounterstrike in 01:25",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:31 to report",
+        "trackPixels": 294
+      },
+      "resumed": {
+        "clock": "00:21",
+        "task": "Sink Kelda\nCounterstrike in 01:25",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:31 to report",
+        "trackPixels": 294
+      },
+      "chase": {
+        "clock": "00:21",
+        "watch": "TARGET · KELDACAMERA\nTorpedo camera",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:31 to report"
+      },
+      "home": {
+        "clock": "00:21",
+        "watch": "YOUR BOAT · SABLECAMERA",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:31 to report"
+      },
+      "returned": {
+        "clock": "00:21",
+        "task": "Sink Kelda\nCounterstrike in 01:25",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:31 to report",
+        "trackPixels": 294
+      },
+      "mid": {
+        "clock": "00:34",
+        "watch": "TARGET · KELDACAMERA\nTorpedo camera",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:18 to report"
+      },
+      "approach": {
+        "clock": "00:51",
+        "watch": "TARGET · KELDACAMERA\nTorpedo camera",
+        "weapon": "Torpedo · Kelda",
+        "plan": "00:01 to report"
+      },
+      "impact": {
+        "clock": "00:53",
+        "watch": "TARGET · KELDACAMERA\nImpact camera",
+        "weapon": "Torpedo · Kelda",
+        "plan": "Impact · Damaged"
+      },
+      "after": {
+        "clock": "00:53",
+        "task": "Sink Kelda\nCounterstrike in 00:53",
+        "weapon": "Torpedo · Kelda",
+        "plan": "Impact · Damaged",
+        "trackPixels": 625
+      },
+      "outcome": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nBoris Chilikin\n02:19\nDamaged\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.94 km\nUpdate Kelda track · 12 s\nSend Kelda sighting to Fleet\nConvoy [I]\nSable · Weapons\nClose\n5 torpedoes · 1 VLS\nSelected · Kelda\nDamaged · One more hit will sink her\nSingle · 4 s\nHeavy · 24 s\nVLS · 8 s · 1 left"
+    },
+    {
+      "kind": "Vls",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "orders": "Sable · Weapons\nClose\n6 torpedoes · 0 VLS\nLaunched at Kelda\nVLS in flight\nReport in 00:24",
+      "launch": {
+        "clock": "00:21",
+        "watch": "TARGET · KELDACAMERA\nVLS camera",
+        "weapon": "VLS · Kelda",
+        "plan": "00:23 to report"
+      },
+      "chart": {
+        "clock": "00:25",
+        "task": "Sink Kelda\nCounterstrike in 01:25",
+        "weapon": "VLS · Kelda",
+        "plan": "00:19 to report",
+        "trackPixels": 261
+      },
+      "resumed": {
+        "clock": "00:25",
+        "task": "Sink Kelda\nCounterstrike in 01:25",
+        "weapon": "VLS · Kelda",
+        "plan": "00:19 to report",
+        "trackPixels": 261
+      },
+      "chase": {
+        "clock": "00:25",
+        "watch": "TARGET · KELDACAMERA\nVLS camera",
+        "weapon": "VLS · Kelda",
+        "plan": "00:19 to report"
+      },
+      "home": {
+        "clock": "00:25",
+        "watch": "YOUR BOAT · SABLECAMERA",
+        "weapon": "VLS · Kelda",
+        "plan": "00:19 to report"
+      },
+      "returned": {
+        "clock": "00:25",
+        "task": "Sink Kelda\nCounterstrike in 01:25",
+        "weapon": "VLS · Kelda",
+        "plan": "00:19 to report",
+        "trackPixels": 261
+      },
+      "mid": {
+        "clock": "00:32",
+        "watch": "TARGET · KELDACAMERA\nVLS camera",
+        "weapon": "VLS · Kelda",
+        "plan": "00:12 to report"
+      },
+      "approach": {
+        "clock": "00:43",
+        "watch": "TARGET · KELDACAMERA\nVLS camera",
+        "weapon": "VLS · Kelda",
+        "plan": "00:01 to report"
+      },
+      "impact": {
+        "clock": "00:45",
+        "watch": "TARGET · KELDACAMERA\nImpact camera",
+        "weapon": "VLS · Kelda",
+        "plan": "Impact · Damaged"
+      },
+      "after": {
+        "clock": "00:45",
+        "task": "Sink Kelda\nCounterstrike in 01:05",
+        "weapon": "VLS · Kelda",
+        "plan": "Impact · Damaged",
+        "trackPixels": 666
+      },
+      "outcome": "Contacts\nClose\nWatch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported\nKelda\nSelected\nBoris Chilikin\n02:27\nDamaged\nTraffic\nSelect only\nRoyal Viking Star\nObservation only\n6.99 km\nUpdate Kelda track · 12 s\nSend Kelda sighting to Fleet\nConvoy [I]\nSable · Weapons\nClose\n6 torpedoes · 0 VLS\nSelected · Kelda\nDamaged · One more hit will sink her\nSingle · 4 s\nHeavy · 24 s\nVLS spent"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

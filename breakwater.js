@@ -114,6 +114,7 @@ export function validSortie(s){
   })
 }
 export const prepSeconds={single:4,heavy:24,vls:8}
+export const weaponName=kind=>kind==='vls'?'VLS':kind==='heavy'?'Heavy torpedo':'Single torpedo'
 const roundName=kind=>kind==='vls'?'VLS round':kind+' torpedo'
 export function available(s,v,kind='single'){
   const b=s.battle
@@ -179,7 +180,9 @@ export function commit(s,report){
     }
     launchTrack(s,v)
   }
-  const message=b.committedKind==='vls'?'VLS launched · '+v.name+'.':b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
+  const message=b.career?.war?weaponName(b.committedKind)+' launched · '+v.name+'.':
+    b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':
+    (v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
   if(b.career?.war&&!v.loss){
     if(v.kind==='sub'&&Object.hasOwn(b,'incoming')){
       b.career.engagements.push({id:v.id,orderId:b.weapon.id})
